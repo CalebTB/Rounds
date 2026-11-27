@@ -136,5 +136,5 @@ All clean on the last run:
 ## Where the next sprint picks up
 
 1. Caleb runs the steps above on real phones, opens the pull request for `sprint-0/bootstrap` so CI runs, and marks Sprint 0 done.
-2. Create the seven test people on the live project, so "Sign in as" works against it as well as the local stack.
+2. Turn off sign-ups on the live project. Done on Nov 27: the live project has the `app_config` migration and the seven test people (seed ids, Caleb's password), and Sam signed in against it on the simulator.
 3. Run `/sprint 1`. It starts with one migration for `profiles`, `groups`, `memberships` and `group_invites`, with row-level security anchored on `memberships`, and `/rls-audit`. Each migration revokes the default privileges and grants back only what it needs.

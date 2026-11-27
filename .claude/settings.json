@@ -40,8 +40,6 @@
       "Edit(/design/**)",
       "Edit(/docs/plan/**)",
       "Edit(/docs/spec/**)",
-      "Bash(supabase db push)",
-      "Bash(supabase db push *)",
       "Bash(supabase db reset --linked)",
       "Bash(supabase db reset --linked *)",
       "Bash(supabase functions deploy *)",
