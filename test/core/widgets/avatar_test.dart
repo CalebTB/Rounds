@@ -1,0 +1,92 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/core/widgets/widgets.dart';
+
+import 'harness.dart';
+
+void main() {
+  test('members get the five colours in rotation', () {
+    expect(List.generate(7, AvatarColor.forJoinOrder), [
+      AvatarColor.plum,
+      AvatarColor.sunny,
+      AvatarColor.mint,
+      AvatarColor.coral,
+      AvatarColor.lavender,
+      AvatarColor.plum,
+      AvatarColor.sunny,
+    ]);
+  });
+
+  test('each colour pairs with its on-colour', () {
+    const c = AppColors.light;
+    expect(AvatarColor.plum.ink(c), c.onPlum);
+    expect(AvatarColor.sunny.ink(c), c.onSunny);
+    expect(AvatarColor.mint.ink(c), c.onMint);
+    expect(AvatarColor.coral.ink(c), c.onCoral);
+    expect(AvatarColor.lavender.ink(c), c.text);
+  });
+
+  testWidgets('an avatar is the first initial on its colour', (tester) async {
+    await pumpComponent(
+      tester,
+      const Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppAvatar(name: 'priya', color: AvatarColor.sunny),
+      ),
+    );
+    expect(find.text('P'), findsOneWidget);
+    expect(inkOf(tester, 'P'), colors.onSunny);
+    expect(paintedIn(colors.sunny), findsOneWidget);
+    expect(tester.getSize(find.byType(AppAvatar)).width, AppSizes.avatarSm);
+  });
+
+  testWidgets('a lone avatar that opens a profile has a tap-min target', (
+    tester,
+  ) async {
+    var opened = 0;
+    await pumpComponent(
+      tester,
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppAvatar(
+          name: 'Sam',
+          color: AvatarColor.mint,
+          onTap: () => opened++,
+        ),
+      ),
+    );
+    expect(find.bySemanticsLabel('Sam'), findsOneWidget);
+    expect(
+      tester.getSize(find.byType(AppAvatar)).height,
+      greaterThanOrEqualTo(AppSizes.tapMin),
+    );
+    await tester.tap(find.byType(AppAvatar));
+    expect(opened, 1);
+  });
+
+  testWidgets('a stack shows four and folds the rest into +N', (tester) async {
+    const names = ['Jordan', 'Priya', 'Sam', 'Marcus', 'Alex', 'Robin'];
+    await pumpComponent(
+      tester,
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppAvatarStack(
+          semanticLabel: '6 going',
+          people: [
+            for (var i = 0; i < names.length; i++)
+              (name: names[i], color: AvatarColor.forJoinOrder(i), photo: null),
+          ],
+        ),
+      ),
+    );
+    expect(find.byType(AppAvatar), findsNWidgets(4));
+    expect(find.text('+2'), findsOneWidget);
+    expect(find.bySemanticsLabel('6 going'), findsOneWidget);
+    // Overlapping by space-2, the stack is narrower than its circles.
+    expect(
+      tester.getSize(find.byType(AppAvatarStack)).width,
+      5 * AppSizes.avatarSm - 4 * AppSpacing.space2,
+    );
+  });
+}

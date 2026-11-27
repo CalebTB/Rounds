@@ -7,7 +7,10 @@ import 'generated/app_text_styles.dart';
 /// Builds the app's ThemeData from the generated tokens.
 ///
 /// Light only until the dark sprint, which adds `dark` here from the same
-/// token names.
+/// token names. The page transition (Motion 10) lives with the motion
+/// widgets; the app applies it with
+/// `copyWith(pageTransitionsTheme: appPageTransitions)`, so the theme
+/// imports nothing from the widgets.
 abstract final class AppTheme {
   static ThemeData get light =>
       _build(AppColors.light, AppShadows.light, Brightness.light);

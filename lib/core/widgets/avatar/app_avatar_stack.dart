@@ -1,0 +1,119 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../l10n/generated/app_localizations.dart';
+import '../../theme/theme.dart';
+import '../motion/pressable.dart';
+import 'app_avatar.dart';
+import 'avatar_color.dart';
+
+/// One person in a stack.
+typedef AvatarPerson = ({String name, AvatarColor color, ImageProvider? photo});
+
+/// Up to four avatars overlapping, each ringed in the ground behind them;
+/// anyone more is one `fill` circle with "+4" (Avatar README, Stack).
+///
+/// The stack is one target with one label, such as "8 going".
+class AppAvatarStack extends StatelessWidget {
+  const AppAvatarStack({
+    super.key,
+    required this.people,
+    required this.semanticLabel,
+    this.size = AvatarSize.sm,
+    this.onTap,
+    this.ring,
+  });
+
+  final List<AvatarPerson> people;
+  final String semanticLabel;
+  final AvatarSize size;
+  final VoidCallback? onTap;
+
+  /// The ground behind the stack. Defaults to `surface`.
+  final Color? ring;
+
+  static const int _shown = 4;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final edge = ring ?? c.surface;
+    final more = people.length - _shown;
+    // The README overlaps by space-2; the preview's dense (xs) stack by
+    // space-1.
+    final overlap = size == AvatarSize.xs
+        ? AppSpacing.space1
+        : AppSpacing.space2;
+    final circles = <Widget>[
+      for (final person in people.take(_shown))
+        AppAvatar(
+          name: person.name,
+          color: person.color,
+          photo: person.photo,
+          size: size,
+          ring: edge,
+        ),
+      if (more > 0) _More(count: more, size: size, ring: edge),
+    ];
+    final stack = ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var i = 0; i < circles.length; i++)
+            if (i == circles.length - 1)
+              circles[i]
+            else
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: (size.box - overlap) / size.box,
+                child: circles[i],
+              ),
+        ],
+      ),
+    );
+    if (onTap == null) return Semantics(label: semanticLabel, child: stack);
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: semanticLabel,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppSizes.tapMin),
+        child: Center(widthFactor: 1, heightFactor: 1, child: stack),
+      ),
+    );
+  }
+}
+
+class _More extends StatelessWidget {
+  const _More({required this.count, required this.size, required this.ring});
+
+  final int count;
+  final AvatarSize size;
+  final Color ring;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return SizedBox.fromSize(
+      size: Size.square(size.box),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: c.fill,
+          border: Border.all(
+            color: ring,
+            width: Hairlines.ring,
+            strokeAlign: BorderSide.strokeAlignOutside,
+          ),
+        ),
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              AppLocalizations.of(context).avatarStackMore(count),
+              style: AppTextStyles.captionStrong.copyWith(color: c.text),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

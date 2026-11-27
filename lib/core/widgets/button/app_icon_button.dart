@@ -1,0 +1,75 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/theme.dart';
+import '../icons/app_icon.dart';
+import '../icons/app_icons.dart';
+import '../motion/pressable.dart';
+import '../new_dot.dart';
+
+/// The round icon button: an `icon-button` circle on `fill` with an
+/// `icon-sm` icon, inside a `tap-min` target (Button README, Icon).
+///
+/// It always has an accessibility label. With [showDot] it carries the
+/// `coral` new-things dot, and the label should say how many are new.
+class AppIconButton extends StatelessWidget {
+  const AppIconButton({
+    super.key,
+    required this.icon,
+    required this.semanticLabel,
+    required this.onPressed,
+    this.showDot = false,
+  });
+
+  final AppIcons icon;
+  final String semanticLabel;
+  final VoidCallback? onPressed;
+  final bool showDot;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Pressable(
+      onTap: onPressed,
+      semanticLabel: semanticLabel,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: AppSizes.tapMin,
+          minHeight: AppSizes.tapMin,
+        ),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: SizedBox.fromSize(
+            size: const Size.square(AppSizes.iconButton),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: c.fill,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+                Center(
+                  child: AppIcon(
+                    icon,
+                    size: AppSizes.iconSm,
+                    color: onPressed == null ? c.textSubtle : c.text,
+                  ),
+                ),
+                if (showDot)
+                  PositionedDirectional(
+                    top: AppSpacing.space1,
+                    end: AppSpacing.space1,
+                    child: NewDot(ring: c.bg),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

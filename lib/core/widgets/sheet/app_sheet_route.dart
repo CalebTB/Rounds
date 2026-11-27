@@ -1,0 +1,165 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/theme.dart';
+import '../motion/reduce_motion.dart';
+import 'app_sheet_panel.dart';
+
+/// Shows a Rounds sheet over a dimmed screen and returns what it pops
+/// with (Sheet README).
+///
+/// It rises on `easeGlide` in `durationBase` while the scrim fades in, and
+/// leaves the same way (Motion 10). Three ways out, always: the close
+/// button, the scrim, a downward drag; on Android the back gesture too.
+/// With Reduce Motion on it crossfades in `durationFast`.
+///
+/// Not for choosing a photo or a file: those open the phone's own sheets.
+Future<T?> showAppSheet<T>({
+  required BuildContext context,
+  required String title,
+  String? subtitle,
+  required WidgetBuilder builder,
+}) {
+  // The root navigator, so the sheet and its scrim cover the tab bar too.
+  final navigator = Navigator.of(context, rootNavigator: true);
+  return navigator.push(
+    AppSheetRoute<T>(
+      title: title,
+      subtitle: subtitle,
+      builder: builder,
+      reduceMotion: ReduceMotion.isOn(context),
+      scrim: context.colors.scrim,
+      dismissLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      themes: InheritedTheme.capture(from: context, to: navigator.context),
+    ),
+  );
+}
+
+/// The route behind [showAppSheet].
+class AppSheetRoute<T> extends PopupRoute<T> {
+  AppSheetRoute({
+    required this.title,
+    required this.subtitle,
+    required this.builder,
+    required this.reduceMotion,
+    required this.scrim,
+    required this.dismissLabel,
+    this.themes,
+  });
+
+  final String title;
+  final String? subtitle;
+  final WidgetBuilder builder;
+  final bool reduceMotion;
+  final Color scrim;
+  final String dismissLabel;
+  final CapturedThemes? themes;
+
+  /// True while a finger moves the sheet, so it follows the finger.
+  final ValueNotifier<bool> _dragging = ValueNotifier(false);
+
+  @override
+  Color get barrierColor => scrim;
+
+  @override
+  bool get barrierDismissible => true;
+
+  @override
+  String get barrierLabel => dismissLabel;
+
+  @override
+  Curve get barrierCurve =>
+      reduceMotion ? MotionPlan.fade.curve : AppEasing.easeGlide;
+
+  @override
+  Duration get transitionDuration =>
+      reduceMotion ? MotionPlan.fade.duration : AppDurations.durationBase;
+
+  /// Motion 10 draws the sheet leaving at 350 ms; the nearest token is
+  /// `durationBase`.
+  @override
+  Duration get reverseTransitionDuration => transitionDuration;
+
+  void _dragUpdate(double delta, double panelHeight) {
+    if (!isCurrent || panelHeight <= 0) return;
+    _dragging.value = true;
+    controller!.value -= delta / panelHeight;
+  }
+
+  void _dragEnd(double velocity) {
+    if (!isCurrent) return;
+    final closes =
+        velocity > GestureAmounts.sheetFlingSpeed ||
+        (velocity > -GestureAmounts.sheetFlingSpeed &&
+            controller!.value < GestureAmounts.sheetCloseBelow);
+    if (closes) {
+      navigator!.pop();
+    } else {
+      controller!.forward().whenCompleteOrCancel(() => _dragging.value = false);
+    }
+  }
+
+  @override
+  Widget buildPage(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+  ) {
+    final panel = AppSheetPanel(
+      title: title,
+      subtitle: subtitle,
+      onClose: () => Navigator.of(context).maybePop(),
+      onDragUpdate: _dragUpdate,
+      onDragEnd: _dragEnd,
+      child: Builder(builder: builder),
+    );
+    final Widget moving;
+    if (reduceMotion) {
+      moving = FadeTransition(
+        opacity: animation.drive(CurveTween(curve: MotionPlan.fade.curve)),
+        child: panel,
+      );
+    } else {
+      moving = ValueListenableBuilder<bool>(
+        valueListenable: _dragging,
+        child: panel,
+        builder: (context, dragging, child) => SlideTransition(
+          position:
+              (dragging
+                      ? animation
+                      : animation.drive(CurveTween(curve: AppEasing.easeGlide)))
+                  .drive(Tween(begin: const Offset(0, 1), end: Offset.zero)),
+          child: child,
+        ),
+      );
+    }
+    final page = MediaQuery.removePadding(
+      context: context,
+      removeTop: true,
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: LayoutBuilder(
+            builder: (context, constraints) => ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: AppSizes.contentMax,
+                maxHeight:
+                    constraints.maxHeight * ComponentAmounts.sheetMaxShare,
+              ),
+              child: moving,
+            ),
+          ),
+        ),
+      ),
+    );
+    return themes?.wrap(page) ?? page;
+  }
+
+  @override
+  void dispose() {
+    _dragging.dispose();
+    super.dispose();
+  }
+}

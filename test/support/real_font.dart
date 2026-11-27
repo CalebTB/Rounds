@@ -1,0 +1,29 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Loads Roboto, Android's own system font, so text in a test is measured
+/// at real widths.
+///
+/// The app's text styles name no family, so on Android they draw in
+/// Roboto. Without this, tests draw every letter as a square as wide as the
+/// font size, which is about twice Roboto's width: words that fit on a
+/// phone look cut short in the test. Roboto ships in the Flutter SDK's
+/// cache (`bin/cache/artifacts/material_fonts/`), locally and in CI.
+Future<void> loadRoboto() async {
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root == null) {
+    fail('FLUTTER_ROOT is not set; run with `flutter test`.');
+  }
+  final dir = '$root/bin/cache/artifacts/material_fonts';
+  final loader = FontLoader('Roboto');
+  // Regular for 400, Medium nearest 600, Bold for 700.
+  for (final face in ['Regular', 'Medium', 'Bold']) {
+    final file = File('$dir/Roboto-$face.ttf');
+    if (!file.existsSync()) fail('Roboto is missing from ${file.path}.');
+    final bytes = file.readAsBytesSync();
+    loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+  }
+  await loader.load();
+}

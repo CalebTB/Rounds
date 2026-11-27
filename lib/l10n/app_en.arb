@@ -1,3 +1,161 @@
 {
-  "@@locale": "en"
+  "@@locale": "en",
+  "topBarCancel": "Cancel",
+  "@topBarCancel": {
+    "description": "Left side of a form or sheet top bar. Closes without saving."
+  },
+  "topBarBack": "Back to {screen}",
+  "@topBarBack": {
+    "description": "Screen reader label of the back button on a pushed screen.",
+    "placeholders": {
+      "screen": {
+        "type": "String",
+        "example": "Home"
+      }
+    }
+  },
+  "sheetClose": "Close",
+  "@sheetClose": {
+    "description": "Screen reader label of the close button in a sheet's header."
+  },
+  "toastUndo": "Undo",
+  "@toastUndo": {
+    "description": "The action on a toast after something was hidden or removed."
+  },
+  "toastRetry": "Retry",
+  "@toastRetry": {
+    "description": "The action on a problem toast."
+  },
+  "loadingLabel": "Loading",
+  "@loadingLabel": {
+    "description": "What a screen reader says once while the circles loader shows."
+  },
+  "errorStateTryAgain": "Try again",
+  "@errorStateTryAgain": {
+    "description": "The button on a full-screen error state."
+  },
+  "errorStateTryingAgain": "Trying again",
+  "@errorStateTryingAgain": {
+    "description": "The error state's button while the retry is loading."
+  },
+  "errorStateRetry": "Retry",
+  "@errorStateRetry": {
+    "description": "The small button on a section that didn't load."
+  },
+  "offlineBannerTitle": "You’re offline",
+  "@offlineBannerTitle": {
+    "description": "Title of the banner shown while the phone has no connection."
+  },
+  "offlineBannerBackOnline": "Back online",
+  "@offlineBannerBackOnline": {
+    "description": "The banner shown for a moment when the connection returns."
+  },
+  "offlineBannerSavedAt": "Showing what was saved at {time}.",
+  "@offlineBannerSavedAt": {
+    "description": "Second line of the offline banner.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "4:12 PM"
+      }
+    }
+  },
+  "offlineBannerSavedAtShort": "Saved at {time}",
+  "@offlineBannerSavedAtShort": {
+    "description": "Right end of the one-line offline banner on a tab root.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "4:12 PM"
+      }
+    }
+  },
+  "avatarStackMore": "+{count}",
+  "@avatarStackMore": {
+    "description": "The last circle of an avatar stack, for the people not shown.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Tab bar label, and the tab's name. The tabs list in docs/names.json."
+  },
+  "tabEvents": "Events",
+  "@tabEvents": {
+    "description": "Tab bar label, and the Events tab's large title."
+  },
+  "tabCrew": "Crew",
+  "@tabCrew": {
+    "description": "Tab bar label, and the Crew tab's large title."
+  },
+  "homeEmptyTitle": "Nothing here yet",
+  "@homeEmptyTitle": {
+    "description": "Home's empty state until Sprint 1 fills it."
+  },
+  "homeEmptyMessage": "Your group and its next event will show up here.",
+  "@homeEmptyMessage": {
+    "description": "Home's empty state, under the title."
+  },
+  "eventsEmptyTitle": "No events yet",
+  "@eventsEmptyTitle": {
+    "description": "The Events tab's empty state until Sprint 2."
+  },
+  "eventsEmptyMessage": "Events you’re invited to will show up here.",
+  "@eventsEmptyMessage": {
+    "description": "The Events tab's empty state, under the title."
+  },
+  "crewEmptyTitle": "No crew yet",
+  "@crewEmptyTitle": {
+    "description": "The Crew tab's empty state until Sprint 1."
+  },
+  "crewEmptyMessage": "Your group and everyone in it will show up here.",
+  "@crewEmptyMessage": {
+    "description": "The Crew tab's empty state, under the title."
+  },
+  "signInAsTitle": "Sign in as",
+  "@signInAsTitle": {
+    "description": "Development builds only: the large title of the test-person list."
+  },
+  "signInAsNote": "Test people for building and testing. Friends never see this list.",
+  "@signInAsNote": {
+    "description": "Development builds only: the line under the title."
+  },
+  "signInAsFailed": "Couldn’t sign in as {name}. Check that Supabase is running.",
+  "@signInAsFailed": {
+    "description": "Development builds only: the toast when signing in as a test person fails.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "accountSheetTitle": "Sign out?",
+  "@accountSheetTitle": {
+    "description": "Development builds only: the sheet from the avatar in the top bar, as on the Settings sign-out board."
+  },
+  "accountSheetNote": "Nothing is deleted. You’ll go back to the Sign in as list.",
+  "@accountSheetNote": {
+    "description": "Development builds only: the line under the sheet's title."
+  },
+  "accountSignOut": "Sign out",
+  "@accountSignOut": {
+    "description": "The button that signs out."
+  },
+  "accountButtonHint": "Opens sign out",
+  "@accountButtonHint": {
+    "description": "Development builds only: what tapping the top bar avatar does, for screen readers."
+  },
+  "accountCancel": "Cancel",
+  "@accountCancel": {
+    "description": "The button that closes the sign-out sheet without signing out."
+  },
+  "accountSignOutFailed": "Couldn’t sign out. You’re still signed in.",
+  "@accountSignOutFailed": {
+    "description": "The toast when signing out fails."
+  }
 }

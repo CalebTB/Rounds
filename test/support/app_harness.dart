@@ -1,0 +1,85 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/app.dart';
+import 'package:rounds/core/auth/auth_providers.dart';
+import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/l10n/generated/app_localizations.dart';
+
+import 'fake_auth.dart';
+
+/// A phone to pump the app on: its size in points and its safe areas.
+class Phone {
+  const Phone(this.name, this.size, this.safeArea);
+
+  final String name;
+  final Size size;
+  final FakeViewPadding safeArea;
+}
+
+/// The smallest phone the build rules name: iPhone SE (1st gen) size, a
+/// 20 pt status bar and no home indicator.
+const smallestPhone = Phone(
+  'smallest phone 320x568',
+  Size(320, 568),
+  FakeViewPadding(top: 20),
+);
+
+/// The largest: Pro Max size, with the island and the home indicator.
+const largestPhone = Phone(
+  'largest phone 430x932',
+  Size(430, 932),
+  FakeViewPadding(top: 59, bottom: 34),
+);
+
+/// An everyday phone, for tests that aren't about size.
+const everydayPhone = Phone(
+  'phone 390x844',
+  Size(390, 844),
+  FakeViewPadding(top: 47, bottom: 34),
+);
+
+/// The English strings, so tests read the words the app shows.
+final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
+
+/// Pumps the whole app, as `main.dart` does, with [auth] and [signInAs] in
+/// place of the stand-in, on [phone] at [textScale] times the text size.
+Future<void> pumpApp(
+  WidgetTester tester, {
+  required FakeAuth auth,
+  FakeSignInAs? signInAs,
+  Phone phone = everydayPhone,
+  double textScale = 1,
+}) async {
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = phone.size
+    ..padding = phone.safeArea
+    ..viewPadding = phone.safeArea;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        authServiceProvider.overrideWithValue(auth),
+        signInAsProvider.overrideWithValue(signInAs ?? FakeSignInAs()),
+      ],
+      child: Builder(
+        builder: (context) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: const App(),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+/// [label] in the tab bar.
+Finder tabBarLabel(String label) =>
+    find.descendant(of: find.byType(AppTabBar), matching: find.text(label));
+
+/// [text] in a top bar.
+Finder topBarText(String text) =>
+    find.descendant(of: find.byType(AppTopBar), matching: find.text(text));

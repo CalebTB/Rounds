@@ -107,11 +107,14 @@ def main():
         expect("reference check passes" + ("" if code == 0 else "\n" + out), code, 0)
         (lib / "good.dart").write_text(GOOD_DART)
         expect("a clean Dart file passes", run(tmp, "check_dart.py", "lib/features/demo/good.dart")[0], 0)
+        expect("the CI entry point passes on a clean copy", run(tmp, "check_all.py")[0], 0)
 
         print("Dart rules")
         for label, line in BAD_DART.items():
             (lib / "bad.dart").write_text(GOOD_DART + "\n" + line + "\n")
             expect(f"{label} is rejected", run(tmp, "check_dart.py", "lib/features/demo/bad.dart")[0], 1)
+        # CI runs check_all.py, which checks every Dart file with --all.
+        expect("the CI entry point rejects a bad Dart file anywhere", run(tmp, "check_all.py")[0], 1)
         max_lines = json.loads((tmp / "scripts/guard_config.json").read_text())["max_lines"]
         (lib / "good.dart").write_text("// x\n" * max_lines)
         expect("a file at the line limit passes", run(tmp, "check_dart.py", "lib/features/demo/good.dart")[0], 0)
