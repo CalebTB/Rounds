@@ -1,0 +1,12 @@
+# The analyzer runs in CI on every pull request (flutter analyze).
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    # Written by flutter gen-l10n, which still names the localization
+    # delegates Flutter moved into material_ui and cupertino_ui. The app
+    # lists the new ones itself in lib/app.dart.
+    - lib/l10n/generated/**

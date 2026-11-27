@@ -1,0 +1,51 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../tool/theme_generator.dart';
+
+void main() {
+  final tokensJson = File('design/tokens.json').readAsStringSync();
+
+  test('the committed theme files match design/tokens.json', () {
+    final files = generateThemeFiles(tokensJson);
+    for (final entry in files.entries) {
+      expect(
+        File(entry.key).readAsStringSync(),
+        entry.value,
+        reason:
+            '${entry.key} is out of date. '
+            'Run: dart run tool/generate_theme.dart',
+      );
+    }
+  });
+
+  test(
+    'changing one colour changes it, and every colour that refers to it',
+    () {
+      final tokens = jsonDecode(tokensJson) as Map<String, dynamic>;
+      final colours =
+          (tokens['color'] as Map<String, dynamic>)['tokens'] as List;
+      final plum = colours.firstWhere((t) => t['name'] == 'plum') as Map;
+      (plum['value'] as Map)['light'] = '#123456';
+
+      final out = generateThemeFiles(
+        jsonEncode(tokens),
+      )['lib/core/theme/generated/app_colors.dart']!;
+
+      expect(out, contains('plum: Color(0xFF123456)'));
+      // text, on-coral, on-sunny and on-mint are {plum} in light.
+      expect(out, contains('text: Color(0xFF123456)'));
+      expect(out, contains('onCoral: Color(0xFF123456)'));
+      expect(out, isNot(contains('0xFF2A1745')));
+    },
+  );
+
+  test('token names stay the same, in camelCase', () {
+    expect(camel('space-4'), 'space4');
+    expect(camel('duration-base'), 'durationBase');
+    expect(camel('ease-settle'), 'easeSettle');
+    expect(camel('on-plum-muted'), 'onPlumMuted');
+  });
+}
