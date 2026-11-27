@@ -1,0 +1,295 @@
+// GENERATED from design/tokens.json by tool/generate_theme.dart.
+// Do not edit. Change the token, then run: dart run tool/generate_theme.dart
+
+import 'package:material_ui/material_ui.dart';
+
+/// The colour tokens. Read them with `context.colors`.
+@immutable
+class AppColors extends ThemeExtension<AppColors> {
+  const AppColors({
+    required this.plum,
+    required this.coral,
+    required this.sunny,
+    required this.mint,
+    required this.lavender,
+    required this.bg,
+    required this.surface,
+    required this.fill,
+    required this.border,
+    required this.outline,
+    required this.raised,
+    required this.text,
+    required this.textMuted,
+    required this.textSubtle,
+    required this.onPlum,
+    required this.onPlumMuted,
+    required this.onCoral,
+    required this.onSunny,
+    required this.onMint,
+    required this.mintTint,
+    required this.mintInk,
+    required this.coralTint,
+    required this.coralInk,
+    required this.sunnyTint,
+    required this.sunnyInk,
+    required this.danger,
+    required this.onDanger,
+    required this.scrim,
+  });
+
+  /// Brand ink and the primary ground: primary buttons, picked controls,
+  /// toasts, your own chat bubbles, the app icon. Deep plum in light; a
+  /// brighter violet in dark so it still stands out from the dark ground (3.1:1
+  /// on surface). Text on it is on-plum. The launch and Welcome screens always
+  /// use the light value.
+  final Color plum;
+
+  /// Brand accent, the same in both themes. The one accent action on a screen
+  /// (Get started, Pay), the Up next date tile, unread dots. Text on it is
+  /// on-coral, never white (white is 2.8:1). As a dot or icon on a light
+  /// surface it is under 3:1, so always pair it with bold text there.
+  final Color coral;
+
+  /// Warm signal, the same in both themes: birthdays and gift actions, and a
+  /// member colour. Text on it is on-sunny.
+  final Color sunny;
+
+  /// Positive signal, the same in both themes: going, paid, done, and a member
+  /// colour. Text and icons on it are on-mint, never white (2.6:1).
+  final Color mint;
+
+  /// Soft brand tint: illustration shapes, the group tile, a member colour, the
+  /// outline of an open tile. Pale in light, a muted violet in dark. Text on it
+  /// is `text` (9.3:1 light, 6.7:1 dark). Never text itself.
+  final Color lavender;
+
+  /// Screen background. Also the inset ground inside a card: a neutral date
+  /// tile, the track of a choice control that sits in a card. The darkest layer
+  /// in dark.
+  final Color bg;
+
+  /// Cards, list groups, sheets, text fields, the top bar and the tab bar. One
+  /// step lighter than bg in dark; never assume it is white.
+  final Color surface;
+
+  /// Quiet control ground: secondary and icon buttons, segmented track, switch
+  /// off-track, neutral chips, the resting ring of a text field, skeleton
+  /// blocks, the tab bar hairline. In dark it is lighter than surface, so
+  /// controls lift off a card.
+  final Color fill;
+
+  /// Hairline between rows inside a list group. Soft in light (1.2:1 on
+  /// surface); lighter than the card in dark (1.6:1 on surface) so each row
+  /// reads on its own. Decorative only; never the only cue that something is a
+  /// control.
+  final Color border;
+
+  /// Edge of a neutral shape that has a job: a card, a list group, a plain
+  /// tile, an action tile in a sheet, a control's track, a friend's chat
+  /// bubble. Clear in light, where the grounds separate things by themselves.
+  /// In dark it is the border colour, because surface and bg sit close in tone
+  /// (1.6:1 on surface, 1.8:1 on bg). Never on a coloured fill, and never on
+  /// the small inset behind an icon or a date.
+  final Color outline;
+
+  /// The lifted part of a control: the thumb of a segmented control, a round
+  /// stepper button, the remove badge on a tile. White in light. In dark it is
+  /// lighter than fill (1.4:1), so it reads as raised instead of sunk. Text on
+  /// it is text (8.7:1 dark) or text-muted (5.0:1 dark).
+  final Color raised;
+
+  /// Primary text and icons on bg, surface and fill (12.7:1 or better in light,
+  /// 12.1:1 or better in dark).
+  final Color text;
+
+  /// Secondary text: meta lines, section labels, helper text. Light: 7.9:1 on
+  /// surface, 7.0:1 on bg, 6.2:1 on fill. Dark: 8.7:1, 9.7:1, 6.9:1.
+  final Color textMuted;
+
+  /// Tertiary text and quiet icons: placeholders, resting field labels,
+  /// inactive tabs, chevrons, disabled labels. Light: 5.9:1 on surface, 5.3:1
+  /// on bg, 4.6:1 on fill. Dark: 6.7:1, 7.5:1, 5.4:1.
+  final Color textSubtle;
+
+  /// Text and icons on plum (16:1 light, 5.5:1 dark), and the switch knob.
+  /// White in both themes.
+  final Color onPlum;
+
+  /// Secondary text on plum (9.3:1 light, 4.7:1 dark).
+  final Color onPlumMuted;
+
+  /// Text and icons on coral (5.7:1 light, 6.8:1 dark). Dark ink in both
+  /// themes.
+  final Color onCoral;
+
+  /// Text and icons on sunny (8.8:1 light, 10.4:1 dark). Dark ink in both
+  /// themes.
+  final Color onSunny;
+
+  /// Text and icons on mint (6.1:1 light, 7.3:1 dark). Dark ink in both themes.
+  final Color onMint;
+
+  /// Ground for positive status: Going and Paid chips, the back-online banner,
+  /// the thing you claimed on a bring list. A deep teal in dark.
+  final Color mintTint;
+
+  /// Text and icons on mint-tint (6.5:1 light, 8.1:1 dark). Money owed to you,
+  /// on surface (7.6:1 light, 11.0:1 dark).
+  final Color mintInk;
+
+  /// Ground for needs-you status: Reply chips, the date tile of an event
+  /// waiting on your answer, event type tags. A deep rust in dark.
+  final Color coralTint;
+
+  /// Text and icons on coral-tint (7.0:1 light, 8.1:1 dark).
+  final Color coralInk;
+
+  /// Ground for pending status: Maybe chips, birthday date tiles, the offline
+  /// banner. A deep amber in dark.
+  final Color sunnyTint;
+
+  /// Text and icons on sunny-tint (7.2:1 light, 8.1:1 dark).
+  final Color sunnyInk;
+
+  /// Destructive actions and error text on surface (6.6:1 light, 7.5:1 dark)
+  /// and bg (5.9:1 light, 8.3:1 dark); the error ring on a text field. Text on
+  /// a danger fill is on-danger.
+  final Color danger;
+
+  /// Text on a danger fill (6.6:1 light, 8.3:1 dark). White in light, dark ink
+  /// in dark.
+  final Color onDanger;
+
+  /// Dim layer behind sheets and menus.
+  final Color scrim;
+
+  /// The light theme.
+  static const light = AppColors(
+    plum: Color(0xFF2A1745),
+    coral: Color(0xFFFF6B4A),
+    sunny: Color(0xFFFFB000),
+    mint: Color(0xFF00B3A4),
+    lavender: Color(0xFFCDBFE3),
+    bg: Color(0xFFF4F1F8),
+    surface: Color(0xFFFFFFFF),
+    fill: Color(0xFFE9E2F2),
+    border: Color(0xFFEFE9F5),
+    outline: Color(0x00FFFFFF),
+    raised: Color(0xFFFFFFFF),
+    text: Color(0xFF2A1745),
+    textMuted: Color(0xFF5B4A72),
+    textSubtle: Color(0xFF6B5F80),
+    onPlum: Color(0xFFFFFFFF),
+    onPlumMuted: Color(0xFFCDBFE3),
+    onCoral: Color(0xFF2A1745),
+    onSunny: Color(0xFF2A1745),
+    onMint: Color(0xFF2A1745),
+    mintTint: Color(0xFFD6F3F0),
+    mintInk: Color(0xFF0B5E57),
+    coralTint: Color(0xFFFFE4DD),
+    coralInk: Color(0xFF8A2E17),
+    sunnyTint: Color(0xFFFFF1CC),
+    sunnyInk: Color(0xFF6B4A00),
+    danger: Color(0xFFB42318),
+    onDanger: Color(0xFFFFFFFF),
+    scrim: Color(0x592A1745),
+  );
+
+  @override
+  AppColors copyWith({
+    Color? plum,
+    Color? coral,
+    Color? sunny,
+    Color? mint,
+    Color? lavender,
+    Color? bg,
+    Color? surface,
+    Color? fill,
+    Color? border,
+    Color? outline,
+    Color? raised,
+    Color? text,
+    Color? textMuted,
+    Color? textSubtle,
+    Color? onPlum,
+    Color? onPlumMuted,
+    Color? onCoral,
+    Color? onSunny,
+    Color? onMint,
+    Color? mintTint,
+    Color? mintInk,
+    Color? coralTint,
+    Color? coralInk,
+    Color? sunnyTint,
+    Color? sunnyInk,
+    Color? danger,
+    Color? onDanger,
+    Color? scrim,
+  }) {
+    return AppColors(
+      plum: plum ?? this.plum,
+      coral: coral ?? this.coral,
+      sunny: sunny ?? this.sunny,
+      mint: mint ?? this.mint,
+      lavender: lavender ?? this.lavender,
+      bg: bg ?? this.bg,
+      surface: surface ?? this.surface,
+      fill: fill ?? this.fill,
+      border: border ?? this.border,
+      outline: outline ?? this.outline,
+      raised: raised ?? this.raised,
+      text: text ?? this.text,
+      textMuted: textMuted ?? this.textMuted,
+      textSubtle: textSubtle ?? this.textSubtle,
+      onPlum: onPlum ?? this.onPlum,
+      onPlumMuted: onPlumMuted ?? this.onPlumMuted,
+      onCoral: onCoral ?? this.onCoral,
+      onSunny: onSunny ?? this.onSunny,
+      onMint: onMint ?? this.onMint,
+      mintTint: mintTint ?? this.mintTint,
+      mintInk: mintInk ?? this.mintInk,
+      coralTint: coralTint ?? this.coralTint,
+      coralInk: coralInk ?? this.coralInk,
+      sunnyTint: sunnyTint ?? this.sunnyTint,
+      sunnyInk: sunnyInk ?? this.sunnyInk,
+      danger: danger ?? this.danger,
+      onDanger: onDanger ?? this.onDanger,
+      scrim: scrim ?? this.scrim,
+    );
+  }
+
+  @override
+  AppColors lerp(AppColors? other, double t) {
+    if (other == null) return this;
+    return AppColors(
+      plum: Color.lerp(plum, other.plum, t)!,
+      coral: Color.lerp(coral, other.coral, t)!,
+      sunny: Color.lerp(sunny, other.sunny, t)!,
+      mint: Color.lerp(mint, other.mint, t)!,
+      lavender: Color.lerp(lavender, other.lavender, t)!,
+      bg: Color.lerp(bg, other.bg, t)!,
+      surface: Color.lerp(surface, other.surface, t)!,
+      fill: Color.lerp(fill, other.fill, t)!,
+      border: Color.lerp(border, other.border, t)!,
+      outline: Color.lerp(outline, other.outline, t)!,
+      raised: Color.lerp(raised, other.raised, t)!,
+      text: Color.lerp(text, other.text, t)!,
+      textMuted: Color.lerp(textMuted, other.textMuted, t)!,
+      textSubtle: Color.lerp(textSubtle, other.textSubtle, t)!,
+      onPlum: Color.lerp(onPlum, other.onPlum, t)!,
+      onPlumMuted: Color.lerp(onPlumMuted, other.onPlumMuted, t)!,
+      onCoral: Color.lerp(onCoral, other.onCoral, t)!,
+      onSunny: Color.lerp(onSunny, other.onSunny, t)!,
+      onMint: Color.lerp(onMint, other.onMint, t)!,
+      mintTint: Color.lerp(mintTint, other.mintTint, t)!,
+      mintInk: Color.lerp(mintInk, other.mintInk, t)!,
+      coralTint: Color.lerp(coralTint, other.coralTint, t)!,
+      coralInk: Color.lerp(coralInk, other.coralInk, t)!,
+      sunnyTint: Color.lerp(sunnyTint, other.sunnyTint, t)!,
+      sunnyInk: Color.lerp(sunnyInk, other.sunnyInk, t)!,
+      danger: Color.lerp(danger, other.danger, t)!,
+      onDanger: Color.lerp(onDanger, other.onDanger, t)!,
+      scrim: Color.lerp(scrim, other.scrim, t)!,
+    );
+  }
+}

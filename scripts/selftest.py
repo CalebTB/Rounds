@@ -112,7 +112,10 @@ def main():
         for label, line in BAD_DART.items():
             (lib / "bad.dart").write_text(GOOD_DART + "\n" + line + "\n")
             expect(f"{label} is rejected", run(tmp, "check_dart.py", "lib/features/demo/bad.dart")[0], 1)
-        (lib / "bad.dart").write_text("// x\n" * 401)
+        max_lines = json.loads((tmp / "scripts/guard_config.json").read_text())["max_lines"]
+        (lib / "good.dart").write_text("// x\n" * max_lines)
+        expect("a file at the line limit passes", run(tmp, "check_dart.py", "lib/features/demo/good.dart")[0], 0)
+        (lib / "bad.dart").write_text("// x\n" * (max_lines + 1))
         expect("a file over the line limit is rejected", run(tmp, "check_dart.py", "lib/features/demo/bad.dart")[0], 1)
         theme = tmp / "lib/core/theme"
         theme.mkdir(parents=True)
