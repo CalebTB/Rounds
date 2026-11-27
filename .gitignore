@@ -1,0 +1,55 @@
+# Secrets
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.env.*
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+service-account*.json
+key.properties
+
+# Claude Code, personal
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Flutter and Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.iml
+.idea/
+.vscode/
+.fvm/
+
+# iOS and Android
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Runner/GeneratedPluginRegistrant.*
+**/DerivedData/
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Other
+__pycache__/
+*.pyc
+.DS_Store
