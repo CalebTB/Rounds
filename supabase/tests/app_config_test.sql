@@ -43,11 +43,8 @@ reset role;
 
 -- Signed in as Sam
 set local role authenticated;
-select set_config(
-  'request.jwt.claims',
-  json_build_object('sub', '00000000-0000-4000-8000-000000000001', 'role', 'authenticated')::text,
-  true
-);
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
 
 select results_eq(
   $$ select count(*)::int from public.app_config
