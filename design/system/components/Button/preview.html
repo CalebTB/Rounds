@@ -1,0 +1,75 @@
+<!-- @dsCard group="Actions" height=604 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--button-md);padding:0 var(--space-5);border-radius:var(--radius-pill);background:var(--plum);color:var(--on-plum);text-decoration:none;white-space:nowrap}
+.r-btn.lg{display:flex;width:100%;min-height:var(--button-lg);border-radius:var(--radius-md)}
+.r-btn.sm{min-height:var(--button-sm);padding:0 var(--space-4)}
+.r-btn.accent{background:var(--coral);color:var(--on-coral)}
+.r-btn.secondary{background:var(--fill);color:var(--text)}
+.r-btn.on-dark{background:var(--surface);color:var(--text)}
+.r-btn.ghost{background:transparent;color:var(--text)}
+.r-btn.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-btn.danger{background:var(--danger);color:var(--on-danger)}
+.r-btn.danger-quiet{background:var(--fill);color:var(--danger)}
+.r-btn[disabled]{background:var(--fill);color:var(--text-subtle);cursor:default}
+.r-iconbtn{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:var(--icon-button);height:var(--icon-button);border-radius:var(--radius-pill);background:var(--fill);color:var(--text)}
+.r-iconbtn .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-iconbtn .dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:var(--radius-pill);background:var(--coral);box-shadow:0 0 0 2px var(--bg)}
+.r-mark{display:block;flex-shrink:0;overflow:visible}
+.r-mark .l{fill:var(--plum)}.r-mark .r{fill:var(--coral)}.r-mark .lens{fill:var(--bg)}
+.r-mark.on-plum .l{fill:var(--on-plum)}.r-mark.on-plum .lens{fill:var(--plum)}
+.r-mark.on-surface .lens{fill:var(--surface)}
+.r-mark.on-coral .r{fill:var(--on-plum)}.r-mark.on-coral .lens{fill:var(--coral)}
+@keyframes rL{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes rR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes rLens{0%,100%{transform:scale(1)}50%{transform:scale(.6,.836)}}
+.ld-l,.ld-r,.ld-lens{transform-box:fill-box;transform-origin:center}
+.ld-l{animation:rL var(--duration-loader) ease-in-out infinite}
+.ld-r{animation:rR var(--duration-loader) ease-in-out infinite}
+.ld-lens{animation:rLens var(--duration-loader) ease-in-out infinite}
+.r-btn .r-mark{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <button type="button" class="r-btn lg headline r-press">Create event</button>
+  <button type="button" class="r-btn lg accent headline r-press">Get started</button>
+  <button type="button" class="r-btn lg secondary headline r-press">Maybe later</button>
+  <button type="button" class="r-btn lg headline" aria-busy="true"><svg class="r-mark on-plum" width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><g class="ld-l"><circle class="l" cx="46" cy="60" r="34"/></g><g class="ld-r"><circle class="r" cx="74" cy="60" r="34"/></g><g class="ld-lens"><path class="lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"/></g></svg><span>Sending code</span></button>
+  <button type="button" class="r-btn lg headline" disabled>Send code</button>
+  <div class="r-line">
+    <button type="button" class="r-btn callout-strong r-press">Invite friends</button>
+    <button type="button" class="r-btn secondary callout-strong r-press"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14 L14 10 M8.5 11.5 L6.5 13.5 A3.5 3.5 0 0 0 11.5 18.5 L13 17 M15.5 12.5 L17.5 10.5 A3.5 3.5 0 0 0 12.5 5.5 L11 7"/></svg>Copy link</button>
+  </div>
+  <div class="r-line">
+    <button type="button" class="r-btn sm accent label r-press">Pay</button>
+    <button type="button" class="r-btn sm secondary label r-press">Nudge</button>
+    <button type="button" class="r-btn sm sunny label r-press">Chip in</button>
+    <button type="button" class="r-btn sm danger-quiet label r-press">Remove</button>
+  </div>
+  <div class="r-line">
+    <button type="button" class="r-iconbtn r-press" aria-label="New event"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg></button>
+    <button type="button" class="r-iconbtn r-press" aria-label="Notifications, 3 new"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 V11 A6 6 0 0 1 18 11 V16 L19.5 18 H4.5 Z M10 21 H14"/></svg><span class="dot"></span></button>
+    <button type="button" class="r-btn ghost callout-strong r-press">Skip for now</button>
+  </div>
+  <button type="button" class="r-btn lg danger headline r-press">Delete account</button>
+</div>
+</body>
+</html>

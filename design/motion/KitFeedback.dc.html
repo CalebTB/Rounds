@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — little things: feedback</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button,input{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+.k-press{transition:transform 350ms cubic-bezier(.34,1.56,.64,1),filter 150ms ease}
+.k-press:active{transform:scale(.95);filter:brightness(.93);transition:transform 90ms ease-out,filter 90ms ease-out}
+@keyframes kPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes kRise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+@keyframes kTickA{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kTickB{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.k-pop{display:inline-flex;animation:kPop 300ms cubic-bezier(.34,1.56,.64,1) both}
+.k-rise{animation:kRise 300ms cubic-bezier(.2,.8,.2,1) both}
+.k-fade{animation:kFade 200ms ease both}
+.k-tickA{display:inline-block;animation:kTickA 250ms cubic-bezier(.2,.8,.2,1) both}
+.k-tickB{display:inline-block;animation:kTickB 250ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes plane{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(80px,-70px) rotate(-12deg) scale(.6);opacity:0}}
+.b-plane{animation:plane 650ms cubic-bezier(.65,0,.35,1) both}
+@keyframes dotOut{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(0)}}
+.b-dotOut{animation:dotOut 300ms cubic-bezier(.65,0,.35,1) both}
+@keyframes collapse{from{max-height:60px;opacity:1}to{max-height:0;opacity:0}}
+@keyframes expand{from{max-height:0;opacity:0}to{max-height:60px;opacity:1}}
+.b-collapse{overflow:hidden;animation:collapse 300ms cubic-bezier(.65,0,.35,1) both}
+.b-expand{overflow:hidden;animation:expand 350ms cubic-bezier(.65,0,.35,1) both}
+@keyframes cardCollapse{from{max-height:90px;opacity:1;margin-top:10px}to{max-height:0;opacity:0;margin-top:0}}
+.b-cardCollapse{overflow:hidden;animation:cardCollapse 350ms cubic-bezier(.65,0,.35,1) both}
+@keyframes slideOut{from{transform:none;opacity:1}to{transform:translateX(-110%);opacity:0}}
+.b-slideOut{animation:slideOut 300ms cubic-bezier(.65,0,.35,1) both}
+@keyframes toastUp{from{transform:translateY(140%)}to{transform:none}}
+@keyframes toastDown{from{transform:none}to{transform:translateY(140%)}}
+.b-toastUp{animation:toastUp 400ms cubic-bezier(.65,0,.35,1) both}
+.b-toastDown{animation:toastDown 300ms cubic-bezier(.65,0,.35,1) both}
+@keyframes drain{from{width:100%}to{width:0}}
+.b-drain{animation:drain 4000ms linear 300ms both}
+@keyframes joinR{0%{margin-left:-26px;transform:scale(0)}60%{margin-left:-8px;transform:scale(1.15)}100%{margin-left:-8px;transform:scale(1)}}
+.b-join{animation:joinR 400ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes bubR{from{transform:translateY(10px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.b-bubR{transform-origin:100% 100%;animation:bubR 300ms cubic-bezier(.34,1.56,.64,1) both}
+.b-bubL{transform-origin:0 100%;animation:bubR 300ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes tdot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.b-tdot{animation:tdot 1s ease-in-out infinite}
+@keyframes lift{0%{transform:scale(1);box-shadow:0 0 0 rgba(42,23,69,0)}30%{transform:scale(.96);box-shadow:0 0 0 rgba(42,23,69,0)}100%{transform:scale(1.03);box-shadow:0 14px 30px rgba(42,23,69,0.25)}}
+.b-lift{animation:lift 450ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes menuIn{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.b-menu{transform-origin:0 0;animation:menuIn 300ms cubic-bezier(.34,1.56,.64,1) 200ms both}
+
+</style>
+</helmet>
+<div style="width: 1400px; height: 980px; box-sizing: border-box; padding: 44px 40px 40px; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 12 · Little things</span>
+      <h1 style="margin: 6px 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Feedback</h1>
+      <p style="margin: 0; max-width: 760px; font-size: 15px; line-height: 1.5; color: #5B4A72">What happens right after you tap: confirmations, undos, sends and menus. Every tile is live.</p>
+    </div>
+    <button type="button" class="k-press" onClick="{{resetAll}}" style="height: 40px; padding: 0 18px; border-radius: 20px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0">Reset all</button>
+  </div>
+  <div style="margin-top: 24px; flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">1</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Copy invite link</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">300 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B4A72">Invite link · The Usuals</span>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <span style="flex: 1; height: 40px; border-radius: 10px; background: #F4F1F8; display: flex; align-items: center; padding: 0 8px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; white-space: nowrap; overflow: hidden">rounds.app/j/7q2x</span>
+            <button type="button" class="k-press" onClick="{{copy}}" style="width: 92px; height: 40px; border-radius: 20px; border: none; background: {{copyBg}}; color: {{copyFg}}; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 200ms ease, color 200ms ease">
+              <sc-if value="{{notCopied}}" hint-placeholder-val="{{true}}"><span class="k-fade" style="display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8 V6 A2 2 0 0 0 14 4 H6 A2 2 0 0 0 4 6 V14 A2 2 0 0 0 6 16 H8"></path></svg>Copy</span></sc-if>
+              <sc-if value="{{copied}}" hint-placeholder-val="{{false}}"><span style="display: flex; align-items: center; gap: 6px"><span class="k-pop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B5E57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"></path></svg></span><span class="k-rise">Copied</span></span></sc-if>
+            </button>
+          </div>
+          <span style="font-size: 12px; color: #5B4A72">Anyone with the link can ask to join.</span>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">The icon swaps to a check and the button goes mint, then quietly resets.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">2</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Nudge</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">650 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 0 12px; height: 60px; display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 17px; background: #00B3A4; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">S</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Sam</span><span style="font-size: 12px; color: #5B4A72">Owes you <b style="color: #0B6E66">$12</b></span></span>
+          <span style="position: relative; width: 92px; height: 34px; display: flex; justify-content: flex-end">
+            <sc-if value="{{notNudged}}" hint-placeholder-val="{{true}}">
+              <button type="button" class="k-press" onClick="{{nudge}}" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Nudge</button>
+            </sc-if>
+            <sc-if value="{{nudged}}" hint-placeholder-val="{{false}}">
+              <span class="b-plane" aria-hidden="true" style="position: absolute; right: 30px; top: 6px; color: #FF6B4A"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11 L21 3 L14 21 L11 13 Z"></path></svg></span>
+              <span class="k-pop" style="height: 34px; padding: 0 12px; border-radius: 17px; background: #F4F1F8; color: #5B4A72; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; animation-delay: 250ms"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5B4A72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"></path></svg>Nudged</span>
+            </sc-if>
+          </span>
+        </div>
+        <div style="height: 40px; margin-top: 10px">
+          <sc-if value="{{nudged}}" hint-placeholder-val="{{false}}"><span class="k-rise" style="display: block; font-size: 13px; line-height: 1.4; color: #5B4A72; text-align: center; animation-delay: 400ms">Sam gets a friendly reminder. You can nudge again tomorrow.</span></sc-if>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">A paper plane flies off and the button settles into “Nudged”. One nudge a day.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">3</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Mark all read</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">300 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 4px 12px">
+          <div style="height: 38px; display: flex; align-items: center; justify-content: space-between">
+            <span style="font-size: 15px; font-weight: 700">Today</span>
+            <button type="button" class="k-press" onClick="{{markRead}}" style="border: none; background: transparent; color: #2A1745; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0">{{readLabel}}</button>
+          </div>
+          <sc-for list="{{notifs}}" as="n" hint-placeholder-count="3">
+            <div style="height: 46px; border-top: 1px solid #EFE9F5; display: flex; align-items: center; gap: 10px">
+              <span style="position: relative; width: 30px; height: 30px; border-radius: 15px; background: {{n.tile}}; color: {{n.ink}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">{{n.l}}
+                <span class="{{n.dotCls}}" aria-hidden="true" style="position: absolute; top: -2px; left: -2px; width: 10px; height: 10px; border-radius: 5px; background: #FF6B4A; box-shadow: 0 0 0 2px #FFFFFF; animation-delay: {{n.delay}}"></span>
+              </span>
+              <span style="flex: 1; font-size: 13px; line-height: 1.3; font-weight: {{n.weight}}">{{n.text}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Unread dots pop away one after another, 70 ms apart. Notifications.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">4</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hide + undo</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">300 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; justify-content: flex-start; padding-top: 16px">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 0 12px">
+          <div style="height: 50px; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 34px; border-radius: 9px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">29</span><span style="flex: 1; font-size: 14px; font-weight: 600">Pizza + Mario Kart</span></div>
+          <div class="{{hideCls}}" style="max-height: {{hideMax}}; opacity: {{hideOp}}">
+            <div style="height: 50px; border-top: 1px solid #EFE9F5; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 34px; border-radius: 9px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">31</span><span style="flex: 1; font-size: 14px; font-weight: 600">Halloween party</span>
+              <button type="button" class="k-press" onClick="{{hide}}" style="height: 28px; padding: 0 10px; border-radius: 14px; border: none; background: #F4F1F8; color: #2A1745; font-size: 12px; font-weight: 600; cursor: pointer">Hide</button>
+            </div>
+          </div>
+          <div style="height: 50px; border-top: 1px solid #EFE9F5; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 34px; border-radius: 9px; background: #FF6B4A; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">21</span><span style="flex: 1; font-size: 14px; font-weight: 600">Friendsgiving</span></div>
+        </div>
+        <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+          <div class="{{toastCls}}" style="position: absolute; left: 10px; right: 10px; bottom: 10px; height: 48px; border-radius: 14px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; padding: 0 6px 0 14px; overflow: hidden">
+            <span style="flex: 1; font-size: 14px; font-weight: 500">Halloween party hidden</span>
+            <button type="button" onClick="{{undo}}" style="height: 36px; padding: 0 12px; border: none; background: transparent; color: #FF8F75; font-size: 14px; font-weight: 700; cursor: pointer">Undo</button>
+            <span class="b-drain" aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 3px; background: #FF6B4A"></span>
+          </div>
+        </sc-if>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">The row folds away and a toast offers Undo while its timer bar drains.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">5</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Approve a request</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">400 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="display: flex; align-items: center">
+            <span style="width: 30px; height: 30px; border-radius: 15px; border: 2px solid #F4F1F8; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">J</span>
+            <span style="width: 30px; height: 30px; border-radius: 15px; border: 2px solid #F4F1F8; margin-left: -8px; background: #FFB000; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">P</span>
+            <span style="width: 30px; height: 30px; border-radius: 15px; border: 2px solid #F4F1F8; margin-left: -8px; background: #00B3A4; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">S</span>
+            <sc-if value="{{rileyIn}}" hint-placeholder-val="{{false}}">
+              <span class="b-join" style="width: 30px; height: 30px; border-radius: 15px; border: 2px solid #F4F1F8; background: #FF6B4A; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0">R</span>
+            </sc-if>
+          </div>
+          <span style="font-size: 14px; font-weight: 600"><span class="{{memTick}}">{{members}}</span> members</span>
+        </div>
+        <sc-if value="{{reqShow}}" hint-placeholder-val="{{true}}">
+          <div class="{{reqCls}}" style="margin-top: 10px; max-height: 90px; border-radius: 14px; background: {{reqBg}}; transition: background 250ms ease">
+            <div style="padding: 12px; display: flex; align-items: center; gap: 10px">
+              <span style="width: 36px; height: 36px; border-radius: 18px; background: #FF6B4A; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0">R</span>
+              <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Riley wants to join</span><span style="font-size: 12px; color: #5B4A72">Used Priya’s invite link</span></span>
+              <sc-if value="{{reqPending}}" hint-placeholder-val="{{true}}">
+                <span style="display: flex; gap: 6px">
+                  <button type="button" class="k-press" onClick="{{decline}}" aria-label="Decline" style="width: 34px; height: 34px; border-radius: 17px; border: none; background: #F4F1F8; color: #2A1745; font-size: 16px; cursor: pointer">✕</button>
+                  <button type="button" class="k-press" onClick="{{approve}}" style="height: 34px; padding: 0 12px; border-radius: 17px; border: none; background: #2A1745; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Approve</button>
+                </span>
+              </sc-if>
+              <sc-if value="{{reqApproved}}" hint-placeholder-val="{{false}}">
+                <span class="k-pop" style="width: 34px; height: 34px; border-radius: 17px; background: #00B3A4; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"></path></svg></span>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+        <div style="height: 38px; margin-top: 10px">
+          <sc-if value="{{reqDone}}" hint-placeholder-val="{{false}}"><span class="k-rise" style="display: block; text-align: center; font-size: 13px; color: #5B4A72">{{doneText}}</span></sc-if>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Card turns mint and folds away, Riley pops into the member stack, count ticks.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">6</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Vote on a gift</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">400 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 4px 12px">
+          <sc-for list="{{ideas}}" as="g" hint-placeholder-count="3">
+            <button type="button" onClick="{{g.pick}}" style="width: 100%; border: none; border-top: {{g.sep}}; background: transparent; color: #2A1745; padding: 10px 0; display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left">
+              <span style="display: flex; align-items: center; gap: 6px; width: 100%">
+                <span style="font-size: 14px; font-weight: 600">{{g.name}}</span>
+                <sc-if value="{{g.mine}}" hint-placeholder-val="{{false}}"><span class="k-pop" style="height: 20px; padding: 0 8px; border-radius: 10px; background: #2A1745; color: #FFFFFF; align-items: center; font-size: 11px; font-weight: 600">Your pick</span></sc-if>
+                <span style="margin-left: auto; font-size: 13px; color: #5B4A72"><span class="{{g.tick}}">{{g.votes}}</span> {{g.unit}}</span>
+              </span>
+              <span style="width: 100%; height: 6px; border-radius: 3px; background: #F4F1F8; overflow: hidden; display: block">
+                <span style="display: block; height: 6px; border-radius: 3px; width: {{g.pct}}; background: {{g.bar}}; transition: width 400ms cubic-bezier(.65,0,.35,1), background 200ms ease"></span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Bars resize to the new totals, counts tick and the “Your pick” tag hops over.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="flex: 1; font-size: 15px; font-weight: 700">Moved to its own board</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center">
+        <a href="MotionChat.dc.html" style="min-height: 60px; box-sizing: border-box; padding: 10px 14px; border-radius: 14px; background: #FFFFFF; color: #2A1745; text-decoration: none; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Motion 21 · Send a message</span>
+          <span style="font-size: 13px; line-height: 1.4; color: #5B4A72">Sending, a friend’s message arriving, waiting to send and not sent. No typing dots.</span>
+        </a>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Tile 7 used to sit here. Press Play and tap to open it.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">8</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Long-press menu</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">450 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; justify-content: flex-start">
+        <span style="margin-bottom: 8px; text-align: center; font-size: 13px; font-weight: 600; color: #5B4A72">Tap the card (long-press in the app)</span>
+        <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+          <span class="k-fade" onClick="{{closeMenu}}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; background: rgba(42,23,69,0.35)"></span>
+        </sc-if>
+        <div class="{{cardCls}}" role="button" tabindex="0" onClick="{{openMenu}}" style="position: relative; z-index: 2; border-radius: 14px; background: #FFFFFF; padding: 10px 12px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+          <span style="width: 40px; height: 44px; border-radius: 11px; background: #FFE4DD; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 700; color: #8A2E17">SAT</span><span style="font-size: 17px; font-weight: 700; line-height: 1.1">31</span></span>
+          <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Halloween party</span><span style="font-size: 12px; color: #5B4A72">8 PM · Marcus’s</span></span>
+        </div>
+        <div style="position: relative; z-index: 2; height: 150px; margin-top: 8px">
+          <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+            <div class="b-menu" style="width: 200px; border-radius: 14px; background: rgba(255,255,255,0.98); box-shadow: 0 10px 30px rgba(42,23,69,0.2); overflow: hidden">
+              <sc-for list="{{menuItems}}" as="m" hint-placeholder-count="4">
+                <div style="height: 36px; padding: 0 14px; border-top: {{m.sep}}; display: flex; align-items: center; font-size: 14px; color: {{m.ink}}">{{m.label}}</div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">The card sinks, lifts toward you, and a menu grows out of its corner. Tap outside to close.</span>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.initial();
+    this.timers = [];
+  }
+  initial() {
+    return { copied: false, nudged: false, read: false, hidden: false, hideRun: 0, toast: 'none', req: 'pending', pick: 0, voteRun: 0, chat: 0, menu: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function ab(n, a, b) { return n === 0 ? '' : (n % 2 ? a : b); }
+    var notifs = [
+      ['M', '#FF6B4A', '#2A1745', 'Marcus invited you to the Halloween party'],
+      ['J', '#2A1745', '#FFFFFF', 'Jordan added Groceries. Your share is $12.'],
+      ['P', '#FFB000', '#2A1745', 'Priya’s birthday is in 9 days']
+    ];
+    var base = [4, 3, 1];
+    var names = ['Record player', 'Concert tickets', 'Cooking class'];
+    var reqPhase = st.req;
+    return {
+      resetAll: function () { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; self.setState(self.initial()); },
+      copied: st.copied, notCopied: !st.copied,
+      copyBg: st.copied ? '#D6F3F0' : '#2A1745', copyFg: st.copied ? '#0B5E57' : '#FFFFFF',
+      copy: function () { if (self.state.copied) return; self.setState({ copied: true }); later(function () { self.setState({ copied: false }); }, 1600); },
+      nudged: st.nudged, notNudged: !st.nudged,
+      nudge: function () { self.setState({ nudged: true }); },
+      readLabel: st.read ? 'All read ✓' : 'Mark all read',
+      markRead: function () { self.setState({ read: !self.state.read }); },
+      notifs: notifs.map(function (n, i) {
+        return { l: n[0], tile: n[1], ink: n[2], text: n[3], dotCls: st.read ? 'b-dotOut' : '', delay: (i * 70) + 'ms', weight: st.read ? 400 : 600 };
+      }),
+      hideCls: st.hideRun === 0 ? '' : (st.hidden ? 'b-collapse' : 'b-expand'),
+      hideMax: st.hidden ? '0px' : '60px',
+      hideOp: st.hidden ? 0 : 1,
+      toastOn: st.toast !== 'none',
+      toastCls: st.toast === 'out' ? 'b-toastDown' : 'b-toastUp',
+      hide: function () {
+        if (self.state.hidden) return;
+        self.setState({ hidden: true, hideRun: self.state.hideRun + 1, toast: 'in' });
+        var run = self.state.hideRun;
+        later(function () { if (self.state.hideRun === run && self.state.toast === 'in') { self.setState({ toast: 'out' }); later(function () { self.setState({ toast: 'none' }); }, 310); } }, 4300);
+      },
+      undo: function () {
+        self.setState({ hidden: false, hideRun: self.state.hideRun + 1, toast: 'out' });
+        later(function () { self.setState({ toast: 'none' }); }, 310);
+      },
+      rileyIn: reqPhase === 'approved' || reqPhase === 'doneA',
+      members: (reqPhase === 'approved' || reqPhase === 'doneA') ? 9 : 8,
+      memTick: (reqPhase === 'approved' || reqPhase === 'doneA') ? 'k-tickA' : '',
+      reqShow: reqPhase === 'pending' || reqPhase === 'approving' || reqPhase === 'approved' || reqPhase === 'declining',
+      reqCls: reqPhase === 'approved' ? 'b-cardCollapse' : (reqPhase === 'declining' ? 'b-slideOut' : ''),
+      reqBg: (reqPhase === 'approving' || reqPhase === 'approved') ? '#D6F3F0' : '#FFFFFF',
+      reqPending: reqPhase === 'pending' || reqPhase === 'declining',
+      reqApproved: reqPhase === 'approving' || reqPhase === 'approved',
+      reqDone: reqPhase === 'doneA' || reqPhase === 'doneD',
+      doneText: reqPhase === 'doneA' ? 'Riley is in. Everyone sees a hello.' : 'Request declined. Riley isn’t told why.',
+      approve: function () {
+        if (self.state.req !== 'pending') return;
+        self.setState({ req: 'approving' });
+        later(function () { self.setState({ req: 'approved' }); }, 650);
+        later(function () { self.setState({ req: 'doneA' }); }, 1050);
+      },
+      decline: function () {
+        if (self.state.req !== 'pending') return;
+        self.setState({ req: 'declining' });
+        later(function () { self.setState({ req: 'doneD' }); }, 320);
+      },
+      ideas: names.map(function (n, i) {
+        var v = base[i] + (st.pick === i ? 1 : 0);
+        var mine = st.pick === i;
+        return { name: n, votes: v, unit: v === 1 ? 'vote' : 'votes', mine: mine, pct: Math.round(v / 9 * 100) + '%', bar: mine ? '#2A1745' : '#CDBFE3', sep: i === 0 ? 'none' : '1px solid #EFE9F5', tick: ab(st.voteRun, 'k-tickA', 'k-tickB'),
+          pick: function () { if (self.state.pick !== i) self.setState({ pick: i, voteRun: self.state.voteRun + 1 }); } };
+      }),
+      sent: st.chat >= 1, typing: st.chat === 2, replied: st.chat >= 3,
+      draft: st.chat >= 1 ? 'Message' : 'I got it, grabbing 2 bags',
+      draftInk: st.chat >= 1 ? '#A89DBB' : '#2A1745',
+      sendBg: st.chat >= 1 ? '#E9E2F2' : '#FF6B4A',
+      send: function () {
+        if (self.state.chat !== 0) return;
+        self.setState({ chat: 1 });
+        later(function () { self.setState({ chat: 2 }); }, 700);
+        later(function () { self.setState({ chat: 3 }); }, 2300);
+      },
+      menuOpen: st.menu,
+      cardCls: st.menu ? 'b-lift' : 'k-press',
+      openMenu: function () { if (!self.state.menu) self.setState({ menu: true }); },
+      closeMenu: function () { self.setState({ menu: false }); },
+      menuItems: [['Reply', '#2A1745'], ['Add to calendar', '#2A1745'], ['Mute reminders', '#2A1745'], ['Hide event', '#B42318']].map(function (m, i) {
+        return { label: m[0], ink: m[1], sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

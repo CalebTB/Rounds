@@ -1,0 +1,64 @@
+<!-- @dsCard group="States" height=451 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmptyState — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-mark{display:block;flex-shrink:0;overflow:visible}
+.r-mark .l{fill:var(--plum)}.r-mark .r{fill:var(--coral)}.r-mark .lens{fill:var(--bg)}
+.r-mark.on-plum .l{fill:var(--on-plum)}.r-mark.on-plum .lens{fill:var(--plum)}
+.r-mark.on-surface .lens{fill:var(--surface)}
+.r-mark.on-coral .r{fill:var(--on-plum)}.r-mark.on-coral .lens{fill:var(--coral)}
+.r-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--button-md);padding:0 var(--space-5);border-radius:var(--radius-pill);background:var(--plum);color:var(--on-plum);text-decoration:none;white-space:nowrap}
+.r-btn.lg{display:flex;width:100%;min-height:var(--button-lg);border-radius:var(--radius-md)}
+.r-btn.sm{min-height:var(--button-sm);padding:0 var(--space-4)}
+.r-btn.accent{background:var(--coral);color:var(--on-coral)}
+.r-btn.secondary{background:var(--fill);color:var(--text)}
+.r-btn.on-dark{background:var(--surface);color:var(--text)}
+.r-btn.ghost{background:transparent;color:var(--text)}
+.r-btn.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-btn.danger{background:var(--danger);color:var(--on-danger)}
+.r-btn.danger-quiet{background:var(--fill);color:var(--danger)}
+.r-btn[disabled]{background:var(--fill);color:var(--text-subtle);cursor:default}
+.r-iconbtn{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:var(--icon-button);height:var(--icon-button);border-radius:var(--radius-pill);background:var(--fill);color:var(--text)}
+.r-iconbtn .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-iconbtn .dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:var(--radius-pill);background:var(--coral);box-shadow:0 0 0 2px var(--bg)}
+.r-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-2);padding:var(--space-8) var(--space-6)}
+.r-empty .r-mark{margin-bottom:var(--space-2)}
+.r-empty .r-mark .l{fill:var(--fill)}.r-empty .r-mark .r{fill:var(--lavender)}
+.r-empty p{color:var(--text-muted);max-width:30ch}
+.r-empty .r-btn{margin-top:var(--space-3)}
+.r-card{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md);padding:var(--space-4);display:flex;align-items:center;gap:var(--space-3)}
+.r-card .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.r-card .sub{color:var(--text-muted)}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-empty">
+    <svg class="r-mark " width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><circle class="l" cx="46" cy="60" r="34"/><circle class="r" cx="74" cy="60" r="34"/><path class="lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"/></svg>
+    <h2 class="title-2">No plans yet</h2>
+    <p class="callout">Start something and everyone in The Usuals gets the invite.</p>
+    <button type="button" class="r-btn callout-strong r-press"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg>Start an event</button>
+  </div>
+  <div class="r-card">
+    <span class="t"><span class="body-strong">All square</span><span class="footnote sub">Nobody owes anybody right now.</span></span>
+    <button type="button" class="r-btn sm secondary label">Add expense</button>
+  </div>
+</div>
+</body>
+</html>

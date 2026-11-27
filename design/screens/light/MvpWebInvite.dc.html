@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web invite page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); position: relative; background: var(--bg); color: var(--text); padding: var(--space-5) var(--space-6) var(--space-6); ">
+
+<div style="min-height: var(--top-bar); display: flex; align-items: center"><div style="display: flex; align-items: center; gap: calc(var(--space-1) * 1.5)"><svg width="22" height="22" viewBox="0 0 120 120" role="img" aria-label="Rounds" style="flex-shrink: 0; "><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg><span class="wordmark-sm" style="color: var(--text)">rounds</span></div></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: var(--space-6) 0 var(--space-5)">
+<span class="title-1" aria-hidden="true" style="width: var(--avatar-lg); height: var(--avatar-lg); border-radius: var(--radius-lg); background: var(--lavender); color: var(--text); display: inline-flex; align-items: center; justify-content: center">U</span>
+<p class="callout" style="margin: var(--space-2) 0 0; color: var(--text-muted)">Jordan invited you to</p>
+<h1 class="large-title" style="margin: 0">The Usuals</h1>
+<p class="body" style="margin: 0; color: var(--text-muted)">Rounds is where your crew makes plans, remembers birthdays and settles who owes who.</p>
+</div>
+<section style="background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3)">
+<div style="display: flex; flex-direction: column"><span class="overline" style="color: var(--text-muted); text-transform: uppercase">Your invite code</span><span class="title-1">7Q2X</span></div>
+<button type="button" class="label" style="min-height: var(--button-sm); border-radius: var(--radius-pill); display: inline-flex; padding: 0 var(--space-4); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--fill); color: var(--text); "><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8 V6 A2 2 0 0 0 14 4 H6 A2 2 0 0 0 4 6 V14 A2 2 0 0 0 6 16 H8"></path></svg>Copy</button>
+</div>
+<div style="display: flex; align-items: flex-start; gap: var(--space-3)"><span class="label" aria-hidden="true" style="width: var(--avatar-xs); height: var(--avatar-xs); border-radius: var(--radius-pill); background: var(--fill); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">1</span><span class="callout" style="color: var(--text)">Get the Rounds app.</span></div>
+<div style="display: flex; align-items: flex-start; gap: var(--space-3)"><span class="label" aria-hidden="true" style="width: var(--avatar-xs); height: var(--avatar-xs); border-radius: var(--radius-pill); background: var(--fill); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">2</span><span class="callout" style="color: var(--text)">Open it and tap this link again, or type the code.</span></div>
+</section>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)"><button type="button" class="headline" style="min-height: var(--button-lg); border-radius: var(--radius-md); display: flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--plum); color: var(--on-plum); ">Get Rounds for iPhone</button><button type="button" class="headline" style="min-height: var(--button-lg); border-radius: var(--radius-md); display: flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--fill); color: var(--text); ">Get Rounds for Android</button><button type="button" class="callout-strong" style="min-height: var(--button-md); border-radius: var(--radius-pill); display: inline-flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: transparent; color: var(--text-muted); display: flex; ">I already have Rounds</button></div>
+<p class="caption" style="margin: var(--space-3) 0 0; text-align: center; color: var(--text-muted)">Terms · Privacy</p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

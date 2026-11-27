@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — little things: ambient + loading</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button,input{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+.k-press{transition:transform 350ms cubic-bezier(.34,1.56,.64,1),filter 150ms ease}
+.k-press:active{transform:scale(.95);filter:brightness(.93);transition:transform 90ms ease-out,filter 90ms ease-out}
+@keyframes kPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes kRise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+@keyframes kTickA{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kTickB{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.k-pop{display:inline-flex;animation:kPop 300ms cubic-bezier(.34,1.56,.64,1) both}
+.k-rise{animation:kRise 300ms cubic-bezier(.2,.8,.2,1) both}
+.k-fade{animation:kFade 200ms ease both}
+.k-tickA{display:inline-block;animation:kTickA 250ms cubic-bezier(.2,.8,.2,1) both}
+.k-tickB{display:inline-block;animation:kTickB 250ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.c-sk{background:linear-gradient(90deg,#ECE6F3 0%,#F8F5FB 50%,#ECE6F3 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+@keyframes plDown{from{transform:none}to{transform:translateY(64px)}}
+@keyframes plUp{from{transform:translateY(64px)}to{transform:none}}
+.c-plDown{animation:plDown 400ms cubic-bezier(.65,0,.35,1) both}
+.c-plUp{animation:plUp 350ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes pfL{from{transform:translateX(-22px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes pfR{from{transform:translateX(22px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes pfLens{0%,60%{transform:scale(0)}100%{transform:scale(1)}}
+.c-pfL{animation:pfL 400ms cubic-bezier(.65,0,.35,1) both}.c-pfR{animation:pfR 400ms cubic-bezier(.65,0,.35,1) both}.c-pfLens{animation:pfLens 400ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes msL{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes msR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes msLens{0%,100%{transform:scale(1)}50%{transform:scale(.6,.836)}}
+.ld-l{animation:msL 900ms ease-in-out infinite}.ld-r{animation:msR 900ms ease-in-out infinite}.ld-lens{animation:msLens 900ms ease-in-out infinite}
+@keyframes flash{from{background:#D6F3F0}to{background:#FFFFFF}}
+.c-flash{animation:flash 1200ms ease-out 200ms both}
+@keyframes flipIn{from{transform:perspective(400px) rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}
+.c-flip{display:inline-block;transform-origin:50% 0;animation:flipIn 450ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes driftL{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+@keyframes driftR{from{transform:translateX(6px)}to{transform:translateX(-6px)}}
+@keyframes lensBreath{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.c-dL{animation:driftL 2.6s ease-in-out infinite alternate}.c-dR{animation:driftR 2.6s ease-in-out infinite alternate}
+.c-lens{animation:lensBreath 2.6s ease-in-out infinite}
+.c-bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+.c-ripple{animation:ripple 1.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes badgeOut{from{transform:scale(1);opacity:1}to{transform:scale(0);opacity:0}}
+.c-badgeOut{animation:badgeOut 220ms cubic-bezier(.65,0,.35,1) both}
+@keyframes tdot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.c-tdot{animation:tdot 1s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:none}40%,60%{transform:translateX(-44px)}}
+.c-peek{animation:peek 1100ms cubic-bezier(.65,0,.35,1) 700ms both}
+@keyframes cf0{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(30px,-129px) scale(1);opacity:0}}
+.cf0{animation:cf0 1300ms cubic-bezier(.2,.8,.2,1) 352ms both}
+@keyframes cf1{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(-26px,-154px) scale(1);opacity:0}}
+.cf1{animation:cf1 1300ms cubic-bezier(.2,.8,.2,1) 198ms both}
+@keyframes cf2{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(28px,-152px) scale(1);opacity:0}}
+.cf2{animation:cf2 1300ms cubic-bezier(.2,.8,.2,1) 259ms both}
+@keyframes cf3{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(-3px,-146px) scale(1);opacity:0}}
+.cf3{animation:cf3 1300ms cubic-bezier(.2,.8,.2,1) 185ms both}
+@keyframes cf4{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(5px,-147px) scale(1);opacity:0}}
+.cf4{animation:cf4 1300ms cubic-bezier(.2,.8,.2,1) 180ms both}
+@keyframes cf5{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(30px,-134px) scale(1);opacity:0}}
+.cf5{animation:cf5 1300ms cubic-bezier(.2,.8,.2,1) 472ms both}
+@keyframes cf6{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(6px,-157px) scale(1);opacity:0}}
+.cf6{animation:cf6 1300ms cubic-bezier(.2,.8,.2,1) 353ms both}
+@keyframes cf7{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(-28px,-155px) scale(1);opacity:0}}
+.cf7{animation:cf7 1300ms cubic-bezier(.2,.8,.2,1) 218ms both}
+@keyframes cf8{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(-21px,-154px) scale(1);opacity:0}}
+.cf8{animation:cf8 1300ms cubic-bezier(.2,.8,.2,1) 210ms both}
+@keyframes cf9{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(5px,-163px) scale(1);opacity:0}}
+.cf9{animation:cf9 1300ms cubic-bezier(.2,.8,.2,1) 242ms both}
+@keyframes cf10{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(-7px,-126px) scale(1);opacity:0}}
+.cf10{animation:cf10 1300ms cubic-bezier(.2,.8,.2,1) 430ms both}
+@keyframes cf11{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(6px,-123px) scale(1);opacity:0}}
+.cf11{animation:cf11 1300ms cubic-bezier(.2,.8,.2,1) 466ms both}
+
+</style>
+</helmet>
+<div style="width: 1400px; height: 980px; box-sizing: border-box; padding: 44px 40px 40px; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 13 · Little things</span>
+      <h1 style="margin: 6px 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Ambient + loading</h1>
+      <p style="margin: 0; max-width: 760px; font-size: 15px; line-height: 1.5; color: #5B4A72">Motion that happens around you: loading, refreshing, live status and the small hints that teach a gesture.</p>
+    </div>
+    <button type="button" class="k-press" onClick="{{resetAll}}" style="height: 40px; padding: 0 18px; border-radius: 20px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0">Reset all</button>
+  </div>
+  <div style="margin-top: 24px; flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">1</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Loading skeleton</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; font-size: 11px; font-weight: 700">Loop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">1.2 s</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 4px 12px; height: 166px; box-sizing: border-box">
+          <sc-if value="{{loading}}" hint-placeholder-val="{{false}}">
+            <sc-for list="{{skRows}}" as="k" hint-placeholder-count="3">
+              <div style="height: 52px; display: flex; align-items: center; gap: 10px; border-top: {{k.sep}}">
+                <span class="c-sk" style="width: 32px; height: 32px; border-radius: 16px"></span>
+                <span style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span class="c-sk" style="height: 10px; width: {{k.w1}}; border-radius: 5px"></span><span class="c-sk" style="height: 8px; width: {{k.w2}}; border-radius: 4px"></span></span>
+              </div>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{loaded}}" hint-placeholder-val="{{true}}">
+            <div class="k-rise"><div style="height: 50px; display: flex; align-items: center; gap: 10px; height: 52px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">J</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Jordan</span><span style="font-size: 12px; color: #5B4A72">Admin · Venmo linked</span></span></div></div>
+            <div class="k-rise" style="border-top: 1px solid #EFE9F5; animation-delay: 40ms"><div style="height: 50px; display: flex; align-items: center; gap: 10px; height: 52px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #FFB000; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">P</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Priya</span><span style="font-size: 12px; color: #5B4A72">Birthday Tue, Nov 3</span></span></div></div>
+            <div class="k-rise" style="border-top: 1px solid #EFE9F5; animation-delay: 80ms"><div style="height: 50px; display: flex; align-items: center; gap: 10px; height: 52px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #00B3A4; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">S</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Sam</span><span style="font-size: 12px; color: #5B4A72">Cash App linked</span></span></div></div>
+          </sc-if>
+        </div>
+        <button type="button" class="k-press" onClick="{{reload}}" style="align-self: center; margin-top: 12px; height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #2A1745; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Reload</button>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Soft shimmer while loading, then real rows rise in 40 ms apart. Never a blank screen.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">2</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Pull to refresh</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">400 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; justify-content: flex-start; padding-top: 22px">
+        <div style="position: absolute; left: 0; right: 0; top: 18px; display: flex; justify-content: center">
+          <sc-if value="{{pfForming}}" hint-placeholder-val="{{false}}">
+            <svg width="34" height="34" viewBox="0 0 120 120" aria-label="Refreshing" style="overflow: visible">
+              <g class="fb {{pfL}}"><circle cx="46" cy="60" r="34" fill="#2A1745"></circle></g>
+              <g class="fb {{pfR}}"><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle></g>
+              <g class="fb {{pfLens}}"><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#F4F1F8"></path></g>
+            </svg>
+          </sc-if>
+        </div>
+        <div class="{{listCls}}" role="button" tabindex="0" onClick="{{pull}}" style="position: relative; background: #FFFFFF; border-radius: 14px; padding: 0 12px; cursor: grab">
+          <sc-if value="{{newRow}}" hint-placeholder-val="{{false}}">
+            <div class="c-flash k-rise" style="margin: 0 -12px; padding: 0 12px; border-radius: 14px 14px 0 0"><div style="height: 50px; display: flex; align-items: center; gap: 10px; "><span style="width: 32px; height: 32px; border-radius: 16px; background: #FF6B4A; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">T</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Taylor joined The Usuals</span><span style="font-size: 12px; color: #5B4A72">just now</span></span></div></div>
+          </sc-if>
+          <div style="border-top: {{firstSep}}"><div style="height: 50px; display: flex; align-items: center; gap: 10px; "><span style="width: 32px; height: 32px; border-radius: 16px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">J</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Jordan added Groceries</span><span style="font-size: 12px; color: #5B4A72">4h ago</span></span></div></div>
+          <div style="border-top: 1px solid #EFE9F5"><div style="height: 50px; display: flex; align-items: center; gap: 10px; "><span style="width: 32px; height: 32px; border-radius: 16px; background: #00B3A4; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0">S</span><span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Sam claimed Rolls</span><span style="font-size: 12px; color: #5B4A72">Fri</span></span></div></div>
+        </div>
+        <span style="margin-top: 10px; text-align: center; font-size: 12px; font-weight: 600; color: #8A7CA0">Tap the list to pull</span>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">The list drops, the two circles come together into the logo, breathe, and the list snaps back with what’s new.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">3</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Birthday day</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">450 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <sc-if value="{{bday}}" hint-placeholder-val="{{false}}">
+          <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+          <span class="cf0" style="position: absolute; left: calc(50% + -118px); bottom: 10px; width: 10px; height: 10px; border-radius: 50%; background: #FF6B4A"></span>
+          <span class="cf1" style="position: absolute; left: calc(50% + -105px); bottom: 10px; width: 8px; height: 8px; border-radius: 50%; background: #2A1745"></span>
+          <span class="cf2" style="position: absolute; left: calc(50% + -83px); bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #00B3A4"></span>
+          <span class="cf3" style="position: absolute; left: calc(50% + -60px); bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF"></span>
+          <span class="cf4" style="position: absolute; left: calc(50% + -38px); bottom: 10px; width: 10px; height: 10px; border-radius: 50%; background: #FF6B4A"></span>
+          <span class="cf5" style="position: absolute; left: calc(50% + -15px); bottom: 10px; width: 10px; height: 10px; border-radius: 50%; background: #2A1745"></span>
+          <span class="cf6" style="position: absolute; left: calc(50% + 5px); bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #FF6B4A"></span>
+          <span class="cf7" style="position: absolute; left: calc(50% + 33px); bottom: 10px; width: 8px; height: 8px; border-radius: 50%; background: #2A1745"></span>
+          <span class="cf8" style="position: absolute; left: calc(50% + 61px); bottom: 10px; width: 10px; height: 10px; border-radius: 50%; background: #00B3A4"></span>
+          <span class="cf9" style="position: absolute; left: calc(50% + 79px); bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF"></span>
+          <span class="cf10" style="position: absolute; left: calc(50% + 98px); bottom: 10px; width: 10px; height: 10px; border-radius: 50%; background: #FF6B4A"></span>
+          <span class="cf11" style="position: absolute; left: calc(50% + 116px); bottom: 10px; width: 6px; height: 6px; border-radius: 50%; background: #2A1745"></span>
+          </span>
+        </sc-if>
+        <div style="position: relative; border-radius: 18px; background: {{bdayBg}}; padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: background 400ms ease">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 44px; height: 44px; border-radius: 22px; background: #FFF1CC; border: 3px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">P</span>
+            <span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">Priya’s birthday</span><span style="font-size: 13px; color: #5B4A72">Tue, Nov 3</span></span>
+          </div>
+          <div style="height: 40px; display: flex; align-items: center">
+            <sc-if value="{{notBday}}" hint-placeholder-val="{{true}}"><span style="font-size: 15px; color: #5B4A72">in <b style="font-size: 26px; color: #2A1745">1</b> day</span></sc-if>
+            <sc-if value="{{bday}}" hint-placeholder-val="{{false}}"><span class="c-flip" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em">Today!</span></sc-if>
+          </div>
+          <sc-if value="{{bday}}" hint-placeholder-val="{{false}}">
+            <span class="k-rise" style="height: 38px; border-radius: 12px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; animation-delay: 500ms">Send Priya a wish</span>
+          </sc-if>
+        </div>
+        <button type="button" class="k-press" onClick="{{toggleBday}}" style="align-self: center; margin-top: 12px; height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #E9E2F2; color: #2A1745; font-size: 13px; font-weight: 600; cursor: pointer">{{bdayBtn}}</button>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">At midnight the countdown flips to “Today”, the card goes sunny and circles float up.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">4</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Empty state</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; font-size: 11px; font-weight: 700">Loop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">2.6 s</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px">
+          <div style="position: relative; width: 120px; height: 90px">
+            <span class="c-bob" style="position: absolute; left: 4px; top: 10px; width: 8px; height: 8px; border-radius: 4px; background: #FFB000"></span>
+            <span class="c-bob" style="position: absolute; right: 2px; top: 0; width: 6px; height: 6px; border-radius: 3px; background: #00B3A4; animation-delay: 600ms"></span>
+            <span class="c-bob" style="position: absolute; right: 12px; bottom: 6px; width: 7px; height: 7px; border-radius: 4px; background: #FF6B4A; animation-delay: 1200ms"></span>
+            <svg width="120" height="90" viewBox="6 22 108 76" aria-hidden="true" style="overflow: visible">
+              <g class="c-dL"><circle cx="46" cy="60" r="34" fill="#2A1745"></circle></g>
+              <g class="c-dR"><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle></g>
+            </svg>
+          </div>
+          <span style="font-size: 17px; font-weight: 700">No plans yet</span>
+          <span style="font-size: 13px; color: #5B4A72">Be the one who gets everyone together.</span>
+          <span class="k-press" role="button" tabindex="0" style="margin-top: 4px; height: 36px; padding: 0 16px; border-radius: 18px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; font-size: 14px; font-weight: 600; cursor: pointer">Plan something</span>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Nothing planned? The logo’s circles drift gently so the screen never feels dead.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">5</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Happening now</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; font-size: 11px; font-weight: 700">Loop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">1.6 s</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 40px; height: 44px; border-radius: 11px; background: #D6F3F0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 700; color: #0B5E57">THU</span><span style="font-size: 17px; font-weight: 700; line-height: 1.1">29</span></span>
+            <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Pizza + Mario Kart</span><span style="font-size: 12px; color: #5B4A72">Sam’s · 5 there</span></span>
+          </div>
+          <span style="align-self: flex-start; height: 28px; padding: 0 12px 0 10px; border-radius: 14px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700">
+            <span style="position: relative; width: 8px; height: 8px">
+              <span class="c-ripple" style="position: absolute; inset: 0; border-radius: 4px; background: #00B3A4"></span>
+              <span style="position: absolute; inset: 0; border-radius: 4px; background: #00B3A4"></span>
+            </span>
+            Happening now
+          </span>
+        </div>
+        <div style="margin-top: 10px; background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px">
+          <span style="width: 40px; height: 44px; border-radius: 11px; background: #FFE4DD; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 700; color: #8A2E17">SAT</span><span style="font-size: 17px; font-weight: 700; line-height: 1.1">31</span></span>
+          <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Halloween party</span><span style="font-size: 12px; color: #5B4A72">In 2 days</span></span>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Only a live event pulses. Everything else on screen sits still.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">6</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Badge count</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">300 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; height: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: #6B5F80"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H4 Z"></path></svg></span>Home</span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: #6B5F80"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M8 3 V8 M16 3 V8 M4 11 H20"></path></svg></span>Events</span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: #6B5F80"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.5"></circle><circle cx="16.5" cy="10" r="2.8"></circle><path d="M3 19 C3 15.5 6 14 9 14 C12 14 15 15.5 15 19 M15 14.5 C18 14.5 21 15.5 21 18.5"></path></svg></span>Crew</span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: #6B5F80"><span style="position: relative; display: flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.5 9.5 C13.5 8.5 10 8.5 10 10.5 C10 12.5 14 11.5 14 13.5 C14 15.5 10.5 15.5 9.5 14.5 M12 7.5 V16.5"></path></svg><sc-if value="{{badgeOn}}" hint-placeholder-val="{{true}}"><span class="{{badgeCls}}" style="position: absolute; top: -4px; left: 15px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #FF6B4A; color: #2A1745; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700"><span class="{{badgeTick}}">{{badgeN}}</span></span></sc-if></span>Money</span>
+        </div>
+        <div style="margin-top: 14px; display: flex; justify-content: center; gap: 8px">
+          <button type="button" class="k-press" onClick="{{addBadge}}" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #2A1745; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">New payment request</button>
+          <button type="button" class="k-press" onClick="{{clearBadge}}" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #E9E2F2; color: #2A1745; font-size: 13px; font-weight: 600; cursor: pointer">Clear</button>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">The badge pops in, numbers roll as they change, and it shrinks away when cleared.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">7</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Seen + typing</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">300 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
+          <span style="max-width: 80%; padding: 8px 12px; border-radius: 16px 16px 4px 16px; background: #2A1745; color: #FFFFFF; font-size: 14px">See everyone at 7!</span>
+          <div style="height: 24px; display: flex; align-items: center; gap: 6px">
+            <sc-if value="{{seenOn}}" hint-placeholder-val="{{true}}">
+              <span class="k-rise" style="font-size: 11px; color: #5B4A72; animation-delay: 1000ms">Seen by</span>
+              <span style="display: flex">
+                <sc-for list="{{seen}}" as="s" hint-placeholder-count="4">
+                  <span class="k-pop" style="width: 20px; height: 20px; margin-left: -5px; border-radius: 10px; border: 2px solid #F4F1F8; background: {{s.bg}}; color: {{s.ink}}; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; animation-delay: {{s.delay}}">{{s.l}}</span>
+                </sc-for>
+              </span>
+            </sc-if>
+          </div>
+        </div>
+        <div style="margin-top: 12px; background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: #FF6B4A; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">U</span>
+          <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">The Usuals</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #0B5E57">Priya is typing
+              <span style="display: flex; gap: 3px"><span class="c-tdot" style="width: 5px; height: 5px; border-radius: 3px; background: #0B5E57"></span><span class="c-tdot" style="width: 5px; height: 5px; border-radius: 3px; background: #0B5E57; animation-delay: 150ms"></span><span class="c-tdot" style="width: 5px; height: 5px; border-radius: 3px; background: #0B5E57; animation-delay: 300ms"></span></span>
+            </span>
+          </span>
+        </div>
+        <button type="button" class="k-press" onClick="{{replaySeen}}" style="align-self: center; margin-top: 12px; height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #E9E2F2; color: #2A1745; font-size: 13px; font-weight: 600; cursor: pointer">Replay</button>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Read receipts pop in one face at a time. Typing dots bounce while someone writes.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">8</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Swipe actions</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">350 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="position: relative; border-radius: 14px; overflow: hidden; background: #FFFFFF">
+          <div style="position: absolute; top: 0; right: 0; bottom: 0; width: 148px; display: flex">
+            <span style="flex: 1; background: #FFB000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 V11 A6 6 0 0 1 18 11 V16 L19.5 18 H4.5 Z M10 21 H14"></path></svg>Remind</span>
+            <span style="flex: 1; background: #00B3A4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"></path></svg>Settled</span>
+          </div>
+          <div class="{{peekCls}}" style="position: relative">
+            <div role="button" tabindex="0" onClick="{{toggleSwipe}}" style="position: relative; height: 64px; background: #FFFFFF; padding: 0 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; transform: translateX({{swipeX}}); transition: transform 350ms cubic-bezier(.34,1.3,.64,1)">
+              <span style="width: 34px; height: 34px; border-radius: 17px; background: #00B3A4; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">S</span>
+              <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Sam owes you</span><span style="font-size: 12px; color: #5B4A72">Pizza night</span></span>
+              <span style="font-size: 15px; font-weight: 700; color: #0B6E66">$12</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 8px; border-radius: 14px; background: #FFFFFF; height: 64px; padding: 0 12px; display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 17px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">J</span>
+          <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">You owe Jordan</span><span style="font-size: 12px; color: #5B4A72">Groceries + decorations</span></span>
+          <span style="font-size: 15px; font-weight: 700">$18</span>
+        </div>
+        <span style="margin-top: 10px; text-align: center; font-size: 12px; font-weight: 600; color: #8A7CA0">Tap Sam’s row to swipe it</span>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Rows peek once to teach the swipe, then slide open to quick actions.</span>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.initial();
+    this.timers = [];
+  }
+  initial() {
+    return { loading: false, pull: 'idle', newRow: false, bday: false, badge: 0, badgeRun: 0, badgeLeaving: false, seenOn: true, swipe: false, touched: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function ab(n, a, b) { return n === 0 ? '' : (n % 2 ? a : b); }
+    var ph = st.pull;
+    var faces = [['J', '#2A1745', '#FFFFFF'], ['P', '#FFB000', '#2A1745'], ['S', '#00B3A4', '#2A1745'], ['M', '#FF6B4A', '#2A1745']];
+    return {
+      resetAll: function () { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; self.setState(self.initial()); },
+      loading: st.loading, loaded: !st.loading,
+      skRows: [['60%', '40%'], ['48%', '62%'], ['55%', '35%']].map(function (w, i) { return { w1: w[0], w2: w[1], sep: i === 0 ? 'none' : '1px solid #EFE9F5' }; }),
+      reload: function () { if (self.state.loading) return; self.setState({ loading: true }); later(function () { self.setState({ loading: false }); }, 1400); },
+      pfForming: ph === 'pulling' || ph === 'loading',
+      pfL: ph === 'loading' ? 'ld-l' : 'c-pfL',
+      pfR: ph === 'loading' ? 'ld-r' : 'c-pfR',
+      pfLens: ph === 'loading' ? 'ld-lens' : 'c-pfLens',
+      listCls: (ph === 'pulling' || ph === 'loading') ? 'c-plDown' : (ph === 'returning' ? 'c-plUp' : ''),
+      newRow: st.newRow,
+      firstSep: st.newRow ? '1px solid #EFE9F5' : 'none',
+      pull: function () {
+        if (self.state.pull !== 'idle') return;
+        self.setState({ pull: 'pulling', newRow: false });
+        later(function () { self.setState({ pull: 'loading' }); }, 420);
+        later(function () { self.setState({ pull: 'returning', newRow: true }); }, 1500);
+        later(function () { self.setState({ pull: 'idle' }); }, 1860);
+      },
+      bday: st.bday, notBday: !st.bday,
+      bdayBg: st.bday ? '#FFB000' : '#FFFFFF',
+      bdayBtn: st.bday ? 'Back to yesterday' : 'Skip to midnight',
+      toggleBday: function () { self.setState({ bday: !self.state.bday }); },
+      badgeOn: st.badge > 0 || st.badgeLeaving,
+      badgeCls: st.badgeLeaving ? 'c-badgeOut' : 'k-pop',
+      badgeN: st.badge,
+      badgeTick: st.badge > 1 ? ab(st.badgeRun, 'k-tickA', 'k-tickB') : '',
+      addBadge: function () { if (self.state.badgeLeaving) return; self.setState({ badge: Math.min(99, self.state.badge + 1), badgeRun: self.state.badgeRun + 1 }); },
+      clearBadge: function () {
+        if (self.state.badge === 0) return;
+        self.setState({ badgeLeaving: true });
+        later(function () { self.setState({ badge: 0, badgeLeaving: false }); }, 230);
+      },
+      seenOn: st.seenOn,
+      seen: faces.map(function (f, i) { return { l: f[0], bg: f[1], ink: f[2], delay: (250 + i * 180) + 'ms' }; }),
+      replaySeen: function () { self.setState({ seenOn: false }); later(function () { self.setState({ seenOn: true }); }, 60); },
+      peekCls: st.touched ? '' : 'c-peek',
+      swipeX: st.swipe ? '-148px' : '0px',
+      toggleSwipe: function () { self.setState({ swipe: !self.state.swipe, touched: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!-- @dsCard group="Inputs" height=452 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextField — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-field{position:relative;display:block;min-height:var(--field-min);background:var(--surface);border-radius:var(--radius-md);box-shadow:inset 0 0 0 2px var(--fill);transition:box-shadow var(--duration-fast) ease;cursor:text}
+.r-field input{position:absolute;inset:0;width:100%;border:0;outline:0;background:transparent;padding:26px var(--space-4) 8px;color:var(--text);border-radius:inherit;font-family:var(--font-sans)}
+.r-field .lab{position:absolute;left:var(--space-4);top:18px;color:var(--text-subtle);pointer-events:none;transform-origin:0 0;transition:transform var(--duration-fast) var(--ease-settle)}
+.r-field input:focus+.lab,.r-field input:not(:placeholder-shown)+.lab{transform:translateY(-10px) scale(.8125)}
+.r-field:focus-within,.r-field.is-focus{box-shadow:inset 0 0 0 2px var(--plum)}
+.r-field.is-error{box-shadow:inset 0 0 0 2px var(--danger)}
+.r-field.is-off{background:var(--fill)}
+.r-field.is-off input{color:var(--text-subtle)}
+.r-help{padding:var(--space-1) var(--space-4) 0;color:var(--text-muted)}
+.r-help.err{color:var(--danger);display:flex;align-items:center;gap:var(--space-1)}
+.r-help .r-ico{width:14px;height:14px;flex-shrink:0}
+.r-f{display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-f"><label class="r-field"><input class="body-strong" type="text" placeholder=" "><span class="lab body">Event name</span></label></div>
+  <div class="r-f"><label class="r-field"><input class="body-strong" type="text" placeholder=" " value="Jordan’s place"><span class="lab body">Where</span></label></div>
+  <div class="r-f"><label class="r-field is-focus"><input class="body-strong" type="text" placeholder=" " value="Friendsgiving 2026"><span class="lab body">Event name</span></label><span class="footnote r-help">Everyone in The Usuals will see this.</span></div>
+  <div class="r-f"><label class="r-field is-error"><input class="body-strong" type="email" placeholder=" " value="caleb@" aria-invalid="true" aria-describedby="e1"><span class="lab body">Email</span></label><span class="footnote r-help err" id="e1"><svg class="r-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5 V13 M12 16.4 V16.5"/></svg>That email is missing the part after the @.</span></div>
+  <div class="r-f"><label class="r-field is-off"><input class="body-strong" type="text" placeholder=" " value="The Usuals" disabled><span class="lab body">Group</span></label><span class="footnote r-help">Events go to the group you’re in.</span></div>
+</div>
+</body>
+</html>

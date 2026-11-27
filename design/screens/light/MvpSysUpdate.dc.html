@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Update required</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); position: relative; background: var(--bg); color: var(--text); padding: 54px var(--space-6) 34px; ">
+
+<div style="min-height: var(--top-bar); display: flex; align-items: center; justify-content: center"><div style="display: flex; align-items: center; gap: calc(var(--space-1) * 1.5)"><svg width="22" height="22" viewBox="0 0 120 120" role="img" aria-label="Rounds" style="flex-shrink: 0; "><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg><span class="wordmark-sm" style="color: var(--text)">rounds</span></div></div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); text-align: center; padding: 0 var(--space-2)">
+<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true" style="flex-shrink: 0; "><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg>
+<h1 class="title-2" style="margin: var(--space-2) 0 0">Rounds needs an update</h1>
+<p class="callout" style="margin: 0; max-width: 30ch; color: var(--text-muted)">This version is too old to work with your group’s plans. Update to keep going. Nothing was lost.</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1); margin-top: var(--space-3)"><button type="button" class="callout-strong" style="min-height: var(--button-md); border-radius: var(--radius-pill); display: inline-flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--plum); color: var(--on-plum); ">Update Rounds</button></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

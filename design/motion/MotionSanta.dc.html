@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — Secret Santa reveal motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+@keyframes sWiggle{0%,86%,100%{transform:none}89%{transform:rotate(-2deg)}92%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}98%{transform:rotate(.5deg)}}
+.s-wiggle{animation:sWiggle 4s ease-in-out 1s infinite}
+@keyframes sRise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes sPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+.s-rise{animation:sRise 400ms cubic-bezier(.2,.8,.2,1) both}
+.s-pop{animation:sPop 400ms cubic-bezier(.34,1.56,.64,1) 350ms both}
+.s-face{position:absolute;inset:0;border-radius:22px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden;box-sizing:border-box}
+@keyframes sB0{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(0px,-105px) scale(1);opacity:0}}
+.s-b0{animation:sB0 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB1{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(109px,-85px) scale(1);opacity:0}}
+.s-b1{animation:sB1 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB2{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(176px,-32px) scale(1);opacity:0}}
+.s-b2{animation:sB2 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB3{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(176px,32px) scale(1);opacity:0}}
+.s-b3{animation:sB3 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB4{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(109px,85px) scale(1);opacity:0}}
+.s-b4{animation:sB4 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB5{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(0px,105px) scale(1);opacity:0}}
+.s-b5{animation:sB5 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB6{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(-109px,85px) scale(1);opacity:0}}
+.s-b6{animation:sB6 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB7{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(-176px,32px) scale(1);opacity:0}}
+.s-b7{animation:sB7 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB8{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(-176px,-32px) scale(1);opacity:0}}
+.s-b8{animation:sB8 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+@keyframes sB9{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(-109px,-85px) scale(1);opacity:0}}
+.s-b9{animation:sB9 750ms cubic-bezier(.2,.8,.2,1) 380ms both}
+
+</style>
+</helmet>
+<div style="width: 780px; height: 844px; display: flex; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif">
+
+  <div style="position: relative; width: 390px; height: 844px; flex-shrink: 0; background: #F4F1F8; overflow: hidden; box-sizing: border-box; padding: 54px 16px 34px; display: flex; flex-direction: column">
+    <div style="height: 44px; display: flex; align-items: center">
+      <a href="HomeList.dc.html" style="height: 44px; margin-left: -6px; display: flex; align-items: center; gap: 2px; font-size: 17px; font-weight: 500; color: #2A1745; text-decoration: none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg>
+        Home
+      </a>
+    </div>
+    <div style="margin: 8px 4px 18px; display: flex; flex-direction: column; align-items: flex-start">
+      <span style="height: 24px; padding: 0 10px; border-radius: 12px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">SECRET SANTA</span>
+      <h1 style="margin: 8px 0 12px; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Secret Santa 2026</h1>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+        <div style="display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B4A72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M8 3 V8 M16 3 V8 M4 11 H20"></path></svg><span>Gift swap · Fri, Dec 18 · 7 PM</span></div>
+        <div style="display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B4A72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="1"></rect><rect x="3" y="7" width="18" height="4" rx="1"></rect><path d="M12 7 V20"></path></svg><span>$30 limit · 9 people in</span></div>
+      </div>
+    </div>
+
+    <div style="position: relative; height: 190px">
+      <div class="{{wiggleCls}}" style="height: 190px; perspective: 1100px">
+        <div style="position: relative; height: 190px; transform-style: preserve-3d; transform: rotateY({{deg}}); transition: transform 700ms cubic-bezier(.34,1.3,.64,1)">
+          <button type="button" class="s-face" onClick="{{reveal}}" aria-label="Reveal your match" style="border: none; background: #2A1745; color: #FFFFFF; padding: 20px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; font-family: inherit">
+            <svg width="260" height="260" viewBox="0 0 120 120" aria-hidden="true" style="position: absolute; right: -86px; top: -40px">
+              <circle cx="46" cy="60" r="34" fill="#3D2463"></circle>
+              <circle cx="74" cy="60" r="34" fill="#FF6B4A" opacity="0.9"></circle>
+              <path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#2A1745"></path>
+            </svg>
+            <span style="position: relative; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #FF8F75">YOUR MATCH</span>
+            <span style="position: relative; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Tap to reveal</span>
+              <span style="font-size: 14px; color: #CDBFE3">Only you can see this</span>
+            </span>
+          </button>
+          <div class="s-face" style="transform: rotateY(180deg); background: #FF6B4A; color: #2A1745; padding: 20px; display: flex; flex-direction: column; justify-content: space-between">
+            <svg width="240" height="240" viewBox="0 0 120 120" aria-hidden="true" style="position: absolute; right: -80px; bottom: -110px; opacity: 0.18">
+              <circle cx="46" cy="60" r="34" fill="#2A1745"></circle>
+              <circle cx="74" cy="60" r="34" fill="#FFFFFF"></circle>
+            </svg>
+            <div style="position: relative; display: flex; align-items: center; justify-content: space-between">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em">YOU GOT</span>
+              <button type="button" onClick="{{hide}}" style="height: 32px; padding: 0 14px; border-radius: 16px; border: 2px solid rgba(42,23,69,0.35); background: transparent; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Hide</button>
+            </div>
+            <sc-if value="{{showBack}}" hint-placeholder-val="{{false}}">
+              <div style="position: relative; display: flex; align-items: center; gap: 14px">
+                <span class="s-pop" style="width: 60px; height: 60px; border-radius: 30px; background: #00B3A4; border: 3px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700">S</span>
+                <span style="display: flex; flex-direction: column">
+                  <span class="s-rise" style="font-size: 36px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; animation-delay: 420ms">Sam</span>
+                  <span class="s-rise" style="font-size: 14px; font-weight: 600; animation-delay: 500ms">Shh. Keep it secret.</span>
+                </span>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{burst}}" hint-placeholder-val="{{false}}">
+        <span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none">
+          <span class="s-b0" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #FF6B4A"></span>
+          <span class="s-b1" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #FFB000"></span>
+          <span class="s-b2" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #00B3A4"></span>
+          <span class="s-b3" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #CDBFE3"></span>
+          <span class="s-b4" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #FF6B4A"></span>
+          <span class="s-b5" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #FFB000"></span>
+          <span class="s-b6" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #00B3A4"></span>
+          <span class="s-b7" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #CDBFE3"></span>
+          <span class="s-b8" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #FF6B4A"></span>
+          <span class="s-b9" style="position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 5px; background: #00B3A4"></span>
+        </span>
+      </sc-if>
+    </div>
+
+    <div style="margin-top: 14px; background: #FFFFFF; border-radius: 16px; padding: 14px 14px 4px; display: flex; flex-direction: column">
+      <span style="font-size: 17px; font-weight: 600; padding-bottom: 6px">{{listTitle}}</span>
+      <sc-if value="{{hidden}}" hint-placeholder-val="{{true}}">
+        <span style="font-size: 14px; color: #5B4A72; padding: 6px 0 14px">Reveal your match to see what they’re hoping for.</span>
+      </sc-if>
+      <sc-if value="{{revealed}}" hint-placeholder-val="{{false}}">
+        <sc-for list="{{wishes}}" as="w" hint-placeholder-count="3">
+          <div class="s-rise" style="height: 40px; display: flex; align-items: center; gap: 10px; font-size: 15px; animation-delay: {{w.delay}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: #00B3A4"></span>{{w.text}}</div>
+        </sc-for>
+      </sc-if>
+      <div style="height: 1px; background: #EFE9F5"></div>
+      <div style="height: 48px; display: flex; align-items: center; gap: 8px">
+        <span style="flex: 1; font-size: 15px; font-weight: 600">Your wish list</span>
+        <span style="font-size: 14px; color: #5B4A72">3 items</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A89DBB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 54px 30px 34px; display: flex; flex-direction: column">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 8 · Secret Santa</span>
+    <h1 style="margin: 6px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Match reveal</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B4A72">Tap the card to flip it and see who you got. Hide flips it back.</p>
+
+    <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px">
+      <button type="button" onClick="{{reveal}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #2A1745; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Reveal</button>
+      <button type="button" onClick="{{hide}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Hide again</button>
+      <button type="button" onClick="{{reset}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Reset</button>
+    </div>
+
+    <h2 style="margin: 22px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">What moves</h2>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{specs}}" as="s" hint-placeholder-count="6">
+        <div style="min-height: 40px; padding: 7px 0; box-sizing: border-box; border-top: {{s.sep}}; display: flex; align-items: center; gap: 10px">
+          <span style="flex: 1; font-size: 14px; line-height: 1.35">{{s.what}}</span>
+          <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: {{s.tint}}; color: {{s.ink}}; display: flex; align-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0">{{s.curve}}</span>
+          <span style="width: 54px; text-align: right; font-size: 13px; font-weight: 600; color: #5B4A72; flex-shrink: 0">{{s.ms}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <h2 style="margin: 20px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">Build notes</h2>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+        <div style="padding: 10px 0; border-top: {{n.sep}}; display: flex; gap: 10px">
+          <span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 4px; background: {{n.dot}}; flex-shrink: 0"></span>
+          <span style="font-size: 14px; line-height: 1.45">{{n.text}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":780,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { revealed: false, showBack: false, burst: false, seen: false };
+    this.timers = [];
+  }
+  renderVals() {
+    var self = this;
+    var SPECS = [
+      ['Card wiggles to invite a tap', 'Glide', 'every 4 s'],
+      ['Card flips over', 'Pop', '700 ms'],
+      ['Avatar pops, name rises', 'Pop', '400 ms'],
+      ['Dots burst out from the card', 'Settle', '750 ms'],
+      ['Wish list items rise in', 'Settle', '60 ms apart'],
+      ['Hide flips it back', 'Pop', '700 ms']
+    ];
+    var NOTES = [
+      'Only ever reveals on a tap, in case someone is looking over your shoulder. It hides again when you leave the screen.',
+      'A soft haptic tap lands at the halfway point of the flip, when the name side turns toward you.',
+      'The wiggle stops for good once you have revealed it once.'
+    ];
+
+    var curveTint = { Pop: ['#FFE4DD', '#8A2E17'], Glide: ['#E9E2F2', '#2A1745'], Settle: ['#D6F3F0', '#0B5E57'], Fade: ['#FFF1CC', '#6B4A00'] };
+    var dots = ['#FF6B4A', '#00B3A4', '#FFB000', '#2A1745'];
+    var specList = SPECS.map(function (s, i) {
+      var t = curveTint[s[1]];
+      return { what: s[0], curve: s[1], ms: s[2], tint: t[0], ink: t[1], sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+    });
+    var noteList = NOTES.map(function (t, i) {
+      return { text: t, dot: dots[i % 4], sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+    });
+
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function clearAll() { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; }
+    var st = this.state;
+    return {
+      deg: st.revealed ? '180deg' : '0deg',
+      wiggleCls: st.seen ? '' : 's-wiggle',
+      showBack: st.showBack,
+      burst: st.burst,
+      hidden: !st.revealed,
+      revealed: st.revealed,
+      listTitle: st.revealed ? 'Sam’s wish list' : 'Their wish list',
+      wishes: ['Hot sauce sampler', 'Dark roast coffee beans', 'A cozy board game'].map(function (t, i) { return { text: t, delay: (520 + i * 60) + 'ms' }; }),
+      reveal: function () {
+        if (self.state.revealed) return;
+        clearAll();
+        self.setState({ revealed: true, showBack: true, burst: true, seen: true });
+        later(function () { self.setState({ burst: false }); }, 1300);
+      },
+      hide: function () {
+        if (!self.state.revealed) return;
+        clearAll();
+        self.setState({ revealed: false, burst: false });
+        later(function () { self.setState({ showBack: false }); }, 700);
+      },
+      reset: function () { clearAll(); self.setState({ revealed: false, showBack: false, burst: false, seen: false }); },
+      specs: specList,
+      notes: noteList
+    };
+  }
+}
+</script>
+</body>
+</html>

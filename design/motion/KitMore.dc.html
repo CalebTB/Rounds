@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — little things: more</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button,input{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+.k-press{transition:transform 350ms cubic-bezier(.34,1.56,.64,1),filter 150ms ease}
+.k-press:active{transform:scale(.95);filter:brightness(.93);transition:transform 90ms ease-out,filter 90ms ease-out}
+@keyframes kPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes kRise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+@keyframes kTickA{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kTickB{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.k-pop{display:inline-flex;animation:kPop 300ms cubic-bezier(.34,1.56,.64,1) both}
+.k-rise{animation:kRise 300ms cubic-bezier(.2,.8,.2,1) both}
+.k-fade{animation:kFade 200ms ease both}
+.k-tickA{display:inline-block;animation:kTickA 250ms cubic-bezier(.2,.8,.2,1) both}
+.k-tickB{display:inline-block;animation:kTickB 250ms cubic-bezier(.2,.8,.2,1) both}
+.d-q{transform-box:fill-box;transform-origin:center;animation:kPop 300ms cubic-bezier(.34,1.56,.64,1) both}
+.d-dark{transition:clip-path 650ms cubic-bezier(.65,0,.35,1)}
+@keyframes spinIn{from{transform:rotate(-90deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.d-spin{display:flex;animation:spinIn 400ms cubic-bezier(.34,1.56,.64,1) both}
+.d-chip{transition:opacity 200ms ease,transform 300ms cubic-bezier(.34,1.56,.64,1),filter 200ms ease}
+@keyframes ringFill{from{stroke-dashoffset:314}to{stroke-dashoffset:0}}
+.d-ring{animation:ringFill 1400ms cubic-bezier(.65,0,.35,1) both}
+@keyframes ringOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.12)}}
+.d-ringOut{transform-origin:center;animation:ringOut 400ms ease 250ms both}
+@keyframes photoIn{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
+.d-photo{animation:photoIn 450ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes banDown{from{transform:translateY(-120%)}to{transform:none}}
+@keyframes banUp{from{transform:none}to{transform:translateY(-120%)}}
+.d-banIn{animation:banDown 400ms cubic-bezier(.65,0,.35,1) both}
+.d-banOut{animation:banUp 350ms cubic-bezier(.65,0,.35,1) both}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.d-blink{animation:blink 1.2s ease-in-out infinite}
+@keyframes grow{from{max-height:0;opacity:0;background:#D6F3F0}60%{background:#D6F3F0}to{max-height:50px;opacity:1;background:rgba(214,243,240,0)}}
+.d-grow{overflow:hidden;animation:grow 700ms cubic-bezier(.65,0,.35,1) both}
+@keyframes flipA{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes flipB{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
+.d-flipA{display:inline-block;animation:flipA 300ms cubic-bezier(.2,.8,.2,1) both}.d-flipB{display:inline-block;animation:flipB 300ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+.d-ripple{animation:ripple 1.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes shA{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes shB{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.d-shA{animation:shA 380ms ease-in-out both}.d-shB{animation:shB 380ms ease-in-out both}
+@keyframes helpIn{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+.d-help{animation:helpIn 250ms cubic-bezier(.2,.8,.2,1) both}
+
+</style>
+</helmet>
+<div style="width: 1400px; height: 980px; box-sizing: border-box; padding: 44px 40px 40px; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 15 · Little things</span>
+      <h1 style="margin: 6px 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">More little things</h1>
+      <p style="margin: 0; max-width: 900px; font-size: 15px; line-height: 1.5; color: #5B4A72">QR codes, dark mode, bill splits, uploads, going offline, lists, countdowns and errors. All live.</p>
+    </div>
+    <button type="button" class="k-press" onClick="{{resetAll}}" style="height: 40px; padding: 0 18px; border-radius: 20px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0">Reset all</button>
+  </div>
+  <div style="margin-top: 24px; flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">1</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Invite QR code</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">16 ms wave</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+          <div style="width: 176px; height: 176px; border-radius: 18px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{qrOn}}" hint-placeholder-val="{{true}}">
+              <svg width="150" height="150" viewBox="0 0 21 21" role="img" aria-label="Invite QR code"><rect class="d-q" x="0.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 60ms"></rect><rect class="d-q" x="1.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 76ms"></rect><rect class="d-q" x="0.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 76ms"></rect><rect class="d-q" x="0.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 92ms"></rect><rect class="d-q" x="2.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 92ms"></rect><rect class="d-q" x="3.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 108ms"></rect><rect class="d-q" x="0.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 108ms"></rect><rect class="d-q" x="4.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 124ms"></rect><rect class="d-q" x="2.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 124ms"></rect><rect class="d-q" x="0.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 124ms"></rect><rect class="d-q" x="0.06" y="5.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 140ms"></rect><rect class="d-q" x="3.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 140ms"></rect><rect class="d-q" x="2.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 140ms"></rect><rect class="d-q" x="5.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 140ms"></rect><rect class="d-q" x="4.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 156ms"></rect><rect class="d-q" x="3.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 156ms"></rect><rect class="d-q" x="6.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 156ms"></rect><rect class="d-q" x="2.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 156ms"></rect><rect class="d-q" x="0.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 156ms"></rect><rect class="d-q" x="3.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 172ms"></rect><rect class="d-q" x="6.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 172ms"></rect><rect class="d-q" x="4.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 172ms"></rect><rect class="d-q" x="1.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 172ms"></rect><rect class="d-q" x="2.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 188ms"></rect><rect class="d-q" x="6.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 188ms"></rect><rect class="d-q" x="4.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 188ms"></rect><rect class="d-q" x="0.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 188ms"></rect><rect class="d-q" x="3.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 204ms"></rect><rect class="d-q" x="6.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 204ms"></rect><rect class="d-q" x="9.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 204ms"></rect><rect class="d-q" x="8.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 204ms"></rect><rect class="d-q" x="2.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 220ms"></rect><rect class="d-q" x="10.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 220ms"></rect><rect class="d-q" x="9.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 220ms"></rect><rect class="d-q" x="6.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 220ms"></rect><rect class="d-q" x="4.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 220ms"></rect><rect class="d-q" x="3.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 236ms"></rect><rect class="d-q" x="11.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 236ms"></rect><rect class="d-q" x="10.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 236ms"></rect><rect class="d-q" x="6.06" y="5.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 236ms"></rect><rect class="d-q" x="2.06" y="9.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 236ms"></rect><rect class="d-q" x="0.06" y="11.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 236ms"></rect><rect class="d-q" x="5.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 236ms"></rect><rect class="d-q" x="3.06" y="9.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 252ms"></rect><rect class="d-q" x="10.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 252ms"></rect><rect class="d-q" x="9.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 252ms"></rect><rect class="d-q" x="6.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 252ms"></rect><rect class="d-q" x="12.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 252ms"></rect><rect class="d-q" x="0.06" y="12.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 252ms"></rect><rect class="d-q" x="3.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 268ms"></rect><rect class="d-q" x="9.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 268ms"></rect><rect class="d-q" x="5.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 268ms"></rect><rect class="d-q" x="2.06" y="11.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 268ms"></rect><rect class="d-q" x="1.06" y="12.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 268ms"></rect><rect class="d-q" x="12.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 268ms"></rect><rect class="d-q" x="0.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 284ms"></rect><rect class="d-q" x="6.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 284ms"></rect><rect class="d-q" x="14.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 284ms"></rect><rect class="d-q" x="10.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 284ms"></rect><rect class="d-q" x="9.06" y="5.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 284ms"></rect><rect class="d-q" x="4.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 284ms"></rect><rect class="d-q" x="12.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 284ms"></rect><rect class="d-q" x="15.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 300ms"></rect><rect class="d-q" x="14.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 300ms"></rect><rect class="d-q" x="5.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 300ms"></rect><rect class="d-q" x="4.06" y="11.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 300ms"></rect><rect class="d-q" x="1.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 300ms"></rect><rect class="d-q" x="12.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 300ms"></rect><rect class="d-q" x="0.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 300ms"></rect><rect class="d-q" x="12.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="0.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="7.06" y="9.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="6.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="14.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="2.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="10.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="5.06" y="11.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="16.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 316ms"></rect><rect class="d-q" x="7.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="14.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="3.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="10.06" y="7.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="17.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="12.06" y="5.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="11.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="0.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 332ms"></rect><rect class="d-q" x="11.06" y="7.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="18.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="6.06" y="12.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="14.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="2.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="0.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="16.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="4.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 348ms"></rect><rect class="d-q" x="19.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="7.06" y="12.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="14.06" y="5.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="3.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="2.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="5.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="17.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="16.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="0.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 364ms"></rect><rect class="d-q" x="3.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="18.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="6.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="14.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="2.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="17.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="0.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="20.06" y="0.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="16.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="4.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 380ms"></rect><rect class="d-q" x="18.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="15.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="6.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="3.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="20.06" y="1.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="17.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="8.06" y="13.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="4.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="1.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 396ms"></rect><rect class="d-q" x="2.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 412ms"></rect><rect class="d-q" x="18.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 412ms"></rect><rect class="d-q" x="6.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 412ms"></rect><rect class="d-q" x="16.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 412ms"></rect><rect class="d-q" x="4.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 412ms"></rect><rect class="d-q" x="20.06" y="2.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 412ms"></rect><rect class="d-q" x="8.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 412ms"></rect><rect class="d-q" x="6.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 428ms"></rect><rect class="d-q" x="14.06" y="9.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 428ms"></rect><rect class="d-q" x="17.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 428ms"></rect><rect class="d-q" x="10.06" y="13.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 428ms"></rect><rect class="d-q" x="20.06" y="3.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 428ms"></rect><rect class="d-q" x="15.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 428ms"></rect><rect class="d-q" x="3.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 428ms"></rect><rect class="d-q" x="15.06" y="9.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 444ms"></rect><rect class="d-q" x="6.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 444ms"></rect><rect class="d-q" x="4.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 444ms"></rect><rect class="d-q" x="20.06" y="4.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 444ms"></rect><rect class="d-q" x="18.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 444ms"></rect><rect class="d-q" x="8.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 444ms"></rect><rect class="d-q" x="11.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="19.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="6.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="5.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="17.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="13.06" y="12.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="20.06" y="5.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="15.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 460ms"></rect><rect class="d-q" x="10.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 476ms"></rect><rect class="d-q" x="9.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 476ms"></rect><rect class="d-q" x="6.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 476ms"></rect><rect class="d-q" x="16.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 476ms"></rect><rect class="d-q" x="12.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 476ms"></rect><rect class="d-q" x="11.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 476ms"></rect><rect class="d-q" x="20.06" y="6.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 476ms"></rect><rect class="d-q" x="17.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 492ms"></rect><rect class="d-q" x="12.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 492ms"></rect><rect class="d-q" x="19.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 492ms"></rect><rect class="d-q" x="8.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 492ms"></rect><rect class="d-q" x="19.06" y="9.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 508ms"></rect><rect class="d-q" x="15.06" y="13.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 508ms"></rect><rect class="d-q" x="14.06" y="14.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 508ms"></rect><rect class="d-q" x="13.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 508ms"></rect><rect class="d-q" x="20.06" y="8.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 508ms"></rect><rect class="d-q" x="17.06" y="11.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 508ms"></rect><rect class="d-q" x="8.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 508ms"></rect><rect class="d-q" x="14.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 524ms"></rect><rect class="d-q" x="18.06" y="11.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 524ms"></rect><rect class="d-q" x="17.06" y="12.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 524ms"></rect><rect class="d-q" x="20.06" y="9.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 524ms"></rect><rect class="d-q" x="19.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 524ms"></rect><rect class="d-q" x="17.06" y="13.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 540ms"></rect><rect class="d-q" x="13.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 540ms"></rect><rect class="d-q" x="20.06" y="10.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 540ms"></rect><rect class="d-q" x="15.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 540ms"></rect><rect class="d-q" x="16.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 556ms"></rect><rect class="d-q" x="12.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 556ms"></rect><rect class="d-q" x="11.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 556ms"></rect><rect class="d-q" x="20.06" y="11.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 556ms"></rect><rect class="d-q" x="14.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 572ms"></rect><rect class="d-q" x="17.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 572ms"></rect><rect class="d-q" x="13.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 572ms"></rect><rect class="d-q" x="12.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 572ms"></rect><rect class="d-q" x="19.06" y="13.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 572ms"></rect><rect class="d-q" x="16.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 572ms"></rect><rect class="d-q" x="15.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 572ms"></rect><rect class="d-q" x="15.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 588ms"></rect><rect class="d-q" x="14.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 588ms"></rect><rect class="d-q" x="16.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 588ms"></rect><rect class="d-q" x="18.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 588ms"></rect><rect class="d-q" x="19.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 604ms"></rect><rect class="d-q" x="15.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 604ms"></rect><rect class="d-q" x="14.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 604ms"></rect><rect class="d-q" x="20.06" y="15.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 620ms"></rect><rect class="d-q" x="16.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 620ms"></rect><rect class="d-q" x="15.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 620ms"></rect><rect class="d-q" x="18.06" y="18.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 636ms"></rect><rect class="d-q" x="17.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 636ms"></rect><rect class="d-q" x="20.06" y="16.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 636ms"></rect><rect class="d-q" x="19.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 636ms"></rect><rect class="d-q" x="18.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 652ms"></rect><rect class="d-q" x="20.06" y="17.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 652ms"></rect><rect class="d-q" x="19.06" y="19.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 668ms"></rect><rect class="d-q" x="19.06" y="20.06" width="0.88" height="0.88" rx="0.22" fill="#2A1745" style="animation-delay: 684ms"></rect><g class="d-q" style="animation-delay: 760ms"><circle cx="9.6" cy="10.5" r="1.9" fill="#2A1745"></circle><circle cx="11.4" cy="10.5" r="1.9" fill="#FF6B4A"></circle><path d="M10.5 8.79 A1.9 1.9 0 0 1 10.5 12.21 A1.9 1.9 0 0 1 10.5 8.79 Z" fill="#FFFFFF"></path></g></svg>
+            </sc-if>
+          </div>
+          <button type="button" class="k-press" onClick="{{replayQr}}" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #E9E2F2; color: #2A1745; font-size: 13px; font-weight: 600; cursor: pointer">Replay</button>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">The code builds in as a diagonal wave and the logo lands last. Crew invite.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">2</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Dark mode</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">650 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="position: absolute; inset: 0">
+          <div style="position: absolute; inset: 0; background: #F4F1F8; color: #2A1745; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px">Home</span>
+            <div style="background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 44px; border-radius: 11px; background: #FF6B4A; color: #2A1745; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 700">NOV</span><span style="font-size: 17px; font-weight: 700; line-height: 1">21</span></span><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Friendsgiving</span><span style="font-size: 12px; color: #5B4A72">Sat · 5 PM · Jordan’s</span></span></div>
+            <div style="background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #00B3A4; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #2A1745">S</span><span style="flex: 1; font-size: 14px; font-weight: 600">Sam owes you</span><span style="font-size: 14px; font-weight: 700; color: #00B3A4">$12</span></div>
+          </div>
+          <div class="d-dark" style="position: absolute; inset: 0; clip-path: circle({{darkR}} at calc(100% - 32px) 32px)">
+            <div style="position: absolute; inset: 0; background: #140A24; color: #FFFFFF; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px">Home</span>
+            <div style="background: #2A1745; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px"><span style="width: 40px; height: 44px; border-radius: 11px; background: #FF6B4A; color: #2A1745; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 700">NOV</span><span style="font-size: 17px; font-weight: 700; line-height: 1">21</span></span><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Friendsgiving</span><span style="font-size: 12px; color: #CDBFE3">Sat · 5 PM · Jordan’s</span></span></div>
+            <div style="background: #2A1745; border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 32px; border-radius: 16px; background: #00B3A4; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #2A1745">S</span><span style="flex: 1; font-size: 14px; font-weight: 600">Sam owes you</span><span style="font-size: 14px; font-weight: 700; color: #00B3A4">$12</span></div>
+          </div>
+          </div>
+          <button type="button" class="k-press" onClick="{{toggleDark}}" aria-label="Toggle dark mode" style="position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 18px; border: none; background: {{modeBtnBg}}; color: {{modeBtnFg}}; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 400ms ease, color 400ms ease">
+            <sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><span class="d-spin"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5 A8 8 0 1 1 9.5 4 A6.5 6.5 0 0 0 20 14.5 Z"></path></svg></span></sc-if>
+            <sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><span class="d-spin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5 V5 M12 19 V21.5 M2.5 12 H5 M19 12 H21.5 M5.3 5.3 L7 7 M17 17 L18.7 18.7 M5.3 18.7 L7 17 M17 7 L18.7 5.3"></path></svg></span></sc-if>
+          </button>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Dark mode spreads out in a circle from the switch you tapped.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">3</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Split the bill</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; font-size: 11px; font-weight: 700">Settle</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">250 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between"><span style="font-size: 15px; font-weight: 700">Groceries</span><span style="font-size: 15px; font-weight: 700">$96</span></div>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; justify-items: center">
+            <sc-for list="{{people}}" as="pp" hint-placeholder-count="8">
+              <button type="button" class="d-chip" onClick="{{pp.toggle}}" aria-pressed="{{pp.on}}" aria-label="{{pp.name}}" style="width: 40px; height: 40px; border-radius: 20px; border: none; background: {{pp.bg}}; color: {{pp.ink}}; font-size: 14px; font-weight: 700; cursor: pointer; opacity: {{pp.op}}; transform: {{pp.tf}}; filter: {{pp.filter}}">{{pp.l}}</button>
+            </sc-for>
+          </div>
+          <div style="height: 1px; background: #EFE9F5"></div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between">
+            <span style="font-size: 13px; color: #5B4A72">Split <span class="{{splitTick}}" style="font-weight: 700; color: #2A1745">{{count}}</span> ways</span>
+            <span style="font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden"><span class="{{splitTick}}">{{each}}</span> <span style="font-size: 13px; font-weight: 500; color: #5B4A72">each</span></span>
+          </div>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Tap people in or out. Their chip fades back and everyone’s share rolls to the new amount.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">4</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Photo upload</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">1.4 s</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+          <div style="position: relative; width: 112px; height: 112px">
+            <span style="position: absolute; inset: 6px; border-radius: 50%; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700">C</span>
+            <sc-if value="{{photoDone}}" hint-placeholder-val="{{false}}">
+              <span class="d-photo" style="position: absolute; inset: 6px; border-radius: 50%; overflow: hidden; background: linear-gradient(160deg, #FFB000 0%, #FF6B4A 55%, #2A1745 100%)">
+                <span style="position: absolute; left: 30px; top: 18px; width: 40px; height: 40px; border-radius: 20px; background: #FFF1CC"></span>
+                <span style="position: absolute; left: -10px; right: -10px; bottom: -30px; height: 70px; border-radius: 50%; background: #2A1745"></span>
+              </span>
+            </sc-if>
+            <sc-if value="{{ringOn}}" hint-placeholder-val="{{false}}">
+              <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true" class="{{ringWrapCls}}" style="position: absolute; inset: 0; transform: rotate(-90deg)">
+                <circle cx="56" cy="56" r="50" fill="none" stroke="#E9E2F2" stroke-width="5"></circle>
+                <circle class="d-ring" cx="56" cy="56" r="50" fill="none" stroke="{{ringColor}}" stroke-width="5" stroke-linecap="round" stroke-dasharray="314" style="transition: stroke 200ms ease"></circle>
+              </svg>
+            </sc-if>
+            <sc-if value="{{photoDone}}" hint-placeholder-val="{{false}}">
+              <span class="k-pop" style="position: absolute; right: 4px; bottom: 4px; width: 28px; height: 28px; border-radius: 14px; background: #00B3A4; border: 3px solid #F4F1F8; align-items: center; justify-content: center; animation-delay: 300ms"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"></path></svg></span>
+            </sc-if>
+          </div>
+          <button type="button" class="k-press" onClick="{{upload}}" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: {{upBg}}; color: {{upFg}}; font-size: 13px; font-weight: 600; cursor: pointer">{{upLabel}}</button>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">A ring fills around your avatar while it uploads, then the photo fades in with a check.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">5</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Offline + back online</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">400 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="position: absolute; left: 14px; right: 14px; top: 64px; background: #FFFFFF; border-radius: 14px; padding: 0 12px; opacity: {{listOp}}; transition: opacity 300ms ease">
+          <div style="height: 50px; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 34px; border-radius: 9px; background: #FF6B4A; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">21</span><span style="font-size: 14px; font-weight: 600">Friendsgiving</span></div>
+          <div style="height: 50px; border-top: 1px solid #EFE9F5; display: flex; align-items: center; gap: 10px"><span style="width: 32px; height: 34px; border-radius: 9px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">31</span><span style="font-size: 14px; font-weight: 600">Halloween party</span></div>
+        </div>
+        <sc-if value="{{banOn}}" hint-placeholder-val="{{false}}">
+          <div class="{{banCls}}" role="status" style="position: absolute; left: 10px; right: 10px; top: 10px; height: 44px; border-radius: 12px; background: {{banBg}}; color: {{banFg}}; display: flex; align-items: center; gap: 10px; padding: 0 14px; font-size: 13px; font-weight: 600; transition: background 300ms ease, color 300ms ease">
+            <sc-if value="{{isOffline}}" hint-placeholder-val="{{true}}"><span class="d-blink" style="width: 8px; height: 8px; border-radius: 4px; background: #CDBFE3"></span><span class="k-fade">Offline · showing saved plans</span></sc-if>
+            <sc-if value="{{isBack}}" hint-placeholder-val="{{false}}"><span class="k-pop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"></path></svg></span><span class="k-fade">Back online · all caught up</span></sc-if>
+          </div>
+        </sc-if>
+        <button type="button" class="k-press" onClick="{{toggleNet}}" style="position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #2A1745; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap">{{netLabel}}</button>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">A banner slides down when you lose signal and the list dims. It goes mint when you’re back, then leaves.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">6</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Add to a list</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">700 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; justify-content: flex-start">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 2px 12px; display: flex; flex-direction: column">
+          <div style="height: 36px; display: flex; align-items: center; justify-content: space-between"><span style="font-size: 15px; font-weight: 700">Bring list</span><span style="font-size: 13px; color: #5B4A72"><span class="{{itemTick}}">{{itemCount}}</span> items</span></div>
+          <div style="height: 42px; border-top: 1px solid #EFE9F5; display: flex; align-items: center"><span style="flex: 1; font-size: 14px">Turkey</span><span style="width: 24px; height: 24px; border-radius: 12px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px">J</span></div>
+          <div style="height: 42px; border-top: 1px solid #EFE9F5; display: flex; align-items: center"><span style="flex: 1; font-size: 14px">Rolls</span><span style="width: 24px; height: 24px; border-radius: 12px; background: #00B3A4; display: flex; align-items: center; justify-content: center; font-size: 11px">S</span></div>
+          <sc-for list="{{added}}" as="it" hint-placeholder-count="0">
+            <div class="d-grow" style="margin: 0 -12px; padding: 0 12px">
+              <div style="height: 42px; border-top: 1px solid #EFE9F5; display: flex; align-items: center"><span style="flex: 1; font-size: 14px">{{it.name}}</span><span style="width: 24px; height: 24px; border-radius: 12px; background: #CDBFE3; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">C</span></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 10px; height: 40px; border-radius: 20px; background: #FFFFFF; display: flex; align-items: center; padding: 0 4px 0 14px">
+          <span style="flex: 1; font-size: 14px; color: {{draftInk}}">{{draftText}}</span>
+          <button type="button" class="k-press" onClick="{{addItem}}" style="height: 32px; padding: 0 14px; border-radius: 16px; border: none; background: {{addBg}}; color: #2A1745; font-size: 13px; font-weight: 700; cursor: pointer">Add</button>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">New items grow into place with a mint flash, and the count ticks up.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">7</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Countdown</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; font-size: 11px; font-weight: 700">Settle</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">300 ms / s</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+          <span style="font-size: 15px; font-weight: 700">Pizza + Mario Kart</span>
+          <div style="height: 64px; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{counting}}" hint-placeholder-val="{{true}}">
+              <span style="display: flex; flex-direction: column; align-items: center"><span style="font-size: 12px; color: #5B4A72">Starts in</span><span style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow: hidden; height: 42px; line-height: 42px">0:<span class="{{secCls}}">{{secText}}</span></span></span>
+            </sc-if>
+            <sc-if value="{{live}}" hint-placeholder-val="{{false}}">
+              <span class="k-pop" style="height: 34px; padding: 0 14px 0 12px; border-radius: 17px; background: #D6F3F0; color: #0B5E57; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">
+                <span style="position: relative; width: 9px; height: 9px"><span class="d-ripple" style="position: absolute; inset: 0; border-radius: 5px; background: #00B3A4"></span><span style="position: absolute; inset: 0; border-radius: 5px; background: #00B3A4"></span></span>
+                Happening now
+              </span>
+            </sc-if>
+          </div>
+          <span style="font-size: 12px; color: #5B4A72">Sam’s · 5 going</span>
+        </div>
+        <button type="button" class="k-press" onClick="{{startCount}}" style="align-self: center; margin-top: 12px; height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #2A1745; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">{{countLabel}}</button>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">In the last minute the seconds flip down, then “Happening now” pops in with a pulse.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">8</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Field error + fix</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">Glide</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">380 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <span style="margin: 0 4px 6px; font-size: 13px; font-weight: 600; color: #5B4A72">Venmo username</span>
+        <div class="{{fieldShake}}" style="height: 52px; border-radius: 14px; background: #FFFFFF; box-shadow: inset 0 0 0 2px {{fieldRing}}; display: flex; align-items: center; padding: 0 14px; gap: 8px; transition: box-shadow 200ms ease">
+          <span style="flex: 1; font-size: 16px; font-weight: 600; font-family: ui-monospace, Menlo, monospace">{{fieldVal}}</span>
+          <sc-if value="{{fieldOk}}" hint-placeholder-val="{{false}}"><span class="k-pop" style="width: 22px; height: 22px; border-radius: 11px; background: #00B3A4; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"></path></svg></span></sc-if>
+        </div>
+        <div style="height: 30px; padding: 6px 4px 0">
+          <sc-for list="{{helps}}" as="hp" hint-placeholder-count="1">
+            <sc-if value="{{hp.on}}" hint-placeholder-val="{{true}}"><span class="d-help" style="display: block; font-size: 13px; font-weight: 600; color: {{hp.ink}}">{{hp.text}}</span></sc-if>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 8px">
+          <button type="button" class="k-press" onClick="{{saveField}}" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #2A1745; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Save</button>
+          <button type="button" class="k-press" onClick="{{fixField}}" style="height: 34px; padding: 0 14px; border-radius: 17px; border: none; background: #E9E2F2; color: #2A1745; font-size: 13px; font-weight: 600; cursor: pointer">Fix it</button>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">A bad entry shakes once and explains itself. Fix it and the field goes mint with a check.</span>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.initial();
+    this.timers = [];
+  }
+  initial() {
+    return { qrOn: true, dark: false, out: {}, splitRun: 0, photo: 'none', net: 'online', added: 0, addRun: 0, secs: 10, count: 'idle', secRun: 0, field: 'bad', shake: 0, helpShown: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function ab(n, a, b) { return n === 0 ? '' : (n % 2 ? a : b); }
+    var ppl = [['J', 'Jordan', '#2A1745', '#FFFFFF'], ['P', 'Priya', '#FFB000', '#2A1745'], ['S', 'Sam', '#00B3A4', '#2A1745'], ['M', 'Marcus', '#FF6B4A', '#2A1745'],
+               ['T', 'Taylor', '#CDBFE3', '#2A1745'], ['A', 'Alex', '#FFE4DD', '#8A2E17'], ['K', 'Chris', '#D6F3F0', '#0B5E57'], ['C', 'You', '#2A1745', '#FFFFFF']];
+    var inCount = ppl.filter(function (p) { return !st.out[p[0]]; }).length;
+    var items = ['Ice', 'Napkins', 'Cups'];
+    var ph = st.photo, net = st.net;
+    return {
+      resetAll: function () { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; self.setState(self.initial()); },
+      qrOn: st.qrOn,
+      replayQr: function () { self.setState({ qrOn: false }); later(function () { self.setState({ qrOn: true }); }, 60); },
+      darkR: st.dark ? '150%' : '0%',
+      isDark: st.dark, isLight: !st.dark,
+      modeBtnBg: st.dark ? '#2A1745' : '#FFFFFF', modeBtnFg: st.dark ? '#FFB000' : '#2A1745',
+      toggleDark: function () { self.setState({ dark: !self.state.dark }); },
+      people: ppl.map(function (p) {
+        var on = !st.out[p[0]];
+        return { l: p[0], name: p[1], bg: p[2], ink: p[3], on: on, op: on ? 1 : 0.35, tf: on ? 'scale(1)' : 'scale(0.86)', filter: on ? 'none' : 'grayscale(1)',
+          toggle: function () { var o = {}; for (var k in self.state.out) o[k] = self.state.out[k]; if (on && inCount === 1) return; o[p[0]] = on; self.setState({ out: o, splitRun: self.state.splitRun + 1 }); } };
+      }),
+      count: inCount,
+      each: '$' + (96 / inCount).toFixed(2),
+      splitTick: ab(st.splitRun, 'k-tickA', 'k-tickB'),
+      ringOn: ph === 'uploading' || ph === 'done',
+      ringWrapCls: ph === 'done' ? 'd-ringOut' : '',
+      ringColor: ph === 'done' ? '#00B3A4' : '#FF6B4A',
+      photoDone: ph === 'done',
+      upLabel: ph === 'none' ? 'Add photo' : (ph === 'uploading' ? 'Uploading…' : 'Remove'),
+      upBg: ph === 'none' ? '#2A1745' : '#E9E2F2', upFg: ph === 'none' ? '#FFFFFF' : '#2A1745',
+      upload: function () {
+        var p = self.state.photo;
+        if (p === 'uploading') return;
+        if (p === 'done') { self.setState({ photo: 'none' }); return; }
+        self.setState({ photo: 'uploading' });
+        later(function () { self.setState({ photo: 'done' }); }, 1450);
+      },
+      banOn: net !== 'online',
+      banCls: net === 'leaving' ? 'd-banOut' : 'd-banIn',
+      banBg: net === 'offline' ? '#2A1745' : '#00B3A4', banFg: net === 'offline' ? '#FFFFFF' : '#2A1745',
+      isOffline: net === 'offline', isBack: net === 'back' || net === 'leaving',
+      listOp: net === 'offline' ? 0.55 : 1,
+      netLabel: net === 'offline' ? 'Reconnect' : 'Lose signal',
+      toggleNet: function () {
+        var n = self.state.net;
+        if (n === 'online') self.setState({ net: 'offline' });
+        else if (n === 'offline') {
+          self.setState({ net: 'back' });
+          later(function () { self.setState({ net: 'leaving' }); }, 1400);
+          later(function () { self.setState({ net: 'online' }); }, 1760);
+        }
+      },
+      added: items.slice(0, st.added).map(function (n) { return { name: n }; }),
+      itemCount: 2 + st.added,
+      itemTick: ab(st.addRun, 'k-tickA', 'k-tickB'),
+      draftText: st.added < 3 ? items[st.added] : 'Add something',
+      draftInk: st.added < 3 ? '#2A1745' : '#A89DBB',
+      addBg: st.added < 3 ? '#FF6B4A' : '#E9E2F2',
+      addItem: function () { if (self.state.added < 3) self.setState({ added: self.state.added + 1, addRun: self.state.addRun + 1 }); },
+      counting: st.count !== 'live', live: st.count === 'live',
+      secText: st.secs < 10 ? '0' + st.secs : String(st.secs),
+      secCls: ab(st.secRun, 'd-flipA', 'd-flipB'),
+      countLabel: st.count === 'idle' ? 'Start the last 10 seconds' : (st.count === 'live' ? 'Again' : 'Counting…'),
+      startCount: function () {
+        if (self.state.count === 'running') return;
+        self.setState({ count: 'running', secs: 10 });
+        for (var i = 1; i <= 10; i++) {
+          (function (i) { later(function () { self.setState({ secs: 10 - i, secRun: self.state.secRun + 1 }); if (i === 10) later(function () { self.setState({ count: 'live' }); }, 350); }, i * 1000); })(i);
+        }
+      },
+      fieldShake: ab(st.shake, 'd-shA', 'd-shB'),
+      fieldVal: st.field === 'ok' ? '@caleb' : '@cal eb',
+      fieldRing: st.field === 'ok' ? '#00B3A4' : (st.helpShown ? '#E5484D' : '#E9E2F2'),
+      fieldOk: st.field === 'ok',
+      helps: [
+        { on: st.field === 'bad' && st.helpShown, text: 'Usernames can’t have spaces.', ink: '#B42318' },
+        { on: st.field === 'ok', text: 'Looks good. Friends can pay you now.', ink: '#0B5E57' }
+      ],
+      saveField: function () { if (self.state.field === 'bad') self.setState({ shake: self.state.shake + 1, helpShown: true }); },
+      fixField: function () { self.setState({ field: 'ok' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

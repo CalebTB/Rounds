@@ -1,0 +1,112 @@
+<!-- @dsCard group="Navigation" height=435 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopBar — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--button-md);padding:0 var(--space-5);border-radius:var(--radius-pill);background:var(--plum);color:var(--on-plum);text-decoration:none;white-space:nowrap}
+.r-btn.lg{display:flex;width:100%;min-height:var(--button-lg);border-radius:var(--radius-md)}
+.r-btn.sm{min-height:var(--button-sm);padding:0 var(--space-4)}
+.r-btn.accent{background:var(--coral);color:var(--on-coral)}
+.r-btn.secondary{background:var(--fill);color:var(--text)}
+.r-btn.on-dark{background:var(--surface);color:var(--text)}
+.r-btn.ghost{background:transparent;color:var(--text)}
+.r-btn.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-btn.danger{background:var(--danger);color:var(--on-danger)}
+.r-btn.danger-quiet{background:var(--fill);color:var(--danger)}
+.r-btn[disabled]{background:var(--fill);color:var(--text-subtle);cursor:default}
+.r-iconbtn{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:var(--icon-button);height:var(--icon-button);border-radius:var(--radius-pill);background:var(--fill);color:var(--text)}
+.r-iconbtn .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-iconbtn .dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:var(--radius-pill);background:var(--coral);box-shadow:0 0 0 2px var(--bg)}
+.r-mark{display:block;flex-shrink:0;overflow:visible}
+.r-mark .l{fill:var(--plum)}.r-mark .r{fill:var(--coral)}.r-mark .lens{fill:var(--bg)}
+.r-mark.on-plum .l{fill:var(--on-plum)}.r-mark.on-plum .lens{fill:var(--plum)}
+.r-mark.on-surface .lens{fill:var(--surface)}
+.r-mark.on-coral .r{fill:var(--on-plum)}.r-mark.on-coral .lens{fill:var(--coral)}
+.r-av{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:var(--radius-pill);width:var(--avatar-sm);height:var(--avatar-sm);background:var(--plum);color:var(--on-plum)}
+.r-av.xs{width:var(--avatar-xs);height:var(--avatar-xs)}
+.r-av.md{width:var(--avatar-md);height:var(--avatar-md)}
+.r-av.lg{width:var(--avatar-lg);height:var(--avatar-lg)}
+.r-av.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-av.mint{background:var(--mint);color:var(--on-mint)}
+.r-av.coral{background:var(--coral);color:var(--on-coral)}
+.r-av.lav{background:var(--lavender);color:var(--text)}
+.r-av.more{background:var(--fill);color:var(--text)}
+.r-avs{display:flex}
+.r-avs .r-av{box-shadow:0 0 0 2px var(--surface)}
+.r-avs .r-av+.r-av{margin-left:calc(var(--space-1) * -1.5)}
+.r-avs .r-av.xs+.r-av.xs{margin-left:calc(var(--space-1) * -1)}
+.r-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:var(--top-bar)}
+.r-brand{display:flex;align-items:center;gap:6px;padding-left:var(--space-1)}
+.r-brand .r-mark{width:22px;height:22px}
+.r-brand .wordmark-sm{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em}
+.r-acts{display:flex;align-items:center;gap:var(--space-2)}
+.r-back{display:inline-flex;align-items:center;gap:2px;min-height:var(--tap-min);margin-left:-6px;color:var(--text)}
+.r-back .r-ico{width:22px;height:22px}
+.r-bar.modal{display:grid;grid-template-columns:1fr auto 1fr}
+.r-bar.modal>:last-child{justify-self:end}
+.r-bar.modal>:first-child{justify-self:start}
+.r-tbtn{min-height:var(--tap-min);color:var(--text)}
+.r-tbtn.quiet{color:var(--text-muted)}
+.r-lt{padding:0 var(--space-1)}
+.r-ex{display:flex;flex-direction:column;gap:var(--space-1)}
+.r-cap{color:var(--text-muted);padding:0 var(--space-1) var(--space-1)}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-ex">
+    <span class="caption r-cap">Home</span>
+    <header class="r-bar">
+      <div class="r-brand"><svg class="r-mark " width="22" height="22" viewBox="0 0 120 120" role="img" aria-label="Rounds"><circle class="l" cx="46" cy="60" r="34"/><circle class="r" cx="74" cy="60" r="34"/><path class="lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"/></svg><span class="wordmark-sm">rounds</span></div>
+      <div class="r-acts">
+        <button type="button" class="r-iconbtn" aria-label="Notifications, 3 new"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 V11 A6 6 0 0 1 18 11 V16 L19.5 18 H4.5 Z M10 21 H14"/></svg><span class="dot"></span></button>
+        <button type="button" class="r-iconbtn" aria-label="New event"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg></button>
+        <button type="button" class="r-av label" style="width:var(--icon-button);height:var(--icon-button)" aria-label="Your profile">C</button>
+      </div>
+    </header>
+    <h1 class="large-title r-lt">Home</h1>
+  </div>
+  <div class="r-ex">
+    <span class="caption r-cap">Other tab roots</span>
+    <header class="r-bar">
+      <h1 class="large-title r-lt">Events</h1>
+      <div class="r-acts"><button type="button" class="r-iconbtn" aria-label="New event"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 V19 M5 12 H19"/></svg></button></div>
+    </header>
+  </div>
+  <div class="r-ex">
+    <span class="caption r-cap">Pushed screen</span>
+    <header class="r-bar">
+      <button type="button" class="r-back headline"><svg class="r-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>Home</button>
+      <div class="r-acts">
+        <button type="button" class="r-iconbtn" aria-label="Share event"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8 M5 12 V20 H19 V12"/></svg></button>
+        <button type="button" class="r-iconbtn" aria-label="More options"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>
+      </div>
+    </header>
+    <h1 class="title-1 r-lt">Friendsgiving</h1>
+  </div>
+  <div class="r-ex">
+    <span class="caption r-cap">Form or sheet</span>
+    <header class="r-bar modal">
+      <button type="button" class="r-tbtn quiet callout">Cancel</button>
+      <span class="headline">New event</span>
+      <button type="button" class="r-tbtn callout-strong">Save</button>
+    </header>
+  </div>
+</div>
+</body>
+</html>

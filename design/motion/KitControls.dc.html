@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — little things: controls</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button,input{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+.k-press{transition:transform 350ms cubic-bezier(.34,1.56,.64,1),filter 150ms ease}
+.k-press:active{transform:scale(.95);filter:brightness(.93);transition:transform 90ms ease-out,filter 90ms ease-out}
+@keyframes kPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes kRise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kFade{from{opacity:0}to{opacity:1}}
+@keyframes kTickA{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes kTickB{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.k-pop{display:inline-flex;animation:kPop 300ms cubic-bezier(.34,1.56,.64,1) both}
+.k-rise{animation:kRise 300ms cubic-bezier(.2,.8,.2,1) both}
+.k-fade{animation:kFade 200ms ease both}
+.k-tickA{display:inline-block;animation:kTickA 250ms cubic-bezier(.2,.8,.2,1) both}
+.k-tickB{display:inline-block;animation:kTickB 250ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes sqA{0%{transform:scaleX(1)}35%{transform:scaleX(1.3)}100%{transform:scaleX(1)}}
+@keyframes sqB{0%{transform:scaleX(1)}35%{transform:scaleX(1.3)}100%{transform:scaleX(1)}}
+.sqA{animation:sqA 300ms ease-out both}.sqB{animation:sqB 300ms ease-out both}
+@keyframes stUpA{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes stUpB{from{transform:translateY(70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes stDnA{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
+@keyframes stDnB{from{transform:translateY(-70%);opacity:0}to{transform:none;opacity:1}}
+.stUpA{display:inline-block;animation:stUpA 280ms cubic-bezier(.2,.8,.2,1) both}.stUpB{display:inline-block;animation:stUpB 280ms cubic-bezier(.2,.8,.2,1) both}
+.stDnA{display:inline-block;animation:stDnA 280ms cubic-bezier(.2,.8,.2,1) both}.stDnB{display:inline-block;animation:stDnB 280ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes bumpA{0%{transform:scale(1)}40%{transform:scale(.9)}75%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes bumpB{0%{transform:scale(1)}40%{transform:scale(.9)}75%{transform:scale(1.06)}100%{transform:scale(1)}}
+.bumpA{animation:bumpA 350ms cubic-bezier(.34,1.56,.64,1) both}.bumpB{animation:bumpB 350ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes flashA{from{background:#D6F3F0}to{background:rgba(214,243,240,0)}}
+@keyframes flashB{from{background:#D6F3F0}to{background:rgba(214,243,240,0)}}
+.flashA{animation:flashA 900ms ease-out both}.flashB{animation:flashB 900ms ease-out both}
+.fl{transition:box-shadow 200ms ease}
+.fl:focus-within{box-shadow:inset 0 0 0 2px #2A1745 !important}
+.fl-lab{transform-origin:0 0;transition:transform 200ms cubic-bezier(.2,.8,.2,1),color 200ms ease}
+.fl-in:focus + .fl-lab,.fl-in:not(:placeholder-shown) + .fl-lab{transform:translateY(-11px) scale(.75);color:#5B4A72}
+
+</style>
+</helmet>
+<div style="width: 1400px; height: 980px; box-sizing: border-box; padding: 44px 40px 40px; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 11 · Little things</span>
+      <h1 style="margin: 6px 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Controls</h1>
+      <p style="margin: 0; max-width: 760px; font-size: 15px; line-height: 1.5; color: #5B4A72">The everyday controls, each with its own small motion. Everything here is live, so tap, toggle and type.</p>
+    </div>
+    <button type="button" class="k-press" onClick="{{resetAll}}" style="height: 40px; padding: 0 18px; border-radius: 20px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer; flex-shrink: 0">Reset all</button>
+  </div>
+  <div style="margin-top: 24px; flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px">
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">1</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Switch</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">300 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 0 14px">
+          <div style="height: 52px; display: flex; align-items: center; gap: 10px; border-top: none">
+            <span style="flex: 1; font-size: 15px; font-weight: 500">Birthday reminders</span>
+            <button type="button" role="switch" aria-checked="{{s1.on}}" aria-label="Birthday reminders" onClick="{{s1.toggle}}" style="position: relative; width: 51px; height: 31px; border-radius: 16px; border: none; padding: 0; background: {{s1.bg}}; cursor: pointer; transition: background 250ms ease">
+              <span class="{{s1.squish}}" style="position: absolute; top: 2px; left: {{s1.left}}; width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: left 300ms cubic-bezier(.34,1.56,.64,1)"></span>
+            </button>
+          </div>
+          <div style="height: 52px; display: flex; align-items: center; gap: 10px; border-top: 1px solid #EFE9F5">
+            <span style="flex: 1; font-size: 15px; font-weight: 500">Payment reminders</span>
+            <button type="button" role="switch" aria-checked="{{s2.on}}" aria-label="Payment reminders" onClick="{{s2.toggle}}" style="position: relative; width: 51px; height: 31px; border-radius: 16px; border: none; padding: 0; background: {{s2.bg}}; cursor: pointer; transition: background 250ms ease">
+              <span class="{{s2.squish}}" style="position: absolute; top: 2px; left: {{s2.left}}; width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: left 300ms cubic-bezier(.34,1.56,.64,1)"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Knob stretches as it slides, track fades to plum. Settings, create event, profile.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">2</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Segmented tabs</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">350 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #E9E2F2; border-radius: 12px; padding: 3px">
+          <span aria-hidden="true" style="position: absolute; top: 3px; bottom: 3px; left: {{segLeft}}; width: calc(50% - 3px); border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(42,23,69,0.15); transition: left 350ms cubic-bezier(.34,1.56,.64,1)"></span>
+          <sc-for list="{{segs}}" as="sg" hint-placeholder-count="2">
+            <button type="button" onClick="{{sg.pick}}" aria-pressed="{{sg.on}}" style="position: relative; z-index: 1; height: 34px; border: none; background: transparent; color: {{sg.fg}}; font-size: 14px; font-weight: 600; cursor: pointer; transition: color 200ms ease">{{sg.label}}</button>
+          </sc-for>
+        </div>
+        <div style="margin-top: 12px; height: 100px">
+          <sc-for list="{{panes}}" as="pn" hint-placeholder-count="1">
+            <sc-if value="{{pn.on}}" hint-placeholder-val="{{true}}">
+              <div class="k-rise" style="background: #FFFFFF; border-radius: 12px; padding: 0 12px">
+                <sc-for list="{{pn.rows}}" as="r" hint-placeholder-count="2">
+                  <div style="height: 50px; border-top: {{r.sep}}; display: flex; align-items: center; gap: 8px">
+                    <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{r.a}}</span><span style="font-size: 12px; color: #5B4A72">{{r.b}}</span></span>
+                    <span style="font-size: 14px; font-weight: 700; color: {{r.ink}}">{{r.c}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Highlight slides, the list under it crossfades. Money tab, Events tab.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">3</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Radio choice</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #FFE4DD; color: #8A2E17; display: flex; align-items: center; font-size: 11px; font-weight: 700">Pop</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">250 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="background: #FFFFFF; border-radius: 14px; padding: 0 14px">
+          <sc-for list="{{radios}}" as="rd" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{rd.on}}" onClick="{{rd.pick}}" style="width: 100%; height: 50px; border: none; border-top: {{rd.sep}}; background: transparent; color: #2A1745; display: flex; align-items: center; gap: 12px; padding: 0; cursor: pointer; text-align: left">
+              <span style="width: 30px; height: 30px; border-radius: 9px; background: {{rd.tile}}; color: {{rd.ink}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">{{rd.letter}}</span>
+              <span style="flex: 1; font-size: 15px; font-weight: 600">{{rd.name}}</span>
+              <span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 11px; box-sizing: border-box; border: {{rd.bw}} solid {{rd.bc}}; transition: border-width 250ms cubic-bezier(.34,1.56,.64,1), border-color 150ms ease"></span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">The ring thickens into a filled dot with a little overshoot. Pay method, reminders.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">4</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Press feedback</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; font-size: 11px; font-weight: 700">CSS</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">90 / 350 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <span style="margin-bottom: 10px; text-align: center; font-size: 13px; font-weight: 600; color: #5B4A72">Press and hold any of these</span>
+        <button type="button" class="k-press" style="height: 48px; border-radius: 14px; border: none; background: #FF6B4A; color: #2A1745; font-size: 16px; font-weight: 700; cursor: pointer">Send invites</button>
+        <button type="button" class="k-press" style="margin-top: 8px; height: 40px; border-radius: 20px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Nudge Sam</button>
+        <div class="k-press" role="button" tabindex="0" style="margin-top: 8px; height: 52px; border-radius: 14px; background: #FFFFFF; padding: 0 12px; display: flex; align-items: center; gap: 10px; cursor: pointer">
+          <span style="width: 34px; height: 36px; border-radius: 9px; background: #FF6B4A; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">21</span>
+          <span style="flex: 1; font-size: 15px; font-weight: 600">Friendsgiving</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A89DBB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 L16 12 L9 19"></path></svg>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Everything tappable sinks to 95% on press and springs back on release.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">5</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Amount stepper</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; font-size: 11px; font-weight: 700">Settle</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">280 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span style="font-size: 13px; font-weight: 600; color: #5B4A72">Chip in for Marcus</span>
+          <div style="display: flex; align-items: center; gap: 16px">
+            <button type="button" class="k-press" onClick="{{minus}}" aria-label="Less" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; color: #2A1745; font-size: 24px; font-weight: 600; cursor: pointer; opacity: {{minusOp}}; transition: opacity 200ms ease">−</button>
+            <div style="width: 112px; height: 58px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums"><span class="{{amtCls}}">${{amt}}</span></div>
+            <button type="button" class="k-press" onClick="{{plus}}" aria-label="More" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: #2A1745; color: #FFFFFF; font-size: 24px; font-weight: 600; cursor: pointer">+</button>
+          </div>
+          <span style="font-size: 13px; color: #5B4A72">Pool would be <span class="{{poolCls}}" style="font-weight: 700; color: #2A1745">${{pool}}</span> of $200</span>
+        </div>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Numbers roll up or down in the direction you tapped. Chip in, add expense.</span>
+    </div>
+    <div style="min-height: 0; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 22px; height: 22px; border-radius: 11px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0">6</span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Text field focus</span>
+        <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; font-size: 11px; font-weight: 700">Settle</span>
+        <span style="font-size: 12px; font-weight: 600; color: #5B4A72; white-space: nowrap">200 ms</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; ">
+        <label class="fl" style="position: relative; display: block; height: 58px; background: #FFFFFF; border-radius: 14px; box-shadow: inset 0 0 0 2px #E9E2F2; cursor: text">
+          <input class="fl-in" type="text" placeholder=" " style="position: absolute; inset: 0; width: 100%; box-sizing: border-box; border: none; background: transparent; padding: 22px 14px 6px; font-size: 16px; font-weight: 600; color: #2A1745; outline: none; border-radius: 14px">
+          <span class="fl-lab" style="position: absolute; left: 14px; top: 19px; font-size: 16px; color: #8A7CA0; pointer-events: none">Event name</span>
+        </label>
+        <label class="fl" style="position: relative; display: block; margin-top: 10px; height: 58px; background: #FFFFFF; border-radius: 14px; box-shadow: inset 0 0 0 2px #E9E2F2; cursor: text">
+          <input class="fl-in" type="text" placeholder=" " value="Jordan’s place" style="position: absolute; inset: 0; width: 100%; box-sizing: border-box; border: none; background: transparent; padding: 22px 14px 6px; font-size: 16px; font-weight: 600; color: #2A1745; outline: none; border-radius: 14px">
+          <span class="fl-lab" style="position: absolute; left: 14px; top: 19px; font-size: 16px; color: #8A7CA0; pointer-events: none">Location</span>
+        </label>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Tap a field: the border goes plum and the label floats up out of the way.</span>
+    </div>
+    <div style="min-height: 0; grid-column: span 2; background: #FFFFFF; border-radius: 22px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="flex: 1; font-size: 15px; font-weight: 700">Two tiles moved to their own boards</span>
+      </div>
+      <div style="position: relative; flex: 1; min-height: 0; background: #F4F1F8; border-radius: 16px; overflow: hidden; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+        <a href="MotionTile.dc.html" style="min-height: 60px; box-sizing: border-box; padding: 10px 14px; border-radius: 14px; background: #FFFFFF; color: #2A1745; text-decoration: none; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Motion 19 · Tile pick</span>
+          <span style="font-size: 13px; line-height: 1.4; color: #5B4A72">Was “Date pills”. The pills are gone, and the two-per-row tiles took their place.</span>
+        </a>
+        <a href="MotionClaim.dc.html" style="min-height: 60px; box-sizing: border-box; padding: 10px 14px; border-radius: 14px; background: #FFFFFF; color: #2A1745; text-decoration: none; display: flex; flex-direction: column; justify-content: center; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Motion 20 · Claim an item</span>
+          <span style="font-size: 13px; line-height: 1.4; color: #5B4A72">The bring list is tiles now, so claiming is drawn on the real screen.</span>
+        </a>
+      </div>
+      <span style="font-size: 12.5px; line-height: 1.4; color: #5B4A72">Tiles 7 and 8 used to sit here. Press Play and tap one to open it.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.initial();
+  }
+  initial() {
+    return { s1: true, s2: false, r1: 0, r2: 0, seg: 0, radio: 'venmo', amt: 20, dir: 'up', stepRun: 0, date: 0, dateRun: 0, claimed: false, claimRun: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    function ab(n, a, b) { return n === 0 ? '' : (n % 2 ? a : b); }
+    function sw(key, runKey) {
+      var on = st[key];
+      return {
+        on: on, bg: on ? '#2A1745' : '#E2DAEE', left: on ? '22px' : '2px', squish: ab(st[runKey], 'sqA', 'sqB'),
+        toggle: function () { var u = {}; u[key] = !self.state[key]; u[runKey] = self.state[runKey] + 1; self.setState(u); }
+      };
+    }
+    function step(delta) {
+      var next = Math.max(5, Math.min(60, self.state.amt + delta));
+      if (next === self.state.amt) return;
+      self.setState({ amt: next, dir: delta > 0 ? 'up' : 'dn', stepRun: self.state.stepRun + 1 });
+    }
+    var stepCls = st.stepRun === 0 ? '' : ((st.dir === 'up' ? 'stUp' : 'stDn') + (st.stepRun % 2 ? 'A' : 'B'));
+    var panes = [
+      [['You owe Jordan', 'Groceries + decorations', '$18', '#2A1745'], ['Sam owes you', 'Pizza night', '$12', '#0B6E66']],
+      [['Jordan added Groceries', '4h ago · Friendsgiving', '$96', '#2A1745'], ['Sam paid you', 'Fri · Venmo', '$8', '#0B6E66']]
+    ];
+    var radios = [
+      { id: 'venmo', name: 'Venmo', letter: 'V', tile: '#2A1745', ink: '#FFFFFF' },
+      { id: 'cash', name: 'Cash App', letter: '$', tile: '#D6F3F0', ink: '#0B5E57' },
+      { id: 'zelle', name: 'Zelle', letter: 'Z', tile: '#E9E2F2', ink: '#2A1745' }
+    ];
+    var dates = [['SAT', '21', 'Sat, Nov 21'], ['SUN', '22', 'Sun, Nov 22'], ['FRI', '27', 'Fri, Nov 27'], ['SAT', '28', 'Sat, Nov 28']];
+    return {
+      resetAll: function () { self.setState(self.initial()); },
+      s1: sw('s1', 'r1'),
+      s2: sw('s2', 'r2'),
+      segLeft: st.seg === 0 ? '3px' : '50%',
+      segs: ['Balances', 'Activity'].map(function (l, i) {
+        return { label: l, on: st.seg === i, fg: st.seg === i ? '#2A1745' : '#5B4A72', pick: function () { self.setState({ seg: i }); } };
+      }),
+      panes: panes.map(function (rows, i) {
+        return { on: st.seg === i, rows: rows.map(function (r, j) { return { a: r[0], b: r[1], c: r[2], ink: r[3], sep: j === 0 ? 'none' : '1px solid #EFE9F5' }; }) };
+      }),
+      radios: radios.map(function (r, i) {
+        var on = st.radio === r.id;
+        return { name: r.name, letter: r.letter, tile: r.tile, ink: r.ink, on: on, bw: on ? '7px' : '2px', bc: on ? '#2A1745' : '#CDBFE3', sep: i === 0 ? 'none' : '1px solid #EFE9F5', pick: function () { self.setState({ radio: r.id }); } };
+      }),
+      amt: st.amt,
+      amtCls: stepCls,
+      pool: 140 + st.amt,
+      poolCls: stepCls,
+      minusOp: st.amt <= 5 ? 0.35 : 1,
+      minus: function () { step(-5); },
+      plus: function () { step(5); },
+      dates: dates.map(function (d, i) {
+        var on = st.date === i;
+        return { day: d[0], num: d[1], long: d[2], on: on, bg: on ? '#2A1745' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2A1745', cls: on ? ab(st.dateRun, 'bumpA', 'bumpB') : '',
+          pick: function () { if (self.state.date !== i) self.setState({ date: i, dateRun: self.state.dateRun + 1 }); } };
+      }),
+      claimed: st.claimed,
+      unclaimed: !st.claimed,
+      claimCount: st.claimed ? 5 : 4,
+      claimTick: ab(st.claimRun, 'k-tickA', 'k-tickB'),
+      claimFlash: st.claimed ? ab(st.claimRun, 'flashA', 'flashB') : '',
+      claim: function () { self.setState({ claimed: true, claimRun: self.state.claimRun + 1 }); },
+      unclaim: function () { self.setState({ claimed: false, claimRun: self.state.claimRun + 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* Rounds tokens for the design canvas, compiled from the Rounds design system's tokens.json. Do not edit by hand. */
+:root, [data-theme="light"] {
+  --plum: #2A1745;
+  --coral: #FF6B4A;
+  --sunny: #FFB000;
+  --mint: #00B3A4;
+  --lavender: #CDBFE3;
+  --bg: #F4F1F8;
+  --surface: #FFFFFF;
+  --fill: #E9E2F2;
+  --border: #EFE9F5;
+  --outline: rgba(255, 255, 255, 0);
+  --raised: var(--surface);
+  --text: var(--plum);
+  --text-muted: #5B4A72;
+  --text-subtle: #6B5F80;
+  --on-plum: #FFFFFF;
+  --on-plum-muted: var(--lavender);
+  --on-coral: var(--plum);
+  --on-sunny: var(--plum);
+  --on-mint: var(--plum);
+  --mint-tint: #D6F3F0;
+  --mint-ink: #0B5E57;
+  --coral-tint: #FFE4DD;
+  --coral-ink: #8A2E17;
+  --sunny-tint: #FFF1CC;
+  --sunny-ink: #6B4A00;
+  --danger: #B42318;
+  --on-danger: #FFFFFF;
+  --scrim: rgba(42, 23, 69, 0.35);
+  --shadow-control: 0 1px 3px rgba(42, 23, 69, 0.15);
+  --shadow-float: 0 10px 30px rgba(42, 23, 69, 0.2);
+}
+[data-theme="dark"] {
+  --plum: #7250D3;
+  --coral: #FF6B4A;
+  --sunny: #FFB000;
+  --mint: #00B3A4;
+  --lavender: #5C4792;
+  --bg: #140B22;
+  --surface: #20143A;
+  --fill: #34264F;
+  --border: #45356A;
+  --outline: var(--border);
+  --raised: #4A3A70;
+  --text: #F4EFFA;
+  --text-muted: #C0B3D7;
+  --text-subtle: #A99CC3;
+  --on-plum: #FFFFFF;
+  --on-plum-muted: #F0E9FC;
+  --on-coral: var(--bg);
+  --on-sunny: var(--bg);
+  --on-mint: var(--bg);
+  --mint-tint: #0D3A36;
+  --mint-ink: #7DE0D5;
+  --coral-tint: #4C2017;
+  --coral-ink: #FFB5A4;
+  --sunny-tint: #483600;
+  --sunny-ink: #FFD261;
+  --danger: #FF8A78;
+  --on-danger: var(--bg);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+  --button-lg: 54px;
+  --button-md: 44px;
+  --button-sm: 32px;
+  --icon-button: 36px;
+  --row-min: 56px;
+  --top-bar: 44px;
+  --tab-bar: 49px;
+  --icon-md: 24px;
+  --icon-sm: 18px;
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 64px;
+  --field-min: 58px;
+  --toast-min: 48px;
+  --chip-md: 28px;
+  --chip-sm: 24px;
+  --date-tile: 48px;
+  --date-tile-lg: 56px;
+  --switch-width: 51px;
+  --switch-height: 31px;
+  --content-max: 560px;
+  --ease-pop: cubic-bezier(.34,1.56,.64,1);
+  --ease-glide: cubic-bezier(.65,0,.35,1);
+  --ease-settle: cubic-bezier(.2,.8,.2,1);
+  --duration-press: 90ms;
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+  --duration-slow: 700ms;
+  --duration-stagger: 60ms;
+  --duration-loader: 900ms;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+.wordmark-lg { font-family: var(--font-display); font-size: 56px; line-height: 56px; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: 'opsz' 56 }
+.wordmark-sm { font-family: var(--font-display); font-size: 20px; line-height: 20px; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: 'opsz' 20 }
+.large-title { font-family: var(--font-sans); font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em }
+.title-1 { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em }
+.title-2 { font-family: var(--font-sans); font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.01em }
+.headline { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 600 }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 400 }
+.body-strong { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600 }
+.callout { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 400 }
+.callout-strong { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600 }
+.footnote { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400 }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600 }
+.overline { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400 }
+.caption-strong { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600 }
+.micro { font-family: var(--font-sans); font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.04em }
+.amount { font-family: var(--font-sans); font-size: 48px; line-height: 52px; font-weight: 700; letter-spacing: -0.03em }
+.date-day-lg { font-family: var(--font-sans); font-size: 24px; line-height: 24px; font-weight: 700 }
+.date-day { font-family: var(--font-sans); font-size: 20px; line-height: 20px; font-weight: 700 }

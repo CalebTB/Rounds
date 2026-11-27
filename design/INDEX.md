@@ -1,0 +1,253 @@
+# Design index
+
+Generated from `design/index.json`. One row per board, grouped by the sprint that builds it.
+Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
+
+## Sprint 0 · Foundations
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 3 · Curves, timing + loader | `design/motion/MotionSystem.dc.html` |  |
+| Motion 9 · Tabs + bell | `design/motion/MotionNav.dc.html` |  |
+| Motion 10 · Screen transitions + sheets | `design/motion/MotionPush.dc.html` |  |
+| Motion 11 · Little things: controls | `design/motion/KitControls.dc.html` | Kit of small control motions. Build each tile with the component that uses it. |
+| Motion 12 · Little things: feedback | `design/motion/KitFeedback.dc.html` | Kit of feedback motions. Build each tile with the component that uses it. |
+| Motion 13 · Little things: ambient + loading | `design/motion/KitAmbient.dc.html` | Kit of ambient and loading motions. Build each tile when its screen arrives. |
+| Motion 15 · More little things | `design/motion/KitMore.dc.html` | Kit. Build each tile when its screen arrives. |
+
+## Sprint 1 · Crew and invites
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Crew tab | `design/screens/light/MvpCrew.dc.html` |  |
+| Invite to group | `design/screens/light/MvpCrewInvite.dc.html` | December builds the code, Copy and Share. The link, QR and Text it come in sprint 13. |
+| Crew tab · Just you | `design/screens/light/MvpCrewSolo.dc.html` |  |
+| Join or start a group | `design/screens/light/MvpGroup.dc.html` |  |
+| Join or start a group · Code didn’t work | `design/screens/light/MvpGroupBadCode.dc.html` |  |
+| Join or start a group · Starting one | `design/screens/light/MvpGroupNew.dc.html` |  |
+| Home · New group, just you | `design/screens/light/MvpHomeNew.dc.html` |  |
+| Home · Friends in, no plans yet | `design/screens/light/MvpHomeNewJoined.dc.html` |  |
+| Your profile | `design/screens/light/MvpProfile.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 23 · First arrival on Home | `design/motion/MotionArrive.dc.html` |  |
+
+## Sprint 2 · Events and RSVP
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Create event | `design/screens/light/MvpCreate.dc.html` |  |
+| Create event · Empty | `design/screens/light/MvpCreateEmpty.dc.html` |  |
+| Create event · Where | `design/screens/light/MvpCreateWhere.dc.html` |  |
+| Edit event | `design/screens/light/MvpEdit.dc.html` |  |
+| Event detail | `design/screens/light/MvpEvent.dc.html` |  |
+| Event detail · Host menu | `design/screens/light/MvpEventMenu.dc.html` |  |
+| Events tab | `design/screens/light/MvpEvents.dc.html` |  |
+| Events tab · Nothing planned | `design/screens/light/MvpEventsEmpty.dc.html` |  |
+| Home | `design/screens/light/MvpHome.dc.html` | December builds Up next only. Coming up, the birthday row, balances and the bell come in sprints 5, 6, 8 and 10. |
+| Home · Couldn’t load | `design/screens/light/MvpHomeError.dc.html` |  |
+| Home · Loading | `design/screens/light/MvpHomeLoading.dc.html` |  |
+| Home · Offline | `design/screens/light/MvpHomeOffline.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 5 · RSVP pick | `design/motion/MotionRsvp.dc.html` | Also serves poll votes (sprint 7) and the Secret Santa sign-up (sprint 3). |
+| Motion 14 · Card → event page | `design/motion/MotionCard.dc.html` |  |
+
+## Sprint 3 · Secret Santa
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Secret Santa · Are you in? | `design/screens/light/MvpSanta.dc.html` |  |
+| Secret Santa · Draw confirmation | `design/screens/light/MvpSantaDraw.dc.html` |  |
+| Event detail · With Secret Santa | `design/screens/light/MvpSantaEvent.dc.html` |  |
+| Secret Santa · Host setup | `design/screens/light/MvpSantaHost.dc.html` |  |
+| Secret Santa · You’re in | `design/screens/light/MvpSantaIn.dc.html` |  |
+| Secret Santa · Adding a link | `design/screens/light/MvpSantaInEdit.dc.html` |  |
+| Secret Santa · Your match, hidden | `design/screens/light/MvpSantaMatch.dc.html` |  |
+| Secret Santa · Add a pair | `design/screens/light/MvpSantaPair.dc.html` |  |
+| Secret Santa · Your match, revealed | `design/screens/light/MvpSantaRevealed.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 8 · Secret Santa reveal | `design/motion/MotionSanta.dc.html` |  |
+| Motion 19 · Tile pick | `design/motion/MotionTile.dc.html` | First used by the person tiles in Secret Santa; also Repeats (sprint 5) and reminder times (sprint 11). |
+| Motion 24 · Drawing names | `design/motion/MotionDraw.dc.html` |  |
+
+## Sprint 4 · Sign-in for real
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Check your email | `design/screens/light/MvpCode.dc.html` |  |
+| Check your email · Expired | `design/screens/light/MvpCodeExpired.dc.html` |  |
+| Check your email · Wrong code | `design/screens/light/MvpCodeWrong.dc.html` |  |
+| Sign in · Email | `design/screens/light/MvpEmail.dc.html` |  |
+| Sign in · Invalid email | `design/screens/light/MvpEmailError.dc.html` |  |
+| Sign in · Too many tries | `design/screens/light/MvpEmailLimit.dc.html` |  |
+| Sign in · Log in | `design/screens/light/MvpLogin.dc.html` |  |
+| Signed out unexpectedly | `design/screens/light/MvpSysSignedOut.dc.html` | Not placed in the Sprint Plan; put with sign-in. |
+| Welcome | `design/screens/light/MvpWelcome.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 4 · Code entry | `design/motion/MotionCode.dc.html` |  |
+
+## Sprint 5 · Events, finished
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Create event · Repeats | `design/screens/light/MvpCreateRepeats.dc.html` |  |
+| Create event · Repeats, custom | `design/screens/light/MvpCreateRepeatsCustom.dc.html` |  |
+| Edit event · Cancel confirmation | `design/screens/light/MvpEditCancel.dc.html` |  |
+| Event detail · Cancelled | `design/screens/light/MvpEventCancelled.dc.html` |  |
+| Past event | `design/screens/light/MvpEventPast.dc.html` |  |
+| Events tab · Past | `design/screens/light/MvpEventsPast.dc.html` |  |
+| Guest list | `design/screens/light/MvpGuests.dc.html` |  |
+
+## Sprint 6 · Pushes and the bell
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Notifications | `design/screens/light/MvpInbox.dc.html` |  |
+| Notifications · Nothing yet | `design/screens/light/MvpInboxEmpty.dc.html` |  |
+| Allow notifications | `design/screens/light/MvpNotify.dc.html` |  |
+
+## Sprint 7 · Find a date
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| New event · Set a date or poll | `design/screens/light/MvpNew.dc.html` |  |
+| Find a date · Vote | `design/screens/light/MvpPoll.dc.html` |  |
+| Find a date · Everyone’s answers | `design/screens/light/MvpPollGrid.dc.html` |  |
+| Find a date · Everyone’s answers, 5 days | `design/screens/light/MvpPollGridFive.dc.html` |  |
+| Find a date · Host picks | `design/screens/light/MvpPollHost.dc.html` |  |
+| Find a date · Start a poll | `design/screens/light/MvpPollNew.dc.html` |  |
+| Find a date · Empty | `design/screens/light/MvpPollNewEmpty.dc.html` |  |
+| Find a date · Confirm the day | `design/screens/light/MvpPollPick.dc.html` |  |
+| Find a date · Date set | `design/screens/light/MvpPollSet.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 22 · Poll becomes the event | `design/motion/MotionPoll.dc.html` |  |
+
+## Sprint 8 · Crew and birthdays, finished
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Invite to group · New link | `design/screens/light/MvpCrewInviteNew.dc.html` |  |
+| Manage group · Owner | `design/screens/light/MvpManage.dc.html` |  |
+| Manage group · Leave confirmation | `design/screens/light/MvpManageLeave.dc.html` |  |
+| Manage group · Member | `design/screens/light/MvpManageMember.dc.html` |  |
+| Manage group · Owner, photo added | `design/screens/light/MvpManagePhoto.dc.html` |  |
+| Manage group · Remove a member | `design/screens/light/MvpManageRemove.dc.html` |  |
+| Manage group · Transfer ownership | `design/screens/light/MvpManageTransfer.dc.html` |  |
+| Member profile | `design/screens/light/MvpMember.dc.html` |  |
+| Member profile · Block confirmation | `design/screens/light/MvpMemberBlock.dc.html` |  |
+| Member profile · Blocked | `design/screens/light/MvpMemberBlocked.dc.html` |  |
+| Member profile · More menu | `design/screens/light/MvpMemberMenu.dc.html` |  |
+| Member profile · No pay links, all square | `design/screens/light/MvpMemberNoPay.dc.html` |  |
+
+## Sprint 9 · Event chat
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Event chat | `design/screens/light/MvpChat.dc.html` |  |
+| Event chat · After the event | `design/screens/light/MvpChatAfter.dc.html` |  |
+| Event chat · Delete confirmation | `design/screens/light/MvpChatDelete.dc.html` |  |
+| Event chat · No messages yet | `design/screens/light/MvpChatEmpty.dc.html` |  |
+| Event chat · Message not sent | `design/screens/light/MvpChatFailed.dc.html` |  |
+| Event chat · Tap a friend’s message | `design/screens/light/MvpChatMenu.dc.html` |  |
+| Event chat · Tap your own message | `design/screens/light/MvpChatMenuOwn.dc.html` |  |
+| Event chat · Muted | `design/screens/light/MvpChatMuted.dc.html` |  |
+| Event chat · Offline | `design/screens/light/MvpChatOffline.dc.html` |  |
+| Event chat · Report confirmation | `design/screens/light/MvpChatReport.dc.html` |  |
+| Event chat · Reported | `design/screens/light/MvpChatReported.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 21 · Send a message | `design/motion/MotionChat.dc.html` |  |
+
+## Sprint 10 · Money
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Expense | `design/screens/light/MvpExpense.dc.html` |  |
+| Add expense · Pick the event | `design/screens/light/MvpExpenseEvent.dc.html` |  |
+| Expense · You paid | `design/screens/light/MvpExpenseMine.dc.html` |  |
+| Add expense | `design/screens/light/MvpExpenseNew.dc.html` |  |
+| Add expense · Empty | `design/screens/light/MvpExpenseNewEmpty.dc.html` |  |
+| Add expense · Your pay links | `design/screens/light/MvpExpensePayLinks.dc.html` |  |
+| Money tab | `design/screens/light/MvpMoney.dc.html` |  |
+| Money tab · No costs yet | `design/screens/light/MvpMoneyEmpty.dc.html` |  |
+| Money tab · All square | `design/screens/light/MvpMoneySquare.dc.html` |  |
+| Owed to you | `design/screens/light/MvpOwed.dc.html` |  |
+| Owed to you · Nudged | `design/screens/light/MvpOwedNudged.dc.html` |  |
+| Pay links | `design/screens/light/MvpPay.dc.html` |  |
+| Settle up | `design/screens/light/MvpSettle.dc.html` |  |
+| Settle up · Marked paid | `design/screens/light/MvpSettlePaid.dc.html` |  |
+| Settle up · Zelle copied | `design/screens/light/MvpSettleZelle.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 6 · Mark as paid → All square | `design/motion/MotionPaid.dc.html` |  |
+| Motion 16 · Add an expense | `design/motion/MotionExpense.dc.html` |  |
+
+## Sprint 11 · You
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Calendar feed | `design/screens/light/MvpCalFeed.dc.html` |  |
+| Calendar feed · New link | `design/screens/light/MvpCalFeedNew.dc.html` |  |
+| Settings | `design/screens/light/MvpSettings.dc.html` |  |
+| Settings · Delete account | `design/screens/light/MvpSettingsDelete.dc.html` |  |
+| Settings · Scrolled to the end | `design/screens/light/MvpSettingsEnd.dc.html` |  |
+| Settings · Pushes off on the phone | `design/screens/light/MvpSettingsOff.dc.html` |  |
+| Settings · Sign out | `design/screens/light/MvpSettingsSignOut.dc.html` |  |
+| Your profile | `design/screens/light/MvpYou.dc.html` |  |
+| Your profile · Edit | `design/screens/light/MvpYouEdit.dc.html` |  |
+
+## Sprint 12 · Bring list
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Bring list | `design/screens/light/MvpBring.dc.html` |  |
+| Bring list · Nothing yet | `design/screens/light/MvpBringEmpty.dc.html` |  |
+| Bring list · Host | `design/screens/light/MvpBringHost.dc.html` |  |
+| Bring list · You claimed one | `design/screens/light/MvpBringMine.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 20 · Claim an item | `design/motion/MotionClaim.dc.html` |  |
+
+## Sprint 13 · Getting in, finished
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Invite link | `design/screens/light/MvpInvite.dc.html` |  |
+| Invite link · Check your email | `design/screens/light/MvpInviteCode.dc.html` |  |
+| Invite link · Email | `design/screens/light/MvpInviteEmail.dc.html` |  |
+| Invite link · Expired | `design/screens/light/MvpInviteExpired.dc.html` |  |
+| Invite link · Already a member | `design/screens/light/MvpInviteMember.dc.html` |  |
+| Invite link · Your profile | `design/screens/light/MvpInviteProfile.dc.html` |  |
+| Invite link · Make your account | `design/screens/light/MvpInviteSheet.dc.html` |  |
+| Web invite page | `design/screens/light/MvpWebInvite.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 1 · Launch → Welcome (first open) | `design/motion/MotionLaunch.dc.html` |  |
+| Motion 2 · Launch → Home (cold start only) | `design/motion/MotionReturn.dc.html` |  |
+
+## Sprint 15 · Release
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| No connection at launch | `design/screens/light/MvpSysOffline.dc.html` | Not placed in the Sprint Plan; put with Release. |
+| Update required | `design/screens/light/MvpSysUpdate.dc.html` | Not placed in the Sprint Plan; put with Release. |
+
+## Dark
+
+Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.
+Sprint 14 checks each one. Boards that exist only in dark:
+
+- `design/screens/dark/DarkPalette.dc.html`

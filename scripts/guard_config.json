@@ -1,0 +1,8 @@
+{
+ "_about": "Limits for scripts/check_dart.py. Change a limit here, in one place.",
+ "max_lines": 400,
+ "generated_suffixes": [".g.dart", ".freezed.dart", ".gr.dart", ".mocks.dart"],
+ "generated_prefixes": ["lib/l10n/generated/", "lib/core/theme/generated/"],
+ "values_allowed_in": ["lib/core/theme/", "test/", "integration_test/", "tool/"],
+ "strings_allowed_in": ["lib/l10n/", "lib/core/config/", "test/", "integration_test/", "tool/"]
+}

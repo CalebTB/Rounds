@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — screen transition motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+@keyframes pInFwdA{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pInFwdB{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pInBackA{from{transform:translateX(-30%);filter:brightness(.85)}to{transform:none;filter:brightness(1)}}
+@keyframes pInBackB{from{transform:translateX(-30%);filter:brightness(.85)}to{transform:none;filter:brightness(1)}}
+@keyframes pOutFwd{from{transform:none;filter:brightness(1)}to{transform:translateX(-30%);filter:brightness(.85)}}
+@keyframes pOutBack{from{transform:none}to{transform:translateX(100%)}}
+.p-inFwdA{animation:pInFwdA 450ms cubic-bezier(.65,0,.35,1) both}
+.p-inFwdB{animation:pInFwdB 450ms cubic-bezier(.65,0,.35,1) both}
+.p-inBackA{animation:pInBackA 400ms cubic-bezier(.65,0,.35,1) both}
+.p-inBackB{animation:pInBackB 400ms cubic-bezier(.65,0,.35,1) both}
+.p-outFwd{animation:pOutFwd 450ms cubic-bezier(.65,0,.35,1) both}
+.p-outBack{animation:pOutBack 400ms cubic-bezier(.65,0,.35,1) both}
+@keyframes pRise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.p-r{animation:pRise 350ms cubic-bezier(.2,.8,.2,1) both}
+.p-still .p-r{animation:none}
+@keyframes shBackIn{from{transform:none;border-radius:0;filter:brightness(1)}to{transform:translateY(10px) scale(.92);border-radius:16px;filter:brightness(.7)}}
+@keyframes shBackOut{from{transform:translateY(10px) scale(.92);border-radius:16px;filter:brightness(.7)}to{transform:none;border-radius:0;filter:brightness(1)}}
+.sh-bin{animation:shBackIn 450ms cubic-bezier(.65,0,.35,1) both}
+.sh-bout{animation:shBackOut 350ms cubic-bezier(.65,0,.35,1) both}
+@keyframes shUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes shDown{from{transform:none}to{transform:translateY(100%)}}
+.sh-up{animation:shUp 450ms cubic-bezier(.65,0,.35,1) both}
+.sh-down{animation:shDown 350ms cubic-bezier(.65,0,.35,1) both}
+
+</style>
+</helmet>
+<div style="width: 780px; height: 844px; display: flex; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif">
+
+  <div style="position: relative; width: 390px; height: 844px; flex-shrink: 0; background: #000000; overflow: hidden">
+    <div class="{{stageCls}}" style="position: absolute; inset: 0; overflow: hidden; background: #F4F1F8; color: #2A1745; transform-origin: 50% 0">
+      <sc-if value="{{hasOut}}" hint-placeholder-val="{{false}}">
+        <div class="p-still {{outCls}}" style="position: absolute; inset: 0; z-index: {{outZ}}; background: {{outBg}}; pointer-events: none; box-shadow: -10px 0 30px rgba(42,23,69,0.15)">
+        <sc-if value="{{outL.s0}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 54px 24px 40px; display: flex; flex-direction: column; color: #FFFFFF">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+            <svg width="140" height="140" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="34" fill="#FFFFFF"></circle><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#2A1745"></path></svg>
+            <span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 50px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">rounds</span>
+            <p style="margin: 0; max-width: 270px; text-align: center; font-size: 17px; line-height: 1.45; color: #CDBFE3">Plans, birthdays and who owes who, for your whole crew in one place.</p>
+          </div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #FF6B4A; color: #2A1745; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 0ms">Get started</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{outL.s1}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">What’s your number?</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">It’s how friends find you, and how you sign in. No passwords.</p>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 180ms"><span style="font-size: 17px; font-weight: 600; color: #5B4A72">+1</span><span style="width: 1px; height: 24px; background: #E9E2F2"></span><span style="font-size: 18px; font-weight: 600">(256) 555-0142</span></div>
+          <div style="flex: 1"></div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #2A1745; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 240ms">Send code</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{outL.s2}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">What should friends call you?</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">Add your birthday so your groups never miss it.</p>
+          <div class="p-r" style="margin-bottom: 16px; display: flex; align-items: center; gap: 14px; animation-delay: 180ms">
+            <span style="width: 64px; height: 64px; border-radius: 32px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700">C</span>
+            <span style="font-size: 15px; font-weight: 600">Add a photo</span>
+          </div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 220ms"><span style="font-size: 14px; color: #5B4A72; width: 70px">Name</span><span style="font-size: 17px; font-weight: 600">Caleb</span></div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 260ms"><span style="font-size: 14px; color: #5B4A72; width: 70px">Birthday</span><span style="font-size: 17px; font-weight: 600; color: #A89DBB">Month · Day</span></div>
+          <div style="flex: 1"></div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #2A1745; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 300ms">Continue</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{outL.s3}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">How do friends pay you back?</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">Rounds opens your app with the amount filled in. We never touch the money.</p>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 180ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">V</span><span style="flex: 1; font-size: 16px; font-weight: 600">Venmo</span><span style="font-size: 14px; color: #0B5E57; font-weight: 600">@caleb</span></div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 220ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">$</span><span style="flex: 1; font-size: 16px; font-weight: 600">Cash App</span><span style="font-size: 14px; color: #5B4A72">Add</span></div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 260ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #E9E2F2; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Z</span><span style="flex: 1; font-size: 16px; font-weight: 600">Zelle</span><span style="font-size: 14px; color: #5B4A72">Add</span></div>
+          <div style="flex: 1"></div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #2A1745; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 300ms">Continue</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{outL.s4}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">Find your crew</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">Join a group a friend invited you to, or start your own.</p>
+          <div class="p-r" style="background: #FF6B4A; border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 180ms">
+            <span style="width: 48px; height: 48px; border-radius: 14px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">U</span>
+            <span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 700">The Usuals</span><span style="font-size: 13px; font-weight: 500">Jordan invited you · 8 friends</span></span>
+          </div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 220ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">+</span><span style="font-size: 16px; font-weight: 600">Start a new group</span></div>
+          <div style="flex: 1"></div>
+          <a href="HomeList.dc.html" class="p-r" style="height: 54px; border-radius: 16px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none; animation-delay: 300ms">Join The Usuals</a>
+        </div>
+        </sc-if>
+        </div>
+      </sc-if>
+      <div class="{{inCls}}" style="position: absolute; inset: 0; z-index: 2; background: {{inBg}}; box-shadow: -10px 0 30px rgba(42,23,69,0.15)">
+        <sc-if value="{{inL.s0}}" hint-placeholder-val="{{true}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 54px 24px 40px; display: flex; flex-direction: column; color: #FFFFFF">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+            <svg width="140" height="140" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="34" fill="#FFFFFF"></circle><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#2A1745"></path></svg>
+            <span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 50px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">rounds</span>
+            <p style="margin: 0; max-width: 270px; text-align: center; font-size: 17px; line-height: 1.45; color: #CDBFE3">Plans, birthdays and who owes who, for your whole crew in one place.</p>
+          </div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #FF6B4A; color: #2A1745; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 0ms">Get started</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{inL.s1}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">What’s your number?</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">It’s how friends find you, and how you sign in. No passwords.</p>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 180ms"><span style="font-size: 17px; font-weight: 600; color: #5B4A72">+1</span><span style="width: 1px; height: 24px; background: #E9E2F2"></span><span style="font-size: 18px; font-weight: 600">(256) 555-0142</span></div>
+          <div style="flex: 1"></div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #2A1745; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 240ms">Send code</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{inL.s2}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">What should friends call you?</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">Add your birthday so your groups never miss it.</p>
+          <div class="p-r" style="margin-bottom: 16px; display: flex; align-items: center; gap: 14px; animation-delay: 180ms">
+            <span style="width: 64px; height: 64px; border-radius: 32px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700">C</span>
+            <span style="font-size: 15px; font-weight: 600">Add a photo</span>
+          </div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 220ms"><span style="font-size: 14px; color: #5B4A72; width: 70px">Name</span><span style="font-size: 17px; font-weight: 600">Caleb</span></div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 260ms"><span style="font-size: 14px; color: #5B4A72; width: 70px">Birthday</span><span style="font-size: 17px; font-weight: 600; color: #A89DBB">Month · Day</span></div>
+          <div style="flex: 1"></div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #2A1745; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 300ms">Continue</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{inL.s3}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">How do friends pay you back?</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">Rounds opens your app with the amount filled in. We never touch the money.</p>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 180ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">V</span><span style="flex: 1; font-size: 16px; font-weight: 600">Venmo</span><span style="font-size: 14px; color: #0B5E57; font-weight: 600">@caleb</span></div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 220ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #D6F3F0; color: #0B5E57; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">$</span><span style="flex: 1; font-size: 16px; font-weight: 600">Cash App</span><span style="font-size: 14px; color: #5B4A72">Add</span></div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 260ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #E9E2F2; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">Z</span><span style="flex: 1; font-size: 16px; font-weight: 600">Zelle</span><span style="font-size: 14px; color: #5B4A72">Add</span></div>
+          <div style="flex: 1"></div>
+          <button type="button" class="p-r" onClick="{{next}}" style="height: 54px; border-radius: 16px; border: none; background: #2A1745; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer; animation-delay: 300ms">Continue</button>
+        </div>
+        </sc-if>
+        <sc-if value="{{inL.s4}}" hint-placeholder-val="{{false}}">
+        <div style="height: 100%; box-sizing: border-box; padding: 98px 20px 34px; display: flex; flex-direction: column">
+          <h1 class="p-r" style="margin: 12px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; animation-delay: 100ms">Find your crew</h1>
+          <p class="p-r" style="margin: 0 0 22px; font-size: 16px; line-height: 1.45; color: #5B4A72; animation-delay: 140ms">Join a group a friend invited you to, or start your own.</p>
+          <div class="p-r" style="background: #FF6B4A; border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 180ms">
+            <span style="width: 48px; height: 48px; border-radius: 14px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700">U</span>
+            <span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 700">The Usuals</span><span style="font-size: 13px; font-weight: 500">Jordan invited you · 8 friends</span></span>
+          </div>
+          <div class="p-r" style="height: 56px; box-sizing: border-box; background: #FFFFFF; border-radius: 14px; padding: 0 16px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; animation-delay: 220ms"><span style="width: 34px; height: 34px; border-radius: 10px; background: #F4F1F8; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">+</span><span style="font-size: 16px; font-weight: 600">Start a new group</span></div>
+          <div style="flex: 1"></div>
+          <a href="HomeList.dc.html" class="p-r" style="height: 54px; border-radius: 16px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none; animation-delay: 300ms">Join The Usuals</a>
+        </div>
+        </sc-if>
+      </div>
+      <div style="position: absolute; left: 0; right: 0; top: 54px; height: 44px; z-index: 4; padding: 0 16px; display: flex; align-items: center; gap: 14px; opacity: {{navOpacity}}; pointer-events: {{navPointer}}; transition: opacity 250ms ease 120ms">
+        <button type="button" onClick="{{back}}" aria-label="Back" style="width: 36px; height: 36px; margin-left: -6px; border: none; background: transparent; color: #2A1745; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 L8 12 L15 19"></path></svg>
+        </button>
+        <div aria-hidden="true" style="flex: 1; height: 5px; border-radius: 3px; background: #E2DAEE; overflow: hidden">
+          <div style="width: {{progress}}; height: 5px; border-radius: 3px; background: #FF6B4A; transition: width 450ms cubic-bezier(.65,0,.35,1)"></div>
+        </div>
+        <span style="width: 36px; text-align: right; font-size: 13px; font-weight: 600; color: #5B4A72">{{stepLabel}}</span>
+      </div>
+    </div>
+
+    <sc-if value="{{sheetOn}}" hint-placeholder-val="{{false}}">
+      <div class="{{sheetCls}}" role="dialog" aria-label="New event" style="position: absolute; left: 0; right: 0; bottom: 0; top: 64px; z-index: 10; background: #F4F1F8; border-radius: 16px 16px 0 0; padding: 8px 16px 34px; box-sizing: border-box; display: flex; flex-direction: column; color: #2A1745">
+        <span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #CDBFE3"></span>
+        <div style="height: 48px; display: flex; align-items: center; justify-content: space-between">
+          <button type="button" onClick="{{closeSheet}}" style="border: none; background: transparent; color: #2A1745; font-size: 17px; cursor: pointer; padding: 0">Cancel</button>
+          <span style="font-size: 17px; font-weight: 700">New event</span>
+          <span style="width: 52px"></span>
+        </div>
+        <span style="margin: 8px 4px 12px; font-size: 14px; color: #5B4A72">in The Usuals · pick a template</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="height: 110px; border-radius: 18px; background: #FFFFFF; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 36px; height: 36px; border-radius: 10px; background: #E9E2F2"></span><span style="font-size: 16px; font-weight: 700">Hangout</span></div>
+          <div style="height: 110px; border-radius: 18px; background: #FFF1CC; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FFB000"></span><span style="font-size: 16px; font-weight: 700">Birthday</span></div>
+          <div style="height: 110px; border-radius: 18px; background: #D6F3F0; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 36px; height: 36px; border-radius: 10px; background: #00B3A4"></span><span style="font-size: 16px; font-weight: 700">Secret Santa</span></div>
+          <div style="height: 110px; border-radius: 18px; background: #FFE4DD; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between"><span style="width: 36px; height: 36px; border-radius: 10px; background: #FF6B4A"></span><span style="font-size: 16px; font-weight: 700">Trip</span></div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 54px 30px 34px; display: flex; flex-direction: column">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 10 · Everywhere</span>
+    <h1 style="margin: 6px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Screen transitions</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B4A72">Step through onboarding, then open a sheet.</p>
+
+    <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px">
+      <button type="button" onClick="{{next}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #2A1745; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Next</button>
+      <button type="button" onClick="{{back}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Back</button>
+      <button type="button" onClick="{{openSheet}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Open sheet</button>
+      <button type="button" onClick="{{reset}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Reset</button>
+    </div>
+
+    <h2 style="margin: 22px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">What moves</h2>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{specs}}" as="s" hint-placeholder-count="6">
+        <div style="min-height: 40px; padding: 7px 0; box-sizing: border-box; border-top: {{s.sep}}; display: flex; align-items: center; gap: 10px">
+          <span style="flex: 1; font-size: 14px; line-height: 1.35">{{s.what}}</span>
+          <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: {{s.tint}}; color: {{s.ink}}; display: flex; align-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0">{{s.curve}}</span>
+          <span style="width: 54px; text-align: right; font-size: 13px; font-weight: 600; color: #5B4A72; flex-shrink: 0">{{s.ms}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <h2 style="margin: 20px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">Build notes</h2>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+        <div style="padding: 10px 0; border-top: {{n.sep}}; display: flex; gap: 10px">
+          <span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 4px; background: {{n.dot}}; flex-shrink: 0"></span>
+          <span style="font-size: 14px; line-height: 1.45">{{n.text}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":780,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: 0, prev: null, dir: 'fwd', run: 0, sheet: 'closed', sheetRuns: 0 };
+    this.timers = [];
+  }
+  renderVals() {
+    var self = this;
+    var LAST = 4;
+    var SPECS = [
+      ['Next screen slides in', 'Glide', '450 ms'],
+      ['Old screen drifts left, dims', 'Glide', '450 ms'],
+      ['Back reverses it', 'Glide', '400 ms'],
+      ['Title + fields rise in', 'Settle', '40 ms apart'],
+      ['Progress bar grows', 'Glide', '450 ms'],
+      ['Sheet up, screen sinks back', 'Glide', '450 ms']
+    ];
+    var NOTES = [
+      'This is the standard iOS push, so swiping from the left edge to go back works for free.',
+      'The back button and progress bar stay put while screens slide under them.',
+      'Sheets are for things you can cancel. Pushes are for going deeper.'
+    ];
+
+    var curveTint = { Pop: ['#FFE4DD', '#8A2E17'], Glide: ['#E9E2F2', '#2A1745'], Settle: ['#D6F3F0', '#0B5E57'], Fade: ['#FFF1CC', '#6B4A00'] };
+    var dots = ['#FF6B4A', '#00B3A4', '#FFB000', '#2A1745'];
+    var specList = SPECS.map(function (s, i) {
+      var t = curveTint[s[1]];
+      return { what: s[0], curve: s[1], ms: s[2], tint: t[0], ink: t[1], sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+    });
+    var noteList = NOTES.map(function (t, i) {
+      return { text: t, dot: dots[i % 4], sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+    });
+
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function go(to, dir) {
+      var st = self.state;
+      if (to < 0 || to > LAST || to === st.idx || st.sheet !== 'closed') return;
+      self.setState({ prev: st.idx, idx: to, dir: dir, run: st.run + 1 });
+      var run = st.run + 1;
+      later(function () { if (self.state.run === run) self.setState({ prev: null }); }, 460);
+    }
+    var st = this.state;
+    var bgs = ['#2A1745', '#F4F1F8', '#F4F1F8', '#F4F1F8', '#F4F1F8'];
+    function flags(n) { var o = {}; for (var i = 0; i <= LAST; i++) o['s' + i] = n === i; return o; }
+    var ab = st.run % 2 ? 'A' : 'B';
+    return {
+      inL: flags(st.idx),
+      outL: flags(st.prev),
+      hasOut: st.prev !== null,
+      inBg: bgs[st.idx],
+      outBg: st.prev === null ? 'transparent' : bgs[st.prev],
+      inCls: st.run === 0 ? '' : (st.dir === 'fwd' ? 'p-inFwd' + ab : 'p-inBack' + ab),
+      outCls: st.dir === 'fwd' ? 'p-outFwd' : 'p-outBack',
+      outZ: st.dir === 'fwd' ? 1 : 3,
+      navOpacity: st.idx === 0 ? 0 : 1,
+      navPointer: st.idx === 0 ? 'none' : 'auto',
+      progress: (st.idx / LAST * 100) + '%',
+      stepLabel: st.idx === 0 ? '' : (st.idx + '/' + LAST),
+      stageCls: st.sheet === 'open' ? 'sh-bin' : (st.sheet === 'closing' ? 'sh-bout' : ''),
+      sheetOn: st.sheet !== 'closed',
+      sheetCls: st.sheet === 'closing' ? 'sh-down' : 'sh-up',
+      next: function () { go(self.state.idx + 1, 'fwd'); },
+      back: function () { go(self.state.idx - 1, 'back'); },
+      openSheet: function () { if (self.state.sheet === 'closed') self.setState({ sheet: 'open' }); },
+      closeSheet: function () {
+        if (self.state.sheet !== 'open') return;
+        self.setState({ sheet: 'closing' });
+        later(function () { self.setState({ sheet: 'closed' }); }, 360);
+      },
+      reset: function () { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; self.setState({ idx: 0, prev: null, dir: 'fwd', run: 0, sheet: 'closed' }); },
+      specs: specList,
+      notes: noteList
+    };
+  }
+}
+</script>
+</body>
+</html>

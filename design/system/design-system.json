@@ -1,0 +1,77 @@
+{
+ "v": 3,
+ "assetGroups": {
+  "Logos": {
+   "files": {
+    "rounds-app-icon.svg": {
+     "blob": "ef5792dd66fe4a51d1350e11185712e3",
+     "name": "rounds-app-icon.svg",
+     "size": 459,
+     "type": "image/svg+xml"
+    },
+    "rounds-lockup-on-plum.svg": {
+     "blob": "d98bc626ef22693a4bad2614940ee9f9",
+     "name": "rounds-lockup-on-plum.svg",
+     "size": 3969,
+     "type": "image/svg+xml"
+    },
+    "rounds-lockup.svg": {
+     "blob": "c744377b94b1a18e69c9749d439894b8",
+     "name": "rounds-lockup.svg",
+     "size": 3898,
+     "type": "image/svg+xml"
+    },
+    "rounds-mark.svg": {
+     "blob": "3d456fa1d3aaad09517fdd3be52113f3",
+     "name": "rounds-mark.svg",
+     "size": 338,
+     "type": "image/svg+xml"
+    },
+    "rounds-stacked-on-plum.svg": {
+     "blob": "47e9f563b5ac3feb28137d0d74464173",
+     "name": "rounds-stacked-on-plum.svg",
+     "size": 3973,
+     "type": "image/svg+xml"
+    },
+    "rounds-wordmark.svg": {
+     "blob": "81f61d1802e5e173b88ab04188a77ce8",
+     "name": "rounds-wordmark.svg",
+     "size": 3669,
+     "type": "image/svg+xml"
+    }
+   },
+   "name": "Logos",
+   "order": [
+    "rounds-mark.svg",
+    "rounds-lockup.svg",
+    "rounds-lockup-on-plum.svg",
+    "rounds-wordmark.svg",
+    "rounds-stacked-on-plum.svg",
+    "rounds-app-icon.svg"
+   ],
+   "tile": "l"
+  }
+ },
+ "blobs": {},
+ "createdOnFiles": {
+  "at": "2026-11-26T22:26:32Z",
+  "v": 1
+ },
+ "docs": {
+  "sections": []
+ },
+ "groups": [
+  "Logos"
+ ],
+ "lastChange": {
+  "by": "Caleb",
+  "at": "2026-11-27T03:05:00Z",
+  "via": "Claude",
+  "note": "Dark approved. Two colours added: outline (the edge of cards, lists and tiles in dark) and raised (control thumbs). Toast Undo label is on-plum."
+ },
+ "layout": "files",
+ "libraries": [],
+ "namespace": "Rounds",
+ "sections": {},
+ "title": "Rounds"
+}

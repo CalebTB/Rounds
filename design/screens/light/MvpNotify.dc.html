@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allow notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); position: relative; background: var(--bg); color: var(--text); padding: 54px var(--space-6) 34px; ">
+
+<div style="min-height: var(--top-bar); display: flex; align-items: center; justify-content: space-between"><span style="width: var(--tap-min); margin-left: calc(var(--space-3) * -1)"></span><span style="width: var(--tap-min)"></span></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 var(--space-6)"><h1 class="title-1" style="margin: 0">Stay in the loop</h1><p class="body" style="margin: 0; color: var(--text-muted)">Turn on notifications and Rounds tells you when something needs you. You choose which ones in Settings.</p></div>
+<div style="background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); border-radius: var(--radius-md); padding: 0 var(--space-4)">
+<div style="min-height: var(--row-min); box-sizing: border-box; padding: var(--space-2) 0; display: flex; align-items: center; gap: var(--space-3); color: var(--text)"><span style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-xs); background: var(--bg); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M8 3 V8 M16 3 V8 M4 11 H20"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="body-strong">Reminders before plans</span><span class="footnote" style="color: var(--text-muted)">A week, a day and 2 hours ahead.</span></span></div>
+<div style="box-shadow: inset 0 1px 0 var(--border); min-height: var(--row-min); box-sizing: border-box; padding: var(--space-2) 0; display: flex; align-items: center; gap: var(--space-3); color: var(--text)"><span style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-xs); background: var(--bg); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M5 12.5 L10 17 L19 7"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="body-strong">Answers and changes</span><span class="footnote" style="color: var(--text-muted)">When someone RSVPs or a plan moves.</span></span></div>
+<div style="box-shadow: inset 0 1px 0 var(--border); min-height: var(--row-min); box-sizing: border-box; padding: var(--space-2) 0; display: flex; align-items: center; gap: var(--space-3); color: var(--text)"><span style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-xs); background: var(--bg); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><rect x="4" y="9" width="16" height="11" rx="2"></rect><path d="M4 13 H20 M12 9 V20 M12 9 C9 9 7.5 7.5 8.5 5.5 C9.5 4 12 5.5 12 9 C12 5.5 14.5 4 15.5 5.5 C16.5 7.5 15 9 12 9"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="body-strong">Birthdays</span><span class="footnote" style="color: var(--text-muted)">A heads-up before a friend’s big day.</span></span></div>
+<div style="box-shadow: inset 0 1px 0 var(--border); min-height: var(--row-min); box-sizing: border-box; padding: var(--space-2) 0; display: flex; align-items: center; gap: var(--space-3); color: var(--text)"><span style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-xs); background: var(--bg); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><circle cx="12" cy="12" r="8.5"></circle><path d="M14.5 9.5 C13.5 8.5 10 8.5 10 10.5 C10 12.5 14 11.5 14 13.5 C14 15.5 10.5 15.5 9.5 14.5 M12 7.5 V16.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="body-strong">Paybacks</span><span class="footnote" style="color: var(--text-muted)">A nudge when you owe or get paid.</span></span></div>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)"><a href="MvpHome.dc.html" class="headline" style="min-height: var(--button-lg); border-radius: var(--radius-md); display: flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--plum); color: var(--on-plum); ">Turn on notifications</a><a href="MvpHome.dc.html" class="callout-strong" style="min-height: var(--button-md); border-radius: var(--radius-pill); display: inline-flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: transparent; color: var(--text-muted); display: flex; ">Not now</a></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

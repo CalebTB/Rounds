@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — code entry motion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+.m-press{transition:transform var(--duration-press) ease-out}
+.m-press:active{transform:scale(.95)}
+@keyframes mRise{from{transform:translateY(var(--space-2));opacity:0}to{transform:none;opacity:1}}
+.m-rise{animation:mRise var(--duration-fast) var(--ease-settle) both}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+.m-fade{animation:mFade var(--duration-fast) ease both}
+@keyframes mPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.m-pop{animation:mPop var(--duration-fast) var(--ease-pop) both}
+@keyframes rL{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes rR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes rLens{0%,100%{transform:scale(1)}50%{transform:scale(.6,.836)}}
+.ld-l,.ld-r,.ld-lens{transform-box:fill-box;transform-origin:center}
+.ld-l{animation:rL var(--duration-loader) ease-in-out infinite}
+.ld-r{animation:rR var(--duration-loader) ease-in-out infinite}
+.ld-lens{animation:rLens var(--duration-loader) ease-in-out infinite}
+@keyframes mLand{from{transform:translateY(var(--space-2));opacity:0}to{transform:none;opacity:1}}
+.m-land{display:inline-block;animation:mLand var(--duration-fast) var(--ease-settle) both}
+@keyframes mBlink{0%{opacity:1}50%{opacity:0}}
+.m-caret{animation:mBlink var(--duration-loader) steps(1) infinite}
+@keyframes mShakeA{0%,100%{transform:none}20%{transform:translateX(calc(var(--space-2) * -1))}40%{transform:translateX(var(--space-2))}60%{transform:translateX(calc(var(--space-1) * -1))}80%{transform:translateX(var(--space-1))}}
+@keyframes mShakeB{0%,100%{transform:none}20%{transform:translateX(calc(var(--space-2) * -1))}40%{transform:translateX(var(--space-2))}60%{transform:translateX(calc(var(--space-1) * -1))}80%{transform:translateX(var(--space-1))}}
+.m-shakeA{animation:mShakeA var(--duration-base) var(--ease-glide) both}
+.m-shakeB{animation:mShakeB var(--duration-base) var(--ease-glide) both}
+.m-key{transition:background var(--duration-press) ease}
+.m-key:active{background:var(--lavender) !important}
+@keyframes mPushIn{from{transform:translateX(100%)}to{transform:none}}
+.m-pushin{animation:mPushIn var(--duration-base) var(--ease-glide) both}
+</style>
+</helmet>
+<div style="width: 780px; height: 844px; display: flex; background: var(--bg); color: var(--text); font-family: var(--font-sans)">
+<div data-phone="1" style="position: relative; width: 390px; height: 844px; flex-shrink: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--text); ">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; transform: {{oldShift}}; filter: {{oldDim}}; transition: transform var(--duration-base) var(--ease-glide), filter var(--duration-base) var(--ease-glide)"><div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 54px var(--space-6) 0; display: flex; flex-direction: column"><div style="min-height: var(--top-bar); display: flex; align-items: center; justify-content: space-between"><a aria-label="Back" style="width: var(--tap-min); height: var(--tap-min); margin-left: calc(var(--space-3) * -1); display: flex; align-items: center; justify-content: center; color: var(--text)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M15 5 L8 12 L15 19"></path></svg></a><span style="width: var(--tap-min)"></span></div><div style="display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 var(--space-6)"><h1 class="title-1" style="margin: 0">Check your email</h1><p class="body" style="margin: 0; color: var(--text-muted)">We sent a link and a 6-digit code to <span class="body-strong" style="color: var(--text)">caleb@example.com</span>. Tap the link on this phone, or type the code.</p></div><button type="button" class="{{rowCls}}" onClick="{{focus}}" aria-label="6-digit code" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); border: none; padding: 0; background: transparent; color: inherit; text-align: center; cursor: text"><span style="position: relative; min-height: var(--row-min); border-radius: var(--radius-sm); background: {{b0.bg}}; box-shadow: inset 0 0 0 2px {{b0.ring}}; color: {{b0.ink}}; display: flex; align-items: center; justify-content: center; transition: background var(--duration-fast) ease {{b0.delay}}, box-shadow var(--duration-fast) ease {{b0.delay}}, color var(--duration-fast) ease {{b0.delay}}"><sc-if value="{{b0.filled}}" hint-placeholder-val="{{false}}"><span class="title-2 m-land">{{b0.d}}</span></sc-if><sc-if value="{{b0.caret}}" hint-placeholder-val="{{false}}"><span class="m-caret" aria-hidden="true" style="width: 2px; height: var(--space-6); border-radius: var(--radius-pill); background: var(--text)"></span></sc-if></span><span style="position: relative; min-height: var(--row-min); border-radius: var(--radius-sm); background: {{b1.bg}}; box-shadow: inset 0 0 0 2px {{b1.ring}}; color: {{b1.ink}}; display: flex; align-items: center; justify-content: center; transition: background var(--duration-fast) ease {{b1.delay}}, box-shadow var(--duration-fast) ease {{b1.delay}}, color var(--duration-fast) ease {{b1.delay}}"><sc-if value="{{b1.filled}}" hint-placeholder-val="{{false}}"><span class="title-2 m-land">{{b1.d}}</span></sc-if><sc-if value="{{b1.caret}}" hint-placeholder-val="{{false}}"><span class="m-caret" aria-hidden="true" style="width: 2px; height: var(--space-6); border-radius: var(--radius-pill); background: var(--text)"></span></sc-if></span><span style="position: relative; min-height: var(--row-min); border-radius: var(--radius-sm); background: {{b2.bg}}; box-shadow: inset 0 0 0 2px {{b2.ring}}; color: {{b2.ink}}; display: flex; align-items: center; justify-content: center; transition: background var(--duration-fast) ease {{b2.delay}}, box-shadow var(--duration-fast) ease {{b2.delay}}, color var(--duration-fast) ease {{b2.delay}}"><sc-if value="{{b2.filled}}" hint-placeholder-val="{{false}}"><span class="title-2 m-land">{{b2.d}}</span></sc-if><sc-if value="{{b2.caret}}" hint-placeholder-val="{{false}}"><span class="m-caret" aria-hidden="true" style="width: 2px; height: var(--space-6); border-radius: var(--radius-pill); background: var(--text)"></span></sc-if></span><span style="position: relative; min-height: var(--row-min); border-radius: var(--radius-sm); background: {{b3.bg}}; box-shadow: inset 0 0 0 2px {{b3.ring}}; color: {{b3.ink}}; display: flex; align-items: center; justify-content: center; transition: background var(--duration-fast) ease {{b3.delay}}, box-shadow var(--duration-fast) ease {{b3.delay}}, color var(--duration-fast) ease {{b3.delay}}"><sc-if value="{{b3.filled}}" hint-placeholder-val="{{false}}"><span class="title-2 m-land">{{b3.d}}</span></sc-if><sc-if value="{{b3.caret}}" hint-placeholder-val="{{false}}"><span class="m-caret" aria-hidden="true" style="width: 2px; height: var(--space-6); border-radius: var(--radius-pill); background: var(--text)"></span></sc-if></span><span style="position: relative; min-height: var(--row-min); border-radius: var(--radius-sm); background: {{b4.bg}}; box-shadow: inset 0 0 0 2px {{b4.ring}}; color: {{b4.ink}}; display: flex; align-items: center; justify-content: center; transition: background var(--duration-fast) ease {{b4.delay}}, box-shadow var(--duration-fast) ease {{b4.delay}}, color var(--duration-fast) ease {{b4.delay}}"><sc-if value="{{b4.filled}}" hint-placeholder-val="{{false}}"><span class="title-2 m-land">{{b4.d}}</span></sc-if><sc-if value="{{b4.caret}}" hint-placeholder-val="{{false}}"><span class="m-caret" aria-hidden="true" style="width: 2px; height: var(--space-6); border-radius: var(--radius-pill); background: var(--text)"></span></sc-if></span><span style="position: relative; min-height: var(--row-min); border-radius: var(--radius-sm); background: {{b5.bg}}; box-shadow: inset 0 0 0 2px {{b5.ring}}; color: {{b5.ink}}; display: flex; align-items: center; justify-content: center; transition: background var(--duration-fast) ease {{b5.delay}}, box-shadow var(--duration-fast) ease {{b5.delay}}, color var(--duration-fast) ease {{b5.delay}}"><sc-if value="{{b5.filled}}" hint-placeholder-val="{{false}}"><span class="title-2 m-land">{{b5.d}}</span></sc-if><sc-if value="{{b5.caret}}" hint-placeholder-val="{{false}}"><span class="m-caret" aria-hidden="true" style="width: 2px; height: var(--space-6); border-radius: var(--radius-pill); background: var(--text)"></span></sc-if></span></button><div style="margin-top: var(--space-3); min-height: calc(var(--space-8) + var(--space-1))"><sc-if value="{{showIdle}}" hint-placeholder-val="{{true}}"><p class="footnote m-fade" style="margin: 0; color: var(--text-muted)">Nothing yet? Check your spam folder. You can ask for a new one in 0:24.</p></sc-if><sc-if value="{{showWait}}" hint-placeholder-val="{{false}}"><p class="footnote m-fade" role="status" style="margin: 0; display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted)"><svg width="22" height="22" viewBox="0 0 120 120" role="img" aria-label="Loading" style="flex-shrink: 0; overflow: visible"><g class="ld-l"><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle></g><g class="ld-r"><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle></g><g class="ld-lens"><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></g></svg>Checking the code</p></sc-if><sc-if value="{{showWrong}}" hint-placeholder-val="{{false}}"><p class="footnote m-rise" role="alert" style="margin: 0; display: flex; align-items: center; gap: var(--space-1); color: var(--danger)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5 V13 M12 16.4 V16.5"></path></svg>That code didn’t match. Check the email and try again.</p></sc-if><sc-if value="{{showOk}}" hint-placeholder-val="{{false}}"><p class="footnote m-rise" role="status" style="margin: 0; display: flex; align-items: center; gap: var(--space-2); color: var(--mint-ink)"><span class="m-pop" aria-hidden="true" style="width: var(--space-5); height: var(--space-5); border-radius: var(--radius-pill); background: var(--mint); color: var(--on-mint); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M5 12.5 L10 17 L19 7"></path></svg></span><span>{{okText}}</span></p></sc-if></div><div style="flex: 1"></div><div style="display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: {{padBottom}}; transition: padding-bottom var(--duration-base) var(--ease-settle)"><sc-if value="{{notWrong}}" hint-placeholder-val="{{true}}"><button type="button" class="headline m-press" style="min-height: var(--button-lg); border-radius: var(--radius-md); display: flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--fill); color: var(--text); "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><rect x="3.5" y="5.5" width="17" height="13" rx="2"></rect><path d="M4 7.5 L12 13 L20 7.5"></path></svg>Open mail app</button></sc-if><sc-if value="{{showWrong}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{resend}}" class="headline m-press m-fade" style="min-height: var(--button-lg); border-radius: var(--radius-md); display: flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--fill); color: var(--text); ">Send a new code</button></sc-if><button type="button" class="callout-strong m-press" style="min-height: var(--button-md); border-radius: var(--radius-pill); display: inline-flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: transparent; color: var(--text-muted); display: flex; ">Use a different email</button></div></div><div style="flex-shrink: 0; display: grid; grid-template-rows: {{kbRows}}; transition: grid-template-rows var(--duration-base) var(--ease-settle)"><div style="min-height: 0; overflow: hidden"><div style="box-sizing: border-box; padding: var(--space-2) var(--space-2) 34px; background: var(--fill); display: flex; flex-direction: column; gap: var(--space-2)"><span class="caption" style="text-align: center; color: var(--text-muted)">The phone’s own number keyboard</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2)"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button type="button" class="title-2 m-key" onClick="{{k.press}}" aria-label="{{k.aria}}" style="min-height: var(--tap-min); border: none; padding: 0; border-radius: var(--radius-xs); background: {{k.bg}}; color: var(--text); cursor: pointer">{{k.n}}</button></sc-for></div></div></div></div></div><sc-if value="{{next}}" hint-placeholder-val="{{false}}"><div class="m-pushin" style="position: absolute; inset: 0; box-sizing: border-box; padding: 54px var(--space-6) 34px; background: var(--bg); display: flex; flex-direction: column">
+<div style="min-height: var(--top-bar); display: flex; align-items: center; justify-content: space-between"><span style="width: var(--tap-min); margin-left: calc(var(--space-3) * -1)"></span><div role="img" aria-label="Step 1 of 3" style="display: flex; align-items: center; gap: calc(var(--space-1) * 1.5)"><span style="width: var(--space-6); height: calc(var(--space-1) * 1.5); border-radius: var(--radius-pill); background: var(--plum)"></span><span style="width: calc(var(--space-1) * 1.5); height: calc(var(--space-1) * 1.5); border-radius: var(--radius-pill); background: var(--lavender)"></span><span style="width: calc(var(--space-1) * 1.5); height: calc(var(--space-1) * 1.5); border-radius: var(--radius-pill); background: var(--lavender)"></span></div><span style="width: var(--tap-min)"></span></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 var(--space-6)"><h1 class="title-1" style="margin: 0">What should friends call you?</h1><p class="body" style="margin: 0; color: var(--text-muted)">This is what shows up on invites and in the group.</p></div>
+<div style="display: flex; align-items: center; gap: var(--space-4)">
+<button type="button" aria-label="Add a photo" style="position: relative; width: var(--avatar-lg); height: var(--avatar-lg); border: none; padding: 0; border-radius: var(--radius-pill); background: var(--plum); color: var(--on-plum); flex-shrink: 0; cursor: pointer"><span class="title-1">C</span><span aria-hidden="true" style="position: absolute; right: calc(var(--space-1) * -1); bottom: calc(var(--space-1) * -1); width: var(--chip-md); height: var(--chip-md); box-sizing: border-box; border-radius: var(--radius-pill); background: var(--coral); color: var(--on-coral); box-shadow: 0 0 0 3px var(--bg); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M4 8 H7.5 L9 5.5 H15 L16.5 8 H20 V19 H4 Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span></button>
+<div style="display: flex; flex-direction: column; min-width: 0; flex: 1; "><label style="position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: var(--field-min); box-sizing: border-box; padding: var(--space-2) var(--space-4); background: var(--surface); border-radius: var(--radius-md); box-shadow: inset 0 0 0 2px var(--fill); cursor: text"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="label" style="color: var(--text-subtle)">First name</span><input class="body-strong" type="text" value="Caleb" style="width: 100%; border: none; outline: none; padding: 0; background: transparent; color: var(--text)"></span></label></div>
+</div>
+<h2 class="overline" style="margin: var(--space-6) var(--space-1) var(--space-2); color: var(--text-muted); text-transform: uppercase">Birthday</h2>
+<div style="display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: var(--space-2)">
+<div style="display: flex; flex-direction: column; min-width: 0; "><label style="position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: var(--field-min); box-sizing: border-box; padding: var(--space-2) var(--space-4); background: var(--surface); border-radius: var(--radius-md); box-shadow: inset 0 0 0 2px var(--fill); cursor: text"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="label" style="color: var(--text-subtle)">Month</span><input class="body-strong" type="text" value="March" style="width: 100%; border: none; outline: none; padding: 0; background: transparent; color: var(--text)"></span></label></div>
+<div style="display: flex; flex-direction: column; min-width: 0; "><label style="position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: var(--field-min); box-sizing: border-box; padding: var(--space-2) var(--space-4); background: var(--surface); border-radius: var(--radius-md); box-shadow: inset 0 0 0 2px var(--fill); cursor: text"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="label" style="color: var(--text-subtle)">Day</span><input class="body-strong" type="text" value="9" style="width: 100%; border: none; outline: none; padding: 0; background: transparent; color: var(--text)"></span></label></div>
+<div style="display: flex; flex-direction: column; min-width: 0; "><label style="position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: var(--field-min); box-sizing: border-box; padding: var(--space-2) var(--space-4); background: var(--surface); border-radius: var(--radius-md); box-shadow: inset 0 0 0 2px var(--fill); cursor: text"><span class="body" style="flex: 1; min-width: 0; color: var(--text-subtle)">Year</span><input class="body-strong" type="text" value="" style="position: absolute; inset: 0; width: 100%; border: none; outline: none; background: transparent; opacity: 0"></label></div>
+</div>
+<p class="footnote" style="margin: var(--space-1) var(--space-4) 0; color: var(--text-muted)">The year is optional. Leave it off and your age stays private.</p>
+<div style="margin-top: var(--space-4); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); border-radius: var(--radius-md); padding: 0 var(--space-4)">
+<div style="min-height: var(--row-min); box-sizing: border-box; padding: var(--space-2) 0; display: flex; align-items: center; gap: var(--space-3); color: var(--text)"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span class="body">Birthday reminders</span><span class="footnote" style="color: var(--text-muted)">Your group gets a heads-up a week before.</span></span><button type="button" role="switch" aria-checked="true" aria-label="Birthday reminders" style="position: relative; flex-shrink: 0; width: var(--switch-width); height: var(--switch-height); border: none; padding: 0; border-radius: var(--radius-pill); background: var(--plum); cursor: pointer"><span style="position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - 4px); height: calc(var(--switch-height) - 4px); border-radius: var(--radius-pill); background: var(--on-plum); box-shadow: var(--shadow-control); transform: translateX(calc(var(--switch-width) - var(--switch-height)))"></span></button></div>
+</div>
+<div style="flex: 1"></div>
+<button type="button" class="headline" style="min-height: var(--button-lg); border-radius: var(--radius-md); display: flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--plum); color: var(--on-plum); ">Continue</button></div></sc-if>
+</div>
+<div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 54px var(--space-6) 34px; display: flex; flex-direction: column; box-shadow: inset 1px 0 0 var(--fill)">
+<span class="overline" style="margin: 0 var(--space-1); color: var(--text-muted); text-transform: uppercase">Motion 4 · Getting in</span>
+<h1 class="title-1" style="margin: var(--space-1) var(--space-1) var(--space-2)">Code entry</h1>
+<p class="callout" style="margin: 0 var(--space-1); color: var(--text-muted)">Tap the boxes and type 482913, or press Right, Wrong or Link to watch each path.</p>
+<div style="margin: var(--space-4) var(--space-1) 0; display: flex; flex-wrap: wrap; gap: var(--space-2)"><button type="button" class="label m-press" onClick="{{right}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: var(--plum); color: var(--on-plum); cursor: pointer">Right</button><button type="button" class="label m-press" onClick="{{miss}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: var(--fill); color: var(--text); cursor: pointer">Wrong</button><button type="button" class="label m-press" onClick="{{link}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: var(--fill); color: var(--text); cursor: pointer">Link</button><button type="button" class="label m-press" onClick="{{reset}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: var(--fill); color: var(--text); cursor: pointer">Reset</button></div>
+<h2 class="overline" style="margin: var(--space-4) var(--space-1) var(--space-2); color: var(--text-muted); text-transform: uppercase">What moves</h2>
+<div style="background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); border-radius: var(--radius-lg); padding: var(--space-1) var(--space-4); display: flex; flex-direction: column"><div style="padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">Keyboard rises, the buttons ride up</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--bg); color: var(--text-muted); display: inline-flex; align-items: center; flex-shrink: 0; box-shadow: inset 0 0 0 1px var(--outline)">Phone</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">its own</span><span class="caption" style="color: var(--text-muted)">phone</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">Digit rises in, the ring moves on</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--mint-tint); color: var(--mint-ink); display: inline-flex; align-items: center; flex-shrink: 0">Settle</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">200 ms</span><span class="caption" style="color: var(--text-muted)">fast</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">A wrong code shakes the row once</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--fill); color: var(--text); display: inline-flex; align-items: center; flex-shrink: 0">Glide</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">450 ms</span><span class="caption" style="color: var(--text-muted)">base</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">A right code turns the boxes mint</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--sunny-tint); color: var(--sunny-ink); display: inline-flex; align-items: center; flex-shrink: 0">Fade</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">60 ms</span><span class="caption" style="color: var(--text-muted)">stagger</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">Tick pops in beside the line</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--coral-tint); color: var(--coral-ink); display: inline-flex; align-items: center; flex-shrink: 0">Pop</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">200 ms</span><span class="caption" style="color: var(--text-muted)">fast</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">Next screen pushes in (Motion 10)</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--fill); color: var(--text); display: inline-flex; align-items: center; flex-shrink: 0">Glide</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">450 ms</span><span class="caption" style="color: var(--text-muted)">base</span></span></div></div>
+<h2 class="overline" style="margin: var(--space-4) var(--space-1) var(--space-2); color: var(--text-muted); text-transform: uppercase">Build notes</h2>
+<div style="background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); border-radius: var(--radius-lg); padding: var(--space-1) var(--space-4); display: flex; flex-direction: column"><div style="padding: calc(var(--space-1) * 1.5) 0; display: flex; gap: var(--space-2)"><span aria-hidden="true" style="width: var(--space-2); height: var(--space-2); margin-top: calc(var(--space-1) * 1.25); border-radius: var(--radius-pill); background: var(--coral); flex-shrink: 0"></span><span class="footnote" style="flex: 1; min-width: 0">Typed on the phone’s number keyboard. Mark the field as a one-time code; a pasted code fills all six boxes.</span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; gap: var(--space-2)"><span aria-hidden="true" style="width: var(--space-2); height: var(--space-2); margin-top: calc(var(--space-1) * 1.25); border-radius: var(--radius-pill); background: var(--mint); flex-shrink: 0"></span><span class="footnote" style="flex: 1; min-width: 0">It checks itself on the sixth digit. A check slower than 300 ms shows the loader line; a faster one shows nothing.</span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; gap: var(--space-2)"><span aria-hidden="true" style="width: var(--space-2); height: var(--space-2); margin-top: calc(var(--space-1) * 1.25); border-radius: var(--radius-pill); background: var(--sunny); flex-shrink: 0"></span><span class="footnote" style="flex: 1; min-width: 0">The link in the email skips the typing. Haptics: error on a miss, success on a match.</span></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":780,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { code: '', kb: false, status: 'idle', wait: false, busy: false, shake: 0, next: false };
+    this.timers = [];
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    // Stand-ins for a person's typing and the server's reply. They are not part of the motion spec.
+    var RIGHT = '482913', WRONG = '417209', TYPE_GAP = 170, QUIET = 300, REPLY = 1000, HOLD = 900;
+
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function clearAll() { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; }
+    function done(how) {
+      self.setState({ status: how, wait: false, busy: true, kb: false });
+      later(function () { self.setState({ next: true }); }, HOLD);
+    }
+    function check(code) {
+      self.setState({ busy: true });
+      later(function () { self.setState({ wait: true }); }, QUIET);
+      later(function () {
+        if (code === RIGHT) { done('ok'); }
+        else { self.setState({ status: 'wrong', wait: false, busy: false, shake: self.state.shake + 1 }); }
+      }, REPLY);
+    }
+    function press(d) {
+      var s = self.state;
+      if (s.busy || s.next) return;
+      var base = s.status === 'wrong' ? '' : s.code;
+      if (base.length >= 6) return;
+      var c = base + d;
+      self.setState({ code: c, status: 'idle', kb: true });
+      if (c.length === 6) check(c);
+    }
+    function del() {
+      var s = self.state;
+      if (s.busy || s.next) return;
+      self.setState({ code: s.status === 'wrong' ? '' : s.code.slice(0, -1), status: 'idle' });
+    }
+    function reset() {
+      clearAll();
+      self.setState({ code: '', kb: false, status: 'idle', wait: false, busy: false, shake: 0, next: false });
+    }
+    function typeSeq(str) {
+      clearAll();
+      self.setState({ code: '', kb: true, status: 'idle', wait: false, busy: true, next: false });
+      str.split('').forEach(function (ch, i) {
+        later(function () {
+          self.setState({ code: str.slice(0, i + 1) });
+          if (i === str.length - 1) check(str);
+        }, TYPE_GAP * (i + 3));
+      });
+    }
+    function link() {
+      clearAll();
+      self.setState({ code: '', kb: false, status: 'idle', wait: false, busy: true, next: false });
+      later(function () { done('link'); }, TYPE_GAP * 3);
+    }
+
+    var len = st.code.length;
+    var isDone = st.status === 'ok' || st.status === 'link';
+    var wrong = st.status === 'wrong';
+    var vals = {
+      rowCls: st.shake === 0 ? 'm-row' : (st.shake % 2 ? 'm-row m-shakeA' : 'm-row m-shakeB'),
+      showIdle: st.status === 'idle' && !st.wait,
+      showWait: st.status === 'idle' && st.wait,
+      showWrong: wrong,
+      notWrong: !wrong,
+      showOk: isDone,
+      okText: st.status === 'link' ? 'Link opened. Signing you in.' : 'That’s the one. Signing you in.',
+      kbRows: st.kb ? '1fr' : '0fr',
+      padBottom: st.kb ? 'var(--space-3)' : '34px',
+      next: st.next,
+      oldShift: st.next ? 'translateX(-30%)' : 'translateX(0)',
+      oldDim: st.next ? 'brightness(.85)' : 'brightness(1)',
+      focus: function () { var s = self.state; if (s.busy || s.next) return; self.setState({ kb: true }); },
+      resend: function () { self.setState({ code: '', status: 'idle' }); },
+      right: function () { typeSeq(RIGHT); },
+      miss: function () { typeSeq(WRONG); },
+      link: link,
+      reset: reset
+    };
+    for (var i = 0; i < 6; i++) {
+      var filled = i < len;
+      var here = !isDone && !wrong && len < 6 && i === len;
+      var b = { d: filled ? st.code.charAt(i) : '', filled: filled, caret: here && st.kb, delay: '0ms',
+                bg: 'var(--surface)', ink: 'var(--text)', ring: here && (st.kb || len === 0) ? 'var(--plum)' : 'var(--fill)' };
+      if (wrong) { b.ring = 'var(--danger)'; }
+      if (isDone) { b.bg = 'var(--mint-tint)'; b.ring = 'var(--mint)'; b.ink = 'var(--mint-ink)'; b.delay = 'calc(var(--duration-stagger) * ' + i + ')'; }
+      vals['b' + i] = b;
+    }
+    var keys = [];
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (n) {
+      keys.push({ n: n, aria: n, bg: 'var(--surface)', press: function () { press(n); } });
+    });
+    keys.push({ n: '', aria: 'Blank', bg: 'transparent', press: function () {} });
+    keys.push({ n: '0', aria: '0', bg: 'var(--surface)', press: function () { press('0'); } });
+    keys.push({ n: '⌫', aria: 'Delete', bg: 'transparent', press: del });
+    vals.keys = keys;
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

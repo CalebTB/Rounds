@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — send a message motion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+.m-press{transition:transform var(--duration-press) ease-out}
+.m-press:active{transform:scale(.95)}
+@keyframes mRise{from{transform:translateY(var(--space-2));opacity:0}to{transform:none;opacity:1}}
+.m-rise{animation:mRise var(--duration-fast) var(--ease-settle) both}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+.m-fade{animation:mFade var(--duration-fast) ease both}
+@keyframes mPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.m-pop{animation:mPop var(--duration-fast) var(--ease-pop) both}
+@keyframes rL{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes rR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes rLens{0%,100%{transform:scale(1)}50%{transform:scale(.6,.836)}}
+.ld-l,.ld-r,.ld-lens{transform-box:fill-box;transform-origin:center}
+.ld-l{animation:rL var(--duration-loader) ease-in-out infinite}
+.ld-r{animation:rR var(--duration-loader) ease-in-out infinite}
+.ld-lens{animation:rLens var(--duration-loader) ease-in-out infinite}
+@keyframes mGrow{from{grid-template-rows:0fr}to{grid-template-rows:1fr}}
+.m-grow{grid-template-rows:1fr;animation:mGrow var(--duration-base) var(--ease-settle) both}
+</style>
+</helmet>
+<div style="width: 780px; height: 844px; display: flex; background: var(--bg); color: var(--text); font-family: var(--font-sans)">
+<div data-phone="1" style="position: relative; width: 390px; height: 844px; flex-shrink: 0; overflow: hidden; display: flex; flex-direction: column; background: var(--bg); color: var(--text); ">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 54px var(--space-4) 0; "><header style="flex-shrink: 0; min-height: var(--top-bar); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2)"><a class="body" style="justify-self: start; max-width: 100%; min-width: 0; min-height: var(--tap-min); margin-left: calc(var(--space-2) * -1); display: flex; align-items: center; gap: calc(var(--space-1) * 0.5); color: var(--text); text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M15 5 L8 12 L15 19"></path></svg><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Friendsgiving</span></a><h1 class="headline" style="margin: 0">Chat</h1><span style="justify-self: end"><a aria-label="Mute this chat" style="width: var(--icon-button); height: var(--icon-button); border-radius: var(--radius-pill); background: var(--fill); color: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M6 16 V11 A6 6 0 0 1 18 11 V16 L19.5 18 H4.5 Z M10 21 H14"></path></svg></a></span></header><div style="flex-shrink: 0; display: grid; grid-template-rows: {{offRows}}; opacity: {{offOpacity}}; transition: grid-template-rows var(--duration-base) var(--ease-settle), opacity var(--duration-fast) ease"><div style="min-height: 0; overflow: hidden"><div role="status" style="flex-shrink: 0; margin: var(--space-1) 0 var(--space-1); min-height: var(--tap-min); box-sizing: border-box; padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--sunny-tint); color: var(--sunny-ink); display: flex; align-items: center; gap: var(--space-3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M4 10.5 C8.8 6.3 15.2 6.3 20 10.5 M7.8 14.3 C10.3 12.2 13.7 12.2 16.2 14.3 M12 18.2 V18.3 M5 3.5 L19 20.5"></path></svg><span class="callout-strong" style="flex: 1; color: var(--text)">You’re offline</span><span class="footnote" style="color: var(--text-muted)">Messages send later</span></div></div></div><div style="flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); padding: var(--space-1) 0 var(--space-2)"><span class="caption" style="min-height: var(--chip-sm); padding: 0 var(--space-3); border-radius: var(--radius-pill); background: var(--fill); color: var(--text-muted); display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5 V12 L15 14"></path></svg>Chat clears 7 days after the event</span></div><div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: var(--space-2)"><div style="flex-shrink: 0; display: flex; flex-direction: column; gap: var(--space-3)"><div class="caption-strong" role="separator" style="text-align: center; color: var(--text-subtle)">Yesterday</div><div class="footnote" style="text-align: center; color: var(--text-muted)">Jordan moved the time to 5 PM</div><div style="display: flex; align-items: flex-end; gap: var(--space-2)"><span class="label" style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-pill); background: var(--plum); color: var(--on-plum); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; ">J</span><div style="max-width: 76%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--space-1) * 0.5)"><span class="caption" style="padding: 0 var(--space-3); color: var(--text-muted)"><span class="caption-strong" style="color: var(--text)">Jordan</span> · 6:05 PM</span><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); color: var(--text)">Pushed it an hour so the turkey is done.</p></div></div><div class="caption-strong" role="separator" style="text-align: center; color: var(--text-subtle)">Today</div><div style="display: flex; align-items: flex-end; gap: var(--space-2)"><span class="label" style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-pill); background: var(--coral); color: var(--on-coral); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; ">M</span><div style="max-width: 76%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--space-1) * 0.5)"><span class="caption" style="padding: 0 var(--space-3); color: var(--text-muted)"><span class="caption-strong" style="color: var(--text)">Marcus</span> · 11:52 AM</span><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); color: var(--text)">Can anyone give me a ride from the east side?</p></div></div><div style="display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--space-1) * 0.5)"><div style="max-width: 76%; min-width: 0"><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-xs); background: var(--plum); color: var(--on-plum)">I can. Pick you up at 4:30.</p></div><span class="caption" style="padding: 0 var(--space-3); color: var(--text-muted)">11:58 AM</span></div><div role="separator" aria-label="New messages" style="display: flex; align-items: center; gap: var(--space-3)"><span style="flex: 1; height: 1px; background: var(--coral)"></span><span class="caption-strong" style="color: var(--coral-ink)">New</span><span style="flex: 1; height: 1px; background: var(--coral)"></span></div><div style="display: flex; align-items: flex-end; gap: var(--space-2)"><span class="label" style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-pill); background: var(--lavender); color: var(--text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; ">D</span><div style="max-width: 76%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--space-1) * 0.5)"><span class="caption" style="padding: 0 var(--space-3); color: var(--text-muted)"><span class="caption-strong" style="color: var(--text)">Dana</span> · 12:31 PM</span><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); color: var(--text)">Might be 15 minutes late. Save me a plate.</p></div></div><div style="display: flex; align-items: flex-end; gap: var(--space-2)"><span class="label" style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-pill); background: var(--plum); color: var(--on-plum); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; ">J</span><div style="max-width: 76%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--space-1) * 0.5)"><span class="caption" style="padding: 0 var(--space-3); color: var(--text-muted)"><span class="caption-strong" style="color: var(--text)">Jordan</span> · 12:33 PM</span><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); color: var(--text)">Always.</p></div></div><div style="display: flex; align-items: flex-end; gap: var(--space-2)"><span class="label" style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-pill); background: var(--sunny); color: var(--on-sunny); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; ">P</span><div style="max-width: 76%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--space-1) * 0.5)"><span class="caption" style="padding: 0 var(--space-3); color: var(--text-muted)"><span class="caption-strong" style="color: var(--text)">Priya</span> · 12:40 PM</span><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); color: var(--text)">anyone doing green beans?</p></div></div></div><sc-for list="{{msgs}}" as="m" hint-placeholder-count="1"><div class="m-grow" style="flex-shrink: 0; display: grid"><div style="min-height: 0; overflow: hidden"><div class="m-rise" style="padding-top: var(--space-3)"><sc-if value="{{m.mine}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; align-items: flex-end; gap: calc(var(--space-1) * 0.5)"><div style="max-width: 76%; min-width: 0"><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-xs); background: var(--plum); color: var(--on-plum)">{{m.text}}</p></div><sc-if value="{{m.sent}}" hint-placeholder-val="{{true}}"><span class="caption m-fade" style="padding: 0 var(--space-3); color: var(--text-muted)">{{m.time}}</span></sc-if><sc-if value="{{m.waiting}}" hint-placeholder-val="{{false}}"><span class="caption m-fade" style="padding: 0 var(--space-3); color: var(--text-muted); display: inline-flex; align-items: center; gap: var(--space-1)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5 V12 L15 14"></path></svg>Waiting to send</span></sc-if><sc-if value="{{m.failed}}" hint-placeholder-val="{{false}}"><button type="button" class="caption-strong m-fade" onClick="{{m.retry}}" style="border: none; background: transparent; padding: 0 var(--space-3); color: var(--danger); display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5 V13 M12 16.4 V16.5"></path></svg>Not sent. Tap to retry.</button></sc-if></div></sc-if><sc-if value="{{m.theirs}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: flex-end; gap: var(--space-2)"><span class="label m-pop" style="width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-pill); background: {{m.avBg}}; color: {{m.avInk}}; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">{{m.letter}}</span><div style="max-width: 76%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--space-1) * 0.5)"><span class="caption" style="padding: 0 var(--space-3); color: var(--text-muted)"><span class="caption-strong" style="color: var(--text)">{{m.name}}</span> · {{m.time}}</span><p class="body" style="margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); color: var(--text)">{{m.text}}</p></div></div></sc-if></div></div></div></sc-for></div></div><div style="flex-shrink: 0; padding: var(--space-2) var(--space-4) calc(34px + var(--space-2)); display: flex; align-items: flex-end; gap: var(--space-2)"><div style="flex: 1; min-width: 0; min-height: var(--tap-min); box-sizing: border-box; padding: var(--space-2) var(--space-4); border-radius: var(--radius-lg); background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); display: flex; align-items: center"><span class="body" style="flex: 1; min-width: 0; color: {{draftInk}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{draft}}</span></div><button type="button" class="m-press" aria-label="Send" onClick="{{send}}" style="width: var(--tap-min); height: var(--tap-min); border: none; padding: 0; border-radius: var(--radius-pill); background: {{sendBg}}; color: {{sendInk}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: background var(--duration-fast) ease, color var(--duration-fast) ease, transform var(--duration-press) ease-out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M12 19 V5 M6 11 L12 5 L18 11"></path></svg></button></div>
+</div>
+<div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 54px var(--space-6) 34px; display: flex; flex-direction: column; box-shadow: inset 1px 0 0 var(--fill)">
+<span class="overline" style="margin: 0 var(--space-1); color: var(--text-muted); text-transform: uppercase">Motion 21 · Chat</span>
+<h1 class="title-1" style="margin: var(--space-1) var(--space-1) var(--space-2)">Send a message</h1>
+<p class="callout" style="margin: 0 var(--space-1); color: var(--text-muted)">Tap send. Reply brings a friend’s message. Offline and Fail show a send that waits or doesn’t go.</p>
+<div style="margin: var(--space-4) var(--space-1) 0; display: flex; flex-wrap: wrap; gap: var(--space-2)"><button type="button" class="label m-press" onClick="{{reply}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: var(--fill); color: var(--text); cursor: pointer">Reply</button><button type="button" class="label m-press" onClick="{{toggleOffline}}" aria-pressed="{{offOn}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: {{offBg}}; color: {{offInk}}; cursor: pointer">Offline</button><button type="button" class="label m-press" onClick="{{sendFail}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: var(--fill); color: var(--text); cursor: pointer">Fail</button><button type="button" class="label m-press" onClick="{{reset}}" style="min-height: var(--button-sm); padding: 0 var(--space-4); border: none; border-radius: var(--radius-pill); background: var(--fill); color: var(--text); cursor: pointer">Reset</button></div>
+<h2 class="overline" style="margin: var(--space-4) var(--space-1) var(--space-2); color: var(--text-muted); text-transform: uppercase">What moves</h2>
+<div style="background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); border-radius: var(--radius-lg); padding: var(--space-1) var(--space-4); display: flex; flex-direction: column"><div style="padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">Send fills plum once there’s a draft</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--sunny-tint); color: var(--sunny-ink); display: inline-flex; align-items: center; flex-shrink: 0">Fade</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">200 ms</span><span class="caption" style="color: var(--text-muted)">fast</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">Your bubble rises out of the box</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--mint-tint); color: var(--mint-ink); display: inline-flex; align-items: center; flex-shrink: 0">Settle</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">200 ms</span><span class="caption" style="color: var(--text-muted)">fast</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">The thread slides up to make room</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--mint-tint); color: var(--mint-ink); display: inline-flex; align-items: center; flex-shrink: 0">Settle</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">450 ms</span><span class="caption" style="color: var(--text-muted)">base</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">A friend’s message rises in the same</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--mint-tint); color: var(--mint-ink); display: inline-flex; align-items: center; flex-shrink: 0">Settle</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">200 ms</span><span class="caption" style="color: var(--text-muted)">fast</span></span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; align-items: center; gap: var(--space-2)"><span class="footnote" style="flex: 1; min-width: 0">Waiting or Not sent swaps underneath</span><span class="caption-strong" style="min-height: var(--chip-sm); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--sunny-tint); color: var(--sunny-ink); display: inline-flex; align-items: center; flex-shrink: 0">Fade</span><span style="width: calc(var(--space-8) + var(--space-6)); flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end"><span class="label">200 ms</span><span class="caption" style="color: var(--text-muted)">fast</span></span></div></div>
+<h2 class="overline" style="margin: var(--space-4) var(--space-1) var(--space-2); color: var(--text-muted); text-transform: uppercase">Build notes</h2>
+<div style="background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline); border-radius: var(--radius-lg); padding: var(--space-1) var(--space-4); display: flex; flex-direction: column"><div style="padding: calc(var(--space-1) * 1.5) 0; display: flex; gap: var(--space-2)"><span aria-hidden="true" style="width: var(--space-2); height: var(--space-2); margin-top: calc(var(--space-1) * 1.25); border-radius: var(--radius-pill); background: var(--coral); flex-shrink: 0"></span><span class="footnote" style="flex: 1; min-width: 0">Your message shows the moment you tap send. No typing dots and no read receipts in the MVP.</span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; gap: var(--space-2)"><span aria-hidden="true" style="width: var(--space-2); height: var(--space-2); margin-top: calc(var(--space-1) * 1.25); border-radius: var(--radius-pill); background: var(--mint); flex-shrink: 0"></span><span class="footnote" style="flex: 1; min-width: 0">Offline, the bubble stays with “Waiting to send” and goes on its own when the phone is back online.</span></div><div style="box-shadow: inset 0 1px 0 var(--border); padding: calc(var(--space-1) * 1.5) 0; display: flex; gap: var(--space-2)"><span aria-hidden="true" style="width: var(--space-2); height: var(--space-2); margin-top: calc(var(--space-1) * 1.25); border-radius: var(--radius-pill); background: var(--sunny); flex-shrink: 0"></span><span class="footnote" style="flex: 1; min-width: 0">A failed send keeps its bubble and the line turns red. Tapping it tries again. Light haptic on send.</span></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":780,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.first();
+    this.timers = [];
+  }
+  first() {
+    return { msgs: [], n: 0, draftAt: 0, draft: true, replyAt: 0, offline: false };
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    // Stand-ins for you typing the next message and for the network. They are not part of the motion spec.
+    var REFILL = 900, NET = 800;
+    var DRAFTS = ['On my way. Need anything?', 'I’ll bring ice.', 'Save me a seat.', 'Running 5 minutes late.'];
+    var REPLIES = [
+      { letter: 'P', name: 'Priya', avBg: 'var(--sunny)', avInk: 'var(--on-sunny)', text: 'Perfect, thank you!' },
+      { letter: 'J', name: 'Jordan', avBg: 'var(--plum)', avInk: 'var(--on-plum)', text: 'Door’s open, come on in.' },
+      { letter: 'D', name: 'Dana', avBg: 'var(--lavender)', avInk: 'var(--text)', text: 'Leaving now.' }
+    ];
+
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function clearAll() { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; }
+    function stamp(n) { return '12:' + (41 + n % 18) + ' PM'; }
+    function setStatus(id, status) {
+      self.setState({ msgs: self.state.msgs.map(function (m) { return m.id === id ? Object.assign({}, m, { status: status }) : m; }) });
+    }
+    function send(fails) {
+      var s = self.state;
+      if (!s.draft) return;
+      var id = s.n;
+      var msg = { id: id, mine: true, text: DRAFTS[s.draftAt % DRAFTS.length], time: stamp(id), status: s.offline ? 'waiting' : 'sent' };
+      self.setState({ msgs: s.msgs.concat([msg]), n: id + 1, draft: false });
+      later(function () { self.setState({ draft: true, draftAt: self.state.draftAt + 1 }); }, REFILL);
+      if (fails && !s.offline) later(function () { setStatus(id, 'failed'); }, NET);
+    }
+    function reply() {
+      var s = self.state;
+      var who = REPLIES[s.replyAt % REPLIES.length];
+      var msg = Object.assign({ id: s.n, mine: false, time: stamp(s.n), status: 'sent' }, who);
+      self.setState({ msgs: s.msgs.concat([msg]), n: s.n + 1, replyAt: s.replyAt + 1 });
+    }
+    function toggleOffline() {
+      var s = self.state;
+      if (!s.offline) { self.setState({ offline: true }); return; }
+      self.setState({ offline: false, msgs: s.msgs.map(function (m) { return m.status === 'waiting' ? Object.assign({}, m, { status: 'sent' }) : m; }) });
+    }
+
+    return {
+      msgs: st.msgs.map(function (m) {
+        return {
+          mine: m.mine,
+          theirs: !m.mine,
+          text: m.text,
+          time: m.time,
+          sent: m.mine && m.status === 'sent',
+          waiting: m.mine && m.status === 'waiting',
+          failed: m.mine && m.status === 'failed',
+          retry: function () { setStatus(m.id, self.state.offline ? 'waiting' : 'sent'); },
+          letter: m.letter || '',
+          name: m.name || '',
+          avBg: m.avBg || 'var(--fill)',
+          avInk: m.avInk || 'var(--text)'
+        };
+      }),
+      draft: st.draft ? DRAFTS[st.draftAt % DRAFTS.length] : 'Message',
+      draftInk: st.draft ? 'var(--text)' : 'var(--text-subtle)',
+      sendBg: st.draft ? 'var(--plum)' : 'var(--fill)',
+      sendInk: st.draft ? 'var(--on-plum)' : 'var(--text-subtle)',
+      send: function () { send(false); },
+      sendFail: function () { send(true); },
+      reply: reply,
+      toggleOffline: toggleOffline,
+      offOn: st.offline,
+      offBg: st.offline ? 'var(--plum)' : 'var(--fill)',
+      offInk: st.offline ? 'var(--on-plum)' : 'var(--text)',
+      offRows: st.offline ? '1fr' : '0fr',
+      offOpacity: st.offline ? 1 : 0,
+      reset: function () { clearAll(); self.setState(self.first()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

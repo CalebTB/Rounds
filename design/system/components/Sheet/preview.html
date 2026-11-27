@@ -1,0 +1,84 @@
+<!-- @dsCard group="Overlays" height=452 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-group{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md);overflow:hidden}
+.r-rowi{display:flex;align-items:center;gap:var(--space-3);min-height:var(--row-min);padding:var(--space-2) var(--space-4);position:relative;width:100%;text-align:left}
+.r-rowi+.r-rowi::before{content:"";position:absolute;top:0;right:0;left:var(--space-4);height:1px;background:var(--border)}
+.r-rowi.lead+.r-rowi.lead::before{left:calc(var(--space-4) + var(--avatar-sm) + var(--space-3))}
+.r-rowi .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.r-rowi .sub{color:var(--text-muted)}
+.r-rowi .val{color:var(--text-muted)}
+.r-rowi .chev{color:var(--text-subtle);width:var(--icon-sm);height:var(--icon-sm)}
+.r-rowi.danger{color:var(--danger)}
+.r-ricon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--avatar-sm);height:var(--avatar-sm);border-radius:var(--radius-xs);background:var(--bg);color:var(--text)}
+.r-ricon .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-over{color:var(--text-muted);text-transform:uppercase;padding:0 var(--space-1)}
+.r-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--button-md);padding:0 var(--space-5);border-radius:var(--radius-pill);background:var(--plum);color:var(--on-plum);text-decoration:none;white-space:nowrap}
+.r-btn.lg{display:flex;width:100%;min-height:var(--button-lg);border-radius:var(--radius-md)}
+.r-btn.sm{min-height:var(--button-sm);padding:0 var(--space-4)}
+.r-btn.accent{background:var(--coral);color:var(--on-coral)}
+.r-btn.secondary{background:var(--fill);color:var(--text)}
+.r-btn.on-dark{background:var(--surface);color:var(--text)}
+.r-btn.ghost{background:transparent;color:var(--text)}
+.r-btn.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-btn.danger{background:var(--danger);color:var(--on-danger)}
+.r-btn.danger-quiet{background:var(--fill);color:var(--danger)}
+.r-btn[disabled]{background:var(--fill);color:var(--text-subtle);cursor:default}
+.r-iconbtn{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:var(--icon-button);height:var(--icon-button);border-radius:var(--radius-pill);background:var(--fill);color:var(--text)}
+.r-iconbtn .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-iconbtn .dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:var(--radius-pill);background:var(--coral);box-shadow:0 0 0 2px var(--bg)}
+.r-phone{position:relative;height:452px;overflow:hidden;background:var(--bg)}
+.r-under{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2)}
+.r-ph{height:64px;border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline)}
+.r-ph.t{height:34px;width:55%;background:var(--fill);border-radius:var(--radius-xs)}
+.r-scrim{position:absolute;inset:0;background:var(--scrim)}
+.r-sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:var(--radius-xl) var(--radius-xl) 0 0;box-shadow:var(--shadow-float);padding:var(--space-2) 0 var(--space-6)}
+.r-grab{width:36px;height:5px;border-radius:var(--radius-pill);background:var(--fill);margin:0 auto var(--space-2)}
+.r-sh{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-1) var(--space-4) var(--space-2)}
+.r-sh .sub{color:var(--text-muted)}
+.r-acts{display:flex;flex-direction:column;gap:var(--space-1);padding:0 var(--space-4)}
+.r-act{display:flex;align-items:center;gap:var(--space-3);min-height:var(--row-min);padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);background:var(--bg);box-shadow:inset 0 0 0 1px var(--outline);width:100%;text-align:left}
+.r-act:first-child{border-top-left-radius:var(--radius-md);border-top-right-radius:var(--radius-md)}
+.r-act:last-child{border-bottom-left-radius:var(--radius-md);border-bottom-right-radius:var(--radius-md)}
+.r-act .txt{flex:1;min-width:0}
+.r-act .r-ricon{background:var(--surface)}
+.r-act.danger,.r-act.danger .r-ricon{color:var(--danger)}
+</style>
+</head>
+<body>
+<div class="r-phone">
+  <div class="r-under" aria-hidden="true"><div class="r-ph t"></div><div class="r-ph"></div><div class="r-ph"></div><div class="r-ph"></div></div>
+  <div class="r-scrim"></div>
+  <section class="r-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+    <div class="r-grab" aria-hidden="true"></div>
+    <div class="r-sh">
+      <div><h2 class="headline" id="sh-t">Friendsgiving</h2><p class="footnote sub">Sat, Nov 28 · You’re hosting</p></div>
+      <button type="button" class="r-iconbtn" aria-label="Close"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
+    </div>
+    <div class="r-acts">
+      <button type="button" class="r-act"><span class="r-ricon"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 L5 15.5 L16 4.5 L19.5 8 L8.5 19 Z M14 6.5 L17.5 10"/></svg></span><span class="txt body">Edit event</span></button>
+      <button type="button" class="r-act"><span class="r-ricon"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14 L14 10 M8.5 11.5 L6.5 13.5 A3.5 3.5 0 0 0 11.5 18.5 L13 17 M15.5 12.5 L17.5 10.5 A3.5 3.5 0 0 0 12.5 5.5 L11 7"/></svg></span><span class="txt body">Copy invite link</span></button>
+      <button type="button" class="r-act"><span class="r-ricon"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3 V8 M16 3 V8 M4 11 H20"/></svg></span><span class="txt body">Add to calendar</span></button>
+      <button type="button" class="r-act danger"><span class="r-ricon"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></span><span class="txt body">Cancel event</span></button>
+    </div>
+  </section>
+</div>
+</body>
+</html>
