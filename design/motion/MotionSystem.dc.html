@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — motion system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+@keyframes msDot{0%,30%{left:0}70%,100%{left:calc(100% - 18px)}}
+.ms-pop{animation:msDot 1125ms cubic-bezier(.34,1.56,.64,1) infinite alternate}
+.ms-glide{animation:msDot 1750ms cubic-bezier(.65,0,.35,1) infinite alternate}
+.ms-settle{animation:msDot 1125ms cubic-bezier(.2,.8,.2,1) infinite alternate}
+@keyframes msL{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes msR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes msLens{0%,100%{transform:scale(1)}50%{transform:scale(.6,.836)}}
+.ld-l{animation:msL 900ms ease-in-out infinite}
+.ld-r{animation:msR 900ms ease-in-out infinite}
+.ld-lens{animation:msLens 900ms ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 900px; height: 960px; box-sizing: border-box; padding: 48px 40px 40px; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; display: flex; flex-direction: column">
+  <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 3 · Shared rules</span>
+  <h1 style="margin: 6px 0 6px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Motion system</h1>
+  <p style="margin: 0; max-width: 620px; font-size: 15px; line-height: 1.5; color: #5B4A72">Three curves, three durations and one loader. Every animation in Rounds is built from these, so the app feels like one thing. A press is its own quick 90 ms.</p>
+
+  <div style="margin-top: 22px; display: flex; gap: 20px">
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">Curves</h2>
+        <sc-for list="{{curves}}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; align-items: baseline; gap: 8px">
+              <span style="font-size: 16px; font-weight: 700">{{c.name}}</span>
+              <span style="font-size: 12px; font-family: ui-monospace, Menlo, monospace; color: #5B4A72">{{c.value}}</span>
+            </div>
+            <div style="position: relative; height: 18px; border-radius: 9px; background: #F4F1F8">
+              <span class="{{c.cls}}" style="position: absolute; top: 0; width: 18px; height: 18px; border-radius: 9px; background: {{c.color}}"></span>
+            </div>
+            <span style="font-size: 13px; line-height: 1.4; color: #5B4A72">{{c.use}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">Durations</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{durations}}" as="d" hint-placeholder-count="4">
+            <div style="background: #F4F1F8; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 20px; font-weight: 700; letter-spacing: -0.01em">{{d.ms}}</span>
+              <span style="font-size: 13px; font-weight: 600">{{d.name}}</span>
+              <span style="font-size: 12px; line-height: 1.35; color: #5B4A72">{{d.use}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="width: 330px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">Loader</h2>
+        <div style="display: flex; gap: 10px">
+          <div style="flex: 1; height: 118px; border-radius: 16px; background: #2A1745; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+            <svg width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="Loading" style="overflow: visible">
+              <g class="fb ld-l"><circle cx="46" cy="60" r="34" fill="#FFFFFF"></circle></g>
+              <g class="fb ld-r"><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle></g>
+              <g class="fb ld-lens"><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#2A1745"></path></g>
+            </svg>
+            <span style="font-size: 12px; font-weight: 600; color: #CDBFE3">Slow launch</span>
+          </div>
+          <div style="flex: 1; height: 118px; border-radius: 16px; background: #F4F1F8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+            <svg width="40" height="40" viewBox="0 0 120 120" role="img" aria-label="Refreshing" style="overflow: visible">
+              <g class="fb ld-l"><circle cx="46" cy="60" r="34" fill="#2A1745"></circle></g>
+              <g class="fb ld-r"><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle></g>
+              <g class="fb ld-lens"><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#F4F1F8"></path></g>
+            </svg>
+            <span style="font-size: 12px; font-weight: 600; color: #5B4A72">Pull to refresh</span>
+          </div>
+        </div>
+        <div style="height: 50px; border-radius: 16px; background: #FF6B4A; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 700">
+          <svg width="22" height="22" viewBox="0 0 120 120" aria-hidden="true" style="overflow: visible">
+            <g class="fb ld-l"><circle cx="46" cy="60" r="34" fill="#2A1745"></circle></g>
+            <g class="fb ld-r"><circle cx="74" cy="60" r="34" fill="#FFFFFF"></circle></g>
+            <g class="fb ld-lens"><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#FF6B4A"></path></g>
+          </svg>
+          Sending invites…
+        </div>
+        <span style="font-size: 13px; line-height: 1.4; color: #5B4A72">The circles drift apart and back together, 900 ms a cycle. No spinners anywhere in the app.</span>
+      </div>
+
+      <div style="background: #2A1745; color: #FFFFFF; border-radius: 20px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #CDBFE3">Reduce Motion</h2>
+        <span style="font-size: 14px; line-height: 1.45">When the phone has it on, anything that moves or scales becomes a 200 ms crossfade. The loader keeps going, but only the overlap fades in and out.</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin: 24px 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">Where they show up</h2>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{next}}" as="n" hint-placeholder-count="8">
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <span style="width: 22px; height: 22px; border-radius: 11px; background: {{n.tile}}; color: {{n.ink}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{n.num}}</span>
+          <span style="font-size: 14px; font-weight: 700">{{n.title}}</span>
+        </div>
+        <span style="font-size: 12px; line-height: 1.4; color: #5B4A72">{{n.text}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tiles = [
+      ['#FF6B4A', '#2A1745'], ['#FFB000', '#2A1745'], ['#00B3A4', '#2A1745'], ['#2A1745', '#FFFFFF']
+    ];
+    var next = [
+      ['Screen push', 'The next screen slides in over the old one. Back plays it in reverse.'],
+      ['Code entry', 'Each digit rises into its box. A wrong code shakes the row once.'],
+      ['RSVP pick', 'Plum fills in under your answer and you join Who’s coming.'],
+      ['Mark as paid', 'Two circles slide together, a mint tick pops, the paid row folds away.'],
+      ['Tile pick', 'The tile squeezes, fills plum and gets its tick in the corner.'],
+      ['Santa reveal', 'Your card flips over to show who you got, with a small pop.'],
+      ['Tab switch', 'The tab icon fills in with a small bounce. Content crossfades.'],
+      ['New alert', 'The bell rings once and the coral dot pops in.']
+    ];
+    return {
+      curves: [
+        { name: 'Pop', value: 'cubic-bezier(.34, 1.56, .64, 1)', cls: 'ms-pop', color: '#FF6B4A', use: 'Overshoots a little. For things appearing: the overlap, badges, chips, the code boxes.' },
+        { name: 'Glide', value: 'cubic-bezier(.65, 0, .35, 1)', cls: 'ms-glide', color: '#2A1745', use: 'Slow in, slow out. For big moves: the logo lifting or flying, sheets, screen hand-offs.' },
+        { name: 'Settle', value: 'cubic-bezier(.2, .8, .2, 1)', cls: 'ms-settle', color: '#00B3A4', use: 'Fast start, soft landing. For content rising in, like cards, buttons and lists.' }
+      ],
+      durations: [
+        { ms: '200', name: 'Fast', use: 'Fades, toggles, small pops' },
+        { ms: '450', name: 'Base', use: 'Slides, sheets, opening up' },
+        { ms: '700', name: 'Slow', use: 'Launch, a settled debt' },
+        { ms: '60', name: 'Stagger', use: 'Gap between items in a list' }
+      ],
+      next: next.map(function (n, i) {
+        var t = tiles[i % 4];
+        return { num: String(i + 1), title: n[0], text: n[1], tile: t[0], ink: t[1] };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

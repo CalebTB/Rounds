@@ -1,0 +1,71 @@
+<!-- @dsCard group="Inputs" height=292 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SegmentedControl — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;padding:3px;background:var(--fill);border-radius:var(--radius-sm)}
+.r-seg button{min-height:34px;border-radius:var(--radius-xs);color:var(--text-muted);transition:color var(--duration-fast) ease,background var(--duration-fast) ease}
+.r-seg button[aria-pressed="true"]{background:var(--raised);color:var(--text);box-shadow:var(--shadow-control)}
+.r-choice{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--space-1);padding:var(--space-1);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md)}
+.r-choice button{min-height:40px;border-radius:var(--radius-sm);color:var(--text);transition:background var(--duration-fast) ease,color var(--duration-fast) ease}
+.r-choice button[aria-pressed="true"]{background:var(--plum);color:var(--on-plum)}
+.r-card{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md);padding:var(--space-3)}
+.r-card .r-choice{background:var(--bg);border-radius:var(--radius-sm)}
+.r-card .r-choice button{min-height:36px;border-radius:var(--radius-xs)}
+.r-ex{display:flex;flex-direction:column;gap:var(--space-2)}
+.r-cap{color:var(--text-muted);padding:0 var(--space-1)}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-ex">
+    <span class="caption r-cap">View switch</span>
+    <div class="r-seg" role="group" aria-label="Which balances" data-pick>
+      <button type="button" class="callout-strong" aria-pressed="true">You owe</button>
+      <button type="button" class="callout-strong" aria-pressed="false">Owed to you</button>
+    </div>
+  </div>
+  <div class="r-ex">
+    <span class="caption r-cap">Choice, on the screen</span>
+    <div class="r-choice" role="group" aria-label="Your RSVP" data-pick>
+      <button type="button" class="callout-strong" aria-pressed="true">Going</button>
+      <button type="button" class="callout-strong" aria-pressed="false">Maybe</button>
+      <button type="button" class="callout-strong" aria-pressed="false">Can’t go</button>
+    </div>
+  </div>
+  <div class="r-ex">
+    <span class="caption r-cap">Choice, inside a card</span>
+    <div class="r-card">
+      <div class="r-choice" role="group" aria-label="Your RSVP" data-pick>
+        <button type="button" class="callout-strong" aria-pressed="false">Going</button>
+        <button type="button" class="callout-strong" aria-pressed="false">Maybe</button>
+        <button type="button" class="callout-strong" aria-pressed="false">Can’t</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-pick]').forEach(function (g) {
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+});
+</script>
+</body>
+</html>

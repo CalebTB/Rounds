@@ -1,0 +1,85 @@
+<!-- @dsCard group="States" height=404 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-mark{display:block;flex-shrink:0;overflow:visible}
+.r-mark .l{fill:var(--plum)}.r-mark .r{fill:var(--coral)}.r-mark .lens{fill:var(--bg)}
+.r-mark.on-plum .l{fill:var(--on-plum)}.r-mark.on-plum .lens{fill:var(--plum)}
+.r-mark.on-surface .lens{fill:var(--surface)}
+.r-mark.on-coral .r{fill:var(--on-plum)}.r-mark.on-coral .lens{fill:var(--coral)}
+@keyframes rL{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes rR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes rLens{0%,100%{transform:scale(1)}50%{transform:scale(.6,.836)}}
+.ld-l,.ld-r,.ld-lens{transform-box:fill-box;transform-origin:center}
+.ld-l{animation:rL var(--duration-loader) ease-in-out infinite}
+.ld-r{animation:rR var(--duration-loader) ease-in-out infinite}
+.ld-lens{animation:rLens var(--duration-loader) ease-in-out infinite}
+.r-group{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md);overflow:hidden}
+.r-rowi{display:flex;align-items:center;gap:var(--space-3);min-height:var(--row-min);padding:var(--space-2) var(--space-4);position:relative;width:100%;text-align:left}
+.r-rowi+.r-rowi::before{content:"";position:absolute;top:0;right:0;left:var(--space-4);height:1px;background:var(--border)}
+.r-rowi.lead+.r-rowi.lead::before{left:calc(var(--space-4) + var(--avatar-sm) + var(--space-3))}
+.r-rowi .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.r-rowi .sub{color:var(--text-muted)}
+.r-rowi .val{color:var(--text-muted)}
+.r-rowi .chev{color:var(--text-subtle);width:var(--icon-sm);height:var(--icon-sm)}
+.r-rowi.danger{color:var(--danger)}
+.r-ricon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--avatar-sm);height:var(--avatar-sm);border-radius:var(--radius-xs);background:var(--bg);color:var(--text)}
+.r-ricon .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-over{color:var(--text-muted);text-transform:uppercase;padding:0 var(--space-1)}
+.r-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--button-md);padding:0 var(--space-5);border-radius:var(--radius-pill);background:var(--plum);color:var(--on-plum);text-decoration:none;white-space:nowrap}
+.r-btn.lg{display:flex;width:100%;min-height:var(--button-lg);border-radius:var(--radius-md)}
+.r-btn.sm{min-height:var(--button-sm);padding:0 var(--space-4)}
+.r-btn.accent{background:var(--coral);color:var(--on-coral)}
+.r-btn.secondary{background:var(--fill);color:var(--text)}
+.r-btn.on-dark{background:var(--surface);color:var(--text)}
+.r-btn.ghost{background:transparent;color:var(--text)}
+.r-btn.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-btn.danger{background:var(--danger);color:var(--on-danger)}
+.r-btn.danger-quiet{background:var(--fill);color:var(--danger)}
+.r-btn[disabled]{background:var(--fill);color:var(--text-subtle);cursor:default}
+.r-iconbtn{display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:var(--icon-button);height:var(--icon-button);border-radius:var(--radius-pill);background:var(--fill);color:var(--text)}
+.r-iconbtn .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-iconbtn .dot{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:var(--radius-pill);background:var(--coral);box-shadow:0 0 0 2px var(--bg)}
+.r-lrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+.r-lt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);min-height:118px;border-radius:var(--radius-md)}
+.r-lt.dark{background:var(--plum);color:var(--on-plum-muted)}
+.r-lt.light{background:var(--surface);color:var(--text-muted)}
+@keyframes rSk{0%,100%{opacity:1}50%{opacity:.45}}
+.r-sk{background:var(--fill);border-radius:var(--radius-xs);animation:rSk calc(var(--duration-loader) * 1.5) ease-in-out infinite}
+.r-sk.c{width:var(--avatar-sm);height:var(--avatar-sm);border-radius:var(--radius-pill);flex-shrink:0}
+.r-sk.a{height:14px;width:58%}.r-sk.b{height:11px;width:36%}.r-sk.d{height:14px;width:44%}.r-sk.e{height:11px;width:52%}
+.r-skt{flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.r-btn .r-mark{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-lrow">
+    <div class="r-lt dark"><svg class="r-mark on-plum" width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="Loading"><g class="ld-l"><circle class="l" cx="46" cy="60" r="34"/></g><g class="ld-r"><circle class="r" cx="74" cy="60" r="34"/></g><g class="ld-lens"><path class="lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"/></g></svg><span class="caption-strong">Slow start</span></div>
+    <div class="r-lt light"><svg class="r-mark on-surface" width="40" height="40" viewBox="0 0 120 120" role="img" aria-label="Refreshing"><g class="ld-l"><circle class="l" cx="46" cy="60" r="34"/></g><g class="ld-r"><circle class="r" cx="74" cy="60" r="34"/></g><g class="ld-lens"><path class="lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"/></g></svg><span class="caption-strong">Pull to refresh</span></div>
+  </div>
+  <button type="button" class="r-btn lg accent headline" aria-busy="true"><svg class="r-mark on-coral" width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><g class="ld-l"><circle class="l" cx="46" cy="60" r="34"/></g><g class="ld-r"><circle class="r" cx="74" cy="60" r="34"/></g><g class="ld-lens"><path class="lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"/></g></svg><span>Paying Jordan</span></button>
+  <div class="r-group" aria-busy="true" aria-label="Loading events">
+    <div class="r-rowi lead"><span class="r-sk c"></span><span class="r-skt"><span class="r-sk a"></span><span class="r-sk b"></span></span></div>
+    <div class="r-rowi lead"><span class="r-sk c"></span><span class="r-skt"><span class="r-sk d"></span><span class="r-sk e"></span></span></div>
+    <div class="r-rowi lead"><span class="r-sk c"></span><span class="r-skt"><span class="r-sk a"></span><span class="r-sk b"></span></span></div>
+  </div>
+</div>
+</body>
+</html>

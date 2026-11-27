@@ -1,0 +1,102 @@
+# Rounds
+
+Rounds is a private app for one friend group: events and RSVPs, birthdays, reminders, splitting costs, event chat, a bring list and Secret Santa. One Flutter codebase for iPhone and Android, on Supabase.
+
+## Start here
+
+1. Read `docs/HANDOFF.md`. It says which sprint is running and the next three tasks.
+2. Read that sprint's entry in `docs/plan/sprint-plan.md`.
+3. Or run `/pickup`, which does both and checks them against the repo.
+
+## Where things live
+
+| Path | What it is |
+| --- | --- |
+| `docs/HANDOFF.md` | Where the work stands. Rewritten at the end of every sprint |
+| `docs/plan/sprint-plan.md` | What each sprint builds, its tables, motions, "Not yet" and "Done when" |
+| `docs/plan/screen-build-notes.md` | How each screen behaves, set by set |
+| `docs/spec/v1-feature-spec.md` | The data model and the stack |
+| `docs/sprints/` | One note per sprint |
+| `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
+| `docs/SOURCES.md` | Where the copies come from, and which doc wins |
+| `design/` | Tokens, the design system, every screen and motion board. Read-only |
+| `design/INDEX.md` | Every board, grouped by the sprint that builds it |
+| `scripts/` | The checks, and the rename tool |
+
+Which doc wins when two disagree: the sprint plan for what is built when, the build notes for behaviour, `design/` for look and motion, the spec for data and stack.
+
+## Build rules
+
+1. **One feature per sprint, with its screens built in the same sprint.** Build only what the sprint's entry lists. Its "Not yet" line is out, even when a board shows it.
+2. **No hardcoded values.** Every colour, text style, space, radius, size, curve and duration comes from the theme generated from `design/tokens.json`. Words come from the strings file; the app name from the app config.
+3. **No fixed widths or heights.** Every screen holds on a small and a large phone and at the largest text size.
+4. **Simple and SOLID.** One job per file, files well under the line limit, widgets never call Supabase, anything that will change sits behind an interface.
+5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts, the keyboard and the chat message menu.
+6. **Motion from tokens only.** Text never changes size in a motion. Reduce Motion gets the fast crossfade.
+7. **Modern, simple, iOS-like.** Follow the board. If a board looks wrong, stop and say so.
+8. **Light first.** The app shows the light theme until the dark sprint.
+9. **Sign-in is built last.** Until Sprint 4 the app opens on a "Sign in as" list of seven test people, each a real Supabase account. Features reach sign-in only through the auth interface.
+10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
+11. **Ask before removing or renaming.** Unused code goes through `/prune`. A name changes through `/change-name`.
+12. **Every sprint ends with a hand-off note.** Caleb marks a sprint done, after running its "Done when" list on real phones.
+
+The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design files and tests.
+
+## Project layout
+
+Created by `/bootstrap`. Until then only the folders above exist.
+
+- `lib/core/theme/` is generated from `design/tokens.json`. The only place a value is written.
+- `lib/core/config/` holds the app config, including the app name.
+- `lib/core/auth/` holds the auth interface, the stand-in and, from Sprint 4, the real one.
+- `lib/core/widgets/` holds the shared components.
+- `lib/features/<feature>/` holds one folder per feature: screens, state, repository, models.
+- `lib/l10n/` holds the strings.
+- `supabase/migrations/` and `supabase/tests/` hold the database and its access tests.
+
+## Commands
+
+| Command | Use it to |
+| --- | --- |
+| `/pickup` | Find out where the work stands and what is next |
+| `/bootstrap` | Start Sprint 0: create the Flutter project and the Supabase wiring. Once |
+| `/sprint` | Run one sprint from the plan, start to finish |
+| `/screen` | Build one screen from its board, with its states and motion |
+| `/migration` | Add a database change with its access rules and tests |
+| `/rls-audit` | Audit who can read and write what, as each test person |
+| `/design-check` | Fresh-eyes check of a built screen against its board |
+| `/ship-check` | Checklist before a build goes to friends |
+| `/change-name` | Rename something everywhere it is referenced |
+| `/prune` | Find unused code and remove what Caleb confirms |
+| `/handoff` | Write the sprint note and rewrite the hand-off |
+
+## Subagents
+
+| Subagent | Job |
+| --- | --- |
+| `schema-architect` | Migrations, row-level security and server functions |
+| `flutter-builder` | Screens, shared components and motion |
+| `test-writer` | Tests from each sprint's "Done when" list |
+| `rls-auditor` | Read-only audit of the access rules |
+| `reviewer` | Read-only check of work against its board, notes and rules |
+
+## Names
+
+- `docs/names.json` is the one list of names. A new table or server function is added there in the same change that creates it.
+- To rename anything, run `/change-name`. It finds every reference, waits for a yes, changes them together and retires the old name.
+- A retired name anywhere in the repo fails `scripts/check_names.py`. A reference to a file, command, subagent or table that doesn't exist fails `scripts/check_refs.py`.
+- The app name is written in one place in the code, the app config. Everything else reads it.
+
+## Checks
+
+- `python3 scripts/check_all.py` runs the name, reference and Dart checks. CI runs it on every pull request.
+- A hook runs the Dart check on every Dart file as it is written, and the name and reference checks before a turn ends.
+- `python3 scripts/selftest.py` proves each check fails when its rule is broken.
+
+## Never
+
+- Edit anything under `design/`, `docs/plan/` or `docs/spec/`.
+- Edit a committed migration, or deploy, push or reset the live Supabase project.
+- Put a secret, or a key that bypasses row-level security, in the app or the repo.
+- Weaken a test or a check to make it pass.
+- Mark a sprint done.

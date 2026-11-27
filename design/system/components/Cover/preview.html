@@ -1,0 +1,75 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; }
+  .plum { fill:var(--plum); }
+  .coral { fill:var(--coral); }
+  .sunny { fill:var(--sunny); }
+  .mint { fill:var(--mint); }
+  .lav { fill:var(--lavender); }
+  .ground { fill:var(--bg); }
+  .slab { rx:var(--radius-xl); }
+  /* name and tagline in flow, pinned by the block's bottom edge */
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:120px; line-height:.9; font-weight:800; letter-spacing:-.03em; font-variation-settings:'opsz' 96; color:var(--text); }
+  .tag { margin:var(--space-2) 0 0 var(--space-1); font-size:14px; line-height:20px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      plum slab 176x256 bled off the right and bottom (the ink, largest) · coral disc 176 (the accent) · sunny disc 112 · lavender disc 96 (the tint, for relief) · mint disc 64 — about 36% of 960x288
+  arrangement one tall plum slab with four discs as satellites to its left, staggered by size; discs overlap the way the mark's two circles do, a space-4 gutter before the slab
+  pattern     the lens, the literal motif of the mark ("two overlapping circles with the overlap cut out so the ground shows through"): the ground cut out of every overlap, and the same lens at space-4 wide repeated on a space-8 by 48 brick grid across the slab, 23 in all
+  scales      disc sizes and the slab's sides in space-4 multiples; slab corner radius-xl; discs are full rounds (radius = half the side); lens pitch space-8 across, space-6 x 2 down
+-->
+<rect class="plum slab" x="304" y="32" width="208" height="288" rx="28"/>
+<circle class="lav" cx="64" cy="72" r="48"/>
+<circle class="coral" cx="176" cy="112" r="88"/>
+<circle class="sunny" cx="232" cy="208" r="56"/>
+<circle class="mint" cx="72" cy="224" r="32"/>
+<path class="ground" d="M108.91 55.05 A88 88 0 0 0 88.01 113.56 A48 48 0 0 0 108.91 55.05 Z"/>
+<path class="ground" d="M176.57 200 A88 88 0 0 0 252.32 155.82 A56 56 0 0 0 176.57 200 Z"/>
+<path class="ground" transform="translate(336 80)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(368 80)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(400 80)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(432 80)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(464 80)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(352 128)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(384 128)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(416 128)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(448 128)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(336 176)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(368 176)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(400 176)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(432 176)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(464 176)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(352 224)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(384 224)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(416 224)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(448 224)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(336 272)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(368 272)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(400 272)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(432 272)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+<path class="ground" transform="translate(464 272)" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">rounds</h1>
+<p class="tag">Plans, birthdays and who owes who, for your whole crew.</p>
+</div>
+</div>
+</body>
+</html>

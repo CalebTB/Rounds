@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark, Check your email, expired</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div data-theme="dark" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); position: relative; background: var(--bg); color: var(--text); padding: 54px var(--space-6) 34px; ">
+
+<div style="min-height: var(--top-bar); display: flex; align-items: center; justify-content: space-between"><a href="DarkEmail.dc.html" aria-label="Back" style="width: var(--tap-min); height: var(--tap-min); margin-left: calc(var(--space-3) * -1); display: flex; align-items: center; justify-content: center; color: var(--text)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M15 5 L8 12 L15 19"></path></svg></a><span style="width: var(--tap-min)"></span></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-3) 0 var(--space-6)"><h1 class="title-1" style="margin: 0">That code has expired</h1><p class="body" style="margin: 0; color: var(--text-muted)">Links and codes only last a short while. We can send a fresh one to <span class="body-strong" style="color: var(--text)">caleb@example.com</span>.</p></div>
+<div role="group" aria-label="6-digit code" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2)"><span class="title-2" style="min-height: var(--row-min); border-radius: var(--radius-sm); background: var(--fill); box-shadow: inset 0 0 0 2px var(--fill); display: flex; align-items: center; justify-content: center; color: var(--text)"></span><span class="title-2" style="min-height: var(--row-min); border-radius: var(--radius-sm); background: var(--fill); box-shadow: inset 0 0 0 2px var(--fill); display: flex; align-items: center; justify-content: center; color: var(--text)"></span><span class="title-2" style="min-height: var(--row-min); border-radius: var(--radius-sm); background: var(--fill); box-shadow: inset 0 0 0 2px var(--fill); display: flex; align-items: center; justify-content: center; color: var(--text)"></span><span class="title-2" style="min-height: var(--row-min); border-radius: var(--radius-sm); background: var(--fill); box-shadow: inset 0 0 0 2px var(--fill); display: flex; align-items: center; justify-content: center; color: var(--text)"></span><span class="title-2" style="min-height: var(--row-min); border-radius: var(--radius-sm); background: var(--fill); box-shadow: inset 0 0 0 2px var(--fill); display: flex; align-items: center; justify-content: center; color: var(--text)"></span><span class="title-2" style="min-height: var(--row-min); border-radius: var(--radius-sm); background: var(--fill); box-shadow: inset 0 0 0 2px var(--fill); display: flex; align-items: center; justify-content: center; color: var(--text)"></span></div>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: var(--space-2)"><button type="button" class="headline" style="min-height: var(--button-lg); border-radius: var(--radius-md); display: flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--plum); color: var(--on-plum); ">Send a new code</button><button type="button" class="callout-strong" style="min-height: var(--button-md); border-radius: var(--radius-pill); display: inline-flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: transparent; color: var(--text-muted); display: flex; ">Use a different email</button></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

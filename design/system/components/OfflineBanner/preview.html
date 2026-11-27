@@ -1,0 +1,37 @@
+<!-- @dsCard group="States" height=232 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OfflineBanner — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-ban{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--sunny-tint);color:var(--sunny-ink)}
+.r-ban .r-ico{width:var(--icon-sm);height:var(--icon-sm);flex-shrink:0}
+.r-ban .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.r-ban .sub{color:var(--text-muted)}
+.r-ban .ttl{color:var(--text)}
+.r-ban.ok{background:var(--mint-tint);color:var(--mint-ink)}
+.r-ban.ok .ttl{color:var(--mint-ink)}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-ban" role="status"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 C8.8 6.3 15.2 6.3 20 10.5 M7.8 14.3 C10.3 12.2 13.7 12.2 16.2 14.3 M12 18.2 V18.3 M5 3.5 L19 20.5"/></svg><span class="t"><span class="callout-strong ttl">You’re offline</span><span class="footnote sub">Showing what was saved at 4:12 PM.</span></span></div>
+  <div class="r-ban" role="status"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 C8.8 6.3 15.2 6.3 20 10.5 M7.8 14.3 C10.3 12.2 13.7 12.2 16.2 14.3 M12 18.2 V18.3 M5 3.5 L19 20.5"/></svg><span class="t"><span class="callout-strong ttl">You’re offline</span><span class="footnote sub">Your RSVP will send when you’re back.</span></span></div>
+  <div class="r-ban ok" role="status"><svg class="r-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"/></svg><span class="t"><span class="callout-strong ttl">Back online</span></span></div>
+</div>
+</body>
+</html>

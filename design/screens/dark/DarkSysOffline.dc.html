@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark, No connection</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./rounds-tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--text)}a:hover{color:var(--text-muted)}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div data-theme="dark" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; font-family: var(--font-sans); position: relative; background: var(--bg); color: var(--text); padding: 54px var(--space-6) 34px; ">
+
+<div style="min-height: var(--top-bar); display: flex; align-items: center; justify-content: center"><div style="display: flex; align-items: center; gap: calc(var(--space-1) * 1.5)"><svg width="22" height="22" viewBox="0 0 120 120" role="img" aria-label="Rounds" style="flex-shrink: 0; "><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg><span class="wordmark-sm" style="color: var(--text)">rounds</span></div></div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); text-align: center; padding: 0 var(--space-2)">
+<svg width="120" height="80" viewBox="0 0 150 100" aria-hidden="true" style="flex-shrink: 0"><circle cx="38" cy="50" r="34" style="fill: var(--fill)"></circle><circle cx="112" cy="50" r="34" style="fill: var(--coral-tint)"></circle></svg>
+<h1 class="title-2" style="margin: var(--space-2) 0 0">No connection</h1>
+<p class="callout" style="margin: 0; max-width: 30ch; color: var(--text-muted)">Rounds can’t load your plans without the internet. Check your Wi-Fi or mobile data, then try again.</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-1); margin-top: var(--space-3)"><a href="DarkHome.dc.html" class="callout-strong" style="min-height: var(--button-md); border-radius: var(--radius-pill); display: inline-flex; padding: 0 var(--space-5); box-sizing: border-box; align-items: center; justify-content: center; gap: var(--space-2); border: none; text-decoration: none; cursor: pointer; background: var(--fill); color: var(--text); "><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; "><path d="M20 11 A8 8 0 1 0 17.7 17 M20 4.5 V11 H13.5"></path></svg>Try again</a></div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

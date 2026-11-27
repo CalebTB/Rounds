@@ -1,0 +1,41 @@
+<!-- @dsCard group="Navigation" height=98 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabBar — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-wrap{padding-top:var(--space-6)}
+.r-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--fill)}
+.r-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--tab-bar);color:var(--text-subtle);text-decoration:none}
+.r-tab .r-ico{width:26px;height:26px}
+.r-tab[aria-current]{color:var(--text)}
+.r-tab .dot{position:absolute;top:6px;left:calc(50% + 8px);width:9px;height:9px;border-radius:var(--radius-pill);background:var(--coral);box-shadow:0 0 0 2px var(--surface)}
+.r-inset{height:var(--space-6);background:var(--surface)}
+</style>
+</head>
+<body>
+<div class="r-wrap">
+  <nav class="r-tabs" aria-label="Main">
+    <a class="r-tab micro" href="#" aria-current="page"><svg class="r-ico" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H4 Z"/></svg>Home</a>
+    <a class="r-tab micro" href="#"><svg class="r-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3 V8 M16 3 V8 M4 11 H20"/></svg>Events</a>
+    <a class="r-tab micro" href="#"><svg class="r-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><circle cx="16.5" cy="10" r="2.8"/><path d="M3 19 C3 15.5 6 14 9 14 C12 14 15 15.5 15 19 M15 14.5 C18 14.5 21 15.5 21 18.5"/></svg>Crew</a>
+    <a class="r-tab micro" href="#" aria-label="Money, 1 new"><svg class="r-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5 C13.5 8.5 10 8.5 10 10.5 C10 12.5 14 11.5 14 13.5 C14 15.5 10.5 15.5 9.5 14.5 M12 7.5 V16.5"/></svg><span class="dot"></span>Money</a>
+  </nav>
+  <div class="r-inset" aria-hidden="true"></div>
+</div>
+</body>
+</html>

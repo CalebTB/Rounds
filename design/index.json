@@ -1,0 +1,920 @@
+{
+ "sprints": {
+  "0": "Foundations",
+  "1": "Crew and invites",
+  "2": "Events and RSVP",
+  "3": "Secret Santa",
+  "4": "Sign-in for real",
+  "5": "Events, finished",
+  "6": "Pushes and the bell",
+  "7": "Find a date",
+  "8": "Crew and birthdays, finished",
+  "9": "Event chat",
+  "10": "Money",
+  "11": "You",
+  "12": "Bring list",
+  "13": "Getting in, finished",
+  "14": "Dark mode",
+  "15": "Release"
+ },
+ "screens": [
+  {
+   "title": "Bring list",
+   "file": "design/screens/light/MvpBring.dc.html",
+   "sprint": 12,
+   "dark": "design/screens/dark/DarkBring.dc.html"
+  },
+  {
+   "title": "Bring list · Nothing yet",
+   "file": "design/screens/light/MvpBringEmpty.dc.html",
+   "sprint": 12,
+   "dark": "design/screens/dark/DarkBringEmpty.dc.html"
+  },
+  {
+   "title": "Bring list · Host",
+   "file": "design/screens/light/MvpBringHost.dc.html",
+   "sprint": 12,
+   "dark": "design/screens/dark/DarkBringHost.dc.html"
+  },
+  {
+   "title": "Bring list · You claimed one",
+   "file": "design/screens/light/MvpBringMine.dc.html",
+   "sprint": 12,
+   "dark": "design/screens/dark/DarkBringMine.dc.html"
+  },
+  {
+   "title": "Calendar feed",
+   "file": "design/screens/light/MvpCalFeed.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkCalFeed.dc.html"
+  },
+  {
+   "title": "Calendar feed · New link",
+   "file": "design/screens/light/MvpCalFeedNew.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkCalFeedNew.dc.html"
+  },
+  {
+   "title": "Event chat",
+   "file": "design/screens/light/MvpChat.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChat.dc.html"
+  },
+  {
+   "title": "Event chat · After the event",
+   "file": "design/screens/light/MvpChatAfter.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatAfter.dc.html"
+  },
+  {
+   "title": "Event chat · Delete confirmation",
+   "file": "design/screens/light/MvpChatDelete.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatDelete.dc.html"
+  },
+  {
+   "title": "Event chat · No messages yet",
+   "file": "design/screens/light/MvpChatEmpty.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatEmpty.dc.html"
+  },
+  {
+   "title": "Event chat · Message not sent",
+   "file": "design/screens/light/MvpChatFailed.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatFailed.dc.html"
+  },
+  {
+   "title": "Event chat · Tap a friend’s message",
+   "file": "design/screens/light/MvpChatMenu.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatMenu.dc.html"
+  },
+  {
+   "title": "Event chat · Tap your own message",
+   "file": "design/screens/light/MvpChatMenuOwn.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatMenuOwn.dc.html"
+  },
+  {
+   "title": "Event chat · Muted",
+   "file": "design/screens/light/MvpChatMuted.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatMuted.dc.html"
+  },
+  {
+   "title": "Event chat · Offline",
+   "file": "design/screens/light/MvpChatOffline.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatOffline.dc.html"
+  },
+  {
+   "title": "Event chat · Report confirmation",
+   "file": "design/screens/light/MvpChatReport.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatReport.dc.html"
+  },
+  {
+   "title": "Event chat · Reported",
+   "file": "design/screens/light/MvpChatReported.dc.html",
+   "sprint": 9,
+   "dark": "design/screens/dark/DarkChatReported.dc.html"
+  },
+  {
+   "title": "Check your email",
+   "file": "design/screens/light/MvpCode.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkCode.dc.html"
+  },
+  {
+   "title": "Check your email · Expired",
+   "file": "design/screens/light/MvpCodeExpired.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkCodeExpired.dc.html"
+  },
+  {
+   "title": "Check your email · Wrong code",
+   "file": "design/screens/light/MvpCodeWrong.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkCodeWrong.dc.html"
+  },
+  {
+   "title": "Create event",
+   "file": "design/screens/light/MvpCreate.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkCreate.dc.html"
+  },
+  {
+   "title": "Create event · Empty",
+   "file": "design/screens/light/MvpCreateEmpty.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkCreateEmpty.dc.html"
+  },
+  {
+   "title": "Create event · Repeats",
+   "file": "design/screens/light/MvpCreateRepeats.dc.html",
+   "sprint": 5,
+   "dark": "design/screens/dark/DarkCreateRepeats.dc.html"
+  },
+  {
+   "title": "Create event · Repeats, custom",
+   "file": "design/screens/light/MvpCreateRepeatsCustom.dc.html",
+   "sprint": 5,
+   "dark": "design/screens/dark/DarkCreateRepeatsCustom.dc.html"
+  },
+  {
+   "title": "Create event · Where",
+   "file": "design/screens/light/MvpCreateWhere.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkCreateWhere.dc.html"
+  },
+  {
+   "title": "Crew tab",
+   "file": "design/screens/light/MvpCrew.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkCrew.dc.html"
+  },
+  {
+   "title": "Invite to group",
+   "file": "design/screens/light/MvpCrewInvite.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkCrewInvite.dc.html",
+   "note": "December builds the code, Copy and Share. The link, QR and Text it come in sprint 13."
+  },
+  {
+   "title": "Invite to group · New link",
+   "file": "design/screens/light/MvpCrewInviteNew.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkCrewInviteNew.dc.html"
+  },
+  {
+   "title": "Crew tab · Just you",
+   "file": "design/screens/light/MvpCrewSolo.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkCrewSolo.dc.html"
+  },
+  {
+   "title": "Edit event",
+   "file": "design/screens/light/MvpEdit.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkEdit.dc.html"
+  },
+  {
+   "title": "Edit event · Cancel confirmation",
+   "file": "design/screens/light/MvpEditCancel.dc.html",
+   "sprint": 5,
+   "dark": "design/screens/dark/DarkEditCancel.dc.html"
+  },
+  {
+   "title": "Sign in · Email",
+   "file": "design/screens/light/MvpEmail.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkEmail.dc.html"
+  },
+  {
+   "title": "Sign in · Invalid email",
+   "file": "design/screens/light/MvpEmailError.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkEmailError.dc.html"
+  },
+  {
+   "title": "Sign in · Too many tries",
+   "file": "design/screens/light/MvpEmailLimit.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkEmailLimit.dc.html"
+  },
+  {
+   "title": "Event detail",
+   "file": "design/screens/light/MvpEvent.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkEvent.dc.html"
+  },
+  {
+   "title": "Event detail · Cancelled",
+   "file": "design/screens/light/MvpEventCancelled.dc.html",
+   "sprint": 5,
+   "dark": "design/screens/dark/DarkEventCancelled.dc.html"
+  },
+  {
+   "title": "Event detail · Host menu",
+   "file": "design/screens/light/MvpEventMenu.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkEventMenu.dc.html"
+  },
+  {
+   "title": "Past event",
+   "file": "design/screens/light/MvpEventPast.dc.html",
+   "sprint": 5,
+   "dark": "design/screens/dark/DarkEventPast.dc.html"
+  },
+  {
+   "title": "Events tab",
+   "file": "design/screens/light/MvpEvents.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkEvents.dc.html"
+  },
+  {
+   "title": "Events tab · Nothing planned",
+   "file": "design/screens/light/MvpEventsEmpty.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkEventsEmpty.dc.html"
+  },
+  {
+   "title": "Events tab · Past",
+   "file": "design/screens/light/MvpEventsPast.dc.html",
+   "sprint": 5,
+   "dark": "design/screens/dark/DarkEventsPast.dc.html"
+  },
+  {
+   "title": "Expense",
+   "file": "design/screens/light/MvpExpense.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkExpense.dc.html"
+  },
+  {
+   "title": "Add expense · Pick the event",
+   "file": "design/screens/light/MvpExpenseEvent.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkExpenseEvent.dc.html"
+  },
+  {
+   "title": "Expense · You paid",
+   "file": "design/screens/light/MvpExpenseMine.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkExpenseMine.dc.html"
+  },
+  {
+   "title": "Add expense",
+   "file": "design/screens/light/MvpExpenseNew.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkExpenseNew.dc.html"
+  },
+  {
+   "title": "Add expense · Empty",
+   "file": "design/screens/light/MvpExpenseNewEmpty.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkExpenseNewEmpty.dc.html"
+  },
+  {
+   "title": "Add expense · Your pay links",
+   "file": "design/screens/light/MvpExpensePayLinks.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkExpensePayLinks.dc.html"
+  },
+  {
+   "title": "Join or start a group",
+   "file": "design/screens/light/MvpGroup.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkGroup.dc.html"
+  },
+  {
+   "title": "Join or start a group · Code didn’t work",
+   "file": "design/screens/light/MvpGroupBadCode.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkGroupBadCode.dc.html"
+  },
+  {
+   "title": "Join or start a group · Starting one",
+   "file": "design/screens/light/MvpGroupNew.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkGroupNew.dc.html"
+  },
+  {
+   "title": "Guest list",
+   "file": "design/screens/light/MvpGuests.dc.html",
+   "sprint": 5,
+   "dark": "design/screens/dark/DarkGuests.dc.html"
+  },
+  {
+   "title": "Home",
+   "file": "design/screens/light/MvpHome.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkHome.dc.html",
+   "note": "December builds Up next only. Coming up, the birthday row, balances and the bell come in sprints 5, 6, 8 and 10."
+  },
+  {
+   "title": "Home · Couldn’t load",
+   "file": "design/screens/light/MvpHomeError.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkHomeError.dc.html"
+  },
+  {
+   "title": "Home · Loading",
+   "file": "design/screens/light/MvpHomeLoading.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkHomeLoading.dc.html"
+  },
+  {
+   "title": "Home · New group, just you",
+   "file": "design/screens/light/MvpHomeNew.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkHomeNew.dc.html"
+  },
+  {
+   "title": "Home · Friends in, no plans yet",
+   "file": "design/screens/light/MvpHomeNewJoined.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkHomeNewJoined.dc.html"
+  },
+  {
+   "title": "Home · Offline",
+   "file": "design/screens/light/MvpHomeOffline.dc.html",
+   "sprint": 2,
+   "dark": "design/screens/dark/DarkHomeOffline.dc.html"
+  },
+  {
+   "title": "Notifications",
+   "file": "design/screens/light/MvpInbox.dc.html",
+   "sprint": 6,
+   "dark": "design/screens/dark/DarkInbox.dc.html"
+  },
+  {
+   "title": "Notifications · Nothing yet",
+   "file": "design/screens/light/MvpInboxEmpty.dc.html",
+   "sprint": 6,
+   "dark": "design/screens/dark/DarkInboxEmpty.dc.html"
+  },
+  {
+   "title": "Invite link",
+   "file": "design/screens/light/MvpInvite.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkInvite.dc.html"
+  },
+  {
+   "title": "Invite link · Check your email",
+   "file": "design/screens/light/MvpInviteCode.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkInviteCode.dc.html"
+  },
+  {
+   "title": "Invite link · Email",
+   "file": "design/screens/light/MvpInviteEmail.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkInviteEmail.dc.html"
+  },
+  {
+   "title": "Invite link · Expired",
+   "file": "design/screens/light/MvpInviteExpired.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkInviteExpired.dc.html"
+  },
+  {
+   "title": "Invite link · Already a member",
+   "file": "design/screens/light/MvpInviteMember.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkInviteMember.dc.html"
+  },
+  {
+   "title": "Invite link · Your profile",
+   "file": "design/screens/light/MvpInviteProfile.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkInviteProfile.dc.html"
+  },
+  {
+   "title": "Invite link · Make your account",
+   "file": "design/screens/light/MvpInviteSheet.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkInviteSheet.dc.html"
+  },
+  {
+   "title": "Sign in · Log in",
+   "file": "design/screens/light/MvpLogin.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkLogin.dc.html"
+  },
+  {
+   "title": "Manage group · Owner",
+   "file": "design/screens/light/MvpManage.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkManage.dc.html"
+  },
+  {
+   "title": "Manage group · Leave confirmation",
+   "file": "design/screens/light/MvpManageLeave.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkManageLeave.dc.html"
+  },
+  {
+   "title": "Manage group · Member",
+   "file": "design/screens/light/MvpManageMember.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkManageMember.dc.html"
+  },
+  {
+   "title": "Manage group · Owner, photo added",
+   "file": "design/screens/light/MvpManagePhoto.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkManagePhoto.dc.html"
+  },
+  {
+   "title": "Manage group · Remove a member",
+   "file": "design/screens/light/MvpManageRemove.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkManageRemove.dc.html"
+  },
+  {
+   "title": "Manage group · Transfer ownership",
+   "file": "design/screens/light/MvpManageTransfer.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkManageTransfer.dc.html"
+  },
+  {
+   "title": "Member profile",
+   "file": "design/screens/light/MvpMember.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkMember.dc.html"
+  },
+  {
+   "title": "Member profile · Block confirmation",
+   "file": "design/screens/light/MvpMemberBlock.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkMemberBlock.dc.html"
+  },
+  {
+   "title": "Member profile · Blocked",
+   "file": "design/screens/light/MvpMemberBlocked.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkMemberBlocked.dc.html"
+  },
+  {
+   "title": "Member profile · More menu",
+   "file": "design/screens/light/MvpMemberMenu.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkMemberMenu.dc.html"
+  },
+  {
+   "title": "Member profile · No pay links, all square",
+   "file": "design/screens/light/MvpMemberNoPay.dc.html",
+   "sprint": 8,
+   "dark": "design/screens/dark/DarkMemberNoPay.dc.html"
+  },
+  {
+   "title": "Money tab",
+   "file": "design/screens/light/MvpMoney.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkMoney.dc.html"
+  },
+  {
+   "title": "Money tab · No costs yet",
+   "file": "design/screens/light/MvpMoneyEmpty.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkMoneyEmpty.dc.html"
+  },
+  {
+   "title": "Money tab · All square",
+   "file": "design/screens/light/MvpMoneySquare.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkMoneySquare.dc.html"
+  },
+  {
+   "title": "New event · Set a date or poll",
+   "file": "design/screens/light/MvpNew.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkNew.dc.html"
+  },
+  {
+   "title": "Allow notifications",
+   "file": "design/screens/light/MvpNotify.dc.html",
+   "sprint": 6,
+   "dark": "design/screens/dark/DarkNotify.dc.html"
+  },
+  {
+   "title": "Owed to you",
+   "file": "design/screens/light/MvpOwed.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkOwed.dc.html"
+  },
+  {
+   "title": "Owed to you · Nudged",
+   "file": "design/screens/light/MvpOwedNudged.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkOwedNudged.dc.html"
+  },
+  {
+   "title": "Pay links",
+   "file": "design/screens/light/MvpPay.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkPay.dc.html"
+  },
+  {
+   "title": "Find a date · Vote",
+   "file": "design/screens/light/MvpPoll.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPoll.dc.html"
+  },
+  {
+   "title": "Find a date · Everyone’s answers",
+   "file": "design/screens/light/MvpPollGrid.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPollGrid.dc.html"
+  },
+  {
+   "title": "Find a date · Everyone’s answers, 5 days",
+   "file": "design/screens/light/MvpPollGridFive.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPollGridFive.dc.html"
+  },
+  {
+   "title": "Find a date · Host picks",
+   "file": "design/screens/light/MvpPollHost.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPollHost.dc.html"
+  },
+  {
+   "title": "Find a date · Start a poll",
+   "file": "design/screens/light/MvpPollNew.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPollNew.dc.html"
+  },
+  {
+   "title": "Find a date · Empty",
+   "file": "design/screens/light/MvpPollNewEmpty.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPollNewEmpty.dc.html"
+  },
+  {
+   "title": "Find a date · Confirm the day",
+   "file": "design/screens/light/MvpPollPick.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPollPick.dc.html"
+  },
+  {
+   "title": "Find a date · Date set",
+   "file": "design/screens/light/MvpPollSet.dc.html",
+   "sprint": 7,
+   "dark": "design/screens/dark/DarkPollSet.dc.html"
+  },
+  {
+   "title": "Your profile",
+   "file": "design/screens/light/MvpProfile.dc.html",
+   "sprint": 1,
+   "dark": "design/screens/dark/DarkProfile.dc.html"
+  },
+  {
+   "title": "Secret Santa · Are you in?",
+   "file": "design/screens/light/MvpSanta.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSanta.dc.html"
+  },
+  {
+   "title": "Secret Santa · Draw confirmation",
+   "file": "design/screens/light/MvpSantaDraw.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaDraw.dc.html"
+  },
+  {
+   "title": "Event detail · With Secret Santa",
+   "file": "design/screens/light/MvpSantaEvent.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaEvent.dc.html"
+  },
+  {
+   "title": "Secret Santa · Host setup",
+   "file": "design/screens/light/MvpSantaHost.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaHost.dc.html"
+  },
+  {
+   "title": "Secret Santa · You’re in",
+   "file": "design/screens/light/MvpSantaIn.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaIn.dc.html"
+  },
+  {
+   "title": "Secret Santa · Adding a link",
+   "file": "design/screens/light/MvpSantaInEdit.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaInEdit.dc.html"
+  },
+  {
+   "title": "Secret Santa · Your match, hidden",
+   "file": "design/screens/light/MvpSantaMatch.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaMatch.dc.html"
+  },
+  {
+   "title": "Secret Santa · Add a pair",
+   "file": "design/screens/light/MvpSantaPair.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaPair.dc.html"
+  },
+  {
+   "title": "Secret Santa · Your match, revealed",
+   "file": "design/screens/light/MvpSantaRevealed.dc.html",
+   "sprint": 3,
+   "dark": "design/screens/dark/DarkSantaRevealed.dc.html"
+  },
+  {
+   "title": "Settings",
+   "file": "design/screens/light/MvpSettings.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkSettings.dc.html"
+  },
+  {
+   "title": "Settings · Delete account",
+   "file": "design/screens/light/MvpSettingsDelete.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkSettingsDelete.dc.html"
+  },
+  {
+   "title": "Settings · Scrolled to the end",
+   "file": "design/screens/light/MvpSettingsEnd.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkSettingsEnd.dc.html"
+  },
+  {
+   "title": "Settings · Pushes off on the phone",
+   "file": "design/screens/light/MvpSettingsOff.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkSettingsOff.dc.html"
+  },
+  {
+   "title": "Settings · Sign out",
+   "file": "design/screens/light/MvpSettingsSignOut.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkSettingsSignOut.dc.html"
+  },
+  {
+   "title": "Settle up",
+   "file": "design/screens/light/MvpSettle.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkSettle.dc.html"
+  },
+  {
+   "title": "Settle up · Marked paid",
+   "file": "design/screens/light/MvpSettlePaid.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkSettlePaid.dc.html"
+  },
+  {
+   "title": "Settle up · Zelle copied",
+   "file": "design/screens/light/MvpSettleZelle.dc.html",
+   "sprint": 10,
+   "dark": "design/screens/dark/DarkSettleZelle.dc.html"
+  },
+  {
+   "title": "No connection at launch",
+   "file": "design/screens/light/MvpSysOffline.dc.html",
+   "sprint": 15,
+   "dark": "design/screens/dark/DarkSysOffline.dc.html",
+   "note": "Not placed in the Sprint Plan; put with Release."
+  },
+  {
+   "title": "Signed out unexpectedly",
+   "file": "design/screens/light/MvpSysSignedOut.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkSysSignedOut.dc.html",
+   "note": "Not placed in the Sprint Plan; put with sign-in."
+  },
+  {
+   "title": "Update required",
+   "file": "design/screens/light/MvpSysUpdate.dc.html",
+   "sprint": 15,
+   "dark": "design/screens/dark/DarkSysUpdate.dc.html",
+   "note": "Not placed in the Sprint Plan; put with Release."
+  },
+  {
+   "title": "Web invite page",
+   "file": "design/screens/light/MvpWebInvite.dc.html",
+   "sprint": 13,
+   "dark": "design/screens/dark/DarkWebInvite.dc.html"
+  },
+  {
+   "title": "Welcome",
+   "file": "design/screens/light/MvpWelcome.dc.html",
+   "sprint": 4,
+   "dark": "design/screens/dark/DarkWelcome.dc.html"
+  },
+  {
+   "title": "Your profile",
+   "file": "design/screens/light/MvpYou.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkYou.dc.html"
+  },
+  {
+   "title": "Your profile · Edit",
+   "file": "design/screens/light/MvpYouEdit.dc.html",
+   "sprint": 11,
+   "dark": "design/screens/dark/DarkYouEdit.dc.html"
+  }
+ ],
+ "motion": [
+  {
+   "number": 1,
+   "title": "Launch → Welcome (first open)",
+   "file": "design/motion/MotionLaunch.dc.html",
+   "sprints": [
+    13
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Launch → Home (cold start only)",
+   "file": "design/motion/MotionReturn.dc.html",
+   "sprints": [
+    13
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Curves, timing + loader",
+   "file": "design/motion/MotionSystem.dc.html",
+   "sprints": [
+    0
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Code entry",
+   "file": "design/motion/MotionCode.dc.html",
+   "sprints": [
+    4
+   ]
+  },
+  {
+   "number": 5,
+   "title": "RSVP pick",
+   "file": "design/motion/MotionRsvp.dc.html",
+   "sprints": [
+    2
+   ],
+   "note": "Also serves poll votes (sprint 7) and the Secret Santa sign-up (sprint 3)."
+  },
+  {
+   "number": 6,
+   "title": "Mark as paid → All square",
+   "file": "design/motion/MotionPaid.dc.html",
+   "sprints": [
+    10
+   ]
+  },
+  {
+   "number": 8,
+   "title": "Secret Santa reveal",
+   "file": "design/motion/MotionSanta.dc.html",
+   "sprints": [
+    3
+   ]
+  },
+  {
+   "number": 9,
+   "title": "Tabs + bell",
+   "file": "design/motion/MotionNav.dc.html",
+   "sprints": [
+    0
+   ]
+  },
+  {
+   "number": 10,
+   "title": "Screen transitions + sheets",
+   "file": "design/motion/MotionPush.dc.html",
+   "sprints": [
+    0
+   ]
+  },
+  {
+   "number": 11,
+   "title": "Little things: controls",
+   "file": "design/motion/KitControls.dc.html",
+   "sprints": [
+    0
+   ],
+   "note": "Kit of small control motions. Build each tile with the component that uses it."
+  },
+  {
+   "number": 12,
+   "title": "Little things: feedback",
+   "file": "design/motion/KitFeedback.dc.html",
+   "sprints": [
+    0
+   ],
+   "note": "Kit of feedback motions. Build each tile with the component that uses it."
+  },
+  {
+   "number": 13,
+   "title": "Little things: ambient + loading",
+   "file": "design/motion/KitAmbient.dc.html",
+   "sprints": [
+    0
+   ],
+   "note": "Kit of ambient and loading motions. Build each tile when its screen arrives."
+  },
+  {
+   "number": 14,
+   "title": "Card → event page",
+   "file": "design/motion/MotionCard.dc.html",
+   "sprints": [
+    2
+   ]
+  },
+  {
+   "number": 15,
+   "title": "More little things",
+   "file": "design/motion/KitMore.dc.html",
+   "sprints": [
+    0
+   ],
+   "note": "Kit. Build each tile when its screen arrives."
+  },
+  {
+   "number": 16,
+   "title": "Add an expense",
+   "file": "design/motion/MotionExpense.dc.html",
+   "sprints": [
+    10
+   ]
+  },
+  {
+   "number": 19,
+   "title": "Tile pick",
+   "file": "design/motion/MotionTile.dc.html",
+   "sprints": [
+    3
+   ],
+   "note": "First used by the person tiles in Secret Santa; also Repeats (sprint 5) and reminder times (sprint 11)."
+  },
+  {
+   "number": 20,
+   "title": "Claim an item",
+   "file": "design/motion/MotionClaim.dc.html",
+   "sprints": [
+    12
+   ]
+  },
+  {
+   "number": 21,
+   "title": "Send a message",
+   "file": "design/motion/MotionChat.dc.html",
+   "sprints": [
+    9
+   ]
+  },
+  {
+   "number": 22,
+   "title": "Poll becomes the event",
+   "file": "design/motion/MotionPoll.dc.html",
+   "sprints": [
+    7
+   ]
+  },
+  {
+   "number": 23,
+   "title": "First arrival on Home",
+   "file": "design/motion/MotionArrive.dc.html",
+   "sprints": [
+    1
+   ]
+  },
+  {
+   "number": 24,
+   "title": "Drawing names",
+   "file": "design/motion/MotionDraw.dc.html",
+   "sprints": [
+    3
+   ]
+  }
+ ],
+ "dark_only": [
+  "design/screens/dark/DarkPalette.dc.html"
+ ]
+}

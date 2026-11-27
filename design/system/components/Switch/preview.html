@@ -1,0 +1,54 @@
+<!-- @dsCard group="Inputs" height=200 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-group{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md);overflow:hidden}
+.r-rowi{display:flex;align-items:center;gap:var(--space-3);min-height:var(--row-min);padding:var(--space-2) var(--space-4);position:relative;width:100%;text-align:left}
+.r-rowi+.r-rowi::before{content:"";position:absolute;top:0;right:0;left:var(--space-4);height:1px;background:var(--border)}
+.r-rowi.lead+.r-rowi.lead::before{left:calc(var(--space-4) + var(--avatar-sm) + var(--space-3))}
+.r-rowi .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.r-rowi .sub{color:var(--text-muted)}
+.r-rowi .val{color:var(--text-muted)}
+.r-rowi .chev{color:var(--text-subtle);width:var(--icon-sm);height:var(--icon-sm)}
+.r-rowi.danger{color:var(--danger)}
+.r-ricon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--avatar-sm);height:var(--avatar-sm);border-radius:var(--radius-xs);background:var(--bg);color:var(--text)}
+.r-ricon .r-ico{width:var(--icon-sm);height:var(--icon-sm)}
+.r-over{color:var(--text-muted);text-transform:uppercase;padding:0 var(--space-1)}
+.r-switch{position:relative;flex-shrink:0;width:var(--switch-width);height:var(--switch-height);border-radius:var(--radius-pill);background:var(--fill);transition:background 250ms ease}
+.r-switch::after{content:"";position:absolute;top:2px;left:2px;width:calc(var(--switch-height) - 4px);height:calc(var(--switch-height) - 4px);border-radius:var(--radius-pill);background:var(--on-plum);box-shadow:var(--shadow-control);transition:transform 300ms var(--ease-pop)}
+.r-switch[aria-checked="true"]{background:var(--plum)}
+.r-switch[aria-checked="true"]::after{transform:translateX(calc(var(--switch-width) - var(--switch-height)))}
+.r-switch[disabled]{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-group">
+    <div class="r-rowi"><span class="txt body">Event reminders</span><button type="button" class="r-switch" role="switch" aria-checked="true" aria-label="Event reminders"></button></div>
+    <div class="r-rowi"><span class="txt body">Birthday reminders</span><button type="button" class="r-switch" role="switch" aria-checked="false" aria-label="Birthday reminders"></button></div>
+    <div class="r-rowi"><span class="txt"><span class="body">Payment nudges</span><span class="footnote sub">Turn on notifications to use this.</span></span><button type="button" class="r-switch" role="switch" aria-checked="false" aria-label="Payment nudges" disabled></button></div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.r-switch:not([disabled])').forEach(function (s) {
+  s.addEventListener('click', function () { s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'true' ? 'false' : 'true'); });
+});
+</script>
+</body>
+</html>

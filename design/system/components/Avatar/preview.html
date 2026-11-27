@@ -1,0 +1,60 @@
+<!-- @dsCard group="Content" height=232 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-av{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:var(--radius-pill);width:var(--avatar-sm);height:var(--avatar-sm);background:var(--plum);color:var(--on-plum)}
+.r-av.xs{width:var(--avatar-xs);height:var(--avatar-xs)}
+.r-av.md{width:var(--avatar-md);height:var(--avatar-md)}
+.r-av.lg{width:var(--avatar-lg);height:var(--avatar-lg)}
+.r-av.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-av.mint{background:var(--mint);color:var(--on-mint)}
+.r-av.coral{background:var(--coral);color:var(--on-coral)}
+.r-av.lav{background:var(--lavender);color:var(--text)}
+.r-av.more{background:var(--fill);color:var(--text)}
+.r-avs{display:flex}
+.r-avs .r-av{box-shadow:0 0 0 2px var(--surface)}
+.r-avs .r-av+.r-av{margin-left:calc(var(--space-1) * -1.5)}
+.r-avs .r-av.xs+.r-av.xs{margin-left:calc(var(--space-1) * -1)}
+.r-panel{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-al{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-panel">
+    <div class="r-al">
+      <span class="r-av lg title-1">C</span>
+      <span class="r-av md body-strong">J</span>
+      <span class="r-av label">S</span>
+      <span class="r-av xs caption-strong">P</span>
+    </div>
+    <div class="r-al">
+      <span class="r-av md body-strong">J</span>
+      <span class="r-av md sunny body-strong">P</span>
+      <span class="r-av md mint body-strong">S</span>
+      <span class="r-av md coral body-strong">M</span>
+      <span class="r-av md lav body-strong">A</span>
+    </div>
+    <div class="r-al">
+      <div class="r-avs"><span class="r-av label">J</span><span class="r-av sunny label">P</span><span class="r-av mint label">S</span><span class="r-av coral label">M</span><span class="r-av more caption-strong">+4</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

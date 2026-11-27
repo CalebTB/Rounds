@@ -1,0 +1,108 @@
+<!-- @dsCard group="Content" height=517 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-stage{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-note{color:var(--text-muted)}
+.r-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;width:var(--date-tile);min-height:calc(var(--date-tile) + var(--space-1));border-radius:var(--radius-sm);background:var(--bg);color:var(--text)}
+.r-tile .m{color:var(--text-muted);text-transform:uppercase}
+.r-tile.lg{width:var(--date-tile-lg);min-height:calc(var(--date-tile-lg) + var(--space-1));border-radius:var(--radius-md)}
+.r-tile.next{background:var(--coral);color:var(--on-coral)}.r-tile.next .m{color:var(--on-coral)}
+.r-tile.reply{background:var(--coral-tint)}.r-tile.reply .m{color:var(--coral-ink)}
+.r-tile.bday{background:var(--sunny-tint)}.r-tile.bday .m{color:var(--sunny-ink)}
+.r-tile.past{background:var(--fill);color:var(--text-muted)}
+.r-chip{display:inline-flex;align-items:center;gap:var(--space-1);min-height:var(--chip-md);padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--fill);color:var(--text-muted);white-space:nowrap}
+.r-chip.sm{min-height:var(--chip-sm);padding:0 var(--space-2)}
+.r-chip.going{background:var(--mint-tint);color:var(--mint-ink)}
+.r-chip.maybe{background:var(--sunny-tint);color:var(--sunny-ink)}
+.r-chip.reply{background:var(--coral-tint);color:var(--coral-ink)}
+.r-chip .r-ico{width:14px;height:14px}
+.r-av{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:var(--radius-pill);width:var(--avatar-sm);height:var(--avatar-sm);background:var(--plum);color:var(--on-plum)}
+.r-av.xs{width:var(--avatar-xs);height:var(--avatar-xs)}
+.r-av.md{width:var(--avatar-md);height:var(--avatar-md)}
+.r-av.lg{width:var(--avatar-lg);height:var(--avatar-lg)}
+.r-av.sunny{background:var(--sunny);color:var(--on-sunny)}
+.r-av.mint{background:var(--mint);color:var(--on-mint)}
+.r-av.coral{background:var(--coral);color:var(--on-coral)}
+.r-av.lav{background:var(--lavender);color:var(--text)}
+.r-av.more{background:var(--fill);color:var(--text)}
+.r-avs{display:flex}
+.r-avs .r-av{box-shadow:0 0 0 2px var(--surface)}
+.r-avs .r-av+.r-av{margin-left:calc(var(--space-1) * -1.5)}
+.r-avs .r-av.xs+.r-av.xs{margin-left:calc(var(--space-1) * -1)}
+.r-card{background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);border-radius:var(--radius-md);padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-3)}
+.r-card.hero{border-radius:var(--radius-lg);padding:var(--space-4);gap:var(--space-4)}
+.r-card.sec{padding:var(--space-4)}
+.r-cr{display:flex;align-items:center;gap:var(--space-3)}
+.r-cr.split{justify-content:space-between}
+.r-ct{flex:1;min-width:0;display:flex;flex-direction:column}
+.r-ct .sub{color:var(--text-muted)}
+.r-eyebrow{color:var(--text-muted);text-transform:uppercase}
+.r-meta{color:var(--text-muted)}
+.r-link{color:var(--text-muted);text-decoration:none}
+.r-choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-1);padding:var(--space-1);background:var(--bg);border-radius:var(--radius-sm)}
+.r-choice button{min-height:36px;border-radius:var(--radius-xs);color:var(--text)}
+.r-choice button[aria-pressed="true"]{background:var(--plum);color:var(--on-plum)}
+.r-list{display:flex;flex-direction:column;gap:var(--space-2)}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <article class="r-card hero">
+    <div class="r-cr">
+      <div class="r-tile lg next"><span class="micro m">Nov</span><span class="date-day-lg">21</span></div>
+      <div class="r-ct"><span class="overline r-eyebrow">Up next</span><span class="title-2">Friendsgiving</span><span class="callout sub">Sat · 5 PM · Jordan’s</span></div>
+    </div>
+    <div class="r-cr split">
+      <div class="r-cr" style="gap:var(--space-2)">
+        <div class="r-avs"><span class="r-av xs caption-strong">J</span><span class="r-av xs sunny caption-strong">P</span><span class="r-av xs mint caption-strong">M</span></div>
+        <span class="footnote r-meta">8 going</span>
+      </div>
+      <span class="r-chip going label"><svg class="r-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"/></svg>Going</span>
+    </div>
+  </article>
+  <div class="r-list">
+    <article class="r-card">
+      <div class="r-cr">
+        <div class="r-tile"><span class="micro m">Thu</span><span class="date-day">29</span></div>
+        <div class="r-ct"><span class="body-strong">Pizza + Mario Kart</span><span class="footnote sub">7 PM · Sam’s · 5 going</span></div>
+        <span class="r-chip sm going caption-strong">Going</span>
+      </div>
+    </article>
+    <article class="r-card">
+      <div class="r-cr">
+        <div class="r-tile reply"><span class="micro m">Sat</span><span class="date-day">31</span></div>
+        <div class="r-ct"><span class="body-strong">Halloween party</span><span class="footnote sub">8 PM · Marcus’s · costumes</span></div>
+        <span class="r-chip sm reply caption-strong">Reply</span>
+      </div>
+      <div class="r-choice" role="group" aria-label="Your RSVP">
+        <button type="button" class="callout-strong" aria-pressed="true">Going</button>
+        <button type="button" class="callout-strong" aria-pressed="false">Maybe</button>
+        <button type="button" class="callout-strong" aria-pressed="false">Can’t</button>
+      </div>
+    </article>
+  </div>
+  <article class="r-card sec">
+    <div class="r-cr split"><h2 class="headline">Who’s coming</h2><a class="callout r-link" href="#">See all</a></div>
+    <div class="r-cr split">
+      <div class="r-avs"><span class="r-av label">J</span><span class="r-av sunny label">P</span><span class="r-av mint label">S</span><span class="r-av coral label">M</span><span class="r-av more caption-strong">+4</span></div>
+      <span class="footnote r-meta">8 going · 2 maybe</span>
+    </div>
+  </article>
+</div>
+</body>
+</html>

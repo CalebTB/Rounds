@@ -1,0 +1,167 @@
+# Rounds v1 feature spec
+
+> Mirror of the claude.ai doc "Friends App — v1 Feature Spec" (revision 31, copied Nov 27, 2026).
+> The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
+>
+> Written in October. Its data model and stack are current. Its sign-in rows and build order are not: where it disagrees with the sprint plan or the screen plan, they win.
+
+Oct 25, 2026 · Caleb
+
+## Vision & scope
+
+A private app for one friend group to plan events, remember birthdays, settle up, and run Friendsgiving and Secret Santa without the group chat. v1 is one group, mobile-first, built in Flutter on Supabase. Target: a working build in friends' hands by Friendsgiving (late November 2026), Secret Santa draw working by early December.
+
+The bar for every v1 feature: a friend can join from a link and RSVP to an event in under a minute. Anything that makes that slower waits.
+
+## v1 Core
+
+Nine features ship in v1. Build order follows the table: invites and one event end-to-end first, everything else layers on top of events.
+
+| # | Feature | What it does | Notes |
+| --- | --- | --- | --- |
+| 1 | Login | Magic link or phone code, no passwords | Friends who hit a signup form bounce |
+| 2 | Group & invites | One group. Invite via link/code. Profiles: name, birthday, Venmo / Cash App / Zelle handles | Multiple groups wait for v2 |
+| 3 | Events & RSVP | Create, edit, cancel. RSVP yes / no / maybe with +1 count. Location with map link. Recurring (monthly game night) | Cancel is a status, not a delete |
+| 4 | Find a date | Dates × people yes/no grid before the event exists; host picks the winner and it becomes the event | Where plans start, not just where they're recorded |
+| 5 | Event chat | Flat comment thread per event, no threading or reactions. Deleted 7 days after the event ends, or immediately when the event is cancelled or removed | "Chat clears 7 days after the event" shown under the thread |
+| 6 | Birthdays | Pulled from profiles onto the shared calendar. Month/day required, year optional. Countdown on home screen |  |
+| 7 | Reminders | Push notifications: 1 week / 1 day / 2 hours before, configurable. "3 people haven't RSVP'd" nudge to the host. Sunday week-ahead digest |  |
+| 8 | Calendar feed | Read-only ICS URL per user so events land in Google / Apple Calendar | One endpoint, big stickiness |
+| 9 | Money | Expenses attached to an event, split evenly across "going." Balances tab nets per person: *You owe* / *Owed to you*, pay button deep-links to the other person's Venmo or Cash App with the amount filled; Zelle is copy-to-clipboard. Either side can mark paid; other side gets a push. "Remind" sends a nudge | Even-split-per-event only — no uneven splits, no debt simplification, no dispute flow |
+
+## v1 Stretch
+
+Two small features instead of a full event-template system. Both are deadline-driven and each is a day or two of work once events exist.
+
+| Feature | What it does | Needed by |
+| --- | --- | --- |
+| Sign-up slots | Host adds a list to any event ("turkey, two sides, dessert, drinks"); members claim one each. Covers Friendsgiving potluck, carpools, "bring a game" | Friendsgiving, late November |
+| Secret Santa draw | Host sets a budget and exclusion pairs (couples). Server-side random draw; each person sees only their own assignment. Optional anonymous wish list per person | Early December |
+
+A proper template system (custom event types with their own fields) waits until these two have been used once and you know what people actually want.
+
+## Essentials that aren't features
+
+None of these are exciting; all of them come up in the first week with real users.
+
+- [ ] **Home screen** — next 3 events, next birthday, balance badge. This one screen decides whether the app feels useful
+- [ ] **Event changes** — host edits time or cancels → push to everyone who RSVP'd. A cancel deletes the chat and the bring list at once; expenses stay until they are settled
+- [ ] **Notification settings** — per-user toggles: event reminders, RSVP nudges, chat replies, balance reminders. Without this the first person who gets five pushes in a day mutes the app
+- [ ] **Admin basics** — remove a member, transfer ownership, leave group, delete account
+- [ ] **Invite landing page** — tapping the link on a phone without the app opens a web page that explains the app and links to the store / web build
+- [ ] **Expense guard** — an event with unpaid shares can't be deleted (block it; don't orphan "$14 for ???" rows)
+- [ ] **Name and domain** — pick early; it's in the invite links, the ICS URL, and the push sender
+
+## Later / out of scope for v1
+
+Each of these is reasonable on its own; together they double the build. They wait until v1 has been used for a few events.
+
+| Feature | Why it waits |
+| --- | --- |
+| Multiple groups / circles | Adds a permissions layer and group-switching UI; start with one group |
+| Event templates (custom types with fields) | Slots + Secret Santa cover this year; build the general system once you've seen two real uses |
+| Uneven splits, cross-event debt netting, partial payments | This is Splitwise; even-split-per-event covers 90% |
+| Photos / event album, "one year ago" | Storage, moderation, and a whole upload flow |
+| General polls (restaurant, movie) | Find-a-date is the one poll that matters; generalize later |
+| Group chat | Don't compete with iMessage / Discord; event threads only |
+| Shared lists, packing lists, trip planning | Slots cover the common case |
+| Gift wishlists, group gift chip-in | Nice for birthdays; not needed to ship |
+
+## Key decisions
+
+Locked in planning on 2026-10-25. Revisit only with a reason.
+
+| Decision | Choice | Why |
+| --- | --- | --- |
+| Platform | Flutter (iOS + Android), Supabase backend | One codebase, native push, Supabase covers auth / Postgres / realtime / scheduling |
+| Groups | One group in v1 | Removes permissions and switching UI |
+| Login | Magic link or phone OTP, no passwords | Lowest friction for friends joining |
+| Event chat lifetime | Deleted 7 days after event end, or at once on cancel or removal | Keeps the app light; post-event chatter still has a window |
+| Cancel vs delete | Cancel is a status; delete is blocked while unpaid shares exist | Keeps balances intact; the chat and bring list go when an event is cancelled |
+| Money model | Even split across "going," per event | Covers 90% without becoming Splitwise |
+| Marking paid | Either side can mark; other side gets a push; no confirm/dispute flow | Friends can text each other if it's wrong |
+| Payment handles | Venmo + Cash App deep links with amount; Zelle copy-to-clipboard | Zelle has no public link scheme |
+| Secret Santa | Server-side draw; row-level security so you only read your own assignment | Secrecy can't be enforced client-side |
+| Birthdays | Month/day required, year optional | Some people won't share age |
+| Time zones | Every time shows in the phone's own time zone, on events and on poll days. An event made for 8 PM Central reads 9 PM for a friend on Eastern time. A day with no time reads as the same date for everyone. | Friends in different zones each see their own local time (decided Nov 26) |
+| Deleted accounts | The scrubbed profile keeps the first name on shares that stay on the books | "You owe Sam $12" still reads after Sam deletes the account (decided Nov 26) |
+
+## Data model
+
+Twenty-six tables in Postgres, all with row-level security keyed on group membership. Every timestamp is `timestamptz`. Times are stored as exact moments and each phone shows them in its own time zone. The group is one row in v1, but every table reaches a `group_id`, directly or through its event, so v2 doesn't need a migration.
+
+Updated Nov 26, 2026 to match the approved screens. Nine tables are new: `group_invites`, `blocks`, `reports`, `event_chat_state`, `nudges`, `notifications`, `ss_participants`, `ss_wishes` and `app_config`. A date poll is now an event with status `polling`, so the separate `date_polls` table is gone.
+
+| Table | Key columns | Notes |
+| --- | --- | --- |
+| `profiles` | `id` (= auth user), `display_name`, `birth_month`, `birth_day`, `birth_year?`, `birthday_reminders`, `venmo?`, `cashapp?`, `zelle?`, `avatar_url?`, `ics_token`, `ics_birthdays`, `inbox_seen_at?`, `deleted_at?` | One row per auth user. A birthday is a month and a day with no time zone; each phone counts down to it on its own calendar. `ics_token` is the private calendar link and can be replaced. `inbox_seen_at` splits the bell's list into New and Earlier. Deleting the account scrubs the row down to the first name and `deleted_at`, so old balances still read. |
+| `groups` | `id`, `name`, `owner_id`, `photo_url?` | One row in v1 |
+| `memberships` | `group_id`, `user_id`, `role` (owner / member), `joined_at`, `left_at?` | RLS anchor: every other table checks for a row with no `left_at`. Leaving or being removed sets `left_at`, so shares still point at a person. |
+| `group_invites` | `id`, `group_id`, `code`, `created_by`, `expires_at`, `revoked_at?` | One live invite per group. The link and the QR carry the same `code`. Good for 7 days; "Make a new link" revokes the old one. |
+| `blocks` | `blocker_id`, `blocked_id`, `created_at` | Hides the blocked person's chat messages from the blocker only. Readable by the blocker alone. |
+| `reports` | `id`, `reporter_id`, `reported_user_id`, `message_id?`, `message_body?`, `created_at`, `resolved_at?` | A reported message or member. Keeps a copy of the message text, because chat is deleted after 7 days. Read by the Rounds team only; a reporter can see which messages they reported, so those stay hidden. |
+| `events` | `id`, `group_id`, `creator_id`, `title`, `note?`, `status` (polling / scheduled / cancelled), `starts_at?`, `starts_on?`, `ends_at?`, `time_zone`, `place_name?`, `address?`, `repeat_unit?`, `repeat_every?`, `series_id?`, `bring_list_on`, `cancelled_at?` | No drafts. An event with a time stores the exact moment in `starts_at`, and every phone shows it in its own time zone. An event with a day and no time stores the date in `starts_on`, which reads the same for everyone. Both are empty while a date poll is open. `time_zone` is the zone of the phone that made the event; only the server uses it, to end the event's day (`ends_at`) and to keep a repeat at the same clock time across daylight saving. `ends_a``t` drives chat cleanup and when a repeat's next event is made. Can't be deleted while it has unpaid shares. |
+| `rsvps` | `event_id`, `user_id`, `response` (going / maybe / no), `plus_ones` (0 to 5), `updated_at` | Unique on (event, user). No row means no reply yet. |
+| `date_poll_options` | `id`, `event_id`, `starts_at?`, `starts_on?` | 2 to 5 per polling event. Each option is the offered day joined with the poll's one time and stored as an exact moment, so a friend in another time zone votes on their own local time. A poll with no time stores plain dates in `starts_on`. The cap is `poll_max_days` in `app_config`, checked by a trigger. The place and note sit on the event. |
+| `date_poll_votes` | `option_id`, `user_id`, `available`, `updated_at` | Unique on (option, user). |
+| `event_messages` | `id`, `event_id`, `user_id?`, `kind` (text / system), `body`, `client_id`, `created_at` | System lines have no user. `client_id` comes from the phone, so a retried send can't post twice. Cron deletes messages 7 days after `ends_at`; cancelling the event deletes them at once. |
+| `event_chat_state` | `event_id`, `user_id`, `muted`, `last_read_at?` | One row per person per chat: the mute bell, and where the "New" line starts. |
+| `expenses` | `id`, `event_id`, `payer_id`, `amount_cents`, `note`, `created_at` | Integer cents, never float. Whoever adds it is the payer. The payer can change or delete it until someone pays a share. |
+| `expense_shares` | `expense_id`, `user_id`, `amount_cents`, `paid_at?`, `marked_by?` | One row per person who is in, the payer included; the payer's row is born paid and carries any leftover cent. Balances = unpaid rows grouped by the other person. Nothing is netted. |
+| `nudges` | `id`, `from_user`, `to_user`, `kind` (balance / rsvp / poll), `event_id?`, `sent_at` | Once every 24 hours at most for the same pair, kind and event; the server refuses a second. |
+| `reminders` | `id`, `event_id`, `user_id`, `send_at`, `kind`, `sent_at?` | Scheduler scans `send_at <= now() AND sent_at IS NULL`. Rebuilt when the event's time or the person's lead times change. |
+| `notifications` | `id`, `user_id`, `kind`, `event_id?`, `actor_id?`, `data`, `created_at`, `pushed_at?` | The list behind the bell. Every push writes its row here first, so the list fills even with pushes off. Rows hold exact moments, not written-out times; the phone formats them in its own zone. |
+| `notification_prefs` | `user_id`, `event_reminders`, `rsvp_nudges`, `chat_messages`, `balance_reminders`, `lead_times[]` | All on by default. Lead times: 1 week, 1 day, 2 hours. |
+| `device_tokens` | `user_id`, `token`, `platform`, `time_zone`, `updated_at` | FCM tokens for push. `time_zone` is that phone's current zone, refreshed whenever the app opens, so a time written in a push matches the phone it lands on. |
+| `slots` | `id`, `event_id`, `label`, `added_by`, `claimed_by?`, `claimed_at?` | The bring list. Anyone in the group adds. One claim per person per event. The adder can remove an unclaimed item; the host can remove any. Cancelling the event deletes the list. |
+| `secret_santa` | `event_id`, `budget_cents`, `drawn_at?` | One row per event that has it switched on. |
+| `ss_participants` | `event_id`, `user_id`, `joined`, `answered_at` | "I'm in" or "Not this year", separate from the RSVP. Locked at the draw. |
+| `ss_exclusions` | `event_id`, `a`, `b` | Pairs who can't draw each other. |
+| `ss_assignments` | `event_id`, `giver`, `receiver` | Written only by the draw, a `SECURITY DEFINER` function. RLS: a giver reads their own row and nobody else can, the host included. |
+| `ss_wishes` | `event_id`, `user_id`, `note?`, `links` (each a URL and an optional name) | Readable by its owner and, after the draw, by their Santa only. |
+| `app_config` | `key`, `value` | Shared values: the oldest supported app version per platform, and `poll_max_days`. Readable without signing in, so the update screen works. |
+
+Profile and group photos live in Supabase Storage; the row holds the URL.
+
+Changes that involve more than one person run in server functions, not from the phone: join a group, make a new invite, pick a poll date, draw names, mark paid and undo, nudge, transfer ownership, leave or remove, and delete account.
+
+## Stack & infrastructure
+
+Flutter talks to Supabase directly for reads and writes (RLS does the authorization). Everything that must be trusted or scheduled runs server-side: a cron job in Postgres wakes an Edge Function, which sends push via Firebase Cloud Messaging.
+
+| Concern | Choice | Notes |
+| --- | --- | --- |
+| Mobile | Flutter (iOS + Android). `supabase_flutter`, Riverpod for state, `go_router` for routes and deep links, `freezed` for models | No web build in v1; the invite landing page is a static page |
+| Auth | Supabase Auth: email magic link to start; phone OTP later | Phone OTP needs an SMS provider (per-message cost); email is free out of the box |
+| Database | Supabase Postgres with row-level security on every table, keyed on `memberships` | Migrations live in the repo (`supabase/migrations/`) and apply via the Supabase CLI |
+| Realtime | Supabase Realtime on `event_messages` and `rsvps` | Chat and RSVP counts update live |
+| Push | Firebase Cloud Messaging for both platforms (APNs via FCM on iOS). Edge Function `send-push` calls the FCM HTTP v1 API with the Firebase service account stored as a Supabase secret | Firebase is used for messaging only; no Firebase database or auth |
+| Scheduling | `pg_cron` + `pg_net` in Postgres. Every minute: due `reminders` → `send-push`. Nightly: delete `event_messages` where `ends_at < now() - 7 days`. Sunday evening: week-ahead digest | One scheduler, three jobs |
+| Deep links | `https://<domain>/join/<code>` and auth redirects via Universal Links (iOS) and App Links (Android) | Needs `apple-app-site-association` and `assetlinks.json` hosted on the domain |
+| Calendar feed | Edge Function `ics` serving `/ics/<per-user-token>.ics` | Token is a random string on `profiles`, revocable |
+| Secret Santa | `SECURITY DEFINER` SQL function does the draw; RLS lets a giver read only their own row |  |
+| Payments | `url_launcher` opens Venmo / Cash App URLs with recipient and amount; Zelle handle copies to clipboard | Payment stays in their apps; nothing is processed here |
+| Distribution | TestFlight (iOS) and Play internal testing (Android); friends install from a link |  |
+| CI | GitHub Actions: `flutter analyze`, `flutter test`, migration check on every PR |  |
+
+**Accounts and costs to set up before coding**
+
+| Item | Cost | Why |
+| --- | --- | --- |
+| Apple Developer Program | $99 / year | Required for iOS push and TestFlight |
+| Google Play Console | $25 once | Android distribution |
+| Supabase | Free plan, or Pro at $25 / month | Free plan projects pause after a week of low activity ([Supabase docs](https://supabase.com/docs/guides/platform/project-pausing)); a friend group using it weekly should stay active, but Pro removes the risk |
+| Firebase project | Free | FCM only |
+| Domain | ~$12 / year | Invite links, deep-link files, landing page, ICS URLs |
+| SMS provider (Twilio etc.) | Per message | Only if phone OTP is added later |
+
+## Open questions
+
+- [ ] App name and domain
+- [ ] Email magic link only for v1, or phone OTP from day one (adds an SMS provider and per-message cost)?
+- [ ] Chat grace window: 7 days, or shorter (3)?
+- [ ] Reminder defaults: 1 week / 1 day / 2 hours, or fewer out of the box?
+- [ ] Recurring events in v1, or create them by hand for now?
+- [ ] Who can create events — anyone in the group, or owner only?
+- [ ] Supabase Free or Pro for launch?
+- [ ] Which friends are the first 3 testers for Friendsgiving?

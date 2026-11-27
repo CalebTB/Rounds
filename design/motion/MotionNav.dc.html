@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds — tab bar and bell motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2A1745}a:hover{color:#5B4A72}
+button{font-family:inherit}
+.fb{transform-box:fill-box;transform-origin:center}
+@keyframes nBounce{0%{transform:scale(.75)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+.n-bounce{display:flex;animation:nBounce 350ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes nIn{from{opacity:0}to{opacity:1}}
+@keyframes nRow{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.n-in{animation:nIn 150ms ease both}
+.n-row{animation:nRow 250ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes nRingA{0%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}25%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}55%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}85%{transform:rotate(-2deg)}}
+@keyframes nRingB{0%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}25%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}55%{transform:rotate(-7deg)}70%{transform:rotate(4deg)}85%{transform:rotate(-2deg)}}
+.n-ringA{animation:nRingA 700ms ease-in-out both}
+.n-ringB{animation:nRingB 700ms ease-in-out both}
+@keyframes nPop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.n-dot{animation:nPop 300ms cubic-bezier(.34,1.56,.64,1) 150ms both}
+@keyframes nDrop{from{transform:translateY(-140%)}to{transform:none}}
+@keyframes nLift{from{transform:none;opacity:1}to{transform:translateY(-140%);opacity:0}}
+.n-drop{animation:nDrop 450ms cubic-bezier(.65,0,.35,1) both}
+.n-lift{animation:nLift 350ms cubic-bezier(.65,0,.35,1) both}
+.n-tab{transition:color 150ms ease}
+
+</style>
+</helmet>
+<div style="width: 780px; height: 844px; display: flex; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif">
+
+  <div style="position: relative; width: 390px; height: 844px; flex-shrink: 0; background: #F4F1F8; overflow: hidden; display: flex; flex-direction: column">
+    <div style="flex: 1; min-height: 0; padding: 54px 16px 0; display: flex; flex-direction: column">
+      <div style="height: 44px; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; align-items: center; gap: 6px; padding-left: 4px">
+          <svg width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="34" fill="#2A1745"></circle><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#F4F1F8"></path></svg>
+          <span style="font-size: 17px; font-weight: 700; letter-spacing: -0.02em">rounds</span>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <button type="button" onClick="{{openBell}}" aria-label="Notifications" style="position: relative; width: 36px; height: 36px; border-radius: 18px; border: none; background: #E9E2F2; color: #2A1745; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+            <span class="{{bellCls}}" style="display: flex; transform-origin: 50% 12%">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16 V11 A6 6 0 0 1 18 11 V16 L19.5 18 H4.5 Z M10 21 H14"></path></svg>
+            </span>
+            <sc-if value="{{unread}}" hint-placeholder-val="{{true}}">
+              <span class="n-dot" aria-hidden="true" style="position: absolute; top: 4px; right: 5px; width: 9px; height: 9px; border-radius: 5px; background: #FF6B4A; box-shadow: 0 0 0 2px #F4F1F8"></span>
+            </sc-if>
+          </button>
+          <span style="width: 36px; height: 36px; border-radius: 18px; background: #2A1745; color: #FFFFFF; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">C</span>
+        </div>
+      </div>
+      <sc-for list="{{pages}}" as="pg" hint-placeholder-count="1">
+        <sc-if value="{{pg.on}}" hint-placeholder-val="{{true}}">
+          <div class="n-in" style="display: flex; flex-direction: column">
+            <h1 style="margin: 2px 4px 14px; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2">{{pg.title}}</h1>
+            <div style="background: #FFFFFF; border-radius: 16px; padding: 0 14px; display: flex; flex-direction: column">
+              <sc-for list="{{pg.rows}}" as="r" hint-placeholder-count="4">
+                <div class="n-row" style="height: 64px; border-top: {{r.sep}}; display: flex; align-items: center; gap: 12px; animation-delay: {{r.delay}}">
+                  <span style="width: 40px; height: 40px; border-radius: 12px; background: {{r.tile}}; color: {{r.ink}}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex-shrink: 0">{{r.badge}}</span>
+                  <span style="flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 16px; font-weight: 600">{{r.title}}</span><span style="font-size: 13px; color: #5B4A72">{{r.sub}}</span></span>
+                  <span style="font-size: 15px; font-weight: 600; color: {{r.endInk}}">{{r.end}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{toast}}" hint-placeholder-val="{{false}}">
+      <a href="MoneySettle.dc.html" class="{{toastCls}}" style="position: absolute; left: 10px; right: 10px; top: 50px; z-index: 5; background: #FFFFFF; border-radius: 22px; box-shadow: 0 10px 30px rgba(42,23,69,0.18); padding: 12px 14px; display: flex; align-items: center; gap: 12px; color: #2A1745; text-decoration: none">
+        <span style="width: 38px; height: 38px; border-radius: 19px; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex-shrink: 0">J</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+          <span style="font-size: 15px; font-weight: 700">Jordan added Groceries</span>
+          <span style="font-size: 14px; color: #5B4A72">Your share is $12 · tap to pay</span>
+        </span>
+        <span style="font-size: 12px; color: #5B4A72">now</span>
+      </a>
+    </sc-if>
+
+    <nav aria-label="Main" style="height: 83px; flex-shrink: 0; box-sizing: border-box; padding-bottom: 26px; background: #FFFFFF; border-top: 1px solid #E9E2F2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+        <button type="button" class="n-tab" onClick="{{go_home}}" aria-current="{{cur_home}}" style="border: none; background: transparent; color: {{fg_home}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; padding: 0">
+          <span style="height: 26px; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{on_home}}" hint-placeholder-val="{{false}}"><span class="n-bounce"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2A1745" stroke="#2A1745" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H4 Z"></path></svg></span></sc-if>
+            <sc-if value="{{off_home}}" hint-placeholder-val="{{true}}"><span style="display: flex"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 L12 4 L20 11 V20 H4 Z"></path></svg></span></sc-if>
+          </span>
+          Home
+        </button>
+        <button type="button" class="n-tab" onClick="{{go_events}}" aria-current="{{cur_events}}" style="border: none; background: transparent; color: {{fg_events}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; padding: 0">
+          <span style="height: 26px; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{on_events}}" hint-placeholder-val="{{false}}"><span class="n-bounce"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2" fill="#2A1745" stroke="#2A1745"></rect><path d="M8 3 V8 M16 3 V8" stroke="#2A1745"></path><path d="M4 11 H20" stroke="#FFFFFF"></path></svg></span></sc-if>
+            <sc-if value="{{off_events}}" hint-placeholder-val="{{true}}"><span style="display: flex"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M8 3 V8 M16 3 V8 M4 11 H20"></path></svg></span></sc-if>
+          </span>
+          Events
+        </button>
+        <button type="button" class="n-tab" onClick="{{go_crew}}" aria-current="{{cur_crew}}" style="border: none; background: transparent; color: {{fg_crew}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; padding: 0">
+          <span style="height: 26px; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{on_crew}}" hint-placeholder-val="{{false}}"><span class="n-bounce"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2A1745" stroke="#2A1745" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.5"></circle><circle cx="16.5" cy="10" r="2.8"></circle><path d="M3 19 C3 15.5 6 14 9 14 C12 14 15 15.5 15 19 Z M15 14.5 C18 14.5 21 15.5 21 18.5 L16.5 18.5"></path></svg></span></sc-if>
+            <sc-if value="{{off_crew}}" hint-placeholder-val="{{true}}"><span style="display: flex"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.5"></circle><circle cx="16.5" cy="10" r="2.8"></circle><path d="M3 19 C3 15.5 6 14 9 14 C12 14 15 15.5 15 19 M15 14.5 C18 14.5 21 15.5 21 18.5"></path></svg></span></sc-if>
+          </span>
+          Crew
+        </button>
+        <button type="button" class="n-tab" onClick="{{go_money}}" aria-current="{{cur_money}}" style="border: none; background: transparent; color: {{fg_money}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer; padding: 0">
+          <span style="height: 26px; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{on_money}}" hint-placeholder-val="{{false}}"><span class="n-bounce"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2A1745" stroke="#2A1745"></circle><path d="M14.5 9.5 C13.5 8.5 10 8.5 10 10.5 C10 12.5 14 11.5 14 13.5 C14 15.5 10.5 15.5 9.5 14.5 M12 7.5 V16.5" stroke="#FFFFFF" stroke-width="2"></path></svg></span></sc-if>
+            <sc-if value="{{off_money}}" hint-placeholder-val="{{true}}"><span style="display: flex"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.5 9.5 C13.5 8.5 10 8.5 10 10.5 C10 12.5 14 11.5 14 13.5 C14 15.5 10.5 15.5 9.5 14.5 M12 7.5 V16.5"></path></svg></span></sc-if>
+          </span>
+          Money
+        </button>
+    </nav>
+  </div>
+
+  <div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 54px 30px 34px; display: flex; flex-direction: column">
+    <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 9 · Getting around</span>
+    <h1 style="margin: 6px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Tabs + the bell</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B4A72">Tap the tabs to switch screens. Send a notification to ring the bell and drop in a banner.</p>
+
+    <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px">
+      <button type="button" onClick="{{notify}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #2A1745; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send a notification</button>
+      <button type="button" onClick="{{reset}}" style="height: 38px; padding: 0 16px; border-radius: 19px; border: none; background: #E9E2F2; color: #2A1745; font-size: 14px; font-weight: 600; cursor: pointer">Reset</button>
+    </div>
+
+    <h2 style="margin: 22px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">What moves</h2>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{specs}}" as="s" hint-placeholder-count="6">
+        <div style="min-height: 40px; padding: 7px 0; box-sizing: border-box; border-top: {{s.sep}}; display: flex; align-items: center; gap: 10px">
+          <span style="flex: 1; font-size: 14px; line-height: 1.35">{{s.what}}</span>
+          <span style="height: 22px; padding: 0 8px; border-radius: 11px; background: {{s.tint}}; color: {{s.ink}}; display: flex; align-items: center; font-size: 11px; font-weight: 700; flex-shrink: 0">{{s.curve}}</span>
+          <span style="width: 54px; text-align: right; font-size: 13px; font-weight: 600; color: #5B4A72; flex-shrink: 0">{{s.ms}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <h2 style="margin: 20px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #5B4A72">Build notes</h2>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 2px 16px; display: flex; flex-direction: column">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+        <div style="padding: 10px 0; border-top: {{n.sep}}; display: flex; gap: 10px">
+          <span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 4px; background: {{n.dot}}; flex-shrink: 0"></span>
+          <span style="font-size: 14px; line-height: 1.45">{{n.text}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":780,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'home', unread: false, rings: 0, toast: false, leaving: false };
+    this.timers = [];
+  }
+  renderVals() {
+    var self = this;
+    var SPECS = [
+      ['Tab icon fills with a bounce', 'Pop', '350 ms'],
+      ['Tab label color swaps', 'Fade', '150 ms'],
+      ['Screen crossfades, rows rise', 'Settle', '250 ms'],
+      ['Bell rings once', 'Glide', '700 ms'],
+      ['Coral dot pops onto the bell', 'Pop', '300 ms'],
+      ['Banner drops in, leaves at 3 s', 'Glide', '450 ms']
+    ];
+    var NOTES = [
+      'Tab switches stay under 250 ms. Tapping the tab you’re on scrolls to the top.',
+      'The bell rings only for things that need you. Chat messages just get the dot.',
+      'In-app only. When the app is closed it’s a normal iOS push.'
+    ];
+
+    var curveTint = { Pop: ['#FFE4DD', '#8A2E17'], Glide: ['#E9E2F2', '#2A1745'], Settle: ['#D6F3F0', '#0B5E57'], Fade: ['#FFF1CC', '#6B4A00'] };
+    var dots = ['#FF6B4A', '#00B3A4', '#FFB000', '#2A1745'];
+    var specList = SPECS.map(function (s, i) {
+      var t = curveTint[s[1]];
+      return { what: s[0], curve: s[1], ms: s[2], tint: t[0], ink: t[1], sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+    });
+    var noteList = NOTES.map(function (t, i) {
+      return { text: t, dot: dots[i % 4], sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+    });
+
+    function later(fn, ms) { self.timers.push(setTimeout(fn, ms)); }
+    function clearAll() { self.timers.forEach(function (t) { clearTimeout(t); }); self.timers = []; }
+    var data = {
+      home: { title: 'Home', rows: [
+        ['21', '#FF6B4A', '#2A1745', 'Friendsgiving', 'Sat, Nov 21 · Jordan’s', 'Going', '#0B5E57'],
+        ['3', '#FFF1CC', '#6B4A00', 'Priya’s birthday', 'Gift pool $140 of $200', '', '#2A1745'],
+        ['J', '#2A1745', '#FFFFFF', 'You owe Jordan', 'Cabin weekend', '$18', '#2A1745'] ] },
+      events: { title: 'Events', rows: [
+        ['29', '#F4F1F8', '#2A1745', 'Pizza + Mario Kart', 'Thu, Oct 29 · Sam’s', '', '#2A1745'],
+        ['31', '#FFE4DD', '#8A2E17', 'Halloween party', 'Sat, Oct 31 · Marcus’s', '', '#2A1745'],
+        ['21', '#FF6B4A', '#2A1745', 'Friendsgiving', 'Sat, Nov 21 · Jordan’s', '', '#2A1745'],
+        ['18', '#D6F3F0', '#0B5E57', 'Secret Santa', 'Fri, Dec 18 · Priya’s', '', '#2A1745'] ] },
+      crew: { title: 'Crew', rows: [
+        ['J', '#2A1745', '#FFFFFF', 'Jordan', 'Admin', '', '#2A1745'],
+        ['P', '#FFB000', '#2A1745', 'Priya', 'Birthday Tue, Nov 3', '', '#2A1745'],
+        ['S', '#00B3A4', '#2A1745', 'Sam', 'Venmo linked', '', '#2A1745'],
+        ['M', '#FF6B4A', '#2A1745', 'Marcus', 'Turns 30 on Nov 14', '', '#2A1745'] ] },
+      money: { title: 'Money', rows: [
+        ['J', '#2A1745', '#FFFFFF', 'You owe Jordan', 'Groceries + decorations', '$18', '#2A1745'],
+        ['S', '#00B3A4', '#2A1745', 'Sam owes you', 'Pizza night', '$12', '#0B6E66'] ] }
+    };
+    var st = this.state;
+    var vals = {
+      pages: ['home', 'events', 'crew', 'money'].map(function (k) {
+        return { on: st.tab === k, title: data[k].title, rows: data[k].rows.map(function (r, i) {
+          return { badge: r[0], tile: r[1], ink: r[2], title: r[3], sub: r[4], end: r[5], endInk: r[6], delay: (i * 40) + 'ms', sep: i === 0 ? 'none' : '1px solid #EFE9F5' };
+        }) };
+      }),
+      unread: st.unread,
+      bellCls: st.rings === 0 ? '' : (st.rings % 2 ? 'n-ringA' : 'n-ringB'),
+      toast: st.toast,
+      toastCls: st.leaving ? 'n-lift' : 'n-drop',
+      openBell: function () { self.setState({ unread: false }); },
+      notify: function () {
+        clearAll();
+        self.setState({ unread: false, toast: false, leaving: false });
+        later(function () { self.setState({ unread: true, rings: self.state.rings + 1, toast: true }); }, 60);
+        later(function () { self.setState({ leaving: true }); }, 3060);
+        later(function () { self.setState({ toast: false, leaving: false }); }, 3420);
+      },
+      reset: function () { clearAll(); self.setState({ tab: 'home', unread: false, toast: false, leaving: false }); },
+      specs: specList,
+      notes: noteList
+    };
+    ['home', 'events', 'crew', 'money'].forEach(function (k) {
+      var on = st.tab === k;
+      vals['go_' + k] = function () { self.setState({ tab: k }); };
+      vals['on_' + k] = on;
+      vals['off_' + k] = !on;
+      vals['cur_' + k] = on ? 'page' : 'false';
+      vals['fg_' + k] = on ? '#2A1745' : '#6B5F80';
+    });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
