@@ -11,8 +11,8 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Next three tasks
 
 1. Run `/sprint 0`: the shared components, the app shell with Home, Events and Crew, and the "Sign in as" list behind the auth interface.
-2. Run the database tests on a local stack (`supabase start`, `supabase db reset`, `supabase test db`). They have not run yet: this machine has no Docker.
-3. Prove each guard check in CI fails when its rule is broken on purpose.
+2. Prove each guard check in CI fails when its rule is broken on purpose.
+3. Create the seven test people on the live project, so "Sign in as" works against it as well as the local stack. The database tests pass locally and in CI, and Sam signs in to the local stack with the seed password.
 
 ## Open questions
 
@@ -28,3 +28,11 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 - The test people are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
 - The app reads `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from `--dart-define-from-file=.env.json`, which is git-ignored.
 - The theme generator is `tool/generate_theme.dart`. A test fails when the generated files are older than `tokens.json`.
+- The local stack runs only what the December build uses: the database, auth, the REST API, its gateway and Studio. Turned off in `supabase/config.toml`, and when each comes back:
+  - `local_smtp` (local email): Sprint 4, for the emailed sign-in code.
+  - `realtime`: live chat and RSVP counts, after December.
+  - `storage`: profile and group photos, after December.
+  - `edge_runtime`: the first Edge Function (`send-push`, `ics`), after December.
+  - `analytics` (logs explorer): only when debugging needs logs.
+- Docker Desktop keeps its disk image on the external Coding drive (`/Volumes/Coding/Docker/DockerDesktop`). Plug the drive in before starting Docker.
+- The project's new home is `/Volumes/Coding/Code/Rounds`, the folder for all coding projects. `~/Code/Rounds` is the old copy until it's removed.
