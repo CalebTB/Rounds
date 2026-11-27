@@ -12,13 +12,14 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the app shell with Home, Events and Crew in `lib/core/navigation/`;
     - an empty root for each tab in `lib/features/`.
   - Every check passes: guards, analyze, 164 Flutter tests, 13 database tests and the self-test.
+  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has the `app_config` migration and the seven test people. "Sign in as" works against it: Sam signed in on the simulator on Nov 27.
 - **Current sprint:** Sprint 0 · Foundations. Built, and waiting on Caleb's run of the "Done when" list on real phones (see `docs/plan/sprint-plan.md`).
 - **Last sprint note:** `docs/sprints/sprint-0.md`.
 
 ## Next three tasks
 
-1. Run Sprint 0's "Done when" steps on a real iPhone and a real Android phone (`docs/sprints/sprint-0.md`, "Steps on real phones"). Open the pull request for `sprint-0/bootstrap` so CI runs, and mark Sprint 0 done.
-2. Create the seven test people on the live project, so "Sign in as" works against it as well as the local stack.
+1. Run Sprint 0's "Done when" steps on a real iPhone and a real Android phone (`docs/sprints/sprint-0.md`, "Steps on real phones"), against the live project with `--dart-define-from-file=.env.live.json`. Watch CI on [CalebTB/Rounds#2](https://github.com/CalebTB/Rounds/pull/2), and mark Sprint 0 done.
+2. Turn off sign-ups on the live project (Authentication → Sign In / Providers). Nothing needs them until Sprint 4.
 3. Run `/sprint 1`: Crew and invites. Schema first: `profiles`, `groups`, `memberships` and `group_invites`, with row-level security anchored on `memberships`.
 
 ## Open questions
@@ -28,6 +29,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 - **Events and Crew pin their large title in the top bar,** as the boards draw it. The TopBar README says the large title scrolls with the content. Which is meant?
 - **Should the phone-size tests run at about 3.1x,** an iPhone's largest text size, as well as 2x?
 - **The sheet's grabber is 36×4** (the boards draw 36×5, which isn't a token), and its 44 pt close button makes the header 44 tall where the boards draw 36. Keep both?
+- **`CLAUDE.md` still lists pushing to the live project under "Never",** but Caleb has taken `supabase db push` off the deny list in `.claude/settings.json` (Nov 27). Which should hold for later sessions?
 - **Six icons aren't used by a screen yet:** bell, plus, share, more, and Money's pair. Sprints 1 and 2 use them. The two `.gitkeep` files in `lib/core/` are no longer needed. Keep them, or `/prune`?
 
 ## Decisions not yet in the plan
@@ -62,6 +64,11 @@ New in Sprint 0 (details in `docs/sprints/sprint-0.md`):
 - **Where a component README and a motion board disagree,** the motion board wins (sheet and toast timing). The text field's label crossfades instead of scaling.
 - **The phone-size tests** load Roboto from the Flutter SDK, so text is measured at real widths.
 - **Every migration** revokes the default privileges and grants back only what it needs, because new tables and functions get every privilege by default.
+- **The live project** is `jyjgugcyfsbuqwtfzuqo` (Canada Central), linked in `supabase/.temp/`.
+  - The app runs against it with `.env.live.json` (git-ignored). The local stack keeps `.env.json`.
+  - The seven test people there have the seed's ids and emails. Their password is Caleb's, in `.env.live.json`, and is never in the repo: `supabase/seed.sql` keeps `test-person-local` for the local stack only.
+  - This Supabase CLI aims at the local stack by default: push to live with `supabase db push --remote`, after a `--dry-run`.
+  - `supabase db push` is no longer on the deny list (Caleb, Nov 27).
 
 ## For the source docs on claude.ai
 
