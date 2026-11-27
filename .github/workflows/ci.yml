@@ -20,26 +20,36 @@ jobs:
   flutter:
     name: Analyze and test
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('pubspec.yaml') != '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - id: has
+        run: echo "app=$([ -f pubspec.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.has.outputs.app == 'true'
+        uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
+      - if: steps.has.outputs.app == 'true'
+        run: flutter pub get
+      - if: steps.has.outputs.app == 'true'
+        run: flutter analyze
+      - if: steps.has.outputs.app == 'true'
+        run: flutter test
 
   database:
     name: Migrations and access tests
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('supabase/config.toml') != '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - id: has
+        run: echo "db=$([ -f supabase/config.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.has.outputs.db == 'true'
+        uses: supabase/setup-cli@v1
         with:
           version: latest
-      - run: supabase start
-      - run: supabase db reset
-      - run: supabase test db
+      - if: steps.has.outputs.db == 'true'
+        run: supabase start
+      - if: steps.has.outputs.db == 'true'
+        run: supabase db reset
+      - if: steps.has.outputs.db == 'true'
+        run: supabase test db
