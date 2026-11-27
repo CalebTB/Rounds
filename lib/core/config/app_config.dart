@@ -20,6 +20,13 @@ abstract final class AppConfig {
     'SUPABASE_PUBLISHABLE_KEY',
   );
 
+  /// The seven test people's shared password, for the "Sign in as" list in
+  /// development builds only. Also in .env.json; `supabase/seed.sql` names
+  /// the local stack's. Sprint 4 removes it with the stand-in.
+  static const testPeoplePassword = String.fromEnvironment(
+    'TEST_PEOPLE_PASSWORD',
+  );
+
   /// Stops the app early, with the fix, when the Supabase settings are missing.
   static void checkSupabaseSettings() {
     if (supabaseUrl.isEmpty || supabasePublishableKey.isEmpty) {

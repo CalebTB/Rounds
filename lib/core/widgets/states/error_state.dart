@@ -1,0 +1,142 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../l10n/generated/app_localizations.dart';
+import '../../theme/theme.dart';
+import '../brand/circles_apart.dart';
+import '../button/app_button.dart';
+import '../button/button_tone.dart';
+import '../icons/app_icon.dart';
+import '../icons/app_icons.dart';
+import '../max_characters.dart';
+
+/// What a screen shows when its first load failed (ErrorState README,
+/// Full screen): the two circles pulled apart, a `title-2` heading that
+/// names what failed, a `callout` line with the fix and a reassurance when
+/// it is true, and one medium secondary "Try again".
+///
+/// Pass [retrying] while the retry runs; the button shows the loader.
+class ErrorState extends StatelessWidget {
+  const ErrorState({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.onRetry,
+    this.retrying = false,
+  });
+
+  /// What failed, in the person's words: "Couldn't load your events".
+  final String title;
+
+  /// The fix, and "Nothing has been lost." when that is true.
+  final String message;
+  final VoidCallback onRetry;
+  final bool retrying;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final words = AppLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSpacing.space8,
+        horizontal: AppSpacing.space6,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.space2,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(bottom: AppSpacing.space2),
+            child: CirclesApart(height: AppSizes.avatarLg),
+          ),
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.title2.copyWith(color: c.text),
+            ),
+          ),
+          // At most about 30 characters wide (EmptyState README).
+          MaxCharacters(
+            characters: ComponentAmounts.messageMaxCharacters,
+            style: AppTextStyles.callout,
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.callout.copyWith(color: c.textMuted),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.space3),
+            child: AppButton(
+              label: words.errorStateTryAgain,
+              loadingLabel: words.errorStateTryingAgain,
+              loading: retrying,
+              icon: AppIcons.retry,
+              size: AppButtonSize.medium,
+              tone: AppButtonTone.secondary,
+              onPressed: onRetry,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One failed section of a screen, inside the section's own card: a
+/// `danger` icon, a `body-strong` line, a `footnote` line and a small
+/// secondary Retry (ErrorState README, In a section). The rest of the
+/// screen stays.
+class ErrorSectionRow extends StatelessWidget {
+  const ErrorSectionRow({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.onRetry,
+    this.retrying = false,
+  });
+
+  final String title;
+  final String message;
+  final VoidCallback onRetry;
+  final bool retrying;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      liveRegion: true,
+      child: Row(
+        spacing: AppSpacing.space3,
+        children: [
+          AppIcon(AppIcons.alert, color: c.danger),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+                ),
+                Text(
+                  message,
+                  style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+                ),
+              ],
+            ),
+          ),
+          AppButton(
+            label: AppLocalizations.of(context).errorStateRetry,
+            loading: retrying,
+            size: AppButtonSize.small,
+            tone: AppButtonTone.secondary,
+            onPressed: onRetry,
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -8,6 +8,13 @@ import 'generated/app_colors.dart';
 import 'generated/app_shadows.dart';
 
 export 'app_theme.dart';
+// Hand-written: amounts the boards draw that no token names.
+export 'component_amounts.dart';
+export 'gesture_amounts.dart';
+export 'hairlines.dart';
+export 'motion_amounts.dart';
+export 'timing.dart';
+// Generated from design/tokens.json.
 export 'generated/app_colors.dart';
 export 'generated/app_motion.dart';
 export 'generated/app_radii.dart';
