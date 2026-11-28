@@ -285,6 +285,569 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t sign out. You’re still signed in.'**
   String get accountSignOutFailed;
+
+  /// Screen reader label of the bare back chevron on a setup step, when the screen it returns to has no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get topBarBackAlone;
+
+  /// Screen reader label of the step dots in a setup step's top bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepDotsLabel(int step, int total);
+
+  /// The small Copy button, at rest (Motion 12 · Copy invite link).
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyButtonCopy;
+
+  /// The Copy button for a moment after it copied (Motion 12 · Copy invite link). Also what a screen reader hears.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copyButtonCopied;
+
+  /// The toast when a pull down to refresh fails. What was on screen stays (Sprint 1 note, approved wording).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t refresh. Check your connection and pull again.'**
+  String get refreshFailed;
+
+  /// iPhone only: the button that closes the month wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get monthPickerDone;
+
+  /// Error state while finding out whether the signed-in person has a profile and a group, when that fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your account'**
+  String get setupFailedTitle;
+
+  /// The error state's line under setupFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get setupFailedMessage;
+
+  /// The Your profile screen's name, for the back button on Join or start a group: "Back to Your profile".
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get profileName;
+
+  /// Your profile: the title-1 heading (MvpProfile).
+  ///
+  /// In en, this message translates to:
+  /// **'What should friends call you?'**
+  String get profileTitle;
+
+  /// Your profile: the line under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'This is what shows up on invites and in the group.'**
+  String get profileNote;
+
+  /// Your profile: the first name field's label.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get profileFirstNameLabel;
+
+  /// Your profile: the overline above the month, day and year fields. Shown in upper case.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get profileBirthdayHeading;
+
+  /// Your profile: the month field's label. It opens a list of the twelve months.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get profileMonthLabel;
+
+  /// Your profile: the day field's label, typed on the number pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get profileDayLabel;
+
+  /// Your profile: the optional year field's label, typed on the number pad.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get profileYearLabel;
+
+  /// Your profile: the footnote under the birthday fields.
+  ///
+  /// In en, this message translates to:
+  /// **'The year is optional. Leave it off and your age stays private.'**
+  String get profileYearNote;
+
+  /// Your profile: the main button. Saves the profile and opens Join or start a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get profileContinue;
+
+  /// Your profile: the main button while the profile saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get profileSaving;
+
+  /// Your profile: the error under an empty first name.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first name so friends know it’s you.'**
+  String get profileFirstNameMissing;
+
+  /// Your profile: the error under a first name that is too long. The number comes from app_config.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it to {max} characters.'**
+  String profileFirstNameTooLong(int max);
+
+  /// Your profile: the error when the server refuses the first name (nothing visible, or a text-direction control).
+  ///
+  /// In en, this message translates to:
+  /// **'That name can’t be shown. Use letters, numbers or emoji.'**
+  String get profileFirstNameRefused;
+
+  /// Your profile: the error under an empty month.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the month of your birthday.'**
+  String get profileMonthMissing;
+
+  /// Your profile: the error under an empty day.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the day of your birthday.'**
+  String get profileDayMissing;
+
+  /// Your profile: the error under a day that can never be right: 0 or 00, or more than 31. days is the picked month's last day (29 for February), or 31 before a month is picked. A day past a picked month's end uses profileDayNotInMonth. Proposed wording, waiting on Caleb.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a day from 1 to {days}.'**
+  String profileDayNotValid(int days);
+
+  /// Your profile: the error under a day the month doesn't have, such as April 31.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} only has {days} days.'**
+  String profileDayNotInMonth(String month, int days);
+
+  /// Your profile: the error under February 29 with a year that isn't a leap year.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} isn’t a leap year, so February ends on the 28th.'**
+  String profileDayNotInYear(int year);
+
+  /// Your profile: the error under a year that can't be a birth year.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a year from {earliest} to {latest}, or leave it off.'**
+  String profileYearNotPlausible(int earliest, int latest);
+
+  /// Your profile: the problem toast when saving fails for any reason but the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your profile. Check your connection and try again.'**
+  String get profileSaveFailed;
+
+  /// Join or start a group: the title-1 heading (MvpGroup).
+  ///
+  /// In en, this message translates to:
+  /// **'Last step: find your crew'**
+  String get joinTitle;
+
+  /// Join or start a group: the line under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the group a friend already made, or start your own.'**
+  String get joinNote;
+
+  /// Join or start a group: the first card's heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a group'**
+  String get joinCardTitle;
+
+  /// Join or start a group: the first card's line. Replaces the board's link and QR line (Sprint 1 note, approved wording).
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code a friend sent you.'**
+  String get joinCardNote;
+
+  /// Join or start a group: the code field's label. The board's "Invite link or code" loses "link" until invite links come.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get joinCodeLabel;
+
+  /// Join or start a group: the second card's heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new group'**
+  String get joinStartTitle;
+
+  /// Join or start a group: the second card's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Name it, then invite your friends.'**
+  String get joinStartNote;
+
+  /// Join or start a group: the group name field's label.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get joinGroupNameLabel;
+
+  /// Join or start a group: the main button, disabled, while both fields are empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get joinContinue;
+
+  /// Join or start a group: the main button once a code is typed (MvpGroupBadCode).
+  ///
+  /// In en, this message translates to:
+  /// **'Join group'**
+  String get joinJoinGroup;
+
+  /// Join or start a group: the main button while it joins.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining'**
+  String get joinJoining;
+
+  /// Join or start a group: the main button once a group name is typed (MvpGroupNew).
+  ///
+  /// In en, this message translates to:
+  /// **'Create {groupName}'**
+  String joinCreateGroup(String groupName);
+
+  /// Join or start a group: the main button while the group is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating {groupName}'**
+  String joinCreating(String groupName);
+
+  /// Join or start a group: the error under a code no invite has (MvpGroupBadCode).
+  ///
+  /// In en, this message translates to:
+  /// **'That code didn’t work. Check it with whoever sent it.'**
+  String get joinCodeNotFound;
+
+  /// Join or start a group: the error under a code that has expired or was replaced (Sprint 1 note, approved wording).
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired. Ask for a new one.'**
+  String get joinCodeExpired;
+
+  /// Join or start a group: the error under the code when the person is already in a group (one group per person).
+  ///
+  /// In en, this message translates to:
+  /// **'You’re already in another group, so you can’t join this one.'**
+  String get joinAlreadyInGroup;
+
+  /// Join or start a group: the error under the group name when the person is already in a group.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re already in a group, so you can’t start another.'**
+  String get joinStartAlreadyInGroup;
+
+  /// Join or start a group: the error when the person's profile isn't saved yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your profile first, then try again.'**
+  String get joinNoProfile;
+
+  /// Join or start a group: the problem toast when joining fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. The person is not in the group. Proposed wording, waiting on Caleb.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t join the group. Check your connection and try again.'**
+  String get joinJoinFailed;
+
+  /// Join or start a group: the problem toast when starting a group fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. No group was made. Proposed wording, waiting on Caleb.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create {groupName}. Check your connection and try again.'**
+  String joinStartFailed(String groupName);
+
+  /// Join or start a group: the error under a group name that is too long. The number comes from app_config.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it to {max} characters.'**
+  String joinGroupNameTooLong(int max);
+
+  /// Join or start a group: the error when the server refuses the group name.
+  ///
+  /// In en, this message translates to:
+  /// **'That name can’t be shown. Use letters, numbers or emoji.'**
+  String get joinGroupNameRefused;
+
+  /// Crew tab: the heading over the member list.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get crewMembersHeading;
+
+  /// Crew tab: the line under the group's name on its card.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Just you so far} other{{count} members}}'**
+  String crewMemberCount(int count);
+
+  /// Crew tab: the coral button on the group card. Opens Invite to group.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get crewInvite;
+
+  /// Crew tab: your own row's name, first in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get crewYou;
+
+  /// Crew tab: the tag on the owner's row.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get crewOwner;
+
+  /// Crew tab: a member's second line. The month and day in the phone's language; never the year.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday {date}'**
+  String crewBirthday(DateTime date);
+
+  /// Crew tab, just you: the empty state's heading (MvpCrewSolo).
+  ///
+  /// In en, this message translates to:
+  /// **'Your crew shows up here'**
+  String get crewSoloTitle;
+
+  /// Crew tab, just you: the empty state's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends to see their birthdays and settle up in one tap.'**
+  String get crewSoloMessage;
+
+  /// Crew tab, just you: the empty state's button. Opens Invite to group.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get crewSoloAction;
+
+  /// Crew tab: the error state when the first load fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your crew'**
+  String get crewLoadFailedTitle;
+
+  /// Crew tab: the error state's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get crewLoadFailedMessage;
+
+  /// Invite to group: the title-1 heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get inviteTitle;
+
+  /// Invite to group: the line under the heading (Sprint 1 note, approved wording).
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with the code joins {groupName}.'**
+  String inviteNote(String groupName);
+
+  /// Invite to group: the code row's label.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get inviteCodeLabel;
+
+  /// Invite to group: what a screen reader hears for the Copy button.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get inviteCopyCodeLabel;
+
+  /// Invite to group: the main button. Opens the phone's share sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get inviteShare;
+
+  /// Invite to group: the footnote with the day the code stops working, from its expiry, in the phone's language and time zone (decision 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Works until {date}.'**
+  String inviteWorksUntil(DateTime date);
+
+  /// Invite to group: the message the share sheet opens with (Sprint 1 note, approved wording). The app name comes from the app config.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {groupName} on {appName} with the code {code}.'**
+  String inviteShareMessage(String groupName, String appName, String code);
+
+  /// Invite to group: the error state when the code can't be loaded or made.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t get an invite code'**
+  String get inviteLoadFailedTitle;
+
+  /// Invite to group: the error state's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get inviteLoadFailedMessage;
+
+  /// Invite to group: the problem toast when the share sheet won't open.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the share sheet. Copy the code instead.'**
+  String get inviteShareFailed;
+
+  /// Home, new group: the overline on the group card. Shown in upper case.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group'**
+  String get homeNewYourGroup;
+
+  /// Home, new group, just you: the line under the group's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Just you so far'**
+  String get homeNewJustYou;
+
+  /// Home, new group, friends in: the line beside the avatar stack on the group card, and the stack's screen reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend joined} other{{count} friends joined}}'**
+  String homeNewFriendsJoined(int count);
+
+  /// Home, new group: the heading over the two steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get homeNewGetStarted;
+
+  /// Home, new group: step 1's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get homeNewInviteTitle;
+
+  /// Home, new group, just you: step 1's line (Sprint 1 note, approved wording).
+  ///
+  /// In en, this message translates to:
+  /// **'Send them the group code.'**
+  String get homeNewInviteNote;
+
+  /// Home, new group, friends in: what a screen reader hears for step 1's mint check.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get homeNewInviteDone;
+
+  /// Home, new group, just you: step 1's coral button. Opens Invite to group on the Crew tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get homeNewInvite;
+
+  /// Home, new group, friends in: step 1's button once it is ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite more'**
+  String get homeNewInviteMore;
+
+  /// Home, new group: step 1's line once one friend has joined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in.'**
+  String homeNewJoinedOne(String name);
+
+  /// Home, new group: step 1's line once two friends have joined.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second} are in.'**
+  String homeNewJoinedTwo(String first, String second);
+
+  /// Home, new group: step 1's line once three friends have joined (MvpHomeNewJoined).
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second} and {third} are in.'**
+  String homeNewJoinedThree(String first, String second, String third);
+
+  /// Home, new group: step 1's line once four or more friends have joined; count is the friends not named.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}, {third} and {count} more are in.'**
+  String homeNewJoinedMore(
+    String first,
+    String second,
+    String third,
+    int count,
+  );
+
+  /// Home, new group: step 2's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start an event'**
+  String get homeNewEventTitle;
+
+  /// Home, new group: step 2's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day and tell the crew.'**
+  String get homeNewEventNote;
+
+  /// Home, new group: step 2's button. Shown but disabled until Create event comes in Sprint 2 (decision 8).
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get homeNewStart;
+
+  /// Home, new group, just you: the footnote under the steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, birthdays and who owes who show up here once your crew is in.'**
+  String get homeNewFootnoteSolo;
+
+  /// Home, new group, friends in: the footnote under the steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned yet. The first event shows up here.'**
+  String get homeNewFootnoteJoined;
+
+  /// Home: the toast on the first Home after starting or joining a group (Motion 23).
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in {groupName}'**
+  String homeNewYoureIn(String groupName);
+
+  /// Home: the error state when the first load fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your group'**
+  String get homeLoadFailedTitle;
+
+  /// Home: the error state's line (MvpHomeError's line).
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get homeLoadFailedMessage;
 }
 
 class _AppLocalizationsDelegate

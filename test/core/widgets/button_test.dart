@@ -50,6 +50,50 @@ void main() {
     expect(inkOf(tester, 'Delete account'), colors.onDanger);
   });
 
+  testWidgets('a small button is drawn button-sm tall, with a tap-min '
+      'target, and grows with its label', (tester) async {
+    Finder pillOf(String label) => find
+        .ancestor(
+          of: find.text(label).first,
+          matching: find.byType(DecoratedBox),
+        )
+        .first;
+    await pumpComponent(
+      tester,
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppButton(
+          label: 'Invite',
+          size: AppButtonSize.small,
+          tone: AppButtonTone.accent,
+          onPressed: () {},
+        ),
+      ),
+    );
+    // As the boards draw it: `min-height: button-sm; padding: 0 space-4`.
+    expect(tester.getSize(pillOf('Invite')).height, AppSizes.buttonSm);
+    final target = tester.getSize(find.byType(AppButton));
+    expect(target.height, greaterThanOrEqualTo(AppSizes.tapMin));
+    expect(target.width, greaterThanOrEqualTo(AppSizes.tapMin));
+
+    await pumpComponent(
+      tester,
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppButton(
+          label: 'Invite',
+          size: AppButtonSize.small,
+          onPressed: () {},
+        ),
+      ),
+      textScale: largestText,
+    );
+    expect(
+      tester.getSize(pillOf('Invite')).height,
+      greaterThanOrEqualTo(tester.getSize(find.text('Invite').first).height),
+    );
+  });
+
   testWidgets('a disabled button is fill with text-subtle', (tester) async {
     await pumpComponent(
       tester,

@@ -2,38 +2,86 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../auth/auth_providers.dart';
+import '../../features/join/join_or_start_screen.dart';
+import '../../features/profile/your_profile_screen.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
+import '../setup/setup_gate.dart';
+import '../setup/setup_screen.dart';
+import '../setup/setup_stage.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
 import 'app_tabs.dart';
 import 'auth_redirect.dart';
+import 'fade_page.dart';
+import 'setup_redirect.dart';
 
-/// The app's routes: "Sign in as" while signed out, the tabs once signed
-/// in. It follows sign-in and sign-out on its own.
+/// The places the setup gate sends a signed-in person.
+const _setupPlaces = SetupPlaces(
+  waiting: AppRoutes.setup,
+  profile: AppRoutes.profile,
+  join: AppRoutes.join,
+  joinAfterProfile: AppRoutes.joinAfterProfile,
+  home: AppRoutes.home,
+);
+
+/// The app's routes: "Sign in as" while signed out; then Your profile and
+/// Join or start a group until the person has both, outside the tabs; then
+/// the tabs. It follows sign-in, sign-out and the setup gate on its own.
 final routerProvider = Provider<GoRouter>((ref) {
-  final signedIn = ValueNotifier(ref.read(authServiceProvider).current != null);
-  ref.listen(signedInPersonProvider, (_, next) {
-    if (next.hasValue) signedIn.value = next.value != null;
-  });
+  final stage = ValueNotifier(SetupStage.signedOut);
+  ref.listen(
+    setupStageProvider,
+    (_, next) => stage.value = next,
+    fireImmediately: true,
+  );
 
   final router = GoRouter(
     initialLocation: appTabs.first.path,
-    refreshListenable: signedIn,
-    redirect: (context, state) => authRedirect(
-      signedIn: signedIn.value,
-      location: state.matchedLocation,
-      signInPath: AppRoutes.signInAs,
-      homePath: appTabs.first.path,
-    ),
+    refreshListenable: stage,
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      return authRedirect(
+            signedIn: stage.value != SetupStage.signedOut,
+            location: location,
+            signInPath: AppRoutes.signInAs,
+            homePath: appTabs.first.path,
+          ) ??
+          setupRedirect(
+            stage: stage.value,
+            location: location,
+            places: _setupPlaces,
+          );
+    },
     routes: [
       GoRoute(
         path: AppRoutes.signInAs,
         builder: (context, state) => const SignInAsScreen(),
       ),
+      GoRoute(
+        path: AppRoutes.setup,
+        pageBuilder: (context, state) => fadePage(state, const SetupScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        pageBuilder: (context, state) =>
+            fadePage(state, const YourProfileScreen()),
+        routes: [
+          // Continue pushes Join over Your profile (Motion 10).
+          GoRoute(
+            path: AppRoutes.joinSegment,
+            builder: (context, state) => const JoinOrStartScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.join,
+        pageBuilder: (context, state) =>
+            fadePage(state, const JoinOrStartScreen()),
+      ),
       StatefulShellRoute(
-        builder: (context, state, shell) => AppShell(shell: shell),
+        pageBuilder: (context, state, shell) =>
+            fadePage(state, AppShell(shell: shell)),
         navigatorContainerBuilder: (context, shell, children) =>
             TabCrossfade(index: shell.currentIndex, children: children),
         branches: [
@@ -43,6 +91,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(
                   path: tab.path,
                   builder: (context, state) => tab.root(context),
+                  routes: tab.routes,
                 ),
               ],
             ),
@@ -53,7 +102,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   ref.onDispose(() {
     router.dispose();
-    signedIn.dispose();
+    stage.dispose();
   });
   return router;
 });

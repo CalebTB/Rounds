@@ -157,5 +157,549 @@
   "accountSignOutFailed": "Couldn’t sign out. You’re still signed in.",
   "@accountSignOutFailed": {
     "description": "The toast when signing out fails."
+  },
+  "topBarBackAlone": "Back",
+  "@topBarBackAlone": {
+    "description": "Screen reader label of the bare back chevron on a setup step, when the screen it returns to has no name."
+  },
+  "stepDotsLabel": "Step {step} of {total}",
+  "@stepDotsLabel": {
+    "description": "Screen reader label of the step dots in a setup step's top bar.",
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "copyButtonCopy": "Copy",
+  "@copyButtonCopy": {
+    "description": "The small Copy button, at rest (Motion 12 · Copy invite link)."
+  },
+  "copyButtonCopied": "Copied",
+  "@copyButtonCopied": {
+    "description": "The Copy button for a moment after it copied (Motion 12 · Copy invite link). Also what a screen reader hears."
+  },
+  "refreshFailed": "Couldn’t refresh. Check your connection and pull again.",
+  "@refreshFailed": {
+    "description": "The toast when a pull down to refresh fails. What was on screen stays (Sprint 1 note, approved wording)."
+  },
+  "monthPickerDone": "Done",
+  "@monthPickerDone": {
+    "description": "iPhone only: the button that closes the month wheel."
+  },
+  "setupFailedTitle": "Couldn’t load your account",
+  "@setupFailedTitle": {
+    "description": "Error state while finding out whether the signed-in person has a profile and a group, when that fails."
+  },
+  "setupFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@setupFailedMessage": {
+    "description": "The error state's line under setupFailedTitle."
+  },
+  "profileName": "Your profile",
+  "@profileName": {
+    "description": "The Your profile screen's name, for the back button on Join or start a group: \"Back to Your profile\"."
+  },
+  "profileTitle": "What should friends call you?",
+  "@profileTitle": {
+    "description": "Your profile: the title-1 heading (MvpProfile)."
+  },
+  "profileNote": "This is what shows up on invites and in the group.",
+  "@profileNote": {
+    "description": "Your profile: the line under the heading."
+  },
+  "profileFirstNameLabel": "First name",
+  "@profileFirstNameLabel": {
+    "description": "Your profile: the first name field's label."
+  },
+  "profileBirthdayHeading": "Birthday",
+  "@profileBirthdayHeading": {
+    "description": "Your profile: the overline above the month, day and year fields. Shown in upper case."
+  },
+  "profileMonthLabel": "Month",
+  "@profileMonthLabel": {
+    "description": "Your profile: the month field's label. It opens a list of the twelve months."
+  },
+  "profileDayLabel": "Day",
+  "@profileDayLabel": {
+    "description": "Your profile: the day field's label, typed on the number pad."
+  },
+  "profileYearLabel": "Year",
+  "@profileYearLabel": {
+    "description": "Your profile: the optional year field's label, typed on the number pad."
+  },
+  "profileYearNote": "The year is optional. Leave it off and your age stays private.",
+  "@profileYearNote": {
+    "description": "Your profile: the footnote under the birthday fields."
+  },
+  "profileContinue": "Continue",
+  "@profileContinue": {
+    "description": "Your profile: the main button. Saves the profile and opens Join or start a group."
+  },
+  "profileSaving": "Saving",
+  "@profileSaving": {
+    "description": "Your profile: the main button while the profile saves."
+  },
+  "profileFirstNameMissing": "Add your first name so friends know it’s you.",
+  "@profileFirstNameMissing": {
+    "description": "Your profile: the error under an empty first name."
+  },
+  "profileFirstNameTooLong": "Keep it to {max} characters.",
+  "@profileFirstNameTooLong": {
+    "description": "Your profile: the error under a first name that is too long. The number comes from app_config.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
+  "profileFirstNameRefused": "That name can’t be shown. Use letters, numbers or emoji.",
+  "@profileFirstNameRefused": {
+    "description": "Your profile: the error when the server refuses the first name (nothing visible, or a text-direction control)."
+  },
+  "profileMonthMissing": "Pick the month of your birthday.",
+  "@profileMonthMissing": {
+    "description": "Your profile: the error under an empty month."
+  },
+  "profileDayMissing": "Add the day of your birthday.",
+  "@profileDayMissing": {
+    "description": "Your profile: the error under an empty day."
+  },
+  "profileDayNotValid": "Use a day from 1 to {days}.",
+  "@profileDayNotValid": {
+    "description": "Your profile: the error under a day that can never be right: 0 or 00, or more than 31. days is the picked month's last day (29 for February), or 31 before a month is picked. A day past a picked month's end uses profileDayNotInMonth. Proposed wording, waiting on Caleb.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "31"
+      }
+    }
+  },
+  "profileDayNotInMonth": "{month} only has {days} days.",
+  "@profileDayNotInMonth": {
+    "description": "Your profile: the error under a day the month doesn't have, such as April 31.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "April"
+      },
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "profileDayNotInYear": "{year} isn’t a leap year, so February ends on the 28th.",
+  "@profileDayNotInYear": {
+    "description": "Your profile: the error under February 29 with a year that isn't a leap year.",
+    "placeholders": {
+      "year": {
+        "type": "int",
+        "example": "2001"
+      }
+    }
+  },
+  "profileYearNotPlausible": "Use a year from {earliest} to {latest}, or leave it off.",
+  "@profileYearNotPlausible": {
+    "description": "Your profile: the error under a year that can't be a birth year.",
+    "placeholders": {
+      "earliest": {
+        "type": "int",
+        "example": "1900"
+      },
+      "latest": {
+        "type": "int",
+        "example": "2026"
+      }
+    }
+  },
+  "profileSaveFailed": "Couldn’t save your profile. Check your connection and try again.",
+  "@profileSaveFailed": {
+    "description": "Your profile: the problem toast when saving fails for any reason but the name."
+  },
+  "joinTitle": "Last step: find your crew",
+  "@joinTitle": {
+    "description": "Join or start a group: the title-1 heading (MvpGroup)."
+  },
+  "joinNote": "Join the group a friend already made, or start your own.",
+  "@joinNote": {
+    "description": "Join or start a group: the line under the heading."
+  },
+  "joinCardTitle": "Join a group",
+  "@joinCardTitle": {
+    "description": "Join or start a group: the first card's heading."
+  },
+  "joinCardNote": "Type the code a friend sent you.",
+  "@joinCardNote": {
+    "description": "Join or start a group: the first card's line. Replaces the board's link and QR line (Sprint 1 note, approved wording)."
+  },
+  "joinCodeLabel": "Invite code",
+  "@joinCodeLabel": {
+    "description": "Join or start a group: the code field's label. The board's \"Invite link or code\" loses \"link\" until invite links come."
+  },
+  "joinStartTitle": "Start a new group",
+  "@joinStartTitle": {
+    "description": "Join or start a group: the second card's heading."
+  },
+  "joinStartNote": "Name it, then invite your friends.",
+  "@joinStartNote": {
+    "description": "Join or start a group: the second card's line."
+  },
+  "joinGroupNameLabel": "Group name",
+  "@joinGroupNameLabel": {
+    "description": "Join or start a group: the group name field's label."
+  },
+  "joinContinue": "Continue",
+  "@joinContinue": {
+    "description": "Join or start a group: the main button, disabled, while both fields are empty."
+  },
+  "joinJoinGroup": "Join group",
+  "@joinJoinGroup": {
+    "description": "Join or start a group: the main button once a code is typed (MvpGroupBadCode)."
+  },
+  "joinJoining": "Joining",
+  "@joinJoining": {
+    "description": "Join or start a group: the main button while it joins."
+  },
+  "joinCreateGroup": "Create {groupName}",
+  "@joinCreateGroup": {
+    "description": "Join or start a group: the main button once a group name is typed (MvpGroupNew).",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "joinCreating": "Creating {groupName}",
+  "@joinCreating": {
+    "description": "Join or start a group: the main button while the group is made.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "joinCodeNotFound": "That code didn’t work. Check it with whoever sent it.",
+  "@joinCodeNotFound": {
+    "description": "Join or start a group: the error under a code no invite has (MvpGroupBadCode)."
+  },
+  "joinCodeExpired": "That code has expired. Ask for a new one.",
+  "@joinCodeExpired": {
+    "description": "Join or start a group: the error under a code that has expired or was replaced (Sprint 1 note, approved wording)."
+  },
+  "joinAlreadyInGroup": "You’re already in another group, so you can’t join this one.",
+  "@joinAlreadyInGroup": {
+    "description": "Join or start a group: the error under the code when the person is already in a group (one group per person)."
+  },
+  "joinStartAlreadyInGroup": "You’re already in a group, so you can’t start another.",
+  "@joinStartAlreadyInGroup": {
+    "description": "Join or start a group: the error under the group name when the person is already in a group."
+  },
+  "joinNoProfile": "Save your profile first, then try again.",
+  "@joinNoProfile": {
+    "description": "Join or start a group: the error when the person's profile isn't saved yet."
+  },
+  "joinJoinFailed": "Couldn’t join the group. Check your connection and try again.",
+  "@joinJoinFailed": {
+    "description": "Join or start a group: the problem toast when joining fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. The person is not in the group. Proposed wording, waiting on Caleb."
+  },
+  "joinStartFailed": "Couldn’t create {groupName}. Check your connection and try again.",
+  "@joinStartFailed": {
+    "description": "Join or start a group: the problem toast when starting a group fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. No group was made. Proposed wording, waiting on Caleb.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "joinGroupNameTooLong": "Keep it to {max} characters.",
+  "@joinGroupNameTooLong": {
+    "description": "Join or start a group: the error under a group name that is too long. The number comes from app_config.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
+  "joinGroupNameRefused": "That name can’t be shown. Use letters, numbers or emoji.",
+  "@joinGroupNameRefused": {
+    "description": "Join or start a group: the error when the server refuses the group name."
+  },
+  "crewMembersHeading": "Members",
+  "@crewMembersHeading": {
+    "description": "Crew tab: the heading over the member list."
+  },
+  "crewMemberCount": "{count, plural, =1{Just you so far} other{{count} members}}",
+  "@crewMemberCount": {
+    "description": "Crew tab: the line under the group's name on its card.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "crewInvite": "Invite",
+  "@crewInvite": {
+    "description": "Crew tab: the coral button on the group card. Opens Invite to group."
+  },
+  "crewYou": "You",
+  "@crewYou": {
+    "description": "Crew tab: your own row's name, first in the list."
+  },
+  "crewOwner": "Owner",
+  "@crewOwner": {
+    "description": "Crew tab: the tag on the owner's row."
+  },
+  "crewBirthday": "Birthday {date}",
+  "@crewBirthday": {
+    "description": "Crew tab: a member's second line. The month and day in the phone's language; never the year.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Mar 9"
+      }
+    }
+  },
+  "crewSoloTitle": "Your crew shows up here",
+  "@crewSoloTitle": {
+    "description": "Crew tab, just you: the empty state's heading (MvpCrewSolo)."
+  },
+  "crewSoloMessage": "Invite friends to see their birthdays and settle up in one tap.",
+  "@crewSoloMessage": {
+    "description": "Crew tab, just you: the empty state's line."
+  },
+  "crewSoloAction": "Invite friends",
+  "@crewSoloAction": {
+    "description": "Crew tab, just you: the empty state's button. Opens Invite to group."
+  },
+  "crewLoadFailedTitle": "Couldn’t load your crew",
+  "@crewLoadFailedTitle": {
+    "description": "Crew tab: the error state when the first load fails."
+  },
+  "crewLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@crewLoadFailedMessage": {
+    "description": "Crew tab: the error state's line."
+  },
+  "inviteTitle": "Invite friends",
+  "@inviteTitle": {
+    "description": "Invite to group: the title-1 heading."
+  },
+  "inviteNote": "Anyone with the code joins {groupName}.",
+  "@inviteNote": {
+    "description": "Invite to group: the line under the heading (Sprint 1 note, approved wording).",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "inviteCodeLabel": "Code",
+  "@inviteCodeLabel": {
+    "description": "Invite to group: the code row's label."
+  },
+  "inviteCopyCodeLabel": "Copy the code",
+  "@inviteCopyCodeLabel": {
+    "description": "Invite to group: what a screen reader hears for the Copy button."
+  },
+  "inviteShare": "Share",
+  "@inviteShare": {
+    "description": "Invite to group: the main button. Opens the phone's share sheet."
+  },
+  "inviteWorksUntil": "Works until {date}.",
+  "@inviteWorksUntil": {
+    "description": "Invite to group: the footnote with the day the code stops working, from its expiry, in the phone's language and time zone (decision 3).",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Dec 5"
+      }
+    }
+  },
+  "inviteShareMessage": "Join {groupName} on {appName} with the code {code}.",
+  "@inviteShareMessage": {
+    "description": "Invite to group: the message the share sheet opens with (Sprint 1 note, approved wording). The app name comes from the app config.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "appName": {
+        "type": "String",
+        "example": "the app's name"
+      },
+      "code": {
+        "type": "String",
+        "example": "K7Q2XM"
+      }
+    }
+  },
+  "inviteLoadFailedTitle": "Couldn’t get an invite code",
+  "@inviteLoadFailedTitle": {
+    "description": "Invite to group: the error state when the code can't be loaded or made."
+  },
+  "inviteLoadFailedMessage": "Check your connection and try again.",
+  "@inviteLoadFailedMessage": {
+    "description": "Invite to group: the error state's line."
+  },
+  "inviteShareFailed": "Couldn’t open the share sheet. Copy the code instead.",
+  "@inviteShareFailed": {
+    "description": "Invite to group: the problem toast when the share sheet won't open."
+  },
+  "homeNewYourGroup": "Your group",
+  "@homeNewYourGroup": {
+    "description": "Home, new group: the overline on the group card. Shown in upper case."
+  },
+  "homeNewJustYou": "Just you so far",
+  "@homeNewJustYou": {
+    "description": "Home, new group, just you: the line under the group's name."
+  },
+  "homeNewFriendsJoined": "{count, plural, =1{1 friend joined} other{{count} friends joined}}",
+  "@homeNewFriendsJoined": {
+    "description": "Home, new group, friends in: the line beside the avatar stack on the group card, and the stack's screen reader label.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "homeNewGetStarted": "Get started",
+  "@homeNewGetStarted": {
+    "description": "Home, new group: the heading over the two steps."
+  },
+  "homeNewInviteTitle": "Invite friends",
+  "@homeNewInviteTitle": {
+    "description": "Home, new group: step 1's title."
+  },
+  "homeNewInviteNote": "Send them the group code.",
+  "@homeNewInviteNote": {
+    "description": "Home, new group, just you: step 1's line (Sprint 1 note, approved wording)."
+  },
+  "homeNewInviteDone": "Done",
+  "@homeNewInviteDone": {
+    "description": "Home, new group, friends in: what a screen reader hears for step 1's mint check."
+  },
+  "homeNewInvite": "Invite",
+  "@homeNewInvite": {
+    "description": "Home, new group, just you: step 1's coral button. Opens Invite to group on the Crew tab."
+  },
+  "homeNewInviteMore": "Invite more",
+  "@homeNewInviteMore": {
+    "description": "Home, new group, friends in: step 1's button once it is ticked."
+  },
+  "homeNewJoinedOne": "{name} is in.",
+  "@homeNewJoinedOne": {
+    "description": "Home, new group: step 1's line once one friend has joined.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "homeNewJoinedTwo": "{first} and {second} are in.",
+  "@homeNewJoinedTwo": {
+    "description": "Home, new group: step 1's line once two friends have joined.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "homeNewJoinedThree": "{first}, {second} and {third} are in.",
+  "@homeNewJoinedThree": {
+    "description": "Home, new group: step 1's line once three friends have joined (MvpHomeNewJoined).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "homeNewJoinedMore": "{first}, {second}, {third} and {count} more are in.",
+  "@homeNewJoinedMore": {
+    "description": "Home, new group: step 1's line once four or more friends have joined; count is the friends not named.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "homeNewEventTitle": "Start an event",
+  "@homeNewEventTitle": {
+    "description": "Home, new group: step 2's title."
+  },
+  "homeNewEventNote": "Pick a day and tell the crew.",
+  "@homeNewEventNote": {
+    "description": "Home, new group: step 2's line."
+  },
+  "homeNewStart": "Start",
+  "@homeNewStart": {
+    "description": "Home, new group: step 2's button. Shown but disabled until Create event comes in Sprint 2 (decision 8)."
+  },
+  "homeNewFootnoteSolo": "Plans, birthdays and who owes who show up here once your crew is in.",
+  "@homeNewFootnoteSolo": {
+    "description": "Home, new group, just you: the footnote under the steps."
+  },
+  "homeNewFootnoteJoined": "Nothing planned yet. The first event shows up here.",
+  "@homeNewFootnoteJoined": {
+    "description": "Home, new group, friends in: the footnote under the steps."
+  },
+  "homeNewYoureIn": "You’re in {groupName}",
+  "@homeNewYoureIn": {
+    "description": "Home: the toast on the first Home after starting or joining a group (Motion 23).",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "homeLoadFailedTitle": "Couldn’t load your group",
+  "@homeLoadFailedTitle": {
+    "description": "Home: the error state when the first load fails."
+  },
+  "homeLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@homeLoadFailedMessage": {
+    "description": "Home: the error state's line (MvpHomeError's line)."
   }
 }

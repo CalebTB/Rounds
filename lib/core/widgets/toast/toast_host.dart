@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
 import '../motion/reduce_motion.dart';
+import 'toast_entrance.dart';
 import 'toast_message.dart';
 import 'toast_view.dart';
 
@@ -24,8 +25,9 @@ abstract interface class ToastController {
 /// `ToastHost.of(context).show(...)`. One toast at a time.
 ///
 /// A toast rises on `easeGlide` in `durationBase` and slides away in
-/// `durationFast` (Motion 12 · Hide + undo). Swiping it down dismisses it,
-/// and touching it pauses its timer. With Reduce Motion on it fades.
+/// `durationFast` (Motion 12 · Hide + undo), or comes in the way its
+/// message names (`AppToastMessage.entrance`). Swiping it down dismisses
+/// it, and touching it pauses its timer. With Reduce Motion on it fades.
 class ToastHost extends StatefulWidget {
   const ToastHost({super.key, required this.child});
 
@@ -33,6 +35,11 @@ class ToastHost extends StatefulWidget {
 
   static ToastController of(BuildContext context) =>
       context.findAncestorStateOfType<_ToastHostState>()!;
+
+  /// The nearest host, or null when there is none, for a shared component
+  /// that may sit outside one.
+  static ToastController? maybeOf(BuildContext context) =>
+      context.findAncestorStateOfType<_ToastHostState>();
 
   @override
   State<ToastHost> createState() => _ToastHostState();
@@ -161,6 +168,7 @@ class _ToastHostState extends State<ToastHost>
                       maxWidth: AppSizes.contentMax,
                     ),
                     child: _moving(
+                      message,
                       Listener(
                         onPointerDown: (_) => _life.stop(),
                         onPointerUp: (_) => _resume(),
@@ -193,20 +201,16 @@ class _ToastHostState extends State<ToastHost>
     );
   }
 
-  Widget _moving(Widget toast) {
+  Widget _moving(AppToastMessage message, Widget toast) {
     if (_fades) {
       return FadeTransition(
         opacity: _place.drive(CurveTween(curve: MotionPlan.fade.curve)),
         child: toast,
       );
     }
-    return SlideTransition(
-      position: _place.drive(
-        Tween(
-          begin: const Offset(0, MotionAmounts.toastDrop),
-          end: Offset.zero,
-        ).chain(CurveTween(curve: AppEasing.easeGlide)),
-      ),
+    return ToastEntranceMotion(
+      entrance: message.entrance,
+      place: _place,
       child: ValueListenableBuilder<double>(
         valueListenable: _dragged,
         child: toast,

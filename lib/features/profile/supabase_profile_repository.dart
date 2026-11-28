@@ -1,0 +1,63 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'profile_draft.dart';
+import 'profile_repository.dart';
+
+/// Profiles in the `profiles` table.
+///
+/// It names its columns: nobody has the select privilege on `birth_year`,
+/// so `select *` is refused.
+class SupabaseProfileRepository implements ProfileRepository {
+  SupabaseProfileRepository(this._client);
+
+  final SupabaseClient _client;
+
+  static const _table = 'profiles';
+
+  /// Postgres's codes, which PostgREST passes on as the error's code.
+  static const _uniqueViolation = '23505';
+  static const _checkViolation = '23514';
+
+  @override
+  Future<bool> hasProfile(String personId) async {
+    final row = await _client
+        .from(_table)
+        .select('id')
+        .eq('id', personId)
+        .maybeSingle();
+    return row != null;
+  }
+
+  /// Inserts the row, and when it is already there, updates it. Both send
+  /// nothing back.
+  ///
+  /// Not an upsert: PostgREST's upsert sets every column it sends,
+  /// including `id`, and reads each one back through `excluded`, so it
+  /// needs the update privilege on `id` and the select privilege on
+  /// `birth_year`. Nobody has either.
+  @override
+  Future<void> saveProfile(String personId, ProfileDraft profile) async {
+    final fields = {
+      'display_name': profile.firstName,
+      'birth_month': profile.birthMonth,
+      'birth_day': profile.birthDay,
+      'birth_year': profile.birthYear,
+    };
+    try {
+      try {
+        await _client.from(_table).insert({'id': personId, ...fields});
+      } on PostgrestException catch (error) {
+        if (error.code != _uniqueViolation) rethrow;
+        await _client.from(_table).update(fields).eq('id', personId);
+      }
+    } on PostgrestException catch (error) {
+      throw ProfileSaveFailure(
+        error.code == _checkViolation
+            ? ProfileSaveProblem.refused
+            : ProfileSaveProblem.unreachable,
+      );
+    } on Exception {
+      throw const ProfileSaveFailure(ProfileSaveProblem.unreachable);
+    }
+  }
+}

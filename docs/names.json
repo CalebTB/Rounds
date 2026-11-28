@@ -60,5 +60,12 @@
   "ss_wishes",
   "app_config"
  ],
- "server_functions": []
+ "server_functions": [
+  "is_group_member",
+  "start_group",
+  "join_group",
+  "group_invite",
+  "new_invite_code",
+  "enforce_max_length"
+ ]
 }

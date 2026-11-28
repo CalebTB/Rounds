@@ -103,11 +103,12 @@ void main() {
           await expectReachable(tester, tabBarLabel(label));
         }
 
+        // Home for a new group: its Get started heading and its footnote.
         await expectTabRoot(
           tester,
           HomeScreen,
-          emptyTitle: strings.homeEmptyTitle,
-          emptyMessage: strings.homeEmptyMessage,
+          emptyTitle: strings.homeNewGetStarted,
+          emptyMessage: strings.homeNewFootnoteJoined,
         );
 
         await tester.tap(tabBarLabel(strings.tabEvents));

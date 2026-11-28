@@ -16,28 +16,38 @@ const double largePhone = 430;
 const double largestText = 2;
 
 /// Pumps [child] on the light theme with the strings file, on a phone
-/// [width] points wide, at [textScale] times the text size, inside a
+/// [width] by [height] points with the [safeArea] insets, at [textScale]
+/// times the text size, inside a
 /// scrolling page with the screen's side margins. [around] wraps the page,
-/// for components that need a host such as `ToastHost`.
+/// for components that need a host such as `ToastHost`. With [inList]
+/// false the component is the page itself, for one that scrolls.
 Future<void> pumpComponent(
   WidgetTester tester,
   Widget child, {
   double width = 390,
+  double height = 844,
+  FakeViewPadding safeArea = FakeViewPadding.zero,
   double textScale = 1,
   bool reduceMotion = false,
   bool margins = true,
+  bool inList = true,
   TargetPlatform platform = TargetPlatform.iOS,
   Widget Function(Widget page)? around,
 }) async {
-  tester.view.devicePixelRatio = 1;
-  tester.view.physicalSize = Size(width, 844);
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = Size(width, height)
+    ..padding = safeArea
+    ..viewPadding = safeArea;
   addTearDown(tester.view.reset);
-  final list = ListView(
-    padding: margins
-        ? const EdgeInsets.all(AppSpacing.space4)
-        : EdgeInsets.zero,
-    children: [child],
-  );
+  final Widget list = inList
+      ? ListView(
+          padding: margins
+              ? const EdgeInsets.all(AppSpacing.space4)
+              : EdgeInsets.zero,
+          children: [child],
+        )
+      : child;
   await tester.pumpWidget(
     MaterialApp(
       // As lib/app.dart applies it: the theme plus Motion 10's push.

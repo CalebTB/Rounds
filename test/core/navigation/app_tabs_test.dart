@@ -11,9 +11,10 @@ import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/reachable.dart';
 
-/// Each tab's empty state title, in tab order.
+/// A line only each tab shows, in tab order: Home's Get started heading,
+/// then each empty state's title.
 final emptyTitles = [
-  strings.homeEmptyTitle,
+  strings.homeNewGetStarted,
   strings.eventsEmptyTitle,
   strings.crewEmptyTitle,
 ];
@@ -51,7 +52,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpApp(tester, auth: FakeAuth.signedInAs(testPeople.first));
 
-    // Home: the lockup in its top bar, and its empty state.
+    // Home: the lockup in its top bar, and its Get started.
     expect(find.byType(BrandLockup).hitTestable(), findsOneWidget);
     expectCurrentTab(tester, 0);
 

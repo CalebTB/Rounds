@@ -15,4 +15,15 @@ abstract final class ToastTiming {
 /// short wait.").
 abstract final class LoadingTiming {
   static const Duration quietFor = Duration(milliseconds: 300);
+
+  /// How long a load runs before the screen says it failed (Loading README,
+  /// "After 10 seconds of loading, switch to the error state with a way to
+  /// retry.").
+  static const Duration giveUpAfter = Duration(seconds: 10);
+}
+
+/// How long Copy stays "Copied" before it quietly resets (Motion 12 · Copy
+/// invite link, the board's `later(..., 1600)`).
+abstract final class CopyTiming {
+  static const Duration copiedFor = Duration(milliseconds: 1600);
 }

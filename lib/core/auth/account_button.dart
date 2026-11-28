@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/crew/crew_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../setup/setup_gate.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 import 'auth_providers.dart';
@@ -13,16 +15,29 @@ import 'stand_in/test_people.dart';
 /// "Sign out?" sheet (built like MvpSettingsSignOut). Features place it;
 /// this file decides what it does, so Sprint 4 changes it here and not in
 /// a feature.
+///
+/// Its colour is yours for good: your place in your group's join order
+/// (Avatar README), as on the Crew tab. While the group's first read is
+/// out it waits unseen in its place for the quiet wait (`QuietStart`), so
+/// a quick read never shows a colour that then changes. After that, and if
+/// the group can't be read, it shows your place among the test people, so
+/// Sign out is always in reach.
 class AccountButton extends ConsumerWidget {
   const AccountButton({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final id = ref.watch(signedInPersonProvider).value?.id;
-    final order = testPeople.indexWhere((p) => p.id == id);
-    if (order < 0) return const SizedBox.shrink();
-    final person = testPeople[order];
-    return Semantics(
+    final listed = testPeople.indexWhere((p) => p.id == id);
+    if (listed < 0) return const SizedBox.shrink();
+    final person = testPeople[listed];
+    final groupId = ref.watch(currentGroupIdProvider);
+    final group = groupId == null
+        ? null
+        : ref.watch(crewGroupProvider(groupId));
+    final waiting = group != null && !group.hasValue && !group.hasError;
+    final order = group?.value?.member(person.id)?.joinOrder ?? listed;
+    final avatar = Semantics(
       hint: AppLocalizations.of(context).accountButtonHint,
       child: AppAvatar(
         name: person.firstName,
@@ -31,6 +46,7 @@ class AccountButton extends ConsumerWidget {
         onTap: () => _openSheet(context, ref),
       ),
     );
+    return waiting ? QuietStart(child: avatar) : avatar;
   }
 
   Future<void> _openSheet(BuildContext context, WidgetRef ref) async {

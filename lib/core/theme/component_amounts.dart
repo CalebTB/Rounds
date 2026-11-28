@@ -1,3 +1,5 @@
+import 'generated/app_spacing.dart';
+
 /// The proportions and counts the component boards draw with, where no
 /// token names them.
 ///
@@ -27,4 +29,17 @@ abstract final class ComponentAmounts {
 
   /// …and its second-line blocks (`.r-sk.b` 36% and `.r-sk.e` 52%).
   static const List<double> skeletonDetailWidths = [0.36, 0.52];
+
+  /// A step dot, and the gap between dots (MvpProfile and MvpGroup,
+  /// `calc(var(--space-1) * 1.5)`). The current step is a `space-6` pill.
+  static const double stepDot = AppSpacing.space1 * 1.5;
+
+  /// The iPhone month wheel shows up to this many rows at once (the
+  /// phone's own wheel shows five); fewer when a small phone at a large
+  /// text size has no room for them.
+  static const int wheelRows = 5;
+
+  /// The shares of the width Month, Day and Year take side by side
+  /// (MvpProfile, `grid-template-columns: 2fr 1fr 1.4fr`).
+  static const List<double> birthdayColumns = [2, 1, 1.4];
 }

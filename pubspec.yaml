@@ -11,8 +11,9 @@ environment:
 # flutter_localizations and intl hold the strings file; json_annotation reads
 # Supabase rows into models. material_ui and cupertino_ui are where Flutter
 # moved its Material and Cupertino libraries in 3.47. flutter_svg draws the
-# boards' own icons from assets/icons/ (approved Nov 27). Ask before adding
-# anything else.
+# boards' own icons from assets/icons/ (approved Nov 27). share_plus opens
+# the phone's own share sheet, behind lib/core/share/ (Sprint 1, decision 11,
+# approved Nov 28). Ask before adding anything else.
 dependencies:
   cupertino_ui: ^1.1.7
   flutter:
@@ -26,6 +27,7 @@ dependencies:
   intl: ^0.20.2
   json_annotation: ^4.12.0
   material_ui: ^1.11.1
+  share_plus: ^13.3.1
   supabase_flutter: ^2.18.3
 
 dev_dependencies:

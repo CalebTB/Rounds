@@ -1,3 +1,6 @@
+import 'generated/app_sizes.dart';
+import 'generated/app_spacing.dart';
+
 /// How far things move, scale and dim in the motions the boards draw.
 ///
 /// Hand-written: the tokens name every curve and duration, but not these
@@ -50,4 +53,35 @@ abstract final class MotionAmounts {
 
   /// …and this much as tall (Motion 3, `scale(.6, .836)`).
   static const double loaderLensTall = 0.836;
+
+  /// A list pulled to refresh drops this far, room for the refresh loader
+  /// (`avatar-md`) with `space-3` above and below it (Motion 13 · Pull to
+  /// refresh, `plDown` to `translateY(64px)`).
+  static const double refreshDrop = AppSizes.avatarMd + AppSpacing.space3 * 2;
+
+  /// The refresh loader's circles start this far apart, in the mark's
+  /// 120-unit box, and come together (Motion 13 · Pull to refresh, `pfL`
+  /// and `pfR` from `translateX(∓22px)`)…
+  static const double refreshGatherApart = 22;
+
+  /// …from this scale (`scale(.5)`)…
+  static const double refreshGatherScale = 0.5;
+
+  /// …and the lens pops in over the last part of the gathering, from this
+  /// point of it (`pfLens` holds at 0 until 60%).
+  static const double refreshLensFrom = 0.6;
+
+  /// A field with a bad entry shakes once: left, right, left, right, each
+  /// smaller, in points (Motion 15 · Field error + fix, `shA` at 20%, 40%,
+  /// 60% and 80%: -7px, 7px, -4px, 4px).
+  static const List<double> fieldShake = [-7, 7, -4, 4];
+
+  /// The error line under a field drops in from this far above its place,
+  /// in points, as it fades in (Motion 15 · Field error + fix, `helpIn`
+  /// from `translateY(-6px)`).
+  static const double fieldErrorDrop = 6;
+
+  /// Copy's "Copied" rises in from this far below its place, in points
+  /// (Motion 12 · Copy invite link, `kRise` from `translateY(10px)`).
+  static const double copiedRise = 10;
 }

@@ -1,0 +1,107 @@
+import 'package:flutter/foundation.dart';
+
+/// A member's part in the group.
+enum CrewRole { owner, member }
+
+/// One active member of the group, as everyone in it can see them: first
+/// name and birthday month and day. Never the birth year.
+@immutable
+class CrewMember {
+  const CrewMember({
+    required this.id,
+    required this.firstName,
+    required this.birthMonth,
+    required this.birthDay,
+    required this.role,
+    required this.joinedAt,
+    required this.joinOrder,
+  });
+
+  /// Their account id, the same as `SignedInPerson.id`.
+  final String id;
+  final String firstName;
+
+  /// 1 to 12.
+  final int birthMonth;
+  final int birthDay;
+  final CrewRole role;
+  final DateTime joinedAt;
+
+  /// Their place in the order the active members joined, from 0: what
+  /// `AvatarColor.forJoinOrder` gives their colour from.
+  final int joinOrder;
+
+  bool get isOwner => role == CrewRole.owner;
+
+  @override
+  bool operator ==(Object other) =>
+      other is CrewMember &&
+      other.id == id &&
+      other.firstName == firstName &&
+      other.birthMonth == birthMonth &&
+      other.birthDay == birthDay &&
+      other.role == role &&
+      other.joinedAt == joinedAt &&
+      other.joinOrder == joinOrder;
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    firstName,
+    birthMonth,
+    birthDay,
+    role,
+    joinedAt,
+    joinOrder,
+  );
+
+  @override
+  String toString() => 'CrewMember($firstName, ${role.name}, #$joinOrder)';
+}
+
+/// The signed-in person's group, with its active members.
+@immutable
+class CrewGroup {
+  const CrewGroup({
+    required this.id,
+    required this.name,
+    required this.ownerId,
+    required this.members,
+  });
+
+  final String id;
+  final String name;
+  final String ownerId;
+
+  /// Everyone in the group now, in the order they joined: the owner first.
+  /// A screen puts "you" first itself.
+  final List<CrewMember> members;
+
+  /// [personId]'s membership, or null when they aren't in the group.
+  CrewMember? member(String personId) {
+    for (final member in members) {
+      if (member.id == personId) return member;
+    }
+    return null;
+  }
+
+  /// Everyone but [personId], in the order they joined.
+  List<CrewMember> others(String personId) => [
+    for (final member in members)
+      if (member.id != personId) member,
+  ];
+
+  @override
+  bool operator ==(Object other) =>
+      other is CrewGroup &&
+      other.id == id &&
+      other.name == name &&
+      other.ownerId == ownerId &&
+      listEquals(other.members, members);
+
+  @override
+  int get hashCode => Object.hash(id, name, ownerId, Object.hashAll(members));
+
+  @override
+  String toString() => 'CrewGroup($name, ${members.length} members)';
+}

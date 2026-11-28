@@ -86,7 +86,7 @@ class AppButton extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: _sidePadding,
-            vertical: AppSpacing.space2,
+            vertical: _endPadding,
           ),
           child: Center(widthFactor: 1, heightFactor: 1, child: content),
         ),
@@ -126,6 +126,11 @@ class AppButton extends StatelessWidget {
 
   double get _sidePadding =>
       size == AppButtonSize.small ? AppSpacing.space4 : AppSpacing.space5;
+
+  /// Above and below the label. A small button has none, as the boards
+  /// draw it (`padding: 0 space-4`), so it is `buttonSm` tall until the
+  /// label outgrows it.
+  double get _endPadding => size == AppButtonSize.small ? 0 : AppSpacing.space2;
 }
 
 /// One face of a button: an optional icon and the label.
