@@ -29,7 +29,6 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 - **Events and Crew pin their large title in the top bar,** as the boards draw it. The TopBar README says the large title scrolls with the content. Which is meant?
 - **Should the phone-size tests run at about 3.1x,** an iPhone's largest text size, as well as 2x?
 - **The sheet's grabber is 36×4** (the boards draw 36×5, which isn't a token), and its 44 pt close button makes the header 44 tall where the boards draw 36. Keep both?
-- **`CLAUDE.md` still lists pushing to the live project under "Never",** but Caleb has taken `supabase db push` off the deny list in `.claude/settings.json` (Nov 27). Which should hold for later sessions?
 - **Six icons aren't used by a screen yet:** bell, plus, share, more, and Money's pair. Sprints 1 and 2 use them. The two `.gitkeep` files in `lib/core/` are no longer needed. Keep them, or `/prune`?
 
 ## Decisions not yet in the plan
@@ -68,7 +67,10 @@ New in Sprint 0 (details in `docs/sprints/sprint-0.md`):
   - The app runs against it with `.env.live.json` (git-ignored). The local stack keeps `.env.json`.
   - The seven test people there have the seed's ids and emails. Their password is Caleb's, in `.env.live.json`, and is never in the repo: `supabase/seed.sql` keeps `test-person-local` for the local stack only.
   - This Supabase CLI aims at the local stack by default: push to live with `supabase db push --remote`, after a `--dry-run`.
-  - `supabase db push` is no longer on the deny list (Caleb, Nov 27).
+  - `supabase db push` is no longer on the deny list (Caleb, Nov 27). Deploying functions and resetting live still are.
+- **Git:** nothing is pushed to `main`. Work is pushed to its own branch (`sprint-<n>/<topic>`) and reaches `main` through a pull request that Caleb merges (Caleb, Nov 28). `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
+  - `.claude/hooks/pre_bash.py` enforces it. Before a command runs, it blocks a push that would update `main`, a commit on `main`, `gh pr create` from `main`, and `gh pr merge`.
+  - It reads compound commands, `cd`, `git -C`, `bash -c` and git aliases. `scripts/selftest.py` covers each case.
 
 ## For the source docs on claude.ai
 

@@ -16,7 +16,7 @@ The Claude Code setup, the plans and the design hand-off for Rounds. Drop the co
 | Path | What it is |
 | --- | --- |
 | `CLAUDE.md` | What Claude Code reads at the start of every chat: the rules, the layout, the commands |
-| `.claude/settings.json` | What Claude Code may run, what it may never touch, and the three hooks |
+| `.claude/settings.json` | What Claude Code may run, what it may never touch, and the four hooks |
 | `.claude/agents/` | Five subagents: schema, Flutter, tests, access audit, review |
 | `.claude/skills/` | Eleven commands, from `/pickup` to `/handoff` |
 | `.claude/rules/` | Rules that load only when Claude works on matching files |
@@ -26,11 +26,12 @@ The Claude Code setup, the plans and the design hand-off for Rounds. Drop the co
 | `scripts/` | The checks and the rename tool |
 | `.github/workflows/ci.yml` | Runs the checks on every pull request |
 
-## The three hooks
+## The four hooks
 
 | When | What it does |
 | --- | --- |
 | Before an edit | Blocks edits to `design/`, the plan and spec copies, env files and committed migrations |
+| Before a command | Blocks a push to `main`, a commit on `main`, a pull request from `main` and merging a pull request, so work goes through a branch and a pull request |
 | After an edit | Runs the Dart check on the file just written and sends any problem straight back to be fixed |
 | Before a turn ends | Runs the name and reference checks, so a rename can't be left half done |
 

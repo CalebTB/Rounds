@@ -85,6 +85,41 @@ def hook(tmp, name, payload):
     return r.returncode, r.stderr
 
 
+def bash_hook(tmp, command, cwd):
+    payload = {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": str(cwd)}
+    return hook(tmp, "pre_bash.py", payload)[0]
+
+
+def git_in(repo, *args):
+    subprocess.run(["git", "-C", str(repo), *args], capture_output=True, check=True)
+
+
+HEREDOC_COMMIT = "git commit -m \"$(cat <<'EOF'\nDon't push to main\n\ngit push origin main\nEOF\n)\""
+ON_MAIN = [
+    ("a bare push from main", "git push", 2),
+    ("a push naming main", "git push origin main", 2),
+    ("a commit on main", "git commit -m 'A change'", 2),
+    ("a pull request from main", "gh pr create --fill", 2),
+    ("reading the repo on main", "git status && git log --oneline -3", 0),
+]
+ON_BRANCH = [
+    ("a push to HEAD:main", "git push origin HEAD:main", 2),
+    ("a forced refspec to main", "git push -u origin +main", 2),
+    ("a push to refs/heads/main", "git push origin refs/heads/main", 2),
+    ("a push of every branch", "git push --all origin", 2),
+    ("deleting main", "git push origin --delete main", 2),
+    ("a push to main inside bash -c", "bash -c 'git push origin main'", 2),
+    ("a pull request with main as its head", "gh pr create --head main", 2),
+    ("merging a pull request", "gh pr merge 2 --squash", 2),
+    ("a push to the branch", "git push -u origin sprint-1/crew", 0),
+    ("a bare push from the branch", "git push", 0),
+    ("a commit on the branch", "git commit -m 'Keep main safe'", 0),
+    ("a heredoc commit message that mentions a push to main", HEREDOC_COMMIT, 0),
+    ("a pull request from the branch", "gh pr create --fill --base main", 0),
+    ("a comment that mentions a push to main", "git status # git push origin main", 0),
+]
+
+
 RESULTS = []
 
 
@@ -140,6 +175,26 @@ def main():
         payload = {"tool_name": "Write", "tool_input": {"file_path": str(lib / "new.dart")}, "cwd": str(tmp)}
         expect("the before-edit hook allows ordinary files", hook(tmp, "pre_edit.py", payload)[0], 0)
         expect("the end-of-turn hook passes on a clean repo", hook(tmp, "stop_check.py", {"cwd": str(tmp)})[0], 0)
+
+        print("Nothing reaches main")
+        repo = tmp / "repo"
+        repo.mkdir()
+        git_in(repo, "init", "-q", "-b", "main")
+        git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "--allow-empty",
+               "-m", "start")
+        for label, command, want in ON_MAIN:
+            expect(f"the before-command hook: {label}", bash_hook(tmp, command, repo), want)
+        git_in(repo, "switch", "-q", "-c", "sprint-1/crew")
+        for label, command, want in ON_BRANCH:
+            expect(f"the before-command hook: {label}", bash_hook(tmp, command, repo), want)
+        expect("the before-command hook: a push to main after cd",
+               bash_hook(tmp, "cd repo && git push origin main", tmp), 2)
+        expect("the before-command hook: a push to main with git -C",
+               bash_hook(tmp, "git -C repo push origin main", tmp), 2)
+        git_in(repo, "config", "branch.sprint-1/crew.merge", "refs/heads/main")
+        expect("the before-command hook: a bare push from a branch that tracks main",
+               bash_hook(tmp, "git push", repo), 2)
+        shutil.rmtree(repo)
 
         print("Names")
         note = tmp / "docs/note.md"
