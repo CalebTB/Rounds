@@ -16,6 +16,9 @@ class CirclesMark extends StatelessWidget {
     required this.size,
     this.breath = 0,
     this.lensOpacity = 1,
+    this.spread = 0,
+    this.circleScale = 1,
+    this.lensScale = 1,
   });
 
   final MarkColors colors;
@@ -29,22 +32,51 @@ class CirclesMark extends StatelessWidget {
   /// 1 normally. With Reduce Motion on, the loader fades only the lens.
   final double lensOpacity;
 
+  /// How much further apart each circle sits, in the mark's 120-unit box:
+  /// 0 at rest. Pull to refresh brings them together from apart.
+  final double spread;
+
+  /// Each circle's size, around its own centre: 1 at rest.
+  final double circleScale;
+
+  /// The lens's size, around the middle: 1 at rest, 0 before it pops in.
+  final double lensScale;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: _MarkPainter(colors, breath, lensOpacity)),
+      child: CustomPaint(
+        painter: _MarkPainter(
+          colors,
+          breath,
+          lensOpacity,
+          spread,
+          circleScale,
+          lensScale,
+        ),
+      ),
     );
   }
 }
 
 class _MarkPainter extends CustomPainter {
-  _MarkPainter(this.colors, this.breath, this.lensOpacity);
+  _MarkPainter(
+    this.colors,
+    this.breath,
+    this.lensOpacity,
+    this.spread,
+    this.circleScale,
+    this.lensScale,
+  );
 
   final MarkColors colors;
   final double breath;
   final double lensOpacity;
+  final double spread;
+  final double circleScale;
+  final double lensScale;
 
   // The Logos README geometry: in a 120 box, two circles of radius 34
   // centred at (46, 60) and (74, 60).
@@ -72,35 +104,43 @@ class _MarkPainter extends CustomPainter {
     canvas
       ..save()
       ..scale(size.width / _box, size.height / _box);
-    final shift = MotionAmounts.loaderDrift * breath;
+    final shift = MotionAmounts.loaderDrift * breath + spread;
     canvas
       ..drawCircle(
         Offset(_leftX - shift, _middle),
-        _radius,
+        _radius * circleScale,
         Paint()..color = colors.left,
       )
       ..drawCircle(
         Offset(_rightX + shift, _middle),
-        _radius,
+        _radius * circleScale,
         Paint()..color = colors.right,
-      )
-      ..translate(_middle, _middle)
-      ..scale(
-        lerpDouble(1, MotionAmounts.loaderLensWide, breath)!,
-        lerpDouble(1, MotionAmounts.loaderLensTall, breath)!,
-      )
-      ..translate(-_middle, -_middle)
-      ..drawPath(
-        _lens,
-        Paint()
-          ..color = colors.lens.withValues(alpha: colors.lens.a * lensOpacity),
-      )
-      ..restore();
+      );
+    if (lensScale > 0) {
+      canvas
+        ..translate(_middle, _middle)
+        ..scale(
+          lerpDouble(1, MotionAmounts.loaderLensWide, breath)! * lensScale,
+          lerpDouble(1, MotionAmounts.loaderLensTall, breath)! * lensScale,
+        )
+        ..translate(-_middle, -_middle)
+        ..drawPath(
+          _lens,
+          Paint()
+            ..color = colors.lens.withValues(
+              alpha: colors.lens.a * lensOpacity,
+            ),
+        );
+    }
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(_MarkPainter old) =>
       old.colors != colors ||
       old.breath != breath ||
-      old.lensOpacity != lensOpacity;
+      old.lensOpacity != lensOpacity ||
+      old.spread != spread ||
+      old.circleScale != circleScale ||
+      old.lensScale != lensScale;
 }

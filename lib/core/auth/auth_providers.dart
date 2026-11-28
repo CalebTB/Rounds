@@ -46,3 +46,13 @@ final signedInPersonProvider = StreamProvider<SignedInPerson?>((ref) {
   });
   return out.stream;
 });
+
+/// Who is signed in, as a plain value: from the first emission of
+/// [signedInPersonProvider] on, and from `AuthService.current` before it,
+/// so it is right from the first frame. What the setup gate and the crew
+/// read to know whose app this is.
+final currentPersonProvider = Provider<SignedInPerson?>((ref) {
+  final changes = ref.watch(signedInPersonProvider);
+  if (changes.hasValue) return changes.value;
+  return ref.watch(authServiceProvider).current;
+});

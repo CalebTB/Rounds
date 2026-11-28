@@ -2,28 +2,143 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/account_button.dart';
+import '../../core/auth/auth_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_scroll.dart';
+import '../../core/setup/first_arrival.dart';
+import '../../core/setup/setup_gate.dart';
+import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_providers.dart';
+import 'arrival_schedule.dart';
+import 'arrival_welcome.dart';
+import 'home_providers.dart';
+import 'home_scroll_body.dart';
+import 'home_skeleton.dart';
+import 'new_group_home.dart';
+import 'new_group_progress.dart';
 
-/// The Home tab. Empty until Sprint 1 adds the new-group steps.
-class HomeScreen extends ConsumerWidget {
+/// The Home tab, for a new group (MvpHomeNew, MvpHomeNewJoined): the top
+/// bar with the wordmark and your avatar, the large title, the group's
+/// card and the two Get started steps. The bell and "+" wait (decision 8).
+///
+/// Its first load shows the skeleton after the quiet wait; a failed first
+/// load shows the error state with Try again. Pull down to refresh; a
+/// failed pull down keeps what is on screen and says so in a toast
+/// (decision 12).
+///
+/// The first Home after starting or joining a group plays Motion 23: the
+/// top bar fades in and the title, the card and the steps rise in, block
+/// by block, then "You're in" lands. Every later Home is the normal tab.
+/// When the group's first read is slow, the card and steps rise as soon as
+/// they land (`ArrivalSchedule`).
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen>
+    with SingleTickerProviderStateMixin {
+  /// Taken once, so only this Home plays the arrival.
+  late final bool _arriving;
+
+  /// On the first arrival, how far Motion 23 has run since this Home
+  /// opened, on the frame clock the motions run on.
+  late final AnimationController _sinceOpened = AnimationController(
+    vsync: this,
+    duration: ArrivalSchedule.window,
+  );
+
+  /// When the content plays its part, fixed when it first shows.
+  ArrivalSchedule? _schedule;
+
+  @override
+  void initState() {
+    super.initState();
+    _arriving = ref.read(firstArrivalProvider).take();
+    if (_arriving) _sinceOpened.forward();
+  }
+
+  @override
+  void dispose() {
+    _sinceOpened.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
+    // The gate only opens the tabs once there is a group.
+    final groupId = ref.watch(currentGroupIdProvider);
+    final personId = ref.watch(currentPersonProvider)?.id;
+    final load = groupId == null ? null : ref.watch(homeGroupProvider(groupId));
+    final group = load?.value;
+    final failed = group == null && load != null && load.hasError;
+
+    final Widget body;
+    if (group != null && personId != null) {
+      final schedule = _schedule ??= ArrivalSchedule.after(
+        ArrivalSchedule.window * _sinceOpened.value,
+      );
+      body = ArrivalWelcome(
+        play: _arriving,
+        groupName: group.name,
+        toastWait: schedule.toastWait,
+        child: NewGroupHome(
+          progress: NewGroupProgress.of(group, personId),
+          arriving: _arriving,
+          wait: schedule.blocksWait,
+        ),
+      );
+    } else if (failed) {
+      body = ErrorState(
+        title: strings.homeLoadFailedTitle,
+        message: strings.homeLoadFailedMessage,
+        retrying: load.isLoading,
+        onRetry: () => _retry(groupId!),
+      );
+    } else {
+      body = const HomeSkeleton();
+    }
+
     return AppScreen(
-      topBar: AppTopBar.home(actions: const [AccountButton()]),
-      body: AppCenteredBody(
-        controller: ref.watch(tabScrollProvider(AppRoutes.home)),
-        header: AppLargeTitle(strings.tabHome),
-        child: EmptyState(
-          title: strings.homeEmptyTitle,
-          message: strings.homeEmptyMessage,
+      topBar: RiseIn(
+        order: 1,
+        after: AppDurations.durationFast,
+        rises: false,
+        play: _arriving,
+        child: AppTopBar.home(actions: const [AccountButton()]),
+      ),
+      body: AppRefresh(
+        onRefresh: () => _pulled(groupId, shown: group != null),
+        child: HomeScrollBody(
+          controller: ref.watch(tabScrollProvider(AppRoutes.home)),
+          centered: failed,
+          title: RiseIn(
+            order: 1,
+            after: AppDurations.durationFast,
+            play: _arriving,
+            child: AppLargeTitle(strings.tabHome),
+          ),
+          child: body,
         ),
       ),
     );
+  }
+
+  /// Try again, after the first load failed.
+  void _retry(String groupId) => ref.invalidate(crewGroupProvider(groupId));
+
+  /// A pull down. With the group on screen it loads it again and throws
+  /// when that fails, so the toast says so; before that it is Try again.
+  Future<void> _pulled(String? groupId, {required bool shown}) async {
+    if (groupId == null) return;
+    if (!shown) return _retry(groupId);
+    await ref
+        .refresh(crewGroupProvider(groupId).future)
+        .timeout(LoadingTiming.giveUpAfter);
   }
 }

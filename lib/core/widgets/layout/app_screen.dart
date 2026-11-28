@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import 'content_margins.dart';
 
 /// A screen: its top bar, then its body filling the rest, on `bg`.
 ///
@@ -48,31 +49,12 @@ class AppCenteredBody extends StatelessWidget {
     return CustomScrollView(
       controller: controller,
       slivers: [
-        if (top != null) SliverToBoxAdapter(child: _Margins(child: top)),
+        if (top != null) SliverToBoxAdapter(child: ContentMargins(child: top)),
         SliverFillRemaining(
           hasScrollBody: false,
-          child: Center(child: _Margins(child: child)),
+          child: Center(child: ContentMargins(child: child)),
         ),
       ],
-    );
-  }
-}
-
-class _Margins extends StatelessWidget {
-  const _Margins({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space4),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
-          child: child,
-        ),
-      ),
     );
   }
 }

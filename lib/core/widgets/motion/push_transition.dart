@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
-import 'dim.dart';
 import 'edge_swipe_back.dart';
+import 'push_under.dart';
 import 'reduce_motion.dart';
 
 /// Motion 10 for every platform, ready for the app's theme:
@@ -44,6 +44,28 @@ class AppPushTransitionsBuilder extends PageTransitionsBuilder {
       secondaryAnimation: secondaryAnimation,
       followsFinger: route.popGestureInProgress,
       child: EdgeSwipeBack(route: route, child: child),
+    );
+  }
+
+  /// The underneath half for a screen that isn't itself a pushed one, such
+  /// as Your profile, which the setup gate fades in, under Join: Flutter
+  /// hands it this, and it drifts left and dims as a pushed screen does. A
+  /// pushed screen underneath plays its own [AppPushTransition] instead.
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition => _under;
+
+  static Widget? _under(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    bool allowSnapshotting,
+    Widget? child,
+  ) {
+    if (child == null) return null;
+    return PushUnder(
+      animation: secondaryAnimation,
+      followsFinger: Navigator.maybeOf(context)?.userGestureInProgress ?? false,
+      child: child,
     );
   }
 }
@@ -120,32 +142,18 @@ class _AppPushTransitionState extends State<AppPushTransition> {
         child: widget.child,
       );
     }
-    final direction = Directionality.of(context);
     // The secondary animation runs while this screen is the one underneath:
     // it drifts left and dims as the next one covers it.
-    final under = widget.secondaryAnimation;
-    return SlideTransition(
-      position: _along(
-        under,
-        Tween(
-          begin: Offset.zero,
-          end: const Offset(MotionAmounts.pushUnderShift, 0),
+    return PushUnder(
+      animation: widget.secondaryAnimation,
+      followsFinger: widget.followsFinger,
+      child: SlideTransition(
+        position: _along(
+          widget.animation,
+          Tween(begin: const Offset(1, 0), end: Offset.zero),
         ),
-      ),
-      textDirection: direction,
-      child: DimTransition(
-        brightness: _along(
-          under,
-          Tween<double>(begin: 1, end: MotionAmounts.pushUnderBrightness),
-        ),
-        child: SlideTransition(
-          position: _along(
-            widget.animation,
-            Tween(begin: const Offset(1, 0), end: Offset.zero),
-          ),
-          textDirection: direction,
-          child: widget.child,
-        ),
+        textDirection: Directionality.of(context),
+        child: widget.child,
       ),
     );
   }

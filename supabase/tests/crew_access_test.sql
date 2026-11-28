@@ -1,0 +1,434 @@
+-- Who can read and write profiles, groups, memberships and group_invites.
+--
+-- The people, set up inside this test's own transaction:
+--   The Usuals: Sam (owner) and Jordan. Morgan joined, then left.
+--   Book Club:  Riley (owner) and Casey.
+--   Alex has a profile and no group. Taylor has neither.
+-- Each then reads as a member, as someone outside the group, and signed out.
+-- Done when: "Tests prove a test person outside the group can read nothing
+-- from the four tables."
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(95);
+
+-- Setup -----------------------------------------------------------------------
+
+insert into public.profiles (id, display_name, birth_month, birth_day, birth_year) values
+  ('00000000-0000-4000-8000-000000000001', 'Sam', 3, 14, 1994),
+  ('00000000-0000-4000-8000-000000000002', 'Jordan', 7, 2, 1995),
+  ('00000000-0000-4000-8000-000000000003', 'Alex', 11, 30, null),
+  ('00000000-0000-4000-8000-000000000004', 'Riley', 1, 9, 1993),
+  ('00000000-0000-4000-8000-000000000005', 'Casey', 2, 29, 1996),
+  ('00000000-0000-4000-8000-000000000006', 'Morgan', 12, 25, 1992);
+
+-- The groups are made the way the app makes them: through the server
+-- functions, as each person.
+set local role authenticated;
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+do $$ begin
+  perform set_config('test.usuals', public.start_group('The Usuals')::text, true);
+  perform set_config('test.usuals_code',
+    (select i.code from public.group_invite(current_setting('test.usuals')::uuid) i), true);
+end $$;
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+do $$ begin perform public.join_group(current_setting('test.usuals_code')); end $$;
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000006", "role": "authenticated"}';
+do $$ begin perform public.join_group(current_setting('test.usuals_code')); end $$;
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000004", "role": "authenticated"}';
+do $$ begin
+  perform set_config('test.book_club', public.start_group('Book Club')::text, true);
+  perform set_config('test.book_club_code',
+    (select i.code from public.group_invite(current_setting('test.book_club')::uuid) i), true);
+end $$;
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000005", "role": "authenticated"}';
+do $$ begin perform public.join_group(current_setting('test.book_club_code')); end $$;
+
+reset role;
+
+-- Morgan leaves The Usuals. Leaving is a later sprint's server function, so
+-- it is set by hand.
+update public.memberships set left_at = now()
+ where user_id = '00000000-0000-4000-8000-000000000006';
+
+-- Every value in the four tables, kept to compare at the end. Nothing below
+-- the setup may change one.
+create temp table rows_before as
+select 'profiles' as source, md5(string_agg(t::text, '|' order by t::text)) as fingerprint
+  from public.profiles t
+union all
+select 'groups', md5(string_agg(t::text, '|' order by t::text)) from public.groups t
+union all
+select 'memberships', md5(string_agg(t::text, '|' order by t::text)) from public.memberships t
+union all
+select 'group_invites', md5(string_agg(t::text, '|' order by t::text)) from public.group_invites t;
+
+-- Row-level security and policies -----------------------------------------------
+
+select ok(
+  (select relrowsecurity from pg_class where oid = 'public.profiles'::regclass),
+  'profiles: row-level security is on'
+);
+select ok(
+  (select relrowsecurity from pg_class where oid = 'public.groups'::regclass),
+  'groups: row-level security is on'
+);
+select ok(
+  (select relrowsecurity from pg_class where oid = 'public.memberships'::regclass),
+  'memberships: row-level security is on'
+);
+select ok(
+  (select relrowsecurity from pg_class where oid = 'public.group_invites'::regclass),
+  'group_invites: row-level security is on'
+);
+
+select policies_are('public', 'profiles', array[
+  'People read their own profile and their crewmates''',
+  'People make their own profile',
+  'People change their own profile'
+], 'profiles: read, insert and update policies, and no delete');
+select policies_are('public', 'groups', array['Members read their group'],
+  'groups: a read policy only');
+select policies_are('public', 'memberships', array['Members read their group''s memberships'],
+  'memberships: a read policy only');
+select policies_are('public', 'group_invites', array['Members read their group''s invites'],
+  'group_invites: a read policy only');
+
+-- Privileges ----------------------------------------------------------------------
+
+select table_privs_are('public', 'profiles', 'anon', array[]::text[],
+  'signed out: no privilege on profiles');
+select table_privs_are('public', 'groups', 'anon', array[]::text[],
+  'signed out: no privilege on groups');
+select table_privs_are('public', 'memberships', 'anon', array[]::text[],
+  'signed out: no privilege on memberships');
+select table_privs_are('public', 'group_invites', 'anon', array[]::text[],
+  'signed out: no privilege on group_invites');
+
+select table_privs_are('public', 'profiles', 'authenticated', array[]::text[],
+  'signed in: no table-wide privilege on profiles, only column grants');
+select table_privs_are('public', 'groups', 'authenticated', array['SELECT'],
+  'signed in: groups is read only');
+select table_privs_are('public', 'memberships', 'authenticated', array['SELECT'],
+  'signed in: memberships is read only');
+select table_privs_are('public', 'group_invites', 'authenticated', array['SELECT'],
+  'signed in: group_invites is read only');
+
+select column_privs_are('public', 'profiles', 'id', 'authenticated',
+  array['SELECT', 'INSERT'], 'profiles.id: read and set once, never changed');
+select column_privs_are('public', 'profiles', 'display_name', 'authenticated',
+  array['SELECT', 'INSERT', 'UPDATE'], 'profiles.display_name: read and written');
+select column_privs_are('public', 'profiles', 'birth_month', 'authenticated',
+  array['SELECT', 'INSERT', 'UPDATE'], 'profiles.birth_month: read and written');
+select column_privs_are('public', 'profiles', 'birth_day', 'authenticated',
+  array['SELECT', 'INSERT', 'UPDATE'], 'profiles.birth_day: read and written');
+select column_privs_are('public', 'profiles', 'birth_year', 'authenticated',
+  array['INSERT', 'UPDATE'], 'profiles.birth_year: written, never read');
+select column_privs_are('public', 'profiles', 'created_at', 'authenticated',
+  array['SELECT'], 'profiles.created_at: read, never written');
+select column_privs_are('public', 'profiles', 'birth_year', 'anon',
+  array[]::text[], 'profiles.birth_year: nothing when signed out');
+
+select function_privs_are('public', 'is_group_member', array['uuid'], 'anon', array[]::text[],
+  'signed out: cannot run is_group_member');
+select function_privs_are('public', 'start_group', array['text'], 'anon', array[]::text[],
+  'signed out: cannot run start_group');
+select function_privs_are('public', 'join_group', array['text'], 'anon', array[]::text[],
+  'signed out: cannot run join_group');
+select function_privs_are('public', 'group_invite', array['uuid'], 'anon', array[]::text[],
+  'signed out: cannot run group_invite');
+select function_privs_are('public', 'new_invite_code', array[]::text[], 'anon', array[]::text[],
+  'signed out: cannot run new_invite_code');
+select function_privs_are('public', 'enforce_max_length', array[]::text[], 'anon', array[]::text[],
+  'signed out: cannot run enforce_max_length');
+select function_privs_are('public', 'is_group_member', array['uuid'], 'authenticated', array['EXECUTE'],
+  'signed in: can run is_group_member');
+select function_privs_are('public', 'start_group', array['text'], 'authenticated', array['EXECUTE'],
+  'signed in: can run start_group');
+select function_privs_are('public', 'join_group', array['text'], 'authenticated', array['EXECUTE'],
+  'signed in: can run join_group');
+select function_privs_are('public', 'group_invite', array['uuid'], 'authenticated', array['EXECUTE'],
+  'signed in: can run group_invite');
+select function_privs_are('public', 'new_invite_code', array[]::text[], 'authenticated', array[]::text[],
+  'signed in: cannot run new_invite_code; only group_invite draws codes');
+select function_privs_are('public', 'enforce_max_length', array[]::text[], 'authenticated', array[]::text[],
+  'signed in: cannot run enforce_max_length; it only runs as a trigger');
+
+select results_eq(
+  $$ select proname from pg_proc
+      where pronamespace = 'public'::regnamespace and prosecdef
+      order by proname $$,
+  $$ values ('group_invite'::name), ('is_group_member'::name), ('join_group'::name),
+            ('start_group'::name) $$,
+  'exactly the helper and the three server functions are security definer'
+);
+select is(
+  (select count(*)::int from pg_proc
+    where pronamespace = 'public'::regnamespace
+      and proname in ('group_invite', 'is_group_member', 'join_group', 'start_group',
+                      'new_invite_code', 'enforce_max_length')
+      and proconfig = array['search_path=pg_catalog, pg_temp']),
+  6,
+  'all six functions pin search_path to pg_catalog, with pg_temp searched last'
+);
+select is(
+  (select count(*)::int from pg_proc
+    where pronamespace = 'public'::regnamespace
+      and proconfig is distinct from array['search_path=pg_catalog, pg_temp']),
+  0,
+  'no function in public leaves search_path open, or the caller''s temp schema first'
+);
+
+-- A member: Jordan, in The Usuals -----------------------------------------------
+
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+
+select results_eq(
+  $$ select id, name from public.groups $$,
+  $$ values (current_setting('test.usuals')::uuid, 'The Usuals') $$,
+  'member: reads their group, and only their group'
+);
+select results_eq(
+  $$ select user_id, role, left_at is null from public.memberships order by user_id $$,
+  $$ values
+       ('00000000-0000-4000-8000-000000000001'::uuid, 'owner', true),
+       ('00000000-0000-4000-8000-000000000002'::uuid, 'member', true),
+       ('00000000-0000-4000-8000-000000000006'::uuid, 'member', false) $$,
+  'member: reads every membership of their group, a past member''s included'
+);
+select results_eq(
+  $$ select code from public.group_invites $$,
+  $$ values (current_setting('test.usuals_code')) $$,
+  'member: reads their group''s invite'
+);
+select results_eq(
+  $$ select display_name, birth_month::int, birth_day::int from public.profiles
+      order by display_name $$,
+  $$ values ('Jordan', 7, 2), ('Sam', 3, 14) $$,
+  'member: reads their own profile and their crewmate''s name and birthday, and no one else''s'
+);
+select ok(
+  public.is_group_member(current_setting('test.usuals')::uuid),
+  'member: is_group_member is true for their group'
+);
+select ok(
+  not public.is_group_member(current_setting('test.book_club')::uuid),
+  'member: is_group_member is false for another group'
+);
+
+-- Outside, in no group: Alex ------------------------------------------------------
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000003", "role": "authenticated"}';
+
+select is((select count(*)::int from public.groups), 0,
+  'in no group: reads no group');
+select is((select count(*)::int from public.memberships), 0,
+  'in no group: reads no membership');
+select is((select count(*)::int from public.group_invites), 0,
+  'in no group: reads no invite');
+select results_eq(
+  $$ select id from public.profiles $$,
+  $$ values ('00000000-0000-4000-8000-000000000003'::uuid) $$,
+  'in no group: reads their own profile and no other'
+);
+select ok(
+  not public.is_group_member(current_setting('test.usuals')::uuid),
+  'in no group: is_group_member is false'
+);
+
+-- Outside, in a different group: Riley, in Book Club ------------------------------
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000004", "role": "authenticated"}';
+
+select is(
+  (select count(*)::int from public.groups where id = current_setting('test.usuals')::uuid),
+  0, 'in another group: reads nothing of The Usuals from groups');
+select is(
+  (select count(*)::int from public.memberships where group_id = current_setting('test.usuals')::uuid),
+  0, 'in another group: reads nothing of The Usuals from memberships');
+select is(
+  (select count(*)::int from public.group_invites where group_id = current_setting('test.usuals')::uuid),
+  0, 'in another group: reads nothing of The Usuals from group_invites');
+select is(
+  (select count(*)::int from public.profiles where id in (
+     '00000000-0000-4000-8000-000000000001',
+     '00000000-0000-4000-8000-000000000002',
+     '00000000-0000-4000-8000-000000000006')),
+  0, 'in another group: reads no profile of anyone in The Usuals');
+select results_eq(
+  $$ select name from public.groups $$,
+  $$ values ('Book Club') $$,
+  'in another group: reads only their own group'
+);
+select results_eq(
+  $$ select display_name from public.profiles order by display_name $$,
+  $$ values ('Casey'), ('Riley') $$,
+  'in another group: reads only their own crew''s profiles'
+);
+
+-- A past member: Morgan, who left The Usuals ---------------------------------------
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000006", "role": "authenticated"}';
+
+select is((select count(*)::int from public.groups), 0,
+  'past member: reads no group');
+select is((select count(*)::int from public.memberships), 0,
+  'past member: reads no membership, their own old one included');
+select is((select count(*)::int from public.group_invites), 0,
+  'past member: reads no invite');
+select results_eq(
+  $$ select id from public.profiles $$,
+  $$ values ('00000000-0000-4000-8000-000000000006'::uuid) $$,
+  'past member: reads their own profile and no other'
+);
+
+-- No profile and no group: Taylor -------------------------------------------------
+
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000007", "role": "authenticated"}';
+
+select is((select count(*)::int from public.groups), 0, 'no profile: reads no group');
+select is((select count(*)::int from public.memberships), 0, 'no profile: reads no membership');
+select is((select count(*)::int from public.group_invites), 0, 'no profile: reads no invite');
+select is((select count(*)::int from public.profiles), 0, 'no profile: reads no profile');
+
+-- Signed out ------------------------------------------------------------------------
+
+reset role;
+set local role anon;
+set local request.jwt.claims to '{"role": "anon"}';
+
+select throws_ok($$ select id from public.profiles $$, '42501', null,
+  'signed out: cannot read profiles');
+select throws_ok($$ select id from public.groups $$, '42501', null,
+  'signed out: cannot read groups');
+select throws_ok($$ select group_id from public.memberships $$, '42501', null,
+  'signed out: cannot read memberships');
+select throws_ok($$ select code from public.group_invites $$, '42501', null,
+  'signed out: cannot read group_invites');
+
+select throws_ok(
+  $$ insert into public.profiles (id, display_name, birth_month, birth_day)
+     values ('00000000-0000-4000-8000-000000000007', 'Taylor', 5, 17) $$,
+  '42501', null, 'signed out: cannot add a profile');
+select throws_ok(
+  $$ insert into public.groups (name, owner_id)
+     values ('Crashers', '00000000-0000-4000-8000-000000000001') $$,
+  '42501', null, 'signed out: cannot add a group');
+select throws_ok(
+  $$ insert into public.memberships (group_id, user_id, role)
+     values (current_setting('test.usuals')::uuid, '00000000-0000-4000-8000-000000000003', 'member') $$,
+  '42501', null, 'signed out: cannot add a membership');
+select throws_ok(
+  $$ insert into public.group_invites (group_id, code, created_by, expires_at)
+     values (current_setting('test.usuals')::uuid, 'K7Q2XM',
+             '00000000-0000-4000-8000-000000000001', now() + interval '7 days') $$,
+  '42501', null, 'signed out: cannot add an invite');
+
+select throws_ok($$ update public.profiles set display_name = 'X' $$, '42501', null,
+  'signed out: cannot change a profile');
+select throws_ok($$ update public.groups set name = 'X' $$, '42501', null,
+  'signed out: cannot change a group');
+select throws_ok($$ update public.memberships set role = 'owner' $$, '42501', null,
+  'signed out: cannot change a membership');
+select throws_ok($$ update public.group_invites set revoked_at = now() $$, '42501', null,
+  'signed out: cannot change an invite');
+
+select throws_ok($$ delete from public.profiles $$, '42501', null,
+  'signed out: cannot delete a profile');
+select throws_ok($$ delete from public.groups $$, '42501', null,
+  'signed out: cannot delete a group');
+select throws_ok($$ delete from public.memberships $$, '42501', null,
+  'signed out: cannot delete a membership');
+select throws_ok($$ delete from public.group_invites $$, '42501', null,
+  'signed out: cannot delete an invite');
+
+select throws_ok(
+  $$ select public.is_group_member(current_setting('test.usuals')::uuid) $$,
+  '42501', null, 'signed out: cannot run is_group_member');
+select throws_ok($$ select public.start_group('Crashers') $$, '42501', null,
+  'signed out: cannot run start_group');
+select throws_ok($$ select public.join_group(current_setting('test.usuals_code')) $$, '42501', null,
+  'signed out: cannot run join_group');
+select throws_ok(
+  $$ select * from public.group_invite(current_setting('test.usuals')::uuid) $$,
+  '42501', null, 'signed out: cannot run group_invite');
+
+-- No direct writes when signed in: Sam, who owns The Usuals ------------------------
+
+reset role;
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+
+select throws_ok(
+  $$ insert into public.groups (name, owner_id)
+     values ('Second Group', '00000000-0000-4000-8000-000000000001') $$,
+  '42501', null, 'owner: cannot add a group directly');
+select throws_ok($$ update public.groups set name = 'Renamed' $$, '42501', null,
+  'owner: cannot change the group directly');
+select throws_ok($$ delete from public.groups $$, '42501', null,
+  'owner: cannot delete the group directly');
+
+select throws_ok(
+  $$ insert into public.memberships (group_id, user_id, role)
+     values (current_setting('test.usuals')::uuid, '00000000-0000-4000-8000-000000000003', 'member') $$,
+  '42501', null, 'owner: cannot add a member directly');
+select throws_ok(
+  $$ update public.memberships set role = 'owner'
+      where user_id = '00000000-0000-4000-8000-000000000002' $$,
+  '42501', null, 'owner: cannot change a membership directly');
+select throws_ok(
+  $$ delete from public.memberships where user_id = '00000000-0000-4000-8000-000000000002' $$,
+  '42501', null, 'owner: cannot remove a member directly');
+
+select throws_ok(
+  $$ insert into public.group_invites (group_id, code, created_by, expires_at)
+     values (current_setting('test.usuals')::uuid, 'K7Q2XM',
+             '00000000-0000-4000-8000-000000000001', now() + interval '7 days') $$,
+  '42501', null, 'owner: cannot add an invite directly');
+select throws_ok($$ update public.group_invites set expires_at = now() + interval '1 year' $$,
+  '42501', null, 'owner: cannot change an invite directly');
+select throws_ok($$ delete from public.group_invites $$, '42501', null,
+  'owner: cannot delete an invite directly');
+
+select throws_ok($$ select public.new_invite_code() $$, '42501', null,
+  'owner: cannot draw a code outside group_invite');
+
+reset role;
+
+select results_eq(
+  $$ select (select count(*)::int from public.groups),
+            (select count(*)::int from public.memberships),
+            (select count(*)::int from public.group_invites) $$,
+  $$ values (2, 5, 2) $$,
+  'nothing the callers tried added or removed a row'
+);
+select results_eq(
+  $$ select 'profiles', md5(string_agg(t::text, '|' order by t::text)) from public.profiles t
+     union all
+     select 'groups', md5(string_agg(t::text, '|' order by t::text)) from public.groups t
+     union all
+     select 'memberships', md5(string_agg(t::text, '|' order by t::text)) from public.memberships t
+     union all
+     select 'group_invites', md5(string_agg(t::text, '|' order by t::text)) from public.group_invites t $$,
+  $$ select source, fingerprint from rows_before $$,
+  'nothing the callers tried changed a value in any of the four tables'
+);
+
+select * from finish();
+rollback;

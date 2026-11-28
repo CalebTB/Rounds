@@ -3,12 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
 import '../brand/brand_lockup.dart';
+import '../steps/step_dots.dart';
 import 'top_bar_back.dart';
+import 'top_bar_back_arrow.dart';
 import 'top_bar_text_button.dart';
 
-enum _Form { home, tabRoot, pushed, form }
+enum _Form { home, tabRoot, pushed, form, steps }
 
-/// The bar at the top of every screen, in its four forms (TopBar README):
+/// The bar at the top of every screen, in its four forms (TopBar README),
+/// and the setup steps' bar:
 /// at least `top-bar` tall, under the status bar, on `bg` with no line.
 ///
 /// Actions are icon buttons (`AppIconButton`), or the avatar on Home.
@@ -24,7 +27,9 @@ class AppTopBar extends StatelessWidget {
       onBack = null,
       onCancel = null,
       actionLabel = null,
-      onAction = null;
+      onAction = null,
+      step = null,
+      total = null;
 
   /// Events, Crew and Money: the large title on the left and one or two
   /// icon buttons on the right.
@@ -37,7 +42,9 @@ class AppTopBar extends StatelessWidget {
        onBack = null,
        onCancel = null,
        actionLabel = null,
-       onAction = null;
+       onAction = null,
+       step = null,
+       total = null;
 
   /// A pushed screen: back with the parent screen's title, up to two icon
   /// buttons. The screen's own `title-1` goes under the bar.
@@ -51,7 +58,9 @@ class AppTopBar extends StatelessWidget {
        _form = _Form.pushed,
        onCancel = null,
        actionLabel = null,
-       onAction = null;
+       onAction = null,
+       step = null,
+       total = null;
 
   /// A form or sheet: Cancel, the title in the middle, and the confirming
   /// action. A null [onAction] shows it `text-subtle` until the form can be
@@ -64,7 +73,25 @@ class AppTopBar extends StatelessWidget {
     required this.onAction,
   }) : _form = _Form.form,
        actions = const [],
-       onBack = null;
+       onBack = null,
+       step = null,
+       total = null;
+
+  /// A setup step (MvpProfile, MvpGroup): the [StepDots] in the middle,
+  /// and the bare back chevron on the left when [onBack] is given. [backTo]
+  /// names where it goes, for the screen reader. No actions.
+  const AppTopBar.steps({
+    super.key,
+    required int this.step,
+    required int this.total,
+    this.onBack,
+    String? backTo,
+  }) : _form = _Form.steps,
+       title = backTo,
+       actions = const [],
+       onCancel = null,
+       actionLabel = null,
+       onAction = null;
 
   final _Form _form;
   final String? title;
@@ -74,6 +101,10 @@ class AppTopBar extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
+  /// The current setup step, from 1, and how many there are.
+  final int? step;
+  final int? total;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -82,7 +113,13 @@ class AppTopBar extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space4),
+          // A setup step's back target sits `space-3` in, so its chevron
+          // lines up with the screen's `space-6` margin (MvpGroup).
+          padding: EdgeInsets.symmetric(
+            horizontal: _form == _Form.steps
+                ? AppSpacing.space3
+                : AppSpacing.space4,
+          ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: AppSizes.topBar),
             child: _row(context, c),
@@ -123,6 +160,26 @@ class AppTopBar extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: TopBarBack(parent: title!, onBack: onBack!),
           ),
+        );
+      case _Form.steps:
+        final back = onBack;
+        // The same room on both sides, so the dots sit in the middle.
+        const side = BoxConstraints(minWidth: AppSizes.tapMin);
+        return Row(
+          children: [
+            ConstrainedBox(
+              constraints: side,
+              child: back == null
+                  ? null
+                  : TopBarBackArrow(onBack: back, parent: title),
+            ),
+            Expanded(
+              child: Center(
+                child: StepDots(step: step!, total: total!),
+              ),
+            ),
+            ConstrainedBox(constraints: side),
+          ],
         );
       case _Form.form:
         return Row(

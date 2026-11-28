@@ -3,40 +3,65 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../setup/first_arrival.dart';
 import '../widgets/widgets.dart';
 import 'app_tabs.dart';
+import 'tab_bar_arrival.dart';
 import 'tab_scroll.dart';
 
 /// The tabs' frame: the current tab's screen, toasts above the tab bar,
 /// and the tab bar built from [appTabs].
-class AppShell extends ConsumerWidget {
+///
+/// On the first Home after starting or joining a group the tab bar slides
+/// up (Motion 23). The shell reads that before Home is built, because Home
+/// clears the signal when it plays its own part.
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends ConsumerState<AppShell> {
+  late final bool _arriving;
+
+  @override
+  void initState() {
+    super.initState();
+    // Read now, before Home's initState takes the signal.
+    _arriving = ref.read(firstArrivalProvider).pending;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
+    final shell = widget.shell;
     return Scaffold(
       body: ToastHost(child: shell),
-      bottomNavigationBar: AppTabBar(
-        items: [
-          for (final tab in appTabs)
-            AppTabItem(
-              label: tab.label(strings),
-              icon: tab.icon,
-              currentIcon: tab.currentIcon,
-            ),
-        ],
-        currentIndex: shell.currentIndex,
-        onSelected: (index) => _select(context, ref, index),
+      bottomNavigationBar: TabBarArrival(
+        arriving: _arriving,
+        child: AppTabBar(
+          items: [
+            for (final tab in appTabs)
+              AppTabItem(
+                label: tab.label(strings),
+                icon: tab.icon,
+                currentIcon: tab.currentIcon,
+              ),
+          ],
+          currentIndex: shell.currentIndex,
+          onSelected: _select,
+        ),
       ),
     );
   }
 
   /// Another tab switches to it. The current tab goes back to its root
   /// screen and its list goes back to the top (TabBar README).
-  void _select(BuildContext context, WidgetRef ref, int index) {
+  void _select(int index) {
+    final shell = widget.shell;
     final again = index == shell.currentIndex;
     shell.goBranch(index, initialLocation: again);
     if (!again) return;

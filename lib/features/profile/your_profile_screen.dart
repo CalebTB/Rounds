@@ -1,0 +1,182 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/auth/auth_providers.dart';
+import '../../core/clock/clock_provider.dart';
+import '../../core/config/limits_providers.dart';
+import '../../core/navigation/app_routes.dart';
+import '../../core/setup/setup_gate.dart';
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import 'profile_continue_bar.dart';
+import 'profile_form.dart';
+import 'profile_form_view.dart';
+import 'profile_providers.dart';
+
+/// Your profile, step 1 of 2 (MvpProfile): what friends call you, and your
+/// birthday's month and day, the year optional. Outside the tabs, with no
+/// tab bar and no back arrow: it is the first step.
+///
+/// Continue checks the form, saves it through the profile repository,
+/// tells the setup gate, and pushes Join or start a group over it (Motion
+/// 10). A save that fails says so in a problem toast with Retry, and
+/// everything typed stays.
+class YourProfileScreen extends ConsumerStatefulWidget {
+  const YourProfileScreen({super.key});
+
+  @override
+  ConsumerState<YourProfileScreen> createState() => _YourProfileScreenState();
+}
+
+class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
+  late final ProfileForm _form;
+  final _nameFocus = FocusNode();
+  final _dayFocus = FocusNode();
+  final _yearFocus = FocusNode();
+  final _monthKey = GlobalKey<AppMonthFieldState>();
+  final _nameKey = GlobalKey();
+  final _birthdayKey = GlobalKey();
+
+  /// Inside the toast host, so a toast can be shown from here.
+  final _toastArea = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _form = ProfileForm(
+      profiles: ref.read(profileRepositoryProvider),
+      personId: () => ref.read(currentPersonProvider)?.id,
+      nameLimit: () => ref.read(nameLimitsProvider).value?.firstName,
+      clock: ref.read(clockProvider),
+    );
+    _whenLeft(_nameFocus, _form.nameLeft);
+    _whenLeft(_dayFocus, _form.dayLeft);
+    _whenLeft(_yearFocus, _form.yearLeft);
+  }
+
+  void _whenLeft(FocusNode node, VoidCallback left) =>
+      node.addListener(() => node.hasFocus ? null : left());
+
+  @override
+  void dispose() {
+    _nameFocus.dispose();
+    _dayFocus.dispose();
+    _yearFocus.dispose();
+    _form.dispose();
+    super.dispose();
+  }
+
+  ToastController? get _toasts {
+    final area = _toastArea.currentContext;
+    return area == null ? null : ToastHost.maybeOf(area);
+  }
+
+  /// The first name's next key: the month list, then the day.
+  Future<void> _toMonth() async {
+    _nameFocus.unfocus();
+    await _monthKey.currentState?.open();
+    if (mounted && _form.month != null) _dayFocus.requestFocus();
+  }
+
+  Future<void> _continue() async {
+    _toasts?.hide();
+    final draft = _form.check();
+    if (draft == null) return _showFirstProblem();
+    FocusManager.instance.primaryFocus?.unfocus();
+    final outcome = await _form.save(draft);
+    if (!mounted) return;
+    switch (outcome) {
+      case ContinueOutcome.saved:
+        ref.read(setupGateProvider.notifier).profileSaved();
+        context.go(AppRoutes.joinAfterProfile);
+      case ContinueOutcome.unreachable:
+        _toasts?.show(
+          AppToastMessage.problem(
+            AppLocalizations.of(context).profileSaveFailed,
+            onRetry: _continue,
+          ),
+        );
+      case ContinueOutcome.nameRefused:
+        _showFirstProblem();
+      case ContinueOutcome.incomplete:
+      case ContinueOutcome.busy:
+        break;
+    }
+  }
+
+  /// Brings the first part that is wrong into view: the name near the
+  /// top, or the birthday and its line above Continue. It waits for the
+  /// next frame, so it measures the error lines the check just put up.
+  void _showFirstProblem() {
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) {
+        if (mounted) _scrollToFirstProblem();
+      })
+      ..ensureVisualUpdate();
+  }
+
+  void _scrollToFirstProblem() {
+    final name = _form.nameProblem != null;
+    final part = (name ? _nameKey : _birthdayKey).currentContext;
+    if (part == null) return;
+    final plan = ReduceMotion.plan(
+      context,
+      duration: AppDurations.durationBase,
+      curve: AppEasing.easeSettle,
+    );
+    Scrollable.ensureVisible(
+      part,
+      duration: plan.moves ? plan.duration : Duration.zero,
+      curve: plan.curve,
+      alignmentPolicy: name
+          ? ScrollPositionAlignmentPolicy.keepVisibleAtStart
+          : ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Rebuilds once the name limit arrives, so the field stops at it.
+    ref.watch(nameLimitsProvider);
+    return Scaffold(
+      body: AppScreen(
+        topBar: const AppTopBar.steps(step: 1, total: 2),
+        body: ListenableBuilder(
+          listenable: _form,
+          builder: (context, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                // Toasts rise above Continue, not over it.
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeBottom: true,
+                  child: ToastHost(
+                    child: AbsorbPointer(
+                      key: _toastArea,
+                      absorbing: _form.saving,
+                      child: ProfileFormView(
+                        form: _form,
+                        nameFocus: _nameFocus,
+                        dayFocus: _dayFocus,
+                        yearFocus: _yearFocus,
+                        monthKey: _monthKey,
+                        nameKey: _nameKey,
+                        birthdayKey: _birthdayKey,
+                        onNameNext: _toMonth,
+                        onDone: _continue,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              ProfileContinueBar(saving: _form.saving, onPressed: _continue),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

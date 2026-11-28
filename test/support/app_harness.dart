@@ -3,10 +3,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/app.dart';
 import 'package:rounds/core/auth/auth_providers.dart';
+import 'package:rounds/core/clock/clock.dart';
+import 'package:rounds/core/clock/clock_provider.dart';
+import 'package:rounds/core/config/limits_providers.dart';
+import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/crew/crew_providers.dart';
+import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import 'fake_auth.dart';
+import 'fake_clock.dart';
+import 'fake_crew_repository.dart';
+import 'fake_limits_repository.dart';
+import 'fake_profile_repository.dart';
+import 'fake_share_sheet.dart';
+
+export 'fake_clock.dart' show testToday;
 
 /// A phone to pump the app on: its size in points and its safe areas.
 class Phone {
@@ -44,12 +57,28 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 
 /// Pumps the whole app, as `main.dart` does, with [auth] and [signInAs] in
 /// place of the stand-in, on [phone] at [textScale] times the text size.
+///
+/// The data comes from fakes. By default all seven test people have a
+/// profile and are in one group, so a signed-in person opens on the tabs;
+/// pass [profiles] and [crew] to start someone elsewhere, such as a
+/// brand-new person with neither. The app and the default crew read the
+/// same [clock], so invites run out against the app's "now"; a [crew] of
+/// your own takes its own clock.
+///
+/// It waits for everything to settle, unless [settle] is false: a screen
+/// still loading shows the breathing loader, which never settles.
 Future<void> pumpApp(
   WidgetTester tester, {
   required FakeAuth auth,
   FakeSignInAs? signInAs,
+  FakeProfileRepository? profiles,
+  FakeCrewRepository? crew,
+  FakeLimitsRepository? limits,
+  FakeShareSheet? share,
+  Clock? clock,
   Phone phone = everydayPhone,
   double textScale = 1,
+  bool settle = true,
 }) async {
   tester.view
     ..devicePixelRatio = 1
@@ -57,11 +86,27 @@ Future<void> pumpApp(
     ..padding = phone.safeArea
     ..viewPadding = phone.safeArea;
   addTearDown(tester.view.reset);
+  final now = clock ?? FakeClock(testToday);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         authServiceProvider.overrideWithValue(auth),
         signInAsProvider.overrideWithValue(signInAs ?? FakeSignInAs()),
+        profileRepositoryProvider.overrideWithValue(
+          profiles ?? FakeProfileRepository.everyone(),
+        ),
+        crewRepositoryProvider.overrideWithValue(
+          crew ??
+              FakeCrewRepository.allInOneGroup(
+                caller: () => auth.current?.id,
+                clock: now,
+              ),
+        ),
+        limitsRepositoryProvider.overrideWithValue(
+          limits ?? FakeLimitsRepository(),
+        ),
+        shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
+        clockProvider.overrideWithValue(now),
       ],
       child: Builder(
         builder: (context) => MediaQuery(
@@ -73,7 +118,11 @@ Future<void> pumpApp(
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
 }
 
 /// [label] in the tab bar.
