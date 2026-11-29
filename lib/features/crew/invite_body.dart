@@ -1,5 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/clock/time_zone_provider.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
@@ -10,19 +12,20 @@ import 'invite_share_button.dart';
 
 /// Invite to group's page (MvpCrewInvite, decisions 1 to 3): "Invite
 /// friends", the approved line naming the group, the Code row with Copy,
-/// Share, and the day the code stops working.
+/// Share, and the day the code stops working, on the phone's own calendar
+/// (decision 3), read through the phone's zone.
 ///
 /// Before the code lands, the Code row shows its skeleton and Share waits;
 /// before the group's name lands, its line does. The QR, the Link row and
 /// Make a new link wait (Sprint 1's "Not yet").
-class InviteBody extends StatelessWidget {
+class InviteBody extends ConsumerWidget {
   const InviteBody({super.key, required this.groupName, required this.invite});
 
   final String? groupName;
   final GroupInvite? invite;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final name = groupName;
@@ -96,7 +99,11 @@ class InviteBody extends StatelessWidget {
                     0,
                   ),
                   child: Text(
-                    strings.inviteWorksUntil(live.expiresAt.toLocal()),
+                    strings.inviteWorksUntil(
+                      ref
+                          .watch(phoneTimeZoneProvider)
+                          .wallClock(live.expiresAt),
+                    ),
                     textAlign: TextAlign.center,
                     style: AppTextStyles.footnote.copyWith(color: c.textMuted),
                   ),

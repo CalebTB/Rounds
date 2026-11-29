@@ -21,6 +21,20 @@ tags:
       Needs the local Supabase stack. With it running (supabase start), run
       flutter test --tags local_stack --run-skipped
 
+  # Tests of the system time zone itself, which need the process started in
+  # a given zone: Dart reads TZ for each local time, and a running test
+  # can't safely change it (each DateTime keeps the fields it first read).
+  # Each file reads its zone from TZ and has checks for the zones CI's first
+  # part runs it in, one process per zone. A plain `flutter test` skips
+  # them the same way as local_stack. To run one zone:
+  #   TZ='CST6CDT,M3.2.0,M11.1.0' flutter test --tags system_tz --run-skipped test/core/clock/system_time_zone_test.dart
+  # The other zones are EST5EDT,M3.2.0,M11.1.0 and NZST-12.
+  system_tz:
+    skip: >-
+      Needs the process started in a given time zone. Run it with
+      TZ='CST6CDT,M3.2.0,M11.1.0' flutter test --tags system_tz --run-skipped
+      test/core/clock/system_time_zone_test.dart
+
 presets:
   # flutter test -P local_stack: only the local-stack tests, unskipped.
   local_stack:

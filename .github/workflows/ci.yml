@@ -87,6 +87,26 @@ jobs:
         run: flutter analyze
       - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
         run: flutter test --total-shards 4 --shard-index ${{ matrix.shard }}
+      # The tests of the system time zone itself, which the plain run skips
+      # (the system_tz tag in dart_test.yaml): one process per zone, with TZ
+      # set before it starts, since a running test can't safely change it.
+      - name: The system time zone, in each zone it is checked in
+        if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' && matrix.part == 1
+        shell: bash
+        run: |
+          tests=()
+          while IFS= read -r file; do
+            tests+=("$file")
+          done < <(grep -rlF "@Tags(['system_tz'])" test --include='*_test.dart' || true)
+          printf 'System time zone tests:\n'
+          printf '  %s\n' "${tests[@]}"
+          if [ "${#tests[@]}" -eq 0 ]; then
+            exit 0
+          fi
+          for zone in 'CST6CDT,M3.2.0,M11.1.0' 'EST5EDT,M3.2.0,M11.1.0' 'NZST-12'; do
+            printf '\nTZ=%s\n' "$zone"
+            TZ="$zone" flutter test --tags system_tz --run-skipped "${tests[@]}"
+          done
       - name: Only the tests that read the docs
         if: steps.has.outputs.app == 'true' && needs.changes.outputs.code != 'true' && matrix.part == 1
         shell: bash
