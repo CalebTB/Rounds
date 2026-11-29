@@ -14,7 +14,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - Reduce Motion keeping its length app-wide, the wheels' lag fixed, and CI split in four with every run finishing.
 
     `docs/sprints/sprint-2.md` has the details, its 35 decisions and the phone steps.
-  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's migration. **Sprint 2's migration is not on it yet:** `supabase db push --remote --dry-run`, then `supabase db push --remote`, is Caleb's call.
+  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and, since Nov 29, Sprint 2's migration (Caleb's word, after a dry run). The security advisor flags nothing new. Pushing from an agent needs `--yes`: the CLI won't change production without it.
 - **Current sprint:** Sprint 2 · Events and RSVP, waiting on Caleb: the pull request, then the phone steps. Its last run, Nov 29:
   - On CI, the full run of `ec6a32e`: Flutter 1,972 passed in four parts (2 skipped, with their reasons), the system time zone's tests in three zones, and `supabase test db` 656. Analyze, names, references and the Dart rules clean.
   - Locally, against the local stack: the local-stack tests, 24.
@@ -25,7 +25,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Next three tasks
 
 1. **Caleb marks ready and merges** Sprint 2's pull request (CalebTB/Rounds#4).
-2. **Caleb runs the phone steps** in `docs/sprints/sprint-2.md`, "Steps on real phones", on the local stack, or on live after pushing Sprint 2's migration. He marks Sprint 2 done if they pass. Anything they turn up is fixed on a new `sprint-2/<topic>` branch.
+2. **Caleb runs the phone steps** in `docs/sprints/sprint-2.md`, "Steps on real phones", on the local stack or on live. He marks Sprint 2 done if they pass. Anything they turn up is fixed on a new `sprint-2/<topic>` branch.
 3. **Start Sprint 3** · Secret Santa with `/sprint 3`. The sprint note's last section lists its first three tasks, including the access audit's three notes for Sprint 3.
 
 ## Open questions
