@@ -14,6 +14,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/features/crew/supabase_crew_repository.dart';
 import 'package:rounds/features/events/supabase_events_repository.dart';
 import 'package:rounds/features/profile/supabase_profile_repository.dart';
+import 'package:rounds/features/santa/data/supabase_santa_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// The seven test people's shared password on the local stack only, as
@@ -27,7 +28,8 @@ class LocalPerson {
   LocalPerson(this.person, this.client)
     : profiles = SupabaseProfileRepository(client),
       crew = SupabaseCrewRepository(client),
-      events = SupabaseEventsRepository(client);
+      events = SupabaseEventsRepository(client),
+      santa = SupabaseSantaRepository(client);
 
   final TestPerson person;
 
@@ -37,6 +39,7 @@ class LocalPerson {
   final SupabaseProfileRepository profiles;
   final SupabaseCrewRepository crew;
   final SupabaseEventsRepository events;
+  final SupabaseSantaRepository santa;
 
   String get id => person.id;
 }
