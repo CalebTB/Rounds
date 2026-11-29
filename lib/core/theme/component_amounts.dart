@@ -40,6 +40,10 @@ abstract final class ComponentAmounts {
   /// `calc(var(--space-1) * 1.5)`). The current step is a `space-6` pill.
   static const double stepDot = AppSpacing.space1 * 1.5;
 
+  /// The gap between the mark and the wordmark in the brand lockup
+  /// (MvpHome and MvpSysSignedOut, `calc(var(--space-1) * 1.5)`).
+  static const double brandGap = AppSpacing.space1 * 1.5;
+
   /// The iPhone wheels (month, date and time) show up to this many rows at
   /// once (the phone's own wheel shows five); fewer when a small phone at
   /// a large text size has no room for them.
