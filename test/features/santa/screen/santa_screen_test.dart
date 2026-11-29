@@ -712,6 +712,44 @@ void main() {
       expect(card.arrives, isTrue);
     });
 
+    testWidgets('scrolled down to Draw names, the host\'s card still arrives '
+        'at the top', (tester) async {
+      final world = SantaWorld(sam)
+        ..answers({
+          for (final p in [jordan, sam, alex]) p: SantaAnswer.joined,
+        });
+      // Small and large enough that the drawn page scrolls too, so an
+      // offset kept from setup would leave the card's top under the bar.
+      await world.pump(tester, phone: smallestPhone, textScale: 2);
+      await world.open(tester);
+      final list = onSanta(find.byType(Scrollable)).first;
+      await tester.drag(list, const Offset(0, -120));
+      await step(tester);
+      expect(
+        tester.state<ScrollableState>(list).position.pixels,
+        greaterThan(0),
+      );
+
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(SantaScreen)),
+      );
+      final stage = container.read(
+        santaDrawPlayingProvider(world.eventId).notifier,
+      );
+      stage.start();
+      world.drawn();
+      container.invalidate(santaDetailProvider(world.eventId));
+      await step(tester);
+      stage.end();
+      await step(tester);
+
+      final drawnList = onSanta(find.byType(Scrollable)).first;
+      expect(tester.state<ScrollableState>(drawnList).position.pixels, 0);
+      final cardTop = tester.getTopLeft(onSanta(find.byType(MatchCard))).dy;
+      final listTop = tester.getTopLeft(drawnList).dy;
+      expect(cardTop, greaterThanOrEqualTo(listTop));
+    });
+
     testWidgets('opened after the draw, the card is simply there', (
       tester,
     ) async {

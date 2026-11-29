@@ -62,7 +62,11 @@ class SantaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
+    final open = opensFor(detail, drawPlaying: drawPlaying);
     return ListView(
+      // A new list once names are drawn, so the match card arrives at the
+      // top rather than wherever the host had scrolled to Draw names.
+      key: ValueKey(open),
       // The gift limit's number pad has no done key on every phone: a
       // drag on the page puts it away.
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -73,9 +77,7 @@ class SantaPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SantaHeader(title: strings.santaTitle, line: line),
-              ...opensFor(detail, drawPlaying: drawPlaying)
-                  ? _open(strings)
-                  : _drawn(strings),
+              ...open ? _open(strings) : _drawn(strings),
             ],
           ),
         ),
