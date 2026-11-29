@@ -112,6 +112,15 @@ void main() {
           await expectUpNextWhole(tester, [longTitle, '5:30 PM · $longPlace']);
         });
 
+        testWidgets('nobody going, the chip beside a long title and place: '
+            'nothing is cut off $where', (tester) async {
+          boldIfAsked(tester);
+          final world = EventsWorld.of(sam, [sam, jordan])
+            ..add(longTitle, central(saturday, 17, 30), place: longPlace);
+          await world.pump(tester, phone: phone, textScale: scale);
+          await expectUpNextWhole(tester, [longTitle, '5:30 PM · $longPlace']);
+        });
+
         testWidgets('every event over, No plans yet: nothing is cut off '
             '$where', (tester) async {
           boldIfAsked(tester);

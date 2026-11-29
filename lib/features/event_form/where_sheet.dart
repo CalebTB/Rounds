@@ -68,7 +68,9 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
                 controller: form.placeName,
                 autofocus: true,
                 textInputAction: TextInputAction.next,
-                textCapitalization: TextCapitalization.words,
+                // "Jordan's place", as the boards write it: only the first
+                // letter. The address takes a capital on each word.
+                textCapitalization: TextCapitalization.sentences,
                 maxLength: limits?.placeName,
                 valueMovesLayout: false,
                 onEditingComplete: _addressFocus.requestFocus,

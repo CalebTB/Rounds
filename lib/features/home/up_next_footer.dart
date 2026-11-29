@@ -10,12 +10,14 @@ import 'up_next_going_line.dart';
 /// The bottom of Home's Up next card (MvpHome): who is going, with "8
 /// going", and your answer's chip at the end, or Reply. When the chip
 /// would crowd who is going, at large text on a small phone, it goes under
-/// them, `space-2` below (`TextAndEnd`). While nobody is going, the chip is
-/// there alone, at the end.
+/// them, `space-2` below (`TextAndEnd`). While nobody is going there is no
+/// footer: the chip sits beside the title and time (Sprint 2, decision 34;
+/// `UpNextCardBody`).
 class UpNextFooter extends StatelessWidget {
-  const UpNextFooter({super.key, required this.going, required this.answer});
+  const UpNextFooter({super.key, required this.going, required this.answer})
+    : assert(going.length > 0, 'With nobody going there is no footer');
 
-  /// The group's members going, in the order they answered.
+  /// The group's members going, in the order they answered. Not empty.
   final List<CrewMember> going;
 
   /// Your answer, or null for Reply.
@@ -23,14 +25,10 @@ class UpNextFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chip = AnswerChip(answer: answer, compact: false);
-    if (going.isEmpty) {
-      return Align(alignment: AlignmentDirectional.centerEnd, child: chip);
-    }
     return TextAndEnd(
       underGap: AppSpacing.space2,
       text: UpNextGoingLine(going: going),
-      end: chip,
+      end: AnswerChip(answer: answer, compact: false),
     );
   }
 }
