@@ -24,7 +24,9 @@ import 'fake_crew_repository.dart';
 import 'fake_events_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
+import 'fake_link_opener.dart';
 import 'fake_profile_repository.dart';
+import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
 
 /// One friend's phone: who is signed in on it, the zone it is set to, and
@@ -67,6 +69,15 @@ class FriendPhones {
   late final FakeEventsRepository events;
   late final String groupId;
 
+  /// The server's Secret Santa, when a test gives it one: make it with
+  /// [caller], so it hears from the phone on screen. Every phone's links
+  /// open in [links].
+  FakeSantaRepository? santa;
+  final links = FakeLinkOpener();
+
+  /// Who is calling the server: the person whose phone is on screen.
+  String? caller() => _caller();
+
   final _phones = <FriendPhone>[];
   FriendPhone? _shown;
 
@@ -77,8 +88,13 @@ class FriendPhones {
 
   /// Opens the app on [phone], for the first time or from scratch again
   /// (a restart: a new app, nothing kept but what the server has), and
-  /// shows it.
-  Future<void> restart(WidgetTester tester, FriendPhone phone) async {
+  /// shows it. With [settle] false, as for a screen that never settles,
+  /// it lets a second of frames run instead of waiting.
+  Future<void> restart(
+    WidgetTester tester,
+    FriendPhone phone, {
+    bool settle = true,
+  }) async {
     if (!_phones.contains(phone)) _phones.add(phone);
     phone
       ..opened += 1
@@ -91,16 +107,23 @@ class FriendPhones {
           events: events,
           limits: limits,
           share: share,
+          santa: santa,
+          links: links,
           clock: clock,
           timeZone: phone.zone,
           ids: phone.ids,
         ),
       );
-    await show(tester, phone);
+    await show(tester, phone, settle: settle);
   }
 
-  /// Takes [phone] out of the pocket: it shows as it was left.
-  Future<void> show(WidgetTester tester, FriendPhone phone) async {
+  /// Takes [phone] out of the pocket: it shows as it was left. With
+  /// [settle] false it lets a second of frames run instead of waiting.
+  Future<void> show(
+    WidgetTester tester,
+    FriendPhone phone, {
+    bool settle = true,
+  }) async {
     assert(phone._app != null, 'Open the app on it first, with restart.');
     usePhone(tester, everydayPhone);
     _shown = phone;
@@ -114,6 +137,12 @@ class FriendPhones {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    }
   }
 }
