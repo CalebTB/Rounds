@@ -79,7 +79,7 @@ Choices made within the rules, for Caleb to overrule:
 
 ## Names added or changed
 
-All in `docs/names.json`, waiting on Caleb's approval (Sprint 2 approved its own the same way, decision 20):
+All in `docs/names.json`, approved by Caleb on Nov 29:
 
 - **Server functions:** `draw_secret_santa`, `set_secret_santa_budget`, `add_ss_exclusion`, `remove_ss_exclusion`.
 - **Helper and trigger functions:** `lock_secret_santa`, `enforce_max_value`, `refuse_after_draw`, `set_answered_at`, `refuse_delete_after_draw`, `check_wish_links`.
