@@ -142,6 +142,14 @@ Decided by Caleb on Nov 28, answering the screen builders' questions. Decisions 
 29. **Events and Crew keep their large title pinned in the top bar,** as the boards draw it. Home's large title scrolls. This settles Sprint 0's open question.
 30. **Waits that aren't motion are allowed, like the toast lifetimes.** That covers the 300 ms before a skeleton shows (`LoadingTiming.quietFor`), Copy's 1.6 s before it resets (`CopyTiming.copiedFor`) and the 10 s before a load gives up (`LoadingTiming.giveUpAfter`). Each is named once in `lib/core/theme/timing.dart` with its source. This settles Sprint 0's open question.
 
+Decided by Caleb on Nov 28, after the build, for Sprint 2:
+
+31. **On iPhone, a date is picked on one wheel with a column each for month, day and year,** as iPhone's own date wheel draws it. The bar above it has ‹ and › for the form's previous and next field, and Done. It replaces the month-only wheel and the typed Day and Year on iPhone, so decisions 5 and 23 now hold on Android only. Android keeps its own: the month menu and the number pad for a birthday, and the phone's own date picker for an event. Sprint 2 builds the wheel for the event's day and moves Your profile's birthday onto it. Every later date on iPhone uses it too: Find a date's days and Edit profile's birthday.
+    - **Your profile:** Month, Day and Year stay three fields, as `MvpProfile` draws them. Tapping any one opens the wheel at that column, and the three fill in as it turns.
+    - **The year stays optional:** the Year column starts with a blank "No year" row, as iPhone's Contacts does for a birthday. The Day column holds only the days the month has, with February 29 only when there is no year or it is a leap year. An event's day needs its year.
+    - **The columns follow the phone's region,** as dates do (decision 22): month, day, year on a US phone; day, month, year on a UK one.
+    - **Proposed with it, for Caleb to confirm:** the wheel's text stops growing at the larger text sizes, as iPhone's own wheels do. Three columns can't fit at 3.1x otherwise: "September" alone would be wider than the screen. This also ends the month wheel's overlap at the largest text.
+
 Decided while building the database, within the rules. Caleb was told on Nov 28 and kept them:
 
 - **Name limits live in `app_config`:** first name and group name, 40 characters each, checked by a trigger. The app reads the same numbers.
@@ -215,7 +223,7 @@ Measured on Nov 28 in the phone-size tests' font (Roboto), on the three phones (
 **Other rough edges:**
 - **The setup button's move between pinned and scrolling takes one frame.** It is measured after a layout, then moved. For that one frame the pinned button keeps at most its share of the room, so the fields keep theirs. It only happens at the largest sizes.
 - **Your profile's field can still move once after a refused name** at the largest text on the smallest phone: the first letter typed clears the refused line, and the field goes back beside the avatar. What is typed never moves it.
-- **The month wheel at the largest text** draws its far rows squashed, and "March" and "May" overlap at its bottom edge. The picked row and its neighbours are clear. An open question in the hand-off.
+- **The month wheel at the largest text** draws its far rows squashed, and "March" and "May" overlap at its bottom edge. The picked row and its neighbours are clear. Sprint 2 replaces this wheel on iPhone (decision 31).
 - **Step notes take more lines on the smallest phone** now that Invite more is the board's width and sits beside them: "Jordan, Alex and Riley are in." takes two lines in 100 pt at 320 1x, where it took one under the button. No board is drawn at 320.
 - **Crew's small Invite is 2 pt wider than the boards:** they draw a 16 pt plus, and the app uses `icon-sm` (18). 16 isn't a token. A question for the design system.
 - **`ErrorSectionRow`,** a section's failed load, isn't on any screen yet. At 2x and 3.1x its words break beside Retry. Give it `TextAndEnd` when a screen first uses it.
@@ -321,4 +329,4 @@ Sprint 2 · Events and RSVP, once Caleb marks Sprint 1 done. Its first three tas
 
 1. Restate Sprint 2's entry (`/sprint 2`): Create event, the Events tab, Event detail, Edit and Home's Up next, with its "Not yet" line. Ask Caleb the open questions first, as Sprint 1 did.
 2. The `events` and `rsvps` migration through `/migration`: row-level security, policies and access tests as the seven test people, times stored as exact moments, and both tables already in `docs/names.json`.
-3. The groundwork: an events repository behind an interface, the clock and time zone behind interfaces for the Eastern-against-Central test, and the `animations` package for Motion 14.
+3. The groundwork: an events repository behind an interface, the clock and time zone behind interfaces for the Eastern-against-Central test, the `animations` package for Motion 14, and iPhone's date wheel (decision 31) as a shared component. The event's day uses it, and Your profile's birthday moves onto it on iPhone, with its tests at 1x, 2x and 3.1x.
