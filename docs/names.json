@@ -37,6 +37,7 @@
   "groups",
   "memberships",
   "group_invites",
+  "invite_code_attempts",
   "blocks",
   "reports",
   "events",

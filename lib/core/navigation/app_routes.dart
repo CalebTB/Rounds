@@ -5,8 +5,38 @@ abstract final class AppRoutes {
   static const events = '/events';
   static const crew = '/crew';
 
-  /// The stand-in's "Sign in as" list, until Sprint 4.
-  static const signInAs = '/sign-in-as';
+  /// Welcome (MvpWelcome): where a signed-out person lands. Every place
+  /// before sign-in is under it, so the back arrow and the back swipe
+  /// return to it.
+  static const welcome = '/welcome';
+
+  /// Sign in (MvpEmail), pushed over Welcome by Continue with email.
+  static const signIn = '$welcome/$signInSegment';
+
+  /// Log in (MvpLogin), pushed over Welcome by Log in.
+  static const logIn = '$welcome/$logInSegment';
+
+  /// Check your email (MvpCode), pushed over Sign in by Send code. The
+  /// address and when the code went come in its query (`CodeSent.query`).
+  static const signInCode = '$signIn/$codeSegment';
+
+  /// Check your email pushed over Log in.
+  static const logInCode = '$logIn/$codeSegment';
+
+  /// "Sign in as" a test person, pushed over Welcome by its quiet link: in
+  /// development and profile builds only (Sprint 4, decision 11).
+  static const signInAs = '$welcome/$signInAsSegment';
+
+  /// "You've been signed out" (MvpSysSignedOut), when a session lapsed
+  /// (decision 6). Outside Welcome: nothing is under it.
+  static const signedOut = '/signed-out';
+
+  /// Whether [location] is one of the places before sign-in: Welcome, what
+  /// is pushed over it, and the signed-out screen.
+  static bool beforeSignIn(String location) =>
+      location == welcome ||
+      location.startsWith('$welcome/') ||
+      location == signedOut;
 
   /// Where a signed-in person waits while the app finds out whether they
   /// have a profile and a group. Outside the tabs.
@@ -54,6 +84,12 @@ abstract final class AppRoutes {
   /// Your wish list row (MvpSantaMatch).
   static String santaWishOn(String tabRoot, String eventId) =>
       '${santaOn(tabRoot, eventId)}/$santaWishSegment';
+
+  /// The last parts of the places under [welcome], for the router.
+  static const signInSegment = 'email';
+  static const logInSegment = 'log-in';
+  static const codeSegment = 'code';
+  static const signInAsSegment = 'sign-in-as';
 
   /// The last part of [joinAfterProfile], for the router.
   static const joinSegment = 'join';

@@ -79,41 +79,35 @@ set local role authenticated;
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000005", "role": "authenticated"}';
 
-select throws_ok($$ select public.join_group('K7Q2XN') $$, 'RD004', 'invite_code_not_found',
-  'a mistyped code: not found');
-select throws_ok($$ select public.join_group('K7Q2X') $$, 'RD004', 'invite_code_not_found',
-  'a code one character short: not found');
-select throws_ok($$ select public.join_group('K7Q2XMM') $$, 'RD004', 'invite_code_not_found',
-  'a code one character long: not found');
-select throws_ok($$ select public.join_group('K7Q2X0') $$, 'RD004', 'invite_code_not_found',
-  'a character outside the alphabet: not found');
-select throws_ok($$ select public.join_group('') $$, 'RD004', 'invite_code_not_found',
-  'an empty code: not found');
-select throws_ok($$ select public.join_group(null) $$, 'RD004', 'invite_code_not_found',
-  'no code: not found');
+-- A wrong code is not an error since Sprint 4: it returns null and records
+-- a miss for the limit (join_group_limit_test.sql). An error would roll the
+-- miss back.
+
+select is(public.join_group('K7Q2XN'), null, 'a mistyped code: not found (null)');
+select is(public.join_group('K7Q2X'), null, 'a code one character short: not found (null)');
+select is(public.join_group('K7Q2XMM'), null, 'a code one character long: not found (null)');
+select is(public.join_group('K7Q2X0'), null, 'a character outside the alphabet: not found (null)');
+select is(public.join_group(''), null, 'an empty code: not found (null)');
+select is(public.join_group(null), null, 'no code: not found (null)');
 
 do $$
 declare
-  error_state text;
-  error_message text;
-  error_detail text;
-  error_hint text;
+  outcome text;
 begin
-  perform public.join_group('K7Q2XN');
+  outcome := coalesce(public.join_group('K7Q2XN')::text, 'null');
+  perform set_config('test.not_found', outcome, true);
 exception when others then
-  get stacked diagnostics
-    error_state = returned_sqlstate,
-    error_message = message_text,
-    error_detail = pg_exception_detail,
-    error_hint = pg_exception_hint;
-  perform set_config('test.not_found',
-    concat_ws('|', error_state, error_message, error_detail, error_hint), true);
+  perform set_config('test.not_found', 'error ' || sqlstate, true);
 end $$;
+reset role;
 select is(
-  current_setting('test.not_found', true),
-  'RD004|invite_code_not_found||',
-  'the not-found error has no detail or hint, so it says nothing about any group'
+  current_setting('test.not_found', true) || ' after '
+    || (select count(*) from public.invite_code_attempts
+         where user_id = '00000000-0000-4000-8000-000000000005') || ' misses',
+  'null after 7 misses',
+  'not found is a bare null, with no error, detail or hint about any group, and each of the seven was counted'
 );
+set local role authenticated;
 
 -- An expired code ----------------------------------------------------------------------
 

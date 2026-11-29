@@ -38,6 +38,7 @@ class AppTextField extends StatefulWidget {
     this.errorText,
     this.errorCount = 0,
     this.errorRing = false,
+    this.errorIsValue = true,
     this.helperText,
     this.enabled = true,
     this.obscureText = false,
@@ -82,6 +83,12 @@ class AppTextField extends StatefulWidget {
   /// that says what is wrong once, under the whole group (the birthday on
   /// MvpProfile). An [errorText] still shows its line.
   final bool errorRing;
+
+  /// Whether [errorText] is about what is typed, and rings the field in
+  /// `danger`. Off for a problem that isn't the value's, as "Too many
+  /// tries" isn't the address's (MvpEmailLimit): the line shows in
+  /// `danger` and the ring stays as it would be without it.
+  final bool errorIsValue;
 
   /// One line under the field. For a disabled field, say why.
   final String? helperText;
@@ -216,7 +223,9 @@ class _AppTextFieldState extends State<AppTextField> {
                 widget.note || _focus.hasFocus || _controller.text.isNotEmpty,
             tall: widget.note,
             focused: _focus.hasFocus,
-            hasError: widget.errorText != null || widget.errorRing,
+            hasError:
+                (widget.errorText != null && widget.errorIsValue) ||
+                widget.errorRing,
             enabled: enabled,
           ),
         ),

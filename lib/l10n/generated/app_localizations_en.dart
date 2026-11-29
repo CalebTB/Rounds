@@ -309,6 +309,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get joinCodeExpired => 'That code has expired. Ask for a new one.';
 
   @override
+  String get joinCodeTooManyTries =>
+      'Too many wrong codes. Try again in an hour.';
+
+  @override
   String get joinAlreadyInGroup =>
       'You’re already in another group, so you can’t join this one.';
 
@@ -1323,4 +1327,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get santaHostNotInGroup => 'One of them isn’t in the group any more.';
+
+  @override
+  String get welcomeLine =>
+      'Plans, birthdays and who owes who, for your whole crew in one place.';
+
+  @override
+  String get welcomeContinueWithEmail => 'Continue with email';
+
+  @override
+  String get welcomeContinueWithApple => 'Continue with Apple';
+
+  @override
+  String get welcomeContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get welcomeLogIn => 'Log in';
+
+  @override
+  String get welcomeSignInAsTestPerson => 'Sign in as a test person';
+
+  @override
+  String get signInTitle => 'What’s your email?';
+
+  @override
+  String get signInNote =>
+      'We’ll send a 6-digit code to sign you in. No password to remember.';
+
+  @override
+  String get logInTitle => 'Welcome back';
+
+  @override
+  String get logInNote =>
+      'Enter the email you signed up with and we’ll send a code.';
+
+  @override
+  String get signInEmailLabel => 'Email';
+
+  @override
+  String get signInSendCode => 'Send code';
+
+  @override
+  String get signInSendingCode => 'Sending code';
+
+  @override
+  String get signInInvalidEmail =>
+      'That email is missing its ending, like .com.';
+
+  @override
+  String get signInTooManyTries =>
+      'Too many tries. Wait a couple of minutes, then ask for a new code.';
+
+  @override
+  String signInTryAgainIn(String time) {
+    return 'Try again in $time';
+  }
+
+  @override
+  String get signInSendFailed =>
+      'Couldn’t send the code. Check your connection and try again.';
+
+  @override
+  String get signInPasswordLabel => 'Password';
+
+  @override
+  String get signInWithPassword => 'Sign in';
+
+  @override
+  String get signInSigningIn => 'Signing in';
+
+  @override
+  String get signInWrongPassword =>
+      'That password isn’t right. Check it and try again.';
+
+  @override
+  String get signInPasswordFailed =>
+      'Couldn’t sign in. Check your connection and try again.';
+
+  @override
+  String get codeTitle => 'Check your email';
+
+  @override
+  String codeNote(String email) {
+    return 'We sent a 6-digit code to $email. Type it below.';
+  }
+
+  @override
+  String get codeLabel => '6-digit code';
+
+  @override
+  String get codeHelp => 'Nothing yet? Check your spam folder.';
+
+  @override
+  String codeResendIn(String time) {
+    return 'You can ask for a new one in $time.';
+  }
+
+  @override
+  String get codeChecking => 'Checking the code';
+
+  @override
+  String get codeAccepted => 'That’s the one. Signing you in.';
+
+  @override
+  String get codeWrong =>
+      'That code didn’t match. Check the email and try again.';
+
+  @override
+  String get codeOpenMailApp => 'Open mail app';
+
+  @override
+  String get codeOpenMailAppFailed =>
+      'Couldn’t open a mail app. Open your email from the home screen.';
+
+  @override
+  String get codeUseDifferentEmail => 'Use a different email';
+
+  @override
+  String get codeSendNew => 'Send a new code';
+
+  @override
+  String get codeSendingNew => 'Sending a new code';
+
+  @override
+  String get codeCheckFailed =>
+      'Couldn’t check the code. Check your connection and try again.';
+
+  @override
+  String get codeExpiredTitle => 'That code has expired';
+
+  @override
+  String codeExpiredNote(String email) {
+    return 'Codes only last a short while. We can send a fresh one to $email.';
+  }
+
+  @override
+  String get signedOutTitle => 'You’ve been signed out';
+
+  @override
+  String signedOutMessage(String appName) {
+    return '$appName couldn’t keep you signed in on this phone. Your plans and balances are safe.';
+  }
+
+  @override
+  String get signedOutSignInAgain => 'Sign in again';
 }

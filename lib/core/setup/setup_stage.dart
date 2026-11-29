@@ -4,7 +4,7 @@ import 'setup_status.dart';
 
 /// Where the app sends someone, from who is signed in and where they stand.
 enum SetupStage {
-  /// Nobody is signed in: "Sign in as".
+  /// Nobody is signed in: Welcome, or "You've been signed out".
   signedOut,
 
   /// Finding out whether they have a profile and a group: the quiet

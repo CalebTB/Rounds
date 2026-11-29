@@ -31,6 +31,7 @@ import 'package:rounds/features/join/join_or_start_screen.dart';
 import 'package:rounds/features/profile/profile_draft.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/profile/your_profile_screen.dart';
+import 'package:rounds/features/sign_in/welcome_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
@@ -492,7 +493,7 @@ void main() {
     expectOnlyScreen(HomeScreen);
   });
 
-  testWidgets('signing out from the setup steps returns to Sign in as', (
+  testWidgets('signing out from the setup steps returns to Welcome', (
     tester,
   ) async {
     final world = brandNew();
@@ -506,7 +507,7 @@ void main() {
 
     world.auth.emit(null);
     await tester.pumpAndSettle();
-    expect(topBarText(strings.signInAsTitle), findsOneWidget);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
     expect(find.byType(YourProfileScreen), findsNothing);
   });
 }

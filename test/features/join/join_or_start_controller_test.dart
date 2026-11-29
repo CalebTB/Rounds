@@ -136,6 +136,19 @@ void main() {
       });
     }
 
+    test('too many wrong codes says so under the code field', () async {
+      final world = await worldFor();
+      world.crew.joinFailure = const CrewFailure(CrewProblem.tooManyCodeTries);
+      world.form.codeChanged('K7Q2XM');
+
+      expect(await world.form.submit(), isNull);
+
+      expect(world.state.codeProblem, CodeProblem.tooManyTries);
+      expect(world.state.codeTries, 1);
+      expect(world.state.working, isNull);
+      expect(world.stage, SetupStage.needsGroup);
+    });
+
     test('already in a group, with no group on a second look, says so under '
         'the code field', () async {
       final world = await worldFor();

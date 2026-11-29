@@ -4,17 +4,57 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../clock/clock_provider.dart';
 import '../config/app_config.dart';
 import 'auth_service.dart';
+import 'email_code_auth.dart';
+import 'email_code_sign_in.dart';
+import 'sign_in_method.dart';
 import 'signed_in_person.dart';
 import 'stand_in/sign_in_as.dart';
 import 'stand_in/stand_in_auth.dart';
 
-/// The stand-in, for development builds only. A release build has no way
-/// in until Sprint 4 puts the real sign-in behind [authServiceProvider].
+/// The real sign-in, in every build (decision 11). Read it through
+/// [authServiceProvider] and [emailCodeSignInProvider].
+final emailCodeAuthProvider = Provider<EmailCodeAuth>((ref) {
+  final auth = EmailCodeAuth(
+    Supabase.instance.client.auth,
+    clock: ref.watch(clockProvider),
+    reviewerEmail: AppConfig.reviewerEmail,
+  );
+  ref.onDispose(auth.dispose);
+  return auth;
+});
+
+/// What every feature reads: who is signed in, and signing out.
+final authServiceProvider = Provider<AuthService>(
+  (ref) => ref.watch(emailCodeAuthProvider),
+);
+
+/// What the Sign in and Check your email screens call.
+final emailCodeSignInProvider = Provider<EmailCodeSignIn>(
+  (ref) => ref.watch(emailCodeAuthProvider),
+);
+
+/// The ways in the sign-in screens show a button for: those the app config
+/// switches on (decision 2).
+final signInMethodsProvider = Provider<List<SignInMethod>>(
+  (ref) => SignInMethod.offered,
+);
+
+/// Whether Welcome offers "Sign in as" a test person: in development and
+/// profile builds only (decision 11). Every reader also checks
+/// `kReleaseMode` itself, a constant, so a release build keeps no route,
+/// link or screen of it whatever this says; a test sets this false to see
+/// the app as a release build shows it.
+final signInAsOfferedProvider = Provider<bool>((ref) => !kReleaseMode);
+
+/// The stand-in, for development and profile builds only (decision 11).
+/// `kReleaseMode` is a constant, so a release build keeps none of what
+/// follows the throw: no stand-in and no test people's password.
 final standInAuthProvider = Provider<StandInAuth>((ref) {
   if (kReleaseMode) {
-    throw StateError('Release builds get real sign-in in Sprint 4.');
+    throw StateError('"Sign in as" is for development and profile builds.');
   }
   return StandInAuth(
     Supabase.instance.client.auth,
@@ -22,12 +62,7 @@ final standInAuthProvider = Provider<StandInAuth>((ref) {
   );
 });
 
-/// What every feature reads. Sprint 4 points this at the real sign-in.
-final authServiceProvider = Provider<AuthService>(
-  (ref) => ref.watch(standInAuthProvider),
-);
-
-/// Only the "Sign in as" screen reads this.
+/// Only the "Sign in as" screen reads this, and never in a release build.
 final signInAsProvider = Provider<SignInAs>(
   (ref) => ref.watch(standInAuthProvider),
 );

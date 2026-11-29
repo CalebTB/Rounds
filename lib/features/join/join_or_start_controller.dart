@@ -151,6 +151,7 @@ class JoinOrStartController extends Notifier<JoinOrStartForm> {
       CrewProblem.codeExpired => CodeProblem.expired,
       CrewProblem.alreadyInGroup => CodeProblem.alreadyInGroup,
       CrewProblem.noProfile => CodeProblem.noProfile,
+      CrewProblem.tooManyCodeTries => CodeProblem.tooManyTries,
       _ => null,
     };
     if (why == null) return _unreachable(attempt);

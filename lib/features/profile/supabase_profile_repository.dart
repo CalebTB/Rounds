@@ -18,14 +18,18 @@ class SupabaseProfileRepository implements ProfileRepository {
   static const _uniqueViolation = '23505';
   static const _checkViolation = '23514';
 
+  /// Read as a list of at most one, not `.maybeSingle()`: postgrest-dart
+  /// replaces an error on such a read with one whose code is the HTTP
+  /// status, so a refused read's SQLSTATE would be lost (Sprint 4,
+  /// decision 12).
   @override
   Future<bool> hasProfile(String personId) async {
-    final row = await _client
+    final rows = await _client
         .from(_table)
         .select('id')
         .eq('id', personId)
-        .maybeSingle();
-    return row != null;
+        .limit(1);
+    return rows.isNotEmpty;
   }
 
   /// Inserts the row, and when it is already there, updates it. Both send

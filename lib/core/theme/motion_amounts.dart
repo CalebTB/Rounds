@@ -83,6 +83,18 @@ abstract final class MotionAmounts {
   /// from `translateY(-6px)`).
   static const double fieldErrorDrop = 6;
 
+  /// A wrong sign-in code shakes the row of boxes once: left, right, left,
+  /// right, each smaller (Motion 4 · Code entry, `mShakeA` at 20%, 40%,
+  /// 60% and 80%: `-space-2`, `space-2`, `-space-1`, `space-1`). Motion 4
+  /// draws its shake from spacing tokens, where Motion 15's field shake
+  /// draws 7px and 4px, so the two are named apart.
+  static const List<double> codeShake = [
+    -AppSpacing.space2,
+    AppSpacing.space2,
+    -AppSpacing.space1,
+    AppSpacing.space1,
+  ];
+
   /// Copy's "Copied" rises in from this far below its place, in points
   /// (Motion 12 · Copy invite link, `kRise` from `translateY(10px)`).
   static const double copiedRise = 10;

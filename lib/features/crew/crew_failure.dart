@@ -1,7 +1,8 @@
 /// Why starting a group, joining one or getting its invite didn't work, in
 /// words a screen can say.
 enum CrewProblem {
-  /// No invite has that code (RD004). The board's mistyped-code line.
+  /// No invite has that code: `join_group` answers null (Sprint 4), where
+  /// it raised RD004 before. The board's mistyped-code line.
   codeNotFound,
 
   /// The code's invite expired or was replaced (RD005).
@@ -20,6 +21,11 @@ enum CrewProblem {
 
   /// The caller isn't an active member of that group (RD006).
   notAMember,
+
+  /// The caller has typed too many wrong codes in the last hour (RD014,
+  /// Sprint 4 decision 5): every code is refused until the oldest miss is
+  /// an hour old.
+  tooManyCodeTries,
 
   /// Anything else, no connection included.
   unreachable,
@@ -46,6 +52,7 @@ CrewProblem crewProblemForCode(String? code) => switch (code) {
   'RD004' => CrewProblem.codeNotFound,
   'RD005' => CrewProblem.codeExpired,
   'RD006' => CrewProblem.notAMember,
+  'RD014' => CrewProblem.tooManyCodeTries,
   '23514' => CrewProblem.nameRefused,
   _ => CrewProblem.unreachable,
 };

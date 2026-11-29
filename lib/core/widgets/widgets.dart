@@ -20,6 +20,8 @@ export 'card/group_initial.dart';
 export 'card/group_letter_tile.dart';
 export 'chip/app_chip.dart';
 export 'choice/app_choice.dart';
+export 'code_entry/app_code_entry.dart';
+export 'code_entry/code_entry_status.dart';
 export 'date_tile/date_tile.dart';
 export 'icons/app_icon.dart';
 export 'icons/app_icons.dart';

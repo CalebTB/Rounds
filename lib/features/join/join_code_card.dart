@@ -56,5 +56,6 @@ class JoinCodeCard extends ConsumerWidget {
         CodeProblem.expired => strings.joinCodeExpired,
         CodeProblem.alreadyInGroup => strings.joinAlreadyInGroup,
         CodeProblem.noProfile => strings.joinNoProfile,
+        CodeProblem.tooManyTries => strings.joinCodeTooManyTries,
       };
 }

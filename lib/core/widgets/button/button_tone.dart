@@ -33,6 +33,14 @@ enum AppButtonTone {
   /// `surface` with `text`. An action on a plum card, as Hide on your
   /// Secret Santa match (MvpSantaRevealed).
   surface,
+
+  /// No ground, `on-plum`. A ghost on a plum screen, as Log in on Welcome
+  /// (MvpWelcome).
+  onPlum,
+
+  /// No ground, `text-muted`. A ghost that steps back from the main
+  /// action, as Use a different email (MvpCode, MvpCodeWrong).
+  quiet,
 }
 
 /// What a button of one tone paints: its ground, its words and icon, and
@@ -94,6 +102,16 @@ class ButtonColors {
       ground: c.surface,
       ink: c.text,
       loader: MarkColors.on(c, c.surface),
+    ),
+    AppButtonTone.onPlum => ButtonColors(
+      ground: Colors.transparent,
+      ink: c.onPlum,
+      loader: MarkColors.onPlum(c),
+    ),
+    AppButtonTone.quiet => ButtonColors(
+      ground: Colors.transparent,
+      ink: c.textMuted,
+      loader: MarkColors.on(c, c.bg),
     ),
   };
 
