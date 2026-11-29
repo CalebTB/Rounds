@@ -12,6 +12,7 @@ import 'dart:io';
 import 'package:rounds/core/auth/stand_in/stand_in_auth.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/features/crew/supabase_crew_repository.dart';
+import 'package:rounds/features/events/supabase_events_repository.dart';
 import 'package:rounds/features/profile/supabase_profile_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -25,7 +26,8 @@ const localTestPeoplePassword = 'test-person-local';
 class LocalPerson {
   LocalPerson(this.person, this.client)
     : profiles = SupabaseProfileRepository(client),
-      crew = SupabaseCrewRepository(client);
+      crew = SupabaseCrewRepository(client),
+      events = SupabaseEventsRepository(client);
 
   final TestPerson person;
 
@@ -34,6 +36,7 @@ class LocalPerson {
   final SupabaseClient client;
   final SupabaseProfileRepository profiles;
   final SupabaseCrewRepository crew;
+  final SupabaseEventsRepository events;
 
   String get id => person.id;
 }

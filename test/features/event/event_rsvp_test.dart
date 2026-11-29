@@ -7,6 +7,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show SizedBox;
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/events/events_failure.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
@@ -139,6 +140,9 @@ void main() {
     await openEvent(tester, id);
     await answer(tester, strings.eventRsvpMaybe);
 
+    // A true restart: the app and every provider in it are thrown away,
+    // so only what reached the server can come back.
+    await tester.pumpWidget(const SizedBox());
     await world.pump(tester);
     await openEvent(tester, id);
     expect(rsvp(tester).picked, RsvpResponse.maybe);

@@ -1,0 +1,113 @@
+// Several friends' phones in one widget test, each the whole app on the
+// same fake server: one person makes an event on their phone, and the
+// others, whose apps had loaded before it existed, pull down to see it.
+//
+// The phones sit in an IndexedStack, so one is on screen at a time and the
+// others keep their state, as a phone in a pocket does: finders, taps and
+// the keyboard reach only the one on screen. Each has its own app, its own
+// sign-in and its own zone; the crew and the events are one fake server
+// that all of them talk to.
+//
+// The server asks who is calling as `auth.uid()` does. Here that is the
+// person whose phone is on screen, so a phone talks to the server only
+// while it is shown: [FriendPhones.show] and [FriendPhones.restart] wait
+// for everything to settle before the next phone is taken out.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/clock/phone_time_zone.dart';
+
+import 'app_harness.dart';
+import 'fake_auth.dart';
+import 'fake_clock.dart';
+import 'fake_crew_repository.dart';
+import 'fake_events_repository.dart';
+import 'fake_limits_repository.dart';
+import 'fake_profile_repository.dart';
+import 'fake_share_sheet.dart';
+
+/// One friend's phone: who is signed in on it, and the zone it is set to.
+class FriendPhone {
+  FriendPhone(this.person, this.zone) : auth = FakeAuth.signedInAs(person);
+
+  final TestPerson person;
+  final PhoneTimeZone zone;
+  final FakeAuth auth;
+
+  /// How many times the app has been opened from scratch on it.
+  int opened = 0;
+
+  /// The app as it was last opened: kept, so pumping the phones again
+  /// leaves an app that wasn't restarted as it was.
+  Widget? _app;
+}
+
+/// The seven test people in one group, "The Usuals", Sam its owner, every
+/// one with a profile, on a server whose clock is [clock].
+class FriendPhones {
+  FriendPhones({required this.clock, String groupName = 'The Usuals'}) {
+    crew = FakeCrewRepository(caller: _caller, clock: clock);
+    groupId = crew.addGroup(
+      name: groupName,
+      members: [for (final person in testPeople) person.id],
+    );
+    events = FakeEventsRepository.forCrew(crew, caller: _caller, clock: clock);
+  }
+
+  final FakeClock clock;
+  final profiles = FakeProfileRepository.everyone();
+  final limits = FakeLimitsRepository();
+  final share = FakeShareSheet();
+  late final FakeCrewRepository crew;
+  late final FakeEventsRepository events;
+  late final String groupId;
+
+  final _phones = <FriendPhone>[];
+  FriendPhone? _shown;
+
+  /// The phone on screen.
+  FriendPhone get shown => _shown!;
+
+  String? _caller() => _shown?.auth.current?.id;
+
+  /// Opens the app on [phone], for the first time or from scratch again
+  /// (a restart: a new app, nothing kept but what the server has), and
+  /// shows it.
+  Future<void> restart(WidgetTester tester, FriendPhone phone) async {
+    if (!_phones.contains(phone)) _phones.add(phone);
+    phone
+      ..opened += 1
+      .._app = KeyedSubtree(
+        key: ValueKey('${phone.person.id} opened ${phone.opened}'),
+        child: appOnFakes(
+          auth: phone.auth,
+          profiles: profiles,
+          crew: crew,
+          events: events,
+          limits: limits,
+          share: share,
+          clock: clock,
+          timeZone: phone.zone,
+        ),
+      );
+    await show(tester, phone);
+  }
+
+  /// Takes [phone] out of the pocket: it shows as it was left.
+  Future<void> show(WidgetTester tester, FriendPhone phone) async {
+    assert(phone._app != null, 'Open the app on it first, with restart.');
+    usePhone(tester, everydayPhone);
+    _shown = phone;
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: IndexedStack(
+          index: _phones.indexOf(phone),
+          sizing: StackFit.expand,
+          children: [for (final each in _phones) each._app!],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+}

@@ -96,51 +96,19 @@ Future<void> pumpApp(
   double textScale = 1,
   bool settle = true,
 }) async {
-  tester.view
-    ..devicePixelRatio = 1
-    ..physicalSize = phone.size
-    ..padding = phone.safeArea
-    ..viewPadding = phone.safeArea;
-  addTearDown(tester.view.reset);
-  final now = clock ?? FakeClock(testToday);
-  final theCrew =
-      crew ??
-      FakeCrewRepository.allInOneGroup(
-        caller: () => auth.current?.id,
-        clock: now,
-      );
+  usePhone(tester, phone);
   await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        authServiceProvider.overrideWithValue(auth),
-        signInAsProvider.overrideWithValue(signInAs ?? FakeSignInAs()),
-        profileRepositoryProvider.overrideWithValue(
-          profiles ?? FakeProfileRepository.everyone(),
-        ),
-        crewRepositoryProvider.overrideWithValue(theCrew),
-        eventsRepositoryProvider.overrideWithValue(
-          events ??
-              FakeEventsRepository.forCrew(
-                theCrew,
-                caller: () => auth.current?.id,
-                clock: now,
-              ),
-        ),
-        limitsRepositoryProvider.overrideWithValue(
-          limits ?? FakeLimitsRepository(),
-        ),
-        shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
-        clockProvider.overrideWithValue(now),
-        if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
-      ],
-      child: Builder(
-        builder: (context) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
-          child: const App(),
-        ),
-      ),
+    appOnFakes(
+      auth: auth,
+      signInAs: signInAs,
+      profiles: profiles,
+      crew: crew,
+      events: events,
+      limits: limits,
+      share: share,
+      clock: clock,
+      timeZone: timeZone,
+      textScale: textScale,
     ),
   );
   if (settle) {
@@ -148,6 +116,73 @@ Future<void> pumpApp(
   } else {
     await tester.pump();
   }
+}
+
+/// Sets the test's screen to [phone]'s size and safe areas until the test
+/// ends.
+void usePhone(WidgetTester tester, Phone phone) {
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = phone.size
+    ..padding = phone.safeArea
+    ..viewPadding = phone.safeArea;
+  addTearDown(tester.view.reset);
+}
+
+/// The whole app on fakes, as [pumpApp] pumps it, for a test that puts it
+/// in a tree of its own: several friends' phones side by side, say
+/// (`test/support/friend_phones.dart`). Each argument is as [pumpApp]'s.
+Widget appOnFakes({
+  required FakeAuth auth,
+  FakeSignInAs? signInAs,
+  FakeProfileRepository? profiles,
+  FakeCrewRepository? crew,
+  FakeEventsRepository? events,
+  FakeLimitsRepository? limits,
+  FakeShareSheet? share,
+  Clock? clock,
+  PhoneTimeZone? timeZone,
+  double textScale = 1,
+}) {
+  final now = clock ?? FakeClock(testToday);
+  final theCrew =
+      crew ??
+      FakeCrewRepository.allInOneGroup(
+        caller: () => auth.current?.id,
+        clock: now,
+      );
+  return ProviderScope(
+    overrides: [
+      authServiceProvider.overrideWithValue(auth),
+      signInAsProvider.overrideWithValue(signInAs ?? FakeSignInAs()),
+      profileRepositoryProvider.overrideWithValue(
+        profiles ?? FakeProfileRepository.everyone(),
+      ),
+      crewRepositoryProvider.overrideWithValue(theCrew),
+      eventsRepositoryProvider.overrideWithValue(
+        events ??
+            FakeEventsRepository.forCrew(
+              theCrew,
+              caller: () => auth.current?.id,
+              clock: now,
+            ),
+      ),
+      limitsRepositoryProvider.overrideWithValue(
+        limits ?? FakeLimitsRepository(),
+      ),
+      shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
+      clockProvider.overrideWithValue(now),
+      if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
+    ],
+    child: Builder(
+      builder: (context) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: const App(),
+      ),
+    ),
+  );
 }
 
 /// [label] in the tab bar.

@@ -154,21 +154,84 @@ In progress.
 
 - **On the 320 pt phone at 3.1x, Your profile's three birthday fields stack on three lines (436 pt) in 504 pt,** so they can't all sit above an open wheel. Only the tapped field does.
 - **Send to a 40-character group name at 3.1x on the 320 pt phone** is about 490 pt tall against about 400 pt under the top bar, so it scrolls; both its ends can be scrolled to and it takes a tap.
+- **A single-event read loses its error's code.** On `.maybeSingle()` reads, postgrest-dart puts the HTTP status (`401`) in `code` and the real `42501` in `message`, so `event()` can only ever say `unreachable`. Signed out, `event()` says `unreachable` and `answer()` says `notFound`. The app never asks signed out, so nothing shows it.
+- **A taken event id (RD008) reads as a connection error.** Only two phones drawing the same random id could cause it.
+- **The form's new-event id can't be set by a test:** it comes from `Random.secure()` inside the form, so the walk test reads it back from the fake server. `randomUuid` itself takes a seeded random.
 
 
 ## Done-when checks
 
-Walked on the iPhone 17 simulator against the local stack on Nov 29, after a reset (the phone on Central, the Mac's zone):
+The phone on the iPhone 17 simulator was walked against the local stack on Nov 29, after a reset, with the phone on Central, the Mac's zone.
 
-| Done when | On the simulator |
-| --- | --- |
-| One test person creates the swap with Secret Santa on, and every other test person sees it after a pull down | Sam set up his profile on the date wheel, started The Usuals, tapped Start, and sent "Secret Santa swap", Sat Dec 19, 8 PM, Sam's Place, Secret Santa on. Send opened the event on Home. The database holds the event at 02:00 UTC with its `secret_santa` row. Jordan joined with the code typed in lower case and saw it as Up next, with Reply |
-| A phone set to Eastern shows 9 PM for an event made at 8 PM Central | The same app relaunched with `TZ=America/New_York` shows "9 PM · Sam's Place" on Up next |
-| An RSVP saves at once, survives a restart, and can be changed | Jordan tapped Going: his face joined Who's coming and the counts ticked. After a restart Up next showed "1 going" and Going. Changed to Maybe, which a relaunch kept |
-| Only the person who made the event sees Edit | Sam's event page has More ("You're hosting"); Jordan's has none ("Hosted by Sam") |
-| A test person outside the group can't read the event or its replies | No phone step: the database tests (`events_access_test.sql`) and the access audit |
+| Done when | Result | On the simulator | How it was checked |
+| --- | --- | --- | --- |
+| One test person creates the swap with Secret Santa on, and every other test person sees it after a pull down | Passed in tests and on the iPhone simulator; **not run on real phones** | Sam set up his profile on the date wheel, started The Usuals, tapped Start, and sent "Secret Santa swap", Sat Dec 19, 8 PM, Sam's Place, Secret Santa on. Send opened the event on Home. The database holds the event at 02:00 UTC with its `secret_santa` row. Jordan joined with the code typed in lower case and saw it as Up next, with Reply | `test/features/events/swap_walk_test.dart` (2, iPhone's wheels and Android's pickers): all seven on phones of their own (`test/support/friend_phones.dart`), each loaded before the swap exists. Sam taps Start on Home and sends the swap; Send opens it. The other five's Events tabs and Jordan's Home still show nothing until a pull down, then show the swap. `test/local_stack/events_flow_local_stack_test.dart` (13 in all), through the real repository and PostgREST: `create_event` keeps the phone's id, a retry with it returns the same event unchanged, and someone else's send with it is RD008; the other five read it in `upcoming` with Secret Santa on. Also `supabase/tests/events_flow_test.sql` (8), `create_event_test.sql` (75), and on fakes `new_event_screen_test.dart` "Done when: one test person creates the swap…" and `events_screen_test.dart` "every other test person sees an event after a pull down…". Phones: steps 1 to 3 |
+| A phone set to Eastern shows 9 PM for an event made at 8 PM Central | Passed in tests and on the iPhone simulator; **not run on real phones** | The same app relaunched with `TZ=America/New_York` shows "9 PM · Sam's Place" on Up next | The walk: Sam's phone on Central stores 02:00 UTC; Jordan's on Eastern reads "9 PM · Sam's Place" on Up next and his Events card and "Sat, Dec 19 · 9 PM" on the page, while the five on Central read 8 PM. The local-stack test: `starts_at` is 02:00 UTC, read as 9 PM in Eastern and 8 PM in Central. Also `supabase/tests/event_times_test.sql` (16), `event_form_wheels_test.dart` "Done when: made at 8 PM Central…", and the "(Done when)" tests in `events_screen_test.dart` and `home_up_next_test.dart`. Phones: steps 2 and 3 |
+| An RSVP saves at once, survives a restart, and can be changed | Passed in tests and on the iPhone simulator; **not run on real phones** | Jordan tapped Going: his face joined Who's coming and the counts ticked. After a restart Up next showed "1 going" and Going. Changed to Maybe, which a relaunch kept | The walk: nothing is picked until Jordan answers. Going is picked and saved one frame after the tap. His app is then opened from scratch (a new `ProviderScope`, nothing kept but the fake server), and Up next's chip and the page both have Going. He changes it to Can't go, and a second restart keeps that. The local-stack test: the answer is read back on a client signed in afresh, then changed, leaving one row (`answer`'s upsert); nobody answers for someone else. Also `supabase/tests/rsvps_test.sql` (47), `event_rsvp_test.dart` and `event_answer_controller_test.dart`. Phones: steps 4 and 5 |
+| Only the person who made the event sees Edit | Passed in tests and on the iPhone simulator; **not run on real phones** | Sam's event page has More ("You're hosting"); Jordan's has none ("Hosted by Sam") | The walk: each of the six other phones opens the swap, reads "Hosted by Sam" and has no More. Sam's page has More; Edit event opens his form filled in at 8:00 PM with Secret Santa on. The local-stack test: `update_event` from each of the other five is refused (RD007) and changes nothing, and Sam's edit saves. Also `events_flow_test.sql` "only Sam, who made the event, can change it", `update_event_test.sql` (49), and `event_screen_test.dart` "More, for the host only". Phones: step 6 |
+| A test person outside the group can't read the event or its replies | Passed | No phone step: the database tests (`events_access_test.sql`) and the access audit | `supabase/tests/events_access_test.sql` (110): Alex in no group, Riley in another group, Morgan who left, Taylor with no profile, and signed out. The local-stack test proves it again through PostgREST. Alex reads nothing of the swap, its replies or its Secret Santa row, through the repository or the tables, and can't answer it, edit it or make an event in the group. Signed out, all three tables and both server functions are refused. On fakes, `event_screen_test.dart` "an event in a group you're not in reads as not there". No phone step: nothing on a phone could show it |
 
-Still to do: real phones, the Done-when tests from the test writer, and Android.
+The last run, on Nov 29:
+- `supabase db reset`, then `supabase test db`: 656 passed.
+- `flutter test --tags local_stack --run-skipped test/local_stack/events_flow_local_stack_test.dart`: 13 passed. Then Sprint 1's local-stack file passed (11), and Sprint 2's passed again without a reset. `flutter test -P local_stack test/local_stack/`: 24 passed. A plain `flutter test test/local_stack/` skips both files.
+- `flutter test test/features/events/swap_walk_test.dart`: 2 passed. Three throwaway mutants each made it fail: Jordan's phone on Central, his answer changed on the server before a restart, and More expected on a member's page.
+- `flutter test` over `test/features/events`, `event`, `event_form`, `home`, `test/core/setup` and `test/app_test.dart`: 864 passed, 4 skipped.
+- `flutter analyze` on the new files: no issues. `check_all.py`: clean.
+
+**Running the local-stack test.** As in Sprint 1: run `supabase db reset && supabase test db` first, then `flutter test --tags local_stack --run-skipped`. The swap's id comes from a seeded source, so a second run finds the swap already made and gets it back, as a retry does. Sam's edit is saved back as it was.
+
+### Steps on real phones
+
+**Before the phones:**
+- Run the checks above in that order, then `supabase db reset` once more, so all seven test people start with no profile and no group.
+- The data model stores one moment, so both phones show the same event in their own zones (decision 1 and "Times are stored as exact moments" in the plan).
+
+**Setup:**
+- Phone A is the iPhone and Phone B the Android phone, so iPhone's wheels and Android's own date and time pickers both get tried.
+- **Against the local stack:** the same as Sprint 1's setup: both phones on the Mac's Wi-Fi, a git-ignored `.env.json` with `SUPABASE_URL` (`http://<the Mac's address>:54321`), `SUPABASE_PUBLISHABLE_KEY` (from `supabase status`) and `TEST_PEOPLE_PASSWORD` (`test-person-local`), and Local Network allowed on the iPhone.
+- **Against the live project:** Sprint 2's migration, `20261129033235_create_events_and_rsvps.sql`, is **not on the live project yet**. It needs `supabase db push --remote --dry-run`, then `supabase db push --remote`, and that is Caleb's call. Until then use the local stack. The live project can't be reset: once Sprint 1's walk has used Sam, Jordan and Riley there, use Casey, Morgan and Taylor.
+- Run `/Volumes/Coding/Code/flutter/bin/flutter run --dart-define-from-file=<.env.json or .env.live.json> -d <device>`. Use `--profile` on the iPhone, so the app opens again from the home screen.
+- Both phones start on Central. Phone B goes to Eastern in step 2.
+
+**In this order:**
+
+1. **Sam starts The Usuals, Jordan joins (both phones).**
+   1. Phone A: sign in as Sam, fill in Your profile, and create The Usuals. On Crew, tap Invite and note the code.
+   2. Phone B: sign in as Jordan, fill in Your profile, and join with the code.
+   3. Phone B: stay on Home. "Get started" shows the two steps, and there is no Up next. Open Events: "No plans yet".
+2. **Phone B goes to Eastern.**
+   1. On Phone B, turn off the automatic time zone and set New York (Eastern). On most Android phones that's Settings > System > Date & time.
+   2. Back in the app, the Events tab still reads "No plans yet". Don't pull down yet.
+   3. Keep Phone B awake, with the app open, until step 3.7. An app that comes back to the front reloads by itself (`freshnessProvider`), so the pull down wouldn't be what showed the swap.
+3. **Sam sends the swap from Home's Start (Phone A, iPhone's wheels).**
+   1. On Home, under step 2, tap Start. Create event rises over Home, with the keyboard on the name.
+   2. Type Secret Santa swap. Tap Date: the date wheel rises. Turn it to December 19, and tap Done. The row reads "Sat, Dec 19".
+   3. Tap Time: the time wheel rises. Turn it to 8, 00, PM, and tap Done. The row reads "8:00 PM".
+   4. Tap Where, type Sam's Place, and tap Done. Turn on Secret Santa.
+   5. Tap Send to The Usuals. The form slides down and the swap's page opens on Home: "Sat, Dec 19 · 8 PM", Sam's Place, "You're hosting", and More at the top.
+   6. Go back to Home: Up next is the swap, at "8 PM · Sam's Place", and the new group's steps are gone.
+   7. Phone B, on Events: pull down. The swap shows at "9 PM · Sam's Place", with Reply. Then Home: pull down. Up next is the swap at 9 PM, and the steps are gone.
+4. **Jordan answers (Phone B).**
+   1. Tap Up next. The page opens from the card: "Sat, Dec 19 · 9 PM", "Hosted by Sam", and no More button. Under Your RSVP nothing is picked.
+   2. Tap Going. It is picked at once, Jordan's face joins Who's coming, and the counts tick. Nothing asks to save.
+   3. Phone A: pull down on the swap's page. Jordan's face shows there too.
+5. **The RSVP survives a restart and can be changed (Phone B).**
+   1. Close the app fully: swipe it away from recent apps. Open it again. Up next's chip reads Going. Open the swap: Going is picked.
+   2. Tap Can't go. Close the app fully again and open it. The chip reads Can't go, and so does the page.
+   3. Put Phone B in Airplane mode and tap Maybe. Within 10 seconds Can't go comes back, with "Couldn't save your RSVP. Check your connection and try again." (decision 4). Turn Airplane mode off and tap Retry: Maybe is picked.
+6. **Only Sam sees Edit (both phones).**
+   1. Phone B: the swap's page has no More button.
+   2. Phone A: on the swap's page, tap More. The sheet shows the title, "Sat, Dec 19 · You're hosting" and Edit event alone. Tap Edit event: the form opens filled in at 8:00 PM, Sam's Place, with Secret Santa on. Tap Cancel: it closes without asking.
+7. **Android's own pickers (Phone B).**
+   1. Sign out (tap your initial, then Sign out), and sign in as Riley. Fill in Your profile and join The Usuals with Sam's code.
+   2. On Home, Up next is the swap at 9 PM. Riley's page has no More.
+   3. On Events, tap "+". Type Game night. Tap Date: Android's own date picker opens. Go to the next month with its arrow, pick a day, and tap OK. Tap Time: Android's own time picker opens. Pick 7:30 PM and tap OK. The rows read the day and "7:30 PM".
+   4. Tap Send to The Usuals. The page opens on Events at "7:30 PM", "You're hosting", with More.
+   5. Phone A: pull down on Events. Game night shows at 6:30 PM, Sam's zone being Central.
+8. **The largest text (the smaller phone).** Set the largest text size, then open Home, Events, the swap's page, and Create event with the date and time pickers open. Look for cut-off words, "…" and overlaps, and check that every button can be reached and tapped.
+9. **Put Phone B back.** Turn its automatic time zone back on.
+
+The Done-when line about reading nothing from outside the group has no phone step. Only the database tests and the local-stack test can show it.
 
 ## Where the next sprint picks up
 
