@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import 'field_box.dart';
 import 'field_feedback.dart';
+import 'field_value_line.dart';
 import 'max_code_points.dart';
 
 /// One line of typed input with its label inside the field (TextField
@@ -44,6 +45,7 @@ class AppTextField extends StatefulWidget {
     this.onChanged,
     this.onEditingComplete,
     this.onSubmitted,
+    this.valueMovesLayout = true,
   });
 
   /// A noun ("Event name", "Email"), never an example value.
@@ -90,6 +92,12 @@ class AppTextField extends StatefulWidget {
   /// keyboard), for a next field that isn't typed in, such as a picker.
   final VoidCallback? onEditingComplete;
   final ValueChanged<String>? onSubmitted;
+
+  /// Whether what is typed counts when a layout asks how narrow the field
+  /// can be, as a day or a year does. Off for a field that should never
+  /// move while someone types, the first name beside the avatar: the value
+  /// scrolls sideways in its box, so a word of it is never broken.
+  final bool valueMovesLayout;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -180,7 +188,10 @@ class _AppTextFieldState extends State<AppTextField> {
           onTap: enabled ? _focus.requestFocus : null,
           child: FieldBox(
             label: widget.label,
-            value: input,
+            value: FieldValueLine(
+              counts: widget.valueMovesLayout,
+              input: input,
+            ),
             floated: _focus.hasFocus || _controller.text.isNotEmpty,
             focused: _focus.hasFocus,
             hasError: widget.errorText != null || widget.errorRing,

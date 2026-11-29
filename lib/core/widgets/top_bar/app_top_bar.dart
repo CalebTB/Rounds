@@ -147,9 +147,18 @@ class AppTopBar extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space1),
             child: Semantics(
               header: true,
-              child: Text(
-                title!,
-                style: AppTextStyles.largeTitle.copyWith(color: c.text),
+              // A tab's name, one word on one line. At the largest text on
+              // a small phone it is wider than the room beside the
+              // actions, so it shrinks to fit rather than break the word.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  title!,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: AppTextStyles.largeTitle.copyWith(color: c.text),
+                ),
               ),
             ),
           ),

@@ -23,7 +23,25 @@ class EmptyState extends StatelessWidget {
     this.actionLabel,
     this.actionIcon,
     this.onAction,
+    this.padding = fullScreen,
   }) : assert((actionLabel == null) == (onAction == null));
+
+  /// A whole screen's: `space-8` above and below, `space-6` at the sides
+  /// (EmptyState README, Full screen).
+  static const EdgeInsets fullScreen = EdgeInsets.symmetric(
+    vertical: AppSpacing.space8,
+    horizontal: AppSpacing.space6,
+  );
+
+  /// Under a list on the same screen, filling the space left: nothing
+  /// above, `space-6` at the sides and below, as MvpCrewSolo draws it
+  /// (`padding: 0 var(--space-6) var(--space-6)`).
+  static const EdgeInsets underContent = EdgeInsets.fromLTRB(
+    AppSpacing.space6,
+    0,
+    AppSpacing.space6,
+    AppSpacing.space6,
+  );
 
   final String title;
   final String message;
@@ -31,15 +49,15 @@ class EmptyState extends StatelessWidget {
   final AppIcons? actionIcon;
   final VoidCallback? onAction;
 
+  /// Around it: [fullScreen], or [underContent] under a list.
+  final EdgeInsets padding;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final label = actionLabel;
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        vertical: AppSpacing.space8,
-        horizontal: AppSpacing.space6,
-      ),
+      padding: padding,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space2,

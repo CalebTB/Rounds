@@ -2,19 +2,25 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/theme.dart';
+import '../../theme/theme.dart';
+import '../refresh/app_refresh.dart';
 
-/// Picks what a crew screen shows for its load (Loading and ErrorState
+/// Picks what a screen shows for its load (Loading and ErrorState
 /// READMEs): the content once there is some, kept through a refresh and a
 /// failed one; the loading view while the first load runs; the failed
 /// view when it failed, or when it has run for `LoadingTiming.giveUpAfter`
 /// ("After 10 seconds of loading, switch to the error state with a way to
-/// retry").
+/// retry"). An answer that comes after that still shows.
 ///
 /// The give-up is timed here, on the screen, so a load that never answers
-/// still ends in Try again. Its timer stops when the screen goes.
-class CrewLoadView extends StatefulWidget {
-  const CrewLoadView({
+/// still ends in Try again, and its timer stops when the screen goes. A
+/// pull down gives up after the same wait (`AppRefresh`).
+///
+/// With [onRefresh], every state can be pulled down (Motion 13): the
+/// content loads again and stays while it does; the loading and error
+/// states try again, as Try again does.
+class LoadView extends StatefulWidget {
+  const LoadView({
     super.key,
     required this.hasContent,
     required this.failed,
@@ -23,6 +29,7 @@ class CrewLoadView extends StatefulWidget {
     required this.loading,
     required this.failure,
     required this.onRetry,
+    this.onRefresh,
   });
 
   /// True once there is something to show.
@@ -49,11 +56,15 @@ class CrewLoadView extends StatefulWidget {
   /// Loads again.
   final VoidCallback onRetry;
 
+  /// Loads the content again for a pull down, throwing when that fails.
+  /// Null for a screen that isn't pulled down.
+  final Future<void> Function()? onRefresh;
+
   @override
-  State<CrewLoadView> createState() => _CrewLoadViewState();
+  State<LoadView> createState() => _LoadViewState();
 }
 
-class _CrewLoadViewState extends State<CrewLoadView> {
+class _LoadViewState extends State<LoadView> {
   Timer? _wait;
   bool _gaveUp = false;
 
@@ -66,7 +77,7 @@ class _CrewLoadViewState extends State<CrewLoadView> {
   }
 
   @override
-  void didUpdateWidget(CrewLoadView oldWidget) {
+  void didUpdateWidget(LoadView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!widget.working) _gaveUp = false;
     _follow();
@@ -98,8 +109,7 @@ class _CrewLoadViewState extends State<CrewLoadView> {
     _follow();
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget _shown(BuildContext context) {
     if (widget.hasContent) return widget.content(context);
     if (widget.failed || _gaveUp) {
       return widget.failure(
@@ -109,5 +119,16 @@ class _CrewLoadViewState extends State<CrewLoadView> {
       );
     }
     return widget.loading(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = _shown(context);
+    final refresh = widget.onRefresh;
+    if (refresh == null) return shown;
+    return AppRefresh(
+      onRefresh: widget.hasContent ? refresh : () async => _retry(),
+      child: shown,
+    );
   }
 }

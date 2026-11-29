@@ -52,6 +52,13 @@ const everydayPhone = Phone(
   FakeViewPadding(top: 47, bottom: 34),
 );
 
+/// iPhone's largest text size, about 3.1 times the default (decision 28).
+const double largestTextScale = 3.1;
+
+/// The text sizes the phone-size tests run at: the default, twice it, and
+/// iPhone's largest (decision 28).
+const phoneTextScales = [1.0, 2.0, largestTextScale];
+
 /// The English strings, so tests read the words the app shows.
 final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 

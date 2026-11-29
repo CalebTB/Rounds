@@ -1,11 +1,8 @@
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart' show appPageTransitions;
+import 'package:rounds/l10n/app_locale.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 /// The small and the large phone the build rules name.
@@ -17,7 +14,7 @@ const double largestText = 2;
 
 /// Pumps [child] on the light theme with the strings file, on a phone
 /// [width] by [height] points with the [safeArea] insets, at [textScale]
-/// times the text size, inside a
+/// times the text size, with Bold Text on if [boldText], inside a
 /// scrolling page with the screen's side margins. [around] wraps the page,
 /// for components that need a host such as `ToastHost`. With [inList]
 /// false the component is the page itself, for one that scrolls.
@@ -29,6 +26,7 @@ Future<void> pumpComponent(
   FakeViewPadding safeArea = FakeViewPadding.zero,
   double textScale = 1,
   bool reduceMotion = false,
+  bool boldText = false,
   bool margins = true,
   bool inList = true,
   TargetPlatform platform = TargetPlatform.iOS,
@@ -55,17 +53,15 @@ Future<void> pumpComponent(
         platform: platform,
         pageTransitionsTheme: appPageTransitions,
       ),
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      // As lib/app.dart sets them: the strings and the phone's region.
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (phone, _) => appLocaleFor(phone),
       builder: (context, page) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
           textScaler: TextScaler.linear(textScale),
           disableAnimations: reduceMotion,
+          boldText: boldText,
         ),
         child: page!,
       ),

@@ -12,18 +12,18 @@ import '../../support/fake_auth.dart';
 import '../../support/reachable.dart';
 
 /// A line only each tab shows, in tab order: Home's Get started heading,
-/// then each empty state's title.
-final emptyTitles = [
+/// Events' empty state title, and Crew's Members heading.
+final tabLines = [
   strings.homeNewGetStarted,
   strings.eventsEmptyTitle,
-  strings.crewEmptyTitle,
+  strings.crewMembersHeading,
 ];
 
 /// Checks the tab at [current] is the one shown and the one the tab bar
 /// marks, and that the others are hidden and can't be tapped.
 void expectCurrentTab(WidgetTester tester, int current) {
-  for (var i = 0; i < emptyTitles.length; i++) {
-    final title = find.text(emptyTitles[i]);
+  for (var i = 0; i < tabLines.length; i++) {
+    final title = find.text(tabLines[i]);
     if (i == current) {
       expect(title.hitTestable(), findsOneWidget);
       expect(paintedOpacity(tester, title), 1);
@@ -65,7 +65,11 @@ void main() {
     await tester.tap(tabBarLabel(strings.tabCrew));
     await tester.pumpAndSettle();
     expect(topBarText(strings.tabCrew).hitTestable(), findsOneWidget);
-    expect(find.text(strings.crewEmptyMessage).hitTestable(), findsOneWidget);
+    // Everyone is in the one group, so its card counts all seven.
+    expect(
+      find.text(strings.crewMemberCount(testPeople.length)).hitTestable(),
+      findsOneWidget,
+    );
     expectCurrentTab(tester, 2);
 
     // And back: Home is still there, as it was.

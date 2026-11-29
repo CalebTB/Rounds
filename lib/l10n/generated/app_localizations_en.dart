@@ -135,6 +135,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copyButtonCopied => 'Copied';
 
   @override
+  String get refreshingLabel => 'Refreshing';
+
+  @override
   String get refreshFailed =>
       'Couldn’t refresh. Check your connection and pull again.';
 

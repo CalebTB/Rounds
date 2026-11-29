@@ -108,10 +108,10 @@ class _CopyButtonState extends State<CopyButton> {
       duration: plan.duration,
       curve: plan.curve,
       constraints: const BoxConstraints(minHeight: AppSizes.buttonSm),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.space4,
-        vertical: AppSpacing.space1,
-      ),
+      // No padding above and below, as the board's Copy and the small
+      // button have (`padding: 0 space-4`): `button-sm` tall until the
+      // label outgrows it.
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space4),
       decoration: BoxDecoration(
         color: _copied ? c.mintTint : c.fill,
         borderRadius: BorderRadius.circular(AppRadii.radiusPill),

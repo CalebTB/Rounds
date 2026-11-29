@@ -14,7 +14,13 @@ import 'profile_problem_words.dart';
 ///
 /// The two are lined up on their tops, the field set down so its box is
 /// centred on the avatar at the default text size. That way the error line
-/// under the field never moves the avatar.
+/// under the field never moves the avatar. Once a word of the field's
+/// label or its error would not fit beside the avatar, at large text on a
+/// small phone, the avatar goes over the field instead, `space-4` above its
+/// box (`TextAndEnd`), as the group card's tile goes over its words. The
+/// name typed doesn't count: it scrolls sideways in its box, so what is
+/// typed never moves the field. The error line going away can: after a
+/// refused name at the largest text, the first letter typed clears it.
 class ProfileNameRow extends StatelessWidget {
   const ProfileNameRow({
     super.key,
@@ -36,54 +42,54 @@ class ProfileNameRow extends StatelessWidget {
       ? (AppSizes.avatarLg - AppSizes.fieldMin) / 2
       : 0;
 
+  /// Over the field, the avatar is `space-4` above the field's box: the
+  /// field's drop is part of that.
+  static const double _overGap = AppSpacing.space4 - _fieldDrop;
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final limit = form.nameLimit;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpacing.space4,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: _avatarDrop),
-          child: ListenableBuilder(
-            listenable: form.name,
-            builder: (context, _) => AppAvatar(
-              name: form.name.text,
-              color: AvatarColor.plum,
-              size: AvatarSize.lg,
-            ),
+    return TextAndEnd(
+      endLeads: true,
+      endMaxShare: null,
+      topAligned: true,
+      beside: AppSpacing.space4,
+      underGap: _overGap,
+      end: Padding(
+        padding: const EdgeInsets.only(top: _avatarDrop),
+        child: ListenableBuilder(
+          listenable: form.name,
+          builder: (context, _) => AppAvatar(
+            name: form.name.text,
+            color: AvatarColor.plum,
+            size: AvatarSize.lg,
           ),
         ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: _fieldDrop),
-            child: AppTextField(
-              label: strings.profileFirstNameLabel,
-              controller: form.name,
-              focusNode: focusNode,
-              // The text keyboard, not TextInputType.name: on iPhone that
-              // is the name-and-phone pad, which can't capitalise words.
-              // The autofill hint is what marks it as a name. Autocorrect
-              // is off so an unusual name isn't "fixed".
-              keyboardType: TextInputType.text,
-              textInputAction: TextInputAction.next,
-              autofillHints: const [AutofillHints.givenName],
-              textCapitalization: TextCapitalization.words,
-              autocorrect: false,
-              maxLength: limit,
-              errorText: nameProblemWords(
-                strings,
-                form.nameProblem,
-                max: limit,
-              ),
-              errorCount: form.nameTries,
-              onChanged: (_) => form.nameChanged(),
-              onEditingComplete: onNext,
-            ),
-          ),
+      ),
+      text: Padding(
+        padding: const EdgeInsets.only(top: _fieldDrop),
+        child: AppTextField(
+          label: strings.profileFirstNameLabel,
+          controller: form.name,
+          focusNode: focusNode,
+          // The text keyboard, not TextInputType.name: on iPhone that
+          // is the name-and-phone pad, which can't capitalise words.
+          // The autofill hint is what marks it as a name. Autocorrect
+          // is off so an unusual name isn't "fixed".
+          keyboardType: TextInputType.text,
+          textInputAction: TextInputAction.next,
+          autofillHints: const [AutofillHints.givenName],
+          textCapitalization: TextCapitalization.words,
+          autocorrect: false,
+          maxLength: limit,
+          errorText: nameProblemWords(strings, form.nameProblem, max: limit),
+          errorCount: form.nameTries,
+          onChanged: (_) => form.nameChanged(),
+          onEditingComplete: onNext,
+          valueMovesLayout: false,
         ),
-      ],
+      ),
     );
   }
 }

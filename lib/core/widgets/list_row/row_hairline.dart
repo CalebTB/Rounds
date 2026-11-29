@@ -6,6 +6,10 @@ import 'list_group_position.dart';
 /// The 1px `border` hairline above a row in a list group (ListRow README):
 /// it starts where the row's text starts and runs to the right edge. The
 /// first row in a group has none, and nor does the last one below it.
+///
+/// A row whose text can move, such as a step whose circle goes over its
+/// words, lays out [lineFor] itself, from wherever its words start
+/// (`TextAndEnd.edge`).
 class RowHairline extends StatelessWidget {
   const RowHairline({super.key, required this.hasLeading, required this.child});
 
@@ -15,9 +19,16 @@ class RowHairline extends StatelessWidget {
 
   final Widget child;
 
+  /// The line alone, or null for the first row in a group, which has none.
+  static Widget? lineFor(BuildContext context) =>
+      ListGroupPosition.isFirstOf(context)
+      ? null
+      : Divider(height: 0, color: context.colors.border);
+
   @override
   Widget build(BuildContext context) {
-    if (ListGroupPosition.isFirstOf(context)) return child;
+    final line = lineFor(context);
+    if (line == null) return child;
     return Stack(
       children: [
         child,
@@ -27,7 +38,7 @@ class RowHairline extends StatelessWidget {
               ? AppSpacing.space4 + AppSizes.avatarSm + AppSpacing.space3
               : AppSpacing.space4,
           end: 0,
-          child: Divider(height: 0, color: context.colors.border),
+          child: line,
         ),
       ],
     );

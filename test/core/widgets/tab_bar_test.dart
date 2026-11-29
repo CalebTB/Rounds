@@ -1,9 +1,11 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/tab_bar/tab_bar_tab.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 
+import '../../support/real_font.dart';
 import 'harness.dart';
 
 // The shell supplies the tabs; the bar knows none of them by name.
@@ -166,4 +168,43 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  group('at about 3.1x text, iPhone\'s largest (decision 28)', () {
+    setUpAll(loadRoboto);
+
+    testWidgets('each label stays one whole word on one line inside its tab, '
+        'shrunk to fit, on the smallest phone', (tester) async {
+      await pumpComponent(
+        tester,
+        bar([home, events, crew], 0),
+        width: smallPhone,
+        textScale: 3.1,
+        margins: false,
+      );
+      expect(tester.takeException(), isNull);
+      for (final label in ['Home', 'Events', 'Crew']) {
+        final text = find.text(label);
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.descendant(of: text, matching: find.byType(RichText)),
+        );
+        expect(
+          paragraph.size.width,
+          greaterThanOrEqualTo(
+            paragraph.getMinIntrinsicWidth(double.infinity) - 0.01,
+          ),
+          reason: '"$label" breaks inside a word',
+        );
+        // Drawn shrunk as needed, inside its own tab.
+        final shown = tester.getRect(
+          find.descendant(of: text, matching: find.byType(RichText)),
+        );
+        final tab = tester.getRect(
+          find.ancestor(of: text, matching: find.byType(TabBarTab)),
+        );
+        expect(shown.left, greaterThanOrEqualTo(tab.left - 0.01));
+        expect(shown.right, lessThanOrEqualTo(tab.right + 0.01));
+        expect(shown.height, lessThan(paragraph.size.height + 0.01));
+      }
+    });
+  });
 }

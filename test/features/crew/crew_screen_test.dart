@@ -8,7 +8,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
-import 'package:rounds/features/crew/crew_layout.dart';
 import 'package:rounds/features/crew/crew_screen.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
 
@@ -172,8 +171,9 @@ void main() {
         find.descendant(of: bar, matching: find.byType(AppIconButton)),
         findsNothing,
       );
-      // One section, Members, straight under the card.
-      final heading = find.byType(CrewSectionHeading);
+      // One section, Members, straight under the card. Home, behind it,
+      // has its own heading.
+      final heading = onCrew(find.byType(AppSectionHeading));
       expect(heading, findsOneWidget);
       expect(
         find.descendant(
@@ -256,10 +256,21 @@ void main() {
         ),
         findsOneWidget,
       );
-      // It sits under the list.
+      // It sits under the list, with the board's spacing: nothing above,
+      // space-6 at the sides and below (MvpCrewSolo), not the full
+      // screen's space-8.
       expect(
         tester.getTopLeft(empty).dy,
         greaterThan(tester.getBottomLeft(onCrew(find.byType(AppListGroup))).dy),
+      );
+      expect(
+        tester.widget<EmptyState>(empty).padding,
+        const EdgeInsets.fromLTRB(
+          AppSpacing.space6,
+          0,
+          AppSpacing.space6,
+          AppSpacing.space6,
+        ),
       );
     });
 
@@ -421,6 +432,44 @@ void main() {
       expect(rowTitles(tester), [strings.crewYou, 'Jordan']);
       expect(onCrew(find.byType(ErrorState)), findsNothing);
       expect(world.crew.groupReads, greaterThanOrEqualTo(2));
+    });
+
+    testWidgets('a pull down that never answers gives up after 10 seconds, '
+        'keeps the list and says so in a toast, as on Home', (tester) async {
+      final auth = FakeAuth.signedInAs(sam);
+      final crew = HeldCrew.usuals(caller: () => auth.current?.id);
+      await pumpApp(tester, auth: auth, crew: crew);
+      await openCrew(tester);
+
+      crew.groupHold = Completer();
+      await pullDown(tester);
+      await tester.pump(LoadingTiming.giveUpAfter);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.refreshFailed).hitTestable(), findsOneWidget);
+      expect(onCrew(find.byType(GroupCard)), findsOneWidget);
+      expect(rowTitles(tester).first, strings.crewYou);
+      crew.groupHold!.complete();
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('on the error state a pull down tries again, as on Home', (
+      tester,
+    ) async {
+      final auth = FakeAuth.signedInAs(sam);
+      final crew = FakeCrewRepository.allInOneGroup(
+        caller: () => auth.current?.id,
+      )..groupError = Exception('offline');
+      await pumpApp(tester, auth: auth, crew: crew);
+      await openCrew(tester);
+      expect(onCrew(find.byType(ErrorState)), findsOneWidget);
+      expect(onCrew(find.byType(AppRefresh)), findsOneWidget);
+
+      crew.groupError = null;
+      await pullDown(tester);
+      await tester.pumpAndSettle();
+      expect(onCrew(find.byType(ErrorState)), findsNothing);
+      expect(onCrew(find.byType(GroupCard)), findsOneWidget);
+      expect(find.text(strings.refreshFailed), findsNothing);
     });
   });
 

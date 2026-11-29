@@ -42,4 +42,25 @@ abstract final class ComponentAmounts {
   /// The shares of the width Month, Day and Year take side by side
   /// (MvpProfile, `grid-template-columns: 2fr 1fr 1.4fr`).
   static const List<double> birthdayColumns = [2, 1, 1.4];
+
+  /// A row's trailing part (a chip, a small button) sits beside its words
+  /// while it takes at most this share of the width they share, and goes
+  /// under them past it. No board draws a row that full: at the largest
+  /// text on a small phone, iPhone's own rows move the control under the
+  /// words, and half leaves the words at least as much room as it.
+  static const double rowEndMaxShare = 0.5;
+
+  /// A toast's action sits beside its message while it takes at most this
+  /// share of the width it shares with the message, and goes under the
+  /// message past it, as at large text sizes. A third of that width is
+  /// about a quarter of the whole toast, where Flutter's SnackBar moves its
+  /// action (`actionOverflowThreshold`).
+  static const double toastActionMaxShare = 1 / 3;
+
+  /// A setup step's pinned main button takes at most this share of the
+  /// room it shares with what scrolls above it; past that it goes after
+  /// the content and scrolls with it. The boards pin it at the default
+  /// text size; at the largest text on a small phone, or with the keyboard
+  /// up, a button that tall would leave the fields no room.
+  static const double pinnedActionMaxShare = 0.75;
 }

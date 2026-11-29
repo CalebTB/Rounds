@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/theme.dart';
-import '../../core/widgets/widgets.dart';
+import '../../theme/theme.dart';
 import 'held_place.dart';
+import 'skeleton_block.dart';
 
 /// A small button on its way (Loading README, Skeleton: "draw its shape"):
 /// [button] is held at its real size, tap target included, and a `fill`

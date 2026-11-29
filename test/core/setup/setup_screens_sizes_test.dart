@@ -20,7 +20,7 @@ void main() {
   final taylor = testPeople[6];
 
   for (final phone in [smallestPhone, largestPhone]) {
-    for (final scale in [1.0, 2.0]) {
+    for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
       testWidgets(
@@ -38,6 +38,7 @@ void main() {
           await expectReachable(tester, find.text(strings.setupFailedTitle));
           await expectReachable(tester, find.text(strings.setupFailedMessage));
           await expectReachable(tester, find.byType(AppButton), whole: true);
+          expectNoBrokenWords(tester);
         },
       );
 
@@ -54,6 +55,7 @@ void main() {
         );
         await expectReachable(tester, find.byType(StepDots), tappable: false);
         await expectReachable(tester, find.text(strings.joinTitle));
+        expectNoBrokenWords(tester);
 
         GoRouter.of(
           tester.element(find.text(strings.joinTitle)),
@@ -61,6 +63,7 @@ void main() {
         await tester.pumpAndSettle();
         await expectReachable(tester, find.byType(TopBarBackArrow));
         await expectReachable(tester, find.byType(StepDots), tappable: false);
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
     }

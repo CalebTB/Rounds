@@ -71,51 +71,56 @@ class _MonthWheelState extends State<_MonthWheel> {
             top: Radius.circular(AppRadii.radiusXl),
           ),
         ),
-        child: SafeArea(
-          top: false,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.space4,
-                  vertical: AppSpacing.space1,
-                ),
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TopBarTextButton.confirm(
-                    label: strings.monthPickerDone,
-                    onTap: _done,
+        // The popup has no Material above it, so without one its words
+        // would take the app's fallback style: a yellow double underline.
+        child: Material(
+          type: MaterialType.transparency,
+          child: SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.space4,
+                    vertical: AppSpacing.space1,
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TopBarTextButton.confirm(
+                      label: strings.monthPickerDone,
+                      onTap: _done,
+                    ),
                   ),
                 ),
-              ),
-              Flexible(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: row * ComponentAmounts.wheelRows,
-                  ),
-                  child: CupertinoPicker(
-                    scrollController: _wheel,
-                    itemExtent: row,
-                    backgroundColor: c.surface,
-                    onSelectedItemChanged: (index) {
-                      _showing = index + 1;
-                      widget.onChanged(_showing);
-                    },
-                    children: [
-                      for (final name in widget.names)
-                        Center(
-                          child: Text(
-                            name,
-                            style: AppTextStyles.body.copyWith(color: c.text),
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: row * ComponentAmounts.wheelRows,
+                    ),
+                    child: CupertinoPicker(
+                      scrollController: _wheel,
+                      itemExtent: row,
+                      backgroundColor: c.surface,
+                      onSelectedItemChanged: (index) {
+                        _showing = index + 1;
+                        widget.onChanged(_showing);
+                      },
+                      children: [
+                        for (final name in widget.names)
+                          Center(
+                            child: Text(
+                              name,
+                              style: AppTextStyles.body.copyWith(color: c.text),
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

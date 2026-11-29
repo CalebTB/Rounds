@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../layout/text_and_end.dart';
 import '../motion/pressable.dart';
 import 'row_hairline.dart';
 import 'row_parts.dart';
@@ -15,7 +16,9 @@ enum AppListRowKind {
 }
 
 /// One line of a grouped list: leading, text and trailing, `space-3`
-/// apart, at least `row-min` tall, growing with the text size.
+/// apart, at least `row-min` tall, growing with the text size. When the
+/// trailing part would crowd the words, at the largest text on a small
+/// phone, it goes under them (`TextAndEnd`).
 ///
 /// With [onTap] the whole row is the target and shows a chevron. A row
 /// with a switch or a button in [trailing] has no [onTap]. A [destructive]
@@ -56,6 +59,26 @@ class AppListRow extends StatelessWidget {
         ? AppTextStyles.bodyStrong
         : AppTextStyles.body;
 
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: titleStyle.copyWith(color: destructive ? c.danger : c.text),
+        ),
+        if (sub != null)
+          Text(
+            sub,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+          ),
+      ],
+    );
+
     final row = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
       child: Padding(
@@ -68,31 +91,8 @@ class AppListRow extends StatelessWidget {
           children: [
             ?lead,
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: titleStyle.copyWith(
-                      color: destructive ? c.danger : c.text,
-                    ),
-                  ),
-                  if (sub != null)
-                    Text(
-                      sub,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyles.footnote.copyWith(
-                        color: c.textMuted,
-                      ),
-                    ),
-                ],
-              ),
+              child: end == null ? words : TextAndEnd(text: words, end: end),
             ),
-            ?end,
             if (onTap != null && !destructive) const AppRowChevron(),
           ],
         ),

@@ -63,10 +63,19 @@ class AppPickerField extends StatelessWidget {
           onTap: enabled ? onTap : null,
           child: FieldBox(
             label: label,
-            value: Text(
-              picked ?? '',
-              style: AppTextStyles.bodyStrong.copyWith(
-                color: enabled ? c.text : c.textSubtle,
+            // A picked value is a word or two on one line. At the largest
+            // text a word wider than the field ("September" on the
+            // smallest phone) shrinks to fit rather than break.
+            value: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                picked ?? '',
+                maxLines: 1,
+                softWrap: false,
+                style: AppTextStyles.bodyStrong.copyWith(
+                  color: enabled ? c.text : c.textSubtle,
+                ),
               ),
             ),
             floated: open || picked != null,

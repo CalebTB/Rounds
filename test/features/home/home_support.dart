@@ -52,6 +52,31 @@ class HomeCrew extends FakeCrewRepository {
   return (crew: crew, groupId: id);
 }
 
+/// [auth]'s person, Sam, owning a group named [name] with [friends] more:
+/// the other test people in the seed's order, then, past the six of them,
+/// made-up friends, for a group bigger than the seven.
+({HomeCrew crew, String groupId}) groupWithFriends(
+  FakeAuth auth,
+  int friends, {
+  String name = usuals,
+}) {
+  final others = testPeople.skip(1).take(friends).toList();
+  final madeUp = [
+    for (var i = others.length; i < friends; i++)
+      TestPerson(id: 'friend-$i', firstName: 'Friend $i', email: ''),
+  ];
+  return groupOf(
+    auth,
+    [sam, ...others, ...madeUp],
+    name: name,
+    people: {
+      ...fakePeople,
+      for (final person in madeUp)
+        person.id: (firstName: person.firstName, birthMonth: 5, birthDay: 20),
+    },
+  );
+}
+
 /// [text] on Home.
 Finder onHome(String text) =>
     find.descendant(of: find.byType(HomeScreen), matching: find.text(text));

@@ -24,65 +24,71 @@ import 'start_group_card.dart';
 /// is no arrow, and the phone's own back leaves the app.
 ///
 /// The main button is pinned above the bottom safe area, and above the
-/// keyboard; the rest scrolls. A start or join that works tells the setup
-/// gate, which fades the tabs in over this screen (Motion 23). One that
-/// can't reach the server says so in a problem toast with Retry, keeping
-/// what was typed.
+/// keyboard; the rest scrolls (`PinnedActionBody`). A start or join that
+/// works tells the setup gate, which fades the tabs in over this screen
+/// (Motion 23). One that can't reach the server says so in a problem toast
+/// with Retry, above the button, keeping what was typed.
 class JoinOrStartScreen extends StatelessWidget {
   const JoinOrStartScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: ToastHost(child: _Steps()));
+    return const Scaffold(body: _Steps());
   }
 }
 
-/// The screen inside its toast host.
+/// The screen and its toasts.
 ///
-/// The toast has the whole screen's height to grow into at large text, so
-/// it covers the button while it shows. Its Retry sends the try it names
-/// again, and editing either field sends it away, since it was about what
-/// was typed before.
-class _Steps extends ConsumerWidget {
+/// A toast rises above the button, as on Your profile. Its Retry sends the
+/// try it names again, and editing either field sends it away, since it
+/// was about what was typed before.
+class _Steps extends ConsumerStatefulWidget {
   const _Steps();
+
+  @override
+  ConsumerState<_Steps> createState() => _StepsState();
+}
+
+class _StepsState extends ConsumerState<_Steps> {
+  /// Inside the body's toast host, so a toast can be shown from here.
+  final _toastArea = GlobalKey();
+
+  ToastController? get _toasts {
+    final area = _toastArea.currentContext;
+    return area == null ? null : ToastHost.maybeOf(area);
+  }
 
   /// The main button or a field's key ([from]), or a toast's Retry with
   /// the try it named ([again]).
-  static Future<void> _submit(
-    BuildContext context,
-    WidgetRef ref, {
-    JoinField? from,
-    JoinTry? again,
-  }) async {
-    final toasts = ToastHost.of(context)..hide();
+  Future<void> _submit({JoinField? from, JoinTry? again}) async {
+    final toasts = _toasts?..hide();
     final form = ref.read(joinOrStartProvider.notifier);
     final unreached = await (again == null
         ? form.submit(from: from)
         : form.send(again));
-    if (unreached == null || !context.mounted) return;
+    if (unreached == null || !mounted) return;
     final strings = AppLocalizations.of(context);
     final name = unreached.groupName;
-    toasts.show(
+    toasts?.show(
       AppToastMessage.problem(
         name == null ? strings.joinJoinFailed : strings.joinStartFailed(name),
-        onRetry: () => _submit(context, ref, again: unreached),
+        onRetry: () => _submit(again: unreached),
       ),
     );
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     ref.listen(
       joinOrStartProvider.select((form) => (form.code, form.groupName)),
-      (_, _) => ToastHost.of(context).hide(),
+      (_, _) => _toasts?.hide(),
     );
     final strings = AppLocalizations.of(context);
     final router = GoRouter.of(context);
     // This page's own place, not the router's: once a try works the router
     // is already at Home while this screen fades out (Motion 23).
     final overProfile =
-        GoRouterState.of(context).matchedLocation ==
-        AppRoutes.joinAfterProfile;
+        GoRouterState.of(context).matchedLocation == AppRoutes.joinAfterProfile;
     return AppScreen(
       topBar: AppTopBar.steps(
         step: 2,
@@ -90,35 +96,27 @@ class _Steps extends ConsumerWidget {
         onBack: overProfile ? router.pop : null,
         backTo: overProfile ? strings.profileName : null,
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            // The button below takes the bottom safe area.
-            child: MediaQuery.removePadding(
-              context: context,
-              removeBottom: true,
-              child: _Choices(
-                onSubmitCode: () => _submit(context, ref, from: JoinField.code),
-                onSubmitName: () =>
-                    _submit(context, ref, from: JoinField.groupName),
-              ),
-            ),
-          ),
-          _ButtonBar(
-            child: JoinOrStartButton(onPressed: () => _submit(context, ref)),
-          ),
-        ],
+      body: PinnedActionBody(
+        content: _Choices(
+          key: _toastArea,
+          onSubmitCode: () => _submit(from: JoinField.code),
+          onSubmitName: () => _submit(from: JoinField.groupName),
+        ),
+        action: JoinOrStartButton(onPressed: () => _submit()),
       ),
     );
   }
 }
 
-/// The heading, then the two cards `space-3` apart, at the board's
-/// `space-6` side margins. Scrolls when the text is large or the keyboard
-/// is up.
+/// The heading, then the two cards `space-3` apart. The body gives it the
+/// board's `space-6` side margins and scrolls it when the text is large or
+/// the keyboard is up.
 class _Choices extends StatelessWidget {
-  const _Choices({required this.onSubmitCode, required this.onSubmitName});
+  const _Choices({
+    super.key,
+    required this.onSubmitCode,
+    required this.onSubmitName,
+  });
 
   final VoidCallback onSubmitCode;
   final VoidCallback onSubmitName;
@@ -127,89 +125,33 @@ class _Choices extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.space6,
-        AppSpacing.space3,
-        AppSpacing.space6,
-        AppSpacing.space6,
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.space3,
       children: [
-        _Width(
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.space3),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.space3,
+            spacing: AppSpacing.space2,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.space3),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppSpacing.space2,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        strings.joinTitle,
-                        style: AppTextStyles.title1.copyWith(color: c.text),
-                      ),
-                    ),
-                    Text(
-                      strings.joinNote,
-                      style: AppTextStyles.body.copyWith(color: c.textMuted),
-                    ),
-                  ],
+              Semantics(
+                header: true,
+                child: Text(
+                  strings.joinTitle,
+                  style: AppTextStyles.title1.copyWith(color: c.text),
                 ),
               ),
-              JoinCodeCard(onSubmit: onSubmitCode),
-              StartGroupCard(onSubmit: onSubmitName),
+              Text(
+                strings.joinNote,
+                style: AppTextStyles.body.copyWith(color: c.textMuted),
+              ),
             ],
           ),
         ),
+        JoinCodeCard(onSubmit: onSubmitCode),
+        StartGroupCard(onSubmit: onSubmitName),
       ],
-    );
-  }
-}
-
-/// The main button's place: `space-6` from the sides as on the board, just
-/// above the bottom safe area, and never flush with the screen's edge or
-/// the keyboard.
-class _ButtonBar extends StatelessWidget {
-  const _ButtonBar({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      minimum: const EdgeInsets.only(bottom: AppSpacing.space4),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.space6,
-          AppSpacing.space3,
-          AppSpacing.space6,
-          0,
-        ),
-        child: _Width(child: child),
-      ),
-    );
-  }
-}
-
-/// At most `content-max` wide, in the middle.
-class _Width extends StatelessWidget {
-  const _Width({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      heightFactor: 1,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
-        child: child,
-      ),
     );
   }
 }

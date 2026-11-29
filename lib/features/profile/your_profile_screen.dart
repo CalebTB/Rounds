@@ -10,7 +10,6 @@ import '../../core/setup/setup_gate.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'profile_continue_bar.dart';
 import 'profile_form.dart';
 import 'profile_form_view.dart';
 import 'profile_providers.dart';
@@ -19,10 +18,11 @@ import 'profile_providers.dart';
 /// birthday's month and day, the year optional. Outside the tabs, with no
 /// tab bar and no back arrow: it is the first step.
 ///
-/// Continue checks the form, saves it through the profile repository,
-/// tells the setup gate, and pushes Join or start a group over it (Motion
-/// 10). A save that fails says so in a problem toast with Retry, and
-/// everything typed stays.
+/// Continue is pinned under the form (`PinnedActionBody`). It checks the
+/// form, saves it through the profile repository, tells the setup gate,
+/// and pushes Join or start a group over it (Motion 10). A save that fails
+/// says so in a problem toast with Retry, above Continue, and everything
+/// typed stays.
 class YourProfileScreen extends ConsumerStatefulWidget {
   const YourProfileScreen({super.key});
 
@@ -145,35 +145,31 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
         topBar: const AppTopBar.steps(step: 1, total: 2),
         body: ListenableBuilder(
           listenable: _form,
-          builder: (context, _) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                // Toasts rise above Continue, not over it.
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeBottom: true,
-                  child: ToastHost(
-                    child: AbsorbPointer(
-                      key: _toastArea,
-                      absorbing: _form.saving,
-                      child: ProfileFormView(
-                        form: _form,
-                        nameFocus: _nameFocus,
-                        dayFocus: _dayFocus,
-                        yearFocus: _yearFocus,
-                        monthKey: _monthKey,
-                        nameKey: _nameKey,
-                        birthdayKey: _birthdayKey,
-                        onNameNext: _toMonth,
-                        onDone: _continue,
-                      ),
-                    ),
-                  ),
-                ),
+          builder: (context, _) => PinnedActionBody(
+            // Inside the body's toast host, so toasts rise above Continue.
+            content: AbsorbPointer(
+              key: _toastArea,
+              absorbing: _form.saving,
+              child: ProfileFormView(
+                form: _form,
+                nameFocus: _nameFocus,
+                dayFocus: _dayFocus,
+                yearFocus: _yearFocus,
+                monthKey: _monthKey,
+                nameKey: _nameKey,
+                birthdayKey: _birthdayKey,
+                onNameNext: _toMonth,
+                onDone: _continue,
               ),
-              ProfileContinueBar(saving: _form.saving, onPressed: _continue),
-            ],
+            ),
+            // While the profile saves it shows the loader and "Saving",
+            // and ignores taps.
+            action: AppButton(
+              label: AppLocalizations.of(context).profileContinue,
+              loadingLabel: AppLocalizations.of(context).profileSaving,
+              loading: _form.saving,
+              onPressed: _continue,
+            ),
           ),
         ),
       ),

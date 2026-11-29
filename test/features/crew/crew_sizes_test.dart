@@ -1,6 +1,6 @@
-// The Crew tab and Invite to group hold on the smallest and the largest
-// phone, at the default and the largest text: every word readable, every
-// button whole, nothing cut short.
+// The Crew tab and Invite to group hold on the smallest, an everyday and
+// the largest phone, at the default and the largest text: every word
+// readable and none broken, every button whole, nothing cut short.
 import 'dart:async';
 
 import 'package:flutter/rendering.dart';
@@ -28,8 +28,8 @@ void main() {
   final sam = testPeople[0];
   final jordan = testPeople[1];
 
-  for (final phone in [smallestPhone, largestPhone]) {
-    for (final scale in [1.0, 2.0]) {
+  for (final phone in [smallestPhone, everydayPhone, largestPhone]) {
+    for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
       testWidgets('MvpCrew: nothing is clipped $where', (tester) async {
@@ -72,6 +72,7 @@ void main() {
           onCrew(find.widgetWithText(AppChip, strings.crewOwner)),
           tappable: false,
         );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 
@@ -109,6 +110,7 @@ void main() {
           button(strings.crewSoloAction),
           whole: true,
         );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 
@@ -142,6 +144,7 @@ void main() {
           button(strings.errorStateTryAgain),
           whole: true,
         );
+        expectNoBrokenWords(tester);
       });
 
       testWidgets('Crew loading: the skeleton fits $where', (tester) async {
@@ -162,6 +165,7 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
         expect(tester.takeException(), isNull);
         expect(onCrew(find.byType(SkeletonRow)), findsWidgets);
+        expectNoBrokenWords(tester);
 
         crew.groupHold!.complete();
         await tester.pumpAndSettle();
@@ -211,6 +215,7 @@ void main() {
           tester,
           onInvite(find.text('Works until Sat, Dec 5.')),
         );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 
@@ -244,6 +249,7 @@ void main() {
           button(strings.errorStateTryAgain, on: InviteScreen),
           whole: true,
         );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
     }
@@ -265,6 +271,7 @@ void main() {
       greaterThanOrEqualTo(AppSizes.tapMin),
     );
     expect(tester.getSize(invite).width, greaterThanOrEqualTo(AppSizes.tapMin));
+    expectNoBrokenWords(tester);
   });
 
   // A tablet, wider than content-max plus the margins.
@@ -289,10 +296,13 @@ void main() {
       AppSizes.contentMax,
     );
 
+    expectNoBrokenWords(tester);
+
     await openInvite(tester);
     expect(
       tester.getRect(onInvite(find.byType(AppListGroup))).width,
       AppSizes.contentMax,
     );
+    expectNoBrokenWords(tester);
   });
 }

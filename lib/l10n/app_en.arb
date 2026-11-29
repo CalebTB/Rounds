@@ -184,6 +184,10 @@
   "@copyButtonCopied": {
     "description": "The Copy button for a moment after it copied (Motion 12 · Copy invite link). Also what a screen reader hears."
   },
+  "refreshingLabel": "Refreshing",
+  "@refreshingLabel": {
+    "description": "What a screen reader says once while a pull down to refresh runs, as the circles gather and breathe above the list. Motion 13 · Pull to refresh labels the mark this, where the Loading README says Loading; the motion board wins (Sprint 1 note)."
+  },
   "refreshFailed": "Couldn’t refresh. Check your connection and pull again.",
   "@refreshFailed": {
     "description": "The toast when a pull down to refresh fails. What was on screen stays (Sprint 1 note, approved wording)."
@@ -462,7 +466,7 @@
   },
   "crewBirthday": "Birthday {date}",
   "@crewBirthday": {
-    "description": "Crew tab: a member's second line. The month and day in the phone's language; never the year.",
+    "description": "Crew tab: a member's second line. The month and day in English, in the order of the phone's region (decision 22): Mar 9 in the US, 9 Mar in the UK. Never the year.",
     "placeholders": {
       "date": {
         "type": "DateTime",
@@ -519,7 +523,7 @@
   },
   "inviteWorksUntil": "Works until {date}.",
   "@inviteWorksUntil": {
-    "description": "Invite to group: the footnote with the day the code stops working, from its expiry, in the phone's language and time zone (decision 3).",
+    "description": "Invite to group: the footnote with the day the code stops working, from its expiry, in the phone's time zone (decision 3), in English in the order of the phone's region (decision 22): Sat, Dec 5 in the US, Sat 5 Dec in the UK.",
     "placeholders": {
       "date": {
         "type": "DateTime",

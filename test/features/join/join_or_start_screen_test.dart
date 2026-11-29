@@ -272,6 +272,11 @@ void main() {
       expect(textIn(tester, codeField), liveCode);
       expect(buttonOf(tester).loading, isFalse);
       expect(buttonOf(tester).label, strings.joinJoinGroup);
+      // The toast floats above the button, not over it, as on Your
+      // profile: the two setup steps place it the same way.
+      final toast = tester.getRect(find.byType(AppToastView));
+      expect(toast.bottom, lessThan(tester.getRect(mainButton).top));
+      expect(mainButton.hitTestable(), findsOneWidget);
 
       world.crew.joinFailure = null;
       await tester.tap(find.text(strings.toastRetry));

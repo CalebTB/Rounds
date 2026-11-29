@@ -1,7 +1,8 @@
 // Motion 23 · First arrival on Home: the first Home after starting or
-// joining a group rises in block by block, then "You're in" lands with a
-// light haptic. Every later Home is the normal tab. With Reduce Motion it
-// crossfades in as one piece and the toast still shows.
+// joining a group rises in block by block, then "You're in" lands with the
+// phone's success haptic (decision 21). Every later Home is the normal tab.
+// With Reduce Motion it crossfades in as one piece and the toast still
+// shows.
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -139,7 +140,7 @@ List<RiseIn> blocks(WidgetTester tester) => tester
 
 void main() {
   testWidgets('the first Home rises in block by block, then "You\'re in" '
-      'rises on Settle, with a light haptic as it lands', (tester) async {
+      'rises on Settle, with the success haptic as it lands', (tester) async {
     final haptics = recordHaptics(tester);
     await pumpOnJoin(tester);
     await startTheUsuals(tester);
@@ -209,7 +210,7 @@ void main() {
     await tester.pump(base - fast - const Duration(milliseconds: 2));
     expect(haptics, isEmpty);
     await tester.pump(const Duration(milliseconds: 2));
-    expect(haptics, ['HapticFeedbackType.lightImpact']);
+    expect(haptics, ['HapticFeedbackType.successNotification']);
     await tester.pump();
     final landed = toastTop(tester);
     expect(
@@ -306,7 +307,7 @@ void main() {
     await tester.pump(fade - const Duration(milliseconds: 2));
     expect(haptics, isEmpty);
     await tester.pump(const Duration(milliseconds: 2));
-    expect(haptics, ['HapticFeedbackType.lightImpact']);
+    expect(haptics, ['HapticFeedbackType.successNotification']);
     await tester.pumpAndSettle();
   });
 
@@ -351,7 +352,7 @@ void main() {
     expect(find.text(youreIn), findsOneWidget);
     expect(haptics, isEmpty);
     await tester.pump(AppDurations.durationBase);
-    expect(haptics, ['HapticFeedbackType.lightImpact']);
+    expect(haptics, ['HapticFeedbackType.successNotification']);
     expect(containerOf(tester).read(firstArrivalProvider).pending, isFalse);
     await tester.pumpAndSettle();
   });

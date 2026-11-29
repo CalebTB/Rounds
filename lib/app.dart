@@ -1,7 +1,3 @@
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,9 +5,10 @@ import 'core/config/app_config.dart';
 import 'core/navigation/app_router.dart';
 import 'core/theme/theme.dart';
 import 'core/widgets/widgets.dart' show appPageTransitions;
+import 'l10n/app_locale.dart';
 import 'l10n/generated/app_localizations.dart';
 
-/// The app root: theme, strings and the router.
+/// The app root: theme, strings, the locale and the router.
 ///
 /// Light first: there is no darkTheme until the dark sprint.
 class App extends ConsumerWidget {
@@ -24,16 +21,11 @@ class App extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       // Motion 10's push for every screen the router opens.
       theme: AppTheme.light.copyWith(pageTransitionsTheme: appPageTransitions),
-      // Listed here, not taken from AppLocalizations.localizationsDelegates:
-      // the generated list still names the delegates Flutter moved into
-      // material_ui and cupertino_ui.
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      // English words, with dates in the order of the phone's region
+      // (decision 22).
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (phone, _) => appLocaleFor(phone),
       routerConfig: ref.watch(routerProvider),
     );
   }

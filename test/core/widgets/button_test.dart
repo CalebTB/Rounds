@@ -103,6 +103,33 @@ void main() {
     expect(inkOf(tester, 'Send code'), colors.textSubtle);
   });
 
+  testWidgets('a disabled button that keeps its tone is painted in the '
+      'tone, ignores taps and is heard as disabled (decision 19)', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpComponent(
+      tester,
+      const AppButton(
+        label: 'Start',
+        size: AppButtonSize.small,
+        tone: AppButtonTone.accent,
+        onPressed: null,
+        disabledKeepsTone: true,
+      ),
+    );
+    expect(paintedIn(colors.coral), findsOneWidget);
+    expect(paintedIn(colors.fill), findsNothing);
+    expect(inkOf(tester, 'Start'), colors.onCoral);
+    expect(
+      tester.getSemantics(find.byType(Pressable)),
+      isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
+    );
+    final pressable = tester.widget<Pressable>(find.byType(Pressable));
+    expect(pressable.onTap, isNull);
+    semantics.dispose();
+  });
+
   group('loading', () {
     testWidgets('ignores taps, shows the loader and says what is happening', (
       tester,
@@ -153,6 +180,72 @@ void main() {
       await tester.tap(find.byType(AppButton));
       expect(taps, 1);
     });
+  });
+
+  // At the default text a button is its label, its icon and the board's
+  // padding wide (`padding: 0 space-4` small, `0 space-5` medium), as the
+  // boards draw Home's Invite and Start and Crew's Invite. Only a button
+  // that can load, one with a loading label, keeps room for the loader
+  // while it rests, so it doesn't change width when it starts working.
+  group('width at the default text', () {
+    final buttons = [
+      (AppButtonSize.small, null, AppSpacing.space4),
+      (AppButtonSize.small, AppIcons.plus, AppSpacing.space4),
+      (AppButtonSize.medium, null, AppSpacing.space5),
+      (AppButtonSize.medium, AppIcons.retry, AppSpacing.space5),
+    ];
+    for (final (size, icon, side) in buttons) {
+      final what = '${size.name}${icon == null ? '' : ' with an icon'}';
+      testWidgets('a $what button that never loads is its label and '
+          'padding wide', (tester) async {
+        await pumpComponent(
+          tester,
+          Center(
+            child: AppButton(
+              label: 'Invite',
+              icon: icon,
+              size: size,
+              onPressed: () {},
+            ),
+          ),
+        );
+        final label = tester.getSize(find.text('Invite')).width;
+        final iconRoom = icon == null
+            ? 0.0
+            : AppSizes.iconSm + AppSpacing.space2;
+        expect(
+          tester.getSize(_pill()).width,
+          moreOrLessEquals(label + iconRoom + side * 2),
+        );
+        expect(find.byType(Visibility), findsOneWidget);
+      });
+
+      testWidgets('a $what button that can load keeps room for the loader '
+          'while it rests, and its size when it starts', (tester) async {
+        Widget button(bool loading) => Center(
+          child: AppButton(
+            label: 'Invite',
+            loadingLabel: 'Invite',
+            loading: loading,
+            icon: icon,
+            size: size,
+            onPressed: () {},
+          ),
+        );
+        await pumpComponent(tester, button(false));
+        final label = tester.getSize(find.text('Invite').first).width;
+        final resting = tester.getSize(_pill());
+        expect(
+          resting.width,
+          moreOrLessEquals(
+            label + LoaderSize.button.box + AppSpacing.space2 + side * 2,
+          ),
+        );
+        await pumpComponent(tester, button(true));
+        await tester.pump(AppDurations.durationFast);
+        expect(tester.getSize(_pill()), resting);
+      });
+    }
   });
 
   testWidgets('an icon button has its label and a tap-min target', (
@@ -220,3 +313,8 @@ void main() {
     });
   }
 }
+
+/// The button's pill, its painted ground.
+Finder _pill() => find
+    .descendant(of: find.byType(AppButton), matching: find.byType(DecoratedBox))
+    .first;

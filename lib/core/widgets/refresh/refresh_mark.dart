@@ -2,6 +2,7 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
 import '../brand/circles_mark.dart';
 import '../brand/mark_colors.dart';
@@ -15,6 +16,9 @@ import '../states/circles_loader.dart';
 /// [gather] runs from 0 to 1 with the drop. With [breathing] the loader
 /// shows; without, the circles gather by [gather]. [still] is Reduce
 /// Motion: nothing moves or scales, and the loader only fades in.
+///
+/// A screen reader hears "Refreshing" once, as the board labels the mark,
+/// through both the gathering and the breathing.
 class RefreshMark extends StatelessWidget {
   const RefreshMark({
     super.key,
@@ -43,12 +47,20 @@ class RefreshMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Semantics(
+      label: AppLocalizations.of(context).refreshingLabel,
+      liveRegion: true,
+      child: ExcludeSemantics(child: _mark(context)),
+    );
+  }
+
+  Widget _mark(BuildContext context) {
     final c = context.colors;
     final colors = MarkColors.on(c, c.bg);
     if (breathing || still) {
       return FadeTransition(
         opacity: gather,
-        child: CirclesLoader(colors: colors, size: _size),
+        child: CirclesLoader(colors: colors, size: _size, announce: false),
       );
     }
     return AnimatedBuilder(

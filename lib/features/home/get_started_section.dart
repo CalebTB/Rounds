@@ -19,8 +19,10 @@ import 'step_row.dart';
 /// Invite to group on the Crew tab.
 ///
 /// Step 2's Start shows but is disabled until Create event comes in
-/// Sprint 2 (decision 8). Its tone is already set for then: `fill` while
-/// step 1 is open, the coral main action once it is ticked.
+/// Sprint 2 (decision 8). It keeps its board colours meanwhile (decision
+/// 19): `fill` with `text` while step 1 is open (MvpHomeNew), the coral
+/// main action once it is ticked (MvpHomeNewJoined). Screen readers hear
+/// it as disabled.
 class GetStartedSection extends StatelessWidget {
   const GetStartedSection({super.key, required this.progress});
 
@@ -35,21 +37,7 @@ class GetStartedSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.space1,
-            AppSpacing.space6,
-            AppSpacing.space1,
-            AppSpacing.space2,
-          ),
-          child: Semantics(
-            header: true,
-            child: Text(
-              strings.homeNewGetStarted,
-              style: AppTextStyles.title2.copyWith(color: c.text),
-            ),
-          ),
-        ),
+        AppSectionHeading(strings.homeNewGetStarted),
         AppListGroup(
           children: [
             StepRow(
@@ -80,6 +68,7 @@ class GetStartedSection extends StatelessWidget {
                 size: AppButtonSize.small,
                 tone: invited ? AppButtonTone.accent : AppButtonTone.secondary,
                 onPressed: null,
+                disabledKeepsTone: true,
               ),
             ),
           ],

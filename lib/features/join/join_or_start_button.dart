@@ -12,7 +12,9 @@ import 'join_try.dart';
 /// (MvpGroupNew). With both, the field edited last wins.
 ///
 /// While the try waits on the server it shows the button's loading state,
-/// "Joining" or "Creating The Usuals", and ignores taps.
+/// "Joining" or "Creating The Usuals", and ignores taps. Those words are
+/// held from the moment there is something to send, so the button is
+/// already the size it keeps while it works, at every text size.
 class JoinOrStartButton extends ConsumerWidget {
   const JoinOrStartButton({super.key, required this.onPressed});
 
@@ -27,7 +29,7 @@ class JoinOrStartButton extends ConsumerWidget {
     return AppButton(
       label: shown == null ? strings.joinContinue : _label(strings, shown),
       loading: working != null,
-      loadingLabel: working == null ? null : _working(strings, working),
+      loadingLabel: shown == null ? null : _working(strings, shown),
       onPressed: shown == null ? null : onPressed,
     );
   }

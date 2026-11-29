@@ -1,0 +1,23 @@
+# Test settings for `flutter test`.
+
+tags:
+  # Tests that talk to the local Supabase stack (supabase start), through
+  # the real SupabaseClient. CI's Flutter job has no Supabase, so a plain
+  # `flutter test` skips them, and counts each such file as one skip with
+  # this reason.
+  #
+  # The tag is skipped rather than listed under exclude_tags: package:test
+  # adds every exclusion together, so an excluded tag can't be asked for
+  # again with --tags. Either command below lifts the skip:
+  #   flutter test --tags local_stack --run-skipped
+  #   flutter test -P local_stack
+  local_stack:
+    skip: >-
+      Needs the local Supabase stack. With it running (supabase start), run
+      flutter test --tags local_stack --run-skipped
+
+presets:
+  # flutter test -P local_stack: only the local-stack tests, unskipped.
+  local_stack:
+    include_tags: local_stack
+    run_skipped: true
