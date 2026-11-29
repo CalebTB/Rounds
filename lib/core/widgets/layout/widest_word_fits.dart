@@ -25,14 +25,23 @@ class RenderWidestWordFits extends RenderProxyBox {
   double get scale => _scale;
   double _scale = 1;
 
+  /// Room left beside the widest word, in logical pixels, for rounding in
+  /// the text engine. Not a design value: no board draws it.
+  static const double _layoutSlack = 1;
+
   ({BoxConstraints inner, double scale}) _fit(BoxConstraints constraints) {
     final child = this.child!;
     if (!constraints.hasBoundedWidth) {
       return (inner: constraints, scale: 1);
     }
     final room = constraints.maxWidth;
-    final widest = child.getMinIntrinsicWidth(double.infinity);
-    if (widest <= room || widest <= 0) {
+    final measured = child.getMinIntrinsicWidth(double.infinity);
+    if (measured <= 0) return (inner: constraints, scale: 1);
+    // The text engine can lay a word out a hair wider than its own measured
+    // width (Linux does, by a fraction of a point), and then breaks it.
+    // Laying out with this much to spare keeps every word whole.
+    final widest = measured + _layoutSlack;
+    if (widest <= room) {
       return (inner: constraints, scale: 1);
     }
     final scale = room / widest;
