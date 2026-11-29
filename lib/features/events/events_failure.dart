@@ -1,9 +1,15 @@
 /// Why reading, saving or answering an event didn't work, in words a screen
 /// can say.
+///
+/// Signed out is [notFound], in every method. Without a session the grants
+/// refuse all three tables and both server functions with 42501, the same
+/// code the access rules give a signed-in person outside the group, and the
+/// code alone can't tell the two apart; RD001, not signed in, reads the
+/// same. The app never asks signed out: sign-in comes first.
 enum EventsProblem {
   /// No such event the caller can read or change (RD007, or a row the
-  /// access rules hide or refuse, 42501): it isn't in their group, or they
-  /// aren't its host.
+  /// access rules hide or refuse, 42501): it isn't in their group, they
+  /// aren't its host, or nobody is signed in (RD001).
   notFound,
 
   /// The caller isn't an active member of that group (RD006).
@@ -14,7 +20,12 @@ enum EventsProblem {
   /// neither a moment and a day.
   refused,
 
-  /// Anything else, no connection and not signed in (RD001) included.
+  /// The id the phone picked for a new event is another event's (RD008):
+  /// only two phones drawing the same random id could cause it. Sending
+  /// again with a fresh id makes the event.
+  idTaken,
+
+  /// Anything else, no connection included.
   unreachable,
 }
 
@@ -34,7 +45,8 @@ class EventsFailure implements Exception {
 /// message.
 EventsProblem eventsProblemForCode(String? code) => switch (code) {
   'RD006' => EventsProblem.notAMember,
-  'RD007' || '42501' => EventsProblem.notFound,
+  'RD007' || '42501' || 'RD001' => EventsProblem.notFound,
+  'RD008' => EventsProblem.idTaken,
   '23514' => EventsProblem.refused,
   _ => EventsProblem.unreachable,
 };

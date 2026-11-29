@@ -22,17 +22,22 @@ import 'fake_auth.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_events_repository.dart';
+import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_profile_repository.dart';
 import 'fake_share_sheet.dart';
 
-/// One friend's phone: who is signed in on it, and the zone it is set to.
+/// One friend's phone: who is signed in on it, the zone it is set to, and
+/// the ids it picks for new rows ([ids], or seeded ones).
 class FriendPhone {
-  FriendPhone(this.person, this.zone) : auth = FakeAuth.signedInAs(person);
+  FriendPhone(this.person, this.zone, {FakeIdMaker? ids})
+    : auth = FakeAuth.signedInAs(person),
+      ids = ids ?? FakeIdMaker();
 
   final TestPerson person;
   final PhoneTimeZone zone;
   final FakeAuth auth;
+  final FakeIdMaker ids;
 
   /// How many times the app has been opened from scratch on it.
   int opened = 0;
@@ -88,6 +93,7 @@ class FriendPhones {
           share: share,
           clock: clock,
           timeZone: phone.zone,
+          ids: phone.ids,
         ),
       );
     await show(tester, phone);

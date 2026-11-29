@@ -19,24 +19,33 @@ import '../../support/fake_auth.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
+import '../../support/fake_id_maker.dart';
 import '../../support/fake_limits_repository.dart';
 
 /// Sam, the group's owner, and Jordan, another of the seven.
 final sam = testPeople[0];
 final jordan = testPeople[1];
 
+/// The ids a [FormWorld]'s phone picks for new events, in order: the
+/// first Create form opened gets [firstNewEventId].
+const firstNewEventId = 'new-event-1';
+const secondNewEventId = 'new-event-2';
+
 /// Everything a form test reads back: who is signed in, the crew, the
-/// events and the group's id. All seven test people are in one group,
-/// Sam its owner, named [groupName] ("The Usuals" unless given).
+/// events, the group's id and the ids the phone picks. All seven test
+/// people are in one group, Sam its owner, named [groupName] ("The Usuals"
+/// unless given). New ids are [newIds], then seeded ones.
 class FormWorld {
   FormWorld({
     TestPerson? person,
     Clock? clock,
     FakeLimitsRepository? limits,
     String groupName = 'The Usuals',
+    List<String> newIds = const [firstNewEventId, secondNewEventId],
   }) : auth = FakeAuth.signedInAs(person ?? sam),
        clock = clock ?? FakeClock(testToday),
-       limits = limits ?? FakeLimitsRepository() {
+       limits = limits ?? FakeLimitsRepository(),
+       ids = FakeIdMaker(newIds) {
     crew = FakeCrewRepository(caller: () => auth.current?.id, clock: this.clock)
       ..addGroup(
         name: groupName,
@@ -52,6 +61,7 @@ class FormWorld {
   final FakeAuth auth;
   final Clock clock;
   final FakeLimitsRepository limits;
+  final FakeIdMaker ids;
   late final FakeCrewRepository crew;
   late final FakeEventsRepository events;
 
@@ -92,6 +102,7 @@ class FormWorld {
     limits: limits,
     clock: clock,
     timeZone: timeZone,
+    ids: ids,
     phone: phone,
     textScale: textScale,
   );

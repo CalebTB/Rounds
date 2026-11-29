@@ -42,6 +42,7 @@ import 'package:rounds/features/home/up_next_card.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_clock.dart';
+import '../../support/fake_id_maker.dart';
 import '../../support/fake_time_zone.dart';
 import '../../support/friend_phones.dart';
 import '../../support/real_font.dart';
@@ -73,6 +74,9 @@ final jordan = testPeople[1];
 const swap = 'Secret Santa swap';
 const samsPlace = 'Sam’s Place';
 
+/// The id Sam's phone picks for the swap when Create opens.
+const swapId = 'the-swap';
+
 /// Noon on Saturday, Nov 28, 2026 in Central: the server's clock and every
 /// phone's.
 FakeClock centralNoon() => FakeClock(
@@ -100,7 +104,7 @@ sevenPhones() {
   final server = FriendPhones(clock: centralNoon());
   return (
     server: server,
-    sams: FriendPhone(sam, FakeTimeZone.central),
+    sams: FriendPhone(sam, FakeTimeZone.central, ids: FakeIdMaker([swapId])),
     jordans: FriendPhone(jordan, FakeTimeZone.eastern),
     centrals: [
       for (final person in testPeople.skip(2))
@@ -168,9 +172,9 @@ Future<void> pick8pm(WidgetTester tester) async {
 }
 
 /// Sam, on Home with the new group's steps, taps Start and sends the swap:
-/// Saturday, Dec 19 at 8 PM at Sam's Place, Secret Santa on. Returns its
-/// id.
-Future<String> samSendsTheSwap(WidgetTester tester, FriendPhones server) async {
+/// Saturday, Dec 19 at 8 PM at Sam's Place, Secret Santa on, with the id
+/// his phone picked, [swapId].
+Future<void> samSendsTheSwap(WidgetTester tester, FriendPhones server) async {
   expect(onHome(strings.homeNewGetStarted), findsOneWidget);
   await tapShown(
     tester,
@@ -193,21 +197,20 @@ Future<String> samSendsTheSwap(WidgetTester tester, FriendPhones server) async {
   );
   await tapShown(tester, mainButton);
 
-  final id = server.events.created.single.eventId;
+  expect(server.events.created.single.eventId, swapId);
   // Send opens the new event's page on Home (decision 6).
   expect(createScreen, findsNothing);
-  expect(locationOf(tester), AppRoutes.eventOn(AppRoutes.home, id));
+  expect(locationOf(tester), AppRoutes.eventOn(AppRoutes.home, swapId));
   expect(onEvent(find.text(swap)), findsOneWidget);
   expect(onEvent(find.text('Sat, Dec 19 · 8 PM')), findsOneWidget);
   expect(onEvent(find.text(samsPlace)), findsOneWidget);
   expect(onEvent(find.text(strings.eventYoureHosting)), findsOneWidget);
-  return id;
 }
 
 /// What the server holds for the swap: Sam's, in The Usuals, at 02:00 UTC,
 /// with Secret Santa on.
-void expectTheSwapStored(FriendPhones server, String id) {
-  final stored = server.events.eventWith(id);
+void expectTheSwapStored(FriendPhones server) {
+  final stored = server.events.eventWith(swapId);
   expect(stored, isNotNull);
   expect(stored!.title, swap);
   expect(stored.groupId, server.groupId);
@@ -251,7 +254,6 @@ Future<void> restartAndExpectJordansAnswer(
 Future<void> jordanAnswers(
   WidgetTester tester,
   FriendPhones server,
-  String id,
   String label,
   RsvpResponse answer,
 ) async {
@@ -263,7 +265,7 @@ Future<void> jordanAnswers(
   );
   await tester.pump();
   expect(rsvp(tester).picked, answer);
-  expect(server.events.answersTo(id)[jordan.id], answer);
+  expect(server.events.answersTo(swapId)[jordan.id], answer);
   await tester.pumpAndSettle();
   expect(rsvp(tester).picked, answer);
 }
@@ -295,8 +297,8 @@ void main() {
 
       // Line 1: Sam makes the swap from Home's Start.
       await server.restart(tester, sams);
-      final id = await samSendsTheSwap(tester, server);
-      expectTheSwapStored(server, id);
+      await samSendsTheSwap(tester, server);
+      expectTheSwapStored(server);
       expect(server.events.created, hasLength(1));
 
       // Line 1 and 2: each phone on Central still shows no plans, until a
@@ -338,7 +340,6 @@ void main() {
       await jordanAnswers(
         tester,
         server,
-        id,
         strings.eventRsvpGoing,
         RsvpResponse.going,
       );
@@ -356,7 +357,6 @@ void main() {
       await jordanAnswers(
         tester,
         server,
-        id,
         strings.eventRsvpCantGo,
         RsvpResponse.no,
       );
@@ -367,7 +367,7 @@ void main() {
         RsvpResponse.no,
         strings.eventChipCantGo,
       );
-      expect(server.events.answersTo(id), {jordan.id: RsvpResponse.no});
+      expect(server.events.answersTo(swapId), {jordan.id: RsvpResponse.no});
       expect(
         [for (final saved in server.events.answered) saved.response],
         [RsvpResponse.going, RsvpResponse.no],

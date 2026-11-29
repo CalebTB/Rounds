@@ -19,6 +19,12 @@ import 'rsvp_response.dart';
 /// Every read names its columns (Sprint 1's lesson from `profiles`), and
 /// an event is read with its answers and its Secret Santa row embedded, in
 /// one request.
+///
+/// Every request's error is read by its SQLSTATE alone
+/// (`eventsProblemForCode`), so a problem means the same in every method.
+/// Nothing reads with `.maybeSingle()`: postgrest-dart replaces an error
+/// on such a read with one whose code is the HTTP status (`401`, `403`)
+/// and whose message is the server's whole answer, so its SQLSTATE is lost.
 class SupabaseEventsRepository implements EventsRepository {
   SupabaseEventsRepository(this._client);
 
@@ -35,7 +41,7 @@ class SupabaseEventsRepository implements EventsRepository {
 
   @override
   Future<List<EventDetail>> upcoming(String groupId, PhoneToday today) =>
-      _readList(() async {
+      _call(() async {
         final rows = await _client
             .from(_events)
             .select(_eventColumns)
@@ -48,7 +54,7 @@ class SupabaseEventsRepository implements EventsRepository {
       });
 
   @override
-  Future<bool> hasAnyEvent(String groupId) => _readList(() async {
+  Future<bool> hasAnyEvent(String groupId) => _call(() async {
     final rows = await _client
         .from(_events)
         .select('id')
@@ -60,14 +66,15 @@ class SupabaseEventsRepository implements EventsRepository {
   @override
   Future<EventDetail> event(String eventId) => _call(() async {
     // Row-level security hides an event from anyone outside its group, so
-    // no row is what they get.
-    final row = await _client
+    // no row is what they get. Read as a list of at most one, so an error
+    // keeps its own code (see the class's note on `.maybeSingle()`).
+    final rows = await _client
         .from(_events)
         .select(_eventColumns)
         .eq('id', eventId)
-        .maybeSingle();
-    if (row == null) throw const EventsFailure(EventsProblem.notFound);
-    return _detail(row);
+        .limit(1);
+    if (rows.isEmpty) throw const EventsFailure(EventsProblem.notFound);
+    return _detail(rows.single);
   });
 
   @override
@@ -196,7 +203,8 @@ class SupabaseEventsRepository implements EventsRepository {
   };
 
   /// Runs a request, and turns its error into an [EventsFailure] by the
-  /// error's code alone.
+  /// error's code alone. No answer at all, or one that can't be read, is
+  /// the server not reached.
   static Future<T> _call<T>(Future<T> Function() request) async {
     try {
       return await request();
@@ -204,16 +212,6 @@ class SupabaseEventsRepository implements EventsRepository {
       rethrow;
     } on PostgrestException catch (error) {
       throw EventsFailure(eventsProblemForCode(error.code));
-    } on Exception {
-      throw const EventsFailure(EventsProblem.unreachable);
-    }
-  }
-
-  /// Reads a list: anything that goes wrong is the server not reached, as a
-  /// list that can't be seen reads as empty rather than failing.
-  static Future<T> _readList<T>(Future<T> Function() request) async {
-    try {
-      return await request();
     } on Exception {
       throw const EventsFailure(EventsProblem.unreachable);
     }

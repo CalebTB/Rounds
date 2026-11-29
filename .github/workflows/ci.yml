@@ -61,6 +61,9 @@ jobs:
     name: Analyze and test (part ${{ matrix.part }} of 4)
     needs: changes
     runs-on: ubuntu-latest
+    # A part takes a few minutes. A test that hangs in native code can't be
+    # stopped by dart_test.yaml's 2-minute limit, so the job stops itself.
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -103,6 +106,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - id: has

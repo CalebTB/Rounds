@@ -7,6 +7,7 @@ import '../../core/clock/clock_time.dart';
 import '../../core/clock/phone_today.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/config/limits_providers.dart';
+import '../../core/ids/id_maker_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
@@ -107,6 +108,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       target: widget.target,
       events: ref.read(eventsRepositoryProvider),
       zone: () => ref.read(phoneTimeZoneProvider),
+      ids: ref.read(idMakerProvider),
       from: widget.from,
     );
   }

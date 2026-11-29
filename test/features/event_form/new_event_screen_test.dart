@@ -80,7 +80,8 @@ void main() {
     expect(sent.draft.day, const CalendarDay(2026, 11, 30));
     expect(sent.draft.time, isNull);
     expect(sent.draft.secretSanta, isFalse);
-    final made = world.events.eventWith(world.events.created.first.eventId)!;
+    expect(sent.eventId, firstNewEventId);
+    final made = world.events.eventWith(firstNewEventId)!;
     expect(made.start, const StartsOn(CalendarDay(2026, 11, 30)));
     expect(made.creatorId, sam.id);
   });
@@ -99,7 +100,8 @@ void main() {
     final sent = world.events.created.single;
     expect(sent.groupId, world.groupId);
     expect(sent.draft.secretSanta, isTrue);
-    final made = world.events.eventWith(world.events.created.first.eventId)!;
+    expect(sent.eventId, firstNewEventId);
+    final made = world.events.eventWith(firstNewEventId)!;
     expect(made.secretSanta, isTrue);
     expect(made.groupId, world.groupId);
     expect(made.creatorId, jordan.id);
@@ -115,10 +117,7 @@ void main() {
       await pickDayOnAndroid(tester, 30);
       await tapShown(tester, mainButton);
       expect(createScreen, findsNothing);
-      expect(
-        locationOf(tester),
-        AppRoutes.eventOn(tab, world.events.created.first.eventId),
-      );
+      expect(locationOf(tester), AppRoutes.eventOn(tab, firstNewEventId));
       expect(find.byType(AppTabBar).hitTestable(), findsOneWidget);
     });
   }
@@ -224,16 +223,12 @@ void main() {
     await tester.tap(find.text(strings.toastRetry));
     await tester.pumpAndSettle();
 
-    final sends = world.events.created;
-    expect(sends, hasLength(2));
-    expect(sends.last.eventId, sends.first.eventId);
+    // The phone's own ids are version 4 UUIDs: test/core/ids/.
     expect(
-      RegExp(
-        r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
-      ).hasMatch(sends.first.eventId),
-      isTrue,
-      reason: 'a version 4 UUID: ${sends.first.eventId}',
+      [for (final sent in world.events.created) sent.eventId],
+      [firstNewEventId, firstNewEventId],
     );
+    expect(world.ids.handedOut, [firstNewEventId]);
     expect(
       await world.events.upcoming(world.groupId, todayOf(world)),
       hasLength(1),
@@ -241,8 +236,64 @@ void main() {
     expect(createScreen, findsNothing);
     expect(
       locationOf(tester),
-      AppRoutes.eventOn(AppRoutes.home, sends.first.eventId),
+      AppRoutes.eventOn(AppRoutes.home, firstNewEventId),
     );
+  });
+
+  /// Puts an event of Jordan's in the group with [id], as another phone
+  /// that drew the same id would have.
+  void jordansEventHas(FormWorld world, String id) => world.events.addEvent(
+    id: id,
+    groupId: world.groupId,
+    creatorId: jordan.id,
+    title: 'Lunch',
+    start: const StartsOn(december12),
+  );
+
+  testWidgets('an id another event has (RD008) is sent again once with a '
+      'fresh one, with no toast, and the new event opens', (tester) async {
+    final world = FormWorld();
+    jordansEventHas(world, firstNewEventId);
+    await world.pump(tester);
+    await openCreate(tester);
+    await type(tester, nameField, 'Friendsgiving');
+    await pickDayOnAndroid(tester, 30);
+    await tapShown(tester, mainButton);
+
+    expect(
+      [for (final sent in world.events.created) sent.eventId],
+      [firstNewEventId, secondNewEventId],
+    );
+    expect(find.text(strings.toastRetry), findsNothing);
+    expect(find.text(strings.eventFormSendFailed), findsNothing);
+    expect(createScreen, findsNothing);
+    expect(
+      locationOf(tester),
+      AppRoutes.eventOn(AppRoutes.home, secondNewEventId),
+    );
+    expect(world.events.eventWith(secondNewEventId)!.title, 'Friendsgiving');
+    expect(world.events.eventWith(firstNewEventId)!.title, 'Lunch');
+  });
+
+  testWidgets('a fresh id taken too says it couldn\'t send, as any failed '
+      'send does, and keeps the form', (tester) async {
+    final world = FormWorld();
+    jordansEventHas(world, firstNewEventId);
+    jordansEventHas(world, secondNewEventId);
+    await world.pump(tester);
+    await openCreate(tester);
+    await type(tester, nameField, 'Friendsgiving');
+    await pickDayOnAndroid(tester, 30);
+    await tapShown(tester, mainButton);
+
+    expect(
+      [for (final sent in world.events.created) sent.eventId],
+      [firstNewEventId, secondNewEventId],
+    );
+    expect(find.text(strings.eventFormSendFailed), findsOneWidget);
+    expect(find.text(strings.toastRetry), findsOneWidget);
+    expect(createScreen, findsOneWidget);
+    expect(textIn(tester, nameField), 'Friendsgiving');
   });
 
   testWidgets('each new-event form picks its own id', (tester) async {
@@ -254,8 +305,10 @@ void main() {
       await pickDayOnAndroid(tester, 30);
       await tapShown(tester, mainButton);
     }
-    final ids = {for (final sent in world.events.created) sent.eventId};
-    expect(ids, hasLength(2));
+    expect(
+      [for (final sent in world.events.created) sent.eventId],
+      [firstNewEventId, secondNewEventId],
+    );
   });
 
   testWidgets('the time is the start only, and an × clears it, back to a '

@@ -6,6 +6,7 @@ import 'dart:math';
 ///
 /// For an id the phone picks before it saves, so sending the same thing
 /// again names the same row (Sprint 2, decision 23: a new event's id).
+/// Features make one through `IdMaker`, not with this directly.
 String randomUuid([Random? random]) {
   final source = random ?? Random.secure();
   final bytes = [for (var i = 0; i < 16; i++) source.nextInt(256)];

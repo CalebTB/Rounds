@@ -9,6 +9,8 @@ import 'rsvp_response.dart';
 ///
 /// Only the group's active members can read an event or its answers; to
 /// anyone else it isn't there.
+///
+/// Signed out, every method throws notFound (`EventsProblem`).
 abstract interface class EventsRepository {
   /// The group's events that are still upcoming on this phone (decision 9):
   /// those with a time from the moment [today] began, and those with a day
@@ -19,14 +21,14 @@ abstract interface class EventsRepository {
   /// happen on this phone. A group the caller can't see reads as having
   /// none.
   ///
-  /// Throws an [EventsFailure]: unreachable.
+  /// Throws an [EventsFailure]: notFound (signed out) or unreachable.
   Future<List<EventDetail>> upcoming(String groupId, PhoneToday today);
 
   /// Whether the group has any event at all, past ones included: Home's
   /// steps leave once the first one exists. False for a group the caller
   /// can't see.
   ///
-  /// Throws an [EventsFailure]: unreachable.
+  /// Throws an [EventsFailure]: notFound (signed out) or unreachable.
   Future<bool> hasAnyEvent(String groupId);
 
   /// One event with every answer.
@@ -44,7 +46,9 @@ abstract interface class EventsRepository {
   /// and the caller's event in that group comes back unchanged rather than
   /// a second one being made.
   ///
-  /// Throws an [EventsFailure]: notAMember, refused or unreachable.
+  /// Throws an [EventsFailure]: notAMember, refused, idTaken (another
+  /// event has [eventId]: send again with a fresh one), notFound (signed
+  /// out) or unreachable.
   Future<String> create(
     String groupId,
     EventDraft draft, {

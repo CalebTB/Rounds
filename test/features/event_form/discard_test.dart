@@ -106,14 +106,11 @@ void main() {
         world.events.hold = null;
         hold.complete();
         await tester.pumpAndSettle();
-        expect(world.events.created, hasLength(1));
+        expect(world.events.created.single.eventId, firstNewEventId);
         expect(createScreen, findsNothing);
         expect(
           locationOf(tester),
-          AppRoutes.eventOn(
-            AppRoutes.home,
-            world.events.created.single.eventId,
-          ),
+          AppRoutes.eventOn(AppRoutes.home, firstNewEventId),
         );
       });
 

@@ -6,11 +6,17 @@ void main() {
     expect(eventsProblemForCode('RD006'), EventsProblem.notAMember);
     expect(eventsProblemForCode('RD007'), EventsProblem.notFound);
     expect(eventsProblemForCode('42501'), EventsProblem.notFound);
+    expect(eventsProblemForCode('RD008'), EventsProblem.idTaken);
     expect(eventsProblemForCode('23514'), EventsProblem.refused);
   });
 
-  test('anything else, not signed in included, is the server not reached', () {
-    for (final code in ['RD001', 'RD002', 'PGRST116', '500', '', null]) {
+  test('not signed in is notFound, as signed out\'s 42501 is', () {
+    expect(eventsProblemForCode('RD001'), EventsProblem.notFound);
+  });
+
+  test('anything else is the server not reached, an HTTP status in place '
+      'of a code included', () {
+    for (final code in ['RD002', 'PGRST116', '401', '403', '500', '', null]) {
       expect(
         eventsProblemForCode(code),
         EventsProblem.unreachable,

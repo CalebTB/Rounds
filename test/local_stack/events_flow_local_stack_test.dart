@@ -277,6 +277,17 @@ void main() {
         ),
         refusedWith('RD008'),
       );
+      // Through the repository, it is its own problem, so the form sends
+      // again with a fresh id.
+      await expectLater(
+        asJordan.events.create(
+          groupId,
+          swap,
+          zone: FakeTimeZone.central,
+          eventId: swapId,
+        ),
+        failsWith(EventsProblem.idTaken),
+      );
       expectTheSwap((await asSam.events.event(swapId)).event, groupId: groupId);
     });
   });
@@ -505,25 +516,41 @@ void main() {
       final groupId = await samSendsTheSwap();
       final db = stack.signedOut();
       final events = SupabaseEventsRepository(db);
-      // Each fails; which problem it is called differs. A list read's
-      // refusal is the server not reached; the single read's arrives with
-      // the HTTP status (401) as its code, since postgrest-dart doesn't
-      // parse an error sent for one row, so it is unreachable too; the
-      // answer's 42501 is notFound. `EventsProblem` says not signed in is
-      // unreachable. The app never asks signed out: sign-in comes first.
-      final failsSomehow = throwsA(isA<EventsFailure>());
+      // The grants refuse every call with 42501, read from the error's own
+      // code in every method, so each is notFound (`EventsProblem`). The
+      // app never asks signed out: sign-in comes first.
       await expectLater(
         events.upcoming(groupId, todayIn(FakeTimeZone.central)),
-        failsSomehow,
+        failsWith(EventsProblem.notFound),
       );
-      await expectLater(events.event(swapId), failsSomehow);
+      await expectLater(
+        events.hasAnyEvent(groupId),
+        failsWith(EventsProblem.notFound),
+      );
+      await expectLater(
+        events.event(swapId),
+        failsWith(EventsProblem.notFound),
+      );
       await expectLater(
         events.answer(
           swapId,
           personId: jordan.id,
           response: RsvpResponse.going,
         ),
-        failsSomehow,
+        failsWith(EventsProblem.notFound),
+      );
+      await expectLater(
+        events.update(swapId, swap, zone: FakeTimeZone.central),
+        failsWith(EventsProblem.notFound),
+      );
+      await expectLater(
+        events.create(
+          groupId,
+          swap,
+          zone: FakeTimeZone.central,
+          eventId: randomUuid(Random(3)),
+        ),
+        failsWith(EventsProblem.notFound),
       );
       expect(
         (await asSam.events.event(swapId)).answers[jordan.id],

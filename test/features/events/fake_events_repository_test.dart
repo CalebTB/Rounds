@@ -205,7 +205,7 @@ void main() {
     expect(again, id);
     expect((await events.event(id)).event.title, swap.title);
     expect(await events.upcoming(usuals, today), hasLength(1));
-    // Someone else's id is refused, never handed back.
+    // Someone else's id is taken (RD008), never handed back.
     caller = jordan;
     await expectLater(
       events.create(
@@ -214,17 +214,32 @@ void main() {
         zone: FakeTimeZone.central,
         eventId: 'phone-picked',
       ),
-      failsWith(EventsProblem.refused),
+      failsWith(EventsProblem.idTaken),
     );
   });
 
-  test('nobody signed in is the server not reached', () async {
+  test('nobody signed in is notFound, in every method', () async {
     final crew = FakeCrewRepository(caller: () => null);
     final signedOut = FakeEventsRepository.forCrew(crew, caller: () => null);
-    await expectLater(
-      signedOut.upcoming(usuals, today),
-      failsWith(EventsProblem.unreachable),
-    );
+    for (final call in <Future<Object?> Function()>[
+      () => signedOut.upcoming(usuals, today),
+      () => signedOut.hasAnyEvent(usuals),
+      () => signedOut.event('phone-picked'),
+      () => signedOut.create(
+        usuals,
+        swap,
+        zone: FakeTimeZone.central,
+        eventId: 'phone-picked',
+      ),
+      () => signedOut.update('phone-picked', swap, zone: FakeTimeZone.central),
+      () => signedOut.answer(
+        'phone-picked',
+        personId: sam,
+        response: RsvpResponse.going,
+      ),
+    ]) {
+      await expectLater(call(), failsWith(EventsProblem.notFound));
+    }
   });
 
   test('a held answer waits, while the page still reads', () async {

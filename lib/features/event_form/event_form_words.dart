@@ -43,6 +43,7 @@ String eventSaveProblemWords(
   EventsProblem.refused => strings.eventFormTextRefused,
   EventsProblem.notFound ||
   EventsProblem.notAMember ||
+  EventsProblem.idTaken ||
   EventsProblem.unreachable =>
     isNew ? strings.eventFormSendFailed : strings.eventFormSaveFailed,
 };
