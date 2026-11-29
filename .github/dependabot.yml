@@ -1,0 +1,27 @@
+# Opens one grouped pull request a week per block, so version bumps
+# stop being agent work. CI runs on each one like any other pull request.
+
+version: 2
+updates:
+  # The actions that ci.yml uses.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Flutter and Dart packages from pubspec.yaml.
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # Minor and patch bumps arrive together. A major bump gets its own
+      # pull request, since it is the kind that needs a look.
+      pub-minor-and-patch:
+        update-types: [minor, patch]
