@@ -8,6 +8,7 @@ void main() {
     expect(crewProblemForCode('RD004'), CrewProblem.codeNotFound);
     expect(crewProblemForCode('RD005'), CrewProblem.codeExpired);
     expect(crewProblemForCode('RD006'), CrewProblem.notAMember);
+    expect(crewProblemForCode('RD014'), CrewProblem.tooManyCodeTries);
     expect(crewProblemForCode('23514'), CrewProblem.nameRefused);
   });
 

@@ -7,6 +7,7 @@ import 'package:rounds/features/crew/crew_failure.dart';
 import 'package:rounds/features/crew/crew_group.dart';
 import 'package:rounds/features/crew/group_invite.dart';
 import 'package:rounds/features/crew/supabase_crew_repository.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../support/fake_postgrest.dart';
 
@@ -42,11 +43,26 @@ void main() {
       expect(request.query['select'], 'group_id');
       expect(request.query['user_id'], 'eq.$sam');
       expect(request.query['left_at'], 'is.null');
+      // A list of at most one, not `.maybeSingle()`, so an error keeps its
+      // SQLSTATE.
+      expect(request.query['limit'], '1');
     });
 
     test('is null with no group', () async {
       server.answer = (_) => (status: 200, body: []);
       expect(await crew.myGroupId(sam), isNull);
+    });
+
+    test('a refused read keeps its SQLSTATE, not its HTTP status', () async {
+      server.answer = (_) => postgrestError(
+        '42501',
+        status: 401,
+        message: 'permission denied for table memberships',
+      );
+      await expectLater(
+        crew.myGroupId(sam),
+        throwsA(isA<PostgrestException>().having((e) => e.code, 'code', '42501')),
+      );
     });
   });
 
@@ -169,9 +185,19 @@ void main() {
       },
     );
 
+    test('a code no invite has answers null, which is codeNotFound', () async {
+      // `join_group` returns null for it, so the miss it records stays.
+      server.answer = (_) => (status: 200, body: null);
+      await expectLater(
+        crew.joinGroup('K7Q2XN'),
+        failsWith(CrewProblem.codeNotFound),
+      );
+    });
+
     for (final (code, problem) in [
       ('RD004', CrewProblem.codeNotFound),
       ('RD005', CrewProblem.codeExpired),
+      ('RD014', CrewProblem.tooManyCodeTries),
       ('RD003', CrewProblem.alreadyInGroup),
       ('RD002', CrewProblem.noProfile),
       ('42501', CrewProblem.unreachable),

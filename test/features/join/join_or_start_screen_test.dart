@@ -259,6 +259,19 @@ void main() {
       expect(under(codeField, strings.joinNoProfile), findsOneWidget);
     });
 
+    testWidgets('too many wrong codes gets its own line, in the same danger '
+        'look, and the code stays to fix', (tester) async {
+      final world = await openJoin(tester);
+      world.crew.joinFailure = const CrewFailure(CrewProblem.tooManyCodeTries);
+      await typeInto(tester, codeField, liveCode);
+      await tapMain(tester);
+
+      expect(under(codeField, strings.joinCodeTooManyTries), findsOneWidget);
+      expect(ringIsDanger(tester, codeField), isTrue);
+      expect(textIn(tester, codeField), liveCode);
+      expect(world.crew.groupOf(taylor.id), isNull);
+    });
+
     testWidgets('out of reach: a toast says so, the code stays, and Retry '
         'joins', (tester) async {
       final world = await openJoin(tester);

@@ -19,6 +19,12 @@ class _FakeAuth implements AuthService {
   @override
   Stream<SignedInPerson?> get changes => _changes.stream;
 
+  @override
+  bool get lapsed => false;
+
+  @override
+  Stream<bool> get lapsedChanges => const Stream.empty();
+
   void emit(SignedInPerson? person) {
     current = person;
     _changes.add(person);

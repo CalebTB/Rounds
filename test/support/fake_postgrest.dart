@@ -34,12 +34,14 @@ Answer postgrestError(String code, {int status = 400, String message = ''}) => (
 
 /// A stand-in for Supabase's REST API on this computer, for testing a
 /// repository's requests and how it reads the answers, with no database.
+/// It stands in for Supabase Auth too (`fake_supabase_auth.dart`).
 ///
 /// Each request is recorded in [seen] and answered by [answer], which
 /// the test sets. Use it from plain `test`s only: a widget test blocks
 /// real sockets.
 class FakePostgrest {
-  FakePostgrest._(this._server) {
+  FakePostgrest._(this._server)
+    : url = 'http://${_server.address.host}:${_server.port}' {
     _server.listen(_handle);
   }
 
@@ -53,8 +55,12 @@ class FakePostgrest {
   Answer Function(SeenRequest request) answer = (_) =>
       (status: 201, body: null);
 
+  /// Where the fake server listens. Supabase Auth's requests go to
+  /// `$url/auth/v1`.
+  final String url;
+
   late final SupabaseClient client = SupabaseClient(
-    'http://${_server.address.host}:${_server.port}',
+    url,
     'test-publishable-key',
     authOptions: const AuthClientOptions(autoRefreshToken: false),
   );
@@ -71,6 +77,9 @@ class FakePostgrest {
     final reply = answer(seenNow);
     request.response.statusCode = reply.status;
     request.response.headers.contentType = ContentType.json;
+    // As Supabase answers, so Supabase Auth's client reads an error's
+    // `code` from the body.
+    request.response.headers.set('x-supabase-api-version', '2024-01-01');
     if (reply.body != null) request.response.write(jsonEncode(reply.body));
     await request.response.close();
   }

@@ -12,4 +12,8 @@ abstract final class Hairlines {
   /// The coral bar along the bottom of an Undo toast (Toast README, "A
   /// 3px coral bar").
   static const double drain = 3;
+
+  /// The caret in the code box being typed in (Motion 4 · Code entry,
+  /// `.m-caret`, `width: 2px`).
+  static const double caret = 2;
 }

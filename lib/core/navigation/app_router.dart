@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,8 +7,15 @@ import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
+import '../../features/sign_in/code_screen.dart';
+import '../../features/sign_in/code_sent.dart';
+import '../../features/sign_in/email_screen.dart';
+import '../../features/sign_in/sign_in_kind.dart';
+import '../../features/sign_in/signed_out_screen.dart';
+import '../../features/sign_in/welcome_screen.dart';
+import '../auth/auth_providers.dart';
+import '../auth/session_lapse.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
-import '../setup/setup_gate.dart';
 import '../setup/setup_screen.dart';
 import '../setup/setup_stage.dart';
 import '../widgets/widgets.dart';
@@ -18,6 +26,7 @@ import 'auth_redirect.dart';
 import 'fade_page.dart';
 import 'push_page.dart';
 import 'rise_page.dart';
+import 'route_gate.dart';
 import 'setup_redirect.dart';
 
 /// The places the setup gate sends a signed-in person.
@@ -29,39 +38,81 @@ const _setupPlaces = SetupPlaces(
   home: AppRoutes.home,
 );
 
-/// The app's routes: "Sign in as" while signed out; then Your profile and
-/// Join or start a group until the person has both, outside the tabs; then
-/// the tabs. It follows sign-in, sign-out and the setup gate on its own.
+/// The app's routes: Welcome and the sign-in screens while signed out,
+/// "You've been signed out" after a lapse; then Your profile and Join or
+/// start a group until the person has both, outside the tabs; then the
+/// tabs. It follows sign-in, sign-out, the lapse and the setup gate on its
+/// own, through one value (`routeGateProvider`).
+///
+/// "Sign in as" is a route only in development and profile builds
+/// (decision 11): `kReleaseMode` is a constant, so a release build keeps
+/// neither the route nor the screen.
 final routerProvider = Provider<GoRouter>((ref) {
-  final stage = ValueNotifier(SetupStage.signedOut);
+  final gate = ValueNotifier(
+    const RouteGate(
+      session: SessionState.signedOut,
+      stage: SetupStage.signedOut,
+    ),
+  );
   ref.listen(
-    setupStageProvider,
-    (_, next) => stage.value = next,
+    routeGateProvider,
+    (_, next) => gate.value = next,
     fireImmediately: true,
   );
+  final signInAs = !kReleaseMode && ref.read(signInAsOfferedProvider);
 
   final router = GoRouter(
     initialLocation: appTabs.first.path,
-    refreshListenable: stage,
+    refreshListenable: gate,
     redirect: (context, state) {
       final location = state.matchedLocation;
-      return authRedirect(
-            signedIn: stage.value != SetupStage.signedOut,
-            location: location,
-            signInPath: AppRoutes.signInAs,
-            homePath: appTabs.first.path,
-          ) ??
-          setupRedirect(
-            stage: stage.value,
-            location: location,
-            places: _setupPlaces,
-          );
+      final now = gate.value;
+      final auth = authRedirect(
+        session: now.session,
+        location: location,
+        homePath: appTabs.first.path,
+        signInAsOffered: signInAs,
+        landing: now.landing,
+      );
+      // Before sign-in, or while a sign-in lands, the setup gate waits.
+      if (auth != null || AppRoutes.beforeSignIn(location)) return auth;
+      return setupRedirect(
+        stage: now.stage,
+        location: location,
+        places: _setupPlaces,
+      );
     },
     routes: [
       GoRoute(
-        path: AppRoutes.signInAs,
+        path: AppRoutes.welcome,
+        pageBuilder: (context, state) => fadePage(state, const WelcomeScreen()),
+        routes: [
+          // Continue with email and Log in push their screen over Welcome,
+          // and Send code pushes Check your email over that (Motion 10).
+          GoRoute(
+            path: AppRoutes.signInSegment,
+            pageBuilder: (context, state) =>
+                pushPage(state, const EmailScreen(kind: SignInKind.signIn)),
+            routes: [_codeRoute()],
+          ),
+          GoRoute(
+            path: AppRoutes.logInSegment,
+            pageBuilder: (context, state) =>
+                pushPage(state, const EmailScreen(kind: SignInKind.logIn)),
+            routes: [_codeRoute()],
+          ),
+          if (signInAs)
+            GoRoute(
+              path: AppRoutes.signInAsSegment,
+              pageBuilder: (context, state) =>
+                  pushPage(state, const SignInAsScreen()),
+            ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.signedOut,
         pageBuilder: (context, state) =>
-            pushPage(state, const SignInAsScreen()),
+            fadePage(state, const SignedOutScreen()),
       ),
       GoRoute(
         path: AppRoutes.setup,
@@ -124,7 +175,23 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   ref.onDispose(() {
     router.dispose();
-    stage.dispose();
+    gate.dispose();
   });
   return router;
 });
+
+/// Check your email, under Sign in or Log in. The address and when its
+/// code went come in the query (`CodeSent.query`); without them it goes
+/// back to the email.
+GoRoute _codeRoute() => GoRoute(
+  path: AppRoutes.codeSegment,
+  redirect: (context, state) {
+    if (CodeSent.fromQuery(state.uri.queryParameters) != null) return null;
+    final location = state.matchedLocation;
+    return location.substring(0, location.lastIndexOf('/'));
+  },
+  pageBuilder: (context, state) => pushPage(
+    state,
+    CodeScreen(sent: CodeSent.fromQuery(state.uri.queryParameters)!),
+  ),
+);

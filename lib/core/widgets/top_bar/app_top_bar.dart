@@ -9,10 +9,10 @@ import 'top_bar_back.dart';
 import 'top_bar_back_arrow.dart';
 import 'top_bar_text_button.dart';
 
-enum _Form { home, tabRoot, pushed, form, steps }
+enum _Form { home, tabRoot, pushed, form, steps, back, brand }
 
 /// The bar at the top of every screen, in its four forms (TopBar README),
-/// and the setup steps' bar:
+/// the setup steps' bar, and the sign-in screens' two bars:
 /// at least `top-bar` tall, under the status bar, on `bg` with no line.
 ///
 /// Actions are icon buttons (`AppIconButton`), or the avatar on Home.
@@ -97,6 +97,35 @@ class AppTopBar extends StatelessWidget {
        actionLabel = null,
        onAction = null;
 
+  /// A sign-in step (MvpEmail, MvpLogin, MvpCode): the bare back chevron
+  /// on the left, lined up with the screen's `space-6` margin, and nothing
+  /// else. [backTo] names where it goes, for the screen reader.
+  const AppTopBar.back({
+    super.key,
+    required VoidCallback this.onBack,
+    String? backTo,
+  }) : _form = _Form.back,
+       title = backTo,
+       actions = const [],
+       onCancel = null,
+       actionLabel = null,
+       onAction = null,
+       step = null,
+       total = null;
+
+  /// A screen of its own before anyone is signed in (MvpSysSignedOut): the
+  /// mark and the wordmark in the middle, and nothing else.
+  const AppTopBar.brand({super.key})
+    : _form = _Form.brand,
+      title = null,
+      actions = const [],
+      onBack = null,
+      onCancel = null,
+      actionLabel = null,
+      onAction = null,
+      step = null,
+      total = null;
+
   final _Form _form;
   final String? title;
   final List<Widget> actions;
@@ -117,10 +146,11 @@ class AppTopBar extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          // A setup step's back target sits `space-3` in, so its chevron
-          // lines up with the screen's `space-6` margin (MvpGroup).
+          // A setup or sign-in step's back target sits `space-3` in, so its
+          // chevron lines up with the screen's `space-6` margin (MvpGroup,
+          // MvpEmail).
           padding: EdgeInsets.symmetric(
-            horizontal: _form == _Form.steps
+            horizontal: _form == _Form.steps || _form == _Form.back
                 ? AppSpacing.space3
                 : AppSpacing.space4,
           ),
@@ -194,6 +224,13 @@ class AppTopBar extends StatelessWidget {
             ConstrainedBox(constraints: side),
           ],
         );
+      case _Form.back:
+        return Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TopBarBackArrow(onBack: onBack!, parent: title),
+        );
+      case _Form.brand:
+        return Center(child: BrandLockup(ground: c.bg));
       case _Form.form:
         final action = actionLabel;
         return FormBarRow(

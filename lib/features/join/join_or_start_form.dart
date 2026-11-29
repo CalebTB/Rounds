@@ -7,7 +7,7 @@ enum JoinField { code, groupName }
 
 /// Why a typed code didn't get the person in, said under the code field.
 enum CodeProblem {
-  /// No invite has that code (RD004): the board's mistyped-code line.
+  /// No invite has that code: the board's mistyped-code line.
   notFound,
 
   /// The code's invite expired or was replaced (RD005).
@@ -18,6 +18,10 @@ enum CodeProblem {
 
   /// The person's profile isn't saved yet (RD002).
   noProfile,
+
+  /// Too many wrong codes in the last hour (RD014). No board draws it, so
+  /// it is said as the others are.
+  tooManyTries,
 }
 
 /// Why a typed group name didn't start a group, said under its field.

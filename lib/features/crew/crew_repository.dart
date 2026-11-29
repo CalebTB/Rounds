@@ -5,6 +5,9 @@ import 'group_invite.dart';
 /// the server functions behind them.
 abstract interface class CrewRepository {
   /// The id of the group [personId] is an active member of, or null.
+  ///
+  /// A refused read throws the server's error with its SQLSTATE as its
+  /// code.
   Future<String?> myGroupId(String personId);
 
   /// The group with its active members in the order they joined. Only its
@@ -27,7 +30,8 @@ abstract interface class CrewRepository {
   /// its own codes.
   ///
   /// Throws a [CrewFailure]: codeNotFound, codeExpired, alreadyInGroup,
-  /// noProfile or unreachable.
+  /// noProfile, tooManyCodeTries (after 10 wrong codes in an hour) or
+  /// unreachable.
   Future<String> joinGroup(String code);
 
   /// The group's live invite, or a fresh one good for 7 days when there is

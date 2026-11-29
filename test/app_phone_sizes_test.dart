@@ -99,6 +99,13 @@ void main() {
           phone: phone,
           textScale: scale,
         );
+        // Welcome's quiet link, in a development build (decision 11).
+        await tester.ensureVisible(
+          find.text(strings.welcomeSignInAsTestPerson),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(strings.welcomeSignInAsTestPerson));
+        await tester.pumpAndSettle();
         expectTextScale(tester, SignInAsScreen, scale);
         expect(tester.takeException(), isNull);
 

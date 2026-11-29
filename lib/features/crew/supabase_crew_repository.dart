@@ -23,15 +23,19 @@ class SupabaseCrewRepository implements CrewRepository {
   /// a non-member reading a group gets.
   static const _noRow = 'PGRST116';
 
+  /// Read as a list of at most one, not `.maybeSingle()`: postgrest-dart
+  /// replaces an error on such a read with one whose code is the HTTP
+  /// status, so a refused read's SQLSTATE would be lost (Sprint 4,
+  /// decision 12).
   @override
   Future<String?> myGroupId(String personId) async {
-    final row = await _client
+    final rows = await _client
         .from(_memberships)
         .select('group_id')
         .eq('user_id', personId)
         .isFilter('left_at', null)
-        .maybeSingle();
-    return row?['group_id'] as String?;
+        .limit(1);
+    return rows.isEmpty ? null : rows.single['group_id'] as String;
   }
 
   @override
@@ -91,10 +95,16 @@ class SupabaseCrewRepository implements CrewRepository {
     () => _client.rpc<String>('start_group', params: {'group_name': name}),
   );
 
+  /// `join_group` answers null for a code no invite has, so the miss it
+  /// records isn't rolled back by an error (Sprint 4).
   @override
-  Future<String> joinGroup(String code) => _call(
-    () => _client.rpc<String>('join_group', params: {'invite_code': code}),
-  );
+  Future<String> joinGroup(String code) async {
+    final groupId = await _call(
+      () => _client.rpc<String?>('join_group', params: {'invite_code': code}),
+    );
+    if (groupId == null) throw const CrewFailure(CrewProblem.codeNotFound);
+    return groupId;
+  }
 
   @override
   Future<GroupInvite> invite(String groupId) => _call(() async {

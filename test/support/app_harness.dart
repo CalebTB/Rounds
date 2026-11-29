@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/app.dart';
 import 'package:rounds/core/auth/auth_providers.dart';
+import 'package:rounds/core/auth/sign_in_method.dart';
 import 'package:rounds/core/clock/clock.dart';
 import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/clock/phone_time_zone.dart';
@@ -11,6 +12,7 @@ import 'package:rounds/core/config/limits_providers.dart';
 import 'package:rounds/core/ids/id_maker.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
 import 'package:rounds/core/links/link_providers.dart';
+import 'package:rounds/core/mail/mail_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
@@ -22,10 +24,12 @@ import 'package:rounds/l10n/generated/app_localizations.dart';
 import 'fake_auth.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
+import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_link_opener.dart';
+import 'fake_mail_app_opener.dart';
 import 'fake_profile_repository.dart';
 import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
@@ -88,7 +92,11 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// [ids], or a [FakeIdMaker] of the test's own seeded ones.
 ///
 /// Secret Santa reads [santa], when given, and links open in [links]
-/// (`FakeLinkOpener`).
+/// (`FakeLinkOpener`). The sign-in screens send and check codes through
+/// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
+/// [mail]. With [signInAsOffered] false the app is as a release build
+/// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
+/// the app config's.
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
@@ -96,6 +104,10 @@ Future<void> pumpApp(
   WidgetTester tester, {
   required FakeAuth auth,
   FakeSignInAs? signInAs,
+  FakeEmailCodeSignIn? emailSignIn,
+  FakeMailAppOpener? mail,
+  bool signInAsOffered = true,
+  List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
@@ -115,6 +127,10 @@ Future<void> pumpApp(
     appOnFakes(
       auth: auth,
       signInAs: signInAs,
+      emailSignIn: emailSignIn,
+      mail: mail,
+      signInAsOffered: signInAsOffered,
+      signInMethods: signInMethods,
       profiles: profiles,
       crew: crew,
       events: events,
@@ -152,6 +168,10 @@ void usePhone(WidgetTester tester, Phone phone) {
 Widget appOnFakes({
   required FakeAuth auth,
   FakeSignInAs? signInAs,
+  FakeEmailCodeSignIn? emailSignIn,
+  FakeMailAppOpener? mail,
+  bool signInAsOffered = true,
+  List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
@@ -175,6 +195,13 @@ Widget appOnFakes({
     overrides: [
       authServiceProvider.overrideWithValue(auth),
       signInAsProvider.overrideWithValue(signInAs ?? FakeSignInAs()),
+      signInAsOfferedProvider.overrideWithValue(signInAsOffered),
+      emailCodeSignInProvider.overrideWithValue(
+        emailSignIn ?? FakeEmailCodeSignIn(),
+      ),
+      mailAppOpenerProvider.overrideWithValue(mail ?? FakeMailAppOpener()),
+      if (signInMethods != null)
+        signInMethodsProvider.overrideWithValue(signInMethods),
       profileRepositoryProvider.overrideWithValue(
         profiles ?? FakeProfileRepository.everyone(),
       ),

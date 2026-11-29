@@ -440,6 +440,10 @@
   "@joinCodeExpired": {
     "description": "Join or start a group: the error under a code that has expired or was replaced (Sprint 1 note, approved wording)."
   },
+  "joinCodeTooManyTries": "Too many wrong codes. Try again in an hour.",
+  "@joinCodeTooManyTries": {
+    "description": "Join or start a group: the error under the code after 10 wrong codes in an hour (RD014, Sprint 4 decision 5). No board draws it; said as the other code errors are. Wording not yet approved."
+  },
   "joinAlreadyInGroup": "You’re already in another group, so you can’t join this one.",
   "@joinAlreadyInGroup": {
     "description": "Join or start a group: the error under the code when the person is already in a group (one group per person)."
@@ -1877,5 +1881,199 @@
   "santaHostNotInGroup": "One of them isn’t in the group any more.",
   "@santaHostNotInGroup": {
     "description": "Secret Santa host setup: the problem toast when a pair names someone who left (RD013). Retry reads the Secret Santa again."
+  },
+  "welcomeLine": "Plans, birthdays and who owes who, for your whole crew in one place.",
+  "@welcomeLine": {
+    "description": "Welcome: the line under the wordmark (MvpWelcome)."
+  },
+  "welcomeContinueWithEmail": "Continue with email",
+  "@welcomeContinueWithEmail": {
+    "description": "Welcome: the main button; it opens Sign in (MvpWelcome)."
+  },
+  "welcomeContinueWithApple": "Continue with Apple",
+  "@welcomeContinueWithApple": {
+    "description": "Welcome: Sign in with Apple's button, shown only once the app config switches Apple on (Sprint 4, decision 2). The words are MvpWelcome's; the build must use Apple's own button."
+  },
+  "welcomeContinueWithGoogle": "Continue with Google",
+  "@welcomeContinueWithGoogle": {
+    "description": "Welcome: Google sign-in's button, shown only once the app config switches Google on (Sprint 4, decision 2). No board draws it. Wording not yet approved."
+  },
+  "welcomeLogIn": "Log in",
+  "@welcomeLogIn": {
+    "description": "Welcome: the quiet button under the others; it opens Log in (MvpWelcome)."
+  },
+  "welcomeSignInAsTestPerson": "Sign in as a test person",
+  "@welcomeSignInAsTestPerson": {
+    "description": "Development and profile builds only: the quiet link under Welcome's buttons that opens the Sign in as list (Sprint 4, decision 11). Friends never see it. No board draws it. Wording not yet approved."
+  },
+  "signInTitle": "What’s your email?",
+  "@signInTitle": {
+    "description": "Sign in: the heading (MvpEmail)."
+  },
+  "signInNote": "We’ll send a 6-digit code to sign you in. No password to remember.",
+  "@signInNote": {
+    "description": "// Sprint 13: link. Sign in: the line under the heading. MvpEmail says “We’ll send a link and a 6-digit code to sign you in. No password to remember.”; until the link comes it says code only (Sprint 4, decision 1). Wording not yet approved."
+  },
+  "logInTitle": "Welcome back",
+  "@logInTitle": {
+    "description": "Log in: the heading (MvpLogin)."
+  },
+  "logInNote": "Enter the email you signed up with and we’ll send a code.",
+  "@logInNote": {
+    "description": "// Sprint 13: link. Log in: the line under the heading. MvpLogin says “…and we’ll send a link and a code.”; until the link comes it says a code only (Sprint 4, decision 1). Wording not yet approved."
+  },
+  "signInEmailLabel": "Email",
+  "@signInEmailLabel": {
+    "description": "Sign in and Log in: the email field's label (MvpEmail)."
+  },
+  "signInSendCode": "Send code",
+  "@signInSendCode": {
+    "description": "// Sprint 13: link. Sign in and Log in: the main button. The boards say “Send link”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved."
+  },
+  "signInSendingCode": "Sending code",
+  "@signInSendingCode": {
+    "description": "// Sprint 13: link. Sign in and Log in: the main button while the code is being sent. No board draws it. Wording not yet approved."
+  },
+  "signInInvalidEmail": "That email is missing its ending, like .com.",
+  "@signInInvalidEmail": {
+    "description": "Sign in and Log in: the error under an address that can't be one (MvpEmailError)."
+  },
+  "signInTooManyTries": "Too many tries. Wait a couple of minutes, then ask for a new code.",
+  "@signInTooManyTries": {
+    "description": "// Sprint 13: link. Sign in, Log in and Check your email: the line when Supabase is limiting sign-in. MvpEmailLimit ends “…then ask for a new link.”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved."
+  },
+  "signInTryAgainIn": "Try again in {time}",
+  "@signInTryAgainIn": {
+    "description": "Sign in, Log in and Check your email: the main button while too many tries waits, counting down in minutes and seconds (MvpEmailLimit, “Try again in 1:54”).",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:54"
+      }
+    }
+  },
+  "signInSendFailed": "Couldn’t send the code. Check your connection and try again.",
+  "@signInSendFailed": {
+    "description": "// Sprint 13: link. Sign in, Log in and Check your email: the problem toast when the code couldn't be sent, no connection included (Foundations states). Retry sends it again. No board draws it. Wording not yet approved."
+  },
+  "signInPasswordLabel": "Password",
+  "@signInPasswordLabel": {
+    "description": "Sign in and Log in: the password field, for Apple's reviewer's address only (Sprint 4, decision 10). No board draws it. Wording not yet approved."
+  },
+  "signInWithPassword": "Sign in",
+  "@signInWithPassword": {
+    "description": "Sign in and Log in: the main button once the password field shows, for Apple's reviewer only (decision 10). No board draws it. Wording not yet approved."
+  },
+  "signInSigningIn": "Signing in",
+  "@signInSigningIn": {
+    "description": "Sign in and Log in: the password step's main button while it signs in (decision 10). No board draws it. Wording not yet approved."
+  },
+  "signInWrongPassword": "That password isn’t right. Check it and try again.",
+  "@signInWrongPassword": {
+    "description": "Sign in and Log in: the error under a wrong password, for Apple's reviewer only (decision 10). No board draws it. Wording not yet approved."
+  },
+  "signInPasswordFailed": "Couldn’t sign in. Check your connection and try again.",
+  "@signInPasswordFailed": {
+    "description": "Sign in and Log in: the problem toast when the reviewer's password sign-in couldn't reach the server (decision 10). Retry signs in again. No board draws it. Wording not yet approved."
+  },
+  "codeTitle": "Check your email",
+  "@codeTitle": {
+    "description": "Check your email: the heading (MvpCode)."
+  },
+  "codeNote": "We sent a 6-digit code to {email}. Type it below.",
+  "@codeNote": {
+    "description": "// Sprint 13: link. Check your email: the line under the heading, the address in body-strong. MvpCode says “We sent a link and a 6-digit code to {email}. Tap the link on this phone, or type the code.”; until the link comes it names the code only (Sprint 4, decision 1). Wording not yet approved.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "caleb@example.com"
+      }
+    }
+  },
+  "codeLabel": "6-digit code",
+  "@codeLabel": {
+    "description": "Check your email: what a screen reader calls the code field (MvpCode's aria-label)."
+  },
+  "codeHelp": "Nothing yet? Check your spam folder.",
+  "@codeHelp": {
+    "description": "Check your email: the line under the code boxes (MvpCode)."
+  },
+  "codeResendIn": "You can ask for a new one in {time}.",
+  "@codeResendIn": {
+    "description": "Check your email: after codeHelp on the same line while a new code can't be sent yet, counting down in minutes and seconds (MvpCode, “0:24”).",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "1:54"
+      }
+    }
+  },
+  "codeChecking": "Checking the code",
+  "@codeChecking": {
+    "description": "Check your email: the line beside the loader while a code takes a moment to check (Motion 4)."
+  },
+  "codeAccepted": "That’s the one. Signing you in.",
+  "@codeAccepted": {
+    "description": "Check your email: the line beside the tick once the code matches (Motion 4)."
+  },
+  "codeWrong": "That code didn’t match. Check the email and try again.",
+  "@codeWrong": {
+    "description": "Check your email: the error under a code that didn't match (MvpCodeWrong)."
+  },
+  "codeOpenMailApp": "Open mail app",
+  "@codeOpenMailApp": {
+    "description": "Check your email: the button that opens the phone's mail app (MvpCode)."
+  },
+  "codeOpenMailAppFailed": "Couldn’t open a mail app. Open your email from the home screen.",
+  "@codeOpenMailAppFailed": {
+    "description": "Check your email: the problem toast when the phone has no mail app Open mail app can open. Retry tries again. No board draws it. Wording not yet approved."
+  },
+  "codeUseDifferentEmail": "Use a different email",
+  "@codeUseDifferentEmail": {
+    "description": "Check your email: the quiet button that goes back to the email (MvpCode)."
+  },
+  "codeSendNew": "Send a new code",
+  "@codeSendNew": {
+    "description": "Check your email: the button that sends a fresh code (MvpCodeWrong, MvpCodeExpired), and on MvpCode once the countdown has run out."
+  },
+  "codeSendingNew": "Sending a new code",
+  "@codeSendingNew": {
+    "description": "Check your email: Send a new code while it sends. No board draws it. Wording not yet approved."
+  },
+  "codeCheckFailed": "Couldn’t check the code. Check your connection and try again.",
+  "@codeCheckFailed": {
+    "description": "Check your email: the problem toast when the code couldn't be checked, no connection included (Foundations states). Retry checks the same code again. No board draws it. Wording not yet approved."
+  },
+  "codeExpiredTitle": "That code has expired",
+  "@codeExpiredTitle": {
+    "description": "Check your email: the heading once the code has run out (MvpCodeExpired)."
+  },
+  "codeExpiredNote": "Codes only last a short while. We can send a fresh one to {email}.",
+  "@codeExpiredNote": {
+    "description": "// Sprint 13: link. Check your email: the line under the expired heading, the address in body-strong. MvpCodeExpired says “Links and codes only last a short while…”; until the link comes it says codes (Sprint 4, decision 1). Wording not yet approved.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "caleb@example.com"
+      }
+    }
+  },
+  "signedOutTitle": "You’ve been signed out",
+  "@signedOutTitle": {
+    "description": "Signed out unexpectedly: the heading, shown when a session lapsed (MvpSysSignedOut; Sprint 4, decision 6)."
+  },
+  "signedOutMessage": "{appName} couldn’t keep you signed in on this phone. Your plans and balances are safe.",
+  "@signedOutMessage": {
+    "description": "Signed out unexpectedly: the line under the heading (MvpSysSignedOut).",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "signedOutSignInAgain": "Sign in again",
+  "@signedOutSignInAgain": {
+    "description": "Signed out unexpectedly: the button; it goes to Welcome (MvpSysSignedOut; Sprint 4, decision 6)."
   }
 }

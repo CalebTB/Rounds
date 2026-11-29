@@ -147,4 +147,29 @@ abstract final class ComponentAmounts {
   /// default size on the smallest phone the name has about 50 pt, a little
   /// over 2.5 times 17.
   static const double personTileNameRoom = 2.5;
+
+  /// A sign-in code has this many digits, one box each (MvpCode, six
+  /// boxes; screen build notes, set 1, "the 6-digit code"; Sprint 4,
+  /// decision 7).
+  static const int codeDigits = 6;
+
+  /// The alert before a wrong code's line, in points (MvpCodeWrong and
+  /// Motion 4, `width="14"`). The icon tokens stop at `icon-sm`, 18.
+  static const double codeAlertIcon = 14;
+
+  /// The check in the mint circle before a right code's line, in points
+  /// (Motion 4, `width="12"`). With `space-1` around it the circle is
+  /// Motion 4's `space-5`.
+  static const double codeTickIcon = 12;
+
+  /// The room the line under the code boxes keeps, so the buttons below
+  /// don't move as it changes from the hint to "Checking" to an error
+  /// (Motion 4, `min-height: calc(var(--space-8) + var(--space-1))`). The
+  /// line grows past it at large text sizes.
+  static const double codeLineMin = AppSpacing.space8 + AppSpacing.space1;
+
+  /// The mark on Welcome, in points (MvpWelcome, `width="168"`). The size
+  /// tokens stop at `avatar-lg`, 64. It is the brand, not reading text, so
+  /// it keeps its size at every text size, as the wordmark does.
+  static const double welcomeMark = 168;
 }

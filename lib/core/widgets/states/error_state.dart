@@ -16,7 +16,8 @@ import '../max_characters.dart';
 ///
 /// Pass [retrying] while the retry runs; the button shows the loader.
 ///
-/// [ErrorState.wayBack] is the same state where trying again can't help.
+/// [ErrorState.wayBack] is the same state where trying again can't help,
+/// and [ErrorState.action] where the way on is one main step.
 class ErrorState extends StatelessWidget {
   const ErrorState({
     super.key,
@@ -25,7 +26,8 @@ class ErrorState extends StatelessWidget {
     required VoidCallback this.onRetry,
     this.retrying = false,
   }) : backLabel = null,
-       onBack = null;
+       onBack = null,
+       _leads = false;
 
   /// When trying again can't help, as for an event that isn't there or
   /// can't be seen: it says so and offers the way back instead (ErrorState
@@ -39,7 +41,23 @@ class ErrorState extends StatelessWidget {
     required String this.backLabel,
     required VoidCallback this.onBack,
   }) : onRetry = null,
-       retrying = false;
+       retrying = false,
+       _leads = false;
+
+  /// When the way on is one main step rather than trying again, as Sign in
+  /// again on "You've been signed out" (MvpSysSignedOut): the button is
+  /// medium primary, [actionLabel], with no icon.
+  const ErrorState.action({
+    super.key,
+    required this.title,
+    required this.message,
+    required String actionLabel,
+    required VoidCallback onAction,
+  }) : backLabel = actionLabel,
+       onBack = onAction,
+       onRetry = null,
+       retrying = false,
+       _leads = true;
 
   /// What failed, in the person's words: "Couldn't load your events".
   final String title;
@@ -52,6 +70,9 @@ class ErrorState extends StatelessWidget {
   /// The way back's label and what it does, in place of Try again.
   final String? backLabel;
   final VoidCallback? onBack;
+
+  /// Whether [backLabel] is the way on, in primary, not a way back.
+  final bool _leads;
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +126,9 @@ class ErrorState extends StatelessWidget {
                 : AppButton(
                     label: back,
                     size: AppButtonSize.medium,
-                    tone: AppButtonTone.secondary,
+                    tone: _leads
+                        ? AppButtonTone.primary
+                        : AppButtonTone.secondary,
                     onPressed: onBack,
                   ),
           ),

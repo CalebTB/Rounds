@@ -3,6 +3,9 @@ import 'profile_draft.dart';
 /// The signed-in person's own profile.
 abstract interface class ProfileRepository {
   /// Whether [personId] has made their profile yet.
+  ///
+  /// A refused read throws the server's error with its SQLSTATE as its
+  /// code.
   Future<bool> hasProfile(String personId);
 
   /// Saves [personId]'s own profile, made for the first time or changed

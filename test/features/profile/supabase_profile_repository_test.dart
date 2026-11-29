@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/features/profile/profile_draft.dart';
 import 'package:rounds/features/profile/profile_repository.dart';
 import 'package:rounds/features/profile/supabase_profile_repository.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../support/fake_postgrest.dart';
 
@@ -30,6 +31,9 @@ void main() {
       expect(request.target, 'profiles');
       expect(request.query['select'], 'id');
       expect(request.query['id'], 'eq.$taylor');
+      // A list of at most one, not `.maybeSingle()`, so an error keeps its
+      // SQLSTATE.
+      expect(request.query['limit'], '1');
     });
 
     test('is true once the row is there', () async {
@@ -40,6 +44,18 @@ void main() {
         ],
       );
       expect(await profiles.hasProfile(taylor), isTrue);
+    });
+
+    test('a refused read keeps its SQLSTATE, not its HTTP status', () async {
+      server.answer = (_) => postgrestError(
+        '42501',
+        status: 401,
+        message: 'permission denied for table profiles',
+      );
+      await expectLater(
+        profiles.hasProfile(taylor),
+        throwsA(isA<PostgrestException>().having((e) => e.code, 'code', '42501')),
+      );
     });
   });
 

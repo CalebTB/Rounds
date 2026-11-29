@@ -42,3 +42,19 @@ abstract final class MatchTiming {
 abstract final class WishTiming {
   static const Duration saveAfter = Duration(seconds: 1);
 }
+
+/// How long an emailed sign-in code lasts and when another can be asked
+/// for (Sprint 4, decision 7), and how long "too many tries" waits when
+/// Supabase names no wait (decision 8, as `MvpEmailLimit` counts down).
+/// Supabase Auth's own settings (`otp_expiry`, the email's `max_frequency`)
+/// must say the same.
+abstract final class SignInTiming {
+  static const Duration codeLasts = Duration(minutes: 10);
+  static const Duration resendAfter = Duration(seconds: 60);
+  static const Duration tooManyTriesWait = Duration(minutes: 2);
+
+  /// How often a wait counts down on screen: "Try again in 1:54"
+  /// (MvpEmailLimit), "You can ask for a new one in 0:24" (MvpCode). The
+  /// boards count in whole seconds.
+  static const Duration countdownTick = Duration(seconds: 1);
+}

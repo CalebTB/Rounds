@@ -7,6 +7,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/home/home_screen.dart';
+import 'package:rounds/features/sign_in/welcome_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
@@ -50,6 +51,19 @@ Future<FakeAuth> openSignOutSheet(WidgetTester tester) async {
   return auth;
 }
 
+/// Signed out on Welcome, then its "Sign in as a test person" link, as in
+/// a development build (decision 11).
+Future<void> openTheList(
+  WidgetTester tester, {
+  required FakeAuth auth,
+  FakeSignInAs? signInAs,
+}) async {
+  await pumpApp(tester, auth: auth, signInAs: signInAs);
+  expect(find.byType(WelcomeScreen), findsOneWidget);
+  await tester.tap(find.text(strings.welcomeSignInAsTestPerson));
+  await tester.pumpAndSettle();
+}
+
 /// Checks the "Sign in as" list is showing, with all seven people.
 void expectTheList() {
   expect(find.byType(SignInAsScreen), findsOneWidget);
@@ -61,10 +75,9 @@ void expectTheList() {
 }
 
 void main() {
-  testWidgets('signed out, the app shows Sign in as with all seven people', (
-    tester,
-  ) async {
-    await pumpApp(tester, auth: FakeAuth.signedOut());
+  testWidgets('signed out, Welcome links to Sign in as, with all seven '
+      'people', (tester) async {
+    await openTheList(tester, auth: FakeAuth.signedOut());
 
     expectTheList();
     expect(find.byType(AppListRow), findsNWidgets(testPeople.length));
@@ -72,10 +85,10 @@ void main() {
   });
 
   testWidgets('picking Jordan signs in as Jordan and opens Home as them, and '
-      'signing out returns to the list', (tester) async {
+      'signing out returns to Welcome', (tester) async {
     final auth = FakeAuth.signedOut();
     final signInAs = FakeSignInAs();
-    await pumpApp(tester, auth: auth, signInAs: signInAs);
+    await openTheList(tester, auth: auth, signInAs: signInAs);
 
     await tester.tap(nameOf(jordan));
     await tester.pumpAndSettle();
@@ -106,7 +119,9 @@ void main() {
 
     auth.emit(null);
     await tester.pumpAndSettle();
-    expectTheList();
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(find.byType(SignInAsScreen), findsNothing);
+    expect(find.byType(HomeScreen), findsNothing);
   });
 
   testWidgets('Cancel closes the sheet and you stay signed in', (tester) async {
@@ -138,7 +153,7 @@ void main() {
     (tester) async {
       final auth = FakeAuth.signedOut();
       final signInAs = FakeSignInAs()..error = Exception('Supabase is down');
-      await pumpApp(tester, auth: auth, signInAs: signInAs);
+      await openTheList(tester, auth: auth, signInAs: signInAs);
 
       await tester.tap(nameOf(jordan));
       await tester.pumpAndSettle();
@@ -159,7 +174,7 @@ void main() {
   ) async {
     final auth = FakeAuth.signedOut();
     final signInAs = FakeSignInAs()..hold = Completer<void>();
-    await pumpApp(tester, auth: auth, signInAs: signInAs);
+    await openTheList(tester, auth: auth, signInAs: signInAs);
 
     // Two quick taps, before the list has redrawn.
     await tester.tap(nameOf(jordan));
