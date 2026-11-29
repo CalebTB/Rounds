@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'name_limits.dart';
+import 'santa_limits.dart';
 
 /// Reads the limits from the `app_config` table.
 class SupabaseLimitsRepository implements LimitsRepository {
@@ -17,6 +18,12 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _placeNameKey = 'place_name_max_length';
   static const _addressKey = 'address_max_length';
   static const _eventNoteKey = 'event_note_max_length';
+  static const _minPeopleKey = 'secret_santa_min_people';
+  static const _budgetMaxKey = 'secret_santa_budget_max_cents';
+  static const _wishNoteKey = 'wish_note_max_length';
+  static const _wishLinksKey = 'wish_links_max_count';
+  static const _linkNameKey = 'wish_link_name_max_length';
+  static const _linkUrlKey = 'wish_link_url_max_length';
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -40,6 +47,26 @@ class SupabaseLimitsRepository implements LimitsRepository {
       placeName: _count(values, _placeNameKey),
       address: _count(values, _addressKey),
       note: _count(values, _eventNoteKey),
+    );
+  }
+
+  @override
+  Future<SantaLimits> santaLimits() async {
+    final values = await _read(const [
+      _minPeopleKey,
+      _budgetMaxKey,
+      _wishNoteKey,
+      _wishLinksKey,
+      _linkNameKey,
+      _linkUrlKey,
+    ]);
+    return SantaLimits(
+      minPeople: _count(values, _minPeopleKey),
+      budgetMaxCents: _count(values, _budgetMaxKey),
+      note: _count(values, _wishNoteKey),
+      links: _count(values, _wishLinksKey),
+      linkName: _count(values, _linkNameKey),
+      linkUrl: _count(values, _linkUrlKey),
     );
   }
 

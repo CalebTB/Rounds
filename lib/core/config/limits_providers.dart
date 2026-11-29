@@ -5,6 +5,7 @@ import '../state/no_retry.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'name_limits.dart';
+import 'santa_limits.dart';
 import 'supabase_limits_repository.dart';
 
 final limitsRepositoryProvider = Provider<LimitsRepository>(
@@ -23,5 +24,14 @@ final nameLimitsProvider = FutureProvider<NameLimits>(
 /// still has the last word.
 final eventLimitsProvider = FutureProvider<EventLimits>(
   (ref) => ref.watch(limitsRepositoryProvider).eventLimits(),
+  retry: noAutomaticRetry,
+);
+
+/// Secret Santa's limits, for its screen, read once: the fewest people a
+/// draw takes, the largest gift limit and the wish list's. While they load,
+/// or if they couldn't be read, a field has no maximum and the server
+/// still has the last word.
+final santaLimitsProvider = FutureProvider<SantaLimits>(
+  (ref) => ref.watch(limitsRepositoryProvider).santaLimits(),
   retry: noAutomaticRetry,
 );
