@@ -28,7 +28,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 1. **Caleb reviews and merges** Sprint 1's pull request.
 2. **Caleb runs the phone steps** in `docs/sprints/sprint-1.md`, "Done-when checks", on the local stack or the live project, and marks Sprint 1 done if they pass. Anything they turn up is fixed on a new `sprint-1/<topic>` branch.
-3. **Start Sprint 2** · Events and RSVP with `/sprint 2`. The sprint note's last section lists its first three tasks. Sprint 2 also builds iPhone's date wheel (decision 31, Caleb, Nov 28): one wheel with month, day and year columns, for the event's day, and Your profile's birthday moves onto it on iPhone. The plan's Sprint 2 entry doesn't list it yet.
+3. **Start Sprint 2** · Events and RSVP with `/sprint 2`. The sprint note's last section lists its first three tasks. Sprint 2 also builds iPhone's date and time wheels (decision 31, Caleb, Nov 28): month, day and year for the event's day, hour, minute and AM/PM for its time, and Your profile's birthday moves onto the date wheel on iPhone. The plan's Sprint 2 entry doesn't list them yet.
 
 ## Open questions
 
@@ -37,8 +37,6 @@ Sprint 1's "Waiting on Caleb" list was settled as decisions 19 to 30 in `docs/sp
 From Sprint 1:
 
 - **The EmptyState README and `MvpCrewSolo` disagree** on the just-you empty state's spacing: `space-8` above and below, against no space above and `space-6` below. The build follows the board. Should the README win?
-- **The date wheel's text size** (decision 31): proposed to stop growing at the larger text sizes, as iPhone's own wheels do, since three columns can't fit at 3.1x. Confirm before Sprint 2 builds it. It also ends the month wheel's overlap at the largest text.
-- **The event's time on iPhone:** should it get the same kind of wheel (hour, minute, AM/PM)? Decision 31 covers dates only.
 - **Crew's small Invite draws a 16 pt plus on the boards;** the app uses `icon-sm` (18), so it is 2 pt wider. Should the small button's icon be `icon-sm`, or does it need a token of its own?
 - **Six Sprint 1 files were folded into shared components** without asking first (none was ever on `main`). The sprint note lists each one and where its job went. Caleb: fine as is?
 
@@ -99,7 +97,7 @@ From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 
 From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices made within the rules. The ones a later sprint must know:
 
-- **On iPhone every date is picked on one wheel** with month, day and year columns, in the phone's region order, with ‹ › and Done above it (decision 31). Sprint 2 builds it. Android keeps its own pickers. A birthday's Year column starts with "No year".
+- **On iPhone every date and time is picked on a wheel** (decision 31): month, day and year in the phone's region order, and hour, minute and AM/PM (or 24-hour, as the phone is set), with ‹ › and Done above. Their text stops growing at the larger sizes, as iPhone's own wheels do. Sprint 2 builds them. Android keeps its own pickers. A birthday's Year column starts with "No year".
 
 - **Nobody can read `profiles.birth_year`,** its owner included. Name your columns, because `select *` on `profiles` is refused. Sprint 11's edit form needs its own way to show the owner their year.
 - **Every SECURITY DEFINER function sets `search_path = pg_catalog, pg_temp`.** An empty search path still lets a caller's temporary types run as the owner (`supabase/tests/definer_search_path_test.sql`).
@@ -146,4 +144,4 @@ Decisions to carry back, so the docs and the repo agree:
   - Two step dots in December.
   - Join's field label is "Invite code" until the invite link comes.
 - **Screen build notes, set 1:** Join has no back arrow on a cold start (decision 17).
-- **Sprint plan, Sprint 2, and the build notes (decision 31):** on iPhone, dates are picked on one month, day and year wheel, for the event's day now and Your profile's birthday from Sprint 2. Decisions 5 and 23, Month from a list and Day and Year typed, now hold on Android only.
+- **Sprint plan, Sprint 2, and the build notes (decision 31):** on iPhone, dates are picked on one month, day and year wheel and times on an hour, minute and AM/PM wheel, for the event's day and time and, from Sprint 2, Your profile's birthday. The wheels' text stops growing at the larger sizes. Decisions 5 and 23, Month from a list and Day and Year typed, now hold on Android only.
