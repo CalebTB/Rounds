@@ -5,30 +5,39 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap, Sprint 0 and Sprint 1 are merged to `main`. Sprint 1's note is `docs/sprints/sprint-1.md`.
-  - **Sprint 2 · Events and RSVP,** finished in code on Nov 29, on `sprint-2/events-rsvp`, in a draft pull request (CalebTB/Rounds#4) for Caleb to mark ready and merge. Built:
-    - the database: `events`, `rsvps` and `secret_santa`, `create_event` and `update_event`, and 354 new access tests;
-    - the data layer, the phone's time zone and new ids behind interfaces;
-    - iPhone's date and time wheels, with Your profile's birthday on the date wheel; Android's own pickers, capped;
-    - Create and Edit event, Event detail with the RSVP (Motion 5), the Events tab, and Home's Up next, with Motion 14 from card to page;
-    - Reduce Motion keeping its length app-wide, the wheels' lag fixed, and CI split in four with every run finishing.
+  - Bootstrap and Sprints 0, 1 and 2 are merged to `main`. Their notes are in `docs/sprints/`.
+  - **Sprint 3 · Secret Santa,** finished in code on Nov 29, on `sprint-3/secret-santa`, in a draft pull request (CalebTB/Rounds#5) for Caleb to mark ready and merge. Built:
+    - the database: `ss_participants`, `ss_exclusions`, `ss_assignments` and `ss_wishes`, the draw as an exact matching that writes every pair or none, the gift limit and pairs through host functions, nothing changing after the draw, and 321 new access tests;
+    - the shared tiles (Motion 19), Motion 24's drawing ring and Motion 8's match card;
+    - the Secret Santa card on the event page, and the Secret Santa screen in its four states: before you answer, signed up with the wish list, host setup, and drawn;
+    - link tiles opening the phone's browser (`url_launcher`, approved);
+    - CI's docs-only rule fixed, the database lint, security advisors and a secret scan in CI, and Dependabot.
 
-    `docs/sprints/sprint-2.md` has the details, its 35 decisions and the phone steps.
-  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and, since Nov 29, Sprint 2's migration (Caleb's word, after a dry run). The security advisor flags nothing new. Pushing from an agent needs `--yes`: the CLI won't change production without it.
-- **Current sprint:** Sprint 2 · Events and RSVP, waiting on Caleb: the pull request, then the phone steps. Its last run, Nov 29:
-  - On CI, the full run of `ec6a32e`: Flutter 1,972 passed in four parts (2 skipped, with their reasons), the system time zone's tests in three zones, and `supabase test db` 656. Analyze, names, references and the Dart rules clean.
-  - Locally, against the local stack: the local-stack tests, 24.
-  - The iPhone 17 simulator, against the local stack: every Done-when line but the database-only one was walked.
-- **Sprint 1:** merged. Marking it done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-2.md`. The one before is `docs/sprints/sprint-1.md`.
+    `docs/sprints/sprint-3.md` has the details, its 27 decisions and the phone steps.
+  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and Sprint 2's migrations. **Sprint 3's isn't there yet:** it goes with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`.
+- **Current sprint:** Sprint 3 · Secret Santa, waiting on Caleb: the pull request, the migration on live if the phones use it, then the phone steps. Its last run, Nov 29:
+  - Locally: `supabase test db` 977, the local-stack Secret Santa test 13, `flutter test test/features/santa` 315, the full Flutter suite 2,326. Analyze, names, references and the Dart rules clean. Lint and the security advisors report nothing.
+  - On CI: every check green on the first full run of the branch, the new lint, advisor and secret-scan steps included.
+  - The iPhone 17 simulator, against the local stack, beside each board: every screen and state, the draw, the reveal, leaving and coming back, a link opening Safari, and the largest text.
+- **Sprints 1 and 2:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-3.md`. The one before is `docs/sprints/sprint-2.md`.
 
 ## Next three tasks
 
-1. **Caleb marks ready and merges** Sprint 2's pull request (CalebTB/Rounds#4).
-2. **Caleb runs the phone steps** in `docs/sprints/sprint-2.md`, "Steps on real phones", on the local stack or on live. He marks Sprint 2 done if they pass. Anything they turn up is fixed on a new `sprint-2/<topic>` branch.
-3. **Start Sprint 3** · Secret Santa with `/sprint 3`. The sprint note's last section lists its first three tasks, including the access audit's three notes for Sprint 3.
+1. **Caleb marks ready and merges** Sprint 3's pull request (CalebTB/Rounds#5), and approves or renames Sprint 3's new names (the sprint note's "Names added or changed").
+2. **Caleb runs the phone steps** in `docs/sprints/sprint-3.md`, "Steps on real phones", on the local stack, or on live once Sprint 3's migration is pushed there. He marks Sprint 3 done if they pass. Anything they turn up is fixed on a new `sprint-3/<topic>` branch. Sprint 2's phone steps are still his too.
+3. **Start Sprint 4** · Sign-in for real with `/sprint 4`. The Sprint 3 note's last section lists its first three tasks, with everything earlier sprints left for sign-in.
 
 ## Open questions
+
+From Sprint 3 (each is in `docs/sprints/sprint-3.md`):
+
+- **Sprint 3's new names:** ten functions and six `app_config` keys, already in `docs/names.json`. Approve, or rename with `/change-name`.
+- **Motion 24's ring** pulses in half-turn beats (`easeGlide`) where the board turns steadily on a linear curve, which has no token. Add a linear token, or keep the beats? (decision 21)
+- **The RSVP's tick:** `MvpSantaEvent` draws the event page's RSVP with a tick on the picked answer; `MvpEvent` and `MvpEventMenu` don't. The build follows the two without (decision 24).
+- **A friend who leaves after the draw** can no longer read whom they buy for (decision 13). Should they?
+- **The draw isn't uniform:** every allowed match comes up, not each equally often. Does that matter?
+- **Copy with no board** (decision 27): the errors, "None", "Nobody's in yet", "Someone who left" and the rest. Fine as written?
 
 From Sprint 2 (each is in `docs/sprints/sprint-2.md`):
 
@@ -66,7 +75,8 @@ Carried from bootstrap:
   - `flutter_localizations` and `intl` for the strings file;
   - `json_annotation` and `json_serializable` for models;
   - from Sprint 0, `flutter_svg` for the icons;
-  - from Sprint 1, `share_plus` for the phone's share sheet.
+  - from Sprint 1, `share_plus` for the phone's share sheet;
+  - from Sprint 3, `url_launcher` for opening a wish list's link in the phone's browser.
 - **The bundle ID** is the placeholder `com.example.rounds` until Sprint 4.
 - **The test people** are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
 - **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. Only `.env.live.json` exists today; the local stack's `.env.json` has to be made again, or the three values passed as `--dart-define` flags (the local key from `supabase status`, the local password `test-person-local`).
@@ -99,7 +109,7 @@ From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 - **Git:** nothing is pushed to `main`. Work is pushed to its own branch (`sprint-<n>/<topic>`) and reaches `main` through a pull request that Caleb merges (Caleb, Nov 28). `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
   - `.claude/hooks/pre_bash.py` enforces it. Before a command runs, it blocks a push that would update `main`, a commit on `main`, `gh pr create` from `main`, and `gh pr merge`.
   - It reads compound commands, `cd`, `git -C`, `bash -c` and git aliases. `scripts/selftest.py` covers each case.
-- **CI** (`.github/workflows/ci.yml`, Caleb, Nov 28): a push that changes only files under `docs/` and Markdown files runs the names and references checks and the Flutter tests that read `docs/` or `design/`, found by searching `test/` for those paths. Analyze, the rest of the suite and the database tests are skipped. Anything else, or a push the runner can't compare with the last one, runs everything. Every push's run finishes; a newer push no longer cancels an older one (Caleb, Nov 29). The Flutter tests run in four parts, one runner each.
+- **CI** (`.github/workflows/ci.yml`, Caleb, Nov 28): a push that changes only files under `docs/` and Markdown files runs the names and references checks and the Flutter tests that read `docs/` or `design/`, found by searching `test/` for those paths, but only when every check on the push before it passed (Nov 29); otherwise, or for anything else, or a push the runner can't compare with the last one, it runs everything. Every push's run finishes; a newer push no longer cancels an older one (Caleb, Nov 29). The Flutter tests run in four parts, one runner each. Since Sprint 3 the database job also runs `supabase db lint --fail-on error` and `supabase db advisors --type security --fail-on error`, the guards job runs a gitleaks secret scan, and Dependabot (`.github/dependabot.yml`) opens one grouped pull request a week for actions and pub packages, majors on their own.
 
 From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices made within the rules. The ones a later sprint must know:
 
@@ -132,11 +142,33 @@ From Sprint 2: decisions 1 to 35 in `docs/sprints/sprint-2.md`, plus the choices
 - **Wheels and forms:** a picker that fills a form goes through `pickEventDay`/`pickEventTime` (or `showBirthdayWheel`), inside a `WheelRoom`, opened from the row's own context. Only the parts of a page that read a form should listen to it.
 - **Motion 14 is `CardOpenRoute`/`CardOpener`,** not the `animations` package (removed). A card-opened page sits on the tab's navigator; don't call `GoRouterState.of` inside it.
 - **Reviewers and the access auditor run on Sonnet** (`model: sonnet` in their agent files).
-- **For Sprint 3, from the access audit:** refuse deleting a `secret_santa` row once `drawn_at` is set (Edit's switch and the host's direct delete); give `budget_cents` a write path and `drawn_at` only the draw's; a host who leaves keeps their event readable but nobody can edit it.
+
+From Sprint 3: decisions 1 to 27 in `docs/sprints/sprint-3.md`. The ones a later sprint must know:
+
+- **Nobody reads a Secret Santa pair but its giver,** the host included, enforced by `ss_assignments`' one policy. A wish list reads for its owner and, after the draw, their Santa. Any change to these tables reruns `/rls-audit` and `secret_santa_secrecy_test.sql`.
+- **Nothing changes after the draw:** answers, pairs, the gift limit and the Secret Santa switch are all refused with RD009. Only wish lists stay editable.
+- **New errors** RD009 to RD013; the next free code is RD014.
+- **Limits that change with a number** use `enforce_max_value`, the twin of Sprint 1's `enforce_max_length`.
+- **Person and short-list tiles** are `AppTileGrid` with `AppPickTile` (Motion 19). Repeats (Sprint 5) and reminder times (Sprint 11) reuse them.
+- **A paragraph whose widest word won't fit shrinks** (`WidestWordFits`, through `OneWordFits`) rather than breaking a word or taking a size-test exemption.
+- **Links open through `LinkOpener`** (`lib/core/links/`), http and https only.
+- **A face on a plum ground gets an `on-plum` ring** when its own colour is plum; nobody's colour changes.
+- **Local-stack runs leave drawn swaps behind;** reset (`supabase db reset --local`) before `supabase test db`.
 
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 3 (Sprint 3's note):** the host answers and keeps a wish list below setup (decision 8); no Nudge until pushes (decision 9); everything locks at the draw, the gift limit included (decisions 1, 12); a leaver keeps their pair (decision 5).
+- **Build notes, set 9:** the gift limit typed in place (decision 15); a third pick replaces the first (decision 16); your wish list after the draw is its own screen (decision 17); a late answer says names were just drawn (decision 25).
+- **Design system, from Sprint 3:**
+  - `MvpSantaHost`'s gift-limit chevron, against a limit typed in place.
+  - Motion 8's board is older than its screens (hex colours, a coral back face); the build follows `MvpSantaMatch` and `MvpSantaRevealed` for the look.
+  - Motion 24's linear turn has no token (decision 21).
+  - The RSVP's tick: `MvpSantaEvent` against `MvpEvent` (decision 24).
+  - Avatar README: a plum face on a plum ground needs a ring (decision 23).
+  - Tile README: the remove badge is `raised` in the README, `fill` on `MvpSantaIn`; the link icon (14) and remove cross (12) have no size token.
+  - `MvpSantaDraw` has no close button (decision 22).
 
 - **Design system:**
   - The icon approach: board SVGs, drawn with `flutter_svg`.

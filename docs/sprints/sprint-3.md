@@ -1,10 +1,24 @@
 # Sprint 3 · Secret Santa
 
-Dates: Dec 6 to Dec 11, 2026 (started early, on Nov 29). Status: in progress, on `sprint-3/secret-santa`. Marking the sprint done is Caleb's, after the phone steps in "Done-when checks".
+Dates: Dec 6 to Dec 11, 2026 (started early, on Nov 29). Status: in progress. The code, tests and checks were finished on Nov 29 and are on `sprint-3/secret-santa`, in a draft pull request (CalebTB/Rounds#5) for Caleb to mark ready and merge. Marking the sprint done is Caleb's, after the phone steps in "Done-when checks".
 
 ## What was built
 
-Filled in as the sprint goes.
+Every screen was built by a builder that didn't review it, design-checked against its boards by two reviewers who didn't write it, fixed, then walked on the iPhone 17 simulator against the local stack beside each board, and fixed again.
+
+- **Database:** see "Schema changes". Access audit (`/rls-audit`, on Sonnet): all six checks passed, no pair or wish list leaks through joins, error messages, the draw's return or a past member.
+- **Groundwork:**
+  - **Shared tiles** (`lib/core/widgets/tile/`): `AppTileGrid` (two per row, one per row once a name won't fit half), `AppPickTile` (Motion 19's tile pick, reusable for Repeats and reminder times), `AppPersonTile`, `AppLinkTile`, `AppAddTile`, and `siteOf` for a link's site name.
+  - **Motion 24** (`DrawingNames`, `lib/features/santa/widgets/`): the ring plays while the server draws and settles on done or failed, holding the setup's height.
+  - **Motion 8** (`MatchCard`, `MatchCardController`, `RevealedMatch`): hidden with the wiggle, the flip with a haptic at halfway, the burst, Hide, and `reset()` for every way of leaving.
+  - **Shared additions:** `AppChoice.ticks` (the picked answer's tick, Secret Santa only), `WidestWordFits` (a paragraph whose widest word won't fit shrinks rather than breaks; `OneWordFits` uses it), `RiseIn` with a distance and length, `AppTextField`'s note look, `AppButtonTone.surface`, `Pressable.checked`, `AppIcons.link`, and `FieldFeedback` and `RowHairline` exported from `widgets.dart`.
+  - **Links:** `LinkOpener` (`lib/core/links/`), opening the phone's browser through `url_launcher` (decision 10), http and https only.
+- **Data:** `SantaRepository` and `SupabaseSantaRepository` (`lib/features/santa/data/`), `SantaProblem` by SQLSTATE alone, the screen's providers and controllers (`shownSantaProvider`, `santaAnswerProvider`, `santaControllerProvider`), `SantaLimits` from `app_config`, and the wish list's link handling (`wish_text.dart`: a pasted link moves into a tile, nothing is fetched).
+- **The Secret Santa card on the event page** (`MvpSantaEvent`): "Secret Santa", a chip (Are you in? / You're in / Not this year / Names are drawn) and the limit · count · drawn line, opening the screen on the tab's navigator.
+- **Secret Santa, before you answer and signed up** (`MvpSanta`, `MvpSantaIn`, `MvpSantaInEdit`): the limit and swap day, "Are you in?" naming the host, I'm in / Not this year (Motion 5, with the board's tick), who's in so far, and the wish list: one note saving a second after the last key, link tiles, Add a link's sheet, a pasted link moving into a tile.
+- **Host setup** (`MvpSantaHost`, `MvpSantaPair`, `MvpSantaDraw`): the gift limit typed in place, Can't draw each other with Add a pair's person tiles, Who's in with who hasn't answered, and Draw names: disabled under the minimum, asking first, playing Motion 24, and telling the host to remove a pair when the pairs make it impossible. The host's own answer and wish list sit below (decision 8).
+- **Drawn** (`MvpSantaMatch`, `MvpSantaRevealed`): your match, hidden until tapped and hidden again on every leave (back, tab switch, a screen over it, the app in the background), with their wish list rising in item by item once revealed; your own wish list on a pushed screen; "Names are drawn" for someone not in the draw.
+- **CI and Dependabot** (Caleb, Nov 29): a docs-only push skips the code tests only after the push before it went green; the database lint, Supabase's security advisors and a secret scan; time limits and read-only permissions; one grouped Dependabot pull request a week for actions and packages.
 
 ## What was left out, and why
 
@@ -12,7 +26,21 @@ The sprint's "Not yet" line: the push that says names are drawn. In December the
 
 ## Schema changes
 
-Filled in when the migration lands.
+`20261129155158_create_secret_santa.sql`:
+
+- **Tables:** `ss_participants`, `ss_exclusions` (one row per pair, `a < b`), `ss_assignments` and `ss_wishes`, each referencing `secret_santa(event_id)` on delete cascade, with row-level security, policies and column grants in the same file.
+  - Answers: members read everyone's; you write only your own; `answered_at` is stamped by the database; every write is refused after the draw.
+  - Pairs: only the host reads them, while an active member; written only through the host functions.
+  - Matches: one select policy, `giver = auth.uid()` and active membership. No write grant for anyone. Nobody reads anyone else's, the host included.
+  - Wish lists: the owner reads and writes their own, before and after the draw; after it their Santa reads it too.
+- **`secret_santa`:** a whole-dollars check, a max-value trigger, and a delete trigger that refuses once names are drawn (decision 1). `drawn_at` has no write grant.
+- **Server functions** (security definer): `draw_secret_santa`, `set_secret_santa_budget`, `add_ss_exclusion`, `remove_ss_exclusion`. `update_event` is replaced, same signature, and now refuses turning Secret Santa off after the draw.
+- **The draw** finds an exact perfect matching with augmenting paths, in a shuffled order, so an impossible set of pairs is known for certain, not guessed after N tries. It writes every pair and `drawn_at`, or nothing. An answer and the draw take turns on a lock keyed on the event.
+- **Helpers and triggers** (run as the caller, executable by nobody): `lock_secret_santa`, `enforce_max_value`, `refuse_after_draw`, `set_answered_at`, `refuse_delete_after_draw`, `check_wish_links`.
+- **`app_config` rows:** `secret_santa_min_people` 3, `secret_santa_budget_max_cents` 100000 ($1,000), `wish_note_max_length` 500, `wish_links_max_count` 10, `wish_link_name_max_length` 60, `wish_link_url_max_length` 2000.
+- **New errors:** RD009 `already_drawn`, RD010 `too_few_people`, RD011 `draw_impossible`, RD012 `secret_santa_off`, RD013 `not_in_group`. RD001 and RD007 are reused (RD007: not the host, a host who left, or no such event).
+- **Tests:** seven new pgTAP files (321 tests); `crew_access_test.sql`'s exact list of security definer functions gains the four new ones. 977 database tests in all. `supabase db lint` and `supabase db advisors --type security` report nothing.
+- **Not on live yet.** It goes with `supabase db push --remote`, after a `--dry-run`, on Caleb's word.
 
 ## Decisions made along the way
 
@@ -29,15 +57,47 @@ Caleb's answers to the open questions, Nov 29 ("use defaults"):
 9. **No Nudge on host setup.** `MvpSantaHost` draws one beside each friend who hasn't answered, but nudges need pushes, which aren't in Sprint 3 (rule 1).
 10. **`url_launcher` is approved** (Caleb, Nov 29), so a wish list's link tile opens the phone's browser, through `LinkOpener` (`lib/core/links/`).
 
+Choices made within the rules, for Caleb to overrule:
+
+11. **The gift limit and pairs go through server functions,** not direct grants, so the draw's lock and the after-the-draw refusal sit in one place.
+12. **The gift limit locks at the draw** with everything else in setup.
+13. **Someone who leaves after the draw keeps their pair but can no longer read it,** as anyone who left reads nothing. Their Santa still reads the pair and their wish list, and sees "Someone who left" where the name would be, with "Their wish list" as its heading.
+14. **Anyone in the group can write a wish list,** whether or not they've said "I'm in". The screen shows it only once you're in.
+15. **The gift limit is typed in place on its row,** with the board's chevron dropped: a chevron promises another screen. On iPhone's number pad, which has no Done key, it saves on a tap outside, a drag of the page, or leaving.
+16. **A third person picked in Add a pair replaces the first,** so there are never more than two.
+17. **Your own wish list after the draw is a pushed screen,** from `MvpSantaMatch`'s row, holding the same editable list. The match hides before it slides over.
+18. **The note saves one second after the last key** (`WishTiming.saveAfter`, no board gives one), and at once when you leave the field or the screen.
+19. **"$" always,** whatever the phone's region, since decision 2 says dollars.
+20. **The event card's summary wraps** instead of the board's one line with "…", so the limit and count stay readable at large text.
+21. **Motion 24's ring turns in `easeGlide` half-turn beats;** the board turns it steadily on a linear curve, which has no token. It pulses where the board is steady. Caleb's call.
+22. **The draw's confirm sheet has a close button,** which `MvpSantaDraw` doesn't draw (Sprint 0's "close button on every sheet").
+23. **A plum face on the plum match card gets a 2 px `on-plum` ring,** as a plum face on a picked tile already does. Without it, Morgan's face vanished into the card (found on the simulator). Everyone keeps their own colour.
+24. **The picked "I'm in" / "Not this year" carries the board's tick;** Sprint 2's RSVP stays without one. `MvpSantaEvent` draws the event page's RSVP with a tick, and `MvpEvent` and `MvpEventMenu` without: the boards disagree.
+25. **A late answer after the draw** moves the screen to the drawn state with "Names were just drawn", not a connection error.
+26. **Draw names waits for a gift limit that is still saving,** and stays disabled until the minimum headcount has loaded.
+27. **New copy with no board:** the error and problem toasts, "None" for no gift limit, "Nobody's in yet", "You haven't answered", "… already can't draw each other.", "Nothing on their list yet. Check back closer to the swap.", "Someone who left" and "Names were just drawn".
+
 ## Names added or changed
 
-Filled in when the migration lands.
+All in `docs/names.json`, waiting on Caleb's approval (Sprint 2 approved its own the same way, decision 20):
+
+- **Server functions:** `draw_secret_santa`, `set_secret_santa_budget`, `add_ss_exclusion`, `remove_ss_exclusion`.
+- **Helper and trigger functions:** `lock_secret_santa`, `enforce_max_value`, `refuse_after_draw`, `set_answered_at`, `refuse_delete_after_draw`, `check_wish_links`.
+- **`app_config` keys:** the six under "Schema changes".
+- **Tables:** `ss_participants`, `ss_exclusions`, `ss_assignments`, `ss_wishes`, already in the data model.
+- **Routes:** `santaOn` and `santaWishOn`.
 
 ## Known bugs and rough edges
 
+- **Not checked on a real phone yet:** everything in "Steps on real phones", iPhone's own font, and Android on a device.
+- **The draw isn't uniform.** Every allowed match comes up (all 38 over 200 draws), but not each equally often. Fine for a friend group; say if it matters.
+- **Not tested:** an answer racing the draw from two committing sessions (the lock is read, not run), and deleting a drawn event or group (the app can't yet).
+- **The event card loads the whole Secret Santa** (the match and wish lists, all the caller's own) to draw its chip. A lighter read would cost a second request when the screen opens.
+- **Local-stack test runs leave swaps behind,** since a drawn swap can't be drawn again, until `supabase db reset`.
+
 ## Done-when checks
 
-Checked in tests on Nov 29. Not yet walked on the simulator or on real phones.
+Checked in tests on Nov 29, and walked on the iPhone 17 simulator against the local stack (Jordan and Sam: the card, I'm in, the wish list and Add a link, a link opening Safari, host setup and Add a pair, the draw, the hidden and revealed match, leave and come back, and the largest text size). Not yet run on real phones.
 
 | Done when | Result | How it was checked |
 | --- | --- | --- |
@@ -48,16 +108,15 @@ Checked in tests on Nov 29. Not yet walked on the simulator or on real phones.
 | An impossible set of pairs gives the host the message and writes nothing | Passed in tests; **not run on real phones** | Server: `draw_secret_santa_test.sql` (the Tight swap) and `secret_santa_setup_test.sql` (67, three people with Jordan and Alex blocked) raise RD011 and write no pair and no `drawn_at`. Local stack: "two in is too few; three with a pair that leaves no way is impossible". On the screens, the walk goes through the real router: with three in and Sam and Jordan blocked, Draw names asks, the ring plays, and setup comes back with "These pairs leave no way to draw names. Remove one, then draw again." The server holds no match and no draw, and the pair is still there. Also `santa_host_setup_test.dart` "impossible pairs: the setup comes back and says so". Phones: step 3 |
 | The match hides again every time you leave the screen | Passed in tests; **not run on real phones** | The walk: on all six phones in the draw, the match is revealed, then Back to the event page and in again from the card, and it is hidden again. On Jordan's, Home and back to Events too. `santa_screen_test.dart` "hides again when you leave": to another tab, by going back, to your wish list over it, and when the app goes to the background. `match_card_test.dart` "a reset hides it at once" and "a reset in the middle of the flip hides it at once". Phones: step 5 |
 
-The last run, on Nov 29, on the working tree with the reviewers' uncommitted `lib/` changes in it:
-- `supabase db reset --local`, then `supabase test db`: 977 passed. The Secret Santa files: `draw_secret_santa_test` 33, `secret_santa_secrecy_test` 38, `ss_participants_test` 37, `secret_santa_access_test` 85, `secret_santa_setup_test` 67, `ss_wishes_rules_test` 48, `secret_santa_search_path_test` 13. Before the reset, the local database still held an earlier local-stack run's rows, and every file failed on its first insert.
+The last runs, on Nov 29:
+- `supabase db reset --local`, then `supabase test db`: 977 passed. The Secret Santa files: `draw_secret_santa_test` 33, `secret_santa_secrecy_test` 38, `ss_participants_test` 37, `secret_santa_access_test` 85, `secret_santa_setup_test` 67, `ss_wishes_rules_test` 48, `secret_santa_search_path_test` 13. A local database still holding an earlier local-stack run's rows fails every file on its first insert, so reset first.
 - `flutter test --tags local_stack --run-skipped test/local_stack/santa_flow_local_stack_test.dart`: 13 passed.
-- `flutter test test/features/santa/santa_walk_test.dart test/features/events/swap_walk_test.dart`: 3 passed. `swap_walk_test.dart` was re-run because `test/support/friend_phones.dart` now also carries a Secret Santa server and a phone browser.
-- `flutter test test/features/santa`: 292 passed and 1 failed: `santa_host_setup_test.dart` "while the gift limit saves, Draw names waits". The test expects the gift field to be disabled while it saves (line 497). The uncommitted change to `lib/features/santa/host/santa_host_setup.dart` makes Draw names wait for the save instead. That test and the change need to agree before this is committed.
-- `flutter analyze` on the new files: no issues. `check_all.py`: clean.
+- `flutter test test/features/santa` after the last fix (`3c180a2`): 315 passed, the walk included. The full suite (2,326 tests) passed locally after the design-check fixes; CI runs it on every push in four parts.
+- `flutter analyze`: no issues. `check_all.py`: clean.
 
-**Found while testing.** These are left for whoever owns `lib/`. No test pins either one, because the build notes don't give the words:
-- **A late "I'm in" blames the connection.** The server refuses it as names drawn (RD009), and the screen does move on to "Names are drawn". But the toast says "Couldn’t save your answer. Check your connection and try again.", and its Retry sends the same refused answer. `SantaAskCard._answer` (`lib/features/santa/screen/santa_ask_card.dart:86-98`) shows `santaAnswerFailed` for every failure, because `SantaAnswerController.pick` (`lib/features/santa/state/santa_answer_controller.dart:107`, `:135`) returns only a bool and drops the problem.
-- **The impossible-pairs message outlives the people it was about.** It stays while the pairs that failed are all still there (`stillImpossible`, `lib/features/santa/host/santa_host_setup.dart:159-160`), even after more people say "I'm in" and those pairs would now draw. In the walk, with three in, Sam and Jordan blocked failed. Once six were in, the message still showed beside Draw names, and the draw then worked.
+**Found while testing, and fixed the same day** (`267e448`), each with a test:
+- **A late "I'm in" blamed the connection.** Now it says "Names were just drawn" (decision 25). It was: The server refuses it as names drawn (RD009), and the screen does move on to "Names are drawn". But the toast says "Couldn’t save your answer. Check your connection and try again.", and its Retry sends the same refused answer. `SantaAskCard._answer` (`lib/features/santa/screen/santa_ask_card.dart:86-98`) shows `santaAnswerFailed` for every failure, because `SantaAnswerController.pick` (`lib/features/santa/state/santa_answer_controller.dart:107`, `:135`) returns only a bool and drops the problem.
+- **The impossible-pairs message outlived the people it was about.** Now it clears once who's in changes. It was: It stays while the pairs that failed are all still there (`stillImpossible`, `lib/features/santa/host/santa_host_setup.dart:159-160`), even after more people say "I'm in" and those pairs would now draw. In the walk, with three in, Sam and Jordan blocked failed. Once six were in, the message still showed beside Draw names, and the draw then worked.
 
 ### Steps on real phones
 
@@ -98,10 +157,24 @@ The last run, on Nov 29, on the working tree with the reviewers' uncommitted `li
    4. On the event page, the card's line now says names are drawn.
    At the end, the six names written down should each appear once.
 6. **A second draw (Phone B, or a second sign-in as Sam).** Before step 4.3, open Sam's Secret Santa on a second phone and leave it on setup. After the draw, tap Draw names there and confirm. The ring plays and the screen moves on to Sam's match, hidden. Reveal it: it is the same name Sam had in step 5.
-7. **A late "I'm in" (Taylor).** On the phone where Taylor's screen has stayed open since step 4.1, tap I'm in. It doesn't stay picked, and the screen moves on to "Names are drawn" with no match. (Today a toast also says "Couldn’t save your answer. Check your connection and try again." See "Found while testing" above.) Opened afresh, Taylor's screen shows "Names are drawn" and no "Are you in?".
+7. **A late "I'm in" (Taylor).** On the phone where Taylor's screen has stayed open since step 4.1, tap I'm in. It doesn't stay picked, and the screen moves on to "Names are drawn" with no match. A toast says "Names were just drawn". Opened afresh, Taylor's screen shows "Names are drawn" and no "Are you in?".
 8. **The largest text (the smaller phone).** At the largest text size, open the Secret Santa screen as a friend before the draw, as Sam on setup, the Add a pair sheet, and a revealed match with its wish list. Look for cut-off words, "…" and overlaps, and check every button can be reached and tapped.
 9. **Reduce Motion.** Turn it on, and as someone in the draw reveal and hide the match: the faces crossfade with nothing turning.
 
 A draw by someone who isn't the host has no phone step, because no friend's screen offers Draw names. Only the database tests and the local-stack test can show the server refusing it.
 
+## Where work resumes
+
+On `sprint-3/secret-santa`, in this order:
+
+1. Caleb marks the pull request (CalebTB/Rounds#5) ready and merges it, once CI is green.
+2. Caleb pushes Sprint 3's migration to live (`supabase db push --remote --dry-run`, then without `--dry-run`, with `--yes` from an agent), if the phone steps run on live.
+3. Caleb runs "Steps on real phones" above and marks the sprint done if they pass. Anything they turn up is fixed on a new `sprint-3/<topic>` branch.
+
 ## Where the next sprint picks up
+
+Sprint 4 · Sign-in for real, once Caleb marks Sprint 3 done. Its first three tasks:
+
+1. Restate Sprint 4's entry (`/sprint 4`) and ask the open questions first, carrying in what earlier sprints left for it: what a lapsed session shows (every call reads signed out as "not found"), a limit on wrong invite-code guesses (Sprint 1, decision 13), removing the test people's groups before the test people, Supabase's leaked-password protection on live, and Sprint 1's `.maybeSingle()` reads.
+2. Welcome, Sign in and Check your email through `/screen`, with `local_smtp` turned back on in `supabase/config.toml` for the emailed code.
+3. The real auth behind the existing auth interface, then the bundle ID (still `com.example.rounds`) and the build for friends' phones.
