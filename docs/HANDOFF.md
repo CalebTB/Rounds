@@ -24,7 +24,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Next three tasks
 
-1. **Caleb marks ready and merges** Sprint 3's pull request (CalebTB/Rounds#5), and approves or renames Sprint 3's new names (the sprint note's "Names added or changed").
+1. **Caleb marks ready and merges** Sprint 3's pull request (CalebTB/Rounds#5). Its new names were approved on Nov 29.
 2. **Caleb runs the phone steps** in `docs/sprints/sprint-3.md`, "Steps on real phones", on the local stack, or on live once Sprint 3's migration is pushed there. He marks Sprint 3 done if they pass. Anything they turn up is fixed on a new `sprint-3/<topic>` branch. Sprint 2's phone steps are still his too.
 3. **Start Sprint 4** · Sign-in for real with `/sprint 4`. The Sprint 3 note's last section lists its first three tasks, with everything earlier sprints left for sign-in.
 
@@ -32,7 +32,6 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 From Sprint 3 (each is in `docs/sprints/sprint-3.md`):
 
-- **Sprint 3's new names:** ten functions and six `app_config` keys, already in `docs/names.json`. Approve, or rename with `/change-name`.
 - **Motion 24's ring** pulses in half-turn beats (`easeGlide`) where the board turns steadily on a linear curve, which has no token. Add a linear token, or keep the beats? (decision 21)
 - **The RSVP's tick:** `MvpSantaEvent` draws the event page's RSVP with a tick on the picked answer; `MvpEvent` and `MvpEventMenu` don't. The build follows the two without (decision 24).
 - **A friend who leaves after the draw** can no longer read whom they buy for (decision 13). Should they?
