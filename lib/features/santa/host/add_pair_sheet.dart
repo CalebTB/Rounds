@@ -8,7 +8,8 @@ import 'santa_host_people.dart';
 
 /// Add a pair (MvpSantaPair): a sheet, "Who can't draw each other?" over
 /// "Tap two people, like a couple.", with a person tile for each of
-/// [inIds], two per row, the host as "You".
+/// [inIds], two per row, the host as "You" with their own initial in the
+/// face.
 ///
 /// Two can be picked. A third tap picks that person in place of the first
 /// one picked, as a tile that is picked fills while the old one empties
@@ -83,6 +84,8 @@ class _PairPickerState extends State<PairPicker> {
             for (final id in widget.inIds)
               AppPersonTile(
                 name: people.nameOf(id),
+                // "You" on the host's tile, their own initial in its face.
+                faceName: people.faceOf(id).name,
                 color: people.faceOf(id).color,
                 picked: _picked.contains(id),
                 onTap: () => _tap(id),

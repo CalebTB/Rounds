@@ -13,7 +13,8 @@ import 'santa_people.dart';
 /// "Are you in?" (MvpSanta): a section card with the heading in
 /// `headline`, the line naming who draws names in `footnote`, and the
 /// choice of "I'm in" and "Not this year" on a `bg` track, nothing picked
-/// until you answer. Separate from the RSVP and changeable until the draw.
+/// until you answer, the picked one with a check before its words
+/// (MvpSantaIn). Separate from the RSVP and changeable until the draw.
 ///
 /// A pick shows at once and saves behind it (Motion 5, as the RSVP); when
 /// the save fails the answer goes back to what it was and a problem toast
@@ -59,6 +60,7 @@ class SantaAskCard extends ConsumerWidget {
           AppChoice<SantaAnswer>(
             semanticLabel: strings.santaAskTitle,
             inCard: true,
+            ticks: true,
             picked: detail.myAnswer,
             options: [
               AppChoiceOption(

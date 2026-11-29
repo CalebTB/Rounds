@@ -4,6 +4,7 @@ import '../../theme/theme.dart';
 import '../motion/kept_tween.dart';
 import '../motion/pressable.dart';
 import '../motion/reduce_motion.dart';
+import 'choice_tick_label.dart';
 
 /// One option of a choice (SegmentedControl README, Choice): its [label] in
 /// `callout-strong`, centred in a segment at least `choiceSegmentMin` tall,
@@ -16,6 +17,10 @@ import '../motion/reduce_motion.dart';
 /// The plum under a picked option is the track's, which slides. With
 /// [fills] the segment fades its own plum in and out instead, as it does
 /// with Reduce Motion on, where nothing slides or pops.
+///
+/// With [ticks], a check comes before the words once it is picked, in
+/// their ink (`ChoiceTickLabel`), as Secret Santa's "Are you in?" draws
+/// it; the RSVP's choice has none.
 class ChoiceSegment extends StatelessWidget {
   const ChoiceSegment({
     super.key,
@@ -23,12 +28,14 @@ class ChoiceSegment extends StatelessWidget {
     required this.picked,
     required this.fills,
     required this.onTap,
+    this.ticks = false,
   });
 
   final String label;
   final bool picked;
   final bool fills;
   final VoidCallback onTap;
+  final bool ticks;
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +62,15 @@ class ChoiceSegment extends StatelessWidget {
             tween: ColorTween(end: picked ? c.onPlum : c.text),
             duration: plan.duration,
             curve: plan.curve,
-            builder: (context, ink, _) => Text(
-              label,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.calloutStrong.copyWith(color: ink),
-            ),
+            builder: (context, ink, _) {
+              final words = Text(
+                label,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.calloutStrong.copyWith(color: ink),
+              );
+              if (!ticks) return words;
+              return ChoiceTickLabel(label: words, picked: picked, color: ink);
+            },
           ),
         ),
       ),

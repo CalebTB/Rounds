@@ -81,6 +81,49 @@ void main() {
     expect(face.ring, colors.onPlum);
   });
 
+  testWidgets('a plum face on the picked plum tile keeps its on-plum ring, '
+      'so it still shows', (tester) async {
+    await pumpComponent(tester, const PeopleHost(start: {'You'}));
+    expect(groundOf(tester, 'You').color, colors.plum);
+    final face = find.descendant(
+      of: tileOf('You'),
+      matching: find.byType(AppAvatar),
+    );
+    expect(tester.widget<AppAvatar>(face).color, AvatarColor.plum);
+    final circle =
+        tester
+                .widget<DecoratedBox>(
+                  find.descendant(
+                    of: face,
+                    matching: find.byType(DecoratedBox),
+                  ),
+                )
+                .decoration
+            as BoxDecoration;
+    expect(circle.color, colors.plum);
+    final ring = (circle.border! as Border).top;
+    expect(ring.color, colors.onPlum);
+    expect(ring.width, Hairlines.ring);
+  });
+
+  testWidgets('a tile that says You has the person\'s own initial in its '
+      'face (MvpSantaPair)', (tester) async {
+    await pumpComponent(
+      tester,
+      AppPersonTile(
+        name: 'You',
+        faceName: 'Caleb',
+        color: AvatarColor.plum,
+        picked: false,
+        onTap: () {},
+      ),
+    );
+    final tile = find.byType(AppPersonTile);
+    expect(find.descendant(of: tile, matching: find.text('You')), findsOne);
+    expect(find.descendant(of: tile, matching: find.text('C')), findsOne);
+    expect(find.descendant(of: tile, matching: find.text('Y')), findsNothing);
+  });
+
   testWidgets('a tap fills it plum in durationFast and pops the tick in', (
     tester,
   ) async {
