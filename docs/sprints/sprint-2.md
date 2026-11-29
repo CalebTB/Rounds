@@ -75,6 +75,8 @@ Decided by Caleb on Nov 28, after the wheels' design check:
 29. **Note to guests is several lines** (Caleb, Nov 29): Return starts a new line, as the server allows. `MvpCreate` and `MvpEdit` draw a one-line input and the TextField README says one line; a question for the design docs.
 30. **Settings rows' words wrap in full** (Caleb, Nov 29), against the ListRow README's one- and two-line caps, which cut "Draw names and set a budget." at 2x. Rows that show someone's own words keep the caps. A question for the design docs.
 31. **"Only the person who made this event can edit it." is approved** (Caleb, Nov 29), for Edit opened by someone who isn't the host.
+32. **The full test suite runs on CI, not on this Mac** (Caleb, Nov 29). Builders run only the tests for the files they change, plus analyze and `check_all.py`. CI splits the Flutter tests four ways, one runner each, and a test that runs past 2 minutes fails instead of hanging (`dart_test.yaml`).
+33. **Every CI run finishes** (Caleb, Nov 29): the workflow's concurrency group is gone. A newer push had cancelled the full run of Sprint 2's first commit, and the next run, comparing with that push, saw only a docs change and ran just the docs tests.
 
 Decided while building the wheels, within the rules:
 
@@ -156,7 +158,17 @@ In progress.
 
 ## Done-when checks
 
-In progress.
+Walked on the iPhone 17 simulator against the local stack on Nov 29, after a reset (the phone on Central, the Mac's zone):
+
+| Done when | On the simulator |
+| --- | --- |
+| One test person creates the swap with Secret Santa on, and every other test person sees it after a pull down | Sam set up his profile on the date wheel, started The Usuals, tapped Start, and sent "Secret Santa swap", Sat Dec 19, 8 PM, Sam's Place, Secret Santa on. Send opened the event on Home. The database holds the event at 02:00 UTC with its `secret_santa` row. Jordan joined with the code typed in lower case and saw it as Up next, with Reply |
+| A phone set to Eastern shows 9 PM for an event made at 8 PM Central | The same app relaunched with `TZ=America/New_York` shows "9 PM · Sam's Place" on Up next |
+| An RSVP saves at once, survives a restart, and can be changed | Jordan tapped Going: his face joined Who's coming and the counts ticked. After a restart Up next showed "1 going" and Going. Changed to Maybe, which a relaunch kept |
+| Only the person who made the event sees Edit | Sam's event page has More ("You're hosting"); Jordan's has none ("Hosted by Sam") |
+| A test person outside the group can't read the event or its replies | No phone step: the database tests (`events_access_test.sql`) and the access audit |
+
+Still to do: real phones, the Done-when tests from the test writer, and Android.
 
 ## Where the next sprint picks up
 
