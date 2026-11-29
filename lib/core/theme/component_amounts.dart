@@ -121,4 +121,20 @@ abstract final class ComponentAmounts {
   /// and "8 going"). The board wins over the Avatar README's four and "+N"
   /// here.
   static const int upNextFaces = 3;
+
+  /// The link icon before a link tile's site, and the cross on its remove
+  /// badge, in points (MvpSantaIn, `width="14"` and `width="12"`). The
+  /// icon tokens stop at `icon-sm`, 18, which would fill the `avatar-xs`
+  /// badge.
+  static const double tileSiteIcon = 14;
+  static const double tileRemoveIcon = 12;
+
+  /// A person tile keeps its two-per-row place while its name has at
+  /// least this many times its text size of room, about three letters,
+  /// and ends in "…" past that, as MvpSantaPair's names do
+  /// (`text-overflow: ellipsis`). With less, as at 2x text on the smallest
+  /// phone, each tile takes a row of its own (`AppTileGrid`). At the
+  /// default size on the smallest phone the name has about 50 pt, a little
+  /// over 2.5 times 17.
+  static const double personTileNameRoom = 2.5;
 }

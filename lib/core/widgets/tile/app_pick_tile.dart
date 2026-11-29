@@ -1,0 +1,111 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/theme.dart';
+import '../motion/kept_tween.dart';
+import '../motion/pressable.dart';
+import '../motion/reduce_motion.dart';
+
+/// What a pick tile paints at a point between resting and picked: its
+/// [ground], its [edge], its words' [ink] and their quieter [muted] ink,
+/// and how far picked it is, [picked], from 0 to 1.
+@immutable
+class TileInk {
+  const TileInk({
+    required this.ground,
+    required this.edge,
+    required this.ink,
+    required this.muted,
+    required this.picked,
+  });
+
+  /// Resting is `bg` with the `outline` edge, `text` and `text-muted`;
+  /// picked is `plum` with no edge, `on-plum` and `on-plum-muted` (Motion
+  /// 19 · Tile pick and MvpSantaPair). [t] runs from one to the other.
+  factory TileInk.at(AppColors c, double t) => TileInk(
+    ground: Color.lerp(c.bg, c.plum, t)!,
+    edge: Color.lerp(c.outline, c.outline.withValues(alpha: 0), t)!,
+    ink: Color.lerp(c.text, c.onPlum, t)!,
+    muted: Color.lerp(c.textMuted, c.onPlumMuted, t)!,
+    picked: t,
+  );
+
+  final Color ground;
+  final Color edge;
+  final Color ink;
+  final Color muted;
+  final double picked;
+}
+
+/// A tile you pick, as Motion 19 · Tile pick draws it: on a sheet's
+/// `surface`, `bg` with the `outline` edge and `radius-md` corners, and
+/// `plum` with `on-plum` words once [picked]. [builder] draws what is on
+/// it in the [TileInk] of the moment, and puts its `TileTick` where the
+/// tile's kind has it: at the end for a person, in the corner for Repeats.
+///
+/// The tile pressed squeezes (Motion 11 · Press feedback), it fills plum
+/// as an old one empties, both in `durationFast`, and each pick gives a
+/// light haptic. Picked is never colour alone: the tick is always there.
+/// With Reduce Motion on nothing scales; the fill already fades.
+///
+/// The caller owns the pick: a tap calls [onTap], and the tile shows what
+/// it is passed back as [picked]. A null [onTap] can't be tapped. A screen
+/// reader hears it as a checkbox, ticked or not; with [exclusive], as one
+/// of a radio group (`AppTileGrid.exclusive`), the picked one "selected".
+class AppPickTile extends StatelessWidget {
+  const AppPickTile({
+    super.key,
+    required this.picked,
+    required this.onTap,
+    required this.builder,
+    this.exclusive = false,
+  });
+
+  final bool picked;
+  final VoidCallback? onTap;
+  final Widget Function(BuildContext context, TileInk ink) builder;
+  final bool exclusive;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final tap = onTap;
+    // The board fades the fill and the ink on `ease`; the token is
+    // easeSettle.
+    final plan = ReduceMotion.plan(
+      context,
+      duration: AppDurations.durationFast,
+      curve: AppEasing.easeSettle,
+    );
+    return Pressable(
+      onTap: tap == null
+          ? null
+          : () {
+              unawaited(HapticFeedback.lightImpact());
+              tap();
+            },
+      // As a choice's options are, one of a radio group is a button.
+      isButton: exclusive,
+      selected: exclusive ? picked : null,
+      checked: exclusive ? null : picked,
+      child: KeptTween<double>(
+        tween: Tween(end: picked ? 1 : 0),
+        duration: plan.duration,
+        curve: plan.curve,
+        builder: (context, t, _) {
+          final ink = TileInk.at(c, t);
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              color: ink.ground,
+              borderRadius: BorderRadius.circular(AppRadii.radiusMd),
+              border: Border.all(color: ink.edge),
+            ),
+            child: builder(context, ink),
+          );
+        },
+      ),
+    );
+  }
+}

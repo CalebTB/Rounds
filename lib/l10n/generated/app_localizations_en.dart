@@ -860,4 +860,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get eventFormOnlyHost =>
       'Only the person who made this event can edit it.';
+
+  @override
+  String tileRemoveLink(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get santaMatchEyebrow => 'Your match';
+
+  @override
+  String get santaMatchDot => '•';
+
+  @override
+  String get santaMatchTapToReveal => 'Tap to reveal';
+
+  @override
+  String get santaMatchOnlyYou => 'Only you can see this.';
+
+  @override
+  String get santaMatchYouGot => 'You got';
+
+  @override
+  String get santaMatchKeepSecret => 'Shh. Keep it secret.';
+
+  @override
+  String get santaMatchHide => 'Hide';
+
+  @override
+  String get santaDrawingNames => 'Drawing names';
 }

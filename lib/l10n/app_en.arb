@@ -1245,5 +1245,47 @@
   "eventFormOnlyHost": "Only the person who made this event can edit it.",
   "@eventFormOnlyHost": {
     "description": "Edit event: the problem toast on the event page when someone who isn't the host opens Edit, as it closes; nothing was saved. Its Retry loads the event again. Not on a board: approved wording (Sprint 2, decision 31)."
+  },
+  "tileRemoveLink": "Remove {name}",
+  "@tileRemoveLink": {
+    "description": "A link tile on your wish list: what a screen reader hears for its remove badge, the cross in its corner (MvpSantaIn, `aria-label`).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Grill set"
+      }
+    }
+  },
+  "santaMatchEyebrow": "Your match",
+  "@santaMatchEyebrow": {
+    "description": "Secret Santa: the eyebrow on your hidden match card, shown in capitals (MvpSantaMatch)."
+  },
+  "santaMatchDot": "•",
+  "@santaMatchDot": {
+    "description": "Secret Santa: one of the four dots standing in for your match's name on the hidden card (MvpSantaMatch). Not read aloud."
+  },
+  "santaMatchTapToReveal": "Tap to reveal",
+  "@santaMatchTapToReveal": {
+    "description": "Secret Santa: the hidden match card's line; tapping the card shows your match (MvpSantaMatch)."
+  },
+  "santaMatchOnlyYou": "Only you can see this.",
+  "@santaMatchOnlyYou": {
+    "description": "Secret Santa: the hidden match card's last line (MvpSantaMatch)."
+  },
+  "santaMatchYouGot": "You got",
+  "@santaMatchYouGot": {
+    "description": "Secret Santa: the eyebrow on your revealed match, shown in capitals (MvpSantaRevealed)."
+  },
+  "santaMatchKeepSecret": "Shh. Keep it secret.",
+  "@santaMatchKeepSecret": {
+    "description": "Secret Santa: the line under your match's name once revealed (MvpSantaRevealed)."
+  },
+  "santaMatchHide": "Hide",
+  "@santaMatchHide": {
+    "description": "Secret Santa: the button on your revealed match that hides it again (MvpSantaRevealed)."
+  },
+  "santaDrawingNames": "Drawing names",
+  "@santaDrawingNames": {
+    "description": "Secret Santa: the line under the ring of faces while the server draws names (Motion 24 · Drawing names)."
   }
 }

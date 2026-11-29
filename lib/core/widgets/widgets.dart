@@ -76,6 +76,12 @@ export 'text_field/app_picker_field.dart';
 export 'text_field/app_summary_field.dart';
 export 'text_field/app_text_field.dart';
 export 'text_field/month_names.dart';
+export 'tile/app_link_tile.dart';
+export 'tile/app_person_tile.dart';
+export 'tile/app_pick_tile.dart';
+export 'tile/app_tile_grid.dart' show AppTileGrid;
+export 'tile/link_site.dart';
+export 'tile/tile_tick.dart';
 export 'toast/toast_host.dart';
 export 'toast/toast_message.dart'
     show AppToastEntrance, AppToastKind, AppToastMessage;

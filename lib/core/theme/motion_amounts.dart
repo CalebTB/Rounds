@@ -1,3 +1,5 @@
+import 'dart:ui' show Offset;
+
 import 'generated/app_sizes.dart';
 import 'generated/app_spacing.dart';
 
@@ -105,4 +107,49 @@ abstract final class MotionAmounts {
 
   /// …and dims to this brightness (`listDim`, `brightness(.92)`).
   static const double cardOpenSinkBrightness = 0.92;
+
+  /// Your match card flips in depth as if seen from this far away, in
+  /// points (Motion 8 · Secret Santa reveal, `perspective: 1100px`).
+  static const double matchFlipDepth = 1100;
+
+  /// The hidden match card wiggles to invite a tap: it turns to each of
+  /// these angles in degrees in turn, evenly spaced, from rest and back to
+  /// rest (Motion 8, `sWiggle`: -2deg, 2deg, -1deg and 0.5deg).
+  static const List<double> matchWiggleDegrees = [-2, 2, -1, 0.5];
+
+  /// As the match turns toward you, dots burst out from the middle of the
+  /// card to these points, as shares of half the card's width and half its
+  /// height (Motion 8, `sB0` to `sB9`: from 0 to `translate(176px, -32px)`
+  /// and the rest, on its 350 by 190 card)…
+  static const List<Offset> matchBurst = [
+    Offset(0, -1.1),
+    Offset(0.62, -0.9),
+    Offset(1, -0.34),
+    Offset(1, 0.34),
+    Offset(0.62, 0.9),
+    Offset(0, 1.1),
+    Offset(-0.62, 0.9),
+    Offset(-1, 0.34),
+    Offset(-1, -0.34),
+    Offset(-0.62, -0.9),
+  ];
+
+  /// …each a dot this wide, in points (`width: 10px`)…
+  static const double matchBurstDot = 10;
+
+  /// …growing from this scale as it goes (`scale(.6)` to `scale(1)`)…
+  static const double matchBurstFrom = 0.6;
+
+  /// …fully shown by this point of its run, and gone by its end (`sB0` at
+  /// 15%, `opacity: 1`).
+  static const double matchBurstShownAt = 0.15;
+
+  /// While names are drawn, the faces of everyone who is in go round on a
+  /// ring this far from its middle (Motion 24 · Drawing names,
+  /// `translateY(calc(var(--space-8) * -3))`).
+  static const double drawRingRadius = AppSpacing.space8 * 3;
+
+  /// The ring turns this share of a full turn each beat of the loader
+  /// (Motion 24, "The ring turns half a turn per beat").
+  static const double drawRingTurnPerBeat = 0.5;
 }

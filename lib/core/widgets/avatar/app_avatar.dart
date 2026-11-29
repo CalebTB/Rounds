@@ -55,13 +55,18 @@ class AppAvatar extends StatelessWidget {
   /// A 2px ring in the colour of the ground behind, for a stack.
   final Color? ring;
 
+  /// The letter an avatar shows for [name]: its first, in capitals.
+  static String initialOf(String name) {
+    final letters = name.trim().characters;
+    return letters.isEmpty ? '' : letters.first.toUpperCase();
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final image = photo;
     final edge = ring;
-    final letters = name.trim().characters;
-    final initial = letters.isEmpty ? '' : letters.first.toUpperCase();
+    final initial = initialOf(name);
     final circle = SizedBox.fromSize(
       size: Size.square(size.box),
       child: DecoratedBox(

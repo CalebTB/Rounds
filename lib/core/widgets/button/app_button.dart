@@ -8,7 +8,8 @@ import '../motion/pressable.dart';
 import '../states/circles_loader.dart';
 import 'button_tone.dart';
 
-/// The tappable action, in three sizes and seven tones (Button README).
+/// The tappable action, in three sizes and eight tones: the Button
+/// README's, and `surface` for an action on a plum card.
 ///
 /// Give it a label that starts with a verb, in sentence case. A null
 /// [onPressed] shows the disabled look, unless [disabledKeepsTone]. While

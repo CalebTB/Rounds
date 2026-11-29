@@ -1406,6 +1406,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only the person who made this event can edit it.'**
   String get eventFormOnlyHost;
+
+  /// A link tile on your wish list: what a screen reader hears for its remove badge, the cross in its corner (MvpSantaIn, `aria-label`).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String tileRemoveLink(String name);
+
+  /// Secret Santa: the eyebrow on your hidden match card, shown in capitals (MvpSantaMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Your match'**
+  String get santaMatchEyebrow;
+
+  /// Secret Santa: one of the four dots standing in for your match's name on the hidden card (MvpSantaMatch). Not read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'•'**
+  String get santaMatchDot;
+
+  /// Secret Santa: the hidden match card's line; tapping the card shows your match (MvpSantaMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to reveal'**
+  String get santaMatchTapToReveal;
+
+  /// Secret Santa: the hidden match card's last line (MvpSantaMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this.'**
+  String get santaMatchOnlyYou;
+
+  /// Secret Santa: the eyebrow on your revealed match, shown in capitals (MvpSantaRevealed).
+  ///
+  /// In en, this message translates to:
+  /// **'You got'**
+  String get santaMatchYouGot;
+
+  /// Secret Santa: the line under your match's name once revealed (MvpSantaRevealed).
+  ///
+  /// In en, this message translates to:
+  /// **'Shh. Keep it secret.'**
+  String get santaMatchKeepSecret;
+
+  /// Secret Santa: the button on your revealed match that hides it again (MvpSantaRevealed).
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get santaMatchHide;
+
+  /// Secret Santa: the line under the ring of faces while the server draws names (Motion 24 · Drawing names).
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing names'**
+  String get santaDrawingNames;
 }
 
 class _AppLocalizationsDelegate
