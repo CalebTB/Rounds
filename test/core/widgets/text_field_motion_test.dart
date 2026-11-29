@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
-import 'package:rounds/core/widgets/text_field/field_feedback.dart';
 import 'package:rounds/core/widgets/text_field/field_note.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 

@@ -31,6 +31,7 @@ class FieldBox extends StatelessWidget {
     required this.hasError,
     required this.enabled,
     this.trailing,
+    this.tall = false,
   });
 
   final String label;
@@ -42,6 +43,10 @@ class FieldBox extends StatelessWidget {
   final bool hasError;
   final bool enabled;
   final Widget? trailing;
+
+  /// A note's box (MvpSantaIn): at least twice `field-min` tall, `space-3`
+  /// above and below, its words at the top.
+  final bool tall;
 
   @override
   Widget build(BuildContext context) {
@@ -94,12 +99,17 @@ class FieldBox extends StatelessWidget {
         curve: AppEasing.easeSettle,
         child: words,
         builder: (context, ringNow, words) => Container(
-          constraints: const BoxConstraints(minHeight: AppSizes.fieldMin),
-          alignment: AlignmentDirectional.centerStart,
-          // MvpProfile and MvpGroup pad every field `space-2` top and bottom.
-          padding: const EdgeInsets.symmetric(
+          constraints: BoxConstraints(
+            minHeight: tall ? AppSizes.fieldMin * 2 : AppSizes.fieldMin,
+          ),
+          alignment: tall
+              ? AlignmentDirectional.topStart
+              : AlignmentDirectional.centerStart,
+          // MvpProfile and MvpGroup pad every field `space-2` top and
+          // bottom; MvpSantaIn's note `space-3`.
+          padding: EdgeInsets.symmetric(
             horizontal: AppSpacing.space4,
-            vertical: AppSpacing.space2,
+            vertical: tall ? AppSpacing.space3 : AppSpacing.space2,
           ),
           decoration: BoxDecoration(color: ground, borderRadius: radius),
           foregroundDecoration: BoxDecoration(

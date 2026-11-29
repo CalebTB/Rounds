@@ -889,4 +889,435 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get santaDrawingNames => 'Drawing names';
+
+  @override
+  String get eventSantaTitle => 'Secret Santa';
+
+  @override
+  String get eventSantaAsk => 'Are you in?';
+
+  @override
+  String get eventSantaYoureIn => 'You’re in';
+
+  @override
+  String get eventSantaNotThisYear => 'Not this year';
+
+  @override
+  String get eventSantaDrawn => 'Names are drawn';
+
+  @override
+  String eventSantaSummaryOpen(int count) {
+    return '$count in · names not drawn yet';
+  }
+
+  @override
+  String eventSantaSummaryOpenWithLimit(int limit, int count) {
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return '\$$limitString limit · $count in · names not drawn yet';
+  }
+
+  @override
+  String eventSantaSummaryDrawn(int count) {
+    return '$count in · names are drawn';
+  }
+
+  @override
+  String eventSantaSummaryDrawnWithLimit(int limit, int count) {
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return '\$$limitString limit · $count in · names are drawn';
+  }
+
+  @override
+  String get santaTitle => 'Secret Santa';
+
+  @override
+  String santaLineOpen(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Swap on $dayString';
+  }
+
+  @override
+  String santaLineOpenWithLimit(int limit, DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return '\$$limitString limit · swap on $dayString';
+  }
+
+  @override
+  String santaLineDrawn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Names are drawn · $count are in',
+      one: 'Names are drawn · 1 is in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String santaLineDrawnWithLimit(int count, int limit) {
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '\$$limitString limit · names are drawn · $count are in',
+      one: '\$$limitString limit · names are drawn · 1 is in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get santaAskTitle => 'Are you in?';
+
+  @override
+  String santaAskExplainer(String host) {
+    return '$host draws names once everyone has answered. After that nobody can join or drop out.';
+  }
+
+  @override
+  String get santaAskExplainerYou =>
+      'You draw names once everyone has answered. After that nobody can join or drop out.';
+
+  @override
+  String get santaAskExplainerNoHost =>
+      'Names are drawn once everyone has answered. After that nobody can join or drop out.';
+
+  @override
+  String get santaAnswerIn => 'I’m in';
+
+  @override
+  String get santaAnswerOut => 'Not this year';
+
+  @override
+  String get santaAnswerFailed =>
+      'Couldn’t save your answer. Check your connection and try again.';
+
+  @override
+  String santaInSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in so far',
+      zero: 'Nobody’s in yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get santaWaitingNobody => 'Everyone has answered.';
+
+  @override
+  String get santaWaitingYou => 'You haven’t answered.';
+
+  @override
+  String santaWaitingOne(String name) {
+    return '$name hasn’t answered.';
+  }
+
+  @override
+  String santaWaitingYouAndOne(String name) {
+    return 'You and $name haven’t answered.';
+  }
+
+  @override
+  String santaWaitingTwo(String first, String second) {
+    return '$first and $second haven’t answered.';
+  }
+
+  @override
+  String santaWaitingYouAndMore(int count) {
+    return 'You and $count others haven’t answered.';
+  }
+
+  @override
+  String santaWaitingMore(String name, int count) {
+    return '$name and $count others haven’t answered.';
+  }
+
+  @override
+  String get santaYourWishList => 'Your wish list';
+
+  @override
+  String get santaWishNoteLabel => 'Things you’d like';
+
+  @override
+  String get santaWishFootnote =>
+      'Optional. Only the friend who draws your name sees it. Paste a link into the note and it moves down here as a tile.';
+
+  @override
+  String get santaWishLinks => 'Your links';
+
+  @override
+  String get santaWishSaveFailed =>
+      'Couldn’t save your wish list. Check your connection and try again.';
+
+  @override
+  String get santaWishRowNote => 'Your Santa can see it.';
+
+  @override
+  String get santaAddLinkTile => 'Add a link';
+
+  @override
+  String get santaAddLinkTitle => 'Add a link';
+
+  @override
+  String get santaAddLinkSubtitle =>
+      'Copy it from the store’s page. Your Santa taps the tile to open it.';
+
+  @override
+  String get santaLinkLabel => 'Link';
+
+  @override
+  String get santaLinkNameLabel => 'What is it?';
+
+  @override
+  String get santaLinkNameHelper =>
+      'Optional. Left empty, the tile shows the site’s name.';
+
+  @override
+  String get santaAddLinkButton => 'Add link';
+
+  @override
+  String get santaLinkEmpty => 'Paste the link from the store’s page.';
+
+  @override
+  String get santaLinkNotALink =>
+      'That isn’t a web link. Copy it from the store’s page.';
+
+  @override
+  String get santaLinkTooLong =>
+      'That link is too long. Copy a shorter one from the store’s page.';
+
+  @override
+  String get santaLinkAlready => 'That link is already on your list.';
+
+  @override
+  String get santaLinkOpenFailed => 'Couldn’t open the link.';
+
+  @override
+  String get santaTheirWishList => 'Their wish list';
+
+  @override
+  String get santaRevealToSee =>
+      'Reveal your match to see what they’re hoping for.';
+
+  @override
+  String santaNamedWishList(String name) {
+    return '$name’s wish list';
+  }
+
+  @override
+  String get santaNoWishYet =>
+      'Nothing on their list yet. Check back closer to the swap.';
+
+  @override
+  String get santaSomeoneWhoLeft => 'Someone who left';
+
+  @override
+  String get santaNotInDrawTitle => 'Names are drawn';
+
+  @override
+  String get santaNotInDrawMessage =>
+      'You weren’t in this year’s draw, so there’s no match for you.';
+
+  @override
+  String get santaLoadFailedTitle => 'Couldn’t load Secret Santa';
+
+  @override
+  String get santaLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get santaOffTitle => 'Secret Santa is off';
+
+  @override
+  String get santaOffMessage => 'The host switched it off for this event.';
+
+  @override
+  String get santaNotFoundTitle => 'Couldn’t find this Secret Santa';
+
+  @override
+  String get santaNotFoundMessage =>
+      'It may be for a group you’re not in any more.';
+
+  @override
+  String santaLineHost(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'You’re running this one · swap on $dayString';
+  }
+
+  @override
+  String get santaHostYou => 'You';
+
+  @override
+  String get santaHostSomeone => 'Someone';
+
+  @override
+  String get santaHostGiftLimit => 'Gift limit';
+
+  @override
+  String get santaHostGiftLimitNone => 'None';
+
+  @override
+  String santaHostDollars(String amount) {
+    return '\$$amount';
+  }
+
+  @override
+  String santaHostGiftLimitTooHigh(int max) {
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Make it \$$maxString or less, in whole dollars.';
+  }
+
+  @override
+  String get santaHostGiftLimitTooHighNoMax =>
+      'That gift limit is too high. Try a smaller one, in whole dollars.';
+
+  @override
+  String get santaHostGiftLimitFailed =>
+      'Couldn’t save the gift limit. Check your connection and try again.';
+
+  @override
+  String get santaHostCantDraw => 'Can’t draw each other';
+
+  @override
+  String santaHostPairNames(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String santaHostRemovePair(String pair) {
+    return 'Remove $pair';
+  }
+
+  @override
+  String get santaHostAddPair => 'Add a pair';
+
+  @override
+  String get santaHostPairsImpossible =>
+      'These pairs leave no way to draw names. Remove one, then draw again.';
+
+  @override
+  String get santaHostAddPairFailed =>
+      'Couldn’t add the pair. Check your connection and try again.';
+
+  @override
+  String get santaHostRemovePairFailed =>
+      'Couldn’t remove the pair. Check your connection and try again.';
+
+  @override
+  String get santaHostPairTitle => 'Who can’t draw each other?';
+
+  @override
+  String get santaHostPairNote => 'Tap two people, like a couple.';
+
+  @override
+  String get santaHostPairPeople => 'People who are in';
+
+  @override
+  String santaHostPairWontDraw(String pair) {
+    return '$pair won’t draw each other.';
+  }
+
+  @override
+  String santaHostPairAlready(String pair) {
+    return '$pair already can’t draw each other.';
+  }
+
+  @override
+  String get santaHostAddThisPair => 'Add this pair';
+
+  @override
+  String get santaHostWhosIn => 'Who’s in';
+
+  @override
+  String santaHostInCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count are in',
+      one: '1 is in',
+      zero: 'Nobody’s in yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String santaHostNotAnswered(String name) {
+    return '$name hasn’t answered';
+  }
+
+  @override
+  String get santaHostYouNotAnswered => 'You haven’t answered';
+
+  @override
+  String get santaHostDrawNames => 'Draw names';
+
+  @override
+  String santaHostDrawHint(int count) {
+    return 'Needs at least $count people. Once names are drawn, nothing here can be changed.';
+  }
+
+  @override
+  String get santaHostDrawLocks =>
+      'Once names are drawn, nothing here can be changed.';
+
+  @override
+  String santaHostDrawTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Draw names for $count people?',
+      one: 'Draw names for 1 person?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get santaHostDrawBody =>
+      'Everyone who’s in gets their match right away. After this nobody can join or drop out, and the pairs can’t be changed.';
+
+  @override
+  String get santaHostDrawNotYet => 'Not yet';
+
+  @override
+  String get santaHostDrawFailed =>
+      'Couldn’t draw names. Nothing changed. Check your connection and try again.';
+
+  @override
+  String get santaHostDrawTooFew =>
+      'Not enough people are in to draw names yet.';
+
+  @override
+  String get santaHostAlreadyDrawn =>
+      'Names are already drawn, so setup can’t change.';
+
+  @override
+  String get santaHostSetupGone =>
+      'This Secret Santa can’t be changed right now.';
+
+  @override
+  String get santaHostNotInGroup => 'One of them isn’t in the group any more.';
 }

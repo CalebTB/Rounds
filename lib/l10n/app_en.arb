@@ -1287,5 +1287,591 @@
   "santaDrawingNames": "Drawing names",
   "@santaDrawingNames": {
     "description": "Secret Santa: the line under the ring of faces while the server draws names (Motion 24 · Drawing names)."
+  },
+  "eventSantaTitle": "Secret Santa",
+  "@eventSantaTitle": {
+    "description": "Event page: the Secret Santa card's heading, which opens the Secret Santa screen (MvpSantaEvent)."
+  },
+  "eventSantaAsk": "Are you in?",
+  "@eventSantaAsk": {
+    "description": "Event page: the coral chip beside the Secret Santa card's heading before you answer (MvpSantaEvent)."
+  },
+  "eventSantaYoureIn": "You’re in",
+  "@eventSantaYoureIn": {
+    "description": "Event page: the chip beside the Secret Santa card's heading once you said I'm in, before names are drawn."
+  },
+  "eventSantaNotThisYear": "Not this year",
+  "@eventSantaNotThisYear": {
+    "description": "Event page: the chip beside the Secret Santa card's heading once you said Not this year."
+  },
+  "eventSantaDrawn": "Names are drawn",
+  "@eventSantaDrawn": {
+    "description": "Event page: the chip beside the Secret Santa card's heading once the host has drawn names."
+  },
+  "eventSantaSummaryOpen": "{count} in · names not drawn yet",
+  "@eventSantaSummaryOpen": {
+    "description": "Event page: the Secret Santa card's line before the draw, with no gift limit set (MvpSantaEvent). Count is everyone who said I'm in.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaSummaryOpenWithLimit": "${limit} limit · {count} in · names not drawn yet",
+  "@eventSantaSummaryOpenWithLimit": {
+    "description": "Event page: the Secret Santa card's line before the draw, with the gift limit in whole dollars (MvpSantaEvent). Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "30"
+      },
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaSummaryDrawn": "{count} in · names are drawn",
+  "@eventSantaSummaryDrawn": {
+    "description": "Event page: the Secret Santa card's line after the draw, with no gift limit set.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "eventSantaSummaryDrawnWithLimit": "${limit} limit · {count} in · names are drawn",
+  "@eventSantaSummaryDrawnWithLimit": {
+    "description": "Event page: the Secret Santa card's line after the draw, with the gift limit in whole dollars. Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "30"
+      },
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "santaTitle": "Secret Santa",
+  "@santaTitle": {
+    "description": "Secret Santa screen: its large title (MvpSanta)."
+  },
+  "santaLineOpen": "Swap on {day}",
+  "@santaLineOpen": {
+    "description": "Secret Santa screen: the line under the title before the draw, with no gift limit set. The event's day on the phone's own calendar.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Dec 19"
+      }
+    }
+  },
+  "santaLineOpenWithLimit": "${limit} limit · swap on {day}",
+  "@santaLineOpenWithLimit": {
+    "description": "Secret Santa screen: the line under the title before the draw (MvpSanta): the gift limit in whole dollars and the event's day on the phone's own calendar. Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "30"
+      },
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Dec 19"
+      }
+    }
+  },
+  "santaLineDrawn": "{count, plural, =1{Names are drawn · 1 is in} other{Names are drawn · {count} are in}}",
+  "@santaLineDrawn": {
+    "description": "Secret Santa screen: the line under the title after the draw, with no gift limit set.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "santaLineDrawnWithLimit": "{count, plural, =1{${limit} limit · names are drawn · 1 is in} other{${limit} limit · names are drawn · {count} are in}}",
+  "@santaLineDrawnWithLimit": {
+    "description": "Secret Santa screen: the line under the title after the draw (MvpSantaMatch), with the gift limit in whole dollars. Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "30"
+      }
+    }
+  },
+  "santaAskTitle": "Are you in?",
+  "@santaAskTitle": {
+    "description": "Secret Santa screen: the heading of the card where you answer, and what a screen reader calls the choice (MvpSanta)."
+  },
+  "santaAskExplainer": "{host} draws names once everyone has answered. After that nobody can join or drop out.",
+  "@santaAskExplainer": {
+    "description": "Secret Santa screen: the line under Are you in?, naming the event's host (MvpSanta).",
+    "placeholders": {
+      "host": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "santaAskExplainerYou": "You draw names once everyone has answered. After that nobody can join or drop out.",
+  "@santaAskExplainerYou": {
+    "description": "Secret Santa screen: the line under Are you in? on the host's own phone (Sprint 3 note, decision 8)."
+  },
+  "santaAskExplainerNoHost": "Names are drawn once everyone has answered. After that nobody can join or drop out.",
+  "@santaAskExplainerNoHost": {
+    "description": "Secret Santa screen: the line under Are you in? when the host has left the group and can't be named."
+  },
+  "santaAnswerIn": "I’m in",
+  "@santaAnswerIn": {
+    "description": "Secret Santa screen: the first answer to Are you in? (MvpSanta)."
+  },
+  "santaAnswerOut": "Not this year",
+  "@santaAnswerOut": {
+    "description": "Secret Santa screen: the second answer to Are you in? (MvpSanta)."
+  },
+  "santaAnswerFailed": "Couldn’t save your answer. Check your connection and try again.",
+  "@santaAnswerFailed": {
+    "description": "Secret Santa screen: the problem toast when an answer to Are you in? didn't save; the choice has gone back to what it was."
+  },
+  "santaInSoFar": "{count, plural, =0{Nobody’s in yet} other{{count} in so far}}",
+  "@santaInSoFar": {
+    "description": "Secret Santa screen: who's in so far, beside their faces (MvpSanta).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "santaWaitingNobody": "Everyone has answered.",
+  "@santaWaitingNobody": {
+    "description": "Secret Santa screen: the line under who's in so far once every member has answered."
+  },
+  "santaWaitingYou": "You haven’t answered.",
+  "@santaWaitingYou": {
+    "description": "Secret Santa screen: the line under who's in so far when only you haven't answered."
+  },
+  "santaWaitingOne": "{name} hasn’t answered.",
+  "@santaWaitingOne": {
+    "description": "Secret Santa screen: the line under who's in so far when one friend hasn't answered (MvpSantaIn).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "santaWaitingYouAndOne": "You and {name} haven’t answered.",
+  "@santaWaitingYouAndOne": {
+    "description": "Secret Santa screen: the line under who's in so far when you and one friend haven't answered (MvpSanta).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "santaWaitingTwo": "{first} and {second} haven’t answered.",
+  "@santaWaitingTwo": {
+    "description": "Secret Santa screen: the line under who's in so far when two friends haven't answered.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "santaWaitingYouAndMore": "You and {count} others haven’t answered.",
+  "@santaWaitingYouAndMore": {
+    "description": "Secret Santa screen: the line under who's in so far when you and two or more friends haven't answered. Count is the friends, always 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "santaWaitingMore": "{name} and {count} others haven’t answered.",
+  "@santaWaitingMore": {
+    "description": "Secret Santa screen: the line under who's in so far when three or more friends haven't answered: the first one named, then how many more, always 2 or more.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "santaYourWishList": "Your wish list",
+  "@santaYourWishList": {
+    "description": "Secret Santa screen: the heading over your wish list, shown in capitals (MvpSantaIn), and the row and screen title for it after the draw (MvpSantaMatch)."
+  },
+  "santaWishNoteLabel": "Things you’d like",
+  "@santaWishNoteLabel": {
+    "description": "Secret Santa screen: the label of your wish list's note (MvpSantaIn)."
+  },
+  "santaWishFootnote": "Optional. Only the friend who draws your name sees it. Paste a link into the note and it moves down here as a tile.",
+  "@santaWishFootnote": {
+    "description": "Secret Santa screen: the line under your wish list's tiles (MvpSantaIn)."
+  },
+  "santaWishLinks": "Your links",
+  "@santaWishLinks": {
+    "description": "Secret Santa screen: what a screen reader calls the tiles of your wish list's links."
+  },
+  "santaWishSaveFailed": "Couldn’t save your wish list. Check your connection and try again.",
+  "@santaWishSaveFailed": {
+    "description": "Secret Santa screen: the problem toast when your wish list didn't save. Retry sends it again."
+  },
+  "santaWishRowNote": "Your Santa can see it.",
+  "@santaWishRowNote": {
+    "description": "Secret Santa screen after the draw: the line under the Your wish list row (MvpSantaMatch)."
+  },
+  "santaAddLinkTile": "Add a link",
+  "@santaAddLinkTile": {
+    "description": "Secret Santa screen: the tile at the end of your wish list's links that opens the Add a link sheet (MvpSantaIn)."
+  },
+  "santaAddLinkTitle": "Add a link",
+  "@santaAddLinkTitle": {
+    "description": "The Add a link sheet: its title (MvpSantaInEdit)."
+  },
+  "santaAddLinkSubtitle": "Copy it from the store’s page. Your Santa taps the tile to open it.",
+  "@santaAddLinkSubtitle": {
+    "description": "The Add a link sheet: the line under its title (MvpSantaInEdit)."
+  },
+  "santaLinkLabel": "Link",
+  "@santaLinkLabel": {
+    "description": "The Add a link sheet: the link field's label (MvpSantaInEdit)."
+  },
+  "santaLinkNameLabel": "What is it?",
+  "@santaLinkNameLabel": {
+    "description": "The Add a link sheet: the label of the link's optional name (MvpSantaInEdit)."
+  },
+  "santaLinkNameHelper": "Optional. Left empty, the tile shows the site’s name.",
+  "@santaLinkNameHelper": {
+    "description": "The Add a link sheet: the line under the link's name (MvpSantaInEdit)."
+  },
+  "santaAddLinkButton": "Add link",
+  "@santaAddLinkButton": {
+    "description": "The Add a link sheet: its button, which adds the tile and closes the sheet (MvpSantaInEdit)."
+  },
+  "santaLinkEmpty": "Paste the link from the store’s page.",
+  "@santaLinkEmpty": {
+    "description": "The Add a link sheet: the link field's error when Add link is tapped with nothing in it."
+  },
+  "santaLinkNotALink": "That isn’t a web link. Copy it from the store’s page.",
+  "@santaLinkNotALink": {
+    "description": "The Add a link sheet: the link field's error when what was typed isn't an http or https link."
+  },
+  "santaLinkTooLong": "That link is too long. Copy a shorter one from the store’s page.",
+  "@santaLinkTooLong": {
+    "description": "The Add a link sheet: the link field's error when the link is longer than the server takes."
+  },
+  "santaLinkAlready": "That link is already on your list.",
+  "@santaLinkAlready": {
+    "description": "The Add a link sheet: the link field's error when the same link is already a tile."
+  },
+  "santaLinkOpenFailed": "Couldn’t open the link.",
+  "@santaLinkOpenFailed": {
+    "description": "Secret Santa screen: the toast when tapping a link tile couldn't open the phone's browser."
+  },
+  "santaTheirWishList": "Their wish list",
+  "@santaTheirWishList": {
+    "description": "Secret Santa screen after the draw: the heading over your match's wish list while the match is hidden, shown in capitals (MvpSantaMatch)."
+  },
+  "santaRevealToSee": "Reveal your match to see what they’re hoping for.",
+  "@santaRevealToSee": {
+    "description": "Secret Santa screen after the draw: what shows in place of your match's wish list while the match is hidden (MvpSantaMatch)."
+  },
+  "santaNamedWishList": "{name}’s wish list",
+  "@santaNamedWishList": {
+    "description": "Secret Santa screen after the draw: the heading over your match's wish list once revealed, shown in capitals (MvpSantaRevealed).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "santaNoWishYet": "Nothing on their list yet. Check back closer to the swap.",
+  "@santaNoWishYet": {
+    "description": "Secret Santa screen after the draw: what shows under your revealed match's wish list heading when they haven't written one."
+  },
+  "santaSomeoneWhoLeft": "Someone who left",
+  "@santaSomeoneWhoLeft": {
+    "description": "Secret Santa screen after the draw: your match's name when they have left the group and their name can't be read (Sprint 3 note, decision 5)."
+  },
+  "santaNotInDrawTitle": "Names are drawn",
+  "@santaNotInDrawTitle": {
+    "description": "Secret Santa screen after the draw, for someone who wasn't in it: the heading of the card that says so."
+  },
+  "santaNotInDrawMessage": "You weren’t in this year’s draw, so there’s no match for you.",
+  "@santaNotInDrawMessage": {
+    "description": "Secret Santa screen after the draw, for someone who didn't answer or said Not this year."
+  },
+  "santaLoadFailedTitle": "Couldn’t load Secret Santa",
+  "@santaLoadFailedTitle": {
+    "description": "Secret Santa screen: the error state's heading when its first load failed."
+  },
+  "santaLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@santaLoadFailedMessage": {
+    "description": "Secret Santa screen: the error state's line when its first load failed."
+  },
+  "santaOffTitle": "Secret Santa is off",
+  "@santaOffTitle": {
+    "description": "Secret Santa screen: the heading when the host has switched Secret Santa off for this event."
+  },
+  "santaOffMessage": "The host switched it off for this event.",
+  "@santaOffMessage": {
+    "description": "Secret Santa screen: the line when the host has switched Secret Santa off for this event."
+  },
+  "santaNotFoundTitle": "Couldn’t find this Secret Santa",
+  "@santaNotFoundTitle": {
+    "description": "Secret Santa screen: the heading when the event isn't there or the signed-in person can't see it."
+  },
+  "santaNotFoundMessage": "It may be for a group you’re not in any more.",
+  "@santaNotFoundMessage": {
+    "description": "Secret Santa screen: the line when the event isn't there or the signed-in person can't see it."
+  },
+  "santaLineHost": "You’re running this one · swap on {day}",
+  "@santaLineHost": {
+    "description": "Secret Santa screen: the line under the title on the host's phone before the draw (MvpSantaHost). The gift limit has its own row there. The event's day on the phone's own calendar.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Dec 19"
+      }
+    }
+  },
+  "santaHostYou": "You",
+  "@santaHostYou": {
+    "description": "Secret Santa host setup: the host, in a pair (\"You and Dana\"), on their person tile in Add a pair, and anywhere setup names them (MvpSantaPair)."
+  },
+  "santaHostSomeone": "Someone",
+  "@santaHostSomeone": {
+    "description": "Secret Santa host setup: the name for someone in a pair or the list who is no longer in the group, or while the group loads."
+  },
+  "santaHostGiftLimit": "Gift limit",
+  "@santaHostGiftLimit": {
+    "description": "Secret Santa host setup: the gift limit row's title (MvpSantaHost)."
+  },
+  "santaHostGiftLimitNone": "None",
+  "@santaHostGiftLimitNone": {
+    "description": "Secret Santa host setup: the gift limit row's value when there is no limit; it is typed over (Sprint 3, decision 2)."
+  },
+  "santaHostDollars": "${amount}",
+  "@santaHostDollars": {
+    "description": "Secret Santa host setup: a gift limit in whole dollars, as the field shows it while it is typed (\"$30\", MvpSantaHost). The amount is digits only, with no grouping.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "30"
+      }
+    }
+  },
+  "santaHostGiftLimitTooHigh": "Make it ${max} or less, in whole dollars.",
+  "@santaHostGiftLimitTooHigh": {
+    "description": "Secret Santa host setup: the error under the gift limit when it is over the largest limit (`app_config`), or the server refused it (Motion 15 · Field error).",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "1000"
+      }
+    }
+  },
+  "santaHostGiftLimitTooHighNoMax": "That gift limit is too high. Try a smaller one, in whole dollars.",
+  "@santaHostGiftLimitTooHighNoMax": {
+    "description": "Secret Santa host setup: the gift limit error while the largest limit couldn't be read."
+  },
+  "santaHostGiftLimitFailed": "Couldn’t save the gift limit. Check your connection and try again.",
+  "@santaHostGiftLimitFailed": {
+    "description": "Secret Santa host setup: the problem toast when the gift limit didn't save; the field shows the saved limit again, and Retry sends the same one."
+  },
+  "santaHostCantDraw": "Can’t draw each other",
+  "@santaHostCantDraw": {
+    "description": "Secret Santa host setup: the pairs group's label, shown in capitals (MvpSantaHost)."
+  },
+  "santaHostPairNames": "{first} and {second}",
+  "@santaHostPairNames": {
+    "description": "Secret Santa host setup: two people who can't draw each other, in their row and in Add a pair (\"Jordan and Dana\").",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "second": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "santaHostRemovePair": "Remove {pair}",
+  "@santaHostRemovePair": {
+    "description": "Secret Santa host setup: what a screen reader hears for the × on a pair's row (MvpSantaHost, `aria-label`).",
+    "placeholders": {
+      "pair": {
+        "type": "String",
+        "example": "Jordan and Dana"
+      }
+    }
+  },
+  "santaHostAddPair": "Add a pair",
+  "@santaHostAddPair": {
+    "description": "Secret Santa host setup: the row that opens Add a pair (MvpSantaHost)."
+  },
+  "santaHostPairsImpossible": "These pairs leave no way to draw names. Remove one, then draw again.",
+  "@santaHostPairsImpossible": {
+    "description": "Secret Santa host setup: under the pairs when the server says they make a draw impossible (RD011); nothing was drawn. It goes once a pair is removed."
+  },
+  "santaHostAddPairFailed": "Couldn’t add the pair. Check your connection and try again.",
+  "@santaHostAddPairFailed": {
+    "description": "Secret Santa host setup: the problem toast when a pair didn't save; Retry adds it again."
+  },
+  "santaHostRemovePairFailed": "Couldn’t remove the pair. Check your connection and try again.",
+  "@santaHostRemovePairFailed": {
+    "description": "Secret Santa host setup: the problem toast when a pair wasn't removed; Retry removes it again."
+  },
+  "santaHostPairTitle": "Who can’t draw each other?",
+  "@santaHostPairTitle": {
+    "description": "Secret Santa host setup: the Add a pair sheet's title (MvpSantaPair)."
+  },
+  "santaHostPairNote": "Tap two people, like a couple.",
+  "@santaHostPairNote": {
+    "description": "Secret Santa host setup: the Add a pair sheet's line under its title (MvpSantaPair)."
+  },
+  "santaHostPairPeople": "People who are in",
+  "@santaHostPairPeople": {
+    "description": "Secret Santa host setup: what a screen reader hears for the person tiles in Add a pair (MvpSantaPair, `aria-label`)."
+  },
+  "santaHostPairWontDraw": "{pair} won’t draw each other.",
+  "@santaHostPairWontDraw": {
+    "description": "Secret Santa host setup: Add a pair's line once two are picked, the names in bold (MvpSantaPair).",
+    "placeholders": {
+      "pair": {
+        "type": "String",
+        "example": "Dana and Jordan"
+      }
+    }
+  },
+  "santaHostPairAlready": "{pair} already can’t draw each other.",
+  "@santaHostPairAlready": {
+    "description": "Secret Santa host setup: Add a pair's line when the two picked are a pair already; Add this pair can't be tapped. Not on a board.",
+    "placeholders": {
+      "pair": {
+        "type": "String",
+        "example": "Dana and Jordan"
+      }
+    }
+  },
+  "santaHostAddThisPair": "Add this pair",
+  "@santaHostAddThisPair": {
+    "description": "Secret Santa host setup: Add a pair's button; it waits for two people (MvpSantaPair)."
+  },
+  "santaHostWhosIn": "Who’s in",
+  "@santaHostWhosIn": {
+    "description": "Secret Santa host setup: the label of the group of who's in, shown in capitals (MvpSantaHost)."
+  },
+  "santaHostInCount": "{count, plural, =0{Nobody’s in yet} =1{1 is in} other{{count} are in}}",
+  "@santaHostInCount": {
+    "description": "Secret Santa host setup: beside the faces of who's in (\"7 are in\", MvpSantaHost).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "santaHostNotAnswered": "{name} hasn’t answered",
+  "@santaHostNotAnswered": {
+    "description": "Secret Santa host setup: a row for a member who hasn't said \"I'm in\" or \"Not this year\" (MvpSantaHost). No Nudge (Sprint 3, decision 9).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "santaHostYouNotAnswered": "You haven’t answered",
+  "@santaHostYouNotAnswered": {
+    "description": "Secret Santa host setup: the host's own row in who's in before they answer below."
+  },
+  "santaHostDrawNames": "Draw names",
+  "@santaHostDrawNames": {
+    "description": "Secret Santa host setup: the main button, and the confirm sheet's (MvpSantaHost, MvpSantaDraw)."
+  },
+  "santaHostDrawHint": "Needs at least {count} people. Once names are drawn, nothing here can be changed.",
+  "@santaHostDrawHint": {
+    "description": "Secret Santa host setup: the line under Draw names, the fewest from `app_config` (MvpSantaHost).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "santaHostDrawLocks": "Once names are drawn, nothing here can be changed.",
+  "@santaHostDrawLocks": {
+    "description": "Secret Santa host setup: the line under Draw names while the fewest people a draw takes hasn't loaded."
+  },
+  "santaHostDrawTitle": "{count, plural, =1{Draw names for 1 person?} other{Draw names for {count} people?}}",
+  "@santaHostDrawTitle": {
+    "description": "Secret Santa host setup: the confirm sheet's title (MvpSantaDraw).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "santaHostDrawBody": "Everyone who’s in gets their match right away. After this nobody can join or drop out, and the pairs can’t be changed.",
+  "@santaHostDrawBody": {
+    "description": "Secret Santa host setup: the confirm sheet's line (MvpSantaDraw)."
+  },
+  "santaHostDrawNotYet": "Not yet",
+  "@santaHostDrawNotYet": {
+    "description": "Secret Santa host setup: the confirm sheet's ghost button; it closes the sheet (MvpSantaDraw)."
+  },
+  "santaHostDrawFailed": "Couldn’t draw names. Nothing changed. Check your connection and try again.",
+  "@santaHostDrawFailed": {
+    "description": "Secret Santa host setup: the problem toast when the draw failed and the setup comes back (Motion 24, \"a toast says to try again\"). Retry draws again."
+  },
+  "santaHostDrawTooFew": "Not enough people are in to draw names yet.",
+  "@santaHostDrawTooFew": {
+    "description": "Secret Santa host setup: the problem toast when the server says too few are in (RD010); Retry reads the Secret Santa again."
+  },
+  "santaHostAlreadyDrawn": "Names are already drawn, so setup can’t change.",
+  "@santaHostAlreadyDrawn": {
+    "description": "Secret Santa host setup: the problem toast when a change was refused because names are drawn (RD009); the screen moves on to the drawn state."
+  },
+  "santaHostSetupGone": "This Secret Santa can’t be changed right now.",
+  "@santaHostSetupGone": {
+    "description": "Secret Santa host setup: the problem toast when the server refused a change: switched off, gone, or you aren't its host any more. Retry reads it again."
+  },
+  "santaHostNotInGroup": "One of them isn’t in the group any more.",
+  "@santaHostNotInGroup": {
+    "description": "Secret Santa host setup: the problem toast when a pair names someone who left (RD013). Retry reads the Secret Santa again."
   }
 }

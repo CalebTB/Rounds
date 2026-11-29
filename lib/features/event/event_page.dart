@@ -5,10 +5,12 @@ import '../../core/widgets/widgets.dart';
 import 'event_details.dart';
 import 'event_rsvp.dart';
 import 'event_view.dart';
+import 'santa_event_card.dart';
 import 'whos_coming_card.dart';
 
 /// The event page's one scroll (MvpEvent): the title in `title-1`, the
-/// details, Who's coming, and your RSVP under it. The Bring list, Chat and
+/// details, Who's coming, your RSVP under it and, for an event with
+/// Secret Santa on, its card (MvpSantaEvent). The Bring list, Chat and
 /// Costs come with their own sprints.
 ///
 /// With [opening], as when it opens from an event card (Motion 14 · Card
@@ -81,6 +83,11 @@ class EventPage extends StatelessWidget {
                         answer: view.myAnswer,
                       ),
                     ),
+                    if (view.event.secretSanta)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.space3),
+                        child: SantaEventCard(eventId: view.event.id),
+                      ),
                   ],
                 ),
               ),

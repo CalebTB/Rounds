@@ -43,6 +43,10 @@ class AppChoiceOption<T> {
 /// the way any change goes (decision 4). A tap on the picked option does
 /// nothing.
 ///
+/// [inCard] is for a choice inside a card, as Secret Santa's "Are you in?"
+/// (MvpSanta): the track is `bg` instead of `surface`, so it still reads
+/// as a track on the card's `surface` (SegmentedControl README, Choice).
+///
 /// A screen reader hears it as Cupertino's segmented control is heard: a
 /// radio group named [semanticLabel] ("Your RSVP"), where exactly one
 /// answer can be picked, holding one button per option, the picked one
@@ -54,12 +58,14 @@ class AppChoice<T> extends StatefulWidget {
     required this.picked,
     required this.onPicked,
     required this.semanticLabel,
+    this.inCard = false,
   });
 
   final List<AppChoiceOption<T>> options;
   final T? picked;
   final ValueChanged<T> onPicked;
   final String semanticLabel;
+  final bool inCard;
 
   @override
   State<AppChoice<T>> createState() => _AppChoiceState<T>();
@@ -175,7 +181,7 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
       label: widget.semanticLabel,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: c.surface,
+          color: widget.inCard ? c.bg : c.surface,
           borderRadius: BorderRadius.circular(AppRadii.radiusMd),
           border: Border.all(color: c.outline),
         ),

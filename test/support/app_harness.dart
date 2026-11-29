@@ -10,11 +10,13 @@ import 'package:rounds/core/clock/time_zone_provider.dart';
 import 'package:rounds/core/config/limits_providers.dart';
 import 'package:rounds/core/ids/id_maker.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
+import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
+import 'package:rounds/features/santa/state/santa_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import 'fake_auth.dart';
@@ -23,7 +25,9 @@ import 'fake_crew_repository.dart';
 import 'fake_events_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
+import 'fake_link_opener.dart';
 import 'fake_profile_repository.dart';
+import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
 
 export 'fake_clock.dart' show testToday;
@@ -83,6 +87,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// as `FakeTimeZone.eastern`. New ids, such as a new event's, come from
 /// [ids], or a [FakeIdMaker] of the test's own seeded ones.
 ///
+/// Secret Santa reads [santa], when given, and links open in [links]
+/// (`FakeLinkOpener`).
+///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
 Future<void> pumpApp(
@@ -94,6 +101,8 @@ Future<void> pumpApp(
   FakeEventsRepository? events,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
+  FakeSantaRepository? santa,
+  FakeLinkOpener? links,
   Clock? clock,
   PhoneTimeZone? timeZone,
   IdMaker? ids,
@@ -111,6 +120,8 @@ Future<void> pumpApp(
       events: events,
       limits: limits,
       share: share,
+      santa: santa,
+      links: links,
       clock: clock,
       timeZone: timeZone,
       ids: ids,
@@ -146,6 +157,8 @@ Widget appOnFakes({
   FakeEventsRepository? events,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
+  FakeSantaRepository? santa,
+  FakeLinkOpener? links,
   Clock? clock,
   PhoneTimeZone? timeZone,
   IdMaker? ids,
@@ -178,6 +191,8 @@ Widget appOnFakes({
         limits ?? FakeLimitsRepository(),
       ),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
+      if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
+      linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
       clockProvider.overrideWithValue(now),
       if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
       idMakerProvider.overrideWithValue(ids ?? FakeIdMaker()),

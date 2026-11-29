@@ -15,6 +15,7 @@ import '../crew/crew_providers.dart';
 import '../events/event.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../santa/state/santa_providers.dart';
 import 'event_answer_controller.dart';
 import 'event_host_menu.dart';
 import 'event_page.dart';
@@ -181,8 +182,19 @@ class _EventScreenState extends ConsumerState<EventScreen>
           error.problem == EventsProblem.notAMember);
 
   /// A pull down: the event and the group again, throwing when either
-  /// fails, so the toast says so and what shows stays.
+  /// fails, so the toast says so and what shows stays; and its Secret
+  /// Santa, when it has one.
   Future<void> _refresh(String? groupId) async {
+    // The Secret Santa card reads its own; it loads again beside the page,
+    // and keeps what it shows if that fails.
+    if (ref
+            .read(eventDetailProvider(widget.eventId))
+            .value
+            ?.event
+            .secretSanta ??
+        false) {
+      ref.invalidate(santaDetailProvider(widget.eventId));
+    }
     await Future.wait([
       ref.refresh(eventDetailProvider(widget.eventId).future),
       if (groupId != null) ref.refresh(crewGroupProvider(groupId).future),
