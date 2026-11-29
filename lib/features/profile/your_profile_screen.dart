@@ -10,6 +10,7 @@ import '../../core/setup/setup_gate.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'birthday_fields.dart';
 import 'profile_form.dart';
 import 'profile_form_view.dart';
 import 'profile_providers.dart';
@@ -35,9 +36,8 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
   final _nameFocus = FocusNode();
   final _dayFocus = FocusNode();
   final _yearFocus = FocusNode();
-  final _monthKey = GlobalKey<AppMonthFieldState>();
   final _nameKey = GlobalKey();
-  final _birthdayKey = GlobalKey();
+  final _birthdayKey = GlobalKey<BirthdayFieldsState>();
 
   /// Inside the toast host, so a toast can be shown from here.
   final _toastArea = GlobalKey();
@@ -73,11 +73,11 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
     return area == null ? null : ToastHost.maybeOf(area);
   }
 
-  /// The first name's next key: the month list, then the day.
+  /// The first name's next key: on iPhone the date wheel at Month, on
+  /// Android the month list, then the day.
   Future<void> _toMonth() async {
     _nameFocus.unfocus();
-    await _monthKey.currentState?.open();
-    if (mounted && _form.month != null) _dayFocus.requestFocus();
+    await _birthdayKey.currentState?.openMonth();
   }
 
   Future<void> _continue() async {
@@ -150,16 +150,19 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
             content: AbsorbPointer(
               key: _toastArea,
               absorbing: _form.saving,
-              child: ProfileFormView(
-                form: _form,
-                nameFocus: _nameFocus,
-                dayFocus: _dayFocus,
-                yearFocus: _yearFocus,
-                monthKey: _monthKey,
-                nameKey: _nameKey,
-                birthdayKey: _birthdayKey,
-                onNameNext: _toMonth,
-                onDone: _continue,
+              // On iPhone the date wheel takes the keyboard's place: the
+              // form makes room for it and scrolls the birthday above it.
+              child: WheelRoom(
+                child: ProfileFormView(
+                  form: _form,
+                  nameFocus: _nameFocus,
+                  dayFocus: _dayFocus,
+                  yearFocus: _yearFocus,
+                  nameKey: _nameKey,
+                  birthdayKey: _birthdayKey,
+                  onNameNext: _toMonth,
+                  onDone: _continue,
+                ),
               ),
             ),
             // While the profile saves it shows the loader and "Saving",

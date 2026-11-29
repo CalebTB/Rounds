@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
+import '../../core/clock/freshness.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/first_arrival.dart';
@@ -11,28 +12,40 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../events/events_providers.dart';
+import '../events/new_event_button.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
+import 'home_load.dart';
+import 'home_plans.dart';
 import 'home_scroll_body.dart';
 import 'home_skeleton.dart';
-import 'new_group_home.dart';
-import 'new_group_progress.dart';
+import 'up_next_skeleton.dart';
 
-/// The Home tab, for a new group (MvpHomeNew, MvpHomeNewJoined): the top
-/// bar with the wordmark and your avatar, the large title, the group's
-/// card and the two Get started steps. The bell and "+" wait (decision 8).
+/// The Home tab: the top bar with the wordmark, the "+" for a new event and
+/// your avatar, the large title, and under it what the group's plans are
+/// (`HomePlans`): a new group's card and its two Get started steps until
+/// the first event exists (MvpHomeNew, MvpHomeNewJoined), then the soonest
+/// event as Up next (MvpHome), or "No plans yet" once every event is over.
+/// The bell waits for its sprint.
 ///
-/// Its first load shows the skeleton after the quiet wait; a failed first
-/// load, or one still running after 10 seconds, shows the error state with
-/// Try again (`LoadView`, as on Crew). Pull down to refresh; a failed pull
-/// down keeps what is on screen and says so in a toast (decision 12). On
-/// the skeleton or the error state a pull down tries again.
+/// It reads the group, whether the group has any event at all, and its
+/// upcoming events (`HomeLoad`). The first load shows the skeleton after
+/// the quiet wait: the new group's when the group is known to have no
+/// event, otherwise the Up next card's (MvpHomeLoading). A failed first
+/// load of any of the three, or one still running after 10 seconds, shows
+/// the error state with Try again (MvpHomeError, `LoadView`). Pull down to
+/// refresh all three; a failed pull down keeps what is on screen and says
+/// so in a toast (Sprint 1, decision 12). On the skeleton or the error
+/// state a pull down tries again. When the app comes back to the front, or
+/// the phone's day turns while it is open, the plans load again quietly
+/// (`freshnessProvider`).
 ///
 /// The first Home after starting or joining a group plays Motion 23: the
-/// top bar fades in and the title, the card and the steps rise in, block
-/// by block, then "You're in" lands. Every later Home is the normal tab.
-/// When the group's first read is slow, the card and steps rise as soon as
-/// they land (`ArrivalSchedule`).
+/// top bar fades in and the title and what is under it rise in, block by
+/// block, then "You're in" lands. Every later Home is the normal tab.
+/// When the first read is slow, the blocks rise as soon as they land
+/// (`ArrivalSchedule`).
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -49,6 +62,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   /// opened, on the frame clock the motions run on.
   late final AnimationController _sinceOpened = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: ArrivalSchedule.window,
   );
 
@@ -74,9 +88,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     // The gate only opens the tabs once there is a group.
     final groupId = ref.watch(currentGroupIdProvider);
     final personId = ref.watch(currentPersonProvider)?.id;
-    final load = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
-    final group = load?.value;
+    final load = groupId == null
+        ? null
+        : HomeLoad(
+            group: ref.watch(crewGroupProvider(groupId)),
+            hasAnyEvent: ref.watch(hasAnyEventProvider(groupId)),
+            upcoming: ref.watch(upcomingEventsProvider(groupId)),
+          );
     final controller = ref.watch(tabScrollProvider(AppRoutes.home));
+    // Back at the front, or past midnight: load the plans again quietly,
+    // so Up next moves on from an event that is over (decision 9).
+    ref.listen(freshnessProvider, (_, _) {
+      if (groupId == null) return;
+      ref.invalidate(hasAnyEventProvider(groupId));
+      ref.invalidate(upcomingEventsProvider(groupId));
+    });
 
     // One scroll body for every state, so the tab's scroll position and
     // the pull down stay with it as the error state gives way to Home.
@@ -98,32 +124,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         after: AppDurations.durationFast,
         rises: false,
         play: _arriving,
-        child: AppTopBar.home(actions: const [AccountButton()]),
+        child: AppTopBar.home(
+          actions: const [NewEventButton(), AccountButton()],
+        ),
       ),
       body: LoadView(
-        hasContent: group != null && personId != null,
-        failed: group == null && load != null && load.hasError,
-        working: load?.isLoading ?? false,
-        onRetry: () => _retry(groupId),
+        hasContent: (load?.hasContent ?? false) && personId != null,
+        failed: load?.failed ?? false,
+        working: load?.working ?? false,
+        onRetry: () => _retry(groupId, load),
         onRefresh: () => _refresh(groupId),
         content: (context) {
           final schedule = _schedule ??= ArrivalSchedule.after(
             ArrivalSchedule.window * _sinceOpened.value,
           );
+          final group = load!.group.requireValue;
+          final shape = load.shape;
           return scrolling(
+            centered: shape == HomeShape.allOver,
             ArrivalWelcome(
               play: _arriving,
-              groupName: group!.name,
+              groupName: group.name,
               toastWait: schedule.toastWait,
-              child: NewGroupHome(
-                progress: NewGroupProgress.of(group, personId!),
+              child: HomePlans(
+                shape: shape,
+                group: group,
+                personId: personId!,
+                upcoming: load.upcoming.requireValue,
                 arriving: _arriving,
                 wait: schedule.blocksWait,
               ),
             ),
           );
         },
-        loading: (context) => scrolling(const HomeSkeleton()),
+        loading: (context) => scrolling(
+          load?.knownNewGroup ?? false
+              ? const HomeSkeleton()
+              : const UpNextSkeleton(),
+        ),
         failure: (context, {required onRetry, required retrying}) => scrolling(
           centered: true,
           ErrorState(
@@ -137,16 +175,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
-  /// Loads the group again, after a failed first load.
-  void _retry(String? groupId) {
-    if (groupId != null) ref.invalidate(crewGroupProvider(groupId));
+  /// Loads again what hasn't loaded, after a failed first load or one that
+  /// gave up.
+  void _retry(String? groupId, HomeLoad? load) {
+    if (groupId == null || load == null) return;
+    if (!load.group.hasValue) ref.invalidate(crewGroupProvider(groupId));
+    if (!load.hasAnyEvent.hasValue) {
+      ref.invalidate(hasAnyEventProvider(groupId));
+    }
+    if (!load.upcoming.hasValue) {
+      ref.invalidate(upcomingEventsProvider(groupId));
+    }
   }
 
-  /// A pull down with Home on screen: loads the group again, throwing when
-  /// that fails, so the toast says so.
+  /// A pull down with Home on screen: loads the group, whether it has
+  /// events and its upcoming events again, throwing when any fails, so the
+  /// toast says so.
   Future<void> _refresh(String? groupId) async {
     if (groupId == null) return;
-    final reloaded = ref.refresh(crewGroupProvider(groupId).future);
-    await reloaded;
+    await Future.wait([
+      ref.refresh(crewGroupProvider(groupId).future),
+      ref.refresh(hasAnyEventProvider(groupId).future),
+      ref.refresh(upcomingEventsProvider(groupId).future),
+    ]);
   }
 }

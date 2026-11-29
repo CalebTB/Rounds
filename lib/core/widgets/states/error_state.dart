@@ -15,27 +15,49 @@ import '../max_characters.dart';
 /// it is true, and one medium secondary "Try again".
 ///
 /// Pass [retrying] while the retry runs; the button shows the loader.
+///
+/// [ErrorState.wayBack] is the same state where trying again can't help.
 class ErrorState extends StatelessWidget {
   const ErrorState({
     super.key,
     required this.title,
     required this.message,
-    required this.onRetry,
+    required VoidCallback this.onRetry,
     this.retrying = false,
-  });
+  }) : backLabel = null,
+       onBack = null;
+
+  /// When trying again can't help, as for an event that isn't there or
+  /// can't be seen: it says so and offers the way back instead (ErrorState
+  /// README, "If retrying can't help … say so and offer the way back
+  /// instead"). The button, medium secondary as Try again is, is
+  /// [backLabel]: where it goes, "Back to Events".
+  const ErrorState.wayBack({
+    super.key,
+    required this.title,
+    required this.message,
+    required String this.backLabel,
+    required VoidCallback this.onBack,
+  }) : onRetry = null,
+       retrying = false;
 
   /// What failed, in the person's words: "Couldn't load your events".
   final String title;
 
   /// The fix, and "Nothing has been lost." when that is true.
   final String message;
-  final VoidCallback onRetry;
+  final VoidCallback? onRetry;
   final bool retrying;
+
+  /// The way back's label and what it does, in place of Try again.
+  final String? backLabel;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final words = AppLocalizations.of(context);
+    final back = backLabel;
     return Padding(
       padding: const EdgeInsets.symmetric(
         vertical: AppSpacing.space8,
@@ -69,15 +91,23 @@ class ErrorState extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.space3),
-            child: AppButton(
-              label: words.errorStateTryAgain,
-              loadingLabel: words.errorStateTryingAgain,
-              loading: retrying,
-              icon: AppIcons.retry,
-              size: AppButtonSize.medium,
-              tone: AppButtonTone.secondary,
-              onPressed: onRetry,
-            ),
+            child: back == null
+                ? AppButton(
+                    label: words.errorStateTryAgain,
+                    loadingLabel: words.errorStateTryingAgain,
+                    loading: retrying,
+                    icon: AppIcons.retry,
+                    size: AppButtonSize.medium,
+                    tone: AppButtonTone.secondary,
+                    onPressed: onRetry,
+                  )
+                // It never loads, so it is as wide as its label.
+                : AppButton(
+                    label: back,
+                    size: AppButtonSize.medium,
+                    tone: AppButtonTone.secondary,
+                    onPressed: onBack,
+                  ),
           ),
         ],
       ),

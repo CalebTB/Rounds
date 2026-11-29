@@ -59,7 +59,10 @@ void main() {
     await tester.tap(tabBarLabel(strings.tabEvents));
     await tester.pumpAndSettle();
     expect(topBarText(strings.tabEvents).hitTestable(), findsOneWidget);
-    expect(find.text(strings.eventsEmptyMessage).hitTestable(), findsOneWidget);
+    expect(
+      find.text(strings.eventsEmptyMessage('The Usuals')).hitTestable(),
+      findsOneWidget,
+    );
     expectCurrentTab(tester, 1);
 
     await tester.tap(tabBarLabel(strings.tabCrew));

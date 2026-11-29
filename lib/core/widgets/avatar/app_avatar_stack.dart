@@ -34,16 +34,18 @@ class AppAvatarStack extends StatelessWidget {
   /// The most avatars it draws; anyone more is the "+N" circle.
   static const int shown = 4;
 
+  /// How far each avatar of a [size] stack overlaps the one before it: the
+  /// README overlaps by space-2, the preview's dense (xs) stack by
+  /// space-1.
+  static double overlapFor(AvatarSize size) =>
+      size == AvatarSize.xs ? AppSpacing.space1 : AppSpacing.space2;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final edge = ring ?? c.surface;
     final more = people.length - shown;
-    // The README overlaps by space-2; the preview's dense (xs) stack by
-    // space-1.
-    final overlap = size == AvatarSize.xs
-        ? AppSpacing.space1
-        : AppSpacing.space2;
+    final overlap = overlapFor(size);
     final circles = <Widget>[
       for (final person in people.take(shown))
         AppAvatar(

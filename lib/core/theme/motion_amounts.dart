@@ -84,4 +84,25 @@ abstract final class MotionAmounts {
   /// Copy's "Copied" rises in from this far below its place, in points
   /// (Motion 12 · Copy invite link, `kRise` from `translateY(10px)`).
   static const double copiedRise = 10;
+
+  /// One pulse of the skeleton takes this many breaths of the loader
+  /// (MvpHomeLoading, `rSk calc(var(--duration-loader) * 1.5)`)…
+  static const double skeletonPulseBreaths = 1.5;
+
+  /// …and at its middle the blocks fade to this opacity and back to full
+  /// (`rSk` at 50%, `opacity: .45`; Loading README, "pulsing between full
+  /// and 45% opacity").
+  static const double skeletonPulseLow = 0.45;
+
+  /// A first answer's plum pops in from this scale (Motion 5 · RSVP pick,
+  /// `mPopIn` from `scale(.85)`).
+  static const double choicePopFrom = 0.85;
+
+  /// As an event card grows into its page, the screen behind it sinks back
+  /// to this scale… (Motion 14 · Card to event page, `listScale`,
+  /// `scale(.94)`)
+  static const double cardOpenSinkScale = 0.94;
+
+  /// …and dims to this brightness (`listDim`, `brightness(.92)`).
+  static const double cardOpenSinkBrightness = 0.92;
 }

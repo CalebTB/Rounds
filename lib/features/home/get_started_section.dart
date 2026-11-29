@@ -5,6 +5,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../events/event_navigation.dart';
 import 'joined_line.dart';
 import 'new_group_progress.dart';
 import 'step_marker.dart';
@@ -18,11 +19,10 @@ import 'step_row.dart';
 /// offers Invite more; step 2's circle turns plum. Both Invite buttons open
 /// Invite to group on the Crew tab.
 ///
-/// Step 2's Start shows but is disabled until Create event comes in
-/// Sprint 2 (decision 8). It keeps its board colours meanwhile (decision
-/// 19): `fill` with `text` while step 1 is open (MvpHomeNew), the coral
-/// main action once it is ticked (MvpHomeNewJoined). Screen readers hear
-/// it as disabled.
+/// Step 2's Start opens Create event (Sprint 2; Sprint 1's decision 8 held
+/// it disabled until then). It is in its board colours (Sprint 1,
+/// decision 19): `fill` with `text` while step 1 is open (MvpHomeNew), the
+/// coral main action once it is ticked (MvpHomeNewJoined).
 class GetStartedSection extends StatelessWidget {
   const GetStartedSection({super.key, required this.progress});
 
@@ -67,8 +67,7 @@ class GetStartedSection extends StatelessWidget {
                 label: strings.homeNewStart,
                 size: AppButtonSize.small,
                 tone: invited ? AppButtonTone.accent : AppButtonTone.secondary,
-                onPressed: null,
-                disabledKeepsTone: true,
+                onPressed: () => openNewEvent(context),
               ),
             ),
           ],

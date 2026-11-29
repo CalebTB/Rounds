@@ -100,13 +100,19 @@
   "@homeEmptyMessage": {
     "description": "Home's empty state, under the title."
   },
-  "eventsEmptyTitle": "No events yet",
+  "eventsEmptyTitle": "No plans yet",
   "@eventsEmptyTitle": {
-    "description": "The Events tab's empty state until Sprint 2."
+    "description": "The Events tab with no upcoming event: the empty state's heading (MvpEventsEmpty). Home shows the same once every event is over (Sprint 2, decision 9)."
   },
-  "eventsEmptyMessage": "Events you’re invited to will show up here.",
+  "eventsEmptyMessage": "Start something and everyone in {groupName} gets the invite.",
   "@eventsEmptyMessage": {
-    "description": "The Events tab's empty state, under the title."
+    "description": "The Events tab with no upcoming event: the empty state's line, with the group's name (MvpEventsEmpty). Also on Home once every event is over.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
   },
   "crewEmptyTitle": "No crew yet",
   "@crewEmptyTitle": {
@@ -194,7 +200,43 @@
   },
   "monthPickerDone": "Done",
   "@monthPickerDone": {
-    "description": "iPhone only: the button that closes the month wheel."
+    "description": "iPhone only: the button that closes a wheel, the month wheel and, from Sprint 2, the date and time wheels (Sprint 1, decision 31). It keeps what the wheel shows."
+  },
+  "wheelPreviousField": "Previous field",
+  "@wheelPreviousField": {
+    "description": "iPhone only: what a screen reader says for the ‹ in the bar above the date and time wheels. It closes the wheel and goes to the form's field before this one (Sprint 1, decision 31)."
+  },
+  "wheelNextField": "Next field",
+  "@wheelNextField": {
+    "description": "iPhone only: what a screen reader says for the › in the bar above the date and time wheels. It closes the wheel and goes to the form's next field (Sprint 1, decision 31)."
+  },
+  "wheelMonthLabel": "Month",
+  "@wheelMonthLabel": {
+    "description": "iPhone only: what a screen reader calls the date wheel's month column, before the month it shows."
+  },
+  "wheelDayLabel": "Day",
+  "@wheelDayLabel": {
+    "description": "iPhone only: what a screen reader calls the date wheel's day column, before the day it shows."
+  },
+  "wheelYearLabel": "Year",
+  "@wheelYearLabel": {
+    "description": "iPhone only: what a screen reader calls the date wheel's year column, before the year it shows."
+  },
+  "wheelNoYear": "No year",
+  "@wheelNoYear": {
+    "description": "iPhone only: what a screen reader says for the blank first row of a birthday's year column, which leaves the year off, as iPhone's Contacts does (Sprint 1, decision 31). The row itself shows nothing."
+  },
+  "wheelHourLabel": "Hour",
+  "@wheelHourLabel": {
+    "description": "iPhone only: what a screen reader calls the time wheel's hour column, before the hour it shows."
+  },
+  "wheelMinuteLabel": "Minute",
+  "@wheelMinuteLabel": {
+    "description": "iPhone only: what a screen reader calls the time wheel's minute column, before the minute it shows."
+  },
+  "wheelPeriodLabel": "AM or PM",
+  "@wheelPeriodLabel": {
+    "description": "iPhone only: what a screen reader calls the time wheel's AM and PM column, on a phone set to 12-hour time."
   },
   "setupFailedTitle": "Couldn’t load your account",
   "@setupFailedTitle": {
@@ -226,15 +268,15 @@
   },
   "profileMonthLabel": "Month",
   "@profileMonthLabel": {
-    "description": "Your profile: the month field's label. It opens a list of the twelve months."
+    "description": "Your profile: the month field's label. On Android it opens a list of the twelve months; on iPhone, the date wheel at its month column (Sprint 1, decision 31)."
   },
   "profileDayLabel": "Day",
   "@profileDayLabel": {
-    "description": "Your profile: the day field's label, typed on the number pad."
+    "description": "Your profile: the day field's label. Typed on the number pad on Android; on iPhone it opens the date wheel at its day column (Sprint 1, decision 31)."
   },
   "profileYearLabel": "Year",
   "@profileYearLabel": {
-    "description": "Your profile: the optional year field's label, typed on the number pad."
+    "description": "Your profile: the optional year field's label. Typed on the number pad on Android; on iPhone it opens the date wheel at its year column (Sprint 1, decision 31)."
   },
   "profileYearNote": "The year is optional. Leave it off and your age stays private.",
   "@profileYearNote": {
@@ -678,7 +720,7 @@
   },
   "homeNewStart": "Start",
   "@homeNewStart": {
-    "description": "Home, new group: step 2's button. Shown but disabled until Create event comes in Sprint 2 (decision 8)."
+    "description": "Home, new group: step 2's button. Opens Create event (Sprint 2; until then it was disabled, Sprint 1 decision 8)."
   },
   "homeNewFootnoteSolo": "Plans, birthdays and who owes who show up here once your crew is in.",
   "@homeNewFootnoteSolo": {
@@ -698,12 +740,510 @@
       }
     }
   },
-  "homeLoadFailedTitle": "Couldn’t load your group",
+  "homeLoadFailedTitle": "Couldn’t load your plans",
   "@homeLoadFailedTitle": {
-    "description": "Home: the error state when the first load fails."
+    "description": "Home: the error state when the first load of the group or its events fails (MvpHomeError's heading)."
   },
   "homeLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
   "@homeLoadFailedMessage": {
     "description": "Home: the error state's line (MvpHomeError's line)."
+  },
+  "homeLoadingLabel": "Loading your plans",
+  "@homeLoadingLabel": {
+    "description": "Home: what a screen reader says once while the skeleton shows (MvpHomeLoading's aria-label)."
+  },
+  "homeUpNext": "Up next",
+  "@homeUpNext": {
+    "description": "Home: the overline on the soonest event's card (MvpHome). Shown in upper case."
+  },
+  "eventsNewEvent": "New event",
+  "@eventsNewEvent": {
+    "description": "What a screen reader says for the + in the top bar of Home and the Events tab, which opens Create event (MvpEvents' and MvpHome's aria-label)."
+  },
+  "eventsStartEvent": "Start an event",
+  "@eventsStartEvent": {
+    "description": "The button of the No plans yet empty state, on the Events tab and on Home. Opens Create event (MvpEventsEmpty)."
+  },
+  "eventsThisWeek": "This week",
+  "@eventsThisWeek": {
+    "description": "Events tab: the heading over the events from today to the end of this calendar week, which starts on the day the phone's region starts it (MvpEvents). Shown in upper case."
+  },
+  "eventsMonth": "{month}",
+  "@eventsMonth": {
+    "description": "Events tab: the heading over a month's events this year, after This week (MvpEvents: December). Shown in upper case.",
+    "placeholders": {
+      "month": {
+        "type": "DateTime",
+        "format": "MMMM",
+        "example": "December"
+      }
+    }
+  },
+  "eventsMonthOfYear": "{month}",
+  "@eventsMonthOfYear": {
+    "description": "Events tab: the heading over a month's events in a later year, with the year, so it can't be taken for this year's month. Shown in upper case. Proposed wording, waiting on Caleb.",
+    "placeholders": {
+      "month": {
+        "type": "DateTime",
+        "format": "yMMMM",
+        "example": "January 2027"
+      }
+    }
+  },
+  "eventsLoadFailedTitle": "Couldn’t load your events",
+  "@eventsLoadFailedTitle": {
+    "description": "Events tab: the error state when the first load fails (the ErrorState README's own example). Proposed wording, waiting on Caleb."
+  },
+  "eventsLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@eventsLoadFailedMessage": {
+    "description": "Events tab: the error state's line, as Home's and Crew's."
+  },
+  "eventsLoadingLabel": "Loading your events",
+  "@eventsLoadingLabel": {
+    "description": "Events tab: what a screen reader says once while the skeleton shows, as Home's says Loading your plans. Proposed wording, waiting on Caleb."
+  },
+  "eventGoingCount": "{count} going",
+  "@eventGoingCount": {
+    "description": "An event card's headcount, on the Events tab after the time and place (MvpEvents) and beside the faces on Home's Up next (MvpHome). Left out while nobody is going.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "eventDetailsTwo": "{first} · {second}",
+  "@eventDetailsTwo": {
+    "description": "An event card's details line with two of its parts: the time, the place and the headcount, in that order, each left out when empty (MvpEvents, MvpHome).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "5 PM"
+      },
+      "second": {
+        "type": "String",
+        "example": "Jordan’s place"
+      }
+    }
+  },
+  "eventDetailsThree": "{first} · {second} · {third}",
+  "@eventDetailsThree": {
+    "description": "An event card's details line with all three parts: the time, the place and the headcount (MvpEvents).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "5 PM"
+      },
+      "second": {
+        "type": "String",
+        "example": "Jordan’s place"
+      },
+      "third": {
+        "type": "String",
+        "example": "8 going"
+      }
+    }
+  },
+  "eventCardDay": "{day}",
+  "@eventCardDay": {
+    "description": "What a screen reader hears for an event card's date tile, which shows only THU 3: the whole day on the phone's own calendar, in the order of the phone's region (DateTile README, the full date is read from the card). Proposed wording, waiting on Caleb.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMMEEEEd",
+        "example": "Saturday, November 28"
+      }
+    }
+  },
+  "eventChipGoing": "Going",
+  "@eventChipGoing": {
+    "description": "The chip on an event card that you've said Going to (MvpEvents, MvpHome)."
+  },
+  "eventChipMaybe": "Maybe",
+  "@eventChipMaybe": {
+    "description": "The chip on an event card that you've said Maybe to (MvpEvents)."
+  },
+  "eventChipCantGo": "Can’t go",
+  "@eventChipCantGo": {
+    "description": "The chip on an event card that you've said you can't go to (MvpHome's Can't go)."
+  },
+  "eventChipReply": "Reply",
+  "@eventChipReply": {
+    "description": "The chip on an event card waiting on your answer. The card opens the event, where you answer (MvpEvents; Sprint 2, decision 7)."
+  },
+  "eventMoreOptions": "More options",
+  "@eventMoreOptions": {
+    "description": "Event page: what a screen reader says for the host's More button in the top bar (MvpEvent's aria-label). Only the host sees it (Sprint 2, decision 11)."
+  },
+  "eventDay": "{day}",
+  "@eventDay": {
+    "description": "Event page: the day line of an event with a day and no time, the same date for everyone. The weekday, month and day in English, in the order of the phone's region (Sprint 1, decision 22): Sat, Nov 28 in the US, Sat 28 Nov in the UK.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "eventDayAndTime": "{day} · {time}",
+  "@eventDayAndTime": {
+    "description": "Event page: the day and time line, the start only (Sprint 2, decision 1), both on the phone's own clock (MvpEvent). The time is eventTimeOnTheHour, eventTimeWithMinutes or eventTime24Hour.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 28"
+      },
+      "time": {
+        "type": "String",
+        "example": "5 PM"
+      }
+    }
+  },
+  "eventTimeOnTheHour": "{time}",
+  "@eventTimeOnTheHour": {
+    "description": "An event's start time on the hour, on a phone set to 12-hour time, as the boards write it: 5 PM. The AM and PM words follow the phone's region.",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "h a",
+        "isCustomDateFormat": "true",
+        "example": "5 PM"
+      }
+    }
+  },
+  "eventTimeWithMinutes": "{time}",
+  "@eventTimeWithMinutes": {
+    "description": "An event's start time past the hour, on a phone set to 12-hour time: 5:30 PM. The AM and PM words follow the phone's region.",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true",
+        "example": "5:30 PM"
+      }
+    }
+  },
+  "eventTime24Hour": "{time}",
+  "@eventTime24Hour": {
+    "description": "An event's start time on a phone set to 24-hour time: 17:00.",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "Hm",
+        "example": "17:00"
+      }
+    }
+  },
+  "eventHostedBy": "Hosted by {name}",
+  "@eventHostedBy": {
+    "description": "Event page: who made the event, by their first name (MvpEvent). Left out once the host has left the group.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "eventYoureHosting": "You’re hosting",
+  "@eventYoureHosting": {
+    "description": "Event page: the host line when you made the event, in place of Hosted by (the words of MvpEventMenu's sheet header). Approved wording (Sprint 2, decision 28)."
+  },
+  "eventNote": "“{note}”",
+  "@eventNote": {
+    "description": "Event page: the host's note to guests, in quotes, as MvpEvent draws it.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Doors at 5, food around 6."
+      }
+    }
+  },
+  "eventWhosComing": "Who’s coming",
+  "@eventWhosComing": {
+    "description": "Event page: the heading of the card with the faces of those going and the counts (MvpEvent)."
+  },
+  "eventCounts": "{going} going · {maybe} maybe · {noReply} no reply",
+  "@eventCounts": {
+    "description": "Event page: the counts under Who's coming (MvpEvent). No reply is the group's members who haven't answered yet.",
+    "placeholders": {
+      "going": {
+        "type": "int",
+        "example": "8"
+      },
+      "maybe": {
+        "type": "int",
+        "example": "1"
+      },
+      "noReply": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "eventRsvpLabel": "Your RSVP",
+  "@eventRsvpLabel": {
+    "description": "Event page: what a screen reader calls the three answers, as a group (MvpEvent's aria-label)."
+  },
+  "eventRsvpGoing": "Going",
+  "@eventRsvpGoing": {
+    "description": "Event page: the RSVP answer (MvpEvent)."
+  },
+  "eventRsvpMaybe": "Maybe",
+  "@eventRsvpMaybe": {
+    "description": "Event page: the RSVP answer (MvpEvent)."
+  },
+  "eventRsvpCantGo": "Can’t go",
+  "@eventRsvpCantGo": {
+    "description": "Event page: the RSVP answer (MvpEvent)."
+  },
+  "eventRsvpFailed": "Couldn’t save your RSVP. Check your connection and try again.",
+  "@eventRsvpFailed": {
+    "description": "Event page: the problem toast when an answer doesn't save. The answer has gone back to what it was (Sprint 2, decision 4); Retry sends the same answer again. Approved wording (Sprint 2, decision 28)."
+  },
+  "eventMenuSubtitle": "{day} · You’re hosting",
+  "@eventMenuSubtitle": {
+    "description": "The host's More menu: the line under the event's title in the sheet's header (MvpEventMenu). The day on the phone's own calendar, in the order of the phone's region.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "eventMenuEdit": "Edit event",
+  "@eventMenuEdit": {
+    "description": "The host's More menu: the one action in Sprint 2, which opens the create form filled in (MvpEventMenu)."
+  },
+  "eventLoadFailedTitle": "Couldn’t load this event",
+  "@eventLoadFailedTitle": {
+    "description": "Event page: the error state when the first load fails. Approved wording (Sprint 2, decision 28)."
+  },
+  "eventLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@eventLoadFailedMessage": {
+    "description": "Event page: the error state's line, as Home's and Crew's."
+  },
+  "eventNotFoundTitle": "Couldn’t find this event",
+  "@eventNotFoundTitle": {
+    "description": "Event page: the state for an event that isn't there or that you can't see, such as one in a group you've left. Trying again can't help, so it offers the way back instead (ErrorState README). Approved wording (Sprint 2, decision 28)."
+  },
+  "eventNotFoundMessage": "It may be for a group you’re not in any more.",
+  "@eventNotFoundMessage": {
+    "description": "Event page: the not found state's line. Approved wording (Sprint 2, decision 28)."
+  },
+  "eventNotFoundBack": "Back to {screen}",
+  "@eventNotFoundBack": {
+    "description": "Event page: the not found state's button, back to the tab the page was opened from: Home or Events. Approved wording (Sprint 2, decision 28).",
+    "placeholders": {
+      "screen": {
+        "type": "String",
+        "example": "Events"
+      }
+    }
+  },
+  "eventFormNewTitle": "New event",
+  "@eventFormNewTitle": {
+    "description": "Create event: the title in the top bar, between Cancel and nothing (MvpCreate)."
+  },
+  "eventFormEditTitle": "Edit event",
+  "@eventFormEditTitle": {
+    "description": "Edit event: the title in the top bar (MvpEdit)."
+  },
+  "eventFormNameLabel": "Event name",
+  "@eventFormNameLabel": {
+    "description": "Create and Edit event: the name field's label (MvpCreate). Needed to send."
+  },
+  "eventFormDateLabel": "Date",
+  "@eventFormDateLabel": {
+    "description": "Create and Edit event: the day row's title (MvpCreate). It opens the phone's own date picker. Needed to send."
+  },
+  "eventFormPickADay": "Pick a day",
+  "@eventFormPickADay": {
+    "description": "Create event: the day row's value until a day is picked (MvpCreateEmpty)."
+  },
+  "eventFormDay": "{day}",
+  "@eventFormDay": {
+    "description": "Create and Edit event: the day row's value, a day this year, in English in the order of the phone's region (Sprint 1, decision 22): Sat, Nov 28 in the US, Sat 28 Nov in the UK (MvpCreate).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "eventFormDayOtherYear": "{day}",
+  "@eventFormDayOtherYear": {
+    "description": "Create and Edit event: the day row's value for a day in another year, with the year, so Nov 28 next year doesn't read as this year's: Sun, Nov 28, 2027. Not on a board: approved by Caleb (decision 28).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMEd",
+        "example": "Sun, Nov 28, 2027"
+      }
+    }
+  },
+  "eventFormTimeLabel": "Time",
+  "@eventFormTimeLabel": {
+    "description": "Create and Edit event: the time row's title (MvpCreate). It opens the phone's own time picker. Optional."
+  },
+  "eventFormAddATime": "Add a time",
+  "@eventFormAddATime": {
+    "description": "Create and Edit event: the time row's value with no time, a day-only event (MvpCreateEmpty)."
+  },
+  "eventFormTime": "{time}",
+  "@eventFormTime": {
+    "description": "Create and Edit event: the time row's value, the start only (Sprint 2, decision 1), on a phone set to 12-hour time: 5:00 PM. The AM and PM words follow the phone's region.",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "h:mm a",
+        "isCustomDateFormat": "true",
+        "example": "5:00 PM"
+      }
+    }
+  },
+  "eventFormTime24Hour": "{time}",
+  "@eventFormTime24Hour": {
+    "description": "Create and Edit event: the time row's value on a phone set to 24-hour time: 17:00.",
+    "placeholders": {
+      "time": {
+        "type": "DateTime",
+        "format": "Hm",
+        "example": "17:00"
+      }
+    }
+  },
+  "eventFormClearTime": "Clear the time",
+  "@eventFormClearTime": {
+    "description": "Create and Edit event: what a screen reader says for the × at the end of the time row once a time is set. It takes the time away, so the event is a day only (Sprint 2, decision 10). Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormWhereLabel": "Where",
+  "@eventFormWhereLabel": {
+    "description": "Create and Edit event: the Where field's label (MvpCreate). It shows the place's name over the address and opens the Where sheet."
+  },
+  "eventFormWhereTitle": "Where is it?",
+  "@eventFormWhereTitle": {
+    "description": "Create and Edit event: the Where sheet's title (MvpCreateWhere)."
+  },
+  "eventFormPlaceNameLabel": "Place name",
+  "@eventFormPlaceNameLabel": {
+    "description": "The Where sheet: the place name field's label (MvpCreateWhere). Optional."
+  },
+  "eventFormAddressLabel": "Address",
+  "@eventFormAddressLabel": {
+    "description": "The Where sheet: the address field's label (MvpCreateWhere). Optional. The keyboard offers saved addresses."
+  },
+  "eventFormWhereDone": "Done",
+  "@eventFormWhereDone": {
+    "description": "The Where sheet: the button that closes it, keeping what was typed (MvpCreateWhere)."
+  },
+  "eventFormNoteLabel": "Note to guests",
+  "@eventFormNoteLabel": {
+    "description": "Create and Edit event: the note field's label (MvpCreate). Optional, several lines."
+  },
+  "eventFormAddHeading": "Add to this event",
+  "@eventFormAddHeading": {
+    "description": "Create and Edit event: the heading over the Secret Santa switch, shown in capitals (MvpCreate)."
+  },
+  "eventFormSecretSanta": "Secret Santa",
+  "@eventFormSecretSanta": {
+    "description": "Create and Edit event: the Secret Santa switch's row title (MvpCreate)."
+  },
+  "eventFormSecretSantaNote": "Draw names and set a budget.",
+  "@eventFormSecretSantaNote": {
+    "description": "Create and Edit event: the line under the Secret Santa switch's title (MvpCreate)."
+  },
+  "eventFormSendTo": "Send to {groupName}",
+  "@eventFormSendTo": {
+    "description": "Create event: the main button, pinned at the bottom (MvpCreate). It sends the event to everyone in the group.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "eventFormSend": "Send",
+  "@eventFormSend": {
+    "description": "Create event: the main button while the group's name hasn't loaded, or couldn't be. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormSending": "Sending",
+  "@eventFormSending": {
+    "description": "Create event: the main button's working label while the event is sent. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormSendHint": "Add a name and a day to send it.",
+  "@eventFormSendHint": {
+    "description": "Create event: the line under the main button while it can't be pressed yet (MvpCreateEmpty)."
+  },
+  "eventFormSendFailed": "Couldn’t send the event. Check your connection and try again.",
+  "@eventFormSendFailed": {
+    "description": "Create event: the problem toast when the event didn't send. Everything typed stays. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormSave": "Save changes",
+  "@eventFormSave": {
+    "description": "Edit event: the main button, pinned at the bottom (MvpEdit). It can be pressed once something has changed."
+  },
+  "eventFormSaving": "Saving",
+  "@eventFormSaving": {
+    "description": "Edit event: the main button's working label while the changes save. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormSaveHint": "Add a name to save it.",
+  "@eventFormSaveHint": {
+    "description": "Edit event: the line under Save changes while the name is empty, so it can't be pressed. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormSaveFailed": "Couldn’t save your changes. Check your connection and try again.",
+  "@eventFormSaveFailed": {
+    "description": "Edit event: the problem toast when the changes didn't save. Everything typed stays. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormTextRefused": "Some of the text has characters that can’t be shown. Take them out and try again.",
+  "@eventFormTextRefused": {
+    "description": "Create and Edit event: the problem toast when the server refused the text, such as a control character pasted into a name. Everything typed stays. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormNotYours": "Couldn’t save your changes. Only the person who made this event can edit it.",
+  "@eventFormNotYours": {
+    "description": "Edit event: the problem toast on the event page when the server says this person can't change the event, as the form closes. Its Retry loads the event again. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormLoadFailedTitle": "Couldn’t load this event",
+  "@eventFormLoadFailedTitle": {
+    "description": "Edit event: the error state's heading when the event couldn't be read to fill the form. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@eventFormLoadFailedMessage": {
+    "description": "Edit event: the error state's line, as Home's (MvpHomeError)."
+  },
+  "eventFormLoadingLabel": "Loading the event",
+  "@eventFormLoadingLabel": {
+    "description": "Edit event: what a screen reader hears while the form's skeleton shows. Not on a board: approved by Caleb (decision 28)."
+  },
+  "eventFormDiscardTitle": "Discard this event?",
+  "@eventFormDiscardTitle": {
+    "description": "Create event: the title of the sheet Cancel and Android's back open once something is typed or picked (Sprint 2, decision 22)."
+  },
+  "eventFormDiscardNote": "Nothing has been sent yet.",
+  "@eventFormDiscardNote": {
+    "description": "Create event: the discard sheet's line, above its buttons, saying no one has it yet. Approved by Caleb (decision 27)."
+  },
+  "eventFormDiscardChangesTitle": "Discard your changes?",
+  "@eventFormDiscardChangesTitle": {
+    "description": "Edit event: the title of the sheet Cancel and Android's back open once something has changed (Sprint 2, decision 22). Approved by Caleb (decision 27)."
+  },
+  "eventFormDiscardChangesNote": "Friends still see the event as it was.",
+  "@eventFormDiscardChangesNote": {
+    "description": "Edit event: the discard sheet's line, above its buttons, saying what happens to other people (Sheet README). Approved by Caleb (decision 27)."
+  },
+  "eventFormDiscard": "Discard",
+  "@eventFormDiscard": {
+    "description": "Create and Edit event: the discard sheet's danger button. It closes the form, keeping nothing (Sprint 2, decision 22)."
+  },
+  "eventFormKeepEditing": "Keep editing",
+  "@eventFormKeepEditing": {
+    "description": "Create and Edit event: the discard sheet's ghost button, under Discard. It closes the sheet and leaves the form as it was (Sprint 2, decision 22)."
+  },
+  "eventFormOnlyHost": "Only the person who made this event can edit it.",
+  "@eventFormOnlyHost": {
+    "description": "Edit event: the problem toast on the event page when someone who isn't the host opens Edit, as it closes; nothing was saved. Its Retry loads the event again. Not on a board: approved wording (Sprint 2, decision 31)."
   }
 }

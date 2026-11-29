@@ -128,6 +128,19 @@ class ProfileForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// iPhone: the date wheel sets the month, the day and the year at once,
+  /// as it turns (decision 31). A pick only clears, as [pickMonth] does.
+  void pickBirthday({required int month, required int day, int? year}) {
+    _month = month;
+    this.day.text = '$day';
+    this.year.text = year == null ? '' : '$year';
+    _clearFixedBirthday();
+    notifyListeners();
+  }
+
+  /// The day as a number, when one is filled in.
+  int? get dayNumber => int.tryParse(day.text);
+
   void dayChanged() => _birthdayChanged();
 
   void dayLeft() {

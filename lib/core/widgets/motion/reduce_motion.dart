@@ -37,6 +37,19 @@ abstract final class ReduceMotion {
   static bool isOn(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context);
 
+  /// How every animation the app runs behaves with the phone's own Reduce
+  /// Motion on: at its full length (Sprint 2, decision 24).
+  ///
+  /// Flutter cuts an `AnimationController` of the normal behavior to a
+  /// twentieth of its length when the phone asks for less motion, so the
+  /// fast crossfade would last about 10 ms, too quick to see. The app
+  /// already swaps every motion for that crossfade (`plan`), so its
+  /// controllers keep their length: give each this behavior, and use
+  /// `KeptTween`, `KeptSwitcher` and `KeepsMotionLength` in place of
+  /// Flutter's own implicit animations and routes, whose controllers can't
+  /// be told.
+  static const AnimationBehavior behavior = AnimationBehavior.preserve;
+
   /// The plan for a motion drawn with [duration] on [curve]: that, or the
   /// fast crossfade when Reduce Motion is on.
   static MotionPlan plan(

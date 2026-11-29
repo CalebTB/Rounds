@@ -1,0 +1,269 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show TextEditingController;
+
+import '../../core/clock/calendar_day.dart';
+import '../../core/clock/clock_time.dart';
+import '../../core/clock/phone_time_zone.dart';
+import '../../core/ids/random_uuid.dart';
+import '../../core/theme/theme.dart';
+import '../events/event_draft.dart';
+import '../events/events_failure.dart';
+import '../events/events_repository.dart';
+
+/// What the form saves: a new event in a group, or changes to one.
+sealed class EventFormTarget {
+  const EventFormTarget();
+}
+
+/// Create event: a new event in the group with [groupId], or in none when
+/// the person isn't in one, which can't send.
+final class NewEventIn extends EventFormTarget {
+  const NewEventIn(this.groupId);
+
+  final String? groupId;
+}
+
+/// Edit event: new values for the event with [eventId].
+final class ChangesTo extends EventFormTarget {
+  const ChangesTo(this.eventId);
+
+  final String eventId;
+}
+
+/// How a press of Send or Save changes ended.
+sealed class EventSaveOutcome {
+  const EventSaveOutcome();
+}
+
+/// Saved: the event's id, the new one's for Create.
+final class EventSaved extends EventSaveOutcome {
+  const EventSaved(this.eventId);
+
+  final String eventId;
+}
+
+/// Not saved, for [problem]. Everything typed is still there.
+final class EventNotSaved extends EventSaveOutcome {
+  const EventNotSaved(this.problem);
+
+  final EventsProblem problem;
+}
+
+/// Nothing was sent: a save is already running, or the form can't be
+/// saved yet.
+final class EventSaveSkipped extends EventSaveOutcome {
+  const EventSaveSkipped();
+}
+
+/// Create event's and Edit event's form: the name, the day, the time,
+/// where, the note and the Secret Santa switch, and the save.
+///
+/// It needs a name and a day to send ([complete]); nothing else is
+/// checked here, since the fields stop at their limits as they are typed
+/// in and the button can't be pressed until it is complete. Edit opens on
+/// the event's values ([from]) and can be saved once one of them has
+/// [changed].
+class EventForm extends ChangeNotifier {
+  EventForm({
+    required EventFormTarget target,
+    required EventsRepository events,
+    required PhoneTimeZone Function() zone,
+    EventDraft? from,
+    String Function() newId = randomUuid,
+  }) : _target = target,
+       _events = events,
+       _zone = zone,
+       _from = from,
+       _newEventId = target is NewEventIn ? newId() : null,
+       _day = from?.day,
+       _time = from?.time,
+       _secretSanta = from?.secretSanta ?? false {
+    title.text = from?.title ?? '';
+    note.text = from?.note ?? '';
+    placeName.text = from?.placeName ?? '';
+    address.text = from?.address ?? '';
+    for (final typed in [title, note, placeName, address]) {
+      typed.addListener(notifyListeners);
+    }
+  }
+
+  EventFormTarget _target;
+
+  /// What it saves. Create's group may become known after the form opens:
+  /// the screen passes it on here, and the next Send goes to it. Create
+  /// stays Create and Edit stays Edit.
+  EventFormTarget get target => _target;
+  set target(EventFormTarget next) {
+    assert(
+      next.runtimeType == _target.runtimeType,
+      'A form is Create or Edit for good',
+    );
+    _target = next;
+  }
+
+  final EventsRepository _events;
+
+  /// The phone's zone when the form saves: the day and time are as its
+  /// clock reads them.
+  final PhoneTimeZone Function() _zone;
+  final EventDraft? _from;
+
+  /// Create's id for the new event, picked once as the form opens and sent
+  /// with every Send and Retry, so a send that seemed to fail and is sent
+  /// again makes one event, not two (decision 23).
+  final String? _newEventId;
+
+  final title = TextEditingController();
+  final note = TextEditingController();
+  final placeName = TextEditingController();
+  final address = TextEditingController();
+
+  CalendarDay? _day;
+  ClockTime? _time;
+  bool _secretSanta;
+  bool _saving = false;
+  bool _disposed = false;
+
+  /// The day, as the phone's calendar reads it, or null until one is
+  /// picked.
+  CalendarDay? get day => _day;
+
+  /// The start time on the phone's clock, or null for a day only.
+  ClockTime? get time => _time;
+  bool get secretSanta => _secretSanta;
+  bool get saving => _saving;
+
+  /// Whether it is Create event's form, not Edit's.
+  bool get isNew => target is NewEventIn;
+
+  /// The place's name and the address as they will be saved, trimmed, or
+  /// null when left empty: what the Where field shows.
+  String? get placeShown => _shown(placeName.text);
+  String? get addressShown => _shown(address.text);
+
+  /// Whether it has what it needs to send: a name and a day.
+  bool get complete => title.text.trim().isNotEmpty && _day != null;
+
+  /// What would be saved now, or null until it is [complete].
+  EventDraft? get draft {
+    final picked = _day;
+    if (!complete || picked == null) return null;
+    return EventDraft(
+      title: title.text,
+      day: picked,
+      time: _time,
+      note: note.text,
+      placeName: placeName.text,
+      address: address.text,
+      secretSanta: _secretSanta,
+    );
+  }
+
+  /// Whether anything would save differently from what the form opened
+  /// with. Always true for a new event.
+  bool get changed => _from == null || draft != _from;
+
+  /// Whether Send or Save changes can be pressed.
+  bool get ready => complete && changed;
+
+  /// Whether closing would throw something away, so Cancel asks first
+  /// (decision 22): for Create, anything typed or picked; for Edit, any
+  /// change.
+  bool get hasEdits {
+    if (!isNew) return changed;
+    return [
+          title,
+          note,
+          placeName,
+          address,
+        ].any((typed) => typed.text.trim().isNotEmpty) ||
+        _day != null ||
+        _time != null ||
+        _secretSanta;
+  }
+
+  void pickDay(CalendarDay picked) {
+    if (picked == _day) return;
+    _day = picked;
+    notifyListeners();
+  }
+
+  void pickTime(ClockTime picked) {
+    if (picked == _time) return;
+    _time = picked;
+    notifyListeners();
+  }
+
+  /// Takes the time away, so the event is a day only (decision 10).
+  void clearTime() {
+    if (_time == null) return;
+    _time = null;
+    notifyListeners();
+  }
+
+  void switchSecretSanta(bool on) {
+    if (on == _secretSanta) return;
+    _secretSanta = on;
+    notifyListeners();
+  }
+
+  /// Sends the event, or saves the changes, through the repository, giving
+  /// up after `LoadingTiming.giveUpAfter`. A second press while it runs
+  /// sends nothing. Nothing typed is lost either way.
+  Future<EventSaveOutcome> save() async {
+    final sending = draft;
+    if (_saving || sending == null || !changed) {
+      return const EventSaveSkipped();
+    }
+    _saving = true;
+    notifyListeners();
+    try {
+      final saved = await _send(sending).timeout(LoadingTiming.giveUpAfter);
+      return EventSaved(saved);
+    } on EventsFailure catch (failure) {
+      return EventNotSaved(failure.problem);
+    } on TimeoutException {
+      return const EventNotSaved(EventsProblem.unreachable);
+    } finally {
+      _saving = false;
+      // The screen may have closed while the save ran.
+      if (!_disposed) notifyListeners();
+    }
+  }
+
+  Future<String> _send(EventDraft sending) async {
+    final zone = _zone();
+    switch (_target) {
+      case NewEventIn(:final groupId):
+        if (groupId == null) {
+          throw const EventsFailure(EventsProblem.notAMember);
+        }
+        return _events.create(
+          groupId,
+          sending,
+          zone: zone,
+          eventId: _newEventId!,
+        );
+      case ChangesTo(:final eventId):
+        await _events.update(eventId, sending, zone: zone);
+        return eventId;
+    }
+  }
+
+  static String? _shown(String text) {
+    final trimmed = text.trim();
+    return trimmed.isEmpty ? null : trimmed;
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    title.dispose();
+    note.dispose();
+    placeName.dispose();
+    address.dispose();
+    super.dispose();
+  }
+}

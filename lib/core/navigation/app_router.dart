@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/event_form/edit_event_screen.dart';
+import '../../features/event_form/new_event_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
@@ -14,6 +16,8 @@ import 'app_shell.dart';
 import 'app_tabs.dart';
 import 'auth_redirect.dart';
 import 'fade_page.dart';
+import 'push_page.dart';
+import 'rise_page.dart';
 import 'setup_redirect.dart';
 
 /// The places the setup gate sends a signed-in person.
@@ -56,7 +60,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.signInAs,
-        builder: (context, state) => const SignInAsScreen(),
+        pageBuilder: (context, state) =>
+            pushPage(state, const SignInAsScreen()),
       ),
       GoRoute(
         path: AppRoutes.setup,
@@ -70,7 +75,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           // Continue pushes Join over Your profile (Motion 10).
           GoRoute(
             path: AppRoutes.joinSegment,
-            builder: (context, state) => const JoinOrStartScreen(),
+            pageBuilder: (context, state) =>
+                pushPage(state, const JoinOrStartScreen()),
           ),
         ],
       ),
@@ -78,6 +84,22 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.join,
         pageBuilder: (context, state) =>
             fadePage(state, const JoinOrStartScreen()),
+      ),
+      // Create and Edit rise over the tab they were opened from, with no
+      // tab bar (set 3's build notes), as a form opened with Cancel does.
+      GoRoute(
+        path: AppRoutes.newEvent,
+        pageBuilder: (context, state) =>
+            risePage(state, const NewEventScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.editEventPattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          EditEventScreen(
+            eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+          ),
+        ),
       ),
       StatefulShellRoute(
         pageBuilder: (context, state, shell) =>

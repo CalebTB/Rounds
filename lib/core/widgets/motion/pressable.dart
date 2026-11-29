@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../theme/theme.dart';
 import 'dim.dart';
+import 'kept_animations.dart';
 import 'reduce_motion.dart';
 
 /// The press every tappable thing shares (Motion 11 · Press feedback): down
@@ -21,6 +22,7 @@ class Pressable extends StatefulWidget {
     this.semanticLabel,
     this.isButton = true,
     this.toggled,
+    this.selected,
   });
 
   final VoidCallback? onTap;
@@ -34,6 +36,10 @@ class Pressable extends StatefulWidget {
 
   /// On or off, for a switch.
   final bool? toggled;
+
+  /// Picked or not, for one of a choice's options, which a screen reader
+  /// hears as one of a group, the picked one "selected".
+  final bool? selected;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -69,6 +75,8 @@ class _PressableState extends State<Pressable> {
       button: widget.isButton,
       enabled: enabled,
       toggled: widget.toggled,
+      selected: widget.selected,
+      inMutuallyExclusiveGroup: widget.selected != null ? true : null,
       label: widget.semanticLabel,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -76,7 +84,7 @@ class _PressableState extends State<Pressable> {
         onTapUp: enabled ? (_) => _set(false) : null,
         onTapCancel: enabled ? () => _set(false) : null,
         onTap: widget.onTap,
-        child: AnimatedScale(
+        child: KeptScale(
           scale: _down && !still ? MotionAmounts.pressScale : 1,
           duration: _down
               ? AppDurations.durationPress

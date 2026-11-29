@@ -57,7 +57,7 @@ void main() {
         .brightness;
 
     double scale(WidgetTester tester) =>
-        tester.widget<AnimatedScale>(find.byType(AnimatedScale)).scale;
+        tester.widget<KeptScale>(find.byType(KeptScale)).scale;
 
     /// Presses and holds the button for [hold] once the press shows, and
     /// reports the scale and brightness it reached, then after release.
@@ -180,10 +180,10 @@ void main() {
 
   group('the tab crossfade', () {
     double opacityOf(WidgetTester tester, String text) => tester
-        .widget<AnimatedOpacity>(
+        .widget<KeptOpacity>(
           find.ancestor(
             of: find.text(text),
-            matching: find.byType(AnimatedOpacity),
+            matching: find.byType(KeptOpacity),
           ),
         )
         .opacity;

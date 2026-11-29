@@ -76,7 +76,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(AppSwitch),
-        matching: find.byType(AnimatedSwitcher),
+        matching: find.byType(KeptSwitcher),
       ),
       findsOneWidget,
     );

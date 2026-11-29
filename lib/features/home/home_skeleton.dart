@@ -22,8 +22,12 @@ import 'home_friends_line.dart';
 /// the words, the card that lands is taller. Otherwise it lands as tall,
 /// or shorter where its last line is shorter than the tallest.
 ///
-/// It shows nothing for its first 300 ms. Screen readers hear "Loading"
-/// once. It holds still until Home's loading board comes in Sprint 2.
+/// Home shows it while it loads for a group known to have no event yet;
+/// otherwise the Up next card's (`UpNextSkeleton`).
+///
+/// It shows nothing for its first 300 ms. Screen readers hear "Loading
+/// your plans" once, as MvpHomeLoading labels Home loading. Its blocks
+/// pulse together, as MvpHomeLoading's do (`SkeletonPulse`).
 class HomeSkeleton extends StatelessWidget {
   const HomeSkeleton({super.key});
 
@@ -33,7 +37,7 @@ class HomeSkeleton extends StatelessWidget {
       child: Semantics(
         container: true,
         liveRegion: true,
-        label: AppLocalizations.of(context).loadingLabel,
+        label: AppLocalizations.of(context).homeLoadingLabel,
         child: ExcludeSemantics(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -5,16 +5,20 @@ import 'package:rounds/app.dart';
 import 'package:rounds/core/auth/auth_providers.dart';
 import 'package:rounds/core/clock/clock.dart';
 import 'package:rounds/core/clock/clock_provider.dart';
+import 'package:rounds/core/clock/phone_time_zone.dart';
+import 'package:rounds/core/clock/time_zone_provider.dart';
 import 'package:rounds/core/config/limits_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
+import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import 'fake_auth.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
+import 'fake_events_repository.dart';
 import 'fake_limits_repository.dart';
 import 'fake_profile_repository.dart';
 import 'fake_share_sheet.dart';
@@ -70,7 +74,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// pass [profiles] and [crew] to start someone elsewhere, such as a
 /// brand-new person with neither. The app and the default crew read the
 /// same [clock], so invites run out against the app's "now"; a [crew] of
-/// your own takes its own clock.
+/// your own takes its own clock. The default [events] has no events yet,
+/// with the crew's membership, and stamps new ones with [clock]. The phone
+/// is in the machine's own zone unless [timeZone] puts it in another, such
+/// as `FakeTimeZone.eastern`.
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
@@ -80,9 +87,11 @@ Future<void> pumpApp(
   FakeSignInAs? signInAs,
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
+  FakeEventsRepository? events,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
   Clock? clock,
+  PhoneTimeZone? timeZone,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -94,6 +103,12 @@ Future<void> pumpApp(
     ..viewPadding = phone.safeArea;
   addTearDown(tester.view.reset);
   final now = clock ?? FakeClock(testToday);
+  final theCrew =
+      crew ??
+      FakeCrewRepository.allInOneGroup(
+        caller: () => auth.current?.id,
+        clock: now,
+      );
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -102,9 +117,11 @@ Future<void> pumpApp(
         profileRepositoryProvider.overrideWithValue(
           profiles ?? FakeProfileRepository.everyone(),
         ),
-        crewRepositoryProvider.overrideWithValue(
-          crew ??
-              FakeCrewRepository.allInOneGroup(
+        crewRepositoryProvider.overrideWithValue(theCrew),
+        eventsRepositoryProvider.overrideWithValue(
+          events ??
+              FakeEventsRepository.forCrew(
+                theCrew,
                 caller: () => auth.current?.id,
                 clock: now,
               ),
@@ -114,6 +131,7 @@ Future<void> pumpApp(
         ),
         shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
         clockProvider.overrideWithValue(now),
+        if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
       ],
       child: Builder(
         builder: (context) => MediaQuery(

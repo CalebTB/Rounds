@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
-import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'birthday_fields.dart';
 import 'profile_form.dart';
@@ -22,7 +21,6 @@ class ProfileFormView extends StatelessWidget {
     required this.nameFocus,
     required this.dayFocus,
     required this.yearFocus,
-    required this.monthKey,
     required this.nameKey,
     required this.birthdayKey,
     required this.onNameNext,
@@ -33,11 +31,11 @@ class ProfileFormView extends StatelessWidget {
   final FocusNode nameFocus;
   final FocusNode dayFocus;
   final FocusNode yearFocus;
-  final GlobalKey<AppMonthFieldState> monthKey;
 
-  /// Where a failed Continue scrolls to, the first one that is wrong.
+  /// Where a failed Continue scrolls to, the first one that is wrong. The
+  /// birthday's also lets the first name's next key open the month.
   final GlobalKey nameKey;
-  final GlobalKey birthdayKey;
+  final GlobalKey<BirthdayFieldsState> birthdayKey;
   final VoidCallback onNameNext;
   final VoidCallback onDone;
 
@@ -75,9 +73,10 @@ class ProfileFormView extends StatelessWidget {
           BirthdayFields(
             key: birthdayKey,
             form: form,
-            monthKey: monthKey,
             dayFocus: dayFocus,
             yearFocus: yearFocus,
+            // The date wheel's ‹ on iPhone: back to the first name.
+            onPrevious: nameFocus.requestFocus,
             onDone: onDone,
           ),
         ],

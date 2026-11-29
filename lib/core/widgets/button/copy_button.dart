@@ -7,6 +7,8 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
 import '../icons/app_icon.dart';
 import '../icons/app_icons.dart';
+import '../motion/kept_animations.dart';
+import '../motion/kept_tween.dart';
 import '../motion/pressable.dart';
 import '../motion/reduce_motion.dart';
 
@@ -68,13 +70,13 @@ class _CopyButtonState extends State<CopyButton> {
     final ink = _copied ? c.mintInk : c.text;
     final style = AppTextStyles.label.copyWith(color: ink);
 
-    final resting = AnimatedOpacity(
+    final resting = KeptOpacity(
       opacity: _copied ? 0 : 1,
       duration: plan.duration,
       curve: plan.curve,
       child: Text(strings.copyButtonCopy, style: style),
     );
-    final copied = AnimatedOpacity(
+    final copied = KeptOpacity(
       opacity: _copied ? 1 : 0,
       duration: plan.duration,
       curve: plan.curve,
@@ -82,14 +84,14 @@ class _CopyButtonState extends State<CopyButton> {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space2,
         children: [
-          AnimatedScale(
+          KeptScale(
             scale: _copied || !plan.moves ? 1 : 0,
             duration: plan.duration,
             curve: AppEasing.easePop,
             child: AppIcon(AppIcons.check, color: ink, size: AppSizes.iconSm),
           ),
           Flexible(
-            child: TweenAnimationBuilder<double>(
+            child: KeptTween<double>(
               tween: Tween(end: _copied || !plan.moves ? 0 : 1),
               duration: plan.duration,
               curve: plan.curve,
@@ -104,19 +106,23 @@ class _CopyButtonState extends State<CopyButton> {
       ),
     );
 
-    final pill = AnimatedContainer(
+    final pill = KeptTween<Color?>(
+      tween: ColorTween(end: _copied ? c.mintTint : c.fill),
       duration: plan.duration,
       curve: plan.curve,
-      constraints: const BoxConstraints(minHeight: AppSizes.buttonSm),
-      // No padding above and below, as the board's Copy and the small
-      // button have (`padding: 0 space-4`): `button-sm` tall until the
-      // label outgrows it.
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space4),
-      decoration: BoxDecoration(
-        color: _copied ? c.mintTint : c.fill,
-        borderRadius: BorderRadius.circular(AppRadii.radiusPill),
-      ),
       child: Stack(alignment: Alignment.center, children: [resting, copied]),
+      builder: (context, ground, faces) => Container(
+        constraints: const BoxConstraints(minHeight: AppSizes.buttonSm),
+        // No padding above and below, as the board's Copy and the small
+        // button have (`padding: 0 space-4`): `button-sm` tall until the
+        // label outgrows it.
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space4),
+        decoration: BoxDecoration(
+          color: ground,
+          borderRadius: BorderRadius.circular(AppRadii.radiusPill),
+        ),
+        child: faces,
+      ),
     );
 
     return Semantics(

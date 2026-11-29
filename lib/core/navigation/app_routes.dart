@@ -30,9 +30,35 @@ abstract final class AppRoutes {
   /// its back button reads Crew.
   static const crewInvite = '$crew/$inviteSegment';
 
+  /// Create event: full screen, outside the tabs, with no tab bar ("Create
+  /// and Edit hide the tab bar").
+  static const newEvent = '/new-event';
+
+  /// Edit event, from the host's More menu: full screen, outside the tabs,
+  /// with no tab bar.
+  static String editEvent(String eventId) => '/edit-event/$eventId';
+
+  /// The event page, pushed inside the tab it was opened from, [home] or
+  /// [events], keeping the tab bar ("event detail … keep[s] it"). Its back
+  /// button reads that tab.
+  static String eventOn(String tabRoot, String eventId) =>
+      '$tabRoot/$eventSegment/$eventId';
+
   /// The last part of [joinAfterProfile], for the router.
   static const joinSegment = 'join';
 
   /// The last part of [crewInvite], for the router.
   static const inviteSegment = 'invite';
+
+  /// The part of [eventOn] after the tab, for the router.
+  static const eventSegment = 'event';
+
+  /// The name of the event's id in [eventPattern].
+  static const eventIdParameter = 'eventId';
+
+  /// [eventOn]'s path under a tab, for the router.
+  static const eventPattern = '$eventSegment/:$eventIdParameter';
+
+  /// [editEvent]'s path, for the router.
+  static const editEventPattern = '/edit-event/:$eventIdParameter';
 }

@@ -8,7 +8,7 @@ import 'field_value_line.dart';
 import 'max_code_points.dart';
 
 /// One line of typed input with its label inside the field (TextField
-/// README).
+/// README), or several lines with [multiline].
 ///
 /// Empty, the label rests in the middle; on focus or once there is a value
 /// it floats to the top and the value sits under it in `body-strong`. The
@@ -46,6 +46,7 @@ class AppTextField extends StatefulWidget {
     this.onEditingComplete,
     this.onSubmitted,
     this.valueMovesLayout = true,
+    this.multiline = false,
   });
 
   /// A noun ("Event name", "Email"), never an example value.
@@ -98,6 +99,13 @@ class AppTextField extends StatefulWidget {
   /// move while someone types, the first name beside the avatar: the value
   /// scrolls sideways in its box, so a word of it is never broken.
   final bool valueMovesLayout;
+
+  /// Several lines, for a note (MvpCreate's "Note to guests"): the value
+  /// wraps and the field grows as it is typed, the keyboard has a return
+  /// key that starts a new line, and [keyboardType] and [textInputAction]
+  /// default to the multi-line ones. Off, it is one line that scrolls
+  /// sideways.
+  final bool multiline;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -158,8 +166,12 @@ class _AppTextFieldState extends State<AppTextField> {
         controller: _controller,
         focusNode: _focus,
         enabled: enabled,
-        keyboardType: widget.keyboardType,
-        textInputAction: widget.textInputAction,
+        keyboardType:
+            widget.keyboardType ??
+            (widget.multiline ? TextInputType.multiline : null),
+        textInputAction:
+            widget.textInputAction ??
+            (widget.multiline ? TextInputAction.newline : null),
         autofillHints: widget.autofillHints,
         textCapitalization: widget.textCapitalization,
         autocorrect: widget.autocorrect,
@@ -170,7 +182,7 @@ class _AppTextFieldState extends State<AppTextField> {
         onChanged: widget.onChanged,
         onEditingComplete: widget.onEditingComplete,
         onSubmitted: widget.onSubmitted,
-        maxLines: 1,
+        maxLines: widget.multiline ? null : 1,
         cursorColor: c.plum,
         style: AppTextStyles.bodyStrong.copyWith(
           color: enabled ? c.text : c.textSubtle,

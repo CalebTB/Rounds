@@ -34,23 +34,29 @@ class PhoneCalls {
 }
 
 double faceOpacity(WidgetTester tester, String words) => tester
-    .widget<AnimatedOpacity>(
-      find.ancestor(
-        of: find.text(words),
-        matching: find.byType(AnimatedOpacity),
-      ),
+    .widget<KeptOpacity>(
+      find.ancestor(of: find.text(words), matching: find.byType(KeptOpacity)),
     )
     .opacity;
 
-Color? groundOf(WidgetTester tester) {
-  final box = tester.widget<AnimatedContainer>(
-    find.descendant(
-      of: find.byType(CopyButton),
-      matching: find.byType(AnimatedContainer),
-    ),
-  );
-  return (box.decoration as BoxDecoration?)?.color;
-}
+/// The colour the pill's ground is on its way to.
+Color? groundOf(WidgetTester tester) => tester
+    .widget<KeptTween<Color?>>(
+      find.descendant(
+        of: find.byType(CopyButton),
+        matching: find.byWidgetPredicate((w) => w is KeptTween<Color?>),
+      ),
+    )
+    .tween
+    .end;
+
+/// The pill.
+final Finder pillFinder = find.descendant(
+  of: find.byType(CopyButton),
+  matching: find.byWidgetPredicate(
+    (widget) => widget is Container && widget.decoration != null,
+  ),
+);
 
 void main() {
   testWidgets('at rest: the small fill pill "Copy"', (tester) async {
@@ -62,12 +68,7 @@ void main() {
     expect(faceOpacity(tester, 'Copy'), 1);
     expect(faceOpacity(tester, 'Copied'), 0);
     expect(inkOf(tester, 'Copy'), colors.text);
-    final pill = tester.getSize(
-      find.descendant(
-        of: find.byType(CopyButton),
-        matching: find.byType(AnimatedContainer),
-      ),
-    );
+    final pill = tester.getSize(pillFinder);
     expect(pill.height, greaterThanOrEqualTo(AppSizes.buttonSm));
     expect(
       tester.getSize(find.byType(CopyButton)).height,
@@ -96,12 +97,7 @@ void main() {
         ),
         textScale: scale,
       );
-      final copy = tester.getSize(
-        find.descendant(
-          of: find.byType(CopyButton),
-          matching: find.byType(AnimatedContainer),
-        ),
-      );
+      final copy = tester.getSize(pillFinder);
       final small = tester.getSize(
         find
             .descendant(
@@ -130,12 +126,9 @@ void main() {
 
     // Half way: the check pops and "Copied" rises; nothing changes size.
     await tester.pump(AppDurations.durationFast ~/ 2);
-    final check = tester.widget<AnimatedScale>(
+    final check = tester.widget<KeptScale>(
       find
-          .ancestor(
-            of: find.byType(AppIcon),
-            matching: find.byType(AnimatedScale),
-          )
+          .ancestor(of: find.byType(AppIcon), matching: find.byType(KeptScale))
           .first,
     );
     expect(check.scale, 1);
@@ -186,12 +179,9 @@ void main() {
     await tester.tap(find.byType(CopyButton));
     await tester.pump();
     await tester.pump(AppDurations.durationFast ~/ 2);
-    final check = tester.widget<AnimatedScale>(
+    final check = tester.widget<KeptScale>(
       find
-          .ancestor(
-            of: find.byType(AppIcon),
-            matching: find.byType(AnimatedScale),
-          )
+          .ancestor(of: find.byType(AppIcon), matching: find.byType(KeptScale))
           .first,
     );
     expect(check.scale, 1, reason: 'nothing scales');

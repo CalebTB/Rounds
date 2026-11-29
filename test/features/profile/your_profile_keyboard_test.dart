@@ -1,13 +1,14 @@
 // Your profile's keyboard: the right keyboard and autofill hint on each
 // field, and the next key moving on field by field, through the month
-// list, to the year's done key, which saves. And Motion 15 with Reduce
-// Motion on.
+// list, to the year's done key, which saves; on iPhone, from the name to
+// the date wheel (decision 31). And Motion 15 with Reduce Motion on.
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPicker;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/features/join/join_or_start_screen.dart';
 
 import '../../support/app_harness.dart';
+import '../../support/wheels.dart';
 import 'profile_screen_support.dart';
 
 TextField textFieldIn(WidgetTester tester, Finder field) =>
@@ -79,20 +80,30 @@ void main() {
     expect(hasFocus(tester, dayField), isFalse);
   });
 
-  testWidgets('on iPhone: next opens the month wheel, and Done moves to Day', (
+  testWidgets('on iPhone: next opens the date wheel at Month, the keyboard '
+      'goes down, and Done fills in the birthday (decision 31)', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     await pumpYourProfile(tester);
     await type(tester, nameField, 'Caleb');
     await tester.testTextInput.receiveAction(TextInputAction.next);
     await tester.pumpAndSettle();
-    expect(find.byType(CupertinoPicker), findsOneWidget);
+    expect(find.byType(CupertinoPicker), findsNWidgets(3));
+    expect(hasFocus(tester, nameField), isFalse);
+    expect(
+      tester.getSemantics(wheelColumn(strings.wheelMonthLabel)),
+      isSemantics(isFocused: true),
+    );
 
     await tester.tap(find.text(strings.monthPickerDone));
     await tester.pumpAndSettle();
     expect(find.byType(CupertinoPicker), findsNothing);
-    expect(find.text('January'), findsOneWidget);
-    expect(hasFocus(tester, dayField), isTrue);
+    expect(valueIn(tester, monthPicker), 'January');
+    expect(valueIn(tester, dayPicker), '1');
+    expect(valueIn(tester, yearPicker), isNull);
+    expect(find.byType(EditableText), findsOneWidget, reason: 'the name only');
+    semantics.dispose();
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('a failed Continue shakes the birthday once (Motion 15)', (

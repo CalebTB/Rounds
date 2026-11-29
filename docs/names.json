@@ -66,6 +66,10 @@
   "join_group",
   "group_invite",
   "new_invite_code",
-  "enforce_max_length"
+  "enforce_max_length",
+  "create_event",
+  "update_event",
+  "set_updated_at",
+  "refuse_key_change"
  ]
 }

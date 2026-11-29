@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
+import '../../features/event/event_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
+import 'push_page.dart';
 
 /// One tab: where it lives, what the tab bar shows, its root screen and
 /// the screens pushed inside it, which keep the tab bar.
@@ -42,6 +44,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabHome,
     currentIcon: AppIcons.tabHomeCurrent,
     root: (_) => const HomeScreen(),
+    routes: [_eventPage()],
   ),
   AppTab(
     path: AppRoutes.events,
@@ -49,6 +52,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabEvents,
     currentIcon: AppIcons.tabEventsCurrent,
     root: (_) => const EventsScreen(),
+    routes: [_eventPage()],
   ),
   AppTab(
     path: AppRoutes.crew,
@@ -59,8 +63,20 @@ final appTabs = <AppTab>[
     routes: [
       GoRoute(
         path: AppRoutes.inviteSegment,
-        builder: (context, state) => const InviteScreen(),
+        pageBuilder: (context, state) => pushPage(state, const InviteScreen()),
       ),
     ],
   ),
 ];
+
+/// The event page, pushed inside Home or Events, keeping the tab bar
+/// ("event detail … keep[s] it"), its back reading that tab
+/// (`AppRoutes.eventOn`). One for each tab, since a route sits in one
+/// place.
+GoRoute _eventPage() => GoRoute(
+  path: AppRoutes.eventPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    EventScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+);

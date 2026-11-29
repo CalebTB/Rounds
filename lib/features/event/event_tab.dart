@@ -1,0 +1,43 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/navigation/app_routes.dart';
+import '../../l10n/generated/app_localizations.dart';
+
+/// The tab an event page sits in: it opens inside the tab it was opened
+/// from, Home or Events, keeping the tab bar, and its back button names
+/// that tab and goes back to it (MvpEvent, "‹ Events").
+enum EventTab {
+  home(AppRoutes.home),
+  events(AppRoutes.events);
+
+  const EventTab(this.root);
+
+  /// The tab's root path.
+  final String root;
+
+  /// The tab's name, as the back button reads it.
+  String title(AppLocalizations strings) => switch (this) {
+    EventTab.home => strings.tabHome,
+    EventTab.events => strings.tabEvents,
+  };
+
+  /// The tab the page at [context] is in: the tab whose navigator holds
+  /// it, Home's or else Events'. It holds both for the page the router
+  /// pushes (`AppRoutes.eventOn`) and for one an event card opens over its
+  /// tab, as Motion 14's container transform does, and for a page kept
+  /// under another tab while that one shows.
+  static EventTab of(BuildContext context) {
+    final navigator = Navigator.of(context);
+    final shell = StatefulNavigationShell.maybeOf(context)?.widget;
+    for (final branch
+        in shell?.route.branches ?? const <StatefulShellBranch>[]) {
+      if (branch.navigatorKey.currentState == navigator) {
+        return branch.defaultRoute?.path == AppRoutes.home
+            ? EventTab.home
+            : EventTab.events;
+      }
+    }
+    return EventTab.events;
+  }
+}

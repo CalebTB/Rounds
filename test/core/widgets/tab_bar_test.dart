@@ -44,16 +44,17 @@ Widget bar(
 
 /// A tab label's colour, which fades in its animated default style.
 Color? labelInk(WidgetTester tester, String label) => tester
-    .widget<AnimatedDefaultTextStyle>(
+    .widget<KeptTween<TextStyle>>(
       find.descendant(
         of: find.ancestor(
           of: find.text(label),
           matching: find.byType(TabBarTab),
         ),
-        matching: find.byType(AnimatedDefaultTextStyle),
+        matching: find.byWidgetPredicate((w) => w is KeptTween<TextStyle>),
       ),
     )
-    .style
+    .tween
+    .end!
     .color;
 
 void main() {
@@ -142,7 +143,7 @@ void main() {
     );
     await pumpComponent(tester, bar([home, events, crew], 0), margins: false);
     expect(bounce, findsNWidgets(3));
-    expect(find.byType(AnimatedSwitcher), findsNothing);
+    expect(find.byType(KeptSwitcher), findsNothing);
 
     await pumpComponent(
       tester,
@@ -151,7 +152,7 @@ void main() {
       reduceMotion: true,
     );
     expect(bounce, findsNothing);
-    expect(find.byType(AnimatedSwitcher), findsNWidgets(3));
+    expect(find.byType(KeptSwitcher), findsNWidgets(3));
   });
 
   for (final width in [smallPhone, largePhone]) {

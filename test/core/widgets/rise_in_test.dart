@@ -85,7 +85,7 @@ void main() {
   testWidgets('the words never change size while they rise', (tester) async {
     await pumpComponent(tester, const RiseIn(child: Text('Up next')));
     await tester.pump(AppDurations.durationFast ~/ 2);
-    for (final scaling in [AnimatedScale, ScaleTransition]) {
+    for (final scaling in [KeptScale, ScaleTransition]) {
       expect(
         find.descendant(
           of: find.byType(RiseIn),

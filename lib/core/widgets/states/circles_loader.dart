@@ -48,6 +48,7 @@ class _CirclesLoaderState extends State<CirclesLoader>
   // Half a breath out, half back.
   late final AnimationController _breath = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: AppDurations.durationLoader ~/ 2,
   )..repeat(reverse: true);
 

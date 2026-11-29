@@ -1,0 +1,83 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/under_the_form.dart';
+import '../../core/setup/setup_gate.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_providers.dart';
+import '../events/events_providers.dart';
+import 'close_event_form.dart';
+import 'event_form.dart';
+import 'event_form_page.dart';
+
+/// Create event (MvpCreate): Cancel and "New event" in the top bar, the
+/// one form, and "Send to The Usuals" pinned at the bottom. It rises over
+/// the tab it was opened from and hides the tab bar (set 3's build notes).
+///
+/// It opens empty, with the keyboard on the name, and Send can be pressed
+/// once there is a name and a day (MvpCreateEmpty). Sending makes the
+/// event for everyone in the group; then the form closes and the new
+/// event's page opens (decision 6) on the tab Create was opened from, Home
+/// or Events, so its back button goes back there. Cancel closes it, asking
+/// first once something is typed (decision 22).
+class NewEventScreen extends ConsumerStatefulWidget {
+  const NewEventScreen({super.key});
+
+  @override
+  ConsumerState<NewEventScreen> createState() => _NewEventScreenState();
+}
+
+class _NewEventScreenState extends ConsumerState<NewEventScreen> {
+  final _page = GlobalKey<EventFormPageState>();
+
+  void _cancel() {
+    final page = _page.currentState;
+    if (page == null) return closeEventForm(context);
+    page.cancel();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final groupId = ref.watch(currentGroupIdProvider);
+    final groupName = groupId == null
+        ? null
+        : ref.watch(crewGroupProvider(groupId)).value?.name;
+    return Scaffold(
+      body: AppScreen(
+        topBar: AppTopBar.form(
+          title: strings.eventFormNewTitle,
+          onCancel: _cancel,
+        ),
+        body: EventFormPage(
+          key: _page,
+          target: NewEventIn(groupId),
+          label: groupName == null
+              ? strings.eventFormSend
+              : strings.eventFormSendTo(groupName),
+          workingLabel: strings.eventFormSending,
+          hint: strings.eventFormSendHint,
+          onSaved: (eventId) => _opened(groupId, eventId),
+        ),
+      ),
+    );
+  }
+
+  /// The new event's page, in place of the form, on the tab under it. The
+  /// tab's lists read the group's events again the next time they show.
+  void _opened(String? groupId, String eventId) {
+    if (groupId != null) {
+      ref
+        ..invalidate(upcomingEventsProvider(groupId))
+        ..invalidate(hasAnyEventProvider(groupId));
+    }
+    final router = GoRouter.of(context);
+    final tab = UnderTheForm.tabRoot(router) == AppRoutes.events
+        ? AppRoutes.events
+        : AppRoutes.home;
+    router.go(AppRoutes.eventOn(tab, eventId));
+  }
+}

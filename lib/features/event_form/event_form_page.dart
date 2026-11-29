@@ -1,0 +1,271 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/clock/calendar_day.dart';
+import '../../core/clock/clock_provider.dart';
+import '../../core/clock/clock_time.dart';
+import '../../core/clock/phone_today.dart';
+import '../../core/clock/time_zone_provider.dart';
+import '../../core/config/limits_providers.dart';
+import '../../core/navigation/app_routes.dart';
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../events/event_draft.dart';
+import '../events/events_failure.dart';
+import '../events/events_providers.dart';
+import 'close_event_form.dart';
+import 'discard_sheet.dart';
+import 'event_form.dart';
+import 'event_form_action.dart';
+import 'event_form_view.dart';
+import 'event_form_words.dart';
+import 'where_sheet.dart';
+
+/// The form under Create event's and Edit event's top bar: the fields
+/// scroll, at MvpCreate's `space-4` margins, and the main button is pinned
+/// under them, above the keyboard too (`PinnedActionBody`).
+///
+/// The fields come in this order, and the keyboard's next key and the
+/// iPhone wheels' ‹ and › move along it (Sprint 1, decision 31): the
+/// name, the day, the time, where (the place's name, then the address),
+/// the note. The name's next key opens the day; ‹ on the day goes back to
+/// the name; › on the time opens the Where sheet; the address's next key
+/// closes it and puts the keyboard on the note. Android's own pickers have
+/// no ‹ or ›.
+///
+/// A save that fails keeps everything and says so in a problem toast with
+/// Retry, above the button. A save Edit isn't allowed to make calls
+/// [onNotYours] instead.
+///
+/// Cancel ([EventFormPageState.cancel], reached with a `GlobalKey`) and
+/// Android's back close it, to [closeTo] when nothing is under it. Once
+/// something is typed or changed they ask first (decision 22). While it
+/// sends or saves they do nothing.
+class EventFormPage extends ConsumerStatefulWidget {
+  const EventFormPage({
+    super.key,
+    required this.target,
+    required this.label,
+    required this.workingLabel,
+    required this.hint,
+    required this.onSaved,
+    this.from,
+    this.onNotYours,
+    this.closeTo = AppRoutes.home,
+  });
+
+  final EventFormTarget target;
+
+  /// What the form opens with: Edit's event as this phone's clock reads
+  /// it. Null for an empty form. Read once, when the page opens.
+  final EventDraft? from;
+
+  /// The main button's label and its working label.
+  final String label;
+  final String workingLabel;
+
+  /// The line under the button while the form isn't complete.
+  final String hint;
+
+  /// After a save, with the event's id.
+  final ValueChanged<String> onSaved;
+
+  /// Edit only: the server said this person can't change the event.
+  final VoidCallback? onNotYours;
+
+  /// Where Cancel goes when the form was opened straight, with nothing
+  /// under it.
+  final String closeTo;
+
+  @override
+  ConsumerState<EventFormPage> createState() => EventFormPageState();
+}
+
+class EventFormPageState extends ConsumerState<EventFormPage> {
+  bool _asking = false;
+  late final EventForm _form;
+  final _nameFocus = FocusNode();
+  final _noteFocus = FocusNode();
+
+  /// Inside the toast host, so a toast can be shown from here.
+  final _toastArea = GlobalKey();
+
+  /// The Date and Time rows and their group: an iPhone wheel opens from
+  /// the row's own place, inside the form's `WheelRoom`, so the form makes
+  /// room for it and keeps both rows above it.
+  final _when = GlobalKey();
+  final _dayRow = GlobalKey();
+  final _timeRow = GlobalKey();
+
+  BuildContext _from(GlobalKey row) => row.currentContext ?? context;
+
+  @override
+  void initState() {
+    super.initState();
+    _form = EventForm(
+      target: widget.target,
+      events: ref.read(eventsRepositoryProvider),
+      zone: () => ref.read(phoneTimeZoneProvider),
+      from: widget.from,
+    );
+  }
+
+  /// Create may open before the group is known; once it is, Send sends
+  /// to it.
+  @override
+  void didUpdateWidget(EventFormPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _form.target = widget.target;
+  }
+
+  @override
+  void dispose() {
+    _nameFocus.dispose();
+    _noteFocus.dispose();
+    _form.dispose();
+    super.dispose();
+  }
+
+  ToastController? get _toasts {
+    final area = _toastArea.currentContext;
+    return area == null ? null : ToastHost.maybeOf(area);
+  }
+
+  /// The day, on the phone's own picker. ‹ goes back to the name and ›
+  /// on to the time.
+  Future<void> _openDay() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final today = PhoneToday.of(
+      ref.read(clockProvider),
+      ref.read(phoneTimeZoneProvider),
+    ).day;
+    await pickEventDay(
+      _from(_dayRow),
+      around: _when.currentContext,
+      day: _form.day?.toDateTime(),
+      today: today.toDateTime(),
+      onChanged: (picked) => _form.pickDay(CalendarDay.of(picked)),
+      onPrevious: _nameFocus.requestFocus,
+      onNext: _openTime,
+    );
+  }
+
+  /// The time, on the phone's own picker, opening on the time now when
+  /// there is none yet. ‹ goes back to the day and › on to where.
+  Future<void> _openTime() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final now = ref
+        .read(phoneTimeZoneProvider)
+        .wallClock(ref.read(clockProvider).now());
+    final time = _form.time;
+    await pickEventTime(
+      _from(_timeRow),
+      around: _when.currentContext,
+      time: time == null
+          ? null
+          : TimeOfDay(hour: time.hour, minute: time.minute),
+      now: TimeOfDay(hour: now.hour, minute: now.minute),
+      onChanged: (picked) =>
+          _form.pickTime(ClockTime(picked.hour, picked.minute)),
+      onPrevious: _openDay,
+      onNext: _openWhere,
+    );
+  }
+
+  /// The Where sheet. Its address's next key goes on to the note.
+  Future<void> _openWhere() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final onward = await showWhereSheet(context, _form);
+    if (onward && mounted) _noteFocus.requestFocus();
+  }
+
+  /// Cancel: closes the form, asking first when that would throw away
+  /// something typed or changed. Keep editing leaves it as it was.
+  Future<void> cancel() async {
+    // While it sends or saves there is nothing to discard: it is on its
+    // way. Cancel and Android's back wait for it.
+    if (_asking || _form.saving) return;
+    if (_form.hasEdits) {
+      _asking = true;
+      final discard = await askToDiscard(context, isNew: _form.isNew);
+      _asking = false;
+      if (!discard || !mounted) return;
+    }
+    closeEventForm(context, orElse: widget.closeTo);
+  }
+
+  Future<void> _save() async {
+    _toasts?.hide();
+    FocusManager.instance.primaryFocus?.unfocus();
+    final outcome = await _form.save();
+    if (!mounted) return;
+    switch (outcome) {
+      case EventSaved(:final eventId):
+        widget.onSaved(eventId);
+      case EventNotSaved(problem: EventsProblem.notFound)
+          when widget.onNotYours != null:
+        widget.onNotYours!();
+      case EventNotSaved(:final problem):
+        _toasts?.show(
+          AppToastMessage.problem(
+            eventSaveProblemWords(
+              AppLocalizations.of(context),
+              problem,
+              isNew: _form.isNew,
+            ),
+            onRetry: _save,
+          ),
+        );
+      case EventSaveSkipped():
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final limits = ref.watch(eventLimitsProvider).value;
+    return ListenableBuilder(
+      listenable: _form,
+      // Android's back asks as Cancel does. A save closes the form past it.
+      builder: (context, _) => PopScope(
+        canPop: !_form.hasEdits && !_form.saving,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) cancel();
+        },
+        child: PinnedActionBody(
+          margin: AppSpacing.space4,
+          actionGap: AppSpacing.space3,
+          // Inside the body's toast host, so toasts rise above the button.
+          content: AbsorbPointer(
+            key: _toastArea,
+            absorbing: _form.saving,
+            child: WheelRoom(
+              child: EventFormView(
+                whenKey: _when,
+                dayRowKey: _dayRow,
+                timeRowKey: _timeRow,
+                form: _form,
+                limits: limits,
+                nameFocus: _nameFocus,
+                noteFocus: _noteFocus,
+                nameKeyboardFirst: _form.isNew,
+                onNameNext: _openDay,
+                onOpenDay: _openDay,
+                onOpenTime: _openTime,
+                onOpenWhere: _openWhere,
+              ),
+            ),
+          ),
+          action: EventFormAction(
+            label: widget.label,
+            workingLabel: widget.workingLabel,
+            working: _form.saving,
+            onPressed: _form.ready ? _save : null,
+            hint: _form.complete ? null : widget.hint,
+          ),
+        ),
+      ),
+    );
+  }
+}

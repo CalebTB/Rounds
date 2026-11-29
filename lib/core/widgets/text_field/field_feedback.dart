@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../motion/kept_switcher.dart';
 import '../motion/reduce_motion.dart';
 import 'field_note.dart';
 
@@ -53,6 +54,7 @@ class _FieldFeedbackState extends State<FieldFeedback>
     with SingleTickerProviderStateMixin {
   late final AnimationController _shake = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: AppDurations.durationBase,
   );
 
@@ -118,7 +120,7 @@ class _FieldFeedbackState extends State<FieldFeedback>
           ),
           child: widget.box,
         ),
-        AnimatedSwitcher(
+        KeptSwitcher(
           duration: plan.duration,
           switchInCurve: plan.curve,
           switchOutCurve: plan.curve,

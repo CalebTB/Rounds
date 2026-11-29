@@ -208,17 +208,17 @@ abstract class AppLocalizations {
   /// **'Your group and its next event will show up here.'**
   String get homeEmptyMessage;
 
-  /// The Events tab's empty state until Sprint 2.
+  /// The Events tab with no upcoming event: the empty state's heading (MvpEventsEmpty). Home shows the same once every event is over (Sprint 2, decision 9).
   ///
   /// In en, this message translates to:
-  /// **'No events yet'**
+  /// **'No plans yet'**
   String get eventsEmptyTitle;
 
-  /// The Events tab's empty state, under the title.
+  /// The Events tab with no upcoming event: the empty state's line, with the group's name (MvpEventsEmpty). Also on Home once every event is over.
   ///
   /// In en, this message translates to:
-  /// **'Events you’re invited to will show up here.'**
-  String get eventsEmptyMessage;
+  /// **'Start something and everyone in {groupName} gets the invite.'**
+  String eventsEmptyMessage(String groupName);
 
   /// The Crew tab's empty state until Sprint 1.
   ///
@@ -322,11 +322,65 @@ abstract class AppLocalizations {
   /// **'Couldn’t refresh. Check your connection and pull again.'**
   String get refreshFailed;
 
-  /// iPhone only: the button that closes the month wheel.
+  /// iPhone only: the button that closes a wheel, the month wheel and, from Sprint 2, the date and time wheels (Sprint 1, decision 31). It keeps what the wheel shows.
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get monthPickerDone;
+
+  /// iPhone only: what a screen reader says for the ‹ in the bar above the date and time wheels. It closes the wheel and goes to the form's field before this one (Sprint 1, decision 31).
+  ///
+  /// In en, this message translates to:
+  /// **'Previous field'**
+  String get wheelPreviousField;
+
+  /// iPhone only: what a screen reader says for the › in the bar above the date and time wheels. It closes the wheel and goes to the form's next field (Sprint 1, decision 31).
+  ///
+  /// In en, this message translates to:
+  /// **'Next field'**
+  String get wheelNextField;
+
+  /// iPhone only: what a screen reader calls the date wheel's month column, before the month it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get wheelMonthLabel;
+
+  /// iPhone only: what a screen reader calls the date wheel's day column, before the day it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get wheelDayLabel;
+
+  /// iPhone only: what a screen reader calls the date wheel's year column, before the year it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get wheelYearLabel;
+
+  /// iPhone only: what a screen reader says for the blank first row of a birthday's year column, which leaves the year off, as iPhone's Contacts does (Sprint 1, decision 31). The row itself shows nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No year'**
+  String get wheelNoYear;
+
+  /// iPhone only: what a screen reader calls the time wheel's hour column, before the hour it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour'**
+  String get wheelHourLabel;
+
+  /// iPhone only: what a screen reader calls the time wheel's minute column, before the minute it shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Minute'**
+  String get wheelMinuteLabel;
+
+  /// iPhone only: what a screen reader calls the time wheel's AM and PM column, on a phone set to 12-hour time.
+  ///
+  /// In en, this message translates to:
+  /// **'AM or PM'**
+  String get wheelPeriodLabel;
 
   /// Error state while finding out whether the signed-in person has a profile and a group, when that fails.
   ///
@@ -370,19 +424,19 @@ abstract class AppLocalizations {
   /// **'Birthday'**
   String get profileBirthdayHeading;
 
-  /// Your profile: the month field's label. It opens a list of the twelve months.
+  /// Your profile: the month field's label. On Android it opens a list of the twelve months; on iPhone, the date wheel at its month column (Sprint 1, decision 31).
   ///
   /// In en, this message translates to:
   /// **'Month'**
   String get profileMonthLabel;
 
-  /// Your profile: the day field's label, typed on the number pad.
+  /// Your profile: the day field's label. Typed on the number pad on Android; on iPhone it opens the date wheel at its day column (Sprint 1, decision 31).
   ///
   /// In en, this message translates to:
   /// **'Day'**
   String get profileDayLabel;
 
-  /// Your profile: the optional year field's label, typed on the number pad.
+  /// Your profile: the optional year field's label. Typed on the number pad on Android; on iPhone it opens the date wheel at its year column (Sprint 1, decision 31).
   ///
   /// In en, this message translates to:
   /// **'Year'**
@@ -819,7 +873,7 @@ abstract class AppLocalizations {
   /// **'Pick a day and tell the crew.'**
   String get homeNewEventNote;
 
-  /// Home, new group: step 2's button. Shown but disabled until Create event comes in Sprint 2 (decision 8).
+  /// Home, new group: step 2's button. Opens Create event (Sprint 2; until then it was disabled, Sprint 1 decision 8).
   ///
   /// In en, this message translates to:
   /// **'Start'**
@@ -843,10 +897,10 @@ abstract class AppLocalizations {
   /// **'You’re in {groupName}'**
   String homeNewYoureIn(String groupName);
 
-  /// Home: the error state when the first load fails.
+  /// Home: the error state when the first load of the group or its events fails (MvpHomeError's heading).
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t load your group'**
+  /// **'Couldn’t load your plans'**
   String get homeLoadFailedTitle;
 
   /// Home: the error state's line (MvpHomeError's line).
@@ -854,6 +908,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again. Nothing has been lost.'**
   String get homeLoadFailedMessage;
+
+  /// Home: what a screen reader says once while the skeleton shows (MvpHomeLoading's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your plans'**
+  String get homeLoadingLabel;
+
+  /// Home: the overline on the soonest event's card (MvpHome). Shown in upper case.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get homeUpNext;
+
+  /// What a screen reader says for the + in the top bar of Home and the Events tab, which opens Create event (MvpEvents' and MvpHome's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get eventsNewEvent;
+
+  /// The button of the No plans yet empty state, on the Events tab and on Home. Opens Create event (MvpEventsEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Start an event'**
+  String get eventsStartEvent;
+
+  /// Events tab: the heading over the events from today to the end of this calendar week, which starts on the day the phone's region starts it (MvpEvents). Shown in upper case.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get eventsThisWeek;
+
+  /// Events tab: the heading over a month's events this year, after This week (MvpEvents: December). Shown in upper case.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}'**
+  String eventsMonth(DateTime month);
+
+  /// Events tab: the heading over a month's events in a later year, with the year, so it can't be taken for this year's month. Shown in upper case. Proposed wording, waiting on Caleb.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}'**
+  String eventsMonthOfYear(DateTime month);
+
+  /// Events tab: the error state when the first load fails (the ErrorState README's own example). Proposed wording, waiting on Caleb.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your events'**
+  String get eventsLoadFailedTitle;
+
+  /// Events tab: the error state's line, as Home's and Crew's.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get eventsLoadFailedMessage;
+
+  /// Events tab: what a screen reader says once while the skeleton shows, as Home's says Loading your plans. Proposed wording, waiting on Caleb.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your events'**
+  String get eventsLoadingLabel;
+
+  /// An event card's headcount, on the Events tab after the time and place (MvpEvents) and beside the faces on Home's Up next (MvpHome). Left out while nobody is going.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} going'**
+  String eventGoingCount(int count);
+
+  /// An event card's details line with two of its parts: the time, the place and the headcount, in that order, each left out when empty (MvpEvents, MvpHome).
+  ///
+  /// In en, this message translates to:
+  /// **'{first} · {second}'**
+  String eventDetailsTwo(String first, String second);
+
+  /// An event card's details line with all three parts: the time, the place and the headcount (MvpEvents).
+  ///
+  /// In en, this message translates to:
+  /// **'{first} · {second} · {third}'**
+  String eventDetailsThree(String first, String second, String third);
+
+  /// What a screen reader hears for an event card's date tile, which shows only THU 3: the whole day on the phone's own calendar, in the order of the phone's region (DateTile README, the full date is read from the card). Proposed wording, waiting on Caleb.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String eventCardDay(DateTime day);
+
+  /// The chip on an event card that you've said Going to (MvpEvents, MvpHome).
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get eventChipGoing;
+
+  /// The chip on an event card that you've said Maybe to (MvpEvents).
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get eventChipMaybe;
+
+  /// The chip on an event card that you've said you can't go to (MvpHome's Can't go).
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t go'**
+  String get eventChipCantGo;
+
+  /// The chip on an event card waiting on your answer. The card opens the event, where you answer (MvpEvents; Sprint 2, decision 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get eventChipReply;
+
+  /// Event page: what a screen reader says for the host's More button in the top bar (MvpEvent's aria-label). Only the host sees it (Sprint 2, decision 11).
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get eventMoreOptions;
+
+  /// Event page: the day line of an event with a day and no time, the same date for everyone. The weekday, month and day in English, in the order of the phone's region (Sprint 1, decision 22): Sat, Nov 28 in the US, Sat 28 Nov in the UK.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String eventDay(DateTime day);
+
+  /// Event page: the day and time line, the start only (Sprint 2, decision 1), both on the phone's own clock (MvpEvent). The time is eventTimeOnTheHour, eventTimeWithMinutes or eventTime24Hour.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {time}'**
+  String eventDayAndTime(DateTime day, String time);
+
+  /// An event's start time on the hour, on a phone set to 12-hour time, as the boards write it: 5 PM. The AM and PM words follow the phone's region.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String eventTimeOnTheHour(DateTime time);
+
+  /// An event's start time past the hour, on a phone set to 12-hour time: 5:30 PM. The AM and PM words follow the phone's region.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String eventTimeWithMinutes(DateTime time);
+
+  /// An event's start time on a phone set to 24-hour time: 17:00.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String eventTime24Hour(DateTime time);
+
+  /// Event page: who made the event, by their first name (MvpEvent). Left out once the host has left the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosted by {name}'**
+  String eventHostedBy(String name);
+
+  /// Event page: the host line when you made the event, in place of Hosted by (the words of MvpEventMenu's sheet header). Approved wording (Sprint 2, decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'You’re hosting'**
+  String get eventYoureHosting;
+
+  /// Event page: the host's note to guests, in quotes, as MvpEvent draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'“{note}”'**
+  String eventNote(String note);
+
+  /// Event page: the heading of the card with the faces of those going and the counts (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s coming'**
+  String get eventWhosComing;
+
+  /// Event page: the counts under Who's coming (MvpEvent). No reply is the group's members who haven't answered yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} going · {maybe} maybe · {noReply} no reply'**
+  String eventCounts(int going, int maybe, int noReply);
+
+  /// Event page: what a screen reader calls the three answers, as a group (MvpEvent's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'Your RSVP'**
+  String get eventRsvpLabel;
+
+  /// Event page: the RSVP answer (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get eventRsvpGoing;
+
+  /// Event page: the RSVP answer (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get eventRsvpMaybe;
+
+  /// Event page: the RSVP answer (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t go'**
+  String get eventRsvpCantGo;
+
+  /// Event page: the problem toast when an answer doesn't save. The answer has gone back to what it was (Sprint 2, decision 4); Retry sends the same answer again. Approved wording (Sprint 2, decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your RSVP. Check your connection and try again.'**
+  String get eventRsvpFailed;
+
+  /// The host's More menu: the line under the event's title in the sheet's header (MvpEventMenu). The day on the phone's own calendar, in the order of the phone's region.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · You’re hosting'**
+  String eventMenuSubtitle(DateTime day);
+
+  /// The host's More menu: the one action in Sprint 2, which opens the create form filled in (MvpEventMenu).
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get eventMenuEdit;
+
+  /// Event page: the error state when the first load fails. Approved wording (Sprint 2, decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this event'**
+  String get eventLoadFailedTitle;
+
+  /// Event page: the error state's line, as Home's and Crew's.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get eventLoadFailedMessage;
+
+  /// Event page: the state for an event that isn't there or that you can't see, such as one in a group you've left. Trying again can't help, so it offers the way back instead (ErrorState README). Approved wording (Sprint 2, decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this event'**
+  String get eventNotFoundTitle;
+
+  /// Event page: the not found state's line. Approved wording (Sprint 2, decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'It may be for a group you’re not in any more.'**
+  String get eventNotFoundMessage;
+
+  /// Event page: the not found state's button, back to the tab the page was opened from: Home or Events. Approved wording (Sprint 2, decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {screen}'**
+  String eventNotFoundBack(String screen);
+
+  /// Create event: the title in the top bar, between Cancel and nothing (MvpCreate).
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get eventFormNewTitle;
+
+  /// Edit event: the title in the top bar (MvpEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'Edit event'**
+  String get eventFormEditTitle;
+
+  /// Create and Edit event: the name field's label (MvpCreate). Needed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Event name'**
+  String get eventFormNameLabel;
+
+  /// Create and Edit event: the day row's title (MvpCreate). It opens the phone's own date picker. Needed to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get eventFormDateLabel;
+
+  /// Create event: the day row's value until a day is picked (MvpCreateEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get eventFormPickADay;
+
+  /// Create and Edit event: the day row's value, a day this year, in English in the order of the phone's region (Sprint 1, decision 22): Sat, Nov 28 in the US, Sat 28 Nov in the UK (MvpCreate).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String eventFormDay(DateTime day);
+
+  /// Create and Edit event: the day row's value for a day in another year, with the year, so Nov 28 next year doesn't read as this year's: Sun, Nov 28, 2027. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String eventFormDayOtherYear(DateTime day);
+
+  /// Create and Edit event: the time row's title (MvpCreate). It opens the phone's own time picker. Optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get eventFormTimeLabel;
+
+  /// Create and Edit event: the time row's value with no time, a day-only event (MvpCreateEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a time'**
+  String get eventFormAddATime;
+
+  /// Create and Edit event: the time row's value, the start only (Sprint 2, decision 1), on a phone set to 12-hour time: 5:00 PM. The AM and PM words follow the phone's region.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String eventFormTime(DateTime time);
+
+  /// Create and Edit event: the time row's value on a phone set to 24-hour time: 17:00.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}'**
+  String eventFormTime24Hour(DateTime time);
+
+  /// Create and Edit event: what a screen reader says for the × at the end of the time row once a time is set. It takes the time away, so the event is a day only (Sprint 2, decision 10). Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the time'**
+  String get eventFormClearTime;
+
+  /// Create and Edit event: the Where field's label (MvpCreate). It shows the place's name over the address and opens the Where sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get eventFormWhereLabel;
+
+  /// Create and Edit event: the Where sheet's title (MvpCreateWhere).
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get eventFormWhereTitle;
+
+  /// The Where sheet: the place name field's label (MvpCreateWhere). Optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get eventFormPlaceNameLabel;
+
+  /// The Where sheet: the address field's label (MvpCreateWhere). Optional. The keyboard offers saved addresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get eventFormAddressLabel;
+
+  /// The Where sheet: the button that closes it, keeping what was typed (MvpCreateWhere).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventFormWhereDone;
+
+  /// Create and Edit event: the note field's label (MvpCreate). Optional, several lines.
+  ///
+  /// In en, this message translates to:
+  /// **'Note to guests'**
+  String get eventFormNoteLabel;
+
+  /// Create and Edit event: the heading over the Secret Santa switch, shown in capitals (MvpCreate).
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this event'**
+  String get eventFormAddHeading;
+
+  /// Create and Edit event: the Secret Santa switch's row title (MvpCreate).
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Santa'**
+  String get eventFormSecretSanta;
+
+  /// Create and Edit event: the line under the Secret Santa switch's title (MvpCreate).
+  ///
+  /// In en, this message translates to:
+  /// **'Draw names and set a budget.'**
+  String get eventFormSecretSantaNote;
+
+  /// Create event: the main button, pinned at the bottom (MvpCreate). It sends the event to everyone in the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {groupName}'**
+  String eventFormSendTo(String groupName);
+
+  /// Create event: the main button while the group's name hasn't loaded, or couldn't be. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get eventFormSend;
+
+  /// Create event: the main button's working label while the event is sent. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get eventFormSending;
+
+  /// Create event: the line under the main button while it can't be pressed yet (MvpCreateEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name and a day to send it.'**
+  String get eventFormSendHint;
+
+  /// Create event: the problem toast when the event didn't send. Everything typed stays. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the event. Check your connection and try again.'**
+  String get eventFormSendFailed;
+
+  /// Edit event: the main button, pinned at the bottom (MvpEdit). It can be pressed once something has changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get eventFormSave;
+
+  /// Edit event: the main button's working label while the changes save. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get eventFormSaving;
+
+  /// Edit event: the line under Save changes while the name is empty, so it can't be pressed. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name to save it.'**
+  String get eventFormSaveHint;
+
+  /// Edit event: the problem toast when the changes didn't save. Everything typed stays. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your changes. Check your connection and try again.'**
+  String get eventFormSaveFailed;
+
+  /// Create and Edit event: the problem toast when the server refused the text, such as a control character pasted into a name. Everything typed stays. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Some of the text has characters that can’t be shown. Take them out and try again.'**
+  String get eventFormTextRefused;
+
+  /// Edit event: the problem toast on the event page when the server says this person can't change the event, as the form closes. Its Retry loads the event again. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your changes. Only the person who made this event can edit it.'**
+  String get eventFormNotYours;
+
+  /// Edit event: the error state's heading when the event couldn't be read to fill the form. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this event'**
+  String get eventFormLoadFailedTitle;
+
+  /// Edit event: the error state's line, as Home's (MvpHomeError).
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get eventFormLoadFailedMessage;
+
+  /// Edit event: what a screen reader hears while the form's skeleton shows. Not on a board: approved by Caleb (decision 28).
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the event'**
+  String get eventFormLoadingLabel;
+
+  /// Create event: the title of the sheet Cancel and Android's back open once something is typed or picked (Sprint 2, decision 22).
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this event?'**
+  String get eventFormDiscardTitle;
+
+  /// Create event: the discard sheet's line, above its buttons, saying no one has it yet. Approved by Caleb (decision 27).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been sent yet.'**
+  String get eventFormDiscardNote;
+
+  /// Edit event: the title of the sheet Cancel and Android's back open once something has changed (Sprint 2, decision 22). Approved by Caleb (decision 27).
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get eventFormDiscardChangesTitle;
+
+  /// Edit event: the discard sheet's line, above its buttons, saying what happens to other people (Sheet README). Approved by Caleb (decision 27).
+  ///
+  /// In en, this message translates to:
+  /// **'Friends still see the event as it was.'**
+  String get eventFormDiscardChangesNote;
+
+  /// Create and Edit event: the discard sheet's danger button. It closes the form, keeping nothing (Sprint 2, decision 22).
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get eventFormDiscard;
+
+  /// Create and Edit event: the discard sheet's ghost button, under Discard. It closes the sheet and leaves the form as it was (Sprint 2, decision 22).
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get eventFormKeepEditing;
+
+  /// Edit event: the problem toast on the event page when someone who isn't the host opens Edit, as it closes; nothing was saved. Its Retry loads the event again. Not on a board: approved wording (Sprint 2, decision 31).
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who made this event can edit it.'**
+  String get eventFormOnlyHost;
 }
 
 class _AppLocalizationsDelegate

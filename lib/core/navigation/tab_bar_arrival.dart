@@ -29,6 +29,7 @@ class _TabBarArrivalState extends State<TabBarArrival>
 
   late final AnimationController _slide = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: _wait + AppDurations.durationBase,
   );
 

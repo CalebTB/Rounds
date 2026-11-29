@@ -23,6 +23,12 @@ enum AppListRowKind {
 /// With [onTap] the whole row is the target and shows a chevron. A row
 /// with a switch or a button in [trailing] has no [onTap]. A [destructive]
 /// row has `danger` text, no icon and no chevron; put it last.
+///
+/// [inPlaceOfChevron] ends a row that goes somewhere with a control of its
+/// own instead of the chevron, such as the clear button of a value that can
+/// be taken away (`AppRowClear`): the event form's Time row once a time is
+/// set (Sprint 2, decision 10). It stays at the end when the trailing part
+/// goes under the words.
 class AppListRow extends StatelessWidget {
   const AppListRow({
     super.key,
@@ -33,6 +39,7 @@ class AppListRow extends StatelessWidget {
     this.onTap,
     this.kind = AppListRowKind.item,
     this.destructive = false,
+    this.inPlaceOfChevron,
   });
 
   final String title;
@@ -48,6 +55,7 @@ class AppListRow extends StatelessWidget {
   final VoidCallback? onTap;
   final AppListRowKind kind;
   final bool destructive;
+  final Widget? inPlaceOfChevron;
 
   @override
   Widget build(BuildContext context) {
@@ -59,21 +67,26 @@ class AppListRow extends StatelessWidget {
         ? AppTextStyles.bodyStrong
         : AppTextStyles.body;
 
+    // A thing's title is someone's words and may run long: one line, then
+    // "…", and its second line two (ListRow README). A setting's are the
+    // app's own few words, which wrap in full at large text sizes rather
+    // than lose their end ("never clip").
+    final capped = kind == AppListRowKind.item;
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          maxLines: capped ? 1 : null,
+          overflow: capped ? TextOverflow.ellipsis : null,
           style: titleStyle.copyWith(color: destructive ? c.danger : c.text),
         ),
         if (sub != null)
           Text(
             sub,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+            maxLines: capped ? 2 : null,
+            overflow: capped ? TextOverflow.ellipsis : null,
             style: AppTextStyles.footnote.copyWith(color: c.textMuted),
           ),
       ],
@@ -93,7 +106,8 @@ class AppListRow extends StatelessWidget {
             Expanded(
               child: end == null ? words : TextAndEnd(text: words, end: end),
             ),
-            if (onTap != null && !destructive) const AppRowChevron(),
+            if (onTap != null && !destructive)
+              inPlaceOfChevron ?? const AppRowChevron(),
           ],
         ),
       ),

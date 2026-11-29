@@ -106,7 +106,10 @@ void main() {
       final box = tester.getRect(
         find.descendant(
           of: nameField,
-          matching: find.byType(AnimatedContainer),
+          matching: find.byWidgetPredicate(
+            (widget) =>
+                widget is Container && widget.foregroundDecoration != null,
+          ),
         ),
       );
       expect(box.center.dy, moreOrLessEquals(avatar.center.dy));
