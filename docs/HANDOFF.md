@@ -162,7 +162,7 @@ From Sprint 2: decisions 1 to 35 in `docs/sprints/sprint-2.md`, plus the choices
 - **Motion keeps its length under the phone's Reduce Motion.** Controllers use `ReduceMotion.behavior`; routes use `KeepsMotionLength`; implicit animations use the `Kept*` widgets, never Flutter's own `Animated*` or `TweenAnimationBuilder`.
 - **Wheels and forms:** a picker that fills a form goes through `pickEventDay`/`pickEventTime` (or `showBirthdayWheel`), inside a `WheelRoom`, opened from the row's own context. Only the parts of a page that read a form should listen to it.
 - **Motion 14 is `CardOpenRoute`/`CardOpener`,** not the `animations` package (removed). A card-opened page sits on the tab's navigator; don't call `GoRouterState.of` inside it.
-- **Reviewers and the access auditor run on Sonnet** (`model: sonnet` in their agent files).
+- **Reviewers, the access auditor and, since Sprint 4, the test writer run on Sonnet** (`model: sonnet` in their agent files). The builders and the schema architect stay on the main model.
 
 From Sprint 3: decisions 1 to 27 in `docs/sprints/sprint-3.md`. The ones a later sprint must know:
 
