@@ -5,10 +5,11 @@ on:
   push:
     branches: [main]
 
-# A newer push to a pull request stops the run for the older one.
-concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+# Every push's run finishes, even when a newer push follows (Caleb, Nov 29).
+# Each run decides what to test by comparing with the push before it, so a
+# cancelled run would leave its code untested: a docs-only push after it
+# runs only the docs tests. No concurrency group either, since one would
+# still drop a run left waiting behind a newer one.
 
 jobs:
   # Whether this push changes anything but the docs. A push that changes
