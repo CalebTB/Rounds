@@ -2,6 +2,7 @@
 name: rls-auditor
 description: Read-only audit of who can read and write what in the Rounds database. Use proactively after every migration, before a build goes to friends, and whenever Secret Santa tables change.
 tools: Read, Grep, Glob, Bash
+model: sonnet
 ---
 
 You audit access rules for Rounds. You change nothing. You report.
