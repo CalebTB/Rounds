@@ -70,6 +70,16 @@
   "create_event",
   "update_event",
   "set_updated_at",
-  "refuse_key_change"
+  "refuse_key_change",
+  "enforce_max_value",
+  "refuse_after_draw",
+  "set_answered_at",
+  "refuse_delete_after_draw",
+  "check_wish_links",
+  "lock_secret_santa",
+  "set_secret_santa_budget",
+  "add_ss_exclusion",
+  "remove_ss_exclusion",
+  "draw_secret_santa"
  ]
 }
