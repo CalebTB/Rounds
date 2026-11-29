@@ -47,6 +47,7 @@ class AppTextField extends StatefulWidget {
     this.onSubmitted,
     this.valueMovesLayout = true,
     this.multiline = false,
+    this.note = false,
   });
 
   /// A noun ("Event name", "Email"), never an example value.
@@ -106,6 +107,14 @@ class AppTextField extends StatefulWidget {
   /// default to the multi-line ones. Off, it is one line that scrolls
   /// sideways.
   final bool multiline;
+
+  /// A free-text note as a wish list draws it (MvpSantaIn, "Things you'd
+  /// like"): [multiline], at least twice `field-min` tall with `space-3`
+  /// above and below, the label always at the top, and what is typed in
+  /// `body`, as words someone writes rather than a value they set.
+  final bool note;
+
+  bool get _multiline => multiline || note;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -168,10 +177,10 @@ class _AppTextFieldState extends State<AppTextField> {
         enabled: enabled,
         keyboardType:
             widget.keyboardType ??
-            (widget.multiline ? TextInputType.multiline : null),
+            (widget._multiline ? TextInputType.multiline : null),
         textInputAction:
             widget.textInputAction ??
-            (widget.multiline ? TextInputAction.newline : null),
+            (widget._multiline ? TextInputAction.newline : null),
         autofillHints: widget.autofillHints,
         textCapitalization: widget.textCapitalization,
         autocorrect: widget.autocorrect,
@@ -182,11 +191,10 @@ class _AppTextFieldState extends State<AppTextField> {
         onChanged: widget.onChanged,
         onEditingComplete: widget.onEditingComplete,
         onSubmitted: widget.onSubmitted,
-        maxLines: widget.multiline ? null : 1,
+        maxLines: widget._multiline ? null : 1,
         cursorColor: c.plum,
-        style: AppTextStyles.bodyStrong.copyWith(
-          color: enabled ? c.text : c.textSubtle,
-        ),
+        style: (widget.note ? AppTextStyles.body : AppTextStyles.bodyStrong)
+            .copyWith(color: enabled ? c.text : c.textSubtle),
         decoration: const InputDecoration.collapsed(hintText: null),
       ),
     );
@@ -204,7 +212,9 @@ class _AppTextFieldState extends State<AppTextField> {
               counts: widget.valueMovesLayout,
               input: input,
             ),
-            floated: _focus.hasFocus || _controller.text.isNotEmpty,
+            floated:
+                widget.note || _focus.hasFocus || _controller.text.isNotEmpty,
+            tall: widget.note,
             focused: _focus.hasFocus,
             hasError: widget.errorText != null || widget.errorRing,
             enabled: enabled,

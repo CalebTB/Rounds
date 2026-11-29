@@ -6,6 +6,8 @@ import '../../features/crew/invite_screen.dart';
 import '../../features/event/event_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/santa/screen/santa_screen.dart';
+import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
@@ -44,7 +46,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabHome,
     currentIcon: AppIcons.tabHomeCurrent,
     root: (_) => const HomeScreen(),
-    routes: [_eventPage()],
+    routes: [_eventPage(), _santaPage()],
   ),
   AppTab(
     path: AppRoutes.events,
@@ -52,7 +54,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabEvents,
     currentIcon: AppIcons.tabEventsCurrent,
     root: (_) => const EventsScreen(),
-    routes: [_eventPage()],
+    routes: [_eventPage(), _santaPage()],
   ),
   AppTab(
     path: AppRoutes.crew,
@@ -79,4 +81,28 @@ GoRoute _eventPage() => GoRoute(
     state,
     EventScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
+);
+
+/// An event's Secret Santa, pushed inside Home or Events beside the event
+/// page it opens from, keeping the tab bar (`AppRoutes.santaOn`), with
+/// your wish list after the draw pushed over it. A sibling of the event
+/// page rather than under it, so an event page a card opened (Motion 14)
+/// stays under it instead of a second one.
+GoRoute _santaPage() => GoRoute(
+  path: AppRoutes.santaPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    SantaScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+  routes: [
+    GoRoute(
+      path: AppRoutes.santaWishSegment,
+      pageBuilder: (context, state) => pushPage(
+        state,
+        SantaWishScreen(
+          eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+        ),
+      ),
+    ),
+  ],
 );

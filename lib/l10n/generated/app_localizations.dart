@@ -1460,6 +1460,588 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drawing names'**
   String get santaDrawingNames;
+
+  /// Event page: the Secret Santa card's heading, which opens the Secret Santa screen (MvpSantaEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Santa'**
+  String get eventSantaTitle;
+
+  /// Event page: the coral chip beside the Secret Santa card's heading before you answer (MvpSantaEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Are you in?'**
+  String get eventSantaAsk;
+
+  /// Event page: the chip beside the Secret Santa card's heading once you said I'm in, before names are drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in'**
+  String get eventSantaYoureIn;
+
+  /// Event page: the chip beside the Secret Santa card's heading once you said Not this year.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this year'**
+  String get eventSantaNotThisYear;
+
+  /// Event page: the chip beside the Secret Santa card's heading once the host has drawn names.
+  ///
+  /// In en, this message translates to:
+  /// **'Names are drawn'**
+  String get eventSantaDrawn;
+
+  /// Event page: the Secret Santa card's line before the draw, with no gift limit set (MvpSantaEvent). Count is everyone who said I'm in.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in · names not drawn yet'**
+  String eventSantaSummaryOpen(int count);
+
+  /// Event page: the Secret Santa card's line before the draw, with the gift limit in whole dollars (MvpSantaEvent). Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).
+  ///
+  /// In en, this message translates to:
+  /// **'\${limit} limit · {count} in · names not drawn yet'**
+  String eventSantaSummaryOpenWithLimit(int limit, int count);
+
+  /// Event page: the Secret Santa card's line after the draw, with no gift limit set.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in · names are drawn'**
+  String eventSantaSummaryDrawn(int count);
+
+  /// Event page: the Secret Santa card's line after the draw, with the gift limit in whole dollars. Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).
+  ///
+  /// In en, this message translates to:
+  /// **'\${limit} limit · {count} in · names are drawn'**
+  String eventSantaSummaryDrawnWithLimit(int limit, int count);
+
+  /// Secret Santa screen: its large title (MvpSanta).
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Santa'**
+  String get santaTitle;
+
+  /// Secret Santa screen: the line under the title before the draw, with no gift limit set. The event's day on the phone's own calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap on {day}'**
+  String santaLineOpen(DateTime day);
+
+  /// Secret Santa screen: the line under the title before the draw (MvpSanta): the gift limit in whole dollars and the event's day on the phone's own calendar. Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).
+  ///
+  /// In en, this message translates to:
+  /// **'\${limit} limit · swap on {day}'**
+  String santaLineOpenWithLimit(int limit, DateTime day);
+
+  /// Secret Santa screen: the line under the title after the draw, with no gift limit set.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Names are drawn · 1 is in} other{Names are drawn · {count} are in}}'**
+  String santaLineDrawn(int count);
+
+  /// Secret Santa screen: the line under the title after the draw (MvpSantaMatch), with the gift limit in whole dollars. Always US dollars, whatever the phone's region (Sprint 3 note, decision 2).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{\${limit} limit · names are drawn · 1 is in} other{\${limit} limit · names are drawn · {count} are in}}'**
+  String santaLineDrawnWithLimit(int count, int limit);
+
+  /// Secret Santa screen: the heading of the card where you answer, and what a screen reader calls the choice (MvpSanta).
+  ///
+  /// In en, this message translates to:
+  /// **'Are you in?'**
+  String get santaAskTitle;
+
+  /// Secret Santa screen: the line under Are you in?, naming the event's host (MvpSanta).
+  ///
+  /// In en, this message translates to:
+  /// **'{host} draws names once everyone has answered. After that nobody can join or drop out.'**
+  String santaAskExplainer(String host);
+
+  /// Secret Santa screen: the line under Are you in? on the host's own phone (Sprint 3 note, decision 8).
+  ///
+  /// In en, this message translates to:
+  /// **'You draw names once everyone has answered. After that nobody can join or drop out.'**
+  String get santaAskExplainerYou;
+
+  /// Secret Santa screen: the line under Are you in? when the host has left the group and can't be named.
+  ///
+  /// In en, this message translates to:
+  /// **'Names are drawn once everyone has answered. After that nobody can join or drop out.'**
+  String get santaAskExplainerNoHost;
+
+  /// Secret Santa screen: the first answer to Are you in? (MvpSanta).
+  ///
+  /// In en, this message translates to:
+  /// **'I’m in'**
+  String get santaAnswerIn;
+
+  /// Secret Santa screen: the second answer to Are you in? (MvpSanta).
+  ///
+  /// In en, this message translates to:
+  /// **'Not this year'**
+  String get santaAnswerOut;
+
+  /// Secret Santa screen: the problem toast when an answer to Are you in? didn't save; the choice has gone back to what it was.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your answer. Check your connection and try again.'**
+  String get santaAnswerFailed;
+
+  /// Secret Santa screen: who's in so far, beside their faces (MvpSanta).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody’s in yet} other{{count} in so far}}'**
+  String santaInSoFar(int count);
+
+  /// Secret Santa screen: the line under who's in so far once every member has answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has answered.'**
+  String get santaWaitingNobody;
+
+  /// Secret Santa screen: the line under who's in so far when only you haven't answered.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered.'**
+  String get santaWaitingYou;
+
+  /// Secret Santa screen: the line under who's in so far when one friend hasn't answered (MvpSantaIn).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn’t answered.'**
+  String santaWaitingOne(String name);
+
+  /// Secret Santa screen: the line under who's in so far when you and one friend haven't answered (MvpSanta).
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} haven’t answered.'**
+  String santaWaitingYouAndOne(String name);
+
+  /// Secret Santa screen: the line under who's in so far when two friends haven't answered.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second} haven’t answered.'**
+  String santaWaitingTwo(String first, String second);
+
+  /// Secret Santa screen: the line under who's in so far when you and two or more friends haven't answered. Count is the friends, always 2 or more.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {count} others haven’t answered.'**
+  String santaWaitingYouAndMore(int count);
+
+  /// Secret Santa screen: the line under who's in so far when three or more friends haven't answered: the first one named, then how many more, always 2 or more.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} and {count} others haven’t answered.'**
+  String santaWaitingMore(String name, int count);
+
+  /// Secret Santa screen: the heading over your wish list, shown in capitals (MvpSantaIn), and the row and screen title for it after the draw (MvpSantaMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Your wish list'**
+  String get santaYourWishList;
+
+  /// Secret Santa screen: the label of your wish list's note (MvpSantaIn).
+  ///
+  /// In en, this message translates to:
+  /// **'Things you’d like'**
+  String get santaWishNoteLabel;
+
+  /// Secret Santa screen: the line under your wish list's tiles (MvpSantaIn).
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Only the friend who draws your name sees it. Paste a link into the note and it moves down here as a tile.'**
+  String get santaWishFootnote;
+
+  /// Secret Santa screen: what a screen reader calls the tiles of your wish list's links.
+  ///
+  /// In en, this message translates to:
+  /// **'Your links'**
+  String get santaWishLinks;
+
+  /// Secret Santa screen: the problem toast when your wish list didn't save. Retry sends it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your wish list. Check your connection and try again.'**
+  String get santaWishSaveFailed;
+
+  /// Secret Santa screen after the draw: the line under the Your wish list row (MvpSantaMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Your Santa can see it.'**
+  String get santaWishRowNote;
+
+  /// Secret Santa screen: the tile at the end of your wish list's links that opens the Add a link sheet (MvpSantaIn).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get santaAddLinkTile;
+
+  /// The Add a link sheet: its title (MvpSantaInEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get santaAddLinkTitle;
+
+  /// The Add a link sheet: the line under its title (MvpSantaInEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'Copy it from the store’s page. Your Santa taps the tile to open it.'**
+  String get santaAddLinkSubtitle;
+
+  /// The Add a link sheet: the link field's label (MvpSantaInEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get santaLinkLabel;
+
+  /// The Add a link sheet: the label of the link's optional name (MvpSantaInEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get santaLinkNameLabel;
+
+  /// The Add a link sheet: the line under the link's name (MvpSantaInEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Left empty, the tile shows the site’s name.'**
+  String get santaLinkNameHelper;
+
+  /// The Add a link sheet: its button, which adds the tile and closes the sheet (MvpSantaInEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get santaAddLinkButton;
+
+  /// The Add a link sheet: the link field's error when Add link is tapped with nothing in it.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the link from the store’s page.'**
+  String get santaLinkEmpty;
+
+  /// The Add a link sheet: the link field's error when what was typed isn't an http or https link.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn’t a web link. Copy it from the store’s page.'**
+  String get santaLinkNotALink;
+
+  /// The Add a link sheet: the link field's error when the link is longer than the server takes.
+  ///
+  /// In en, this message translates to:
+  /// **'That link is too long. Copy a shorter one from the store’s page.'**
+  String get santaLinkTooLong;
+
+  /// The Add a link sheet: the link field's error when the same link is already a tile.
+  ///
+  /// In en, this message translates to:
+  /// **'That link is already on your list.'**
+  String get santaLinkAlready;
+
+  /// Secret Santa screen: the toast when tapping a link tile couldn't open the phone's browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the link.'**
+  String get santaLinkOpenFailed;
+
+  /// Secret Santa screen after the draw: the heading over your match's wish list while the match is hidden, shown in capitals (MvpSantaMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Their wish list'**
+  String get santaTheirWishList;
+
+  /// Secret Santa screen after the draw: what shows in place of your match's wish list while the match is hidden (MvpSantaMatch).
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal your match to see what they’re hoping for.'**
+  String get santaRevealToSee;
+
+  /// Secret Santa screen after the draw: the heading over your match's wish list once revealed, shown in capitals (MvpSantaRevealed).
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s wish list'**
+  String santaNamedWishList(String name);
+
+  /// Secret Santa screen after the draw: what shows under your revealed match's wish list heading when they haven't written one.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on their list yet. Check back closer to the swap.'**
+  String get santaNoWishYet;
+
+  /// Secret Santa screen after the draw: your match's name when they have left the group and their name can't be read (Sprint 3 note, decision 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Someone who left'**
+  String get santaSomeoneWhoLeft;
+
+  /// Secret Santa screen after the draw, for someone who wasn't in it: the heading of the card that says so.
+  ///
+  /// In en, this message translates to:
+  /// **'Names are drawn'**
+  String get santaNotInDrawTitle;
+
+  /// Secret Santa screen after the draw, for someone who didn't answer or said Not this year.
+  ///
+  /// In en, this message translates to:
+  /// **'You weren’t in this year’s draw, so there’s no match for you.'**
+  String get santaNotInDrawMessage;
+
+  /// Secret Santa screen: the error state's heading when its first load failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load Secret Santa'**
+  String get santaLoadFailedTitle;
+
+  /// Secret Santa screen: the error state's line when its first load failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get santaLoadFailedMessage;
+
+  /// Secret Santa screen: the heading when the host has switched Secret Santa off for this event.
+  ///
+  /// In en, this message translates to:
+  /// **'Secret Santa is off'**
+  String get santaOffTitle;
+
+  /// Secret Santa screen: the line when the host has switched Secret Santa off for this event.
+  ///
+  /// In en, this message translates to:
+  /// **'The host switched it off for this event.'**
+  String get santaOffMessage;
+
+  /// Secret Santa screen: the heading when the event isn't there or the signed-in person can't see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this Secret Santa'**
+  String get santaNotFoundTitle;
+
+  /// Secret Santa screen: the line when the event isn't there or the signed-in person can't see it.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be for a group you’re not in any more.'**
+  String get santaNotFoundMessage;
+
+  /// Secret Santa screen: the line under the title on the host's phone before the draw (MvpSantaHost). The gift limit has its own row there. The event's day on the phone's own calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re running this one · swap on {day}'**
+  String santaLineHost(DateTime day);
+
+  /// Secret Santa host setup: the host, in a pair ("You and Dana"), on their person tile in Add a pair, and anywhere setup names them (MvpSantaPair).
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get santaHostYou;
+
+  /// Secret Santa host setup: the name for someone in a pair or the list who is no longer in the group, or while the group loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get santaHostSomeone;
+
+  /// Secret Santa host setup: the gift limit row's title (MvpSantaHost).
+  ///
+  /// In en, this message translates to:
+  /// **'Gift limit'**
+  String get santaHostGiftLimit;
+
+  /// Secret Santa host setup: the gift limit row's value when there is no limit; it is typed over (Sprint 3, decision 2).
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get santaHostGiftLimitNone;
+
+  /// Secret Santa host setup: a gift limit in whole dollars, as the field shows it while it is typed ("$30", MvpSantaHost). The amount is digits only, with no grouping.
+  ///
+  /// In en, this message translates to:
+  /// **'\${amount}'**
+  String santaHostDollars(String amount);
+
+  /// Secret Santa host setup: the error under the gift limit when it is over the largest limit (`app_config`), or the server refused it (Motion 15 · Field error).
+  ///
+  /// In en, this message translates to:
+  /// **'Make it \${max} or less, in whole dollars.'**
+  String santaHostGiftLimitTooHigh(int max);
+
+  /// Secret Santa host setup: the gift limit error while the largest limit couldn't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'That gift limit is too high. Try a smaller one, in whole dollars.'**
+  String get santaHostGiftLimitTooHighNoMax;
+
+  /// Secret Santa host setup: the problem toast when the gift limit didn't save; the field shows the saved limit again, and Retry sends the same one.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the gift limit. Check your connection and try again.'**
+  String get santaHostGiftLimitFailed;
+
+  /// Secret Santa host setup: the pairs group's label, shown in capitals (MvpSantaHost).
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t draw each other'**
+  String get santaHostCantDraw;
+
+  /// Secret Santa host setup: two people who can't draw each other, in their row and in Add a pair ("Jordan and Dana").
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String santaHostPairNames(String first, String second);
+
+  /// Secret Santa host setup: what a screen reader hears for the × on a pair's row (MvpSantaHost, `aria-label`).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {pair}'**
+  String santaHostRemovePair(String pair);
+
+  /// Secret Santa host setup: the row that opens Add a pair (MvpSantaHost).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a pair'**
+  String get santaHostAddPair;
+
+  /// Secret Santa host setup: under the pairs when the server says they make a draw impossible (RD011); nothing was drawn. It goes once a pair is removed.
+  ///
+  /// In en, this message translates to:
+  /// **'These pairs leave no way to draw names. Remove one, then draw again.'**
+  String get santaHostPairsImpossible;
+
+  /// Secret Santa host setup: the problem toast when a pair didn't save; Retry adds it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t add the pair. Check your connection and try again.'**
+  String get santaHostAddPairFailed;
+
+  /// Secret Santa host setup: the problem toast when a pair wasn't removed; Retry removes it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove the pair. Check your connection and try again.'**
+  String get santaHostRemovePairFailed;
+
+  /// Secret Santa host setup: the Add a pair sheet's title (MvpSantaPair).
+  ///
+  /// In en, this message translates to:
+  /// **'Who can’t draw each other?'**
+  String get santaHostPairTitle;
+
+  /// Secret Santa host setup: the Add a pair sheet's line under its title (MvpSantaPair).
+  ///
+  /// In en, this message translates to:
+  /// **'Tap two people, like a couple.'**
+  String get santaHostPairNote;
+
+  /// Secret Santa host setup: what a screen reader hears for the person tiles in Add a pair (MvpSantaPair, `aria-label`).
+  ///
+  /// In en, this message translates to:
+  /// **'People who are in'**
+  String get santaHostPairPeople;
+
+  /// Secret Santa host setup: Add a pair's line once two are picked, the names in bold (MvpSantaPair).
+  ///
+  /// In en, this message translates to:
+  /// **'{pair} won’t draw each other.'**
+  String santaHostPairWontDraw(String pair);
+
+  /// Secret Santa host setup: Add a pair's line when the two picked are a pair already; Add this pair can't be tapped. Not on a board.
+  ///
+  /// In en, this message translates to:
+  /// **'{pair} already can’t draw each other.'**
+  String santaHostPairAlready(String pair);
+
+  /// Secret Santa host setup: Add a pair's button; it waits for two people (MvpSantaPair).
+  ///
+  /// In en, this message translates to:
+  /// **'Add this pair'**
+  String get santaHostAddThisPair;
+
+  /// Secret Santa host setup: the label of the group of who's in, shown in capitals (MvpSantaHost).
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in'**
+  String get santaHostWhosIn;
+
+  /// Secret Santa host setup: beside the faces of who's in ("7 are in", MvpSantaHost).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nobody’s in yet} =1{1 is in} other{{count} are in}}'**
+  String santaHostInCount(int count);
+
+  /// Secret Santa host setup: a row for a member who hasn't said "I'm in" or "Not this year" (MvpSantaHost). No Nudge (Sprint 3, decision 9).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn’t answered'**
+  String santaHostNotAnswered(String name);
+
+  /// Secret Santa host setup: the host's own row in who's in before they answer below.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered'**
+  String get santaHostYouNotAnswered;
+
+  /// Secret Santa host setup: the main button, and the confirm sheet's (MvpSantaHost, MvpSantaDraw).
+  ///
+  /// In en, this message translates to:
+  /// **'Draw names'**
+  String get santaHostDrawNames;
+
+  /// Secret Santa host setup: the line under Draw names, the fewest from `app_config` (MvpSantaHost).
+  ///
+  /// In en, this message translates to:
+  /// **'Needs at least {count} people. Once names are drawn, nothing here can be changed.'**
+  String santaHostDrawHint(int count);
+
+  /// Secret Santa host setup: the line under Draw names while the fewest people a draw takes hasn't loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Once names are drawn, nothing here can be changed.'**
+  String get santaHostDrawLocks;
+
+  /// Secret Santa host setup: the confirm sheet's title (MvpSantaDraw).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Draw names for 1 person?} other{Draw names for {count} people?}}'**
+  String santaHostDrawTitle(int count);
+
+  /// Secret Santa host setup: the confirm sheet's line (MvpSantaDraw).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who’s in gets their match right away. After this nobody can join or drop out, and the pairs can’t be changed.'**
+  String get santaHostDrawBody;
+
+  /// Secret Santa host setup: the confirm sheet's ghost button; it closes the sheet (MvpSantaDraw).
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get santaHostDrawNotYet;
+
+  /// Secret Santa host setup: the problem toast when the draw failed and the setup comes back (Motion 24, "a toast says to try again"). Retry draws again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t draw names. Nothing changed. Check your connection and try again.'**
+  String get santaHostDrawFailed;
+
+  /// Secret Santa host setup: the problem toast when the server says too few are in (RD010); Retry reads the Secret Santa again.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough people are in to draw names yet.'**
+  String get santaHostDrawTooFew;
+
+  /// Secret Santa host setup: the problem toast when a change was refused because names are drawn (RD009); the screen moves on to the drawn state.
+  ///
+  /// In en, this message translates to:
+  /// **'Names are already drawn, so setup can’t change.'**
+  String get santaHostAlreadyDrawn;
+
+  /// Secret Santa host setup: the problem toast when the server refused a change: switched off, gone, or you aren't its host any more. Retry reads it again.
+  ///
+  /// In en, this message translates to:
+  /// **'This Secret Santa can’t be changed right now.'**
+  String get santaHostSetupGone;
+
+  /// Secret Santa host setup: the problem toast when a pair names someone who left (RD013). Retry reads the Secret Santa again.
+  ///
+  /// In en, this message translates to:
+  /// **'One of them isn’t in the group any more.'**
+  String get santaHostNotInGroup;
 }
 
 class _AppLocalizationsDelegate

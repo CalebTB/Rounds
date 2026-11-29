@@ -16,7 +16,6 @@ import 'package:rounds/core/navigation/tab_bar_arrival.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/motion/push_transition.dart';
 import 'package:rounds/core/widgets/text_field/field_box.dart';
-import 'package:rounds/core/widgets/text_field/field_feedback.dart';
 import 'package:rounds/core/widgets/toast/toast_view.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back_arrow.dart';
 import 'package:rounds/core/widgets/widgets.dart';

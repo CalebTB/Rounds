@@ -35,3 +35,10 @@ abstract final class CopyTiming {
 abstract final class MatchTiming {
   static const Duration wiggleEvery = Duration(seconds: 4);
 }
+
+/// How long the wish list's note waits after the last key before it saves
+/// (screen build notes, set 9: the wish list saves as it is written, with
+/// no Save button). Leaving the note saves it at once.
+abstract final class WishTiming {
+  static const Duration saveAfter = Duration(seconds: 1);
+}

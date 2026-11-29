@@ -44,6 +44,17 @@ abstract final class AppRoutes {
   static String eventOn(String tabRoot, String eventId) =>
       '$tabRoot/$eventSegment/$eventId';
 
+  /// An event's Secret Santa, pushed inside the tab its event page is in,
+  /// [home] or [events], keeping the tab bar (MvpSantaEvent's card opens
+  /// it). Its back button reads the event's title.
+  static String santaOn(String tabRoot, String eventId) =>
+      '$tabRoot/$santaSegment/$eventId';
+
+  /// Your wish list after the draw, pushed over the Secret Santa from its
+  /// Your wish list row (MvpSantaMatch).
+  static String santaWishOn(String tabRoot, String eventId) =>
+      '${santaOn(tabRoot, eventId)}/$santaWishSegment';
+
   /// The last part of [joinAfterProfile], for the router.
   static const joinSegment = 'join';
 
@@ -58,6 +69,15 @@ abstract final class AppRoutes {
 
   /// [eventOn]'s path under a tab, for the router.
   static const eventPattern = '$eventSegment/:$eventIdParameter';
+
+  /// The part of [santaOn] after the tab, before the event's id.
+  static const santaSegment = 'santa';
+
+  /// [santaOn]'s path under a tab, for the router.
+  static const santaPattern = '$santaSegment/:$eventIdParameter';
+
+  /// The last part of [santaWishOn], for the router.
+  static const santaWishSegment = 'wish';
 
   /// [editEvent]'s path, for the router.
   static const editEventPattern = '/edit-event/:$eventIdParameter';
