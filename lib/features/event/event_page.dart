@@ -32,23 +32,6 @@ class EventPage extends StatelessWidget {
   final bool opening;
   final Duration riseAfter;
 
-  /// The title in `title-1`. A one-word title that is wider than the
-  /// screen, as "Friendsgiving" is at the largest text on a small phone,
-  /// shrinks to fit on its line rather than break the word, as a one-word
-  /// title in the top bar does (Sprint 1, decision 28).
-  Widget _title(AppColors c) {
-    final title = view.event.title;
-    final style = AppTextStyles.title1.copyWith(color: c.text);
-    if (title.trim().contains(_space)) return Text(title, style: style);
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: AlignmentDirectional.centerStart,
-      child: Text(title, maxLines: 1, softWrap: false, style: style),
-    );
-  }
-
-  static final _space = RegExp(r'\s');
-
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -70,7 +53,15 @@ class EventPage extends StatelessWidget {
                     AppSpacing.space1,
                     AppSpacing.space3,
                   ),
-                  child: Semantics(header: true, child: _title(c)),
+                  // A one-word title wider than the screen shrinks to
+                  // fit rather than break (Sprint 1, decision 28).
+                  child: Semantics(
+                    header: true,
+                    child: OneWordFits(
+                      view.event.title,
+                      style: AppTextStyles.title1.copyWith(color: c.text),
+                    ),
+                  ),
                 ),
               ),
               rising(2, EventDetails(view: view, when: when)),

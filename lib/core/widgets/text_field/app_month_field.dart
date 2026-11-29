@@ -3,12 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'app_picker_field.dart';
 import 'month_menu.dart';
 import 'month_names.dart';
-import 'month_wheel.dart';
 
-/// The birthday's month (decision 5): a field like the others, showing the
-/// month's name in the phone's language, that opens a list of the twelve
-/// months. On iPhone it is the wheel in a popup from the bottom; on
-/// Android, the Material menu.
+/// The birthday's month on Android (decision 5): a field like the others,
+/// showing the month's name in the phone's language, that opens the
+/// Material menu of the twelve months. iPhone picks the whole birthday on
+/// the date wheel instead (Sprint 1, decision 31).
 class AppMonthField extends StatefulWidget {
   const AppMonthField({
     super.key,
@@ -55,28 +54,13 @@ class AppMonthFieldState extends State<AppMonthField> {
 
   Future<void> _pick() async {
     final names = monthNames(context);
-    final platform = Theme.of(context).platform;
     setState(() => _open = true);
-    switch (platform) {
-      case TargetPlatform.iOS:
-      case TargetPlatform.macOS:
-        await showMonthWheel(
-          context,
-          names: names,
-          month: widget.month,
-          onChanged: _changed,
-        );
-      case TargetPlatform.android:
-      case TargetPlatform.fuchsia:
-      case TargetPlatform.linux:
-      case TargetPlatform.windows:
-        final picked = await showMonthMenu(
-          context,
-          names: names,
-          month: widget.month,
-        );
-        if (picked != null) _changed(picked);
-    }
+    final picked = await showMonthMenu(
+      context,
+      names: names,
+      month: widget.month,
+    );
+    if (picked != null) _changed(picked);
     if (mounted) setState(() => _open = false);
   }
 
