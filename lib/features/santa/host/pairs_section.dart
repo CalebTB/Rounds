@@ -67,7 +67,8 @@ class PairsSection extends StatelessWidget {
 }
 
 /// One pair: their two faces at `avatar-xs`, overlapping, their names,
-/// and the × at the end. While [onRemove] is null the × takes no taps.
+/// and the × at the end. While [onRemove] is null the × is dimmed and
+/// takes no taps.
 class _PairRow extends StatelessWidget {
   const _PairRow({
     required this.names,
@@ -78,8 +79,6 @@ class _PairRow extends StatelessWidget {
   final String names;
   final List<AvatarPerson> faces;
   final VoidCallback? onRemove;
-
-  static void _nothing() {}
 
   @override
   Widget build(BuildContext context) {
@@ -96,12 +95,12 @@ class _PairRow extends StatelessWidget {
           semanticLabel: names,
         ),
       ),
-      // While it can't be tapped the × stays, so the row keeps its shape,
-      // and a tap does nothing. Its reach past its own box (AppRowClear)
-      // is kept by leaving it unwrapped.
+      // While it can't be tapped the × stays, dimmed and disabled, so the
+      // row keeps its shape. Its reach past its own box (AppRowClear) is
+      // kept by leaving it unwrapped.
       trailing: AppRowClear(
         semanticLabel: strings.santaHostRemovePair(names),
-        onTap: remove ?? _nothing,
+        onTap: remove,
       ),
     );
   }

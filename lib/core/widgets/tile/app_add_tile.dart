@@ -11,7 +11,8 @@ import '../motion/pressable.dart';
 /// tiles it adds to.
 ///
 /// `fill` with `radius-md` corners and no edge, at least `date-tile-lg`
-/// tall, `space-3` at the sides: the plus at `icon-sm` and [label] in
+/// tall, `space-3` at the sides and none above or below (`padding: 0
+/// var(--space-3)`): the plus at `icon-sm` and [label] in
 /// `callout-strong`, `space-1` apart, in the middle. The words wrap under
 /// the plus's line rather than break when they don't fit beside it. The
 /// whole tile is [onTap]'s target.
@@ -35,10 +36,7 @@ class AppAddTile extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: AppSizes.dateTileLg),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.space3,
-              vertical: AppSpacing.space2,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space3),
             child: Center(
               child: ExcludeSemantics(
                 child: Wrap(

@@ -10,8 +10,7 @@ import 'package:rounds/features/santa/widgets/match_card_controller.dart';
 import 'package:rounds/features/santa/widgets/match_flip_box.dart';
 
 import '../../core/widgets/harness.dart';
-import '../../support/app_harness.dart'
-    show largestTextScale, phoneTextScales, strings;
+import '../../support/app_harness.dart' show phoneTextScales, strings;
 import '../../support/reachable.dart';
 import '../../support/real_font.dart';
 import 'santa_widgets_kit.dart';
@@ -81,10 +80,9 @@ void main() {
           lessThan(card.height),
         );
         // "Alexandria" in title-1 is wider than the whole card at 2x on
-        // the small phone and at 3.1x on either: no layout keeps it whole.
-        final tooWide =
-            scale == largestTextScale || width == smallPhone && scale >= 2;
-        expectNoBrokenWords(tester, widerThanBox: {if (tooWide) longName.name});
+        // the small phone and at 3.1x on either: the name shrinks, whole,
+        // until it fits (OneWordFits).
+        expectNoBrokenWords(tester);
       });
 
       testWidgets('the drawing ring holds $at', (tester) async {

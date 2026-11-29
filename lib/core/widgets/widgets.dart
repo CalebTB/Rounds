@@ -33,6 +33,7 @@ export 'layout/one_word_fits.dart';
 export 'layout/pinned_action_body.dart';
 export 'layout/scrolls_when_taller.dart';
 export 'layout/text_and_end.dart';
+export 'layout/widest_word_fits.dart';
 export 'list_row/app_list_group.dart';
 export 'list_row/app_list_row.dart';
 export 'list_row/row_hairline.dart';

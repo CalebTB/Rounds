@@ -136,8 +136,11 @@ class _SantaScreenState extends ConsumerState<SantaScreen> {
             ),
             matchCard: _matchCard,
             matchArrives: _matchArrives,
-            onOpenWish: () =>
-                openSantaWish(context, tabRoot: tab.root, eventId: eventId),
+            onOpenWish: () {
+              // Hidden before the page slides over it, not after.
+              _matchCard.reset();
+              openSantaWish(context, tabRoot: tab.root, eventId: eventId);
+            },
           );
         },
         loading: (context) => const SantaSkeleton(),

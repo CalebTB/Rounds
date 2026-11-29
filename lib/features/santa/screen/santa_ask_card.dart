@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../data/santa_failure.dart';
 import '../models/santa_answer.dart';
 import '../models/santa_detail.dart';
 import '../state/santa_answer_controller.dart';
@@ -89,10 +90,16 @@ class SantaAskCard extends ConsumerWidget {
     AppLocalizations strings,
     SantaAnswer answer,
   ) async {
-    final saved = await container
+    final problem = await container
         .read(santaAnswerProvider(detail.eventId).notifier)
         .pick(answer);
-    if (saved) return;
+    if (problem == null) return;
+    // Too late, not broken: the screen is moving on to the draw, and
+    // sending it again can't help.
+    if (problem == SantaProblem.alreadyDrawn) {
+      toasts?.show(AppToastMessage.confirm(strings.santaAnswerJustDrawn));
+      return;
+    }
     toasts?.show(
       AppToastMessage.problem(
         strings.santaAnswerFailed,

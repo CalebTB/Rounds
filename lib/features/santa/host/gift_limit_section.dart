@@ -50,6 +50,12 @@ class _GiftLimitSectionState extends State<GiftLimitSection> {
   int _errorCount = 0;
   bool _started = false;
 
+  /// The limit on its way to the server, while it is: leaving the field
+  /// again before it lands, as the field turning disabled does, doesn't
+  /// send it twice.
+  ({int? dollars})? _sending;
+  int _sends = 0;
+
   @override
   void initState() {
     super.initState();
@@ -109,11 +115,15 @@ class _GiftLimitSectionState extends State<GiftLimitSection> {
     }
     if (showing && _error != null) setState(() => _error = null);
     if (dollars == widget.savedDollars) return;
+    if (_sending case (dollars: final sent) when sent == dollars) return;
     _send(dollars, showing: showing);
   }
 
   Future<void> _send(int? dollars, {bool showing = true}) async {
+    final turn = ++_sends;
+    _sending = (dollars: dollars);
     final problem = await widget.onSave(dollars);
+    if (turn == _sends) _sending = null;
     if (problem == null || !showing || !mounted) return;
     if (problem == SantaProblem.badField) {
       _refuse();

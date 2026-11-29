@@ -58,8 +58,9 @@ final shownSantaProvider = Provider.autoDispose
 /// A pick shows at once and saves behind, each after the one before it,
 /// so the last pick is the last saved. Once nothing is still saving and a
 /// save landed, or one was refused because names were drawn meanwhile, the
-/// Secret Santa is read again; when it lands, the screen shows it. A save that fails, or runs past
-/// `LoadingTiming.giveUpAfter`, puts back the last answer the server took.
+/// Secret Santa is read again; when it lands, the screen shows it. A save
+/// that fails, or runs past `LoadingTiming.giveUpAfter`, puts back the last
+/// answer the server took.
 class SantaAnswerController extends Notifier<PickedSantaAnswer?> {
   SantaAnswerController(this.eventId);
 
@@ -100,12 +101,14 @@ class SantaAnswerController extends Notifier<PickedSantaAnswer?> {
 
   /// Shows [answer] as the signed-in person's at once, and saves it behind.
   ///
-  /// Returns false when it didn't save and it is the latest pick: the
-  /// answer has gone back to the last one the server took, and the screen
-  /// says so. Otherwise true: it saved, or a later pick decides.
-  Future<bool> pick(SantaAnswer answer) async {
+  /// Returns why it didn't save when it is the latest pick: the answer has
+  /// gone back to the last one the server took, and the screen words the
+  /// problem (alreadyDrawn: names were drawn meanwhile, and the Secret
+  /// Santa is being read again). Otherwise null: it saved, or a later pick
+  /// decides.
+  Future<SantaProblem?> pick(SantaAnswer answer) async {
     final personId = ref.read(currentPersonProvider)?.id;
-    if (personId == null) return false;
+    if (personId == null) return SantaProblem.notFound;
     final santa = ref.read(santaRepositoryProvider);
     // The save and what follows it finish, even if the screen goes.
     final stay = ref.keepAlive();
@@ -131,7 +134,7 @@ class SantaAnswerController extends Notifier<PickedSantaAnswer?> {
         _readAgain = false;
         ref.invalidate(santaDetailProvider(eventId));
       }
-      return saved || !latest;
+      return saved || !latest ? null : problem;
     } finally {
       stay.close();
     }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +14,7 @@ import '../data/santa_failure.dart';
 import '../models/santa_detail.dart';
 import '../models/santa_pair.dart';
 import '../state/santa_controller.dart';
+import '../state/santa_providers.dart';
 import '../widgets/drawing_names.dart';
 import 'add_pair_sheet.dart';
 import 'draw_confirm_sheet.dart';
@@ -34,14 +36,24 @@ import 'whos_in_section.dart';
 /// Names and faces come from the group (`crewGroupProvider`), the gift
 /// limit's largest and the fewest a draw takes from `santaLimitsProvider`,
 /// and every change goes through `SantaController`. While one saves,
-/// whatever would conflict with it can't be tapped.
+/// whatever would conflict with it can't be tapped. A gift limit saving
+/// conflicts with nothing but itself, since it saves when the field is
+/// left, as a tap elsewhere begins: Draw names then waits for it, and
+/// draws nothing when it didn't save. Draw names waits, too, until the
+/// limits say the fewest a draw takes.
 ///
 /// Draw names asks first (MvpSantaDraw). Then the setup fades and Motion
 /// 24 · Drawing names plays while the server draws, with
 /// `santaDrawPlayingProvider` set so the screen waits for it. Drawn, the
-/// ring closes and the screen moves on to the drawn state. Otherwise the
-/// setup comes back: pairs that leave no way to draw say so under the
-/// pairs, and any other problem is a toast.
+/// ring closes and the screen moves on to the drawn state; if the Secret
+/// Santa read again after the draw hasn't come yet, the closed ring waits
+/// for it, and when that read fails a toast offers to read it again.
+/// Otherwise the setup comes back: pairs that leave no way to draw say so
+/// under the pairs, and any other problem is a toast.
+///
+/// While the ring plays the setup's height is held, so what is under it
+/// doesn't jump up when the setup fades: the screen moves on, or the setup
+/// comes back, into the same room.
 class SantaHostSetup extends ConsumerStatefulWidget {
   const SantaHostSetup({super.key, required this.detail});
 
@@ -60,8 +72,19 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
   DrawOutcome? _outcome;
   SantaProblem? _drawProblem;
 
+  /// Whether the draw stopped because the gift limit before it didn't
+  /// save, which says so itself, under the field or in its own toast.
+  bool _limitStopped = false;
+
+  /// The gift limit's save while it runs, which a draw waits for.
+  Future<SantaProblem?>? _giftSave;
+
+  /// The setup's height, last laid out, held while the ring plays.
+  double _setupHeight = 0;
+
   /// The pairs when the server last said they leave no way to draw, and
-  /// how many draws it has said so for.
+  /// how many draws it has said so for. Cleared once a pair is removed or
+  /// who's in changes, either of which may leave a way.
   Set<SantaPair>? _impossiblePairs;
   int _impossibleCount = 0;
 
@@ -69,6 +92,15 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
 
   SantaController get _santa =>
       ref.read(santaControllerProvider(_eventId).notifier);
+
+  @override
+  void didUpdateWidget(SantaHostSetup oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final joined = widget.detail.joinedIds.toSet();
+    if (!setEquals(joined, oldWidget.detail.joinedIds.toSet())) {
+      _impossiblePairs = null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -98,13 +130,23 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
         children: [...previous, ?current],
       ),
       child: _drawing
-          ? DrawingNames(
+          ? ConstrainedBox(
               key: ValueKey(('drawing', _drawTurn)),
-              people: _ring,
-              outcome: _outcome,
-              onSettled: _settled,
+              constraints: BoxConstraints(minHeight: _setupHeight),
+              child: Align(
+                alignment: AlignmentDirectional.topCenter,
+                child: DrawingNames(
+                  people: _ring,
+                  outcome: _outcome,
+                  onSettled: _settled,
+                ),
+              ),
             )
-          : _setup(detail, people, limits, work),
+          : MeasuredHeight(
+              key: const ValueKey('setup'),
+              onHeight: (height) => _setupHeight = height,
+              child: _setup(detail, people, limits, work),
+            ),
     );
   }
 
@@ -117,16 +159,17 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
     final minPeople = limits?.minPeople;
     final free = work == null || work == SantaWork.savingWish;
     final giftFree = free || work == SantaWork.changingPairs;
+    // A gift limit saves as its field is left, on the pointer's way down
+    // to whatever is tapped next: that tap still lands.
     final pairsFree = free || work == SantaWork.settingGiftLimit;
+    final drawFree = pairsFree;
     final joined = detail.joinedIds;
-    final enough = minPeople == null
-        ? joined.isNotEmpty
-        : joined.length >= minPeople;
+    // Until the limits say the fewest a draw takes, it waits.
+    final enough = minPeople != null && joined.length >= minPeople;
     final was = _impossiblePairs;
     final stillImpossible =
         was != null && detail.pairs.toSet().containsAll(was);
     return Column(
-      key: const ValueKey('setup'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -134,7 +177,7 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
           savedDollars: detail.budgetDollars,
           maxDollars: limits?.budgetMaxDollars,
           enabled: giftFree,
-          onSave: _santa.setGiftLimit,
+          onSave: _saveGiftLimit,
           onProblem: (problem, retry) =>
               _toast(SantaHostChange.giftLimit, problem, retry),
         ),
@@ -165,11 +208,24 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
           padding: const EdgeInsets.only(top: AppSpacing.space4),
           child: DrawSection(
             minPeople: minPeople,
-            onDraw: free && enough ? () => _askAndDraw(detail, people) : null,
+            onDraw: drawFree && enough
+                ? () => _askAndDraw(detail, people)
+                : null,
           ),
         ),
       ],
     );
+  }
+
+  Future<SantaProblem?> _saveGiftLimit(int? dollars) {
+    final save = _santa.setGiftLimit(dollars);
+    _giftSave = save;
+    unawaited(
+      save.whenComplete(() {
+        if (identical(_giftSave, save)) _giftSave = null;
+      }),
+    );
+    return save;
   }
 
   Future<void> _pickPair(SantaDetail detail, SantaHostPeople people) async {
@@ -211,7 +267,19 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
       _drawing = true;
       _outcome = null;
       _drawProblem = null;
+      _limitStopped = false;
     });
+    // A gift limit still saving goes first; one that didn't save stops
+    // the draw, which would lock the limit the host meant to change.
+    final limit = _giftSave;
+    if (limit != null && await limit != null) {
+      if (!mounted) return;
+      setState(() {
+        _limitStopped = true;
+        _outcome = DrawOutcome.failed;
+      });
+      return;
+    }
     final problem = await santa.draw();
     if (!mounted) return;
     setState(() {
@@ -226,7 +294,14 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
 
   void _settled(DrawOutcome outcome) {
     ref.read(santaDrawPlayingProvider(_eventId).notifier).end();
-    if (outcome == DrawOutcome.done) return;
+    if (outcome == DrawOutcome.done) {
+      if (!widget.detail.isDrawn) _waitForDrawn();
+      return;
+    }
+    if (_limitStopped) {
+      setState(() => _drawing = false);
+      return;
+    }
     final problem = _drawProblem ?? SantaProblem.unreachable;
     final impossible = problem == SantaProblem.impossible;
     setState(() {
@@ -257,9 +332,17 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
     );
   }
 
-  void _readAgain() {
+  void _readAgain() => _toastIfFails(_santa.refresh());
+
+  /// The ring has closed on names drawn, but the Secret Santa read again
+  /// after the draw hasn't come yet: wait for that read, and when it
+  /// fails, toast with Retry, which reads it again.
+  void _waitForDrawn() =>
+      _toastIfFails(ref.read(santaDetailProvider(_eventId).future));
+
+  void _toastIfFails(Future<SantaDetail> read) {
     unawaited(
-      _santa.refresh().then<void>(
+      read.then<void>(
         (_) {},
         onError: (Object _) {
           if (!mounted) return;

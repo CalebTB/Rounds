@@ -52,6 +52,27 @@ void main() {
     expect(dropOf(tester), 0);
   });
 
+  testWidgets('told how far and how long, it rises that far over that long', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const RiseIn(
+        distance: AppSpacing.space3,
+        length: AppDurations.durationBase,
+        child: Text('Hot sauce set'),
+      ),
+    );
+    expect(dropOf(tester), AppSpacing.space3);
+    // Past where the default durationFast would have ended, still rising.
+    await tester.pump(AppDurations.durationFast);
+    expect(opacityOf(tester), inExclusiveRange(0, 1));
+    expect(dropOf(tester), inExclusiveRange(0, AppSpacing.space3));
+    await tester.pump(AppDurations.durationBase - AppDurations.durationFast);
+    expect(opacityOf(tester), 1);
+    expect(dropOf(tester), 0);
+  });
+
   testWidgets('the fade-only kind never moves', (tester) async {
     await pumpComponent(
       tester,

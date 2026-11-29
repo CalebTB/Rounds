@@ -17,7 +17,8 @@ import 'their_wish_list.dart';
 /// leave. With [arrives], when names were drawn while the screen was open,
 /// the card rises in (Motion 24). A match who has left the group keeps
 /// their match (Sprint 3 note, decision 5) but their name can't be read:
-/// they show as "Someone who left", never as an error.
+/// they show as "Someone who left", never as an error, over "Their wish
+/// list".
 class SantaMatchSection extends StatelessWidget {
   const SantaMatchSection({
     super.key,
@@ -36,9 +37,14 @@ class SantaMatchSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final face = people.faceOf(match.receiverId);
-    final name = face?.name ?? match.name ?? strings.santaSomeoneWhoLeft;
+    final name = face?.name ?? match.name;
     final AvatarPerson person =
-        face ?? (name: name, color: AvatarColor.lavender, photo: null);
+        face ??
+        (
+          name: name ?? strings.santaSomeoneWhoLeft,
+          color: AvatarColor.lavender,
+          photo: null,
+        );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,

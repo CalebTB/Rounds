@@ -1,10 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'widest_word_fits.dart';
+
 /// Words that wrap as text does; but a single word wider than its room, as
 /// "Friendsgiving" is at the largest text on a phone, shrinks to fit on
 /// its line rather than break inside itself, as a one-word title in the top
-/// bar does (Sprint 1, decision 28). [maxLines] and [overflow] apply to
-/// words that wrap.
+/// bar does (Sprint 1, decision 28). Words that wrap do the same for their
+/// widest word: when it is wider than the line, as "Alexandria" in
+/// `title-1` is at the largest text on a small phone, the words shrink
+/// together until it fits (`WidestWordFits`). [maxLines] and [overflow]
+/// apply to words that wrap.
 class OneWordFits extends StatelessWidget {
   const OneWordFits(
     this.text, {
@@ -27,7 +32,9 @@ class OneWordFits extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isOneWord(text)) {
-      return Text(text, maxLines: maxLines, overflow: overflow, style: style);
+      return WidestWordFits(
+        child: Text(text, maxLines: maxLines, overflow: overflow, style: style),
+      );
     }
     return FittedBox(
       fit: BoxFit.scaleDown,

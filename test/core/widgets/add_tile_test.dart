@@ -2,6 +2,7 @@
 // target, the plus and the words, `fill` and at least `date-tile-lg` tall,
 // whole and unbroken beside a link tile on the small and the large phone
 // at every text size.
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -27,6 +28,26 @@ void main() {
       greaterThanOrEqualTo(AppSizes.dateTileLg),
     );
     expect(find.bySemanticsLabel('Add a link'), findsOneWidget);
+  });
+
+  testWidgets('it has room at the sides only, none above or below', (
+    tester,
+  ) async {
+    // At the largest text the words wrap under the plus, taller than
+    // date-tile-lg: the tile is then just as tall as they are, as the
+    // board's `padding: 0 var(--space-3)` lays it out.
+    await pumpComponent(
+      tester,
+      AppAddTile(label: 'Add a link to the list', onTap: () {}),
+      width: smallPhone,
+      textScale: phoneTextScales.last,
+    );
+    final tile = tester.getRect(find.byType(AppAddTile));
+    final words = tester.getRect(
+      find.descendant(of: find.byType(AppAddTile), matching: find.byType(Wrap)),
+    );
+    expect(words.height, greaterThan(AppSizes.dateTileLg));
+    expect(tile.height, moreOrLessEquals(words.height));
   });
 
   for (final width in [smallPhone, largePhone]) {

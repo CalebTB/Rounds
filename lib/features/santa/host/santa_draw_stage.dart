@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// confirm sheet until the ring has closed, or the setup has come back
 /// after a failed draw.
 ///
-/// The names are drawn, and the Secret Santa read again, before the ring
-/// has finished closing. While this is true the screen keeps
+/// The names are drawn, and the Secret Santa read again, usually before
+/// the ring has finished closing; when that read is slower the closed ring
+/// waits for it, and when it fails host setup toasts with Retry, which
+/// reads it again. While this is true the screen keeps
 /// `SantaHostSetup` where it is, rather than switching to the drawn state,
 /// so the motion plays to its end (MotionDraw, "The ring closes into the
 /// middle", then "The match card rises").

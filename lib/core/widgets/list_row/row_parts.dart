@@ -75,6 +75,11 @@ class AppRowChevron extends StatelessWidget {
 /// For a value that may be left empty once set, such as an event's time
 /// (Sprint 2, decision 10). [semanticLabel] says what it clears ("Clear
 /// the time").
+///
+/// A null [onTap] is the × that can't be tapped now, as while something
+/// saving would conflict: it stays, so the row keeps its shape, at half
+/// opacity (`ComponentAmounts.subtleDisabledOpacity`), and screen readers
+/// hear it as disabled.
 class AppRowClear extends StatelessWidget {
   const AppRowClear({
     super.key,
@@ -83,7 +88,7 @@ class AppRowClear extends StatelessWidget {
   });
 
   final String semanticLabel;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -91,10 +96,13 @@ class AppRowClear extends StatelessWidget {
       child: Pressable(
         onTap: onTap,
         semanticLabel: semanticLabel,
-        child: AppIcon(
-          AppIcons.close,
-          size: AppSizes.iconSm,
-          color: context.colors.textSubtle,
+        child: Opacity(
+          opacity: onTap == null ? ComponentAmounts.subtleDisabledOpacity : 1,
+          child: AppIcon(
+            AppIcons.close,
+            size: AppSizes.iconSm,
+            color: context.colors.textSubtle,
+          ),
         ),
       ),
     );

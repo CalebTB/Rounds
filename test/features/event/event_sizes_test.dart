@@ -157,8 +157,9 @@ void main() {
           expectNoBrokenWords(
             tester,
             within: find.byType(EventScreen),
+            // The title's widest word, "Friendsgiving" in title-1, shrinks
+            // the title until it fits (OneWordFits), so it never breaks.
             widerThanBox: widerThanTheirBox(tester, {
-              onEvent(find.text(longTitle)): pageRoom(phone),
               onEvent(find.text(longPlace)): lineRoom(phone),
               onEvent(find.text(longAddress)): lineRoom(phone),
               onEvent(find.text('“$longNote”')): pageRoom(phone),

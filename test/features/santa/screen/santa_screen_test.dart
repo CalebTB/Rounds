@@ -24,6 +24,7 @@ import 'package:rounds/features/santa/host/santa_host_setup.dart';
 import 'package:rounds/features/santa/models/santa_answer.dart';
 import 'package:rounds/features/santa/models/wish_list.dart';
 import 'package:rounds/features/santa/screen/santa_screen.dart';
+import 'package:rounds/features/santa/screen/santa_not_in_draw.dart';
 import 'package:rounds/features/santa/screen/santa_skeleton.dart';
 import 'package:rounds/features/santa/screen/santa_whos_in.dart';
 import 'package:rounds/features/santa/screen/santa_wish_screen.dart';
@@ -241,6 +242,30 @@ void main() {
       );
       expect(choice.picked, isNull);
       expect(find.text(strings.santaAnswerFailed), findsOneWidget);
+    });
+
+    testWidgets('an answer that comes after the draw moves on to it, with no '
+        'connection problem', (tester) async {
+      final world = SantaWorld(jordan);
+      await world.pump(tester);
+      await world.open(tester);
+      // The host draws while Jordan is deciding.
+      world.santa.drawnAt = DateTime.utc(2026, 12, 10, 20);
+      await tester.tap(
+        find.descendant(
+          of: onSanta(find.byType(AppChoice<SantaAnswer>)),
+          matching: find.text(strings.santaAnswerIn),
+        ),
+      );
+      // Short of the confirm toast's own time, which a settle would outrun.
+      await tester.pump();
+      await tester.pump(AppDurations.durationBase * 2);
+
+      expect(find.text(strings.santaAnswerFailed), findsNothing);
+      expect(find.text(strings.toastRetry), findsNothing);
+      expect(find.text(strings.santaAnswerJustDrawn), findsOneWidget);
+      expect(onSanta(find.byType(SantaNotInDraw)), findsOneWidget);
+      expect(world.santa.answers, isNot(contains(jordan.id)));
     });
 
     testWidgets('the host sees setup, then Are you in? and the wish list, '
@@ -515,6 +540,13 @@ void main() {
           onSanta(find.text(strings.santaWishRowNote)),
         );
         await tester.tap(onSanta(find.text(strings.santaWishRowNote)));
+        // Hidden before the page slides over it: mid-slide, the match and
+        // their list are already covered up.
+        await tester.pump();
+        await tester.pump(AppDurations.durationFast);
+        expect(find.byType(SantaWishScreen), findsOneWidget);
+        expect(onSanta(find.text(strings.santaRevealToSee)), findsOneWidget);
+        expect(onSanta(find.text('Hot sauce sampler')), findsNothing);
         await step(tester);
         expect(find.byType(SantaWishScreen), findsOneWidget);
         await tester.tap(
@@ -573,6 +605,21 @@ void main() {
       await step(tester);
       expect(onSanta(find.text(strings.santaSomeoneWhoLeft)), findsOneWidget);
       expect(onSanta(find.text(strings.santaNoWishYet)), findsOneWidget);
+      // Their list is just "Their wish list", not "Someone who left's".
+      expect(
+        onSanta(find.text(strings.santaTheirWishList.toUpperCase())),
+        findsOneWidget,
+      );
+      expect(
+        onSanta(
+          find.text(
+            strings
+                .santaNamedWishList(strings.santaSomeoneWhoLeft)
+                .toUpperCase(),
+          ),
+        ),
+        findsNothing,
+      );
       expect(tester.takeException(), isNull);
     });
 

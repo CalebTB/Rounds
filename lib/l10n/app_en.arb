@@ -1448,6 +1448,10 @@
   "@santaAnswerFailed": {
     "description": "Secret Santa screen: the problem toast when an answer to Are you in? didn't save; the choice has gone back to what it was."
   },
+  "santaAnswerJustDrawn": "Names were just drawn",
+  "@santaAnswerJustDrawn": {
+    "description": "Secret Santa screen: the toast when an answer to Are you in? arrived after the host drew names; the screen moves on to the drawn state, with no Retry."
+  },
   "santaInSoFar": "{count, plural, =0{Nobody’s in yet} other{{count} in so far}}",
   "@santaInSoFar": {
     "description": "Secret Santa screen: who's in so far, beside their faces (MvpSanta).",
