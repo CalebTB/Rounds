@@ -6,6 +6,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
+import '../events/answer_chip.dart';
 import '../events/event_summary.dart';
 import '../events/event_words.dart';
 import 'up_next_footer.dart';
@@ -56,7 +57,9 @@ class UpNextCard extends StatelessWidget {
 /// UP NEXT in `overline`, the title in `title-2` and "5 PM · Jordan's
 /// place" in `callout` and `text-muted`, `space-3` from the tile; `space-4`
 /// under them, the faces of who is going with "8 going", and your answer's
-/// chip at the end.
+/// chip at the end. While nobody is going there is no footer: the chip sits
+/// beside the title and time, as on the Events tab's cards, and goes under
+/// them when it would crowd them (Sprint 2, decision 34).
 ///
 /// The title and the details wrap rather than end in "…", as the board
 /// draws them; a one-word title wider than the card shrinks to fit
@@ -89,6 +92,28 @@ class UpNextCardBody extends StatelessWidget {
       zone: zone,
       twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
     );
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // The tile's day, heard first, as the tile is seen first.
+        Semantics(label: eventCardDaySpoken(strings, day)),
+        Text(
+          strings.homeUpNext.toUpperCase(),
+          style: AppTextStyles.overline.copyWith(color: c.textMuted),
+        ),
+        // A one-word title wider than the card shrinks to fit.
+        OneWordFits(
+          event.title,
+          style: AppTextStyles.title2.copyWith(color: c.text),
+        ),
+        if (details != null)
+          Text(
+            details,
+            style: AppTextStyles.callout.copyWith(color: c.textMuted),
+          ),
+      ],
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -105,30 +130,16 @@ class UpNextCardBody extends StatelessWidget {
             state: DateTileState.upNext,
             size: DateTileSize.large,
           ),
-          text: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // The tile's day, heard first, as the tile is seen first.
-              Semantics(label: eventCardDaySpoken(strings, day)),
-              Text(
-                strings.homeUpNext.toUpperCase(),
-                style: AppTextStyles.overline.copyWith(color: c.textMuted),
-              ),
-              // A one-word title wider than the card shrinks to fit.
-              OneWordFits(
-                event.title,
-                style: AppTextStyles.title2.copyWith(color: c.text),
-              ),
-              if (details != null)
-                Text(
-                  details,
-                  style: AppTextStyles.callout.copyWith(color: c.textMuted),
-                ),
-            ],
-          ),
+          // Nobody going yet: the chip beside the words (decision 34).
+          text: going.isEmpty
+              ? TextAndEnd(
+                  text: words,
+                  end: AnswerChip(answer: summary.myAnswer, compact: false),
+                )
+              : words,
         ),
-        UpNextFooter(going: going, answer: summary.myAnswer),
+        if (going.isNotEmpty)
+          UpNextFooter(going: going, answer: summary.myAnswer),
       ],
     );
   }

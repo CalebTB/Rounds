@@ -215,6 +215,105 @@ void main() {
     expect(find.text('Breakfast'), findsWidgets);
   });
 
+  group('swiping back from the left edge on iPhone', () {
+    final iPhone = TargetPlatformVariant.only(TargetPlatform.iOS);
+
+    /// Drags in from the left edge [by] points, in frames, and holds.
+    Future<TestGesture> swipe(WidgetTester tester, {double by = 250}) async {
+      final finger = await tester.startGesture(const Offset(5, 400));
+      const step = 25.0;
+      for (var moved = 0.0; moved < by; moved += step) {
+        await finger.moveBy(const Offset(step, 0));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      return finger;
+    }
+
+    testWidgets(
+      'mid-swipe the box shows the card as it is now: Going, '
+      'answered on the page',
+      variant: iPhone,
+      (tester) async {
+        final w = world()..add('Holiday party', central(december(12), 20));
+        await w.openEvents(tester);
+        await tester.tap(cardOf('Holiday party'));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.descendant(
+            of: page,
+            matching: find.text(strings.eventRsvpGoing),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final finger = await swipe(tester);
+        expect(copyChips(tester), [strings.eventChipGoing]);
+        await finger.up();
+        await tester.pumpAndSettle();
+        expect(page, findsNothing);
+      },
+    );
+
+    testWidgets(
+      'mid-swipe the box heads for where the card is now, after '
+      'the list moved',
+      variant: iPhone,
+      (tester) async {
+        final w = world();
+        await w.openEvents(tester);
+        final before = tester.getRect(cardOf('Pizza + Mario Kart'));
+        await tester.tap(cardOf('Pizza + Mario Kart'));
+        await tester.pumpAndSettle();
+        w.add('Brunch', central(december(1), 11));
+        ProviderScope.containerOf(
+          tester.element(find.byType(EventsScreen, skipOffstage: false)),
+        ).invalidate(upcomingEventsProvider(w.groupId));
+        await tester.pumpAndSettle();
+
+        final finger = await swipe(tester);
+        final route = ModalRoute.of(tester.element(page))!;
+        final open = route.animation!.value;
+        final box = tester.getRect(boxOf());
+        final whole = Offset.zero & navigatorOf(tester).size;
+        await finger.up();
+        await tester.pumpAndSettle();
+        final after = tester.getRect(cardOf('Pizza + Mario Kart'));
+        expect(after.top, greaterThan(before.top + 1));
+        expect(cardShown(tester, 'Pizza + Mario Kart'), isTrue);
+        // Mid-swipe the box was the card's place now, grown as far as the
+        // finger had left it, not the place it opened from.
+        final heading = Rect.lerp(after, whole, open)!;
+        final stale = Rect.lerp(before, whole, open)!;
+        expect((box.top - heading.top).abs(), lessThan(2));
+        expect((box.top - stale.top).abs(), greaterThan(2));
+      },
+    );
+
+    testWidgets(
+      'mid-swipe, with the card gone from the list, the page fades '
+      'where it is',
+      variant: iPhone,
+      (tester) async {
+        final w = world();
+        await w.openEvents(tester);
+        await tester.tap(cardOf('Pizza + Mario Kart'));
+        await tester.pumpAndSettle();
+        w.clock.current = w.clock.current.add(const Duration(days: 6));
+        ProviderScope.containerOf(
+          tester.element(find.byType(EventsScreen, skipOffstage: false)),
+        ).invalidate(upcomingEventsProvider(w.groupId));
+        await tester.pumpAndSettle();
+
+        final finger = await swipe(tester);
+        expect(tester.getRect(boxOf()), Offset.zero & navigatorOf(tester).size);
+        expect(copyChips(tester), isEmpty);
+        await finger.up();
+        await tester.pumpAndSettle();
+        expect(page, findsNothing);
+      },
+    );
+  });
+
   testWidgets('Home\'s box starts from Up next\'s own corners, radius-lg', (
     tester,
   ) async {

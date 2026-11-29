@@ -126,9 +126,9 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
 
   /// Into the card as it is now, where it is now: the list may have moved,
   /// and the answer changed, while the page was up. The screen behind only
-  /// catches up once it shows again, as Back starts, so this is read again
-  /// after each frame of Back, once that frame's tree has settled. Once the
-  /// card has gone the page fades out where it is.
+  /// catches up once it shows again, as Back or a swipe back starts, so
+  /// this is read again after each frame of either, once that frame's tree
+  /// has settled. Once the card has gone the page fades out where it is.
   void _follow() {
     _copy = closed();
     if (_copy == null) {
@@ -212,7 +212,9 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
             // keeps its state when the box has filled the screen.
             child: FadeTransition(opacity: _fade, child: child),
             builder: (context, page) {
-              if (animation.status == AnimationStatus.reverse) {
+              // Going back, on its own or following a finger.
+              if (animation.status == AnimationStatus.reverse ||
+                  popGestureInProgress) {
                 _followAfterFrame();
               }
               // With Reduce Motion on, or no card, the page only fades,

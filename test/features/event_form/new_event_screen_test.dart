@@ -364,6 +364,12 @@ void main() {
       find.descendant(of: addressField, matching: find.byType(TextField)),
     );
     expect(address.autofillHints, [AutofillHints.fullStreetAddress]);
+    expect(address.textCapitalization, TextCapitalization.words);
+    // "Jordan's place", not "Jordan's Place".
+    final placeName = tester.widget<TextField>(
+      find.descendant(of: placeField, matching: find.byType(TextField)),
+    );
+    expect(placeName.textCapitalization, TextCapitalization.sentences);
     expect(address.keyboardType, TextInputType.streetAddress);
     expect(
       tester.widget<EditableText>(editableIn(placeField)).focusNode.hasFocus,

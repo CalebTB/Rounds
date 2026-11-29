@@ -17,6 +17,7 @@ import 'package:rounds/features/events/no_plans_state.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/home/home_skeleton.dart';
 import 'package:rounds/features/home/up_next_card.dart';
+import 'package:rounds/features/home/up_next_footer.dart';
 import 'package:rounds/features/home/up_next_skeleton.dart';
 
 import '../../support/app_harness.dart';
@@ -181,10 +182,9 @@ void main() {
     }
   });
 
-  testWidgets('nobody going: no faces and no count, the chip alone at the '
-      'end; an all-day event with no place has no details line', (
-    tester,
-  ) async {
+  testWidgets('nobody going: no footer, and the chip sits beside the title '
+      'and time, as on the Events cards (decision 34); an all-day event with '
+      'no place has no details line', (tester) async {
     final world = EventsWorld.of(sam, [sam, jordan])
       ..add('Cabin weekend', StartsOn(december(4)));
     await world.pump(tester);
@@ -192,6 +192,7 @@ void main() {
       find.descendant(of: upNext, matching: find.byType(AppAvatarStack)),
       findsNothing,
     );
+    expect(find.byType(UpNextFooter), findsNothing);
     final words = [
       for (final t in tester.widgetList<Text>(
         find.descendant(of: upNext, matching: find.byType(Text)),
@@ -201,15 +202,46 @@ void main() {
     expect(words, [
       strings.homeUpNext.toUpperCase(),
       'Cabin weekend',
+      strings.eventChipReply,
       'FRI',
       '4',
-      strings.eventChipReply,
     ]);
     final card = tester.getRect(upNext);
     final chip = tester.getRect(
       find.descendant(of: upNext, matching: find.byType(AppChip)),
     );
+    final title = tester.getRect(
+      find.descendant(of: upNext, matching: find.text('Cabin weekend')),
+    );
+    final tile = tester.getRect(
+      find.descendant(of: upNext, matching: find.byType(DateTile)),
+    );
+    // At the end of the top row, level with the tile, nothing under it.
     expect(card.right - chip.right, closeTo(AppSpacing.space4, 0.5));
+    expect(chip.left, greaterThan(title.left));
+    expect(chip.bottom, lessThanOrEqualTo(tile.bottom));
+    expect(card.bottom - tile.bottom, closeTo(AppSpacing.space4, 0.5));
+  });
+
+  testWidgets('once someone is going, the footer with the faces and "N '
+      'going" comes back, the chip in it', (tester) async {
+    final world = EventsWorld.of(sam, [sam, jordan])
+      ..add(
+        'Cabin weekend',
+        StartsOn(december(4)),
+        answers: {jordan: RsvpResponse.going},
+      );
+    await world.pump(tester);
+    final footer = find.byType(UpNextFooter);
+    expect(footer, findsOneWidget);
+    expect(
+      find.descendant(of: footer, matching: find.byType(AppChip)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: footer, matching: find.text('1 going')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Up next is the soonest: an all-day event before a timed one '

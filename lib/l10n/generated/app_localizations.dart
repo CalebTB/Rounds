@@ -490,7 +490,7 @@ abstract class AppLocalizations {
   /// **'Add the day of your birthday.'**
   String get profileDayMissing;
 
-  /// Your profile: the error under a day that can never be right: 0 or 00, or more than 31. days is the picked month's last day (29 for February), or 31 before a month is picked. A day past a picked month's end uses profileDayNotInMonth. Proposed wording, waiting on Caleb.
+  /// Your profile: the error under a day that can never be right: 0 or 00, or more than 31. days is the picked month's last day (29 for February), or 31 before a month is picked. A day past a picked month's end uses profileDayNotInMonth. Approved wording (Sprint 1, decision 15).
   ///
   /// In en, this message translates to:
   /// **'Use a day from 1 to {days}.'**
@@ -628,13 +628,13 @@ abstract class AppLocalizations {
   /// **'Save your profile first, then try again.'**
   String get joinNoProfile;
 
-  /// Join or start a group: the problem toast when joining fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. The person is not in the group. Proposed wording, waiting on Caleb.
+  /// Join or start a group: the problem toast when joining fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. The person is not in the group. Approved wording (Sprint 1, decision 15).
   ///
   /// In en, this message translates to:
   /// **'Couldn’t join the group. Check your connection and try again.'**
   String get joinJoinFailed;
 
-  /// Join or start a group: the problem toast when starting a group fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. No group was made. Proposed wording, waiting on Caleb.
+  /// Join or start a group: the problem toast when starting a group fails for any reason the screen can't name (CrewProblem.unreachable), no connection included. No group was made. Approved wording (Sprint 1, decision 15).
   ///
   /// In en, this message translates to:
   /// **'Couldn’t create {groupName}. Check your connection and try again.'**
@@ -945,13 +945,13 @@ abstract class AppLocalizations {
   /// **'{month}'**
   String eventsMonth(DateTime month);
 
-  /// Events tab: the heading over a month's events in a later year, with the year, so it can't be taken for this year's month. Shown in upper case. Proposed wording, waiting on Caleb.
+  /// Events tab: the heading over a month's events in a later year, with the year, so it can't be taken for this year's month. Shown in upper case. Approved wording (Sprint 2, decision 28).
   ///
   /// In en, this message translates to:
   /// **'{month}'**
   String eventsMonthOfYear(DateTime month);
 
-  /// Events tab: the error state when the first load fails (the ErrorState README's own example). Proposed wording, waiting on Caleb.
+  /// Events tab: the error state when the first load fails (the ErrorState README's own example). Approved wording (Sprint 2, decision 28).
   ///
   /// In en, this message translates to:
   /// **'Couldn’t load your events'**
@@ -963,7 +963,7 @@ abstract class AppLocalizations {
   /// **'Check your connection and try again. Nothing has been lost.'**
   String get eventsLoadFailedMessage;
 
-  /// Events tab: what a screen reader says once while the skeleton shows, as Home's says Loading your plans. Proposed wording, waiting on Caleb.
+  /// Events tab: what a screen reader says once while the skeleton shows, as Home's says Loading your plans. Approved wording (Sprint 2, decision 28).
   ///
   /// In en, this message translates to:
   /// **'Loading your events'**
@@ -987,7 +987,7 @@ abstract class AppLocalizations {
   /// **'{first} · {second} · {third}'**
   String eventDetailsThree(String first, String second, String third);
 
-  /// What a screen reader hears for an event card's date tile, which shows only THU 3: the whole day on the phone's own calendar, in the order of the phone's region (DateTile README, the full date is read from the card). Proposed wording, waiting on Caleb.
+  /// What a screen reader hears for an event card's date tile, which shows only THU 3: the whole day on the phone's own calendar, in the order of the phone's region (DateTile README, the full date is read from the card). Approved wording (Sprint 2, decision 28).
   ///
   /// In en, this message translates to:
   /// **'{day}'**
