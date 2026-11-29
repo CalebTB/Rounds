@@ -1,7 +1,7 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import 'time_wheel_words.dart';
 import 'wheel_bar.dart';
 import 'wheel_column.dart';
 import 'wheel_columns.dart';
@@ -58,17 +58,43 @@ class _TimeWheel extends StatefulWidget {
 }
 
 class _TimeWheelState extends State<_TimeWheel> {
-  late TimeOfDay _showing = widget.opening;
+  /// What the wheel shows. A turn changes it, and only the columns
+  /// listening to it redraw, not the wheel's frame and bar.
+  late final ValueNotifier<TimeOfDay> _showing = ValueNotifier(widget.opening);
+
+  /// The rows, in the phone's language and hours, made once for each.
+  TimeWheelWords? _made;
+  TimeWheelWords get _words => _made!;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context).toString();
+    final twentyFour = MediaQuery.alwaysUse24HourFormatOf(context);
+    final made = _made;
+    if (made != null &&
+        made.locale == locale &&
+        made.twentyFour == twentyFour) {
+      return;
+    }
+    _made = TimeWheelWords(locale: locale, twentyFour: twentyFour);
+  }
+
+  @override
+  void dispose() {
+    _showing.dispose();
+    super.dispose();
+  }
 
   void _turned(TimeOfDay turned) {
-    if (turned == _showing) return;
-    setState(() => _showing = turned);
+    if (turned == _showing.value) return;
+    _showing.value = turned;
     widget.onChanged(turned);
   }
 
   /// Done keeps what shows, turned or not, and closes.
   void _done() {
-    widget.onChanged(_showing);
+    widget.onChanged(_showing.value);
     Navigator.of(context).pop();
   }
 
@@ -81,74 +107,74 @@ class _TimeWheelState extends State<_TimeWheel> {
           then();
         };
 
+  /// The column for [part], as [showing] has it.
+  Widget _column(TimePart part, TimeOfDay showing) {
+    final strings = AppLocalizations.of(context);
+    final words = _words;
+    final twentyFour = words.twentyFour;
+    TimeOfDay now() => _showing.value;
+    switch (part) {
+      case TimePart.hour:
+        return WheelColumn(
+          label: strings.wheelHourLabel,
+          rows: words.hours,
+          holds: words.hourHolds,
+          selected: twentyFour
+              ? showing.hour
+              : showing.hour % TimeOfDay.hoursPerPeriod,
+          onSelected: (i) {
+            final afternoon = now().hour >= TimeOfDay.hoursPerPeriod;
+            final periodStart = afternoon ? TimeOfDay.hoursPerPeriod : 0;
+            _turned(now().replacing(hour: twentyFour ? i : periodStart + i));
+          },
+        );
+      case TimePart.minute:
+        return WheelColumn(
+          label: strings.wheelMinuteLabel,
+          rows: words.minutes,
+          holds: words.minuteHolds,
+          selected: showing.minute,
+          onSelected: (i) => _turned(now().replacing(minute: i)),
+        );
+      case TimePart.period:
+        return WheelColumn(
+          label: strings.wheelPeriodLabel,
+          rows: words.periods,
+          holds: words.periodHolds,
+          selected: showing.hour >= TimeOfDay.hoursPerPeriod ? 1 : 0,
+          onSelected: (i) => _turned(
+            now().replacing(
+              hour:
+                  now().hour % TimeOfDay.hoursPerPeriod +
+                  i * TimeOfDay.hoursPerPeriod,
+            ),
+          ),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).toString();
-    final twentyFour = MediaQuery.alwaysUse24HourFormatOf(context);
-    final showing = _showing;
-    // Any day will do: only the hour and minute are written.
-    String words(String pattern, int hour, [int minute = 0]) =>
-        DateFormat(pattern, locale).format(DateTime(2000, 1, 1, hour, minute));
-
-    // 24-hour: "00" to "23". 12-hour: "12", "1" to "11", AM or PM apart.
-    final hourCount = twentyFour
-        ? TimeOfDay.hoursPerDay
-        : TimeOfDay.hoursPerPeriod;
-    final hours = [
-      for (var hour = 0; hour < hourCount; hour++)
-        WheelRow(words(twentyFour ? 'HH' : 'h', hour)),
-    ];
-    final afternoon = showing.hour >= TimeOfDay.hoursPerPeriod;
-    final periodStart = afternoon ? TimeOfDay.hoursPerPeriod : 0;
-    final minutes = [
-      for (var minute = 0; minute < TimeOfDay.minutesPerHour; minute++)
-        WheelRow(words('mm', 0, minute)),
-    ];
-    final periods = [
-      WheelRow(words('a', 0)),
-      WheelRow(words('a', TimeOfDay.hoursPerPeriod)),
-    ];
-    final columns = <TimePart, Widget>{
-      TimePart.hour: WheelColumn(
-        label: strings.wheelHourLabel,
-        rows: hours,
-        holds: [for (final row in hours) row.shown],
-        selected: twentyFour
-            ? showing.hour
-            : showing.hour % TimeOfDay.hoursPerPeriod,
-        onSelected: (i) =>
-            _turned(showing.replacing(hour: twentyFour ? i : periodStart + i)),
-      ),
-      TimePart.minute: WheelColumn(
-        label: strings.wheelMinuteLabel,
-        rows: minutes,
-        holds: [for (final row in minutes) row.shown],
-        selected: showing.minute,
-        onSelected: (i) => _turned(showing.replacing(minute: i)),
-      ),
-      TimePart.period: WheelColumn(
-        label: strings.wheelPeriodLabel,
-        rows: periods,
-        holds: [for (final row in periods) row.shown],
-        selected: afternoon ? 1 : 0,
-        onSelected: (i) => _turned(
-          showing.replacing(
-            hour:
-                showing.hour % TimeOfDay.hoursPerPeriod +
-                i * TimeOfDay.hoursPerPeriod,
-          ),
-        ),
-      ),
-    };
-    final order = timeWheelOrder(locale, twentyFourHour: twentyFour);
+    final words = _words;
+    final order = timeWheelOrder(
+      words.locale,
+      twentyFourHour: words.twentyFour,
+    );
     return WheelPopup(
       bar: WheelBar(
         onPrevious: _leaveFor(widget.onPrevious),
         onNext: _leaveFor(widget.onNext),
         onDone: _done,
       ),
-      wheel: WheelColumns(columns: [for (final part in order) columns[part]!]),
+      wheel: WheelColumns(
+        columns: [
+          for (final part in order)
+            ValueListenableBuilder<TimeOfDay>(
+              valueListenable: _showing,
+              builder: (context, showing, _) => _column(part, showing),
+            ),
+        ],
+      ),
     );
   }
 }

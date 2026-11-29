@@ -17,7 +17,8 @@ import 'wheel_popup.dart';
 class WheelColumns extends StatelessWidget {
   const WheelColumns({super.key, required this.columns});
 
-  /// `WheelColumn`s, in the order the phone's region reads them.
+  /// `WheelColumn`s, or builders of one, in the order the phone's region
+  /// reads them.
   final List<Widget> columns;
 
   @override

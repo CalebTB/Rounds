@@ -12,6 +12,9 @@ import 'profile_name_row.dart';
 /// `content-max` wide, so it scrolls instead of clipping at large text
 /// sizes and under the keyboard.
 ///
+/// The name row and the birthday each redraw when what they show changes,
+/// on their own: a turn of the date wheel redraws only the birthday.
+///
 /// No Birthday reminders switch (decision 6) and no photo (Sprint 1's
 /// "Not yet").
 class ProfileFormView extends StatelessWidget {
@@ -64,20 +67,26 @@ class ProfileFormView extends StatelessWidget {
               style: AppTextStyles.body.copyWith(color: c.textMuted),
             ),
           ),
-          ProfileNameRow(
-            key: nameKey,
-            form: form,
-            focusNode: nameFocus,
-            onNext: onNameNext,
+          ListenableBuilder(
+            listenable: form.nameChanges,
+            builder: (context, _) => ProfileNameRow(
+              key: nameKey,
+              form: form,
+              focusNode: nameFocus,
+              onNext: onNameNext,
+            ),
           ),
-          BirthdayFields(
-            key: birthdayKey,
-            form: form,
-            dayFocus: dayFocus,
-            yearFocus: yearFocus,
-            // The date wheel's ‹ on iPhone: back to the first name.
-            onPrevious: nameFocus.requestFocus,
-            onDone: onDone,
+          ListenableBuilder(
+            listenable: form,
+            builder: (context, _) => BirthdayFields(
+              key: birthdayKey,
+              form: form,
+              dayFocus: dayFocus,
+              yearFocus: yearFocus,
+              // The date wheel's ‹ on iPhone: back to the first name.
+              onPrevious: nameFocus.requestFocus,
+              onDone: onDone,
+            ),
           ),
         ],
       ),

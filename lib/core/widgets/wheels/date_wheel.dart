@@ -1,10 +1,10 @@
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
 import '../text_field/month_names.dart';
 import 'date_wheel_choices.dart';
+import 'date_wheel_words.dart';
 import 'picked_date.dart';
 import 'wheel_bar.dart';
 import 'wheel_column.dart';
@@ -116,20 +116,48 @@ class _DateWheel extends StatefulWidget {
 }
 
 class _DateWheelState extends State<_DateWheel> {
-  late PickedDate _showing = widget.choices.settle(widget.opening);
+  /// What the wheel shows. A turn changes it, and only the columns
+  /// listening to it redraw, not the wheel's frame and bar.
+  late final ValueNotifier<PickedDate> _showing = ValueNotifier(
+    widget.choices.settle(widget.opening),
+  );
+
+  /// The words, in the phone's language, made once for each language.
+  late DateWheelWords _words;
+  String? _locale;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context).toString();
+    if (locale == _locale) return;
+    _locale = locale;
+    _words = DateWheelWords(
+      locale: locale,
+      monthNames: monthNames(context),
+      noYear: AppLocalizations.of(context).wheelNoYear,
+      years: widget.choices.years,
+    );
+  }
+
+  @override
+  void dispose() {
+    _showing.dispose();
+    super.dispose();
+  }
 
   /// A column turned to [turned]. The others settle on a day on offer:
   /// the 31st becomes the 30th as the month turns to April.
   void _turned(PickedDate turned) {
     final settled = widget.choices.settle(turned);
-    if (settled == _showing) return;
-    setState(() => _showing = settled);
+    if (settled == _showing.value) return;
+    _showing.value = settled;
     widget.onChanged(settled);
   }
 
   /// Done keeps what shows, turned or not, and closes.
   void _done() {
-    widget.onChanged(_showing);
+    widget.onChanged(_showing.value);
     Navigator.of(context).pop();
   }
 
@@ -142,61 +170,54 @@ class _DateWheelState extends State<_DateWheel> {
           then();
         };
 
+  /// The column for [part], as [showing] has it.
+  Widget _column(DatePart part, PickedDate showing) {
+    final strings = AppLocalizations.of(context);
+    final choices = widget.choices;
+    final words = _words;
+    PickedDate now() => _showing.value;
+    switch (part) {
+      case DatePart.month:
+        final months = choices.monthsIn(showing.year);
+        return WheelColumn(
+          label: strings.wheelMonthLabel,
+          rows: words.monthRows(months),
+          holds: words.monthHolds,
+          selected: months.indexOf(showing.month),
+          onSelected: (i) => _turned(
+            PickedDate(month: months[i], day: now().day, year: now().year),
+          ),
+          focused: widget.opensAt == DatePart.month,
+        );
+      case DatePart.day:
+        final days = choices.daysIn(showing.month, showing.year);
+        return WheelColumn(
+          label: strings.wheelDayLabel,
+          rows: words.dayRows(days),
+          holds: words.dayHolds,
+          selected: days.indexOf(showing.day),
+          onSelected: (i) => _turned(
+            PickedDate(month: now().month, day: days[i], year: now().year),
+          ),
+          focused: widget.opensAt == DatePart.day,
+        );
+      case DatePart.year:
+        final years = choices.years;
+        return WheelColumn(
+          label: strings.wheelYearLabel,
+          rows: words.yearRows,
+          holds: words.yearHolds,
+          selected: years.indexOf(showing.year),
+          onSelected: (i) => _turned(
+            PickedDate(month: now().month, day: now().day, year: years[i]),
+          ),
+          focused: widget.opensAt == DatePart.year,
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).toString();
-    final choices = widget.choices;
-    final showing = _showing;
-    final names = monthNames(context);
-    final dayWords = DateFormat.d(locale);
-    final yearWords = DateFormat.y(locale);
-    String dayWord(int day) => dayWords.format(DateTime(2000, 1, day));
-    String yearWord(int year) => yearWords.format(DateTime(year));
-
-    final months = choices.monthsIn(showing.year);
-    final days = choices.daysIn(showing.month, showing.year);
-    final years = choices.years;
-    final columns = <DatePart, Widget>{
-      DatePart.month: WheelColumn(
-        label: strings.wheelMonthLabel,
-        rows: [for (final month in months) WheelRow(names[month - 1])],
-        holds: names,
-        selected: months.indexOf(showing.month),
-        onSelected: (i) => _turned(
-          PickedDate(month: months[i], day: showing.day, year: showing.year),
-        ),
-        focused: widget.opensAt == DatePart.month,
-      ),
-      DatePart.day: WheelColumn(
-        label: strings.wheelDayLabel,
-        rows: [for (final day in days) WheelRow(dayWord(day))],
-        holds: [
-          for (var day = 1; day <= DateWheelChoices.mostDays; day++)
-            dayWord(day),
-        ],
-        selected: days.indexOf(showing.day),
-        onSelected: (i) => _turned(
-          PickedDate(month: showing.month, day: days[i], year: showing.year),
-        ),
-        focused: widget.opensAt == DatePart.day,
-      ),
-      DatePart.year: WheelColumn(
-        label: strings.wheelYearLabel,
-        rows: [
-          for (final year in years)
-            year == null
-                ? WheelRow('', said: strings.wheelNoYear)
-                : WheelRow(yearWord(year)),
-        ],
-        holds: [for (final year in years.nonNulls) yearWord(year)],
-        selected: years.indexOf(showing.year),
-        onSelected: (i) => _turned(
-          PickedDate(month: showing.month, day: showing.day, year: years[i]),
-        ),
-        focused: widget.opensAt == DatePart.year,
-      ),
-    };
     return WheelPopup(
       bar: WheelBar(
         onPrevious: _leaveFor(widget.onPrevious),
@@ -204,7 +225,13 @@ class _DateWheelState extends State<_DateWheel> {
         onDone: _done,
       ),
       wheel: WheelColumns(
-        columns: [for (final part in dateWheelOrder(locale)) columns[part]!],
+        columns: [
+          for (final part in dateWheelOrder(_locale!))
+            ValueListenableBuilder<PickedDate>(
+              valueListenable: _showing,
+              builder: (context, showing, _) => _column(part, showing),
+            ),
+        ],
       ),
     );
   }

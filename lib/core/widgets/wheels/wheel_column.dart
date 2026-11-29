@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoPicker, FixedExtentScrollController;
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart' show OrdinalSortKey;
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +16,13 @@ class WheelRow {
 
   final String shown;
   final String said;
+
+  @override
+  bool operator ==(Object other) =>
+      other is WheelRow && other.shown == shown && other.said == said;
+
+  @override
+  int get hashCode => Object.hash(shown, said);
 }
 
 /// One column of an iPhone wheel, such as the date wheel's Day: the
@@ -30,6 +38,10 @@ class WheelRow {
 ///
 /// When [selected] changes to a row it isn't showing, such as the day
 /// settling on the 30th as the month turns to April, it turns there itself.
+///
+/// It builds its rows and the words it holds its width with only when
+/// they change: a turn that changes only [selected] redraws what a screen
+/// reader hears, not the wheel.
 class WheelColumn extends StatefulWidget {
   const WheelColumn({
     super.key,
@@ -59,12 +71,27 @@ class _WheelColumnState extends State<WheelColumn> {
     initialItem: widget.selected,
   );
 
+  /// The wheel and the held width as last built, and what they were built
+  /// from, kept while none of it changes.
+  Widget? _picker;
+  Widget? _width;
+  List<WheelRow>? _builtRows;
+  List<String>? _builtHolds;
+  TextStyle? _builtStyle;
+  double? _builtExtent;
+
+  static bool _same<T>(List<T>? built, List<T> now) =>
+      identical(built, now) || listEquals(built, now);
+
   @override
   void didUpdateWidget(WheelColumn oldWidget) {
     super.didUpdateWidget(oldWidget);
     // After the frame that lays out the new rows, so there is a row to
     // turn to. A column the finger is turning is already there.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _turnToSelected());
+    if (widget.selected != oldWidget.selected ||
+        !_same(oldWidget.rows, widget.rows)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _turnToSelected());
+    }
   }
 
   void _turnToSelected() {
@@ -84,6 +111,44 @@ class _WheelColumnState extends State<WheelColumn> {
     super.dispose();
   }
 
+  /// The width: the widest word, held and not drawn.
+  Widget _buildWidth(TextStyle style) => Visibility(
+    visible: false,
+    maintainSize: true,
+    maintainAnimation: true,
+    maintainState: true,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space3),
+      child: DefaultTextStyle(
+        style: style,
+        child: Stack(
+          children: [
+            for (final word in widget.holds)
+              Text(word, maxLines: 1, softWrap: false),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _buildPicker(TextStyle style, double extent) => CupertinoPicker(
+    scrollController: _wheel,
+    itemExtent: extent,
+    // One band across the whole wheel marks the rows picked
+    // (WheelColumns), as iPhone's own wheels draw it.
+    selectionOverlay: null,
+    onSelectedItemChanged: _turned,
+    children: [
+      for (final row in widget.rows)
+        Center(
+          child: DefaultTextStyle(
+            style: style,
+            child: Text(row.shown, maxLines: 1, softWrap: false),
+          ),
+        ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final rows = widget.rows;
@@ -94,6 +159,18 @@ class _WheelColumnState extends State<WheelColumn> {
     final style = DefaultTextStyle.of(
       context,
     ).style.merge(AppTextStyles.body.copyWith(color: context.colors.text));
+    final extent = wheelRowExtent(context);
+    final styleChanged = style != _builtStyle;
+    if (styleChanged || !_same(_builtHolds, widget.holds)) {
+      _width = _buildWidth(style);
+      _builtHolds = widget.holds;
+    }
+    if (styleChanged || extent != _builtExtent || !_same(_builtRows, rows)) {
+      _picker = _buildPicker(style, extent);
+      _builtRows = rows;
+      _builtExtent = extent;
+    }
+    _builtStyle = style;
     final hasNext = at + 1 < rows.length;
     final hasPrevious = at > 0;
     return Semantics(
@@ -110,46 +187,8 @@ class _WheelColumnState extends State<WheelColumn> {
         child: ExcludeSemantics(
           child: Stack(
             children: [
-              // The width: the widest word, held and not drawn.
-              Visibility(
-                visible: false,
-                maintainSize: true,
-                maintainAnimation: true,
-                maintainState: true,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.space3,
-                  ),
-                  child: DefaultTextStyle(
-                    style: style,
-                    child: Stack(
-                      children: [
-                        for (final word in widget.holds)
-                          Text(word, maxLines: 1, softWrap: false),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Positioned.fill(
-                child: CupertinoPicker(
-                  scrollController: _wheel,
-                  itemExtent: wheelRowExtent(context),
-                  // One band across the whole wheel marks the rows picked
-                  // (WheelColumns), as iPhone's own wheels draw it.
-                  selectionOverlay: null,
-                  onSelectedItemChanged: _turned,
-                  children: [
-                    for (final row in rows)
-                      Center(
-                        child: DefaultTextStyle(
-                          style: style,
-                          child: Text(row.shown, maxLines: 1, softWrap: false),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+              _width!,
+              Positioned.fill(child: _picker!),
             ],
           ),
         ),
