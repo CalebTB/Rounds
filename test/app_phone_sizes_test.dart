@@ -167,7 +167,11 @@ void main() {
           tester,
           EventsScreen,
           title: strings.tabEvents,
-          lines: [strings.eventsEmptyTitle, strings.eventsEmptyMessage],
+          lines: [
+            strings.eventsEmptyTitle,
+            strings.eventsEmptyMessage(groupName),
+          ],
+          buttons: [strings.eventsStartEvent],
         );
 
         // Crew (MvpCrew): the group's card with Invite, then Members, you

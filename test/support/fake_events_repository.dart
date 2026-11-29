@@ -1,0 +1,285 @@
+import 'dart:async';
+
+import 'package:rounds/core/clock/clock.dart';
+import 'package:rounds/core/clock/phone_time_zone.dart';
+import 'package:rounds/core/clock/phone_today.dart';
+import 'package:rounds/core/config/event_limits.dart';
+import 'package:rounds/features/events/event.dart';
+import 'package:rounds/features/events/event_detail.dart';
+import 'package:rounds/features/events/event_draft.dart';
+import 'package:rounds/features/events/event_start.dart';
+import 'package:rounds/features/events/events_failure.dart';
+import 'package:rounds/features/events/events_repository.dart';
+import 'package:rounds/features/events/rsvp_response.dart';
+
+import 'fake_clock.dart';
+import 'fake_crew_repository.dart';
+import 'fake_limits_repository.dart';
+
+/// The events in memory, following the server's rules: only the group's
+/// members read an event or its answers (anyone else finds none), anyone in
+/// the group can make one (decision 5), only its host changes it, a member
+/// answers for themselves only, and a name empty once trimmed or a text
+/// over [limits] is refused, counted in code points.
+///
+/// [caller] says who is signed in, as `auth.uid()` does on the server, and
+/// [groupOf] which group a person is in, as `memberships` does: pass
+/// `crew.groupOf`, or use [FakeEventsRepository.forCrew].
+///
+/// Each `…Failure` makes that write fail with it, and each `…Error` that
+/// read. While [hold] is set every call waits on it first; while
+/// [answerHold] is set only answers do, so a test can see an answer that is
+/// still saving while the page reads freely. [clock] stamps when an event
+/// was made.
+class FakeEventsRepository implements EventsRepository {
+  FakeEventsRepository({
+    required this.caller,
+    required this.groupOf,
+    Clock? clock,
+    this.limits = fakeEventLimits,
+  }) : clock = clock ?? FakeClock(testToday);
+
+  /// The events of [crew]'s groups, with membership as [crew] has it.
+  factory FakeEventsRepository.forCrew(
+    FakeCrewRepository crew, {
+    required String? Function() caller,
+    Clock? clock,
+  }) => FakeEventsRepository(
+    caller: caller,
+    groupOf: crew.groupOf,
+    clock: clock ?? crew.clock,
+  );
+
+  final String? Function() caller;
+  final String? Function(String personId) groupOf;
+  final Clock clock;
+  EventLimits limits;
+
+  Object? upcomingError;
+  Object? hasAnyError;
+  Object? eventError;
+  EventsFailure? createFailure;
+  EventsFailure? updateFailure;
+  EventsFailure? answerFailure;
+  Completer<void>? hold;
+  Completer<void>? answerHold;
+
+  /// What was asked, in order.
+  final upcomingAsked = <({String groupId, PhoneToday today})>[];
+  final hasAnyAsked = <String>[];
+  final eventsAsked = <String>[];
+  final created = <({String groupId, EventDraft draft, String eventId})>[];
+  final updated = <({String eventId, EventDraft draft})>[];
+  final answered =
+      <({String eventId, String personId, RsvpResponse response})>[];
+
+  final _events = <String, _FakeEvent>{};
+  var _made = 0;
+
+  /// Puts an event in place, as if [creatorId] had made it, with [id] or
+  /// the next `event-<n>`. Returns its id.
+  String addEvent({
+    String? id,
+    required String groupId,
+    required String creatorId,
+    required String title,
+    required EventStart start,
+    String? note,
+    String? placeName,
+    String? address,
+    bool secretSanta = false,
+    DateTime? createdAt,
+  }) {
+    id ??= 'event-${++_made}';
+    _events[id] = _FakeEvent(
+      Event(
+        id: id,
+        groupId: groupId,
+        creatorId: creatorId,
+        title: title,
+        note: note,
+        start: start,
+        placeName: placeName,
+        address: address,
+        secretSanta: secretSanta,
+        createdAt: (createdAt ?? clock.now()).toUtc(),
+      ),
+    );
+    return id;
+  }
+
+  /// Puts [personId]'s answer in place, as a friend answering on another
+  /// phone would. It becomes the latest answer.
+  void putAnswer(String eventId, String personId, RsvpResponse response) {
+    _events[eventId]!.answers
+      ..remove(personId)
+      ..[personId] = response;
+  }
+
+  /// The event with [id] as stored now, whoever asks, or null.
+  Event? eventWith(String id) => _events[id]?.event;
+
+  /// Every answer to the event with [id] as stored now, in the order they
+  /// were last given.
+  Map<String, RsvpResponse> answersTo(String id) =>
+      Map.of(_events[id]!.answers);
+
+  @override
+  Future<List<EventDetail>> upcoming(String groupId, PhoneToday today) async {
+    upcomingAsked.add((groupId: groupId, today: today));
+    await hold?.future;
+    final failure = upcomingError;
+    if (failure != null) throw failure;
+    if (groupOf(_me()) != groupId) return [];
+    return [
+      for (final stored in _events.values)
+        if (stored.event.groupId == groupId &&
+            stored.event.start.isUpcoming(today))
+          stored.detail,
+    ];
+  }
+
+  @override
+  Future<bool> hasAnyEvent(String groupId) async {
+    hasAnyAsked.add(groupId);
+    await hold?.future;
+    final failure = hasAnyError;
+    if (failure != null) throw failure;
+    if (groupOf(_me()) != groupId) return false;
+    return _events.values.any((stored) => stored.event.groupId == groupId);
+  }
+
+  @override
+  Future<EventDetail> event(String eventId) async {
+    eventsAsked.add(eventId);
+    await hold?.future;
+    final failure = eventError;
+    if (failure != null) throw failure;
+    return _visible(eventId, _me()).detail;
+  }
+
+  @override
+  Future<String> create(
+    String groupId,
+    EventDraft draft, {
+    required PhoneTimeZone zone,
+    required String eventId,
+  }) async {
+    created.add((groupId: groupId, draft: draft, eventId: eventId));
+    await hold?.future;
+    final failure = createFailure;
+    if (failure != null) throw failure;
+    final me = _me();
+    if (groupOf(me) != groupId) {
+      throw const EventsFailure(EventsProblem.notAMember);
+    }
+    // The same id again, the caller's event in that group: that event,
+    // unchanged, as the server returns it (decision 23).
+    final made = _events[eventId]?.event;
+    if (made != null) {
+      if (made.creatorId == me && made.groupId == groupId) return eventId;
+      throw const EventsFailure(EventsProblem.refused);
+    }
+    _check(draft);
+    return addEvent(
+      id: eventId,
+      groupId: groupId,
+      creatorId: me,
+      title: draft.title,
+      start: draft.startIn(zone),
+      note: draft.note,
+      placeName: draft.placeName,
+      address: draft.address,
+      secretSanta: draft.secretSanta,
+    );
+  }
+
+  @override
+  Future<void> update(
+    String eventId,
+    EventDraft draft, {
+    required PhoneTimeZone zone,
+  }) async {
+    updated.add((eventId: eventId, draft: draft));
+    await hold?.future;
+    final failure = updateFailure;
+    if (failure != null) throw failure;
+    final me = _me();
+    final stored = _visible(eventId, me);
+    final was = stored.event;
+    if (was.creatorId != me) {
+      throw const EventsFailure(EventsProblem.notFound);
+    }
+    _check(draft);
+    stored.event = Event(
+      id: was.id,
+      groupId: was.groupId,
+      creatorId: was.creatorId,
+      title: draft.title,
+      note: draft.note,
+      start: draft.startIn(zone),
+      placeName: draft.placeName,
+      address: draft.address,
+      secretSanta: draft.secretSanta,
+      createdAt: was.createdAt,
+    );
+  }
+
+  @override
+  Future<void> answer(
+    String eventId, {
+    required String personId,
+    required RsvpResponse response,
+  }) async {
+    answered.add((eventId: eventId, personId: personId, response: response));
+    await hold?.future;
+    await answerHold?.future;
+    final failure = answerFailure;
+    if (failure != null) throw failure;
+    final me = _me();
+    _visible(eventId, me);
+    // The access rules take an answer from its own person only.
+    if (personId != me) throw const EventsFailure(EventsProblem.notFound);
+    putAnswer(eventId, personId, response);
+  }
+
+  /// The event, when [me] is in its group; as on the server, anyone else
+  /// can't see it at all.
+  _FakeEvent _visible(String eventId, String me) {
+    final stored = _events[eventId];
+    if (stored == null || groupOf(me) != stored.event.groupId) {
+      throw const EventsFailure(EventsProblem.notFound);
+    }
+    return stored;
+  }
+
+  /// The server's checks on what is saved (23514).
+  void _check(EventDraft draft) {
+    bool over(String? text, int max) => (text?.runes.length ?? 0) > max;
+    if (draft.title.isEmpty ||
+        over(draft.title, limits.title) ||
+        over(draft.placeName, limits.placeName) ||
+        over(draft.address, limits.address) ||
+        over(draft.note, limits.note)) {
+      throw const EventsFailure(EventsProblem.refused);
+    }
+  }
+
+  /// Who is calling. Nobody signed in reads as the server not reached.
+  String _me() {
+    final me = caller();
+    if (me == null) throw const EventsFailure(EventsProblem.unreachable);
+    return me;
+  }
+}
+
+class _FakeEvent {
+  _FakeEvent(this.event);
+
+  Event event;
+
+  /// By person, in the order they were last given.
+  final answers = <String, RsvpResponse>{};
+
+  EventDetail get detail => EventDetail(event: event, answers: Map.of(answers));
+}

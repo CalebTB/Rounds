@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme.dart';
+import '../widgets/motion/keeps_motion_length.dart';
 
 /// A page that fades in over the one before, in `durationFast` with
 /// nothing sliding, and has no back swipe.
@@ -31,7 +32,7 @@ class FadePage<T> extends Page<T> {
   Route<T> createRoute(BuildContext context) => _FadeRoute<T>(this);
 }
 
-class _FadeRoute<T> extends PageRoute<T> {
+class _FadeRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
   _FadeRoute(FadePage<T> page) : super(settings: page);
 
   FadePage<T> get _page => settings as FadePage<T>;

@@ -1,6 +1,8 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
+import 'kept_tween.dart';
+
 /// Paints its child at a [brightness] below 1, as the boards' CSS
 /// `filter: brightness()` does: every colour channel times [brightness].
 ///
@@ -23,44 +25,31 @@ class Dim extends SingleChildRenderObjectWidget {
 }
 
 /// [Dim] that animates to a new [brightness].
-class AnimatedDim extends ImplicitlyAnimatedWidget {
+class AnimatedDim extends StatelessWidget {
   const AnimatedDim({
     super.key,
     required this.brightness,
-    required super.duration,
-    super.curve,
+    required this.duration,
+    required this.curve,
     required this.child,
   });
 
   final double brightness;
+  final Duration duration;
+  final Curve curve;
   final Widget child;
 
   @override
-  AnimatedWidgetBaseState<AnimatedDim> createState() => _AnimatedDimState();
-}
-
-class _AnimatedDimState extends AnimatedWidgetBaseState<AnimatedDim> {
-  Tween<double>? _brightness;
-
-  @override
-  void forEachTween(TweenVisitor<dynamic> visitor) {
-    _brightness =
-        visitor(
-              _brightness,
-              widget.brightness,
-              (value) => Tween<double>(begin: value as double),
-            )
-            as Tween<double>?;
-  }
-
-  @override
-  Widget build(BuildContext context) => Dim(
-    brightness: _brightness!.evaluate(animation).clamp(0.0, 1.0),
-    child: widget.child,
+  Widget build(BuildContext context) => KeptTween<double>(
+    tween: Tween(end: brightness),
+    duration: duration,
+    curve: curve,
+    child: child,
+    builder: (context, value, child) =>
+        Dim(brightness: value.clamp(0.0, 1.0), child: child),
   );
 }
 
-/// [Dim] driven by an animation of the brightness.
 class DimTransition extends AnimatedWidget {
   const DimTransition({
     super.key,

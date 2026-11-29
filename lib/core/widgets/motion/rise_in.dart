@@ -47,6 +47,7 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin {
 
   late final AnimationController _rise = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: _wait + AppDurations.durationFast,
   );
 

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../motion/kept_animations.dart';
 import '../motion/reduce_motion.dart';
 
 /// One face of a text field's label: the resting one in the middle, or the
@@ -37,11 +38,11 @@ class FieldLabelFace extends StatelessWidget {
     return IgnorePointer(
       child: ExcludeSemantics(
         excluding: !shown,
-        child: AnimatedSlide(
+        child: KeptSlide(
           offset: shown || !plan.moves ? Offset.zero : hiddenOffset,
           duration: plan.duration,
           curve: plan.curve,
-          child: AnimatedOpacity(
+          child: KeptOpacity(
             opacity: shown ? 1 : 0,
             duration: plan.duration,
             curve: plan.curve,

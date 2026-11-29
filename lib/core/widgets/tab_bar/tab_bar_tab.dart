@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
 import '../icons/app_icon.dart';
+import '../motion/kept_switcher.dart';
+import '../motion/kept_tween.dart';
 import '../motion/pressable.dart';
 import '../motion/reduce_motion.dart';
 import '../new_dot.dart';
@@ -34,6 +36,7 @@ class _TabBarTabState extends State<TabBarTab>
   // Motion 9 draws the bounce at 350 ms; the nearest token is durationBase.
   late final AnimationController _bounce = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: AppDurations.durationBase,
     value: 1,
   );
@@ -79,7 +82,7 @@ class _TabBarTabState extends State<TabBarTab>
             ),
             child: icon,
           )
-        : AnimatedSwitcher(
+        : KeptSwitcher(
             duration: plan.duration,
             switchInCurve: plan.curve,
             switchOutCurve: plan.curve,
@@ -112,11 +115,19 @@ class _TabBarTabState extends State<TabBarTab>
                         ),
                     ],
                   ),
-                  AnimatedDefaultTextStyle(
-                    style: AppTextStyles.micro.copyWith(color: ink),
+                  KeptTween<TextStyle>(
+                    tween: TextStyleTween(
+                      end: DefaultTextStyle.of(
+                        context,
+                      ).style.merge(AppTextStyles.micro.copyWith(color: ink)),
+                    ),
                     duration: AppDurations.durationFast,
                     curve: AppEasing.easeSettle,
-                    textAlign: TextAlign.center,
+                    builder: (context, style, label) => DefaultTextStyle(
+                      style: style,
+                      textAlign: TextAlign.center,
+                      child: label!,
+                    ),
                     // One word on one line. At the largest text it is
                     // wider than its tab, so it shrinks to fit rather than
                     // break the word.

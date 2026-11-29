@@ -1,0 +1,115 @@
+import 'package:flutter/foundation.dart';
+
+import '../crew/crew_group.dart';
+import '../events/event.dart';
+import '../events/event_detail.dart';
+import '../events/rsvp_response.dart';
+
+/// The event page's content, as the signed-in person sees it: the event,
+/// its host, and who is coming, with [myAnswer] as their own answer (the
+/// one just picked while it saves, or the one saved).
+///
+/// Only the group's active members count. Someone who left the group
+/// keeps their answer on the server, but it isn't counted and their face
+/// isn't shown; a host who left isn't named, since their crewmates can no
+/// longer read their profile (Sprint 2 audit).
+@immutable
+class EventView {
+  const EventView({
+    required this.event,
+    required this.hosting,
+    required this.host,
+    required this.me,
+    required this.myAnswer,
+    required this.othersGoing,
+    required this.maybeCount,
+    required this.noReplyCount,
+  });
+
+  /// [detail] as [personId] sees it, among [crew]'s active members, with
+  /// [myAnswer] in place of the answer [detail] holds for them.
+  factory EventView.of({
+    required EventDetail detail,
+    required CrewGroup crew,
+    required String personId,
+    required RsvpResponse? myAnswer,
+  }) {
+    final event = detail.event;
+    final answers = <String, RsvpResponse>{
+      for (final entry in detail.answers.entries)
+        if (entry.key != personId && crew.member(entry.key) != null)
+          entry.key: entry.value,
+    };
+    final me = crew.member(personId);
+    final answered = answers.length + (me != null && myAnswer != null ? 1 : 0);
+    return EventView(
+      event: event,
+      hosting: event.isHostedBy(personId),
+      host: crew.member(event.creatorId),
+      me: me,
+      myAnswer: myAnswer,
+      othersGoing: [
+        for (final entry in answers.entries)
+          if (entry.value == RsvpResponse.going) crew.member(entry.key)!,
+      ],
+      maybeCount:
+          answers.values
+              .where((answer) => answer == RsvpResponse.maybe)
+              .length +
+          (me != null && myAnswer == RsvpResponse.maybe ? 1 : 0),
+      noReplyCount: crew.members.length - answered,
+    );
+  }
+
+  final Event event;
+
+  /// Whether the signed-in person made it: they see More and Edit event
+  /// (Sprint 2, decision 11).
+  final bool hosting;
+
+  /// Who made it, while they are still in the group; null once they left.
+  final CrewMember? host;
+
+  /// The signed-in person among the members.
+  final CrewMember? me;
+
+  /// Their answer, or null when they haven't answered.
+  final RsvpResponse? myAnswer;
+
+  /// Everyone else going, in the order they last answered, earliest first.
+  final List<CrewMember> othersGoing;
+
+  final int maybeCount;
+
+  /// The members who haven't answered.
+  final int noReplyCount;
+
+  /// Whether the signed-in person is going: their face leads Who's coming.
+  bool get youreGoing => me != null && myAnswer == RsvpResponse.going;
+
+  int get goingCount => othersGoing.length + (youreGoing ? 1 : 0);
+
+  @override
+  bool operator ==(Object other) =>
+      other is EventView &&
+      other.event == event &&
+      other.hosting == hosting &&
+      other.host == host &&
+      other.me == me &&
+      other.myAnswer == myAnswer &&
+      listEquals(other.othersGoing, othersGoing) &&
+      other.maybeCount == maybeCount &&
+      other.noReplyCount == noReplyCount;
+
+  @override
+  int get hashCode => Object.hash(
+    event,
+    hosting,
+    host,
+    me,
+    myAnswer,
+    Object.hashAll(othersGoing),
+    maybeCount,
+    noReplyCount,
+  );
+}

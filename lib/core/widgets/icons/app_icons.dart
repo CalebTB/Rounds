@@ -20,7 +20,11 @@ enum AppIcons {
   check('check'),
   alert('alert'),
   retry('retry'),
-  offline('offline');
+  offline('offline'),
+  calendar('calendar'),
+  place('place'),
+  person('person'),
+  edit('edit');
 
   const AppIcons(this._file, {this.hasGround = false});
 

@@ -45,7 +45,10 @@ enum _Phase { idle, dropping, breathing, returning }
 class _AppRefreshState extends State<AppRefresh>
     with SingleTickerProviderStateMixin {
   final _indicator = GlobalKey<RefreshIndicatorState>();
-  late final AnimationController _drop = AnimationController(vsync: this);
+  late final AnimationController _drop = AnimationController(
+    vsync: this,
+    animationBehavior: ReduceMotion.behavior,
+  );
 
   /// The list's way down on Glide, and back up on Settle.
   late final Animation<double> _fall = CurvedAnimation(

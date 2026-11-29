@@ -59,10 +59,18 @@ class _AppShellState extends ConsumerState<AppShell> {
   }
 
   /// Another tab switches to it. The current tab goes back to its root
-  /// screen and its list goes back to the top (TabBar README).
+  /// screen and its list goes back to the top (TabBar README): the router's
+  /// screens above the root, and a page an event card opened over it
+  /// (Motion 14's `CardOpenRoute`), which sits on the tab's navigator
+  /// outside the router.
   void _select(int index) {
     final shell = widget.shell;
     final again = index == shell.currentIndex;
+    if (again) {
+      shell.route.branches[index].navigatorKey.currentState?.popUntil(
+        (route) => route.settings is Page,
+      );
+    }
     shell.goBranch(index, initialLocation: again);
     if (!again) return;
     scrollTabToTop(

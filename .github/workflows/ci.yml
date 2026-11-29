@@ -52,10 +52,22 @@ jobs:
       - run: python3 scripts/selftest.py
       - run: python3 scripts/check_all.py
 
+  # The Flutter tests are split four ways, one runner each, so a run takes
+  # about a quarter of the time (Caleb, Nov 29: the full suite had grown to
+  # half an hour on one machine). Analyze and the docs-only tests run once,
+  # on the first part. A part that fails doesn't stop the others.
   flutter:
-    name: Analyze and test
+    name: Analyze and test (part ${{ matrix.part }} of 4)
     needs: changes
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: 1, shard: 0 }
+          - { part: 2, shard: 1 }
+          - { part: 3, shard: 2 }
+          - { part: 4, shard: 3 }
     steps:
       - uses: actions/checkout@v4
       - id: has
@@ -67,12 +79,12 @@ jobs:
           cache: true
       - if: steps.has.outputs.app == 'true'
         run: flutter pub get
-      - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
+      - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' && matrix.part == 1
         run: flutter analyze
       - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
-        run: flutter test
+        run: flutter test --total-shards 4 --shard-index ${{ matrix.shard }}
       - name: Only the tests that read the docs
-        if: steps.has.outputs.app == 'true' && needs.changes.outputs.code != 'true'
+        if: steps.has.outputs.app == 'true' && needs.changes.outputs.code != 'true' && matrix.part == 1
         shell: bash
         run: |
           tests=()

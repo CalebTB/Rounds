@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../../theme/theme.dart';
+import 'kept_animations.dart';
 
 /// The tab bodies, one shown at a time, crossfading in `durationFast` when
 /// the current tab changes. Nothing slides (Motion 9; TabBar README).
@@ -35,7 +36,7 @@ class _TabLayer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedOpacity(
+    return KeptOpacity(
       opacity: current ? 1 : 0,
       duration: AppDurations.durationFast,
       curve: AppEasing.easeSettle,

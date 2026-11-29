@@ -1,0 +1,39 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../widgets/motion/keeps_motion_length.dart';
+
+/// Motion 10's push for a route: the theme's push (`appPageTransitions`),
+/// as a Material page draws it, on a route that keeps its length with the
+/// phone's own Reduce Motion on (Sprint 2, decision 24). A plain
+/// `GoRoute.builder` makes a Material page whose crossfade Flutter would
+/// cut to a twentieth.
+PushPage<void> pushPage(GoRouterState state, Widget child) =>
+    PushPage<void>(key: state.pageKey, name: state.name, child: child);
+
+/// A Material page whose route keeps its length (`KeepsMotionLength`).
+class PushPage<T> extends MaterialPage<T> {
+  const PushPage({super.key, super.name, required super.child});
+
+  @override
+  Route<T> createRoute(BuildContext context) => _PushRoute<T>(this);
+}
+
+class _PushRoute<T> extends PageRoute<T>
+    with MaterialRouteTransitionMixin<T>, KeepsMotionLength<T> {
+  _PushRoute(PushPage<T> page) : super(settings: page);
+
+  PushPage<T> get _page => settings as PushPage<T>;
+
+  @override
+  Widget buildContent(BuildContext context) => _page.child;
+
+  @override
+  bool get maintainState => _page.maintainState;
+
+  @override
+  bool get fullscreenDialog => _page.fullscreenDialog;
+
+  @override
+  String get debugLabel => '${super.debugLabel}(${_page.name})';
+}

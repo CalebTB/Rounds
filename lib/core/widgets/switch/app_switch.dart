@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../motion/kept_switcher.dart';
 import '../motion/pressable.dart';
 import '../motion/reduce_motion.dart';
 
@@ -38,6 +39,7 @@ class _AppSwitchState extends State<AppSwitch>
   // token for both is durationFast.
   late final AnimationController _run = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: AppDurations.durationFast,
     value: 1,
   );
@@ -94,7 +96,7 @@ class _AppSwitchState extends State<AppSwitch>
     final Widget face;
     if (ReduceMotion.isOn(context)) {
       final fade = MotionPlan.fade;
-      face = AnimatedSwitcher(
+      face = KeptSwitcher(
         duration: fade.duration,
         switchInCurve: fade.curve,
         switchOutCurve: fade.curve,

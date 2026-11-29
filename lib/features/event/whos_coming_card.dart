@@ -1,0 +1,69 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_group.dart';
+import 'coming_faces.dart';
+import 'event_view.dart';
+
+/// Who's coming (MvpEvent): a section card with the faces of those going
+/// and the counts, "8 going · 1 maybe · 1 no reply". The faces lead and
+/// the counts sit at the end of the row, or at its start with nobody
+/// going; once the counts no longer fit
+/// beside the faces, at a large text size or with many faces, they go
+/// under them, at the start.
+///
+/// When you answer, your face joins and the counts tick (Motion 5,
+/// `ComingFaces` and `TickIn`). See all waits for the guest list
+/// (Sprint 2's "Not yet").
+class WhosComingCard extends StatelessWidget {
+  const WhosComingCard({super.key, required this.view});
+
+  final EventView view;
+
+  static AvatarPerson _person(CrewMember member) => (
+    name: member.firstName,
+    color: AvatarColor.forJoinOrder(member.joinOrder),
+    photo: null,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final strings = AppLocalizations.of(context);
+    final counts = strings.eventCounts(
+      view.goingCount,
+      view.maybeCount,
+      view.noReplyCount,
+    );
+    final me = view.me;
+    return AppSectionCard(
+      title: strings.eventWhosComing,
+      child: Wrap(
+        // The counts sit at the end beside faces, and at the start with
+        // nobody going. They move as they tick, so the move doesn't show.
+        alignment: view.goingCount == 0
+            ? WrapAlignment.start
+            : WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        runSpacing: AppSpacing.space2,
+        children: [
+          ComingFaces(
+            you: me == null ? null : _person(me),
+            youreGoing: view.youreGoing,
+            others: [for (final member in view.othersGoing) _person(member)],
+            semanticLabel: counts,
+          ),
+          TickIn(
+            value: counts,
+            child: Text(
+              counts,
+              style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

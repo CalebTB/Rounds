@@ -1,5 +1,10 @@
 # Test settings for `flutter test`.
 
+# A test that runs longer than this fails, naming itself, instead of hanging
+# the whole run (Caleb, Nov 29: a stuck run had been going 1.5 hours). A test
+# that truly needs longer says so with its own `timeout:`.
+timeout: 2m
+
 tags:
   # Tests that talk to the local Supabase stack (supabase start), through
   # the real SupabaseClient. CI's Flutter job has no Supabase, so a plain

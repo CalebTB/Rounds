@@ -1,0 +1,199 @@
+import 'dart:async';
+import 'dart:ui' show lerpDouble;
+
+import 'package:flutter/semantics.dart' show SemanticsRole;
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/theme.dart';
+import '../motion/reduce_motion.dart';
+import 'choice_segment.dart';
+import 'choice_track.dart';
+
+/// One answer a choice offers: the [value] it records and the word or two
+/// on it ("Going"), from the strings file.
+@immutable
+class AppChoiceOption<T> {
+  const AppChoiceOption({required this.value, required this.label});
+
+  final T value;
+  final String label;
+}
+
+/// A choice that records an answer, such as the RSVP: Going, Maybe, Can't
+/// go (SegmentedControl README, Choice). Two to four [options] side by
+/// side in equal widths on a `surface` track with `radius-md` and the
+/// `outline` edge; the picked one is `plum` with `on-plum` words. Until the
+/// viewer has answered, [picked] is null and nothing is picked.
+///
+/// Once a label stops fitting its share at a large text size, the options
+/// stack as the rows of a list instead of the text shrinking
+/// (`ChoiceTrack`).
+///
+/// It moves as Motion 5 · RSVP pick draws it: the option pressed squeezes;
+/// under a first answer the plum pops in, and a changed answer slides it
+/// across, both on `easePop` in `durationFast`. With Reduce Motion on the
+/// plum crossfades from one option to the other instead. Every pick gives
+/// a light haptic, the same for each answer.
+///
+/// The caller owns the answer. A tap on an option not already picked calls
+/// [onPicked] at once; pass that option back as [picked] straight away, so
+/// it moves the moment it is tapped, and save behind it. If the save
+/// fails, pass the old answer back, null included, and the plum goes back
+/// the way any change goes (decision 4). A tap on the picked option does
+/// nothing.
+///
+/// A screen reader hears it as Cupertino's segmented control is heard: a
+/// radio group named [semanticLabel] ("Your RSVP"), where exactly one
+/// answer can be picked, holding one button per option, the picked one
+/// "selected".
+class AppChoice<T> extends StatefulWidget {
+  const AppChoice({
+    super.key,
+    required this.options,
+    required this.picked,
+    required this.onPicked,
+    required this.semanticLabel,
+  });
+
+  final List<AppChoiceOption<T>> options;
+  final T? picked;
+  final ValueChanged<T> onPicked;
+  final String semanticLabel;
+
+  @override
+  State<AppChoice<T>> createState() => _AppChoiceState<T>();
+}
+
+class _AppChoiceState<T> extends State<AppChoice<T>>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _run = AnimationController(
+    vsync: this,
+    animationBehavior: ReduceMotion.behavior,
+    duration: AppDurations.durationFast,
+    value: 1,
+  );
+
+  // Where the plum is coming from and going to, in options (0 the first),
+  // how much it shows (0 to 1), and the scale it starts at. A change in
+  // the middle of a motion starts from where the plum is.
+  late double _fromAt;
+  late double _toAt;
+  late double _fromShown;
+  late double _toShown;
+  double _fromScale = 1;
+
+  double get _at =>
+      lerpDouble(_fromAt, _toAt, AppEasing.easePop.transform(_run.value))!;
+
+  double get _shown => lerpDouble(
+    _fromShown,
+    _toShown,
+    AppEasing.easeSettle.transform(_run.value),
+  )!.clamp(0.0, 1.0);
+
+  double get _scale =>
+      lerpDouble(_fromScale, 1, AppEasing.easePop.transform(_run.value))!;
+
+  int? _indexOf(T? value) {
+    if (value == null) return null;
+    final index = widget.options.indexWhere((option) => option.value == value);
+    return index < 0 ? null : index;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    assert(
+      widget.options.length >= 2 && widget.options.length <= 4,
+      'a choice offers two to four options',
+    );
+    final picked = _indexOf(widget.picked);
+    _fromAt = _toAt = (picked ?? 0).toDouble();
+    _fromShown = _toShown = picked == null ? 0 : 1;
+  }
+
+  @override
+  void didUpdateWidget(AppChoice<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final was = _toShown > 0 ? _toAt : null;
+    final now = _indexOf(widget.picked);
+    if (now?.toDouble() == was) return;
+    final at = _at;
+    final shown = _shown;
+    final scale = _scale;
+    if (now == null) {
+      // Back to no answer: the plum fades where it is.
+      _fromAt = _toAt = at;
+      _toShown = 0;
+      _fromScale = scale;
+    } else if (was == null) {
+      // A first answer: the plum pops in under it.
+      _fromAt = _toAt = now.toDouble();
+      _toShown = 1;
+      _fromScale = MotionAmounts.choicePopFrom;
+    } else {
+      // A changed answer: the plum slides across.
+      _fromAt = at;
+      _toAt = now.toDouble();
+      _toShown = 1;
+      _fromScale = scale;
+    }
+    _fromShown = shown;
+    _run.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _run.dispose();
+    super.dispose();
+  }
+
+  void _pick(T value) {
+    if (value == widget.picked) return;
+    unawaited(HapticFeedback.lightImpact());
+    widget.onPicked(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final crossfade = ReduceMotion.isOn(context);
+    final options = [
+      for (final option in widget.options)
+        ChoiceSegment(
+          label: option.label,
+          picked: option.value == widget.picked,
+          fills: crossfade,
+          onTap: () => _pick(option.value),
+        ),
+    ];
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      role: SemanticsRole.radioGroup,
+      label: widget.semanticLabel,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(AppRadii.radiusMd),
+          border: Border.all(color: c.outline),
+        ),
+        child: AnimatedBuilder(
+          animation: _run,
+          builder: (context, _) => ChoiceTrack(
+            pillAt: _at,
+            // With Reduce Motion on each option fades its own plum.
+            pillOpacity: crossfade ? 0 : _shown,
+            pillScale: _scale,
+            pillColor: c.plum,
+            pillRadius: AppRadii.radiusSm,
+            padding: AppSpacing.space1,
+            gap: AppSpacing.space1,
+            options: options,
+          ),
+        ),
+      ),
+    );
+  }
+}

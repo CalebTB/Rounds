@@ -19,18 +19,30 @@ import 'measured_height.dart';
 /// (a long label at the largest text on a small phone, or with the
 /// keyboard up), it gives way: it goes after the content, at the bottom
 /// while there is room, and scrolls with it, so the fields keep theirs.
+///
+/// A form outside the setup steps passes its own board's [margin] and
+/// [actionGap]: MvpCreate's are `space-4` and `space-3`.
 class PinnedActionBody extends StatefulWidget {
   const PinnedActionBody({
     super.key,
     required this.content,
     required this.action,
+    this.margin = AppSpacing.space6,
+    this.actionGap = AppSpacing.space4,
   });
 
   /// What scrolls: a column that doesn't scroll by itself.
   final Widget content;
 
-  /// The main button, a large `AppButton`.
+  /// The main button, a large `AppButton`, with any line under it that
+  /// says why it can't be pressed yet (MvpCreateEmpty).
   final Widget action;
+
+  /// The side margin of the content and the button.
+  final double margin;
+
+  /// Between the content and the button's bar.
+  final double actionGap;
 
   @override
   State<PinnedActionBody> createState() => _PinnedActionBodyState();
@@ -80,7 +92,11 @@ class _PinnedActionBodyState extends State<PinnedActionBody> {
         final bar = MeasuredHeight(
           key: _bar,
           onHeight: _measured,
-          child: _ActionBar(child: widget.action),
+          child: _ActionBar(
+            margin: widget.margin,
+            gap: widget.actionGap,
+            child: widget.action,
+          ),
         );
         final scroll = MediaQuery.removePadding(
           context: context,
@@ -92,10 +108,10 @@ class _PinnedActionBodyState extends State<PinnedActionBody> {
             child: CustomScrollView(
               slivers: [
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.space6,
+                  padding: EdgeInsets.fromLTRB(
+                    widget.margin,
                     AppSpacing.space3,
-                    AppSpacing.space6,
+                    widget.margin,
                     AppSpacing.space6,
                   ),
                   sliver: SliverToBoxAdapter(
@@ -156,12 +172,18 @@ class _PinnedBar extends MultiChildLayoutDelegate {
   bool shouldRelayout(_PinnedBar oldDelegate) => false;
 }
 
-/// The button's place: `space-6` from the sides and `space-4` under the
+/// The button's place: [margin] from the sides and [gap] under the
 /// content, then the bottom safe area, never less than `space-4` from the
 /// screen's edge or the keyboard.
 class _ActionBar extends StatelessWidget {
-  const _ActionBar({required this.child});
+  const _ActionBar({
+    required this.margin,
+    required this.gap,
+    required this.child,
+  });
 
+  final double margin;
+  final double gap;
   final Widget child;
 
   @override
@@ -170,12 +192,7 @@ class _ActionBar extends StatelessWidget {
       top: false,
       minimum: const EdgeInsets.only(bottom: AppSpacing.space4),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.space6,
-          AppSpacing.space4,
-          AppSpacing.space6,
-          0,
-        ),
+        padding: EdgeInsets.fromLTRB(margin, gap, margin, 0),
         child: _Width(child: child),
       ),
     );

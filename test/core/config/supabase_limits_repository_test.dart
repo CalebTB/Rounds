@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/name_limits.dart';
 import 'package:rounds/core/config/supabase_limits_repository.dart';
 
@@ -40,6 +41,49 @@ void main() {
     );
     await expectLater(
       SupabaseLimitsRepository(server.client).nameLimits(),
+      throwsStateError,
+    );
+  });
+
+  test('reads the four event limits from app_config', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'event_title_max_length', 'value': 60},
+        {'key': 'place_name_max_length', 'value': 61},
+        {'key': 'address_max_length', 'value': 200},
+        {'key': 'event_note_max_length', 'value': 500},
+      ],
+    );
+
+    final limits = await SupabaseLimitsRepository(server.client).eventLimits();
+
+    expect(
+      limits,
+      const EventLimits(title: 60, placeName: 61, address: 200, note: 500),
+    );
+    final request = server.seen.single;
+    expect(request.target, 'app_config');
+    expect(request.query['select'], 'key,value');
+    expect(
+      request.query['key'],
+      'in.("event_title_max_length","place_name_max_length",'
+      '"address_max_length","event_note_max_length")',
+    );
+  });
+
+  test('a missing event limit is an error, never a number made up '
+      'here', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'event_title_max_length', 'value': 60},
+        {'key': 'place_name_max_length', 'value': 60},
+        {'key': 'address_max_length', 'value': 200},
+      ],
+    );
+    await expectLater(
+      SupabaseLimitsRepository(server.client).eventLimits(),
       throwsStateError,
     );
   });

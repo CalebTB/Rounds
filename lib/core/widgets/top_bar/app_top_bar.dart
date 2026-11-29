@@ -4,6 +4,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
 import '../brand/brand_lockup.dart';
 import '../steps/step_dots.dart';
+import 'form_bar_row.dart';
 import 'top_bar_back.dart';
 import 'top_bar_back_arrow.dart';
 import 'top_bar_text_button.dart';
@@ -64,13 +65,16 @@ class AppTopBar extends StatelessWidget {
 
   /// A form or sheet: Cancel, the title in the middle, and the confirming
   /// action. A null [onAction] shows it `text-subtle` until the form can be
-  /// saved.
+  /// saved. With no [actionLabel] the right side is empty and the title
+  /// stays in the middle, as MvpCreate draws it, its main button pinned
+  /// at the bottom instead. At large text sizes the title goes under
+  /// Cancel rather than break a word (`FormBarRow`).
   const AppTopBar.form({
     super.key,
     required String this.title,
     required VoidCallback this.onCancel,
-    required String this.actionLabel,
-    required this.onAction,
+    this.actionLabel,
+    this.onAction,
   }) : _form = _Form.form,
        actions = const [],
        onBack = null,
@@ -191,37 +195,23 @@ class AppTopBar extends StatelessWidget {
           ],
         );
       case _Form.form:
-        return Row(
-          children: [
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TopBarTextButton.cancel(
-                  label: AppLocalizations.of(context).topBarCancel,
-                  onTap: onCancel,
-                ),
-              ),
+        final action = actionLabel;
+        return FormBarRow(
+          start: TopBarTextButton.cancel(
+            label: AppLocalizations.of(context).topBarCancel,
+            onTap: onCancel,
+          ),
+          title: Semantics(
+            header: true,
+            child: Text(
+              title!,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.headline.copyWith(color: c.text),
             ),
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(
-                  title!,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.headline.copyWith(color: c.text),
-                ),
-              ),
-            ),
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TopBarTextButton.confirm(
-                  label: actionLabel!,
-                  onTap: onAction,
-                ),
-              ),
-            ),
-          ],
+          ),
+          end: action == null
+              ? null
+              : TopBarTextButton.confirm(label: action, onTap: onAction),
         );
     }
   }

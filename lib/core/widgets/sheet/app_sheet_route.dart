@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../motion/keeps_motion_length.dart';
 import '../motion/reduce_motion.dart';
 import 'app_sheet_panel.dart';
 
@@ -35,7 +36,7 @@ Future<T?> showAppSheet<T>({
 }
 
 /// The route behind [showAppSheet].
-class AppSheetRoute<T> extends PopupRoute<T> {
+class AppSheetRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
   AppSheetRoute({
     required this.title,
     required this.subtitle,

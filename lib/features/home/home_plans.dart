@@ -1,0 +1,96 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/clock/clock_provider.dart';
+import '../../core/clock/phone_today.dart';
+import '../../core/clock/time_zone_provider.dart';
+import '../../core/navigation/app_routes.dart';
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../crew/crew_group.dart';
+import '../events/event_card_opener.dart';
+import '../events/event_navigation.dart';
+import '../events/event_summary.dart';
+import '../events/going_members.dart';
+import '../events/no_plans_state.dart';
+import 'home_load.dart';
+import 'new_group_home.dart';
+import 'new_group_progress.dart';
+import 'up_next_card.dart';
+
+/// Home under its large title, in the [shape] its reads landed in:
+///
+/// - a group with no event yet: the group card and the two Get started
+///   steps (`NewGroupHome`), until the first event exists;
+/// - then the soonest upcoming event as Up next (MvpHome, which December
+///   builds Up next only: Coming up, the birthday row and Balances come
+///   with their sprints);
+/// - and once every event is over, the Events tab's "No plans yet" with
+///   Start an event (Sprint 2, decision 9). Centre it under the title.
+///
+/// On the first arrival ([arriving]) its blocks rise in after [wait]
+/// (Motion 23; `ArrivalSchedule`).
+class HomePlans extends ConsumerWidget {
+  const HomePlans({
+    super.key,
+    required this.shape,
+    required this.group,
+    required this.personId,
+    required this.upcoming,
+    required this.arriving,
+    this.wait = Duration.zero,
+  });
+
+  final HomeShape shape;
+  final CrewGroup group;
+  final String personId;
+
+  /// In the order they happen; the first is Up next.
+  final List<EventSummary> upcoming;
+  final bool arriving;
+  final Duration wait;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    switch (shape) {
+      case HomeShape.newGroup:
+        return NewGroupHome(
+          progress: NewGroupProgress.of(group, personId),
+          arriving: arriving,
+          wait: wait,
+        );
+      case HomeShape.upNext:
+        final soonest = upcoming.first;
+        final zone = ref.watch(phoneTimeZoneProvider);
+        // Read here: the card is built again outside this build, for the
+        // copy that fades as it grows into its page.
+        final today = PhoneToday.of(ref.watch(clockProvider), zone).day;
+        final going = goingMembers(soonest, group);
+        return RiseIn(
+          after: wait,
+          play: arriving,
+          child: EventCardOpener(
+            tabRoot: AppRoutes.home,
+            eventId: soonest.event.id,
+            radius: AppRadii.radiusLg,
+            card: (context, open) => UpNextCard(
+              summary: soonest,
+              going: going,
+              today: today,
+              zone: zone,
+              onOpen: open,
+            ),
+          ),
+        );
+      case HomeShape.allOver:
+        return RiseIn(
+          after: wait,
+          play: arriving,
+          child: NoPlansState(
+            groupName: group.name,
+            onStart: () => openNewEvent(context),
+          ),
+        );
+    }
+  }
+}

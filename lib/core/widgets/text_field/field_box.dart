@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../layout/text_and_end.dart';
+import '../motion/kept_tween.dart';
 import 'field_label.dart';
 
 /// The box every field draws (TextField README): `surface`, `radius-md`,
@@ -13,6 +15,12 @@ import 'field_label.dart';
 /// otherwise the label rests in the middle in `body`. The two faces
 /// crossfade; the label never changes size. A typed field and a picked
 /// field both use it, so they look the same side by side.
+///
+/// [trailing], such as the chevron of a field that opens a sheet (MvpCreate's
+/// Where), sits at the end, `space-3` from the words, as the board draws
+/// it. Once a word of the label or the value would not fit beside it, at
+/// the largest text on a small phone, it goes under them, at the end
+/// (`TextAndEnd`), so the word isn't broken.
 class FieldBox extends StatelessWidget {
   const FieldBox({
     super.key,
@@ -22,6 +30,7 @@ class FieldBox extends StatelessWidget {
     required this.focused,
     required this.hasError,
     required this.enabled,
+    this.trailing,
   });
 
   final String label;
@@ -32,6 +41,7 @@ class FieldBox extends StatelessWidget {
   final bool focused;
   final bool hasError;
   final bool enabled;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -45,25 +55,10 @@ class FieldBox extends StatelessWidget {
         : c.fill;
     final radius = BorderRadius.circular(AppRadii.radiusMd);
     final labelInk = c.textSubtle;
-    return AnimatedContainer(
-      duration: AppDurations.durationFast,
-      curve: AppEasing.easeSettle,
-      constraints: const BoxConstraints(minHeight: AppSizes.fieldMin),
-      alignment: AlignmentDirectional.centerStart,
-      // MvpProfile and MvpGroup pad every field `space-2` top and bottom.
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.space4,
-        vertical: AppSpacing.space2,
-      ),
-      decoration: BoxDecoration(
-        color: enabled ? c.surface : c.fill,
-        borderRadius: radius,
-      ),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: radius,
-        border: Border.all(color: ring, width: Hairlines.ring),
-      ),
-      child: Stack(
+    // The ground and the ring change on `KeptTween`s, which keep their
+    // length with the phone's own Reduce Motion on (decision 24).
+    final words = _withTrailing(
+      Stack(
         alignment: AlignmentDirectional.centerStart,
         children: [
           Column(
@@ -87,6 +82,44 @@ class FieldBox extends StatelessWidget {
           ),
         ],
       ),
+    );
+    return KeptTween<Color?>(
+      tween: ColorTween(end: enabled ? c.surface : c.fill),
+      duration: AppDurations.durationFast,
+      curve: AppEasing.easeSettle,
+      child: words,
+      builder: (context, ground, words) => KeptTween<Color?>(
+        tween: ColorTween(end: ring),
+        duration: AppDurations.durationFast,
+        curve: AppEasing.easeSettle,
+        child: words,
+        builder: (context, ringNow, words) => Container(
+          constraints: const BoxConstraints(minHeight: AppSizes.fieldMin),
+          alignment: AlignmentDirectional.centerStart,
+          // MvpProfile and MvpGroup pad every field `space-2` top and bottom.
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.space4,
+            vertical: AppSpacing.space2,
+          ),
+          decoration: BoxDecoration(color: ground, borderRadius: radius),
+          foregroundDecoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(color: ringNow!, width: Hairlines.ring),
+          ),
+          child: words,
+        ),
+      ),
+    );
+  }
+
+  Widget _withTrailing(Widget words) {
+    final end = trailing;
+    if (end == null) return words;
+    return TextAndEnd(
+      text: words,
+      end: end,
+      endMaxShare: null,
+      underAtEnd: true,
     );
   }
 }

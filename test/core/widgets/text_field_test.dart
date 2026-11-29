@@ -6,11 +6,16 @@ import 'package:rounds/core/widgets/widgets.dart';
 
 import 'harness.dart';
 
-Color ringOf(WidgetTester tester) {
-  final box = tester.widget<AnimatedContainer>(find.byType(AnimatedContainer));
-  final border = (box.foregroundDecoration! as BoxDecoration).border! as Border;
-  return border.top.color;
-}
+/// The colour the field's ring is on its way to, as it changes in
+/// `durationFast`: the inner of the box's two colour tweens (the outer is
+/// its ground).
+Color ringOf(WidgetTester tester) => tester
+    .widgetList<KeptTween<Color?>>(
+      find.byWidgetPredicate((widget) => widget is KeptTween<Color?>),
+    )
+    .last
+    .tween
+    .end!;
 
 bool floated(WidgetTester tester) {
   final faces = tester.widgetList<FieldLabelFace>(find.byType(FieldLabelFace));
@@ -26,7 +31,7 @@ void main() {
     expect(ringOf(tester), colors.fill);
     expect(floated(tester), isFalse);
     expect(
-      tester.getSize(find.byType(AnimatedContainer)).height,
+      tester.getSize(fieldBoxFinder).height,
       greaterThanOrEqualTo(AppSizes.fieldMin),
     );
   });
@@ -101,7 +106,7 @@ void main() {
         .map((text) => text.style!.fontSize)
         .toList();
     expect(during, before);
-    expect(find.byType(AnimatedScale), findsNothing);
+    expect(find.byType(KeptScale), findsNothing);
   });
 
   for (final width in [smallPhone, largePhone]) {
@@ -123,3 +128,8 @@ void main() {
     });
   }
 }
+
+/// The field's box: the one with the ring drawn over it.
+final Finder fieldBoxFinder = find.byWidgetPredicate(
+  (widget) => widget is Container && widget.foregroundDecoration != null,
+);

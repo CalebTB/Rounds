@@ -75,11 +75,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your group and its next event will show up here.';
 
   @override
-  String get eventsEmptyTitle => 'No events yet';
+  String get eventsEmptyTitle => 'No plans yet';
 
   @override
-  String get eventsEmptyMessage =>
-      'Events you’re invited to will show up here.';
+  String eventsEmptyMessage(String groupName) {
+    return 'Start something and everyone in $groupName gets the invite.';
+  }
 
   @override
   String get crewEmptyTitle => 'No crew yet';
@@ -143,6 +144,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthPickerDone => 'Done';
+
+  @override
+  String get wheelPreviousField => 'Previous field';
+
+  @override
+  String get wheelNextField => 'Next field';
+
+  @override
+  String get wheelMonthLabel => 'Month';
+
+  @override
+  String get wheelDayLabel => 'Day';
+
+  @override
+  String get wheelYearLabel => 'Year';
+
+  @override
+  String get wheelNoYear => 'No year';
+
+  @override
+  String get wheelHourLabel => 'Hour';
+
+  @override
+  String get wheelMinuteLabel => 'Minute';
+
+  @override
+  String get wheelPeriodLabel => 'AM or PM';
 
   @override
   String get setupFailedTitle => 'Couldn’t load your account';
@@ -480,9 +508,356 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeLoadFailedTitle => 'Couldn’t load your group';
+  String get homeLoadFailedTitle => 'Couldn’t load your plans';
 
   @override
   String get homeLoadFailedMessage =>
       'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get homeLoadingLabel => 'Loading your plans';
+
+  @override
+  String get homeUpNext => 'Up next';
+
+  @override
+  String get eventsNewEvent => 'New event';
+
+  @override
+  String get eventsStartEvent => 'Start an event';
+
+  @override
+  String get eventsThisWeek => 'This week';
+
+  @override
+  String eventsMonth(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.MMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String eventsMonthOfYear(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String get eventsLoadFailedTitle => 'Couldn’t load your events';
+
+  @override
+  String get eventsLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get eventsLoadingLabel => 'Loading your events';
+
+  @override
+  String eventGoingCount(int count) {
+    return '$count going';
+  }
+
+  @override
+  String eventDetailsTwo(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String eventDetailsThree(String first, String second, String third) {
+    return '$first · $second · $third';
+  }
+
+  @override
+  String eventCardDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMMEEEEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get eventChipGoing => 'Going';
+
+  @override
+  String get eventChipMaybe => 'Maybe';
+
+  @override
+  String get eventChipCantGo => 'Can’t go';
+
+  @override
+  String get eventChipReply => 'Reply';
+
+  @override
+  String get eventMoreOptions => 'More options';
+
+  @override
+  String eventDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String eventDayAndTime(DateTime day, String time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString · $time';
+  }
+
+  @override
+  String eventTimeOnTheHour(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat('h a', localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String eventTimeWithMinutes(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'h:mm a',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String eventTime24Hour(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String eventHostedBy(String name) {
+    return 'Hosted by $name';
+  }
+
+  @override
+  String get eventYoureHosting => 'You’re hosting';
+
+  @override
+  String eventNote(String note) {
+    return '“$note”';
+  }
+
+  @override
+  String get eventWhosComing => 'Who’s coming';
+
+  @override
+  String eventCounts(int going, int maybe, int noReply) {
+    return '$going going · $maybe maybe · $noReply no reply';
+  }
+
+  @override
+  String get eventRsvpLabel => 'Your RSVP';
+
+  @override
+  String get eventRsvpGoing => 'Going';
+
+  @override
+  String get eventRsvpMaybe => 'Maybe';
+
+  @override
+  String get eventRsvpCantGo => 'Can’t go';
+
+  @override
+  String get eventRsvpFailed =>
+      'Couldn’t save your RSVP. Check your connection and try again.';
+
+  @override
+  String eventMenuSubtitle(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString · You’re hosting';
+  }
+
+  @override
+  String get eventMenuEdit => 'Edit event';
+
+  @override
+  String get eventLoadFailedTitle => 'Couldn’t load this event';
+
+  @override
+  String get eventLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get eventNotFoundTitle => 'Couldn’t find this event';
+
+  @override
+  String get eventNotFoundMessage =>
+      'It may be for a group you’re not in any more.';
+
+  @override
+  String eventNotFoundBack(String screen) {
+    return 'Back to $screen';
+  }
+
+  @override
+  String get eventFormNewTitle => 'New event';
+
+  @override
+  String get eventFormEditTitle => 'Edit event';
+
+  @override
+  String get eventFormNameLabel => 'Event name';
+
+  @override
+  String get eventFormDateLabel => 'Date';
+
+  @override
+  String get eventFormPickADay => 'Pick a day';
+
+  @override
+  String eventFormDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String eventFormDayOtherYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get eventFormTimeLabel => 'Time';
+
+  @override
+  String get eventFormAddATime => 'Add a time';
+
+  @override
+  String eventFormTime(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat(
+      'h:mm a',
+      localeName,
+    );
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String eventFormTime24Hour(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return '$timeString';
+  }
+
+  @override
+  String get eventFormClearTime => 'Clear the time';
+
+  @override
+  String get eventFormWhereLabel => 'Where';
+
+  @override
+  String get eventFormWhereTitle => 'Where is it?';
+
+  @override
+  String get eventFormPlaceNameLabel => 'Place name';
+
+  @override
+  String get eventFormAddressLabel => 'Address';
+
+  @override
+  String get eventFormWhereDone => 'Done';
+
+  @override
+  String get eventFormNoteLabel => 'Note to guests';
+
+  @override
+  String get eventFormAddHeading => 'Add to this event';
+
+  @override
+  String get eventFormSecretSanta => 'Secret Santa';
+
+  @override
+  String get eventFormSecretSantaNote => 'Draw names and set a budget.';
+
+  @override
+  String eventFormSendTo(String groupName) {
+    return 'Send to $groupName';
+  }
+
+  @override
+  String get eventFormSend => 'Send';
+
+  @override
+  String get eventFormSending => 'Sending';
+
+  @override
+  String get eventFormSendHint => 'Add a name and a day to send it.';
+
+  @override
+  String get eventFormSendFailed =>
+      'Couldn’t send the event. Check your connection and try again.';
+
+  @override
+  String get eventFormSave => 'Save changes';
+
+  @override
+  String get eventFormSaving => 'Saving';
+
+  @override
+  String get eventFormSaveHint => 'Add a name to save it.';
+
+  @override
+  String get eventFormSaveFailed =>
+      'Couldn’t save your changes. Check your connection and try again.';
+
+  @override
+  String get eventFormTextRefused =>
+      'Some of the text has characters that can’t be shown. Take them out and try again.';
+
+  @override
+  String get eventFormNotYours =>
+      'Couldn’t save your changes. Only the person who made this event can edit it.';
+
+  @override
+  String get eventFormLoadFailedTitle => 'Couldn’t load this event';
+
+  @override
+  String get eventFormLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get eventFormLoadingLabel => 'Loading the event';
+
+  @override
+  String get eventFormDiscardTitle => 'Discard this event?';
+
+  @override
+  String get eventFormDiscardNote => 'Nothing has been sent yet.';
+
+  @override
+  String get eventFormDiscardChangesTitle => 'Discard your changes?';
+
+  @override
+  String get eventFormDiscardChangesNote =>
+      'Friends still see the event as it was.';
+
+  @override
+  String get eventFormDiscard => 'Discard';
+
+  @override
+  String get eventFormKeepEditing => 'Keep editing';
+
+  @override
+  String get eventFormOnlyHost =>
+      'Only the person who made this event can edit it.';
 }

@@ -1,3 +1,4 @@
+import 'generated/app_sizes.dart';
 import 'generated/app_spacing.dart';
 
 /// The proportions and counts the component boards draw with, where no
@@ -34,10 +35,40 @@ abstract final class ComponentAmounts {
   /// `calc(var(--space-1) * 1.5)`). The current step is a `space-6` pill.
   static const double stepDot = AppSpacing.space1 * 1.5;
 
-  /// The iPhone month wheel shows up to this many rows at once (the
-  /// phone's own wheel shows five); fewer when a small phone at a large
-  /// text size has no room for them.
+  /// The iPhone wheels (month, date and time) show up to this many rows at
+  /// once (the phone's own wheel shows five); fewer when a small phone at
+  /// a large text size has no room for them.
   static const int wheelRows = 5;
+
+  /// The date and time wheels' text grows with the phone's text size up to
+  /// this much and no further, as iPhone's own wheels stop growing (Sprint
+  /// 1, decision 31). It is iPhone's largest text size before the
+  /// accessibility sizes, xxxLarge: body text at 23 pt against the default
+  /// 17. Past it, at about 3.1x, three columns can't sit side by side on
+  /// the smallest phone: "September" alone would be wider than the screen.
+  /// The fields the wheels fill in still grow with the text.
+  static const double wheelTextScaleMax = 23 / 17;
+
+  /// The event day wheel offers this year and this many years after it.
+  /// No board draws the wheel. A friend group plans a year or two ahead at
+  /// most, and a short year column is a short turn; Android's own date
+  /// picker stops at the same last day.
+  static const int eventYearsAhead = 5;
+
+  /// An open iPhone wheel takes at most this share of the screen's height.
+  /// It takes the keyboard's place, and iPhone's keyboard with its bar is
+  /// about 260 pt of the smallest phone's 568, under half. The form keeps
+  /// the rest, enough for the birthday's three fields above the wheel at
+  /// 2x text on the smallest phone; past it the wheel shows fewer rows.
+  static const double wheelMaxShare = 0.5;
+
+  /// Android's own date picker for an event grows its text to this much
+  /// and no further (Sprint 2, decision 21), below the wheels' cap.
+  /// Material gives the calendar's month 120 pt between its arrows on the
+  /// smallest phone, and "December 2026", which has no break in it, is
+  /// 145 pt at the wheels' cap: at 1.1x it is 118 pt, and holds. Android's
+  /// time picker keeps `wheelTextScaleMax`.
+  static const double androidDatePickerTextScaleMax = 1.1;
 
   /// The shares of the width Month, Day and Year take side by side
   /// (MvpProfile, `grid-template-columns: 2fr 1fr 1.4fr`).
@@ -63,4 +94,31 @@ abstract final class ComponentAmounts {
   /// text size; at the largest text on a small phone, or with the keyboard
   /// up, a button that tall would leave the fields no room.
   static const double pinnedActionMaxShare = 0.75;
+
+  /// A choice's segment, such as Going, is at least this tall inside its
+  /// track (MvpEvent and Motion 5, `min-height: calc(var(--button-md) -
+  /// var(--space-1))`): past the SegmentedControl README's 34, and with
+  /// the track's `space-1` padding the whole control is past `tap-min`.
+  static const double choiceSegmentMin = AppSizes.buttonMd - AppSpacing.space1;
+
+  /// A date tile's label is this many letters long: "THU", "NOV" (DateTile
+  /// README, "Uppercase, three letters"), so a region whose short month is
+  /// longer, such as the UK's "Sept", still reads "SEP".
+  static const int dateTileLabelLetters = 3;
+
+  /// Home's Up next card on its way: its three lines' blocks, Up next, the
+  /// title and the time and place, as shares of the words' width
+  /// (MvpHomeLoading, `width: 30%`, `62%` and `48%`)…
+  static const List<double> upNextSkeletonLineWidths = [0.30, 0.62, 0.48];
+
+  /// …and under them who is going and your answer's chip, as shares of the
+  /// card's inside (`width: 34%` and `22%`).
+  static const double upNextSkeletonGoingWidth = 0.34;
+  static const double upNextSkeletonChipWidth = 0.22;
+
+  /// Home's Up next draws at most this many faces of those going, and no
+  /// "+N" circle: the count beside them says how many (MvpHome, three faces
+  /// and "8 going"). The board wins over the Avatar README's four and "+N"
+  /// here.
+  static const int upNextFaces = 3;
 }

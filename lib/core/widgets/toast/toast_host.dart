@@ -52,15 +52,17 @@ class _ToastHostState extends State<ToastHost>
   // nearest tokens are durationBase and durationFast.
   late final AnimationController _place = AnimationController(
     vsync: this,
+    animationBehavior: ReduceMotion.behavior,
     duration: AppDurations.durationBase,
     reverseDuration: AppDurations.durationFast,
   );
 
   /// Runs over the toast's lifetime; when it completes the toast leaves.
-  late final AnimationController _life = AnimationController(vsync: this)
-    ..addStatusListener((status) {
-      if (status == AnimationStatus.completed) hide();
-    });
+  late final AnimationController _life =
+      AnimationController(vsync: this, animationBehavior: ReduceMotion.behavior)
+        ..addStatusListener((status) {
+          if (status == AnimationStatus.completed) hide();
+        });
 
   late final Animation<double> _timeLeft = ReverseAnimation(_life);
   final ValueNotifier<double> _dragged = ValueNotifier(0);

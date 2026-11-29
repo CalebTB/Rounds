@@ -11,8 +11,7 @@ import 'skeleton_row.dart';
 ///
 /// It shows nothing for its first 300 ms. Screen readers hear
 /// [semanticLabel] once ("Loading events"), or "Loading" without one, not
-/// once per row. It holds still for now; the pulse comes with the first
-/// screen that shows it.
+/// once per row. Its blocks pulse together (`SkeletonPulse`).
 class SkeletonList extends StatelessWidget {
   const SkeletonList({
     super.key,

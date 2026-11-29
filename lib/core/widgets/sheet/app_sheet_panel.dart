@@ -69,62 +69,72 @@ class AppSheetPanel extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const _Grabber(),
-                  Padding(
-                    // As every screen board that draws a sheet does:
-                    // `space-6` at the sides, `space-4` between grabber,
-                    // header and body.
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.space6,
-                      AppSpacing.space4,
-                      AppSpacing.space6,
-                      AppSpacing.space4,
-                    ),
-                    child: Row(
-                      spacing: AppSpacing.space3,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Semantics(
-                                header: true,
-                                child: Text(
-                                  title,
-                                  style: AppTextStyles.headline.copyWith(
-                                    color: c.text,
-                                  ),
-                                ),
-                              ),
-                              if (note != null)
-                                Text(
-                                  note,
-                                  style: AppTextStyles.footnote.copyWith(
-                                    color: c.textMuted,
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        AppIconButton(
-                          icon: AppIcons.close,
-                          semanticLabel: AppLocalizations.of(
-                            context,
-                          ).sheetClose,
-                          onPressed: onClose,
-                        ),
-                      ],
-                    ),
-                  ),
+                  // The header scrolls with the content once the two are
+                  // taller than the sheet may be, as a long title is at
+                  // the largest text on a small phone.
                   Flexible(
                     child: SingleChildScrollView(
                       // Clamping, so a sheet whose content fits can be
                       // dragged down from anywhere.
                       physics: const ClampingScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.space6,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Padding(
+                            // As every screen board that draws a sheet does:
+                            // `space-6` at the sides, `space-4` between grabber,
+                            // header and body.
+                            padding: const EdgeInsets.fromLTRB(
+                              AppSpacing.space6,
+                              AppSpacing.space4,
+                              AppSpacing.space6,
+                              AppSpacing.space4,
+                            ),
+                            child: Row(
+                              spacing: AppSpacing.space3,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Semantics(
+                                        header: true,
+                                        child: Text(
+                                          title,
+                                          style: AppTextStyles.headline
+                                              .copyWith(color: c.text),
+                                        ),
+                                      ),
+                                      if (note != null)
+                                        Text(
+                                          note,
+                                          style: AppTextStyles.footnote
+                                              .copyWith(color: c.textMuted),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                                AppIconButton(
+                                  icon: AppIcons.close,
+                                  semanticLabel: AppLocalizations.of(
+                                    context,
+                                  ).sheetClose,
+                                  onPressed: onClose,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.space6,
+                            ),
+                            child: child,
+                          ),
+                        ],
                       ),
-                      child: child,
                     ),
                   ),
                 ],

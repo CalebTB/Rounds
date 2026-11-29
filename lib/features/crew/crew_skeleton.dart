@@ -28,8 +28,7 @@ import 'crew_member_row.dart';
 /// phone, and on an everyday phone with Bold Text, and 196 against 140 on
 /// the largest.
 ///
-/// It holds still: the pulse comes with Home's loading board in Sprint 2
-/// (Sprint 1 note).
+/// Its blocks pulse together, as MvpHomeLoading's do (`SkeletonPulse`).
 class CrewSkeleton extends StatelessWidget {
   const CrewSkeleton({super.key});
 

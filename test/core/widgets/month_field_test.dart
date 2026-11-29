@@ -40,11 +40,16 @@ class _BirthdayState extends State<_Birthday> {
 bool floated(WidgetTester tester) =>
     tester.widgetList<FieldLabelFace>(find.byType(FieldLabelFace)).first.shown;
 
-Color ringOf(WidgetTester tester) {
-  final box = tester.widget<AnimatedContainer>(find.byType(AnimatedContainer));
-  final border = (box.foregroundDecoration! as BoxDecoration).border! as Border;
-  return border.top.color;
-}
+/// The colour the field's ring is on its way to, as it changes in
+/// `durationFast`: the inner of the box's two colour tweens (the outer is
+/// its ground).
+Color ringOf(WidgetTester tester) => tester
+    .widgetList<KeptTween<Color?>>(
+      find.byWidgetPredicate((widget) => widget is KeptTween<Color?>),
+    )
+    .last
+    .tween
+    .end!;
 
 void main() {
   setUp(changes.clear);
@@ -56,7 +61,7 @@ void main() {
     expect(floated(tester), isFalse);
     expect(ringOf(tester), colors.fill);
     expect(
-      tester.getSize(find.byType(AnimatedContainer)).height,
+      tester.getSize(fieldBoxFinder).height,
       greaterThanOrEqualTo(AppSizes.fieldMin),
     );
   });
@@ -244,3 +249,8 @@ void main() {
     });
   }
 }
+
+/// The field's box: the one with the ring drawn over it.
+final Finder fieldBoxFinder = find.byWidgetPredicate(
+  (widget) => widget is Container && widget.foregroundDecoration != null,
+);

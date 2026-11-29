@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
@@ -19,6 +20,7 @@ import 'package:rounds/features/home/step_marker.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/real_font.dart';
+import '../../support/router_path.dart';
 import 'home_support.dart';
 
 const AppColors colors = AppColors.light;
@@ -41,7 +43,7 @@ void main() {
   setUpAll(loadRoboto);
 
   testWidgets('just you: the card says so, step 1 asks you to invite, and '
-      'Start shows but is disabled (MvpHomeNew)', (tester) async {
+      'Start shows in fill (MvpHomeNew)', (tester) async {
     final semantics = tester.ensureSemantics();
     final auth = FakeAuth.signedInAs(sam);
     final world = groupOf(auth, [sam]);
@@ -64,13 +66,17 @@ void main() {
     expect(find.byType(AppAvatarStack), findsNothing);
     expect(onHome(strings.homeNewFootnoteJoined), findsNothing);
 
-    // No bell and no "+" yet (decision 8): only your avatar.
+    // The "+" for a new event, since Sprint 2 builds Create event (Sprint
+    // 1's decision 8 held it until then), and your avatar. No bell yet.
+    final icons = find.descendant(
+      of: find.byType(AppTopBar),
+      matching: find.byType(AppIconButton),
+    );
+    expect(icons, findsOneWidget);
+    expect(tester.widget<AppIconButton>(icons).icon, AppIcons.plus);
     expect(
-      find.descendant(
-        of: find.byType(AppTopBar),
-        matching: find.byType(AppIconButton),
-      ),
-      findsNothing,
+      tester.widget<AppIconButton>(icons).semanticLabel,
+      strings.eventsNewEvent,
     );
 
     // Step 1 is the plum 1 with the coral Invite; step 2 waits on fill.
@@ -83,10 +89,11 @@ void main() {
       ink: colors.onCoral,
     ));
 
-    // Start is disabled until Sprint 2 (decision 8), but keeps the board's
-    // colours (decision 19): fill with text, as MvpHomeNew draws it.
+    // Start can be tapped now that Create event is built (Sprint 1's
+    // decision 8 held it until Sprint 2), in the board's colours (decision
+    // 19): fill with text, as MvpHomeNew draws it.
     final start = buttonOf(tester, strings.homeNewStart);
-    expect(start.onPressed, isNull);
+    expect(start.onPressed, isNotNull);
     expect(start.tone, AppButtonTone.secondary);
     expect(paintOf(tester, strings.homeNewStart), (
       ground: colors.fill,
@@ -94,7 +101,7 @@ void main() {
     ));
     expect(
       tester.getSemantics(buttonNamed(strings.homeNewStart)),
-      isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
+      isSemantics(isButton: true, hasEnabledState: true, isEnabled: true),
     );
     semantics.dispose();
   });
@@ -141,18 +148,17 @@ void main() {
       ink: colors.text,
     ));
     // Start is the coral main action, as MvpHomeNewJoined draws it
-    // (decision 19), though it can't be tapped until Sprint 2. Screen
-    // readers hear it as disabled.
+    // (decision 19), and can be tapped since Sprint 2.
     final start = buttonOf(tester, strings.homeNewStart);
     expect(start.tone, AppButtonTone.accent);
-    expect(start.onPressed, isNull);
+    expect(start.onPressed, isNotNull);
     expect(paintOf(tester, strings.homeNewStart), (
       ground: colors.coral,
       ink: colors.onCoral,
     ));
     expect(
       tester.getSemantics(buttonNamed(strings.homeNewStart)),
-      isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
+      isSemantics(isButton: true, hasEnabledState: true, isEnabled: true),
     );
     semantics.dispose();
   });
@@ -198,13 +204,13 @@ void main() {
     expect(find.byType(InviteScreen), findsOneWidget);
   });
 
-  testWidgets('Start does nothing until Sprint 2', (tester) async {
+  testWidgets('Start opens Create event (Sprint 2)', (tester) async {
     final auth = FakeAuth.signedInAs(sam);
     await pumpApp(tester, auth: auth);
 
-    await tester.tap(buttonNamed(strings.homeNewStart), warnIfMissed: false);
+    await tester.tap(buttonNamed(strings.homeNewStart));
     await tester.pumpAndSettle();
-    expect(find.byType(HomeScreen).hitTestable(), findsOneWidget);
+    expect(routerPath(tester), AppRoutes.newEvent);
     expect(find.byType(InviteScreen), findsNothing);
   });
 
@@ -228,7 +234,7 @@ void main() {
 
     await tester.pump(LoadingTiming.quietFor);
     expect(tester.widget<Visibility>(quiet.first).visible, isTrue);
-    expect(find.bySemanticsLabel(strings.loadingLabel), findsOneWidget);
+    expect(find.bySemanticsLabel(strings.homeLoadingLabel), findsOneWidget);
     expect(onHome(usuals), findsNothing);
 
     world.crew.groupHold!.complete();

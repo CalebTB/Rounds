@@ -47,6 +47,30 @@ Finder get yearField => fieldLabelled(strings.profileYearLabel);
 Finder get monthField => find.byType(AppMonthField);
 Finder get continueButton => find.byType(AppButton);
 
+/// iPhone: the birthday field labelled [label], which opens the date wheel
+/// (decision 31).
+Finder pickerLabelled(String label) =>
+    find.widgetWithText(AppPickerField, label).first;
+
+Finder get monthPicker => pickerLabelled(strings.profileMonthLabel);
+Finder get dayPicker => pickerLabelled(strings.profileDayLabel);
+Finder get yearPicker => pickerLabelled(strings.profileYearLabel);
+
+/// What the iPhone birthday field [field] shows, or null for nothing yet.
+String? valueIn(WidgetTester tester, Finder field) =>
+    tester.widget<AppPickerField>(field).value;
+
+/// iPhone: taps [field] (the day unless named) to open the date wheel,
+/// once the screen has settled and the field is scrolled into view.
+Future<void> openWheel(WidgetTester tester, [Finder? field]) async {
+  final from = field ?? dayPicker;
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(from);
+  await tester.pumpAndSettle();
+  await tester.tap(from);
+  await tester.pumpAndSettle();
+}
+
 /// The editable text inside [field].
 Finder editableIn(Finder field) =>
     find.descendant(of: field, matching: find.byType(EditableText));
@@ -110,8 +134,13 @@ Future<void> fillIn(WidgetTester tester) async {
 
 /// The colour of [field]'s ring.
 Color ringOf(WidgetTester tester, Finder field) {
-  final box = tester.widget<AnimatedContainer>(
-    find.descendant(of: field, matching: find.byType(AnimatedContainer)),
+  final box = tester.widget<Container>(
+    find.descendant(
+      of: field,
+      matching: find.byWidgetPredicate(
+        (widget) => widget is Container && widget.foregroundDecoration != null,
+      ),
+    ),
   );
   final border = (box.foregroundDecoration! as BoxDecoration).border! as Border;
   return border.top.color;

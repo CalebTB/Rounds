@@ -1,0 +1,459 @@
+// The events repository's requests, against a stand-in for Supabase's REST
+// API: which tables and server functions it asks, that it names every
+// column it reads, the filters that make "upcoming", the server functions'
+// arguments for a timed and an all-day event, the answer's upsert, and how
+// each server error code becomes a problem the screens can word.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/clock/calendar_day.dart';
+import 'package:rounds/core/clock/clock_time.dart';
+import 'package:rounds/core/clock/phone_today.dart';
+import 'package:rounds/features/events/event_draft.dart';
+import 'package:rounds/features/events/event_start.dart';
+import 'package:rounds/features/events/events_failure.dart';
+import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/events/supabase_events_repository.dart';
+
+import '../../support/fake_postgrest.dart';
+import '../../support/fake_time_zone.dart';
+
+const sam = '00000000-0000-4000-8000-000000000001';
+const jordan = '00000000-0000-4000-8000-000000000002';
+const alex = '00000000-0000-4000-8000-000000000003';
+const usuals = '9d460062-8d47-4ff3-b788-e9a7bcbd8eb5';
+const swap = '4b0c2a8e-6f1d-4e8a-9c3b-2d7e5f9a1b6c';
+const lunch = '7e3f1c2d-8a9b-4c5d-a6e7-f8091a2b3c4d';
+
+Matcher failsWith(EventsProblem problem) =>
+    throwsA(isA<EventsFailure>().having((f) => f.problem, 'problem', problem));
+
+/// Today on a phone in Central: Nov 28, which began at 06:00Z.
+final central = PhoneToday(
+  day: const CalendarDay(2026, 11, 28),
+  began: DateTime.utc(2026, 11, 28, 6),
+);
+
+Map<String, Object?> swapRow({
+  Object? secretSanta = const {'event_id': swap},
+}) => {
+  'id': swap,
+  'group_id': usuals,
+  'creator_id': sam,
+  'title': 'Holiday swap',
+  'note': 'Bring a gift',
+  'starts_at': '2026-12-06T02:00:00+00:00',
+  'starts_on': null,
+  'place_name': 'Priya\'s',
+  'address': '12 Elm Street',
+  'created_at': '2026-11-28T17:35:20.949258+00:00',
+  'rsvps': [
+    {
+      'user_id': jordan,
+      'response': 'maybe',
+      'updated_at': '2026-11-28T19:00:00+00:00',
+    },
+    {
+      'user_id': alex,
+      'response': 'going',
+      'updated_at': '2026-11-28T18:30:00+00:00',
+    },
+    {
+      'user_id': sam,
+      'response': 'going',
+      'updated_at': '2026-11-28T18:00:00+00:00',
+    },
+  ],
+  'secret_santa': secretSanta,
+};
+
+final lunchRow = {
+  'id': lunch,
+  'group_id': usuals,
+  'creator_id': jordan,
+  'title': 'Lunch',
+  'note': null,
+  'starts_at': null,
+  'starts_on': '2026-11-28',
+  'place_name': null,
+  'address': null,
+  'created_at': '2026-11-27T12:00:00+00:00',
+  'rsvps': <Object?>[],
+  'secret_santa': null,
+};
+
+final timedDraft = EventDraft(
+  title: ' Holiday swap ',
+  day: const CalendarDay(2026, 12, 5),
+  time: const ClockTime(20, 0),
+  placeName: 'Priya\'s',
+  address: '12 Elm Street',
+  note: 'Bring a gift',
+  secretSanta: true,
+);
+
+final allDayDraft = EventDraft(
+  title: 'Holiday swap',
+  day: const CalendarDay(2026, 12, 5),
+);
+
+void main() {
+  var ids = 0;
+  String nextId() => 'id-${++ids}';
+
+  late FakePostgrest server;
+  late SupabaseEventsRepository events;
+
+  setUp(() async {
+    server = await FakePostgrest.start();
+    events = SupabaseEventsRepository(server.client);
+  });
+  tearDown(() => server.stop());
+
+  void expectNamedColumns(SeenRequest request) {
+    final columns = request.query['select']!;
+    expect(
+      columns,
+      'id,group_id,creator_id,title,note,starts_at,starts_on,place_name,'
+      'address,created_at,rsvps(user_id,response,updated_at),'
+      'secret_santa(event_id)',
+    );
+    expect(columns, isNot(contains('*')));
+  }
+
+  group('upcoming', () {
+    test('asks for the group\'s events from the moment today began, or '
+        'from today\'s day, with their answers and Secret Santa', () async {
+      server.answer = (_) => (status: 200, body: [swapRow(), lunchRow]);
+      await events.upcoming(usuals, central);
+
+      final request = server.seen.single;
+      expect(request.method, 'GET');
+      expect(request.target, 'events');
+      expectNamedColumns(request);
+      expect(request.query['group_id'], 'eq.$usuals');
+      expect(
+        request.query['or'],
+        '(starts_at.gte."2026-11-28T06:00:00.000Z",'
+        'starts_on.gte."2026-11-28")',
+      );
+    });
+
+    test('reads each event, its answers in the order they were given, '
+        'and the Secret Santa switch', () async {
+      server.answer = (_) => (status: 200, body: [swapRow(), lunchRow]);
+      final [swapEvent, lunchEvent] = await events.upcoming(usuals, central);
+
+      final event = swapEvent.event;
+      expect(event.id, swap);
+      expect(event.groupId, usuals);
+      expect(event.creatorId, sam);
+      expect(event.isHostedBy(sam), isTrue);
+      expect(event.isHostedBy(jordan), isFalse);
+      expect(event.title, 'Holiday swap');
+      expect(event.note, 'Bring a gift');
+      expect(event.start, StartsAt(DateTime.utc(2026, 12, 6, 2)));
+      expect(event.placeName, 'Priya\'s');
+      expect(event.address, '12 Elm Street');
+      expect(event.secretSanta, isTrue);
+      expect(event.createdAt, DateTime.parse('2026-11-28T17:35:20.949258Z'));
+      expect(swapEvent.answers.keys, [sam, alex, jordan]);
+      expect(swapEvent.answerOf(jordan), RsvpResponse.maybe);
+      expect(swapEvent.answerOf('someone-else'), isNull);
+      expect(swapEvent.count(RsvpResponse.going), 2);
+      expect(swapEvent.idsAnswering(RsvpResponse.going), [sam, alex]);
+
+      expect(lunchEvent.event.start, const StartsOn(CalendarDay(2026, 11, 28)));
+      expect(lunchEvent.event.note, isNull);
+      expect(lunchEvent.event.placeName, isNull);
+      expect(lunchEvent.event.secretSanta, isFalse);
+      expect(lunchEvent.answers, isEmpty);
+    });
+
+    test('Secret Santa is on for a row embedded as a list too, and off for '
+        'an empty one', () async {
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          swapRow(
+            secretSanta: [
+              {'event_id': swap},
+            ],
+          ),
+          {...lunchRow, 'secret_santa': <Object?>[]},
+        ],
+      );
+      final read = await events.upcoming(usuals, central);
+      expect(read.map((e) => e.event.secretSanta), [true, false]);
+    });
+
+    test('a group the caller can\'t see has none', () async {
+      // Row-level security hides every row.
+      server.answer = (_) => (status: 200, body: <Object?>[]);
+      expect(await events.upcoming(usuals, central), isEmpty);
+    });
+
+    test('a refused read is the server not reached', () async {
+      server.answer = (_) => postgrestError('42501', status: 403);
+      await expectLater(
+        events.upcoming(usuals, central),
+        failsWith(EventsProblem.unreachable),
+      );
+    });
+  });
+
+  group('hasAnyEvent', () {
+    test('asks for one id from the group, past events included', () async {
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          {'id': swap},
+        ],
+      );
+      expect(await events.hasAnyEvent(usuals), isTrue);
+
+      final request = server.seen.single;
+      expect(request.target, 'events');
+      expect(request.query['select'], 'id');
+      expect(request.query['group_id'], 'eq.$usuals');
+      expect(request.query['limit'], '1');
+      expect(request.query.containsKey('or'), isFalse);
+    });
+
+    test('is false with none', () async {
+      server.answer = (_) => (status: 200, body: <Object?>[]);
+      expect(await events.hasAnyEvent(usuals), isFalse);
+    });
+  });
+
+  group('event', () {
+    test('reads one event by id, with every answer', () async {
+      server.answer = (_) => (status: 200, body: [swapRow()]);
+      final detail = await events.event(swap);
+
+      expect(detail.event.title, 'Holiday swap');
+      expect(detail.answers, {
+        sam: RsvpResponse.going,
+        alex: RsvpResponse.going,
+        jordan: RsvpResponse.maybe,
+      });
+      final request = server.seen.single;
+      expect(request.target, 'events');
+      expectNamedColumns(request);
+      expect(request.query['id'], 'eq.$swap');
+    });
+
+    test('one the caller can\'t see is notFound', () async {
+      // Row-level security hides it from anyone outside its group.
+      server.answer = (_) => (status: 200, body: <Object?>[]);
+      await expectLater(events.event(swap), failsWith(EventsProblem.notFound));
+    });
+
+    test('no connection is the server not reached', () async {
+      await server.goOffline();
+      await expectLater(
+        events.event(swap),
+        failsWith(EventsProblem.unreachable),
+      );
+    });
+  });
+
+  group('create', () {
+    test('calls create_event with the moment for a day and a time, and '
+        'returns the id', () async {
+      server.answer = (_) => (status: 200, body: swap);
+      expect(
+        await events.create(
+          usuals,
+          timedDraft,
+          zone: FakeTimeZone.central,
+          eventId: swap,
+        ),
+        swap,
+      );
+
+      final request = server.seen.single;
+      expect(request.method, 'POST');
+      expect(request.target, 'rpc/create_event');
+      expect(request.body, {
+        // The phone picks the id (decision 23).
+        'new_event_id': swap,
+        'event_group_id': usuals,
+        'event_title': 'Holiday swap',
+        'event_starts_at': '2026-12-06T02:00:00.000Z',
+        'event_starts_on': null,
+        'event_place_name': 'Priya\'s',
+        'event_address': '12 Elm Street',
+        'event_note': 'Bring a gift',
+        'secret_santa_on': true,
+      });
+    });
+
+    test('sends a day with no time as the day, the same in every '
+        'zone', () async {
+      server.answer = (_) => (status: 200, body: swap);
+      await events.create(
+        usuals,
+        allDayDraft,
+        zone: FakeTimeZone.central,
+        eventId: swap,
+      );
+      await events.create(
+        usuals,
+        allDayDraft,
+        zone: FakeTimeZone.eastern,
+        eventId: swap,
+      );
+
+      for (final request in server.seen) {
+        expect(request.body, {
+          'new_event_id': swap,
+          'event_group_id': usuals,
+          'event_title': 'Holiday swap',
+          'event_starts_at': null,
+          'event_starts_on': '2026-12-05',
+          'event_place_name': null,
+          'event_address': null,
+          'event_note': null,
+          'secret_santa_on': false,
+        });
+      }
+    });
+
+    test('the same day and time on a phone in Eastern is an hour '
+        'earlier', () async {
+      server.answer = (_) => (status: 200, body: swap);
+      await events.create(
+        usuals,
+        timedDraft,
+        zone: FakeTimeZone.eastern,
+        eventId: nextId(),
+      );
+      expect(
+        (server.seen.single.body! as Map)['event_starts_at'],
+        '2026-12-06T01:00:00.000Z',
+      );
+    });
+
+    for (final (code, problem) in [
+      ('RD006', EventsProblem.notAMember),
+      ('23514', EventsProblem.refused),
+      ('RD001', EventsProblem.unreachable),
+      ('XX000', EventsProblem.unreachable),
+    ]) {
+      test('$code is ${problem.name}, read from the code alone', () async {
+        server.answer = (_) => postgrestError(code, message: 'event_not_found');
+        await expectLater(
+          events.create(
+            usuals,
+            timedDraft,
+            zone: FakeTimeZone.central,
+            eventId: nextId(),
+          ),
+          failsWith(problem),
+        );
+      });
+    }
+
+    test('no connection is the server not reached', () async {
+      await server.goOffline();
+      await expectLater(
+        events.create(
+          usuals,
+          timedDraft,
+          zone: FakeTimeZone.central,
+          eventId: nextId(),
+        ),
+        failsWith(EventsProblem.unreachable),
+      );
+    });
+  });
+
+  group('update', () {
+    test('calls update_event with the event and every field', () async {
+      server.answer = (_) => (status: 204, body: null);
+      await events.update(swap, allDayDraft, zone: FakeTimeZone.central);
+
+      final request = server.seen.single;
+      expect(request.method, 'POST');
+      expect(request.target, 'rpc/update_event');
+      expect(request.body, {
+        'target_event_id': swap,
+        'event_title': 'Holiday swap',
+        'event_starts_at': null,
+        'event_starts_on': '2026-12-05',
+        'event_place_name': null,
+        'event_address': null,
+        'event_note': null,
+        'secret_santa_on': false,
+      });
+    });
+
+    test('sends the moment for a day and a time', () async {
+      server.answer = (_) => (status: 204, body: null);
+      await events.update(swap, timedDraft, zone: FakeTimeZone.central);
+      final body = server.seen.single.body! as Map;
+      expect(body['event_starts_at'], '2026-12-06T02:00:00.000Z');
+      expect(body['event_starts_on'], isNull);
+      expect(body['secret_santa_on'], isTrue);
+    });
+
+    for (final (code, problem) in [
+      ('RD007', EventsProblem.notFound),
+      ('23514', EventsProblem.refused),
+      ('RD006', EventsProblem.notAMember),
+      ('RD001', EventsProblem.unreachable),
+    ]) {
+      test('$code is ${problem.name}, read from the code alone', () async {
+        server.answer = (_) => postgrestError(code, message: 'title_refused');
+        await expectLater(
+          events.update(swap, timedDraft, zone: FakeTimeZone.central),
+          failsWith(problem),
+        );
+      });
+    }
+  });
+
+  group('answer', () {
+    test('upserts the caller\'s own row on event and person', () async {
+      await events.answer(swap, personId: sam, response: RsvpResponse.going);
+
+      final request = server.seen.single;
+      expect(request.method, 'POST');
+      expect(request.target, 'rsvps');
+      expect(request.query['on_conflict'], 'event_id,user_id');
+      expect(request.header('prefer'), contains('resolution=merge-duplicates'));
+      expect(request.body, {
+        'event_id': swap,
+        'user_id': sam,
+        'response': 'going',
+      });
+    });
+
+    test('sends each answer by its stored name', () async {
+      for (final response in RsvpResponse.values) {
+        await events.answer(swap, personId: sam, response: response);
+      }
+      expect(server.seen.map((request) => (request.body! as Map)['response']), [
+        'going',
+        'maybe',
+        'no',
+      ]);
+    });
+
+    test('an event the caller can\'t see is notFound', () async {
+      // The access rules refuse the write.
+      server.answer = (_) => postgrestError('42501', status: 403);
+      await expectLater(
+        events.answer(swap, personId: sam, response: RsvpResponse.no),
+        failsWith(EventsProblem.notFound),
+      );
+    });
+
+    test('no connection is the server not reached', () async {
+      await server.goOffline();
+      await expectLater(
+        events.answer(swap, personId: sam, response: RsvpResponse.maybe),
+        failsWith(EventsProblem.unreachable),
+      );
+    });
+  });
+}
