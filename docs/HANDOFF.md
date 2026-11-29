@@ -5,32 +5,36 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprint 0 (merged to `main`): the Flutter project, the theme from `design/tokens.json`, the app config, the strings file, Supabase with `app_config` and the seven test people, every Sprint 0 shared component, the auth interface with the "Sign in as" stand-in, and the app shell with Home, Events and Crew.
-  - Sprint 1, finished in code on Nov 28, on the branch `sprint-1/crew-invites`, with a pull request for Caleb to merge. Built:
-    - the database: `profiles`, `groups`, `memberships` and `group_invites`, three server functions, and 289 new access tests;
-    - the Flutter groundwork;
-    - all five screens: Your profile, Join or start a group, the Crew tab, Invite to group, and Home for a new group;
-    - the fixes from the final design check and from three rounds of size sweeps (three phones, three text sizes, Bold Text on and off);
-    - the Android toolchain fix.
+  - Bootstrap, Sprint 0 and Sprint 1 are merged to `main`. Sprint 1's note is `docs/sprints/sprint-1.md`.
+  - **Sprint 2 · Events and RSVP,** finished in code on Nov 29, on `sprint-2/events-rsvp`, in a draft pull request (CalebTB/Rounds#4) for Caleb to mark ready and merge. Built:
+    - the database: `events`, `rsvps` and `secret_santa`, `create_event` and `update_event`, and 354 new access tests;
+    - the data layer, the phone's time zone and new ids behind interfaces;
+    - iPhone's date and time wheels, with Your profile's birthday on the date wheel; Android's own pickers, capped;
+    - Create and Edit event, Event detail with the RSVP (Motion 5), the Events tab, and Home's Up next, with Motion 14 from card to page;
+    - Reduce Motion keeping its length app-wide, the wheels' lag fixed, and CI split in four with every run finishing.
 
-    `docs/sprints/sprint-1.md` has the details.
-  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has the `app_config` migration, the seven test people and, since Nov 28, Sprint 1's migration (Caleb's yes, after a dry run).
-- **Current sprint:** Sprint 1 · Crew and invites, waiting on Caleb: the pull request, then the phone steps. Its last run, Nov 28:
-  - `flutter analyze` and `check_all.py` (304 Dart files) are clean, and the self-test passes 65 of 65.
-  - `flutter test` passes 962, with 9 skipped, each with its reason.
-  - `flutter test --tags local_stack --run-skipped` passes 11.
-  - After `supabase db reset`, `supabase test db` passes 302.
-  - The iPhone 17 simulator, against the local stack, at the default and the largest text.
-- **Sprint 0:** its pull request is merged. Marking it done is Caleb's, after its "Done when" list runs on real phones.
-- **Last sprint note:** `docs/sprints/sprint-1.md`. The one before is `docs/sprints/sprint-0.md`.
+    `docs/sprints/sprint-2.md` has the details, its 35 decisions and the phone steps.
+  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's migration. **Sprint 2's migration is not on it yet:** `supabase db push --remote --dry-run`, then `supabase db push --remote`, is Caleb's call.
+- **Current sprint:** Sprint 2 · Events and RSVP, waiting on Caleb: the pull request, then the phone steps. Its last run, Nov 29:
+  - On CI, the full run of `ec6a32e`: Flutter 1,972 passed in four parts (2 skipped, with their reasons), the system time zone's tests in three zones, and `supabase test db` 656. Analyze, names, references and the Dart rules clean.
+  - Locally, against the local stack: the local-stack tests, 24.
+  - The iPhone 17 simulator, against the local stack: every Done-when line but the database-only one was walked.
+- **Sprint 1:** merged. Marking it done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-2.md`. The one before is `docs/sprints/sprint-1.md`.
 
 ## Next three tasks
 
-1. **Caleb reviews and merges** Sprint 1's pull request.
-2. **Caleb runs the phone steps** in `docs/sprints/sprint-1.md`, "Done-when checks", on the local stack or the live project, and marks Sprint 1 done if they pass. Anything they turn up is fixed on a new `sprint-1/<topic>` branch.
-3. **Start Sprint 2** · Events and RSVP with `/sprint 2`. The sprint note's last section lists its first three tasks. Sprint 2 also builds iPhone's date and time wheels (decision 31, Caleb, Nov 28): month, day and year for the event's day, hour, minute and AM/PM for its time, and Your profile's birthday moves onto the date wheel on iPhone. The plan's Sprint 2 entry doesn't list them yet.
+1. **Caleb marks ready and merges** Sprint 2's pull request (CalebTB/Rounds#4).
+2. **Caleb runs the phone steps** in `docs/sprints/sprint-2.md`, "Steps on real phones", on the local stack, or on live after pushing Sprint 2's migration. He marks Sprint 2 done if they pass. Anything they turn up is fixed on a new `sprint-2/<topic>` branch.
+3. **Start Sprint 3** · Secret Santa with `/sprint 3`. The sprint note's last section lists its first three tasks, including the access audit's three notes for Sprint 3.
 
 ## Open questions
+
+From Sprint 2 (each is in `docs/sprints/sprint-2.md`):
+
+- **A lapsed session reads as "not found"** in every events call, since the database gives signed out and outside the group the same code. Sprint 4 should decide what an expired sign-in shows.
+- **A problem toast always has Retry.** Edit's "Only the person who made this event can edit it." has one that just reloads. A toast without Retry needs the Toast component and its README to change: worth it?
+- **Sprint 1's profile and crew repositories** read single rows with `.maybeSingle()` and lose a refused read's code, as events did. Fix with Sprint 4's sign-in work, or sooner?
 
 Sprint 1's "Waiting on Caleb" list was settled as decisions 19 to 30 in `docs/sprints/sprint-1.md`. Decisions 28 to 30 also settle three of Sprint 0's questions: the 3.1x size tests, the pinned large titles on Events and Crew, and the waits named in `timing.dart`.
 
@@ -47,6 +51,7 @@ Carried from Sprint 0:
 - **`/prune` candidates:**
   - icons no screen uses yet: bell, more, and Money's pair (Sprint 1 used plus and share);
   - the two `.gitkeep` files in `lib/core/`;
+  - `AppButton.disabledKeepsTone`, unused now that Home's Start can be tapped (Sprint 2);
   - Sprint 0's placeholder lines `homeEmptyTitle`, `homeEmptyMessage`, `crewEmptyTitle` and `crewEmptyMessage`, now unused.
 
 ## Decisions not yet in the plan
@@ -98,7 +103,7 @@ From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 
 From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices made within the rules. The ones a later sprint must know:
 
-- **On iPhone every date and time is picked on a wheel** (decision 31): month, day and year in the phone's region order, and hour, minute and AM/PM (or 24-hour, as the phone is set), with ‹ › and Done above. Their text stops growing at the larger sizes, as iPhone's own wheels do. Sprint 2 builds them. Android keeps its own pickers. A birthday's Year column starts with "No year".
+- **On iPhone every date and time is picked on a wheel** (decision 31): month, day and year in the phone's region order, and hour, minute and AM/PM (or 24-hour, as the phone is set), with ‹ › and Done above. Their text stops growing at the larger sizes, as iPhone's own wheels do. Built in Sprint 2. Android keeps its own pickers. A birthday's Year column starts with "No year".
 
 - **Nobody can read `profiles.birth_year`,** its owner included. Name your columns, because `select *` on `profiles` is refused. Sprint 11's edit form needs its own way to show the owner their year.
 - **Every SECURITY DEFINER function sets `search_path = pg_catalog, pg_temp`.** An empty search path still lets a caller's temporary types run as the owner (`supabase/tests/definer_search_path_test.sql`).
@@ -116,6 +121,18 @@ From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices
   - `TextAndEnd` for words with something at their end (a chip, a button, a tile, a circle): the end part goes over or under the words once a word wouldn't fit, so a word breaks only when it is wider than its whole box;
   - every phone-size test ends with `expectNoBrokenWords` (`test/support/reachable.dart`), at 1x, 2x and 3.1x;
   - an `AppButton` that can load gets its `loadingLabel`: only then does it keep room for the loader while it rests. A button that never loads is the boards' width.
+
+From Sprint 2: decisions 1 to 35 in `docs/sprints/sprint-2.md`, plus the choices made within the rules. The ones a later sprint must know:
+
+- **Testing:** the full suite runs on CI, not locally. Builders run only the tests for the files they change, plus `flutter analyze` and `check_all.py` (decision 32). CI splits the Flutter tests in four, every run finishes (no concurrency group, decision 33), each test fails after 2 minutes (`dart_test.yaml`) and each job has a time cap.
+- **Never change the process's time zone in a test.** Use `FakeTimeZone` through `phoneTimeZoneProvider`. Tests of the system zone itself carry the `system_tz` tag and run in CI's first part, one process per zone. A changed zone mid-run is what set off the endless midnight timer that hung CI.
+- **Read time through `Clock` and `PhoneTimeZone`, ids through `IdMaker`.** Format `zone.wallClock(moment)`, never `toLocal()`. An event with a time is an exact moment (`starts_at`); a day-only event is a date (`starts_on`).
+- **Events errors are read by SQLSTATE alone; signed out is `notFound`.** Read single rows as a list of one (`.limit(1)`), not `.maybeSingle()`, which loses the code. RD007 `event_not_found`, RD008 `event_id_taken` (the form retries once with a fresh id).
+- **Motion keeps its length under the phone's Reduce Motion.** Controllers use `ReduceMotion.behavior`; routes use `KeepsMotionLength`; implicit animations use the `Kept*` widgets, never Flutter's own `Animated*` or `TweenAnimationBuilder`.
+- **Wheels and forms:** a picker that fills a form goes through `pickEventDay`/`pickEventTime` (or `showBirthdayWheel`), inside a `WheelRoom`, opened from the row's own context. Only the parts of a page that read a form should listen to it.
+- **Motion 14 is `CardOpenRoute`/`CardOpener`,** not the `animations` package (removed). A card-opened page sits on the tab's navigator; don't call `GoRouterState.of` inside it.
+- **Reviewers and the access auditor run on Sonnet** (`model: sonnet` in their agent files).
+- **For Sprint 3, from the access audit:** refuse deleting a `secret_santa` row once `drawn_at` is set (Edit's switch and the host's direct delete); give `budget_cents` a write path and `drawn_at` only the draw's; a host who leaves keeps their event readable but nobody can edit it.
 
 ## For the source docs on claude.ai
 
@@ -145,4 +162,14 @@ Decisions to carry back, so the docs and the repo agree:
   - Two step dots in December.
   - Join's field label is "Invite code" until the invite link comes.
 - **Screen build notes, set 1:** Join has no back arrow on a cold start (decision 17).
+- **Sprint plan, Sprint 2 (Sprint 2's note):** an event has a start time only (decision 1); Secret Santa's switch is a `secret_santa` row from Sprint 2 (decision 2); Sprint 2's columns only (decision 3); no Upcoming | Past switch until Sprint 5 (decision 8); Cancel asks first (decision 22); the phone picks the event's id (decision 23); `animations` dropped for a token-built Motion 14 (decisions 13, 26).
+- **Build notes, set 2:** Up next with nobody going puts the chip beside the title (decision 34); Up next shows at most three faces, as `MvpHome` draws it.
+- **Design system, from Sprint 2:**
+  - DateTile README: "the top of an event" against `MvpEvent`, which has no tile (decision 25).
+  - TextField README: one line, against Note to guests of several lines (decision 29).
+  - ListRow README: the one- and two-line caps, against settings rows wrapping in full (decision 30).
+  - Chip README: the check on Going, which the Events cards' board leaves off.
+  - Avatar README: four faces, against Up next's three and Who's coming's five.
+  - Toast README: a problem toast with no Retry, for what can't be retried.
+  - Motion: every Reduce Motion crossfade keeps its `duration-fast` with the phone's setting on (decision 24); the wheels rise like a sheet.
 - **Sprint plan, Sprint 2, and the build notes (decision 31):** on iPhone, dates are picked on one month, day and year wheel and times on an hour, minute and AM/PM wheel, for the event's day and time and, from Sprint 2, Your profile's birthday. The wheels' text stops growing at the larger sizes. Decisions 5 and 23, Month from a list and Day and Year typed, now hold on Android only.
