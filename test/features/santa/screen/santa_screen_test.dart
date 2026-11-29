@@ -14,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/core/widgets/choice/choice_tick_label.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/event_screen.dart';
@@ -227,6 +228,33 @@ void main() {
       await pick(tester, strings.santaAnswerOut);
       expect(world.santa.answers[jordan.id], SantaAnswer.notThisYear);
       expect(noteField, findsNothing);
+    });
+
+    testWidgets('your answer has a check before its words (MvpSantaIn)', (
+      tester,
+    ) async {
+      final world = SantaWorld(jordan);
+      await world.pump(tester);
+      await world.open(tester);
+      Finder checkBy(String words) => onSanta(
+        find.descendant(
+          of: find.ancestor(
+            of: find.text(words),
+            matching: find.byType(ChoiceTickLabel),
+          ),
+          matching: find.byType(AppIcon),
+        ),
+      );
+      expect(checkBy(strings.santaAnswerIn), findsNothing);
+      expect(checkBy(strings.santaAnswerOut), findsNothing);
+
+      await pick(tester, strings.santaAnswerIn);
+      expect(checkBy(strings.santaAnswerIn), findsOneWidget);
+      expect(checkBy(strings.santaAnswerOut), findsNothing);
+
+      await pick(tester, strings.santaAnswerOut);
+      expect(checkBy(strings.santaAnswerIn), findsNothing);
+      expect(checkBy(strings.santaAnswerOut), findsOneWidget);
     });
 
     testWidgets('an answer that doesn\'t save goes back and says so', (

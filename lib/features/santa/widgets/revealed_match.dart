@@ -48,6 +48,7 @@ class RevealedMatch extends StatelessWidget {
                 size: AvatarSize.lg,
                 scale: pop,
                 shown: pop,
+                ring: _ringFor(person, c),
               ),
             ),
             _Rising(
@@ -69,6 +70,16 @@ class RevealedMatch extends StatelessWidget {
       },
     );
   }
+
+  /// The ring that keeps [person]'s face from vanishing into the plum
+  /// card: `on-plum`, as a face takes on the picked person tile
+  /// (`AppPersonTile`), for a `plum` face without a photo. Their colour
+  /// stays theirs (Avatar README, "keeps it"), and every other face is
+  /// drawn as the board draws it, without one.
+  static Color? _ringFor(AvatarPerson person, AppColors c) =>
+      person.photo == null && person.color == AvatarColor.plum
+      ? c.onPlum
+      : null;
 
   /// How far the [order]th part of the landing is along, on [curve].
   double _part(int order, Curve curve) {

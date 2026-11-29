@@ -47,6 +47,11 @@ class AppChoiceOption<T> {
 /// (MvpSanta): the track is `bg` instead of `surface`, so it still reads
 /// as a track on the card's `surface` (SegmentedControl README, Choice).
 ///
+/// [ticks] puts a check before the picked option's words, as "Are you
+/// in?" draws it (MvpSantaIn, MvpSantaEvent and MvpSantaInEdit); it rises
+/// in with the plum (`ChoiceTickLabel`). The RSVP has none (MvpEvent,
+/// Motion 5).
+///
 /// A screen reader hears it as Cupertino's segmented control is heard: a
 /// radio group named [semanticLabel] ("Your RSVP"), where exactly one
 /// answer can be picked, holding one button per option, the picked one
@@ -59,6 +64,7 @@ class AppChoice<T> extends StatefulWidget {
     required this.onPicked,
     required this.semanticLabel,
     this.inCard = false,
+    this.ticks = false,
   });
 
   final List<AppChoiceOption<T>> options;
@@ -66,6 +72,7 @@ class AppChoice<T> extends StatefulWidget {
   final ValueChanged<T> onPicked;
   final String semanticLabel;
   final bool inCard;
+  final bool ticks;
 
   @override
   State<AppChoice<T>> createState() => _AppChoiceState<T>();
@@ -171,6 +178,7 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
           label: option.label,
           picked: option.value == widget.picked,
           fills: crossfade,
+          ticks: widget.ticks,
           onTap: () => _pick(option.value),
         ),
     ];

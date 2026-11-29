@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show SizedBox;
 import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/core/widgets/widgets.dart' show AppChoice, AppIcon;
 import 'package:rounds/features/events/events_failure.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 
@@ -42,6 +43,24 @@ void main() {
     await world.pump(tester);
     await openEvent(tester, id);
     expect(rsvp(tester).picked, RsvpResponse.maybe);
+  });
+
+  testWidgets('your answer is plum with no check by it (MvpEvent); only '
+      'Secret Santa\'s choice draws one', (tester) async {
+    final world = EventWorld(alex);
+    final id = world.friendsgiving();
+    world.answers(id, {alex: RsvpResponse.going});
+    await world.pump(tester);
+    await openEvent(tester, id);
+    expect(rsvp(tester).picked, RsvpResponse.going);
+    expect(rsvp(tester).ticks, isFalse);
+    expect(
+      find.descendant(
+        of: onEvent(find.byType(AppChoice<RsvpResponse>)),
+        matching: find.byType(AppIcon),
+      ),
+      findsNothing,
+    );
   });
 
   testWidgets('Going shows at once and saves at once; you join Who\'s '

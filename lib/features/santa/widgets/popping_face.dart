@@ -12,6 +12,11 @@ import '../../../core/widgets/widgets.dart';
 /// size and fades in with [shown], since text never changes size in a
 /// motion. [plum], from 0 to 1, lays `plum` over the circle and fades the
 /// initial out, so no colour or letter says who it is.
+///
+/// [ring], when given, edges the circle with a 2px ring in that colour,
+/// outside it, growing with it: for a face whose own ground is the ground
+/// behind it, as a `plum` face on the plum match card, which would
+/// otherwise be a bare letter.
 class PoppingFace extends StatelessWidget {
   const PoppingFace({
     super.key,
@@ -20,6 +25,7 @@ class PoppingFace extends StatelessWidget {
     this.scale = 1,
     this.shown = 1,
     this.plum = 0,
+    this.ring,
   });
 
   final AvatarPerson person;
@@ -27,11 +33,13 @@ class PoppingFace extends StatelessWidget {
   final double scale;
   final double shown;
   final double plum;
+  final Color? ring;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final photo = person.photo;
+    final edge = ring;
     final seen = shown.clamp(0.0, 1.0);
     return ExcludeSemantics(
       child: SizedBox(
@@ -51,6 +59,13 @@ class PoppingFace extends StatelessWidget {
                     image: photo == null
                         ? null
                         : DecorationImage(image: photo, fit: BoxFit.cover),
+                    border: edge == null
+                        ? null
+                        : Border.all(
+                            color: edge,
+                            width: Hairlines.ring,
+                            strokeAlign: BorderSide.strokeAlignOutside,
+                          ),
                   ),
                   child: DecoratedBox(
                     decoration: BoxDecoration(

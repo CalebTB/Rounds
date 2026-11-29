@@ -106,6 +106,11 @@ abstract final class ComponentAmounts {
   /// the track's `space-1` padding the whole control is past `tap-min`.
   static const double choiceSegmentMin = AppSizes.buttonMd - AppSpacing.space1;
 
+  /// The check before a picked answer's words where a choice draws one, as
+  /// Secret Santa's "Are you in?" does (MvpSantaIn, `width="14"`). The
+  /// icon tokens stop at `icon-sm`, 18.
+  static const double choiceTickIcon = 14;
+
   /// A date tile's label is this many letters long: "THU", "NOV" (DateTile
   /// README, "Uppercase, three letters"), so a region whose short month is
   /// longer, such as the UK's "Sept", still reads "SEP".

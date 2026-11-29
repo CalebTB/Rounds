@@ -22,8 +22,13 @@ import 'tile_tick.dart';
 /// The tile asks the grid for room for only the first few letters of the
 /// name (`ComponentAmounts.personTileNameRoom`), so a long name ends in
 /// "…" two per row rather than taking a row of its own. Picked,
-/// the face takes a 2px `on-plum` ring. It moves as every pick tile does
-/// (`AppPickTile`, Motion 19); [onTap] and [exclusive] are its.
+/// the face takes a 2px `on-plum` ring, so a `plum` face still shows on
+/// the plum tile. It moves as every pick tile does (`AppPickTile`, Motion
+/// 19); [onTap] and [exclusive] are its.
+///
+/// The face's initial is from [faceName], the person's own name, when the
+/// tile says something else: "You" on the host's tile is still "C" in the
+/// face for Caleb (MvpSantaPair). Without one it is [name]'s.
 class AppPersonTile extends StatelessWidget {
   const AppPersonTile({
     super.key,
@@ -33,9 +38,11 @@ class AppPersonTile extends StatelessWidget {
     required this.onTap,
     this.photo,
     this.exclusive = false,
+    this.faceName,
   });
 
   final String name;
+  final String? faceName;
   final AvatarColor color;
   final ImageProvider? photo;
   final bool picked;
@@ -60,7 +67,7 @@ class AppPersonTile extends StatelessWidget {
             spacing: AppSpacing.space2,
             children: [
               AppAvatar(
-                name: name,
+                name: faceName ?? name,
                 color: color,
                 photo: photo,
                 ring: c.onPlum.withValues(alpha: ink.picked),
