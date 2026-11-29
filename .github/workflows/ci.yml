@@ -5,7 +5,42 @@ on:
   push:
     branches: [main]
 
+# A newer push to a pull request stops the run for the older one.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Whether this push changes anything but the docs. A push that changes
+  # only files under docs/ and Markdown files can't change what analyze or
+  # the database tests see, so those are skipped for it. Some Flutter tests
+  # read the docs, so those still run. Anything else, a first push, or a
+  # history the runner can't compare, runs everything.
+  changes:
+    name: What this push changes
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          code=true
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            changed="$(git diff --name-only "$BEFORE" "$AFTER")"
+            printf 'Changed since the last run:\n%s\n' "$changed"
+            if [ -n "$changed" ] && ! grep -qvE '^docs/|\.md$' <<< "$changed"; then
+              code=false
+            fi
+          fi
+          echo "Runs everything: $code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
   guards:
     name: Names, references and Dart rules
     runs-on: ubuntu-latest
@@ -19,6 +54,7 @@ jobs:
 
   flutter:
     name: Analyze and test
+    needs: changes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,13 +67,28 @@ jobs:
           cache: true
       - if: steps.has.outputs.app == 'true'
         run: flutter pub get
-      - if: steps.has.outputs.app == 'true'
+      - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
         run: flutter analyze
-      - if: steps.has.outputs.app == 'true'
+      - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
         run: flutter test
+      - name: Only the tests that read the docs
+        if: steps.has.outputs.app == 'true' && needs.changes.outputs.code != 'true'
+        shell: bash
+        run: |
+          tests=()
+          while IFS= read -r file; do
+            tests+=("$file")
+          done < <(grep -rlE "['\"](docs|design)/" test --include='*_test.dart' || true)
+          printf 'Tests that read the docs:\n'
+          printf '  %s\n' "${tests[@]}"
+          if [ "${#tests[@]}" -gt 0 ]; then
+            flutter test "${tests[@]}"
+          fi
 
   database:
     name: Migrations and access tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
