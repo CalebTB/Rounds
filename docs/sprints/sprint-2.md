@@ -41,6 +41,8 @@ Also left off, because their sprints haven't come: the event page's Bring list, 
 - **Stricter than asked:** the place name and address get all of Sprint 1's name rules; the note may hold line breaks and tabs but no other control characters.
 - **Tests:** 354 new database tests in 8 files (656 with Sprint 1's). The access audit (`/rls-audit`) passed every check that applies; the Secret Santa draw checks wait for Sprint 3's tables.
 
+**On the live project since Nov 29.** Caleb said to push it, and it went to Rounds (`jyjgugcyfsbuqwtfzuqo`) with `supabase db push --remote --yes`, after a `--dry-run` that listed only this file and no seed (the CLI asks for `--yes` to change production from an agent). A second dry run says live is up to date. All eight live tables have row-level security on, and `app_config` has the four new limits. Supabase's security advisor raises the same two kinds of warning as after Sprint 1 and nothing new: Sprint 1's four definer functions callable by signed-in people (meant to be), and leaked-password protection off (Sprint 4). Sprint 2's two functions run as the caller, so they aren't flagged.
+
 For Sprint 3, from the audit:
 - Saving an edit with Secret Santa off deletes the row, and so can the host directly. Harmless while the row holds nothing; once names are drawn it would undo the draw. Sprint 3's migration should refuse that delete once `drawn_at` is set.
 - `budget_cents` and `drawn_at` have no write path yet. `drawn_at` should be written only by the draw.
@@ -223,7 +225,7 @@ On CI, the full run of commit `ec6a32e` on Nov 29 (GitHub Actions, the pull requ
 **Setup:**
 - Phone A is the iPhone and Phone B the Android phone, so iPhone's wheels and Android's own date and time pickers both get tried.
 - **Against the local stack:** the same as Sprint 1's setup: both phones on the Mac's Wi-Fi, a git-ignored `.env.json` with `SUPABASE_URL` (`http://<the Mac's address>:54321`), `SUPABASE_PUBLISHABLE_KEY` (from `supabase status`) and `TEST_PEOPLE_PASSWORD` (`test-person-local`), and Local Network allowed on the iPhone.
-- **Against the live project:** Sprint 2's migration, `20261129033235_create_events_and_rsvps.sql`, is **not on the live project yet**. It needs `supabase db push --remote --dry-run`, then `supabase db push --remote`, and that is Caleb's call. Until then use the local stack. The live project can't be reset: once Sprint 1's walk has used Sam, Jordan and Riley there, use Casey, Morgan and Taylor.
+- **Against the live project:** Sprint 2's migration is on it since Nov 29. Use `--dart-define-from-file=.env.live.json`. The live project can't be reset: once Sprint 1's walk has used Sam, Jordan and Riley there, use Casey, Morgan and Taylor.
 - Run `/Volumes/Coding/Code/flutter/bin/flutter run --dart-define-from-file=<.env.json or .env.live.json> -d <device>`. Use `--profile` on the iPhone, so the app opens again from the home screen.
 - Both phones start on Central. Phone B goes to Eastern in step 2.
 
@@ -272,7 +274,7 @@ The Done-when line about reading nothing from outside the group has no phone ste
 On `sprint-2/events-rsvp`, in this order:
 
 1. Caleb marks the pull request (CalebTB/Rounds#4) ready and merges it.
-2. Caleb runs "Steps on real phones" above, on the local stack, or on the live project once he has pushed Sprint 2's migration there (`supabase db push --remote --dry-run`, then `supabase db push --remote`). He marks the sprint done if they pass.
+2. Caleb runs "Steps on real phones" above, on the local stack or the live project (Sprint 2's migration is there since Nov 29). He marks the sprint done if they pass.
 3. Anything the phones turn up is fixed on a new `sprint-2/<topic>` branch before Sprint 3 starts.
 
 ## Where the next sprint picks up
