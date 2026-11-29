@@ -1,14 +1,43 @@
 # Sprint 4 · Sign-in for real
 
-Dates: Nov 29 to (in progress). Status: in progress.
+Dates: Nov 29 (planned Dec 12 to 14). Status: finished in code, waiting on Caleb: the live project, the bundle ID, TestFlight and the phone steps.
 
 ## What was built
 
-(Filled in as the sprint goes.)
+- **Real sign-in** (`lib/core/auth/`), behind the same `AuthService` the stand-in used, so no feature changed:
+  - `EmailCodeSignIn` (`email_code_auth.dart`) sends and checks a 6-digit emailed code with Supabase's `signInWithOtp` and `verifyOTP`, and maps its errors by code and status to `SignInProblem`;
+  - `code_sends.dart` keeps the phone's record of each send, for the resend minute and for telling expired from wrong (decision 17);
+  - `sign_in_method.dart` lists the ways in: email now, Apple and Google switched off in `AppConfig` (decision 2);
+  - `session_lapse.dart` tells a sign-out you chose from one you didn't, as `sessionStateProvider` (signedIn, signedOut, lapsed). It reads the `signOutReason` that gotrue puts on a refused refresh;
+  - the reviewer's password path, for the address in `REVIEWER_EMAIL` only (decision 10);
+  - "Sign in as" and the test people behind compile-time `kReleaseMode` guards (decision 11), checked by the new `scripts/check_release_guards.py`.
+- **Code entry** (`lib/core/widgets/code_entry/`, `AppCodeEntry`), from Motion 4 (`MotionCode`), `MvpCode`, `MvpCodeWrong` and `MvpCodeExpired`:
+  - six boxes over one field on the phone's number keyboard, with the one-time-code autofill and paste;
+  - it checks the code itself at the sixth digit;
+  - the shake and haptic on a wrong code, and the mint wave and tick on a right one;
+  - with Reduce Motion, a crossfade.
+- **Welcome** (`MvpWelcome`): the wordmark, the line, Continue with email and Log in. In development and profile builds, "Sign in as a test person" under them.
+- **Sign in and Log in** (`MvpEmail`, `MvpEmailError`, `MvpEmailLimit`, `MvpLogin`): one screen with two headings, with the invalid-email field error (Motion 15) and the too-many-tries countdown. The reviewer's address moves to a password step.
+- **Check your email** (`MvpCode`, `MvpCodeWrong`, `MvpCodeExpired`): waiting with the resend countdown, wrong code, expired, Send a new code, Open mail app and Use a different email.
+- **Open mail app** (`lib/core/mail/`): Mail on iPhone through `url_launcher`, and the email app on Android through a channel in `MainActivity.kt` (decision 9).
+- **Signed out** (`MvpSysSignedOut`): shown on a lapsed session. Sign in again goes to Welcome.
+- **Router:** a signed-out person lands on Welcome, and the "Sign in as" route exists only outside release. One `routeGateProvider` combines the session, the setup stage and the short wait after a right code (decision 24). The code route carries the address in its query.
+- **The invite-code guess limit** on Join: RD014 shows "Too many wrong codes. Try again in an hour."
+- **Sprint 1's `.maybeSingle()` reads** in the crew and profile repositories now read a list of one and keep the refused read's SQLSTATE (decision 12).
+- **Shared components gained:**
+  - `AppButtonTone.onPlum` and `.quiet`;
+  - `AppTopBar.back` and `.brand`;
+  - `AppTextField.errorIsValue`;
+  - `ErrorState.action`;
+  - the mail icon.
+  Each defaults to the old behaviour.
+- **Native builds compile:** Android debug and release, and iOS for the simulator. The release Android build's compiled code has no test-people addresses and no "Sign in as" screen.
 
 ## What was left out, and why
 
 - Sign in with Apple, the link in the email, Opened an invite link, Allow notifications, the web invite page, and Motions 1 and 2: the sprint's "Not yet" line.
+- Continue with Apple on Welcome and Log in, Log in's "or" divider and the Terms line (decisions 2 to 4), though the boards draw them.
+- The real bundle ID, TestFlight, Play's internal track, the live sender, and every change on live. Each waits on Caleb: his accounts, his domain or his word (decision 13).
 
 ## Schema changes
 
@@ -63,6 +92,15 @@ Made while building, within the rules:
   `| invite_code_attempts | id, user_id, attempted_at | One row per wrong invite code. Nobody reads or writes it but join_group. After 10 misses in an hour, joining is refused until the oldest ages out. |`
 
 ## Known bugs and rough edges
+
+- **`check_refs.py` fails until the spec has `invite_code_attempts`** (decision 19), and so do four `selftest.py` cases and CI's guards job.
+- **A revoked session keeps working for up to an hour,** until its access token runs out. That's how Supabase works.
+- **Signing out offline** signs you out on the phone but still shows the "sign-out failed" toast. This happens in development builds only, since release has no Sign out.
+- **The local stack won't start as linked:** `supabase/.temp/rest-version` pins a PostgREST `v17.1` image no registry has. Move it aside for `supabase start` and resets, then put it back. Re-linking may refresh it.
+- **Crew's local-stack test** passes only twice an hour without a reset, because of the guess limit. Its header says so now.
+- **Open mail app's Kotlin** compiles, but hasn't run on a phone.
+- **The bundle ID is still `com.example.rounds`.**
+- **"Your plans and balances are safe"** on the signed-out screen is the board's line, but Money isn't built yet.
 
 ## Done-when checks
 
@@ -215,4 +253,37 @@ The last runs, on Nov 29:
        ```
        Keep the reviewer's account.
 
+## Waiting on Caleb
+
+- **New words with no board** (in `lib/l10n/app_en.arb`, each marked "Sprint 13: link" where the link brings back the board's):
+  - "Send code";
+  - "We'll send a 6-digit code to sign you in. No password to remember.";
+  - "Enter the email you signed up with and we'll send a code.";
+  - "We sent a 6-digit code to {email}. Type it below.";
+  - "Codes only last a short while. We can send a fresh one to {email}.";
+  - "Too many tries. Wait a couple of minutes, then ask for a new code.";
+  - the password step's words;
+  - the failures;
+  - "Sign in as a test person";
+  - Join's "Too many wrong codes. Try again in an hour.".
+  The email itself ("Your Rounds code") has no board either.
+- **Sign in again:** Welcome (as built) or Log in (as the board links)? Decision 23.
+- **The spec row** for `invite_code_attempts` (decision 19).
+- **The errands:**
+  - Apple enrolment;
+  - the domain and sender;
+  - who's on Android;
+  - the bundle ID.
+- **Live, in the order "Before the phones" gives,** each on his word.
+
+## Where work resumes
+
+On `sprint-4/sign-in`, in its pull request:
+
+1. Caleb adds the spec row, approves the words, and picks where Sign in again goes.
+2. Set the bundle ID, then make the live changes in "Before the phones".
+3. Upload to TestFlight (and Play if needed), run "Steps on real phones", and mark the sprint done if they pass.
+
 ## Where the next sprint picks up
+
+The fix days, Dec 15 to 17, once Caleb marks Sprint 4 done: friends install, sign in and join; one throwaway run of the whole swap on spare addresses; then the last build by Thursday evening. After December, Sprint 5 · Events, finished.
