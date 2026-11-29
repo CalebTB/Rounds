@@ -5,30 +5,51 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0, 1 and 2 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 3 · Secret Santa,** finished in code on Nov 29, on `sprint-3/secret-santa`, in a draft pull request (CalebTB/Rounds#5) for Caleb to mark ready and merge. Built:
-    - the database: `ss_participants`, `ss_exclusions`, `ss_assignments` and `ss_wishes`, the draw as an exact matching that writes every pair or none, the gift limit and pairs through host functions, nothing changing after the draw, and 321 new access tests;
-    - the shared tiles (Motion 19), Motion 24's drawing ring and Motion 8's match card;
-    - the Secret Santa card on the event page, and the Secret Santa screen in its four states: before you answer, signed up with the wish list, host setup, and drawn;
-    - link tiles opening the phone's browser (`url_launcher`, approved);
-    - CI's docs-only rule fixed, the database lint, security advisors and a secret scan in CI, and Dependabot.
+  - Bootstrap and Sprints 0 to 3 are merged to `main`. Their notes are in `docs/sprints/`.
+  - **Sprint 4 · Sign-in for real,** finished in code on Nov 29, on `sprint-4/sign-in`, in a draft pull request for Caleb. Built:
+    - real email-code sign-in behind the same `AuthService`, with Apple and Google sign-in as groundwork switched off;
+    - Motion 4's code entry (`AppCodeEntry`);
+    - Welcome, Sign in and Log in, Check your email and "You've been signed out";
+    - Open mail app;
+    - the reviewer's password path;
+    - "Sign in as" kept out of release builds, checked by `scripts/check_release_guards.py`;
+    - the invite-code guess limit (`invite_code_attempts`, RD014).
 
-    `docs/sprints/sprint-3.md` has the details, its 27 decisions and the phone steps.
-  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and Sprint 2's migrations. **Sprint 3's isn't there yet:** it goes with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`.
-- **Current sprint:** Sprint 3 · Secret Santa, waiting on Caleb: the pull request, the migration on live if the phones use it, then the phone steps. Its last run, Nov 29:
-  - Locally: `supabase test db` 977, the local-stack Secret Santa test 13, `flutter test test/features/santa` 315, the full Flutter suite 2,326. Analyze, names, references and the Dart rules clean. Lint and the security advisors report nothing.
-  - On CI: every check green on the first full run of the branch, the new lint, advisor and secret-scan steps included.
-  - The iPhone 17 simulator, against the local stack, beside each board: every screen and state, the draw, the reveal, leaving and coming back, a link opening Safari, and the largest text.
-- **Sprints 1 and 2:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-3.md`. The one before is `docs/sprints/sprint-2.md`.
+    `docs/sprints/sprint-4.md` has the details, its 24 decisions and the steps on real phones.
+  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and Sprint 2's migrations. **Sprint 3's and Sprint 4's aren't there yet:** they go with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`.
+- **Current sprint:** Sprint 4, waiting on Caleb. Its last run, Nov 29:
+  - **Local tests:**
+    - `supabase test db` 1,074;
+    - the local-stack Flutter tests 51, 14 of them new;
+    - the sign-in, core, home and widget tests run while building.
+  - **Checks:** analyze, names, Dart rules and release guards clean. `check_refs.py` fails on one row only Caleb can add (below).
+  - **Native builds:** Android debug and release and the iOS simulator build compile.
+  - **Not yet:** a simulator or phone walk-through. CI's full suite runs on the pull request.
+- **Sprints 1, 2 and 3:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-4.md`. The one before is `docs/sprints/sprint-3.md`.
 
 ## Next three tasks
 
-1. **Caleb marks ready and merges** Sprint 3's pull request (CalebTB/Rounds#5). Its new names were approved on Nov 29.
-2. **Caleb runs the phone steps** in `docs/sprints/sprint-3.md`, "Steps on real phones", on the local stack, or on live once Sprint 3's migration is pushed there. He marks Sprint 3 done if they pass. Anything they turn up is fixed on a new `sprint-3/<topic>` branch. Sprint 2's phone steps are still his too.
-3. **Start Sprint 4** · Sign-in for real with `/sprint 4`. The Sprint 3 note's last section lists its first three tasks, with everything earlier sprints left for sign-in.
+1. **Caleb's part on paper:**
+   - add `invite_code_attempts` to the spec's data model on claude.ai and refresh `docs/spec/v1-feature-spec.md`. The row is in the Sprint 4 note, under Names; until then `check_refs.py` and CI's guards job fail;
+   - approve the new words;
+   - pick where Sign in again goes;
+   - give the bundle ID, the Apple enrolment, the domain and sender, and who's on Android.
+2. **Live and the builds:**
+   - set the bundle ID;
+   - make the live changes in the Sprint 4 note's "Before the phones", each on Caleb's word: migrations, sign-ups, SMTP, code timing, both email templates, the reviewer's account;
+   - upload to TestFlight, and Play's internal track if needed.
+3. **Caleb runs "Steps on real phones"** in `docs/sprints/sprint-4.md`, removes the test people from live (step 11), merges the pull request, and marks Sprints 3 and 4 done if their steps pass. Then the fix days.
 
 ## Open questions
+
+From Sprint 4 (each is in `docs/sprints/sprint-4.md`):
+
+- **The new words** have no board, since the screens and the email say "code" until Sprint 13's link. Are they fine as written? The note's "Waiting on Caleb" lists them.
+- **Sign in again** on "You've been signed out" goes to Welcome, but the board links Log in. Which one? (decision 23)
+- **A wrong code in the resend minute** shows a disabled "Try again in 0:24" where `MvpCodeWrong` draws a live "Send a new code". Is that right? (decision 20)
+- **The guess limit is per account,** and making accounts takes only an email. Is that enough with Supabase's own rate limits? (decision 16)
+- **Real accounts can't sign out** in the friends' build until Sprint 11 (decision 18). Is that fine for December?
 
 From Sprint 3 (each is in `docs/sprints/sprint-3.md`):
 
@@ -40,9 +61,9 @@ From Sprint 3 (each is in `docs/sprints/sprint-3.md`):
 
 From Sprint 2 (each is in `docs/sprints/sprint-2.md`):
 
-- **A lapsed session reads as "not found"** in every events call, since the database gives signed out and outside the group the same code. Sprint 4 should decide what an expired sign-in shows.
+- **A lapsed session:** settled in Sprint 4. The router shows "You've been signed out" (decisions 6 and 17 there).
 - **A problem toast always has Retry.** Edit's "Only the person who made this event can edit it." has one that just reloads. A toast without Retry needs the Toast component and its README to change: worth it?
-- **Sprint 1's profile and crew repositories** read single rows with `.maybeSingle()` and lose a refused read's code, as events did. Fix with Sprint 4's sign-in work, or sooner?
+- **Sprint 1's `.maybeSingle()` reads:** fixed in Sprint 4 (decision 12).
 
 Sprint 1's "Waiting on Caleb" list was settled as decisions 19 to 30 in `docs/sprints/sprint-1.md`. Decisions 28 to 30 also settle three of Sprint 0's questions: the 3.1x size tests, the pinned large titles on Events and Crew, and the waits named in `timing.dart`.
 
@@ -76,12 +97,12 @@ Carried from bootstrap:
   - from Sprint 0, `flutter_svg` for the icons;
   - from Sprint 1, `share_plus` for the phone's share sheet;
   - from Sprint 3, `url_launcher` for opening a wish list's link in the phone's browser.
-- **The bundle ID** is the placeholder `com.example.rounds` until Sprint 4.
+- **The bundle ID** is still the placeholder `com.example.rounds`. Caleb picks the real one before TestFlight.
 - **The test people** are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
 - **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. Only `.env.live.json` exists today; the local stack's `.env.json` has to be made again, or the three values passed as `--dart-define` flags (the local key from `supabase status`, the local password `test-person-local`).
 - **The theme generator** is `tool/generate_theme.dart`. A test fails when the generated files are older than `tokens.json`. Never run `dart format` on `lib/core/theme/generated/`: it changes the files, and that test fails.
 - **The local stack** runs only what the December build uses: the database, auth, the REST API, its gateway and Studio. Each one turned off in `supabase/config.toml` comes back when it's needed:
-  - `local_smtp` (local email): Sprint 4, for the emailed sign-in code.
+  - `local_smtp` (local email): back on since Sprint 4. Sign-in emails land in Mailpit at `http://127.0.0.1:54324`.
   - `realtime`: live chat and RSVP counts, after December.
   - `storage`: profile and group photos, after December.
   - `edge_runtime`: the first Edge Function (`send-push`, `ics`), after December.
@@ -146,7 +167,7 @@ From Sprint 3: decisions 1 to 27 in `docs/sprints/sprint-3.md`. The ones a later
 
 - **Nobody reads a Secret Santa pair but its giver,** the host included, enforced by `ss_assignments`' one policy. A wish list reads for its owner and, after the draw, their Santa. Any change to these tables reruns `/rls-audit` and `secret_santa_secrecy_test.sql`.
 - **Nothing changes after the draw:** answers, pairs, the gift limit and the Secret Santa switch are all refused with RD009. Only wish lists stay editable.
-- **New errors** RD009 to RD013; the next free code is RD014.
+- **New errors** RD009 to RD013. Sprint 4 added RD014; the next free code is RD015.
 - **Limits that change with a number** use `enforce_max_value`, the twin of Sprint 1's `enforce_max_length`.
 - **Person and short-list tiles** are `AppTileGrid` with `AppPickTile` (Motion 19). Repeats (Sprint 5) and reminder times (Sprint 11) reuse them.
 - **A paragraph whose widest word won't fit shrinks** (`WidestWordFits`, through `OneWordFits`) rather than breaking a word or taking a size-test exemption.
@@ -154,9 +175,40 @@ From Sprint 3: decisions 1 to 27 in `docs/sprints/sprint-3.md`. The ones a later
 - **A face on a plum ground gets an `on-plum` ring** when its own colour is plum; nobody's colour changes.
 - **Local-stack runs leave drawn swaps behind;** reset (`supabase db reset --local`) before `supabase test db`.
 
+From Sprint 4: decisions 1 to 24 in `docs/sprints/sprint-4.md`. The ones a later sprint must know:
+
+- **Sign-in goes through `EmailCodeSignIn`** (`emailCodeSignInProvider`). The router follows `sessionStateProvider` (signedIn, signedOut, lapsed) through `routeGateProvider`, never the person and the lapse side by side.
+- **Sprint 13's link plugs in where `sendCode` says "Sprint 13".** The strings to change back carry "Sprint 13: link". Apple and Google are `SignInMethod`s switched off in `AppConfig`: a button shows only for a method that's on.
+- **"Sign in as", the test people and `TEST_PEOPLE_PASSWORD`** sit behind compile-time `kReleaseMode` guards. `scripts/check_release_guards.py` fails a use outside them. A new use has to be added to its list with a guard.
+- **A wrong invite code returns null from `join_group`;** RD004 is retired, never reused. RD014 `too_many_code_tries`; the next free code is RD015.
+- **Wrong and expired codes look the same to Supabase** (`otp_expired`). The phone tells them apart with `CodeSends` and the `Clock`.
+- **Code timing** is in two places that must agree: `SignInTiming` in `lib/core/theme/timing.dart`, and Supabase's `otp_expiry` (600) and `max_frequency` (60s), locally in `config.toml` and on live in the dashboard.
+- **Live's email templates:** both Magic Link and Confirm signup need the code-only template from `supabase/templates/`.
+- **The local stack:** `supabase/.temp/rest-version` pins a PostgREST image that doesn't exist. Move it aside for `supabase start` and resets, then put it back. The local-stack tests send six emails a run, against 30 an hour.
+- **Apple's reviewer** is the address in `REVIEWER_EMAIL` at build time. It signs in with a password set on live. The password is never in the repo.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Spec, data model (Sprint 4, decision 19):** add `invite_code_attempts`. The row is in the Sprint 4 note.
+- **Sprint plan, Sprint 4 (Sprint 4's note):**
+  - the words say "code" until Sprint 13 (decision 1);
+  - Apple and Google are groundwork with no buttons, and Google sign-in is new to the plan (decision 2);
+  - no Terms line (decision 4);
+  - the guess limit (decisions 5, 15, 16);
+  - a lapsed session shows `MvpSysSignedOut` (decision 6);
+  - code timing (decision 7);
+  - the reviewer's password path (decision 10);
+  - Sign out in development builds only until Sprint 11 (decision 18).
+- **Sprint plan, Sprint 13:** bring back the boards' link words, and add Google beside Apple if wanted. That needs a board.
+- **Build notes, set 1:** the code-only words, and a resend inside the minute counting down (decision 20).
+- **Design system, from Sprint 4:**
+  - Motion 4's code boxes close their gaps at the smallest widths (decision 21);
+  - the Welcome mark (168) has no size token;
+  - `MvpSysSignedOut` links Log in, but the build goes to Welcome (decision 23);
+  - Motion 4 draws a push after a right code, but the build fades into setup (decision 24);
+  - `MvpLogin`'s field is drawn unfocused, but the build focuses it.
 
 - **Sprint plan, Sprint 3 (Sprint 3's note):** the host answers and keeps a wish list below setup (decision 8); no Nudge until pushes (decision 9); everything locks at the draw, the gift limit included (decisions 1, 12); a leaver keeps their pair (decision 5).
 - **Build notes, set 9:** the gift limit typed in place (decision 15); a third pick replaces the first (decision 16); your wish list after the draw is its own screen (decision 17); a late answer says names were just drawn (decision 25).
