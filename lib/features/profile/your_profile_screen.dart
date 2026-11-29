@@ -143,31 +143,37 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
     return Scaffold(
       body: AppScreen(
         topBar: const AppTopBar.steps(step: 1, total: 2),
-        body: ListenableBuilder(
-          listenable: _form,
-          builder: (context, _) => PinnedActionBody(
-            // Inside the body's toast host, so toasts rise above Continue.
-            content: AbsorbPointer(
+        // Only what reads the form listens to it, so a turn of the date
+        // wheel redraws the birthday, not the whole page under the wheel.
+        body: PinnedActionBody(
+          // Inside the body's toast host, so toasts rise above Continue.
+          content: ListenableBuilder(
+            listenable: _form,
+            builder: (context, form) => AbsorbPointer(
               key: _toastArea,
               absorbing: _form.saving,
-              // On iPhone the date wheel takes the keyboard's place: the
-              // form makes room for it and scrolls the birthday above it.
-              child: WheelRoom(
-                child: ProfileFormView(
-                  form: _form,
-                  nameFocus: _nameFocus,
-                  dayFocus: _dayFocus,
-                  yearFocus: _yearFocus,
-                  nameKey: _nameKey,
-                  birthdayKey: _birthdayKey,
-                  onNameNext: _toMonth,
-                  onDone: _continue,
-                ),
+              child: form,
+            ),
+            // On iPhone the date wheel takes the keyboard's place: the
+            // form makes room for it and scrolls the birthday above it.
+            child: WheelRoom(
+              child: ProfileFormView(
+                form: _form,
+                nameFocus: _nameFocus,
+                dayFocus: _dayFocus,
+                yearFocus: _yearFocus,
+                nameKey: _nameKey,
+                birthdayKey: _birthdayKey,
+                onNameNext: _toMonth,
+                onDone: _continue,
               ),
             ),
-            // While the profile saves it shows the loader and "Saving",
-            // and ignores taps.
-            action: AppButton(
+          ),
+          // While the profile saves it shows the loader and "Saving",
+          // and ignores taps.
+          action: ListenableBuilder(
+            listenable: _form,
+            builder: (context, _) => AppButton(
               label: AppLocalizations.of(context).profileContinue,
               loadingLabel: AppLocalizations.of(context).profileSaving,
               loading: _form.saving,

@@ -69,6 +69,13 @@ class ProfileForm extends ChangeNotifier {
   bool _saving = false;
   bool _disposed = false;
 
+  /// What the name row shows besides the name: its problem and its tries.
+  final _nameShown = ValueNotifier<(NameProblem?, int)>((null, 0));
+
+  /// Tells only when the name's problem or tries change, so a pick of the
+  /// birthday doesn't redraw the name row.
+  Listenable get nameChanges => _nameShown;
+
   /// 1 to 12, or null until one is picked.
   int? get month => _month;
   NameProblem? get nameProblem => _nameProblem;
@@ -224,6 +231,12 @@ class ProfileForm extends ChangeNotifier {
     }
   }
 
+  @override
+  void notifyListeners() {
+    _nameShown.value = (_nameProblem, _nameTries);
+    super.notifyListeners();
+  }
+
   NameProblem? _checkName() => checkFirstName(name.text, max: nameLimit);
 
   BirthdayProblem? _checkDay() =>
@@ -234,6 +247,7 @@ class ProfileForm extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _nameShown.dispose();
     name.dispose();
     day.dispose();
     year.dispose();

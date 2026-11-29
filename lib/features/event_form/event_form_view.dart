@@ -13,6 +13,10 @@ import 'event_when_group.dart';
 /// The screen's `PinnedActionBody` scrolls it, so it scrolls instead of
 /// clipping at large text sizes and under the keyboard.
 ///
+/// The page doesn't redraw it as the form changes: the Date and Time
+/// rows, Where and the switch each redraw on their own, and the text
+/// fields follow their own text.
+///
 /// Sprint 2's "Not yet" leaves off the boards' Repeats row, the Bring list
 /// switch, and Edit's Cancel event.
 class EventFormView extends StatelessWidget {
@@ -75,22 +79,28 @@ class EventFormView extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.space4),
-          child: EventWhenGroup(
-            key: whenKey,
-            form: form,
-            onOpenDay: onOpenDay,
-            onOpenTime: onOpenTime,
-            dayRowKey: dayRowKey,
-            timeRowKey: timeRowKey,
+          child: ListenableBuilder(
+            listenable: form,
+            builder: (context, _) => EventWhenGroup(
+              key: whenKey,
+              form: form,
+              onOpenDay: onOpenDay,
+              onOpenTime: onOpenTime,
+              dayRowKey: dayRowKey,
+              timeRowKey: timeRowKey,
+            ),
           ),
         ),
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.space4),
-          child: AppSummaryField(
-            label: strings.eventFormWhereLabel,
-            title: form.placeShown,
-            detail: form.addressShown,
-            onTap: onOpenWhere,
+          child: ListenableBuilder(
+            listenable: Listenable.merge([form.placeName, form.address]),
+            builder: (context, _) => AppSummaryField(
+              label: strings.eventFormWhereLabel,
+              title: form.placeShown,
+              detail: form.addressShown,
+              onTap: onOpenWhere,
+            ),
           ),
         ),
         Padding(
@@ -114,10 +124,13 @@ class EventFormView extends StatelessWidget {
                 kind: AppListRowKind.setting,
                 title: strings.eventFormSecretSanta,
                 subtitle: strings.eventFormSecretSantaNote,
-                trailing: AppSwitch(
-                  value: form.secretSanta,
-                  onChanged: form.switchSecretSanta,
-                  semanticLabel: strings.eventFormSecretSanta,
+                trailing: ListenableBuilder(
+                  listenable: form,
+                  builder: (context, _) => AppSwitch(
+                    value: form.secretSanta,
+                    onChanged: form.switchSecretSanta,
+                    semanticLabel: strings.eventFormSecretSanta,
+                  ),
                 ),
               ),
             ],

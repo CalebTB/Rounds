@@ -225,39 +225,50 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
   @override
   Widget build(BuildContext context) {
     final limits = ref.watch(eventLimitsProvider).value;
+    // Only what reads the form listens to it, so a turn of a wheel
+    // redraws the Date and Time rows and the button, not the whole page
+    // under the wheel.
     return ListenableBuilder(
       listenable: _form,
       // Android's back asks as Cancel does. A save closes the form past it.
-      builder: (context, _) => PopScope(
+      builder: (context, page) => PopScope(
         canPop: !_form.hasEdits && !_form.saving,
         onPopInvokedWithResult: (didPop, _) {
           if (!didPop) cancel();
         },
-        child: PinnedActionBody(
-          margin: AppSpacing.space4,
-          actionGap: AppSpacing.space3,
-          // Inside the body's toast host, so toasts rise above the button.
-          content: AbsorbPointer(
+        child: page!,
+      ),
+      child: PinnedActionBody(
+        margin: AppSpacing.space4,
+        actionGap: AppSpacing.space3,
+        // Inside the body's toast host, so toasts rise above the button.
+        content: ListenableBuilder(
+          listenable: _form,
+          builder: (context, fields) => AbsorbPointer(
             key: _toastArea,
             absorbing: _form.saving,
-            child: WheelRoom(
-              child: EventFormView(
-                whenKey: _when,
-                dayRowKey: _dayRow,
-                timeRowKey: _timeRow,
-                form: _form,
-                limits: limits,
-                nameFocus: _nameFocus,
-                noteFocus: _noteFocus,
-                nameKeyboardFirst: _form.isNew,
-                onNameNext: _openDay,
-                onOpenDay: _openDay,
-                onOpenTime: _openTime,
-                onOpenWhere: _openWhere,
-              ),
+            child: fields,
+          ),
+          child: WheelRoom(
+            child: EventFormView(
+              whenKey: _when,
+              dayRowKey: _dayRow,
+              timeRowKey: _timeRow,
+              form: _form,
+              limits: limits,
+              nameFocus: _nameFocus,
+              noteFocus: _noteFocus,
+              nameKeyboardFirst: _form.isNew,
+              onNameNext: _openDay,
+              onOpenDay: _openDay,
+              onOpenTime: _openTime,
+              onOpenWhere: _openWhere,
             ),
           ),
-          action: EventFormAction(
+        ),
+        action: ListenableBuilder(
+          listenable: _form,
+          builder: (context, _) => EventFormAction(
             label: widget.label,
             workingLabel: widget.workingLabel,
             working: _form.saving,
