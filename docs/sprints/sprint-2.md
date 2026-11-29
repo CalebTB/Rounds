@@ -77,6 +77,8 @@ Decided by Caleb on Nov 28, after the wheels' design check:
 31. **"Only the person who made this event can edit it." is approved** (Caleb, Nov 29), for Edit opened by someone who isn't the host.
 32. **The full test suite runs on CI, not on this Mac** (Caleb, Nov 29). Builders run only the tests for the files they change, plus analyze and `check_all.py`. CI splits the Flutter tests four ways, one runner each, and a test that runs past 2 minutes fails instead of hanging (`dart_test.yaml`).
 33. **Every CI run finishes** (Caleb, Nov 29): the workflow's concurrency group is gone. A newer push had cancelled the full run of Sprint 2's first commit, and the next run, comparing with that push, saw only a docs change and ran just the docs tests.
+34. **Up next with nobody going puts your answer chip beside the title and time,** as the Events cards do (Caleb, Nov 29). The row with faces and "N going" comes back once someone is going.
+35. **The month-only wheel is pruned** (Caleb, Nov 29): `month_wheel.dart` and `AppMonthField`'s iPhone branch are gone, with their iPhone tests. iPhone picks the whole birthday on the date wheel; `AppMonthField` is now Android's month menu only. Sprint 1's rough edge of the month wheel's squashed rows at the largest text went with it.
 
 Decided while building the wheels, within the rules:
 
@@ -152,9 +154,7 @@ In progress.
 
 - **On the 320 pt phone at 3.1x, Your profile's three birthday fields stack on three lines (436 pt) in 504 pt,** so they can't all sit above an open wheel. Only the tapped field does.
 - **Send to a 40-character group name at 3.1x on the 320 pt phone** is about 490 pt tall against about 400 pt under the top bar, so it scrolls; both its ends can be scrolled to and it takes a tap.
-- **Reduce Motion fades run 20 times faster on a real phone.** With the phone's Reduce Motion on, Flutter shortens every normal animation controller to a twentieth, so each `duration-fast` crossfade lasts about 10 ms. The widget tests switch Reduce Motion through the widget tree, not the phone setting, so they don't see it. Sprint 1's motions behave the same way. It needs one app-wide fix (controllers that keep their length), a question for Caleb.
 
-In progress.
 
 ## Done-when checks
 
