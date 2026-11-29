@@ -24,7 +24,8 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the sign-in, core, home and widget tests run while building.
   - **Checks:** analyze, names, Dart rules and release guards clean. `check_refs.py` fails on one row only Caleb can add (below).
   - **Native builds:** Android debug and release and the iOS simulator build compile.
-  - **Not yet:** a simulator or phone walk-through. CI's full suite runs on the pull request.
+  - **Simulator:** walked on the iPhone 17 against the local stack. It found four bugs, all fixed and rechecked: the status bar after Welcome, the address breaking at a dot, fast typing after a wrong code, and errors off-screen at the largest text. Not walked: "You've been signed out", Open mail app and Reduce Motion.
+  - **Not yet:** real phones. CI's full suite runs on the pull request.
 - **Sprints 1, 2 and 3:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-4.md`. The one before is `docs/sprints/sprint-3.md`.
 
