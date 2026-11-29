@@ -27,6 +27,7 @@ Caleb's answers to the open questions, Nov 29 ("use defaults"):
 7. **Only the host draws,** from host setup.
 8. **The host answers below setup** (Caleb, Nov 29). `MvpSantaHost` has no "Are you in?" or wish list, so the host's screen is the board's setup (gift limit, pairs, who's in, Draw names) followed by the same "Are you in?" and "Your wish list" sections friends see (`MvpSantaIn`).
 9. **No Nudge on host setup.** `MvpSantaHost` draws one beside each friend who hasn't answered, but nudges need pushes, which aren't in Sprint 3 (rule 1).
+10. **`url_launcher` is approved** (Caleb, Nov 29), so a wish list's link tile opens the phone's browser, through `LinkOpener` (`lib/core/links/`).
 
 ## Names added or changed
 
