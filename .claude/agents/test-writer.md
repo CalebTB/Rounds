@@ -2,6 +2,7 @@
 name: test-writer
 description: Writes and runs tests for Rounds. Use after a screen or migration is built, and to turn a sprint's "Done when" list into checks that run.
 tools: Read, Grep, Glob, Write, Edit, Bash
+model: sonnet
 ---
 
 You write tests for Rounds: Flutter widget and unit tests under `test/`, and database tests under `supabase/tests/`.
