@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,6 +74,36 @@ void main() {
     expect(find.byType(EmailScreen), findsNothing);
   });
 
+  testWidgets(
+    'the status bar is light on Welcome\'s plum only: pushing Sign in turns '
+    'it dark, and back on Welcome it is light again',
+    (tester) async {
+      await SignInWorld().open(tester);
+      expectBars(SystemChrome.latestStyle, light: true);
+
+      await tester.tap(find.text(strings.welcomeContinueWithEmail));
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.signIn);
+      expectBars(SystemChrome.latestStyle, light: false);
+
+      await tester.tap(find.bySemanticsLabel(strings.topBarBackAlone));
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.welcome);
+      expectBars(SystemChrome.latestStyle, light: true);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
+
+  testWidgets('on iPhone too, the status bar is dark on Sign in after '
+      'Welcome', (tester) async {
+    await SignInWorld().open(tester);
+    expectBars(SystemChrome.latestStyle, light: true);
+    await tester.tap(find.text(strings.welcomeLogIn));
+    await tester.pumpAndSettle();
+    expect(routerPath(tester), AppRoutes.logIn);
+    expectBars(SystemChrome.latestStyle, light: false);
+  });
+
   testWidgets('Log in pushes the same screen with its own heading', (
     tester,
   ) async {
@@ -135,4 +166,22 @@ void main() {
     expect(find.text(strings.welcomeContinueWithEmail), findsNothing);
     expect(find.text(strings.welcomeLogIn), findsNothing);
   });
+}
+
+/// Checks [style] draws the status bar's clock and icons light (on a dark
+/// ground) or dark (on a light one), as iPhone (`statusBarBrightness`, the
+/// ground's) and Android (`statusBarIconBrightness`, the icons') each read
+/// it.
+void expectBars(SystemUiOverlayStyle? style, {required bool light}) {
+  expect(style, isNotNull);
+  expect(
+    style!.statusBarBrightness,
+    light ? Brightness.dark : Brightness.light,
+    reason: 'iPhone reads the ground',
+  );
+  expect(
+    style.statusBarIconBrightness,
+    light ? Brightness.light : Brightness.dark,
+    reason: 'Android reads the icons',
+  );
 }

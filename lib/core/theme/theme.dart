@@ -13,6 +13,7 @@ export 'component_amounts.dart';
 export 'gesture_amounts.dart';
 export 'hairlines.dart';
 export 'motion_amounts.dart';
+export 'system_bars.dart';
 export 'timing.dart';
 // Generated from design/tokens.json.
 export 'generated/app_colors.dart';

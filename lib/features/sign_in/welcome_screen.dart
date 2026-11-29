@@ -15,6 +15,9 @@ import 'welcome_actions.dart';
 /// 4). It is light in both themes (design system README); the app is light
 /// only until the dark sprint.
 ///
+/// The status bar's clock and icons are light over the plum while it shows
+/// (`SystemBars.onPlum`); every other screen has the app root's dark ones.
+///
 /// When the text is large or the phone small it scrolls, the buttons
 /// still under the rest.
 class WelcomeScreen extends StatelessWidget {
@@ -24,7 +27,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemBars.onPlum,
       child: Scaffold(
         backgroundColor: c.plum,
         body: SafeArea(

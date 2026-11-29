@@ -9,7 +9,8 @@ import 'reduce_motion.dart';
 /// one goes out and the new one comes in, each through [transitionBuilder]
 /// (a fade unless told otherwise) over [duration], in on [switchInCurve]
 /// and out on [switchOutCurve]. [layoutBuilder] places them, the one
-/// coming in on top (a centred stack unless told otherwise).
+/// coming in on top (a centred stack unless told otherwise). A child that
+/// comes back while still going out turns round where it is.
 class KeptSwitcher extends StatefulWidget {
   const KeptSwitcher({
     super.key,
@@ -76,6 +77,8 @@ class _KeptSwitcherState extends State<KeptSwitcher>
     if (same) {
       current.child = child;
       _rebuildTransition(current);
+    } else if (child != null && _comeBack(child)) {
+      // Taken back from those going out.
     } else if (current != null || child != null) {
       _count++;
       _enter(animate: true);
@@ -124,6 +127,28 @@ class _KeptSwitcherState extends State<KeptSwitcher>
     } else {
       controller.value = 1;
     }
+  }
+
+  /// When [child] is one still going out, as when the child changes and
+  /// changes back within [KeptSwitcher.duration], that one turns round and
+  /// comes back in from where it had got to, and the current one goes out.
+  /// A second copy coming in beside it would share its key.
+  bool _comeBack(Widget child) {
+    final back = _outgoing
+        .where((entry) => Widget.canUpdate(child, entry.child))
+        .lastOrNull;
+    if (back == null) return false;
+    final leaving = _current;
+    if (leaving != null) {
+      _outgoing.add(leaving);
+      leaving.controller.reverse();
+    }
+    _outgoing.remove(back);
+    back.child = child;
+    _rebuildTransition(back);
+    _current = back;
+    back.controller.forward();
+    return true;
   }
 
   void _rebuildTransition(_Entry entry) {

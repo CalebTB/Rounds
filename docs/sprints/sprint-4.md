@@ -127,6 +127,26 @@ The last runs, on Nov 29:
 - **A revoked session keeps reading until its access token runs out.** Revoked on the server, a refresh is refused, but PostgREST still answers the old access token, for up to an hour (`jwt_expiry`). The app shows "You've been signed out" only at its next refresh. That is Supabase's design, but step 7 has to wait for it.
 - **The bundle ID is still `com.example.rounds`** (iOS and Android). TestFlight and Play need the real one before step 1.
 
+**Simulator walk, Nov 29** (iPhone 17, against the local stack, with a local-only reviewer account):
+- **Walked:**
+  - Welcome;
+  - Sign in with an address that has no ending, then a real send;
+  - Check your email: waiting, wrong code, then the right code, moving on to Your profile;
+  - closing and reopening, still signed in;
+  - Log in and the reviewer's password path, wrong then right;
+  - Welcome, Log in and the password step at the largest text.
+- **Found four bugs, all fixed with tests that failed before:**
+  - the status bar stayed light after Welcome. There's now a dark-icon default for the app, which Welcome's plum ground overrides (`lib/core/theme/system_bars.dart`);
+  - the address broke at a dot when it would fit whole on the next line (`note_address.dart`);
+  - typing fast after a wrong code lost digits, showed the old code again and sent extra checks (`code_formatter.dart`, `app_code_entry.dart`);
+  - at the largest text, an error under a field appeared off-screen. Errors now scroll into view in every form (`error_reveal.dart`).
+- **A fifth fault, found by the new tests:** `KeptSwitcher` crashed when a child came back mid-fade.
+- **Rechecked on the simulator after the fixes:** a dark status bar, the address whole on its own line, and a fast burst after a wrong code signing in, with exactly two checks sent.
+- **Not walked on the simulator:**
+  - "You've been signed out", which needs a token refresh, up to an hour (the local-stack test covers it);
+  - Open mail app;
+  - Reduce Motion.
+
 ### Steps on real phones
 
 **Before the phones** (each live change on Caleb's word, decision 13):
