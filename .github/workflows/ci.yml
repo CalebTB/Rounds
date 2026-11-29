@@ -11,15 +11,28 @@ on:
 # runs only the docs tests. No concurrency group either, since one would
 # still drop a run left waiting behind a newer one.
 
+# Jobs can read the repository and nothing else, unless a job asks for more.
+permissions:
+  contents: read
+
 jobs:
   # Whether this push changes anything but the docs. A push that changes
   # only files under docs/ and Markdown files can't change what analyze or
   # the database tests see, so those are skipped for it. Some Flutter tests
   # read the docs, so those still run. Anything else, a first push, or a
   # history the runner can't compare, runs everything.
+  #
+  # A docs-only push skips them only when every check on the push before it
+  # passed. If that run failed, was cancelled, is still going or can't be
+  # looked up, this run does everything, so a red run can't be followed by
+  # a green one that tested none of its code.
   changes:
     name: What this push changes
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read   # to read the results of the push before this one
     outputs:
       code: ${{ steps.diff.outputs.code }}
     steps:
@@ -30,13 +43,23 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.pull_request.head.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           code=true
           if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             changed="$(git diff --name-only "$BEFORE" "$AFTER")"
             printf 'Changed since the last run:\n%s\n' "$changed"
             if [ -n "$changed" ] && ! grep -qvE '^docs/|\.md$' <<< "$changed"; then
-              code=false
+              # One line per check on the push before this one: its result,
+              # or its status while it is still running.
+              earlier="$(gh api "repos/$REPO/commits/$BEFORE/check-runs?per_page=100" \
+                --jq '.check_runs[] | select(.app.slug == "github-actions") | (.conclusion // .status)' \
+                || echo unknown)"
+              printf 'Checks on the push before this one:\n%s\n' "$earlier"
+              if [ -n "$earlier" ] && ! grep -qvxE 'success|skipped|neutral' <<< "$earlier"; then
+                code=false
+              fi
             fi
           fi
           echo "Runs everything: $code"
@@ -45,13 +68,29 @@ jobs:
   guards:
     name: Names, references and Dart rules
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read   # the secret scan lists a pull request's commits
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the secret scan reads the commits, not just the files
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python3 scripts/selftest.py
       - run: python3 scripts/check_all.py
+      # Backstop for the env-file rules in .claude/settings.json: fails when
+      # a key or a token is in the commits being pushed. No licence key is
+      # needed for a repo on a personal account.
+      - name: No secrets in the commits
+        if: ${{ !cancelled() }}
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
 
   # The Flutter tests are split four ways, one runner each, so a run takes
   # about a quarter of the time (Caleb, Nov 29: the full suite had grown to
@@ -76,12 +115,14 @@ jobs:
       - uses: actions/checkout@v4
       - id: has
         run: echo "app=$([ -f pubspec.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - if: steps.has.outputs.app == 'true'
+      # On a docs-only push only the first part has tests to run, so the
+      # other three skip the Flutter install.
+      - if: steps.has.outputs.app == 'true' && (needs.changes.outputs.code == 'true' || matrix.part == 1)
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-      - if: steps.has.outputs.app == 'true'
+      - if: steps.has.outputs.app == 'true' && (needs.changes.outputs.code == 'true' || matrix.part == 1)
         run: flutter pub get
       - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' && matrix.part == 1
         run: flutter analyze
@@ -141,3 +182,15 @@ jobs:
         run: supabase db reset
       - if: steps.has.outputs.db == 'true'
         run: supabase test db
+      # Mistakes inside the database functions' own code, which the tests
+      # find only on the paths they happen to run.
+      - name: Database functions are free of errors
+        if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
+        run: supabase db lint --fail-on error
+      # Supabase's Security Advisor checks, on the local database: a table
+      # without row-level security, policies on a table where it is off,
+      # and the like. Warnings are printed; only errors fail the job.
+      # Needs CLI 2.81 or newer, which `version: latest` gives.
+      - name: Security advisors
+        if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
+        run: supabase db advisors --type security --fail-on error
