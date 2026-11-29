@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import '../motion/kept_switcher.dart';
 import '../motion/reduce_motion.dart';
+import 'error_reveal.dart';
 import 'field_note.dart';
 
 /// A field's box with the line under it, and Motion 15 · Field error +
@@ -20,6 +21,10 @@ import 'field_note.dart';
 /// `durationBase`, each swing on `easeGlide`. The line comes in on
 /// `easeSettle` in `durationFast`. With Reduce Motion on nothing shakes and
 /// the line only crossfades.
+///
+/// Each time it would shake, and when one error gives way to another, the
+/// page scrolls the box and its error line into view (`ErrorReveal`), so
+/// the line is never left below the fold or behind a pinned button.
 class FieldFeedback extends StatefulWidget {
   const FieldFeedback({
     super.key,
@@ -83,7 +88,13 @@ class _FieldFeedbackState extends State<FieldFeedback>
     if (error != null && again && !ReduceMotion.isOn(context)) {
       _shake.forward(from: 0);
     }
+    if (error != null && (again || error != was)) {
+      ErrorReveal.ask(context, _line);
+    }
   }
+
+  /// The line under the box, to bring into view.
+  final _line = GlobalKey();
 
   @override
   void dispose() {
@@ -121,6 +132,7 @@ class _FieldFeedbackState extends State<FieldFeedback>
           child: widget.box,
         ),
         KeptSwitcher(
+          key: _line,
           duration: plan.duration,
           switchInCurve: plan.curve,
           switchOutCurve: plan.curve,

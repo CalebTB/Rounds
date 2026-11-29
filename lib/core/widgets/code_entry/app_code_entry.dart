@@ -27,7 +27,11 @@ import 'code_line.dart';
 /// shakes once, the phone gives its error tap and [errorText] is read out;
 /// the next key starts again from the first box and a delete clears all
 /// six ([onChanged] hears it, for the screen to set [status] back to
-/// `entering`). Accepted, the boxes turn mint one after another, the
+/// `entering`). The wrong code is selected whole in the field, so the
+/// phone's keyboard puts the next key in its place itself: keys typed fast
+/// after it, or all at once, are each kept, in order. From the sixth digit
+/// no key changes the code until the screen answers, so each code is
+/// checked once. Accepted, the boxes turn mint one after another, the
 /// phone gives its success tap and the keyboard goes down.
 ///
 /// The words come from the screen: [helperText] while typing, and while a
@@ -118,6 +122,14 @@ class _AppCodeEntryState extends State<AppCodeEntry>
   /// Whether a key has been pressed since the code was found wrong.
   bool _typedSinceWrong = false;
 
+  /// Whether the sixth digit has gone to [AppCodeEntry.onComplete] this
+  /// frame, before the screen's `checking` can arrive: it locks the field
+  /// until then.
+  bool _handedOver = false;
+
+  /// The code last found wrong, kept selected while it shows.
+  String? _wrongCode;
+
   /// Whether the check has run past `LoadingTiming.quietFor`.
   bool _slow = false;
   Timer? _quiet;
@@ -127,6 +139,7 @@ class _AppCodeEntryState extends State<AppCodeEntry>
   bool get _wrongShown => _status == CodeEntryStatus.wrong && !_typedSinceWrong;
 
   bool get _locked =>
+      _handedOver ||
       _status == CodeEntryStatus.checking ||
       _status == CodeEntryStatus.accepted ||
       _status == CodeEntryStatus.unavailable;
@@ -136,6 +149,7 @@ class _AppCodeEntryState extends State<AppCodeEntry>
     super.initState();
     _controller.addListener(_changed);
     _focus.addListener(_changed);
+    _focus.addListener(_focusChanged);
     if (_status == CodeEntryStatus.checking) _startQuiet();
   }
 
@@ -147,8 +161,12 @@ class _AppCodeEntryState extends State<AppCodeEntry>
       _controller.addListener(_changed);
     }
     if (oldWidget.focusNode != widget.focusNode) {
-      (oldWidget.focusNode ?? _ownFocus)?.removeListener(_changed);
-      _focus.addListener(_changed);
+      (oldWidget.focusNode ?? _ownFocus)
+        ?..removeListener(_changed)
+        ..removeListener(_focusChanged);
+      _focus
+        ..addListener(_changed)
+        ..addListener(_focusChanged);
     }
     if (_status != oldWidget.status) _arrived(_status);
   }
@@ -162,6 +180,7 @@ class _AppCodeEntryState extends State<AppCodeEntry>
       case CodeEntryStatus.checking:
         _startQuiet();
       case CodeEntryStatus.wrong:
+        _selectWrongCode();
         if (!ReduceMotion.isOn(context)) _shake.forward(from: 0);
         unawaited(HapticFeedback.errorNotification());
         _announceError();
@@ -173,6 +192,24 @@ class _AppCodeEntryState extends State<AppCodeEntry>
       case CodeEntryStatus.entering:
         break;
     }
+  }
+
+  /// Selects the wrong code whole, so the keyboard's next key takes its
+  /// place and a delete takes it all, on the keyboard's own copy as well as
+  /// the field's. Starting over by changing the text instead would leave
+  /// keys typed in the next few milliseconds building on the old code.
+  void _selectWrongCode() {
+    final code = _wrongCode = _controller.text;
+    if (code.isEmpty) return;
+    _controller.selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: code.length,
+    );
+  }
+
+  /// A new keyboard connection starts from the field's own text.
+  void _focusChanged() {
+    if (_focus.hasFocus) _formatter.resync();
   }
 
   void _startQuiet() {
@@ -200,7 +237,9 @@ class _AppCodeEntryState extends State<AppCodeEntry>
   void dispose() {
     _quiet?.cancel();
     _controller.removeListener(_changed);
-    _focus.removeListener(_changed);
+    _focus
+      ..removeListener(_changed)
+      ..removeListener(_focusChanged);
     _ownController?.dispose();
     _ownFocus?.dispose();
     _shake.dispose();
@@ -210,8 +249,12 @@ class _AppCodeEntryState extends State<AppCodeEntry>
   void _changed() {
     final value = _controller.value;
     final end = value.text.length;
-    // The caret stays after the last digit, wherever the field is tapped.
-    if (value.selection.isCollapsed && value.selection.baseOffset != end) {
+    final selection = value.selection;
+    if (_wrongShown && value.text == _wrongCode) {
+      // The wrong code stays selected whole, wherever the field is tapped.
+      if (selection.start != 0 || selection.end != end) _selectWrongCode();
+    } else if (selection.isCollapsed && selection.baseOffset != end) {
+      // The caret stays after the last digit, wherever the field is tapped.
       _controller.selection = TextSelection.collapsed(offset: end);
     }
     setState(() {});
@@ -222,7 +265,15 @@ class _AppCodeEntryState extends State<AppCodeEntry>
       setState(() => _typedSinceWrong = true);
     }
     widget.onChanged?.call(code);
-    if (code.length == ComponentAmounts.codeDigits) widget.onComplete(code);
+    if (code.length == ComponentAmounts.codeDigits) {
+      _handedOver = true;
+      // By the end of the frame the screen's answer, `checking`, has come,
+      // and holds the lock from then.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() => _handedOver = false);
+      });
+      widget.onComplete(code);
+    }
   }
 
   @override

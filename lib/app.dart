@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -27,6 +28,14 @@ class App extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: (phone, _) => appLocaleFor(phone),
       routerConfig: ref.watch(routerProvider),
+      // Dark status bar icons over every screen's light ground. A screen on
+      // another ground, such as Welcome's plum, puts its own style over
+      // this one while it shows. Without a style here the last one set
+      // stays, so Welcome's light icons outlived it.
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemBars.onBg,
+        child: child!,
+      ),
     );
   }
 }
