@@ -15,6 +15,11 @@ abstract final class ComponentAmounts {
   /// half opacity").
   static const double switchDisabledOpacity = 0.5;
 
+  /// A control already drawn in `text-subtle`, such as a row's ×, shows at
+  /// this opacity while it can't be tapped: the switch's half opacity, the
+  /// one disabled dim the component boards name.
+  static const double subtleDisabledOpacity = switchDisabledOpacity;
+
   /// A sheet is as tall as its content, up to this share of the screen
   /// (Sheet README, "up to nine tenths of the screen").
   static const double sheetMaxShare = 0.9;

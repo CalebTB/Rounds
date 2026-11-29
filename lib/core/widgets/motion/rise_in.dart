@@ -3,11 +3,12 @@ import 'package:flutter/widgets.dart';
 import '../../theme/theme.dart';
 import 'reduce_motion.dart';
 
-/// A block rising into place as a screen lands: up `space-2` from below
-/// and in from clear, on `easeSettle` in `durationFast`, starting [order]
-/// `durationStagger`s after [after] (Motion 23 · Home rises in, block by
-/// block; Loading README, "rows rise in on ease-settle with a
-/// duration-stagger delay between them").
+/// A block rising into place as a screen lands: up [distance] (`space-2`)
+/// from below and in from clear, on `easeSettle` in [length]
+/// (`durationFast`), starting [order] `durationStagger`s after [after]
+/// (Motion 23 · Home rises in, block by block; Loading README, "rows rise
+/// in on ease-settle with a duration-stagger delay between them"). Motion 8's
+/// wish list items rise farther and slower: `space-3` over `durationBase`.
 ///
 /// With [rises] false it only fades in, as Motion 23's top bar does. With
 /// Reduce Motion on, or [play] false, it is in place from the start: the
@@ -20,6 +21,8 @@ class RiseIn extends StatefulWidget {
     this.after = Duration.zero,
     this.rises = true,
     this.play = true,
+    this.distance = AppSpacing.space2,
+    this.length = AppDurations.durationFast,
   });
 
   final Widget child;
@@ -37,6 +40,12 @@ class RiseIn extends StatefulWidget {
   /// False to show it in place at once.
   final bool play;
 
+  /// How far below its place it starts, a space token.
+  final double distance;
+
+  /// How long the rise itself takes, after the wait, a duration token.
+  final Duration length;
+
   @override
   State<RiseIn> createState() => _RiseInState();
 }
@@ -48,7 +57,7 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin {
   late final AnimationController _rise = AnimationController(
     vsync: this,
     animationBehavior: ReduceMotion.behavior,
-    duration: _wait + AppDurations.durationFast,
+    duration: _wait + widget.length,
   );
 
   late final Animation<double> _in = _rise.drive(
@@ -90,7 +99,7 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin {
         return Opacity(
           opacity: t,
           child: Transform.translate(
-            offset: Offset(0, widget.rises ? AppSpacing.space2 * (1 - t) : 0),
+            offset: Offset(0, widget.rises ? widget.distance * (1 - t) : 0),
             child: child,
           ),
         );

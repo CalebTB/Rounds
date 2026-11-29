@@ -484,7 +484,8 @@ void main() {
       expect(_enabled(tester, strings.santaHostDrawNames), isTrue);
     });
 
-    testWidgets('while the gift limit saves, Draw names waits', (tester) async {
+    testWidgets('while the gift limit saves, Draw names still takes a tap, '
+        'and draws once the limit has saved', (tester) async {
       final santa = theSwap();
       await pumpHostSetup(tester, santa);
       santa.hold = Completer<void>();
@@ -494,14 +495,25 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pump();
 
-      expect(_enabled(tester, strings.santaHostDrawNames), isFalse);
       expect(tester.widget<TextField>(_giftField).enabled, isFalse);
       expect(_addPairTappable(tester), isTrue);
+      expect(_enabled(tester, strings.santaHostDrawNames), isTrue);
+
+      await _confirmDraw(tester);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(DrawingNames), findsOneWidget);
+      // The draw waits for the limit, so it locks the limit just set.
+      expect(santa.draws, 0);
 
       santa.hold!.complete();
       santa.hold = null;
-      await tester.pumpAndSettle();
-      expect(_enabled(tester, strings.santaHostDrawNames), isTrue);
+      await tester.pump();
+      await tester.pump();
+      expect(santa.limitsSet, [25]);
+      expect(santa.draws, 1);
+      expect(santa.budgetCents, 2500);
+      await _playRing(tester);
+      expect(find.text(drawnMarker), findsOneWidget);
     });
   });
 }

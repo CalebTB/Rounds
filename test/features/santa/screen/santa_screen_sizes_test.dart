@@ -99,17 +99,9 @@ void main() {
           onSanta(find.text(strings.santaWishRowNote)),
         );
         // "BARTHOLOMEW’S" in `overline` capitals is wider than the whole
-        // column at 3.1x on the small phone: no layout keeps it whole. The
-        // name itself, in the card, shrinks to fit (OneWordFits).
-        final heading = strings
-            .santaNamedWishList(longOneWordName)
-            .toUpperCase();
-        final tooWide = phone == smallestPhone && scale == largestTextScale;
-        expectNoBrokenWords(
-          tester,
-          within: find.byType(SantaScreen),
-          widerThanBox: {if (tooWide) heading},
-        );
+        // column at 3.1x on the small phone: the heading shrinks, whole,
+        // until it fits, as the name in the card does (OneWordFits).
+        expectNoBrokenWords(tester, within: find.byType(SantaScreen));
       });
 
       testWidgets('the card on the event page holds $at', (tester) async {

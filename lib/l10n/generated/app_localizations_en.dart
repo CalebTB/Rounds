@@ -1009,6 +1009,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t save your answer. Check your connection and try again.';
 
   @override
+  String get santaAnswerJustDrawn => 'Names were just drawn';
+
+  @override
   String santaInSoFar(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -51,7 +51,7 @@ void main() {
     expect(shown().unansweredIds, isNot(contains(alex.id)));
 
     santa.answerHold!.complete();
-    expect(await pick, isTrue);
+    expect(await pick, isNull);
     expect(santa.answers[alex.id], SantaAnswer.joined);
     expect(await saved(), SantaAnswer.joined);
     await pumpEventQueue();
@@ -66,7 +66,7 @@ void main() {
     await container.read(santaDetailProvider(swapId).future);
     santa.answerFailure = const SantaFailure(SantaProblem.unreachable);
 
-    expect(await answers().pick(SantaAnswer.joined), isFalse);
+    expect(await answers().pick(SantaAnswer.joined), SantaProblem.unreachable);
     expect(picked(), const PickedSantaAnswer(SantaAnswer.notThisYear));
     expect(shown().myAnswer, SantaAnswer.notThisYear);
     expect(santa.answers[alex.id], SantaAnswer.notThisYear);
@@ -81,8 +81,8 @@ void main() {
     final second = answers().pick(SantaAnswer.notThisYear);
     expect(picked(), const PickedSantaAnswer(SantaAnswer.notThisYear));
     santa.answerHold!.complete();
-    expect(await first, isTrue);
-    expect(await second, isTrue);
+    expect(await first, isNull);
+    expect(await second, isNull);
     expect(
       [for (final sent in santa.answered) sent.answer],
       [SantaAnswer.joined, SantaAnswer.notThisYear],
@@ -94,7 +94,7 @@ void main() {
       'reads the Secret Santa again, so the screen shows it drawn', () async {
     santa.drawnAt = DateTime.utc(2026, 12, 10, 20);
 
-    expect(await answers().pick(SantaAnswer.joined), isFalse);
+    expect(await answers().pick(SantaAnswer.joined), SantaProblem.alreadyDrawn);
     expect(picked(), const PickedSantaAnswer(null));
     await pumpEventQueue();
     final detail = await container.read(santaDetailProvider(swapId).future);
@@ -119,7 +119,7 @@ void main() {
       await signedOut
           .read(santaAnswerProvider(swapId).notifier)
           .pick(SantaAnswer.joined),
-      isFalse,
+      SantaProblem.notFound,
     );
     expect(signedOut.read(santaAnswerProvider(swapId)), isNull);
     expect(santa.answered, hasLength(sent));

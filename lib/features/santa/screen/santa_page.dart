@@ -63,6 +63,9 @@ class SantaPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     return ListView(
+      // The gift limit's number pad has no done key on every phone: a
+      // drag on the page puts it away.
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
         ContentMargins(

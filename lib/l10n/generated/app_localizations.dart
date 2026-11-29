@@ -1587,6 +1587,12 @@ abstract class AppLocalizations {
   /// **'Couldn’t save your answer. Check your connection and try again.'**
   String get santaAnswerFailed;
 
+  /// Secret Santa screen: the toast when an answer to Are you in? arrived after the host drew names; the screen moves on to the drawn state, with no Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Names were just drawn'**
+  String get santaAnswerJustDrawn;
+
   /// Secret Santa screen: who's in so far, beside their faces (MvpSanta).
   ///
   /// In en, this message translates to:
