@@ -23,7 +23,8 @@ class AppIcon extends StatelessWidget {
   final AppIcons icon;
   final Color? color;
 
-  /// `AppSizes.iconMd` or `AppSizes.iconSm`.
+  /// `AppSizes.iconMd` or `AppSizes.iconSm`, or a `ComponentAmounts` size
+  /// where a board draws one smaller.
   final double size;
 
   /// The colour behind the icon, for icons with a part that lets the

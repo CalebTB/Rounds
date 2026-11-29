@@ -27,3 +27,11 @@ abstract final class LoadingTiming {
 abstract final class CopyTiming {
   static const Duration copiedFor = Duration(milliseconds: 1600);
 }
+
+/// How often the hidden match card wiggles to invite a tap, until it has
+/// been revealed once (Motion 8 · Secret Santa reveal, "Card wiggles to
+/// invite a tap, every 4 s"). The wiggle itself runs `durationSlow`; this
+/// is the whole round, wait and wiggle.
+abstract final class MatchTiming {
+  static const Duration wiggleEvery = Duration(seconds: 4);
+}

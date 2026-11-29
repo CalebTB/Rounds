@@ -24,7 +24,8 @@ enum AppIcons {
   calendar('calendar'),
   place('place'),
   person('person'),
-  edit('edit');
+  edit('edit'),
+  link('link');
 
   const AppIcons(this._file, {this.hasGround = false});
 

@@ -1,0 +1,118 @@
+// Person tiles and link tiles on the small and the large phone at 1x, 2x
+// and 3.1x (decision 28): two per row while every tile's widest word fits
+// half the width, a row each once one doesn't, the tiles of a row as tall
+// as each other, and never a word broken or a line cut.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/widgets/tile/app_tile_grid.dart';
+import 'package:rounds/core/widgets/widgets.dart';
+
+import '../../support/app_harness.dart' show phoneTextScales;
+import '../../support/reachable.dart';
+import '../../support/real_font.dart';
+import 'harness.dart';
+import 'tile_support.dart';
+
+final links = AppTileGrid(
+  tiles: [
+    AppLinkTile(
+      link: Uri.parse('https://example.com/a'),
+      name: 'Grill set',
+      onTap: () {},
+      onRemove: () {},
+    ),
+    AppLinkTile(
+      link: Uri.parse('https://example.org/b'),
+      name: 'That board game everyone wants',
+      onTap: () {},
+      onRemove: () {},
+    ),
+    AppLinkTile(link: Uri.parse('https://www.example.net/c'), onTap: () {}),
+  ],
+);
+
+/// Every tile sits inside the grid, the two of a row as tall as each
+/// other, and the grid says whether it stacked.
+void expectGridHolds(WidgetTester tester, Type tile) {
+  expect(tester.takeException(), isNull);
+  final grid = tester.getRect(find.byType(TileGridLayout));
+  final rects = [
+    for (final element in find.byType(tile).evaluate())
+      tester.getRect(find.byWidget(element.widget)),
+  ];
+  for (final rect in rects) {
+    expect(grid.inflate(0.01).contains(rect.topLeft), isTrue);
+    expect(grid.inflate(0.01).contains(rect.bottomRight), isTrue);
+  }
+  final stacked = tester
+      .renderObject<RenderTileGrid>(find.byType(TileGridLayout))
+      .stacked;
+  if (stacked) {
+    for (final rect in rects) {
+      expect(rect.width, closeTo(grid.width, 0.01));
+    }
+  } else {
+    expect(rects[1].top, rects[0].top);
+    expect(rects[1].height, closeTo(rects[0].height, 0.01));
+  }
+  expectNoBrokenWords(tester);
+}
+
+void main() {
+  setUpAll(loadRoboto);
+
+  for (final width in [smallPhone, largePhone]) {
+    for (final scale in phoneTextScales) {
+      testWidgets('person tiles hold at $width wide and ${scale}x text', (
+        tester,
+      ) async {
+        await pumpComponent(
+          tester,
+          const PeopleHost(start: {'Dana', 'Jordan'}),
+          width: width,
+          textScale: scale,
+        );
+        expectGridHolds(tester, AppPersonTile);
+        for (final name in tilePeople) {
+          await expectReachable(tester, find.text(name));
+        }
+      });
+
+      testWidgets('link tiles hold at $width wide and ${scale}x text', (
+        tester,
+      ) async {
+        await pumpComponent(tester, links, width: width, textScale: scale);
+        expectGridHolds(tester, AppLinkTile);
+        await expectReachable(
+          tester,
+          find.text('That board game everyone wants'),
+        );
+        await expectReachable(tester, find.text('example.net'));
+      });
+    }
+  }
+
+  testWidgets('at the default size tiles sit two per row on the small phone', (
+    tester,
+  ) async {
+    await pumpComponent(tester, const PeopleHost(), width: smallPhone);
+    expect(
+      tester.renderObject<RenderTileGrid>(find.byType(TileGridLayout)).stacked,
+      isFalse,
+    );
+  });
+
+  testWidgets('at the largest text on the small phone each has its own row', (
+    tester,
+  ) async {
+    await pumpComponent(
+      tester,
+      const PeopleHost(),
+      width: smallPhone,
+      textScale: 3.1,
+    );
+    expect(
+      tester.renderObject<RenderTileGrid>(find.byType(TileGridLayout)).stacked,
+      isTrue,
+    );
+  });
+}

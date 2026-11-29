@@ -23,6 +23,7 @@ class Pressable extends StatefulWidget {
     this.isButton = true,
     this.toggled,
     this.selected,
+    this.checked,
   });
 
   final VoidCallback? onTap;
@@ -40,6 +41,10 @@ class Pressable extends StatefulWidget {
   /// Picked or not, for one of a choice's options, which a screen reader
   /// hears as one of a group, the picked one "selected".
   final bool? selected;
+
+  /// Ticked or not, for one of several things that can each be picked,
+  /// such as a person tile, which a screen reader hears as a checkbox.
+  final bool? checked;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -76,6 +81,7 @@ class _PressableState extends State<Pressable> {
       enabled: enabled,
       toggled: widget.toggled,
       selected: widget.selected,
+      checked: widget.checked,
       inMutuallyExclusiveGroup: widget.selected != null ? true : null,
       label: widget.semanticLabel,
       child: GestureDetector(

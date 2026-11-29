@@ -29,6 +29,10 @@ enum AppButtonTone {
 
   /// `fill` with `danger` text. A removable item in a row.
   dangerQuiet,
+
+  /// `surface` with `text`. An action on a plum card, as Hide on your
+  /// Secret Santa match (MvpSantaRevealed).
+  surface,
 }
 
 /// What a button of one tone paints: its ground, its words and icon, and
@@ -85,6 +89,11 @@ class ButtonColors {
       ground: c.fill,
       ink: c.danger,
       loader: MarkColors.on(c, c.fill),
+    ),
+    AppButtonTone.surface => ButtonColors(
+      ground: c.surface,
+      ink: c.text,
+      loader: MarkColors.on(c, c.surface),
     ),
   };
 
