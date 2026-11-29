@@ -27,7 +27,7 @@ import 'fake_limits_repository.dart';
 /// `crew.groupOf`, or use [FakeEventsRepository.forCrew].
 ///
 /// Each `…Failure` makes that write fail with it, and each `…Error` that
-/// read. While [hold] is set every call waits on it first; while
+/// read; [createFailureFor] makes a send with one id fail. While [hold] is set every call waits on it first; while
 /// [answerHold] is set only answers do, so a test can see an answer that is
 /// still saving while the page reads freely. [clock] stamps when an event
 /// was made.
@@ -59,6 +59,9 @@ class FakeEventsRepository implements EventsRepository {
   Object? hasAnyError;
   Object? eventError;
   EventsFailure? createFailure;
+
+  /// The failure for a send with this id, or null to let it through.
+  EventsFailure? Function(String eventId)? createFailureFor;
   EventsFailure? updateFailure;
   EventsFailure? answerFailure;
   Completer<void>? hold;
@@ -167,18 +170,19 @@ class FakeEventsRepository implements EventsRepository {
   }) async {
     created.add((groupId: groupId, draft: draft, eventId: eventId));
     await hold?.future;
-    final failure = createFailure;
+    final failure = createFailure ?? createFailureFor?.call(eventId);
     if (failure != null) throw failure;
     final me = _me();
     if (groupOf(me) != groupId) {
       throw const EventsFailure(EventsProblem.notAMember);
     }
     // The same id again, the caller's event in that group: that event,
-    // unchanged, as the server returns it (decision 23).
+    // unchanged, as the server returns it (decision 23). Anyone else's id
+    // is taken (RD008).
     final made = _events[eventId]?.event;
     if (made != null) {
       if (made.creatorId == me && made.groupId == groupId) return eventId;
-      throw const EventsFailure(EventsProblem.refused);
+      throw const EventsFailure(EventsProblem.idTaken);
     }
     _check(draft);
     return addEvent(
@@ -265,10 +269,11 @@ class FakeEventsRepository implements EventsRepository {
     }
   }
 
-  /// Who is calling. Nobody signed in reads as the server not reached.
+  /// Who is calling. Nobody signed in is notFound, as on the server
+  /// (`EventsProblem`).
   String _me() {
     final me = caller();
-    if (me == null) throw const EventsFailure(EventsProblem.unreachable);
+    if (me == null) throw const EventsFailure(EventsProblem.notFound);
     return me;
   }
 }

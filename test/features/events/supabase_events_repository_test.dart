@@ -2,7 +2,14 @@
 // API: which tables and server functions it asks, that it names every
 // column it reads, the filters that make "upcoming", the server functions'
 // arguments for a timed and an all-day event, the answer's upsert, and how
-// each server error code becomes a problem the screens can word.
+// each server error code becomes a problem the screens can word, the same
+// in every method. Signed out is notFound everywhere (`EventsProblem`).
+//
+// The stand-in answers as PostgREST does, and the real postgrest-dart reads
+// it: an error is its HTTP status with `{code, message, details, hint}`,
+// where code is the SQLSTATE. Signed out, the grants refuse with 42501 and
+// a 401; the access rules refuse a signed-in person with 42501 and a 403; a
+// server function's own `raise` (RD…, 23514) is a 400.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
@@ -25,6 +32,14 @@ const lunch = '7e3f1c2d-8a9b-4c5d-a6e7-f8091a2b3c4d';
 
 Matcher failsWith(EventsProblem problem) =>
     throwsA(isA<EventsFailure>().having((f) => f.problem, 'problem', problem));
+
+/// What PostgREST answers a caller with no session: the grants give the
+/// anon role nothing on the three tables or the two server functions.
+Answer signedOut(String what) => postgrestError(
+  '42501',
+  status: 401,
+  message: 'permission denied for $what',
+);
 
 /// Today on a phone in Central: Nov 28, which began at 06:00Z.
 final central = PhoneToday(
@@ -191,8 +206,22 @@ void main() {
       expect(await events.upcoming(usuals, central), isEmpty);
     });
 
-    test('a refused read is the server not reached', () async {
-      server.answer = (_) => postgrestError('42501', status: 403);
+    test('signed out is notFound, read from the code', () async {
+      server.answer = (_) => signedOut('table events');
+      await expectLater(
+        events.upcoming(usuals, central),
+        failsWith(EventsProblem.notFound),
+      );
+    });
+
+    test('any other error, and no connection, is the server not '
+        'reached', () async {
+      server.answer = (_) => postgrestError('XX000', status: 500);
+      await expectLater(
+        events.upcoming(usuals, central),
+        failsWith(EventsProblem.unreachable),
+      );
+      await server.goOffline();
       await expectLater(
         events.upcoming(usuals, central),
         failsWith(EventsProblem.unreachable),
@@ -222,6 +251,22 @@ void main() {
       server.answer = (_) => (status: 200, body: <Object?>[]);
       expect(await events.hasAnyEvent(usuals), isFalse);
     });
+
+    test('signed out is notFound, read from the code', () async {
+      server.answer = (_) => signedOut('table events');
+      await expectLater(
+        events.hasAnyEvent(usuals),
+        failsWith(EventsProblem.notFound),
+      );
+    });
+
+    test('no connection is the server not reached', () async {
+      await server.goOffline();
+      await expectLater(
+        events.hasAnyEvent(usuals),
+        failsWith(EventsProblem.unreachable),
+      );
+    });
   });
 
   group('event', () {
@@ -239,6 +284,9 @@ void main() {
       expect(request.target, 'events');
       expectNamedColumns(request);
       expect(request.query['id'], 'eq.$swap');
+      // A list of at most one, not `.maybeSingle()`, so an error keeps its
+      // SQLSTATE.
+      expect(request.query['limit'], '1');
     });
 
     test('one the caller can\'t see is notFound', () async {
@@ -246,6 +294,23 @@ void main() {
       server.answer = (_) => (status: 200, body: <Object?>[]);
       await expectLater(events.event(swap), failsWith(EventsProblem.notFound));
     });
+
+    test('signed out is notFound, read from the error\'s own code, not '
+        'its HTTP status', () async {
+      server.answer = (_) => signedOut('table events');
+      await expectLater(events.event(swap), failsWith(EventsProblem.notFound));
+    });
+
+    for (final (code, status, problem) in [
+      ('42501', 403, EventsProblem.notFound),
+      ('XX000', 500, EventsProblem.unreachable),
+      ('PGRST000', 503, EventsProblem.unreachable),
+    ]) {
+      test('$code with a $status is ${problem.name}', () async {
+        server.answer = (_) => postgrestError(code, status: status);
+        await expectLater(events.event(swap), failsWith(problem));
+      });
+    }
 
     test('no connection is the server not reached', () async {
       await server.goOffline();
@@ -336,7 +401,8 @@ void main() {
     for (final (code, problem) in [
       ('RD006', EventsProblem.notAMember),
       ('23514', EventsProblem.refused),
-      ('RD001', EventsProblem.unreachable),
+      ('RD008', EventsProblem.idTaken),
+      ('RD001', EventsProblem.notFound),
       ('XX000', EventsProblem.unreachable),
     ]) {
       test('$code is ${problem.name}, read from the code alone', () async {
@@ -352,6 +418,19 @@ void main() {
         );
       });
     }
+
+    test('signed out is notFound', () async {
+      server.answer = (_) => signedOut('function create_event');
+      await expectLater(
+        events.create(
+          usuals,
+          timedDraft,
+          zone: FakeTimeZone.central,
+          eventId: nextId(),
+        ),
+        failsWith(EventsProblem.notFound),
+      );
+    });
 
     test('no connection is the server not reached', () async {
       await server.goOffline();
@@ -400,7 +479,8 @@ void main() {
       ('RD007', EventsProblem.notFound),
       ('23514', EventsProblem.refused),
       ('RD006', EventsProblem.notAMember),
-      ('RD001', EventsProblem.unreachable),
+      ('RD001', EventsProblem.notFound),
+      ('XX000', EventsProblem.unreachable),
     ]) {
       test('$code is ${problem.name}, read from the code alone', () async {
         server.answer = (_) => postgrestError(code, message: 'title_refused');
@@ -410,6 +490,22 @@ void main() {
         );
       });
     }
+
+    test('signed out is notFound', () async {
+      server.answer = (_) => signedOut('function update_event');
+      await expectLater(
+        events.update(swap, timedDraft, zone: FakeTimeZone.central),
+        failsWith(EventsProblem.notFound),
+      );
+    });
+
+    test('no connection is the server not reached', () async {
+      await server.goOffline();
+      await expectLater(
+        events.update(swap, timedDraft, zone: FakeTimeZone.central),
+        failsWith(EventsProblem.unreachable),
+      );
+    });
   });
 
   group('answer', () {
@@ -441,7 +537,19 @@ void main() {
 
     test('an event the caller can\'t see is notFound', () async {
       // The access rules refuse the write.
-      server.answer = (_) => postgrestError('42501', status: 403);
+      server.answer = (_) => postgrestError(
+        '42501',
+        status: 403,
+        message: 'new row violates row-level security policy for table "rsvps"',
+      );
+      await expectLater(
+        events.answer(swap, personId: sam, response: RsvpResponse.no),
+        failsWith(EventsProblem.notFound),
+      );
+    });
+
+    test('signed out is notFound', () async {
+      server.answer = (_) => signedOut('table rsvps');
       await expectLater(
         events.answer(swap, personId: sam, response: RsvpResponse.no),
         failsWith(EventsProblem.notFound),

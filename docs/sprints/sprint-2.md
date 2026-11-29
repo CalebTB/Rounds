@@ -118,7 +118,10 @@ Decided while building Create and Edit, within the rules:
 - **Settings rows' words wrap in full** where the ListRow README caps them at one and two lines; the cap cut "Draw names and set a budget." at 2x. Rows showing someone's own words keep the cap.
 - **At large text the form's title drops under Cancel** rather than break a word.
 - **The discard sheet (decision 22) asks once something would be lost:** on Create, anything typed, a picked day or time, or Secret Santa on; on Edit, any change. Saving closes without asking.
-- **The phone's id (decision 23)** is a version 4 UUID from `Random.secure()` (`lib/core/ids/random_uuid.dart`, no new package), picked once when a Create form opens and sent on every Send and Retry.
+- **The phone's id (decision 23)** is a version 4 UUID from `Random.secure()` (`lib/core/ids/random_uuid.dart`, no new package), picked once when a Create form opens and sent on every Send and Retry. The form makes it through `IdMaker` and `idMakerProvider` (`lib/core/ids/`), as it reads the time through `Clock`, so tests hand out known ids (`test/support/fake_id_maker.dart`): the walk's swap is `the-swap`, and the form tests' are `new-event-1` and `new-event-2`.
+- **A taken id (RD008) is its own problem, `idTaken`,** no longer a connection error. When Send comes back with it, the form makes a fresh id and sends once more, with no toast: only another phone drawing the same random id could cause it, so the first id was never this person's event. The fresh id is kept for a Retry. Taken again, it shows the usual "Couldn't send" toast.
+- **Every events request reads its error by the SQLSTATE alone, in every method.** The single-event read is a list of at most one (`.limit(1)`), not `.maybeSingle()`: on a `.maybeSingle()` read postgrest-dart 2.9.1 throws its own error from inside its parsing `try` and catches it again, so the code becomes the HTTP status (`401`) and the message the server's whole answer. The two list reads use the same mapping as the rest, where they had read every error as unreachable.
+- **Signed out is `notFound` in every method,** written once on `EventsProblem`. Without a session the grants refuse all three tables and both server functions with 42501, the same code the access rules give someone outside the group (an answer to an event they can't see), and the code alone can't tell the two apart. RD001, not signed in, maps the same. The app never asks signed out. The local-stack test checks each of the six calls signed out, and the fake events repository does the same.
 - **Cancel and back do nothing while Send or Save changes is running;** the form closes once it finishes.
 - **The Time row's × takes the chevron's 18 pt box,** so the Time and Date values line up; its 44 pt tap area reaches toward the row's words.
 - **Edit opened by someone who isn't the host says "Only the person who made this event can edit it."** (`eventFormOnlyHost`, approved by Caleb on Nov 29 as decision 31). A refused save keeps "Couldn't save your changes…".
@@ -155,9 +158,6 @@ In progress.
 
 - **On the 320 pt phone at 3.1x, Your profile's three birthday fields stack on three lines (436 pt) in 504 pt,** so they can't all sit above an open wheel. Only the tapped field does.
 - **Send to a 40-character group name at 3.1x on the 320 pt phone** is about 490 pt tall against about 400 pt under the top bar, so it scrolls; both its ends can be scrolled to and it takes a tap.
-- **A single-event read loses its error's code.** On `.maybeSingle()` reads, postgrest-dart puts the HTTP status (`401`) in `code` and the real `42501` in `message`, so `event()` can only ever say `unreachable`. Signed out, `event()` says `unreachable` and `answer()` says `notFound`. The app never asks signed out, so nothing shows it.
-- **A taken event id (RD008) reads as a connection error.** Only two phones drawing the same random id could cause it.
-- **The form's new-event id can't be set by a test:** it comes from `Random.secure()` inside the form, so the walk test reads it back from the fake server. `randomUuid` itself takes a seeded random.
 
 
 ## Done-when checks

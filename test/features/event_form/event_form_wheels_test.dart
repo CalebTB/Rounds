@@ -157,15 +157,16 @@ void main() {
     expect(valueOf(tester, timeRow), '8:00 PM');
     await tapShown(tester, mainButton);
 
-    final sent = world.events.created.single.draft;
-    expect(sent.day, const CalendarDay(2026, 12, 12));
-    expect(sent.time, const ClockTime(20, 0));
-    final stored = world.events.eventWith(world.events.created.first.eventId)!;
+    final sent = world.events.created.single;
+    expect(sent.eventId, firstNewEventId);
+    expect(sent.draft.day, const CalendarDay(2026, 12, 12));
+    expect(sent.draft.time, const ClockTime(20, 0));
+    final stored = world.events.eventWith(firstNewEventId)!;
     expect(stored.start, StartsAt(DateTime.utc(2026, 12, 13, 2)));
 
     // Sam's phone, now on Eastern.
     await world.pump(tester, timeZone: FakeTimeZone.eastern);
-    await openEdit(tester, world.events.created.first.eventId);
+    await openEdit(tester, firstNewEventId);
     expect(editScreen, findsOneWidget);
     expect(valueOf(tester, dateRow), 'Sat, Dec 12');
     expect(valueOf(tester, timeRow), '9:00 PM');

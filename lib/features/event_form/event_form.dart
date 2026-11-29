@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart' show TextEditingController;
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/clock_time.dart';
 import '../../core/clock/phone_time_zone.dart';
-import '../../core/ids/random_uuid.dart';
+import '../../core/ids/id_maker.dart';
 import '../../core/theme/theme.dart';
 import '../events/event_draft.dart';
 import '../events/events_failure.dart';
@@ -70,13 +70,14 @@ class EventForm extends ChangeNotifier {
     required EventFormTarget target,
     required EventsRepository events,
     required PhoneTimeZone Function() zone,
+    required IdMaker ids,
     EventDraft? from,
-    String Function() newId = randomUuid,
   }) : _target = target,
        _events = events,
        _zone = zone,
+       _ids = ids,
        _from = from,
-       _newEventId = target is NewEventIn ? newId() : null,
+       _newEventId = target is NewEventIn ? ids.newId() : null,
        _day = from?.day,
        _time = from?.time,
        _secretSanta = from?.secretSanta ?? false {
@@ -108,12 +109,14 @@ class EventForm extends ChangeNotifier {
   /// The phone's zone when the form saves: the day and time are as its
   /// clock reads them.
   final PhoneTimeZone Function() _zone;
+  final IdMaker _ids;
   final EventDraft? _from;
 
   /// Create's id for the new event, picked once as the form opens and sent
   /// with every Send and Retry, so a send that seemed to fail and is sent
-  /// again makes one event, not two (decision 23).
-  final String? _newEventId;
+  /// again makes one event, not two (decision 23). Picked afresh only when
+  /// the server says another event has it.
+  String? _newEventId;
 
   final title = TextEditingController();
   final note = TextEditingController();
@@ -240,12 +243,18 @@ class EventForm extends ChangeNotifier {
         if (groupId == null) {
           throw const EventsFailure(EventsProblem.notAMember);
         }
-        return _events.create(
-          groupId,
-          sending,
-          zone: zone,
-          eventId: _newEventId!,
-        );
+        Future<String> create() =>
+            _events.create(groupId, sending, zone: zone, eventId: _newEventId!);
+        try {
+          return await create();
+        } on EventsFailure catch (failure) {
+          if (failure.problem != EventsProblem.idTaken) rethrow;
+          // Only another phone drawing the same random id: that event was
+          // never this person's. Once, with a fresh id, unseen; the new id
+          // is kept for a Retry.
+          _newEventId = _ids.newId();
+          return await create();
+        }
       case ChangesTo(:final eventId):
         await _events.update(eventId, sending, zone: zone);
         return eventId;

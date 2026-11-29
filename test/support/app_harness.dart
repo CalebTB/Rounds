@@ -8,6 +8,8 @@ import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/clock/phone_time_zone.dart';
 import 'package:rounds/core/clock/time_zone_provider.dart';
 import 'package:rounds/core/config/limits_providers.dart';
+import 'package:rounds/core/ids/id_maker.dart';
+import 'package:rounds/core/ids/id_maker_provider.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
@@ -19,6 +21,7 @@ import 'fake_auth.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_events_repository.dart';
+import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_profile_repository.dart';
 import 'fake_share_sheet.dart';
@@ -77,7 +80,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// your own takes its own clock. The default [events] has no events yet,
 /// with the crew's membership, and stamps new ones with [clock]. The phone
 /// is in the machine's own zone unless [timeZone] puts it in another, such
-/// as `FakeTimeZone.eastern`.
+/// as `FakeTimeZone.eastern`. New ids, such as a new event's, come from
+/// [ids], or a [FakeIdMaker] of the test's own seeded ones.
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
@@ -92,6 +96,7 @@ Future<void> pumpApp(
   FakeShareSheet? share,
   Clock? clock,
   PhoneTimeZone? timeZone,
+  IdMaker? ids,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -108,6 +113,7 @@ Future<void> pumpApp(
       share: share,
       clock: clock,
       timeZone: timeZone,
+      ids: ids,
       textScale: textScale,
     ),
   );
@@ -142,6 +148,7 @@ Widget appOnFakes({
   FakeShareSheet? share,
   Clock? clock,
   PhoneTimeZone? timeZone,
+  IdMaker? ids,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -173,6 +180,7 @@ Widget appOnFakes({
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       clockProvider.overrideWithValue(now),
       if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
+      idMakerProvider.overrideWithValue(ids ?? FakeIdMaker()),
     ],
     child: Builder(
       builder: (context) => MediaQuery(
