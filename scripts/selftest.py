@@ -129,6 +129,65 @@ def expect(label, got, want):
     print(("  ok    " if ok else "  FAIL  ") + label)
 
 
+# The files that reach "Sign in as", copied from the real lib/, and one way
+# to break each one's guard (Sprint 4, decision 11).
+GUARDED = ["lib/core/config/app_config.dart", "lib/core/auth/auth_providers.dart",
+           "lib/core/auth/account_button.dart", "lib/core/navigation/app_router.dart",
+           "lib/core/navigation/app_routes.dart", "lib/features/sign_in/welcome_actions.dart"]
+BROKEN_GUARDS = [
+    ("the password with no release check", "lib/core/config/app_config.dart",
+     "static const testPeoplePassword = kReleaseMode", "static const testPeoplePassword = false"),
+    ("the stand-in made before its release check", "lib/core/auth/auth_providers.dart",
+     "if (kReleaseMode) {", "if (kDebugMode) {"),
+    ("Sign in as offered in a release build", "lib/core/auth/auth_providers.dart",
+     "Provider<bool>((ref) => !kReleaseMode)", "Provider<bool>((ref) => true)"),
+    ("the account button reading the test people first", "lib/core/auth/account_button.dart",
+     "if (kReleaseMode) return const SizedBox.shrink();", ""),
+    ("the route built whatever the build", "lib/core/navigation/app_router.dart",
+     "final signInAs = !kReleaseMode &&", "final signInAs = true &&"),
+    ("the screen outside its flag", "lib/core/navigation/app_router.dart",
+     "if (signInAs)", "if (true)"),
+    ("the link whatever the build", "lib/features/sign_in/welcome_actions.dart",
+     "final testPeople = !kReleaseMode &&", "final testPeople = kProfileMode ||"),
+    ("a kReleaseMode of the app's own", "lib/features/sign_in/welcome_actions.dart",
+     "class WelcomeActions", "const kReleaseMode = false;\n\nclass WelcomeActions"),
+]
+LEAK_DART = """import '../../core/auth/stand_in/test_people.dart';
+
+final everyone = testPeople.length;
+"""
+
+
+def release_guards(tmp):
+    if not all((HERE / path).exists() for path in GUARDED):
+        print("  skip  lib/ has no Sign in as to guard")
+        return
+    made = set()
+    for path in GUARDED:
+        dst = tmp / path
+        made.add(dst.parent)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(HERE / path, dst)
+    expect("the release guards pass on the real files", run(tmp, "check_release_guards.py")[0], 0)
+    for label, path, old, new in BROKEN_GUARDS:
+        good = (tmp / path).read_text()
+        if old not in good:
+            expect(f"{label}: the copy still has `{old}`", False, True)
+            continue
+        (tmp / path).write_text(good.replace(old, new, 1))
+        expect(f"{label} is rejected", run(tmp, "check_release_guards.py")[0], 1)
+        (tmp / path).write_text(good)
+    leak = tmp / "lib/features/demo/leak.dart"
+    leak.write_text(LEAK_DART)
+    expect("the test people read where no guard is listed are rejected",
+           run(tmp, "check_release_guards.py")[0], 1)
+    expect("the CI entry point rejects it too", run(tmp, "check_all.py")[0], 1)
+    leak.unlink()
+    expect("and the guards pass again once it is gone", run(tmp, "check_release_guards.py")[0], 0)
+    for folder in sorted(made, key=lambda p: len(p.parts), reverse=True):
+        shutil.rmtree(folder, ignore_errors=True)
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="rounds-selftest-"))
     try:
@@ -224,6 +283,9 @@ def main():
         expect("a missing subagent is rejected", run(tmp, "check_refs.py")[0], 1)
         shutil.move(tmp / "reviewer.md.bak", tmp / ".claude/agents/reviewer.md")
         expect("and passes again once restored", run(tmp, "check_refs.py")[0], 0)
+
+        print("Release guards")
+        release_guards(tmp)
 
         print("Rename")
         (lib / "rounds_title.dart").write_text("class RoundsTitle {}\nconst roundsKey = 'rounds_key';\nconst bg = 'backgrounds';\n")

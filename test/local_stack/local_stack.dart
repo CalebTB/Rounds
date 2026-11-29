@@ -2,10 +2,10 @@
 // people signed in through the real stand-in sign-in, each with the real
 // repositories on their own real SupabaseClient.
 //
-// Only this computer's stack, and only its publishable key. The address
-// and the key come from `supabase status`; anything else is refused, so a
-// test here never reaches the live project and never bypasses row-level
-// security.
+// Only this computer's stack, and only its publishable key. The address,
+// the key and the test inbox (Mailpit) come from `supabase status`;
+// anything else is refused, so a test here never reaches the live project
+// and never bypasses row-level security.
 import 'dart:convert';
 import 'dart:io';
 
@@ -46,7 +46,7 @@ class LocalPerson {
 
 /// The running local stack.
 class LocalStack {
-  LocalStack._(this.url, this._publishableKey);
+  LocalStack._(this.url, this.publishableKey, this.mailpitUrl);
 
   /// Finds the stack through `supabase status`, run in the project folder.
   /// Fails, saying how to start it, when it isn't running.
@@ -75,29 +75,50 @@ class LocalStack {
     final all = jsonDecode(status.stdout as String) as Map<String, dynamic>;
     final url = all['API_URL'] as String? ?? '';
     final key = all['PUBLISHABLE_KEY'] as String? ?? '';
-    final host = Uri.tryParse(url)?.host;
-    if (host != '127.0.0.1' && host != 'localhost') {
-      throw StateError('Not the local stack: "$url". Only this computer.');
+    final mailpit = all['MAILPIT_URL'] as String? ?? '';
+    for (final address in [url, if (mailpit.isNotEmpty) mailpit]) {
+      final host = Uri.tryParse(address)?.host;
+      if (host != '127.0.0.1' && host != 'localhost') {
+        throw StateError(
+          'Not the local stack: "$address". Only this computer.',
+        );
+      }
     }
     if (!key.startsWith('sb_publishable_')) {
       throw StateError('supabase status gave no publishable key.');
     }
-    return LocalStack._(url, key);
+    return LocalStack._(url, key, mailpit);
   }
 
   final String url;
-  final String _publishableKey;
+
+  /// The local stack's publishable key: the anon role, under row-level
+  /// security, as the app's own key is.
+  final String publishableKey;
+
+  /// The local stack's test inbox, where Supabase Auth's emails land.
+  /// Empty when `local_smtp` is off in `supabase/config.toml`.
+  final String mailpitUrl;
+
   final _clients = <SupabaseClient>[];
 
-  SupabaseClient _newClient() {
+  SupabaseClient _newClient({GotrueAsyncStorage? pkceStorage}) {
     final client = SupabaseClient(
       url,
-      _publishableKey,
-      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      publishableKey,
+      authOptions: AuthClientOptions(
+        autoRefreshToken: false,
+        pkceAsyncStorage: pkceStorage,
+      ),
     );
     _clients.add(client);
     return client;
   }
+
+  /// A signed-out client set up as the app's is for the emailed code: the
+  /// PKCE flow, with somewhere to keep its verifier (the app keeps it in
+  /// the phone's preferences; this keeps it in memory).
+  SupabaseClient emailClient() => _newClient(pkceStorage: _MemoryStorage());
 
   /// [person] signed in on a client of their own, as the "Sign in as" list
   /// signs them in.
@@ -125,4 +146,18 @@ class LocalStack {
       await client.dispose();
     }
   }
+}
+
+class _MemoryStorage extends GotrueAsyncStorage {
+  final _items = <String, String>{};
+
+  @override
+  Future<String?> getItem({required String key}) async => _items[key];
+
+  @override
+  Future<void> setItem({required String key, required String value}) async =>
+      _items[key] = value;
+
+  @override
+  Future<void> removeItem({required String key}) async => _items.remove(key);
 }
