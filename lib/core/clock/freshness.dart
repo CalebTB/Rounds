@@ -40,14 +40,22 @@ class Freshness extends Notifier<int> {
 
   /// Waits for the start of the phone's next day, then marks the day stale
   /// and waits for the one after.
+  ///
+  /// The wait is always to a moment still ahead. Where the next day's start
+  /// isn't (a zone whose clocks jump over midnight, or a "today" read
+  /// before the phone's zone changed), it waits for the first day whose
+  /// start is, rather than firing at once and asking again in a loop that
+  /// never lets the app run.
   void _untilMidnight(Clock clock, PhoneTimeZone zone) {
-    final today = PhoneToday.of(clock, zone).day;
-    final tomorrow = CalendarDay.of(
-      today.toDateTime().add(const Duration(days: 1)),
-    );
-    final wait = zone.momentAt(tomorrow).difference(clock.now());
+    final now = clock.now();
+    var day = PhoneToday.of(clock, zone).day;
+    DateTime start;
+    do {
+      day = CalendarDay.of(day.toDateTime().add(const Duration(days: 1)));
+      start = zone.momentAt(day);
+    } while (!start.isAfter(now));
     _midnight?.cancel();
-    _midnight = Timer(wait.isNegative ? Duration.zero : wait, () {
+    _midnight = Timer(start.difference(now), () {
       _stale();
       _untilMidnight(clock, zone);
     });

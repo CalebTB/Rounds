@@ -17,8 +17,8 @@ import '../../support/fake_auth.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_share_sheet.dart';
+import '../../support/fake_time_zone.dart';
 import 'crew_test_kit.dart';
-import 'time_zone.dart';
 
 final sam = testPeople[0];
 
@@ -249,16 +249,17 @@ void main() {
 
   group('the end date', () {
     // 03:00 UTC on Sun, Dec 6: still Sat, Dec 5 six hours behind UTC, and
-    // already Sun, Dec 6 twelve hours ahead (decision 3).
+    // already Sun, Dec 6 twelve hours ahead (decision 3). The phone's zone
+    // comes through the zone interface; the system zone's own sums are
+    // proved in test/core/clock/system_time_zone_test.dart.
     final ends = DateTime.utc(2026, 12, 6, 3);
-    for (final (zone, day) in [
-      ('CST6', 'Sat, Dec 5'),
-      ('NZST-12', 'Sun, Dec 6'),
+    for (final (name, zone, day) in [
+      ('CST6', const FakeTimeZone(Duration(hours: -6)), 'Sat, Dec 5'),
+      ('NZST-12', const FakeTimeZone(Duration(hours: 12)), 'Sun, Dec 6'),
     ]) {
-      testWidgets('the phone\'s own time zone picks the day: $day in $zone', (
+      testWidgets('the phone\'s own time zone picks the day: $day in $name', (
         tester,
       ) async {
-        useTimeZone(zone);
         final auth = FakeAuth.signedInAs(sam);
         final crew = FakeCrewRepository(caller: () => auth.current?.id);
         final groupId = crew.addGroup(
@@ -266,12 +267,12 @@ void main() {
           members: [for (final person in testPeople) person.id],
         );
         crew.addInvite(groupId, 'K7Q2XM', expiresAt: ends);
-        await pumpApp(tester, auth: auth, crew: crew);
+        await pumpApp(tester, auth: auth, crew: crew, timeZone: zone);
         await openInvite(tester);
 
         expect(onInvite(find.text('K7Q2XM')), findsOneWidget);
         expect(onInvite(find.text('Works until $day.')), findsOneWidget);
-      }, skip: !canSetTimeZone);
+      });
     }
   });
 
