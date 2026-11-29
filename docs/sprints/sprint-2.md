@@ -129,7 +129,11 @@ Decided while building the Events tab and Home, within the rules:
 - **With nobody going, a card leaves out the headcount and faces.** Going counts only current members, as on the event page.
 - **The first heading sits `space-5` under the top bar,** the board's margin now that the Upcoming | Past switch is gone. The empty state uses `MvpEventsEmpty`'s spacing (nothing above, `space-8` below).
 - **The Events chips have no check,** as the board draws them; Up next's Going has it, as `MvpHome` draws it. The Chip README asks for one on both.
-- **"Friendsgiving" at 3.1x can't fit** the smallest phone's card (302 pt in 264) or Up next's `title-2` (374 pt in 326 and 366); the tests exempt it by name there.
+- **A one-word title too wide for its line shrinks to fit** (`OneWordFits`), on Up next and the Events cards, as the event page and Sprint 1's decision 28 do; "Friendsgiving" at 3.1x needed it.
+- **Up next shows at most three faces and no "+N",** as `MvpHome` draws eight going (`ComponentAmounts.upNextFaces`); the count beside them gives the total. The board wins over the Avatar README's four.
+- **Back from an event shrinks into its card as it is then** (an answer given on the page shows during Back), and into the card's new place if the list moved. With the card gone, the page fades out where it is.
+- **Events and Home reload when the app comes back to the front and at the phone's midnight** (`freshnessProvider`), so a day that ended leaves without a pull down (decision 9).
+- **Tapping the current tab closes an event page opened from a card,** as it does for any pushed page.
 
 How decision 24 was built, within the rules:
 
