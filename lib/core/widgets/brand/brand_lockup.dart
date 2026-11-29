@@ -24,7 +24,7 @@ class BrandLockup extends StatelessWidget {
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.space1,
+        spacing: ComponentAmounts.brandGap,
         children: [
           CirclesMark(colors: MarkColors.on(c, ground), size: AppSizes.iconMd),
           Flexible(

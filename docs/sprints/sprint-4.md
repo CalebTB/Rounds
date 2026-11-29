@@ -50,6 +50,11 @@ Made while building, within the rules:
 17. **Wrong and expired codes are told apart on the phone.** Supabase answers both with `otp_expired` (checked against the local stack). A code counts as expired 10 minutes after it was sent, by the phone's clock, or when the phone has no record of sending one.
 18. **Sign out stays in development and profile builds only,** now for real accounts too. A release build has none until Sprint 11, as the plan has it.
 19. **`invite_code_attempts` isn't in the spec's data model yet,** so `check_refs.py` fails until Caleb adds its row on claude.ai and the copy is refreshed. The row to add is below, under Names.
+20. **A wrong code typed within the resend minute** shows a disabled "Try again in 0:24" where `MvpCodeWrong` draws a live "Send a new code". The server refuses a resend inside the minute (decision 7), and a live button that only fails would be worse. The words come from `MvpEmailLimit`. It is the same button once the minute is up.
+21. **The code boxes' gaps close from `space-2` to `space-1`** only when `space-2` would leave a box narrower than its digit. In the tests that happens only at 320 wide and the largest text. If even that isn't enough, the digit shrinks. No board draws this; it follows the no-fixed-widths rule.
+22. **The brand lockup's gap is now `space-1 × 1.5`**, as `MvpHome` and `MvpSysSignedOut` draw it, where it was `space-1` since Sprint 0. Home's top bar moves by 2 pt.
+23. **Sign in again goes to Welcome** (decision 6). `MvpSysSignedOut`'s link goes to Log in. Caleb to choose.
+24. **The setup screens fade in after the code is accepted.** Motion 4 draws a push, but the setup places are fade pages that replace the stack. The router waits about 950 ms so the mint wave and tick finish first.
 
 ## Names added or changed
 
