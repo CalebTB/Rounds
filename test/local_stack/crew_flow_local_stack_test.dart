@@ -27,7 +27,9 @@
 //
 // It passes again without a reset: profiles are saved over, Sam keeps the
 // group he started, and Jordan joining the group he is in just gets it
-// back (decision 9). Hand testing on the local stack can break what it
+// back (decision 9). Since Sprint 4 it does so only twice an hour: Alex's
+// four wrong codes a run count towards join_group's 10 misses an hour
+// (RD014), so a third run within the hour needs a reset. Hand testing on the local stack can break what it
 // needs: Sam in no group or in one he owns, Jordan in no group or in Sam's,
 // and Alex in no group. `supabase db reset` puts that back.
 //

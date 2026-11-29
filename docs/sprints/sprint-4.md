@@ -66,4 +66,153 @@ Made while building, within the rules:
 
 ## Done-when checks
 
+Checked in tests on Nov 29, against the local stack, where sign-in emails land in its test inbox (Mailpit). Not yet run on real phones, on the live sender or in a release build.
+
+| Done when | Result | How it was checked |
+| --- | --- | --- |
+| Two phones with two addresses outside your Supabase team each get a code within a minute and sign in | Passed in tests on the local stack; **not run on real phones or the live sender** | `test/local_stack/email_code_local_stack_test.dart` (6) drives the real `EmailCodeAuth` on a real `SupabaseClient`: a code sent to a new `new-<random>@example.test` address lands in Mailpit, sent to the tidied address. It holds exactly one 6-digit code and nothing that could be tapped as a link: no anchor, no `href`, no address (decision 1). The code signs in a new account with its address confirmed, and the sign-in is heard by the app. Also checked there: the reviewer's password signs in with no email, and a wrong one is `wrongPassword`. The live sender, and addresses outside the Supabase team, only a phone can show. Phones: steps 2 to 5 |
+| A wrong code, an expired code and a too-soon resend each show their own state | Passed in tests; **not run on real phones** | Local stack, against Supabase Auth itself: a wrong code is `wrongCode`. Past its 10 minutes by the phone's clock (a fake `Clock`), the same wrong code is `expiredCode`. The right code still signs in after both. A second send within the minute is `resendTooSoon`, with the rest of the minute, and sends nothing. The same address from a phone with no record of the first send is refused by Supabase's own 60 seconds as `tooManyTries`, with 2 minutes, and sends nothing either (one email in Mailpit). Unit: `email_code_auth_test.dart` and `code_sends_test.dart` (the timings by a fake `Clock`). Screens: `code_screen_test.dart` has the wrong, expired, resend-countdown, too-soon-from-Supabase and too-many states, `email_screen_test.dart` the too-many and too-soon sends, `sign_in_sizes_test.dart` each at three widths and three text sizes, and `code_entry_test.dart` Motion 4 with Reduce Motion. The expired state on a real phone waits out a real 10 minutes. Phones: steps 2 and 4 |
+| Closing and reopening the app keeps you signed in | Passed in tests, as far as it runs without a phone; **not run on real phones** | `test/local_stack/cold_start_local_stack_test.dart` (3) starts Supabase as `main.dart` does (`Supabase.initialize` with the address and the publishable key) and reads the app's own providers with nothing replaced, followed as the router follows them. A session signed in by an emailed code is kept in the phone's preferences (a stand-in on the plugin's own channel). The app is closed, everything in memory goes, and the next start restores the same account, signed in and past Welcome (on Join, with a profile and no group). Supabase Auth takes the restored session, and its refresh token gets a new one. With nothing kept, the start is Welcome. A kept session revoked on the server still opens signed in, and lapses to the signed-out screen at its next refresh. Unit: `session_lapse_auth_test.dart` and `signed_out_screen_test.dart`. The phone being killed and started by its system, and its own storage, only a phone can show. Phones: steps 6 and 7 |
+| Every earlier test on who can read what still passes with real accounts | Passed in tests | `supabase db reset --local`, then `supabase test db`: 1,074 in 28 files, every Sprint 1 to 3 file included. The audit's gap X1, an emailed-code account checked with the token Supabase Auth really issues: `test/local_stack/new_account_local_stack_test.dart` (5). Sam, Jordan, Riley and Casey are in The Usuals with a drawn swap, and Sam reads a row of every table, so there is something to leak. A new address signed in by its emailed code reads no row of any table over the REST API: no group, members, invites, events, RSVPs or Secret Santa rows (`app_config` aside), and `invite_code_attempts` is refused whole. Through the app's repositories it is in no group, can't read the group's invite, and can't load or draw the swap. It makes a profile, then reads that one profile and still nothing else. Every earlier local-stack test (Sprint 1 to 3, 37) still passes. Phones: step 4.6 |
+| The friends' build has no "Sign in as" list, and the live project has no test people | "Sign in as" passed in checks; **the build and live not checked yet** | `scripts/check_release_guards.py`, run by `check_all.py`, builds nothing. It reads `lib/` for every use of the stand-in outside its folder: the Sign in as screen, its link and route, the test people, their password and `TEST_PEOPLE_PASSWORD`. Each must sit inside its listed `kReleaseMode` guard (a ternary, a block that returns or throws first, or a flag that switches the element). A use anywhere else, or a guard that's gone, fails, and so does a `kReleaseMode` of the app's own. `scripts/selftest.py` breaks each guard in turn, among its 12 release-guard cases. `test/core/navigation/release_build_routes_test.dart` (2): with Sign in as not offered, as in a release build, the router has no route to it at all, not one that is sent away from. With it offered, the route is there. The TestFlight build, and the test people on live, are Caleb's. Phones: steps 1, 10 and 11 |
+
+The last runs, on Nov 29:
+- `supabase db reset --local`, then `supabase test db`: 1,074 passed.
+- `flutter test --tags local_stack --run-skipped test/local_stack`: 51 passed on a freshly reset database. The new files are `email_code_local_stack_test` 6, `new_account_local_stack_test` 5 and `cold_start_local_stack_test` 3. Sprint 1 to 3's are `crew_flow` 11, `events_flow` 13 and `santa_flow` 13. The new files send six emails a run. The local stack allows 30 an hour (`email_sent`), so about four runs an hour.
+- `flutter test test/core/navigation/release_build_routes_test.dart`: 2 passed. A plain `flutter test test/local_stack` skips the six local-stack files, as CI does.
+- `python3 scripts/check_release_guards.py`: clean. `selftest.py`: the 12 release-guard cases pass. Its four other failures are `check_refs.py`'s, decision 19's row that isn't in the spec yet.
+- `flutter analyze` on the new and changed test files: no issues.
+- To start the local stack, `supabase/.temp/rest-version` (v17.1, an image this computer doesn't have) was moved aside for `supabase start` and `supabase db reset`, then put back.
+
+**Found while testing:**
+- **Crew's local-stack test no longer passes three times in an hour without a reset.** "A mistyped code" sends four wrong codes as Alex each run. On the third run within the hour, the invite-code guess limit (decision 5) refuses with RD014, and the test fails on `tooManyCodeTries`. The limit is working; the file's "It passes again without a reset" is now true only twice an hour. `supabase db reset` clears it.
+- **A revoked session keeps reading until its access token runs out.** Revoked on the server, a refresh is refused, but PostgREST still answers the old access token, for up to an hour (`jwt_expiry`). The app shows "You've been signed out" only at its next refresh. That is Supabase's design, but step 7 has to wait for it.
+- **The bundle ID is still `com.example.rounds`** (iOS and Android). TestFlight and Play need the real one before step 1.
+
+### Steps on real phones
+
+**Before the phones** (each live change on Caleb's word, decision 13):
+- On live, in this order: push Sprint 3's and this sprint's migrations (`supabase db push --remote --dry-run`, then without `--dry-run`). Then:
+  - turn sign-ups on;
+  - set the sender's SMTP settings;
+  - set the code timing: 6 digits, 600 seconds, 60 seconds between sends;
+  - paste the code-only templates from `supabase/templates/` into both Magic Link and Confirm signup.
+- Make Apple's reviewer an account on live with a password, and its address confirmed (Authentication, Add user). Build with that address as `REVIEWER_EMAIL`.
+- Set the real bundle ID, then upload the release build to TestFlight (and to Play's internal track if anyone is on Android). Steps 1 to 11 use that build, not `flutter run`.
+- You need two spare addresses of your own, outside the Supabase team, on two providers: say Gmail (address 1) and iCloud or Outlook (address 2). Don't use a friend's.
+- Phone A is the iPhone and Phone B the second phone, Android if you have one.
+- The friends' build has no Sign out until Sprint 11 (decision 18). To sign a phone out, delete the app and install it again.
+
+**In this order:**
+
+1. **Install.** Install the build on both phones from TestFlight (or Play). Open it on Phone A. It opens on Welcome: the wordmark, "Plans, birthdays and who owes who, for your whole crew in one place.", Continue with email and Log in. There is no Continue with Apple and no Terms line.
+2. **A code from the live sender (Phone A, address 1).**
+   1. Tap Continue with email. "What's your email?" shows. Type address 1 with a capital letter and a space at the end. Tap Send code and note the time.
+   2. "Check your email" names the address in lower case, without the space. Under the boxes: "Nothing yet? Check your spam folder. You can ask for a new one in 0:59", counting down.
+   3. **Open mail app:** tap it. On iPhone, Mail opens at the inbox. Come back to the app: Check your email is as you left it, still counting down.
+   4. On another device, open address 1's inbox. The email lands **within a minute** of the time you noted, in the inbox, not spam. It is from your sender's address on your domain, with the subject "Your Rounds code". It holds one 6-digit code, says it works for 10 minutes, and has no link and no button. Note when it landed, and where.
+   5. Type the code. At the sixth digit the boxes turn mint one after another, "That's the one. Signing you in." shows, and Your profile opens.
+3. **The new-person setup (Phone A).** On Your profile ("What should friends call you?"), type a first name and a birthday and tap Continue. "Last step: find your crew" shows. Start a new group called "Phone check" (it is removed in step 11). Home opens with the tab bar. On Crew, tap Invite and note the code.
+4. **Wrong, too soon, too many and expired (Phone B, address 2).** Steps 4.2 and 4.3 must each be done within a minute of the send before them.
+   1. Tap Continue with email, type address 2, tap Send code, and note the time. Check your email shows, counting down from 0:59. There is no Send a new code yet. Tap **Open mail app:** on Android, the phone's chosen email app opens. With none set up, a toast says "Couldn't open a mail app. Open your email from the home screen." (If Phone B is an iPhone, Mail opens, as on Phone A.) Come back: Check your email is as you left it.
+   2. **Too many tries:** within the minute, close the app (swipe it away) and open it again. It opens on Welcome, because the code wasn't used. Tap Continue with email, type address 2 and tap Send code. The screen says "Too many tries. Wait a couple of minutes, then ask for a new code." The field's ring stays as it was, and the button counts down "Try again in 2:00" and can't be tapped. When it reaches the end, Send code comes back. Tap it: Check your email opens, and a second email lands.
+   3. **Resend too soon:** within a minute, tap Use a different email, leave the address as it is, and tap Send code. It goes straight back to Check your email, counting down what's left of the same minute. No third email lands.
+   4. **Wrong code:** type six digits that aren't the code. The boxes shake once and ring red, and "That code didn't match. Check the email and try again." shows. Send a new code takes Open mail app's place, counting down if the minute isn't up. Type one more digit: the boxes clear and start again from that digit.
+   5. **Expired:** wait 10 minutes from the second send, by the clock. Then type the second email's code. The heading becomes "That code has expired", with "Codes only last a short while. We can send a fresh one to" your address. The boxes are empty and take no keys. Tap Send a new code. A third email lands, and its code signs you in to Your profile.
+   6. **Nothing before the group:** on Your profile, nothing else can be reached, no tab bar, no Home, Events or Crew. On Join or start, the same. That is the new account reading nothing (gap X1) as a phone sees it. Fill in Your profile, then join with Phone A's code from step 3. Home opens. On Crew both people show, and on Phone A pull down on Crew: both show there too.
+5. **Log in on a second phone (Phone B, address 1).** Delete the app on Phone B and install it again. Tap Log in. "Welcome back" shows. Type address 1 and send. The code lands within a minute. Type it: Home opens at once, with "Phone check" and no Your profile. Phone A is still signed in as address 1, so both phones now are.
+6. **Closing and reopening (Phone A).**
+   1. Swipe the app away and open it again. It opens on Home, signed in, with no Welcome.
+   2. Turn the phone off and on, and open the app again: Home.
+   3. Leave it for more than an hour, so the access token runs out, and open it again: still Home, with no sign-in.
+7. **Signed out by the server (Phone A).**
+   1. In the dashboard's SQL editor, revoke address 1's sessions. This signs out both phones:
+      ```sql
+      delete from auth.sessions
+       where user_id = (select id from auth.users where email = '<address 1>');
+      ```
+   2. The app goes on showing Home until its next refresh: up to an hour, as found above. Leave it open, or close it and open it after the hour. "You've been signed out" shows: "Rounds couldn't keep you signed in on this phone. Your plans and balances are safe."
+   3. Tap Sign in again. Welcome opens, not the code screen. Log in with address 1 and its code: Home, with the group.
+8. **Apple's reviewer (Phone B, after deleting and installing again).**
+    1. Tap Continue with email and type the reviewer's address. Send code gives way to a hidden password field and Sign in.
+    2. Type a wrong password: "That password isn't right. Check it and try again." under the field.
+    3. Type the right one: Your profile opens. No email went to the reviewer's inbox. Fill it in, and Join or start shows with no group: the reviewer never sees "Phone check".
+    4. Change the address to anyone else's. Send code comes back in place of the password.
+9. **The largest text, and Reduce Motion (the smaller phone).**
+    1. Set the largest text size:
+       - iPhone: Settings, Accessibility, Display & Text Size, Larger Text, the slider at the end;
+       - Android: the largest Font size and Display size.
+    2. Look at each of these:
+       - Welcome;
+       - Sign in empty, and with "name@example" ("That email is missing its ending, like .com.");
+       - Too many tries, and Log in;
+       - the reviewer's password step;
+       - Check your email waiting, with a wrong code, and expired;
+       - "You've been signed out".
+       Look for cut-off words, "…" and overlaps, and check every button can be reached and tapped.
+    3. Turn on Reduce Motion (Android: Remove animations). Type a code: the digits only fade in. A wrong code doesn't shake; its rings and line crossfade. A right code turns all six mint at once. The screens crossfade, with nothing sliding.
+10. **No "Sign in as" in the TestFlight build.** On a fresh install, Welcome has no "Sign in as a test person" under Log in. Signed in, there is no initial in the top bar to sign out from, and nothing in the app names Sam, Jordan, Alex, Riley, Casey, Morgan or Taylor.
+11. **No test people on live, and the phone check removed** (dashboard SQL editor, on Caleb's word, decision 13).
+    1. **Look first.** This reads only:
+       ```sql
+       -- 1. The test people: the seed's seven ids, and any @example.test address.
+       select u.id, u.email, u.created_at, u.last_sign_in_at
+         from auth.users u
+        where u.id::text like '00000000-0000-4000-8000-00000000000_'
+           or u.email ilike '%@example.test'
+        order by u.email;
+
+       -- 2. Groups a test person owns, and how many in each are NOT test people.
+       select g.id, g.name, count(m.user_id) as members,
+              count(m.user_id) filter (
+                where m.user_id::text not like '00000000-0000-4000-8000-00000000000_'
+                  and m.user_id not in (select id from auth.users where email ilike '%@example.test')
+              ) as real_members
+         from public.groups g
+         left join public.memberships m on m.group_id = g.id
+        where g.owner_id::text like '00000000-0000-4000-8000-00000000000_'
+           or g.owner_id in (select id from auth.users where email ilike '%@example.test')
+        group by g.id, g.name
+        order by g.name;
+
+       -- 3. Events a test person made in a group a test person doesn't own.
+       select e.id, e.title, g.name as group_name
+         from public.events e
+         join public.groups g on g.id = e.group_id
+        where (e.creator_id::text like '00000000-0000-4000-8000-00000000000_'
+               or e.creator_id in (select id from auth.users where email ilike '%@example.test'))
+          and not (g.owner_id::text like '00000000-0000-4000-8000-00000000000_'
+                   or g.owner_id in (select id from auth.users where email ilike '%@example.test'));
+       ```
+       Stop and ask before removing anything if any of these is true:
+       - 1 lists an address that isn't one of the seven;
+       - 2 shows `real_members` above 0;
+       - 3 returns a row.
+    2. **Remove, their groups first.** An owner can't be deleted while they own a group, and an event's maker can't be deleted while the event is there. Run it all at once; it commits only if every statement works:
+       ```sql
+       begin;
+       create temporary table test_people on commit drop as
+         select id from auth.users
+          where id::text like '00000000-0000-4000-8000-00000000000_'
+             or email ilike '%@example.test';
+       -- a. Events they made (query 3 said none sit in a group they don't own).
+       delete from public.events e using test_people t where e.creator_id = t.id;
+       -- b. Their groups, with the groups' members, invites, events, RSVPs and Secret Santa.
+       delete from public.groups g using test_people t where g.owner_id = t.id;
+       -- c. Then the test people, with their profiles and sign-ins.
+       delete from auth.users u using test_people t where u.id = t.id;
+       -- d. Every count must be 0.
+       select (select count(*) from auth.users u join test_people t on t.id = u.id) as accounts,
+              (select count(*) from public.profiles p join test_people t on t.id = p.id) as profiles,
+              (select count(*) from public.groups g join test_people t on t.id = g.owner_id) as groups;
+       commit;
+       ```
+       Run on the local stack in a transaction that was rolled back, with The Usuals and a drawn swap in the way: it removed 19 accounts, their group, its events and swap, and left 0 of each. Run query 1 again on live: no rows.
+    3. **The phone check.** Remove "Phone check" and the two spare accounts the same way. In 11.2, put this in place of the `create temporary table` statement:
+       ```sql
+       create temporary table test_people on commit drop as
+         select id from auth.users where email in ('<address 1>', '<address 2>');
+       ```
+       Keep the reviewer's account.
+
 ## Where the next sprint picks up
