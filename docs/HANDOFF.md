@@ -22,7 +22,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - `supabase test db` 1,074;
     - the local-stack Flutter tests 51, 14 of them new;
     - the sign-in, core, home and widget tests run while building.
-  - **Checks:** analyze, names, Dart rules and release guards clean. `check_refs.py` fails on one row only Caleb can add (below).
+  - **Checks:** analyze, names, references, Dart rules and release guards clean; `selftest.py` 77 of 77.
   - **Native builds:** Android debug and release and the iOS simulator build compile.
   - **Simulator:** walked on the iPhone 17 against the local stack. It found four bugs, all fixed and rechecked: the status bar after Welcome, the address breaking at a dot, fast typing after a wrong code, and errors off-screen at the largest text. Not walked: "You've been signed out", Open mail app and Reduce Motion.
   - **Not yet:** real phones. CI's full suite runs on the pull request.
@@ -32,7 +32,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Next three tasks
 
 1. **Caleb's part on paper:**
-   - add `invite_code_attempts` to the spec's data model on claude.ai and refresh `docs/spec/v1-feature-spec.md`. The row is in the Sprint 4 note, under Names; until then `check_refs.py` and CI's guards job fail;
+   - add the `invite_code_attempts` row to the claude.ai spec, to match the repo's copy (added Nov 29), so the next refresh keeps it;
    - approve the new words;
    - pick where Sign in again goes;
    - give the bundle ID, the Apple enrolment, the domain and sender, and who's on Android.
@@ -192,7 +192,7 @@ From Sprint 4: decisions 1 to 24 in `docs/sprints/sprint-4.md`. The ones a later
 
 Decisions to carry back, so the docs and the repo agree:
 
-- **Spec, data model (Sprint 4, decision 19):** add `invite_code_attempts`. The row is in the Sprint 4 note.
+- **Spec, data model (Sprint 4, decision 19):** add `invite_code_attempts`, as the repo's copy now has it.
 - **Sprint plan, Sprint 4 (Sprint 4's note):**
   - the words say "code" until Sprint 13 (decision 1);
   - Apple and Google are groundwork with no buttons, and Google sign-in is new to the plan (decision 2);

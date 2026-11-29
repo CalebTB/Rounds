@@ -78,7 +78,7 @@ Made while building, within the rules:
 16. **The guess limit counts per account.** Each miss first clears the caller's own misses older than the hour, so nobody keeps more than 10 rows. Someone who makes new accounts gets 10 guesses each; Supabase's own sign-in rate limits are the cap on that. The limits are `invite_code_misses_max_count` and `invite_code_misses_window_minutes` in `app_config`.
 17. **Wrong and expired codes are told apart on the phone.** Supabase answers both with `otp_expired` (checked against the local stack). A code counts as expired 10 minutes after it was sent, by the phone's clock, or when the phone has no record of sending one.
 18. **Sign out stays in development and profile builds only,** now for real accounts too. A release build has none until Sprint 11, as the plan has it.
-19. **`invite_code_attempts` isn't in the spec's data model yet,** so `check_refs.py` fails until Caleb adds its row on claude.ai and the copy is refreshed. The row to add is below, under Names.
+19. **`invite_code_attempts` is in the spec's data model.** Caleb added its row to the repo's copy on Nov 29 (one line, after `group_invites`). The claude.ai doc needs the same row, or the next refresh drops it.
 20. **A wrong code typed within the resend minute** shows a disabled "Try again in 0:24" where `MvpCodeWrong` draws a live "Send a new code". The server refuses a resend inside the minute (decision 7), and a live button that only fails would be worse. The words come from `MvpEmailLimit`. It is the same button once the minute is up.
 21. **The code boxes' gaps close from `space-2` to `space-1`** only when `space-2` would leave a box narrower than its digit. In the tests that happens only at 320 wide and the largest text. If even that isn't enough, the digit shrinks. No board draws this; it follows the no-fixed-widths rule.
 22. **The brand lockup's gap is now `space-1 × 1.5`**, as `MvpHome` and `MvpSysSignedOut` draw it, where it was `space-1` since Sprint 0. Home's top bar moves by 2 pt.
@@ -87,13 +87,12 @@ Made while building, within the rules:
 
 ## Names added or changed
 
-- Table `invite_code_attempts`, in `docs/names.json`. It needs this row in the spec's data model, after `group_invites`:
+- Table `invite_code_attempts`, in `docs/names.json` and, since Nov 29, in the repo's copy of the spec. The claude.ai spec needs the same row, after `group_invites`:
 
   `| invite_code_attempts | id, user_id, attempted_at | One row per wrong invite code. Nobody reads or writes it but join_group. After 10 misses in an hour, joining is refused until the oldest ages out. |`
 
 ## Known bugs and rough edges
 
-- **`check_refs.py` fails until the spec has `invite_code_attempts`** (decision 19), and so do four `selftest.py` cases and CI's guards job.
 - **A revoked session keeps working for up to an hour,** until its access token runs out. That's how Supabase works.
 - **Signing out offline** signs you out on the phone but still shows the "sign-out failed" toast. This happens in development builds only, since release has no Sign out.
 - **The local stack won't start as linked:** `supabase/.temp/rest-version` pins a PostgREST `v17.1` image no registry has. Move it aside for `supabase start` and resets, then put it back. Re-linking may refresh it.
@@ -288,7 +287,7 @@ The last runs, on Nov 29:
   - Join's "Too many wrong codes. Try again in an hour.".
   The email itself ("Your Rounds code") has no board either.
 - **Sign in again:** Welcome (as built) or Log in (as the board links)? Decision 23.
-- **The spec row** for `invite_code_attempts` (decision 19).
+- **The claude.ai spec** needs the `invite_code_attempts` row that is now in the repo's copy (decision 19).
 - **The errands:**
   - Apple enrolment;
   - the domain and sender;
@@ -300,7 +299,7 @@ The last runs, on Nov 29:
 
 On `sprint-4/sign-in`, in its pull request:
 
-1. Caleb adds the spec row, approves the words, and picks where Sign in again goes.
+1. Caleb approves the words, and picks where Sign in again goes.
 2. Set the bundle ID, then make the live changes in "Before the phones".
 3. Upload to TestFlight (and Play if needed), run "Steps on real phones", and mark the sprint done if they pass.
 
