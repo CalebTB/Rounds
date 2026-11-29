@@ -148,21 +148,20 @@ class _ToastHostState extends State<ToastHost>
       children: [
         widget.child,
         if (message != null)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
+          // The whole area, so a toast at large text grows no taller than
+          // it; the toast sits at its bottom and lets taps around it
+          // through.
+          Positioned.fill(
             child: SafeArea(
-              top: false,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.space4,
-                  0,
+                  AppSpacing.space2,
                   AppSpacing.space4,
                   AppSpacing.space2,
                 ),
-                child: Center(
-                  heightFactor: 1,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
                       maxWidth: AppSizes.contentMax,

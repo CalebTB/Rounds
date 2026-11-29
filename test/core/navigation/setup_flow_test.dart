@@ -3,11 +3,13 @@
 // start a group to Home (Done when: "A brand-new test person is walked
 // through Your profile, then Join or start a group, and lands on Home").
 //
-// The two setup screens are placeholders until their builders fill them
-// in, so these tests do what their buttons will do: save or start through
-// the repository, tell the gate, and, for Continue, go to Join.
+// These tests are about the gate and the router, so they do what the
+// screens' buttons do: save or start through the repository, tell the
+// gate, and, for Continue, go to Join. The same walk typed and tapped on
+// the real screens is test/core/setup/brand_new_walk_test.dart.
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -332,8 +334,8 @@ void main() {
     expect(lookOf(tester, YourProfileScreen), (x: 0.0, brightness: 1.0));
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
-  testWidgets('a cold start with a profile and no group opens on Join; its '
-      'back arrow opens Your profile (decision 7)', (tester) async {
+  testWidgets('a cold start with a profile and no group opens on Join, the '
+      'only step left, with no back arrow (decision 17)', (tester) async {
     final semantics = tester.ensureSemantics();
     final world = brandNew(withProfile: true);
     await pumpApp(
@@ -344,27 +346,50 @@ void main() {
     );
 
     expectOnlyScreen(JoinOrStartScreen);
+    expect(find.byType(YourProfileScreen, skipOffstage: false), findsNothing);
     expect(find.byType(AppTabBar), findsNothing);
     expect(routerOf(tester).canPop(), isFalse);
+
+    // Its top bar is there, step 2 of 2, with nothing to go back to.
+    expect(find.bySemanticsLabel(strings.stepDotsLabel(2, 2)), findsOneWidget);
+    expect(find.byType(TopBarBackArrow), findsNothing);
     expect(
       find.bySemanticsLabel(strings.topBarBack(strings.profileName)),
-      findsOneWidget,
+      findsNothing,
     );
-
-    await tester.tap(find.byType(TopBarBackArrow));
-    await tester.pumpAndSettle();
-    expectOnlyScreen(YourProfileScreen);
-    expect(find.byType(AppTabBar), findsNothing);
-
-    // From there Continue pushes Join over it, as for a brand-new person.
-    await continueFromProfile(tester);
-    expectOnlyScreen(JoinOrStartScreen);
-    expect(routerOf(tester).canPop(), isTrue);
+    expect(find.bySemanticsLabel(strings.topBarBackAlone), findsNothing);
     semantics.dispose();
   });
 
-  testWidgets('on a cold start the phone\'s own back on Join opens Your '
-      'profile too', (tester) async {
+  testWidgets('on a cold start the phone\'s own back on Join leaves the app '
+      'and doesn\'t open Your profile (decision 17)', (tester) async {
+    final world = brandNew(withProfile: true);
+    await pumpApp(
+      tester,
+      auth: world.auth,
+      profiles: world.profiles,
+      crew: world.crew,
+    );
+    final asked = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      asked.add(call.method);
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    // Nothing in the app takes the back, so the phone closes the app.
+    expect(await tester.binding.handlePopRoute(), isFalse);
+    expect(asked, contains('SystemNavigator.pop'));
+    await tester.pumpAndSettle();
+    expectOnlyScreen(JoinOrStartScreen);
+    expect(find.byType(YourProfileScreen, skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('on iPhone a back swipe on a cold-start Join leaves it where it '
+      'is, with no Your profile behind it (decision 17)', (tester) async {
     final world = brandNew(withProfile: true);
     await pumpApp(
       tester,
@@ -373,10 +398,22 @@ void main() {
       crew: world.crew,
     );
 
-    expect(await tester.binding.handlePopRoute(), isTrue);
+    final width = everydayPhone.size.width;
+    final middle = everydayPhone.size.height / 2;
+    final finger = await tester.startGesture(Offset(AppSpacing.space1, middle));
+    await finger.moveBy(const Offset(AppSpacing.space8, 0));
+    await tester.pump();
+    await finger.moveBy(Offset(width / 2, 0));
+    await tester.pump();
+    expect(find.byType(YourProfileScreen, skipOffstage: false), findsNothing);
+    expect(lookOf(tester, JoinOrStartScreen), (x: 0.0, brightness: 1.0));
+
+    await finger.up();
     await tester.pumpAndSettle();
-    expectOnlyScreen(YourProfileScreen);
-  });
+    expectOnlyScreen(JoinOrStartScreen);
+    expect(find.byType(YourProfileScreen, skipOffstage: false), findsNothing);
+    expect(lookOf(tester, JoinOrStartScreen), (x: 0.0, brightness: 1.0));
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('a fade over a setup place leaves it still: the tabs fade in '
       'over Join without it drifting or dimming', (tester) async {

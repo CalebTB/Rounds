@@ -4,7 +4,6 @@ import '../../core/config/app_config.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'crew_layout.dart';
 import 'group_invite.dart';
 import 'invite_code_row.dart';
 import 'invite_share_button.dart';
@@ -34,7 +33,7 @@ class InviteBody extends StatelessWidget {
         bottom: AppSpacing.space6,
       ),
       children: [
-        CrewWidth(
+        ContentMargins(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

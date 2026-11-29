@@ -10,7 +10,8 @@ import '../../l10n/generated/app_localizations.dart';
 /// Motion 23's last part, on the first Home after starting or joining a
 /// group: once Home has risen in and the tab bar has slid up, the toast
 /// "You're in The Usuals" rises `space-4` and fades in, on `easeSettle` in
-/// `durationBase` (decision 18), and a light haptic marks it landing.
+/// `durationBase` (decision 18), and the phone's success haptic marks it
+/// landing: iPhone's success pattern, Android's confirm (decision 21).
 ///
 /// With Reduce Motion on, Home crossfades in as one piece and the toast
 /// still shows, once the crossfade is over; the toast host fades it in, and
@@ -59,7 +60,10 @@ class _ArrivalWelcomeState extends State<ArrivalWelcome> {
         : AppDurations.durationBase;
     _wait = Timer(fades ? MotionPlan.fade.duration : widget.toastWait, () {
       toasts?.show(message);
-      _landing = Timer(comingIn, () => unawaited(HapticFeedback.lightImpact()));
+      _landing = Timer(
+        comingIn,
+        () => unawaited(HapticFeedback.successNotification()),
+      );
     });
   }
 

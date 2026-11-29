@@ -6,7 +6,6 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'crew_load_view.dart';
 import 'crew_providers.dart';
 import 'invite_body.dart';
 
@@ -59,7 +58,7 @@ class _InviteLoad extends ConsumerWidget {
     final groupFailed = group.hasError && !group.hasValue;
     final inviteFailed = invite.hasError && !invite.hasValue;
     final failed = groupFailed || inviteFailed;
-    return CrewLoadView(
+    return LoadView(
       hasContent: group.hasValue && invite.hasValue,
       failed: failed,
       // Once something failed, only its own retry counts as working.

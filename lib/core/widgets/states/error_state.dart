@@ -106,6 +106,7 @@ class ErrorSectionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final retry = AppLocalizations.of(context).errorStateRetry;
     return Semantics(
       liveRegion: true,
       child: Row(
@@ -129,7 +130,9 @@ class ErrorSectionRow extends StatelessWidget {
             ),
           ),
           AppButton(
-            label: AppLocalizations.of(context).errorStateRetry,
+            label: retry,
+            // It says Retry while it works too.
+            loadingLabel: retry,
             loading: retrying,
             size: AppButtonSize.small,
             tone: AppButtonTone.secondary,

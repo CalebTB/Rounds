@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
@@ -19,8 +21,10 @@ import 'refresh_mark.dart';
 /// holding still, then fades out when the refresh lands. No board draws
 /// this case.
 ///
-/// When [onRefresh] throws, what was on screen stays and a problem toast
-/// says so, with Retry (decision 12). The body scrolls even when it is
+/// When [onRefresh] throws, or hasn't landed after
+/// `LoadingTiming.giveUpAfter` (Loading README, "After 10 seconds of
+/// loading, switch to the error state with a way to retry"), what was on
+/// screen stays and a problem toast says so, with Retry (decision 12). The body scrolls even when it is
 /// short, so it can always be pulled. The finger's own pull is the phone's:
 /// the bounce on iPhone, the stretch on Android.
 class AppRefresh extends StatefulWidget {
@@ -52,10 +56,39 @@ class _AppRefreshState extends State<AppRefresh>
 
   _Phase _phase = _Phase.idle;
 
+  /// Runs while a refresh does; when it fires first, the refresh has
+  /// failed.
+  Timer? _giveUp;
+
   @override
   void dispose() {
+    _giveUp?.cancel();
     _drop.dispose();
     super.dispose();
+  }
+
+  /// [refresh], failing once it has run `LoadingTiming.giveUpAfter`. What
+  /// it brings after that still lands; only the loader stops waiting.
+  Future<void> _givingUp(Future<void> refresh) {
+    final done = Completer<void>();
+    _giveUp?.cancel();
+    _giveUp = Timer(LoadingTiming.giveUpAfter, () {
+      if (!done.isCompleted) {
+        done.completeError(TimeoutException(null, LoadingTiming.giveUpAfter));
+      }
+    });
+    refresh.then(
+      (_) {
+        if (!done.isCompleted) done.complete();
+      },
+      onError: (Object error, StackTrace stack) {
+        if (!done.isCompleted) done.completeError(error, stack);
+      },
+    );
+    return done.future.whenComplete(() {
+      _giveUp?.cancel();
+      _giveUp = null;
+    });
   }
 
   Future<void> _refresh() async {
@@ -71,7 +104,7 @@ class _AppRefreshState extends State<AppRefresh>
     });
     var failed = false;
     try {
-      await Future.wait([widget.onRefresh(), dropped]);
+      await Future.wait([_givingUp(widget.onRefresh()), dropped]);
     } catch (_) {
       failed = true;
     }

@@ -3,9 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'held_place.dart';
 import 'invite_code_layout.dart';
-import 'skeleton_pill.dart';
 
 /// Invite to group's Code row (MvpCrewInvite): "Code" in `body` and
 /// `text-muted`, the code in `body-strong`, and Copy (Motion 12), which

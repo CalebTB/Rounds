@@ -117,7 +117,13 @@ class _TabBarTabState extends State<TabBarTab>
                     duration: AppDurations.durationFast,
                     curve: AppEasing.easeSettle,
                     textAlign: TextAlign.center,
-                    child: Text(item.label),
+                    // One word on one line. At the largest text it is
+                    // wider than its tab, so it shrinks to fit rather than
+                    // break the word.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(item.label, maxLines: 1, softWrap: false),
+                    ),
                   ),
                 ],
               ),

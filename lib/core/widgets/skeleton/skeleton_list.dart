@@ -20,6 +20,7 @@ class SkeletonList extends StatelessWidget {
     this.avatars = true,
     this.details = true,
     this.semanticLabel,
+    this.holds,
   }) : assert(rows > 0);
 
   /// As many rows as fill the space, so the list doesn't grow when it
@@ -33,6 +34,10 @@ class SkeletonList extends StatelessWidget {
   final bool details;
   final String? semanticLabel;
 
+  /// A real row with sample words, so each skeleton row is as tall as a
+  /// row that lands (`SkeletonRow.holds`).
+  final Widget? holds;
+
   @override
   Widget build(BuildContext context) {
     return QuietStart(
@@ -44,7 +49,12 @@ class SkeletonList extends StatelessWidget {
           child: AppListGroup(
             children: [
               for (var i = 0; i < rows; i++)
-                SkeletonRow(index: i, avatar: avatars, detail: details),
+                SkeletonRow(
+                  index: i,
+                  avatar: avatars,
+                  detail: details,
+                  holds: holds,
+                ),
             ],
           ),
         ),

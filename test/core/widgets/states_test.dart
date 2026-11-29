@@ -122,6 +122,48 @@ void main() {
       await tester.tap(find.byType(AppButton));
       expect(tries, 1);
     });
+
+    // A button keeps its size when it starts working only if it says what
+    // it does while it works (Button README, "Width does not change"), so
+    // the section's Retry passes its working label too.
+    for (final (width, scale) in [
+      (smallPhone, 1.0),
+      (smallPhone, largestText),
+      (largePhone, largestText),
+    ]) {
+      testWidgets('a section\'s Retry keeps its size when it starts trying '
+          'again, at $width points and ${scale}x text', (tester) async {
+        Future<Size> retry({required bool retrying}) async {
+          await pumpComponent(
+            tester,
+            AppCard(
+              kind: AppCardKind.section,
+              child: ErrorSectionRow(
+                title: 'Balances didn’t load',
+                message: 'What you see may be out of date.',
+                onRetry: () {},
+                retrying: retrying,
+              ),
+            ),
+            width: width,
+            textScale: scale,
+          );
+          await tester.pump(AppDurations.durationFast);
+          return tester.getSize(
+            find
+                .descendant(
+                  of: find.byType(AppButton),
+                  matching: find.byType(DecoratedBox),
+                )
+                .first,
+          );
+        }
+
+        final resting = await retry(retrying: false);
+        expect(await retry(retrying: true), resting);
+        expect(find.byType(CirclesLoader), findsOneWidget);
+      });
+    }
   });
 
   group('the message line', () {

@@ -13,7 +13,6 @@ import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
-import 'home_providers.dart';
 import 'home_scroll_body.dart';
 import 'home_skeleton.dart';
 import 'new_group_home.dart';
@@ -24,9 +23,10 @@ import 'new_group_progress.dart';
 /// card and the two Get started steps. The bell and "+" wait (decision 8).
 ///
 /// Its first load shows the skeleton after the quiet wait; a failed first
-/// load shows the error state with Try again. Pull down to refresh; a
-/// failed pull down keeps what is on screen and says so in a toast
-/// (decision 12).
+/// load, or one still running after 10 seconds, shows the error state with
+/// Try again (`LoadView`, as on Crew). Pull down to refresh; a failed pull
+/// down keeps what is on screen and says so in a toast (decision 12). On
+/// the skeleton or the error state a pull down tries again.
 ///
 /// The first Home after starting or joining a group plays Motion 23: the
 /// top bar fades in and the title, the card and the steps rise in, block
@@ -74,35 +74,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     // The gate only opens the tabs once there is a group.
     final groupId = ref.watch(currentGroupIdProvider);
     final personId = ref.watch(currentPersonProvider)?.id;
-    final load = groupId == null ? null : ref.watch(homeGroupProvider(groupId));
+    final load = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final group = load?.value;
-    final failed = group == null && load != null && load.hasError;
+    final controller = ref.watch(tabScrollProvider(AppRoutes.home));
 
-    final Widget body;
-    if (group != null && personId != null) {
-      final schedule = _schedule ??= ArrivalSchedule.after(
-        ArrivalSchedule.window * _sinceOpened.value,
-      );
-      body = ArrivalWelcome(
+    // One scroll body for every state, so the tab's scroll position and
+    // the pull down stay with it as the error state gives way to Home.
+    Widget scrolling(Widget child, {bool centered = false}) => HomeScrollBody(
+      controller: controller,
+      centered: centered,
+      title: RiseIn(
+        order: 1,
+        after: AppDurations.durationFast,
         play: _arriving,
-        groupName: group.name,
-        toastWait: schedule.toastWait,
-        child: NewGroupHome(
-          progress: NewGroupProgress.of(group, personId),
-          arriving: _arriving,
-          wait: schedule.blocksWait,
-        ),
-      );
-    } else if (failed) {
-      body = ErrorState(
-        title: strings.homeLoadFailedTitle,
-        message: strings.homeLoadFailedMessage,
-        retrying: load.isLoading,
-        onRetry: () => _retry(groupId!),
-      );
-    } else {
-      body = const HomeSkeleton();
-    }
+        child: AppLargeTitle(strings.tabHome),
+      ),
+      child: child,
+    );
 
     return AppScreen(
       topBar: RiseIn(
@@ -112,33 +100,53 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         play: _arriving,
         child: AppTopBar.home(actions: const [AccountButton()]),
       ),
-      body: AppRefresh(
-        onRefresh: () => _pulled(groupId, shown: group != null),
-        child: HomeScrollBody(
-          controller: ref.watch(tabScrollProvider(AppRoutes.home)),
-          centered: failed,
-          title: RiseIn(
-            order: 1,
-            after: AppDurations.durationFast,
-            play: _arriving,
-            child: AppLargeTitle(strings.tabHome),
+      body: LoadView(
+        hasContent: group != null && personId != null,
+        failed: group == null && load != null && load.hasError,
+        working: load?.isLoading ?? false,
+        onRetry: () => _retry(groupId),
+        onRefresh: () => _refresh(groupId),
+        content: (context) {
+          final schedule = _schedule ??= ArrivalSchedule.after(
+            ArrivalSchedule.window * _sinceOpened.value,
+          );
+          return scrolling(
+            ArrivalWelcome(
+              play: _arriving,
+              groupName: group!.name,
+              toastWait: schedule.toastWait,
+              child: NewGroupHome(
+                progress: NewGroupProgress.of(group, personId!),
+                arriving: _arriving,
+                wait: schedule.blocksWait,
+              ),
+            ),
+          );
+        },
+        loading: (context) => scrolling(const HomeSkeleton()),
+        failure: (context, {required onRetry, required retrying}) => scrolling(
+          centered: true,
+          ErrorState(
+            title: strings.homeLoadFailedTitle,
+            message: strings.homeLoadFailedMessage,
+            retrying: retrying,
+            onRetry: onRetry,
           ),
-          child: body,
         ),
       ),
     );
   }
 
-  /// Try again, after the first load failed.
-  void _retry(String groupId) => ref.invalidate(crewGroupProvider(groupId));
+  /// Loads the group again, after a failed first load.
+  void _retry(String? groupId) {
+    if (groupId != null) ref.invalidate(crewGroupProvider(groupId));
+  }
 
-  /// A pull down. With the group on screen it loads it again and throws
-  /// when that fails, so the toast says so; before that it is Try again.
-  Future<void> _pulled(String? groupId, {required bool shown}) async {
+  /// A pull down with Home on screen: loads the group again, throwing when
+  /// that fails, so the toast says so.
+  Future<void> _refresh(String? groupId) async {
     if (groupId == null) return;
-    if (!shown) return _retry(groupId);
-    await ref
-        .refresh(crewGroupProvider(groupId).future)
-        .timeout(LoadingTiming.giveUpAfter);
+    final reloaded = ref.refresh(crewGroupProvider(groupId).future);
+    await reloaded;
   }
 }

@@ -93,6 +93,72 @@ Future<void> expectReachable(
   }
 }
 
+/// No word is broken across lines: every paragraph drawn [within] a part,
+/// or on the whole screen without one, is at least as wide as its widest
+/// word.
+///
+/// A word breaks only where no layout could keep it whole, so the one
+/// exemption a caller may make is [widerThanBox]: paragraphs, by their
+/// words, holding a single word wider than all the room they could ever
+/// have, each named with a comment at the call, at the sizes where that is
+/// so. Each must really break there, so an exemption that has gone stale
+/// fails too.
+void expectNoBrokenWords(
+  WidgetTester tester, {
+  Finder? within,
+  Set<String> widerThanBox = const {},
+}) {
+  final paragraphs = within == null
+      ? find.byType(RichText)
+      : find.descendant(
+          of: within,
+          matching: find.byType(RichText),
+          matchRoot: true,
+        );
+  final exempted = <String>{};
+  for (final element in paragraphs.evaluate()) {
+    // Laid out for its size and not drawn: a skeleton's held sample, such
+    // as Invite's "WWWWWW" for the widest code, or the face of a button
+    // that isn't showing, the working face while it rests and the resting
+    // one while it works. Each face is checked where it shows: the working
+    // face by the working-state tests (test/core/widgets/
+    // button_working_test.dart, Join's sizes test).
+    if (_hidden(element)) continue;
+    final paragraph = element.renderObject! as RenderParagraph;
+    final text = paragraph.text.toPlainText();
+    if (text.trim().isEmpty) continue;
+    final breaks =
+        paragraph.size.width <
+        paragraph.getMinIntrinsicWidth(double.infinity) - _edge;
+    if (widerThanBox.contains(text)) {
+      expect(
+        breaks,
+        isTrue,
+        reason: '"$text" is exempt as wider than its box, but fits',
+      );
+      exempted.add(text);
+      continue;
+    }
+    expect(breaks, isFalse, reason: '"$text" breaks inside a word');
+  }
+  expect(
+    exempted,
+    widerThanBox,
+    reason: 'every exemption is for words that are drawn',
+  );
+}
+
+/// Whether [element] is laid out under a `Visibility` that hides it.
+bool _hidden(Element element) {
+  var hidden = false;
+  element.visitAncestorElements((ancestor) {
+    final widget = ancestor.widget;
+    hidden = widget is Visibility && !widget.visible;
+    return !hidden;
+  });
+  return hidden;
+}
+
 Future<void> _scrollTo(
   WidgetTester tester,
   Finder finder, {

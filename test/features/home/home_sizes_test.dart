@@ -18,8 +18,6 @@ import '../../support/real_font.dart';
 import '../../support/reachable.dart';
 import 'home_support.dart';
 
-const textScales = [1.0, 2.0];
-
 /// A group name as long as the server takes: 40 characters.
 const longGroupName = 'The Saturday Morning Pancake Supper Club';
 
@@ -48,6 +46,7 @@ Future<void> expectAllReachable(
   for (final label in buttons) {
     await expectReachable(tester, buttonNamed(label), whole: true);
   }
+  expectNoBrokenWords(tester);
   expect(tester.takeException(), isNull);
 }
 
@@ -62,7 +61,7 @@ void main() {
   });
 
   for (final phone in [smallestPhone, largestPhone]) {
-    for (final scale in textScales) {
+    for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
       testWidgets('just you: nothing is clipped $where', (tester) async {
@@ -169,6 +168,7 @@ void main() {
         final skeleton = tester.getRect(find.byType(HomeSkeleton));
         expect(skeleton.left, greaterThanOrEqualTo(screen.left));
         expect(skeleton.right, lessThanOrEqualTo(screen.right));
+        expectNoBrokenWords(tester);
         world.crew.groupHold!.complete();
         await tester.pumpAndSettle();
       });

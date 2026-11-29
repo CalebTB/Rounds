@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../layout/text_and_end.dart';
 import 'app_card.dart';
+import 'group_card_words.dart';
 import 'group_letter_tile.dart';
 
 /// The group's card, on Crew and on Home (MvpCrew, MvpCrewSolo, MvpHomeNew,
@@ -16,7 +18,10 @@ import 'group_letter_tile.dart';
 ///
 /// The name wraps rather than cut off. When the words and the action don't
 /// fit side by side, at large text sizes or on a small phone, the action
-/// goes under the words.
+/// goes under the words. When the widest word of the words, or the action,
+/// would not fit beside the tile, as at about 3.1x on the smallest phone,
+/// the tile goes over them (`TextAndEnd`), so a word breaks only when it
+/// is wider than the whole card.
 class GroupCard extends StatelessWidget {
   const GroupCard({
     super.key,
@@ -65,22 +70,15 @@ class GroupCard extends StatelessWidget {
     );
     return AppCard(
       kind: AppCardKind.hero,
-      child: Row(
-        spacing: AppSpacing.space4,
-        children: [
-          GroupLetterTile(name: name),
-          Expanded(
-            child: end == null
-                ? words
-                : OverflowBar(
-                    alignment: MainAxisAlignment.spaceBetween,
-                    spacing: AppSpacing.space4,
-                    overflowSpacing: AppSpacing.space2,
-                    overflowAlignment: OverflowBarAlignment.start,
-                    children: [words, end],
-                  ),
-          ),
-        ],
+      child: TextAndEnd(
+        // The tile leads, `space-4` before the words, or `space-4` over
+        // them once their widest word would not fit beside it.
+        endLeads: true,
+        endMaxShare: null,
+        beside: AppSpacing.space4,
+        underGap: AppSpacing.space4,
+        end: GroupLetterTile(name: name),
+        text: end == null ? words : GroupCardWords(words: words, action: end),
       ),
     );
   }

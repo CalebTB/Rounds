@@ -16,8 +16,9 @@ abstract final class AppRoutes {
   static const profile = '/profile';
 
   /// Join or start a group, step 2 of 2, on its own: a cold start for
-  /// someone with a profile and no group. Nothing is under it; its back
-  /// arrow opens [profile].
+  /// someone with a profile and no group. Nothing is under it and it is the
+  /// only step left, so it has no back arrow, and the phone's own back
+  /// leaves the app (decision 17).
   static const join = '/join';
 
   /// Join or start a group pushed over Your profile by its Continue

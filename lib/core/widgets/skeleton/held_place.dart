@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 /// tapped, and [over], if given, is drawn in its place, such as a skeleton
 /// block.
 ///
-/// So a crew skeleton takes the size of what replaces it, wraps where it
-/// wraps at large text sizes, and nothing moves when it lands.
+/// So a skeleton takes the size of what replaces it, wraps where it wraps
+/// at large text sizes, and nothing moves when it lands.
 class HeldPlace extends StatelessWidget {
   const HeldPlace({super.key, required this.child, this.over});
 

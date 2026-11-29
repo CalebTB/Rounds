@@ -5,6 +5,7 @@ import 'package:rounds/core/auth/stand_in/sign_in_as_screen.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/crew/crew_member_row.dart';
 import 'package:rounds/features/crew/crew_screen.dart';
 import 'package:rounds/features/events/events_screen.dart';
 import 'package:rounds/features/home/home_screen.dart';
@@ -14,8 +15,8 @@ import 'support/fake_auth.dart';
 import 'support/real_font.dart';
 import 'support/reachable.dart';
 
-/// The text sizes checked: the default and the largest.
-const textScales = [1.0, 2.0];
+/// The group everyone is in, in `pumpApp`'s default crew.
+const groupName = 'The Usuals';
 
 /// [text] on [screen].
 Finder textOn(Type screen, String text) =>
@@ -28,13 +29,28 @@ void expectTextScale(WidgetTester tester, Type screen, double scale) {
   expect(MediaQuery.textScalerOf(context), TextScaler.linear(scale));
 }
 
-/// Checks a tab root's top bar, its avatar and its empty state.
+/// The button labelled [label] on [screen]. A button lays out its idle and
+/// working faces together, so it is found by its label, not its text.
+Finder buttonOn(Type screen, String label) => find.descendant(
+  of: find.byType(screen),
+  matching: find.byWidgetPredicate(
+    (widget) => widget is AppButton && widget.label == label,
+  ),
+);
+
+/// Checks a tab root: its top bar ([title], or the lockup on Home), its
+/// avatar, then each of its [lines] of words, each of its [rows] and every
+/// line of words in it, and each of its [buttons] seen whole, scrolling to
+/// each in turn, and no word on screen broken. A row with no tap of its
+/// own isn't hit at its middle, so its words are what show it isn't
+/// covered.
 Future<void> expectTabRoot(
   WidgetTester tester,
   Type screen, {
   String? title,
-  required String emptyTitle,
-  required String emptyMessage,
+  required List<String> lines,
+  List<Finder> rows = const [],
+  List<String> buttons = const [],
 }) async {
   expect(tester.takeException(), isNull);
   if (title != null) {
@@ -50,8 +66,21 @@ Future<void> expectTabRoot(
     ),
     tappable: false,
   );
-  await expectReachable(tester, textOn(screen, emptyTitle));
-  await expectReachable(tester, textOn(screen, emptyMessage));
+  for (final line in lines) {
+    await expectReachable(tester, textOn(screen, line));
+  }
+  for (final row in rows) {
+    await expectReachable(tester, row, tappable: false);
+    final words = find.descendant(of: row, matching: find.byType(Text));
+    expect(words, findsWidgets);
+    for (var i = 0; i < words.evaluate().length; i++) {
+      await expectReachable(tester, words.at(i));
+    }
+  }
+  for (final label in buttons) {
+    await expectReachable(tester, buttonOn(screen, label), whole: true);
+  }
+  expectNoBrokenWords(tester);
   expect(tester.takeException(), isNull);
 }
 
@@ -60,7 +89,7 @@ void main() {
   setUpAll(loadRoboto);
 
   for (final phone in [smallestPhone, largestPhone]) {
-    for (final scale in textScales) {
+    for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
       testWidgets('Sign in as: nothing is clipped $where', (tester) async {
@@ -84,6 +113,7 @@ void main() {
             textOn(SignInAsScreen, person.firstName),
           );
         }
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 
@@ -103,12 +133,32 @@ void main() {
           await expectReachable(tester, tabBarLabel(label));
         }
 
-        // Home for a new group: its Get started heading and its footnote.
+        // Home for a group everyone is in (MvpHomeNewJoined): the large
+        // title, the group's card, Get started's two steps and the
+        // footnote.
+        final friends = testPeople.skip(1).toList();
         await expectTabRoot(
           tester,
           HomeScreen,
-          emptyTitle: strings.homeNewGetStarted,
-          emptyMessage: strings.homeNewFootnoteJoined,
+          lines: [
+            strings.tabHome,
+            // The card draws its overline in capitals.
+            strings.homeNewYourGroup.toUpperCase(),
+            groupName,
+            strings.homeNewFriendsJoined(friends.length),
+            strings.homeNewGetStarted,
+            strings.homeNewInviteTitle,
+            strings.homeNewJoinedMore(
+              friends[0].firstName,
+              friends[1].firstName,
+              friends[2].firstName,
+              friends.length - 3,
+            ),
+            strings.homeNewEventTitle,
+            strings.homeNewEventNote,
+            strings.homeNewFootnoteJoined,
+          ],
+          buttons: [strings.homeNewInviteMore, strings.homeNewStart],
         );
 
         await tester.tap(tabBarLabel(strings.tabEvents));
@@ -117,18 +167,33 @@ void main() {
           tester,
           EventsScreen,
           title: strings.tabEvents,
-          emptyTitle: strings.eventsEmptyTitle,
-          emptyMessage: strings.eventsEmptyMessage,
+          lines: [strings.eventsEmptyTitle, strings.eventsEmptyMessage],
         );
 
+        // Crew (MvpCrew): the group's card with Invite, then Members, you
+        // first with the Owner chip, and every row whole, its birthday
+        // line too.
         await tester.tap(tabBarLabel(strings.tabCrew));
         await tester.pumpAndSettle();
+        final rows = find.descendant(
+          of: find.byType(CrewScreen),
+          matching: find.byType(CrewMemberRow),
+        );
+        expect(rows, findsNWidgets(testPeople.length));
         await expectTabRoot(
           tester,
           CrewScreen,
           title: strings.tabCrew,
-          emptyTitle: strings.crewEmptyTitle,
-          emptyMessage: strings.crewEmptyMessage,
+          lines: [
+            groupName,
+            strings.crewMemberCount(testPeople.length),
+            strings.crewMembersHeading,
+            strings.crewYou,
+            for (final friend in friends) friend.firstName,
+            strings.crewOwner,
+          ],
+          rows: [for (var i = 0; i < testPeople.length; i++) rows.at(i)],
+          buttons: [strings.crewInvite],
         );
       });
 
@@ -175,6 +240,7 @@ void main() {
         for (var i = 0; i < buttons.evaluate().length; i++) {
           await expectReachable(tester, buttons.at(i), whole: true);
         }
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
     }

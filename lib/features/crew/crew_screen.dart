@@ -10,7 +10,6 @@ import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'crew_list.dart';
-import 'crew_load_view.dart';
 import 'crew_providers.dart';
 import 'crew_skeleton.dart';
 
@@ -18,9 +17,11 @@ import 'crew_skeleton.dart';
 /// your avatar, then the group and everyone in it.
 ///
 /// The first load shows the skeleton, after the quiet start; a failed one
-/// shows the error state with Try again. A pull down keeps the list while
-/// it refreshes, and when it fails a toast says so (decision 12). Group
-/// settings and the Birthdays strip wait (Sprint 1's "Not yet").
+/// shows the error state with Try again (`LoadView`). Pull down to refresh
+/// (Motion 13): the list stays while it refreshes, and when that fails or
+/// gives up a toast says so (decision 12); on the error state a pull down
+/// tries again, as on Home. Group settings and the Birthdays strip wait
+/// (Sprint 1's "Not yet").
 class CrewScreen extends ConsumerWidget {
   const CrewScreen({super.key});
 
@@ -51,15 +52,15 @@ class _CrewBody extends ConsumerWidget {
     final crew = ref.watch(crewGroupProvider(groupId));
     final personId = ref.watch(currentPersonProvider)?.id;
     final scroll = ref.watch(tabScrollProvider(AppRoutes.crew));
-    return CrewLoadView(
+    return LoadView(
       hasContent: crew.hasValue,
       failed: crew.hasError,
       working: crew.isLoading,
+      onRefresh: () => ref.refresh(crewGroupProvider(groupId).future),
       content: (context) => CrewList(
         group: crew.requireValue,
         personId: personId,
         controller: scroll,
-        onRefresh: () => ref.refresh(crewGroupProvider(groupId).future),
         onInvite: () => context.go(AppRoutes.crewInvite),
       ),
       loading: (context) => const CrewSkeleton(),

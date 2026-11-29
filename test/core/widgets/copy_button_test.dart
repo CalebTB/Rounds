@@ -75,6 +75,45 @@ void main() {
     );
   });
 
+  for (final scale in [1.0, 2.0, 3.1]) {
+    testWidgets('it is as tall as a small button at ${scale}x text: no '
+        'padding above or below its label, as the board draws both', (
+      tester,
+    ) async {
+      await pumpComponent(
+        tester,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const CopyButton(text: 'K7Q2XM'),
+            AppButton(
+              label: 'Copy',
+              size: AppButtonSize.small,
+              tone: AppButtonTone.secondary,
+              onPressed: () {},
+            ),
+          ],
+        ),
+        textScale: scale,
+      );
+      final copy = tester.getSize(
+        find.descendant(
+          of: find.byType(CopyButton),
+          matching: find.byType(AnimatedContainer),
+        ),
+      );
+      final small = tester.getSize(
+        find
+            .descendant(
+              of: find.byType(AppButton),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      expect(copy.height, moreOrLessEquals(small.height));
+    });
+  }
+
   testWidgets('a tap copies with a haptic, goes mint with "Copied", then '
       'quietly resets', (tester) async {
     final phone = PhoneCalls(tester);

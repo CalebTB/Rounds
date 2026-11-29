@@ -73,12 +73,20 @@ Future<void> leaveField(WidgetTester tester) async {
 
 /// Picks [month] by name from the month list (the Android menu, the
 /// default test platform).
+///
+/// It lets the screen settle first, as a person waits for it to: an error
+/// line still leaving above the field would move it after the scroll.
 Future<void> pickMonth(WidgetTester tester, String month) async {
+  await tester.pumpAndSettle();
   await tester.ensureVisible(monthField);
   await tester.pumpAndSettle();
   await tester.tap(monthField);
   await tester.pumpAndSettle();
-  await tester.tap(find.text(month).last);
+  // At large text the menu is taller than the screen and scrolls.
+  final item = find.text(month).last;
+  await tester.ensureVisible(item);
+  await tester.pumpAndSettle();
+  await tester.tap(item);
   await tester.pumpAndSettle();
 }
 

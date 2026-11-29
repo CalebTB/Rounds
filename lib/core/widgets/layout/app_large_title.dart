@@ -22,10 +22,18 @@ class AppLargeTitle extends StatelessWidget {
         alignment: AlignmentDirectional.centerStart,
         child: Semantics(
           header: true,
-          child: Text(
-            text,
-            style: AppTextStyles.largeTitle.copyWith(
-              color: context.colors.text,
+          // A tab's name, one word on one line: at the largest text on a
+          // small phone it shrinks to fit rather than break the word.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              text,
+              maxLines: 1,
+              softWrap: false,
+              style: AppTextStyles.largeTitle.copyWith(
+                color: context.colors.text,
+              ),
             ),
           ),
         ),

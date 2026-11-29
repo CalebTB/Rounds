@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import '../icons/app_icon.dart';
 import '../icons/app_icons.dart';
+import '../layout/text_and_end.dart';
 import '../motion/pressable.dart';
 import '../states/circles_loader.dart';
 import 'button_tone.dart';
@@ -10,12 +11,18 @@ import 'button_tone.dart';
 /// The tappable action, in three sizes and seven tones (Button README).
 ///
 /// Give it a label that starts with a verb, in sentence case. A null
-/// [onPressed] shows the disabled look. While [loading], the circles loader
-/// takes the icon's place, the label becomes [loadingLabel], taps are
-/// ignored and the width stays the same.
+/// [onPressed] shows the disabled look, unless [disabledKeepsTone]. While
+/// [loading], the circles loader takes the icon's place, the label becomes
+/// [loadingLabel], taps are ignored and the width stays the same: give
+/// every button that can load its [loadingLabel], since only then does it
+/// keep room for the working face while it rests. A button without one is
+/// as wide as its own label and padding, as the boards draw it.
 ///
 /// A large button fills the width it is given; put it in a column. Heights
 /// are minimums: the label wraps at large text sizes and never truncates.
+/// While it works, once a word of the label would not fit beside the
+/// loader, the loader goes over it, centred, so the word isn't broken
+/// (`TextAndEnd`).
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -26,7 +33,12 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.loading = false,
     this.loadingLabel,
-  });
+    this.disabledKeepsTone = false,
+  }) : assert(
+         !loading || loadingLabel != null,
+         'A button that loads says what it is doing: give it a loadingLabel, '
+         'so it also keeps its width when it starts.',
+       );
 
   final String label;
   final VoidCallback? onPressed;
@@ -35,46 +47,63 @@ class AppButton extends StatelessWidget {
   final AppIcons? icon;
   final bool loading;
 
-  /// What is happening while [loading] ("Sending code"). Defaults to
-  /// [label].
+  /// What is happening while [loading] ("Sending code"), and the sign that
+  /// this button can load: with it, the button is laid out for both faces
+  /// while it can be pressed, so its size holds when it starts working.
+  /// Every button that loads needs one.
   final String? loadingLabel;
+
+  /// With a null [onPressed], keep the tone's own colours instead of the
+  /// disabled look, for a button drawn in its tone that can't be tapped
+  /// yet: Home's Start until Sprint 2 (decision 19). It still ignores taps,
+  /// and screen readers still hear it as disabled.
+  final bool disabledKeepsTone;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final colors = loading || onPressed != null
+    final colors = loading || onPressed != null || disabledKeepsTone
         ? ButtonColors.of(tone, c)
         : ButtonColors.disabled(c);
     final style = _textStyle.copyWith(color: colors.ink);
     final leading = icon;
 
-    // Both faces are always laid out, so the button keeps its size when
-    // it starts or stops working. Only one is shown and read.
-    final content = Stack(
-      alignment: Alignment.center,
-      children: [
-        _Face(
-          shown: !loading,
-          icon: leading == null
-              ? null
-              : AppIcon(leading, color: colors.ink, size: AppSizes.iconSm),
-          label: label,
-          style: style,
-        ),
-        _Face(
-          shown: loading,
-          icon: loading
-              ? CirclesLoader(
-                  colors: colors.loader,
-                  size: LoaderSize.button,
-                  announce: false,
-                )
-              : SizedBox.fromSize(size: Size.square(LoaderSize.button.box)),
-          label: loadingLabel ?? label,
-          style: style,
-        ),
-      ],
+    final resting = _Face(
+      shown: !loading,
+      icon: leading == null
+          ? null
+          : AppIcon(leading, color: colors.ink, size: AppSizes.iconSm),
+      label: label,
+      style: style,
     );
+    // A button that can load, while it can be pressed, lays out both
+    // faces, so it keeps its size when it starts or stops working. Only one
+    // is shown and read. One that can't be pressed can't start working, and
+    // one that never loads has no working face to hold room for: each lays
+    // out only its resting face, and is that size.
+    final content = loading || (onPressed != null && loadingLabel != null)
+        ? Stack(
+            alignment: Alignment.center,
+            children: [
+              resting,
+              _Face(
+                shown: loading,
+                icon: loading
+                    ? CirclesLoader(
+                        colors: colors.loader,
+                        size: LoaderSize.button,
+                        announce: false,
+                      )
+                    : SizedBox.fromSize(
+                        size: Size.square(LoaderSize.button.box),
+                      ),
+                label: loadingLabel ?? label,
+                style: style,
+                working: true,
+              ),
+            ],
+          )
+        : resting;
 
     Widget body = DecoratedBox(
       decoration: BoxDecoration(
@@ -133,38 +162,57 @@ class AppButton extends StatelessWidget {
   double get _endPadding => size == AppButtonSize.small ? 0 : AppSpacing.space2;
 }
 
-/// One face of a button: an optional icon and the label.
+/// One face of a button: an optional icon and the label, `space-2` apart
+/// and centred. On the [working] face the loader goes `space-2` over the
+/// label instead once a word of the label would not fit beside it.
 class _Face extends StatelessWidget {
   const _Face({
     required this.shown,
     required this.icon,
     required this.label,
     required this.style,
+    this.working = false,
   });
 
   final bool shown;
   final Widget? icon;
   final String label;
   final TextStyle style;
+  final bool working;
 
   @override
   Widget build(BuildContext context) {
     final leading = icon;
+    final words = Text(label, textAlign: TextAlign.center, style: style);
+    final Widget face;
+    if (leading == null) {
+      face = words;
+    } else if (working) {
+      face = TextAndEnd(
+        endLeads: true,
+        endMaxShare: null,
+        hugs: true,
+        beside: AppSpacing.space2,
+        underGap: AppSpacing.space2,
+        end: leading,
+        text: words,
+      );
+    } else {
+      face = Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.space2,
+        children: [
+          leading,
+          Flexible(child: words),
+        ],
+      );
+    }
     return Visibility(
       visible: shown,
       maintainSize: true,
       maintainAnimation: true,
       maintainState: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.space2,
-        children: [
-          ?leading,
-          Flexible(
-            child: Text(label, textAlign: TextAlign.center, style: style),
-          ),
-        ],
-      ),
+      child: face,
     );
   }
 }

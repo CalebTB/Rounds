@@ -35,7 +35,8 @@ class CirclesLoader extends StatefulWidget {
   final MarkColors colors;
   final LoaderSize size;
 
-  /// False inside a button, whose label already says what is happening.
+  /// False where something around it already says what is happening:
+  /// inside a button, by its label, or in pull to refresh ("Refreshing").
   final bool announce;
 
   @override

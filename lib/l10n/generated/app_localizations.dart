@@ -310,6 +310,12 @@ abstract class AppLocalizations {
   /// **'Copied'**
   String get copyButtonCopied;
 
+  /// What a screen reader says once while a pull down to refresh runs, as the circles gather and breathe above the list. Motion 13 · Pull to refresh labels the mark this, where the Loading README says Loading; the motion board wins (Sprint 1 note).
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing'**
+  String get refreshingLabel;
+
   /// The toast when a pull down to refresh fails. What was on screen stays (Sprint 1 note, approved wording).
   ///
   /// In en, this message translates to:
@@ -622,7 +628,7 @@ abstract class AppLocalizations {
   /// **'Owner'**
   String get crewOwner;
 
-  /// Crew tab: a member's second line. The month and day in the phone's language; never the year.
+  /// Crew tab: a member's second line. The month and day in English, in the order of the phone's region (decision 22): Mar 9 in the US, 9 Mar in the UK. Never the year.
   ///
   /// In en, this message translates to:
   /// **'Birthday {date}'**
@@ -688,7 +694,7 @@ abstract class AppLocalizations {
   /// **'Share'**
   String get inviteShare;
 
-  /// Invite to group: the footnote with the day the code stops working, from its expiry, in the phone's language and time zone (decision 3).
+  /// Invite to group: the footnote with the day the code stops working, from its expiry, in the phone's time zone (decision 3), in English in the order of the phone's region (decision 22): Sat, Dec 5 in the US, Sat 5 Dec in the UK.
   ///
   /// In en, this message translates to:
   /// **'Works until {date}.'**

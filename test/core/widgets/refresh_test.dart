@@ -99,6 +99,57 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  for (final reduceMotion in [false, true]) {
+    final how = reduceMotion ? ', with Reduce Motion on' : '';
+    testWidgets('a screen reader hears "Refreshing" once while it runs, as '
+        'the board labels it, and never "Loading"$how', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final landed = Completer<void>();
+      await pumpPage(tester, () => landed.future, reduceMotion: reduceMotion);
+      expect(find.bySemanticsLabel(strings.refreshingLabel), findsNothing);
+
+      // The first frame the mark shows.
+      await pull(tester);
+      for (
+        var i = 0;
+        i < 40 && find.byType(RefreshMark).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      expect(find.byType(RefreshMark), findsOneWidget);
+      // Without Reduce Motion the circles are still gathering; with it,
+      // the still loader is fading in.
+      expect(
+        find.byType(CirclesLoader),
+        reduceMotion ? findsOneWidget : findsNothing,
+      );
+      final heard = find.bySemanticsLabel(strings.refreshingLabel);
+      expect(heard, findsOneWidget);
+      expect(
+        tester.getSemantics(heard),
+        isSemantics(label: strings.refreshingLabel, isLiveRegion: true),
+      );
+      expect(find.bySemanticsLabel(strings.loadingLabel), findsNothing);
+      final first = tester.getSemantics(heard).id;
+
+      // Breathing: still the one label, on the same node, so it isn't
+      // heard again.
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(CirclesLoader), findsOneWidget);
+      expect(heard, findsOneWidget);
+      expect(tester.getSemantics(heard).id, first);
+      expect(find.bySemanticsLabel(strings.loadingLabel), findsNothing);
+
+      landed.complete();
+      await tester.pumpAndSettle();
+      expect(heard, findsNothing);
+      semantics.dispose();
+    });
+  }
+
   testWidgets('a short list can still be pulled', (tester) async {
     var refreshes = 0;
     await pumpComponent(
@@ -133,6 +184,25 @@ void main() {
     await tester.tap(find.text(strings.toastRetry));
     await tester.pumpAndSettle();
     expect(refreshes, 2);
+  });
+
+  testWidgets('a refresh that never lands gives up after 10 seconds: the '
+      'list snaps back and the toast says so', (tester) async {
+    final never = Completer<void>();
+    await pumpPage(tester, () => never.future);
+    final rest = dropOf(tester);
+
+    await pull(tester);
+    await tester.pump(LoadingTiming.giveUpAfter - const Duration(seconds: 1));
+    expect(find.text(strings.refreshFailed), findsNothing);
+    expect(find.byType(RefreshMark), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.byType(RefreshMark), findsNothing);
+    expect(dropOf(tester), closeTo(rest, 0.5));
+    expect(find.text(strings.refreshFailed), findsOneWidget);
+    expect(find.text('Row 0'), findsOneWidget);
   });
 
   testWidgets('with Reduce Motion on the list stays put and in view, and '

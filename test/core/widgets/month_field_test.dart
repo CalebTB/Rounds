@@ -119,6 +119,25 @@ void main() {
       expect(ringOf(tester), colors.fill);
     });
 
+    testWidgets('Done is drawn plainly, with no underline: the popup gives '
+        'its words a Material to sit in', (tester) async {
+      await pumpComponent(tester, const _Birthday(month: 3));
+      await tester.tap(find.byType(AppMonthField));
+      await tester.pumpAndSettle();
+      // The style the words are drawn in, what the Text inherits included.
+      final drawn = tester
+          .widget<RichText>(
+            find.descendant(
+              of: find.text(strings.monthPickerDone),
+              matching: find.byType(RichText),
+            ),
+          )
+          .text
+          .style;
+      expect(drawn?.decoration ?? TextDecoration.none, TextDecoration.none);
+      expect(drawn?.color, colors.text);
+    });
+
     testWidgets('Done with no month yet keeps the one showing, January', (
       tester,
     ) async {

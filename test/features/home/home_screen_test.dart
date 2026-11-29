@@ -83,14 +83,14 @@ void main() {
       ink: colors.onCoral,
     ));
 
-    // Start is disabled until Sprint 2 (decision 8), so it is painted as
-    // the Button README draws a disabled button: fill with text-subtle.
+    // Start is disabled until Sprint 2 (decision 8), but keeps the board's
+    // colours (decision 19): fill with text, as MvpHomeNew draws it.
     final start = buttonOf(tester, strings.homeNewStart);
     expect(start.onPressed, isNull);
     expect(start.tone, AppButtonTone.secondary);
     expect(paintOf(tester, strings.homeNewStart), (
       ground: colors.fill,
-      ink: colors.textSubtle,
+      ink: colors.text,
     ));
     expect(
       tester.getSemantics(buttonNamed(strings.homeNewStart)),
@@ -140,15 +140,20 @@ void main() {
       ground: colors.fill,
       ink: colors.text,
     ));
-    // Start's tone is the coral main action, waiting on Sprint 2. Until
-    // then it is disabled, and painted so: fill with text-subtle.
+    // Start is the coral main action, as MvpHomeNewJoined draws it
+    // (decision 19), though it can't be tapped until Sprint 2. Screen
+    // readers hear it as disabled.
     final start = buttonOf(tester, strings.homeNewStart);
     expect(start.tone, AppButtonTone.accent);
     expect(start.onPressed, isNull);
     expect(paintOf(tester, strings.homeNewStart), (
-      ground: colors.fill,
-      ink: colors.textSubtle,
+      ground: colors.coral,
+      ink: colors.onCoral,
     ));
+    expect(
+      tester.getSemantics(buttonNamed(strings.homeNewStart)),
+      isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
+    );
     semantics.dispose();
   });
 
@@ -233,61 +238,118 @@ void main() {
     semantics.dispose();
   });
 
-  for (final scale in [1.0, 2.0]) {
-    testWidgets('the skeleton is as tall as the taller card that can '
-        'replace it, and the steps keep their place under it, so nothing is '
-        'pushed down (${scale}x text)', (tester) async {
-      Rect partOf(Finder scope, Type part) => tester.getRect(
-        find.descendant(of: scope, matching: find.byType(part)).first,
-      );
-      final cardHeights = <double>[];
-      Rect? skeletonCard;
-      // Just you, then a friend in: the card's last line differs.
-      for (final members in [
-        [sam],
-        [sam, jordan],
-      ]) {
-        await tester.pumpWidget(const SizedBox.shrink());
-        final auth = FakeAuth.signedInAs(sam);
-        final world = groupOf(auth, members);
-        world.crew.groupHold = Completer<void>();
-        await pumpApp(
-          tester,
-          auth: auth,
-          crew: world.crew,
-          textScale: scale,
-          settle: false,
-        );
-        await tester.pump(LoadingTiming.quietFor);
-        final skeleton = find.byType(HomeSkeleton);
-        final cardThen = partOf(skeleton, AppCard);
-        final stepsThen = partOf(skeleton, AppListGroup);
-        expect(cardThen, skeletonCard ?? cardThen);
-        skeletonCard = cardThen;
+  // The skeleton knows every word on the card but the group's name, which
+  // it draws as one title-2 line beside the tile, and it holds the tallest
+  // last line that can land: "Just you so far", or the friends-in line in
+  // any of its shapes. Checked here with each: just you, one friend, the
+  // board's three (MvpHomeNewJoined), four (four avatars, no "+N"), all
+  // seven (the widest stack, four and "+2") and ten friends (a count of two
+  // digits). The tallest of them differs by size: four friends on the
+  // smallest phone at 2x (230 pt, where six land 222), ten at about 3.1x
+  // on the smallest and largest phones (422 and 338).
+  //
+  // "The Usuals" takes more than the one line: two lines on the smallest
+  // phone at 2x (its cards land 244 to 280 pt tall, the skeleton is 230),
+  // two at about 3.1x on the everyday phone (416 to 472 against 394) and
+  // the largest (360 to 416 against 338), and on the smallest at 3.1x it
+  // also sends the tile over the words (440 to 496 against 422). Those
+  // four cases are skipped for it. "Us" fits one line beside the tile
+  // everywhere, so with it everything the skeleton does know is checked
+  // at every size.
+  const phones = [smallestPhone, everydayPhone, largestPhone];
+  const friendCounts = [0, 1, 3, 4, 6, 10];
+  for (final phone in phones) {
+    for (final scale in phoneTextScales) {
+      for (final name in [usuals, 'Us']) {
+        final nameFitsItsLine =
+            name != usuals ||
+            (phone == smallestPhone ? scale == 1 : scale != largestTextScale);
+        testWidgets(
+          'the skeleton is as tall as the tallest card that can replace it, '
+          'and the steps keep their place under it, so nothing is pushed '
+          'down: $name, on the ${phone.name} at ${scale}x text',
+          skip: !nameFitsItsLine,
+          (tester) async {
+            Rect partOf(Finder scope, Type part) => tester.getRect(
+              find.descendant(of: scope, matching: find.byType(part)).first,
+            );
+            final cardHeights = <double>[];
+            Rect? skeletonCard;
+            // The card's last line differs with how many friends are in.
+            for (final friends in friendCounts) {
+              await tester.pumpWidget(const SizedBox.shrink());
+              final auth = FakeAuth.signedInAs(sam);
+              final world = groupWithFriends(auth, friends, name: name);
+              world.crew.groupHold = Completer<void>();
+              await pumpApp(
+                tester,
+                auth: auth,
+                crew: world.crew,
+                phone: phone,
+                textScale: scale,
+                settle: false,
+              );
+              await tester.pump(LoadingTiming.quietFor);
+              final skeleton = find.byType(HomeSkeleton);
+              final cardThen = partOf(skeleton, AppCard);
+              final stepsThen = partOf(skeleton, AppListGroup);
+              expect(cardThen, skeletonCard ?? cardThen);
+              skeletonCard = cardThen;
 
-        world.crew.groupHold!.complete();
-        await tester.pumpAndSettle();
-        final home = find.byType(HomeScreen);
-        final card = partOf(home, AppCard);
-        final steps = partOf(home, AppListGroup);
-        final which = '${members.length} in';
-        expect(card.topLeft, cardThen.topLeft, reason: which);
-        expect(card.width, cardThen.width, reason: which);
-        expect(card.height, lessThanOrEqualTo(cardThen.height), reason: which);
-        expect(
-          steps.top - card.bottom,
-          closeTo(stepsThen.top - cardThen.bottom, 0.01),
-          reason: which,
+              world.crew.groupHold!.complete();
+              await tester.pumpAndSettle();
+              final home = find.byType(HomeScreen);
+              expect(
+                find.descendant(
+                  of: home,
+                  matching: find.text(
+                    friends == 0
+                        ? strings.homeNewJustYou
+                        : strings.homeNewFriendsJoined(friends),
+                  ),
+                ),
+                findsOneWidget,
+              );
+              final card = partOf(home, AppCard);
+              final steps = partOf(home, AppListGroup);
+              final which = '$friends friends in';
+              expect(card.topLeft, cardThen.topLeft, reason: which);
+              expect(card.width, cardThen.width, reason: which);
+              expect(
+                card.height,
+                lessThanOrEqualTo(cardThen.height),
+                reason: which,
+              );
+              expect(
+                steps.top - card.bottom,
+                closeTo(stepsThen.top - cardThen.bottom, 0.01),
+                reason: which,
+              );
+              // A skeleton step is a step with a one-line note and its
+              // button beside it: 130 pt for the two. At the default text
+              // every step's button sits beside its words on every phone,
+              // as wide as the board draws it, and the steps land 130 on
+              // the everyday and largest phones with up to three friends,
+              // the board's (MvpHomeNewJoined). With four or more, step 1's
+              // note names three and counts the rest, and takes two lines
+              // beside Invite more (148). On the smallest phone the notes
+              // take two lines (148 to 184), and at larger text the buttons
+              // go under the words. Their top keeps its place, checked
+              // above; the skeleton can't know the names.
+              if (scale == 1 && phone != smallestPhone && friends <= 3) {
+                expect(steps.size, stepsThen.size, reason: which);
+              }
+              cardHeights.add(card.height);
+            }
+            expect(
+              cardHeights.reduce(math.max),
+              closeTo(skeletonCard!.height, 0.01),
+              reason: 'one of them lands exactly where its skeleton was',
+            );
+          },
         );
-        if (scale == 1) expect(steps.size, stepsThen.size, reason: which);
-        cardHeights.add(card.height);
       }
-      expect(
-        cardHeights.reduce(math.max),
-        closeTo(skeletonCard!.height, 0.01),
-        reason: 'one of the two lands exactly where its skeleton was',
-      );
-    });
+    }
   }
 
   testWidgets('a failed first load shows the error state, and Try again '
@@ -365,6 +427,46 @@ void main() {
     expect(onHome(usuals), findsOneWidget);
     expect(onHome(strings.homeNewJoinedOne(jordan.firstName)), findsOneWidget);
     expect(find.text(strings.refreshFailed), findsOneWidget);
+  });
+
+  testWidgets('a pull down that never answers gives up after 10 seconds, '
+      'keeps what is on screen and says so, as on Crew', (tester) async {
+    final auth = FakeAuth.signedInAs(sam);
+    final world = groupOf(auth, [sam, jordan]);
+    await pumpApp(tester, auth: auth, crew: world.crew);
+
+    world.crew.groupHold = Completer<void>();
+    await tester.fling(
+      onHome(strings.homeNewGetStarted),
+      const Offset(0, 500),
+      1000,
+    );
+    await tester.pump();
+    await tester.pump(LoadingTiming.giveUpAfter);
+    await tester.pumpAndSettle();
+    expect(find.text(strings.refreshFailed), findsOneWidget);
+    expect(onHome(usuals), findsOneWidget);
+    expect(find.byType(ErrorState), findsNothing);
+    world.crew.groupHold!.complete();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('on the error state a pull down tries again', (tester) async {
+    final auth = FakeAuth.signedInAs(sam);
+    final world = groupOf(auth, [sam]);
+    world.crew.groupError = const CrewFailure(CrewProblem.unreachable);
+    await pumpApp(tester, auth: auth, crew: world.crew);
+    expect(find.byType(ErrorState), findsOneWidget);
+
+    world.crew.groupError = null;
+    await tester.fling(
+      onHome(strings.homeLoadFailedTitle),
+      const Offset(0, 500),
+      1000,
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ErrorState), findsNothing);
+    expect(onHome(usuals), findsOneWidget);
   });
 
   testWidgets('your avatar is in your join order\'s colour, as on Crew: '
