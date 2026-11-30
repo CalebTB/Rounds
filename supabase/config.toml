@@ -88,8 +88,9 @@ allowed_cidrs_v6 = ["::/0"]
 # enabled = true
 
 [realtime]
-# Off until live chat and RSVP counts need it (after the December build).
-enabled = false
+# On from Sprint 5: RSVP counts update live (rsvps is in the supabase_realtime publication).
+# Event chat joins it in Sprint 9.
+enabled = true
 # Bind realtime via either IPv4 or IPv6. (default: IPv4)
 # ip_version = "IPv6"
 # The maximum length in bytes of HTTP request headers. (default: 4096)

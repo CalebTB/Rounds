@@ -81,6 +81,14 @@
   "set_secret_santa_budget",
   "add_ss_exclusion",
   "remove_ss_exclusion",
-  "draw_secret_santa"
+  "draw_secret_santa",
+  "set_ends_at",
+  "set_series_id",
+  "refuse_change_after_cancel",
+  "refuse_answer_after_cancel",
+  "reset_plus_ones",
+  "cancel_event",
+  "repeat_day",
+  "make_next_repeats"
  ]
 }
