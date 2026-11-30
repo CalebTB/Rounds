@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 28, copied Nov 27, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 48, copied Nov 29, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -61,11 +61,11 @@ Five sprints, one feature each, with the feature's screens built in the same spr
 
 | Sprint | Ends with | Status |
 | --- | --- | --- |
-| Sprint 0 · Foundations | An empty Rounds with its theme, three tabs and seven test people to sign in as | Not started |
-| Sprint 1 · Crew and invites | Two test people on two phones in one group, joined by a code | Not started |
-| Sprint 2 · Events and RSVP | The swap is an event and every test person can answer | Not started |
-| Sprint 3 · Secret Santa | A full draw and reveal among the test people | Not started |
-| Sprint 4 · Sign-in for real | Real accounts by emailed code, and the build on friends' phones | Not started |
+| Sprint 0 · Foundations | An empty Rounds with its theme, three tabs and seven test people to sign in as | Done |
+| Sprint 1 · Crew and invites | Two test people on two phones in one group, joined by a code | Done |
+| Sprint 2 · Events and RSVP | The swap is an event and every test person can answer | Done |
+| Sprint 3 · Secret Santa | A full draw and reveal among the test people | Done |
+| Sprint 4 · Sign-in for real | Real accounts by emailed code, and the build on friends' phones | Done |
 | Fix days | Friends join and sign up, and a full test draw passes | Not started |
 
 A sprint's status changes to Done only when you say its checks pass.
@@ -233,25 +233,406 @@ Three days with nothing new in them. They are also the only days friends have th
 
 **Fri, Dec 18:** tap Draw names, then tell the group.
 
-## After December
+## After the December build
 
-Eleven more sprints finish the MVP, in this order. They get dates once December shows how long a sprint really takes.
+Eleven more sprints take Rounds from the December build to the App Store and Google Play by mid-February. Planned Nov 29, after Sprints 0 to 4 were finished in code in three days: the code is not the slow part, so the pace is set by how many sprints you check a week, which is one or two.
 
-| Order | Sprint | What it finishes | Why here |
-| --- | --- | --- | --- |
-| 5 | Events, finished | Repeats, guest list, plus-ones, cancel, past events, directions, live counts, the full Home | The rest of the core; Home depends on it |
-| 6 | Pushes and the bell | Allow notifications, pushes, reminders, RSVP nudges, the Notifications list | Polls, chat and money all send pushes |
-| 7 | Find a date | Poll form, vote, pick the date, Motion 22 | Builds on Create event and on pushes |
-| 8 | Crew and birthdays, finished | Member profile with Block and Report, group settings, birthdays on Crew and Home, profile photo | Chat needs Block and Report in place first |
-| 9 | Event chat | The thread, mute, copy, report and delete, Motion 21 | After Block and Report |
-| 10 | Money | Money tab, add expense, settle up, pay links, Motions 6 and 16 | Needs pushes; pay links are asked for here |
-| 11 | You | Your profile and its edit form, settings, calendar feed, sign out, delete account | Settings needs every kind of notification to exist |
-| 12 | Bring list | The switch on the form, the list, claim and undo, Motion 20 | Small, and it only needs the event page |
-| 13 | Getting in, finished | Sign in with Apple, the link in the email, invite link and QR, the web invite page, Opened an invite link, Motions 1 and 2 | The last feature sprint, as you asked. Typed codes carry sign-in and invites until here |
-| 14 | Dark mode | Dark values checked on every screen, set by set | Needs every light screen built |
-| 15 | Release | Store listings, App Store review, and Google's closed test | The closed test's 14 days can run while other sprints are built |
+_[Drawing in the source doc: After the December build · 11 sprints, 1 closed test, by week]_
 
-Google's closed test needs 12 testers opted in for 14 days running. If fewer than 12 of your friends use Android, it needs people from outside the group.
+Google's closed test runs beside Sprints 11 to 13, so its 14 days are over before the release sprint starts.
+
+Each sprint ends with a build to friends, so every feature gets real use before the next one lands.
+
+| Sprint | Ends with | Status |
+| --- | --- | --- |
+| Sprint 5 · Events and Home, finished | Repeats, plus-ones, cancel, past events, and a Home that shows what's coming | Not started |
+| Sprint 6 · Pushes and the bell | A reminder lands on a locked phone, and the bell lists what you missed | Not started |
+| Sprint 7 · Find a date | A poll turns into an event on the day most people can make | Not started |
+| Sprint 8 · Crew and birthdays, finished | Member profiles, group settings, block and report, birthdays on Crew and Home | Not started |
+| Sprint 9 · Event chat | A live thread on every event that clears itself a week after | Not started |
+| Sprint 10 · Money | A cost is split, paid through Venmo, Cash App or Zelle, and marked square | Not started |
+| Sprint 11 · You | Your profile, settings, calendar feed, sign out and delete account | Not started |
+| Sprint 12 · Bring list | Friends claim what they're bringing | Not started |
+| Sprint 13 · Getting in, finished | A friend taps an invite link and lands in the group; Sign in with Apple | Not started |
+| Sprint 14 · Dark mode | Every screen right in dark, following the phone | Not started |
+| Sprint 15 · Release | Rounds is public on both stores | Not started |
+
+### Start early
+
+Four things have waiting time, so each has a start-by date ahead of the sprint that needs it.
+
+- [ ] By Dec 7: Apple Developer enrolment active, and a push key made.
+
+    Sprint 6 can't send an iPhone push without it. If it isn't through by then, Sprint 7 swaps places with Sprint 6.
+- [ ] By Dec 7: a Firebase project, used for pushes only.
+- [ ] By Jan 4: the domain, with a privacy page, a terms page and a page for asking to delete an account.
+
+    Google asks every app with accounts for a web link where people can request deletion ([Play Console help](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en-GB)). Settings links the first two in Sprint 11, and Sprint 13's invite links need the domain too.
+- [ ] By Jan 11: Google's closed test running, with 12 testers opted in.
+
+    It has to run 14 days before you can apply for a public release, so a Jan 11 start clears it by Jan 25. It needs 12 people with Android phones.
+
+### Sprint 5 · Events and Home, finished · week of Nov 30
+
+**Screens:** Create event with Repeats, Guest list, Edit event with Cancel, Event detail cancelled, Past event, Events tab with Past, and Home in full.
+
+**Builds**
+
+- Repeats on the create and edit form: six tiles, two per row, ending in Custom with its Days, Weeks, Months switch and stepper. Each tile's second line is worked out from the event's day.
+- The next event in a repeat is made on the server after each one ends.
+- "Bringing anyone?" under Going, from 0 to 5 guests.
+- Guest list, in this order: No reply yet, Going, Maybe, Can't go.
+- Cancel event in the host's More menu. It asks first. A cancelled event stays in the list, struck through, with a Cancelled chip.
+- Add to calendar in the More menu.
+- Events tab: the Upcoming and Past switch, held back in Sprint 2.
+- Past event: who came, and Do it again, which opens the create form filled in from the old event.
+- The address and Directions open the phone's chooser of maps apps, plus Copy address.
+- Home in full: Up next, then the next events under Coming up. An event waiting on your answer shows the three choices in its card.
+- Counts on Who's coming update live, without a pull down.
+
+**Tables:** no new ones. `events` gains its repeat, end and cancel columns, and `rsvps` gains the guest count.
+
+**Motions:** Motion 19 (tile pick, for Repeats and its Custom fold) and Motion 5 (the RSVP in the Home card, and Bringing anyone).
+
+**Not yet:** Copy invite link (Sprint 13). Nudge on the guest list, and telling people about an edit or a cancel (Sprint 6). The birthday row (Sprint 8). Balances and a past event's costs (Sprint 10).
+
+**Done when**
+
+- An event set to repeat every week has its next one a week later, made after the first ends, at the same clock time across a daylight-saving change.
+- Going with 2 guests counts as 3, and shows on a second phone without a pull down.
+- A cancelled event reads struck through with its chip for every member, and can't be answered.
+- An event that has ended moves to Past, and Do it again opens the form filled in.
+- The address opens the maps chooser on an iPhone and on an Android phone.
+- Answering from the Home card saves at once and turns into a chip.
+
+### Sprint 6 · Pushes and the bell · week of Dec 7
+
+**Needs first:** the Apple push key and the Firebase project.
+
+**Screens:** Allow notifications, Notifications, Notifications with nothing yet.
+
+**Builds**
+
+- Allow notifications asks in Rounds' own words before the phone's prompt appears. It shows once at the end of setup, and once to friends who joined before this sprint.
+- Each phone registers for pushes along with its time zone, so a time written in a push matches the phone it lands on.
+- One server function sends every push. It writes the row for the bell's list first, so the list fills even with pushes off.
+- Reminders before an event at 1 week, 1 day and 2 hours. All three are on until Settings arrives.
+- Pushes for a new event, a changed or cancelled event, and an RSVP nudge.
+- Nudge on the guest list, host only, and on Secret Santa's host setup. The same person gets one a day at most for the same event.
+- The push that says names are drawn.
+- The bell on Home with its red dot. Notifications is split into New and Earlier, and opening it clears the dot. Rows that need you carry a button.
+- Tapping a push opens what it is about.
+
+**Tables:** `device_tokens`, `notifications`, `notification_prefs`, `reminders`, `nudges`.
+
+**Motions:** Motion 9 (the bell).
+
+**Not yet:** the switches and reminder times in Settings (Sprint 11). Pushes for polls, chat, money and the bring list come with their own sprints.
+
+**Done when**
+
+- A reminder lands on a locked iPhone and a locked Android phone, and tapping it opens the event.
+- A phone set to Eastern gets the reminder for an 8 PM Central event reading 9 PM.
+- A second nudge to the same person inside 24 hours is refused by the server.
+- With pushes turned off on the phone, the bell's list still fills.
+- Someone who has left the group gets nothing.
+- Changing an event's time moves its reminders.
+
+### Sprint 7 · Find a date · week of Dec 14
+
+The only sprint in the week friends join and names are drawn.
+
+**Screens:** New event (Set a date or Poll the group), Start a poll, Vote, Everyone's answers, Host picks, Confirm the day, Date set.
+
+**Builds**
+
+- The plus button opens a sheet with two choices: Set a date opens the create form, Poll the group opens the poll form.
+- The poll form takes a name, 2 to 5 days, one time for every day, where and a note. Send stays off until there is a name and 2 days.
+- Days to offer is a strip of date tiles. The Add tile opens the phone's date picker and leaves at 5 days. Each tile has a remove badge.
+- The 5-day limit is one shared value, checked in the app and again on the server.
+- Vote: one row per day with Can and Can't. Each tap saves at once and can change until the host picks.
+- Everyone's answers: people down the side, days across the top, a total under it, and the best day tinted. Five days fit with no sideways scrolling.
+- The host sees the days ranked, with Pick on each. Friends who haven't answered are listed with Nudge.
+- Pick asks first. The poll then becomes a normal event: friends who said they can are marked Going, everyone else is asked to reply, and everyone is told the day.
+- Until the pick, the event shows a "Picking a day" chip and "Day not set yet".
+- Each offered day is stored as an exact moment, so a friend in another time zone votes on their own local time.
+- Pushes for a new poll, a nudge to vote, and the day picked.
+
+**Tables:** `date_poll_options`, `date_poll_votes`.
+
+**Motions:** Motion 22 (poll becomes the event) and Motion 5 (the Can and Can't answers).
+
+**Not yet:** the grey line in chat saying a date was picked (Sprint 9).
+
+**Done when**
+
+- A poll can't be sent with 1 day, and the server refuses a sixth.
+- Five days and seven names fit on the smallest phone with no sideways scrolling.
+- A phone set to Eastern votes on 9 PM for a poll made at 8 PM Central.
+- After Pick, friends who said they can are Going, the rest are asked, and everyone gets the push.
+- A vote can be changed until the pick, and not after.
+- Only the host sees Pick and Nudge.
+
+### Sprint 8 · Crew and birthdays, finished · week of Dec 21
+
+**Screens:** Member profile with its More menu, Block confirmation and Blocked; Manage group for the owner and for a member; Remove a member; Transfer ownership; Leave confirmation; Invite to group with a new code.
+
+**Builds**
+
+- The Crew tab gains the next three birthdays with countdowns, and the owner's tag.
+- Home gains the birthday row: a reminder with a countdown and no button.
+- Member profile: the birthday with its weekday and countdown. A birth year or age is never shown to other people.
+- Its More menu has Block and Report. Blocking hides that person's chat messages from you once chat exists, and they aren't told. Unblock sits in a banner on their profile.
+- Reports are saved where you can read them, with a way to remove a message or a member.
+- Group settings is one screen with different rows for owner and member. The owner can rename the group, set its photo, remove a member and transfer ownership. A member sees who owns the group and can leave.
+- The group photo opens the phone's own action sheet and photo picker, and is centre-cropped into the rounded square.
+- Remove and Leave both ask first. The person loses the group's events right away and can come back with a new invite.
+- An owner has to transfer ownership before leaving. Transfer picks from person tiles, and the button names the person.
+- Make a new code on Invite asks first, then the old code stops working.
+- Birthday reminders as a push, for anyone who hasn't switched them off.
+
+**Tables:** `blocks`, `reports`. Photos need storage, which is switched on here.
+
+**Motions:** Motion 19 (the person tiles in Transfer ownership).
+
+**Not yet:** pay links and the balance on a member's profile (Sprint 10). The invite link and QR (Sprint 13). Profile photos (Sprint 11).
+
+**Done when**
+
+- An owner can't leave until ownership is transferred, and is a member afterwards.
+- A removed member loses the group's events at once on their own phone, and can rejoin with a new code.
+- After Make a new code, the old code is refused.
+- Only the person who blocked can read that block, and the blocked person can't tell.
+- A group photo set on one phone shows on another, everywhere the letter tile did.
+- A birth year is never sent to another phone.
+
+### Sprint 9 · Event chat · week of Dec 28
+
+**Screens:** Event chat and its states (no messages yet, muted, offline, message not sent, after the event); the menu on a friend's message and on your own; the Delete and Report confirmations; Reported.
+
+**Builds**
+
+- The Chat card on the event page opens chat as its own screen. The tab bar is hidden and the message box sits above the keyboard.
+- One flat thread per event, text only. Everyone in the group can read and post, whatever their RSVP.
+- Friends' messages sit on the left with avatar, name and time; yours sit on the right. Days are separated, and a "New" line marks where unread messages start.
+- Small grey lines for plan changes only: the time or place changed, the event was cancelled, a date was picked from a poll.
+- A notice says "Chat clears 7 days after the event", and counts down once the event is over. The server deletes the messages at 7 days, and at once when the event is cancelled.
+- The bell in the top bar mutes pushes for this chat, and a "Muted" pill shows while it is on.
+- Tapping a message opens the phone's own small menu: Copy, plus Report on a friend's message or Delete on your own.
+- Delete asks first, then removes the message for everyone. Report asks first, then hides the message for the person who reported it. The sender isn't told.
+- A blocked person's messages are hidden from whoever blocked them.
+- Messages arrive live. Typed offline, a message reads "Waiting to send" and goes out when the phone is back. A failed send reads "Not sent. Tap to retry."
+- A push for a new message, unless the chat is muted.
+
+**Tables:** `event_messages`, `event_chat_state`.
+
+**Motions:** Motion 21 (send a message).
+
+**Not yet:** the switch for all chats in Settings (Sprint 11).
+
+**Done when**
+
+- A message sent on one phone shows on another within a couple of seconds, with no pull down.
+- A message typed offline goes out once when the phone is back online, never twice.
+- A reported message is hidden for the reporter only, and a blocked person's messages for the blocker only.
+- Seven days after the event ends the messages are gone from the server. Cancelling removes them at once.
+- A muted chat sends no push.
+- Someone outside the group can't read or post.
+
+### Sprint 10 · Money · week of Jan 4
+
+**Screens:** Money tab (and with no costs yet, and all square); Add expense (and empty, pick the event, your pay links); Expense (and when you paid); Owed to you (and nudged); Settle up (and marked paid, Zelle copied); Pay links.
+
+**Builds**
+
+- The Money tab joins the tab bar. It is one scrolling screen: the two totals, You owe, Owed to you, then Activity.
+- Add expense is a form: amount, what it was for, the event, and who is in. It needs the first three to send. Opened from an event, the event is filled in.
+- Whoever adds a cost is the one who paid. It is split evenly between the members who are going. Anyone can be left out, and guests are not counted.
+- Amounts are whole cents. A leftover cent stays with the payer.
+- The first time someone adds a cost with no pay links saved, a sheet asks for them. It can be skipped.
+- The expense screen lists who is in and who has paid. Only the payer can change or delete it, and only until someone pays their share.
+- Settle up shows the amount, what it is for, the other person's pay links and Mark as paid. Venmo and Cash App open with the person and amount filled in. Zelle copies the handle.
+- Either side can mark it paid. The other gets a push, and Undo is there for mistakes.
+- Owed to you has Nudge, once a day at most, and Mark as paid.
+- Nothing is netted across people or events, and there are no part payments.
+- Home gains Balances with Pay and Nudge. A member's profile gains their pay links and the balance between you. The event page gains its Costs card, and a past event keeps its costs.
+- An event with unpaid shares can't be deleted. Pay and Nudge are off while offline.
+
+**Tables:** `expenses`, `expense_shares`.
+
+**Motions:** Motion 6 (mark as paid, to all square) and Motion 16 (add an expense).
+
+**Not yet:** changing your pay links from your own profile (Sprint 11).
+
+**Done when**
+
+- $10 split three ways adds up to exactly $10, with the extra cent on the payer.
+- Pay opens Venmo and Cash App with the person and the amount, on real phones. Zelle copies.
+- Either side marks it paid, the other gets the push, and Undo puts it back.
+- A second nudge on the same day is refused by the server.
+- Paying the last thing you owe ends on All square.
+- Nobody outside the group can read a cost or a share.
+- Offline, Pay and Nudge can't be tapped.
+
+### Sprint 11 · You · week of Jan 11
+
+**Screens:** Your profile and its Edit form; Settings (and scrolled to the end, and with pushes off on the phone); Sign out; Delete account; Calendar feed (and with a new link).
+
+**Builds**
+
+- Your initial on Home opens your profile: birthday, pay links, your group, and a Settings row. Your own row on the Crew tab opens it too.
+- Edit profile is a form: photo, first name, birthday with an optional year, the birthday reminders switch, and pay links. The photo opens the phone's own action sheet and picker.
+- Your birth year is shown to you alone, through its own server call, because nobody can read that column directly.
+- Settings has four switches: event reminders, RSVP nudges, chat messages, balance reminders. All are on by default.
+- Reminder times are 1 week, 1 day and 2 hours before an event, in any combination, picked as tiles.
+- When pushes are off on the phone, a banner says so and Turn on opens the phone's Settings for Rounds.
+- Calendar feed gives each person one private link. Add to Apple Calendar opens the phone's subscribe prompt. Add to Google Calendar opens Google's add-from-link page. A switch adds friends' birthdays. Make a new link asks first, and the old link stops working.
+- Help and contact opens an email. Terms and privacy are one row, opening the pages on the domain.
+- Sign out asks first and deletes nothing. This is where it first reaches the builds friends have.
+- Delete account asks first. It removes the profile, pay links, RSVPs and chat messages, and the person leaves the group. What they owe or are owed stays on the books under their first name. An owner has to transfer the group first.
+- A page on the domain where someone can ask for their account to be deleted without the app.
+
+**Tables:** no new ones. `profiles` gains its photo, calendar and deleted columns, and `notification_prefs` gets its screen.
+
+**Motions:** Motion 19 (the reminder-time tiles).
+
+**Not yet:** nothing in this set waits.
+
+**Done when**
+
+- Turning one switch off stops that kind of push and no other.
+- The feed link in Apple Calendar shows every event you haven't said no to, plus birthdays when that switch is on. After Make a new link, the old link returns nothing.
+- Sign out goes to Welcome, and signing in again brings everything back.
+- After Delete account, friends still read "You owe Sam $12", and Sam's old sign-in no longer works.
+- An owner who taps Delete account is told to transfer the group first.
+- Deleting can be started from inside the app, which Apple requires of any app that lets people make an account ([App Review help](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion)).
+- A profile photo set on one phone shows on another.
+
+### Sprint 12 · Bring list · week of Jan 11
+
+Small enough to share a week with Sprint 11.
+
+**Screens:** Bring list (and with nothing yet, as the host, and with one claimed by you).
+
+**Builds**
+
+- The Bring list switch on the create and edit form. Switched on, it shows as a card on the event page and opens its own screen.
+- Things to bring are tiles, two per row, with the open ones first.
+- Anyone in the group can add something, through the Add tile at the end.
+- Each friend claims one thing. To swap, tap Undo on yours, then claim another. Claims save at once.
+- You can take back something you added until a friend claims it. The host can remove anything, and removing a claimed thing tells that friend with a push.
+- Cancelling the event deletes the list.
+
+**Tables:** `slots`.
+
+**Motions:** Motion 20 (claim an item).
+
+**Not yet:** nothing in this set waits.
+
+**Done when**
+
+- Two phones claim the same thing at the same moment: one gets it, and the other is told it's taken.
+- A second claim by the same person on the same event is refused by the server.
+- The person who added an unclaimed thing can remove it. Only the host can remove a claimed one, and that friend gets the push.
+- A claim made on one phone shows on another after a pull down.
+
+### Sprint 13 · Getting in, finished · week of Jan 18
+
+The last feature sprint, as you asked. Typed codes carry sign-in and invites until here.
+
+**Needs first:** the domain.
+
+**Screens:** Invite link (and expired, already a member, make your account, email, check your email, your profile); the web invite page; Invite to group with its link and QR; Welcome with its third button.
+
+**Builds**
+
+- Two small files on the domain, so a link opens the app on iPhone and on Android.
+- Invite to group gains the link and the QR beside the code, with Copy on the link and Text it. The QR is drawn from the link. Make a new link takes over from Make a new code.
+- Opening an invite link with the app installed shows the group and Join. A new friend makes an account on the way, skips pay links, and lands in the group.
+- The expired and already-a-member states.
+- The web invite page, for a phone without the app: what Rounds is, and links to install. It follows the browser's light or dark setting.
+- The sign-in email carries a link beside the code, and either works. The screens get the boards' link words back.
+- Sign in with Apple, as Welcome's third button.
+- Copy invite link in an event's More menu.
+- Someone starting a group gets the pay links step in setup. A friend from an invite still skips it.
+- Motion 1 on a first open and Motion 2 on a cold start.
+
+**Tables:** no new ones.
+
+**Motions:** Motion 1 (launch to Welcome) and Motion 2 (launch to Home).
+
+**Not yet:** Sign in with Google, unless you say otherwise. It has no board.
+
+**Done when**
+
+- A link tapped in Messages opens Join for that group on a phone with the app, and the web page on a phone without it.
+- An expired or replaced link says so.
+- Someone already in the group goes straight in.
+- The link in the email signs in on the same phone, and the code still works.
+- Sign in with Apple makes an account, and signing in again returns to the same one.
+- The QR scanned with another phone's camera opens the same place as the link.
+
+### Sprint 14 · Dark mode · week of Jan 25
+
+**Screens:** every screen, in dark.
+
+**Builds**
+
+- The dark theme, generated from the same tokens as the light one. The app follows the phone's setting, with no switch inside Rounds.
+- Three things keep their light values in both themes: the launch and Welcome screens, the QR code tile, and photos.
+- Status bar and Android navigation bar icons follow the theme. The keyboard does too.
+- Each screen is walked against its dark board, set by set, and fixed where it differs.
+
+**Tables:** no new ones.
+
+**Motions:** none new.
+
+**Not yet:** nothing in this set waits.
+
+**Done when**
+
+- Every screen in the design index has been walked in dark on an iPhone and on an Android phone.
+- Switching the phone between light and dark while Rounds is open changes it at once, with nothing left behind.
+- A test checks every text and icon colour against its ground, from the tokens: 4.5 to 1 for text, 3 to 1 for icons and large titles.
+- The QR code still scans with the phone in dark.
+- No widget asks whether the theme is dark, which the build check already enforces.
+
+### Sprint 15 · Release · Feb 1 to Feb 14
+
+Two weeks, because part of it is waiting on Apple and Google.
+
+**Screens:** No connection at launch, Update required.
+
+**Builds**
+
+- The two launch screens. At launch the app checks the connection, then the version, then sign-in. The oldest version still supported is one value on the server.
+- Store listings: name, subtitle, description, the icon, and screenshots in light and dark.
+- Apple's privacy answers and Google's Data safety form, which includes questions on deleting data ([Play Console help](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en-GB)).
+- A hardening pass: limits on how often things can be tried, a dependency check, the full access audit, Supabase's leaked-password protection, and every motion on a mid-range Android phone.
+- How reports are handled: who reads them and how fast. Apple asks apps with content from users for a way to report, a way to block, and timely responses ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), 1.2).
+- The application to Google for a public release, once the closed test's 14 days are done, and the submission to App Review with the reviewer's sign-in.
+
+**Tables:** no new ones. `app_config` holds the oldest supported version.
+
+**Motions:** none new.
+
+**Done when**
+
+- Someone who has never had a test build can find Rounds on the App Store and on Google Play and install it.
+- A build older than the server's oldest supported version shows Update required and can't be closed.
+- A first open with no connection shows No connection. With plans saved, Home opens with the offline banner.
+- A stranger can make an account, start a group and delete the account, with no help from you.
+
+### Your calls for these sprints
+
+Each has my default built into the plan above, so tell me which to change.
+
+- [ ] Sign in with Google. Sprint 4 added it as groundwork, switched off, and it has no board. Default: out of the MVP. If you want it, it gets drawn first and goes in Sprint 13.
+- [ ] Sign out before Sprint 11. Friends' builds have no Sign out until the week of Jan 11; until then, deleting the app signs a phone out. Default: leave it. The other way is to pull Sign out alone into Sprint 5.
+- [ ] Where reports go. Default: a table you read in the Supabase dashboard, and your contact email on the store pages.
+- [ ] The 12 Android testers for Google's closed test. Default: friends first, then anyone you know with an Android phone, signed up by Jan 11.
+- [ ] The week of Dec 21. Default: one sprint, like every other week. Say so if you'd rather skip it and slide the rest a week.
+- [ ] Sprints 0 to 4 still read Not started in the tracker further up. Say the word and I'll mark them Done.
 
 ## How every sprint runs
 
