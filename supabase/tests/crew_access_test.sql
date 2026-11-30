@@ -167,10 +167,10 @@ select results_eq(
   $$ select proname from pg_proc
       where pronamespace = 'public'::regnamespace and prosecdef
       order by proname $$,
-  $$ values ('add_ss_exclusion'::name), ('draw_secret_santa'::name), ('group_invite'::name),
-            ('is_group_member'::name), ('join_group'::name), ('remove_ss_exclusion'::name),
-            ('set_secret_santa_budget'::name), ('start_group'::name) $$,
-  'exactly the helper, Sprint 1''s three server functions and Sprint 3''s four Secret Santa functions are security definer'
+  $$ values ('add_ss_exclusion'::name), ('cancel_event'::name), ('draw_secret_santa'::name),
+            ('group_invite'::name), ('is_group_member'::name), ('join_group'::name),
+            ('remove_ss_exclusion'::name), ('set_secret_santa_budget'::name), ('start_group'::name) $$,
+  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions and Sprint 5''s cancel_event are security definer'
 );
 select is(
   (select count(*)::int from pg_proc

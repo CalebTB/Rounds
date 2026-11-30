@@ -58,17 +58,19 @@ select id, group_id, creator_id, created_at from public.events;
 
 select is(
   (select proargnames from pg_proc where oid =
-     'public.update_event(uuid, text, timestamptz, date, text, text, text, boolean)'::regprocedure),
+     'public.update_event(uuid, text, timestamptz, date, text, text, text, boolean, text, text, integer)'::regprocedure),
   array['target_event_id', 'event_title', 'event_starts_at', 'event_starts_on',
-        'event_place_name', 'event_address', 'event_note', 'secret_santa_on'],
-  'update_event takes the event and the form''s fields, and no group or host'
+        'event_place_name', 'event_address', 'event_note', 'secret_santa_on',
+        'event_time_zone', 'event_repeat_unit', 'event_repeat_every'],
+  'update_event takes the event and the form''s fields, the zone and the repeat (Sprint 5), and no group, host, status or series'
 );
 select is(
   (select proargnames from pg_proc where oid =
-     'public.create_event(uuid, text, timestamptz, date, text, text, text, boolean, uuid)'::regprocedure),
+     'public.create_event(uuid, text, timestamptz, date, text, text, text, boolean, uuid, text, text, integer)'::regprocedure),
   array['event_group_id', 'event_title', 'event_starts_at', 'event_starts_on',
-        'event_place_name', 'event_address', 'event_note', 'secret_santa_on', 'new_event_id'],
-  'create_event takes the group, the form''s fields and the phone''s id, and no host: the host is the caller'
+        'event_place_name', 'event_address', 'event_note', 'secret_santa_on', 'new_event_id',
+        'event_time_zone', 'event_repeat_unit', 'event_repeat_every'],
+  'create_event takes the group, the form''s fields, the phone''s id, its zone and the repeat (Sprint 5), and no host: the host is the caller'
 );
 
 set local role authenticated;
