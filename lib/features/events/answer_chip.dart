@@ -20,12 +20,19 @@ class AnswerChip extends StatelessWidget {
     required this.answer,
     this.compact = true,
     this.onTap,
+    this.landing,
+    this.easesTone = false,
   });
 
   /// Your answer, or null when you haven't answered.
   final RsvpResponse? answer;
   final bool compact;
   final VoidCallback? onTap;
+
+  /// Home's chip landing and recolouring (`AppChip.landing`,
+  /// `AppChip.easesTone`; `HomeAnswerChip`).
+  final Animation<double>? landing;
+  final bool easesTone;
 
   /// The chip's word for [answer]: Reply, Going, Maybe or Can't go.
   static String wordFor(AppLocalizations strings, RsvpResponse? answer) =>
@@ -52,6 +59,8 @@ class AnswerChip extends StatelessWidget {
       compact: compact,
       showCheck: !compact && answer == RsvpResponse.going,
       onTap: onTap,
+      landing: landing,
+      easesTone: easesTone,
     );
   }
 }

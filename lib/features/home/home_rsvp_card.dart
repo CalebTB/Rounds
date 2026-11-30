@@ -7,6 +7,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/answer_chip.dart';
 import '../events/rsvp_response.dart';
+import 'home_answer_chip.dart';
 import 'home_answer_controller.dart';
 import 'home_rsvp_choices.dart';
 
@@ -17,11 +18,12 @@ import 'home_rsvp_choices.dart';
 /// While the event waits on your answer, the three choices sit in the
 /// card under its words (`AppChoice`, `tight`). Answering saves at once
 /// and turns into a chip: the choices fold away on `easeSettle` in
-/// `durationBase` while they fade in `durationFast` (`Unfold`), and the
-/// Reply chip crossfades into your answer's in `durationFast`. Tapping
-/// that chip opens the choices again, and tapping it once more folds them.
-/// With Reduce Motion on nothing grows: the choices and the chip
-/// crossfade, fast. A save that fails puts the answer back and says so in
+/// `durationBase` while they fade in `durationFast` (`Unfold`), and your
+/// answer's chip lands where Reply was: its pill pops in while its words
+/// fade in at full size; a later change of answer recolours it
+/// (`HomeAnswerChip`). Tapping that chip opens the choices again, and
+/// tapping it once more folds them. With Reduce Motion on nothing grows:
+/// the choices and the chip crossfade, fast. A save that fails puts the answer back and says so in
 /// a problem toast with Retry (ErrorState README, "An action fails").
 ///
 /// The whole card opens the event ([onOpen]); the choices and the chip
@@ -69,11 +71,6 @@ class _HomeRsvpCardState extends ConsumerState<HomeRsvpCard> {
     final answer = picked == null ? widget.listed : picked.response;
     final open = widget.answerable && (answer == null || _reopened);
     final hero = widget.kind == AppCardKind.hero;
-    final fade = ReduceMotion.plan(
-      context,
-      duration: AppDurations.durationFast,
-      curve: AppEasing.easeSettle,
-    );
     void toggle() => setState(() => _reopened = !_reopened);
     final canReopen = widget.answerable && answer != null;
     // Heard as a word of the card's; its tap is the card's custom action,
@@ -81,16 +78,10 @@ class _HomeRsvpCardState extends ConsumerState<HomeRsvpCard> {
     final chip = Semantics(
       label: widget.answerable ? AnswerChip.wordFor(strings, answer) : null,
       child: ExcludeSemantics(
-        child: KeptSwitcher(
-          duration: fade.duration,
-          switchInCurve: fade.curve,
-          switchOutCurve: fade.curve,
-          child: AnswerChip(
-            key: ValueKey(answer),
-            answer: answer,
-            compact: !hero,
-            onTap: canReopen ? toggle : null,
-          ),
+        child: HomeAnswerChip(
+          answer: answer,
+          compact: !hero,
+          onTap: canReopen ? toggle : null,
         ),
       ),
     );

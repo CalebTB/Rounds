@@ -208,6 +208,49 @@ void main() {
     });
   });
 
+  group("answering (Motion 5's Home card)", () {
+    Future<void> answer(
+      WidgetTester tester, {
+      bool reduceMotion = false,
+    }) async {
+      for (final state in [
+        DateTileState.waitingOnYou,
+        DateTileState.answered,
+      ]) {
+        await pumpComponent(
+          tester,
+          tile(const CalendarDay(2026, 11, 28), state: state),
+          reduceMotion: reduceMotion,
+        );
+      }
+    }
+
+    Color groundColor(WidgetTester tester) =>
+        (groundOf(tester).decoration as BoxDecoration).color!;
+
+    for (final reduceMotion in [false, true]) {
+      testWidgets('coral-tint eases to bg, and coral-ink to text-muted, '
+          'over duration-fast; the size stays${reduceMotion ? ', with '
+                    'Reduce Motion on' : ''}', (tester) async {
+        await answer(tester, reduceMotion: reduceMotion);
+        final size = tester.getSize(find.byType(DateTile));
+        expect(groundColor(tester), colors.coralTint);
+        await tester.pump(AppDurations.durationFast ~/ 2);
+        expect(groundColor(tester), isNot(colors.coralTint));
+        expect(groundColor(tester), isNot(colors.bg));
+        expect(inkOf(tester, 'SAT'), isNot(colors.coralInk));
+        expect(tester.getSize(find.byType(DateTile)), size);
+        final day = tester.widget<Text>(find.text('28')).style!;
+        expect(day.fontSize, AppTextStyles.dateDay.fontSize);
+        await tester.pump(AppDurations.durationFast);
+        expect(groundColor(tester), colors.bg);
+        expect(inkOf(tester, 'SAT'), colors.textMuted);
+        expect(inkOf(tester, '28'), colors.text);
+        expect(tester.getSize(find.byType(DateTile)), size);
+      });
+    }
+  });
+
   group('the sizes', () {
     testWidgets('standard: date-tile wide, 4 taller, radius-sm, date-day', (
       tester,

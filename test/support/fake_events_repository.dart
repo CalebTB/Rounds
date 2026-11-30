@@ -244,6 +244,70 @@ class FakeEventsRepository implements EventsRepository {
 
   String? _cancelledBy;
 
+  /// What the server's `make_next_repeats` does for weekly repeats: every
+  /// repeating event whose day has ended by the clock, with no later event
+  /// in its series, gets the next one, [every] weeks on at the same clock
+  /// time in [zone] (the fixed zones of tests have no daylight saving: that
+  /// is the database's and the local stack's tests). A copy has the same
+  /// host, group, place, note, repeat and series, no Secret Santa and no
+  /// replies. Returns the ids it made.
+  List<String> makeNextRepeats() {
+    final now = clock.now();
+    final made = <String>[];
+    for (final stored in _events.values.toList()) {
+      final tip = stored.event;
+      final repeat = tip.repeat;
+      if (repeat == null || repeat.unit != RepeatUnit.week) continue;
+      if (tip.endsAt.isAfter(now)) continue;
+      final series = tip.seriesId ?? tip.id;
+      final later = _events.values.any(
+        (each) =>
+            (each.event.seriesId ?? each.event.id) == series &&
+            each.event.endsAt.isAfter(tip.endsAt),
+      );
+      if (later) continue;
+      final day = CalendarDay.of(
+        tip.start
+            .dayIn(zone)
+            .toDateTime()
+            .add(Duration(days: 7 * repeat.every)),
+      );
+      final at = tip.start.timeIn(zone);
+      final start = at == null
+          ? StartsOn(day) as EventStart
+          : StartsAt(zone.momentAt(day, at));
+      final id = addEvent(
+        groupId: tip.groupId,
+        creatorId: tip.creatorId,
+        title: tip.title,
+        start: start,
+        note: tip.note,
+        placeName: tip.placeName,
+        address: tip.address,
+        repeat: repeat,
+        timeZone: tip.timeZone,
+      );
+      _events[id]!.event = Event(
+        id: id,
+        groupId: tip.groupId,
+        creatorId: tip.creatorId,
+        title: tip.title,
+        note: tip.note,
+        start: start,
+        endsAt: _endOfDay(start),
+        placeName: tip.placeName,
+        address: tip.address,
+        secretSanta: false,
+        createdAt: now.toUtc(),
+        repeat: repeat,
+        timeZone: tip.timeZone,
+        seriesId: series,
+      );
+      made.add(id);
+    }
+    return made;
+  }
+
   /// The event with [id] as stored now, whoever asks, or null.
   Event? eventWith(String id) => _events[id]?.event;
 

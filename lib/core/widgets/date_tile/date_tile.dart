@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../clock/calendar_day.dart';
 import '../../theme/theme.dart';
+import '../motion/kept_tween.dart';
+import '../motion/reduce_motion.dart';
 import 'date_tile_label.dart';
 
 /// The two date tiles (DateTile README, Sizes).
@@ -58,6 +60,11 @@ enum DateTileState {
 /// largest text size. It always sits on `surface`: on `bg`, put it in a
 /// card first.
 ///
+/// When its [state] changes, as an event's does when you answer it on
+/// Home, its colours ease there over `durationFast` (Motion 5's Home
+/// card); its size never moves. With Reduce Motion on that is the fast
+/// crossfade's length and curve.
+///
 /// Screen readers skip it: the card's own words say the full date.
 class DateTile extends StatelessWidget {
   const DateTile({
@@ -80,12 +87,34 @@ class DateTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final (ground, dayInk, labelInk) = switch (state) {
+    final tone = switch (state) {
       DateTileState.answered => (c.bg, c.text, c.textMuted),
       DateTileState.upNext => (c.coral, c.onCoral, c.onCoral),
       DateTileState.waitingOnYou => (c.coralTint, c.text, c.coralInk),
       DateTileState.past => (c.fill, c.textMuted, c.textMuted),
     };
+    // Colours only ease, never its size: Motion 5's Home card, the
+    // board's `transition: background, color var(--duration-fast) ease`,
+    // on `easeSettle`, the token nearest CSS's `ease`.
+    final ease = ReduceMotion.plan(
+      context,
+      duration: AppDurations.durationFast,
+      curve: AppEasing.easeSettle,
+    );
+    return KeptTween<(Color, Color, Color)>(
+      tween: _ToneTween(end: tone),
+      duration: ease.duration,
+      curve: ease.curve,
+      builder: (context, tone, _) => _face(context, tone.$1, tone.$2, tone.$3),
+    );
+  }
+
+  Widget _face(
+    BuildContext context,
+    Color ground,
+    Color dayInk,
+    Color labelInk,
+  ) {
     final large = size == DateTileSize.large;
     final width = large ? AppSizes.dateTileLg : AppSizes.dateTile;
     final label = dateTileLabel(
@@ -137,4 +166,16 @@ class DateTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A tile's ground, day and label colours, eased together.
+class _ToneTween extends Tween<(Color, Color, Color)> {
+  _ToneTween({super.end});
+
+  @override
+  (Color, Color, Color) lerp(double t) => (
+    Color.lerp(begin!.$1, end!.$1, t)!,
+    Color.lerp(begin!.$2, end!.$2, t)!,
+    Color.lerp(begin!.$3, end!.$3, t)!,
+  );
 }

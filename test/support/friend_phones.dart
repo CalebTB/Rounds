@@ -25,6 +25,7 @@ import 'fake_events_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_link_opener.dart';
+import 'fake_maps_opener.dart';
 import 'fake_profile_repository.dart';
 import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
@@ -75,6 +76,9 @@ class FriendPhones {
   FakeSantaRepository? santa;
   final links = FakeLinkOpener();
 
+  /// Every phone's maps apps: an iPhone with Apple Maps unless a test says.
+  final maps = FakeMapsOpener();
+
   /// Who is calling the server: the person whose phone is on screen.
   String? caller() => _caller();
 
@@ -109,6 +113,7 @@ class FriendPhones {
           share: share,
           santa: santa,
           links: links,
+          maps: maps,
           clock: clock,
           timeZone: phone.zone,
           ids: phone.ids,

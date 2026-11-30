@@ -10,8 +10,9 @@ import '../../core/widgets/widgets.dart';
 /// a radio group (`AppTileGrid.exclusive`) and moves as every pick tile
 /// does (`AppPickTile`).
 ///
-/// The words keep clear of the tick's corner, so a long title or a large
-/// text size never runs under it.
+/// The title keeps clear of the tick's corner by keeping room at its end,
+/// not above it, so the tile is the board's height and a long title or a
+/// large text size wraps (between words) rather than running under it.
 class RepeatTile extends StatelessWidget {
   const RepeatTile({
     super.key,
@@ -41,21 +42,28 @@ class RepeatTile extends StatelessWidget {
             child: Align(
               alignment: AlignmentDirectional.bottomStart,
               child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  AppSpacing.space4,
-                  AppSpacing.space3 + AppSizes.iconSm,
-                  AppSpacing.space4,
-                  AppSpacing.space3,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.space4,
+                  vertical: AppSpacing.space3,
                 ),
                 child: MergeSemantics(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        title,
-                        style: AppTextStyles.bodyStrong.copyWith(
-                          color: ink.ink,
+                      // Room at the title's end for the tick's corner: it
+                      // ends `space-1` short of the tick (`space-3` in,
+                      // `icon-sm` wide), so it wraps before running
+                      // under it, and the tile keeps the board's height.
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          end: AppSizes.iconSm,
+                        ),
+                        child: Text(
+                          title,
+                          style: AppTextStyles.bodyStrong.copyWith(
+                            color: ink.ink,
+                          ),
                         ),
                       ),
                       Text(
