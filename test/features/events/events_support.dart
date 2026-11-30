@@ -44,6 +44,9 @@ class EventsWorld {
       world.crew,
       caller: () => auth.current?.id,
       clock: clock,
+      // The events were made in Central, so their days end there: never
+      // in the machine's own zone, which is UTC on CI.
+      zone: FakeTimeZone.central,
     );
     return EventsWorld._(auth, world.crew, world.groupId, events, clock);
   }

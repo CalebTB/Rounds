@@ -132,9 +132,11 @@ class FakeEventsRepository implements EventsRepository {
     EventRepeat? repeat,
     bool cancelled = false,
     String? timeZone,
+    PhoneTimeZone? dayZone,
   }) {
     id ??= 'event-${++_made}';
-    _events[id] = _FakeEvent(
+    final madeIn = dayZone ?? zone;
+    _events[id] = _FakeEvent(madeIn,
       Event(
         id: id,
         groupId: groupId,
@@ -142,7 +144,7 @@ class FakeEventsRepository implements EventsRepository {
         title: title,
         note: note,
         start: start,
-        endsAt: _endOfDay(start),
+        endsAt: _endOfDay(start, madeIn),
         placeName: placeName,
         address: address,
         secretSanta: secretSanta,
@@ -156,10 +158,11 @@ class FakeEventsRepository implements EventsRepository {
     return id;
   }
 
-  /// Midnight after [start]'s day in [zone], as `set_ends_at` works it out.
-  DateTime _endOfDay(EventStart start) {
-    final day = start.dayIn(zone);
-    return zone.momentAt(
+  /// Midnight after [start]'s day in [dayZone], the zone the event was made
+  /// in, as `set_ends_at` works it out from the event's own `time_zone`.
+  DateTime _endOfDay(EventStart start, PhoneTimeZone dayZone) {
+    final day = start.dayIn(dayZone);
+    return dayZone.momentAt(
       CalendarDay.of(day.toDateTime().add(const Duration(days: 1))),
     );
   }
@@ -247,7 +250,8 @@ class FakeEventsRepository implements EventsRepository {
   /// What the server's `make_next_repeats` does for weekly repeats: every
   /// repeating event whose day has ended by the clock, with no later event
   /// in its series, gets the next one, [every] weeks on at the same clock
-  /// time in [zone] (the fixed zones of tests have no daylight saving: that
+  /// time in the zone the event was made in (the fixed zones of tests have
+  /// no daylight saving: that
   /// is the database's and the local stack's tests). A copy has the same
   /// host, group, place, note, repeat and series, no Secret Santa and no
   /// replies. Returns the ids it made.
@@ -266,16 +270,17 @@ class FakeEventsRepository implements EventsRepository {
             each.event.endsAt.isAfter(tip.endsAt),
       );
       if (later) continue;
+      final tipZone = stored.dayZone;
       final day = CalendarDay.of(
         tip.start
-            .dayIn(zone)
+            .dayIn(tipZone)
             .toDateTime()
             .add(Duration(days: 7 * repeat.every)),
       );
-      final at = tip.start.timeIn(zone);
+      final at = tip.start.timeIn(tipZone);
       final start = at == null
           ? StartsOn(day) as EventStart
-          : StartsAt(zone.momentAt(day, at));
+          : StartsAt(tipZone.momentAt(day, at));
       final id = addEvent(
         groupId: tip.groupId,
         creatorId: tip.creatorId,
@@ -286,6 +291,7 @@ class FakeEventsRepository implements EventsRepository {
         address: tip.address,
         repeat: repeat,
         timeZone: tip.timeZone,
+        dayZone: tipZone,
       );
       _events[id]!.event = Event(
         id: id,
@@ -294,7 +300,7 @@ class FakeEventsRepository implements EventsRepository {
         title: tip.title,
         note: tip.note,
         start: start,
-        endsAt: _endOfDay(start),
+        endsAt: _endOfDay(start, tipZone),
         placeName: tip.placeName,
         address: tip.address,
         secretSanta: false,
@@ -410,6 +416,7 @@ class FakeEventsRepository implements EventsRepository {
       secretSanta: draft.secretSanta,
       repeat: draft.repeat,
       timeZone: zoneName ?? 'UTC',
+      dayZone: zone,
     );
   }
 
@@ -433,6 +440,7 @@ class FakeEventsRepository implements EventsRepository {
     if (was.isCancelled) throw const EventsFailure(EventsProblem.cancelled);
     _check(draft);
     final start = draft.startIn(zone);
+    stored.dayZone = zone;
     stored.event = Event(
       id: was.id,
       groupId: was.groupId,
@@ -440,7 +448,7 @@ class FakeEventsRepository implements EventsRepository {
       title: draft.title,
       note: draft.note,
       start: start,
-      endsAt: _endOfDay(start),
+      endsAt: _endOfDay(start, zone),
       placeName: draft.placeName,
       address: draft.address,
       secretSanta: draft.secretSanta,
@@ -548,7 +556,11 @@ class FakeEventsRepository implements EventsRepository {
 }
 
 class _FakeEvent {
-  _FakeEvent(this.event);
+  _FakeEvent(this.dayZone, this.event);
+
+  /// The zone its day ends in: the zone of the phone that made or last
+  /// edited it, as the server keeps the event's own `time_zone`.
+  PhoneTimeZone dayZone;
 
   Event event;
 
