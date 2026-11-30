@@ -35,6 +35,7 @@ export 'layout/one_line_text.dart';
 export 'layout/one_word_fits.dart';
 export 'layout/pinned_action_body.dart';
 export 'layout/scrolls_when_taller.dart';
+export 'layout/tap_slop.dart';
 export 'layout/text_and_end.dart';
 export 'layout/widest_word_fits.dart';
 export 'list_row/app_list_group.dart';

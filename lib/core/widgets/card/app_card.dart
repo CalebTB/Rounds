@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../layout/tap_slop.dart';
 import '../motion/pressable.dart';
 
 /// The kinds of card (Card README).
@@ -22,6 +23,10 @@ enum AppCardKind {
 /// With [onTap] the whole card is the target and presses. With [tapHeard]
 /// false the tap isn't put in the semantics tree: what is inside says
 /// what it does, as a Home card's words do beside its choices.
+///
+/// A card is a `TapSlopScope`: a small target in it, such as Home's
+/// answer chip, takes taps from its `tap-min` square even past the row it
+/// sits in.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -41,19 +46,23 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final card = DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(
-          kind == AppCardKind.hero ? AppRadii.radiusLg : AppRadii.radiusMd,
+    final card = TapSlopScope(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(
+            kind == AppCardKind.hero ? AppRadii.radiusLg : AppRadii.radiusMd,
+          ),
+          border: Border.all(color: c.outline),
         ),
-        border: Border.all(color: c.outline),
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(
-          kind == AppCardKind.standard ? AppSpacing.space3 : AppSpacing.space4,
+        child: Padding(
+          padding: EdgeInsets.all(
+            kind == AppCardKind.standard
+                ? AppSpacing.space3
+                : AppSpacing.space4,
+          ),
+          child: child,
         ),
-        child: child,
       ),
     );
     if (onTap == null) return card;
