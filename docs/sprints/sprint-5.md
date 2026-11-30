@@ -1,20 +1,47 @@
 # Sprint 5 · Events and Home, finished
 
-Dates: Nov 29 to (in progress). Status: in progress.
+Dates: Nov 29 to Nov 30. Status: finished in code, waiting on Caleb's phone steps.
 
 Branch `sprint-5/events`, cut from `main` at c92418d (Sprint 4 merged, plan revision 48).
 
 ## What was built
 
-(Filled in as each screen lands.)
+- **Repeats on Create and Edit** (`MvpCreateRepeats`, `MvpCreateRepeatsCustom`, Motion 19). Tapping the Repeats row opens a sheet of six tiles, two per row. Each tile's second line is worked out from the event's day: "On Thursdays", "Every other Thursday", "First Thursday" ("Last Thursday" for a fifth weekday), "On Dec 3". Custom folds open a Days / Weeks / Months switch and an Every stepper, from 1 to 12. The form always sends the repeat, so an edit never drops it. New shared pieces: `AppStepper`, `AppViewSwitch`, `Unfold`, `AppListRowRun`, and a Past tone on `DateTile`.
+- **Cancel event** (`MvpEditCancel`, `MvpEventMenu`). It sits last in the host's More menu and at the bottom of Edit, and both open the same question (decisions 5 and 9). Afterwards a toast says "{event} cancelled". A refusal after the draw, a non-host and no connection each get their own toast.
+- **Event detail · Cancelled** (`MvpEventCancelled`). The page shows a struck-through title, the "{host} cancelled this event" banner, and "Who was coming". It has no RSVP and no More. On the Events tab and on Home's Coming up, a cancelled card keeps the Past-tone tile with a struck-through title, "Cancelled by {host}" and a Cancelled chip.
+- **Bringing anyone?** (`MvpEvent`, Motion 5). It folds open under Going and runs from 0 to 5 guests, saved in the same write as the answer. Every count includes guests (going with 2 counts as 3), and so do the faces' "+N".
+- **Guest list** (`MvpGuests`). It opens from See all, in the order No reply yet, Going, Maybe, Can't go, with "Host", "You", "+1 guest" and "Invited N days ago". There is no Nudge (Sprint 6).
+- **Directions** (decision 7). On iPhone, tapping the address or Directions opens the phone's action sheet with the maps apps found, then Copy address. On Android it opens the phone's own chooser. A long press on the address copies it on both.
+- **Add to calendar** (decision 10) in the host's and the member's More menu. It opens the phone's own add-event screen, filled in, through `CalendarAdder`.
+- **Live counts.** Realtime on `rsvps` updates Who's coming, the guest list, the Events cards and Home, without a pull down. A screen listens only while it is shown and the app is in front.
+- **Events tab · Past** (`MvpEventsPast`). The Upcoming | Past switch is pinned under the top bar. Past is newest first under month headings, with "N went", and shows the 50 events that ended last.
+- **Past event** (`MvpEventPast`). The Past chip, "day · place", the "N went" stat, Who came and Do it again. Do it again opens Create filled in except the day and time, with Repeats on Never and Secret Santa off.
+- **Home in full** (`MvpHome`, `MvpHomeLoading`, `MvpHomeError`, Motion 5). Up next, then 2 events under Coming up with See all. An event waiting on you shows its three choices in the card. A pick saves at once and folds into your answer's chip: its pill pops while the words fade in at full size, and the date tile eases its colours. Tapping the chip opens the choices again.
+- **Native:** `flutter_timezone` and `add_2_calendar` (approved); `LSApplicationQueriesSchemes` and the calendar usage strings in `Info.plist`; `<queries>` in `AndroidManifest.xml`.
 
 ## What was left out, and why
 
 The entry's "Not yet" line: Copy invite link (Sprint 13); Nudge on the guest list, and telling people about an edit or a cancel (Sprint 6); the birthday row (Sprint 8); balances and a past event's costs (Sprint 10). Also everything that belongs to a later sprint even where a board draws it: the Bring list switch and list (Sprint 12), the chat and its "cleared" note (Sprint 9), and the bell (Sprint 6).
 
+Also left off, as a later sprint's: `MvpHomeOffline`'s banner and "sends later" (no offline queue; Sprint 1's decision 12 still holds, so a failed answer goes back with Retry); a past event's spent and Settled stats and the Past cards' "all settled" (Sprint 10).
+
 ## Schema changes
 
-(Filled in when the migration lands.)
+**`20261130050119_finish_events.sql`** (no new tables, no policy changes; 312 new database tests, 1,386 in all):
+
+- `events` gains `status` (scheduled or cancelled), `cancelled_at`, `ends_at` (set by the server only, as midnight after the event's local day in its zone), `time_zone` (an IANA name; existing rows got `UTC`), `repeat_unit` (day, week, month or year), `repeat_every` (1 to `repeat_every_max`) and `series_id` (set by a trigger).
+- `rsvps` gains `plus_ones` (0 to `plus_ones_max`), which resets to 0 when the answer isn't Going.
+- The phone can write `time_zone`, the repeat and `plus_ones`, and nothing else new.
+- `create_event` and `update_event` were replaced with the zone and repeat parameters. `update_event` replaces everything, so a missing repeat means Never.
+- `cancel_event(target_event_id)`: host only; a second call changes nothing; refused with RD009 once names are drawn.
+- `make_next_repeats(at)`: run by `pg_cron` every 15 minutes (job `make_next_repeats`), and by nobody else. It makes the next event once the last one's day is over, at the same wall-clock time. A month keeps its nth weekday (fifth → last), a year keeps its date (Feb 29 comes back in leap years), missed periods are skipped, and a host who has left pauses the series.
+- Triggers `set_ends_at`, `set_series_id`, `refuse_change_after_cancel`, `refuse_answer_after_cancel` and `reset_plus_ones`, and the helper `repeat_day`.
+- `lock_secret_santa` now refuses a cancelled event, so names can't be drawn on one.
+- New error RD015 `event_cancelled`. The next free code is RD016.
+- `app_config` gains `repeat_every_max` (12) and `plus_ones_max` (5).
+- `rsvps` is in the `supabase_realtime` publication, and `realtime` is back on in `supabase/config.toml`.
+
+`/rls-audit` (Nov 30): pass on all six checks. A member hearing another member's answer, and an outsider hearing nothing, was then shown on the local stack by `test/local_stack/live_answers_local_stack_test.dart`.
 
 ## Decisions made along the way
 
@@ -32,11 +59,53 @@ Approved by Caleb on Nov 29, before the build started:
 10. **Add to calendar** opens the phone's own add-event screen, filled in, through `add_2_calendar` (approved). The calendar feed waits for Sprint 11.
 11. **Do it again** fills in everything but the day and the time, which are picked fresh.
 
+Made while building, within the rules. **Waiting on Caleb**, each to keep or change:
+
+12. **A plus-one count resets to 0** when the answer changes from Going, rather than the change being refused.
+13. **The repeat limit is 12** for every unit (`repeat_every_max`), and Custom's stepper runs from 1, where Motion 19's preview starts at 2. Custom opens on Weeks · 3, as the board draws it.
+14. **Repeats words with no day yet:** "Same day each week", "Every other week", "Once a month", "Once a year". The sheet stays open after a pick (the board has no Done) and closes with ×, the scrim or a drag.
+15. **The cancelled banner leaves off "Everyone who replied has been told."** until Sprint 6's pushes, as decision 5 does for the sheet. Its string is marked "Sprint 6: cancel told".
+16. **The cancel sheet has a close button,** as every sheet does (Sprint 0). `MvpEditCancel` draws none.
+17. **Words with no board:** "Cancelled by you", "You cancelled this event", "This event was cancelled" (once the host has left), "Invited today", "Invited yesterday", Past's empty state ("Nothing past yet" / "Events show up here once their day is over."), "Nobody said they were going.", and the problem toasts.
+18. **Up next skips a cancelled event,** since no board draws a cancelled Up next. A cancelled event later than Up next shows in Coming up, struck through. One earlier than Up next is left off Home and stays on the Events tab.
+19. **Cancelled past events show under Past,** struck through with their chip. No board draws one.
+20. **Coming up shows 2 events**, so Home shows 3 with Up next, as the board does and as set 2 says ("Next 3 events"). The loading skeleton holds room for the choices and for See all, which `MvpHomeLoading` doesn't draw.
+21. **"Invited N days ago"** counts calendar days from when the event was made, or from when the person joined if that was later. In each part of the guest list the host comes first, then you, then the rest in the order they answered.
+22. **The faces' "+N" counts guests**, so the faces and "+N" add up to the going count, as `MvpEvent` implies. The five faces in Who's coming once you're going are Sprint 2's.
+23. **Add to calendar:** a timed event runs 3 hours, and a day-only event is all day. Members now get a More button with Add to calendar alone (no board draws a member's menu).
+24. **Copy address on Android** is a long press on the address, because Android's chooser can't hold an extra item. On Android, Directions and the address open the same `geo:` link.
+25. **The answered chip can be tapped,** to open the choices again, as the build notes and Motion 5 have it. The Chip README says only Reply can be tapped. **Caleb:** let the README follow?
+26. **Do it again leaves Repeats on Never**, so a repeating event doesn't start a second series.
+27. **Past shows the 50 events that ended last,** with no paging.
+28. **The Repeats tiles keep `icon-sm` of room at the title's end** for the tick, at the board's padding.
+29. **Motion 5's chip pop scales the pill, not the words,** as Sprint 2's Motion 14 does. Text never changes size in a motion.
+30. **The calendar's iOS usage strings** include `NSContactsUsageDescription`, which `add_2_calendar`'s README asks for. The design check found that the plugin's code never touches Contacts. **Caleb:** remove it, so App Review doesn't ask about a permission the app never uses?
+31. **When the phone can't name its zone,** a new event is stored in UTC and an edit keeps the event's zone.
+
 ## Names added or changed
 
-(Filled in when the migration lands. Each is Caleb's to approve.)
+In `docs/names.json` under `server_functions`, **waiting on Caleb's approval:**
+- `cancel_event`
+- `make_next_repeats`
+- `repeat_day`
+- `set_ends_at`
+- `set_series_id`
+- `refuse_change_after_cancel`
+- `refuse_answer_after_cancel`
+- `reset_plus_ones`
+
+Also new: the `app_config` keys `repeat_every_max` and `plus_ones_max`, and the `pg_cron` job `make_next_repeats`. No tables, tabs or screens were renamed.
 
 ## Known bugs and rough edges
+
+- **A cancelled event can't be edited,** so a host can't set Repeats to Never on a cancelled last event. The series ends only once the next event is made and edited.
+- **"I'm in" and wish lists on a cancelled event's Secret Santa are still accepted.** The host's setup steps and the draw are refused.
+- **Home doesn't refresh on a tab switch.** After a cancel, Up next is stale until a pull down, as Sprint 2's rule has it.
+- **An event page that is open as its day ends** turns into the past page only on its next rebuild.
+- **The chip's 44 pt reach** (`lib/core/widgets/layout/tap_slop.dart`) wins over any other tappable thing inside that square in the same card. Nothing on Home sits that close today, but a later card could. The reach also isn't in the chip's screen-reader bounds.
+- **Realtime's first connection** after the local stack starts can miss a change for a few seconds. On a phone the join signal's re-read covers it. Realtime on real networks, and the cron job firing by itself, are only seen on phones and on live.
+- **Existing live events get `time_zone` UTC** when the migration is pushed. That only moves when their day ends.
+- **Pressing a chip** scales it to 0.95, words included: Motion 11's shared press, as before.
 
 ## Done-when checks
 
@@ -91,4 +160,27 @@ Caleb runs these on the release build, with two phones: Phone A an iPhone, Phone
    4. Up next waiting on you does the same in its own card.
 9. **Sizes (both phones).** Set the largest text size in Settings. Create event with its Repeats sheet, an event page with Bringing anyone, the guest list and the Past page read fully, with nothing cut off, on the smaller phone too.
 
+## Checks, Nov 30
+
+- `python3 scripts/check_all.py` and `flutter analyze`: clean.
+- `flutter test` in parts: `test/features` 2,041 passed, 8 skipped; `test/core` 792; the rest 46. The `system_tz` tests run per zone in CI.
+- Local-stack Flutter tests: the live-answers and weekly-repeat tests pass. Realtime's first connect after a fresh start can time out once, then passes.
+- `supabase test db`: 1,386 passed. `db lint` and `db advisors --type security`: no issues.
+- Native: `flutter build apk --debug` and `flutter build ios --simulator --debug` build.
+- Not run: real phones, and live.
+
+## Where work resumes
+
+On `sprint-5/events`, in its pull request:
+
+1. Caleb answers decisions 12 to 31 (25 and 30 are questions) and approves the eight new names.
+2. Push the migration to live on Caleb's word (`supabase db push --remote --dry-run`, then without it). `pg_cron` must be enabled on live, and Realtime on for the project.
+3. Caleb runs "Steps on real phones", merges, and marks the sprint done if they pass.
+
 ## Where the next sprint picks up
+
+Sprint 6 · Pushes and the bell (week of Dec 7):
+
+1. Check the start-early errands first: Apple enrolment with a push key, and a Firebase project. Without them, Sprint 7 swaps places with Sprint 6.
+2. Restate Sprint 6's entry (`/sprint 6`). Before splitting the screens across builders, set their names and interfaces first.
+3. Bring back the words Sprint 5 marked "Sprint 6: cancel told", and the guest list's Nudge.
