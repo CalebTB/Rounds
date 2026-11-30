@@ -10,7 +10,9 @@ import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/bringing_anyone.dart';
 import 'package:rounds/features/events/events_failure.dart';
+import 'package:rounds/features/events/events_screen.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/home/up_next_card.dart';
 
 import '../../support/app_harness.dart';
 import 'event_test_kit.dart';
@@ -140,16 +142,29 @@ void main() {
     expect(stepperOf(tester).value, 0);
   });
 
-  testWidgets('a friend\'s guests count on the Events tab\'s card', (
-    tester,
-  ) async {
+  testWidgets('a friend\'s guests count on Home\'s Up next and on the '
+      'Events tab\'s card', (tester) async {
     final world = EventWorld(alex);
     final id = world.friendsgiving();
     world.events.putAnswer(id, jordan.id, RsvpResponse.going, guests: 2);
     await world.pump(tester);
+    // Up next counts the guests too (Sprint 5).
+    expect(
+      find.descendant(
+        of: find.byType(UpNextCard),
+        matching: find.text(strings.eventGoingCount(3)),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(tabBarLabel(strings.tabEvents));
     await tester.pumpAndSettle();
-    expect(find.textContaining(strings.eventGoingCount(3)), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(EventsScreen),
+        matching: find.textContaining(strings.eventGoingCount(3)),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a step that doesn\'t save goes back and says so; Retry sends '

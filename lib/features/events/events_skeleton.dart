@@ -57,7 +57,9 @@ class EventsSkeleton extends StatelessWidget {
                             padding: EdgeInsets.only(
                               top: i == 0 ? 0 : AppSpacing.space2,
                             ),
-                            child: AppCard(child: _SkeletonCardBody(index: i)),
+                            child: AppCard(
+                              child: EventCardSkeletonBody(index: i),
+                            ),
                           ),
                       ],
                     ),
@@ -114,9 +116,11 @@ class _SkeletonHeading extends StatelessWidget {
 }
 
 /// A card's content on its way: the tile's block and a block for the
-/// title's line and the details', held at the size of a real card.
-class _SkeletonCardBody extends StatelessWidget {
-  const _SkeletonCardBody({required this.index});
+/// title's line and the details', held at the size of a real card. The
+/// Events tab's, and Coming up's on Home. [index] picks the blocks'
+/// widths, so cards one under another differ.
+class EventCardSkeletonBody extends StatelessWidget {
+  const EventCardSkeletonBody({super.key, required this.index});
 
   final int index;
 

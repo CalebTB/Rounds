@@ -2600,5 +2600,266 @@
   "guestsLoadingLabel": "Loading who’s coming",
   "@guestsLoadingLabel": {
     "description": "Guest list: what a screen reader says once while the skeleton shows."
+  },
+  "eventsViewLabel": "Which events",
+  "@eventsViewLabel": {
+    "description": "Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label)."
+  },
+  "eventsViewUpcoming": "Upcoming",
+  "@eventsViewUpcoming": {
+    "description": "Events tab: the switch's option for the events still to come (MvpEvents)."
+  },
+  "eventsViewPast": "Past",
+  "@eventsViewPast": {
+    "description": "Events tab: the switch's option for the events whose day is over (MvpEventsPast)."
+  },
+  "eventsPastWent": "{count} went",
+  "@eventsPastWent": {
+    "description": "Events tab, Past: a past event's line under its title, everyone who said Going with the guests they brought (MvpEventsPast: 8 went). Left out when nobody went. Also what a screen reader says for Who came's faces.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "eventsPastEmptyTitle": "Nothing past yet",
+  "@eventsPastEmptyTitle": {
+    "description": "Events tab, Past, with no event over yet: the empty state's heading. No board draws it (EmptyState README: a past-events list with no past drops the button and says when something will show up)."
+  },
+  "eventsPastEmptyMessage": "Events show up here once their day is over.",
+  "@eventsPastEmptyMessage": {
+    "description": "Events tab, Past, with no event over yet: the empty state's line, saying when something will show up."
+  },
+  "pastEventChip": "Past",
+  "@pastEventChip": {
+    "description": "Past event: the chip over the title (MvpEventPast)."
+  },
+  "pastEventDayAndPlace": "{day} · {place}",
+  "@pastEventDayAndPlace": {
+    "description": "Past event: the line under the title, the event's day on this phone's calendar and its place (MvpEventPast: Sat, Oct 17 · Sam’s backyard), in the phone's region's order.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Oct 17"
+      },
+      "place": {
+        "type": "String",
+        "example": "Sam’s backyard"
+      }
+    }
+  },
+  "pastEventDayAndPlaceOfYear": "{day} · {place}",
+  "@pastEventDayAndPlaceOfYear": {
+    "description": "Past event: the same line for an event in an earlier year, with its year, so it can't be taken for this year's.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMEd",
+        "example": "Sat, Oct 17, 2025"
+      },
+      "place": {
+        "type": "String",
+        "example": "Sam’s backyard"
+      }
+    }
+  },
+  "pastEventDayOfYear": "{day}",
+  "@pastEventDayOfYear": {
+    "description": "Past event: the line under the title for an event in an earlier year with no place.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMEd",
+        "example": "Sat, Oct 17, 2025"
+      }
+    }
+  },
+  "pastEventWentCount": "{count}",
+  "@pastEventWentCount": {
+    "description": "Past event: the number on the went stat (MvpEventPast: 8), everyone who said Going with their guests.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "pastEventWent": "went",
+  "@pastEventWent": {
+    "description": "Past event: the word under the went stat's number (MvpEventPast)."
+  },
+  "pastEventWhoCame": "Who came",
+  "@pastEventWhoCame": {
+    "description": "Past event: the heading of the card with the faces and names of everyone who went (MvpEventPast)."
+  },
+  "pastEventCameOne": "{first}",
+  "@pastEventCameOne": {
+    "description": "Past event, Who came: one person went.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      }
+    }
+  },
+  "pastEventCameTwo": "{first} and {second}",
+  "@pastEventCameTwo": {
+    "description": "Past event, Who came: two people went.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "pastEventCameThree": "{first}, {second} and {third}",
+  "@pastEventCameThree": {
+    "description": "Past event, Who came: three people went.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "pastEventCameFour": "{first}, {second}, {third} and {fourth}",
+  "@pastEventCameFour": {
+    "description": "Past event, Who came: four people went.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "fourth": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pastEventCameOneMore": "{first} and {count} more",
+  "@pastEventCameOneMore": {
+    "description": "Past event, Who came: one person named and the rest counted, guests included.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pastEventCameTwoMore": "{first}, {second} and {count} more",
+  "@pastEventCameTwoMore": {
+    "description": "Past event, Who came: two people named and the rest counted, guests included.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pastEventCameThreeMore": "{first}, {second}, {third} and {count} more",
+  "@pastEventCameThreeMore": {
+    "description": "Past event, Who came: three people named and the rest counted, guests included.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "pastEventCameFourMore": "{first}, {second}, {third}, {fourth} and {count} more",
+  "@pastEventCameFourMore": {
+    "description": "Past event, Who came: four named and the rest counted, guests included (MvpEventPast: You, Sam, Jordan, Priya and 4 more).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "fourth": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "pastEventNobodyCame": "Nobody said they were going.",
+  "@pastEventNobodyCame": {
+    "description": "Past event, Who came, when nobody had said Going. No board draws it."
+  },
+  "pastEventDoItAgain": "Do it again",
+  "@pastEventDoItAgain": {
+    "description": "Past event: the button that opens Create event filled in from this one, but for its day and time (MvpEventPast; Sprint 5, decision 11)."
+  },
+  "homeComingUp": "Coming up",
+  "@homeComingUp": {
+    "description": "Home: the heading over the events after Up next (MvpHome)."
+  },
+  "homeSeeAll": "See all",
+  "@homeSeeAll": {
+    "description": "Home: Coming up's link to the Events tab (MvpHome)."
+  },
+  "homeRsvpCant": "Can’t",
+  "@homeRsvpCant": {
+    "description": "Home: the third RSVP choice inside an event card, shortened to fit the card (MvpHome, Motion 5). Its chip once answered reads Can’t go."
+  },
+  "homeChangeRsvp": "Change your RSVP",
+  "@homeChangeRsvp": {
+    "description": "Home: what a screen reader says for your answer's chip on an event card, which opens the three choices again (MvpHome's aria-label)."
   }
 }

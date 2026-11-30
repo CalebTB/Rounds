@@ -8,6 +8,7 @@ import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../events/event_copy.dart';
 import '../events/events_providers.dart';
 import 'close_event_form.dart';
 import 'event_form.dart';
@@ -23,8 +24,15 @@ import 'event_form_page.dart';
 /// event's page opens (decision 6) on the tab Create was opened from, Home
 /// or Events, so its back button goes back there. Cancel closes it, asking
 /// first once something is typed (decision 22).
+///
+/// Do it again opens it filled in from a past event ([copyOf]): its name,
+/// place, address and note, with the day and time to pick (Sprint 5,
+/// decision 11). Then the keyboard waits, and Cancel asks first only once
+/// something has changed.
 class NewEventScreen extends ConsumerStatefulWidget {
-  const NewEventScreen({super.key});
+  const NewEventScreen({super.key, this.copyOf});
+
+  final EventCopy? copyOf;
 
   @override
   ConsumerState<NewEventScreen> createState() => _NewEventScreenState();
@@ -55,6 +63,7 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
         body: EventFormPage(
           key: _page,
           target: NewEventIn(groupId),
+          copyOf: widget.copyOf,
           label: groupName == null
               ? strings.eventFormSend
               : strings.eventFormSendTo(groupName),

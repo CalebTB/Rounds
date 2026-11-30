@@ -22,7 +22,10 @@ enum AppChipTone {
 }
 
 /// A word or two of status on a tinted pill. Chips report; they are not
-/// buttons, except the Reply chip on an event card.
+/// buttons, except on an event card on Home, where your answer's chip
+/// opens the RSVP choices again (set 2's build notes, "tapping the chip
+/// reopens the choices"; MvpHome and Motion 5 draw it as a button). The
+/// Chip README's one tappable chip, Reply, is the same case.
 ///
 /// Standard chips are at least `chip-md` tall in `label`; [compact] ones
 /// `chip-sm` in `caption-strong`. Your own Going (and Paid) adds a check, so
@@ -36,8 +39,7 @@ class AppChip extends StatelessWidget {
     this.compact = false,
     this.showCheck = false,
     this.onTap,
-  }) : tag = false,
-       assert(onTap == null || tone == AppChipTone.needsYou);
+  }) : tag = false;
 
   /// A tag that names an event's type above its title: compact, `micro`,
   /// uppercase.
@@ -56,7 +58,8 @@ class AppChip extends StatelessWidget {
   final bool showCheck;
   final bool tag;
 
-  /// Only the Reply chip may be tapped, to open the RSVP choices.
+  /// Only a chip on an event card may be tapped, to open the RSVP
+  /// choices. It gets a `tap-min` target.
   final VoidCallback? onTap;
 
   @override

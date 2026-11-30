@@ -78,6 +78,7 @@ class FakeEventsRepository implements EventsRepository {
   final drawn = <String>{};
 
   Object? upcomingError;
+  Object? pastError;
   Object? hasAnyError;
   Object? eventError;
   EventsFailure? createFailure;
@@ -93,6 +94,7 @@ class FakeEventsRepository implements EventsRepository {
   /// What was asked, in order.
   final upcomingAsked = <({String groupId, DateTime now})>[];
   final hasAnyAsked = <String>[];
+  final pastAsked = <({String groupId, DateTime now, int limit})>[];
   final eventsAsked = <String>[];
   final created =
       <
@@ -262,6 +264,25 @@ class FakeEventsRepository implements EventsRepository {
         if (stored.event.groupId == groupId && !stored.event.isPastAt(now))
           stored.detail,
     ];
+  }
+
+  @override
+  Future<List<EventDetail>> past(
+    String groupId,
+    DateTime now, {
+    required int limit,
+  }) async {
+    pastAsked.add((groupId: groupId, now: now, limit: limit));
+    await hold?.future;
+    final failure = pastError;
+    if (failure != null) throw failure;
+    if (groupOf(_me()) != groupId) return [];
+    final over = [
+      for (final stored in _events.values)
+        if (stored.event.groupId == groupId && stored.event.isPastAt(now))
+          stored.detail,
+    ]..sort((a, b) => b.event.endsAt.compareTo(a.event.endsAt));
+    return over.take(limit).toList();
   }
 
   @override

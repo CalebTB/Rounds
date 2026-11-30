@@ -97,7 +97,7 @@ void main() {
     world.answers(id, {alex: RsvpResponse.going, sam: RsvpResponse.maybe});
     await world.pump(tester);
     await openEvent(tester, id);
-    expect(find.byType(AppChoice<RsvpResponse>), findsOneWidget);
+    expect(onEvent(find.byType(AppChoice<RsvpResponse>)), findsOneWidget);
 
     await openCancelFromMenu(tester);
     await confirmAndSeeToast(tester);

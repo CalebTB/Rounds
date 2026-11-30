@@ -56,6 +56,25 @@ class SupabaseEventsRepository implements EventsRepository {
         return [for (final row in rows) _detail(row)];
       });
 
+  /// Over: `ends_at` at or before [now] (decision 8), the latest ended
+  /// first, at most [limit].
+  @override
+  Future<List<EventDetail>> past(
+    String groupId,
+    DateTime now, {
+    required int limit,
+  }) => _call(() async {
+    final rows = await _client
+        .from(_events)
+        .select(_eventColumns)
+        .eq('group_id', groupId)
+        .lte('ends_at', now.toUtc().toIso8601String())
+        .order('ends_at', ascending: false)
+        .order('id', ascending: true)
+        .limit(limit);
+    return [for (final row in rows) _detail(row)];
+  });
+
   @override
   Future<bool> hasAnyEvent(String groupId) => _call(() async {
     final rows = await _client

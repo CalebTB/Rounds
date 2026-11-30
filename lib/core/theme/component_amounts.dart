@@ -110,6 +110,12 @@ abstract final class ComponentAmounts {
   /// the track's `space-1` padding the whole control is past `tap-min`.
   static const double choiceSegmentMin = AppSizes.buttonMd - AppSpacing.space1;
 
+  /// A choice's segment inside an event card on Home (MvpHome and Motion
+  /// 5's Home card, `min-height: calc(var(--button-sm) + var(--space-1))`):
+  /// with the track's `space-1` padding the whole control is `tap-min`.
+  static const double cardChoiceSegmentMin =
+      AppSizes.buttonSm + AppSpacing.space1;
+
   /// A view switch's track holds its thumb this far in (KitControls and
   /// MvpCreateRepeatsCustom, `padding: 3px`).
   static const double viewSwitchInset = 3;

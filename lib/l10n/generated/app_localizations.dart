@@ -2804,6 +2804,184 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading who’s coming'**
   String get guestsLoadingLabel;
+
+  /// Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'Which events'**
+  String get eventsViewLabel;
+
+  /// Events tab: the switch's option for the events still to come (MvpEvents).
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get eventsViewUpcoming;
+
+  /// Events tab: the switch's option for the events whose day is over (MvpEventsPast).
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get eventsViewPast;
+
+  /// Events tab, Past: a past event's line under its title, everyone who said Going with the guests they brought (MvpEventsPast: 8 went). Left out when nobody went. Also what a screen reader says for Who came's faces.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} went'**
+  String eventsPastWent(int count);
+
+  /// Events tab, Past, with no event over yet: the empty state's heading. No board draws it (EmptyState README: a past-events list with no past drops the button and says when something will show up).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing past yet'**
+  String get eventsPastEmptyTitle;
+
+  /// Events tab, Past, with no event over yet: the empty state's line, saying when something will show up.
+  ///
+  /// In en, this message translates to:
+  /// **'Events show up here once their day is over.'**
+  String get eventsPastEmptyMessage;
+
+  /// Past event: the chip over the title (MvpEventPast).
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get pastEventChip;
+
+  /// Past event: the line under the title, the event's day on this phone's calendar and its place (MvpEventPast: Sat, Oct 17 · Sam’s backyard), in the phone's region's order.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {place}'**
+  String pastEventDayAndPlace(DateTime day, String place);
+
+  /// Past event: the same line for an event in an earlier year, with its year, so it can't be taken for this year's.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {place}'**
+  String pastEventDayAndPlaceOfYear(DateTime day, String place);
+
+  /// Past event: the line under the title for an event in an earlier year with no place.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pastEventDayOfYear(DateTime day);
+
+  /// Past event: the number on the went stat (MvpEventPast: 8), everyone who said Going with their guests.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String pastEventWentCount(int count);
+
+  /// Past event: the word under the went stat's number (MvpEventPast).
+  ///
+  /// In en, this message translates to:
+  /// **'went'**
+  String get pastEventWent;
+
+  /// Past event: the heading of the card with the faces and names of everyone who went (MvpEventPast).
+  ///
+  /// In en, this message translates to:
+  /// **'Who came'**
+  String get pastEventWhoCame;
+
+  /// Past event, Who came: one person went.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}'**
+  String pastEventCameOne(String first);
+
+  /// Past event, Who came: two people went.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String pastEventCameTwo(String first, String second);
+
+  /// Past event, Who came: three people went.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second} and {third}'**
+  String pastEventCameThree(String first, String second, String third);
+
+  /// Past event, Who came: four people went.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}, {third} and {fourth}'**
+  String pastEventCameFour(
+    String first,
+    String second,
+    String third,
+    String fourth,
+  );
+
+  /// Past event, Who came: one person named and the rest counted, guests included.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {count} more'**
+  String pastEventCameOneMore(String first, int count);
+
+  /// Past event, Who came: two people named and the rest counted, guests included.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second} and {count} more'**
+  String pastEventCameTwoMore(String first, String second, int count);
+
+  /// Past event, Who came: three people named and the rest counted, guests included.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}, {third} and {count} more'**
+  String pastEventCameThreeMore(
+    String first,
+    String second,
+    String third,
+    int count,
+  );
+
+  /// Past event, Who came: four named and the rest counted, guests included (MvpEventPast: You, Sam, Jordan, Priya and 4 more).
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}, {third}, {fourth} and {count} more'**
+  String pastEventCameFourMore(
+    String first,
+    String second,
+    String third,
+    String fourth,
+    int count,
+  );
+
+  /// Past event, Who came, when nobody had said Going. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody said they were going.'**
+  String get pastEventNobodyCame;
+
+  /// Past event: the button that opens Create event filled in from this one, but for its day and time (MvpEventPast; Sprint 5, decision 11).
+  ///
+  /// In en, this message translates to:
+  /// **'Do it again'**
+  String get pastEventDoItAgain;
+
+  /// Home: the heading over the events after Up next (MvpHome).
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get homeComingUp;
+
+  /// Home: Coming up's link to the Events tab (MvpHome).
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// Home: the third RSVP choice inside an event card, shortened to fit the card (MvpHome, Motion 5). Its chip once answered reads Can’t go.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t'**
+  String get homeRsvpCant;
+
+  /// Home: what a screen reader says for your answer's chip on an event card, which opens the three choices again (MvpHome's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'Change your RSVP'**
+  String get homeChangeRsvp;
 }
 
 class _AppLocalizationsDelegate

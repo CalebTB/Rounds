@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/auth_providers.dart';
 import '../../core/calendar/calendar_providers.dart';
+import '../../core/clock/clock_provider.dart';
+import '../../core/clock/phone_today.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/setup/setup_gate.dart';
@@ -30,10 +32,14 @@ import 'event_skeleton.dart';
 import 'event_tab.dart';
 import 'event_view.dart';
 import 'event_when_words.dart';
+import 'past_event_page.dart';
+import 'past_event_words.dart';
 
 /// Event detail (MvpEvent): the single-scroll page with Who's coming and
-/// your RSVP under it, inside the tab it was opened from, keeping the tab
-/// bar. Back names that tab. More opens the host's menu, with Edit event,
+/// your RSVP under it, or, once its day is over, the past event's page
+/// with who came and Do it again and no More (MvpEventPast; Sprint 5,
+/// decision 8), read from the clock as it builds; inside the tab it was
+/// opened from, keeping the tab bar. Back names that tab. More opens the host's menu, with Edit event,
 /// Add to calendar and Cancel event (Sprint 2, decision 11; MvpEventMenu;
 /// Sprint 5), or a member's, with Add to calendar. A cancelled event has
 /// no More (MvpEventCancelled). Share invite waits for the invite link.
@@ -102,7 +108,10 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final picked = ref.watch(eventAnswerProvider(eventId));
     final zone = ref.watch(phoneTimeZoneProvider);
+    final now = ref.watch(clockProvider).now();
     final event = detail.value?.event;
+    // Over and not cancelled: the past event's page (MvpEventPast).
+    final past = event != null && !event.isCancelled && event.isPastAt(now);
     final detailFailed = detail.hasError && !detail.hasValue;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = detailFailed || crewFailed;
@@ -119,7 +128,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
             parentTitle: tab.title(strings),
             onBack: () => _back(tab),
             actions: [
-              if (event != null && !event.isCancelled)
+              if (event != null && !event.isCancelled && !past)
                 AppIconButton(
                   icon: AppIcons.more,
                   semanticLabel: strings.eventMoreOptions,
@@ -152,6 +161,20 @@ class _EventScreenState extends ConsumerState<EventScreen>
                   ? 0
                   : picked?.guests ?? shown.guestsOf(personId),
             );
+            final riseAfter = _riseAfter ??=
+                AppDurations.durationFast * (1 - _sinceOpened.value);
+            if (past) {
+              return PastEventPage(
+                view: view,
+                line: strings.pastEventLine(
+                  view.event,
+                  zone,
+                  PhoneToday.of(ref.read(clockProvider), zone).day,
+                ),
+                opening: widget.opening,
+                riseAfter: riseAfter,
+              );
+            }
             return EventPage(
               view: view,
               when: strings.eventWhen(
@@ -160,8 +183,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                 twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
               ),
               opening: widget.opening,
-              riseAfter: _riseAfter ??=
-                  AppDurations.durationFast * (1 - _sinceOpened.value),
+              riseAfter: riseAfter,
             );
           },
           loading: (context) => const EventSkeleton(),

@@ -89,6 +89,7 @@ class EventCardBody extends StatelessWidget {
     required this.going,
     required this.upNext,
     this.cancelledLine,
+    this.chip,
   });
 
   final EventSummary summary;
@@ -97,6 +98,10 @@ class EventCardBody extends StatelessWidget {
   final int going;
   final bool upNext;
   final String? cancelledLine;
+
+  /// In place of the answer's chip, as Home's cards give one that opens
+  /// the choices again; a cancelled event keeps its Cancelled chip.
+  final Widget? chip;
 
   @override
   Widget build(BuildContext context) {
@@ -163,7 +168,7 @@ class EventCardBody extends StatelessWidget {
         text: words,
         end: cancelled
             ? AppChip(label: strings.eventChipCancelled, compact: true)
-            : AnswerChip(answer: summary.myAnswer),
+            : chip ?? AnswerChip(answer: summary.myAnswer),
       ),
     );
   }

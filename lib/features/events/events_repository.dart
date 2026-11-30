@@ -22,6 +22,22 @@ abstract interface class EventsRepository {
   /// Throws an [EventsFailure]: notFound (signed out) or unreachable.
   Future<List<EventDetail>> upcoming(String groupId, DateTime now);
 
+  /// The group's events that are over at [now]: those whose day has ended
+  /// in their own zone (`ends_at` at or before [now], decision 8),
+  /// cancelled ones included, each with every answer. The [limit] most
+  /// recently ended, newest first; anything older isn't read.
+  ///
+  /// `pastEventsProvider` puts them in the order they happened on this
+  /// phone, newest first. A group the caller can't see reads as having
+  /// none.
+  ///
+  /// Throws an [EventsFailure]: notFound (signed out) or unreachable.
+  Future<List<EventDetail>> past(
+    String groupId,
+    DateTime now, {
+    required int limit,
+  });
+
   /// Whether the group has any event at all, past ones included: Home's
   /// steps leave once the first one exists. False for a group the caller
   /// can't see.

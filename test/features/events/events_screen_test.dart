@@ -16,6 +16,7 @@ import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/events_failure.dart';
 import 'package:rounds/features/events/events_screen.dart';
 import 'package:rounds/features/events/events_skeleton.dart';
+import 'package:rounds/features/events/events_view.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 
 import '../../support/app_harness.dart';
@@ -311,7 +312,8 @@ void main() {
   });
 
   testWidgets('the "+" opens Create event; it and your avatar are the top '
-      'bar\'s two buttons, with no Upcoming | Past switch', (tester) async {
+      'bar\'s two buttons, and the Upcoming | Past switch sits under the bar, '
+      'on Upcoming (Sprint 5)', (tester) async {
     final semantics = tester.ensureSemantics();
     await boardWorld().openEvents(tester);
     final bar = find.descendant(
@@ -324,8 +326,14 @@ void main() {
       tester.widget<AppIconButton>(plus).semanticLabel,
       strings.eventsNewEvent,
     );
-    expect(find.text('Upcoming'), findsNothing);
-    expect(find.text('Past'), findsNothing);
+    expect(find.descendant(of: bar, matching: find.text('Past')), findsNothing);
+    final views = find.byType(AppViewSwitch<EventsView>);
+    expect(views, findsOneWidget);
+    expect(
+      tester.widget<AppViewSwitch<EventsView>>(views).picked,
+      EventsView.upcoming,
+    );
+    expect(tester.getRect(views).top, greaterThan(tester.getRect(bar).bottom));
 
     await tester.tap(plus);
     await tester.pumpAndSettle();

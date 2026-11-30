@@ -47,6 +47,11 @@ class AppChoiceOption<T> {
 /// (MvpSanta): the track is `bg` instead of `surface`, so it still reads
 /// as a track on the card's `surface` (SegmentedControl README, Choice).
 ///
+/// [tight] is the RSVP inside an event card on Home (MvpHome, Motion 5's
+/// Home card): the `bg` track with `radius-sm`, as the SegmentedControl
+/// README has a choice inside a card, its segments `radius-xs` and at
+/// least `cardChoiceSegmentMin` tall, so the whole is still `tap-min`.
+///
 /// [ticks] puts a check before the picked option's words, as "Are you
 /// in?" draws it (MvpSantaIn, MvpSantaEvent and MvpSantaInEdit); it rises
 /// in with the plum (`ChoiceTickLabel`). The RSVP has none (MvpEvent,
@@ -64,6 +69,7 @@ class AppChoice<T> extends StatefulWidget {
     required this.onPicked,
     required this.semanticLabel,
     this.inCard = false,
+    this.tight = false,
     this.ticks = false,
   });
 
@@ -72,6 +78,7 @@ class AppChoice<T> extends StatefulWidget {
   final ValueChanged<T> onPicked;
   final String semanticLabel;
   final bool inCard;
+  final bool tight;
   final bool ticks;
 
   @override
@@ -179,6 +186,10 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
           picked: option.value == widget.picked,
           fills: crossfade,
           ticks: widget.ticks,
+          fillRadius: widget.tight ? AppRadii.radiusXs : AppRadii.radiusSm,
+          minHeight: widget.tight
+              ? ComponentAmounts.cardChoiceSegmentMin
+              : ComponentAmounts.choiceSegmentMin,
           onTap: () => _pick(option.value),
         ),
     ];
@@ -189,8 +200,10 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
       label: widget.semanticLabel,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: widget.inCard ? c.bg : c.surface,
-          borderRadius: BorderRadius.circular(AppRadii.radiusMd),
+          color: widget.inCard || widget.tight ? c.bg : c.surface,
+          borderRadius: BorderRadius.circular(
+            widget.tight ? AppRadii.radiusSm : AppRadii.radiusMd,
+          ),
           border: Border.all(color: c.outline),
         ),
         child: AnimatedBuilder(
@@ -201,7 +214,7 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
             pillOpacity: crossfade ? 0 : _shown,
             pillScale: _scale,
             pillColor: c.plum,
-            pillRadius: AppRadii.radiusSm,
+            pillRadius: widget.tight ? AppRadii.radiusXs : AppRadii.radiusSm,
             padding: AppSpacing.space1,
             gap: AppSpacing.space1,
             options: options,

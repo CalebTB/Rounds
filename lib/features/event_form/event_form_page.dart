@@ -12,6 +12,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../events/event_copy.dart';
 import '../events/event_draft.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
@@ -55,6 +56,7 @@ class EventFormPage extends ConsumerStatefulWidget {
     required this.hint,
     required this.onSaved,
     this.from,
+    this.copyOf,
     this.onNotYours,
     this.onCancelledMeanwhile,
     this.onCancelEvent,
@@ -66,6 +68,10 @@ class EventFormPage extends ConsumerStatefulWidget {
   /// What the form opens with: Edit's event as this phone's clock reads
   /// it. Null for an empty form. Read once, when the page opens.
   final EventDraft? from;
+
+  /// What Do it again opens Create with: a past event's name, place,
+  /// address and note, with no day or time. Null otherwise. Read once.
+  final EventCopy? copyOf;
 
   /// The main button's label and its working label.
   final String label;
@@ -122,6 +128,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       zoneName: () => ref.read(phoneZoneNameProvider).read(),
       ids: ref.read(idMakerProvider),
       from: widget.from,
+      copyOf: widget.copyOf,
     );
   }
 
@@ -288,7 +295,8 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
               limits: limits,
               nameFocus: _nameFocus,
               noteFocus: _noteFocus,
-              nameKeyboardFirst: _form.isNew,
+              // Do it again's name is filled in: the day is what's left.
+              nameKeyboardFirst: _form.isNew && widget.copyOf == null,
               onNameNext: _openDay,
               onOpenDay: _openDay,
               onOpenTime: _openTime,

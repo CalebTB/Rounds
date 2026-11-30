@@ -10,8 +10,10 @@ import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/features/event/guests_screen.dart';
 import 'package:rounds/features/events/events_screen.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/home/up_next_card.dart';
 
 import '../../support/app_harness.dart';
+
 import 'event_test_kit.dart';
 
 /// [finder] on the Events tab's own screen.
@@ -101,9 +103,37 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(tabBarLabel(strings.tabHome));
+    // Crew shows no events: nothing listens to the group's answers.
+    await tester.tap(tabBarLabel(strings.tabCrew));
     await tester.pumpAndSettle();
     expect(world.events.listening, isNot(contains('group:${world.groupId}')));
+  });
+
+  testWidgets('Home listens too while it shows, and Up next keeps its count '
+      '(Sprint 5)', (tester) async {
+    final world = EventWorld(alex);
+    final id = world.friendsgiving();
+    world.answers(id, {jordan: RsvpResponse.going});
+    await world.pump(tester);
+    expect(world.events.listening, contains('group:${world.groupId}'));
+    final upNext = find.byType(UpNextCard);
+    expect(
+      find.descendant(
+        of: upNext,
+        matching: find.text(strings.eventGoingCount(1)),
+      ),
+      findsOneWidget,
+    );
+
+    world.events.answerLive(id, riley.id, RsvpResponse.going, guests: 1);
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: upNext,
+        matching: find.text(strings.eventGoingCount(3)),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('with no live answers the page still refreshes when pulled '

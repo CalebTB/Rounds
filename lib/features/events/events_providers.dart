@@ -48,6 +48,37 @@ final upcomingEventsProvider = FutureProvider.autoDispose
       return [for (final event in events) EventSummary.of(event, personId)];
     }, retry: noAutomaticRetry);
 
+/// How many past events the Past view reads: the most recently ended. A
+/// group meeting every week fills it in about a year; older ones aren't
+/// shown (Sprint 5).
+const pastEventsShown = 50;
+
+/// The group's past events, by the group's id: those whose day is over
+/// (`ends_at`, decision 8), the [pastEventsShown] that ended last, newest
+/// first in the order they happened on this phone (`phoneOrder`, turned
+/// round). Cancelled ones stay, struck through. Each carries the signed-in
+/// person's own answer, the counts and who went.
+///
+/// Read from the clock when it loads, as [upcomingEventsProvider] is, so
+/// an event whose day ends while the tab is open moves here the next time
+/// both are read: a pull down, the app back at the front, or the phone's
+/// midnight (`freshnessProvider`). Refreshed and shown while it refreshes
+/// as [upcomingEventsProvider] is.
+final pastEventsProvider = FutureProvider.autoDispose
+    .family<List<EventSummary>, String>((ref, groupId) async {
+      final personId = ref.watch(
+        currentPersonProvider.select((person) => person?.id),
+      );
+      final zone = ref.watch(phoneTimeZoneProvider);
+      final now = ref.watch(clockProvider).now();
+      final repository = ref.watch(eventsRepositoryProvider);
+      final order = phoneOrder(zone);
+      final events = [
+        ...await repository.past(groupId, now, limit: pastEventsShown),
+      ]..sort((a, b) => order(b.event, a.event));
+      return [for (final event in events) EventSummary.of(event, personId)];
+    }, retry: noAutomaticRetry);
+
 /// Whether the group has any event at all, past ones included, by the
 /// group's id. Home's new-group steps leave once it is true; with no
 /// upcoming event left Home shows "No plans yet" instead (decision 9).

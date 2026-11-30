@@ -1,7 +1,8 @@
 // Home once events come in (MvpHome, MvpHomeLoading, MvpHomeError): the
 // new group's steps until the first event exists, then the soonest event
-// as Up next, and "No plans yet" once every event is over (Sprint 2,
-// decision 9), on fake repositories through the real app.
+// as Up next with the next ones under Coming up (Sprint 5), and "No plans
+// yet" once every event is over (Sprint 2, decision 9), on fake
+// repositories through the real app.
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +55,13 @@ EventsWorld friendsgiving({RsvpResponse? samSays = RsvpResponse.going}) {
 
 final upNext = find.byType(UpNextCard);
 
+/// Up next's words, without the choices under them.
+final upNextBody = find.byType(UpNextCardBody);
+
+/// Up next's text [text].
+Finder inUpNext(String text) =>
+    find.descendant(of: upNext, matching: find.text(text));
+
 AppChip upNextChip(WidgetTester tester) => tester.widget<AppChip>(
   find.descendant(of: upNext, matching: find.byType(AppChip)),
 );
@@ -66,9 +74,9 @@ Future<void> pullDown(WidgetTester tester, Finder from) async {
 void main() {
   setUpAll(loadRoboto);
 
-  testWidgets('with an event coming, Home is Up next alone: the large coral '
-      'tile, the title, the time and place, who is going and your answer '
-      '(MvpHome)', (tester) async {
+  testWidgets('with events coming, Home is Up next: the large coral tile, '
+      'the title, the time and place, who is going and your answer '
+      '(MvpHome), with the next one under Coming up', (tester) async {
     final semantics = tester.ensureSemantics();
     await friendsgiving().pump(tester);
 
@@ -77,8 +85,9 @@ void main() {
     expect(onHome('Friendsgiving'), findsOneWidget);
     expect(onHome('5 PM · Jordan’s place'), findsOneWidget);
     expect(onHome('3 going'), findsOneWidget);
-    // Only the soonest: Coming up and the rest wait for their sprints.
-    expect(onHome('Pizza + Mario Kart'), findsNothing);
+    // The later one is under Coming up, not in Up next (Sprint 5).
+    expect(onHome('Pizza + Mario Kart'), findsOneWidget);
+    expect(inUpNext('Pizza + Mario Kart'), findsNothing);
 
     // The new group's card and steps are gone.
     expect(onHome(strings.homeNewGetStarted), findsNothing);
@@ -109,8 +118,12 @@ void main() {
       (strings.eventChipGoing, AppChipTone.positive, false, true),
     );
 
-    // It is heard as one button, the day first.
-    final heard = tester.getSemantics(upNext).getSemanticsData();
+    // Its words are heard as one button, the day first.
+    final heard = tester
+        .getSemantics(
+          find.descendant(of: upNext, matching: find.byType(MergeSemantics)),
+        )
+        .getSemanticsData();
     expect(heard.label, startsWith('Saturday, November 28\n'));
     expect(heard.label, contains('Friendsgiving'));
     expect(heard.label, contains('3 going'));
@@ -148,8 +161,8 @@ void main() {
     );
   });
 
-  testWidgets('waiting on you, the chip reads Reply, with no choices inside '
-      'the card (decision 7)', (tester) async {
+  testWidgets('waiting on you, the chip reads Reply, not tapped, with the '
+      'three choices inside the card (Sprint 5)', (tester) async {
     await friendsgiving(samSays: null).pump(tester);
     final chip = upNextChip(tester);
     expect(
@@ -165,9 +178,15 @@ void main() {
           .state,
       DateTileState.upNext,
     );
-    // The three choices inside the card wait (Sprint 2's "Not yet").
-    expect(find.byType(AppChoice), findsNothing);
-    expect(onHome(strings.eventRsvpMaybe), findsNothing);
+    // The three choices inside the card, nothing picked.
+    final choice = find.descendant(
+      of: upNext,
+      matching: find.byType(AppChoice<RsvpResponse>),
+    );
+    expect(choice, findsOneWidget);
+    expect(tester.widget<AppChoice<RsvpResponse>>(choice).picked, isNull);
+    expect(inUpNext(strings.eventRsvpMaybe), findsOneWidget);
+    expect(inUpNext(strings.homeRsvpCant), findsOneWidget);
   });
 
   testWidgets('Maybe and Can\'t go show as chips too', (tester) async {
@@ -195,7 +214,7 @@ void main() {
     expect(find.byType(UpNextFooter), findsNothing);
     final words = [
       for (final t in tester.widgetList<Text>(
-        find.descendant(of: upNext, matching: find.byType(Text)),
+        find.descendant(of: upNextBody, matching: find.byType(Text)),
       ))
         t.data,
     ];
@@ -207,6 +226,7 @@ void main() {
       '4',
     ]);
     final card = tester.getRect(upNext);
+    final body = tester.getRect(upNextBody);
     final chip = tester.getRect(
       find.descendant(of: upNext, matching: find.byType(AppChip)),
     );
@@ -220,7 +240,16 @@ void main() {
     expect(card.right - chip.right, closeTo(AppSpacing.space4, 0.5));
     expect(chip.left, greaterThan(title.left));
     expect(chip.bottom, lessThanOrEqualTo(tile.bottom));
-    expect(card.bottom - tile.bottom, closeTo(AppSpacing.space4, 0.5));
+    expect(body.bottom, closeTo(tile.bottom, 0.5));
+    // Waiting on you: the choices under it, then the card's edge.
+    final choice = tester.getRect(
+      find.descendant(
+        of: upNext,
+        matching: find.byType(AppChoice<RsvpResponse>),
+      ),
+    );
+    expect(choice.top - tile.bottom, closeTo(AppSpacing.space4, 0.5));
+    expect(card.bottom - choice.bottom, closeTo(AppSpacing.space4, 0.5));
   });
 
   testWidgets('once someone is going, the footer with the faces and "N '
@@ -250,9 +279,9 @@ void main() {
       ..add('Dinner', central(december(2), 19))
       ..add('Day trip', StartsOn(december(2)), place: 'The coast');
     await world.pump(tester);
-    expect(onHome('Day trip'), findsOneWidget);
-    expect(onHome('The coast'), findsOneWidget);
-    expect(onHome('Dinner'), findsNothing);
+    expect(inUpNext('Day trip'), findsOneWidget);
+    expect(inUpNext('The coast'), findsOneWidget);
+    expect(inUpNext('Dinner'), findsNothing);
   });
 
   testWidgets('a phone set to Eastern shows 9 PM for an event made at 8 PM '
@@ -313,8 +342,8 @@ void main() {
     await world.pump(tester);
     world.add('Breakfast', central(saturday, 13));
     await pullDown(tester, upNext);
-    expect(onHome('Breakfast'), findsOneWidget);
-    expect(onHome('Friendsgiving'), findsNothing);
+    expect(inUpNext('Breakfast'), findsOneWidget);
+    expect(inUpNext('Friendsgiving'), findsNothing);
   });
 
   testWidgets('a failed pull down keeps Up next and says so', (tester) async {
