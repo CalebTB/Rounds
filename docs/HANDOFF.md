@@ -5,44 +5,44 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 3 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 4 · Sign-in for real,** finished in code on Nov 29, on `sprint-4/sign-in`, in a draft pull request for Caleb. Built:
-    - real email-code sign-in behind the same `AuthService`, with Apple and Google sign-in as groundwork switched off;
-    - Motion 4's code entry (`AppCodeEntry`);
-    - Welcome, Sign in and Log in, Check your email and "You've been signed out";
-    - Open mail app;
-    - the reviewer's password path;
-    - "Sign in as" kept out of release builds, checked by `scripts/check_release_guards.py`;
-    - the invite-code guess limit (`invite_code_attempts`, RD014).
+  - Bootstrap and Sprints 0 to 4 are merged to `main`. Their notes are in `docs/sprints/`.
+  - **Sprint 5 · Events and Home, finished,** finished in code on Nov 30, on `sprint-5/events`, for a pull request to Caleb. Built:
+    - Repeats on Create and Edit, with Custom;
+    - the next event in a repeat, made on the server by `pg_cron`;
+    - Bringing anyone, the guest list, and counts with guests that update live;
+    - Cancel event, the cancelled page and card;
+    - Directions and Add to calendar;
+    - the Past view and the past event page with Do it again;
+    - Home in full: Coming up and the RSVP inside the card.
 
-    `docs/sprints/sprint-4.md` has the details, its 24 decisions and the steps on real phones.
-  - The live project (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and Sprint 2's migrations. **Sprint 3's and Sprint 4's aren't there yet:** they go with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`.
-- **Current sprint:** Sprint 4, waiting on Caleb. Its last run, Nov 29:
-  - **Local tests:**
-    - `supabase test db` 1,074;
-    - the local-stack Flutter tests 51, 14 of them new;
-    - the sign-in, core, home and widget tests run while building.
-  - **Checks:** analyze, names, references, Dart rules and release guards clean; `selftest.py` 77 of 77.
-  - **Native builds:** Android debug and release and the iOS simulator build compile.
-  - **Simulator:** walked on the iPhone 17 against the local stack. It found four bugs, all fixed and rechecked: the status bar after Welcome, the address breaking at a dot, fast typing after a wrong code, and errors off-screen at the largest text. Not walked: "You've been signed out", Open mail app and Reduce Motion.
-  - **Not yet:** real phones. CI's full suite runs on the pull request.
-- **Sprints 1, 2 and 3:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-4.md`. The one before is `docs/sprints/sprint-3.md`.
+    `docs/sprints/sprint-5.md` has the details, its 31 decisions (12 to 31 waiting on Caleb) and the steps on real phones.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and Sprint 2's migrations only (checked Nov 30). Sprint 3's, Sprint 4's and Sprint 5's go with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`. Sprint 5's needs `pg_cron` and Realtime on live.
+- **Current sprint:** Sprint 5, waiting on Caleb. Its last run, Nov 30:
+  - **Database:** `supabase test db` 1,386 (312 new); `db lint` and the security advisors clean; `/rls-audit` passes.
+  - **Flutter:** every test folder on fakes, 2,879 passed, run in parts; the local-stack live-answers and weekly-repeat tests pass.
+  - **Checks:** analyze, names, references, Dart rules and release guards clean.
+  - **Native builds:** the Android debug and iOS simulator builds compile.
+  - **Not yet:** real phones, and live.
+- **Sprints 1 to 4:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-5.md`. The one before is `docs/sprints/sprint-4.md`.
 
 ## Next three tasks
 
 1. **Caleb's part on paper:**
-   - add the `invite_code_attempts` row to the claude.ai spec, to match the repo's copy (added Nov 29), so the next refresh keeps it;
-   - approve the new words;
-   - pick where Sign in again goes;
-   - give the bundle ID, the Apple enrolment, the domain and sender, and who's on Android.
-2. **Live and the builds:**
-   - set the bundle ID;
-   - make the live changes in the Sprint 4 note's "Before the phones", each on Caleb's word: migrations, sign-ups, SMTP, code timing, both email templates, the reviewer's account;
-   - upload to TestFlight, and Play's internal track if needed.
-3. **Caleb runs "Steps on real phones"** in `docs/sprints/sprint-4.md`, removes the test people from live (step 11), merges the pull request, and marks Sprints 3 and 4 done if their steps pass. Then the fix days.
+   - answer Sprint 5's decisions 12 to 31, two of which are questions: may the Chip README let your answer's chip be tapped (25), and should `NSContactsUsageDescription` go (30)?
+   - approve the eight new server function names (the note's "Names added or changed").
+2. **Live:** push Sprints 3, 4 and 5's migrations on Caleb's word, with `pg_cron` and Realtime on, and Sprint 4's "Before the phones" list.
+3. **Caleb runs "Steps on real phones"** in `docs/sprints/sprint-5.md`, merges the pull request, and marks the sprints done whose steps pass. Then Sprint 6 · Pushes and the bell, once Apple's push key and a Firebase project exist (the plan's "Start early").
 
 ## Open questions
+
+From Sprint 5 (each is in `docs/sprints/sprint-5.md`):
+
+- **Decisions 12 to 31** were made while building, each to keep or change.
+- **The tappable answer chip** against the Chip README (decision 25).
+- **`NSContactsUsageDescription`**, which the calendar plugin never uses (decision 30).
+- **A cancelled event can't be edited,** so its series can't be ended from it. Is that fine?
+- **"I'm in" and wish lists still work on a cancelled event's Secret Santa.** Should they be refused too?
 
 From Sprint 4 (each is in `docs/sprints/sprint-4.md`):
 
@@ -188,10 +188,40 @@ From Sprint 4: decisions 1 to 24 in `docs/sprints/sprint-4.md`. The ones a later
 - **The local stack:** `supabase/.temp/rest-version` pins a PostgREST image that doesn't exist. Move it aside for `supabase start` and resets, then put it back. The local-stack tests send six emails a run, against 30 an hour.
 - **Apple's reviewer** is the address in `REVIEWER_EMAIL` at build time. It signs in with a password set on live. The password is never in the repo.
 
+From Sprint 5: decisions 1 to 31 in `docs/sprints/sprint-5.md`. The ones a later sprint must know:
+
+- **An event is past when `ends_at <= now`** (decision 8). The server sets `ends_at` as midnight after the event's local day in `time_zone`. Read Upcoming and Past by it, never by the start.
+- **`update_event` replaces everything:** send the repeat and the zone on every edit, or the repeat becomes Never.
+- **Cancel is a status.** RD015 `event_cancelled` refuses answers, edits and Secret Santa setup on a cancelled event. The next free code is RD016.
+- **The next event in a series** is made by `make_next_repeats` on `pg_cron` every 15 minutes. Nobody but the owner can run it, and tests call it with a chosen `at`.
+- **Live answers** come from Realtime on `rsvps` through `LiveAnswers` and `SupabaseAnswerChanges`. A screen listens inside `WhileShown`, which stops while it's hidden or the app is in the background. A change only signals; the screen reads again.
+- **Maps and calendar** go through `MapsOpener` (`lib/core/maps/`) and `CalendarAdder` (`lib/core/calendar/`). The phone's time-zone name comes through `PhoneZoneName`.
+- **Shared from Sprint 5:** `AppStepper`, `AppViewSwitch`, `Unfold`, `TapSlop`/`TapSlopScope` (a 44 pt reach that doesn't grow the layout), and `AppChip`'s `landing` and `easesTone`.
+- **Parallel builders:** set the names and interfaces first, then run the builders in parallel worktrees and merge them (Caleb, Nov 30).
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
 
+- **Sprint plan, Sprint 5 (Sprint 5's note):**
+  - how a series works and what a cancel does to one (decisions 1 and 2);
+  - cancel refused after the draw (3);
+  - Cancel in both More and Edit (9);
+  - past means the day is over (8);
+  - Add to calendar through the phone's own screen (10);
+  - Do it again's fill (11 and 26).
+- **Build notes, set 3:**
+  - the cancel words wait for pushes, chat and the bring list (5, 15);
+  - start time only (6);
+  - iPhone's maps sheet and Android's long-press copy (7, 24);
+  - Coming up shows 2 (20).
+- **Design system, from Sprint 5:**
+  - Chip README: your answer's chip can be tapped (25);
+  - Motion 5's chip pop scales the pill, not the words (29);
+  - Motion 19's stepper starts at 1 (13);
+  - `MvpEditCancel` has no close button (16);
+  - the Repeats tile's tick room (28);
+  - no board draws a member's More menu, a cancelled Up next, a cancelled past event or an empty Past (17 to 19, 23).
 - **Spec, data model (Sprint 4, decision 19):** add `invite_code_attempts`, as the repo's copy now has it.
 - **Sprint plan, Sprint 4 (Sprint 4's note):**
   - the words say "code" until Sprint 13 (decision 1);
