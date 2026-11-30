@@ -13,7 +13,9 @@
 //   3. "An RSVP saves at once, survives a restart, and can be changed."
 //      Jordan's app is opened from scratch again after each answer.
 //   4. "Only the person who made the event sees Edit." Sam's page has
-//      More, and Edit event in it; nobody else's has More.
+//      More, and Edit event in it. Since Sprint 5 everyone's page has
+//      More, for Add to calendar; a member's menu has no Edit event
+//      (event_screen_test.dart).
 //
 // Sam makes the swap from Home's Start, on iPhone's wheels and on
 // Android's own pickers. The clock is set (noon on Saturday, Nov 28 in
@@ -221,14 +223,15 @@ void expectTheSwapStored(FriendPhones server) {
 }
 
 /// On a member's event page for the swap: the time on their phone, Sam as
-/// host, and no More.
+/// host, and a More with no Edit event in it (event_screen_test.dart opens a
+/// member's).
 void expectMembersPage(String time) {
   expect(onEvent(find.text(swap)), findsOneWidget);
   expect(onEvent(find.text('Sat, Dec 19 · $time')), findsOneWidget);
   expect(onEvent(find.text(strings.eventHostedBy('Sam'))), findsOneWidget);
   expect(onEvent(find.text(strings.eventYoureHosting)), findsNothing);
-  expect(moreButton, findsNothing);
-  expect(onEvent(find.byType(AppIconButton)), findsNothing);
+  expect(moreButton, findsOneWidget);
+  expect(find.text(strings.eventMenuEdit), findsNothing);
 }
 
 /// Jordan's phone opened from scratch: Up next shows his answer as its
@@ -302,7 +305,7 @@ void main() {
       expect(server.events.created, hasLength(1));
 
       // Line 1 and 2: each phone on Central still shows no plans, until a
-      // pull down brings the swap in, at 8 PM. Line 4: none has More.
+      // pull down brings the swap in, at 8 PM. Line 4: none has Edit.
       for (final phone in centrals) {
         final who = phone.person.firstName;
         await server.show(tester, phone);

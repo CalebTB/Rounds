@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
 import '../../features/event/event_screen.dart';
+import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
@@ -46,7 +47,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabHome,
     currentIcon: AppIcons.tabHomeCurrent,
     root: (_) => const HomeScreen(),
-    routes: [_eventPage(), _santaPage()],
+    routes: [_eventPage(), _santaPage(), _guestsPage()],
   ),
   AppTab(
     path: AppRoutes.events,
@@ -54,7 +55,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabEvents,
     currentIcon: AppIcons.tabEventsCurrent,
     root: (_) => const EventsScreen(),
-    routes: [_eventPage(), _santaPage()],
+    routes: [_eventPage(), _santaPage(), _guestsPage()],
   ),
   AppTab(
     path: AppRoutes.crew,
@@ -80,6 +81,18 @@ GoRoute _eventPage() => GoRoute(
   pageBuilder: (context, state) => pushPage(
     state,
     EventScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+);
+
+/// An event's guest list, pushed inside Home or Events beside the event
+/// page it opens from, keeping the tab bar (`AppRoutes.guestsOn`). A
+/// sibling of the event page, as the Secret Santa is, so an event page a
+/// card opened (Motion 14) stays under it.
+GoRoute _guestsPage() => GoRoute(
+  path: AppRoutes.guestsPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    GuestsScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
 );
 

@@ -27,10 +27,27 @@ extension EventWhenWords on AppLocalizations {
   /// The host's More menu's line: "Sat, Nov 28 · You're hosting", the day
   /// on this phone's calendar (MvpEventMenu).
   String eventMenuLine(EventStart start, PhoneTimeZone zone) =>
-      eventMenuSubtitle(switch (start) {
+      eventMenuSubtitle(_menuDay(start, zone));
+
+  /// A member's More menu's line: "Sat, Nov 28 · Hosted by Jordan", or the
+  /// day alone once the host has left the group ([hostName] null).
+  String eventMemberMenuLine(
+    EventStart start,
+    PhoneTimeZone zone, {
+    required String? hostName,
+  }) {
+    final day = _menuDay(start, zone);
+    return hostName == null
+        ? eventMenuSubtitleDay(day)
+        : eventMenuSubtitleHostedBy(day, hostName);
+  }
+
+  /// The event's day on this phone's calendar, as a reading to format.
+  static DateTime _menuDay(EventStart start, PhoneTimeZone zone) =>
+      switch (start) {
         StartsAt(:final moment) => zone.wallClock(moment),
         StartsOn(:final day) => day.toDateTime(),
-      });
+      };
 
   /// A time on the phone's clock, as the phone is set: "5 PM" on the hour
   /// and "5:30 PM" past it, as the boards write times, or "17:00" on a

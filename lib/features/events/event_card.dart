@@ -31,7 +31,7 @@ class EventCard extends StatelessWidget {
   final CalendarDay today;
   final PhoneTimeZone zone;
 
-  /// How many of the group's members are going (`goingMembers`).
+  /// How many are going, guests included (`goingHeadcount`).
   final int going;
 
   /// Whether it is the soonest event, the one coral tile on the screen.

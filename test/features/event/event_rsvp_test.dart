@@ -86,6 +86,7 @@ void main() {
       eventId: id,
       personId: alex.id,
       response: RsvpResponse.going,
+      guests: null,
     ));
     // You lead the faces, and the counts already count you.
     await tester.pumpAndSettle();

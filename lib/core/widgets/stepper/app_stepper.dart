@@ -19,6 +19,11 @@ import '../motion/tick_in.dart';
 /// the label's widest word wouldn't fit beside the buttons, as at the
 /// largest text on a small phone, they go under it (`TextAndEnd`).
 ///
+/// On a page rather than a sheet ([onPage]), as the event page's "Bringing
+/// anyone?" draws it (MvpEvent), the box is `surface` and the buttons
+/// `fill`. A [note] goes under the label in `footnote` and `text-muted`,
+/// and [valueLabel] shows in place of the bare number, as "+2".
+///
 /// A screen reader hears it as one adjustable control named [label], its
 /// value [value] (or [spokenValue]), swiped up and down to change it; the
 /// two buttons are there too, named [fewerLabel] and [moreLabel].
@@ -33,6 +38,9 @@ class AppStepper extends StatelessWidget {
     required this.fewerLabel,
     required this.moreLabel,
     this.spokenValue,
+    this.note,
+    this.valueLabel,
+    this.onPage = false,
   });
 
   final String label;
@@ -43,6 +51,9 @@ class AppStepper extends StatelessWidget {
   final String fewerLabel;
   final String moreLabel;
   final String? spokenValue;
+  final String? note;
+  final String? valueLabel;
+  final bool onPage;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +73,7 @@ class AppStepper extends StatelessWidget {
       onDecrease: canFewer ? fewer : null,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: c.bg,
+          color: onPage ? c.surface : c.bg,
           border: Border.all(color: c.outline),
           borderRadius: BorderRadius.circular(AppRadii.radiusMd),
         ),
@@ -81,9 +92,22 @@ class AppStepper extends StatelessWidget {
               endMaxShare: null,
               beside: AppSpacing.space2,
               text: ExcludeSemantics(
-                child: Text(
-                  label,
-                  style: AppTextStyles.body.copyWith(color: c.text),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      label,
+                      style: AppTextStyles.body.copyWith(color: c.text),
+                    ),
+                    if (note case final note?)
+                      Text(
+                        note,
+                        style: AppTextStyles.footnote.copyWith(
+                          color: c.textMuted,
+                        ),
+                      ),
+                  ],
                 ),
               ),
               end: Row(
@@ -93,7 +117,7 @@ class AppStepper extends StatelessWidget {
                   AppIconButton(
                     icon: AppIcons.minus,
                     semanticLabel: fewerLabel,
-                    raised: true,
+                    raised: !onPage,
                     onPressed: canFewer ? fewer : null,
                   ),
                   ConstrainedBox(
@@ -104,7 +128,7 @@ class AppStepper extends StatelessWidget {
                       child: TickIn(
                         value: value,
                         child: Text(
-                          '$value',
+                          valueLabel ?? '$value',
                           textAlign: TextAlign.center,
                           style: AppTextStyles.bodyStrong.copyWith(
                             color: c.text,
@@ -116,7 +140,7 @@ class AppStepper extends StatelessWidget {
                   AppIconButton(
                     icon: AppIcons.plus,
                     semanticLabel: moreLabel,
-                    raised: true,
+                    raised: !onPage,
                     onPressed: canMore ? more : null,
                   ),
                 ],

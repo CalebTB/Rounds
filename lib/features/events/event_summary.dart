@@ -5,8 +5,8 @@ import 'event_detail.dart';
 import 'rsvp_response.dart';
 
 /// An event as the Events tab and Home's Up next card show it: the event,
-/// your own answer, how many gave each answer, and who is going, for the
-/// faces.
+/// your own answer, how many gave each answer, who is going, for the
+/// faces, and the guests they bring.
 @immutable
 class EventSummary {
   const EventSummary({
@@ -16,6 +16,7 @@ class EventSummary {
     required this.maybeCount,
     required this.noCount,
     required this.goingIds,
+    this.guests = const {},
   });
 
   /// [detail] as [personId] sees it in a list.
@@ -26,6 +27,7 @@ class EventSummary {
     maybeCount: detail.count(RsvpResponse.maybe),
     noCount: detail.count(RsvpResponse.no),
     goingIds: detail.idsAnswering(RsvpResponse.going),
+    guests: detail.guests,
   );
 
   final Event event;
@@ -42,6 +44,10 @@ class EventSummary {
   /// first. [goingCount] of them.
   final List<String> goingIds;
 
+  /// How many guests each person going brings, by the person's id; someone
+  /// bringing none has no entry (`EventDetail.guests`).
+  final Map<String, int> guests;
+
   @override
   bool operator ==(Object other) =>
       other is EventSummary &&
@@ -50,7 +56,8 @@ class EventSummary {
       other.goingCount == goingCount &&
       other.maybeCount == maybeCount &&
       other.noCount == noCount &&
-      listEquals(other.goingIds, goingIds);
+      listEquals(other.goingIds, goingIds) &&
+      mapEquals(other.guests, guests);
 
   @override
   int get hashCode => Object.hash(
@@ -60,6 +67,9 @@ class EventSummary {
     maybeCount,
     noCount,
     Object.hashAll(goingIds),
+    Object.hashAllUnordered([
+      for (final entry in guests.entries) Object.hash(entry.key, entry.value),
+    ]),
   );
 
   @override

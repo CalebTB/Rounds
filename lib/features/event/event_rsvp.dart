@@ -12,7 +12,8 @@ import 'event_answer_controller.dart';
 /// a problem toast says so, with Retry, which sends the same answer again
 /// (decision 4; ErrorState README, "An action fails (RSVP, pay, send)").
 ///
-/// "Bringing anyone?" waits for plus-ones (Sprint 2's "Not yet").
+/// "Bringing anyone?" sits under it while you're going (`BringingAnyone`,
+/// on the event page).
 class EventRsvp extends ConsumerWidget {
   const EventRsvp({super.key, required this.eventId, required this.answer});
 

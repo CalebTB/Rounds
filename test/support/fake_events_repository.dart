@@ -38,6 +38,11 @@ import 'fake_limits_repository.dart';
 /// [answerHold] is set only answers do, so a test can see an answer that is
 /// still saving while the page reads freely. [clock] stamps when an event
 /// was made.
+///
+/// Answers carry guests as the server keeps them: 0 for anything but
+/// going, and a number past `limits.plusOnesMax` refused (23514). Live
+/// answers ([answerChanges], [groupAnswerChanges]) are heard only when a
+/// test says so with [announce], and [listening] says who is listening.
 class FakeEventsRepository implements EventsRepository {
   FakeEventsRepository({
     required this.caller,
@@ -96,7 +101,15 @@ class FakeEventsRepository implements EventsRepository {
   final updated = <({String eventId, EventDraft draft, String? zoneName})>[];
   final cancelled = <String>[];
   final answered =
-      <({String eventId, String personId, RsvpResponse response})>[];
+      <
+        ({String eventId, String personId, RsvpResponse response, int? guests})
+      >[];
+
+  /// Who listens live now: an event's id for each [answerChanges], and
+  /// `group:<id>` for each [groupAnswerChanges].
+  final listening = <String>[];
+
+  final _announced = StreamController<String>.broadcast();
 
   final _events = <String, _FakeEvent>{};
   var _made = 0;
@@ -150,11 +163,69 @@ class FakeEventsRepository implements EventsRepository {
   }
 
   /// Puts [personId]'s answer in place, as a friend answering on another
-  /// phone would. It becomes the latest answer.
-  void putAnswer(String eventId, String personId, RsvpResponse response) {
-    _events[eventId]!.answers
+  /// phone would, with [guests] when going. It becomes the latest answer.
+  void putAnswer(
+    String eventId,
+    String personId,
+    RsvpResponse response, {
+    int? guests,
+  }) {
+    final stored = _events[eventId]!;
+    stored.answers
       ..remove(personId)
       ..[personId] = response;
+    if (response != RsvpResponse.going) {
+      stored.guests.remove(personId);
+    } else if (guests != null) {
+      if (guests == 0) {
+        stored.guests.remove(personId);
+      } else {
+        stored.guests[personId] = guests;
+      }
+    }
+  }
+
+  /// Tells everyone listening live to [eventId], and to its group, that an
+  /// answer changed, as Realtime does after a friend answers.
+  void announce(String eventId) => _announced.add(eventId);
+
+  /// [putAnswer], then [announce]: a friend answering on their own phone
+  /// while this one listens.
+  void answerLive(
+    String eventId,
+    String personId,
+    RsvpResponse response, {
+    int? guests,
+  }) {
+    putAnswer(eventId, personId, response, guests: guests);
+    announce(eventId);
+  }
+
+  /// The guests each person brings to the event with [id], as stored now.
+  Map<String, int> guestsTo(String id) => Map.of(_events[id]!.guests);
+
+  @override
+  Stream<void> answerChanges(String eventId) =>
+      _listen(eventId, (id) => id == eventId);
+
+  @override
+  Stream<void> groupAnswerChanges(String groupId) =>
+      _listen('group:$groupId', (id) => _events[id]?.event.groupId == groupId);
+
+  Stream<void> _listen(String who, bool Function(String eventId) hears) {
+    StreamSubscription<String>? heard;
+    late final StreamController<void> out;
+    out = StreamController<void>(
+      onListen: () {
+        listening.add(who);
+        heard = _announced.stream.where(hears).listen((_) => out.add(null));
+      },
+      onCancel: () async {
+        listening.remove(who);
+        await heard?.cancel();
+      },
+    );
+    return out.stream;
   }
 
   /// Cancels the event as [hostId] would on their own phone.
@@ -336,8 +407,14 @@ class FakeEventsRepository implements EventsRepository {
     String eventId, {
     required String personId,
     required RsvpResponse response,
+    int? guests,
   }) async {
-    answered.add((eventId: eventId, personId: personId, response: response));
+    answered.add((
+      eventId: eventId,
+      personId: personId,
+      response: response,
+      guests: guests,
+    ));
     await hold?.future;
     await answerHold?.future;
     final failure = answerFailure;
@@ -348,7 +425,10 @@ class FakeEventsRepository implements EventsRepository {
     }
     // The access rules take an answer from its own person only.
     if (personId != me) throw const EventsFailure(EventsProblem.notFound);
-    putAnswer(eventId, personId, response);
+    if (guests != null && (guests < 0 || guests > limits.plusOnesMax)) {
+      throw const EventsFailure(EventsProblem.refused);
+    }
+    putAnswer(eventId, personId, response, guests: guests);
   }
 
   /// The event, when [me] is in its group; as on the server, anyone else
@@ -390,5 +470,12 @@ class _FakeEvent {
   /// By person, in the order they were last given.
   final answers = <String, RsvpResponse>{};
 
-  EventDetail get detail => EventDetail(event: event, answers: Map.of(answers));
+  /// By person, for those going with guests.
+  final guests = <String, int>{};
+
+  EventDetail get detail => EventDetail(
+    event: event,
+    answers: Map.of(answers),
+    guests: Map.of(guests),
+  );
 }

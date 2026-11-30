@@ -10,11 +10,13 @@ import 'event_start.dart';
 import 'events_failure.dart';
 import 'events_repository.dart';
 import 'rsvp_response.dart';
+import 'supabase_answer_changes.dart';
 
 /// The events in `events`, their answers in `rsvps` and the Secret Santa
 /// switch in `secret_santa`, and the server functions `create_event` and
 /// `update_event`, which save an event and its Secret Santa row together
-/// (decision 15), and `cancel_event`.
+/// (decision 15), and `cancel_event`. Answers are heard live through
+/// Realtime (`SupabaseAnswerChanges`).
 ///
 /// Every read names its columns (Sprint 1's lesson from `profiles`), and
 /// an event is read with its answers and its Secret Santa row embedded, in
@@ -26,9 +28,11 @@ import 'rsvp_response.dart';
 /// on such a read with one whose code is the HTTP status (`401`, `403`)
 /// and whose message is the server's whole answer, so its SQLSTATE is lost.
 class SupabaseEventsRepository implements EventsRepository {
-  SupabaseEventsRepository(this._client);
+  SupabaseEventsRepository(this._client)
+    : _changes = SupabaseAnswerChanges(_client);
 
   final SupabaseClient _client;
+  final SupabaseAnswerChanges _changes;
 
   static const _events = 'events';
   static const _rsvps = 'rsvps';
@@ -114,19 +118,30 @@ class SupabaseEventsRepository implements EventsRepository {
   );
 
   /// One row per person and event: a first answer inserts it, a changed
-  /// one updates it. The server sets `updated_at`.
+  /// one updates it, with the guests in the same write when given; an
+  /// upsert changes only the columns it sends, so no guests keeps theirs.
+  /// The server sets `updated_at`, and the guests to 0 for any answer but
+  /// going.
   @override
   Future<void> answer(
     String eventId, {
     required String personId,
     required RsvpResponse response,
+    int? guests,
   }) => _call(() async {
     await _client.from(_rsvps).upsert({
       'event_id': eventId,
       'user_id': personId,
       'response': response.wireName,
+      'plus_ones': ?guests,
     }, onConflict: 'event_id,user_id');
   });
+
+  @override
+  Stream<void> answerChanges(String eventId) => _changes.forEvent(eventId);
+
+  @override
+  Stream<void> groupAnswerChanges(String groupId) => _changes.forGroup(groupId);
 
   /// Every field both server functions take, all of them each time: an
   /// update replaces every field, so a cleared time or place is sent as

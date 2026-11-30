@@ -2594,6 +2594,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who was coming'**
   String get eventWhoWasComing;
+
+  /// Event page: the guests row under your RSVP, shown while you're going (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing anyone?'**
+  String get eventBringingAnyone;
+
+  /// Event page: the guests row's line with no guests (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Just you for now.'**
+  String get eventBringingJustYou;
+
+  /// Event page: the guests row's line with guests (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You and 1 guest.} other{You and {count} guests.}}'**
+  String eventBringingGuests(int count);
+
+  /// Event page: the number between the guests row's buttons, "0" or "+2" (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0} other{+{count}}}'**
+  String eventBringingValue(int count);
+
+  /// Event page: what a screen reader hears as the guests row's value.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No guests} =1{1 guest} other{{count} guests}}'**
+  String eventBringingSpoken(int count);
+
+  /// Event page: the guests row's minus button, for a screen reader (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'One fewer guest'**
+  String get eventBringingFewer;
+
+  /// Event page: the guests row's plus button, for a screen reader (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'One more guest'**
+  String get eventBringingMore;
+
+  /// Event page: the problem toast when a change to your guests doesn't save. The number goes back; Retry sends it again. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your guests. Check your connection and try again.'**
+  String get eventBringingFailed;
+
+  /// Event page: Who's coming's link to the guest list (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get eventSeeAll;
+
+  /// Event page: the link at the end of the place line, which opens the maps chooser (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get eventDirections;
+
+  /// Event page: what a screen reader hears after the place line and after Directions: tapping either offers the maps apps.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a maps app'**
+  String get eventAddressHint;
+
+  /// Event page: the toast after Copy address, or after a long press on the address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied'**
+  String get eventAddressCopied;
+
+  /// iPhone's maps chooser: the choice that copies the address (decision 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get eventMapsCopyAddress;
+
+  /// iPhone's maps chooser: the button that closes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get eventMapsCancel;
+
+  /// iPhone's maps chooser: Apple's maps app, by its own name.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Maps'**
+  String get eventMapsAppleMaps;
+
+  /// iPhone's maps chooser: Google's maps app, by its own name.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps'**
+  String get eventMapsGoogleMaps;
+
+  /// iPhone's maps chooser: Waze, by its own name.
+  ///
+  /// In en, this message translates to:
+  /// **'Waze'**
+  String get eventMapsWaze;
+
+  /// Event page: the toast when no maps app opened the address, as on an Android phone with none. The address is put on the clipboard instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open a maps app, so the address is copied.'**
+  String get eventMapsFailed;
+
+  /// The event's More menu: opens the phone's own add-event screen, filled in (MvpEventMenu; decision 10).
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get eventMenuAddToCalendar;
+
+  /// The toast when the phone's add-event screen didn't open, or calendar access is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open your calendar.'**
+  String get eventCalendarFailed;
+
+  /// The location sent to the phone's calendar: the place's name, then its address.
+  ///
+  /// In en, this message translates to:
+  /// **'{place}, {address}'**
+  String eventCalendarPlace(String place, String address);
+
+  /// A member's More menu: the line under the event's title. No board draws a member's menu; it follows MvpEventMenu's.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · Hosted by {name}'**
+  String eventMenuSubtitleHostedBy(DateTime day, String name);
+
+  /// A member's More menu once the host has left the group: the day alone.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String eventMenuSubtitleDay(DateTime day);
+
+  /// Guest list: the title (MvpGuests).
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s coming'**
+  String get guestsTitle;
+
+  /// Guest list: the counts under the title when someone brings guests (MvpGuests). Going counts the guests.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} going, {guests, plural, =1{1 of them a guest} other{{guests} of them guests}} · {maybe} maybe · {noReply} no reply'**
+  String guestsCountsWithGuests(int going, int guests, int maybe, int noReply);
+
+  /// Guest list: the first section's heading, shown in capitals (MvpGuests).
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet · {count}'**
+  String guestsNoReplySection(int count);
+
+  /// Guest list: the Going section's heading, shown in capitals. The count includes guests (MvpGuests).
+  ///
+  /// In en, this message translates to:
+  /// **'Going · {count}'**
+  String guestsGoingSection(int count);
+
+  /// Guest list: the Maybe section's heading, shown in capitals (MvpGuests).
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe · {count}'**
+  String guestsMaybeSection(int count);
+
+  /// Guest list: the Can't go section's heading, shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t go · {count}'**
+  String guestsCantGoSection(int count);
+
+  /// Guest list: your own row's name (MvpGuests).
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get guestsYou;
+
+  /// Guest list: the line under the host's name (MvpGuests).
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get guestsHost;
+
+  /// Guest list: the line under someone going with guests (MvpGuests).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+1 guest} other{+{count} guests}}'**
+  String guestsBringing(int count);
+
+  /// Guest list: two parts of a row's line together, such as Host and +1 guest.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} · {second}'**
+  String guestsLineTwo(String first, String second);
+
+  /// Guest list: under someone with no reply yet (MvpGuests). Counted in days on this phone's calendar from when the event was made, or from when they joined if that was later.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Invited today} =1{Invited yesterday} other{Invited {days} days ago}}'**
+  String guestsInvited(int days);
+
+  /// Guest list: what a screen reader says once while the skeleton shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading who’s coming'**
+  String get guestsLoadingLabel;
 }
 
 class _AppLocalizationsDelegate

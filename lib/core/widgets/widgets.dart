@@ -59,6 +59,8 @@ export 'motion/unfold.dart';
 export 'refresh/app_refresh.dart';
 export 'sheet/app_sheet_actions.dart';
 export 'sheet/app_sheet_route.dart' show showAppSheet;
+export 'sheet/phone_action_sheet.dart'
+    show PhoneSheetChoice, showPhoneActionSheet;
 export 'skeleton/held_place.dart';
 export 'skeleton/quiet_start.dart';
 export 'skeleton/skeleton_block.dart';

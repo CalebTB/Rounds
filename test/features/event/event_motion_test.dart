@@ -13,16 +13,23 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/coming_faces.dart';
 import 'package:rounds/features/event/event_page.dart';
 import 'package:rounds/features/event/event_screen.dart';
+import 'package:rounds/features/event/whos_coming_card.dart';
 import 'package:rounds/features/events/events_screen.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 
 import '../../support/app_harness.dart';
 import 'event_test_kit.dart';
 
+/// The counts' tick, under Who's coming.
+Finder get countsTick => find.descendant(
+  of: onEvent(find.byType(WhosComingCard)),
+  matching: find.byType(TickIn),
+);
+
 /// The counts' tick as drawn now: its opacity and how far below its place
 /// it is.
 ({double opacity, double drop}) tickOf(WidgetTester tester) {
-  final tick = onEvent(find.byType(TickIn));
+  final tick = countsTick;
   final opacity = tester
       .widget<Opacity>(
         find.descendant(of: tick, matching: find.byType(Opacity)),
@@ -191,7 +198,7 @@ void main() {
       // a twentieth of its length here (decision 24).
       await tester.tap(onEvent(find.text(strings.eventRsvpGoing)));
       await tester.pump();
-      final tick = onEvent(find.byType(TickIn));
+      final tick = countsTick;
       expect(
         find.descendant(of: tick, matching: find.byType(Transform)),
         findsNothing,

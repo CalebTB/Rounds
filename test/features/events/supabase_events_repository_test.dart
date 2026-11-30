@@ -624,6 +624,35 @@ void main() {
       });
     });
 
+    test('with guests, sends them in the same write as plus_ones; without, '
+        'leaves them out so the row keeps its own', () async {
+      await events.answer(
+        swap,
+        personId: sam,
+        response: RsvpResponse.going,
+        guests: 2,
+      );
+      expect(server.seen.single.body, {
+        'event_id': swap,
+        'user_id': sam,
+        'response': 'going',
+        'plus_ones': 2,
+      });
+    });
+
+    test('guests past the limit are refused (23514)', () async {
+      server.answer = (_) => postgrestError('23514', message: 'x');
+      await expectLater(
+        events.answer(
+          swap,
+          personId: sam,
+          response: RsvpResponse.going,
+          guests: 6,
+        ),
+        failsWith(EventsProblem.refused),
+      );
+    });
+
     test('sends each answer by its stored name', () async {
       for (final response in RsvpResponse.values) {
         await events.answer(swap, personId: sam, response: response);

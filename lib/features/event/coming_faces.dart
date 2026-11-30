@@ -4,8 +4,10 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 
 /// The faces under Who's coming: yours first while you are going, then
-/// everyone else going, up to four and "+N" for the rest (Avatar README,
-/// Stack), ringed in the card's `surface`.
+/// everyone else going, up to four and "+N" for the rest, the [guests]
+/// they bring among them (Avatar README, Stack), ringed in the card's
+/// `surface`. So the faces and the "+N" add up to the going count, as
+/// MvpEvent's "J P S M +4" does "8 going".
 ///
 /// Your face joins as Motion 5 · RSVP pick draws it ("You join Who's
 /// coming"): it pops in from nothing on `easePop` while its place opens at
@@ -26,6 +28,7 @@ class ComingFaces extends StatefulWidget {
     required this.youreGoing,
     required this.others,
     required this.semanticLabel,
+    this.guests = 0,
   });
 
   /// You, as your face shows; null when you aren't among the members.
@@ -35,6 +38,9 @@ class ComingFaces extends StatefulWidget {
   /// Everyone else going, in the order they are shown.
   final List<AvatarPerson> others;
   final String semanticLabel;
+
+  /// The guests everyone going brings, yours included: in the "+N".
+  final int guests;
 
   @override
   State<ComingFaces> createState() => _ComingFacesState();
@@ -131,11 +137,15 @@ class _ComingFacesState extends State<ComingFaces>
     final ring = context.colors.surface;
     final you = widget.you;
     if (you == null) joined = 0;
-    if (joined <= 0 && others.isEmpty) return const SizedBox.shrink();
-    final stack = others.isEmpty
+    final guests = widget.guests;
+    if (joined <= 0 && others.isEmpty && guests == 0) {
+      return const SizedBox.shrink();
+    }
+    final stack = others.isEmpty && guests == 0
         ? null
         : AppAvatarStack(
             people: others,
+            faceless: guests,
             semanticLabel: widget.semanticLabel,
             ring: ring,
           );
@@ -144,7 +154,7 @@ class _ComingFacesState extends State<ComingFaces>
     const box = AvatarSize.sm;
     // Your place, the stack's overlap in from the next face, as wide as
     // the motion has opened it.
-    final share = others.isEmpty
+    final share = stack == null
         ? 1.0
         : (box.box - AppAvatarStack.overlapFor(box)) / box.box;
     final row = Row(

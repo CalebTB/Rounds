@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/calendar/calendar_providers.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/setup/setup_gate.dart';
+import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -15,10 +17,14 @@ import '../crew/crew_providers.dart';
 import '../events/event.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../events/live_answers.dart';
+import '../events/rsvp_response.dart';
 import '../santa/state/santa_providers.dart';
+import 'add_to_calendar_flow.dart';
 import 'cancel_event_flow.dart';
 import 'event_answer_controller.dart';
 import 'event_host_menu.dart';
+import 'event_member_menu.dart';
 import 'event_page.dart';
 import 'event_skeleton.dart';
 import 'event_tab.dart';
@@ -27,10 +33,14 @@ import 'event_when_words.dart';
 
 /// Event detail (MvpEvent): the single-scroll page with Who's coming and
 /// your RSVP under it, inside the tab it was opened from, keeping the tab
-/// bar. Back names that tab. Only the host sees More, which opens their
-/// menu with Edit event and Cancel event (Sprint 2, decision 11;
-/// MvpEventMenu; Sprint 5). A cancelled event has no More
-/// (MvpEventCancelled). Share invite waits for the invite link.
+/// bar. Back names that tab. More opens the host's menu, with Edit event,
+/// Add to calendar and Cancel event (Sprint 2, decision 11; MvpEventMenu;
+/// Sprint 5), or a member's, with Add to calendar. A cancelled event has
+/// no More (MvpEventCancelled). Share invite waits for the invite link.
+///
+/// While it shows, answers are heard live (`liveEventAnswersProvider`,
+/// `WhileShown`): Who's coming's faces and counts follow without a pull
+/// down.
 ///
 /// Its first load shows the skeleton after the quiet wait, and a failed
 /// one, or one still running after 10 seconds, the error state with Try
@@ -97,83 +107,90 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = detailFailed || crewFailed;
 
-    return AppScreen(
-      topBar: RiseIn(
-        order: 1,
-        after: AppDurations.durationFast,
-        rises: false,
-        play: widget.opening,
-        child: AppTopBar.pushed(
-          parentTitle: tab.title(strings),
-          onBack: () => _back(tab),
-          actions: [
-            if (event != null &&
-                event.isHostedBy(personId) &&
-                !event.isCancelled)
-              AppIconButton(
-                icon: AppIcons.more,
-                semanticLabel: strings.eventMoreOptions,
-                onPressed: () => _openMenu(event),
-              ),
-          ],
+    return WhileShown(
+      listen: liveEventAnswersProvider(eventId),
+      child: AppScreen(
+        topBar: RiseIn(
+          order: 1,
+          after: AppDurations.durationFast,
+          rises: false,
+          play: widget.opening,
+          child: AppTopBar.pushed(
+            parentTitle: tab.title(strings),
+            onBack: () => _back(tab),
+            actions: [
+              if (event != null && !event.isCancelled)
+                AppIconButton(
+                  icon: AppIcons.more,
+                  semanticLabel: strings.eventMoreOptions,
+                  onPressed: () => _openMenu(event, personId: personId),
+                ),
+            ],
+          ),
         ),
-      ),
-      body: LoadView(
-        hasContent:
-            detail.hasValue && (crew?.hasValue ?? false) && personId != null,
-        failed: failed,
-        // Once something failed, only its own retry counts as working.
-        working: failed
-            ? (detailFailed && detail.isLoading) ||
-                  (crewFailed && crew.isLoading)
-            : detail.isLoading || (crew?.isLoading ?? false),
-        onRefresh: () => _refresh(groupId),
-        content: (context) {
-          final shown = detail.requireValue;
-          final view = EventView.of(
-            detail: shown,
-            crew: crew!.requireValue,
-            personId: personId!,
-            myAnswer: picked == null
+        body: LoadView(
+          hasContent:
+              detail.hasValue && (crew?.hasValue ?? false) && personId != null,
+          failed: failed,
+          // Once something failed, only its own retry counts as working.
+          working: failed
+              ? (detailFailed && detail.isLoading) ||
+                    (crewFailed && crew.isLoading)
+              : detail.isLoading || (crew?.isLoading ?? false),
+          onRefresh: () => _refresh(groupId),
+          content: (context) {
+            final shown = detail.requireValue;
+            final myAnswer = picked == null
                 ? shown.answerOf(personId)
-                : picked.response,
-          );
-          return EventPage(
-            view: view,
-            when: strings.eventWhen(
-              view.event.start,
-              zone,
-              twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
-            ),
-            opening: widget.opening,
-            riseAfter: _riseAfter ??=
-                AppDurations.durationFast * (1 - _sinceOpened.value),
-          );
-        },
-        loading: (context) => const EventSkeleton(),
-        failure: (context, {required onRetry, required retrying}) =>
-            AppCenteredBody(
-              child: _isNotFound(detail.error)
-                  ? ErrorState.wayBack(
-                      title: strings.eventNotFoundTitle,
-                      message: strings.eventNotFoundMessage,
-                      backLabel: strings.eventNotFoundBack(tab.title(strings)),
-                      onBack: () => _back(tab),
-                    )
-                  : ErrorState(
-                      title: strings.eventLoadFailedTitle,
-                      message: strings.eventLoadFailedMessage,
-                      retrying: retrying,
-                      onRetry: onRetry,
-                    ),
-            ),
-        // Whatever isn't here yet: what failed, or what ran too long.
-        onRetry: () {
-          if (!detail.hasValue) ref.invalidate(eventDetailProvider(eventId));
-          if (groupId != null && !(crew?.hasValue ?? false)) {
-            ref.invalidate(crewGroupProvider(groupId));
-          }
-        },
+                : picked.response;
+            final view = EventView.of(
+              detail: shown,
+              crew: crew!.requireValue,
+              personId: personId!,
+              myAnswer: myAnswer,
+              myGuests: myAnswer != RsvpResponse.going
+                  ? 0
+                  : picked?.guests ?? shown.guestsOf(personId),
+            );
+            return EventPage(
+              view: view,
+              when: strings.eventWhen(
+                view.event.start,
+                zone,
+                twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
+              ),
+              opening: widget.opening,
+              riseAfter: _riseAfter ??=
+                  AppDurations.durationFast * (1 - _sinceOpened.value),
+            );
+          },
+          loading: (context) => const EventSkeleton(),
+          failure: (context, {required onRetry, required retrying}) =>
+              AppCenteredBody(
+                child: _isNotFound(detail.error)
+                    ? ErrorState.wayBack(
+                        title: strings.eventNotFoundTitle,
+                        message: strings.eventNotFoundMessage,
+                        backLabel: strings.eventNotFoundBack(
+                          tab.title(strings),
+                        ),
+                        onBack: () => _back(tab),
+                      )
+                    : ErrorState(
+                        title: strings.eventLoadFailedTitle,
+                        message: strings.eventLoadFailedMessage,
+                        retrying: retrying,
+                        onRetry: onRetry,
+                      ),
+              ),
+          // Whatever isn't here yet: what failed, or what ran too long.
+          onRetry: () {
+            if (!detail.hasValue) ref.invalidate(eventDetailProvider(eventId));
+            if (groupId != null && !(crew?.hasValue ?? false)) {
+              ref.invalidate(crewGroupProvider(groupId));
+            }
+          },
+        ),
       ),
     );
   }
@@ -216,22 +233,49 @@ class _EventScreenState extends ConsumerState<EventScreen>
     }
   }
 
-  /// The host's menu. Edit event opens the create form filled in, full
-  /// screen over the tabs; Cancel event asks first, and says so here once
-  /// it is cancelled.
-  void _openMenu(Event event) {
+  /// The More menu: the host's, or a member's. Edit event opens the
+  /// create form filled in, full screen over the tabs; Add to calendar the
+  /// phone's own add-event screen; Cancel event asks first, and says so
+  /// here once it is cancelled.
+  void _openMenu(Event event, {required String? personId}) {
     final strings = AppLocalizations.of(context);
     final router = GoRouter.of(context);
     final toasts = ToastHost.maybeOf(context);
+    final zone = ref.read(phoneTimeZoneProvider);
+    void addToCalendar() => unawaited(
+      addEventToCalendar(
+        context,
+        calendar: ref.read(calendarAdderProvider),
+        event: event,
+        zone: zone,
+      ),
+    );
+    if (!event.isHostedBy(personId)) {
+      final groupId = ref.read(currentGroupIdProvider);
+      final host = groupId == null
+          ? null
+          : ref.read(crewGroupProvider(groupId)).value?.member(event.creatorId);
+      unawaited(
+        showEventMemberMenu(
+          context,
+          title: event.title,
+          subtitle: strings.eventMemberMenuLine(
+            event.start,
+            zone,
+            hostName: host?.firstName,
+          ),
+          onAddToCalendar: addToCalendar,
+        ),
+      );
+      return;
+    }
     unawaited(
       showEventHostMenu(
         context,
         title: event.title,
-        subtitle: strings.eventMenuLine(
-          event.start,
-          ref.read(phoneTimeZoneProvider),
-        ),
+        subtitle: strings.eventMenuLine(event.start, zone),
         onEdit: () => unawaited(router.push(AppRoutes.editEvent(event.id))),
+        onAddToCalendar: addToCalendar,
         onCancel: () => unawaited(
           askAndCancelEvent(
             context,

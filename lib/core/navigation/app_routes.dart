@@ -80,6 +80,13 @@ abstract final class AppRoutes {
   static String santaOn(String tabRoot, String eventId) =>
       '$tabRoot/$santaSegment/$eventId';
 
+  /// An event's guest list, pushed inside the tab its event page is in,
+  /// [home] or [events], keeping the tab bar ("event detail, guest list
+  /// and past event keep it"), from Who's coming's See all (MvpGuests). Its
+  /// back button reads the event's title.
+  static String guestsOn(String tabRoot, String eventId) =>
+      '$tabRoot/$guestsSegment/$eventId';
+
   /// Your wish list after the draw, pushed over the Secret Santa from its
   /// Your wish list row (MvpSantaMatch).
   static String santaWishOn(String tabRoot, String eventId) =>
@@ -111,6 +118,12 @@ abstract final class AppRoutes {
 
   /// [santaOn]'s path under a tab, for the router.
   static const santaPattern = '$santaSegment/:$eventIdParameter';
+
+  /// The part of [guestsOn] after the tab, before the event's id.
+  static const guestsSegment = 'guests';
+
+  /// [guestsOn]'s path under a tab, for the router.
+  static const guestsPattern = '$guestsSegment/:$eventIdParameter';
 
   /// The last part of [santaWishOn], for the router.
   static const santaWishSegment = 'wish';

@@ -7,7 +7,8 @@ import '../events/rsvp_response.dart';
 
 /// The event page's content, as the signed-in person sees it: the event,
 /// its host, and who is coming, with [myAnswer] as their own answer (the
-/// one just picked while it saves, or the one saved).
+/// one just picked while it saves, or the one saved) and [myGuests] the
+/// guests they bring. Going with 2 guests counts as 3 (Sprint 5).
 ///
 /// Only the group's active members count. Someone who left the group
 /// keeps their answer on the server, but it isn't counted and their face
@@ -24,15 +25,18 @@ class EventView {
     required this.othersGoing,
     required this.maybeCount,
     required this.noReplyCount,
+    this.myGuests = 0,
+    this.othersGuests = 0,
   });
 
   /// [detail] as [personId] sees it, among [crew]'s active members, with
-  /// [myAnswer] in place of the answer [detail] holds for them.
+  /// [myAnswer] and [myGuests] in place of what [detail] holds for them.
   factory EventView.of({
     required EventDetail detail,
     required CrewGroup crew,
     required String personId,
     required RsvpResponse? myAnswer,
+    int myGuests = 0,
   }) {
     final event = detail.event;
     final answers = <String, RsvpResponse>{
@@ -42,16 +46,22 @@ class EventView {
     };
     final me = crew.member(personId);
     final answered = answers.length + (me != null && myAnswer != null ? 1 : 0);
+    final going = [
+      for (final entry in answers.entries)
+        if (entry.value == RsvpResponse.going) crew.member(entry.key)!,
+    ];
     return EventView(
       event: event,
       hosting: event.isHostedBy(personId),
       host: crew.member(event.creatorId),
       me: me,
       myAnswer: myAnswer,
-      othersGoing: [
-        for (final entry in answers.entries)
-          if (entry.value == RsvpResponse.going) crew.member(entry.key)!,
-      ],
+      othersGoing: going,
+      othersGuests: going.fold(
+        0,
+        (sum, member) => sum + detail.guestsOf(member.id),
+      ),
+      myGuests: me != null && myAnswer == RsvpResponse.going ? myGuests : 0,
       maybeCount:
           answers.values
               .where((answer) => answer == RsvpResponse.maybe)
@@ -79,6 +89,12 @@ class EventView {
   /// Everyone else going, in the order they last answered, earliest first.
   final List<CrewMember> othersGoing;
 
+  /// The guests the signed-in person brings: 0 unless they're going.
+  final int myGuests;
+
+  /// The guests everyone else going brings, together.
+  final int othersGuests;
+
   final int maybeCount;
 
   /// The members who haven't answered.
@@ -87,7 +103,11 @@ class EventView {
   /// Whether the signed-in person is going: their face leads Who's coming.
   bool get youreGoing => me != null && myAnswer == RsvpResponse.going;
 
-  int get goingCount => othersGoing.length + (youreGoing ? 1 : 0);
+  /// Everyone's guests, yours included.
+  int get guestCount => myGuests + othersGuests;
+
+  /// Everyone going, their guests included.
+  int get goingCount => othersGoing.length + (youreGoing ? 1 : 0) + guestCount;
 
   @override
   bool operator ==(Object other) =>
@@ -99,7 +119,9 @@ class EventView {
       other.myAnswer == myAnswer &&
       listEquals(other.othersGoing, othersGoing) &&
       other.maybeCount == maybeCount &&
-      other.noReplyCount == noReplyCount;
+      other.noReplyCount == noReplyCount &&
+      other.myGuests == myGuests &&
+      other.othersGuests == othersGuests;
 
   @override
   int get hashCode => Object.hash(
@@ -111,5 +133,7 @@ class EventView {
     Object.hashAll(othersGoing),
     maybeCount,
     noReplyCount,
+    myGuests,
+    othersGuests,
   );
 }
