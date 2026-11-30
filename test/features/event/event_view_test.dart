@@ -40,6 +40,8 @@ EventDetail detail(
     creatorId: host,
     title: 'Friendsgiving',
     start: const StartsOn(CalendarDay(2026, 11, 28)),
+    // Not read here: only past events read it.
+    endsAt: DateTime.utc(2027),
     secretSanta: false,
     createdAt: DateTime.utc(2026, 11, 1),
   ),

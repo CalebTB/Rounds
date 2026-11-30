@@ -21,6 +21,8 @@ Event _saved(EventDraft draft, EventStart start) => Event(
   title: draft.title,
   note: draft.note,
   start: start,
+  // Not read here: only past events read it.
+  endsAt: DateTime.utc(2027),
   placeName: draft.placeName,
   address: draft.address,
   secretSanta: draft.secretSanta,

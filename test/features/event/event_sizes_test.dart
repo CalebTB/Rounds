@@ -231,12 +231,15 @@ void main() {
           );
           await expectReachable(tester, heading, tappable: false);
           await expectReachable(tester, line, tappable: false);
+          // The stack whole; its tiles are what is tapped.
           await expectReachable(
             tester,
             find.byType(AppSheetActions),
             whole: true,
+            tappable: false,
           );
           await expectReachable(tester, find.text(strings.eventMenuEdit));
+          await expectReachable(tester, find.text(strings.eventCancel));
           expectNoBrokenWords(
             tester,
             within: sheet,

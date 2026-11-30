@@ -9,13 +9,24 @@ import 'rsvp_response.dart';
 /// members (`CrewGroup.members`) less everyone who answered.
 @immutable
 class EventDetail {
-  const EventDetail({required this.event, required this.answers});
+  const EventDetail({
+    required this.event,
+    required this.answers,
+    this.guests = const {},
+  });
 
   final Event event;
 
   /// Each answer by the person's id, in the order they were last given,
   /// earliest first: the order Who's coming shows faces in.
   final Map<String, RsvpResponse> answers;
+
+  /// How many guests each person going brings (`rsvps.plus_ones`), by the
+  /// person's id. Someone bringing none has no entry.
+  final Map<String, int> guests;
+
+  /// How many guests [personId] brings: 0 unless they are going with some.
+  int guestsOf(String? personId) => guests[personId] ?? 0;
 
   /// [personId]'s answer, or null when they haven't answered.
   RsvpResponse? answerOf(String? personId) => answers[personId];
@@ -35,6 +46,7 @@ class EventDetail {
       other is EventDetail &&
       other.event == event &&
       mapEquals(other.answers, answers) &&
+      mapEquals(other.guests, guests) &&
       listEquals(other.answers.keys.toList(), answers.keys.toList());
 
   @override
@@ -42,6 +54,9 @@ class EventDetail {
     event,
     Object.hashAll([
       for (final entry in answers.entries) Object.hash(entry.key, entry.value),
+    ]),
+    Object.hashAllUnordered([
+      for (final entry in guests.entries) Object.hash(entry.key, entry.value),
     ]),
   );
 

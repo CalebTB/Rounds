@@ -24,6 +24,8 @@ EventSummary _on(CalendarDay day, {String? id, ClockTime? at}) => EventSummary(
     start: at == null
         ? StartsOn(day)
         : StartsAt(FakeTimeZone.central.momentAt(day, at)),
+    // Not read here: only past events read it.
+    endsAt: DateTime.utc(2027),
     secretSanta: false,
     createdAt: DateTime.utc(2026, 11, 1),
   ),

@@ -13,8 +13,6 @@ import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/events_failure.dart';
-import 'package:rounds/core/clock/phone_today.dart';
-import 'package:rounds/core/clock/phone_time_zone.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/real_font.dart';
@@ -37,9 +35,12 @@ void main() {
       tester.widget<EditableText>(editableIn(nameField)).focusNode.hasFocus,
       isTrue,
     );
-    // The board's rows, minus Sprint 2's "Not yet".
-    expect(find.text('Repeats'), findsNothing);
+    // The board's rows, Repeats reading Never, and no Bring list until
+    // Sprint 12. Create has no Cancel event.
+    expect(find.text(strings.eventFormRepeatsLabel), findsOneWidget);
+    expect(find.text(strings.eventRepeatNever), findsOneWidget);
     expect(find.text('Bring list'), findsNothing);
+    expect(find.text(strings.eventCancel), findsNothing);
     expect(find.text(strings.eventFormSecretSanta), findsOneWidget);
     expect(find.text(strings.eventFormSecretSantaNote), findsOneWidget);
     expect(
@@ -230,7 +231,7 @@ void main() {
     );
     expect(world.ids.handedOut, [firstNewEventId]);
     expect(
-      await world.events.upcoming(world.groupId, todayOf(world)),
+      await world.events.upcoming(world.groupId, world.clock.now()),
       hasLength(1),
     );
     expect(createScreen, findsNothing);
@@ -553,7 +554,3 @@ Future<void> pickTimeOnAndroid24(
   await tester.tap(find.text(material.okButtonLabel));
   await tester.pumpAndSettle();
 }
-
-/// Today, as the app's own clock and the machine's zone have it.
-PhoneToday todayOf(FormWorld world) =>
-    PhoneToday.of(world.clock, const SystemTimeZone());

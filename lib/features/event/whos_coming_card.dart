@@ -16,7 +16,8 @@ import 'event_view.dart';
 ///
 /// When you answer, your face joins and the counts tick (Motion 5,
 /// `ComingFaces` and `TickIn`). See all waits for the guest list
-/// (Sprint 2's "Not yet").
+/// (Sprint 2's "Not yet"). A cancelled event's reads "Who was coming"
+/// (MvpEventCancelled).
 class WhosComingCard extends StatelessWidget {
   const WhosComingCard({super.key, required this.view});
 
@@ -39,7 +40,9 @@ class WhosComingCard extends StatelessWidget {
     );
     final me = view.me;
     return AppSectionCard(
-      title: strings.eventWhosComing,
+      title: view.event.isCancelled
+          ? strings.eventWhoWasComing
+          : strings.eventWhosComing,
       child: Wrap(
         // The counts sit at the end beside faces, and at the start with
         // nobody going. They move as they tick, so the move doesn't show.

@@ -1,5 +1,4 @@
 import '../../core/clock/phone_time_zone.dart';
-import '../../core/clock/phone_today.dart';
 import 'event_detail.dart';
 import 'event_draft.dart';
 import 'rsvp_response.dart';
@@ -12,17 +11,16 @@ import 'rsvp_response.dart';
 ///
 /// Signed out, every method throws notFound (`EventsProblem`).
 abstract interface class EventsRepository {
-  /// The group's events that are still upcoming on this phone (decision 9):
-  /// those with a time from the moment [today] began, and those with a day
-  /// from [today]'s day on. Each with every answer, and whether Secret Santa
-  /// is on.
+  /// The group's events that aren't over at [now]: those whose day hasn't
+  /// ended in their own zone (`ends_at`, Sprint 5, decision 8), cancelled
+  /// ones included. Each with every answer, and whether Secret Santa is on.
   ///
   /// In no set order: `upcomingEventsProvider` puts them in the order they
   /// happen on this phone. A group the caller can't see reads as having
   /// none.
   ///
   /// Throws an [EventsFailure]: notFound (signed out) or unreachable.
-  Future<List<EventDetail>> upcoming(String groupId, PhoneToday today);
+  Future<List<EventDetail>> upcoming(String groupId, DateTime now);
 
   /// Whether the group has any event at all, past ones included: Home's
   /// steps leave once the first one exists. False for a group the caller
@@ -39,7 +37,9 @@ abstract interface class EventsRepository {
 
   /// Makes the event in [groupId], with the caller as its host, and with its
   /// Secret Santa row when the switch is on, both or neither. Returns its
-  /// id. [zone] turns the draft's day and time into the moment stored.
+  /// id. [zone] turns the draft's day and time into the moment stored, and
+  /// [zoneName] is that zone's IANA name, which the server ends the day and
+  /// keeps a repeat's clock time in (UTC when null).
   ///
   /// [eventId] is the id the phone picked for it (decision 23): sent again,
   /// as a retry after a send that seemed to fail, it names the same event,
@@ -53,27 +53,41 @@ abstract interface class EventsRepository {
     String groupId,
     EventDraft draft, {
     required PhoneTimeZone zone,
+    String? zoneName,
     required String eventId,
   });
 
-  /// Replaces every field of the event with [draft]'s, the Secret Santa
-  /// switch included. Only its host can. [zone] turns the draft's day and
-  /// time into the moment stored.
+  /// Replaces every field of the event with [draft]'s, the repeat and the
+  /// Secret Santa switch included: a draft with no repeat makes it Never.
+  /// Only its host can. [zone] turns the draft's day and time into the
+  /// moment stored, and [zoneName] becomes the event's zone (null keeps
+  /// the one it has).
   ///
   /// Throws an [EventsFailure]: notFound (not the host, or no such event
-  /// the caller can see), refused or unreachable.
+  /// the caller can see), cancelled (RD015), alreadyDrawn (Secret Santa
+  /// turned off after the draw), refused or unreachable.
   Future<void> update(
     String eventId,
     EventDraft draft, {
     required PhoneTimeZone zone,
+    String? zoneName,
   });
+
+  /// Cancels the event: it stays, marked cancelled, and can't be answered
+  /// or changed. Only its host can. Cancelling one already cancelled
+  /// succeeds and changes nothing.
+  ///
+  /// Throws an [EventsFailure]: notFound (not the host, or no such event
+  /// the caller can see), alreadyDrawn (its Secret Santa names are drawn,
+  /// decision 3) or unreachable.
+  Future<void> cancel(String eventId);
 
   /// Saves [personId]'s answer to the event, made for the first time or
   /// changed. [personId] is the signed-in person (`currentPersonProvider`):
   /// the server takes an answer from its own person only.
   ///
   /// Throws an [EventsFailure]: notFound (an event the caller can't see,
-  /// or someone else's answer) or unreachable.
+  /// or someone else's answer), cancelled (RD015) or unreachable.
   Future<void> answer(
     String eventId, {
     required String personId,

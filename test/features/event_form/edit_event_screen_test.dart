@@ -68,8 +68,8 @@ void main() {
       tester.widget<EditableText>(editableIn(nameField)).focusNode.hasFocus,
       isFalse,
     );
-    // No Cancel event: Sprint 2's "Not yet".
-    expect(find.text('Cancel event'), findsNothing);
+    // Cancel event at the bottom (MvpEditCancel; Sprint 5, decision 9).
+    expect(find.text(strings.eventCancel), findsOneWidget);
 
     expect(find.text(strings.eventFormSave), findsOneWidget);
     expect(mainButtonEnabled(tester), isFalse);

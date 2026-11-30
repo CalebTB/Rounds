@@ -177,6 +177,17 @@ void main() {
       );
     });
 
+    testWidgets('past, as a cancelled event\'s: fill ground, text-muted day '
+        'and label', (tester) async {
+      await expectTone(
+        tester,
+        DateTileState.past,
+        ground: colors.fill,
+        day: colors.textMuted,
+        label: colors.textMuted,
+      );
+    });
+
     test('up next wins over your answer, or the lack of one', () {
       expect(
         DateTileState.forEvent(upNext: true, answered: false),

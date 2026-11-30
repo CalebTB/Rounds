@@ -2300,6 +2300,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in again'**
   String get signedOutSignInAgain;
+
+  /// Create and Edit event: the Repeats row's label, under Time (MvpCreateRepeats). It opens the Repeats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get eventFormRepeatsLabel;
+
+  /// Repeats: the first tile's title, and the Repeats row's value for an event that doesn't repeat (MvpCreateRepeats, MvpEditCancel).
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get eventRepeatNever;
+
+  /// Repeats: a tile's title, and the Repeats row's value (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get eventRepeatWeekly;
+
+  /// Repeats: a tile's title, and the Repeats row's value (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get eventRepeatFortnightly;
+
+  /// Repeats: a tile's title, and the Repeats row's value (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get eventRepeatMonthly;
+
+  /// Repeats: a tile's title, and the Repeats row's value (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get eventRepeatYearly;
+
+  /// Repeats: the last tile's title, which opens the Days, Weeks, Months switch and the Every stepper under the grid (MvpCreateRepeatsCustom).
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get eventRepeatCustom;
+
+  /// Repeats: the Never tile's second line (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'Just this once'**
+  String get eventRepeatNeverNote;
+
+  /// Repeats: the Custom tile's second line until it is picked (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'Set your own'**
+  String get eventRepeatCustomNote;
+
+  /// Repeats: the Every week tile's second line, from the event's weekday, 1 Monday to 7 Sunday (MvpCreateRepeats: On Thursdays).
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday, select, 1{On Mondays} 2{On Tuesdays} 3{On Wednesdays} 4{On Thursdays} 5{On Fridays} 6{On Saturdays} other{On Sundays}}'**
+  String eventRepeatWeeklyNote(String weekday);
+
+  /// Repeats: the Every 2 weeks tile's second line, the event's weekday (MvpCreateRepeats: Every other Thursday).
+  ///
+  /// In en, this message translates to:
+  /// **'Every other {day}'**
+  String eventRepeatFortnightlyNote(DateTime day);
+
+  /// Repeats: the Every month tile's second line, the event's weekday and which of the month's it is; a fifth one is the last, as the server repeats it (MvpCreateRepeats: First Thursday).
+  ///
+  /// In en, this message translates to:
+  /// **'{nth, select, first{First {day}} second{Second {day}} third{Third {day}} fourth{Fourth {day}} other{Last {day}}}'**
+  String eventRepeatMonthlyNote(String nth, DateTime day);
+
+  /// Repeats: the Every year tile's second line, the event's date in the order of the phone's region (MvpCreateRepeats: On Dec 3).
+  ///
+  /// In en, this message translates to:
+  /// **'On {day}'**
+  String eventRepeatYearlyNote(DateTime day);
+
+  /// Repeats: the Every week tile's second line. Shown while the form has no day yet, so the tile can't name one (a choice the boards don't cover).
+  ///
+  /// In en, this message translates to:
+  /// **'Same day each week'**
+  String get eventRepeatWeeklyNoDay;
+
+  /// Repeats: the Every 2 weeks tile's second line. Shown while the form has no day yet, so the tile can't name one (a choice the boards don't cover).
+  ///
+  /// In en, this message translates to:
+  /// **'Every other week'**
+  String get eventRepeatFortnightlyNoDay;
+
+  /// Repeats: the Every month tile's second line. Shown while the form has no day yet, so the tile can't name one (a choice the boards don't cover).
+  ///
+  /// In en, this message translates to:
+  /// **'Once a month'**
+  String get eventRepeatMonthlyNoDay;
+
+  /// Repeats: the Every year tile's second line. Shown while the form has no day yet, so the tile can't name one (a choice the boards don't cover).
+  ///
+  /// In en, this message translates to:
+  /// **'Once a year'**
+  String get eventRepeatYearlyNoDay;
+
+  /// Repeats: a Custom repeat in days, as the Custom tile's second line and the Repeats row's value (Motion 19).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every day} other{Every {count} days}}'**
+  String eventRepeatEveryDays(int count);
+
+  /// Repeats: a Custom repeat in weeks, as the Custom tile's second line and the Repeats row's value (MvpCreateRepeatsCustom: Every 3 weeks).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every week} other{Every {count} weeks}}'**
+  String eventRepeatEveryWeeks(int count);
+
+  /// Repeats: a Custom repeat in months, as the Custom tile's second line and the Repeats row's value (Motion 19).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every month} other{Every {count} months}}'**
+  String eventRepeatEveryMonths(int count);
+
+  /// Repeats: the Repeats row's value for a repeat of more than one year, which only the server can make; the tiles offer every year only.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Every year} other{Every {count} years}}'**
+  String eventRepeatEveryYears(int count);
+
+  /// Repeats sheet: the title (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get eventRepeatsTitle;
+
+  /// Repeats sheet: the line under the title (MvpCreateRepeats).
+  ///
+  /// In en, this message translates to:
+  /// **'The next one is added after each event.'**
+  String get eventRepeatsNote;
+
+  /// Repeats sheet: what a screen reader calls the Days, Weeks, Months switch under Custom. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat in'**
+  String get eventRepeatUnitLabel;
+
+  /// Repeats sheet: the switch under Custom (MvpCreateRepeatsCustom).
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get eventRepeatDays;
+
+  /// Repeats sheet: the switch under Custom (MvpCreateRepeatsCustom).
+  ///
+  /// In en, this message translates to:
+  /// **'Weeks'**
+  String get eventRepeatWeeks;
+
+  /// Repeats sheet: the switch under Custom (MvpCreateRepeatsCustom).
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get eventRepeatMonths;
+
+  /// Repeats sheet: the stepper's label under Custom (MvpCreateRepeatsCustom).
+  ///
+  /// In en, this message translates to:
+  /// **'Every'**
+  String get eventRepeatEvery;
+
+  /// A stepper's minus button, for a screen reader (MvpCreateRepeatsCustom's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'One fewer'**
+  String get stepperFewer;
+
+  /// A stepper's plus button, for a screen reader (MvpCreateRepeatsCustom's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'One more'**
+  String get stepperMore;
+
+  /// The host's More menu, as its last, danger tile (MvpEventMenu), and the danger row at the bottom of Edit event (MvpEditCancel; Sprint 5, decision 9). Both ask first.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel event'**
+  String get eventCancel;
+
+  /// Cancel event's confirmation sheet: the title, naming the event (MvpEditCancel: Cancel Friendsgiving?).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {title}?'**
+  String eventCancelTitle(String title);
+
+  /// // Sprint 6: cancel told. // Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; until pushes (Sprint 6), the chat (Sprint 9) and the bring list (Sprint 12) exist it says the last sentence only (Sprint 5, decision 5). Each sprint puts its sentence back.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be undone.'**
+  String get eventCancelBody;
+
+  /// Cancel event's confirmation sheet: the danger button (MvpEditCancel).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel event'**
+  String get eventCancelConfirm;
+
+  /// Cancel event's confirmation sheet: the ghost button under it, which closes the sheet (MvpEditCancel).
+  ///
+  /// In en, this message translates to:
+  /// **'Keep event'**
+  String get eventCancelKeep;
+
+  /// The toast after an event is cancelled, on its page (MvpEventCancelled: Friendsgiving cancelled).
+  ///
+  /// In en, this message translates to:
+  /// **'{title} cancelled'**
+  String eventCancelDone(String title);
+
+  /// The problem toast when cancelling didn't get through; Retry sends it again. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t cancel this event. Check your connection and try again.'**
+  String get eventCancelFailed;
+
+  /// The problem toast when the server refused a cancel because its Secret Santa names are drawn (RD009; Sprint 5, decision 3); Retry reads the event again. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Names are drawn, so this event can’t be cancelled.'**
+  String get eventCancelDrawn;
+
+  /// The problem toast when the server refused a cancel from someone who isn't the host; Retry reads the event again. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who made this event can cancel it.'**
+  String get eventCancelOnlyHost;
+
+  /// Edit event: the problem toast when a save was refused because the event was cancelled meanwhile (RD015); Retry reads the event again. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your changes. This event was cancelled.'**
+  String get eventFormCancelledRefused;
+
+  /// Edit event: the problem toast when a save turning Secret Santa off was refused because names are drawn (RD009). No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your changes. Names are drawn, so Secret Santa stays on.'**
+  String get eventFormDrawnRefused;
+
+  /// The chip on a cancelled event's card, on the Events tab (MvpEvents).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get eventChipCancelled;
+
+  /// A cancelled event's card: the line under its struck-through title, the host's first name (MvpEvents: Cancelled by Sam).
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by {name}'**
+  String eventCardCancelledBy(String name);
+
+  /// A cancelled event's card, for its host. MvpEvents draws a friend's (Cancelled by Sam); this follows the event page's You're hosting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by you'**
+  String get eventCardCancelledByYou;
+
+  /// A cancelled event's card once its host has left the group and can't be named.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get eventCardCancelledNoHost;
+
+  /// // Sprint 6: cancel told. Event page, cancelled: the banner's line, the host's first name (MvpEventCancelled: Jordan cancelled this event). The board's “Everyone who replied has been told.” waits for pushes (Sprint 5, decision 5).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled this event'**
+  String eventCancelledBanner(String name);
+
+  /// Event page, cancelled: the banner's line for its host. The board draws a friend's.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled this event'**
+  String get eventCancelledBannerYou;
+
+  /// Event page, cancelled: the banner's line once its host has left the group and can't be named.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled'**
+  String get eventCancelledBannerNoHost;
+
+  /// Event page, cancelled: Who's coming's title (MvpEventCancelled).
+  ///
+  /// In en, this message translates to:
+  /// **'Who was coming'**
+  String get eventWhoWasComing;
 }
 
 class _AppLocalizationsDelegate

@@ -18,6 +18,8 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _placeNameKey = 'place_name_max_length';
   static const _addressKey = 'address_max_length';
   static const _eventNoteKey = 'event_note_max_length';
+  static const _repeatEveryKey = 'repeat_every_max';
+  static const _plusOnesKey = 'plus_ones_max';
   static const _minPeopleKey = 'secret_santa_min_people';
   static const _budgetMaxKey = 'secret_santa_budget_max_cents';
   static const _wishNoteKey = 'wish_note_max_length';
@@ -41,12 +43,16 @@ class SupabaseLimitsRepository implements LimitsRepository {
       _placeNameKey,
       _addressKey,
       _eventNoteKey,
+      _repeatEveryKey,
+      _plusOnesKey,
     ]);
     return EventLimits(
       title: _count(values, _eventTitleKey),
       placeName: _count(values, _placeNameKey),
       address: _count(values, _addressKey),
       note: _count(values, _eventNoteKey),
+      repeatEveryMax: _count(values, _repeatEveryKey),
+      plusOnesMax: _count(values, _plusOnesKey),
     );
   }
 

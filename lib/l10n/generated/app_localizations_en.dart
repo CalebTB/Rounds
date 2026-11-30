@@ -1471,4 +1471,229 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signedOutSignInAgain => 'Sign in again';
+
+  @override
+  String get eventFormRepeatsLabel => 'Repeats';
+
+  @override
+  String get eventRepeatNever => 'Never';
+
+  @override
+  String get eventRepeatWeekly => 'Every week';
+
+  @override
+  String get eventRepeatFortnightly => 'Every 2 weeks';
+
+  @override
+  String get eventRepeatMonthly => 'Every month';
+
+  @override
+  String get eventRepeatYearly => 'Every year';
+
+  @override
+  String get eventRepeatCustom => 'Custom';
+
+  @override
+  String get eventRepeatNeverNote => 'Just this once';
+
+  @override
+  String get eventRepeatCustomNote => 'Set your own';
+
+  @override
+  String eventRepeatWeeklyNote(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'On Mondays',
+      '2': 'On Tuesdays',
+      '3': 'On Wednesdays',
+      '4': 'On Thursdays',
+      '5': 'On Fridays',
+      '6': 'On Saturdays',
+      'other': 'On Sundays',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String eventRepeatFortnightlyNote(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Every other $dayString';
+  }
+
+  @override
+  String eventRepeatMonthlyNote(String nth, DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.selectLogic(nth, {
+      'first': 'First $dayString',
+      'second': 'Second $dayString',
+      'third': 'Third $dayString',
+      'fourth': 'Fourth $dayString',
+      'other': 'Last $dayString',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String eventRepeatYearlyNote(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'On $dayString';
+  }
+
+  @override
+  String get eventRepeatWeeklyNoDay => 'Same day each week';
+
+  @override
+  String get eventRepeatFortnightlyNoDay => 'Every other week';
+
+  @override
+  String get eventRepeatMonthlyNoDay => 'Once a month';
+
+  @override
+  String get eventRepeatYearlyNoDay => 'Once a year';
+
+  @override
+  String eventRepeatEveryDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventRepeatEveryWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count weeks',
+      one: 'Every week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventRepeatEveryMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count months',
+      one: 'Every month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventRepeatEveryYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Every $count years',
+      one: 'Every year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventRepeatsTitle => 'Repeats';
+
+  @override
+  String get eventRepeatsNote => 'The next one is added after each event.';
+
+  @override
+  String get eventRepeatUnitLabel => 'Repeat in';
+
+  @override
+  String get eventRepeatDays => 'Days';
+
+  @override
+  String get eventRepeatWeeks => 'Weeks';
+
+  @override
+  String get eventRepeatMonths => 'Months';
+
+  @override
+  String get eventRepeatEvery => 'Every';
+
+  @override
+  String get stepperFewer => 'One fewer';
+
+  @override
+  String get stepperMore => 'One more';
+
+  @override
+  String get eventCancel => 'Cancel event';
+
+  @override
+  String eventCancelTitle(String title) {
+    return 'Cancel $title?';
+  }
+
+  @override
+  String get eventCancelBody => 'This can’t be undone.';
+
+  @override
+  String get eventCancelConfirm => 'Cancel event';
+
+  @override
+  String get eventCancelKeep => 'Keep event';
+
+  @override
+  String eventCancelDone(String title) {
+    return '$title cancelled';
+  }
+
+  @override
+  String get eventCancelFailed =>
+      'Couldn’t cancel this event. Check your connection and try again.';
+
+  @override
+  String get eventCancelDrawn =>
+      'Names are drawn, so this event can’t be cancelled.';
+
+  @override
+  String get eventCancelOnlyHost =>
+      'Only the person who made this event can cancel it.';
+
+  @override
+  String get eventFormCancelledRefused =>
+      'Couldn’t save your changes. This event was cancelled.';
+
+  @override
+  String get eventFormDrawnRefused =>
+      'Couldn’t save your changes. Names are drawn, so Secret Santa stays on.';
+
+  @override
+  String get eventChipCancelled => 'Cancelled';
+
+  @override
+  String eventCardCancelledBy(String name) {
+    return 'Cancelled by $name';
+  }
+
+  @override
+  String get eventCardCancelledByYou => 'Cancelled by you';
+
+  @override
+  String get eventCardCancelledNoHost => 'Cancelled';
+
+  @override
+  String eventCancelledBanner(String name) {
+    return '$name cancelled this event';
+  }
+
+  @override
+  String get eventCancelledBannerYou => 'You cancelled this event';
+
+  @override
+  String get eventCancelledBannerNoHost => 'This event was cancelled';
+
+  @override
+  String get eventWhoWasComing => 'Who was coming';
 }

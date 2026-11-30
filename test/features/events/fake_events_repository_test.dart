@@ -90,7 +90,7 @@ void main() {
       failsWith(EventsProblem.notAMember),
     );
     await expectLater(events.event(id), failsWith(EventsProblem.notFound));
-    expect(await events.upcoming(usuals, today), isEmpty);
+    expect(await events.upcoming(usuals, today.began), isEmpty);
     expect(await events.hasAnyEvent(usuals), isFalse);
   });
 
@@ -204,7 +204,7 @@ void main() {
     );
     expect(again, id);
     expect((await events.event(id)).event.title, swap.title);
-    expect(await events.upcoming(usuals, today), hasLength(1));
+    expect(await events.upcoming(usuals, today.began), hasLength(1));
     // Someone else's id is taken (RD008), never handed back.
     caller = jordan;
     await expectLater(
@@ -222,7 +222,7 @@ void main() {
     final crew = FakeCrewRepository(caller: () => null);
     final signedOut = FakeEventsRepository.forCrew(crew, caller: () => null);
     for (final call in <Future<Object?> Function()>[
-      () => signedOut.upcoming(usuals, today),
+      () => signedOut.upcoming(usuals, today.began),
       () => signedOut.hasAnyEvent(usuals),
       () => signedOut.event('phone-picked'),
       () => signedOut.create(

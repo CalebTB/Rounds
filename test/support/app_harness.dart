@@ -33,6 +33,7 @@ import 'fake_mail_app_opener.dart';
 import 'fake_profile_repository.dart';
 import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
+import 'fake_time_zone.dart';
 
 export 'fake_clock.dart' show testToday;
 
@@ -88,8 +89,11 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// your own takes its own clock. The default [events] has no events yet,
 /// with the crew's membership, and stamps new ones with [clock]. The phone
 /// is in the machine's own zone unless [timeZone] puts it in another, such
-/// as `FakeTimeZone.eastern`. New ids, such as a new event's, come from
-/// [ids], or a [FakeIdMaker] of the test's own seeded ones.
+/// as `FakeTimeZone.eastern`; the default [events] ends each event's day
+/// in that zone too. The zone's name, sent with an event, is [zoneName]'s
+/// (`FakeZoneName`, "America/Chicago" by default). New ids, such as a new
+/// event's, come from [ids], or a [FakeIdMaker] of the test's own seeded
+/// ones.
 ///
 /// Secret Santa reads [santa], when given, and links open in [links]
 /// (`FakeLinkOpener`). The sign-in screens send and check codes through
@@ -117,6 +121,7 @@ Future<void> pumpApp(
   FakeLinkOpener? links,
   Clock? clock,
   PhoneTimeZone? timeZone,
+  FakeZoneName? zoneName,
   IdMaker? ids,
   Phone phone = everydayPhone,
   double textScale = 1,
@@ -140,6 +145,7 @@ Future<void> pumpApp(
       links: links,
       clock: clock,
       timeZone: timeZone,
+      zoneName: zoneName,
       ids: ids,
       textScale: textScale,
     ),
@@ -181,6 +187,7 @@ Widget appOnFakes({
   FakeLinkOpener? links,
   Clock? clock,
   PhoneTimeZone? timeZone,
+  FakeZoneName? zoneName,
   IdMaker? ids,
   double textScale = 1,
 }) {
@@ -212,6 +219,7 @@ Widget appOnFakes({
               theCrew,
               caller: () => auth.current?.id,
               clock: now,
+              zone: timeZone ?? const SystemTimeZone(),
             ),
       ),
       limitsRepositoryProvider.overrideWithValue(
@@ -222,6 +230,7 @@ Widget appOnFakes({
       linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
       clockProvider.overrideWithValue(now),
       if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
+      phoneZoneNameProvider.overrideWithValue(zoneName ?? FakeZoneName()),
       idMakerProvider.overrideWithValue(ids ?? FakeIdMaker()),
     ],
     child: Builder(

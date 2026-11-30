@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
+import 'cancelled_banner.dart';
 import 'event_details.dart';
 import 'event_rsvp.dart';
 import 'event_view.dart';
@@ -12,6 +13,12 @@ import 'whos_coming_card.dart';
 /// details, Who's coming, your RSVP under it and, for an event with
 /// Secret Santa on, its card (MvpSantaEvent). The Bring list, Chat and
 /// Costs come with their own sprints.
+///
+/// A cancelled event (MvpEventCancelled) has its title struck through in
+/// `text-muted`, the banner saying who cancelled it under the details,
+/// and "Who was coming" in place of Who's coming, with no RSVP: it can't
+/// be answered. Its Secret Santa card goes too: a cancelled swap can't be
+/// set up or drawn (RD015), and the board draws none.
 ///
 /// With [opening], as when it opens from an event card (Motion 14 · Card
 /// to event page, "Title and details rise in, in order"), the title, the
@@ -37,6 +44,7 @@ class EventPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final cancelled = view.event.isCancelled;
     Widget rising(int order, Widget child) =>
         RiseIn(order: order, after: riseAfter, play: opening, child: child);
     return ListView(
@@ -61,7 +69,13 @@ class EventPage extends StatelessWidget {
                     header: true,
                     child: OneWordFits(
                       view.event.title,
-                      style: AppTextStyles.title1.copyWith(color: c.text),
+                      style: cancelled
+                          ? AppTextStyles.title1.copyWith(
+                              color: c.textMuted,
+                              decoration: TextDecoration.lineThrough,
+                              decorationColor: c.textMuted,
+                            )
+                          : AppTextStyles.title1.copyWith(color: c.text),
                     ),
                   ),
                 ),
@@ -72,18 +86,24 @@ class EventPage extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (cancelled)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.space4),
+                        child: CancelledBanner(view: view),
+                      ),
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.space4),
                       child: WhosComingCard(view: view),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.space3),
-                      child: EventRsvp(
-                        eventId: view.event.id,
-                        answer: view.myAnswer,
+                    if (!cancelled)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.space3),
+                        child: EventRsvp(
+                          eventId: view.event.id,
+                          answer: view.myAnswer,
+                        ),
                       ),
-                    ),
-                    if (view.event.secretSanta)
+                    if (view.event.secretSanta && !cancelled)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.space3),
                         child: SantaEventCard(eventId: view.event.id),

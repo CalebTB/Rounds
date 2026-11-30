@@ -34,13 +34,17 @@ String eventTimeWords(
 }
 
 /// What the problem toast says when Send ([isNew]) or Save changes didn't
-/// work. A refused text says so; anything else couldn't get through.
+/// work. A refused text says so, as do an event cancelled meanwhile and
+/// Secret Santa turned off after the draw; anything else couldn't get
+/// through.
 String eventSaveProblemWords(
   AppLocalizations strings,
   EventsProblem problem, {
   required bool isNew,
 }) => switch (problem) {
   EventsProblem.refused => strings.eventFormTextRefused,
+  EventsProblem.cancelled => strings.eventFormCancelledRefused,
+  EventsProblem.alreadyDrawn => strings.eventFormDrawnRefused,
   EventsProblem.notFound ||
   EventsProblem.notAMember ||
   EventsProblem.idTaken ||

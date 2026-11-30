@@ -13,8 +13,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
-import 'package:rounds/core/clock/phone_today.dart';
+import 'package:rounds/features/events/event.dart';
 import 'package:rounds/features/events/event_draft.dart';
+import 'package:rounds/features/events/event_repeat.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/events_failure.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
@@ -41,11 +42,8 @@ Answer signedOut(String what) => postgrestError(
   message: 'permission denied for $what',
 );
 
-/// Today on a phone in Central: Nov 28, which began at 06:00Z.
-final central = PhoneToday(
-  day: const CalendarDay(2026, 11, 28),
-  began: DateTime.utc(2026, 11, 28, 6),
-);
+/// Noon on Nov 28 in Central.
+final central = DateTime.utc(2026, 11, 28, 18);
 
 Map<String, Object?> swapRow({
   Object? secretSanta = const {'event_id': swap},
@@ -60,20 +58,30 @@ Map<String, Object?> swapRow({
   'place_name': 'Priya\'s',
   'address': '12 Elm Street',
   'created_at': '2026-11-28T17:35:20.949258+00:00',
+  'status': 'scheduled',
+  'cancelled_at': null,
+  'ends_at': '2026-12-06T06:00:00+00:00',
+  'time_zone': 'America/Chicago',
+  'repeat_unit': 'week',
+  'repeat_every': 2,
+  'series_id': swap,
   'rsvps': [
     {
       'user_id': jordan,
       'response': 'maybe',
+      'plus_ones': 0,
       'updated_at': '2026-11-28T19:00:00+00:00',
     },
     {
       'user_id': alex,
       'response': 'going',
+      'plus_ones': 2,
       'updated_at': '2026-11-28T18:30:00+00:00',
     },
     {
       'user_id': sam,
       'response': 'going',
+      'plus_ones': 0,
       'updated_at': '2026-11-28T18:00:00+00:00',
     },
   ],
@@ -91,6 +99,13 @@ final lunchRow = {
   'place_name': null,
   'address': null,
   'created_at': '2026-11-27T12:00:00+00:00',
+  'status': 'cancelled',
+  'cancelled_at': '2026-11-28T15:00:00+00:00',
+  'ends_at': '2026-11-29T06:00:00+00:00',
+  'time_zone': 'America/Chicago',
+  'repeat_unit': null,
+  'repeat_every': null,
+  'series_id': null,
   'rsvps': <Object?>[],
   'secret_santa': null,
 };
@@ -103,6 +118,7 @@ final timedDraft = EventDraft(
   address: '12 Elm Street',
   note: 'Bring a gift',
   secretSanta: true,
+  repeat: const EventRepeat(RepeatUnit.month, 1),
 );
 
 final allDayDraft = EventDraft(
@@ -128,15 +144,17 @@ void main() {
     expect(
       columns,
       'id,group_id,creator_id,title,note,starts_at,starts_on,place_name,'
-      'address,created_at,rsvps(user_id,response,updated_at),'
+      'address,created_at,status,cancelled_at,ends_at,time_zone,'
+      'repeat_unit,repeat_every,series_id,'
+      'rsvps(user_id,response,plus_ones,updated_at),'
       'secret_santa(event_id)',
     );
     expect(columns, isNot(contains('*')));
   }
 
   group('upcoming', () {
-    test('asks for the group\'s events from the moment today began, or '
-        'from today\'s day, with their answers and Secret Santa', () async {
+    test('asks for the group\'s events whose day hasn\'t ended (ends_at, '
+        'decision 8), with their answers and Secret Santa', () async {
       server.answer = (_) => (status: 200, body: [swapRow(), lunchRow]);
       await events.upcoming(usuals, central);
 
@@ -145,11 +163,8 @@ void main() {
       expect(request.target, 'events');
       expectNamedColumns(request);
       expect(request.query['group_id'], 'eq.$usuals');
-      expect(
-        request.query['or'],
-        '(starts_at.gte."2026-11-28T06:00:00.000Z",'
-        'starts_on.gte."2026-11-28")',
-      );
+      expect(request.query['ends_at'], 'gt.2026-11-28T18:00:00.000Z');
+      expect(request.query['or'], isNull);
     });
 
     test('reads each event, its answers in the order they were given, '
@@ -175,12 +190,27 @@ void main() {
       expect(swapEvent.answerOf('someone-else'), isNull);
       expect(swapEvent.count(RsvpResponse.going), 2);
       expect(swapEvent.idsAnswering(RsvpResponse.going), [sam, alex]);
+      expect(event.endsAt, DateTime.utc(2026, 12, 6, 6));
+      expect(event.status, EventStatus.scheduled);
+      expect(event.isCancelled, isFalse);
+      expect(event.cancelledAt, isNull);
+      expect(event.repeat, EventRepeat.fortnightly);
+      expect(event.timeZone, 'America/Chicago');
+      expect(event.seriesId, swap);
+      // Only guests brought are kept: plus_ones, ready for "Bringing
+      // anyone?".
+      expect(swapEvent.guests, {alex: 2});
+      expect(swapEvent.guestsOf(alex), 2);
+      expect(swapEvent.guestsOf(sam), 0);
 
       expect(lunchEvent.event.start, const StartsOn(CalendarDay(2026, 11, 28)));
       expect(lunchEvent.event.note, isNull);
       expect(lunchEvent.event.placeName, isNull);
       expect(lunchEvent.event.secretSanta, isFalse);
       expect(lunchEvent.answers, isEmpty);
+      expect(lunchEvent.event.isCancelled, isTrue);
+      expect(lunchEvent.event.cancelledAt, DateTime.utc(2026, 11, 28, 15));
+      expect(lunchEvent.event.repeat, isNull);
     });
 
     test('Secret Santa is on for a row embedded as a list too, and off for '
@@ -330,6 +360,7 @@ void main() {
           usuals,
           timedDraft,
           zone: FakeTimeZone.central,
+          zoneName: 'America/Chicago',
           eventId: swap,
         ),
         swap,
@@ -349,6 +380,9 @@ void main() {
         'event_address': '12 Elm Street',
         'event_note': 'Bring a gift',
         'secret_santa_on': true,
+        'event_time_zone': 'America/Chicago',
+        'event_repeat_unit': 'month',
+        'event_repeat_every': 1,
       });
     });
 
@@ -379,6 +413,11 @@ void main() {
           'event_address': null,
           'event_note': null,
           'secret_santa_on': false,
+          // No zone name from the phone: the server uses UTC.
+          'event_time_zone': null,
+          // Never: both repeat fields, as null.
+          'event_repeat_unit': null,
+          'event_repeat_every': null,
         });
       }
     });
@@ -447,7 +486,8 @@ void main() {
   });
 
   group('update', () {
-    test('calls update_event with the event and every field', () async {
+    test('calls update_event with the event and every field, the repeat '
+        'included even when it is Never', () async {
       server.answer = (_) => (status: 204, body: null);
       await events.update(swap, allDayDraft, zone: FakeTimeZone.central);
 
@@ -463,7 +503,28 @@ void main() {
         'event_address': null,
         'event_note': null,
         'secret_santa_on': false,
+        'event_time_zone': null,
+        'event_repeat_unit': null,
+        'event_repeat_every': null,
       });
+    });
+
+    test('always sends the repeat and the phone\'s zone', () async {
+      server.answer = (_) => (status: 204, body: null);
+      await events.update(
+        swap,
+        EventDraft(
+          title: 'Holiday swap',
+          day: const CalendarDay(2026, 12, 5),
+          repeat: const EventRepeat(RepeatUnit.day, 3),
+        ),
+        zone: FakeTimeZone.central,
+        zoneName: 'America/New_York',
+      );
+      final body = server.seen.single.body! as Map;
+      expect(body['event_repeat_unit'], 'day');
+      expect(body['event_repeat_every'], 3);
+      expect(body['event_time_zone'], 'America/New_York');
     });
 
     test('sends the moment for a day and a time', () async {
@@ -479,6 +540,8 @@ void main() {
       ('RD007', EventsProblem.notFound),
       ('23514', EventsProblem.refused),
       ('RD006', EventsProblem.notAMember),
+      ('RD015', EventsProblem.cancelled),
+      ('RD009', EventsProblem.alreadyDrawn),
       ('RD001', EventsProblem.notFound),
       ('XX000', EventsProblem.unreachable),
     ]) {
@@ -503,6 +566,43 @@ void main() {
       await server.goOffline();
       await expectLater(
         events.update(swap, timedDraft, zone: FakeTimeZone.central),
+        failsWith(EventsProblem.unreachable),
+      );
+    });
+  });
+
+  group('cancel', () {
+    test('calls cancel_event with the event', () async {
+      server.answer = (_) => (status: 204, body: null);
+      await events.cancel(swap);
+
+      final request = server.seen.single;
+      expect(request.method, 'POST');
+      expect(request.target, 'rpc/cancel_event');
+      expect(request.body, {'target_event_id': swap});
+    });
+
+    for (final (code, problem) in [
+      ('RD007', EventsProblem.notFound),
+      ('RD009', EventsProblem.alreadyDrawn),
+      ('RD001', EventsProblem.notFound),
+      ('XX000', EventsProblem.unreachable),
+    ]) {
+      test('$code is ${problem.name}, read from the code alone', () async {
+        server.answer = (_) => postgrestError(code, message: 'event_cancelled');
+        await expectLater(events.cancel(swap), failsWith(problem));
+      });
+    }
+
+    test('signed out is notFound', () async {
+      server.answer = (_) => signedOut('function cancel_event');
+      await expectLater(events.cancel(swap), failsWith(EventsProblem.notFound));
+    });
+
+    test('no connection is the server not reached', () async {
+      await server.goOffline();
+      await expectLater(
+        events.cancel(swap),
         failsWith(EventsProblem.unreachable),
       );
     });
@@ -533,6 +633,14 @@ void main() {
         'maybe',
         'no',
       ]);
+    });
+
+    test('a cancelled event is cancelled (RD015)', () async {
+      server.answer = (_) => postgrestError('RD015', message: 'x');
+      await expectLater(
+        events.answer(swap, personId: sam, response: RsvpResponse.going),
+        failsWith(EventsProblem.cancelled),
+      );
     });
 
     test('an event the caller can\'t see is notFound', () async {

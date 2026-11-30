@@ -16,6 +16,7 @@ import '../events/event.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import '../santa/state/santa_providers.dart';
+import 'cancel_event_flow.dart';
 import 'event_answer_controller.dart';
 import 'event_host_menu.dart';
 import 'event_page.dart';
@@ -27,8 +28,9 @@ import 'event_when_words.dart';
 /// Event detail (MvpEvent): the single-scroll page with Who's coming and
 /// your RSVP under it, inside the tab it was opened from, keeping the tab
 /// bar. Back names that tab. Only the host sees More, which opens their
-/// menu with Edit event (Sprint 2, decision 11; MvpEventMenu). Share
-/// invite waits for the invite link.
+/// menu with Edit event and Cancel event (Sprint 2, decision 11;
+/// MvpEventMenu; Sprint 5). A cancelled event has no More
+/// (MvpEventCancelled). Share invite waits for the invite link.
 ///
 /// Its first load shows the skeleton after the quiet wait, and a failed
 /// one, or one still running after 10 seconds, the error state with Try
@@ -105,7 +107,9 @@ class _EventScreenState extends ConsumerState<EventScreen>
           parentTitle: tab.title(strings),
           onBack: () => _back(tab),
           actions: [
-            if (event != null && event.isHostedBy(personId))
+            if (event != null &&
+                event.isHostedBy(personId) &&
+                !event.isCancelled)
               AppIconButton(
                 icon: AppIcons.more,
                 semanticLabel: strings.eventMoreOptions,
@@ -213,10 +217,12 @@ class _EventScreenState extends ConsumerState<EventScreen>
   }
 
   /// The host's menu. Edit event opens the create form filled in, full
-  /// screen over the tabs.
+  /// screen over the tabs; Cancel event asks first, and says so here once
+  /// it is cancelled.
   void _openMenu(Event event) {
     final strings = AppLocalizations.of(context);
     final router = GoRouter.of(context);
+    final toasts = ToastHost.maybeOf(context);
     unawaited(
       showEventHostMenu(
         context,
@@ -226,6 +232,14 @@ class _EventScreenState extends ConsumerState<EventScreen>
           ref.read(phoneTimeZoneProvider),
         ),
         onEdit: () => unawaited(router.push(AppRoutes.editEvent(event.id))),
+        onCancel: () => unawaited(
+          askAndCancelEvent(
+            context,
+            event: event,
+            problemToasts: toasts,
+            doneToasts: () => toasts,
+          ),
+        ),
       ),
     );
   }

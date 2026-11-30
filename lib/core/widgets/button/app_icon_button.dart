@@ -7,7 +7,9 @@ import '../motion/pressable.dart';
 import '../new_dot.dart';
 
 /// The round icon button: an `icon-button` circle on `fill` with an
-/// `icon-sm` icon, inside a `tap-min` target (Button README, Icon).
+/// `icon-sm` icon, inside a `tap-min` target (Button README, Icon). With
+/// [raised] the circle is `raised`, for a button on a `bg` ground, as a
+/// stepper's are (MvpCreateRepeatsCustom).
 ///
 /// It always has an accessibility label. With [showDot] it carries the
 /// `coral` new-things dot, and the label should say how many are new.
@@ -18,12 +20,14 @@ class AppIconButton extends StatelessWidget {
     required this.semanticLabel,
     required this.onPressed,
     this.showDot = false,
+    this.raised = false,
   });
 
   final AppIcons icon;
   final String semanticLabel;
   final VoidCallback? onPressed;
   final bool showDot;
+  final bool raised;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +51,7 @@ class AppIconButton extends StatelessWidget {
                 Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: c.fill,
+                      color: raised ? c.raised : c.fill,
                       shape: BoxShape.circle,
                     ),
                   ),

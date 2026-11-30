@@ -8,22 +8,27 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'event_form.dart';
 import 'event_form_words.dart';
+import 'repeat_words.dart';
 
-/// The event's Date and Time, two rows in one group (MvpCreate): "Pick a
-/// day" and "Add a time" until each is set (MvpCreateEmpty). Each row
-/// opens the phone's own picker.
+/// The event's Date, Time and Repeats, three rows in one group (MvpCreate,
+/// MvpCreateRepeats): "Pick a day" and "Add a time" until each is set
+/// (MvpCreateEmpty). Date and Time open the phone's own pickers; Repeats
+/// opens the Repeats sheet, and its value, "Never" until one is picked,
+/// ticks as the sheet changes it (Motion 19, "The row behind takes the new
+/// value").
 ///
 /// The time is the start only (decision 1), and once set it can be
 /// cleared (decision 10): an × takes the chevron's place at the end of its
 /// row, as iPhone ends a field with its clear button, and takes the time
-/// away, so the event is a day only. No board draws it. The Repeats row
-/// the boards draw under Time waits for Sprint 5 (Sprint 2's "Not yet").
+/// away, so the event is a day only. No board draws it.
 class EventWhenGroup extends ConsumerWidget {
   const EventWhenGroup({
     super.key,
     required this.form,
     required this.onOpenDay,
     required this.onOpenTime,
+    required this.onOpenRepeats,
+    this.wheelRowsKey,
     this.dayRowKey,
     this.timeRowKey,
   });
@@ -31,6 +36,11 @@ class EventWhenGroup extends ConsumerWidget {
   final EventForm form;
   final VoidCallback onOpenDay;
   final VoidCallback onOpenTime;
+  final VoidCallback onOpenRepeats;
+
+  /// On the Date and Time rows together, which an iPhone wheel fills and
+  /// keeps above itself when both fit (`WheelRoom`).
+  final Key? wheelRowsKey;
 
   /// On the Date and Time rows, so an iPhone wheel opened from one keeps
   /// that row above it (`WheelRoom`).
@@ -48,37 +58,53 @@ class EventWhenGroup extends ConsumerWidget {
     final time = form.time;
     return AppListGroup(
       children: [
-        AppListRow(
-          key: dayRowKey,
-          kind: AppListRowKind.setting,
-          title: strings.eventFormDateLabel,
-          trailing: AppRowValue(
-            day == null
-                ? strings.eventFormPickADay
-                : eventDayWords(strings, day, thisYear: today.year),
-          ),
-          onTap: onOpenDay,
+        AppListRowRun(
+          key: wheelRowsKey,
+          children: [
+            AppListRow(
+              key: dayRowKey,
+              kind: AppListRowKind.setting,
+              title: strings.eventFormDateLabel,
+              trailing: AppRowValue(
+                day == null
+                    ? strings.eventFormPickADay
+                    : eventDayWords(strings, day, thisYear: today.year),
+              ),
+              onTap: onOpenDay,
+            ),
+            AppListRow(
+              key: timeRowKey,
+              kind: AppListRowKind.setting,
+              title: strings.eventFormTimeLabel,
+              trailing: AppRowValue(
+                time == null
+                    ? strings.eventFormAddATime
+                    : eventTimeWords(
+                        strings,
+                        time,
+                        twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(
+                          context,
+                        ),
+                      ),
+              ),
+              onTap: onOpenTime,
+              inPlaceOfChevron: time == null
+                  ? null
+                  : AppRowClear(
+                      semanticLabel: strings.eventFormClearTime,
+                      onTap: form.clearTime,
+                    ),
+            ),
+          ],
         ),
         AppListRow(
-          key: timeRowKey,
           kind: AppListRowKind.setting,
-          title: strings.eventFormTimeLabel,
-          trailing: AppRowValue(
-            time == null
-                ? strings.eventFormAddATime
-                : eventTimeWords(
-                    strings,
-                    time,
-                    twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
-                  ),
+          title: strings.eventFormRepeatsLabel,
+          trailing: TickIn(
+            value: form.repeat,
+            child: AppRowValue(strings.repeatValue(form.repeat)),
           ),
-          onTap: onOpenTime,
-          inPlaceOfChevron: time == null
-              ? null
-              : AppRowClear(
-                  semanticLabel: strings.eventFormClearTime,
-                  onTap: form.clearTime,
-                ),
+          onTap: onOpenRepeats,
         ),
       ],
     );

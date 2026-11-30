@@ -52,8 +52,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
-import 'package:rounds/core/clock/phone_time_zone.dart';
-import 'package:rounds/core/clock/phone_today.dart';
 import 'package:rounds/core/ids/random_uuid.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
 import 'package:rounds/features/events/event.dart';
@@ -96,7 +94,6 @@ final centralNoon = FakeClock(
   ),
 );
 
-PhoneToday todayIn(PhoneTimeZone zone) => PhoneToday.of(centralNoon, zone);
 
 /// The swap as Sam types it on his phone in Central: Saturday, Dec 19 at
 /// 8 PM at Sam's Place, Secret Santa on.
@@ -300,7 +297,7 @@ void main() {
         final name = who.person.firstName;
         final upcoming = await who.events.upcoming(
           groupId,
-          todayIn(FakeTimeZone.central),
+          centralNoon.now(),
         );
         final theSwap = [
           for (final detail in upcoming)
@@ -317,7 +314,7 @@ void main() {
       final groupId = await samSendsTheSwap();
       final upcoming = await asJordan.events.upcoming(
         groupId,
-        todayIn(FakeTimeZone.eastern),
+        centralNoon.now(),
       );
       final start = upcoming
           .singleWhere((detail) => detail.event.id == swapId)
@@ -446,7 +443,7 @@ void main() {
         response: RsvpResponse.no,
       );
       expect(
-        await asAlex.events.upcoming(groupId, todayIn(FakeTimeZone.central)),
+        await asAlex.events.upcoming(groupId, centralNoon.now()),
         isEmpty,
       );
       expect(await asAlex.events.hasAnyEvent(groupId), isFalse);
@@ -520,7 +517,7 @@ void main() {
       // code in every method, so each is notFound (`EventsProblem`). The
       // app never asks signed out: sign-in comes first.
       await expectLater(
-        events.upcoming(groupId, todayIn(FakeTimeZone.central)),
+        events.upcoming(groupId, centralNoon.now()),
         failsWith(EventsProblem.notFound),
       );
       await expectLater(

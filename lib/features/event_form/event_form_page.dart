@@ -21,6 +21,7 @@ import 'event_form.dart';
 import 'event_form_action.dart';
 import 'event_form_view.dart';
 import 'event_form_words.dart';
+import 'repeats_sheet.dart';
 import 'where_sheet.dart';
 
 /// The form under Create event's and Edit event's top bar: the fields
@@ -37,7 +38,9 @@ import 'where_sheet.dart';
 ///
 /// A save that fails keeps everything and says so in a problem toast with
 /// Retry, above the button. A save Edit isn't allowed to make calls
-/// [onNotYours] instead.
+/// [onNotYours] instead, and one refused because the event was cancelled
+/// meanwhile calls [onCancelledMeanwhile]. Edit's Cancel event row calls
+/// [onCancelEvent].
 ///
 /// Cancel ([EventFormPageState.cancel], reached with a `GlobalKey`) and
 /// Android's back close it, to [closeTo] when nothing is under it. Once
@@ -53,6 +56,8 @@ class EventFormPage extends ConsumerStatefulWidget {
     required this.onSaved,
     this.from,
     this.onNotYours,
+    this.onCancelledMeanwhile,
+    this.onCancelEvent,
     this.closeTo = AppRoutes.home,
   });
 
@@ -74,6 +79,12 @@ class EventFormPage extends ConsumerStatefulWidget {
 
   /// Edit only: the server said this person can't change the event.
   final VoidCallback? onNotYours;
+
+  /// Edit only: the server said the event is cancelled (RD015).
+  final VoidCallback? onCancelledMeanwhile;
+
+  /// Edit only: the Cancel event row at the bottom of the form.
+  final VoidCallback? onCancelEvent;
 
   /// Where Cancel goes when the form was opened straight, with nothing
   /// under it.
@@ -108,6 +119,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       target: widget.target,
       events: ref.read(eventsRepositoryProvider),
       zone: () => ref.read(phoneTimeZoneProvider),
+      zoneName: () => ref.read(phoneZoneNameProvider).read(),
       ids: ref.read(idMakerProvider),
       from: widget.from,
     );
@@ -128,6 +140,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     _form.dispose();
     super.dispose();
   }
+
+  /// The form's own toasts, above its button.
+  ToastController? get toasts => _toasts;
 
   ToastController? get _toasts {
     final area = _toastArea.currentContext;
@@ -182,6 +197,16 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     if (onward && mounted) _noteFocus.requestFocus();
   }
 
+  /// The Repeats sheet, its Every stepper up to `repeat_every_max`.
+  Future<void> _openRepeats() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await showRepeatsSheet(
+      context,
+      _form,
+      everyMax: ref.read(eventLimitsProvider).value?.repeatEveryMax,
+    );
+  }
+
   /// Cancel: closes the form, asking first when that would throw away
   /// something typed or changed. Keep editing leaves it as it was.
   Future<void> cancel() async {
@@ -208,6 +233,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       case EventNotSaved(problem: EventsProblem.notFound)
           when widget.onNotYours != null:
         widget.onNotYours!();
+      case EventNotSaved(problem: EventsProblem.cancelled)
+          when widget.onCancelledMeanwhile != null:
+        widget.onCancelledMeanwhile!();
       case EventNotSaved(:final problem):
         _toasts?.show(
           AppToastMessage.problem(
@@ -265,6 +293,8 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
               onOpenDay: _openDay,
               onOpenTime: _openTime,
               onOpenWhere: _openWhere,
+              onOpenRepeats: _openRepeats,
+              onCancelEvent: widget.onCancelEvent,
             ),
           ),
         ),

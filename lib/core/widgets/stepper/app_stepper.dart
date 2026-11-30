@@ -1,0 +1,130 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/theme.dart';
+import '../button/app_icon_button.dart';
+import '../icons/app_icons.dart';
+import '../layout/text_and_end.dart';
+import '../motion/tick_in.dart';
+
+/// A number picked one step at a time, as Repeats' "Every" draws it
+/// (MvpCreateRepeatsCustom): on a sheet's `surface`, a `bg` box with the
+/// `outline` edge and `radius-md` corners, at least `row-min` tall,
+/// `space-4` in at the sides. Its [label] in `body`, then a `raised` minus
+/// button, the [value] in `body-strong`, at least `space-5` wide and
+/// centred, and a `raised` plus button.
+///
+/// The value ticks as it changes (Motion 19, "The row behind takes the new
+/// value"; `TickIn`). A button that would go past [min] or [max] can't be
+/// pressed; with no [max], as while a limit loads, plus always can. Once
+/// the label's widest word wouldn't fit beside the buttons, as at the
+/// largest text on a small phone, they go under it (`TextAndEnd`).
+///
+/// A screen reader hears it as one adjustable control named [label], its
+/// value [value] (or [spokenValue]), swiped up and down to change it; the
+/// two buttons are there too, named [fewerLabel] and [moreLabel].
+class AppStepper extends StatelessWidget {
+  const AppStepper({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.min,
+    this.max,
+    required this.onChanged,
+    required this.fewerLabel,
+    required this.moreLabel,
+    this.spokenValue,
+  });
+
+  final String label;
+  final int value;
+  final int min;
+  final int? max;
+  final ValueChanged<int> onChanged;
+  final String fewerLabel;
+  final String moreLabel;
+  final String? spokenValue;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final canFewer = value > min;
+    final top = max;
+    final canMore = top == null || value < top;
+    void fewer() => onChanged(value - 1);
+    void more() => onChanged(value + 1);
+    return Semantics(
+      container: true,
+      label: label,
+      value: spokenValue ?? '$value',
+      increasedValue: canMore ? '${value + 1}' : null,
+      decreasedValue: canFewer ? '${value - 1}' : null,
+      onIncrease: canMore ? more : null,
+      onDecrease: canFewer ? fewer : null,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: c.bg,
+          border: Border.all(color: c.outline),
+          borderRadius: BorderRadius.circular(AppRadii.radiusMd),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
+          // The buttons' `tap-min` targets fill most of the row's height,
+          // so it keeps `row-min` with `space-1` above and below them.
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.space4,
+              vertical: AppSpacing.space1,
+            ),
+            // The boards' `space-3` gaps, less the room a `tap-min` target
+            // leaves round its `icon-button` circle.
+            child: TextAndEnd(
+              endMaxShare: null,
+              beside: AppSpacing.space2,
+              text: ExcludeSemantics(
+                child: Text(
+                  label,
+                  style: AppTextStyles.body.copyWith(color: c.text),
+                ),
+              ),
+              end: Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: AppSpacing.space2,
+                children: [
+                  AppIconButton(
+                    icon: AppIcons.minus,
+                    semanticLabel: fewerLabel,
+                    raised: true,
+                    onPressed: canFewer ? fewer : null,
+                  ),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: AppSpacing.space5,
+                    ),
+                    child: ExcludeSemantics(
+                      child: TickIn(
+                        value: value,
+                        child: Text(
+                          '$value',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.bodyStrong.copyWith(
+                            color: c.text,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  AppIconButton(
+                    icon: AppIcons.plus,
+                    semanticLabel: moreLabel,
+                    raised: true,
+                    onPressed: canMore ? more : null,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

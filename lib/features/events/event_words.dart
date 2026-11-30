@@ -1,6 +1,7 @@
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_group.dart';
 import '../event/event_when_words.dart';
 import 'event.dart';
 import 'event_start.dart';
@@ -54,3 +55,19 @@ String? eventCardDetails(
 /// the card's text").
 String eventCardDaySpoken(AppLocalizations strings, CalendarDay day) =>
     strings.eventCardDay(day.toDateTime());
+
+/// Who cancelled [event], as its card says under the struck-through title
+/// (MvpEvents): "Cancelled by Sam", "Cancelled by you" for [personId] as
+/// its host, or "Cancelled" once the host has left [crew].
+String eventCancelledLine(
+  AppLocalizations strings,
+  Event event, {
+  required CrewGroup crew,
+  required String? personId,
+}) {
+  if (event.isHostedBy(personId)) return strings.eventCardCancelledByYou;
+  final host = crew.member(event.creatorId);
+  return host == null
+      ? strings.eventCardCancelledNoHost
+      : strings.eventCardCancelledBy(host.firstName);
+}

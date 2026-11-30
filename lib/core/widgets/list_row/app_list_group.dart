@@ -56,3 +56,29 @@ class AppListGroup extends StatelessWidget {
     );
   }
 }
+
+/// Rows of an [AppListGroup] held together as one of its children, so
+/// something can find them as one part, such as the Date and Time rows an
+/// iPhone wheel keeps above itself, while Repeats under them can go out of
+/// view (`WheelRoom`). They draw their hairlines as rows of the group do:
+/// the run's first row as the group placed the run, each after it with its
+/// hairline above.
+class AppListRowRun extends StatelessWidget {
+  const AppListRowRun({super.key, required this.children});
+
+  /// `AppListRow`s.
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final runIsFirst = ListGroupPosition.isFirstOf(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < children.length; i++)
+          ListGroupPosition(isFirst: i == 0 && runIsFirst, child: children[i]),
+      ],
+    );
+  }
+}

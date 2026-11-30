@@ -8,8 +8,10 @@ import 'event_form.dart';
 import 'event_when_group.dart';
 
 /// Create event's and Edit event's one form (MvpCreate, MvpEdit): the
-/// name, the day and time, where, the note to guests, and under "Add to
-/// this event" the Secret Santa switch, spaced as the boards space them.
+/// name, the day, time and repeats, where, the note to guests, and under
+/// "Add to this event" the Secret Santa switch, spaced as the boards space
+/// them. Edit ends with the Cancel event row ([onCancelEvent], MvpEdit,
+/// MvpEditCancel; Sprint 5, decision 9).
 /// The screen's `PinnedActionBody` scrolls it, so it scrolls instead of
 /// clipping at large text sizes and under the keyboard.
 ///
@@ -17,8 +19,7 @@ import 'event_when_group.dart';
 /// rows, Where and the switch each redraw on their own, and the text
 /// fields follow their own text.
 ///
-/// Sprint 2's "Not yet" leaves off the boards' Repeats row, the Bring list
-/// switch, and Edit's Cancel event.
+/// The Bring list switch waits for Sprint 12.
 class EventFormView extends StatelessWidget {
   const EventFormView({
     super.key,
@@ -31,6 +32,8 @@ class EventFormView extends StatelessWidget {
     required this.onOpenDay,
     required this.onOpenTime,
     required this.onOpenWhere,
+    required this.onOpenRepeats,
+    this.onCancelEvent,
     this.whenKey,
     this.dayRowKey,
     this.timeRowKey,
@@ -53,9 +56,13 @@ class EventFormView extends StatelessWidget {
   final VoidCallback onOpenDay;
   final VoidCallback onOpenTime;
   final VoidCallback onOpenWhere;
+  final VoidCallback onOpenRepeats;
 
-  /// On the Date and Time group and its two rows, which the iPhone wheels
-  /// keep above them as they fill them in.
+  /// Edit only: asks, then cancels the event.
+  final VoidCallback? onCancelEvent;
+
+  /// On the Date and Time rows together and on each, which the iPhone
+  /// wheels keep above them as they fill them in.
   final Key? whenKey;
   final Key? dayRowKey;
   final Key? timeRowKey;
@@ -82,10 +89,11 @@ class EventFormView extends StatelessWidget {
           child: ListenableBuilder(
             listenable: form,
             builder: (context, _) => EventWhenGroup(
-              key: whenKey,
+              wheelRowsKey: whenKey,
               form: form,
               onOpenDay: onOpenDay,
               onOpenTime: onOpenTime,
+              onOpenRepeats: onOpenRepeats,
               dayRowKey: dayRowKey,
               timeRowKey: timeRowKey,
             ),
@@ -136,6 +144,20 @@ class EventFormView extends StatelessWidget {
             ],
           ),
         ),
+        if (onCancelEvent case final cancel?)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.space3),
+            child: AppListGroup(
+              children: [
+                AppListRow(
+                  kind: AppListRowKind.setting,
+                  destructive: true,
+                  title: strings.eventCancel,
+                  onTap: cancel,
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
