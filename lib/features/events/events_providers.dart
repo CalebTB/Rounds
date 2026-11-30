@@ -3,7 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
-import '../../core/clock/phone_today.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/state/no_retry.dart';
 import 'event_detail.dart';
@@ -19,13 +18,14 @@ final eventsRepositoryProvider = Provider<EventsRepository>(
 
 /// The group's upcoming events, by the group's id, in the order they happen
 /// on this phone: soonest first, an all-day event before the timed ones on
-/// its day. The first is Home's Up next. Each carries the signed-in
+/// its day. Cancelled ones stay, struck through (Sprint 5); the first one
+/// that isn't is Home's Up next (`upNextOf`). Each carries the signed-in
 /// person's own answer, the counts and who is going.
 ///
-/// "Upcoming" is read from the clock and the phone's zone when it loads:
-/// an event stays until its day is over on this phone (decision 9), so one
-/// earlier today is still here and yesterday's isn't. A pull down after
-/// midnight drops yesterday's.
+/// "Upcoming" is read from the clock when it loads: an event stays until
+/// its day is over in its own zone (`ends_at`, Sprint 5, decision 8), so
+/// one earlier today is still here and yesterday's isn't. A pull down
+/// after midnight drops yesterday's.
 ///
 /// A pull down refreshes it with
 /// `ref.refresh(upcomingEventsProvider(id).future)`, which throws when the
@@ -40,10 +40,10 @@ final upcomingEventsProvider = FutureProvider.autoDispose
         currentPersonProvider.select((person) => person?.id),
       );
       final zone = ref.watch(phoneTimeZoneProvider);
-      final today = PhoneToday.of(ref.watch(clockProvider), zone);
+      final now = ref.watch(clockProvider).now();
       final repository = ref.watch(eventsRepositoryProvider);
       final order = phoneOrder(zone);
-      final events = [...await repository.upcoming(groupId, today)]
+      final events = [...await repository.upcoming(groupId, now)]
         ..sort((a, b) => order(a.event, b.event));
       return [for (final event in events) EventSummary.of(event, personId)];
     }, retry: noAutomaticRetry);

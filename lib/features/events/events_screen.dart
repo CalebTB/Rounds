@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/account_button.dart';
+import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
 import '../../core/clock/freshness.dart';
 import '../../core/clock/phone_today.dart';
@@ -25,7 +26,8 @@ import 'no_plans_state.dart';
 /// Start an event, naming the group.
 ///
 /// No Upcoming | Past switch until past events come (Sprint 2, decision
-/// 8); no cancelled or "Picking a day" rows until their sprints.
+/// 8). A cancelled event stays in the list, struck through, with its chip
+/// (Sprint 5); no "Picking a day" rows until Sprint 7.
 ///
 /// The first load shows the skeleton, after the quiet start; a failed one
 /// shows the error state with Try again (`LoadView`). Pull down to refresh
@@ -68,6 +70,9 @@ class _EventsBody extends ConsumerWidget {
     final zone = ref.watch(phoneTimeZoneProvider);
     final today = PhoneToday.of(ref.watch(clockProvider), zone).day;
     final scroll = ref.watch(tabScrollProvider(AppRoutes.events));
+    final personId = ref.watch(
+      currentPersonProvider.select((person) => person?.id),
+    );
     // Back at the front, or past midnight: load again quietly, so past
     // events leave and new ones show (decision 9).
     ref.listen(
@@ -100,6 +105,7 @@ class _EventsBody extends ConsumerWidget {
           crew: group,
           today: today,
           zone: zone,
+          personId: personId,
           controller: scroll,
         );
       },

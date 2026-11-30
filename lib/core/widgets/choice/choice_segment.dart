@@ -21,6 +21,10 @@ import 'choice_tick_label.dart';
 /// With [ticks], a check comes before the words once it is picked, in
 /// their ink (`ChoiceTickLabel`), as Secret Santa's "Are you in?" draws
 /// it; the RSVP's choice has none.
+///
+/// A view switch (`AppViewSwitch`) gives its own inks: [pickedInk] and
+/// [restingInk] for the words, [fill] for the ground it fades in, and its
+/// own [minHeight].
 class ChoiceSegment extends StatelessWidget {
   const ChoiceSegment({
     super.key,
@@ -29,6 +33,11 @@ class ChoiceSegment extends StatelessWidget {
     required this.fills,
     required this.onTap,
     this.ticks = false,
+    this.pickedInk,
+    this.restingInk,
+    this.fill,
+    this.fillRadius = AppRadii.radiusSm,
+    this.minHeight = ComponentAmounts.choiceSegmentMin,
   });
 
   final String label;
@@ -37,9 +46,19 @@ class ChoiceSegment extends StatelessWidget {
   final VoidCallback onTap;
   final bool ticks;
 
+  /// The words' ink picked and not: `on-plum` and `text` unless given.
+  final Color? pickedInk;
+  final Color? restingInk;
+
+  /// The ground a segment that [fills] fades in: `plum` unless given.
+  final Color? fill;
+  final double fillRadius;
+  final double minHeight;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final ground = fill ?? c.plum;
     // The board fades the ink and the fill on `ease`; the token is
     // easeSettle.
     final plan = ReduceMotion.plan(
@@ -48,9 +67,7 @@ class ChoiceSegment extends StatelessWidget {
       curve: AppEasing.easeSettle,
     );
     final Widget face = ConstrainedBox(
-      constraints: const BoxConstraints(
-        minHeight: ComponentAmounts.choiceSegmentMin,
-      ),
+      constraints: BoxConstraints(minHeight: minHeight),
       // Room inside the plum's edges once the words outgrow the segment.
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -59,7 +76,9 @@ class ChoiceSegment extends StatelessWidget {
         ),
         child: Center(
           child: KeptTween<Color?>(
-            tween: ColorTween(end: picked ? c.onPlum : c.text),
+            tween: ColorTween(
+              end: picked ? pickedInk ?? c.onPlum : restingInk ?? c.text,
+            ),
             duration: plan.duration,
             curve: plan.curve,
             builder: (context, ink, _) {
@@ -82,7 +101,7 @@ class ChoiceSegment extends StatelessWidget {
           ? KeptTween<Color?>(
               // Plum fading to nothing, not to black, on its way out.
               tween: ColorTween(
-                end: picked ? c.plum : c.plum.withValues(alpha: 0),
+                end: picked ? ground : ground.withValues(alpha: 0),
               ),
               duration: plan.duration,
               curve: plan.curve,
@@ -90,7 +109,7 @@ class ChoiceSegment extends StatelessWidget {
               builder: (context, ground, face) => DecoratedBox(
                 decoration: BoxDecoration(
                   color: ground,
-                  borderRadius: BorderRadius.circular(AppRadii.radiusSm),
+                  borderRadius: BorderRadius.circular(fillRadius),
                 ),
                 child: face,
               ),

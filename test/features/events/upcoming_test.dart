@@ -33,6 +33,8 @@ Event _event(String id, EventStart start, {DateTime? createdAt}) => Event(
   creatorId: 'sam',
   title: id,
   start: start,
+  // Not read here: only past events read it.
+  endsAt: DateTime.utc(2027),
   secretSanta: false,
   createdAt: createdAt ?? DateTime.utc(2026, 11, 1),
 );

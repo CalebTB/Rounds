@@ -2,10 +2,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
-import '../../core/clock/phone_today.dart';
 import 'event.dart';
 import 'event_detail.dart';
 import 'event_draft.dart';
+import 'event_repeat.dart';
 import 'event_start.dart';
 import 'events_failure.dart';
 import 'events_repository.dart';
@@ -14,7 +14,7 @@ import 'rsvp_response.dart';
 /// The events in `events`, their answers in `rsvps` and the Secret Santa
 /// switch in `secret_santa`, and the server functions `create_event` and
 /// `update_event`, which save an event and its Secret Santa row together
-/// (decision 15).
+/// (decision 15), and `cancel_event`.
 ///
 /// Every read names its columns (Sprint 1's lesson from `profiles`), and
 /// an event is read with its answers and its Secret Santa row embedded, in
@@ -35,21 +35,20 @@ class SupabaseEventsRepository implements EventsRepository {
 
   static const _eventColumns =
       'id, group_id, creator_id, title, note, starts_at, starts_on, '
-      'place_name, address, created_at, '
-      'rsvps(user_id, response, updated_at), '
+      'place_name, address, created_at, status, cancelled_at, ends_at, '
+      'time_zone, repeat_unit, repeat_every, series_id, '
+      'rsvps(user_id, response, plus_ones, updated_at), '
       'secret_santa(event_id)';
 
+  /// Not over yet: `ends_at` after [now] (decision 8).
   @override
-  Future<List<EventDetail>> upcoming(String groupId, PhoneToday today) =>
+  Future<List<EventDetail>> upcoming(String groupId, DateTime now) =>
       _call(() async {
         final rows = await _client
             .from(_events)
             .select(_eventColumns)
             .eq('group_id', groupId)
-            .or(
-              'starts_at.gte.${_quoted(today.began.toUtc().toIso8601String())},'
-              'starts_on.gte.${_quoted(today.day.isoDate)}',
-            );
+            .gt('ends_at', now.toUtc().toIso8601String());
         return [for (final row in rows) _detail(row)];
       });
 
@@ -82,13 +81,14 @@ class SupabaseEventsRepository implements EventsRepository {
     String groupId,
     EventDraft draft, {
     required PhoneTimeZone zone,
+    String? zoneName,
     required String eventId,
   }) => _call(
     () => _client.rpc<String>(
       'create_event',
       params: {
         'event_group_id': groupId,
-        ..._fields(draft, zone),
+        ..._fields(draft, zone, zoneName),
         'new_event_id': eventId,
       },
     ),
@@ -99,11 +99,18 @@ class SupabaseEventsRepository implements EventsRepository {
     String eventId,
     EventDraft draft, {
     required PhoneTimeZone zone,
+    String? zoneName,
   }) => _call(
     () => _client.rpc<void>(
       'update_event',
-      params: {'target_event_id': eventId, ..._fields(draft, zone)},
+      params: {'target_event_id': eventId, ..._fields(draft, zone, zoneName)},
     ),
+  );
+
+  @override
+  Future<void> cancel(String eventId) => _call(
+    () =>
+        _client.rpc<void>('cancel_event', params: {'target_event_id': eventId}),
   );
 
   /// One row per person and event: a first answer inserts it, a changed
@@ -123,9 +130,14 @@ class SupabaseEventsRepository implements EventsRepository {
 
   /// Every field both server functions take, all of them each time: an
   /// update replaces every field, so a cleared time or place is sent as
-  /// null.
-  static Map<String, Object?> _fields(EventDraft draft, PhoneTimeZone zone) {
+  /// null, and the repeat is always sent, both null for Never.
+  static Map<String, Object?> _fields(
+    EventDraft draft,
+    PhoneTimeZone zone,
+    String? zoneName,
+  ) {
     final start = draft.startIn(zone);
+    final repeat = draft.repeat;
     return {
       'event_title': draft.title,
       'event_starts_at': switch (start) {
@@ -140,12 +152,11 @@ class SupabaseEventsRepository implements EventsRepository {
       'event_address': draft.address,
       'event_note': draft.note,
       'secret_santa_on': draft.secretSanta,
+      'event_time_zone': zoneName,
+      'event_repeat_unit': repeat?.unit.wireName,
+      'event_repeat_every': repeat?.every,
     };
   }
-
-  /// A value inside an `or` filter, in double quotes: PostgREST reserves
-  /// the `.` and `:` a timestamp holds.
-  static String _quoted(String value) => '"$value"';
 
   static EventDetail _detail(Map<String, dynamic> row) {
     final answers = [
@@ -159,6 +170,11 @@ class SupabaseEventsRepository implements EventsRepository {
           answer['user_id'] as String: RsvpResponse.fromWire(
             answer['response'] as String,
           ),
+      },
+      guests: {
+        for (final answer in answers)
+          if (((answer['plus_ones'] as num?) ?? 0) > 0)
+            answer['user_id'] as String: (answer['plus_ones'] as num).toInt(),
       },
     );
   }
@@ -184,6 +200,18 @@ class SupabaseEventsRepository implements EventsRepository {
     address: row['address'] as String?,
     secretSanta: _hasRow(row['secret_santa']),
     createdAt: DateTime.parse(row['created_at'] as String),
+    endsAt: DateTime.parse(row['ends_at'] as String),
+    status: EventStatus.fromWire(row['status'] as String),
+    cancelledAt: switch (row['cancelled_at']) {
+      final String at => DateTime.parse(at),
+      _ => null,
+    },
+    repeat: EventRepeat.fromWire(
+      row['repeat_unit'] as String?,
+      (row['repeat_every'] as num?)?.toInt(),
+    ),
+    timeZone: row['time_zone'] as String?,
+    seriesId: row['series_id'] as String?,
   );
 
   static EventStart _start(Map<String, dynamic> row) {

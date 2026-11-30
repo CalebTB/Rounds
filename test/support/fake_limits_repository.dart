@@ -5,12 +5,15 @@ import 'package:rounds/core/config/limits_repository.dart';
 import 'package:rounds/core/config/name_limits.dart';
 import 'package:rounds/core/config/santa_limits.dart';
 
-/// The event limits `app_config` has (Sprint 2, decision 16).
+/// The event limits `app_config` has (Sprint 2, decision 16; Sprint 5's
+/// repeat and guest limits).
 const fakeEventLimits = EventLimits(
   title: 60,
   placeName: 60,
   address: 200,
   note: 500,
+  repeatEveryMax: 12,
+  plusOnesMax: 5,
 );
 
 /// The Secret Santa limits `app_config` has (Sprint 3 note, decision 6).

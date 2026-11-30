@@ -5,16 +5,20 @@ import '../../l10n/generated/app_localizations.dart';
 
 /// The host's More menu (MvpEventMenu): a sheet with the event's [title]
 /// and [subtitle], "Sat, Nov 28 · You're hosting" (`EventWhenWords`), in
-/// its header, and one action tile, Edit event (Sprint 2, decision 11).
-/// Copy invite link, Add to calendar and Cancel event wait for their
-/// sprints.
+/// its header, and its action tiles: Edit event, then Cancel event last,
+/// in `danger`. Copy invite link waits for Sprint 13, and Add to calendar
+/// comes later in Sprint 5.
 ///
-/// Edit event closes the sheet, then calls [onEdit].
+/// A cancelled event has no menu at all: it can't be edited or cancelled
+/// again (MvpEventCancelled draws no More).
+///
+/// Each action closes the sheet, then calls [onEdit] or [onCancel].
 Future<void> showEventHostMenu(
   BuildContext context, {
   required String title,
   required String subtitle,
   required VoidCallback onEdit,
+  required VoidCallback onCancel,
 }) {
   final strings = AppLocalizations.of(context);
   return showAppSheet<void>(
@@ -29,6 +33,15 @@ Future<void> showEventHostMenu(
           onTap: () {
             Navigator.of(sheet).pop();
             onEdit();
+          },
+        ),
+        AppSheetAction(
+          label: strings.eventCancel,
+          icon: AppIcons.close,
+          destructive: true,
+          onTap: () {
+            Navigator.of(sheet).pop();
+            onCancel();
           },
         ),
       ],

@@ -22,6 +22,7 @@ class EventCard extends StatelessWidget {
     required this.going,
     required this.upNext,
     required this.onOpen,
+    this.cancelledLine,
   });
 
   final EventSummary summary;
@@ -37,6 +38,10 @@ class EventCard extends StatelessWidget {
   final bool upNext;
   final VoidCallback onOpen;
 
+  /// For a cancelled event, who cancelled it ("Cancelled by Sam",
+  /// `eventCancelledLine`), in place of its details.
+  final String? cancelledLine;
+
   @override
   Widget build(BuildContext context) {
     return MergeSemantics(
@@ -48,6 +53,7 @@ class EventCard extends StatelessWidget {
           zone: zone,
           going: going,
           upNext: upNext,
+          cancelledLine: cancelledLine,
         ),
       ),
     );
@@ -70,6 +76,10 @@ class EventCard extends StatelessWidget {
 /// The tile is coral for the soonest event ([upNext]), `coral-tint` for one
 /// waiting on your answer, and `bg` for one you've answered (DateTile
 /// README).
+///
+/// A cancelled event stays (MvpEvents' Trivia night): its tile in the Past
+/// tone, its title struck through in `text-muted`, [cancelledLine] in
+/// place of the details, and a Cancelled chip in place of your answer.
 class EventCardBody extends StatelessWidget {
   const EventCardBody({
     super.key,
@@ -78,6 +88,7 @@ class EventCardBody extends StatelessWidget {
     required this.zone,
     required this.going,
     required this.upNext,
+    this.cancelledLine,
   });
 
   final EventSummary summary;
@@ -85,6 +96,7 @@ class EventCardBody extends StatelessWidget {
   final PhoneTimeZone zone;
   final int going;
   final bool upNext;
+  final String? cancelledLine;
 
   @override
   Widget build(BuildContext context) {
@@ -92,13 +104,16 @@ class EventCardBody extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final event = summary.event;
     final day = event.start.dayIn(zone);
-    final details = eventCardDetails(
-      strings,
-      event,
-      zone: zone,
-      twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
-      going: going,
-    );
+    final cancelled = event.isCancelled;
+    final details = cancelled
+        ? cancelledLine
+        : eventCardDetails(
+            strings,
+            event,
+            zone: zone,
+            twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
+            going: going,
+          );
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -107,9 +122,22 @@ class EventCardBody extends StatelessWidget {
         Semantics(label: eventCardDaySpoken(strings, day)),
         OneLineText(
           event.title,
-          style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+          style: cancelled
+              ? AppTextStyles.bodyStrong.copyWith(
+                  color: c.textMuted,
+                  decoration: TextDecoration.lineThrough,
+                  decorationColor: c.textMuted,
+                )
+              : AppTextStyles.bodyStrong.copyWith(color: c.text),
         ),
-        if (details != null)
+        // Who cancelled it wraps, as MvpEvents draws it (no ellipsis);
+        // the details keep to one line.
+        if (details != null && cancelled)
+          Text(
+            details,
+            style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+          )
+        else if (details != null)
           OneLineText(
             details,
             style: AppTextStyles.footnote.copyWith(color: c.textMuted),
@@ -124,14 +152,18 @@ class EventCardBody extends StatelessWidget {
       end: DateTile(
         day: day,
         today: today,
-        state: DateTileState.forEvent(
-          upNext: upNext,
-          answered: summary.myAnswer != null,
-        ),
+        state: cancelled
+            ? DateTileState.past
+            : DateTileState.forEvent(
+                upNext: upNext,
+                answered: summary.myAnswer != null,
+              ),
       ),
       text: TextAndEnd(
         text: words,
-        end: AnswerChip(answer: summary.myAnswer),
+        end: cancelled
+            ? AppChip(label: strings.eventChipCancelled, compact: true)
+            : AnswerChip(answer: summary.myAnswer),
       ),
     );
   }

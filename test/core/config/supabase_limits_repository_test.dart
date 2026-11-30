@@ -45,7 +45,7 @@ void main() {
     );
   });
 
-  test('reads the four event limits from app_config', () async {
+  test('reads the six event limits from app_config', () async {
     server.answer = (_) => (
       status: 200,
       body: [
@@ -53,6 +53,8 @@ void main() {
         {'key': 'place_name_max_length', 'value': 61},
         {'key': 'address_max_length', 'value': 200},
         {'key': 'event_note_max_length', 'value': 500},
+        {'key': 'repeat_every_max', 'value': 12},
+        {'key': 'plus_ones_max', 'value': 5},
       ],
     );
 
@@ -60,7 +62,14 @@ void main() {
 
     expect(
       limits,
-      const EventLimits(title: 60, placeName: 61, address: 200, note: 500),
+      const EventLimits(
+        title: 60,
+        placeName: 61,
+        address: 200,
+        note: 500,
+        repeatEveryMax: 12,
+        plusOnesMax: 5,
+      ),
     );
     final request = server.seen.single;
     expect(request.target, 'app_config');
@@ -68,7 +77,8 @@ void main() {
     expect(
       request.query['key'],
       'in.("event_title_max_length","place_name_max_length",'
-      '"address_max_length","event_note_max_length")',
+      '"address_max_length","event_note_max_length",'
+      '"repeat_every_max","plus_ones_max")',
     );
   });
 
@@ -80,6 +90,8 @@ void main() {
         {'key': 'event_title_max_length', 'value': 60},
         {'key': 'place_name_max_length', 'value': 60},
         {'key': 'address_max_length', 'value': 200},
+        {'key': 'event_note_max_length', 'value': 500},
+        {'key': 'repeat_every_max', 'value': 12},
       ],
     );
     await expectLater(

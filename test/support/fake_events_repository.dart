@@ -1,12 +1,13 @@
 import 'dart:async';
 
+import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock.dart';
 import 'package:rounds/core/clock/phone_time_zone.dart';
-import 'package:rounds/core/clock/phone_today.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/features/events/event.dart';
 import 'package:rounds/features/events/event_detail.dart';
 import 'package:rounds/features/events/event_draft.dart';
+import 'package:rounds/features/events/event_repeat.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/events_failure.dart';
 import 'package:rounds/features/events/events_repository.dart';
@@ -20,7 +21,13 @@ import 'fake_limits_repository.dart';
 /// members read an event or its answers (anyone else finds none), anyone in
 /// the group can make one (decision 5), only its host changes it, a member
 /// answers for themselves only, and a name empty once trimmed or a text
-/// over [limits] is refused, counted in code points.
+/// over [limits] is refused, counted in code points. Only the host cancels
+/// an event; a cancelled one can't be answered or edited (RD015), and one
+/// whose names are [drawn] can't be cancelled (RD009).
+///
+/// Each event's day ends ([Event.endsAt]) at midnight after it in [zone],
+/// as the server ends it in the event's own zone: give it the phone's
+/// zone, as the app sends its own, and "upcoming" is the phone's.
 ///
 /// [caller] says who is signed in, as `auth.uid()` does on the server, and
 /// [groupOf] which group a person is in, as `memberships` does: pass
@@ -37,6 +44,7 @@ class FakeEventsRepository implements EventsRepository {
     required this.groupOf,
     Clock? clock,
     this.limits = fakeEventLimits,
+    this.zone = const SystemTimeZone(),
   }) : clock = clock ?? FakeClock(testToday);
 
   /// The events of [crew]'s groups, with membership as [crew] has it.
@@ -44,16 +52,25 @@ class FakeEventsRepository implements EventsRepository {
     FakeCrewRepository crew, {
     required String? Function() caller,
     Clock? clock,
+    PhoneTimeZone zone = const SystemTimeZone(),
   }) => FakeEventsRepository(
     caller: caller,
     groupOf: crew.groupOf,
     clock: clock ?? crew.clock,
+    zone: zone,
   );
 
   final String? Function() caller;
   final String? Function(String personId) groupOf;
   final Clock clock;
   EventLimits limits;
+
+  /// The zone each event's day ends in.
+  final PhoneTimeZone zone;
+
+  /// The events whose Secret Santa names are drawn: cancelling one is
+  /// refused (RD009).
+  final drawn = <String>{};
 
   Object? upcomingError;
   Object? hasAnyError;
@@ -64,15 +81,20 @@ class FakeEventsRepository implements EventsRepository {
   EventsFailure? Function(String eventId)? createFailureFor;
   EventsFailure? updateFailure;
   EventsFailure? answerFailure;
+  EventsFailure? cancelFailure;
   Completer<void>? hold;
   Completer<void>? answerHold;
 
   /// What was asked, in order.
-  final upcomingAsked = <({String groupId, PhoneToday today})>[];
+  final upcomingAsked = <({String groupId, DateTime now})>[];
   final hasAnyAsked = <String>[];
   final eventsAsked = <String>[];
-  final created = <({String groupId, EventDraft draft, String eventId})>[];
-  final updated = <({String eventId, EventDraft draft})>[];
+  final created =
+      <
+        ({String groupId, EventDraft draft, String eventId, String? zoneName})
+      >[];
+  final updated = <({String eventId, EventDraft draft, String? zoneName})>[];
+  final cancelled = <String>[];
   final answered =
       <({String eventId, String personId, RsvpResponse response})>[];
 
@@ -92,6 +114,9 @@ class FakeEventsRepository implements EventsRepository {
     String? address,
     bool secretSanta = false,
     DateTime? createdAt,
+    EventRepeat? repeat,
+    bool cancelled = false,
+    String? timeZone,
   }) {
     id ??= 'event-${++_made}';
     _events[id] = _FakeEvent(
@@ -102,13 +127,26 @@ class FakeEventsRepository implements EventsRepository {
         title: title,
         note: note,
         start: start,
+        endsAt: _endOfDay(start),
         placeName: placeName,
         address: address,
         secretSanta: secretSanta,
         createdAt: (createdAt ?? clock.now()).toUtc(),
+        repeat: repeat,
+        timeZone: timeZone,
+        status: cancelled ? EventStatus.cancelled : EventStatus.scheduled,
+        cancelledAt: cancelled ? clock.now().toUtc() : null,
       ),
     );
     return id;
+  }
+
+  /// Midnight after [start]'s day in [zone], as `set_ends_at` works it out.
+  DateTime _endOfDay(EventStart start) {
+    final day = start.dayIn(zone);
+    return zone.momentAt(
+      CalendarDay.of(day.toDateTime().add(const Duration(days: 1))),
+    );
   }
 
   /// Puts [personId]'s answer in place, as a friend answering on another
@@ -119,6 +157,20 @@ class FakeEventsRepository implements EventsRepository {
       ..[personId] = response;
   }
 
+  /// Cancels the event as [hostId] would on their own phone.
+  Future<void> cancelAs(String eventId, String hostId) async {
+    final before = _cancelledBy;
+    _cancelledBy = hostId;
+    try {
+      await cancel(eventId);
+      cancelled.removeLast();
+    } finally {
+      _cancelledBy = before;
+    }
+  }
+
+  String? _cancelledBy;
+
   /// The event with [id] as stored now, whoever asks, or null.
   Event? eventWith(String id) => _events[id]?.event;
 
@@ -128,16 +180,15 @@ class FakeEventsRepository implements EventsRepository {
       Map.of(_events[id]!.answers);
 
   @override
-  Future<List<EventDetail>> upcoming(String groupId, PhoneToday today) async {
-    upcomingAsked.add((groupId: groupId, today: today));
+  Future<List<EventDetail>> upcoming(String groupId, DateTime now) async {
+    upcomingAsked.add((groupId: groupId, now: now));
     await hold?.future;
     final failure = upcomingError;
     if (failure != null) throw failure;
     if (groupOf(_me()) != groupId) return [];
     return [
       for (final stored in _events.values)
-        if (stored.event.groupId == groupId &&
-            stored.event.start.isUpcoming(today))
+        if (stored.event.groupId == groupId && !stored.event.isPastAt(now))
           stored.detail,
     ];
   }
@@ -166,9 +217,15 @@ class FakeEventsRepository implements EventsRepository {
     String groupId,
     EventDraft draft, {
     required PhoneTimeZone zone,
+    String? zoneName,
     required String eventId,
   }) async {
-    created.add((groupId: groupId, draft: draft, eventId: eventId));
+    created.add((
+      groupId: groupId,
+      draft: draft,
+      eventId: eventId,
+      zoneName: zoneName,
+    ));
     await hold?.future;
     final failure = createFailure ?? createFailureFor?.call(eventId);
     if (failure != null) throw failure;
@@ -195,6 +252,8 @@ class FakeEventsRepository implements EventsRepository {
       placeName: draft.placeName,
       address: draft.address,
       secretSanta: draft.secretSanta,
+      repeat: draft.repeat,
+      timeZone: zoneName ?? 'UTC',
     );
   }
 
@@ -203,8 +262,9 @@ class FakeEventsRepository implements EventsRepository {
     String eventId,
     EventDraft draft, {
     required PhoneTimeZone zone,
+    String? zoneName,
   }) async {
-    updated.add((eventId: eventId, draft: draft));
+    updated.add((eventId: eventId, draft: draft, zoneName: zoneName));
     await hold?.future;
     final failure = updateFailure;
     if (failure != null) throw failure;
@@ -214,18 +274,60 @@ class FakeEventsRepository implements EventsRepository {
     if (was.creatorId != me) {
       throw const EventsFailure(EventsProblem.notFound);
     }
+    if (was.isCancelled) throw const EventsFailure(EventsProblem.cancelled);
     _check(draft);
+    final start = draft.startIn(zone);
     stored.event = Event(
       id: was.id,
       groupId: was.groupId,
       creatorId: was.creatorId,
       title: draft.title,
       note: draft.note,
-      start: draft.startIn(zone),
+      start: start,
+      endsAt: _endOfDay(start),
       placeName: draft.placeName,
       address: draft.address,
       secretSanta: draft.secretSanta,
       createdAt: was.createdAt,
+      repeat: draft.repeat,
+      timeZone: zoneName ?? was.timeZone,
+      seriesId: was.seriesId,
+    );
+  }
+
+  @override
+  Future<void> cancel(String eventId) async {
+    cancelled.add(eventId);
+    await hold?.future;
+    final failure = cancelFailure;
+    if (failure != null) throw failure;
+    final me = _cancelledBy ?? _me();
+    final stored = _visible(eventId, me);
+    final was = stored.event;
+    if (was.creatorId != me) {
+      throw const EventsFailure(EventsProblem.notFound);
+    }
+    if (was.isCancelled) return;
+    if (drawn.contains(eventId)) {
+      throw const EventsFailure(EventsProblem.alreadyDrawn);
+    }
+    stored.event = Event(
+      id: was.id,
+      groupId: was.groupId,
+      creatorId: was.creatorId,
+      title: was.title,
+      note: was.note,
+      start: was.start,
+      endsAt: was.endsAt,
+      placeName: was.placeName,
+      address: was.address,
+      secretSanta: was.secretSanta,
+      createdAt: was.createdAt,
+      repeat: was.repeat,
+      timeZone: was.timeZone,
+      seriesId: was.seriesId,
+      status: EventStatus.cancelled,
+      cancelledAt: clock.now().toUtc(),
     );
   }
 
@@ -241,7 +343,9 @@ class FakeEventsRepository implements EventsRepository {
     final failure = answerFailure;
     if (failure != null) throw failure;
     final me = _me();
-    _visible(eventId, me);
+    if (_visible(eventId, me).event.isCancelled) {
+      throw const EventsFailure(EventsProblem.cancelled);
+    }
     // The access rules take an answer from its own person only.
     if (personId != me) throw const EventsFailure(EventsProblem.notFound);
     putAnswer(eventId, personId, response);

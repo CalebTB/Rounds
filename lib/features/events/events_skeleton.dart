@@ -121,24 +121,29 @@ class _SkeletonCardBody extends StatelessWidget {
   final int index;
 
   /// An event for the card's size, with a two-digit day, a headcount and
-  /// each answer: never shown.
-  static EventSummary _sample(String title, RsvpResponse? answer) =>
-      EventSummary(
-        event: Event(
-          id: '',
-          groupId: '',
-          creatorId: '',
-          title: title,
-          start: StartsOn(CalendarDay(2000, DateTime.january, 28)),
-          secretSanta: false,
-          createdAt: DateTime.utc(2000),
-        ),
-        myAnswer: answer,
-        goingCount: 0,
-        maybeCount: 0,
-        noCount: 0,
-        goingIds: const [],
-      );
+  /// each answer, and cancelled: never shown.
+  static EventSummary _sample(
+    String title,
+    RsvpResponse? answer, {
+    bool cancelled = false,
+  }) => EventSummary(
+    event: Event(
+      id: '',
+      groupId: '',
+      creatorId: '',
+      title: title,
+      start: StartsOn(CalendarDay(2000, DateTime.january, 28)),
+      endsAt: DateTime.utc(2000, DateTime.january, 29),
+      secretSanta: false,
+      createdAt: DateTime.utc(2000),
+      status: cancelled ? EventStatus.cancelled : EventStatus.scheduled,
+    ),
+    myAnswer: answer,
+    goingCount: 0,
+    maybeCount: 0,
+    noCount: 0,
+    goingIds: const [],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -179,6 +184,14 @@ class _SkeletonCardBody extends StatelessWidget {
               going: _twoDigitHeadcount,
               upNext: false,
             ),
+          EventCardBody(
+            summary: _sample(strings.tabEvents, null, cancelled: true),
+            today: today,
+            zone: const SystemTimeZone(),
+            going: _twoDigitHeadcount,
+            upNext: false,
+            cancelledLine: strings.eventCardCancelledByYou,
+          ),
         ],
       ),
     );

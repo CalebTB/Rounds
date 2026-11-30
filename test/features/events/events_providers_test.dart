@@ -9,7 +9,6 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/clock/clock_time.dart';
-import 'package:rounds/core/clock/phone_today.dart';
 import 'package:rounds/core/clock/time_zone_provider.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/events_failure.dart';
@@ -64,6 +63,8 @@ void main() {
       crew,
       caller: () => auth.current?.id,
       clock: clock,
+      // The events' own zone, which ends their days.
+      zone: FakeTimeZone.central,
     );
   });
 
@@ -75,15 +76,13 @@ void main() {
   );
 
   group('upcoming', () {
-    test('asks from the start of the phone\'s today', () async {
+    test('asks for what isn\'t over at the clock\'s now (ends_at, '
+        'decision 8)', () async {
       final container = containerIn(FakeTimeZone.central);
       container.listen(upcomingEventsProvider(usuals), (_, _) {});
       await container.read(upcomingEventsProvider(usuals).future);
 
-      expect(
-        events.upcomingAsked.single.today,
-        PhoneToday(day: _today, began: DateTime.utc(2026, 11, 28, 6)),
-      );
+      expect(events.upcomingAsked.single.now, clock.now());
     });
 
     test('keeps an event earlier today and an all-day one today, drops '
@@ -105,14 +104,19 @@ void main() {
       ]);
     });
 
-    test('on a phone in Eastern, last night\'s 11:30 PM Central is still '
-        'today', () async {
+    // Sprint 5, decision 8 replaces Sprint 2's phone's-own-day: an event
+    // is past once its day is over in its own zone (ends_at), the same on
+    // every phone.
+    test('on a phone in Eastern, last night\'s 11:30 PM Central has gone '
+        'too, though that phone read 12:30 AM today: its day ended in '
+        'Central', () async {
       add('Last night', _central(_yesterday, 23, 30));
+      add('Breakfast', _central(_today, 8));
 
       final container = containerIn(FakeTimeZone.eastern);
       container.listen(upcomingEventsProvider(usuals), (_, _) {});
       final list = await container.read(upcomingEventsProvider(usuals).future);
-      expect(list.map((summary) => summary.event.title), ['Last night']);
+      expect(list.map((summary) => summary.event.title), ['Breakfast']);
     });
 
     test('each carries your own answer, the counts and who is going, in '

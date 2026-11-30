@@ -17,6 +17,7 @@ EventForm readyToSend(FormWorld world, FakeIdMaker ids, {bool group = true}) {
     target: NewEventIn(group ? world.groupId : null),
     events: world.events,
     zone: () => FakeTimeZone.central,
+    zoneName: () async => 'America/Chicago',
     ids: ids,
   );
   addTearDown(form.dispose);
@@ -67,6 +68,7 @@ void main() {
       target: ChangesTo(world.addSamsEvent()),
       events: world.events,
       zone: () => FakeTimeZone.central,
+      zoneName: () async => 'America/Chicago',
       ids: ids,
     );
     addTearDown(form.dispose);

@@ -1,6 +1,7 @@
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
 import 'package:rounds/core/clock/phone_time_zone.dart';
+import 'package:rounds/core/clock/phone_zone_name.dart';
 
 /// A phone in a zone a fixed [offset] from UTC, with no daylight saving: a
 /// test's way to put the phone in Central or Eastern, since Dart can't
@@ -34,4 +35,19 @@ class FakeTimeZone implements PhoneTimeZone {
         time.hour,
         time.minute,
       ).subtract(offset);
+}
+
+/// A phone whose zone is called [name], or can't say ([name] null), in
+/// place of `flutter_timezone` (`phoneZoneNameProvider`). Counts its reads.
+class FakeZoneName implements PhoneZoneName {
+  FakeZoneName([this.name = 'America/Chicago']);
+
+  String? name;
+  int reads = 0;
+
+  @override
+  Future<String?> read() async {
+    reads++;
+    return name;
+  }
 }

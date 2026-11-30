@@ -13,7 +13,10 @@ environment:
 # moved its Material and Cupertino libraries in 3.47. flutter_svg draws the
 # boards' own icons from assets/icons/ (approved Nov 27). share_plus opens
 # the phone's own share sheet, behind lib/core/share/ (Sprint 1, decision 11,
-# approved Nov 28). Ask before adding anything else.
+# approved Nov 28). url_launcher opens links in the phone's browser (Sprint 3).
+# flutter_timezone reads the phone's time-zone name for events.time_zone,
+# behind lib/core/clock/ (Sprint 5, decision 4). Ask before adding anything
+# else.
 dependencies:
   cupertino_ui: ^1.1.7
   flutter:
@@ -22,6 +25,7 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   flutter_svg: ^2.5.1
+  flutter_timezone: ^5.1.1
   freezed_annotation: ^3.1.0
   go_router: ^18.1.4
   intl: ^0.20.2

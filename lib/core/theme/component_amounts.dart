@@ -110,6 +110,15 @@ abstract final class ComponentAmounts {
   /// the track's `space-1` padding the whole control is past `tap-min`.
   static const double choiceSegmentMin = AppSizes.buttonMd - AppSpacing.space1;
 
+  /// A view switch's track holds its thumb this far in (KitControls and
+  /// MvpCreateRepeatsCustom, `padding: 3px`).
+  static const double viewSwitchInset = 3;
+
+  /// A view switch's segment: "at least 34px tall inside the track"
+  /// (SegmentedControl README; MvpCreateRepeatsCustom,
+  /// `calc(var(--button-sm) + 2px)`).
+  static const double viewSwitchSegmentMin = AppSizes.buttonSm + 2;
+
   /// The check before a picked answer's words where a choice draws one, as
   /// Secret Santa's "Are you in?" does (MvpSantaIn, `width="14"`). The
   /// icon tokens stop at `icon-sm`, 18.

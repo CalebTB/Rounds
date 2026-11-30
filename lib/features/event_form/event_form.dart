@@ -9,6 +9,7 @@ import '../../core/clock/phone_time_zone.dart';
 import '../../core/ids/id_maker.dart';
 import '../../core/theme/theme.dart';
 import '../events/event_draft.dart';
+import '../events/event_repeat.dart';
 import '../events/events_failure.dart';
 import '../events/events_repository.dart';
 
@@ -57,8 +58,9 @@ final class EventSaveSkipped extends EventSaveOutcome {
   const EventSaveSkipped();
 }
 
-/// Create event's and Edit event's form: the name, the day, the time,
-/// where, the note and the Secret Santa switch, and the save.
+/// Create event's and Edit event's form: the name, the day, the time, how
+/// often it repeats, where, the note and the Secret Santa switch, and the
+/// save.
 ///
 /// It needs a name and a day to send ([complete]); nothing else is
 /// checked here, since the fields stop at their limits as they are typed
@@ -70,16 +72,19 @@ class EventForm extends ChangeNotifier {
     required EventFormTarget target,
     required EventsRepository events,
     required PhoneTimeZone Function() zone,
+    required Future<String?> Function() zoneName,
     required IdMaker ids,
     EventDraft? from,
   }) : _target = target,
        _events = events,
        _zone = zone,
+       _zoneName = zoneName,
        _ids = ids,
        _from = from,
        _newEventId = target is NewEventIn ? ids.newId() : null,
        _day = from?.day,
        _time = from?.time,
+       _repeat = from?.repeat,
        _secretSanta = from?.secretSanta ?? false {
     title.text = from?.title ?? '';
     note.text = from?.note ?? '';
@@ -109,6 +114,10 @@ class EventForm extends ChangeNotifier {
   /// The phone's zone when the form saves: the day and time are as its
   /// clock reads them.
   final PhoneTimeZone Function() _zone;
+
+  /// The phone's zone's name when the form saves, sent with the event so
+  /// the server ends its day and repeats it in that zone.
+  final Future<String?> Function() _zoneName;
   final IdMaker _ids;
   final EventDraft? _from;
 
@@ -125,6 +134,7 @@ class EventForm extends ChangeNotifier {
 
   CalendarDay? _day;
   ClockTime? _time;
+  EventRepeat? _repeat;
   bool _secretSanta;
   bool _saving = false;
   bool _disposed = false;
@@ -135,6 +145,9 @@ class EventForm extends ChangeNotifier {
 
   /// The start time on the phone's clock, or null for a day only.
   ClockTime? get time => _time;
+
+  /// How often it repeats, or null for Never.
+  EventRepeat? get repeat => _repeat;
   bool get secretSanta => _secretSanta;
   bool get saving => _saving;
 
@@ -157,6 +170,7 @@ class EventForm extends ChangeNotifier {
       title: title.text,
       day: picked,
       time: _time,
+      repeat: _repeat,
       note: note.text,
       placeName: placeName.text,
       address: address.text,
@@ -184,6 +198,7 @@ class EventForm extends ChangeNotifier {
         ].any((typed) => typed.text.trim().isNotEmpty) ||
         _day != null ||
         _time != null ||
+        _repeat != null ||
         _secretSanta;
   }
 
@@ -203,6 +218,13 @@ class EventForm extends ChangeNotifier {
   void clearTime() {
     if (_time == null) return;
     _time = null;
+    notifyListeners();
+  }
+
+  /// Sets how often it repeats; null is Never.
+  void pickRepeat(EventRepeat? picked) {
+    if (picked == _repeat) return;
+    _repeat = picked;
     notifyListeners();
   }
 
@@ -238,13 +260,19 @@ class EventForm extends ChangeNotifier {
 
   Future<String> _send(EventDraft sending) async {
     final zone = _zone();
+    final zoneName = await _zoneName();
     switch (_target) {
       case NewEventIn(:final groupId):
         if (groupId == null) {
           throw const EventsFailure(EventsProblem.notAMember);
         }
-        Future<String> create() =>
-            _events.create(groupId, sending, zone: zone, eventId: _newEventId!);
+        Future<String> create() => _events.create(
+          groupId,
+          sending,
+          zone: zone,
+          zoneName: zoneName,
+          eventId: _newEventId!,
+        );
         try {
           return await create();
         } on EventsFailure catch (failure) {
@@ -256,7 +284,7 @@ class EventForm extends ChangeNotifier {
           return await create();
         }
       case ChangesTo(:final eventId):
-        await _events.update(eventId, sending, zone: zone);
+        await _events.update(eventId, sending, zone: zone, zoneName: zoneName);
         return eventId;
     }
   }

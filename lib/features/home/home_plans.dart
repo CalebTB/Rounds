@@ -10,6 +10,7 @@ import '../../core/widgets/widgets.dart';
 import '../crew/crew_group.dart';
 import '../events/event_card_opener.dart';
 import '../events/event_navigation.dart';
+import '../events/event_order.dart';
 import '../events/event_summary.dart';
 import '../events/going_members.dart';
 import '../events/no_plans_state.dart';
@@ -22,9 +23,9 @@ import 'up_next_card.dart';
 ///
 /// - a group with no event yet: the group card and the two Get started
 ///   steps (`NewGroupHome`), until the first event exists;
-/// - then the soonest upcoming event as Up next (MvpHome, which December
-///   builds Up next only: Coming up, the birthday row and Balances come
-///   with their sprints);
+/// - then the soonest upcoming event that isn't cancelled as Up next
+///   (MvpHome; `upNextOf`). Coming up, the birthday row and Balances come
+///   later;
 /// - and once every event is over, the Events tab's "No plans yet" with
 ///   Start an event (Sprint 2, decision 9). Centre it under the title.
 ///
@@ -45,7 +46,7 @@ class HomePlans extends ConsumerWidget {
   final CrewGroup group;
   final String personId;
 
-  /// In the order they happen; the first is Up next.
+  /// In the order they happen; the first not cancelled is Up next.
   final List<EventSummary> upcoming;
   final bool arriving;
   final Duration wait;
@@ -60,7 +61,7 @@ class HomePlans extends ConsumerWidget {
           wait: wait,
         );
       case HomeShape.upNext:
-        final soonest = upcoming.first;
+        final soonest = upNextOf(upcoming)!;
         final zone = ref.watch(phoneTimeZoneProvider);
         // Read here: the card is built again outside this build, for the
         // copy that fades as it grows into its page.

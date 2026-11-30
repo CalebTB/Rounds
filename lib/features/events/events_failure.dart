@@ -25,6 +25,14 @@ enum EventsProblem {
   /// again with a fresh id makes the event.
   idTaken,
 
+  /// The event is cancelled (RD015), so an answer, an edit or a Secret
+  /// Santa step on it is refused.
+  cancelled,
+
+  /// Its Secret Santa names are drawn (RD009): it can't be cancelled, and
+  /// its Secret Santa can't be turned off (Sprint 5, decision 3).
+  alreadyDrawn,
+
   /// Anything else, no connection included.
   unreachable,
 }
@@ -47,6 +55,8 @@ EventsProblem eventsProblemForCode(String? code) => switch (code) {
   'RD006' => EventsProblem.notAMember,
   'RD007' || '42501' || 'RD001' => EventsProblem.notFound,
   'RD008' => EventsProblem.idTaken,
+  'RD009' => EventsProblem.alreadyDrawn,
+  'RD015' => EventsProblem.cancelled,
   '23514' => EventsProblem.refused,
   _ => EventsProblem.unreachable,
 };

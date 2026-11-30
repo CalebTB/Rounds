@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +14,7 @@ import '../events/event_detail.dart';
 import '../events/event_draft.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../event/cancel_event_flow.dart';
 import 'close_event_form.dart';
 import 'event_form.dart';
 import 'event_form_page.dart';
@@ -33,7 +36,12 @@ import 'event_form_skeleton.dart';
 /// this person's to change, the form closes and the event page says so in
 /// a problem toast, its Retry loading the page again.
 ///
-/// The board's Cancel event row waits (Sprint 2's "Not yet").
+/// Cancel event, the row at the bottom (MvpEditCancel; Sprint 5, decision
+/// 9), asks first as the More menu's does; once the event is cancelled the
+/// form closes, and the event page shows it cancelled and says so in a
+/// toast. A save refused because the event was cancelled meanwhile closes
+/// the form the same way, saying the changes weren't saved; a cancelled
+/// event opened here closes at once.
 class EditEventScreen extends ConsumerStatefulWidget {
   const EditEventScreen({super.key, required this.eventId});
 
@@ -80,6 +88,14 @@ class _EditEventScreenState extends ConsumerState<EditEventScreen> {
   void _check(AsyncValue<EventDetail> load) {
     if (_leaving) return;
     final detail = load.value;
+    if (detail != null && _hosts(detail) && detail.event.isCancelled) {
+      if (_from != null) return;
+      _leaving = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _wasCancelled(saving: false);
+      });
+      return;
+    }
     if (detail != null && _hosts(detail)) {
       _from ??= EventDraft.fromEvent(
         detail.event,
@@ -124,6 +140,48 @@ class _EditEventScreenState extends ConsumerState<EditEventScreen> {
     toasts?.show(AppToastMessage.problem(message, onRetry: reload));
   }
 
+  /// Closes the form over an event that turned out to be cancelled, and
+  /// says so on the event page, which reads it again. [saving] when a save
+  /// was refused (RD015).
+  void _wasCancelled({required bool saving}) {
+    _leaving = true;
+    final toasts = UnderTheForm.toasts(GoRouter.of(context));
+    final strings = AppLocalizations.of(context);
+    final container = ProviderScope.containerOf(context);
+    void reload() => container.invalidate(eventDetailProvider(_id));
+    reload();
+    closeEventForm(context, orElse: _eventPage);
+    toasts?.show(
+      AppToastMessage.problem(
+        saving
+            ? strings.eventFormCancelledRefused
+            : strings.eventCancelledBannerNoHost,
+        onRetry: reload,
+      ),
+    );
+  }
+
+  /// Cancel event: asks, and once it is cancelled closes the form, back
+  /// to the event page, which says so. A cancel that fails says why above
+  /// the form's button.
+  void _cancelEvent() {
+    final event = ref.read(eventDetailProvider(_id)).value?.event;
+    if (event == null || _leaving) return;
+    final router = GoRouter.of(context);
+    unawaited(
+      askAndCancelEvent(
+        context,
+        event: event,
+        problemToasts: _page.currentState?.toasts,
+        doneToasts: () => UnderTheForm.toasts(router),
+        onCancelled: () {
+          _leaving = true;
+          if (mounted) closeEventForm(context, orElse: _eventPage);
+        },
+      ),
+    );
+  }
+
   /// Back to the event page, which reads the event again and shows the
   /// change, as do the lists of the group's events.
   void _saved(String eventId) {
@@ -158,6 +216,8 @@ class _EditEventScreenState extends ConsumerState<EditEventScreen> {
             hint: strings.eventFormSaveHint,
             onSaved: _saved,
             onNotYours: () => _notYours(saving: true),
+            onCancelledMeanwhile: () => _wasCancelled(saving: true),
+            onCancelEvent: _cancelEvent,
           ),
           loading: (_) => const EventFormSkeleton(),
           failure: (context, {required onRetry, required retrying}) =>

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../crew/crew_group.dart';
+import '../events/event_order.dart';
 import '../events/event_summary.dart';
 
 /// What Home shows once it has loaded.
@@ -10,11 +11,11 @@ enum HomeShape {
   /// started steps (MvpHomeNew, MvpHomeNewJoined).
   newGroup,
 
-  /// The soonest upcoming event, as Up next (MvpHome).
+  /// The soonest upcoming event that isn't cancelled, as Up next (MvpHome).
   upNext,
 
-  /// Every event is over: "No plans yet" with Start an event (Sprint 2,
-  /// decision 9).
+  /// Every event is over, or every one still to come is cancelled: "No
+  /// plans yet" with Start an event (Sprint 2, decision 9).
   allOver,
 }
 
@@ -50,9 +51,10 @@ class HomeLoad {
   bool get knownNewGroup => hasAnyEvent.value == false;
 
   /// What Home shows, once [hasContent]. An upcoming event wins, so one
-  /// made between the two reads still shows.
+  /// made between the two reads still shows; a cancelled one is never Up
+  /// next.
   HomeShape get shape {
-    if (upcoming.requireValue.isNotEmpty) return HomeShape.upNext;
+    if (upNextOf(upcoming.requireValue) != null) return HomeShape.upNext;
     return hasAnyEvent.requireValue ? HomeShape.allOver : HomeShape.newGroup;
   }
 }

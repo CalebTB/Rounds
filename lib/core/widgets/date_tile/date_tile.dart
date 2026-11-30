@@ -29,7 +29,11 @@ enum DateTileState {
 
   /// An event waiting on your answer: `coral-tint` ground, `coral-ink`
   /// label, `text` day.
-  waitingOnYou;
+  waitingOnYou,
+
+  /// An event that is over or cancelled: `fill` ground, `text-muted` day
+  /// and label (DateTile README, Past; MvpEvents' cancelled card).
+  past;
 
   /// The state of an event that is or isn't the screen's [upNext] and that
   /// you have or haven't [answered]. Up next wins: the soonest event is
@@ -80,6 +84,7 @@ class DateTile extends StatelessWidget {
       DateTileState.answered => (c.bg, c.text, c.textMuted),
       DateTileState.upNext => (c.coral, c.onCoral, c.onCoral),
       DateTileState.waitingOnYou => (c.coralTint, c.text, c.coralInk),
+      DateTileState.past => (c.fill, c.textMuted, c.textMuted),
     };
     final large = size == DateTileSize.large;
     final width = large ? AppSizes.dateTileLg : AppSizes.dateTile;

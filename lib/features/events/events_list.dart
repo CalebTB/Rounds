@@ -9,14 +9,18 @@ import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import 'event_card.dart';
 import 'event_card_opener.dart';
+import 'event_order.dart';
 import 'event_section_label.dart';
 import 'event_sections.dart';
 import 'event_summary.dart';
+import 'event_words.dart';
 import 'going_members.dart';
 
 /// The Events tab once its events have loaded (MvpEvents): under THIS
 /// WEEK, then each month, a card for each upcoming event, `space-2` apart,
-/// soonest first. The first card's tile is the screen's one coral tile.
+/// soonest first. The soonest that isn't cancelled has the screen's one
+/// coral tile (`upNextOf`); a cancelled one stays, struck through, with
+/// its chip.
 ///
 /// It scrolls under the pinned title; the screen's `LoadView` lets it be
 /// pulled down to refresh (Motion 13). Each card grows into its event's
@@ -30,6 +34,7 @@ class EventsList extends StatelessWidget {
     required this.crew,
     required this.today,
     required this.zone,
+    required this.personId,
     this.controller,
   });
 
@@ -40,6 +45,9 @@ class EventsList extends StatelessWidget {
   final CrewGroup crew;
   final CalendarDay today;
   final PhoneTimeZone zone;
+
+  /// Who is signed in, for "Cancelled by you".
+  final String? personId;
 
   /// The tab's scroll position, so tapping Events again goes to the top.
   final ScrollController? controller;
@@ -55,7 +63,7 @@ class EventsList extends StatelessWidget {
       // Flutter counts from Sunday, 0; a DateTime from Monday, 1.
       firstWeekday: index == 0 ? DateTime.sunday : index,
     );
-    final soonest = events.first.event.id;
+    final soonest = upNextOf(events)?.event.id;
     final items = <Widget Function()>[
       for (final section in sections) ...[
         () => EventSectionLabel.of(
@@ -79,6 +87,14 @@ class EventsList extends StatelessWidget {
                 zone: zone,
                 going: goingMembers(summary, crew).length,
                 upNext: summary.event.id == soonest,
+                cancelledLine: summary.event.isCancelled
+                    ? eventCancelledLine(
+                        strings,
+                        summary.event,
+                        crew: crew,
+                        personId: personId,
+                      )
+                    : null,
                 onOpen: open,
               ),
             ),

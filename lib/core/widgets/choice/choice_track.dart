@@ -17,7 +17,8 @@ import 'package:material_ui/material_ui.dart';
 /// under the option at [pillAt]: an option's index, or a point between two
 /// as it slides from one to the next, or a little past one as it overshoots
 /// on `easePop`. It shows at [pillOpacity] and [pillScale], about its
-/// centre. Only the paint changes as it moves.
+/// centre, casting [pillShadows] if any, as a view switch's raised thumb
+/// does (SegmentedControl README). Only the paint changes as it moves.
 ///
 /// A tap anywhere on the track, its padding and the gaps included, goes to
 /// the nearest option, so the whole control is the tap target.
@@ -32,6 +33,7 @@ class ChoiceTrack extends MultiChildRenderObjectWidget {
     required this.pillRadius,
     required this.padding,
     required this.gap,
+    this.pillShadows = const [],
   }) : super(children: options);
 
   final double pillAt;
@@ -41,6 +43,7 @@ class ChoiceTrack extends MultiChildRenderObjectWidget {
   final double pillRadius;
   final double padding;
   final double gap;
+  final List<BoxShadow> pillShadows;
 
   @override
   RenderChoiceTrack createRenderObject(BuildContext context) =>
@@ -52,6 +55,7 @@ class ChoiceTrack extends MultiChildRenderObjectWidget {
         pillRadius: pillRadius,
         padding: padding,
         gap: gap,
+        pillShadows: pillShadows,
       );
 
   @override
@@ -66,7 +70,8 @@ class ChoiceTrack extends MultiChildRenderObjectWidget {
       ..pillColor = pillColor
       ..pillRadius = pillRadius
       ..padding = padding
-      ..gap = gap;
+      ..gap = gap
+      ..pillShadows = pillShadows;
   }
 }
 
@@ -85,13 +90,22 @@ class RenderChoiceTrack extends RenderBox
     required double pillRadius,
     required double padding,
     required double gap,
-  }) : _pillAt = pillAt,
+    List<BoxShadow> pillShadows = const [],
+  }) : _pillShadows = pillShadows,
+       _pillAt = pillAt,
        _pillOpacity = pillOpacity,
        _pillScale = pillScale,
        _pillColor = pillColor,
        _pillRadius = pillRadius,
        _padding = padding,
        _gap = gap;
+
+  List<BoxShadow> _pillShadows;
+  set pillShadows(List<BoxShadow> value) {
+    if (listEquals(value, _pillShadows)) return;
+    _pillShadows = value;
+    markNeedsPaint();
+  }
 
   double _pillAt;
   set pillAt(double value) {
@@ -304,11 +318,22 @@ class RenderChoiceTrack extends RenderBox
         width: pill.width * _pillScale,
         height: pill.height * _pillScale,
       ).shift(offset);
+      final shape = RRect.fromRectAndRadius(
+        shown,
+        Radius.circular(_pillRadius * _pillScale),
+      );
+      final shownShare = _pillOpacity.clamp(0.0, 1.0);
+      for (final shadow in _pillShadows) {
+        final faded = shadow.copyWith(
+          color: shadow.color.withValues(alpha: shadow.color.a * shownShare),
+        );
+        context.canvas.drawRRect(
+          shape.shift(faded.offset).inflate(faded.spreadRadius),
+          faded.toPaint(),
+        );
+      }
       context.canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          shown,
-          Radius.circular(_pillRadius * _pillScale),
-        ),
+        shape,
         Paint()
           ..color = _pillColor.withValues(
             alpha: _pillColor.a * _pillOpacity.clamp(0.0, 1.0),

@@ -248,7 +248,9 @@ void main() {
     });
 
     testWidgets('the host sees More; its sheet has the title, "Sat, Nov 28 · '
-        'You\'re hosting" and Edit event alone', (tester) async {
+        'You\'re hosting", Edit event, then Cancel event in danger', (
+      tester,
+    ) async {
       final semantics = tester.ensureSemantics();
       final world = EventWorld(jordan);
       final id = world.friendsgiving();
@@ -278,14 +280,13 @@ void main() {
       );
       expect(
         [for (final action in actions.actions) action.label],
-        [strings.eventMenuEdit],
+        [strings.eventMenuEdit, strings.eventCancel],
       );
-      expect(actions.actions.single.icon, AppIcons.edit);
-      for (final later in [
-        'Copy invite link',
-        'Add to calendar',
-        'Cancel event',
-      ]) {
+      expect(actions.actions.first.icon, AppIcons.edit);
+      expect(actions.actions.first.destructive, isFalse);
+      expect(actions.actions.last.icon, AppIcons.close);
+      expect(actions.actions.last.destructive, isTrue);
+      for (final later in ['Copy invite link', 'Add to calendar']) {
         expect(find.text(later), findsNothing, reason: later);
       }
       semantics.dispose();

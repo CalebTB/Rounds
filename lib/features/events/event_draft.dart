@@ -4,11 +4,12 @@ import '../../core/clock/calendar_day.dart';
 import '../../core/clock/clock_time.dart';
 import '../../core/clock/phone_time_zone.dart';
 import 'event.dart';
+import 'event_repeat.dart';
 import 'event_start.dart';
 
 /// What Create event and Edit event send: the name, the day, the time if
-/// there is one, where, the note and the Secret Santa switch. It needs a
-/// name and a day to send.
+/// there is one, how often it repeats, where, the note and the Secret
+/// Santa switch. It needs a name and a day to send.
 ///
 /// The day and time are as the phone's clock reads them; [startIn] turns
 /// them into what is stored. The texts are trimmed here, and an optional
@@ -19,6 +20,7 @@ class EventDraft {
     required String title,
     required this.day,
     this.time,
+    this.repeat,
     String? note,
     String? placeName,
     String? address,
@@ -34,6 +36,7 @@ class EventDraft {
     title: event.title,
     day: event.start.dayIn(zone),
     time: event.start.timeIn(zone),
+    repeat: event.repeat,
     note: event.note,
     placeName: event.placeName,
     address: event.address,
@@ -46,6 +49,10 @@ class EventDraft {
   /// The start on the phone's clock, or null for a day with no time. A time
   /// once set can be cleared (decision 10).
   final ClockTime? time;
+
+  /// How often it repeats, or null for Never. An edit always sends it:
+  /// the server replaces every field, so one left out would be Never.
+  final EventRepeat? repeat;
   final String? note;
   final String? placeName;
   final String? address;
@@ -70,14 +77,23 @@ class EventDraft {
       other.title == title &&
       other.day == day &&
       other.time == time &&
+      other.repeat == repeat &&
       other.note == note &&
       other.placeName == placeName &&
       other.address == address &&
       other.secretSanta == secretSanta;
 
   @override
-  int get hashCode =>
-      Object.hash(title, day, time, note, placeName, address, secretSanta);
+  int get hashCode => Object.hash(
+    title,
+    day,
+    time,
+    repeat,
+    note,
+    placeName,
+    address,
+    secretSanta,
+  );
 
   @override
   String toString() => 'EventDraft($title, $day, $time)';

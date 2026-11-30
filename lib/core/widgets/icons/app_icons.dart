@@ -14,6 +14,7 @@ enum AppIcons {
   chevronForward('chevron_forward'),
   bell('bell'),
   plus('plus'),
+  minus('minus'),
   share('share'),
   more('more'),
   close('close'),
