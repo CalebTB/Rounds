@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'event_place.dart';
 import 'event_view.dart';
 
 /// The lines under the event's title (MvpEvent), `space-2` apart and
@@ -10,8 +11,8 @@ import 'event_view.dart';
 /// over its address; who is hosting; and the host's note in quotes.
 ///
 /// Where shows only what the event has, and nothing with neither a place
-/// nor an address. It is plain text: Directions and opening the address
-/// in a maps app wait (Sprint 2's "Not yet"). Hosting reads "You're
+/// nor an address; an address opens the maps chooser, with Directions at
+/// the end (`EventPlace`). Hosting reads "You're
 /// hosting" for the host and "Hosted by Jordan" for everyone else, and is
 /// left out once the host has left the group.
 class EventDetails extends StatelessWidget {
@@ -51,27 +52,8 @@ class EventDetails extends StatelessWidget {
           if (place != null || address != null)
             _Line(
               icon: AppIcons.place,
-              // The place and its address read as one line of words.
               topAligned: true,
-              child: MergeSemantics(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (place != null) Text(place, style: callout),
-                    if (address != null)
-                      Text(
-                        address,
-                        // On its own it is the line's main words.
-                        style: place == null
-                            ? callout
-                            : AppTextStyles.footnote.copyWith(
-                                color: c.textMuted,
-                              ),
-                      ),
-                  ],
-                ),
-              ),
+              child: EventPlace(placeName: place, address: address),
             ),
           if (hosting != null)
             _Line(

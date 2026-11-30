@@ -10,6 +10,7 @@ import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/setup_gate.dart';
+import '../../core/state/while_shown.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
@@ -17,6 +18,7 @@ import 'event_navigation.dart';
 import 'events_list.dart';
 import 'events_providers.dart';
 import 'events_skeleton.dart';
+import 'live_answers.dart';
 import 'new_event_button.dart';
 import 'no_plans_state.dart';
 
@@ -35,7 +37,9 @@ import 'no_plans_state.dart';
 /// gives up a toast says so (Sprint 1, decision 12); on the error state a
 /// pull down tries again, as on Home and Crew. When the app comes back to
 /// the front, or the phone's day turns while it is open, the events load
-/// again quietly (`freshnessProvider`).
+/// again quietly (`freshnessProvider`). While the tab shows, answers are
+/// heard live, and the cards' counts follow without a pull down
+/// (`liveGroupAnswersProvider`, `WhileShown`).
 class EventsScreen extends ConsumerWidget {
   const EventsScreen({super.key});
 
@@ -50,7 +54,10 @@ class EventsScreen extends ConsumerWidget {
       ),
       body: groupId == null
           ? const EventsSkeleton()
-          : _EventsBody(key: ValueKey(groupId), groupId: groupId),
+          : WhileShown(
+              listen: liveGroupAnswersProvider(groupId),
+              child: _EventsBody(key: ValueKey(groupId), groupId: groupId),
+            ),
     );
   }
 }

@@ -11,22 +11,26 @@ import '../events/events_repository.dart';
 import '../events/rsvp_response.dart';
 
 /// An answer the event page shows in place of the one the event holds:
-/// [response], null included, which is no answer.
+/// [response], null included, which is no answer, and the [guests] it
+/// brings, 0 for any answer but going.
 @immutable
 class PickedAnswer {
-  const PickedAnswer(this.response);
+  const PickedAnswer(this.response, {this.guests = 0});
 
   final RsvpResponse? response;
+  final int guests;
 
   @override
   bool operator ==(Object other) =>
-      other is PickedAnswer && other.response == response;
+      other is PickedAnswer &&
+      other.response == response &&
+      other.guests == guests;
 
   @override
-  int get hashCode => response.hashCode;
+  int get hashCode => Object.hash(response, guests);
 
   @override
-  String toString() => 'PickedAnswer(${response?.name})';
+  String toString() => 'PickedAnswer(${response?.name}, +$guests)';
 }
 
 /// The signed-in person's answer to one event, by the event's id, while
@@ -39,8 +43,8 @@ final eventAnswerProvider = NotifierProvider.autoDispose
       EventAnswerController.new,
     );
 
-/// Picks and saves the signed-in person's answer to [eventId]
-/// (`EventsRepository.answer`).
+/// Picks and saves the signed-in person's answer to [eventId], and the
+/// guests they bring while going (`EventsRepository.answer`).
 ///
 /// A pick shows at once and saves behind, each after the one before it,
 /// so the last pick is the last saved. Once a save lands, Events and
@@ -62,7 +66,7 @@ class EventAnswerController extends Notifier<PickedAnswer?> {
 
   /// The answer the server holds, as far as this page knows: what to put
   /// back when a save fails.
-  RsvpResponse? _held;
+  PickedAnswer? _held;
 
   /// Whether a save landed since the event was last asked for.
   bool _savedSince = false;
@@ -78,23 +82,43 @@ class EventAnswerController extends Notifier<PickedAnswer?> {
     return null;
   }
 
-  /// The answer the page shows now.
-  RsvpResponse? get _shown {
+  /// The answer the page shows now, with its guests.
+  PickedAnswer get _shown {
     final picked = state;
-    if (picked != null) return picked.response;
+    if (picked != null) return picked;
     final personId = ref.read(currentPersonProvider)?.id;
-    return ref.read(eventDetailProvider(eventId)).value?.answerOf(personId);
+    final detail = ref.read(eventDetailProvider(eventId)).value;
+    final response = detail?.answerOf(personId);
+    return PickedAnswer(
+      response,
+      guests: response == RsvpResponse.going ? detail!.guestsOf(personId) : 0,
+    );
   }
 
   /// Shows [response] as the signed-in person's answer at once, and saves
-  /// it behind.
+  /// it behind. Going again keeps the guests; anything else has none.
   ///
   /// Returns false when it didn't save and it is the latest pick: the
   /// answer has gone back to the last one the server took, and the page
   /// says so. Otherwise true: it saved, or a later pick decides.
-  Future<bool> pick(RsvpResponse response) async {
+  Future<bool> pick(RsvpResponse response) {
+    final was = _shown;
+    final keeps = response == RsvpResponse.going && was.response == response;
+    return _save(
+      PickedAnswer(response, guests: keeps ? was.guests : 0),
+      sendGuests: false,
+    );
+  }
+
+  /// Shows [guests] as the guests the signed-in person brings, going, at
+  /// once, and saves them behind with the answer, as [pick] does.
+  Future<bool> bring(int guests) =>
+      _save(PickedAnswer(RsvpResponse.going, guests: guests), sendGuests: true);
+
+  Future<bool> _save(PickedAnswer answer, {required bool sendGuests}) async {
+    final response = answer.response;
     final personId = ref.read(currentPersonProvider)?.id;
-    if (personId == null) return false;
+    if (personId == null || response == null) return false;
     final events = ref.read(eventsRepositoryProvider);
     final groupId = ref.read(currentGroupIdProvider);
     // The save and what follows it finish, even if the page goes.
@@ -103,8 +127,15 @@ class EventAnswerController extends Notifier<PickedAnswer?> {
       if (_saving == 0) _held = _shown;
       _saving++;
       final turn = ++_turn;
-      state = PickedAnswer(response);
-      final saving = _queue.then((_) => _send(events, personId, response));
+      state = answer;
+      final saving = _queue.then(
+        (_) => _send(
+          events,
+          personId,
+          response,
+          sendGuests ? answer.guests : null,
+        ),
+      );
       _queue = saving.then<void>((_) {}, onError: (Object _) {});
       var saved = false;
       try {
@@ -113,12 +144,12 @@ class EventAnswerController extends Notifier<PickedAnswer?> {
         _saving--;
       }
       if (saved) {
-        _held = response;
+        _held = answer;
         _savedSince = true;
         if (groupId != null) ref.invalidate(upcomingEventsProvider(groupId));
       }
       final latest = turn == _turn;
-      if (latest && !saved) state = PickedAnswer(_held);
+      if (latest && !saved) state = _held;
       if (_saving == 0 && _savedSince) {
         _savedSince = false;
         ref.invalidate(eventDetailProvider(eventId));
@@ -133,10 +164,16 @@ class EventAnswerController extends Notifier<PickedAnswer?> {
     EventsRepository events,
     String personId,
     RsvpResponse response,
+    int? guests,
   ) async {
     try {
       await events
-          .answer(eventId, personId: personId, response: response)
+          .answer(
+            eventId,
+            personId: personId,
+            response: response,
+            guests: guests,
+          )
           .timeout(LoadingTiming.giveUpAfter);
       return true;
     } on Exception {

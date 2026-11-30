@@ -11,6 +11,8 @@ typedef AvatarPerson = ({String name, AvatarColor color, ImageProvider? photo});
 
 /// Up to four avatars overlapping, each ringed in the ground behind them;
 /// anyone more is one `fill` circle with "+4" (Avatar README, Stack).
+/// [faceless] more, such as the guests someone brings, who have no face of
+/// their own, are counted in it too.
 ///
 /// The stack is one target with one label, such as "8 going".
 class AppAvatarStack extends StatelessWidget {
@@ -21,9 +23,13 @@ class AppAvatarStack extends StatelessWidget {
     this.size = AvatarSize.sm,
     this.onTap,
     this.ring,
+    this.faceless = 0,
   });
 
   final List<AvatarPerson> people;
+
+  /// How many more there are with no face to show, for the "+N".
+  final int faceless;
   final String semanticLabel;
   final AvatarSize size;
   final VoidCallback? onTap;
@@ -44,7 +50,7 @@ class AppAvatarStack extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final edge = ring ?? c.surface;
-    final more = people.length - shown;
+    final more = (people.length > shown ? people.length - shown : 0) + faceless;
     final overlap = overlapFor(size);
     final circles = <Widget>[
       for (final person in people.take(shown))

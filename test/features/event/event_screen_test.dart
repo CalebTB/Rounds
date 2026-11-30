@@ -53,16 +53,11 @@ void main() {
       );
       expect(onEvent(find.text(strings.eventWhosComing)), findsOneWidget);
       expect(counts(0, 0, 7), findsOneWidget);
-      // Not in Sprint 2: Directions, See all, Bringing anyone?, the Bring
-      // list, Chat and Costs, and Share invite.
-      for (final words in [
-        'Directions',
-        'See all',
-        'Bringing anyone?',
-        'Bring list',
-        'Chat',
-        'Costs',
-      ]) {
+      // Sprint 5 adds Directions and See all; Bringing anyone? waits for
+      // Going. The Bring list, Chat and Costs come with their sprints.
+      expect(onEvent(find.text(strings.eventDirections)), findsOneWidget);
+      expect(onEvent(find.text(strings.eventSeeAll)), findsOneWidget);
+      for (final words in ['Bringing anyone?', 'Bring list', 'Chat', 'Costs']) {
         expect(onEvent(find.text(words)), findsNothing, reason: words);
       }
     });
@@ -155,20 +150,20 @@ void main() {
       expect(onEvent(find.textContaining('“')), findsNothing);
     });
 
-    testWidgets('the address is plain text: nothing opens a maps app', (
-      tester,
-    ) async {
+    testWidgets('a place with no address is plain text: nothing to tap and '
+        'no Directions', (tester) async {
       final world = EventWorld(alex);
-      final id = world.friendsgiving();
+      final id = world.friendsgiving(address: null);
       await world.pump(tester);
       await openEvent(tester, id);
       expect(
         find.ancestor(
-          of: onEvent(find.text('214 Maple Street, Springfield')),
+          of: onEvent(find.text('Jordan’s place')),
           matching: find.byType(Pressable),
         ),
         findsNothing,
       );
+      expect(onEvent(find.text(strings.eventDirections)), findsNothing);
     });
   });
 
@@ -237,20 +232,38 @@ void main() {
     });
   });
 
-  group('More, for the host only', () {
-    testWidgets('a member doesn\'t see More', (tester) async {
+  group('More', () {
+    testWidgets('a member\'s More has Add to calendar alone, under "Sat, '
+        'Nov 28 · Hosted by Jordan"', (tester) async {
       final world = EventWorld(alex);
       final id = world.friendsgiving();
       await world.pump(tester);
       await openEvent(tester, id);
-      expect(moreButton, findsNothing);
-      expect(onEvent(find.byType(AppIconButton)), findsNothing);
+      expect(moreButton, findsOneWidget);
+
+      await tester.tap(moreButton);
+      await tester.pumpAndSettle();
+      final sheet = find.byType(AppSheetPanel);
+      expect(
+        find.descendant(
+          of: sheet,
+          matching: find.text('Sat, Nov 28 · Hosted by Jordan'),
+        ),
+        findsOneWidget,
+      );
+      final actions = tester.widget<AppSheetActions>(
+        find.byType(AppSheetActions),
+      );
+      expect(
+        [for (final action in actions.actions) action.label],
+        [strings.eventMenuAddToCalendar],
+      );
+      expect(actions.actions.single.icon, AppIcons.calendar);
     });
 
     testWidgets('the host sees More; its sheet has the title, "Sat, Nov 28 · '
-        'You\'re hosting", Edit event, then Cancel event in danger', (
-      tester,
-    ) async {
+        'You\'re hosting", Edit event, Add to calendar, then Cancel event in '
+        'danger', (tester) async {
       final semantics = tester.ensureSemantics();
       final world = EventWorld(jordan);
       final id = world.friendsgiving();
@@ -280,15 +293,18 @@ void main() {
       );
       expect(
         [for (final action in actions.actions) action.label],
-        [strings.eventMenuEdit, strings.eventCancel],
+        [
+          strings.eventMenuEdit,
+          strings.eventMenuAddToCalendar,
+          strings.eventCancel,
+        ],
       );
       expect(actions.actions.first.icon, AppIcons.edit);
       expect(actions.actions.first.destructive, isFalse);
       expect(actions.actions.last.icon, AppIcons.close);
       expect(actions.actions.last.destructive, isTrue);
-      for (final later in ['Copy invite link', 'Add to calendar']) {
-        expect(find.text(later), findsNothing, reason: later);
-      }
+      // Sprint 13's.
+      expect(find.text('Copy invite link'), findsNothing);
       semantics.dispose();
     });
 

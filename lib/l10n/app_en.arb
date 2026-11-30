@@ -2350,5 +2350,255 @@
   "eventWhoWasComing": "Who was coming",
   "@eventWhoWasComing": {
     "description": "Event page, cancelled: Who's coming's title (MvpEventCancelled)."
+  },
+  "eventBringingAnyone": "Bringing anyone?",
+  "@eventBringingAnyone": {
+    "description": "Event page: the guests row under your RSVP, shown while you're going (MvpEvent)."
+  },
+  "eventBringingJustYou": "Just you for now.",
+  "@eventBringingJustYou": {
+    "description": "Event page: the guests row's line with no guests (MvpEvent)."
+  },
+  "eventBringingGuests": "{count, plural, =1{You and 1 guest.} other{You and {count} guests.}}",
+  "@eventBringingGuests": {
+    "description": "Event page: the guests row's line with guests (MvpEvent).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "eventBringingValue": "{count, plural, =0{0} other{+{count}}}",
+  "@eventBringingValue": {
+    "description": "Event page: the number between the guests row's buttons, \"0\" or \"+2\" (MvpEvent).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "eventBringingSpoken": "{count, plural, =0{No guests} =1{1 guest} other{{count} guests}}",
+  "@eventBringingSpoken": {
+    "description": "Event page: what a screen reader hears as the guests row's value.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "eventBringingFewer": "One fewer guest",
+  "@eventBringingFewer": {
+    "description": "Event page: the guests row's minus button, for a screen reader (MvpEvent)."
+  },
+  "eventBringingMore": "One more guest",
+  "@eventBringingMore": {
+    "description": "Event page: the guests row's plus button, for a screen reader (MvpEvent)."
+  },
+  "eventBringingFailed": "Couldn’t save your guests. Check your connection and try again.",
+  "@eventBringingFailed": {
+    "description": "Event page: the problem toast when a change to your guests doesn't save. The number goes back; Retry sends it again. No board words it."
+  },
+  "eventSeeAll": "See all",
+  "@eventSeeAll": {
+    "description": "Event page: Who's coming's link to the guest list (MvpEvent)."
+  },
+  "eventDirections": "Directions",
+  "@eventDirections": {
+    "description": "Event page: the link at the end of the place line, which opens the maps chooser (MvpEvent)."
+  },
+  "eventAddressHint": "Opens a maps app",
+  "@eventAddressHint": {
+    "description": "Event page: what a screen reader hears after the place line and after Directions: tapping either offers the maps apps."
+  },
+  "eventAddressCopied": "Address copied",
+  "@eventAddressCopied": {
+    "description": "Event page: the toast after Copy address, or after a long press on the address."
+  },
+  "eventMapsCopyAddress": "Copy address",
+  "@eventMapsCopyAddress": {
+    "description": "iPhone's maps chooser: the choice that copies the address (decision 7)."
+  },
+  "eventMapsCancel": "Cancel",
+  "@eventMapsCancel": {
+    "description": "iPhone's maps chooser: the button that closes it."
+  },
+  "eventMapsAppleMaps": "Apple Maps",
+  "@eventMapsAppleMaps": {
+    "description": "iPhone's maps chooser: Apple's maps app, by its own name."
+  },
+  "eventMapsGoogleMaps": "Google Maps",
+  "@eventMapsGoogleMaps": {
+    "description": "iPhone's maps chooser: Google's maps app, by its own name."
+  },
+  "eventMapsWaze": "Waze",
+  "@eventMapsWaze": {
+    "description": "iPhone's maps chooser: Waze, by its own name."
+  },
+  "eventMapsFailed": "Couldn’t open a maps app, so the address is copied.",
+  "@eventMapsFailed": {
+    "description": "Event page: the toast when no maps app opened the address, as on an Android phone with none. The address is put on the clipboard instead."
+  },
+  "eventMenuAddToCalendar": "Add to calendar",
+  "@eventMenuAddToCalendar": {
+    "description": "The event's More menu: opens the phone's own add-event screen, filled in (MvpEventMenu; decision 10)."
+  },
+  "eventCalendarFailed": "Couldn’t open your calendar.",
+  "@eventCalendarFailed": {
+    "description": "The toast when the phone's add-event screen didn't open, or calendar access is off."
+  },
+  "eventCalendarPlace": "{place}, {address}",
+  "@eventCalendarPlace": {
+    "description": "The location sent to the phone's calendar: the place's name, then its address.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Jordan’s place"
+      },
+      "address": {
+        "type": "String",
+        "example": "214 Maple Street, Springfield"
+      }
+    }
+  },
+  "eventMenuSubtitleHostedBy": "{day} · Hosted by {name}",
+  "@eventMenuSubtitleHostedBy": {
+    "description": "A member's More menu: the line under the event's title. No board draws a member's menu; it follows MvpEventMenu's.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 28"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "eventMenuSubtitleDay": "{day}",
+  "@eventMenuSubtitleDay": {
+    "description": "A member's More menu once the host has left the group: the day alone.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "guestsTitle": "Who’s coming",
+  "@guestsTitle": {
+    "description": "Guest list: the title (MvpGuests)."
+  },
+  "guestsCountsWithGuests": "{going} going, {guests, plural, =1{1 of them a guest} other{{guests} of them guests}} · {maybe} maybe · {noReply} no reply",
+  "@guestsCountsWithGuests": {
+    "description": "Guest list: the counts under the title when someone brings guests (MvpGuests). Going counts the guests.",
+    "placeholders": {
+      "going": {
+        "type": "int",
+        "example": "8"
+      },
+      "guests": {
+        "type": "int",
+        "example": "2"
+      },
+      "maybe": {
+        "type": "int",
+        "example": "1"
+      },
+      "noReply": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "guestsNoReplySection": "No reply yet · {count}",
+  "@guestsNoReplySection": {
+    "description": "Guest list: the first section's heading, shown in capitals (MvpGuests).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "guestsGoingSection": "Going · {count}",
+  "@guestsGoingSection": {
+    "description": "Guest list: the Going section's heading, shown in capitals. The count includes guests (MvpGuests).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "guestsMaybeSection": "Maybe · {count}",
+  "@guestsMaybeSection": {
+    "description": "Guest list: the Maybe section's heading, shown in capitals (MvpGuests).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "guestsCantGoSection": "Can’t go · {count}",
+  "@guestsCantGoSection": {
+    "description": "Guest list: the Can't go section's heading, shown in capitals.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "guestsYou": "You",
+  "@guestsYou": {
+    "description": "Guest list: your own row's name (MvpGuests)."
+  },
+  "guestsHost": "Host",
+  "@guestsHost": {
+    "description": "Guest list: the line under the host's name (MvpGuests)."
+  },
+  "guestsBringing": "{count, plural, =1{+1 guest} other{+{count} guests}}",
+  "@guestsBringing": {
+    "description": "Guest list: the line under someone going with guests (MvpGuests).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "guestsLineTwo": "{first} · {second}",
+  "@guestsLineTwo": {
+    "description": "Guest list: two parts of a row's line together, such as Host and +1 guest.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Host"
+      },
+      "second": {
+        "type": "String",
+        "example": "+1 guest"
+      }
+    }
+  },
+  "guestsInvited": "{days, plural, =0{Invited today} =1{Invited yesterday} other{Invited {days} days ago}}",
+  "@guestsInvited": {
+    "description": "Guest list: under someone with no reply yet (MvpGuests). Counted in days on this phone's calendar from when the event was made, or from when they joined if that was later.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "guestsLoadingLabel": "Loading who’s coming",
+  "@guestsLoadingLabel": {
+    "description": "Guest list: what a screen reader says once while the skeleton shows."
   }
 }

@@ -15,9 +15,11 @@ environment:
 # the phone's own share sheet, behind lib/core/share/ (Sprint 1, decision 11,
 # approved Nov 28). url_launcher opens links in the phone's browser (Sprint 3).
 # flutter_timezone reads the phone's time-zone name for events.time_zone,
-# behind lib/core/clock/ (Sprint 5, decision 4). Ask before adding anything
-# else.
+# behind lib/core/clock/ (Sprint 5, decision 4). add_2_calendar opens the
+# phone's own add-event screen, behind lib/core/calendar/ (Sprint 5,
+# decision 10). Ask before adding anything else.
 dependencies:
+  add_2_calendar: ^3.1.1
   cupertino_ui: ^1.1.7
   flutter:
     sdk: flutter

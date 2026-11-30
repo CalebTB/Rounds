@@ -11,7 +11,9 @@ import 'package:rounds/core/clock/time_zone_provider.dart';
 import 'package:rounds/core/config/limits_providers.dart';
 import 'package:rounds/core/ids/id_maker.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
+import 'package:rounds/core/calendar/calendar_providers.dart';
 import 'package:rounds/core/links/link_providers.dart';
+import 'package:rounds/core/maps/maps_providers.dart';
 import 'package:rounds/core/mail/mail_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -28,7 +30,9 @@ import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
+import 'fake_calendar_adder.dart';
 import 'fake_link_opener.dart';
+import 'fake_maps_opener.dart';
 import 'fake_mail_app_opener.dart';
 import 'fake_profile_repository.dart';
 import 'fake_santa_repository.dart';
@@ -119,6 +123,8 @@ Future<void> pumpApp(
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeLinkOpener? links,
+  FakeMapsOpener? maps,
+  FakeCalendarAdder? calendar,
   Clock? clock,
   PhoneTimeZone? timeZone,
   FakeZoneName? zoneName,
@@ -143,6 +149,8 @@ Future<void> pumpApp(
       share: share,
       santa: santa,
       links: links,
+      maps: maps,
+      calendar: calendar,
       clock: clock,
       timeZone: timeZone,
       zoneName: zoneName,
@@ -185,6 +193,8 @@ Widget appOnFakes({
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeLinkOpener? links,
+  FakeMapsOpener? maps,
+  FakeCalendarAdder? calendar,
   Clock? clock,
   PhoneTimeZone? timeZone,
   FakeZoneName? zoneName,
@@ -228,6 +238,8 @@ Widget appOnFakes({
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
       linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
+      mapsOpenerProvider.overrideWithValue(maps ?? FakeMapsOpener()),
+      calendarAdderProvider.overrideWithValue(calendar ?? FakeCalendarAdder()),
       clockProvider.overrideWithValue(now),
       if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
       phoneZoneNameProvider.overrideWithValue(zoneName ?? FakeZoneName()),

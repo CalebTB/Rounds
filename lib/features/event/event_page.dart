@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
+import 'bringing_anyone.dart';
 import 'cancelled_banner.dart';
 import 'event_details.dart';
 import 'event_rsvp.dart';
@@ -10,9 +11,11 @@ import 'santa_event_card.dart';
 import 'whos_coming_card.dart';
 
 /// The event page's one scroll (MvpEvent): the title in `title-1`, the
-/// details, Who's coming, your RSVP under it and, for an event with
-/// Secret Santa on, its card (MvpSantaEvent). The Bring list, Chat and
-/// Costs come with their own sprints.
+/// details, Who's coming, your RSVP under it, "Bringing anyone?" under
+/// that while you're going, opening and folding as Motion 5 has it
+/// (`Unfold`), and, for an event with Secret Santa on, its card
+/// (MvpSantaEvent). The Bring list, Chat and Costs come with their own
+/// sprints.
 ///
 /// A cancelled event (MvpEventCancelled) has its title struck through in
 /// `text-muted`, the banner saying who cancelled it under the details,
@@ -101,6 +104,19 @@ class EventPage extends StatelessWidget {
                         child: EventRsvp(
                           eventId: view.event.id,
                           answer: view.myAnswer,
+                        ),
+                      ),
+                    if (!cancelled)
+                      Unfold(
+                        open: view.youreGoing,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            top: AppSpacing.space2,
+                          ),
+                          child: BringingAnyone(
+                            eventId: view.event.id,
+                            guests: view.myGuests,
+                          ),
                         ),
                       ),
                     if (view.event.secretSanta && !cancelled)

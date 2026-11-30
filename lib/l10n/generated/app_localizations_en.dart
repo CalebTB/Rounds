@@ -1696,4 +1696,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventWhoWasComing => 'Who was coming';
+
+  @override
+  String get eventBringingAnyone => 'Bringing anyone?';
+
+  @override
+  String get eventBringingJustYou => 'Just you for now.';
+
+  @override
+  String eventBringingGuests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You and $count guests.',
+      one: 'You and 1 guest.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventBringingValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count',
+      zero: '0',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventBringingSpoken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guests',
+      one: '1 guest',
+      zero: 'No guests',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventBringingFewer => 'One fewer guest';
+
+  @override
+  String get eventBringingMore => 'One more guest';
+
+  @override
+  String get eventBringingFailed =>
+      'Couldn’t save your guests. Check your connection and try again.';
+
+  @override
+  String get eventSeeAll => 'See all';
+
+  @override
+  String get eventDirections => 'Directions';
+
+  @override
+  String get eventAddressHint => 'Opens a maps app';
+
+  @override
+  String get eventAddressCopied => 'Address copied';
+
+  @override
+  String get eventMapsCopyAddress => 'Copy address';
+
+  @override
+  String get eventMapsCancel => 'Cancel';
+
+  @override
+  String get eventMapsAppleMaps => 'Apple Maps';
+
+  @override
+  String get eventMapsGoogleMaps => 'Google Maps';
+
+  @override
+  String get eventMapsWaze => 'Waze';
+
+  @override
+  String get eventMapsFailed =>
+      'Couldn’t open a maps app, so the address is copied.';
+
+  @override
+  String get eventMenuAddToCalendar => 'Add to calendar';
+
+  @override
+  String get eventCalendarFailed => 'Couldn’t open your calendar.';
+
+  @override
+  String eventCalendarPlace(String place, String address) {
+    return '$place, $address';
+  }
+
+  @override
+  String eventMenuSubtitleHostedBy(DateTime day, String name) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString · Hosted by $name';
+  }
+
+  @override
+  String eventMenuSubtitleDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get guestsTitle => 'Who’s coming';
+
+  @override
+  String guestsCountsWithGuests(int going, int guests, int maybe, int noReply) {
+    String _temp0 = intl.Intl.pluralLogic(
+      guests,
+      locale: localeName,
+      other: '$guests of them guests',
+      one: '1 of them a guest',
+    );
+    return '$going going, $_temp0 · $maybe maybe · $noReply no reply';
+  }
+
+  @override
+  String guestsNoReplySection(int count) {
+    return 'No reply yet · $count';
+  }
+
+  @override
+  String guestsGoingSection(int count) {
+    return 'Going · $count';
+  }
+
+  @override
+  String guestsMaybeSection(int count) {
+    return 'Maybe · $count';
+  }
+
+  @override
+  String guestsCantGoSection(int count) {
+    return 'Can’t go · $count';
+  }
+
+  @override
+  String get guestsYou => 'You';
+
+  @override
+  String get guestsHost => 'Host';
+
+  @override
+  String guestsBringing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count guests',
+      one: '+1 guest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String guestsLineTwo(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String guestsInvited(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Invited $days days ago',
+      one: 'Invited yesterday',
+      zero: 'Invited today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guestsLoadingLabel => 'Loading who’s coming';
 }

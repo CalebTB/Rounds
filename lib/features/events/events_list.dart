@@ -85,7 +85,7 @@ class EventsList extends StatelessWidget {
                 summary: summary,
                 today: today,
                 zone: zone,
-                going: goingMembers(summary, crew).length,
+                going: goingHeadcount(summary, crew),
                 upNext: summary.event.id == soonest,
                 cancelledLine: summary.event.isCancelled
                     ? eventCancelledLine(

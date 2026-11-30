@@ -16,9 +16,11 @@ import 'package:rounds/features/events/rsvp_response.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
+import '../../support/fake_calendar_adder.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
+import '../../support/fake_maps_opener.dart';
 import '../../support/fake_time_zone.dart';
 
 final sam = testPeople[0];
@@ -78,6 +80,12 @@ class EventWorld {
   late final String groupId;
   late final HeldEvents events;
 
+  /// The phone's maps apps: an iPhone with Apple Maps unless a test says.
+  final maps = FakeMapsOpener();
+
+  /// The phone's add-event screen.
+  final calendar = FakeCalendarAdder();
+
   /// Friendsgiving as MvpEvent has it: Jordan's, Sat, Nov 28 at 5 PM in
   /// Central, at Jordan's place, with the note.
   String friendsgiving({
@@ -87,6 +95,8 @@ class EventWorld {
     String? placeName = 'Jordan’s place',
     String? address = '214 Maple Street, Springfield',
     String? note = 'Doors at 5, food around 6.',
+    DateTime? createdAt,
+    bool cancelled = false,
   }) => events.addEvent(
     groupId: groupId,
     creatorId: (host ?? jordan).id,
@@ -102,6 +112,8 @@ class EventWorld {
     placeName: placeName,
     address: address,
     note: note,
+    createdAt: createdAt,
+    cancelled: cancelled,
   );
 
   /// [people]'s answers, given on their own phones, in this order.
@@ -122,6 +134,8 @@ class EventWorld {
     auth: auth,
     crew: crew,
     events: events,
+    maps: maps,
+    calendar: calendar,
     clock: clock,
     timeZone: timeZone,
     phone: phone,
@@ -146,6 +160,11 @@ Future<void> openEvent(
     await tester.pump();
   }
 }
+
+/// Opens [eventId]'s guest list straight from its path, in Events.
+void openGuestsOn(WidgetTester tester, String eventId) => GoRouter.of(
+  tester.element(find.byType(AppTabBar)),
+).go(AppRoutes.guestsOn(AppRoutes.events, eventId));
 
 /// [finder] on the event page only, not on the tab under it.
 Finder onEvent(Finder finder) =>

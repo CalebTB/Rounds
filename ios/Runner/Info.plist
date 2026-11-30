@@ -24,8 +24,19 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>comgooglemaps</string>
+		<string>waze</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Add to calendar puts an event you choose on your calendar. Nothing else on your calendar is read.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Add to calendar puts an event you choose on your calendar. Nothing else on your calendar is read.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>When you add an event to your calendar, Calendar can suggest places from your contacts.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

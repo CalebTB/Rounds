@@ -5,7 +5,9 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import 'coming_faces.dart';
+import 'event_tab.dart';
 import 'event_view.dart';
+import 'guests_navigation.dart';
 
 /// Who's coming (MvpEvent): a section card with the faces of those going
 /// and the counts, "8 going · 1 maybe · 1 no reply". The faces lead and
@@ -15,9 +17,10 @@ import 'event_view.dart';
 /// under them, at the start.
 ///
 /// When you answer, your face joins and the counts tick (Motion 5,
-/// `ComingFaces` and `TickIn`). See all waits for the guest list
-/// (Sprint 2's "Not yet"). A cancelled event's reads "Who was coming"
-/// (MvpEventCancelled).
+/// `ComingFaces` and `TickIn`). Going counts the guests, and so does the
+/// faces' "+N". See all opens the guest list (MvpGuests) in the same tab.
+/// A cancelled event's reads "Who was coming" (MvpEventCancelled), and
+/// its See all opens the list to read.
 class WhosComingCard extends StatelessWidget {
   const WhosComingCard({super.key, required this.view});
 
@@ -43,6 +46,12 @@ class WhosComingCard extends StatelessWidget {
       title: view.event.isCancelled
           ? strings.eventWhoWasComing
           : strings.eventWhosComing,
+      linkLabel: strings.eventSeeAll,
+      onLink: () => openGuests(
+        context,
+        tabRoot: EventTab.of(context).root,
+        eventId: view.event.id,
+      ),
       child: Wrap(
         // The counts sit at the end beside faces, and at the start with
         // nobody going. They move as they tick, so the move doesn't show.
@@ -56,6 +65,7 @@ class WhosComingCard extends StatelessWidget {
             you: me == null ? null : _person(me),
             youreGoing: view.youreGoing,
             others: [for (final member in view.othersGoing) _person(member)],
+            guests: view.guestCount,
             semanticLabel: counts,
           ),
           TickIn(
