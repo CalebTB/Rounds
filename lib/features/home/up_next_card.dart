@@ -6,23 +6,24 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
-import '../events/answer_chip.dart';
 import '../events/event_summary.dart';
 import '../events/event_words.dart';
+import 'home_rsvp_card.dart';
 import 'up_next_footer.dart';
 
 /// Home's one hero (MvpHome; Card README, Up next card): the soonest
-/// event, which opens its page ([onOpen]). A screen reader hears it as one
-/// button: the day, Up next, the title, the time and place, who is going
-/// and your answer.
-///
-/// The three RSVP choices inside it wait (Sprint 2's "Not yet"): your
-/// answer shows as a chip, or Reply (Sprint 2, decision 7).
+/// event, which opens its page ([onOpen]). While it waits on your answer
+/// the three choices sit in it, and answering turns them into your chip,
+/// which opens them again (`HomeRsvpCard`, Motion 5). A screen reader
+/// hears the card's words as one button: the day, Up next, the title, the
+/// time and place, who is going and your answer; the choices and the chip
+/// are their own.
 class UpNextCard extends StatelessWidget {
   const UpNextCard({
     super.key,
     required this.summary,
     required this.going,
+    required this.goingCount,
     required this.today,
     required this.zone,
     required this.onOpen,
@@ -32,22 +33,27 @@ class UpNextCard extends StatelessWidget {
 
   /// The group's members going (`goingMembers`).
   final List<CrewMember> going;
+
+  /// Everyone going, guests included (`goingHeadcount`).
+  final int goingCount;
   final CalendarDay today;
   final PhoneTimeZone zone;
   final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
-    return MergeSemantics(
-      child: AppCard(
-        kind: AppCardKind.hero,
-        onTap: onOpen,
-        child: UpNextCardBody(
-          summary: summary,
-          going: going,
-          today: today,
-          zone: zone,
-        ),
+    return HomeRsvpCard(
+      kind: AppCardKind.hero,
+      eventId: summary.event.id,
+      listed: summary.myAnswer,
+      onOpen: onOpen,
+      body: (context, answer, chip) => UpNextCardBody(
+        summary: summary,
+        going: going,
+        goingCount: goingCount,
+        today: today,
+        zone: zone,
+        chip: chip,
       ),
     );
   }
@@ -71,14 +77,20 @@ class UpNextCardBody extends StatelessWidget {
     super.key,
     required this.summary,
     required this.going,
+    required this.goingCount,
     required this.today,
     required this.zone,
+    required this.chip,
   });
 
   final EventSummary summary;
   final List<CrewMember> going;
+  final int goingCount;
   final CalendarDay today;
   final PhoneTimeZone zone;
+
+  /// Your answer's chip, or Reply.
+  final Widget chip;
 
   @override
   Widget build(BuildContext context) {
@@ -131,15 +143,10 @@ class UpNextCardBody extends StatelessWidget {
             size: DateTileSize.large,
           ),
           // Nobody going yet: the chip beside the words (decision 34).
-          text: going.isEmpty
-              ? TextAndEnd(
-                  text: words,
-                  end: AnswerChip(answer: summary.myAnswer, compact: false),
-                )
-              : words,
+          text: going.isEmpty ? TextAndEnd(text: words, end: chip) : words,
         ),
         if (going.isNotEmpty)
-          UpNextFooter(going: going, answer: summary.myAnswer),
+          UpNextFooter(going: going, count: goingCount, chip: chip),
       ],
     );
   }

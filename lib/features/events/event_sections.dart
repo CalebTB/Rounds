@@ -4,8 +4,8 @@ import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
 import 'event_summary.dart';
 
-/// One heading's worth of the Events tab (MvpEvents): "This week", or one
-/// month.
+/// One heading's worth of the Events tab (MvpEvents, MvpEventsPast): "This
+/// week", or one month.
 @immutable
 class EventSection {
   const EventSection.thisWeek(this.events) : month = null;
@@ -69,4 +69,24 @@ int daysLeftInWeek(CalendarDay today, int firstWeekday) {
   final sinceStart =
       (today.toDateTime().weekday - firstWeekday) % DateTime.daysPerWeek;
   return DateTime.daysPerWeek - 1 - sinceStart;
+}
+
+/// [past], already newest first, under a heading for each month
+/// (MvpEventsPast: OCTOBER, then SEPTEMBER), newest month first. There is
+/// no This week: every event in it is over. Each event's day is the one
+/// it falls on in [zone], as its tile shows.
+List<EventSection> pastSections(
+  List<EventSummary> past, {
+  required PhoneTimeZone zone,
+}) {
+  final months = <EventSection>[];
+  for (final summary in past) {
+    final day = summary.event.start.dayIn(zone);
+    final month = CalendarDay(day.year, day.month, 1);
+    if (months.isEmpty || months.last.month != month) {
+      months.add(EventSection.month(month, []));
+    }
+    months.last.events.add(summary);
+  }
+  return months;
 }

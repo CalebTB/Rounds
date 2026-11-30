@@ -8,14 +8,17 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/first_arrival.dart';
 import '../../core/setup/setup_gate.dart';
+import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
 import '../events/events_providers.dart';
+import '../events/live_answers.dart';
 import '../events/new_event_button.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
+import 'coming_up_skeleton.dart';
 import 'home_load.dart';
 import 'home_plans.dart';
 import 'home_scroll_body.dart';
@@ -26,20 +29,24 @@ import 'up_next_skeleton.dart';
 /// your avatar, the large title, and under it what the group's plans are
 /// (`HomePlans`): a new group's card and its two Get started steps until
 /// the first event exists (MvpHomeNew, MvpHomeNewJoined), then the soonest
-/// event as Up next (MvpHome), or "No plans yet" once every event is over.
-/// The bell waits for its sprint.
+/// event as Up next with the next ones under Coming up (MvpHome), each
+/// answerable in its card, or "No plans yet" once every event is over.
+/// The bell, the birthday row and Balances wait for their sprints, and so
+/// does MvpHomeOffline's banner: nothing is saved on the phone yet
+/// (Sprint 1, decision 12).
 ///
 /// It reads the group, whether the group has any event at all, and its
 /// upcoming events (`HomeLoad`). The first load shows the skeleton after
 /// the quiet wait: the new group's when the group is known to have no
-/// event, otherwise the Up next card's (MvpHomeLoading). A failed first
-/// load of any of the three, or one still running after 10 seconds, shows
-/// the error state with Try again (MvpHomeError, `LoadView`). Pull down to
+/// event, otherwise the Up next card's and Coming up's (MvpHomeLoading).
+/// A failed first load of any of the three, or one still running after 10
+/// seconds, shows the error state with Try again (MvpHomeError, `LoadView`). Pull down to
 /// refresh all three; a failed pull down keeps what is on screen and says
 /// so in a toast (Sprint 1, decision 12). On the skeleton or the error
 /// state a pull down tries again. When the app comes back to the front, or
 /// the phone's day turns while it is open, the plans load again quietly
-/// (`freshnessProvider`).
+/// (`freshnessProvider`). While Home shows, answers are heard live
+/// (`liveGroupAnswersProvider`, `WhileShown`).
 ///
 /// The first Home after starting or joining a group plays Motion 23: the
 /// top bar fades in and the title and what is under it rise in, block by
@@ -128,52 +135,65 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           actions: const [NewEventButton(), AccountButton()],
         ),
       ),
-      body: LoadView(
-        hasContent: (load?.hasContent ?? false) && personId != null,
-        failed: load?.failed ?? false,
-        working: load?.working ?? false,
-        onRetry: () => _retry(groupId, load),
-        onRefresh: () => _refresh(groupId),
-        content: (context) {
-          final schedule = _schedule ??= ArrivalSchedule.after(
-            ArrivalSchedule.window * _sinceOpened.value,
-          );
-          final group = load!.group.requireValue;
-          final shape = load.shape;
-          return scrolling(
-            centered: shape == HomeShape.allOver,
-            ArrivalWelcome(
-              play: _arriving,
-              groupName: group.name,
-              toastWait: schedule.toastWait,
-              child: HomePlans(
-                shape: shape,
-                group: group,
-                personId: personId!,
-                upcoming: load.upcoming.requireValue,
-                arriving: _arriving,
-                wait: schedule.blocksWait,
+      body: _live(
+        groupId,
+        LoadView(
+          hasContent: (load?.hasContent ?? false) && personId != null,
+          failed: load?.failed ?? false,
+          working: load?.working ?? false,
+          onRetry: () => _retry(groupId, load),
+          onRefresh: () => _refresh(groupId),
+          content: (context) {
+            final schedule = _schedule ??= ArrivalSchedule.after(
+              ArrivalSchedule.window * _sinceOpened.value,
+            );
+            final group = load!.group.requireValue;
+            final shape = load.shape;
+            return scrolling(
+              centered: shape == HomeShape.allOver,
+              ArrivalWelcome(
+                play: _arriving,
+                groupName: group.name,
+                toastWait: schedule.toastWait,
+                child: HomePlans(
+                  shape: shape,
+                  group: group,
+                  personId: personId!,
+                  upcoming: load.upcoming.requireValue,
+                  arriving: _arriving,
+                  wait: schedule.blocksWait,
+                ),
               ),
-            ),
-          );
-        },
-        loading: (context) => scrolling(
-          load?.knownNewGroup ?? false
-              ? const HomeSkeleton()
-              : const UpNextSkeleton(),
-        ),
-        failure: (context, {required onRetry, required retrying}) => scrolling(
-          centered: true,
-          ErrorState(
-            title: strings.homeLoadFailedTitle,
-            message: strings.homeLoadFailedMessage,
-            retrying: retrying,
-            onRetry: onRetry,
+            );
+          },
+          loading: (context) => scrolling(
+            load?.knownNewGroup ?? false
+                ? const HomeSkeleton()
+                : const Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [UpNextSkeleton(), ComingUpSkeleton()],
+                  ),
           ),
+          failure: (context, {required onRetry, required retrying}) =>
+              scrolling(
+                centered: true,
+                ErrorState(
+                  title: strings.homeLoadFailedTitle,
+                  message: strings.homeLoadFailedMessage,
+                  retrying: retrying,
+                  onRetry: onRetry,
+                ),
+              ),
         ),
       ),
     );
   }
+
+  /// While Home shows, answers to the group's events are heard live, so
+  /// Up next's and Coming up's counts follow without a pull down.
+  static Widget _live(String? groupId, Widget child) => groupId == null
+      ? child
+      : WhileShown(listen: liveGroupAnswersProvider(groupId), child: child);
 
   /// Loads again what hasn't loaded, after a failed first load or one that
   /// gave up.

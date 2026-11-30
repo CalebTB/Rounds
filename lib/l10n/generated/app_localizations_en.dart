@@ -1875,4 +1875,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestsLoadingLabel => 'Loading who’s coming';
+
+  @override
+  String get eventsViewLabel => 'Which events';
+
+  @override
+  String get eventsViewUpcoming => 'Upcoming';
+
+  @override
+  String get eventsViewPast => 'Past';
+
+  @override
+  String eventsPastWent(int count) {
+    return '$count went';
+  }
+
+  @override
+  String get eventsPastEmptyTitle => 'Nothing past yet';
+
+  @override
+  String get eventsPastEmptyMessage =>
+      'Events show up here once their day is over.';
+
+  @override
+  String get pastEventChip => 'Past';
+
+  @override
+  String pastEventDayAndPlace(DateTime day, String place) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString · $place';
+  }
+
+  @override
+  String pastEventDayAndPlaceOfYear(DateTime day, String place) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString · $place';
+  }
+
+  @override
+  String pastEventDayOfYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pastEventWentCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String get pastEventWent => 'went';
+
+  @override
+  String get pastEventWhoCame => 'Who came';
+
+  @override
+  String pastEventCameOne(String first) {
+    return '$first';
+  }
+
+  @override
+  String pastEventCameTwo(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String pastEventCameThree(String first, String second, String third) {
+    return '$first, $second and $third';
+  }
+
+  @override
+  String pastEventCameFour(
+    String first,
+    String second,
+    String third,
+    String fourth,
+  ) {
+    return '$first, $second, $third and $fourth';
+  }
+
+  @override
+  String pastEventCameOneMore(String first, int count) {
+    return '$first and $count more';
+  }
+
+  @override
+  String pastEventCameTwoMore(String first, String second, int count) {
+    return '$first, $second and $count more';
+  }
+
+  @override
+  String pastEventCameThreeMore(
+    String first,
+    String second,
+    String third,
+    int count,
+  ) {
+    return '$first, $second, $third and $count more';
+  }
+
+  @override
+  String pastEventCameFourMore(
+    String first,
+    String second,
+    String third,
+    String fourth,
+    int count,
+  ) {
+    return '$first, $second, $third, $fourth and $count more';
+  }
+
+  @override
+  String get pastEventNobodyCame => 'Nobody said they were going.';
+
+  @override
+  String get pastEventDoItAgain => 'Do it again';
+
+  @override
+  String get homeComingUp => 'Coming up';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get homeRsvpCant => 'Can’t';
+
+  @override
+  String get homeChangeRsvp => 'Change your RSVP';
 }

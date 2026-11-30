@@ -8,6 +8,7 @@ import '../../core/clock/clock_time.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../core/ids/id_maker.dart';
 import '../../core/theme/theme.dart';
+import '../events/event_copy.dart';
 import '../events/event_draft.dart';
 import '../events/event_repeat.dart';
 import '../events/events_failure.dart';
@@ -66,7 +67,8 @@ final class EventSaveSkipped extends EventSaveOutcome {
 /// checked here, since the fields stop at their limits as they are typed
 /// in and the button can't be pressed until it is complete. Edit opens on
 /// the event's values ([from]) and can be saved once one of them has
-/// [changed].
+/// [changed]. Do it again opens Create on a past event's name, place,
+/// address and note ([copyOf]), with no day or time yet.
 class EventForm extends ChangeNotifier {
   EventForm({
     required EventFormTarget target,
@@ -75,21 +77,24 @@ class EventForm extends ChangeNotifier {
     required Future<String?> Function() zoneName,
     required IdMaker ids,
     EventDraft? from,
-  }) : _target = target,
+    EventCopy? copyOf,
+  }) : assert(from == null || copyOf == null, 'Edit or Do it again'),
+       _target = target,
        _events = events,
        _zone = zone,
        _zoneName = zoneName,
        _ids = ids,
        _from = from,
+       _copyOf = copyOf,
        _newEventId = target is NewEventIn ? ids.newId() : null,
        _day = from?.day,
        _time = from?.time,
        _repeat = from?.repeat,
        _secretSanta = from?.secretSanta ?? false {
-    title.text = from?.title ?? '';
-    note.text = from?.note ?? '';
-    placeName.text = from?.placeName ?? '';
-    address.text = from?.address ?? '';
+    title.text = from?.title ?? copyOf?.title ?? '';
+    note.text = from?.note ?? copyOf?.note ?? '';
+    placeName.text = from?.placeName ?? copyOf?.placeName ?? '';
+    address.text = from?.address ?? copyOf?.address ?? '';
     for (final typed in [title, note, placeName, address]) {
       typed.addListener(notifyListeners);
     }
@@ -120,6 +125,9 @@ class EventForm extends ChangeNotifier {
   final Future<String?> Function() _zoneName;
   final IdMaker _ids;
   final EventDraft? _from;
+
+  /// The past event Do it again copied, or null.
+  final EventCopy? _copyOf;
 
   /// Create's id for the new event, picked once as the form opens and sent
   /// with every Send and Retry, so a send that seemed to fail and is sent
@@ -186,16 +194,17 @@ class EventForm extends ChangeNotifier {
   bool get ready => complete && changed;
 
   /// Whether closing would throw something away, so Cancel asks first
-  /// (decision 22): for Create, anything typed or picked; for Edit, any
-  /// change.
+  /// (decision 22): for Create, anything typed or picked, past what Do it
+  /// again filled in; for Edit, any change.
   bool get hasEdits {
     if (!isNew) return changed;
+    final copy = _copyOf;
     return [
-          title,
-          note,
-          placeName,
-          address,
-        ].any((typed) => typed.text.trim().isNotEmpty) ||
+          (title, copy?.title),
+          (note, copy?.note),
+          (placeName, copy?.placeName),
+          (address, copy?.address),
+        ].any((typed) => typed.$1.text.trim() != (typed.$2?.trim() ?? '')) ||
         _day != null ||
         _time != null ||
         _repeat != null ||

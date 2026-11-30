@@ -10,29 +10,48 @@ import 'rsvp_response.dart';
 ///
 /// [compact] on the Events tab's cards (MvpEvents, no check); the standard
 /// size on Home's Up next card, where your own Going adds the check
-/// (MvpHome; Chip README, "your own Going adds a check"). It reports and
-/// isn't tapped: the whole card opens the event (Sprint 2, decision 7).
+/// (MvpHome; Chip README, "your own Going adds a check"). It reports, and
+/// on the Events tab isn't tapped: the whole card opens the event (Sprint
+/// 2, decision 7). On Home your answer's chip opens the choices again
+/// ([onTap], set 2's build notes).
 class AnswerChip extends StatelessWidget {
-  const AnswerChip({super.key, required this.answer, this.compact = true});
+  const AnswerChip({
+    super.key,
+    required this.answer,
+    this.compact = true,
+    this.onTap,
+  });
 
   /// Your answer, or null when you haven't answered.
   final RsvpResponse? answer;
   final bool compact;
+  final VoidCallback? onTap;
+
+  /// The chip's word for [answer]: Reply, Going, Maybe or Can't go.
+  static String wordFor(AppLocalizations strings, RsvpResponse? answer) =>
+      switch (answer) {
+        null => strings.eventChipReply,
+        RsvpResponse.going => strings.eventChipGoing,
+        RsvpResponse.maybe => strings.eventChipMaybe,
+        RsvpResponse.no => strings.eventChipCantGo,
+      };
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final (label, tone) = switch (answer) {
-      null => (strings.eventChipReply, AppChipTone.needsYou),
-      RsvpResponse.going => (strings.eventChipGoing, AppChipTone.positive),
-      RsvpResponse.maybe => (strings.eventChipMaybe, AppChipTone.pending),
-      RsvpResponse.no => (strings.eventChipCantGo, AppChipTone.neutral),
+    final label = wordFor(strings, answer);
+    final tone = switch (answer) {
+      null => AppChipTone.needsYou,
+      RsvpResponse.going => AppChipTone.positive,
+      RsvpResponse.maybe => AppChipTone.pending,
+      RsvpResponse.no => AppChipTone.neutral,
     };
     return AppChip(
       label: label,
       tone: tone,
       compact: compact,
       showCheck: !compact && answer == RsvpResponse.going,
+      onTap: onTap,
     );
   }
 }

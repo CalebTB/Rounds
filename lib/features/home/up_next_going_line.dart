@@ -7,28 +7,32 @@ import '../crew/crew_group.dart';
 
 /// Who is going, on Home's Up next card (MvpHome): the first three of them
 /// (`ComponentAmounts.upNextFaces`), with no "+N", at `avatar-xs`, then "8
-/// going" `space-2` after them in `footnote` and
-/// `text-muted`. When a word of it would not fit beside the avatars, at
+/// going" `space-2` after them in `footnote` and `text-muted`, [count]
+/// with the guests they bring (Sprint 5, "Going with 2 guests counts as
+/// 3"). When a word of it would not fit beside the avatars, at
 /// large text on a small phone, the words go under them (`TextAndEnd`), as
 /// on the new group's card.
 ///
 /// A screen reader hears the count once, from the avatars.
 class UpNextGoingLine extends StatelessWidget {
-  const UpNextGoingLine({super.key, required this.going});
+  const UpNextGoingLine({super.key, required this.going, required this.count});
 
   /// The group's members going, in the order they answered. Not empty.
   final List<CrewMember> going;
 
+  /// Everyone going, guests included (`goingHeadcount`).
+  final int count;
+
   @override
   Widget build(BuildContext context) {
-    final count = AppLocalizations.of(context).eventGoingCount(going.length);
+    final words = AppLocalizations.of(context).eventGoingCount(count);
     return TextAndEnd(
       endLeads: true,
       endMaxShare: null,
       beside: AppSpacing.space2,
       text: ExcludeSemantics(
         child: Text(
-          count,
+          words,
           style: AppTextStyles.footnote.copyWith(
             color: context.colors.textMuted,
           ),
@@ -36,7 +40,7 @@ class UpNextGoingLine extends StatelessWidget {
       ),
       end: AppAvatarStack(
         size: AvatarSize.xs,
-        semanticLabel: count,
+        semanticLabel: words,
         people: [
           for (final person in going.take(ComponentAmounts.upNextFaces))
             (

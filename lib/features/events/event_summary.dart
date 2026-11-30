@@ -30,6 +30,18 @@ class EventSummary {
     guests: detail.guests,
   );
 
+  /// The same with [answer] as the signed-in person's own, as a card on
+  /// Home shows a pick while it saves. The counts stay the list's.
+  EventSummary withAnswer(RsvpResponse? answer) => EventSummary(
+    event: event,
+    myAnswer: answer,
+    goingCount: goingCount,
+    maybeCount: maybeCount,
+    noCount: noCount,
+    goingIds: goingIds,
+    guests: guests,
+  );
+
   final Event event;
 
   /// The signed-in person's answer, or null when they haven't answered:

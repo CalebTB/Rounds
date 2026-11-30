@@ -24,6 +24,7 @@ class Pressable extends StatefulWidget {
     this.toggled,
     this.selected,
     this.checked,
+    this.heard = true,
   });
 
   final VoidCallback? onTap;
@@ -45,6 +46,11 @@ class Pressable extends StatefulWidget {
   /// Ticked or not, for one of several things that can each be picked,
   /// such as a person tile, which a screen reader hears as a checkbox.
   final bool? checked;
+
+  /// False when what is inside says what a tap does itself, as a Home
+  /// card's words do while its choices are their own targets: the press
+  /// and the tap stay, and no semantics node is added for them.
+  final bool heard;
 
   @override
   State<Pressable> createState() => _PressableState();
@@ -75,6 +81,28 @@ class _PressableState extends State<Pressable> {
                 : AppDurations.durationFast,
             curve: AppEasing.easeSettle,
           );
+    final pressing = GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: enabled ? (_) => _set(true) : null,
+      onTapUp: enabled ? (_) => _set(false) : null,
+      onTapCancel: enabled ? () => _set(false) : null,
+      onTap: widget.onTap,
+      excludeFromSemantics: !widget.heard,
+      child: KeptScale(
+        scale: _down && !still ? MotionAmounts.pressScale : 1,
+        duration: _down
+            ? AppDurations.durationPress
+            : AppDurations.durationBase,
+        curve: _down ? AppEasing.easeSettle : AppEasing.easePop,
+        child: AnimatedDim(
+          brightness: _down ? MotionAmounts.pressBrightness : 1,
+          duration: dim.duration,
+          curve: dim.curve,
+          child: widget.child,
+        ),
+      ),
+    );
+    if (!widget.heard) return pressing;
     return Semantics(
       container: true,
       button: widget.isButton,
@@ -84,26 +112,7 @@ class _PressableState extends State<Pressable> {
       checked: widget.checked,
       inMutuallyExclusiveGroup: widget.selected != null ? true : null,
       label: widget.semanticLabel,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: enabled ? (_) => _set(true) : null,
-        onTapUp: enabled ? (_) => _set(false) : null,
-        onTapCancel: enabled ? () => _set(false) : null,
-        onTap: widget.onTap,
-        child: KeptScale(
-          scale: _down && !still ? MotionAmounts.pressScale : 1,
-          duration: _down
-              ? AppDurations.durationPress
-              : AppDurations.durationBase,
-          curve: _down ? AppEasing.easeSettle : AppEasing.easePop,
-          child: AnimatedDim(
-            brightness: _down ? MotionAmounts.pressBrightness : 1,
-            duration: dim.duration,
-            curve: dim.curve,
-            child: widget.child,
-          ),
-        ),
-      ),
+      child: pressing,
     );
   }
 }

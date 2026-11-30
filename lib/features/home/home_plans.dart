@@ -14,6 +14,8 @@ import '../events/event_order.dart';
 import '../events/event_summary.dart';
 import '../events/going_members.dart';
 import '../events/no_plans_state.dart';
+import 'coming_up.dart';
+import 'coming_up_section.dart';
 import 'home_load.dart';
 import 'new_group_home.dart';
 import 'new_group_progress.dart';
@@ -24,8 +26,8 @@ import 'up_next_card.dart';
 /// - a group with no event yet: the group card and the two Get started
 ///   steps (`NewGroupHome`), until the first event exists;
 /// - then the soonest upcoming event that isn't cancelled as Up next
-///   (MvpHome; `upNextOf`). Coming up, the birthday row and Balances come
-///   later;
+///   (MvpHome; `upNextOf`), and the next events under Coming up
+///   (`comingUpOf`). The birthday row and Balances come later;
 /// - and once every event is over, the Events tab's "No plans yet" with
 ///   Start an event (Sprint 2, decision 9). Centre it under the title.
 ///
@@ -66,22 +68,41 @@ class HomePlans extends ConsumerWidget {
         // Read here: the card is built again outside this build, for the
         // copy that fades as it grows into its page.
         final today = PhoneToday.of(ref.watch(clockProvider), zone).day;
-        final going = goingMembers(soonest, group);
-        return RiseIn(
-          after: wait,
-          play: arriving,
-          child: EventCardOpener(
-            tabRoot: AppRoutes.home,
-            eventId: soonest.event.id,
-            radius: AppRadii.radiusLg,
-            card: (context, open) => UpNextCard(
-              summary: soonest,
-              going: going,
-              today: today,
-              zone: zone,
-              onOpen: open,
+        final comingUp = comingUpOf(upcoming, soonest);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            RiseIn(
+              after: wait,
+              play: arriving,
+              child: EventCardOpener(
+                tabRoot: AppRoutes.home,
+                eventId: soonest.event.id,
+                radius: AppRadii.radiusLg,
+                card: (context, open) => UpNextCard(
+                  summary: soonest,
+                  going: goingMembers(soonest, group),
+                  goingCount: goingHeadcount(soonest, group),
+                  today: today,
+                  zone: zone,
+                  onOpen: open,
+                ),
+              ),
             ),
-          ),
+            if (comingUp.isNotEmpty)
+              RiseIn(
+                order: 1,
+                after: wait,
+                play: arriving,
+                child: ComingUpSection(
+                  events: comingUp,
+                  crew: group,
+                  personId: personId,
+                  today: today,
+                  zone: zone,
+                ),
+              ),
+          ],
         );
       case HomeShape.allOver:
         return RiseIn(

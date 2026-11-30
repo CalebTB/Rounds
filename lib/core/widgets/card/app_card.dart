@@ -19,7 +19,9 @@ enum AppCardKind {
 /// shadow, with the 1px `outline` edge always drawn; the theme decides
 /// whether it shows. Never put a card in a card.
 ///
-/// With [onTap] the whole card is the target and presses.
+/// With [onTap] the whole card is the target and presses. With [tapHeard]
+/// false the tap isn't put in the semantics tree: what is inside says
+/// what it does, as a Home card's words do beside its choices.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
@@ -27,12 +29,14 @@ class AppCard extends StatelessWidget {
     this.kind = AppCardKind.standard,
     this.onTap,
     this.semanticLabel,
+    this.tapHeard = true,
   });
 
   final Widget child;
   final AppCardKind kind;
   final VoidCallback? onTap;
   final String? semanticLabel;
+  final bool tapHeard;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +57,11 @@ class AppCard extends StatelessWidget {
       ),
     );
     if (onTap == null) return card;
-    return Pressable(onTap: onTap, semanticLabel: semanticLabel, child: card);
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: semanticLabel,
+      heard: tapHeard,
+      child: card,
+    );
   }
 }

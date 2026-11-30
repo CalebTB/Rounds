@@ -259,6 +259,41 @@ void main() {
     });
   });
 
+  group('past', () {
+    test('asks for the group\'s events whose day has ended (ends_at, '
+        'decision 8), the latest ended first, capped', () async {
+      server.answer = (_) => (status: 200, body: [lunchRow, swapRow()]);
+      final past = await events.past(usuals, central, limit: 50);
+
+      final request = server.seen.single;
+      expect(request.method, 'GET');
+      expect(request.target, 'events');
+      expectNamedColumns(request);
+      expect(request.query['group_id'], 'eq.$usuals');
+      expect(request.query['ends_at'], 'lte.2026-11-28T18:00:00.000Z');
+      expect(request.query['order'], 'ends_at.desc.nullslast,id.asc.nullslast');
+      expect(request.query['limit'], '50');
+      expect([for (final detail in past) detail.event.id], [lunch, swap]);
+    });
+
+    test('a refused read is notFound, and no answer is unreachable', () async {
+      server.answer = (_) => (
+        status: 401,
+        body: {'code': '42501', 'message': 'permission denied'},
+      );
+      await expectLater(
+        events.past(usuals, central, limit: 50),
+        throwsA(
+          isA<EventsFailure>().having(
+            (failure) => failure.problem,
+            'problem',
+            EventsProblem.notFound,
+          ),
+        ),
+      );
+    });
+  });
+
   group('hasAnyEvent', () {
     test('asks for one id from the group, past events included', () async {
       server.answer = (_) => (

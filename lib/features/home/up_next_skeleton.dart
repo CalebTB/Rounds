@@ -4,22 +4,25 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
+import '../events/answer_chip.dart';
 import '../events/held_date_tile.dart';
 import '../events/rsvp_response.dart';
+import 'home_rsvp_choices.dart';
 import 'up_next_footer.dart';
 
 /// Home on its first load, under the large title, for a group that has
 /// events or isn't known not to (MvpHomeLoading's first block): the Up
 /// next card's shape in `fill` blocks, the large tile, three lines, and
-/// under them who is going and the chip. December builds Up next only, so
-/// the board's Coming up and Balances blocks are left out with their
-/// sections.
+/// under them who is going and the chip. Coming up's blocks are
+/// `ComingUpSkeleton`'s; Balances' are left out with their section.
 ///
 /// It holds the size of the tallest card that can land, but for its title
 /// (`UpNextCardBody`): the widest tile; UP NEXT, at its real size; one
 /// `title-2` line for the title and one `callout` line for the time and
 /// place; and who is going in each shape, up to three faces and a
-/// two-digit count, beside or over each of the four chips. A title or a
+/// two-digit count, beside or over each of the four chips; and the room
+/// of the choices of a card still waiting on your answer, drawn empty, as
+/// the board draws no block for them. A title or a
 /// place that takes more lines lands taller, and one that sends the tile
 /// over the words; a card with nobody going, or an all-day one with no
 /// place, lands shorter.
@@ -81,6 +84,11 @@ class UpNextSkeleton extends StatelessWidget {
                   ),
                 ),
                 const _SkeletonFooter(),
+                // The choices of a card still waiting on your answer:
+                // room held, nothing drawn, as MvpHomeLoading draws none.
+                HeldPlace(
+                  child: HomeRsvpChoices(picked: null, onPicked: (_) {}),
+                ),
               ],
             ),
           ),
@@ -144,7 +152,8 @@ class _SkeletonFooter extends StatelessWidget {
             for (final answer in [null, ...RsvpResponse.values])
               UpNextFooter(
                 going: [for (var i = 0; i < count; i++) _member(you, i)],
-                answer: answer,
+                count: count,
+                chip: AnswerChip(answer: answer, compact: false),
               ),
         ],
       ),
