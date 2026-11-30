@@ -170,6 +170,7 @@ void main() {
         title: 'Friendsgiving',
         start: StartsAt(centralOn(5, 19)),
         placeName: 'Sam’s Place',
+        dayZone: FakeTimeZone.central,
       );
       final riley = centrals.firstWhere((p) => p.person.firstName == 'Riley');
 
@@ -211,6 +212,7 @@ void main() {
         title: 'Friendsgiving',
         start: StartsAt(centralOn(5, 19)),
         placeName: 'Sam’s Place',
+        dayZone: FakeTimeZone.central,
       );
       final riley = centrals.firstWhere((p) => p.person.firstName == 'Riley');
 
@@ -308,6 +310,8 @@ void main() {
         placeName: 'Sam’s backyard',
         address: '9 Elm Road',
         note: 'Bring a blanket.',
+        // Sam made it in Central, so its day ends at midnight there.
+        dayZone: FakeTimeZone.central,
       );
       await server.restart(tester, jordans);
       await openTab(tester, strings.tabEvents);

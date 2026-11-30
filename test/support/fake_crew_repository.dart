@@ -182,7 +182,8 @@ class FakeCrewRepository implements CrewRepository {
       birthMonth: saved?.birthMonth ?? person?.birthMonth ?? 1,
       birthDay: saved?.birthDay ?? person?.birthDay ?? 1,
       role: id == group.ownerId ? CrewRole.owner : CrewRole.member,
-      joinedAt: DateTime(2026, 11, 1, 12).add(Duration(minutes: order)),
+      // Noon in Central, the tests' zone: never the machine's own clock.
+      joinedAt: DateTime.utc(2026, 11, 1, 18).add(Duration(minutes: order)),
       joinOrder: order,
     );
   }
