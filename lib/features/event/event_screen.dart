@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/calendar/calendar_providers.dart';
 import '../../core/clock/clock_provider.dart';
+import '../../core/clock/phone_time_zone.dart';
 import '../../core/clock/phone_today.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
@@ -15,12 +16,21 @@ import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../events/event.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import '../events/live_answers.dart';
 import '../events/rsvp_response.dart';
+import '../nudge/nudge_kind.dart';
+import '../nudge/nudge_providers.dart';
+import '../poll/poll_detail.dart';
+import '../poll/poll_pick_controller.dart';
+import '../poll/poll_shown_again.dart';
+import '../poll/poll_view.dart';
+import '../poll/poll_vote_controller.dart';
+import '../poll/poll_words.dart';
 import '../santa/state/santa_providers.dart';
 import 'add_to_calendar_flow.dart';
 import 'cancel_event_flow.dart';
@@ -34,6 +44,7 @@ import 'event_view.dart';
 import 'event_when_words.dart';
 import 'past_event_page.dart';
 import 'past_event_words.dart';
+import 'poll_host_menu.dart';
 
 /// Event detail (MvpEvent): the single-scroll page with Who's coming and
 /// your RSVP under it, or, once its day is over, the past event's page
@@ -43,6 +54,15 @@ import 'past_event_words.dart';
 /// Add to calendar and Cancel event (Sprint 2, decision 11; MvpEventMenu;
 /// Sprint 5), or a member's, with Add to calendar. A cancelled event has
 /// no More (MvpEventCancelled). Share invite waits for the invite link.
+///
+/// A date poll (Sprint 7) is the same page: its poll part, then, once its
+/// host picks a day, the event (`EventPage`). On the host's phone the
+/// page turns into the event in place as the pick lands (Motion 22); on
+/// any other phone, and with Reduce Motion on, it swaps with the fast
+/// crossfade the next time it loads. Votes aren't live: a poll is read
+/// again on a pull down and each time the page shows again
+/// (`PollShownAgain`, decision 7). The host's More on a poll has Cancel
+/// only (`showPollHostMenu`); a member has none.
 ///
 /// While it shows, answers are heard live (`liveEventAnswersProvider`,
 /// `WhileShown`): Who's coming's faces and counts follow without a pull
@@ -107,6 +127,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final detail = ref.watch(eventDetailProvider(eventId));
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final picked = ref.watch(eventAnswerProvider(eventId));
+    final votes = ref.watch(pollVotesProvider(eventId));
+    final pick = ref.watch(pollPickProvider(eventId));
     final zone = ref.watch(phoneTimeZoneProvider);
     final now = ref.watch(clockProvider).now();
     final event = detail.value?.event;
@@ -116,103 +138,182 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = detailFailed || crewFailed;
 
+    final polling = event?.isPolling ?? false;
+    final hostsPoll = polling && event!.isHostedBy(personId);
     return WhileShown(
       listen: liveEventAnswersProvider(eventId),
-      child: AppScreen(
-        topBar: RiseIn(
-          order: 1,
-          after: AppDurations.durationFast,
-          rises: false,
-          play: widget.opening,
-          child: AppTopBar.pushed(
-            parentTitle: tab.title(strings),
-            onBack: () => _back(tab),
-            actions: [
-              if (event != null && !event.isCancelled && !past)
-                AppIconButton(
-                  icon: AppIcons.more,
-                  semanticLabel: strings.eventMoreOptions,
-                  onPressed: () => _openMenu(event, personId: personId),
-                ),
-            ],
+      child: PollShownAgain(
+        onShownAgain: polling
+            ? () => ref.invalidate(eventDetailProvider(eventId))
+            : null,
+        child: AppScreen(
+          topBar: RiseIn(
+            order: 1,
+            after: AppDurations.durationFast,
+            rises: false,
+            play: widget.opening,
+            child: AppTopBar.pushed(
+              parentTitle: tab.title(strings),
+              onBack: () => _back(tab),
+              actions: [
+                if (event != null &&
+                    !event.isCancelled &&
+                    !past &&
+                    (!polling || hostsPoll))
+                  AppIconButton(
+                    icon: AppIcons.more,
+                    semanticLabel: strings.eventMoreOptions,
+                    onPressed: () => _openMenu(event, personId: personId),
+                  ),
+              ],
+            ),
           ),
-        ),
-        body: LoadView(
-          hasContent:
-              detail.hasValue && (crew?.hasValue ?? false) && personId != null,
-          failed: failed,
-          // Once something failed, only its own retry counts as working.
-          working: failed
-              ? (detailFailed && detail.isLoading) ||
-                    (crewFailed && crew.isLoading)
-              : detail.isLoading || (crew?.isLoading ?? false),
-          onRefresh: () => _refresh(groupId),
-          content: (context) {
-            final shown = detail.requireValue;
-            final myAnswer = picked == null
-                ? shown.answerOf(personId)
-                : picked.response;
-            final view = EventView.of(
-              detail: shown,
-              crew: crew!.requireValue,
-              personId: personId!,
-              myAnswer: myAnswer,
-              myGuests: myAnswer != RsvpResponse.going
-                  ? 0
-                  : picked?.guests ?? shown.guestsOf(personId),
-            );
-            final riseAfter = _riseAfter ??=
-                AppDurations.durationFast * (1 - _sinceOpened.value);
-            if (past) {
-              return PastEventPage(
+          body: LoadView(
+            hasContent:
+                detail.hasValue &&
+                (crew?.hasValue ?? false) &&
+                personId != null,
+            failed: failed,
+            // Once something failed, only its own retry counts as working.
+            working: failed
+                ? (detailFailed && detail.isLoading) ||
+                      (crewFailed && crew.isLoading)
+                : detail.isLoading || (crew?.isLoading ?? false),
+            onRefresh: () => _refresh(groupId),
+            content: (context) {
+              final shown = detail.requireValue;
+              final myAnswer = picked == null
+                  ? shown.answerOf(personId)
+                  : picked.response;
+              final view = EventView.of(
+                detail: shown,
+                crew: crew!.requireValue,
+                personId: personId!,
+                myAnswer: myAnswer,
+                myGuests: myAnswer != RsvpResponse.going
+                    ? 0
+                    : picked?.guests ?? shown.guestsOf(personId),
+              );
+              final riseAfter = _riseAfter ??=
+                  AppDurations.durationFast * (1 - _sinceOpened.value);
+              if (past) {
+                return PastEventPage(
+                  view: view,
+                  line: strings.pastEventLine(
+                    view.event,
+                    zone,
+                    PhoneToday.of(ref.read(clockProvider), zone).day,
+                  ),
+                  opening: widget.opening,
+                  riseAfter: riseAfter,
+                );
+              }
+              return _pageFor(
+                context,
                 view: view,
-                line: strings.pastEventLine(
-                  view.event,
-                  zone,
-                  PhoneToday.of(ref.read(clockProvider), zone).day,
-                ),
-                opening: widget.opening,
+                poll: shown.poll,
+                zone: zone,
+                votes: votes,
+                crew: crew.requireValue,
+                personId: personId,
+                landing: pick.picked,
                 riseAfter: riseAfter,
               );
-            }
-            return EventPage(
-              view: view,
-              when: strings.eventWhen(
-                view.event.datedStart,
-                zone,
-                twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
-              ),
-              opening: widget.opening,
-              riseAfter: riseAfter,
-            );
-          },
-          loading: (context) => const EventSkeleton(),
-          failure: (context, {required onRetry, required retrying}) =>
-              AppCenteredBody(
-                child: _isNotFound(detail.error)
-                    ? ErrorState.wayBack(
-                        title: strings.eventNotFoundTitle,
-                        message: strings.eventNotFoundMessage,
-                        backLabel: strings.eventNotFoundBack(
-                          tab.title(strings),
+            },
+            loading: (context) => const EventSkeleton(),
+            failure: (context, {required onRetry, required retrying}) =>
+                AppCenteredBody(
+                  child: _isNotFound(detail.error)
+                      ? ErrorState.wayBack(
+                          title: strings.eventNotFoundTitle,
+                          message: strings.eventNotFoundMessage,
+                          backLabel: strings.eventNotFoundBack(
+                            tab.title(strings),
+                          ),
+                          onBack: () => _back(tab),
+                        )
+                      : ErrorState(
+                          title: strings.eventLoadFailedTitle,
+                          message: strings.eventLoadFailedMessage,
+                          retrying: retrying,
+                          onRetry: onRetry,
                         ),
-                        onBack: () => _back(tab),
-                      )
-                    : ErrorState(
-                        title: strings.eventLoadFailedTitle,
-                        message: strings.eventLoadFailedMessage,
-                        retrying: retrying,
-                        onRetry: onRetry,
-                      ),
-              ),
-          // Whatever isn't here yet: what failed, or what ran too long.
-          onRetry: () {
-            if (!detail.hasValue) ref.invalidate(eventDetailProvider(eventId));
-            if (groupId != null && !(crew?.hasValue ?? false)) {
-              ref.invalidate(crewGroupProvider(groupId));
-            }
-          },
+                ),
+            // Whatever isn't here yet: what failed, or what ran too long.
+            onRetry: () {
+              if (!detail.hasValue) {
+                ref.invalidate(eventDetailProvider(eventId));
+              }
+              if (groupId != null && !(crew?.hasValue ?? false)) {
+                ref.invalidate(crewGroupProvider(groupId));
+              }
+            },
+          ),
         ),
+      ),
+    );
+  }
+
+  /// The page for an event that isn't over: its poll part while it is a
+  /// poll, with your [votes] showing; then the event. The page that showed
+  /// the poll stays in place as it turns into the event on the host's
+  /// phone ([landing], Motion 22); otherwise a change between the two
+  /// crossfades, fast, as Reduce Motion and a friend's phone have it.
+  Widget _pageFor(
+    BuildContext context, {
+    required EventView view,
+    required PollDetail? poll,
+    required PhoneTimeZone zone,
+    required Map<String, bool> votes,
+    required CrewGroup crew,
+    required String personId,
+    required bool landing,
+    required Duration riseAfter,
+  }) {
+    final strings = AppLocalizations.of(context);
+    final twentyFourHour = MediaQuery.alwaysUse24HourFormatOf(context);
+    final event = view.event;
+    final inPlace = landing && !ReduceMotion.isOn(context);
+    final page = EventPage(
+      view: view,
+      when: event.isPolling
+          ? strings.pollWhen(
+              poll?.options ?? const [],
+              zone,
+              twentyFourHour: twentyFourHour,
+            )
+          : event.hasNoDay
+          ? null
+          : strings.eventWhen(
+              event.datedStart,
+              zone,
+              twentyFourHour: twentyFourHour,
+            ),
+      poll: event.isPolling && poll != null
+          ? PollView.of(
+              event: event,
+              poll: poll,
+              crew: crew,
+              personId: personId,
+              picked: votes,
+              zone: zone,
+              today: PhoneToday.of(ref.read(clockProvider), zone),
+            )
+          : null,
+      landing: inPlace && !event.isPolling,
+      opening: widget.opening,
+      riseAfter: riseAfter,
+    );
+    final plan = MotionPlan.fade;
+    return KeptSwitcher(
+      duration: plan.duration,
+      switchInCurve: plan.curve,
+      switchOutCurve: plan.curve,
+      layoutBuilder: (current, previous) =>
+          Stack(fit: StackFit.expand, children: [...previous, ?current]),
+      child: KeyedSubtree(
+        key: ValueKey(event.isPolling || inPlace),
+        child: page,
       ),
     );
   }
@@ -237,6 +338,10 @@ class _EventScreenState extends ConsumerState<EventScreen>
             .secretSanta ??
         false) {
       ref.invalidate(santaDetailProvider(widget.eventId));
+    }
+    final event = ref.read(eventDetailProvider(widget.eventId)).value?.event;
+    if (event != null && event.isPolling) {
+      ref.invalidate(nudgedRecentlyProvider((event.id, NudgeKind.poll)));
     }
     await Future.wait([
       ref.refresh(eventDetailProvider(widget.eventId).future),
@@ -272,6 +377,23 @@ class _EventScreenState extends ConsumerState<EventScreen>
         zone: zone,
       ),
     );
+    if (event.isPolling) {
+      unawaited(
+        showPollHostMenu(
+          context,
+          title: event.title,
+          onCancel: () => unawaited(
+            askAndCancelEvent(
+              context,
+              event: event,
+              problemToasts: toasts,
+              doneToasts: () => toasts,
+            ),
+          ),
+        ),
+      );
+      return;
+    }
     if (!event.isHostedBy(personId)) {
       final groupId = ref.read(currentGroupIdProvider);
       final host = groupId == null

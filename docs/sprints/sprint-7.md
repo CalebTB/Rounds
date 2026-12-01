@@ -6,6 +6,36 @@ Branch `sprint-7/find-a-date`, cut from `main` at 1fd93da (Sprint 6 merged, PR 1
 
 ## What was built
 
+Built by three builders in parallel worktrees against a contract set first (Caleb, Nov 30), then merged here.
+
+- **The New event sheet** (`MvpNew`, `lib/features/poll_form/new_event_sheet.dart`). The "+" on Home and the Events tab opens it. Set a date opens Create event, as before; Poll the group opens Start a poll. Home's Start and Events' Start an event still open Create event directly.
+- **Start a poll** (`MvpPollNew`, `MvpPollNewEmpty`, `lib/features/poll_form/`):
+  - It rises over the tab with no tab bar.
+  - The fields are the event name, then Days to offer as a strip of date tiles, each with a remove badge.
+  - The Add tile opens the phone's date picker from today on, and leaves at the most days.
+  - The time is "The same for every day." and can be cleared. Where and Note to guests are Create event's.
+  - Send poll to <group> stays off until there is a name and enough days, from `app_config`'s limits. The help line reads "Add a name and at least 2 days. You can offer up to 5."
+  - On send it lands on the new poll's page. It has Create event's discard sheet, skeleton, error and problem toasts.
+- **The poll on the event page** (`MvpPoll`, `MvpPollHost`, `lib/features/poll/`, `lib/features/event/`). One event page shows the poll, then the event:
+  - "Picking a day" chip, "Day not set yet · 7 PM" on this phone's clock, place and Directions, the host line.
+  - **Voting:** "Which days work for you?", one row per day with "N of M can" and Can / Can't (Motion 5). Each tap shows at once and saves behind it.
+  - **The host:** "Pick the day" with the days ranked and Pick on each day still to come. Then a row for each friend who hasn't answered ("Asked 2 days ago", a poll Nudge). Then the host's own vote rows, then "See everyone's answers". More has Cancel only.
+  - **A cancelled poll** shows the banner and the struck title, with no choices.
+- **Confirm the day** (`MvpPollPick`): "Set it for Saturday, Dec 5?", who becomes Going and who is asked, Set the date / Not yet.
+- **Motion 22 and Date set** (`MvpPollSet`):
+  - On the host's phone the page turns into the event in place: the chip folds away, the day line takes the day, then Who's coming and the RSVP rise in.
+  - The toast reads "Date set. 6 friends are marked Going."
+  - A friend's phone, and Reduce Motion, get the fast crossfade.
+- **Everyone's answers** (`MvpPollGrid`, `MvpPollGridFive`, `lib/features/poll_answers/`):
+  - It is pushed on Home or Events.
+  - It reads "7 of 8 have answered. Saturday is ahead." and "All 7 PM".
+  - People run down the side and days across the top, with Can, Can't or "–" in each cell, a "Can make it" total, and the best day tinted.
+  - Five days and seven names fit the 320-point phone at the largest text with no sideways scrolling.
+- **Poll cards** (`MvpEvents`' Game night, Motion 22's card note) on the Events tab and Home's Coming up:
+  - A "?" tile under the first day's month, "Picking a day · N to choose from", and a Vote chip until you've voted.
+  - After the pick the card fades into the event's card.
+- **The bell's poll rows** (`MvpInbox`): a new poll, a nudge to vote and the day picked. A Vote button sits on a new poll or a nudge while you haven't voted.
+
 ## What was left out, and why
 
 - **The entry's "Not yet":** the grey line in chat saying a date was picked (Sprint 9).
@@ -65,6 +95,22 @@ Made while building, each to keep or change:
 12. **Votes aren't live.** `date_poll_votes` isn't in Realtime's publication; a poll's page and Everyone's answers refresh on a pull down and when they show again.
 13. **Only active members count:** a leaver's votes stay in the table, but the counts, the grid and the pick's Going leave them out.
 14. **The event model holds a poll:** `Event.start` and `ends_at` are empty while it has no day, and `EventDetail.poll` carries the days and votes. One event page shows the poll and then the event, as Motion 22 draws it.
+15. **Who becomes Going** is everyone who said Can on the picked day, plus the host, as the server marks them. The confirm sheet names one or two people asked to reply, and says "The rest" past that.
+16. **Tied days** all get the mint tile and "most so far", but only the first still to come gets the plum Pick. A day already over keeps its vote rows, with the past tile.
+17. **A failed vote** shows a toast with Retry. A vote refused because the day was picked or the poll cancelled reloads the page, with no toast.
+18. **"When it shows again"** means coming back from a page above, switching tabs, or the app returning to the front, for the poll page and Everyone's answers alike.
+19. **The poll card** follows `MvpEvents`: "Picking a day · N to choose from" is the details line, not a chip. Once you've voted (the host always has), it has no Vote chip.
+20. **Polls lead This week** on the Events tab. Home's Coming up lists open polls first, then the events after Up next, two cards in all. With only polls ahead, Home shows them under Coming up with no Up next, rather than "No plans yet".
+21. **The grid's order** is You, then the host, then those who voted, then those who didn't, each in join order, as `MvpPollGrid` draws Alex last. A day is named by its weekday, or by its date when two offered days share one.
+22. **At the largest text** every name in the grid shrinks together, down to the default size, before any is cut to "…"; without it every name read "S…" at 3.1x.
+23. **Start a poll's day tiles** always show the weekday with the month under it, as drawn. The shared `DateTile`'s rule of showing the month past a week doesn't apply.
+24. **The Add tile's picker** opens on the day after the last one offered, or today. On iPhone the day showing when the wheel closes is added. A day offered twice is offered once.
+25. **Start a poll waits on the limits:** a skeleton, then an error with Try again, so Send's rule and the help line always use the real numbers. A phone that can't name its zone can't send a poll, because the server needs one (decision 7).
+26. **Icons with no size token** take the nearest: the sheet's 20-point icons `icon-sm`, the Add plus `icon-md`, the grid's tick and cross Sprint 6's 14 and 12 amounts. "See everyone's answers"' chevron is 18 where the board draws 16.
+27. **The confirm sheet has a close button,** as every sheet does (Sprint 0), though the board draws none.
+28. **The event page's day line ticks when it changes** on every event, as Motion 22 needs.
+29. **The page skeleton is the event's shape,** since the app doesn't know it's a poll until it loads.
+
 
 ## Names added or changed
 

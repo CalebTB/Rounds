@@ -51,11 +51,6 @@ Future<void> failHeldSend(
   expect(pollScreen, findsOneWidget);
 }
 
-/// Skips the tests that land on the new poll's page: the event page and
-/// the cards don't show a poll before Sprint 7's merge (Builder B's and
-/// C's slices). Set to false once merged.
-const landsOnThePoll = true;
-
 void main() {
   setUpAll(loadRoboto);
 
@@ -263,7 +258,7 @@ void main() {
       expect(pollScreen, findsNothing);
       expect(locationOf(tester), AppRoutes.eventOn(tab, firstNewEventId));
       expect(find.byType(AppTabBar).hitTestable(), findsOneWidget);
-    }, skip: landsOnThePoll);
+    });
   }
 
   testWidgets('a send that fails keeps everything and says so, and Retry '

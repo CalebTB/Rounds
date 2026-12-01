@@ -3833,6 +3833,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading everyone’s answers'**
   String get pollAnswersLoadingLabel;
+
+  /// Event page of a date poll: the sunny chip above the title until the host picks a day (MvpPoll, MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Picking a day'**
+  String get pollPickingChip;
+
+  /// Event page of a date poll with no time: the day line, where the date goes (set 4's build notes). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Day not set yet'**
+  String get pollDayNotSet;
+
+  /// Event page of a date poll: the day line with the poll's one time on this phone's clock (MvpPoll: Day not set yet · 7 PM). The time is eventTimeOnTheHour, eventTimeWithMinutes or eventTime24Hour. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Day not set yet · {time}'**
+  String pollDayNotSetAt(String time);
+
+  /// Event page of a date poll: the heading over the vote rows (MvpPoll). The host's page has it too, over their own votes (Sprint 7, decision 1). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Which days work for you?'**
+  String get pollVoteHeading;
+
+  /// Event page of a date poll: the line under Which days work for you?, the host's first name (MvpPoll). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} picks the day once the votes are in.'**
+  String pollVoteHostPicks(String name);
+
+  /// Event page of a date poll: the line under Which days work for you? once the host has left the group. No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'The host picks the day once the votes are in.'**
+  String get pollVoteHostPicksNoHost;
+
+  /// The host's page of a date poll: the line under Which days work for you?, over the host's own votes, which start as Can (Sprint 7, decision 1). No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours count too. Change any until you pick the day.'**
+  String get pollVoteYours;
+
+  /// Event page of a date poll: the line under the vote rows before any answer (MvpPoll). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer each day. Your votes save as you tap.'**
+  String get pollVoteStart;
+
+  /// Event page of a date poll: the line under the vote rows while some days have no answer (MvpPoll). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 left to answer.} other{{count} left to answer.}}'**
+  String pollVoteLeft(int count);
+
+  /// Event page of a date poll: the line under the vote rows once every day has an answer, the host's first name (MvpPoll). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'All answered. {name} picks the day and you’ll get the invite.'**
+  String pollVoteAllAnswered(String name);
+
+  /// Event page of a date poll: the line under the vote rows once every day has an answer and the host has left the group. No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'All answered. You’ll get the invite once the day is picked.'**
+  String get pollVoteAllAnsweredNoHost;
+
+  /// Event page of a date poll: the first answer on a day's row (MvpPoll). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Can'**
+  String get pollCan;
+
+  /// Event page of a date poll: the second answer on a day's row (MvpPoll). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t'**
+  String get pollCant;
+
+  /// Event page of a date poll: a day's row, the weekday in full on this phone's calendar (MvpPoll: Saturday). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pollWeekday(DateTime day);
+
+  /// Event page of a date poll: what a screen reader hears for a day's Can and Can't, the weekday, month and day on this phone's calendar (MvpPoll's aria-label: Friday, Dec 4). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {day}'**
+  String pollDayLabel(DateTime weekday, DateTime day);
+
+  /// Event page of a date poll: under a day's weekday, how many of the group's active members can make it (MvpPoll, MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{can} of {total} can'**
+  String pollCanCount(int can, int total);
+
+  /// The host's page of a date poll: under the leading day's weekday, in mint (MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{can} of {total} can · most so far'**
+  String pollCanCountMost(int can, int total);
+
+  /// Event page of a date poll: the link under the rows to Everyone's answers (MvpPoll, MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'See everyone’s answers'**
+  String get pollAnswersLink;
+
+  /// The host's page of a date poll: the heading over the ranked days (MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the day'**
+  String get pollPickHeading;
+
+  /// The host's page of a date poll: the line under Pick the day, over the group's active members (MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} have answered. You can pick whenever you’re ready.'**
+  String pollPickAnswered(int answered, int total);
+
+  /// The host's page of a date poll: the button on each day still to come (MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick'**
+  String get pollPick;
+
+  /// The host's page of a date poll: what a screen reader hears for a day's Pick. No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {weekday}, {day}'**
+  String pollPickLabel(DateTime weekday, DateTime day);
+
+  /// The host's page of a date poll: a row for a member with no vote on any day, their first name (MvpPollHost). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn’t answered'**
+  String pollNotAnswered(String name);
+
+  /// The host's page of a date poll: under a member who hasn't answered, counted in days on this phone's calendar from when the poll was sent, or from when they joined if that was later (MvpPollHost; Sprint 7, decision 5). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Asked today} =1{Asked yesterday} other{Asked {days} days ago}}'**
+  String pollAsked(int days);
+
+  /// Confirm the day: the sheet's heading, the weekday, month and day on this phone's calendar (MvpPollPick). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it for {weekday}, {day}?'**
+  String pollPickTitle(DateTime weekday, DateTime day);
+
+  /// Confirm the day: the first sentence, counting those who said Can on that day and the host (MvpPollPick). With one, only the host is going. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You’re marked Going.} other{The {count} friends who can make it are marked Going.}}'**
+  String pollPickGoing(int count);
+
+  /// Confirm the day: the middle sentence when one member didn't say Can (MvpPollPick's general case). No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is asked to reply.'**
+  String pollPickRestOne(String name);
+
+  /// Confirm the day: the middle sentence when two members didn't say Can (MvpPollPick: Dana and Alex are asked to reply.). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second} are asked to reply.'**
+  String pollPickRestTwo(String first, String second);
+
+  /// Confirm the day: the middle sentence when three or more members didn't say Can (MotionPoll's sheet). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest are asked to reply.'**
+  String get pollPickRestMany;
+
+  /// Confirm the day: the sheet's line, pollPickGoing, then pollPickRest… (MvpPollPick). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} {rest} Everyone is told the day.'**
+  String pollPickBody(String going, String rest);
+
+  /// Confirm the day: the sheet's line when everyone said Can. No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} Everyone is told the day.'**
+  String pollPickBodyAll(String going);
+
+  /// Confirm the day: the main button (MvpPollPick). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the date'**
+  String get pollPickConfirm;
+
+  /// Confirm the day: the quiet button, which closes the sheet (MvpPollPick). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get pollPickNotYet;
+
+  /// The toast once the host's pick lands (MvpPollSet, Motion 22). Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Date set. You’re marked Going.} other{Date set. {count} friends are marked Going.}}'**
+  String pollPickDone(int count);
+
+  /// The problem toast when the pick doesn't go; Retry sends it again. No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t set the date. Check your connection and try again.'**
+  String get pollPickFailed;
+
+  /// The problem toast when the server says the day picked is already over (RD020); the page is read again. No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'That day is over now. Pick another one.'**
+  String get pollPickDayPassed;
+
+  /// The problem toast when a Can or Can't doesn't save; the answer has gone back, and Retry sends it again. No board words it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your vote. Check your connection and try again.'**
+  String get pollVoteFailed;
+
+  /// The host's More menu on a date poll, which has Cancel only: the line under the title (Sprint 7, decision 3). No board draws it. Sprint 7, Builder B.
+  ///
+  /// In en, this message translates to:
+  /// **'Picking a day · You’re hosting'**
+  String get pollMenuSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -35,7 +35,12 @@ enum DateTileState {
 
   /// An event that is over or cancelled: `fill` ground, `text-muted` day
   /// and label (DateTile README, Past; MvpEvents' cancelled card).
-  past;
+  past,
+
+  /// The day a date poll's friends can make most so far: `mint-tint`
+  /// ground, `mint-ink` label, `text` day (MvpPollHost's leading day;
+  /// Sprint 7). The README's tones don't name it; the board draws it.
+  mostCan;
 
   /// The state of an event that is or isn't the screen's [upNext] and that
   /// you have or haven't [answered]. Up next wins: the soonest event is
@@ -92,6 +97,7 @@ class DateTile extends StatelessWidget {
       DateTileState.upNext => (c.coral, c.onCoral, c.onCoral),
       DateTileState.waitingOnYou => (c.coralTint, c.text, c.coralInk),
       DateTileState.past => (c.fill, c.textMuted, c.textMuted),
+      DateTileState.mostCan => (c.mintTint, c.text, c.mintInk),
     };
     // Colours only ease, never its size: Motion 5's Home card, the
     // board's `transition: background, color var(--duration-fast) ease`,
