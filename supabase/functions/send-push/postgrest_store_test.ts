@@ -1,0 +1,63 @@
+import { assertEquals, assertRejects } from "jsr:@std/assert@1";
+import { PostgrestStore } from "./postgrest_store.ts";
+import { jsonResponse, scriptedFetch } from "./test_support.ts";
+
+const URL_ = "http://127.0.0.1:54321/";
+const JWT_KEY = "header.payload.signature";
+const NOW = () => new Date("2026-11-30T12:00:00Z");
+
+Deno.test("claiming is one update that only takes rows still unpushed", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [{ id: "a" }])]);
+  const rows = await new PostgrestStore(URL_, JWT_KEY, fetcher, NOW).claim(["a", "b"]);
+  assertEquals(rows, [{ id: "a" }]);
+  const call = calls[0];
+  assertEquals(call.init?.method, "PATCH");
+  assertEquals(
+    call.url,
+    'http://127.0.0.1:54321/rest/v1/notifications?select=id,user_id,kind,event_id,data&id=in.("a","b")&pushed_at=is.null',
+  );
+  assertEquals(call.init?.body, JSON.stringify({ pushed_at: "2026-11-30T12:00:00.000Z" }));
+  assertEquals((call.init?.headers as Record<string, string>)["Prefer"], "return=representation");
+});
+
+Deno.test("claiming nothing asks nothing", async () => {
+  const { fetcher, calls } = scriptedFetch([]);
+  assertEquals(await new PostgrestStore(URL_, JWT_KEY, fetcher).claim([]), []);
+  assertEquals(calls.length, 0);
+});
+
+Deno.test("a legacy JWT key is the bearer too; a new secret key goes as apikey alone", async () => {
+  const legacy = scriptedFetch([() => jsonResponse(200, [])]);
+  await new PostgrestStore(URL_, JWT_KEY, legacy.fetcher).unpushedIds(5);
+  const legacyHeaders = legacy.calls[0].init?.headers as Record<string, string>;
+  assertEquals(legacyHeaders["apikey"], JWT_KEY);
+  assertEquals(legacyHeaders["Authorization"], `Bearer ${JWT_KEY}`);
+  const modern = scriptedFetch([() => jsonResponse(200, [])]);
+  await new PostgrestStore(URL_, "sb_secret_abc", modern.fetcher).unpushedIds(5);
+  const modernHeaders = modern.calls[0].init?.headers as Record<string, string>;
+  assertEquals(modernHeaders["apikey"], "sb_secret_abc");
+  assertEquals(modernHeaders["Authorization"], undefined);
+  assertEquals(
+    modern.calls[0].url,
+    "http://127.0.0.1:54321/rest/v1/notifications?select=id&pushed_at=is.null&order=created_at.asc,id.asc&limit=5",
+  );
+});
+
+Deno.test("only active memberships are read", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [])]);
+  await new PostgrestStore(URL_, JWT_KEY, fetcher).memberships(["u1"]);
+  assertEquals(calls[0].url, 'http://127.0.0.1:54321/rest/v1/memberships?select=user_id,group_id&left_at=is.null&user_id=in.("u1")');
+});
+
+Deno.test("a dead token is deleted by its value", async () => {
+  const { fetcher, calls } = scriptedFetch([() => new Response(null, { status: 204 })]);
+  await new PostgrestStore(URL_, JWT_KEY, fetcher).forgetToken("abc:DEF-1_2");
+  assertEquals(calls[0].init?.method, "DELETE");
+  assertEquals(calls[0].url, "http://127.0.0.1:54321/rest/v1/device_tokens?token=eq.abc%3ADEF-1_2");
+});
+
+Deno.test("an error names the table and status, never the filter or key", async () => {
+  const { fetcher } = scriptedFetch([() => jsonResponse(500, { message: "boom" })]);
+  const error = await assertRejects(() => new PostgrestStore(URL_, JWT_KEY, fetcher).devices(["u1"]));
+  assertEquals((error as Error).message, "send-push: GET device_tokens answered 500");
+});

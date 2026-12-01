@@ -1,0 +1,99 @@
+// One wake of send-push: claim the unpushed rows a batch at a time, and
+// send each to every phone of its person, in that phone's time zone.
+//
+// A claimed row counts as handled whatever happens next: its pushed_at is
+// set before it is sent, so a push goes out at most once. A row is claimed
+// and not sent when its person has left the event's group, has the push
+// switched off, has no phone, or the row can't be written.
+
+import { stillMember } from "./membership.ts";
+import { allowsPush } from "./prefs.ts";
+import type { PushSender, SendResult } from "./sender.ts";
+import type { PushStore } from "./store.ts";
+import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
+import { wordsFor } from "./words.ts";
+
+export type Summary = {
+  claimed: number;
+  sent: number;
+  skipped: number;
+  gone: number;
+  failed: number;
+};
+
+export type Options = { batchSize?: number; maxBatches?: number };
+
+export async function sendPending(
+  store: PushStore,
+  sender: PushSender,
+  { batchSize = 100, maxBatches = 10 }: Options = {},
+): Promise<Summary> {
+  const summary: Summary = { claimed: 0, sent: 0, skipped: 0, gone: 0, failed: 0 };
+  for (let batch = 0; batch < maxBatches; batch++) {
+    const ids = await store.unpushedIds(batchSize);
+    if (ids.length === 0) break;
+    const rows = await store.claim(ids);
+    summary.claimed += rows.length;
+    await sendBatch(rows, store, sender, summary);
+  }
+  return summary;
+}
+
+async function sendBatch(rows: Notification[], store: PushStore, sender: PushSender, summary: Summary) {
+  if (rows.length === 0) return;
+  const people = unique(rows.map((row) => row.user_id));
+  const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
+  const [devices, prefs, eventGroups, memberships] = await Promise.all([
+    store.devices(people),
+    store.prefs(people),
+    store.eventGroups(events),
+    store.memberships(people),
+  ]);
+  const phones = byUser(devices);
+  const settings = new Map<string, Prefs>(prefs.map((p) => [p.user_id, p]));
+  const dead = new Set<string>();
+
+  for (const row of rows) {
+    if (!stillMember(row, eventGroups, memberships) || !allowsPush(row.kind, settings.get(row.user_id))) {
+      summary.skipped++;
+      continue;
+    }
+    for (const phone of phones.get(row.user_id) ?? []) {
+      if (dead.has(phone.token)) continue;
+      const words = wordsFor(row, phone.time_zone);
+      if (!words) {
+        summary.skipped++;
+        break;
+      }
+      const data = { kind: row.kind, notification_id: row.id, ...(row.event_id ? { event_id: row.event_id } : {}) };
+      const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
+      summary[result]++;
+      if (result === "gone") {
+        dead.add(phone.token);
+        await store.forgetToken(phone.token);
+      }
+    }
+  }
+}
+
+/** One push; a sender that throws (no network, no access token) counts as failed. */
+async function sendOne(sender: PushSender, message: PushMessage): Promise<SendResult> {
+  try {
+    return await sender.send(message);
+  } catch (error) {
+    console.error(`send-push: ${sender.name} couldn't send: ${(error as Error).name}`);
+    return "failed";
+  }
+}
+
+function byUser(devices: Device[]): Map<string, Device[]> {
+  const map = new Map<string, Device[]>();
+  for (const device of devices) {
+    map.set(device.user_id, [...(map.get(device.user_id) ?? []), device]);
+  }
+  return map;
+}
+
+function unique(values: string[]): string[] {
+  return [...new Set(values)];
+}

@@ -1,0 +1,100 @@
+// What a push says: the push* words from the strings file (exported to
+// push_words.json by scripts/export_push_words.py), filled in for one row
+// and one phone.
+
+import pushWords from "./push_words.json" with { type: "json" };
+import type { Notification, Words } from "./types.ts";
+import { eventWhen } from "./when.ts";
+
+export type WordList = Record<string, string>;
+
+const WORDS: WordList = pushWords.words;
+
+/**
+ * The strings-file key a row's words start with, before Title or Body, or
+ * null for a kind or detail this build doesn't know.
+ */
+export function wordsKey(row: Notification): string | null {
+  switch (row.kind) {
+    case "event_new":
+      return "pushEventNew";
+    case "event_changed":
+      return changedKey(row.data["changed"]);
+    case "event_cancelled":
+      return "pushEventCancelled";
+    case "rsvp_nudge":
+      return "pushRsvpNudge";
+    case "santa_nudge":
+      return "pushSantaNudge";
+    case "santa_drawn":
+      return "pushSantaDrawn";
+    case "reminder":
+      return reminderKey(row.data["lead"]);
+    default:
+      return null;
+  }
+}
+
+function changedKey(changed: unknown): string | null {
+  const list = Array.isArray(changed) ? changed : [];
+  const time = list.includes("time");
+  const place = list.includes("place");
+  if (time && place) return "pushEventChangedTimeAndPlace";
+  if (time) return "pushEventChangedTime";
+  if (place) return "pushEventChangedPlace";
+  return null;
+}
+
+function reminderKey(lead: unknown): string | null {
+  switch (lead) {
+    case "week":
+      return "pushReminderWeek";
+    case "day":
+      return "pushReminderDay";
+    case "hours":
+      return "pushReminderHours";
+    default:
+      return null;
+  }
+}
+
+/**
+ * The title and body of [row] for a phone in [timeZone], or null when the
+ * row can't be written: an unknown kind, or a word it needs that it lacks.
+ * A time is written in the phone's zone, then the event's.
+ */
+export function wordsFor(row: Notification, timeZone: string, words: WordList = WORDS): Words | null {
+  const key = wordsKey(row);
+  if (!key) return null;
+  const values: Record<string, string | null> = {
+    title: text(row.data["title"]),
+    name: text(row.data["actor_name"]),
+    when: eventWhen(row.data, zones(timeZone, row.data["time_zone"])),
+  };
+  const title = fill(words[`${key}Title`], values);
+  const body = fill(words[`${key}Body`], values);
+  return title === null || body === null ? null : { title, body };
+}
+
+/** [template] with each {placeholder} filled, or null when one has no value. */
+export function fill(template: string | undefined, values: Record<string, string | null>): string | null {
+  if (template === undefined) return null;
+  let missing = false;
+  const filled = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_, name: string) => {
+    const value = values[name];
+    if (value === null || value === undefined) {
+      missing = true;
+      return "";
+    }
+    return value;
+  });
+  return missing ? null : filled;
+}
+
+function text(value: unknown): string | null {
+  return typeof value === "string" && value.trim() !== "" ? value : null;
+}
+
+function zones(phone: string, event: unknown): string[] {
+  return typeof event === "string" ? [phone, event] : [phone];
+}

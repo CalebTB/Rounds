@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2063,4 +2064,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeChangeRsvp => 'Change your RSVP';
+
+  @override
+  String pushEventNewTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventNewBody(String name, String when) {
+    return '$name invited you. $when.';
+  }
+
+  @override
+  String pushEventChangedTimeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventChangedTimeBody(String name, String when) {
+    return '$name moved it to $when.';
+  }
+
+  @override
+  String pushEventChangedPlaceTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventChangedPlaceBody(String name, String when) {
+    return '$name changed the place. $when.';
+  }
+
+  @override
+  String pushEventChangedTimeAndPlaceTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventChangedTimeAndPlaceBody(String name, String when) {
+    return '$name moved it to $when and changed the place.';
+  }
+
+  @override
+  String pushEventCancelledTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventCancelledBody(String name) {
+    return '$name cancelled it.';
+  }
+
+  @override
+  String pushRsvpNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushRsvpNudgeBody(String name, String when) {
+    return '$name nudged you to reply. $when.';
+  }
+
+  @override
+  String pushSantaNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushSantaNudgeBody(String name) {
+    return '$name nudged you about Secret Santa. Are you in?';
+  }
+
+  @override
+  String pushSantaDrawnTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String get pushSantaDrawnBody =>
+      'Names are drawn for Secret Santa. See who you got.';
+
+  @override
+  String pushReminderWeekTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushReminderWeekBody(String when) {
+    return 'A week to go. $when.';
+  }
+
+  @override
+  String pushReminderDayTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushReminderDayBody(String when) {
+    return 'It’s tomorrow. $when.';
+  }
+
+  @override
+  String pushReminderHoursTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushReminderHoursBody(String when) {
+    return 'Starts in 2 hours. $when.';
+  }
 }

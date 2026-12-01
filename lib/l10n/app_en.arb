@@ -2941,5 +2941,239 @@
   "homeChangeRsvp": "Change your RSVP",
   "@homeChangeRsvp": {
     "description": "Home: what a screen reader says for your answer's chip on an event card, which opens the three choices again (MvpHome's aria-label)."
+  },
+  "pushEventNewTitle": "{title}",
+  "@pushEventNewTitle": {
+    "description": "Push, a new event in your group. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventNewBody": "{name} invited you. {when}.",
+  "@pushEventNewBody": {
+    "description": "Push, a new event in your group: who made it and when it is, like the bell's row (MvpInbox: “Marcus invited you to Holiday party, Sat, Dec 12.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventChangedTimeTitle": "{title}",
+  "@pushEventChangedTimeTitle": {
+    "description": "Push, an event you replied to moved. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventChangedTimeBody": "{name} moved it to {when}.",
+  "@pushEventChangedTimeBody": {
+    "description": "Push, an event you replied to moved: who moved it and its new start (MvpInbox: “Jordan moved Friendsgiving to 5 PM.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventChangedPlaceTitle": "{title}",
+  "@pushEventChangedPlaceTitle": {
+    "description": "Push, an event you replied to changed place. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventChangedPlaceBody": "{name} changed the place. {when}.",
+  "@pushEventChangedPlaceBody": {
+    "description": "Push, an event you replied to changed place, its time the same: who changed it, and when the event is. No board draws it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventChangedTimeAndPlaceTitle": "{title}",
+  "@pushEventChangedTimeAndPlaceTitle": {
+    "description": "Push, an event you replied to moved and changed place in one edit. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventChangedTimeAndPlaceBody": "{name} moved it to {when} and changed the place.",
+  "@pushEventChangedTimeAndPlaceBody": {
+    "description": "Push, an event you replied to moved and changed place in one edit: who did it and its new start. No board draws it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventCancelledTitle": "{title}",
+  "@pushEventCancelledTitle": {
+    "description": "Push, an event you replied to was cancelled. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventCancelledBody": "{name} cancelled it.",
+  "@pushEventCancelledBody": {
+    "description": "Push, an event you replied to was cancelled: who cancelled it. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      }
+    }
+  },
+  "pushRsvpNudgeTitle": "{title}",
+  "@pushRsvpNudgeTitle": {
+    "description": "Push, the host nudged you to reply, from the guest list. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushRsvpNudgeBody": "{name} nudged you to reply. {when}.",
+  "@pushRsvpNudgeBody": {
+    "description": "Push, the host nudged you to reply, from the guest list: who nudged you and when the event is, in the voice of the bell's rows (MvpInbox: “Jordan nudged you about $18 for Cabin weekend.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushSantaNudgeTitle": "{title}",
+  "@pushSantaNudgeTitle": {
+    "description": "Push, the host nudged you to answer their Secret Santa. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushSantaNudgeBody": "{name} nudged you about Secret Santa. Are you in?",
+  "@pushSantaNudgeBody": {
+    "description": "Push, the host nudged you from Secret Santa's host setup to answer I’m in or Not this year. The question is santaAskTitle's. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      }
+    }
+  },
+  "pushSantaDrawnTitle": "{title}",
+  "@pushSantaDrawnTitle": {
+    "description": "Push, names are drawn for a Secret Santa you’re in. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushSantaDrawnBody": "Names are drawn for Secret Santa. See who you got.",
+  "@pushSantaDrawnBody": {
+    "description": "Push, names are drawn for a Secret Santa you’re in. Never says who drew whom; tapping it opens the Secret Santa. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals."
+  },
+  "pushReminderWeekTitle": "{title}",
+  "@pushReminderWeekTitle": {
+    "description": "Push, the reminder a week before an event. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushReminderWeekBody": "A week to go. {when}.",
+  "@pushReminderWeekBody": {
+    "description": "Push, the reminder a week before an event (MvpNotify: “A week, a day and 2 hours ahead.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushReminderDayTitle": "{title}",
+  "@pushReminderDayTitle": {
+    "description": "Push, the reminder a day before an event. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushReminderDayBody": "It’s tomorrow. {when}.",
+  "@pushReminderDayBody": {
+    "description": "Push, the reminder a day before an event; for a day with no time it comes at 9 AM in the event's zone the day before. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushReminderHoursTitle": "{title}",
+  "@pushReminderHoursTitle": {
+    "description": "Push, the reminder 2 hours before an event with a time. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushReminderHoursBody": "Starts in 2 hours. {when}.",
+  "@pushReminderHoursBody": {
+    "description": "Push, the reminder 2 hours before an event with a time. A day with no time doesn't get it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
   }
 }

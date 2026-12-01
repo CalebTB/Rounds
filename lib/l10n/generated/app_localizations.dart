@@ -3017,6 +3017,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change your RSVP'**
   String get homeChangeRsvp;
+
+  /// Push, a new event in your group. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushEventNewTitle(String title);
+
+  /// Push, a new event in your group: who made it and when it is, like the bell's row (MvpInbox: “Marcus invited you to Holiday party, Sat, Dec 12.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you. {when}.'**
+  String pushEventNewBody(String name, String when);
+
+  /// Push, an event you replied to moved. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushEventChangedTimeTitle(String title);
+
+  /// Push, an event you replied to moved: who moved it and its new start (MvpInbox: “Jordan moved Friendsgiving to 5 PM.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved it to {when}.'**
+  String pushEventChangedTimeBody(String name, String when);
+
+  /// Push, an event you replied to changed place. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushEventChangedPlaceTitle(String title);
+
+  /// Push, an event you replied to changed place, its time the same: who changed it, and when the event is. No board draws it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the place. {when}.'**
+  String pushEventChangedPlaceBody(String name, String when);
+
+  /// Push, an event you replied to moved and changed place in one edit. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushEventChangedTimeAndPlaceTitle(String title);
+
+  /// Push, an event you replied to moved and changed place in one edit: who did it and its new start. No board draws it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved it to {when} and changed the place.'**
+  String pushEventChangedTimeAndPlaceBody(String name, String when);
+
+  /// Push, an event you replied to was cancelled. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushEventCancelledTitle(String title);
+
+  /// Push, an event you replied to was cancelled: who cancelled it. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled it.'**
+  String pushEventCancelledBody(String name);
+
+  /// Push, the host nudged you to reply, from the guest list. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushRsvpNudgeTitle(String title);
+
+  /// Push, the host nudged you to reply, from the guest list: who nudged you and when the event is, in the voice of the bell's rows (MvpInbox: “Jordan nudged you about $18 for Cabin weekend.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you to reply. {when}.'**
+  String pushRsvpNudgeBody(String name, String when);
+
+  /// Push, the host nudged you to answer their Secret Santa. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushSantaNudgeTitle(String title);
+
+  /// Push, the host nudged you from Secret Santa's host setup to answer I’m in or Not this year. The question is santaAskTitle's. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you about Secret Santa. Are you in?'**
+  String pushSantaNudgeBody(String name);
+
+  /// Push, names are drawn for a Secret Santa you’re in. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushSantaDrawnTitle(String title);
+
+  /// Push, names are drawn for a Secret Santa you’re in. Never says who drew whom; tapping it opens the Secret Santa. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'Names are drawn for Secret Santa. See who you got.'**
+  String get pushSantaDrawnBody;
+
+  /// Push, the reminder a week before an event. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushReminderWeekTitle(String title);
+
+  /// Push, the reminder a week before an event (MvpNotify: “A week, a day and 2 hours ahead.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'A week to go. {when}.'**
+  String pushReminderWeekBody(String when);
+
+  /// Push, the reminder a day before an event. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushReminderDayTitle(String title);
+
+  /// Push, the reminder a day before an event; for a day with no time it comes at 9 AM in the event's zone the day before. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s tomorrow. {when}.'**
+  String pushReminderDayBody(String when);
+
+  /// Push, the reminder 2 hours before an event with a time. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushReminderHoursTitle(String title);
+
+  /// Push, the reminder 2 hours before an event with a time. A day with no time doesn't get it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts in 2 hours. {when}.'**
+  String pushReminderHoursBody(String when);
 }
 
 class _AppLocalizationsDelegate

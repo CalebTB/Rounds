@@ -1,0 +1,97 @@
+// PushStore over the database's REST API (PostgREST), as the service role.
+// Plain fetch, no client library. The key is only ever sent to SUPABASE_URL.
+//
+// Claiming is one PATCH with pushed_at=is.null in its filter: Postgres
+// locks each row it updates and, when another claim got there first,
+// checks the filter again and skips it. So two overlapping wakes never
+// both send a row, with no SQL function of our own.
+
+import type { Membership, PushStore } from "./store.ts";
+import type { Device, Notification, Prefs } from "./types.ts";
+
+export class PostgrestStore implements PushStore {
+  private readonly rest: string;
+  private readonly headers: Record<string, string>;
+  private readonly fetcher: typeof fetch;
+  private readonly now: () => Date;
+
+  constructor(supabaseUrl: string, serviceRoleKey: string, fetcher: typeof fetch = fetch, now = () => new Date()) {
+    this.rest = `${supabaseUrl.replace(/\/+$/, "")}/rest/v1`;
+    this.headers = { apikey: serviceRoleKey, "Content-Type": "application/json" };
+    // A legacy service_role JWT also goes as the bearer; a new secret key
+    // (sb_secret_...) goes as apikey alone.
+    if (serviceRoleKey.split(".").length === 3) {
+      this.headers["Authorization"] = `Bearer ${serviceRoleKey}`;
+    }
+    this.fetcher = fetcher;
+    this.now = now;
+  }
+
+  async unpushedIds(limit: number): Promise<string[]> {
+    const rows = await this.request<{ id: string }[]>(
+      "GET",
+      `notifications?select=id&pushed_at=is.null&order=created_at.asc,id.asc&limit=${limit}`,
+    );
+    return rows.map((row) => row.id);
+  }
+
+  claim(ids: string[]): Promise<Notification[]> {
+    if (ids.length === 0) return Promise.resolve([]);
+    return this.request<Notification[]>(
+      "PATCH",
+      `notifications?select=id,user_id,kind,event_id,data&id=in.(${list(ids)})&pushed_at=is.null`,
+      { pushed_at: this.now().toISOString() },
+    );
+  }
+
+  devices(userIds: string[]): Promise<Device[]> {
+    return this.inList<Device>("device_tokens?select=token,user_id,platform,time_zone", "user_id", userIds);
+  }
+
+  prefs(userIds: string[]): Promise<Prefs[]> {
+    return this.inList<Prefs>("notification_prefs?select=user_id,event_reminders,rsvp_nudges", "user_id", userIds);
+  }
+
+  async eventGroups(eventIds: string[]): Promise<Map<string, string>> {
+    const rows = await this.inList<{ id: string; group_id: string }>("events?select=id,group_id", "id", eventIds);
+    return new Map(rows.map((row) => [row.id, row.group_id]));
+  }
+
+  memberships(userIds: string[]): Promise<Membership[]> {
+    return this.inList<Membership>("memberships?select=user_id,group_id&left_at=is.null", "user_id", userIds);
+  }
+
+  async forgetToken(token: string): Promise<void> {
+    await this.request("DELETE", `device_tokens?token=eq.${encodeURIComponent(token)}`);
+  }
+
+  private inList<T>(path: string, column: string, values: string[]): Promise<T[]> {
+    if (values.length === 0) return Promise.resolve([]);
+    return this.request<T[]>("GET", `${path}&${column}=in.(${list(values)})`);
+  }
+
+  private async request<T>(method: string, path: string, body?: unknown): Promise<T> {
+    const headers = { ...this.headers };
+    if (method === "PATCH") headers["Prefer"] = "return=representation";
+    const response = await this.fetcher(`${this.rest}/${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    if (!response.ok) {
+      // The table and the status only: the URL may carry ids and tokens.
+      await response.body?.cancel();
+      throw new Error(`send-push: ${method} ${path.split("?")[0]} answered ${response.status}`);
+    }
+    if (method === "DELETE") {
+      await response.body?.cancel();
+      return undefined as T;
+    }
+    return await response.json() as T;
+  }
+}
+
+/** Ids for an in.(...) filter. uuids need no quoting; each is encoded anyway. */
+function list(values: string[]): string {
+  return [...new Set(values)].map((value) => `"${encodeURIComponent(value)}"`).join(",");
+}

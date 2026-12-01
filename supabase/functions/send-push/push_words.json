@@ -1,0 +1,27 @@
+{
+  "_about": "Made by scripts/export_push_words.py from the push* keys in lib/l10n/app_en.arb. Change the words there, then run the script. Don't edit this file.",
+  "words": {
+    "pushEventCancelledBody": "{name} cancelled it.",
+    "pushEventCancelledTitle": "{title}",
+    "pushEventChangedPlaceBody": "{name} changed the place. {when}.",
+    "pushEventChangedPlaceTitle": "{title}",
+    "pushEventChangedTimeAndPlaceBody": "{name} moved it to {when} and changed the place.",
+    "pushEventChangedTimeAndPlaceTitle": "{title}",
+    "pushEventChangedTimeBody": "{name} moved it to {when}.",
+    "pushEventChangedTimeTitle": "{title}",
+    "pushEventNewBody": "{name} invited you. {when}.",
+    "pushEventNewTitle": "{title}",
+    "pushReminderDayBody": "It’s tomorrow. {when}.",
+    "pushReminderDayTitle": "{title}",
+    "pushReminderHoursBody": "Starts in 2 hours. {when}.",
+    "pushReminderHoursTitle": "{title}",
+    "pushReminderWeekBody": "A week to go. {when}.",
+    "pushReminderWeekTitle": "{title}",
+    "pushRsvpNudgeBody": "{name} nudged you to reply. {when}.",
+    "pushRsvpNudgeTitle": "{title}",
+    "pushSantaDrawnBody": "Names are drawn for Secret Santa. See who you got.",
+    "pushSantaDrawnTitle": "{title}",
+    "pushSantaNudgeBody": "{name} nudged you about Secret Santa. Are you in?",
+    "pushSantaNudgeTitle": "{title}"
+  }
+}
