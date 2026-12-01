@@ -2,7 +2,7 @@
 // phone, and tapping it opens the event." The phone's part, for a
 // reminder push on each platform, from closed and from the background: it
 // opens that event's page inside Home. That the push reaches a locked
-// phone at all is the real-phone steps' (docs/sprints/sprint-6-phone-steps.md).
+// phone at all is the real-phone steps' (docs/sprints/sprint-6.md, B1 and B2).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/pushes/push_kind.dart';
