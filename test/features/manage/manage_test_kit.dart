@@ -7,6 +7,7 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/manage/manage_leave_row.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -32,6 +33,9 @@ Finder onManage(Finder finder) =>
 /// The row titled [title] on Group settings.
 Finder manageRow(String title) =>
     onManage(find.widgetWithText(AppListRow, title));
+
+/// A member's Leave group row.
+Finder leaveRow() => onManage(find.byType(ManageLeaveRow));
 
 /// The titles of Group settings' list rows, top to bottom.
 List<String> manageRowTitles(WidgetTester tester) => [

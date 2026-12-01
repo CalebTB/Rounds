@@ -4,6 +4,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../crew/crew_group.dart';
 import '../crew/group_mark.dart';
+import 'manage_camera_badge.dart';
 
 /// The top of Group settings (MvpManage, MvpManagePhoto, MvpManageMember):
 /// the group's mark, its photo or the letter tile (`GroupMark`), then
@@ -12,7 +13,8 @@ import '../crew/group_mark.dart';
 /// `space-4` below, `space-1` in from the sides.
 ///
 /// With [onPhoto], the owner's, the mark is a button that opens the photo's
-/// action sheet, heard as [photoLabel]. The name wraps rather than cut
+/// action sheet, heard as [photoLabel], and wears the camera badge
+/// (`ManageCameraBadge`) at its bottom corner. The name wraps rather than cut
 /// off; once its widest word wouldn't fit beside the mark, at the largest
 /// text on a small phone, the mark goes over the words (`TextAndEnd`), as
 /// on the group card; a word wider than the whole width shrinks the name
@@ -50,7 +52,22 @@ class ManageHeader extends StatelessWidget {
         underGap: AppSpacing.space4,
         end: tap == null
             ? mark
-            : Pressable(onTap: tap, semanticLabel: photoLabel, child: mark),
+            : Pressable(
+                onTap: tap,
+                semanticLabel: photoLabel,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    mark,
+                    // `space-1` past the mark's bottom and end corner.
+                    const PositionedDirectional(
+                      end: -AppSpacing.space1,
+                      bottom: -AppSpacing.space1,
+                      child: ManageCameraBadge(),
+                    ),
+                  ],
+                ),
+              ),
         text: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,

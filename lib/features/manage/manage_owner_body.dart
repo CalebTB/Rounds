@@ -92,6 +92,7 @@ class ManageOwnerBody extends StatelessWidget {
                       ManageOffRow(
                         title: strings.manageLeave,
                         detail: strings.manageLeaveOwnerDetail,
+                        icon: AppIcons.leave,
                       ),
                     ],
                   ),

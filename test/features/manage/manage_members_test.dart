@@ -8,6 +8,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
+import 'package:rounds/features/manage/manage_leave_row.dart';
 import 'package:rounds/features/manage/manage_off_row.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/manage/transfer_sheet.dart';
@@ -200,10 +201,7 @@ void main() {
         onManage(find.text('Jordan owns this group · 7 members')),
         findsOneWidget,
       );
-      expect(
-        tester.widget<AppListRow>(manageRow(strings.manageLeave)).onTap,
-        isNotNull,
-      );
+      expect(tester.widget<ManageLeaveRow>(leaveRow()).onTap, isNotNull);
     });
 
     testWidgets('not sent: a toast says so, and Retry sends it again', (
@@ -261,7 +259,7 @@ void main() {
     testWidgets('a member is asked first, with Leave group in danger over '
         'Cancel', (tester) async {
       await openAs(tester, jordan);
-      await tapAndSettle(tester, manageRow(strings.manageLeave));
+      await tapAndSettle(tester, leaveRow());
 
       expect(find.text(strings.manageLeaveTitle('The Usuals')), findsOneWidget);
       expect(find.text(strings.manageLeaveMessage), findsOneWidget);
@@ -279,7 +277,7 @@ void main() {
       tester,
     ) async {
       await openAs(tester, jordan);
-      await tapAndSettle(tester, manageRow(strings.manageLeave));
+      await tapAndSettle(tester, leaveRow());
       await tapAndSettle(tester, sheetButton(strings.manageLeave));
 
       expect(crew.left, ['group-1']);
@@ -293,7 +291,7 @@ void main() {
     ) async {
       await openAs(tester, jordan);
       crew.leaveFailure = const CrewFailure(CrewProblem.unreachable);
-      await tapAndSettle(tester, manageRow(strings.manageLeave));
+      await tapAndSettle(tester, leaveRow());
       await tapAndSettle(tester, sheetButton(strings.manageLeave));
 
       expect(
@@ -311,7 +309,7 @@ void main() {
         'transfer first, and the page becomes the owner\'s', (tester) async {
       await openAs(tester, jordan);
       crew.transferElsewhere('group-1', jordan.id);
-      await tapAndSettle(tester, manageRow(strings.manageLeave));
+      await tapAndSettle(tester, leaveRow());
       await tapAndSettle(tester, sheetButton(strings.manageLeave));
 
       expect(find.text(strings.manageLeaveOwnerDetail), findsWidgets);
@@ -323,7 +321,7 @@ void main() {
         'group', (tester) async {
       await openAs(tester, jordan);
       crew.removeElsewhere('group-1', jordan.id);
-      await tapAndSettle(tester, manageRow(strings.manageLeave));
+      await tapAndSettle(tester, leaveRow());
       await tapAndSettle(tester, sheetButton(strings.manageLeave));
 
       expect(routerPath(tester), AppRoutes.join);
@@ -339,7 +337,7 @@ void main() {
         tester,
         sheetButton(strings.manageTransferTo('Jordan')),
       );
-      await tapAndSettle(tester, manageRow(strings.manageLeave));
+      await tapAndSettle(tester, leaveRow());
       await tapAndSettle(tester, sheetButton(strings.manageLeave));
 
       expect(crew.left, ['group-1']);

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
+import 'package:rounds/features/manage/manage_camera_badge.dart';
 import 'package:rounds/features/manage/manage_off_row.dart';
 import 'package:rounds/features/manage/transfer_sheet.dart';
 
@@ -60,6 +61,19 @@ void main() {
         await expectReachable(
           tester,
           onManage(find.text(strings.manageYouOwn(7))),
+        );
+        // The camera badge hangs past the mark's corner, never off screen
+        // or under the words.
+        await expectReachable(
+          tester,
+          onManage(find.byType(ManageCameraBadge)),
+          tappable: false,
+        );
+        expect(
+          tester
+              .getRect(onManage(find.byType(ManageCameraBadge)))
+              .overlaps(tester.getRect(onManage(find.text(longName)).first)),
+          isFalse,
         );
         // The settings rows are words, read by scrolling where a row is
         // taller than the room between the bars, as the long name's and
@@ -123,11 +137,7 @@ void main() {
           tester,
           onManage(find.text(strings.manageOnlyOwner)),
         );
-        await expectReachable(
-          tester,
-          manageRow(strings.manageLeave),
-          whole: true,
-        );
+        await expectReachable(tester, leaveRow(), whole: true);
         expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
@@ -171,7 +181,7 @@ void main() {
 
       testWidgets('MvpManageLeave: nothing is clipped $where', (tester) async {
         await open(tester, auth: FakeAuth.signedInAs(jordan));
-        await tapAndSettle(tester, manageRow(strings.manageLeave));
+        await tapAndSettle(tester, leaveRow());
 
         await expectReachable(
           tester,

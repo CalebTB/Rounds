@@ -5,13 +5,14 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import 'manage_header.dart';
+import 'manage_leave_row.dart';
 
 /// Group settings for a member (MvpManageMember): the header, "Jordan owns
 /// this group · 8 members"; the group's name, to read only; the Owner row
 /// with their face at `avatar-xs` and first name; under them, `space-2`
 /// down and `space-4` in, "Only the owner can rename the group, change its
 /// photo or remove members."; then, `space-5` under it, Leave group in
-/// `danger`, which asks first.
+/// `danger` with its icon (`ManageLeaveRow`), which asks first.
 class ManageMemberBody extends StatelessWidget {
   const ManageMemberBody({
     super.key,
@@ -78,14 +79,7 @@ class ManageMemberBody extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.space5),
                     child: AppListGroup(
-                      children: [
-                        AppListRow(
-                          title: strings.manageLeave,
-                          kind: AppListRowKind.setting,
-                          destructive: true,
-                          onTap: onLeave,
-                        ),
-                      ],
+                      children: [ManageLeaveRow(onTap: onLeave)],
                     ),
                   ),
                 ],

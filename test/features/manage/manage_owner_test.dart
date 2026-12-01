@@ -6,6 +6,7 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
 import 'package:rounds/features/crew/crew_screen.dart';
+import 'package:rounds/features/manage/manage_leave_row.dart';
 import 'package:rounds/features/manage/manage_off_row.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 
@@ -61,6 +62,7 @@ void main() {
       expect(leave.title, strings.manageLeave);
       expect(leave.detail, strings.manageLeaveOwnerDetail);
       expect(manageRow(strings.manageLeave), findsNothing);
+      expect(leaveRow(), findsNothing);
     });
 
     testWidgets('Members: you first with the Owner tag, then everyone by '
@@ -155,7 +157,6 @@ void main() {
       expect(manageRowTitles(tester), [
         strings.manageGroupName,
         strings.manageOwnerHeading,
-        strings.manageLeave,
       ]);
       expect(
         tester.widget<AppListRow>(manageRow(strings.manageGroupName)).onTap,
@@ -169,9 +170,14 @@ void main() {
         findsOneWidget,
       );
       expect(onManage(find.text(strings.manageOnlyOwner)), findsOneWidget);
-      final leave = tester.widget<AppListRow>(manageRow(strings.manageLeave));
-      expect(leave.destructive, isTrue);
-      expect(leave.onTap, isNotNull);
+      expect(tester.widget<ManageLeaveRow>(leaveRow()).onTap, isNotNull);
+      expect(
+        find.descendant(
+          of: leaveRow(),
+          matching: find.text(strings.manageLeave),
+        ),
+        findsOneWidget,
+      );
       // Nothing of the owner's: no photo, transfer or Remove.
       expect(manageRow(strings.manageGroupPhoto), findsNothing);
       expect(manageRow(strings.manageTransfer), findsNothing);
