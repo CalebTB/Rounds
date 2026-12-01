@@ -18,7 +18,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
     `docs/sprints/sprint-6.md` has the details, its 26 decisions (7 to 26 waiting on Caleb) and the steps on real phones.
   - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) had Sprint 1's and Sprint 2's migrations only when last checked (Nov 30). Sprints 3 to 6's go with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`. Sprint 5's needs `pg_cron` and Realtime on live; Sprint 6's needs `pg_net`.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 5's migrations (Sprints 3 to 5 pushed on Dec 1, on Caleb's word, after a dry run). `pg_cron`, `pg_net` and Vault are on, `make_next_repeats` runs every 15 minutes, and `rsvps` is in Realtime's publication. Sprint 6's migration goes with `supabase db push --remote` once PR 11 is merged. Pushing from an agent needs `--yes`, and this worktree isn't linked: push with `--workdir` pointing at the main folder.
 - **Current sprint:** Sprint 6, waiting on Caleb. Its last run, Dec 1:
   - **Database:** `supabase test db` 1,645 (251 new); `db lint` and the security advisors clean; `/rls-audit` passes.
   - **Flutter:** the whole suite but `system_tz`: 3,134 passed, 16 skipped.
@@ -35,7 +35,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
    - answer Sprint 6's decisions 7 to 26 and its open questions below;
    - approve the 17 new server function names (the note's "Names added or changed");
    - say whether CI should run `send-push`'s Deno tests.
-2. **Live:** push Sprints 3 to 6's migrations on Caleb's word (`pg_cron`, Realtime and `pg_net` on), then run Part A of Sprint 6's phone steps.
+2. **Live:** after PR 11 merges, push Sprint 6's migration (dry run first), then run Part A of Sprint 6's phone steps.
 3. **Pushes for real:**
    - make the Firebase project and the Apple push key;
    - set the build-time settings and the function's secrets, and deploy `send-push` (all in its README);

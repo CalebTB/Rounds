@@ -276,7 +276,7 @@ Part A can be run today, with Sprint 6's migration on live. Part B needs Firebas
 1. Answer decisions 7 to 26, and approve the 17 new server function names.
 2. **Live, for Part A:**
    - `pg_net` must be enabled on live (the migration installs it, as `pg_cron` was for Sprint 5).
-   - Run `supabase db push --remote --dry-run`, then push for real. That pushes Sprints 3 to 6's migrations if 3 to 5 aren't there yet.
+   - Sprints 3 to 5's migrations went to live on Dec 1 (Caleb's word, after a dry run). Sprint 6's goes after the merge: `supabase db push --remote --dry-run`, then without `--dry-run`.
 3. **For Part B,** once the Firebase project and the Apple push key exist:
    - In Firebase, add the iOS and Android apps and upload the APNs key.
    - Pass the six `FIREBASE_*` settings at build time.
