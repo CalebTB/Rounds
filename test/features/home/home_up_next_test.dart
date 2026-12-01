@@ -129,13 +129,15 @@ void main() {
     expect(heard.label, contains('3 going'));
     expect(heard.flagsCollection.isButton, isTrue);
 
-    // The "+" is in the bar; no bell yet.
+    // The bell, then the "+" (Sprint 6).
     final icons = find.descendant(
       of: find.byType(AppTopBar),
       matching: find.byType(AppIconButton),
     );
-    expect(icons, findsOneWidget);
-    expect(tester.widget<AppIconButton>(icons).icon, AppIcons.plus);
+    expect(
+      tester.widgetList<AppIconButton>(icons).map((button) => button.icon),
+      [AppIcons.bell, AppIcons.plus],
+    );
     semantics.dispose();
   });
 
@@ -314,7 +316,9 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(AppTopBar),
-        matching: find.byType(AppIconButton),
+        matching: find.byWidgetPredicate(
+          (widget) => widget is AppIconButton && widget.icon == AppIcons.plus,
+        ),
       ),
     );
     await tester.pumpAndSettle();

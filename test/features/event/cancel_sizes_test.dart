@@ -82,6 +82,11 @@ void main() {
         );
         await expectReachable(
           tester,
+          onEvent(find.text(strings.eventCancelledTold)),
+          tappable: false,
+        );
+        await expectReachable(
+          tester,
           onEvent(find.text(strings.eventWhoWasComing)),
           tappable: false,
         );

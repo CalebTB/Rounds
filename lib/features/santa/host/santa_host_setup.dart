@@ -10,6 +10,8 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../crew/crew_providers.dart';
+import '../../nudge/nudge_kind.dart';
+import '../../nudge/nudge_providers.dart';
 import '../data/santa_failure.dart';
 import '../models/santa_detail.dart';
 import '../models/santa_pair.dart';
@@ -24,6 +26,7 @@ import 'pairs_section.dart';
 import 'santa_draw_stage.dart';
 import 'santa_host_people.dart';
 import 'santa_host_words.dart';
+import 'santa_nudges_on.dart';
 import 'whos_in_section.dart';
 
 /// Host setup (MvpSantaHost), for the host before names are drawn: the
@@ -41,6 +44,9 @@ import 'whos_in_section.dart';
 /// left, as a tap elsewhere begins: Draw names then waits for it, and
 /// draws nothing when it didn't save. Draw names waits, too, until the
 /// limits say the fewest a draw takes.
+///
+/// Each person who hasn't answered has Nudge on their row while the event
+/// is on (`santaNudgesOnProvider`), kind santa (Sprint 6).
 ///
 /// Draw names asks first (MvpSantaDraw). Then the setup fades and Motion
 /// 24 · Drawing names plays while the server draws, with
@@ -166,6 +172,9 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
     final joined = detail.joinedIds;
     // Until the limits say the fewest a draw takes, it waits.
     final enough = minPeople != null && joined.length >= minPeople;
+    final NudgeTopic? nudges = ref.watch(santaNudgesOnProvider(_eventId))
+        ? (_eventId, NudgeKind.santa)
+        : null;
     final was = _impossiblePairs;
     final stillImpossible =
         was != null && detail.pairs.toSet().containsAll(was);
@@ -202,6 +211,13 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
             joinedIds: joined,
             unansweredIds: detail.unansweredIds,
             people: people,
+            nudges: nudges,
+            onStale: () {
+              if (nudges != null) {
+                ref.invalidate(nudgedRecentlyProvider(nudges));
+              }
+              _readAgain();
+            },
           ),
         ),
         Padding(

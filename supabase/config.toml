@@ -400,8 +400,8 @@ authorization_url_path = "/oauth/consent"
 allow_dynamic_registration = false
 
 [edge_runtime]
-# Off until the first Edge Function, send-push or ics (after the December build).
-enabled = false
+# On from Sprint 6: send-push (supabase/functions/send-push) sends the pushes. ics comes later.
+enabled = true
 # Supported request policies: `oneshot`, `per_worker`.
 # `per_worker` (default) — enables hot reload during local development.
 # `oneshot` — fallback mode if hot reload causes issues (e.g. in large repos or with symlinks).
@@ -413,6 +413,12 @@ deno_version = 2
 
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
+
+# send-push is woken by the database (kick_send_push, through pg_net), not by a signed-in
+# person, so it takes no JWT: it refuses any call without the shared secret in its
+# x-send-push-secret header instead (SEND_PUSH_SECRET; see supabase/functions/send-push/README.md).
+[functions.send-push]
+verify_jwt = false
 
 [analytics]
 # Off: the logs explorer isn't needed to build Rounds. Turn on to debug with logs.

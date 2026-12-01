@@ -191,4 +191,12 @@ abstract final class ComponentAmounts {
   /// tokens stop at `avatar-lg`, 64. It is the brand, not reading text, so
   /// it keeps its size at every text size, as the wordmark does.
   static const double welcomeMark = 168;
+
+  /// The coral New dot on a face in the bell's list (MvpInbox,
+  /// `calc(var(--space-2) + 2px)`).
+  static const double inboxNewDot = AppSpacing.space2 + 2;
+
+  /// The coral dot on the bell in Home's top bar (MvpHome,
+  /// `calc(var(--space-2) + 1px)`). The tab bar's dot stays `space-2`.
+  static const double bellDot = AppSpacing.space2 + 1;
 }

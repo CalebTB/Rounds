@@ -2,7 +2,8 @@
 // parts in order, No reply yet, Going, Maybe, Can't go, each with its
 // count; going with guests counts the guests ("Going with 2 guests counts
 // as 3", Sprint 5); the host marked Host and you as You; "+1 guest" and
-// "Invited N days ago"; no Nudge (Sprint 6); the tab bar kept; its loading,
+// "Invited N days ago"; no Nudge for a member (the host's is in
+// guests_nudge_test.dart); the tab bar kept; its loading,
 // couldn't load and not found states; and a cancelled event's list.
 import 'dart:async';
 
@@ -119,7 +120,8 @@ void main() {
       [('Sam', null)],
       [('Casey', null)],
     ]);
-    // Nudge is Sprint 6's; nothing on the list is tapped.
+    // Alex is a member: no Nudge, which only the host sees, and nothing
+    // on the list is tapped.
     expect(onGuests(find.text('Nudge')), findsNothing);
     expect(onGuests(find.byType(AppButton)), findsNothing);
   });

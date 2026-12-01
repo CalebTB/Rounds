@@ -7,6 +7,7 @@ import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
 import '../../features/join/join_or_start_screen.dart';
+import '../../features/notify/notify_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
 import '../../features/sign_in/code_screen.dart';
 import '../../features/sign_in/code_sent.dart';
@@ -36,13 +37,14 @@ const _setupPlaces = SetupPlaces(
   profile: AppRoutes.profile,
   join: AppRoutes.join,
   joinAfterProfile: AppRoutes.joinAfterProfile,
+  notify: AppRoutes.notify,
   home: AppRoutes.home,
 );
 
 /// The app's routes: Welcome and the sign-in screens while signed out,
 /// "You've been signed out" after a lapse; then Your profile and Join or
-/// start a group until the person has both, outside the tabs; then the
-/// tabs. It follows sign-in, sign-out, the lapse and the setup gate on its
+/// start a group until the person has both, outside the tabs; then Allow
+/// notifications, once per phone; then the tabs. It follows sign-in, sign-out, the lapse and the setup gate on its
 /// own, through one value (`routeGateProvider`).
 ///
 /// "Sign in as" is a route only in development and profile builds
@@ -81,6 +83,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         stage: now.stage,
         location: location,
         places: _setupPlaces,
+        notify: now.notify,
       );
     },
     routes: [
@@ -136,6 +139,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.join,
         pageBuilder: (context, state) =>
             fadePage(state, const JoinOrStartScreen()),
+      ),
+      // Allow notifications fades in after the last setup step, and the
+      // tabs fade in over it once it is answered (Motion 23 plays then).
+      GoRoute(
+        path: AppRoutes.notify,
+        pageBuilder: (context, state) => fadePage(state, const NotifyScreen()),
       ),
       // Create and Edit rise over the tab they were opened from, with no
       // tab bar (set 3's build notes), as a form opened with Cancel does.

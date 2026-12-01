@@ -12,9 +12,10 @@ import '../../l10n/generated/app_localizations.dart';
 /// confirm for something that can't be undone). Like every sheet it has
 /// the close button too, which the board leaves off.
 ///
-/// The line says only "This can't be undone." until the parts the board
-/// promises exist: telling everyone (Sprint 6), the chat (Sprint 9) and
-/// the bring list (Sprint 12) (decision 5).
+/// The line says "Everyone who was invited will be told. This can't be
+/// undone.": pushes tell them (Sprint 6). The board's middle sentence, the
+/// chat and the bring list going with it, waits for those parts to exist
+/// (Sprints 9 and 12; Sprint 5, decision 5).
 ///
 /// Completes with true for Cancel event; false for Keep event or any
 /// other way out of the sheet.

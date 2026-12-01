@@ -16,6 +16,8 @@ import '../crew/crew_providers.dart';
 import '../events/events_providers.dart';
 import '../events/live_answers.dart';
 import '../events/new_event_button.dart';
+import '../inbox/bell_button.dart';
+import '../inbox/inbox_providers.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
 import 'coming_up_skeleton.dart';
@@ -25,15 +27,16 @@ import 'home_scroll_body.dart';
 import 'home_skeleton.dart';
 import 'up_next_skeleton.dart';
 
-/// The Home tab: the top bar with the wordmark, the "+" for a new event and
-/// your avatar, the large title, and under it what the group's plans are
-/// (`HomePlans`): a new group's card and its two Get started steps until
-/// the first event exists (MvpHomeNew, MvpHomeNewJoined), then the soonest
-/// event as Up next with the next ones under Coming up (MvpHome), each
-/// answerable in its card, or "No plans yet" once every event is over.
-/// The bell, the birthday row and Balances wait for their sprints, and so
-/// does MvpHomeOffline's banner: nothing is saved on the phone yet
-/// (Sprint 1, decision 12).
+/// The Home tab: the top bar with the wordmark, the bell, the "+" for a
+/// new event and your avatar, the large title, and under it what the
+/// group's plans are (`HomePlans`): a new group's card and its two Get
+/// started steps until the first event exists (MvpHomeNew,
+/// MvpHomeNewJoined), then the soonest event as Up next with the next ones
+/// under Coming up (MvpHome), each answerable in its card, or "No plans
+/// yet" once every event is over. The bell carries its dot while something
+/// is new (`BellButton`, Sprint 6). The birthday row and Balances wait for
+/// their sprints, and so does MvpHomeOffline's banner: nothing is saved on
+/// the phone yet (Sprint 1, decision 12).
 ///
 /// It reads the group, whether the group has any event at all, and its
 /// upcoming events (`HomeLoad`). The first load shows the skeleton after
@@ -132,7 +135,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         rises: false,
         play: _arriving,
         child: AppTopBar.home(
-          actions: const [NewEventButton(), AccountButton()],
+          actions: const [BellButton(), NewEventButton(), AccountButton()],
         ),
       ),
       body: _live(
@@ -210,8 +213,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   /// A pull down with Home on screen: loads the group, whether it has
   /// events and its upcoming events again, throwing when any fails, so the
-  /// toast says so.
+  /// toast says so. The bell's count reads again beside them; it keeps its
+  /// dot if that fails.
   Future<void> _refresh(String? groupId) async {
+    ref.invalidate(inboxNewCountProvider);
     if (groupId == null) return;
     await Future.wait([
       ref.refresh(crewGroupProvider(groupId).future),

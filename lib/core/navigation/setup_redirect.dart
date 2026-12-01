@@ -1,3 +1,4 @@
+import '../setup/notify_ask.dart';
 import '../setup/setup_stage.dart';
 
 /// The places the setup gate sends a signed-in person.
@@ -7,6 +8,7 @@ class SetupPlaces {
     required this.profile,
     required this.join,
     required this.joinAfterProfile,
+    required this.notify,
     required this.home,
   });
 
@@ -19,21 +21,29 @@ class SetupPlaces {
 
   /// Join or start a group over Your profile.
   final String joinAfterProfile;
+
+  /// Allow notifications, once per phone after setup.
+  final String notify;
   final String home;
 }
 
 /// Where the router sends a signed-in person, given their [stage]: Your
-/// profile with no profile, Join or start a group with no group, otherwise
-/// the tabs, and the waiting place while that is found out or couldn't be.
-/// Returns null to stay put.
+/// profile with no profile, Join or start a group with no group, then
+/// Allow notifications while it is still to be shown on this phone
+/// ([notify]), otherwise the tabs, and the waiting place while that is
+/// found out or couldn't be. Returns null to stay put.
 ///
 /// Signed out is `authRedirect`'s; this lets it be. With no group, Your
 /// profile stays open, so Join's back arrow can return to it. Once in a
-/// group, every setup place leads to [SetupPlaces.home].
+/// group, every setup place leads to Allow notifications while it is
+/// pending, and to [SetupPlaces.home] once it is settled; while that is
+/// still being found out, the person stays where they are. Nobody reaches
+/// Allow notifications any other way.
 String? setupRedirect({
   required SetupStage stage,
   required String location,
   required SetupPlaces places,
+  NotifyAsk notify = NotifyAsk.settled,
 }) {
   String? goTo(String place, {Set<String> alsoFine = const {}}) =>
       location == place || alsoFine.contains(location) ? null : place;
@@ -52,12 +62,20 @@ String? setupRedirect({
         alsoFine: {places.joinAfterProfile, places.profile},
       );
     case SetupStage.ready:
-      final inSetup = {
-        places.waiting,
-        places.profile,
-        places.join,
-        places.joinAfterProfile,
-      }.contains(location);
-      return inSetup ? places.home : null;
+      switch (notify) {
+        case NotifyAsk.pending:
+          return goTo(places.notify);
+        case NotifyAsk.unknown:
+          return null;
+        case NotifyAsk.settled:
+          final inSetup = {
+            places.waiting,
+            places.profile,
+            places.join,
+            places.joinAfterProfile,
+            places.notify,
+          }.contains(location);
+          return inSetup ? places.home : null;
+      }
   }
 }

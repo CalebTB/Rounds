@@ -4,6 +4,7 @@ import '../../theme/theme.dart';
 import '../icons/app_icon.dart';
 import '../icons/app_icons.dart';
 import '../layout/text_and_end.dart';
+import '../layout/widest_word_fits.dart';
 import '../motion/pressable.dart';
 import '../states/circles_loader.dart';
 import 'button_tone.dart';
@@ -23,7 +24,10 @@ import 'button_tone.dart';
 /// are minimums: the label wraps at large text sizes and never truncates.
 /// While it works, once a word of the label would not fit beside the
 /// loader, the loader goes over it, centred, so the word isn't broken
-/// (`TextAndEnd`).
+/// (`TextAndEnd`). A word wider than the whole button's room, as
+/// "notifications" in `headline` is at the largest text on a small phone,
+/// shrinks the label until it fits, as a paragraph's does
+/// (`WidestWordFits`), rather than breaking inside itself.
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
@@ -165,7 +169,8 @@ class AppButton extends StatelessWidget {
 
 /// One face of a button: an optional icon and the label, `space-2` apart
 /// and centred. On the [working] face the loader goes `space-2` over the
-/// label instead once a word of the label would not fit beside it.
+/// label instead once a word of the label would not fit beside it. A word
+/// wider than all the room shrinks the label to fit (`WidestWordFits`).
 class _Face extends StatelessWidget {
   const _Face({
     required this.shown,
@@ -184,7 +189,9 @@ class _Face extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final leading = icon;
-    final words = Text(label, textAlign: TextAlign.center, style: style);
+    final words = WidestWordFits(
+      child: Text(label, textAlign: TextAlign.center, style: style),
+    );
     final Widget face;
     if (leading == null) {
       face = words;

@@ -519,6 +519,178 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your connection and try again. Nothing has been lost.';
 
   @override
+  String get inboxTitle => 'Notifications';
+
+  @override
+  String get inboxBell => 'Notifications';
+
+  @override
+  String inboxBellNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count new',
+      one: 'Notifications, 1 new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxSectionNew => 'New';
+
+  @override
+  String get inboxSectionEarlier => 'Earlier';
+
+  @override
+  String get inboxNewDot => 'New';
+
+  @override
+  String get inboxReply => 'Reply';
+
+  @override
+  String get inboxLoadingLabel => 'Loading notifications';
+
+  @override
+  String get inboxLoadFailedTitle => 'Couldn’t load what’s new';
+
+  @override
+  String get inboxLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get inboxEmptyTitle => 'Nothing new';
+
+  @override
+  String get inboxEmptyMessage =>
+      'Invites, plan changes and reminders show up here, even if you turn pushes off.';
+
+  @override
+  String get inboxSomeone => 'Someone';
+
+  @override
+  String inboxEventNew(String name, String title, String when) {
+    return '$name invited you to $title, $when.';
+  }
+
+  @override
+  String inboxEventMoved(String name, String title, String when) {
+    return '$name moved $title to $when.';
+  }
+
+  @override
+  String inboxEventNewPlace(String name, String title) {
+    return '$name changed the place for $title.';
+  }
+
+  @override
+  String inboxEventMovedAndNewPlace(String name, String title, String when) {
+    return '$name moved $title to $when, at a new place.';
+  }
+
+  @override
+  String inboxEventChanged(String name, String title) {
+    return '$name changed $title.';
+  }
+
+  @override
+  String inboxEventCancelled(String name, String title, String when) {
+    return '$name cancelled $title, $when.';
+  }
+
+  @override
+  String inboxRsvpNudge(String name, String title, String when) {
+    return '$name nudged you to reply to $title, $when.';
+  }
+
+  @override
+  String inboxSantaNudge(String name, String title) {
+    return '$name nudged you to answer the Secret Santa for $title.';
+  }
+
+  @override
+  String inboxSantaDrawn(String name, String title) {
+    return '$name drew names for the Secret Santa at $title.';
+  }
+
+  @override
+  String inboxReminderWeek(String title, String when) {
+    return '$title is a week away, $when.';
+  }
+
+  @override
+  String inboxReminderDay(String title, String when) {
+    return '$title is a day away, $when.';
+  }
+
+  @override
+  String inboxReminderHours(String title, String when) {
+    return '$title starts in 2 hours, at $when.';
+  }
+
+  @override
+  String inboxDayAt(DateTime day, String time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString at $time';
+  }
+
+  @override
+  String get inboxJustNow => 'Just now';
+
+  @override
+  String inboxMinutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxHoursAgo(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxYesterday => 'Yesterday';
+
+  @override
+  String inboxWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get inboxLastWeek => 'Last week';
+
+  @override
+  String inboxDate(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String inboxDateWithYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String get homeLoadingLabel => 'Loading your plans';
 
   @override
@@ -1636,7 +1808,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get eventCancelBody => 'This can’t be undone.';
+  String get eventCancelBody =>
+      'Everyone who was invited will be told. This can’t be undone.';
 
   @override
   String get eventCancelConfirm => 'Cancel event';
@@ -1693,6 +1866,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventCancelledBannerNoHost => 'This event was cancelled';
+
+  @override
+  String get eventCancelledTold => 'Everyone who replied has been told.';
 
   @override
   String get eventWhoWasComing => 'Who was coming';
@@ -1875,6 +2051,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestsLoadingLabel => 'Loading who’s coming';
+
+  @override
+  String get nudgeButton => 'Nudge';
+
+  @override
+  String get nudgeButtonNudged => 'Nudged';
+
+  @override
+  String nudgeButtonLabel(String name) {
+    return 'Nudge $name';
+  }
+
+  @override
+  String nudgeButtonNudgedLabel(String name) {
+    return 'You nudged $name';
+  }
+
+  @override
+  String nudgeFailed(String name) {
+    return 'Couldn’t nudge $name. Check your connection and try again.';
+  }
+
+  @override
+  String nudgeTooSoon(String name) {
+    return '$name already got a nudge today';
+  }
+
+  @override
+  String nudgeAnswered(String name) {
+    return '$name just answered, so there’s no need to nudge';
+  }
+
+  @override
+  String nudgeCancelled(String name) {
+    return 'Couldn’t nudge $name. This event was cancelled.';
+  }
+
+  @override
+  String nudgeDrawn(String name) {
+    return 'Couldn’t nudge $name. Names are already drawn.';
+  }
+
+  @override
+  String nudgeOutOfDate(String name) {
+    return 'Couldn’t nudge $name. Something changed since this loaded.';
+  }
 
   @override
   String get eventsViewLabel => 'Which events';
@@ -2063,4 +2285,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeChangeRsvp => 'Change your RSVP';
+
+  @override
+  String pushEventNewTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventNewBody(String name, String when) {
+    return '$name invited you. $when.';
+  }
+
+  @override
+  String pushEventChangedTimeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventChangedTimeBody(String name, String when) {
+    return '$name moved it to $when.';
+  }
+
+  @override
+  String pushEventChangedPlaceTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventChangedPlaceBody(String name, String when) {
+    return '$name changed the place. $when.';
+  }
+
+  @override
+  String pushEventChangedTimeAndPlaceTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventChangedTimeAndPlaceBody(String name, String when) {
+    return '$name moved it to $when and changed the place.';
+  }
+
+  @override
+  String pushEventCancelledTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushEventCancelledBody(String name) {
+    return '$name cancelled it.';
+  }
+
+  @override
+  String pushRsvpNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushRsvpNudgeBody(String name, String when) {
+    return '$name nudged you to reply. $when.';
+  }
+
+  @override
+  String pushSantaNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushSantaNudgeBody(String name) {
+    return '$name nudged you about Secret Santa. Are you in?';
+  }
+
+  @override
+  String pushSantaDrawnTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String get pushSantaDrawnBody =>
+      'Names are drawn for Secret Santa. See who you got.';
+
+  @override
+  String pushReminderWeekTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushReminderWeekBody(String when) {
+    return 'A week to go. $when.';
+  }
+
+  @override
+  String pushReminderDayTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushReminderDayBody(String when) {
+    return 'It’s tomorrow. $when.';
+  }
+
+  @override
+  String pushReminderHoursTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushReminderHoursBody(String when) {
+    return 'Starts in 2 hours. $when.';
+  }
+
+  @override
+  String get notifyTitle => 'Stay in the loop';
+
+  @override
+  String notifyNote(String appName) {
+    return 'Turn on notifications and $appName tells you when something needs you. You choose which ones in Settings.';
+  }
+
+  @override
+  String get notifyRemindersTitle => 'Reminders before plans';
+
+  @override
+  String get notifyRemindersNote => 'A week, a day and 2 hours ahead.';
+
+  @override
+  String get notifyAnswersTitle => 'Answers and changes';
+
+  @override
+  String get notifyAnswersNote => 'When someone RSVPs or a plan moves.';
+
+  @override
+  String get notifyBirthdaysTitle => 'Birthdays';
+
+  @override
+  String get notifyBirthdaysNote => 'A heads-up before a friend’s big day.';
+
+  @override
+  String get notifyPaybacksTitle => 'Paybacks';
+
+  @override
+  String get notifyPaybacksNote => 'A nudge when you owe or get paid.';
+
+  @override
+  String get notifyTurnOn => 'Turn on notifications';
+
+  @override
+  String get notifyNotNow => 'Not now';
+
+  @override
+  String get inAppBannerNow => 'now';
 }

@@ -177,7 +177,9 @@ jobs:
         with:
           version: latest
       - if: steps.has.outputs.db == 'true'
-        run: supabase start
+        # The database tests don't need the Edge runtime that send-push runs
+        # on (Sprint 6), so its image isn't pulled here.
+        run: supabase start -x edge-runtime
       - if: steps.has.outputs.db == 'true'
         run: supabase db reset
       - if: steps.has.outputs.db == 'true'

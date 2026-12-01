@@ -5,36 +5,54 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 4 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 5 · Events and Home, finished,** finished in code on Nov 30, on `sprint-5/events`, for a pull request to Caleb. Built:
-    - Repeats on Create and Edit, with Custom;
-    - the next event in a repeat, made on the server by `pg_cron`;
-    - Bringing anyone, the guest list, and counts with guests that update live;
-    - Cancel event, the cancelled page and card;
-    - Directions and Add to calendar;
-    - the Past view and the past event page with Do it again;
-    - Home in full: Coming up and the RSVP inside the card.
+  - Bootstrap and Sprints 0 to 5 are merged to `main`. Their notes are in `docs/sprints/`.
+  - **Sprint 6 · Pushes and the bell,** finished in code up to the send on Dec 1, on `sprint-6/pushes`, for a pull request to Caleb. Built:
+    - Allow notifications, once per phone;
+    - each phone registering its token and zone;
+    - tapping a push opens what it is about, and the in-app banner;
+    - Notifications and the bell with Motion 9;
+    - Nudge on the guest list and Secret Santa setup;
+    - the cancel words held back in Sprint 5;
+    - reminders, and the bell's rows for new, changed and cancelled events, nudges and names drawn;
+    - the `send-push` Edge Function, which only logs until Firebase exists.
 
-    `docs/sprints/sprint-5.md` has the details, its 31 decisions (12 to 31 waiting on Caleb) and the steps on real phones.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprint 1's and Sprint 2's migrations only (checked Nov 30). Sprint 3's, Sprint 4's and Sprint 5's go with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`. Sprint 5's needs `pg_cron` and Realtime on live.
-- **Current sprint:** Sprint 5, waiting on Caleb. Its last run, Nov 30:
-  - **Database:** `supabase test db` 1,386 (312 new); `db lint` and the security advisors clean; `/rls-audit` passes.
-  - **Flutter:** every test folder on fakes, 2,879 passed, run in parts; the local-stack live-answers and weekly-repeat tests pass.
-  - **Checks:** analyze, names, references, Dart rules and release guards clean.
+    `docs/sprints/sprint-6.md` has the details, its 26 decisions (7 to 26 waiting on Caleb) and the steps on real phones.
+  - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6).
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 5's migrations (Sprints 3 to 5 pushed on Dec 1, on Caleb's word, after a dry run). `pg_cron`, `pg_net` and Vault are on, `make_next_repeats` runs every 15 minutes, and `rsvps` is in Realtime's publication. Sprint 6's migration goes with `supabase db push --remote` once PR 11 is merged. Pushing from an agent needs `--yes`, and this worktree isn't linked: push with `--workdir` pointing at the main folder.
+- **Current sprint:** Sprint 6, waiting on Caleb. Its last run, Dec 1:
+  - **Database:** `supabase test db` 1,645 (251 new); `db lint` and the security advisors clean; `/rls-audit` passes.
+  - **Flutter:** the whole suite but `system_tz`: 3,134 passed, 16 skipped.
+  - **Checks:** analyze, names, references, Dart rules, release guards and the new push-words check clean.
+  - **send-push:** 59 tests pass under node, but not under Deno, which isn't installed here.
   - **Native builds:** the Android debug and iOS simulator builds compile.
-  - **Not yet:** real phones, and live.
-- **Sprints 1 to 4:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-5.md`. The one before is `docs/sprints/sprint-4.md`.
+  - **Not yet:** real phones, live, and a real push.
+- **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-6.md`. The one before is `docs/sprints/sprint-5.md`.
 
 ## Next three tasks
 
 1. **Caleb's part on paper:**
-   - answer Sprint 5's decisions 12 to 31, two of which are questions: may the Chip README let your answer's chip be tapped (25), and should `NSContactsUsageDescription` go (30)?
-   - approve the eight new server function names (the note's "Names added or changed").
-2. **Live:** push Sprints 3, 4 and 5's migrations on Caleb's word, with `pg_cron` and Realtime on, and Sprint 4's "Before the phones" list.
-3. **Caleb runs "Steps on real phones"** in `docs/sprints/sprint-5.md`, merges the pull request, and marks the sprints done whose steps pass. Then Sprint 6 · Pushes and the bell, once Apple's push key and a Firebase project exist (the plan's "Start early").
+   - answer Sprint 6's decisions 7 to 26 and its open questions below;
+   - approve the 17 new server function names (the note's "Names added or changed");
+   - say whether CI should run `send-push`'s Deno tests.
+2. **Live:** after PR 11 merges, push Sprint 6's migration (dry run first), then run Part A of Sprint 6's phone steps.
+3. **Pushes for real:**
+   - make the Firebase project and the Apple push key;
+   - set the build-time settings and the function's secrets, and deploy `send-push` (all in its README);
+   - run Part B.
+
+   Sprint 7 · Find a date can start meanwhile.
 
 ## Open questions
+
+From Sprint 6 (each is in `docs/sprints/sprint-6.md`):
+
+- **Who a cancel tells.** The cancel sheet says "Everyone who was invited will be told" (`MvpEditCancel`), but the server tells only those who replied, as the spec and `MvpEventCancelled` have it (decision 8). Change the sheet's words, or tell everyone?
+- **The next event of a repeat** pushes "invited you" every time it is made (decision 7). Too many for a weekly event?
+- **Push times are always 12-hour** (decision 12). Should `device_tokens` also record the phone's 24-hour setting?
+- **Not now is final** until Settings' banner in Sprint 11 (decision 14). Is that the "ask again later" the build notes mean?
+- **The in-app banner's corner** is `radius-md` (the token's "banners") where Motion 9 draws 22, nearer `radius-lg` (decision 18).
+- **Deno in CI:** the 59 `send-push` tests never run under Deno. Add a `setup-deno` step to CI?
 
 From Sprint 5 (each is in `docs/sprints/sprint-5.md`):
 
@@ -199,9 +217,47 @@ From Sprint 5: decisions 1 to 31 in `docs/sprints/sprint-5.md`. The ones a later
 - **Shared from Sprint 5:** `AppStepper`, `AppViewSwitch`, `Unfold`, `TapSlop`/`TapSlopScope` (a 44 pt reach that doesn't grow the layout), and `AppChip`'s `landing` and `easesTone`.
 - **Parallel builders:** set the names and interfaces first, then run the builders in parallel worktrees and merge them (Caleb, Nov 30).
 
+From Sprint 6: decisions 1 to 26 in `docs/sprints/sprint-6.md`. The ones a later sprint must know:
+
+- **Every push goes through one writer,** `notify_people(recipients, kind, event_id, actor_id, data)`. It writes the bell's row first, for active members only and never the actor, and the rows wake `send-push`. A new kind needs:
+  - the kind in `notifications.kind`'s check;
+  - a `PushKind`;
+  - its `push*` words in the strings file (then `python3 scripts/export_push_words.py`);
+  - its inbox sentence.
+- **Push words are `push*` keys in the strings file,** exported to `supabase/functions/send-push/push_words.json`; `check_push_words` fails when they differ. An app string must not start with `push` (the banner's "now" is `inAppBannerNow`).
+- **`notifications.data` holds snapshots:** `title`, `actor_name`, the start (`starts_at` or `starts_on`) and `time_zone`, plus `changed` or `lead`. It holds exact moments, never written-out times, and never a Secret Santa pair.
+- **Reminders** are rows in `reminders`, rebuilt by triggers. `queue_due_reminders` runs on `pg_cron` every minute. Settings (Sprint 11) changes `notification_prefs.lead_times`, which rebuilds them, and `send-push` already reads the switches.
+- **Firebase starts only with its build-time settings** (`FIREBASE_*` in `.env.json`). Without them the app runs on `NoPushMessages`. Phone-side push code depends on `PushMessages`, `PushPermission`, `NotifyAskStore` and `DeviceRepository` (`lib/core/pushes/`), so tests use fakes.
+- **The test harness takes the push fakes** (`pushPermission`, `notifyAsk`, `devices`, `pushMessages`). Allow notifications is answered by default, so a set-up person opens on the tabs.
+- **New errors** RD016 `nudge_too_soon` and RD017 `nothing_to_nudge`. The next free code is RD018.
+- **Shared from Sprint 6:**
+  - `NudgeButton` (Motion 12's Nudge, for Money and polls);
+  - `AppPushBanner`;
+  - `NewDot`'s `size`;
+  - `AppIconButton`'s `iconMotion` and `dotMotion`;
+  - `RowHairline`'s `endInset`.
+
+  A one-word `AppButton` label shrinks to fit rather than break.
+- **Agents' worktrees** live in the main folder's `.claude` worktrees folder, or an agent's scratchpad. The repo checks skip any folder that is another git worktree.
+- **CI's database job** starts the stack with `-x edge-runtime`.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 6 (Sprint 6's note):**
+  - the six decisions made before the build (1 to 6): `permission_handler`, who gets reminders, day-only reminders, push words in the strings file, asked once per phone, up to the send;
+  - who each push goes to (7);
+  - nudges per person, kind and event, with a Secret Santa kind (9).
+- **Spec, data model:** `nudges.kind` gains `santa`; `notifications.data`'s fields (decision 7 and the note's schema section).
+- **Build notes, set 8:** "moved" rows give the day and time; reminder rows' calendar tile; only the first Reply coral (19).
+- **Build notes, set 1:** Not now is final until Settings (14).
+- **Design system, from Sprint 6:**
+  - Motion 9's banner: the Rounds mark for the face, `radius-md`, the lift's length (18);
+  - the dots' sizes, and the pop's timing (21);
+  - Motion 12's Nudge plane on `durationSlow` (22);
+  - Button README: a one-word label shrinks to fit (23);
+  - no board draws a reminder row, the Nudged guest row, or Notifications' error state.
 
 - **Sprint plan, Sprint 5 (Sprint 5's note):**
   - how a series works and what a cancel does to one (decisions 1 and 2);

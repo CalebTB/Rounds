@@ -39,5 +39,16 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    # permission_handler builds in only the permissions it is told to: the
+    # notification prompt for Allow notifications (Sprint 6, decision 1).
+    # This applies when CocoaPods builds it. Under Swift Package Manager,
+    # which builds every plugin today, its package turns notifications on by
+    # itself, with any permission whose usage line is in Info.plist.
+    target.build_configurations.each do |config|
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+        '$(inherited)',
+        'PERMISSION_NOTIFICATIONS=1',
+      ]
+    end
   end
 end

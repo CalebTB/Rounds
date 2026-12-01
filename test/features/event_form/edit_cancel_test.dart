@@ -36,7 +36,10 @@ void main() {
 
     await tapShown(tester, cancelRow);
     expect(inSheet('Cancel Friendsgiving?'), findsOneWidget);
-    expect(inSheet('This can’t be undone.'), findsOneWidget);
+    expect(
+      inSheet('Everyone who was invited will be told. This can’t be undone.'),
+      findsOneWidget,
+    );
     await tester.tap(inSheet(strings.eventCancelKeep));
     await tester.pumpAndSettle();
     expect(editScreen, findsOneWidget);

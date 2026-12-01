@@ -7,17 +7,21 @@ import '../theme/theme.dart';
 ///
 /// It is decoration: the control it sits on says the same thing in words.
 class NewDot extends StatelessWidget {
-  const NewDot({super.key, required this.ring});
+  const NewDot({super.key, required this.ring, this.size = AppSpacing.space2});
 
   /// The ground behind the dot: `surface` on the tab bar, `bg` on the top
   /// bar.
   final Color ring;
 
+  /// Its width and height: `space-2` on the tab bar, larger where a board
+  /// draws it so (`ComponentAmounts.inboxNewDot`, `ComponentAmounts.bellDot`).
+  final double size;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: AppSpacing.space2,
-      height: AppSpacing.space2,
+      width: size,
+      height: size,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: context.colors.coral,

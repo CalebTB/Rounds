@@ -1,0 +1,39 @@
+// The shapes send-push reads from the database and hands to a sender.
+// Column names are the create_pushes migration's.
+
+/** A claimed row of public.notifications. */
+export type Notification = {
+  id: string;
+  user_id: string;
+  kind: string;
+  event_id: string | null;
+  data: Record<string, unknown>;
+};
+
+/** A row of public.device_tokens: one phone that can get pushes. */
+export type Device = {
+  token: string;
+  user_id: string;
+  platform: string;
+  time_zone: string;
+};
+
+/** The two switches of public.notification_prefs that gate Sprint 6's pushes. */
+export type Prefs = {
+  user_id: string;
+  event_reminders: boolean;
+  rsvp_nudges: boolean;
+};
+
+/** What a push says. */
+export type Words = { title: string; body: string };
+
+/** One push to one phone. */
+export type PushMessage = {
+  token: string;
+  platform: string;
+  title: string;
+  body: string;
+  /** The push data's keys, the same as the app's PushTarget reads. */
+  data: { kind: string; event_id?: string; notification_id: string };
+};

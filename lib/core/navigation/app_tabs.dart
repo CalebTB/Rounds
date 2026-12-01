@@ -7,6 +7,7 @@ import '../../features/event/event_screen.dart';
 import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/inbox/inbox_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -47,7 +48,17 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabHome,
     currentIcon: AppIcons.tabHomeCurrent,
     root: (_) => const HomeScreen(),
-    routes: [_eventPage(), _santaPage(), _guestsPage()],
+    routes: [
+      _eventPage(),
+      _santaPage(),
+      _guestsPage(),
+      // Notifications, pushed by the bell, keeping the tab bar
+      // (`AppRoutes.notifications`).
+      GoRoute(
+        path: AppRoutes.notificationsSegment,
+        pageBuilder: (context, state) => pushPage(state, const InboxScreen()),
+      ),
+    ],
   ),
   AppTab(
     path: AppRoutes.events,

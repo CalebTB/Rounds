@@ -188,6 +188,45 @@ def release_guards(tmp):
         shutil.rmtree(folder, ignore_errors=True)
 
 
+PUSH_ARB = {
+    "@@locale": "en",
+    "homeSeeAll": "See all",
+    "pushEventNewTitle": "{title}",
+    "pushEventNewBody": "{name} invited you. {when}.",
+}
+
+
+def push_words(tmp):
+    """send-push's push_words.json must match the push* keys in the arb."""
+    arb_path = tmp / "lib/l10n/app_en.arb"
+    out = tmp / "supabase/functions/send-push/push_words.json"
+    arb_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def write_arb(arb):
+        arb_path.write_text(json.dumps(arb, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    write_arb(PUSH_ARB)
+    expect("push words with no JSON are rejected", run(tmp, "check_push_words.py")[0], 1)
+    expect("the exporter writes them", run(tmp, "export_push_words.py")[0], 0)
+    expect("and then the check passes", run(tmp, "check_push_words.py")[0], 0)
+    write_arb(dict(PUSH_ARB, pushEventNewBody="{name} made a plan. {when}."))
+    expect("a push word changed without exporting is rejected", run(tmp, "check_push_words.py")[0], 1)
+    expect("the CI entry point rejects it too", run(tmp, "check_all.py")[0], 1)
+    write_arb(dict(PUSH_ARB, pushEventNewOther="{name} hosts"))
+    expect("a push word added without exporting is rejected", run(tmp, "check_push_words.py")[0], 1)
+    write_arb(PUSH_ARB)
+    run(tmp, "export_push_words.py")
+    out.write_text(out.read_text(encoding="utf-8").replace("invited you", "asked you"), encoding="utf-8")
+    expect("the JSON edited by hand is rejected", run(tmp, "check_push_words.py")[0], 1)
+    write_arb(dict(PUSH_ARB, pushEventNewBody="{count, plural, =1{One} other{{count}}}"))
+    expect("a plural in a push word is rejected", run(tmp, "export_push_words.py")[0], 1)
+    write_arb(dict(PUSH_ARB, homeSeeAll="See them all"))
+    run(tmp, "export_push_words.py")
+    expect("a word that isn't a push word changes nothing", run(tmp, "check_push_words.py")[0], 0)
+    shutil.rmtree(tmp / "lib/l10n")
+    shutil.rmtree(tmp / "supabase/functions")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="rounds-selftest-"))
     try:
@@ -286,6 +325,9 @@ def main():
 
         print("Release guards")
         release_guards(tmp)
+
+        print("Push words")
+        push_words(tmp)
 
         print("Rename")
         (lib / "rounds_title.dart").write_text("class RoundsTitle {}\nconst roundsKey = 'rounds_key';\nconst bg = 'backgrounds';\n")

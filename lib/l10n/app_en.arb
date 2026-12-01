@@ -752,6 +752,332 @@
   "@homeLoadFailedMessage": {
     "description": "Home: the error state's line (MvpHomeError's line)."
   },
+  "inboxTitle": "Notifications",
+  "@inboxTitle": {
+    "description": "Notifications: the title under the top bar (MvpInbox, MvpInboxEmpty), Sprint 6."
+  },
+  "inboxBell": "Notifications",
+  "@inboxBell": {
+    "description": "Home: what a screen reader says for the bell in the top bar while nothing is new (Motion 9's aria-label \"Notifications\"), Sprint 6."
+  },
+  "inboxBellNew": "{count, plural, =1{Notifications, 1 new} other{Notifications, {count} new}}",
+  "@inboxBellNew": {
+    "description": "Home: what a screen reader says for the bell while it carries the coral dot, with how many rows are new (MvpHome's aria-label \"Notifications, 3 new\"; TopBar README), Sprint 6.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "inboxSectionNew": "New",
+  "@inboxSectionNew": {
+    "description": "Notifications: the heading over the rows that came since the list was last opened, shown in capitals (MvpInbox: New), Sprint 6."
+  },
+  "inboxSectionEarlier": "Earlier",
+  "@inboxSectionEarlier": {
+    "description": "Notifications: the heading over the rows seen before (MvpInbox: Earlier), Sprint 6."
+  },
+  "inboxNewDot": "New",
+  "@inboxNewDot": {
+    "description": "Notifications: what a screen reader says for the coral dot on a new row's picture (MvpInbox's aria-label \"New\"), Sprint 6."
+  },
+  "inboxReply": "Reply",
+  "@inboxReply": {
+    "description": "Notifications: the button on a row that still waits on your RSVP or Secret Santa answer; it opens the event or its Secret Santa (MvpInbox: Reply; build notes, set 8), Sprint 6."
+  },
+  "inboxLoadingLabel": "Loading notifications",
+  "@inboxLoadingLabel": {
+    "description": "Notifications: what a screen reader says once while the skeleton shows, Sprint 6. No board draws it."
+  },
+  "inboxLoadFailedTitle": "Couldn’t load what’s new",
+  "@inboxLoadFailedTitle": {
+    "description": "Notifications: the error state when the first load fails, as Home's and the Events tab's, Sprint 6. No board draws it. Not \"notifications\", a word too wide for the error state's heading at the largest text."
+  },
+  "inboxLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@inboxLoadFailedMessage": {
+    "description": "Notifications: the error state's line, as Home's and the Events tab's, Sprint 6."
+  },
+  "inboxEmptyTitle": "Nothing new",
+  "@inboxEmptyTitle": {
+    "description": "Notifications with nothing in it: the heading (MvpInboxEmpty), Sprint 6."
+  },
+  "inboxEmptyMessage": "Invites, plan changes and reminders show up here, even if you turn pushes off.",
+  "@inboxEmptyMessage": {
+    "description": "Notifications with nothing in it: the line under the heading (MvpInboxEmpty). The board says \"paybacks\" where this says \"reminders\": money pushes are Sprint 10's, and Sprint 6 sends reminders. Back to the board's words with Money."
+  },
+  "inboxSomeone": "Someone",
+  "@inboxSomeone": {
+    "description": "Notifications: the name in a row whose person's name wasn't kept, Sprint 6. No board draws it."
+  },
+  "inboxEventNew": "{name} invited you to {title}, {when}.",
+  "@inboxEventNew": {
+    "description": "Notifications: a new event in your group (event_new): the host's first name, in bold, the event's title and its day on this phone (MvpInbox: Marcus invited you to Holiday party, Sat, Dec 12.), Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12"
+      }
+    }
+  },
+  "inboxEventMoved": "{name} moved {title} to {when}.",
+  "@inboxEventMoved": {
+    "description": "Notifications: an event you replied to moved (event_changed, time): its new day and time on this phone, or its day alone for a day with no time (MvpInbox: Jordan moved Friendsgiving to 5 PM.). The day is written too, since the row can't tell whether it changed, Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxEventNewPlace": "{name} changed the place for {title}.",
+  "@inboxEventNewPlace": {
+    "description": "Notifications: an event you replied to changed its place (event_changed, place), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "inboxEventMovedAndNewPlace": "{name} moved {title} to {when}, at a new place.",
+  "@inboxEventMovedAndNewPlace": {
+    "description": "Notifications: an event you replied to moved and changed its place (event_changed, time and place), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxEventChanged": "{name} changed {title}.",
+  "@inboxEventChanged": {
+    "description": "Notifications: an event you replied to changed, for a row that doesn't say what (event_changed with no parts), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "inboxEventCancelled": "{name} cancelled {title}, {when}.",
+  "@inboxEventCancelled": {
+    "description": "Notifications: an event you replied to was cancelled (event_cancelled), with its day on this phone, Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21"
+      }
+    }
+  },
+  "inboxRsvpNudge": "{name} nudged you to reply to {title}, {when}.",
+  "@inboxRsvpNudge": {
+    "description": "Notifications: the host nudged you to RSVP (rsvp_nudge), with the event's day on this phone, worded as MvpInbox's nudge row (\"Jordan nudged you about…\"), Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21"
+      }
+    }
+  },
+  "inboxSantaNudge": "{name} nudged you to answer the Secret Santa for {title}.",
+  "@inboxSantaNudge": {
+    "description": "Notifications: the host nudged you to say whether you're in their Secret Santa (santa_nudge), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "title": {
+        "type": "String",
+        "example": "Gift swap"
+      }
+    }
+  },
+  "inboxSantaDrawn": "{name} drew names for the Secret Santa at {title}.",
+  "@inboxSantaDrawn": {
+    "description": "Notifications: names are drawn for a Secret Santa you're in (santa_drawn), never who drew whom, Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "title": {
+        "type": "String",
+        "example": "Gift swap"
+      }
+    }
+  },
+  "inboxReminderWeek": "{title} is a week away, {when}.",
+  "@inboxReminderWeek": {
+    "description": "Notifications: the reminder a week ahead (reminder, week), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxReminderDay": "{title} is a day away, {when}.",
+  "@inboxReminderDay": {
+    "description": "Notifications: the reminder a day ahead (reminder, day), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxReminderHours": "{title} starts in 2 hours, at {when}.",
+  "@inboxReminderHours": {
+    "description": "Notifications: the reminder 2 hours ahead (reminder, hours), with the event's time on this phone, so an 8 PM Central event reads 9 PM in Eastern, Sprint 6. No board draws it.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "5 PM"
+      }
+    }
+  },
+  "inboxDayAt": "{day} at {time}",
+  "@inboxDayAt": {
+    "description": "Notifications: an event's day and time inside a row's sentence, both on this phone's clock. The time is eventTimeOnTheHour, eventTimeWithMinutes or eventTime24Hour, Sprint 6.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 21"
+      },
+      "time": {
+        "type": "String",
+        "example": "5 PM"
+      }
+    }
+  },
+  "inboxJustNow": "Just now",
+  "@inboxJustNow": {
+    "description": "Notifications: when a row came, under a minute ago, Sprint 6. No board draws it."
+  },
+  "inboxMinutesAgo": "{minutes, plural, =1{1 minute ago} other{{minutes} minutes ago}}",
+  "@inboxMinutesAgo": {
+    "description": "Notifications: when a row came, under an hour ago, Sprint 6. No board draws it.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "inboxHoursAgo": "{hours, plural, =1{1 hour ago} other{{hours} hours ago}}",
+  "@inboxHoursAgo": {
+    "description": "Notifications: when a row came, under 4 hours ago (MvpInbox: 2 hours ago), Sprint 6.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "inboxYesterday": "Yesterday",
+  "@inboxYesterday": {
+    "description": "Notifications: when a row came, yesterday on this phone's calendar (MvpInbox), Sprint 6."
+  },
+  "inboxWeekday": "{day}",
+  "@inboxWeekday": {
+    "description": "Notifications: when a row came, 2 to 6 days ago on this phone's calendar: the weekday (MvpInbox: Monday), Sprint 6.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Monday"
+      }
+    }
+  },
+  "inboxLastWeek": "Last week",
+  "@inboxLastWeek": {
+    "description": "Notifications: when a row came, 7 to 13 days ago on this phone's calendar (MvpInbox), Sprint 6."
+  },
+  "inboxDate": "{day}",
+  "@inboxDate": {
+    "description": "Notifications: when a row came, 2 weeks ago or more, this year: the month and day, in the order of the phone's region, Sprint 6. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Nov 3"
+      }
+    }
+  },
+  "inboxDateWithYear": "{day}",
+  "@inboxDateWithYear": {
+    "description": "Notifications: when a row came, in an earlier year: the month, day and year, in the order of the phone's region, Sprint 6. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd",
+        "example": "Nov 3, 2025"
+      }
+    }
+  },
   "homeLoadingLabel": "Loading your plans",
   "@homeLoadingLabel": {
     "description": "Home: what a screen reader says once while the skeleton shows (MvpHomeLoading's aria-label)."
@@ -1814,7 +2140,7 @@
   },
   "santaHostNotAnswered": "{name} hasn’t answered",
   "@santaHostNotAnswered": {
-    "description": "Secret Santa host setup: a row for a member who hasn't said \"I'm in\" or \"Not this year\" (MvpSantaHost). No Nudge (Sprint 3, decision 9).",
+    "description": "Secret Santa host setup: a row for a member who hasn't said \"I'm in\" or \"Not this year\" (MvpSantaHost), with Nudge at its end from Sprint 6.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -2265,9 +2591,9 @@
       }
     }
   },
-  "eventCancelBody": "This can’t be undone.",
+  "eventCancelBody": "Everyone who was invited will be told. This can’t be undone.",
   "@eventCancelBody": {
-    "description": "// Sprint 6: cancel told. // Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; until pushes (Sprint 6), the chat (Sprint 9) and the bring list (Sprint 12) exist it says the last sentence only (Sprint 5, decision 5). Each sprint puts its sentence back."
+    "description": "// Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; pushes put the first sentence back (Sprint 6). Until the chat (Sprint 9) and the bring list (Sprint 12) exist the middle sentence stays out (Sprint 5, decision 5). Each sprint puts its part back."
   },
   "eventCancelConfirm": "Cancel event",
   "@eventCancelConfirm": {
@@ -2331,7 +2657,7 @@
   },
   "eventCancelledBanner": "{name} cancelled this event",
   "@eventCancelledBanner": {
-    "description": "// Sprint 6: cancel told. Event page, cancelled: the banner's line, the host's first name (MvpEventCancelled: Jordan cancelled this event). The board's “Everyone who replied has been told.” waits for pushes (Sprint 5, decision 5).",
+    "description": "Event page, cancelled: the banner's line, the host's first name (MvpEventCancelled: Jordan cancelled this event). The line under it is eventCancelledTold.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -2346,6 +2672,10 @@
   "eventCancelledBannerNoHost": "This event was cancelled",
   "@eventCancelledBannerNoHost": {
     "description": "Event page, cancelled: the banner's line once its host has left the group and can't be named."
+  },
+  "eventCancelledTold": "Everyone who replied has been told.",
+  "@eventCancelledTold": {
+    "description": "Event page, cancelled: the banner's second line, under who cancelled it (MvpEventCancelled). Held back until pushes told them (Sprint 5, decision 5); back in Sprint 6."
   },
   "eventWhoWasComing": "Who was coming",
   "@eventWhoWasComing": {
@@ -2600,6 +2930,94 @@
   "guestsLoadingLabel": "Loading who’s coming",
   "@guestsLoadingLabel": {
     "description": "Guest list: what a screen reader says once while the skeleton shows."
+  },
+  "nudgeButton": "Nudge",
+  "@nudgeButton": {
+    "description": "The small Nudge button, the host's, on a row of someone who hasn't answered: the guest list's No reply yet (MvpGuests) and Secret Santa host setup's Who's in (MvpSantaHost). Sprint 6."
+  },
+  "nudgeButtonNudged": "Nudged",
+  "@nudgeButtonNudged": {
+    "description": "The Nudge button once sent, quiet and disabled for a day (Motion 12 · Nudge: the button settles into “Nudged”). No screen board draws it on a row; MvpOwedNudged draws Money's as “Nudged today”. Sprint 6."
+  },
+  "nudgeButtonLabel": "Nudge {name}",
+  "@nudgeButtonLabel": {
+    "description": "What a screen reader hears for the Nudge button on someone's row. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeButtonNudgedLabel": "You nudged {name}",
+  "@nudgeButtonNudgedLabel": {
+    "description": "What a screen reader hears for the Nudge button once sent. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeFailed": "Couldn’t nudge {name}. Check your connection and try again.",
+  "@nudgeFailed": {
+    "description": "The problem toast when a nudge didn't get through; Retry sends it again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeTooSoon": "{name} already got a nudge today",
+  "@nudgeTooSoon": {
+    "description": "The toast when the server refused a nudge because this person had one about this in the last 24 hours (RD016): the button shows Nudged. No board words it; Motion 12 · Nudge says “You can nudge again tomorrow”. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeAnswered": "{name} just answered, so there’s no need to nudge",
+  "@nudgeAnswered": {
+    "description": "The toast when the server refused a nudge because there was nothing to nudge about (RD017): they answered meanwhile. The list is read again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeCancelled": "Couldn’t nudge {name}. This event was cancelled.",
+  "@nudgeCancelled": {
+    "description": "The problem toast when the server refused a nudge because the event was cancelled meanwhile (RD015); Retry reads it again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeDrawn": "Couldn’t nudge {name}. Names are already drawn.",
+  "@nudgeDrawn": {
+    "description": "Secret Santa host setup: the problem toast when the server refused a nudge because names were drawn meanwhile (RD009); Retry reads the Secret Santa again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeOutOfDate": "Couldn’t nudge {name}. Something changed since this loaded.",
+  "@nudgeOutOfDate": {
+    "description": "The problem toast when the server refused a nudge for any other reason: the event is gone, you aren't its host or in its group, or Secret Santa was switched off (RD007, RD012, 42501); Retry reads it again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
   },
   "eventsViewLabel": "Which events",
   "@eventsViewLabel": {
@@ -2941,5 +3359,297 @@
   "homeChangeRsvp": "Change your RSVP",
   "@homeChangeRsvp": {
     "description": "Home: what a screen reader says for your answer's chip on an event card, which opens the three choices again (MvpHome's aria-label)."
+  },
+  "pushEventNewTitle": "{title}",
+  "@pushEventNewTitle": {
+    "description": "Push, a new event in your group. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventNewBody": "{name} invited you. {when}.",
+  "@pushEventNewBody": {
+    "description": "Push, a new event in your group: who made it and when it is, like the bell's row (MvpInbox: “Marcus invited you to Holiday party, Sat, Dec 12.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventChangedTimeTitle": "{title}",
+  "@pushEventChangedTimeTitle": {
+    "description": "Push, an event you replied to moved. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventChangedTimeBody": "{name} moved it to {when}.",
+  "@pushEventChangedTimeBody": {
+    "description": "Push, an event you replied to moved: who moved it and its new start (MvpInbox: “Jordan moved Friendsgiving to 5 PM.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventChangedPlaceTitle": "{title}",
+  "@pushEventChangedPlaceTitle": {
+    "description": "Push, an event you replied to changed place. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventChangedPlaceBody": "{name} changed the place. {when}.",
+  "@pushEventChangedPlaceBody": {
+    "description": "Push, an event you replied to changed place, its time the same: who changed it, and when the event is. No board draws it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventChangedTimeAndPlaceTitle": "{title}",
+  "@pushEventChangedTimeAndPlaceTitle": {
+    "description": "Push, an event you replied to moved and changed place in one edit. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventChangedTimeAndPlaceBody": "{name} moved it to {when} and changed the place.",
+  "@pushEventChangedTimeAndPlaceBody": {
+    "description": "Push, an event you replied to moved and changed place in one edit: who did it and its new start. No board draws it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushEventCancelledTitle": "{title}",
+  "@pushEventCancelledTitle": {
+    "description": "Push, an event you replied to was cancelled. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushEventCancelledBody": "{name} cancelled it.",
+  "@pushEventCancelledBody": {
+    "description": "Push, an event you replied to was cancelled: who cancelled it. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      }
+    }
+  },
+  "pushRsvpNudgeTitle": "{title}",
+  "@pushRsvpNudgeTitle": {
+    "description": "Push, the host nudged you to reply, from the guest list. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushRsvpNudgeBody": "{name} nudged you to reply. {when}.",
+  "@pushRsvpNudgeBody": {
+    "description": "Push, the host nudged you to reply, from the guest list: who nudged you and when the event is, in the voice of the bell's rows (MvpInbox: “Jordan nudged you about $18 for Cabin weekend.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushSantaNudgeTitle": "{title}",
+  "@pushSantaNudgeTitle": {
+    "description": "Push, the host nudged you to answer their Secret Santa. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushSantaNudgeBody": "{name} nudged you about Secret Santa. Are you in?",
+  "@pushSantaNudgeBody": {
+    "description": "Push, the host nudged you from Secret Santa's host setup to answer I’m in or Not this year. The question is santaAskTitle's. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      }
+    }
+  },
+  "pushSantaDrawnTitle": "{title}",
+  "@pushSantaDrawnTitle": {
+    "description": "Push, names are drawn for a Secret Santa you’re in. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushSantaDrawnBody": "Names are drawn for Secret Santa. See who you got.",
+  "@pushSantaDrawnBody": {
+    "description": "Push, names are drawn for a Secret Santa you’re in. Never says who drew whom; tapping it opens the Secret Santa. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals."
+  },
+  "pushReminderWeekTitle": "{title}",
+  "@pushReminderWeekTitle": {
+    "description": "Push, the reminder a week before an event. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushReminderWeekBody": "A week to go. {when}.",
+  "@pushReminderWeekBody": {
+    "description": "Push, the reminder a week before an event (MvpNotify: “A week, a day and 2 hours ahead.”). {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushReminderDayTitle": "{title}",
+  "@pushReminderDayTitle": {
+    "description": "Push, the reminder a day before an event. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushReminderDayBody": "It’s tomorrow. {when}.",
+  "@pushReminderDayBody": {
+    "description": "Push, the reminder a day before an event; for a day with no time it comes at 9 AM in the event's zone the day before. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "pushReminderHoursTitle": "{title}",
+  "@pushReminderHoursTitle": {
+    "description": "Push, the reminder 2 hours before an event with a time. The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      }
+    }
+  },
+  "pushReminderHoursBody": "Starts in 2 hours. {when}.",
+  "@pushReminderHoursBody": {
+    "description": "Push, the reminder 2 hours before an event with a time. A day with no time doesn't get it. {when} is the event's start on the phone's own clock, 12-hour (Sat, Dec 12 · 7 PM), or its day alone for an event with no time. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12 · 7 PM"
+      }
+    }
+  },
+  "notifyTitle": "Stay in the loop",
+  "@notifyTitle": {
+    "description": "Allow notifications: the title-1 heading (MvpNotify; Sprint 6)."
+  },
+  "notifyNote": "Turn on notifications and {appName} tells you when something needs you. You choose which ones in Settings.",
+  "@notifyNote": {
+    "description": "Allow notifications: the line under the heading (MvpNotify; Sprint 6). Settings' switches come in Sprint 11.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "notifyRemindersTitle": "Reminders before plans",
+  "@notifyRemindersTitle": {
+    "description": "Allow notifications: the first row's title (MvpNotify; Sprint 6)."
+  },
+  "notifyRemindersNote": "A week, a day and 2 hours ahead.",
+  "@notifyRemindersNote": {
+    "description": "Allow notifications: the line under Reminders before plans (MvpNotify; Sprint 6)."
+  },
+  "notifyAnswersTitle": "Answers and changes",
+  "@notifyAnswersTitle": {
+    "description": "Allow notifications: the second row's title (MvpNotify; Sprint 6)."
+  },
+  "notifyAnswersNote": "When someone RSVPs or a plan moves.",
+  "@notifyAnswersNote": {
+    "description": "Allow notifications: the line under Answers and changes (MvpNotify; Sprint 6)."
+  },
+  "notifyBirthdaysTitle": "Birthdays",
+  "@notifyBirthdaysTitle": {
+    "description": "Allow notifications: the third row's title (MvpNotify; Sprint 6). Birthday pushes come in Sprint 8."
+  },
+  "notifyBirthdaysNote": "A heads-up before a friend’s big day.",
+  "@notifyBirthdaysNote": {
+    "description": "Allow notifications: the line under Birthdays (MvpNotify; Sprint 6)."
+  },
+  "notifyPaybacksTitle": "Paybacks",
+  "@notifyPaybacksTitle": {
+    "description": "Allow notifications: the fourth row's title (MvpNotify; Sprint 6). Money pushes come in Sprint 10."
+  },
+  "notifyPaybacksNote": "A nudge when you owe or get paid.",
+  "@notifyPaybacksNote": {
+    "description": "Allow notifications: the line under Paybacks (MvpNotify; Sprint 6)."
+  },
+  "notifyTurnOn": "Turn on notifications",
+  "@notifyTurnOn": {
+    "description": "Allow notifications: the main button, which shows the phone's own prompt (MvpNotify; Sprint 6)."
+  },
+  "notifyNotNow": "Not now",
+  "@notifyNotNow": {
+    "description": "Allow notifications: the quiet button under Turn on notifications, which goes to Home without the phone's prompt (MvpNotify; set 1's build notes; Sprint 6)."
+  },
+  "inAppBannerNow": "now",
+  "@inAppBannerNow": {
+    "description": "The in-app push banner: when the push came, at its end (Motion 9, the banner's \"now\"; Sprint 6)."
   }
 }

@@ -1,7 +1,7 @@
 // This batch's parts hold on the smallest, an everyday and the largest
 // phone, at 1x, 2x and 3.1x text (decision 28): the guest list with long
-// names and a long list, its skeleton, "Bringing anyone?" at its most
-// guests, and a member's More menu. No word breaks unless it is wider than
+// names and a long list, the host's with Nudge and Nudged, its skeleton,
+// "Bringing anyone?" at its most guests, and a member's More menu. No word breaks unless it is wider than
 // its whole box, and nothing is cut short.
 import 'dart:async';
 
@@ -11,11 +11,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
+import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/bringing_anyone.dart';
 import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/event/guests_screen.dart';
 import 'package:rounds/features/event/guests_skeleton.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/nudge/nudge_kind.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/one_line_words.dart';
@@ -130,6 +132,41 @@ void main() {
         // A name ends in "…" on one line by design (ListRow README). Only a
         // name with a word wider than a row's whole room for its words may
         // be cut inside that word.
+        expectNoBrokenWordsWithEllipses(
+          tester,
+          within: find.byType(GuestsScreen),
+          widerThanBox: namesWiderThanARow(tester, phone),
+        );
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('the host\'s list, Nudge and Nudged on long names: '
+          'nothing is clipped $where', (tester) async {
+        final world = EventWorld(jordan);
+        for (final name in longNames.take(3)) {
+          world.crew.addMember(world.groupId, name);
+        }
+        final id = world.friendsgiving();
+        world.nudges.nudgedBefore.add((
+          eventId: id,
+          personId: longNames[1],
+          kind: NudgeKind.rsvp,
+        ));
+        await world.pump(tester, phone: phone, textScale: scale);
+        openGuestsOn(tester, id);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        for (final name in longNames.take(3)) {
+          await expectReachable(
+            tester,
+            find.descendant(
+              of: onGuests(find.widgetWithText(AppListRow, name)),
+              matching: find.byType(NudgeButton),
+            ),
+            whole: true,
+          );
+        }
         expectNoBrokenWordsWithEllipses(
           tester,
           within: find.byType(GuestsScreen),

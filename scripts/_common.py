@@ -22,7 +22,10 @@ def iter_files(under=""):
     if not base.exists():
         return
     for dirpath, dirnames, filenames in os.walk(base):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+        # A folder with a .git file is another git worktree (an agent's, under
+        # .claude/worktrees/): its files are its own checkout's, not this one's.
+        dirnames[:] = sorted(d for d in dirnames
+                             if d not in SKIP_DIRS and not (Path(dirpath) / d / ".git").is_file())
         for name in sorted(filenames):
             p = Path(dirpath) / name
             if p.suffix.lower() in BINARY_EXT:

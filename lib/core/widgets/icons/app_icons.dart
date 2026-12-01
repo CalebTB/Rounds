@@ -19,6 +19,10 @@ enum AppIcons {
   more('more'),
   close('close'),
   check('check'),
+
+  /// The check at the lighter stroke MvpNotify draws beside its other
+  /// row icons (Allow notifications' "Answers and changes").
+  checkLight('check_light'),
   alert('alert'),
   retry('retry'),
   offline('offline'),
@@ -28,7 +32,10 @@ enum AppIcons {
   edit('edit'),
   link('link'),
   mail('mail'),
-  repeat('repeat');
+  plane('plane'),
+  repeat('repeat'),
+  gift('gift'),
+  money('money');
 
   const AppIcons(this._file, {this.hasGround = false});
 

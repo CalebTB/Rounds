@@ -1,7 +1,8 @@
 // Cancel event from the host's More menu (MvpEventMenu, MvpEditCancel) and
 // the cancelled event's page (MvpEventCancelled): it asks first, the toast
-// says so, and the page strikes the event through, says who cancelled it,
-// reads "Who was coming" and can't be answered.
+// says so, and the page strikes the event through, says who cancelled it
+// and that everyone who replied has been told, reads "Who was coming" and
+// can't be answered.
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -57,8 +58,8 @@ TextStyle? titleStyle(WidgetTester tester, String title) {
 
 void main() {
   testWidgets('More\'s Cancel event asks first: "Cancel Friendsgiving?", '
-      'only "This can\'t be undone." for now, a danger Cancel event over '
-      'Keep event', (tester) async {
+      '"Everyone who was invited will be told. This can\'t be undone.", a '
+      'danger Cancel event over Keep event', (tester) async {
     final world = EventWorld(jordan);
     final id = world.friendsgiving();
     await world.pump(tester);
@@ -67,9 +68,13 @@ void main() {
 
     expect(sheet, findsOneWidget);
     expect(inSheet('Cancel Friendsgiving?'), findsOneWidget);
-    expect(inSheet('This can’t be undone.'), findsOneWidget);
+    // Pushes tell them (Sprint 6), so the board's first sentence is back.
+    expect(
+      inSheet('Everyone who was invited will be told. This can’t be undone.'),
+      findsOneWidget,
+    );
     // Decision 5: the parts that don't exist yet aren't promised.
-    expect(find.textContaining('will be told'), findsNothing);
+    expect(find.textContaining('chat'), findsNothing);
     expect(find.textContaining('bring list'), findsNothing);
     final buttons = tester.widgetList<AppButton>(
       find.descendant(of: sheet, matching: find.byType(AppButton)),
@@ -106,7 +111,13 @@ void main() {
     expect(world.events.eventWith(id)!.isCancelled, isTrue);
     expect(onEvent(find.byType(CancelledBanner)), findsOneWidget);
     expect(onEvent(find.text(strings.eventCancelledBannerYou)), findsOneWidget);
-    expect(find.text('Everyone who replied has been told.'), findsNothing);
+    expect(
+      find.descendant(
+        of: onEvent(find.byType(CancelledBanner)),
+        matching: find.text('Everyone who replied has been told.'),
+      ),
+      findsOneWidget,
+    );
     expect(onEvent(find.text(strings.eventWhoWasComing)), findsOneWidget);
     expect(onEvent(find.text(strings.eventWhosComing)), findsNothing);
     expect(onEvent(find.byType(AppChoice<RsvpResponse>)), findsNothing);

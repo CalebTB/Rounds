@@ -1,0 +1,87 @@
+# send-push
+
+Sends every row of `notifications` with no `pushed_at` to the person's phones, through Firebase Cloud Messaging. The database wakes it: the insert trigger and the every-minute `pg_cron` job call `kick_send_push()`, which posts here through `pg_net` with a shared secret.
+
+Each wake:
+
+1. Claims up to 100 unpushed rows at a time by setting `pushed_at` in one update that only takes rows still unpushed, so two wakes at once never send the same row. A claimed row counts as handled, so a push goes out at most once.
+2. Sends nothing for a row whose person has left the event's group, or has the push switched off in `notification_prefs` (`event_reminders` for reminders, `rsvp_nudges` for both nudges).
+3. Writes the title and body from the push words, with times in each phone's own zone, and sends one push per phone in `device_tokens`.
+4. Deletes a token that FCM calls `UNREGISTERED` or `INVALID_ARGUMENT`.
+
+Without `FIREBASE_SERVICE_ACCOUNT` it uses `LogSender`, which logs each push and sends nothing.
+
+## The push words
+
+They live in `lib/l10n/app_en.arb` as the `push*` keys. After changing one, run:
+
+```sh
+python3 scripts/export_push_words.py
+```
+
+That rewrites `push_words.json`. `python3 scripts/check_all.py` fails while the two differ.
+
+## Turning it on for the live project (Caleb)
+
+Deploying is yours: agents are not allowed to deploy functions.
+
+1. Make one long random secret, for example with `openssl rand -hex 32`. It is used twice below.
+2. Set the function's secrets:
+
+   ```sh
+   supabase secrets set SEND_PUSH_SECRET=<the secret>
+   supabase secrets set FIREBASE_SERVICE_ACCOUNT="$(cat path/to/firebase-service-account.json)"
+   ```
+
+   `FIREBASE_SERVICE_ACCOUNT` is the Firebase project's service account key: the JSON file from Firebase console, Project settings, Service accounts, Generate new private key. Never put it in the repo. Until it is set, pushes are only logged.
+   The Edge runtime sets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` itself.
+3. Deploy it. `verify_jwt = false` comes from `supabase/config.toml`, because the database calls it without a JWT:
+
+   ```sh
+   supabase functions deploy send-push
+   ```
+
+4. In the live database's SQL editor, store the two Vault secrets that `kick_send_push()` reads:
+
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/send-push', 'send_push_url');
+   select vault.create_secret('<the secret>', 'send_push_secret');
+   ```
+
+   Until both exist, the database writes the bell's rows and wakes nothing.
+
+The APNs key goes into Firebase (Project settings, Cloud Messaging, Apple app configuration), not here.
+
+## Trying it locally with LogSender
+
+Starting the local stack with the Edge runtime on downloads its image the first time.
+
+1. Make a local secret and serve the function with it:
+
+   ```sh
+   echo "SEND_PUSH_SECRET=$(openssl rand -hex 24)" > supabase/functions/.env.local
+   supabase functions serve send-push --env-file supabase/functions/.env.local
+   ```
+
+   `.env.local` is for your machine only; don't commit it.
+2. Store the Vault secrets in the local database only (never in a migration or `seed.sql`). From inside Docker the function is at `http://host.docker.internal:54321`:
+
+   ```sql
+   select vault.create_secret('http://host.docker.internal:54321/functions/v1/send-push', 'send_push_url');
+   select vault.create_secret('<the same secret>', 'send_push_secret');
+   ```
+
+3. Do something that writes a notification: make an event in a group of two, or nudge someone. The function's log shows each push as `send-push (log only, nothing sent)`, and the rows get a `pushed_at`.
+4. Remove the local Vault secrets afterwards:
+
+   ```sql
+   delete from vault.secrets where name in ('send_push_url', 'send_push_secret');
+   ```
+
+## Tests
+
+```sh
+deno test supabase/functions/send-push/
+```
+
+`*_test.ts` cover the wording and times, the settings, membership, the secret check, the sender choice, the FCM message and its errors, and the claim.
