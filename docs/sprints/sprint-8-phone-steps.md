@@ -1,9 +1,9 @@
 ### Steps on real phones
 
-Run these with Sprint 8's migration on live (after Sprint 7's). Steps 2, 7 and 8 need two real phones; step 7 also needs Firebase, the Apple key and `send-push` deployed (Sprint 6's B steps), and the birthday job running (`queue_birthday_pushes` on `pg_cron`). The test people are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor; Sam owns The Usuals. Use two phones, Sam's and a second, as each friend. The word "Settings" below is the gear in Crew's top bar, which opens Group settings.
+Sprint 8's migration is on live (Dec 1). Edit profile and the Birthdays switch come with Sprint 11, so a birthday, a birth year or the switch is set in the dashboard's SQL editor, as each step says. Steps 2, 7 and 8 need two real phones; step 7 also needs Firebase, the Apple key and `send-push` deployed (Sprint 6's B steps), and the birthday job running (`queue_birthday_pushes` on `pg_cron`). The test people are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor; Sam owns The Usuals. Use two phones, Sam's and a second, as each friend. The word "Settings" below is the sliders button in Crew's top bar, which opens Group settings.
 
 **1. An owner can't leave until ownership is transferred.**
-1. As Sam, open Crew, tap the gear, and look at the rows. Expect "Leave group" turned off, with "Transfer ownership first."
+1. As Sam, open Crew, tap the sliders button, and look at the rows. Expect "Leave group" turned off, with "Transfer ownership first."
 2. Tap it. Expect nothing to happen.
 3. Tap Transfer ownership. Expect a sheet of people, you not among them. Tap Jordan. Expect his tile marked and the button to read "Make Jordan the owner". Tap it.
 4. Expect a toast, and the page to read "Jordan owns this group". Expect no photo row, no Transfer, no Remove, and Leave group turned on.
@@ -43,17 +43,17 @@ Run these with Sprint 8's migration on live (after Sprint 7's). Steps 2, 7 and 8
 6. Turn Jordan's phone to airplane mode, close and reopen the app. Expect the letter tile, not a broken picture.
 
 **6. A birth year is never sent to another phone.**
-1. As Jordan, edit your profile and give a birth year, such as 1994. As Alex, open Home, Crew with its Birthdays, Jordan's profile and Group settings, with text at its largest too. Expect Jordan's birthday as a month and day, with its weekday and "in N days", and no year, age or "turns" anywhere.
+1. Give Jordan a birth year in the dashboard's SQL editor: `update profiles set birth_year = 1994 where id = '00000000-0000-4000-8000-000000000002';`. As Alex, open Home, Crew with its Birthdays, Jordan's profile and Group settings, with text at its largest too. Expect Jordan's birthday as a month and day, with its weekday and "in N days", and no year, age or "turns" anywhere.
 2. As Sam, open Settings. Expect "Birthday Feb 11" style lines on Members, with no year.
-3. Look at Jordan's own profile and Edit profile. Expect the year there, since it's his.
+3. On Jordan's own phone, expect no year either: his own row and card open nothing until Your profile (Sprint 11).
 
 **7. The birthday push at 09:00.** Needs Firebase.
-1. Pick a friend whose birthday is tomorrow, or set Jordan's birthday to tomorrow in his profile. Turn notifications on for Sam, lock his phone, and put his phone on a zone different from Jordan's if you can.
+1. Pick a friend whose birthday is tomorrow, or set Jordan's in the SQL editor: `update profiles set birth_month = <month>, birth_day = <day> where id = '00000000-0000-4000-8000-000000000002';`. Turn notifications on for Sam, lock his phone, and put his phone on a zone different from Jordan's if you can.
 2. At 09:00 on the day, in Sam's zone, expect a push on Sam's phone by 09:15, "Jordan's birthday", "It's Jordan's birthday today. Wish them a happy one!" Expect none on Jordan's own.
 3. Tap it. Expect the app to open on Crew.
 4. Open the bell. Expect a birthday row for Jordan, with no year.
 5. Open and close the app on Sam's phone before 09:15. Expect still just the one push, never two for the same birthday.
-6. Turn Birthdays off in Sam's Notifications, and make a second friend's birthday the same day. Expect nothing on Sam's phone for it.
+6. Turn Sam's birthday reminders off in the SQL editor (`update profiles set birthday_reminders = false where id = '00000000-0000-4000-8000-000000000001';`), and make a second friend's birthday the same day. Turn them back on after. Expect nothing on Sam's phone for it.
 7. Home: expect the birthday row, "Jordan's birthday", "Tuesday · in 19 days" style, with no button, and "Your birthday" on your own day.
 
 **8. Live removal while the app is open, on two phones.**
