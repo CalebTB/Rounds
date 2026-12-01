@@ -54,7 +54,9 @@ class ManageOwnerBody extends StatelessWidget {
                     group: group,
                     line: strings.manageYouOwn(group.members.length),
                     onPhoto: onPhoto,
-                    photoLabel: strings.manageGroupPhoto,
+                    photoLabel: hasPhoto
+                        ? strings.manageChangePhotoLabel
+                        : strings.manageAddPhotoLabel,
                   ),
                   AppListGroup(
                     children: [

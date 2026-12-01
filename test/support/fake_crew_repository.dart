@@ -148,10 +148,11 @@ class FakeCrewRepository implements CrewRepository {
       _groups[groupId]!.members.add(personId);
 
   /// Takes [personId] out of [groupId], as the owner removing them on
-  /// another phone would, and tells their [membershipChanges].
-  void removeElsewhere(String groupId, String personId) {
+  /// another phone would, and tells their [membershipChanges] unless
+  /// [heard] is false: a phone offline at the time never hears it.
+  void removeElsewhere(String groupId, String personId, {bool heard = true}) {
     _groups[groupId]!.members.remove(personId);
-    _changed(personId);
+    if (heard) _changed(personId);
   }
 
   /// Makes [personId] the owner of [groupId], as a transfer on another
@@ -374,9 +375,9 @@ class FakeCrewRepository implements CrewRepository {
   }
 
   @override
-  Stream<void> membershipChanges(String personId) =>
-      _membershipChanges.putIfAbsent(personId, StreamController.broadcast)
-          .stream;
+  Stream<void> membershipChanges(String personId) => _membershipChanges
+      .putIfAbsent(personId, StreamController.broadcast)
+      .stream;
 
   final _membershipChanges = <String, StreamController<void>>{};
 

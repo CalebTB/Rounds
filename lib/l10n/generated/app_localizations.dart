@@ -4563,6 +4563,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get inviteNewCodeCancel;
+
+  /// Manage group, owner: what a screen reader says for the group mark before there is a photo (MvpManage, aria-label). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group photo'**
+  String get manageAddPhotoLabel;
+
+  /// Manage group, owner: what a screen reader says for the group mark once there is a photo (MvpManagePhoto, aria-label). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the group photo'**
+  String get manageChangePhotoLabel;
 }
 
 class _AppLocalizationsDelegate

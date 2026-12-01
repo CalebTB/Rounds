@@ -24,7 +24,12 @@ class ManageCameraBadge extends StatelessWidget {
           decoration: BoxDecoration(
             color: c.coral,
             shape: BoxShape.circle,
-            boxShadow: [BoxShadow(color: c.bg, spreadRadius: ComponentAmounts.cameraBadgeRing)],
+            boxShadow: [
+              BoxShadow(
+                color: c.bg,
+                spreadRadius: ComponentAmounts.cameraBadgeRing,
+              ),
+            ],
           ),
           child: Center(
             child: AppIcon(

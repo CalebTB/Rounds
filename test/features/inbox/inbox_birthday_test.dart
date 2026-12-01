@@ -160,6 +160,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(routerPath(tester), AppRoutes.crew);
       expect(find.byType(CrewScreen).hitTestable(), findsOneWidget);
+
+      // The tabs keep their own stacks: Home comes back as Home, with the
+      // list closed behind the tap.
+      await tester.tap(tabBarLabel(strings.tabHome));
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.home);
     });
 
     testWidgets('a birthday among event rows: each opens its own place', (

@@ -50,15 +50,19 @@ void main() {
     });
 
     testWidgets('it is decoration: the mark is still the one button, heard '
-        'as Group photo, and tapping the badge opens the photo sheet', (
+        'as Add a group photo, and tapping the badge opens the photo sheet', (
       tester,
     ) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(sam));
       await openManage(tester);
 
       expect(
-        onManage(find.bySemanticsLabel(strings.manageGroupPhoto)),
+        onManage(find.bySemanticsLabel(strings.manageAddPhotoLabel)),
         findsWidgets,
+      );
+      expect(
+        onManage(find.bySemanticsLabel(strings.manageChangePhotoLabel)),
+        findsNothing,
       );
       expect(
         find.descendant(

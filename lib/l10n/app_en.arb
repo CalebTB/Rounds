@@ -4992,5 +4992,13 @@
   "inviteNewCodeCancel": "Cancel",
   "@inviteNewCodeCancel": {
     "description": "Make a new code: the sheet's quiet button under Make a new code, which keeps the code as it is (MvpCrewInviteNew). Sprint 8."
+  },
+  "manageAddPhotoLabel": "Add a group photo",
+  "@manageAddPhotoLabel": {
+    "description": "Manage group, owner: what a screen reader says for the group mark before there is a photo (MvpManage, aria-label). Sprint 8."
+  },
+  "manageChangePhotoLabel": "Change the group photo",
+  "@manageChangePhotoLabel": {
+    "description": "Manage group, owner: what a screen reader says for the group mark once there is a photo (MvpManagePhoto, aria-label). Sprint 8."
   }
 }

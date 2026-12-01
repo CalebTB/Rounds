@@ -61,11 +61,17 @@ class InboxScreen extends ConsumerWidget {
       }
     }
 
-    // A birthday opens the Crew tab; the rest push over the list.
+    // A birthday opens the Crew tab; the rest push over the list. The
+    // tabs keep their own stacks, so Home goes back to its root first, a
+    // frame before the tab changes: coming back to Home finds Home, not
+    // the list.
     void open(InboxItem item) {
       final target = item.target;
       if (target.opensTab) {
-        context.go(target.location);
+        final router = GoRouter.of(context)..go(AppRoutes.home);
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => router.go(target.location),
+        );
       } else {
         unawaited(context.push(target.location));
       }

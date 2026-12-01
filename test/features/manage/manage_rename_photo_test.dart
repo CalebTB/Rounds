@@ -206,7 +206,7 @@ void main() {
     testWidgets('Take photo opens the camera; the mark opens the same '
         'sheet', (tester) async {
       await open(tester);
-      final mark = onManage(find.bySemanticsLabel(strings.manageGroupPhoto));
+      final mark = onManage(find.bySemanticsLabel(strings.manageAddPhotoLabel));
       await tapAndSettle(tester, mark.first);
       await tapAndSettle(tester, find.text(strings.managePhotoTake));
 

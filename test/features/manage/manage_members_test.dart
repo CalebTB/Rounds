@@ -317,10 +317,19 @@ void main() {
       expect(manageRow(strings.manageTransfer), findsOneWidget);
     });
 
-    testWidgets('removed on another phone meanwhile: on to Join or start a '
-        'group', (tester) async {
+    testWidgets('removed on another phone meanwhile, heard live: on to Join '
+        'or start a group without a tap', (tester) async {
       await openAs(tester, jordan);
       crew.removeElsewhere('group-1', jordan.id);
+      await tester.pumpAndSettle();
+
+      expect(routerPath(tester), AppRoutes.join);
+    });
+
+    testWidgets('removed on another phone while this one was offline: Leave '
+        'finds out, and on to Join or start a group', (tester) async {
+      await openAs(tester, jordan);
+      crew.removeElsewhere('group-1', jordan.id, heard: false);
       await tapAndSettle(tester, leaveRow());
       await tapAndSettle(tester, sheetButton(strings.manageLeave));
 

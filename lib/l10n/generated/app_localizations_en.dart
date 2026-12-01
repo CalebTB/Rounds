@@ -3276,4 +3276,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteNewCodeCancel => 'Cancel';
+
+  @override
+  String get manageAddPhotoLabel => 'Add a group photo';
+
+  @override
+  String get manageChangePhotoLabel => 'Change the group photo';
 }
