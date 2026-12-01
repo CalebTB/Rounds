@@ -21,7 +21,7 @@
 -- the swap was drawn without them.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(32);
+select plan(37);
 
 select setseed(0.5);
 
@@ -186,6 +186,19 @@ select throws_ok(
   'RD007', 'event_not_found', 'remove_ss_exclusion: not found');
 select throws_ok($$ select public.draw_secret_santa(current_setting('test.swap')::uuid) $$,
   'RD007', 'event_not_found', 'draw_secret_santa: not found');
+select throws_ok(
+  $$ select public.register_device('quinn-phone-token', 'ios', 'America/Chicago') $$,
+  'RD002', 'no_profile', 'register_device: no profile');
+select lives_ok($$ select public.forget_device('quinn-phone-token') $$,
+  'forget_device: nothing of Quinn''s to forget, so nothing changes');
+select is(public.inbox_seen_at(), null::timestamptz,
+  'inbox_seen_at: never seen');
+select throws_ok($$ select public.mark_inbox_seen() $$, 'RD002', 'no_profile',
+  'mark_inbox_seen: no profile');
+select throws_ok(
+  $$ select public.send_nudge(current_setting('test.swap')::uuid,
+       '00000000-0000-4000-8000-000000000002', 'rsvp') $$,
+  'RD007', 'event_not_found', 'send_nudge: not found');
 
 -- Writing directly, with no profile ----------------------------------------------------------
 
@@ -233,8 +246,8 @@ select results_eq(
 );
 select is(
   pg_temp.what_quinn_reads(),
-  current_setting('test.public_tables') || ' tables; shows profiles 1',
-  'and every other table still shows nothing'
+  current_setting('test.public_tables') || ' tables; shows notification_prefs 1, profiles 1',
+  'and every other table shows nothing but the notification settings made with the profile (Sprint 6)'
 );
 
 select is(

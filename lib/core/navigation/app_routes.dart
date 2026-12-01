@@ -60,6 +60,18 @@ abstract final class AppRoutes {
   /// its back button reads Crew.
   static const crewInvite = '$crew/$inviteSegment';
 
+  /// Allow notifications (MvpNotify): once per phone, after Join or start a
+  /// group, or at the next open for someone set up before Sprint 6.
+  /// Outside the tabs, with no tab bar. Both its buttons lead to Home.
+  static const notify = '/notify';
+
+  /// Notifications (MvpInbox), pushed inside the Home tab by the bell,
+  /// keeping the tab bar. Its back button reads Home.
+  static const notifications = '$home/$notificationsSegment';
+
+  /// The last part of [notifications], for the router.
+  static const notificationsSegment = 'notifications';
+
   /// Create event: full screen, outside the tabs, with no tab bar ("Create
   /// and Edit hide the tab bar").
   static const newEvent = '/new-event';

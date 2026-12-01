@@ -1,0 +1,66 @@
+/// What a notification is about: one row of the bell's list, and the push
+/// that goes with it. The same names as `notifications.kind` on the server
+/// (`create_pushes` migration) and the `kind` in a push's data.
+///
+/// Sprint 6's kinds only. Polls, chat, money and the bring list add theirs
+/// in their own sprints.
+enum PushKind {
+  /// A new event in your group (`event_new`).
+  eventNew('event_new'),
+
+  /// An event you replied to moved, or changed place (`event_changed`).
+  eventChanged('event_changed'),
+
+  /// An event you replied to was cancelled (`event_cancelled`).
+  eventCancelled('event_cancelled'),
+
+  /// The host nudged you to reply to an event (`rsvp_nudge`).
+  rsvpNudge('rsvp_nudge'),
+
+  /// The host nudged you to answer their Secret Santa (`santa_nudge`).
+  santaNudge('santa_nudge'),
+
+  /// Names are drawn for a Secret Santa you're in (`santa_drawn`).
+  santaDrawn('santa_drawn'),
+
+  /// A reminder before an event (`reminder`): a week, a day or 2 hours
+  /// ahead.
+  reminder('reminder');
+
+  const PushKind(this.serverName);
+
+  /// The kind's name on the server and in a push's data.
+  final String serverName;
+
+  /// The kind [name] stands for, or null for one this build doesn't know,
+  /// such as a later sprint's.
+  static PushKind? fromServer(String? name) {
+    for (final kind in values) {
+      if (kind.serverName == name) return kind;
+    }
+    return null;
+  }
+
+  /// Whether it is about the event's Secret Santa rather than the event, so
+  /// tapping it opens the Secret Santa.
+  bool get isSanta => this == santaNudge || this == santaDrawn;
+}
+
+/// How far ahead of an event a reminder goes: `reminders.kind` and a
+/// reminder notification's `lead` on the server.
+enum ReminderLead {
+  week('week'),
+  day('day'),
+  hours('hours');
+
+  const ReminderLead(this.serverName);
+
+  final String serverName;
+
+  static ReminderLead? fromServer(String? name) {
+    for (final lead in values) {
+      if (lead.serverName == name) return lead;
+    }
+    return null;
+  }
+}

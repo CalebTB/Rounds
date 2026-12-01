@@ -89,6 +89,22 @@
   "reset_plus_ones",
   "cancel_event",
   "repeat_day",
-  "make_next_repeats"
+  "make_next_repeats",
+  "register_device",
+  "forget_device",
+  "inbox_seen_at",
+  "mark_inbox_seen",
+  "send_nudge",
+  "notify_people",
+  "rebuild_reminders",
+  "queue_due_reminders",
+  "kick_send_push",
+  "make_notification_prefs",
+  "reminders_follow_event",
+  "reminders_follow_rsvp",
+  "reminders_follow_person",
+  "tell_about_event",
+  "tell_names_drawn",
+  "wake_send_push"
  ]
 }
