@@ -14,11 +14,21 @@ import 'event_form.dart';
 ///
 /// Completes with true when the address's next key closed it, to go on to
 /// the note, the form's next field; false otherwise.
-Future<bool> showWhereSheet(BuildContext context, EventForm form) async {
+Future<bool> showWhereSheet(BuildContext context, EventForm form) =>
+    showPlaceSheet(context, placeName: form.placeName, address: form.address);
+
+/// The Where sheet over any form that has a place's name and an address,
+/// such as Start a poll's (Sprint 7): the sheet edits [placeName] and
+/// [address] in place, as [showWhereSheet] does the event form's.
+Future<bool> showPlaceSheet(
+  BuildContext context, {
+  required TextEditingController placeName,
+  required TextEditingController address,
+}) async {
   final onward = await showAppSheet<bool>(
     context: context,
     title: AppLocalizations.of(context).eventFormWhereTitle,
-    builder: (_) => WhereSheet(form: form),
+    builder: (_) => WhereSheet(placeName: placeName, address: address),
   );
   return onward ?? false;
 }
@@ -30,9 +40,10 @@ Future<bool> showWhereSheet(BuildContext context, EventForm form) async {
 /// The board's footnote under the address, "Friends tap the address to
 /// open it in their maps app.", waits for directions (decision 12).
 class WhereSheet extends ConsumerStatefulWidget {
-  const WhereSheet({super.key, required this.form});
+  const WhereSheet({super.key, required this.placeName, required this.address});
 
-  final EventForm form;
+  final TextEditingController placeName;
+  final TextEditingController address;
 
   @override
   ConsumerState<WhereSheet> createState() => _WhereSheetState();
@@ -51,7 +62,6 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final limits = ref.watch(eventLimitsProvider).value;
-    final form = widget.form;
     return AutofillGroup(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,7 +75,7 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
             children: [
               AppTextField(
                 label: strings.eventFormPlaceNameLabel,
-                controller: form.placeName,
+                controller: widget.placeName,
                 autofocus: true,
                 textInputAction: TextInputAction.next,
                 // "Jordan's place", as the boards write it: only the first
@@ -77,7 +87,7 @@ class _WhereSheetState extends ConsumerState<WhereSheet> {
               ),
               AppTextField(
                 label: strings.eventFormAddressLabel,
-                controller: form.address,
+                controller: widget.address,
                 focusNode: _addressFocus,
                 keyboardType: TextInputType.streetAddress,
                 textInputAction: TextInputAction.next,

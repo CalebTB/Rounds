@@ -8,6 +8,7 @@ import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/notify/notify_screen.dart';
+import '../../features/poll_form/start_poll_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
 import '../../features/sign_in/code_screen.dart';
 import '../../features/sign_in/code_sent.dart';
@@ -160,6 +161,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
           ),
         ),
+      ),
+      // Start a poll rises as Create does, with no tab bar ("The poll form
+      // hides the tab bar", Sprint 7).
+      GoRoute(
+        path: AppRoutes.newPoll,
+        pageBuilder: (context, state) =>
+            risePage(state, const StartPollScreen()),
       ),
       GoRoute(
         path: AppRoutes.editEventPattern,

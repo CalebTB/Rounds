@@ -35,7 +35,10 @@ enum AppIcons {
   plane('plane'),
   repeat('repeat'),
   gift('gift'),
-  money('money');
+  money('money'),
+
+  /// The bars on the New event sheet's Poll the group (MvpNew; Sprint 7).
+  poll('poll');
 
   const AppIcons(this._file, {this.hasGround = false});
 
