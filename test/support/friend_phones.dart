@@ -26,6 +26,8 @@ import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_link_opener.dart';
 import 'fake_maps_opener.dart';
+import 'fake_member_actions.dart';
+import 'fake_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
@@ -54,7 +56,11 @@ class FriendPhone {
 /// one with a profile, on a server whose clock is [clock].
 class FriendPhones {
   FriendPhones({required this.clock, String groupName = 'The Usuals'}) {
-    crew = FakeCrewRepository(caller: _caller, clock: clock);
+    crew = FakeCrewRepository(
+      caller: _caller,
+      clock: clock,
+      profiles: profiles,
+    );
     groupId = crew.addGroup(
       name: groupName,
       members: [for (final person in testPeople) person.id],
@@ -66,6 +72,16 @@ class FriendPhones {
   final profiles = FakeProfileRepository.everyone();
   final limits = FakeLimitsRepository();
   final share = FakeShareSheet();
+
+  /// Blocks and reports, one server for every phone: a block is stored
+  /// under the person who made it.
+  final blocks = FakeBlocksRepository();
+  final reports = FakeReportsRepository();
+
+  /// The group photos in Storage, and the photo the phone being used picks:
+  /// set [photoPicker]'s `photo` before a phone chooses one.
+  final groupPhotos = FakeGroupPhotoStore();
+  final photoPicker = FakePhotoPicker();
   late final FakeCrewRepository crew;
   late final FakeEventsRepository events;
   late final String groupId;
@@ -111,6 +127,10 @@ class FriendPhones {
           events: events,
           limits: limits,
           share: share,
+          blocks: blocks,
+          reports: reports,
+          photoPicker: photoPicker,
+          groupPhotos: groupPhotos,
           santa: santa,
           links: links,
           maps: maps,
