@@ -8,8 +8,8 @@ import '../events/event_start.dart';
 enum InboxChange { time, place }
 
 /// What a row asks of you, when it asks anything: your RSVP to the event,
-/// or your answer to its Secret Santa.
-enum InboxAsk { rsvp, santa }
+/// your answer to its Secret Santa, or your vote on its date poll.
+enum InboxAsk { rsvp, santa, poll }
 
 /// One row of the bell's list (MvpInbox): what happened, about which
 /// event, who did it, and when it was written.
@@ -25,8 +25,8 @@ class InboxItem {
     required this.kind,
     required this.eventId,
     required this.title,
-    required this.start,
     required this.createdAt,
+    this.start,
     this.actorId,
     this.actorName,
     this.timeZone,
@@ -51,8 +51,9 @@ class InboxItem {
   /// The event's title when it was written.
   final String title;
 
-  /// The event's start when it was written.
-  final EventStart start;
+  /// The event's start when it was written; null for a date poll's rows
+  /// before its pick (`poll_new`, `poll_nudge`), which have no day yet.
+  final EventStart? start;
 
   /// The event's own zone, as an IANA name.
   final String? timeZone;
@@ -71,13 +72,19 @@ class InboxItem {
   PushTarget get target => PushTarget(kind: kind, eventId: eventId);
 
   /// What it asks of you until you answer: a new event or a nudge to reply
-  /// asks your RSVP, a Secret Santa nudge your answer to it. Null for the
-  /// rest, which only tell.
+  /// asks your RSVP, a Secret Santa nudge your answer to it, a new date
+  /// poll or a nudge to vote your vote. Null for the rest, which only tell.
   InboxAsk? get asks => switch (kind) {
     PushKind.eventNew || PushKind.rsvpNudge => InboxAsk.rsvp,
     PushKind.santaNudge => InboxAsk.santa,
+    PushKind.pollNew || PushKind.pollNudge => InboxAsk.poll,
     _ => null,
   };
+
+  /// Whether its row has a day to say: every kind but a date poll's rows
+  /// before its pick.
+  static bool hasDay(PushKind kind) =>
+      kind != PushKind.pollNew && kind != PushKind.pollNudge;
 
   /// Whether it is New against [seenBefore], when the list was last opened
   /// before this time: written after it, or the list was never opened.

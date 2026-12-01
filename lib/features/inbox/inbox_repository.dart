@@ -1,8 +1,9 @@
 import 'inbox_item.dart';
 
 /// The events among those asked about that still wait on the caller: an
-/// RSVP for each in [rsvp], a Secret Santa answer for each in [santa].
-typedef Unanswered = ({Set<String> rsvp, Set<String> santa});
+/// RSVP for each in [rsvp], a Secret Santa answer for each in [santa], a
+/// vote for each date poll in [poll].
+typedef Unanswered = ({Set<String> rsvp, Set<String> santa, Set<String> poll});
 
 /// The bell's list: the signed-in person's notifications, when they last
 /// opened it, and whether they still owe an answer to what a row asks.
@@ -38,14 +39,17 @@ abstract interface class InboxRepository {
   /// Which of [rsvpEvents] still wait on [personId]'s RSVP, and which of
   /// [santaEvents] on their Secret Santa answer: they haven't answered, and
   /// the event is still on, not cancelled or over at [now]. A Secret Santa
-  /// also waits only until names are drawn. Events the caller can't see
-  /// wait on nothing.
+  /// also waits only until names are drawn. Which of [pollEvents] still
+  /// wait on their vote: a date poll still open, before its pick and not
+  /// cancelled, where they haven't voted on any day (Sprint 7). Events the
+  /// caller can't see wait on nothing.
   ///
   /// Throws an [InboxFailure]: signedOut or unreachable.
   Future<Unanswered> unanswered({
     required String personId,
     required Set<String> rsvpEvents,
     required Set<String> santaEvents,
+    Set<String> pollEvents = const {},
     required DateTime now,
   });
 }

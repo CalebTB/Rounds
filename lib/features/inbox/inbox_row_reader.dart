@@ -8,14 +8,17 @@ import 'inbox_item.dart';
 ///
 /// `data` holds the snapshots (the `create_pushes` migration): `title`,
 /// `starts_at` (UTC ISO 8601) or `starts_on`, `time_zone`, `actor_name`,
-/// and `changed` or `lead` for their kinds.
+/// and `changed` or `lead` for their kinds. A date poll's rows before its
+/// pick (`poll_new`, `poll_nudge`) have no start; `poll_picked` has the
+/// day picked (Sprint 7).
 abstract final class InboxRowReader {
   /// The columns it reads.
   static const columns = 'id, kind, event_id, actor_id, data, created_at';
 
   /// The row as an item, or null for a kind this build doesn't know (a
-  /// later sprint's), a row with no event or no start, or one whose fields
-  /// can't be read: the list leaves it out rather than fail.
+  /// later sprint's), a row with no event, a row with no start of a kind
+  /// that has a day (`InboxItem.hasDay`), or one whose fields can't be
+  /// read: the list leaves it out rather than fail.
   static InboxItem? read(Map<String, dynamic> row) {
     try {
       return _read(row);
@@ -35,7 +38,7 @@ abstract final class InboxRowReader {
       _ => const <String, dynamic>{},
     };
     final start = _start(data);
-    if (start == null) return null;
+    if (start == null && InboxItem.hasDay(kind)) return null;
     return InboxItem(
       id: row['id'] as String,
       kind: kind,

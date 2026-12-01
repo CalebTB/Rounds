@@ -8,8 +8,8 @@ import 'inbox_row_reader.dart';
 
 /// The bell's list in `notifications`, the seen time through the server
 /// functions `inbox_seen_at` and `mark_inbox_seen`, and whether a row's
-/// question is still open, from the caller's own `rsvps` and
-/// `ss_participants` rows on the events it names.
+/// question is still open, from the caller's own `rsvps`,
+/// `ss_participants` and `date_poll_votes` rows on the events it names.
 ///
 /// The access rules give each person their own rows only, about events in
 /// a group they are still in; nothing here filters by person but the
@@ -28,6 +28,9 @@ class SupabaseInboxRepository implements InboxRepository {
 
   /// An event that can still be answered: not cancelled.
   static const _scheduled = 'scheduled';
+
+  /// A date poll still open: not picked, not cancelled.
+  static const _polling = 'polling';
 
   @override
   Future<List<InboxItem>> recent({int limit = InboxRepository.listLimit}) =>
@@ -68,10 +71,12 @@ class SupabaseInboxRepository implements InboxRepository {
     required String personId,
     required Set<String> rsvpEvents,
     required Set<String> santaEvents,
+    Set<String> pollEvents = const {},
     required DateTime now,
   }) => _call(() async {
     final ids = {...rsvpEvents, ...santaEvents};
-    if (ids.isEmpty) return (rsvp: <String>{}, santa: <String>{});
+    final poll = await _pollsUnvoted(personId, pollEvents);
+    if (ids.isEmpty) return (rsvp: <String>{}, santa: <String>{}, poll: poll);
     // Each event that is still on, with the caller's own answers only.
     final rows = await _client
         .from(_events)
@@ -97,8 +102,32 @@ class SupabaseInboxRepository implements InboxRepository {
         santa.add(id);
       }
     }
-    return (rsvp: rsvp, santa: santa);
+    return (rsvp: rsvp, santa: santa, poll: poll);
   });
+
+  /// Which of [ids] are date polls still open where [personId] hasn't
+  /// voted on any day: each poll's days, with the caller's own votes only.
+  Future<Set<String>> _pollsUnvoted(String personId, Set<String> ids) async {
+    if (ids.isEmpty) return {};
+    final rows = await _client
+        .from(_events)
+        .select('id, date_poll_options(date_poll_votes(user_id))')
+        .inFilter('id', ids.toList()..sort())
+        .eq('status', _polling)
+        .eq('date_poll_options.date_poll_votes.user_id', personId);
+    return {
+      for (final row in rows)
+        if (_noVotes(row['date_poll_options'])) row['id'] as String,
+    };
+  }
+
+  /// Whether none of a poll's days holds a vote.
+  static bool _noVotes(Object? options) => switch (options) {
+    final List<dynamic> days => days.every(
+      (day) => day is Map<String, dynamic> && _isEmpty(day['date_poll_votes']),
+    ),
+    _ => true,
+  };
 
   /// A `timestamptz` a server function returned, or null.
   static DateTime? _moment(Object? value) =>

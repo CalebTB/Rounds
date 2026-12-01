@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
+import '../../core/widgets/widgets.dart';
 import '../events/event_card.dart';
 import '../events/event_summary.dart';
+import '../events/poll_card_body.dart';
+import '../events/poll_swap.dart';
 import 'home_rsvp_card.dart';
 
 /// One event under Coming up on Home (MvpHome): the Events tab's card
@@ -14,6 +17,11 @@ import 'home_rsvp_card.dart';
 ///
 /// A cancelled one is struck through with its Cancelled chip and
 /// [cancelledLine], and can't be answered.
+///
+/// A date poll with no day yet is the Events tab's poll card
+/// (`PollCardBody`), with Vote until you have voted and no choices: it is
+/// answered on its page. Once its host picks the day it crossfades to the
+/// event's card (`PollSwap`).
 class ComingUpCard extends StatelessWidget {
   const ComingUpCard({
     super.key,
@@ -36,6 +44,21 @@ class ComingUpCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final polling = summary.event.hasNoDay;
+    return PollSwap(
+      polling: polling,
+      child: polling
+          ? MergeSemantics(
+              child: AppCard(
+                onTap: onOpen,
+                child: PollCardBody(summary: summary, zone: zone),
+              ),
+            )
+          : _answerable(),
+    );
+  }
+
+  Widget _answerable() {
     return HomeRsvpCard(
       eventId: summary.event.id,
       listed: summary.myAnswer,

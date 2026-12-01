@@ -8,6 +8,7 @@ import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inbox/inbox_screen.dart';
+import '../../features/poll_answers/answers_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -52,6 +53,7 @@ final appTabs = <AppTab>[
       _eventPage(),
       _santaPage(),
       _guestsPage(),
+      _answersPage(),
       // Notifications, pushed by the bell, keeping the tab bar
       // (`AppRoutes.notifications`).
       GoRoute(
@@ -66,7 +68,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabEvents,
     currentIcon: AppIcons.tabEventsCurrent,
     root: (_) => const EventsScreen(),
-    routes: [_eventPage(), _santaPage(), _guestsPage()],
+    routes: [_eventPage(), _santaPage(), _guestsPage(), _answersPage()],
   ),
   AppTab(
     path: AppRoutes.crew,
@@ -104,6 +106,18 @@ GoRoute _guestsPage() => GoRoute(
   pageBuilder: (context, state) => pushPage(
     state,
     GuestsScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+);
+
+/// A date poll's Everyone's answers, pushed inside Home or Events beside
+/// the event page it opens from, keeping the tab bar
+/// (`AppRoutes.answersOn`): a sibling of the event page, as the guest list
+/// is, so an event page a card opened (Motion 14) stays under it.
+GoRoute _answersPage() => GoRoute(
+  path: AppRoutes.answersPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    AnswersScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
 );
 
