@@ -117,8 +117,22 @@ class PollWorld {
   );
 }
 
+/// A day's row whose count reads [count], matched on the row's own
+/// `count` rather than by searching its words: `find.widgetWithText`
+/// inside `find.descendant` walks the page again for every candidate, and
+/// took seconds a lookup on these pages.
+Finder dayRowWith(String count) => find.byWidgetPredicate(
+  (widget) => widget is PollDayRow && widget.count == count,
+);
+
+/// The button labelled [label], matched on its own `label`, for the same
+/// reason.
+Finder buttonLabelled(String label) => find.byWidgetPredicate(
+  (widget) => widget is AppButton && widget.label == label,
+);
+
 /// The row of the day whose weekday and count read [count], on the page.
-Finder dayRow(String count) => onEvent(find.widgetWithText(PollDayRow, count));
+Finder dayRow(String count) => onEvent(dayRowWith(count));
 
 /// The Can and Can't choice on the row whose count reads [count].
 AppChoice<bool> choiceOn(WidgetTester tester, String count) =>
@@ -150,7 +164,7 @@ Future<void> tapVote(
 /// The Pick on the row whose count reads [count].
 Finder pickOn(String count) => find.descendant(
   of: dayRow(count),
-  matching: find.widgetWithText(AppButton, strings.pollPick),
+  matching: buttonLabelled(strings.pollPick),
 );
 
 /// Taps Pick on the row whose count reads [count], and lets the sheet

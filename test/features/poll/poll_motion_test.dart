@@ -78,7 +78,7 @@ Future<bool> crossfades(WidgetTester tester) async {
 /// Taps Pick on the leading day and Set the date, and lets the pick land
 /// without settling.
 Future<void> setTheDate(WidgetTester tester) async {
-  final pick = find.widgetWithText(AppButton, strings.pollPick).first;
+  final pick = buttonLabelled(strings.pollPick).first;
   await tester.ensureVisible(pick);
   await tester.pumpAndSettle();
   await tester.tap(pick);

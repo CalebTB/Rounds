@@ -248,12 +248,12 @@ void main() {
         );
         await expectReachable(
           tester,
-          find.widgetWithText(AppButton, strings.pollPickConfirm),
+          buttonLabelled(strings.pollPickConfirm),
           whole: true,
         );
         await expectReachable(
           tester,
-          find.widgetWithText(AppButton, strings.pollPickNotYet),
+          buttonLabelled(strings.pollPickNotYet),
           whole: true,
         );
         expectNoBrokenWords(

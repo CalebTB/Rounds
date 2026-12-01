@@ -55,16 +55,13 @@ List<String> rankedCounts(WidgetTester tester) => [
 
 /// The ranked row whose count reads [count].
 Finder rankedRow(String count) => onEvent(
-  find.descendant(
-    of: find.byType(PollPickCard),
-    matching: find.widgetWithText(PollDayRow, count),
-  ),
+  find.descendant(of: find.byType(PollPickCard), matching: dayRowWith(count)),
 );
 
 /// Its Pick.
 Finder rankedPick(String count) => find.descendant(
   of: rankedRow(count),
-  matching: find.widgetWithText(AppButton, strings.pollPick),
+  matching: buttonLabelled(strings.pollPick),
 );
 
 Future<void> pick(WidgetTester tester, String count) async {
