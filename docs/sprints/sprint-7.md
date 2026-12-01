@@ -1,6 +1,6 @@
 # Sprint 7 · Find a date
 
-Dates: Dec 1 to. Status: in progress.
+Dates: Dec 1. Status: finished in code, waiting on Caleb: the phone steps, and the push of the pick waits for Firebase (Sprint 6, decision 6).
 
 Branch `sprint-7/find-a-date`, cut from `main` at 1fd93da (Sprint 6 merged, PR 11).
 
@@ -114,7 +114,33 @@ Made while building, each to keep or change:
 
 ## Names added or changed
 
+- **Tables** (in `docs/names.json`): `date_poll_options`, `date_poll_votes`. `events.status` gains `polling`; `app_config` gains `poll_min_days`.
+- **Server functions,** each in `docs/names.json` and awaiting Caleb's approval:
+  - called by the app: `create_poll`, `vote_on_poll`, `pick_poll_day`;
+  - triggers: `enforce_poll_max_days`, `refuse_change_while_polling`, `refuse_santa_while_polling`.
+  - `refuse_answer_after_cancel` now also refuses an answer to a poll. Its name no longer says all it does; a rename is Caleb's call (`/change-name`).
+- **Notification kinds:** `poll_new`, `poll_nudge`, `poll_picked`. `docs/names.json` now lists all ten kinds under `notification_kinds`; Sprint 6's seven weren't listed before.
+- **Routes:** `/new-poll` (Start a poll) and `<tab>/answers/<id>` (Everyone's answers).
+- **New shared pieces:**
+  - `DateTile`'s `mostCan` tone (the mint tile);
+  - `AppChoice`'s `small` look, for Can / Can't;
+  - `AppIcons.poll`;
+  - `showPlaceSheet`, Create event's Where sheet without its form;
+  - `PollLimits` and `pollLimitsProvider`;
+  - `PollsRepository`, `pollsRepositoryProvider`, `FakePollsRepository`.
+- **Moved:** Sprint 6's tests that used `poll_new` as "a kind this build doesn't know" now use `chat_message`, with the same assertions.
+
 ## Known bugs and rough edges
+
+- **No push of a poll has reached a phone.** Firebase, the Apple key and `send-push`'s deploy are still Caleb's (Sprint 6).
+- **`send-push`'s tests (64 cases) have never run under Deno,** which isn't installed here; they pass under node through a shim.
+- **Votes aren't live** (decision 12): a friend's vote shows on a pull down or when the page shows again.
+- **The cancel sheet on a poll** reuses the event's words, "Everyone who was invited will be told", but only those who voted are told (decision 9). This joins Sprint 6's open question on the same sheet.
+- **The bell's first waiting row gets the coral button** whatever its kind. `MvpInbox` draws Reply coral and Vote fill, with Reply first. Today they agree; a Vote row above a Reply would be coral (the design check's note).
+- **The fake bell isn't joined to the fake events,** so a second phone's `poll_picked` row is proven only against the local stack.
+- **Nothing in the database stops a poll from mixing timed and day-only days;** only `create_poll` keeps them one kind.
+- **The audit's low notes:** the new trigger functions and the poll functions keep `service_role`'s execute (no exposure; Sprint 6 has the same note).
+- **Not tested:** two people voting, picking or cancelling at the same moment (the locks are read, not stress-tested).
 
 ## Done-when checks
 
@@ -170,4 +196,19 @@ Run these with Sprint 7's migration on live. Step 3 also needs Firebase, the App
 3. Tap Add again. Expect it to open on the day after the last one offered.
 4. Pick a day already offered. Expect it offered once.
 
+## Checks, Dec 1
+
+- `python3 scripts/check_all.py` (names, references, Dart rules, release guards, push words) and `flutter analyze`: clean.
+- `flutter test`, the whole suite except the `system_tz` tag: 3,420 passed, 17 skipped.
+- `supabase test db`, after a reset: 1,836 passed in 45 files (191 new). `db lint` and `db advisors --type security`: no issues.
+- The local-stack poll test (`test/local_stack/date_poll_local_stack_test.dart`): 6 passed.
+- `/rls-audit`: passes. `/design-check` on every screen: no must-fix; two should-fixes on Motion 22 fixed, with tests that fail without them.
+- Not run: real phones, live, a real push, `send-push` under Deno, the native builds.
+
 ## Where the next sprint picks up
+
+Sprint 8 · Crew and birthdays, finished (week of Dec 21):
+
+1. Caleb's part on Sprint 7: decisions 6 to 29, the six new server function names, then live (Sprint 7's migration, after Sprint 6's) and the phone steps.
+2. Restate Sprint 8's entry (`/sprint 8`).
+3. Set the builders' names and interfaces first, as Sprints 6 and 7 did.
