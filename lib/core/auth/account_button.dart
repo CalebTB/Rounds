@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/crew/crew_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../pushes/device_registration.dart';
 import '../setup/setup_gate.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
@@ -67,15 +68,20 @@ class AccountButton extends ConsumerWidget {
     if (signOut == true) await _signOut(ref, toasts, strings);
   }
 
-  /// Signs out. If it fails, a problem toast says so, and its Retry tries
-  /// again the same way, as often as it takes.
+  /// Signs out, first taking this phone's push token off the person, so
+  /// the next one on this phone gets none of their pushes; that never holds
+  /// up signing out (`DeviceRegistration.forget`). If signing out fails, a
+  /// problem toast says so, and its Retry tries again the same way, as
+  /// often as it takes.
   static Future<void> _signOut(
     WidgetRef ref,
     ToastController toasts,
     AppLocalizations strings,
   ) async {
+    final auth = ref.read(authServiceProvider);
+    await ref.read(deviceRegistrationProvider).forget();
     try {
-      await ref.read(authServiceProvider).signOut();
+      await auth.signOut();
     } catch (_) {
       toasts.show(
         AppToastMessage.problem(

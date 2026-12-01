@@ -17,10 +17,16 @@ environment:
 # flutter_timezone reads the phone's time-zone name for events.time_zone,
 # behind lib/core/clock/ (Sprint 5, decision 4). add_2_calendar opens the
 # phone's own add-event screen, behind lib/core/calendar/ (Sprint 5,
-# decision 10). Ask before adding anything else.
+# decision 10). firebase_core and firebase_messaging carry pushes, behind
+# lib/core/pushes/, and start only with the Firebase build-time settings;
+# permission_handler shows the phone's own notification prompt, and
+# shared_preferences keeps whether Allow notifications was answered (Sprint 6,
+# decisions 1, 5 and 6, approved). Ask before adding anything else.
 dependencies:
   add_2_calendar: ^3.1.1
   cupertino_ui: ^1.1.7
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -33,7 +39,9 @@ dependencies:
   intl: ^0.20.2
   json_annotation: ^4.12.0
   material_ui: ^1.11.1
+  permission_handler: ^13.0.2
   share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
   supabase_flutter: ^2.18.3
   url_launcher: ^6.3.3
 

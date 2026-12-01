@@ -41,6 +41,7 @@ import 'fake_maps_opener.dart';
 import 'fake_mail_app_opener.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_profile_repository.dart';
+import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
 import 'fake_time_zone.dart';
@@ -107,13 +108,19 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 ///
 /// Secret Santa reads [santa], when given, the host's nudges go to
 /// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
-/// empty one by default), pushes come from [pushes] (none by default),
-/// and links open in [links]
+/// empty one by default), and links open in [links]
 /// (`FakeLinkOpener`). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
 /// the app config's.
+///
+/// Pushes go through fakes: the phone's permission ([pushPermission],
+/// askable by default), whether Allow notifications was answered
+/// ([notifyAsk], already answered by default, so a set-up person opens on
+/// the tabs), this phone's token on the server ([devices]), and, when
+/// given, the push service ([pushMessages]; otherwise none, as before
+/// Firebase).
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
@@ -133,7 +140,6 @@ Future<void> pumpApp(
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
   FakeInboxRepository? inbox,
-  PushMessages? pushes,
   FakeLinkOpener? links,
   FakeMapsOpener? maps,
   FakeCalendarAdder? calendar,
@@ -141,6 +147,10 @@ Future<void> pumpApp(
   PhoneTimeZone? timeZone,
   FakeZoneName? zoneName,
   IdMaker? ids,
+  FakePushPermission? pushPermission,
+  FakeNotifyAskStore? notifyAsk,
+  FakeDeviceRepository? devices,
+  PushMessages? pushMessages,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -162,7 +172,6 @@ Future<void> pumpApp(
       santa: santa,
       nudges: nudges,
       inbox: inbox,
-      pushes: pushes,
       links: links,
       maps: maps,
       calendar: calendar,
@@ -170,6 +179,10 @@ Future<void> pumpApp(
       timeZone: timeZone,
       zoneName: zoneName,
       ids: ids,
+      pushPermission: pushPermission,
+      notifyAsk: notifyAsk,
+      devices: devices,
+      pushMessages: pushMessages,
       textScale: textScale,
     ),
   );
@@ -209,7 +222,6 @@ Widget appOnFakes({
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
   FakeInboxRepository? inbox,
-  PushMessages? pushes,
   FakeLinkOpener? links,
   FakeMapsOpener? maps,
   FakeCalendarAdder? calendar,
@@ -217,6 +229,10 @@ Widget appOnFakes({
   PhoneTimeZone? timeZone,
   FakeZoneName? zoneName,
   IdMaker? ids,
+  FakePushPermission? pushPermission,
+  FakeNotifyAskStore? notifyAsk,
+  FakeDeviceRepository? devices,
+  PushMessages? pushMessages,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -261,7 +277,6 @@ Widget appOnFakes({
       inboxRepositoryProvider.overrideWithValue(
         inbox ?? FakeInboxRepository(clock: now),
       ),
-      if (pushes != null) pushMessagesProvider.overrideWithValue(pushes),
       linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
       mapsOpenerProvider.overrideWithValue(maps ?? FakeMapsOpener()),
       calendarAdderProvider.overrideWithValue(calendar ?? FakeCalendarAdder()),
@@ -269,6 +284,17 @@ Widget appOnFakes({
       if (timeZone != null) phoneTimeZoneProvider.overrideWithValue(timeZone),
       phoneZoneNameProvider.overrideWithValue(zoneName ?? FakeZoneName()),
       idMakerProvider.overrideWithValue(ids ?? FakeIdMaker()),
+      pushPermissionProvider.overrideWithValue(
+        pushPermission ?? FakePushPermission(),
+      ),
+      notifyAskStoreProvider.overrideWithValue(
+        notifyAsk ?? FakeNotifyAskStore(),
+      ),
+      deviceRepositoryProvider.overrideWithValue(
+        devices ?? FakeDeviceRepository(),
+      ),
+      if (pushMessages != null)
+        pushMessagesProvider.overrideWithValue(pushMessages),
     ],
     child: Builder(
       builder: (context) => MediaQuery(

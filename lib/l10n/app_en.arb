@@ -3593,5 +3593,63 @@
         "example": "Sat, Dec 12 · 7 PM"
       }
     }
+  },
+  "notifyTitle": "Stay in the loop",
+  "@notifyTitle": {
+    "description": "Allow notifications: the title-1 heading (MvpNotify; Sprint 6)."
+  },
+  "notifyNote": "Turn on notifications and {appName} tells you when something needs you. You choose which ones in Settings.",
+  "@notifyNote": {
+    "description": "Allow notifications: the line under the heading (MvpNotify; Sprint 6). Settings' switches come in Sprint 11.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "notifyRemindersTitle": "Reminders before plans",
+  "@notifyRemindersTitle": {
+    "description": "Allow notifications: the first row's title (MvpNotify; Sprint 6)."
+  },
+  "notifyRemindersNote": "A week, a day and 2 hours ahead.",
+  "@notifyRemindersNote": {
+    "description": "Allow notifications: the line under Reminders before plans (MvpNotify; Sprint 6)."
+  },
+  "notifyAnswersTitle": "Answers and changes",
+  "@notifyAnswersTitle": {
+    "description": "Allow notifications: the second row's title (MvpNotify; Sprint 6)."
+  },
+  "notifyAnswersNote": "When someone RSVPs or a plan moves.",
+  "@notifyAnswersNote": {
+    "description": "Allow notifications: the line under Answers and changes (MvpNotify; Sprint 6)."
+  },
+  "notifyBirthdaysTitle": "Birthdays",
+  "@notifyBirthdaysTitle": {
+    "description": "Allow notifications: the third row's title (MvpNotify; Sprint 6). Birthday pushes come in Sprint 8."
+  },
+  "notifyBirthdaysNote": "A heads-up before a friend’s big day.",
+  "@notifyBirthdaysNote": {
+    "description": "Allow notifications: the line under Birthdays (MvpNotify; Sprint 6)."
+  },
+  "notifyPaybacksTitle": "Paybacks",
+  "@notifyPaybacksTitle": {
+    "description": "Allow notifications: the fourth row's title (MvpNotify; Sprint 6). Money pushes come in Sprint 10."
+  },
+  "notifyPaybacksNote": "A nudge when you owe or get paid.",
+  "@notifyPaybacksNote": {
+    "description": "Allow notifications: the line under Paybacks (MvpNotify; Sprint 6)."
+  },
+  "notifyTurnOn": "Turn on notifications",
+  "@notifyTurnOn": {
+    "description": "Allow notifications: the main button, which shows the phone's own prompt (MvpNotify; Sprint 6)."
+  },
+  "notifyNotNow": "Not now",
+  "@notifyNotNow": {
+    "description": "Allow notifications: the quiet button under Turn on notifications, which goes to Home without the phone's prompt (MvpNotify; set 1's build notes; Sprint 6)."
+  },
+  "pushBannerNow": "now",
+  "@pushBannerNow": {
+    "description": "The in-app push banner: when the push came, at its end (Motion 9, the banner's \"now\"; Sprint 6)."
   }
 }

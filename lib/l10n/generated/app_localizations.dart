@@ -3419,6 +3419,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starts in 2 hours. {when}.'**
   String pushReminderHoursBody(String when);
+
+  /// Allow notifications: the title-1 heading (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in the loop'**
+  String get notifyTitle;
+
+  /// Allow notifications: the line under the heading (MvpNotify; Sprint 6). Settings' switches come in Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications and {appName} tells you when something needs you. You choose which ones in Settings.'**
+  String notifyNote(String appName);
+
+  /// Allow notifications: the first row's title (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders before plans'**
+  String get notifyRemindersTitle;
+
+  /// Allow notifications: the line under Reminders before plans (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'A week, a day and 2 hours ahead.'**
+  String get notifyRemindersNote;
+
+  /// Allow notifications: the second row's title (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'Answers and changes'**
+  String get notifyAnswersTitle;
+
+  /// Allow notifications: the line under Answers and changes (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'When someone RSVPs or a plan moves.'**
+  String get notifyAnswersNote;
+
+  /// Allow notifications: the third row's title (MvpNotify; Sprint 6). Birthday pushes come in Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthdays'**
+  String get notifyBirthdaysTitle;
+
+  /// Allow notifications: the line under Birthdays (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'A heads-up before a friend’s big day.'**
+  String get notifyBirthdaysNote;
+
+  /// Allow notifications: the fourth row's title (MvpNotify; Sprint 6). Money pushes come in Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Paybacks'**
+  String get notifyPaybacksTitle;
+
+  /// Allow notifications: the line under Paybacks (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge when you owe or get paid.'**
+  String get notifyPaybacksNote;
+
+  /// Allow notifications: the main button, which shows the phone's own prompt (MvpNotify; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications'**
+  String get notifyTurnOn;
+
+  /// Allow notifications: the quiet button under Turn on notifications, which goes to Home without the phone's prompt (MvpNotify; set 1's build notes; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notifyNotNow;
+
+  /// The in-app push banner: when the push came, at its end (Motion 9, the banner's "now"; Sprint 6).
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get pushBannerNow;
 }
 
 class _AppLocalizationsDelegate

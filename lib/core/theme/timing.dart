@@ -58,3 +58,10 @@ abstract final class SignInTiming {
   /// boards count in whole seconds.
   static const Duration countdownTick = Duration(seconds: 1);
 }
+
+/// How long the in-app push banner stays before it lifts away (Motion 9,
+/// "Banner drops in, leaves at 3 s"), counted from when it starts to drop
+/// in, and paused while touched, as a toast's is.
+abstract final class PushBannerTiming {
+  static const Duration showsFor = Duration(seconds: 3);
+}

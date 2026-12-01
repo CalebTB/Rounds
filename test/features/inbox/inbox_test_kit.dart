@@ -142,7 +142,7 @@ class InboxWorld {
     crew: crew,
     events: events,
     inbox: inbox,
-    pushes: pushes,
+    pushMessages: pushes,
     clock: clock,
     timeZone: timeZone,
     phone: phone,

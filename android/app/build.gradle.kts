@@ -6,7 +6,10 @@ plugins {
 
 android {
     namespace = "com.example.rounds"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler (Sprint 6, Allow notifications) compiles against
+    // Android 17's APIs, one past Flutter 3.50's template. Only the compile
+    // SDK moves: targetSdk and minSdk stay Flutter's.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

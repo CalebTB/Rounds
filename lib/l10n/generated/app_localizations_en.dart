@@ -2394,4 +2394,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String pushReminderHoursBody(String when) {
     return 'Starts in 2 hours. $when.';
   }
+
+  @override
+  String get notifyTitle => 'Stay in the loop';
+
+  @override
+  String notifyNote(String appName) {
+    return 'Turn on notifications and $appName tells you when something needs you. You choose which ones in Settings.';
+  }
+
+  @override
+  String get notifyRemindersTitle => 'Reminders before plans';
+
+  @override
+  String get notifyRemindersNote => 'A week, a day and 2 hours ahead.';
+
+  @override
+  String get notifyAnswersTitle => 'Answers and changes';
+
+  @override
+  String get notifyAnswersNote => 'When someone RSVPs or a plan moves.';
+
+  @override
+  String get notifyBirthdaysTitle => 'Birthdays';
+
+  @override
+  String get notifyBirthdaysNote => 'A heads-up before a friend’s big day.';
+
+  @override
+  String get notifyPaybacksTitle => 'Paybacks';
+
+  @override
+  String get notifyPaybacksNote => 'A nudge when you owe or get paid.';
+
+  @override
+  String get notifyTurnOn => 'Turn on notifications';
+
+  @override
+  String get notifyNotNow => 'Not now';
+
+  @override
+  String get pushBannerNow => 'now';
 }

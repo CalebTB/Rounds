@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+import 'package:flutter/foundation.dart' show TargetPlatform, kReleaseMode;
 
 /// The app's fixed settings. The app name is written here and nowhere else
 /// in the code.
@@ -38,6 +39,53 @@ abstract final class AppConfig {
   /// isn't set. The password itself is never in the app or the repo: Caleb
   /// gives it to Apple in the review notes.
   static const reviewerEmail = String.fromEnvironment('REVIEWER_EMAIL');
+
+  /// The Firebase project that carries pushes (Sprint 6, decision 6), read
+  /// at build time like Supabase's settings, from the same .env.json:
+  /// FIREBASE_API_KEY, FIREBASE_PROJECT_ID, FIREBASE_MESSAGING_SENDER_ID,
+  /// and the app id of each phone, FIREBASE_APP_ID_IOS and
+  /// FIREBASE_APP_ID_ANDROID, with FIREBASE_IOS_BUNDLE_ID for iPhone. Each
+  /// is in the Firebase console's project settings. None is a secret: a
+  /// Firebase app's settings ship inside every app built with them.
+  ///
+  /// Until the project exists none is set, and the app runs without pushes
+  /// (`NoPushMessages`).
+  static const firebaseApiKey = String.fromEnvironment('FIREBASE_API_KEY');
+  static const firebaseProjectId = String.fromEnvironment(
+    'FIREBASE_PROJECT_ID',
+  );
+  static const firebaseMessagingSenderId = String.fromEnvironment(
+    'FIREBASE_MESSAGING_SENDER_ID',
+  );
+  static const firebaseAppIdIos = String.fromEnvironment('FIREBASE_APP_ID_IOS');
+  static const firebaseAppIdAndroid = String.fromEnvironment(
+    'FIREBASE_APP_ID_ANDROID',
+  );
+  static const firebaseIosBundleId = String.fromEnvironment(
+    'FIREBASE_IOS_BUNDLE_ID',
+  );
+
+  /// The settings Firebase starts with on [platform], or null when any of
+  /// them is missing: then `main.dart` doesn't start Firebase.
+  static FirebaseOptions? firebaseOptions(TargetPlatform platform) {
+    final ios = platform == TargetPlatform.iOS;
+    final appId = ios ? firebaseAppIdIos : firebaseAppIdAndroid;
+    final shared = [
+      firebaseApiKey,
+      firebaseProjectId,
+      firebaseMessagingSenderId,
+      appId,
+    ];
+    if (shared.any((value) => value.isEmpty)) return null;
+    if (ios && firebaseIosBundleId.isEmpty) return null;
+    return FirebaseOptions(
+      apiKey: firebaseApiKey,
+      appId: appId,
+      messagingSenderId: firebaseMessagingSenderId,
+      projectId: firebaseProjectId,
+      iosBundleId: ios ? firebaseIosBundleId : null,
+    );
+  }
 
   /// Which ways in the sign-in screens offer (Sprint 4, decision 2). A
   /// method stays off until it works, so nobody taps a dead button.

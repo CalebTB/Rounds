@@ -3,13 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/config/app_config.dart';
+import 'core/navigation/app_pushes.dart';
 import 'core/navigation/app_router.dart';
 import 'core/theme/theme.dart';
 import 'core/widgets/widgets.dart' show appPageTransitions;
 import 'l10n/app_locale.dart';
 import 'l10n/generated/app_localizations.dart';
 
-/// The app root: theme, strings, the locale and the router.
+/// The app root: theme, strings, the locale and the router, with pushes
+/// around every screen (`AppPushes`).
 ///
 /// Light first: there is no darkTheme until the dark sprint.
 class App extends ConsumerWidget {
@@ -34,7 +36,7 @@ class App extends ConsumerWidget {
       // stays, so Welcome's light icons outlived it.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemBars.onBg,
-        child: child!,
+        child: AppPushes(child: child!),
       ),
     );
   }
