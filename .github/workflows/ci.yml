@@ -92,12 +92,14 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: "false"
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
 
-  # The Flutter tests are split four ways, one runner each, so a run takes
-  # about a quarter of the time (Caleb, Nov 29: the full suite had grown to
-  # half an hour on one machine). Analyze and the docs-only tests run once,
-  # on the first part. A part that fails doesn't stop the others.
+  # The Flutter tests are split eight ways, one runner each, so a run takes
+  # about an eighth of the time (Caleb, Nov 29: the full suite had grown to
+  # half an hour on one machine; Dec 1: four parts had grown to 12 minutes
+  # each, of which under a minute is setting up). Analyze and the docs-only
+  # tests run once, on the first part. A part that fails doesn't stop the
+  # others.
   flutter:
-    name: Analyze and test (part ${{ matrix.part }} of 4)
+    name: Analyze and test (part ${{ matrix.part }} of 8)
     needs: changes
     runs-on: ubuntu-latest
     # A part takes a few minutes. A test that hangs in native code can't be
@@ -111,12 +113,16 @@ jobs:
           - { part: 2, shard: 1 }
           - { part: 3, shard: 2 }
           - { part: 4, shard: 3 }
+          - { part: 5, shard: 4 }
+          - { part: 6, shard: 5 }
+          - { part: 7, shard: 6 }
+          - { part: 8, shard: 7 }
     steps:
       - uses: actions/checkout@v7
       - id: has
         run: echo "app=$([ -f pubspec.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       # On a docs-only push only the first part has tests to run, so the
-      # other three skip the Flutter install.
+      # other seven skip the Flutter install.
       - if: steps.has.outputs.app == 'true' && (needs.changes.outputs.code == 'true' || matrix.part == 1)
         uses: subosito/flutter-action@v2
         with:
@@ -127,7 +133,7 @@ jobs:
       - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' && matrix.part == 1
         run: flutter analyze
       - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
-        run: flutter test --total-shards 4 --shard-index ${{ matrix.shard }}
+        run: flutter test --total-shards 8 --shard-index ${{ matrix.shard }}
       # The tests of the system time zone itself, which the plain run skips
       # (the system_tz tag in dart_test.yaml): one process per zone, with TZ
       # set before it starts, since a running test can't safely change it.
