@@ -120,11 +120,54 @@ Made while building, each to keep or change:
 
 | Line | Checked by | Result |
 | --- | --- | --- |
-| A poll can't be sent with 1 day, and the server refuses a sixth. | | |
-| Five days and seven names fit on the smallest phone with no sideways scrolling. | | |
-| A phone set to Eastern votes on 9 PM for a poll made at 8 PM Central. | | |
-| After Pick, friends who said they can are Going, the rest are asked, and everyone gets the push. | | |
-| A vote can be changed until the pick, and not after. | | |
-| Only the host sees Pick and Nudge. | | |
+| A poll can't be sent with 1 day, and the server refuses a sixth. | `test/features/poll_form/start_poll_screen_test.dart` (Send poll stays off with 1 day, comes on with a name and 2, the Add tile goes at 5), `poll_form_test.dart`; `supabase/tests/create_poll_test.sql` (1 day and 6 refused, as each test person); `test/local_stack/date_poll_local_stack_test.dart` (1 day and 6 refused, 5 sent, through the app's real repository) | Passes. On a phone: not run (step 5) |
+| Five days and seven names fit on the smallest phone with no sideways scrolling. | `test/features/poll_answers/answers_sizes_test.dart` (the 320-point phone, 5 days, 7 names, every text size; no sideways scroll, every mark reachable, no name cut to "S…") | Passes. On a phone: not run (step 4) |
+| A phone set to Eastern votes on 9 PM for a poll made at 8 PM Central. | `test/features/poll/poll_done_when_test.dart` (Sam on Central reads 8 PM, Jordan on Eastern 9 PM, and his vote is the same moment), `poll_vote_test.dart`, `poll_words_test.dart`, `poll_answers/answers_screen_test.dart` | Passes. On a phone: not run (step 1) |
+| After Pick, friends who said they can are Going, the rest are asked, and everyone gets the push. | `poll_done_when_test.dart` (on four phones), `poll_host_test.dart`; `supabase/tests/vote_and_pick_test.sql` (Going, no answer, the `poll_picked` rows for everyone but the host); `date_poll_local_stack_test.dart` (the same through the real repositories, and the bell's `poll_picked` row reading the day for each member but Sam); `test/features/inbox/inbox_poll_test.dart` (the bell's row, 8 PM on Eastern) | Going, asked and the bell's rows: pass. The push reaching a phone: **not run**, needs Firebase (step 3) |
+| A vote can be changed until the pick, and not after. | `poll_done_when_test.dart` (Jordan changes his vote twice; after Sam's pick his old page is refused, reads the event and keeps his vote), `poll_vote_test.dart`; `vote_and_pick_test.sql`; `date_poll_local_stack_test.dart` (a vote changed, then refused with `pollClosed`) | Passes. On a phone: not run (step 2) |
+| Only the host sees Pick and Nudge. | `poll_done_when_test.dart` (no Pick or Nudge on Casey's, Alex's or Jordan's phone; both on Sam's before the pick, neither after), `poll_vote_test.dart`, `poll_host_test.dart`; `vote_and_pick_test.sql` (only the host can pick or nudge); `date_poll_local_stack_test.dart` (a friend's pick and nudge refused) | Passes. On a phone: not run (step 2) |
+
+### Steps on real phones
+
+Run these with Sprint 7's migration on live. Step 3 also needs Firebase, the Apple key and `send-push` deployed (Sprint 6's B steps). The test people are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor; Sam owns The Usuals. Use two phones, Sam's on Central and a second, as each friend, on Eastern.
+
+**1. Eastern reads 9 PM.**
+1. As Sam, on a phone set to Central, tap + and choose Poll the group. Name it "Game night", offer Friday, Saturday and the Friday after, set 8 PM, and tap Send poll.
+2. Expect the poll's page: "Picking a day" and "Day not set yet · 8 PM".
+3. Open the app as Jordan on a phone set to Eastern. Pull Home down and open Game night. Expect "Day not set yet · 9 PM".
+4. Tap Can on Saturday. Expect it to show at once, and the count to rise.
+5. As Sam, pull the page down. Expect Saturday's count to include Jordan.
+6. Set Jordan's phone to Central and open the app. Expect 8 PM.
+
+**2. Changing a vote, and only the host's Pick and Nudge.**
+1. As Jordan, change Saturday to Can't, then to Can. Expect each tap to show at once.
+2. Open Game night as Jordan, Alex and Casey. Expect no Pick, no Nudge, no RSVP and no More.
+3. As Sam, expect "Pick the day" with Pick on each day still to come, a row for each friend who hasn't answered with Nudge, and More with Cancel only.
+4. Tap Nudge on Casey. Expect the plane, then a greyed Nudged. As Casey, expect a nudge row in the bell with Vote.
+5. As Sam, tap Pick on Saturday, then Set the date. Expect the page to turn into the event, and the toast "Date set. N friends are marked Going."
+6. On Jordan's phone, which still shows the poll, tap Can't on a day. Expect no error toast, and the page to become the event with Jordan Going.
+
+**3. After the pick, the push.** Needs Firebase.
+1. Before step 5 above, turn notifications on for Jordan, Casey and Alex, and lock their phones.
+2. When Sam taps Set the date, expect a push on each locked phone, and none on Sam's. Expect Jordan's to read the day and 9 PM on Eastern.
+3. Tap Casey's push. Expect the event, with RSVP unanswered (she was asked). Jordan and Riley are Going.
+4. Open the bell as each friend. Expect a "day picked" row.
+5. When Sam made the poll, each friend should have had a "new poll" push with Vote.
+
+**4. The smallest phone's grid.**
+1. On the smallest phone you have (an iPhone SE or a small Android phone), make a poll of 5 days. Have all six friends vote differently.
+2. Open See everyone's answers. Expect seven names down the side, five days across, and no sideways scroll.
+3. Turn text to its largest in the phone's Settings and open it again. Expect names to shrink together, none to read "S…", and no scroll sideways.
+
+**5. A poll of 1 day, and a sixth.**
+1. In Start a poll, add one day. Expect Send poll off, with "Add a name and at least 2 days. You can offer up to 5."
+2. Add days to 5. Expect the Add tile to go.
+3. Remove one. Expect the Add tile back.
+
+**6. The date picker, on both platforms.**
+1. On an iPhone, tap Add. Expect the phone's own wheels, opening from today on, no day in the past. Close them and expect the day showing to be added.
+2. On an Android phone, tap Add. Expect Material's calendar, starting today, with past days greyed. Tap OK and expect the day added.
+3. Tap Add again. Expect it to open on the day after the last one offered.
+4. Pick a day already offered. Expect it offered once.
 
 ## Where the next sprint picks up

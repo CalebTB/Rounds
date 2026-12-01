@@ -122,14 +122,33 @@ class EventPage extends StatelessWidget {
                 ),
               ),
               rising(2, EventDetails(view: view, when: when)),
-              rising(
-                3,
-                poll != null ? PollSection(view: poll) : _eventBody(cancelled),
-              ),
+              rising(3, _body(poll, cancelled)),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  /// The poll's choices, or the event's own part. When the host's pick
+  /// lands, the choices fade out over `durationFast` in place while Who's
+  /// coming rises in after them (Motion 22, "the choices give way to
+  /// Who's coming"): both are laid over each other from the top for that
+  /// moment, so the page doesn't drop to a gap first.
+  Widget _body(PollView? poll, bool cancelled) {
+    final plan = MotionPlan.fade;
+    return KeptSwitcher(
+      duration: plan.duration,
+      switchInCurve: plan.curve,
+      switchOutCurve: plan.curve,
+      layoutBuilder: (current, previous) => Stack(
+        alignment: Alignment.topCenter,
+        children: [...previous, ?current],
+      ),
+      child: KeyedSubtree(
+        key: ValueKey(poll != null),
+        child: poll != null ? PollSection(view: poll) : _eventBody(cancelled),
+      ),
     );
   }
 

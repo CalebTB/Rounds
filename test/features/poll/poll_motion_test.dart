@@ -129,6 +129,55 @@ void main() {
     expect(onEvent(find.byType(EventPage)), findsOneWidget);
   });
 
+  testWidgets('the choices give way to Who\'s coming in place: the poll\'s '
+      'section fades out over Who\'s coming, laid from the top, so the page '
+      'never drops to a gap first', (tester) async {
+    final (:world, :id) = samsPoll(sam);
+    await world.pump(tester);
+    await openEvent(tester, id);
+
+    await setTheDate(tester);
+    final section = onEvent(find.byType(PollVoteCard));
+    expect(section, findsOneWidget);
+    expect(onEvent(find.byType(WhosComingCard)), findsOneWidget);
+    final top = tester.getTopLeft(section).dy;
+    expect(
+      tester.getTopLeft(onEvent(find.byType(WhosComingCard))).dy,
+      lessThanOrEqualTo(top + 1),
+    );
+
+    await tester.pumpAndSettle();
+    expect(onEvent(find.byType(PollVoteCard)), findsNothing);
+    expect(onEvent(find.byType(WhosComingCard)), findsOneWidget);
+  });
+
+  testWidgets('a pick whose read back fails leaves the poll showing, and a '
+      'later read swaps with the plain crossfade, not Motion 22', (
+    tester,
+  ) async {
+    final (:world, :id) = samsPoll(sam);
+    await world.pump(tester);
+    await openEvent(tester, id);
+
+    world.events.eventError = Exception('no connection');
+    await setTheDate(tester);
+    await tester.pumpAndSettle();
+    expect(onEvent(find.text(strings.pollPickingChip)), findsOneWidget);
+
+    world.events.eventError = null;
+    // Back to the top, where Pick was scrolled from, so the pull refreshes.
+    await tester.fling(
+      onEvent(find.byType(Scrollable)).first,
+      const Offset(0, 3000),
+      3000,
+    );
+    await tester.pumpAndSettle();
+    await pullDown(tester);
+    expect(await crossfades(tester), isTrue);
+    await tester.pumpAndSettle();
+    expect(onEvent(find.text('Sat, Dec 5 · 7 PM')), findsOneWidget);
+  });
+
   testWidgets('on a friend\'s phone the page swaps with the fast crossfade '
       'the next time it loads, with no rise', (tester) async {
     final (:world, :id) = samsPoll(alex);

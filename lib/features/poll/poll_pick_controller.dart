@@ -82,6 +82,15 @@ class PollPickController extends Notifier<PollPick> {
       state = PollPick(sending: optionId, picked: true);
       if (groupId != null) ref.invalidate(upcomingEventsProvider(groupId));
       ref.invalidate(eventDetailProvider(eventId));
+      // Motion 22 plays on the read that follows the pick. If that read
+      // fails, the page stays the poll until a later read, which then
+      // swaps with the plain crossfade, as on a friend's phone, rather
+      // than playing the pick's motion long after the sheet closed.
+      try {
+        await ref.read(eventDetailProvider(eventId).future);
+      } on Object {
+        if (ref.mounted) state = const PollPick();
+      }
       return const PickLanded();
     } on EventsFailure catch (failure) {
       if (ref.mounted) state = const PollPick();
