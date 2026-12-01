@@ -4539,6 +4539,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It’s {name}’s birthday today.'**
   String inboxBirthday(String name);
+
+  /// Member profile's Block and Report confirmations: the ghost button that closes the sheet without blocking or reporting (MvpMemberBlock). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get memberCancel;
 }
 
 class _AppLocalizationsDelegate

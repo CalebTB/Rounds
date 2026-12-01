@@ -4965,5 +4965,9 @@
         "example": "Priya"
       }
     }
+  },
+  "memberCancel": "Cancel",
+  "@memberCancel": {
+    "description": "Member profile's Block and Report confirmations: the ghost button that closes the sheet without blocking or reporting (MvpMemberBlock). Sprint 8."
   }
 }
