@@ -90,12 +90,12 @@ Made while building, each to keep or change:
 11. **Home's birthday row isn't one of Coming up's two events;** it's an extra row, after any polls and the events on or before its day. It shows only when the group has something coming up, so a new group and "No plans yet" don't show it.
 12. **The birthday push and its bell row open Crew,** not the person's profile, which is safe once they've left. From Home the bell's row goes to Crew and leaves Home at Home behind it.
 13. **A removed person lands on Join or start a group, with no message.** The same happens when a read of the group is refused on Crew or Home, for a phone that missed the live change.
-14. **While someone is blocked, their More menu shows Report only;** they can still be reported. Unblock is in the banner, as `MvpMemberBlocked` draws it. A block that works shows no toast; the banner is the confirmation. The banner opens and folds with the shared `Unfold`; no motion board covers it.
+14. **While someone is blocked, their More menu shows Report only;** they can still be reported. Unblock is in the banner, as `MvpMemberBlocked` draws it, and the Block sheet's last sentence points there: "You can unblock from Jordan's profile any time." where `MvpMemberBlock` says "from this menu" (Caleb, Dec 1). A block that works shows no toast; the banner is the confirmation. The banner opens and folds with the shared `Unfold`; no motion board covers it.
 15. **`resolve_report` is for the dashboard only:** `dismiss`, or `remove_member`, which acts on the reported person's group if the reporter is or was in it. It can't remove the owner (RD022).
 16. **`birthday_reminders_on()`** reads your own switch, as `inbox_seen_at()` does, since nobody can select the column.
 17. **Birthdays on Crew:** the soonest is sunny, and a tie keeps both sunny. The strip is laid out as if "Tomorrow" always showed, so it doesn't change shape from day to day; at large text the cards stack one per row. The countdowns move when the phone's day turns.
 18. **Make a new code sits on its own centred line** with a 44-point reach, under the footnote, where the board puts it inline at the footnote's end. Its type, colour and underline are the board's.
-19. **Remove, Transfer and Leave** close their sheet, then send, with no working state on the screen. A second tap meanwhile is ignored. Rename shows its work on Save.
+19. **Group settings shows a change's work on its row** (Caleb, Dec 1: "sure"). Remove, Transfer and Leave close their sheet, then send. While a change is on its way, that member's Remove reads "Removing" with the loader; Group name, Group photo and Transfer ownership show the loader in place of the chevron; a member's Leave group shows it at the row's end and ignores a tap. A toast's Retry shows it the same way. One change goes at a time; another tap meanwhile is ignored. No board draws it; the Loading README's in-place loader is the nearest.
 20. **The photo mark's spoken label** says "Add a group photo" or "Change the group photo", as the two boards label it.
 21. **Every sheet keeps its close button** (Sprint 0), including Block's and Make a new code's, which the boards draw without one.
 22. **A birthday row stays in the bell** after its reader leaves the group. It has no event and shows only a first name.
@@ -104,12 +104,19 @@ Made while building, each to keep or change:
 25. **Make a new code that times out** keeps the old code on screen, with a toast whose Retry makes another; the server may already have made one.
 26. **A member's profile waits for the group and the block check** before showing; your own skips the check.
 
+Answered by Caleb on Dec 1, after the build:
+
+- **The Block sheet's words** point at the banner (decision 14). **Removing someone ends the invite code** (decision 5): kept. **Make a new code on its own line** (decision 18): kept. **The working state** (decision 19): added. **The server function names:** all approved.
+- **Long words in shared titles, fixed now:** a word wider than its line shrinks the title rather than break (`WidestWordFits`) in `EmptyState` and `ErrorState`'s headings, a setting row's `AppListRow` title, and `AppSheetPanel`'s title. A thing's row title still ends in "…". The size tests' exemptions for those words went stale and came out: "anymore" (member), "Transfer ownership" (Group settings' row and sheet), and the event titles in the cancel sheet and the host's and a member's More menus (Sprint 5's). The line under a sheet's title keeps its exemption.
+
 ## Names added or changed
 
 - **Tables** (already in `docs/names.json`): `blocks`, `reports`. `groups` gains `photo_url`, `profiles` gains `birthday_reminders`, `reports` has `resolution`.
 - **Server functions,** each in `docs/names.json`:
-  - called by the app, **approved by Caleb on Dec 1:** `rename_group`, `remove_member`, `leave_group`, `transfer_ownership`, `replace_group_invite`, `set_group_photo`;
-  - awaiting Caleb's approval: `birthday_reminders_on`, `is_group_owner`, `shares_group_with`, `group_photo_group_id`, `remove_from_group`, `resolve_report`, `queue_birthday_pushes`.
+  - called by the app: `rename_group`, `remove_member`, `leave_group`, `transfer_ownership`, `replace_group_invite`, `set_group_photo`;
+  - for Sprint 11's Settings: `birthday_reminders_on`;
+  - helpers and owner-only: `is_group_owner`, `shares_group_with`, `group_photo_group_id`, `remove_from_group`, `resolve_report`, `queue_birthday_pushes`.
+  - All thirteen **approved by Caleb on Dec 1.**
 - **Notification kind:** `birthday`.
 - **Storage bucket:** `group-photos`.
 - **Routes:** `/crew/manage` (Group settings) and `/crew/member/<id>` (Member profile).
@@ -127,11 +134,8 @@ Made while building, each to keep or change:
 
 ## Known bugs and rough edges
 
-- **The Block sheet's words are wrong.** "You can unblock from this menu any time", but Unblock is in the banner and the menu shows Report only while someone is blocked. Change the words, or add Unblock to the menu (Caleb).
 - **No push of a birthday has reached a phone.** Firebase, the Apple key and `send-push`'s deploy are still Caleb's (Sprint 6). The job runs on live and writes the bell's rows.
 - **`send-push`'s tests have never run under Deno;** they pass under node through a shim.
-- **Long words at the largest text on the 320-point phone** are size-test exemptions, measured and failing once stale: "anymore" in the shared `EmptyState` title, and "ownership" in an `AppListRow` title and the Transfer sheet's title. The fix is shared: shrink a too-wide word in those titles, as `WidestWordFits` does.
-- **No working state** while a photo uploads or a remove, transfer or leave is sending (decision 19).
 - **Group settings and Crew have no offline banner;** a change made offline comes back as a problem toast with Retry.
 - **Crew's "just you" spacing** above the empty state wasn't compared with `MvpCrewSolo` on a render. Check by eye.
 - **`crew_skeleton.dart` carries about 40 lines of point measurements** in its comments, which go stale when a token changes.
@@ -160,7 +164,7 @@ In `docs/sprints/sprint-8-phone-steps.md`: one step per line above, then the bir
 
 ## Checks, Dec 1
 
-- `flutter test`, without the per-time-zone and local-stack tests: 3,706 passed, 8 skipped.
+- `flutter test`, without the per-time-zone and local-stack tests: 3,711 passed, 8 skipped (after Caleb's answers; 3,706 before).
 - Sprint 8's local-stack test: 6 passed on a fresh reset (and again on Dec 1 to rebuild the local data).
 - `supabase test db`: 2,140 passed (304 new). `db lint` and the security advisors are clean.
 - `/rls-audit` passes.

@@ -9,6 +9,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
+import 'manage_controller.dart';
 import 'manage_flows.dart';
 import 'manage_member_body.dart';
 import 'manage_owner_body.dart';
@@ -99,12 +100,18 @@ class _ManageBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ManageFlows flows() => ManageFlows(context, ref, group: group);
+    final work = ref.watch(manageControllerProvider);
     if (group.ownerId != personId) {
-      return ManageMemberBody(group: group, onLeave: () => flows().leave());
+      return ManageMemberBody(
+        group: group,
+        leaving: work?.job == ManageJob.leave,
+        onLeave: () => flows().leave(),
+      );
     }
     return ManageOwnerBody(
       group: group,
       personId: personId,
+      work: work,
       onRename: () => flows().rename(),
       onPhoto: () => flows().changePhoto(),
       onTransfer: () => flows().transfer(personId),

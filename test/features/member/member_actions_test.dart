@@ -109,7 +109,7 @@ void main() {
         inSheet(
           'You won’t see Jordan’s chat messages, and Jordan isn’t told. You '
           'both stay in The Usuals and still see the same events. You can '
-          'unblock from this menu any time.',
+          'unblock from Jordan’s profile any time.',
         ),
         findsOneWidget,
       );

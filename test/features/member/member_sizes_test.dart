@@ -193,19 +193,9 @@ void main() {
           tester,
           onMember(find.text(strings.memberGoneMessage)),
         );
-        expectNoBrokenWords(
-          tester,
-          // EmptyState draws its `title-2` heading as plain text, and
-          // "anymore" at the largest text is wider than all the room it
-          // gives on the smallest phone. It should shrink to fit, as
-          // `WidestWordFits` does elsewhere: a change to the shared
-          // EmptyState, asked for in Sprint 8's hand-off. Once it shrinks,
-          // this goes stale and fails, and comes out.
-          widerThanBox: {
-            if (phone == smallestPhone && scale == largestTextScale)
-              strings.memberGoneTitle,
-          },
-        );
+        // "anymore" at the largest text on the smallest phone shrinks the
+        // heading rather than break (`EmptyState`).
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 

@@ -15,11 +15,16 @@ import 'manage_outcome.dart';
 /// One of Group settings' changes on its way.
 enum ManageJob { rename, photo, remove, transfer, leave }
 
+/// The change on its way, and for a Remove, whose: the screen shows its
+/// work on that row (Caleb, Dec 1).
+typedef ManageWork = ({ManageJob job, String? memberId});
+
 /// Group settings' changes (set 6 build notes): the owner's rename, group
 /// photo, Remove and Transfer ownership, and a member's Leave, through the
 /// crew repository and the group photo store. Its state is the change on
 /// its way, or null; one goes at a time, and another asked for meanwhile
-/// comes back [ManageOutcome.busy].
+/// comes back [ManageOutcome.busy]. Group settings watches it to show the
+/// change's work on its row, Retry's included.
 ///
 /// Each gives up after `LoadingTiming.giveUpAfter`. When a change goes
 /// through, or the server's refusal says the screen is out of date (the
@@ -31,9 +36,9 @@ enum ManageJob { rename, photo, remove, transfer, leave }
 ///
 /// It lives as long as the app, so a toast's Retry still works after the
 /// screen has gone.
-class ManageController extends Notifier<ManageJob?> {
+class ManageController extends Notifier<ManageWork?> {
   @override
-  ManageJob? build() => null;
+  ManageWork? build() => null;
 
   /// Renames the group to [name]; the server trims it.
   Future<ManageOutcome> rename(String groupId, String name) => _run(
@@ -82,6 +87,7 @@ class ManageController extends Notifier<ManageJob?> {
     ManageJob.remove,
     groupId,
     (crew) => crew.removeMember(groupId, memberId),
+    memberId: memberId,
   );
 
   /// Makes [newOwnerId] the owner; the caller stays in as a member.
@@ -127,12 +133,13 @@ class ManageController extends Notifier<ManageJob?> {
     String groupId,
     Future<void> Function(CrewRepository crew) change, {
     bool rereadsWhenDone = true,
+    String? memberId,
   }) async {
     if (state != null) return ManageOutcome.busy;
     // Read before the wait, as the person may leave the screen meanwhile.
     final crew = ref.read(crewRepositoryProvider);
     final gate = ref.read(setupGateProvider.notifier);
-    state = job;
+    state = (job: job, memberId: memberId);
     ManageOutcome outcome;
     try {
       await change(crew).timeout(LoadingTiming.giveUpAfter);
@@ -154,6 +161,5 @@ class ManageController extends Notifier<ManageJob?> {
 }
 
 /// Group settings' changes.
-final manageControllerProvider = NotifierProvider<ManageController, ManageJob?>(
-  ManageController.new,
-);
+final manageControllerProvider =
+    NotifierProvider<ManageController, ManageWork?>(ManageController.new);

@@ -4,6 +4,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'manage_row_icon.dart';
+import 'manage_working.dart';
 
 /// A member's Leave group row (MvpManageMember): the leave icon on its
 /// `bg` tile and "Leave group" in `body`, both in `danger`, no chevron, at
@@ -11,17 +12,21 @@ import 'manage_row_icon.dart';
 ///
 /// The board leads it with its icon, where the ListRow README's
 /// destructive row has none, so it is laid out here as an `AppListRow`
-/// lays out a row with an icon tile.
+/// lays out a row with an icon tile. While the leave is on its way, the
+/// loader sits at its end and a tap does nothing (Caleb, Dec 1).
 class ManageLeaveRow extends StatelessWidget {
-  const ManageLeaveRow({super.key, required this.onTap});
+  const ManageLeaveRow({super.key, required this.onTap, this.leaving = false});
 
   final VoidCallback onTap;
+
+  /// Whether the leave is on its way.
+  final bool leaving;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return Pressable(
-      onTap: onTap,
+      onTap: leaving ? null : onTap,
       child: RowHairline(
         hasLeading: true,
         child: ConstrainedBox(
@@ -41,6 +46,7 @@ class ManageLeaveRow extends StatelessWidget {
                     style: AppTextStyles.body.copyWith(color: c.danger),
                   ),
                 ),
+                if (leaving) const ManageWorking(),
               ],
             ),
           ),

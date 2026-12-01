@@ -3012,7 +3012,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String memberBlockMessage(String name, String groupName) {
-    return 'You won’t see $name’s chat messages, and $name isn’t told. You both stay in $groupName and still see the same events. You can unblock from this menu any time.';
+    return 'You won’t see $name’s chat messages, and $name isn’t told. You both stay in $groupName and still see the same events. You can unblock from $name’s profile any time.';
   }
 
   @override
@@ -3126,6 +3126,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageRemove => 'Remove';
+
+  @override
+  String get manageRemoving => 'Removing';
 
   @override
   String manageRemoveLabel(String name) {

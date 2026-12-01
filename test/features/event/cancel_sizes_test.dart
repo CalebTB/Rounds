@@ -13,7 +13,6 @@ import 'package:rounds/features/events/event_card.dart';
 import '../../support/app_harness.dart';
 import '../../support/reachable.dart';
 import '../../support/real_font.dart';
-import 'event_sizes_test.dart' show sheetRoom, widerThanTheirBox;
 import 'event_test_kit.dart';
 
 const title = 'Friendsgiving potluck and games';
@@ -53,16 +52,7 @@ void main() {
         );
         await expectReachable(tester, inSheet(strings.eventCancelConfirm));
         await expectReachable(tester, inSheet(strings.eventCancelKeep));
-        expectNoBrokenWords(
-          tester,
-          within: sheet,
-          // "Friendsgiving" at the largest text on the smallest phone is
-          // wider than all the room a sheet's title has, as on the More
-          // menu (event_sizes_test.dart).
-          widerThanBox: widerThanTheirBox(tester, {
-            inSheet(strings.eventCancelTitle(title)): sheetRoom(phone),
-          }),
-        );
+        expectNoBrokenWords(tester, within: sheet);
         expect(tester.takeException(), isNull);
       });
 

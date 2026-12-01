@@ -4168,10 +4168,10 @@ abstract class AppLocalizations {
   /// **'Block {name}?'**
   String memberBlockTitle(String name);
 
-  /// Block confirmation: the sheet's words (MvpMemberBlock). Sprint 8.
+  /// Block confirmation: the sheet's words (MvpMemberBlock). The last sentence points at the Unblock banner on their profile (MvpMemberBlocked), not the menu, which shows only Report while they are blocked (Caleb, Dec 1). Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'You won’t see {name}’s chat messages, and {name} isn’t told. You both stay in {groupName} and still see the same events. You can unblock from this menu any time.'**
+  /// **'You won’t see {name}’s chat messages, and {name} isn’t told. You both stay in {groupName} and still see the same events. You can unblock from {name}’s profile any time.'**
   String memberBlockMessage(String name, String groupName);
 
   /// Member profile, blocked: the banner's title (MvpMemberBlocked). Sprint 8.
@@ -4341,6 +4341,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get manageRemove;
+
+  /// Manage group, owner: the Remove button's working label while that member's removal is on its way. No board draws it (Caleb, Dec 1: Group settings shows its work). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing'**
+  String get manageRemoving;
 
   /// Manage group, owner: what a screen reader says for a member's Remove button, and the Remove sheet's button (MvpManageRemove). Sprint 8.
   ///

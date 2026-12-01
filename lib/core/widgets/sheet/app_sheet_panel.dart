@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
+import '../layout/widest_word_fits.dart';
 import '../button/app_icon_button.dart';
 import '../icons/app_icons.dart';
 
@@ -102,10 +103,17 @@ class AppSheetPanel extends StatelessWidget {
                                     children: [
                                       Semantics(
                                         header: true,
-                                        child: Text(
-                                          title,
-                                          style: AppTextStyles.headline
-                                              .copyWith(color: c.text),
+                                        // A word wider than the room
+                                        // beside the close button, as
+                                        // "ownership" is at the largest
+                                        // text on a small phone, shrinks
+                                        // the title rather than break.
+                                        child: WidestWordFits(
+                                          child: Text(
+                                            title,
+                                            style: AppTextStyles.headline
+                                                .copyWith(color: c.text),
+                                          ),
                                         ),
                                       ),
                                       if (note != null)

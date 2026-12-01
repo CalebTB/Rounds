@@ -104,19 +104,7 @@ void main() {
           );
         }
         await expectReachable(tester, removeButton('Taylor'), whole: true);
-        expectNoBrokenWords(
-          tester,
-          // "ownership" at the largest text on the smallest phone is wider
-          // than all the room a row with a chevron gives its title.
-          widerThanBox: widerThanTheirBox(tester, {
-            find.descendant(
-              of: manageRow(strings.manageTransfer),
-              matching: find.text(strings.manageTransfer),
-            ): chevronRowRoom(
-              phone,
-            ),
-          }),
-        );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 
@@ -164,18 +152,7 @@ void main() {
           sheetButton(strings.topBarCancel),
           whole: true,
         );
-        expectNoBrokenWords(
-          tester,
-          within: find.byType(AppSheetPanel),
-          // A title word wider than all the room beside the sheet's close
-          // button, as "ownership" is at the largest text on the smallest
-          // phone (as Cancel event's sheet, cancel_sizes_test.dart).
-          widerThanBox: sheetTitleWider(
-            tester,
-            phone,
-            strings.manageRemoveTitle('Jordan'),
-          ),
-        );
+        expectNoBrokenWords(tester, within: find.byType(AppSheetPanel));
         expect(tester.takeException(), isNull);
       });
 
@@ -193,18 +170,7 @@ void main() {
           sheetButton(strings.manageLeave),
           whole: true,
         );
-        expectNoBrokenWords(
-          tester,
-          within: find.byType(AppSheetPanel),
-          // A title word wider than all the room beside the sheet's close
-          // button, as "ownership" is at the largest text on the smallest
-          // phone (as Cancel event's sheet, cancel_sizes_test.dart).
-          widerThanBox: sheetTitleWider(
-            tester,
-            phone,
-            strings.manageLeaveTitle('The Usuals'),
-          ),
-        );
+        expectNoBrokenWords(tester, within: find.byType(AppSheetPanel));
         expect(tester.takeException(), isNull);
       });
 
@@ -236,14 +202,7 @@ void main() {
           sheetButton(strings.manageTransferTo('Jordan')),
           whole: true,
         );
-        expectNoBrokenWords(
-          tester,
-          within: find.byType(AppSheetPanel),
-          // A title word wider than all the room beside the sheet's close
-          // button, as "ownership" is at the largest text on the smallest
-          // phone (as Cancel event's sheet, cancel_sizes_test.dart).
-          widerThanBox: sheetTitleWider(tester, phone, strings.manageTransfer),
-        );
+        expectNoBrokenWords(tester, within: find.byType(AppSheetPanel));
         expect(tester.takeException(), isNull);
       });
 
@@ -258,18 +217,7 @@ void main() {
           whole: true,
           tappable: false,
         );
-        expectNoBrokenWords(
-          tester,
-          within: find.byType(AppSheetPanel),
-          // A title word wider than all the room beside the sheet's close
-          // button, as "ownership" is at the largest text on the smallest
-          // phone (as Cancel event's sheet, cancel_sizes_test.dart).
-          widerThanBox: sheetTitleWider(
-            tester,
-            phone,
-            strings.manageRenameTitle,
-          ),
-        );
+        expectNoBrokenWords(tester, within: find.byType(AppSheetPanel));
         expect(tester.takeException(), isNull);
       });
 

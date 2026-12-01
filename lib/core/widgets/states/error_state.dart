@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
+import '../layout/widest_word_fits.dart';
 import '../brand/circles_apart.dart';
 import '../button/app_button.dart';
 import '../button/button_tone.dart';
@@ -94,10 +95,14 @@ class ErrorState extends StatelessWidget {
           ),
           Semantics(
             header: true,
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.title2.copyWith(color: c.text),
+            // A word wider than the line, as "anymore" is at the largest
+            // text on a small phone, shrinks the heading rather than break.
+            child: WidestWordFits(
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.title2.copyWith(color: c.text),
+              ),
             ),
           ),
           // At most about 30 characters wide (EmptyState README).
@@ -171,9 +176,11 @@ class ErrorSectionRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  title,
-                  style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+                WidestWordFits(
+                  child: Text(
+                    title,
+                    style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+                  ),
                 ),
                 Text(
                   message,

@@ -4566,9 +4566,9 @@
       }
     }
   },
-  "memberBlockMessage": "You won’t see {name}’s chat messages, and {name} isn’t told. You both stay in {groupName} and still see the same events. You can unblock from this menu any time.",
+  "memberBlockMessage": "You won’t see {name}’s chat messages, and {name} isn’t told. You both stay in {groupName} and still see the same events. You can unblock from {name}’s profile any time.",
   "@memberBlockMessage": {
-    "description": "Block confirmation: the sheet's words (MvpMemberBlock). Sprint 8.",
+    "description": "Block confirmation: the sheet's words (MvpMemberBlock). The last sentence points at the Unblock banner on their profile (MvpMemberBlocked), not the menu, which shows only Report while they are blocked (Caleb, Dec 1). Sprint 8.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -4741,6 +4741,10 @@
   "manageRemove": "Remove",
   "@manageRemove": {
     "description": "Manage group, owner: the small button on each member's row (MvpManage). Sprint 8."
+  },
+  "manageRemoving": "Removing",
+  "@manageRemoving": {
+    "description": "Manage group, owner: the Remove button's working label while that member's removal is on its way. No board draws it (Caleb, Dec 1: Group settings shows its work). Sprint 8."
   },
   "manageRemoveLabel": "Remove {name}",
   "@manageRemoveLabel": {

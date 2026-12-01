@@ -9,17 +9,22 @@ import '../crew/crew_group.dart';
 /// 9", and at the end the owner's Owner tag or, on everyone else, a small
 /// `fill` Remove, heard as "Remove Tess".
 ///
-/// The row itself goes nowhere: it has a button (ListRow README).
+/// The row itself goes nowhere: it has a button (ListRow README). While
+/// their removal is on its way, Remove reads "Removing" with the loader.
 class ManageMemberRow extends StatelessWidget {
   const ManageMemberRow({
     super.key,
     required this.member,
     required this.isYou,
+    this.removing = false,
     required this.onRemove,
   });
 
   final CrewMember member;
   final bool isYou;
+
+  /// Whether their removal is on its way.
+  final bool removing;
 
   /// Removes them, after asking. Unused on the owner's row.
   final VoidCallback onRemove;
@@ -51,6 +56,8 @@ class ManageMemberRow extends StatelessWidget {
                 size: AppButtonSize.small,
                 tone: AppButtonTone.secondary,
                 onPressed: onRemove,
+                loading: removing,
+                loadingLabel: strings.manageRemoving,
               ),
             ),
     );

@@ -17,10 +17,14 @@ class ManageMemberBody extends StatelessWidget {
   const ManageMemberBody({
     super.key,
     required this.group,
+    this.leaving = false,
     required this.onLeave,
   });
 
   final CrewGroup group;
+
+  /// Whether the leave is on its way: the row shows it.
+  final bool leaving;
   final VoidCallback onLeave;
 
   @override
@@ -79,7 +83,9 @@ class ManageMemberBody extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.space5),
                     child: AppListGroup(
-                      children: [ManageLeaveRow(onTap: onLeave)],
+                      children: [
+                        ManageLeaveRow(onTap: onLeave, leaving: leaving),
+                      ],
                     ),
                   ),
                 ],

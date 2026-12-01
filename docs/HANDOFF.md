@@ -15,12 +15,12 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - a removed person's open app moving to Join or start a group;
     - the birthday push at 09:00 and its bell row.
 
-    `docs/sprints/sprint-8.md` has the details and its 26 decisions (5 to 26 waiting on Caleb). The steps on real phones are in `docs/sprints/sprint-8-phone-steps.md`.
+    `docs/sprints/sprint-8.md` has the details and its 26 decisions. Caleb answered 5, 14, 18 and 19 and approved the names on Dec 1; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-8-phone-steps.md`.
   - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6).
   - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 8's migrations (pushed Dec 1, each after a dry run). Pushing from an agent needs `--yes`, and only on Caleb's word.
 - **Current sprint:** Sprint 8, waiting on Caleb. Its last run, Dec 1:
   - **Database:** `supabase test db` 2,140 (304 new); `db lint` and the security advisors clean; `/rls-audit` passes.
-  - **Flutter:** the whole suite but `system_tz` and the local-stack files: 3,706 passed, 8 skipped. Sprint 8's local-stack test: 6 passed.
+  - **Flutter:** the whole suite but `system_tz` and the local-stack files: 3,711 passed, 8 skipped. Sprint 8's local-stack test: 6 passed.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
   - **Design checks:** no must-fix on any screen. Two should-fixes were fixed: the bell's birthday row and the photo mark's label.
   - **Not yet:** real phones, a real push, `send-push` under Deno.
@@ -31,8 +31,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 1. **Caleb's part on paper:**
    - merge PR 13;
-   - answer Sprint 8's decisions 5 to 26 and the Block sheet's words (below);
-   - approve Sprint 8's seven server function names still waiting (the note's "Names added or changed");
+   - answer Sprint 8's decisions still open (below);
    - Sprint 7's decisions 6 to 29 and its six names, and Sprint 6's decisions 7 to 26 and its 17 names, are still open too.
 2. **Real phones:** with everything on live, run Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8.
 3. **Pushes for real:** make the Firebase project and the Apple push key, set the secrets and deploy `send-push` (its README), then run Sprint 6's Part B, Sprint 7's step 3 and Sprint 8's step 7.
@@ -43,12 +42,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 From Sprint 8 (each is in `docs/sprints/sprint-8.md`):
 
-- **Decisions 5 to 26** were made while building, each to keep or change.
-- **The Block sheet** says "You can unblock from this menu any time", but Unblock is in the banner, and the menu shows only Report while someone is blocked (decision 14). Change the words, or add Unblock to the menu?
-- **Removing someone ends the group's invite code** (decision 5), so the rest of the group needs a new code to invite anyone. Fine?
-- **Make a new code** sits on its own line for its 44-point reach, where the board puts it inline (decision 18). Fine?
-- **Long words at the largest text:** "anymore" and "ownership" are size-test exemptions in the shared `EmptyState`, `AppListRow` and sheet titles. Fix them in the shared components now, or when the next screen needs it?
-- **No working state** for a photo upload, a remove, a transfer or a leave (decision 19). Add one?
+- **Decisions 6 to 13, 15 to 17 and 20 to 26** were made while building, each to keep or change. Caleb answered 5, 14, 18 and 19 on Dec 1 (the note's "Answered by Caleb").
 
 From Sprint 7 (each is in `docs/sprints/sprint-7.md`):
 
@@ -273,6 +267,8 @@ From Sprint 8: decisions 1 to 26 in `docs/sprints/sprint-8.md`. The ones a later
 - **Photos:** pick through `PhotoPicker` (`lib/core/photos/`), store through `GroupPhotoStore`; `groups.photo_url` holds a path in the private `group-photos` bucket, read through a signed link (`groupPhotoLinkProvider`). Sprint 11's profile photos can follow the same shape.
 - **The birthday push** is written by `queue_birthday_pushes` on `pg_cron` every 15 minutes, at 09:00 in each recipient's zone, skipping anyone with `birthday_reminders` off. Sprint 11's Settings switches that column; `birthday_reminders_on()` reads it.
 - **New errors:** RD021 `not_owner`, RD022 `owner_must_transfer`, RD023 `member_not_found`, RD024 `photo_not_found`, RD025 `report_not_found`, RD026 `report_resolved`. The next free code is RD027.
+- **A too-wide word shrinks a shared title rather than break** (Caleb, Dec 1): `EmptyState` and `ErrorState`'s headings, a setting row's `AppListRow` title and `AppSheetPanel`'s title go through `WidestWordFits`. A size test no longer needs an exemption for those; a thing's row title still ends in "…".
+- **Group settings' working state** watches `manageControllerProvider` (a `ManageWork`: the job, and the member for a Remove) and shows `ManageWorking` on the row.
 - **Shared from Sprint 8:** `GroupMark` and `GroupCard`'s `mark`, `DateTileState.birthday`, `AppTileGrid`'s `columns`, `NextBirthday` and `upcomingBirthdays`, `AppIcons.block`, `flag`, `camera`, `leave` and `settings`. The test harness takes `blocks`, `reports`, `photoPicker` and `groupPhotos`.
 - **The local data:** a reset leaves only the seven accounts. Sprint 8's local-stack test, run on a fresh reset, leaves Sam owning The Usuals with Jordan and Taylor, Game night on Jan 15, and Alex in no group: a good place to try the app on the simulator.
 
@@ -290,10 +286,12 @@ Decisions to carry back, so the docs and the repo agree:
 - **Spec, data model (Sprint 8):** `reports.resolution`; `profiles.birthday_reminders`; `groups.photo_url` holds a storage path; the `group-photos` bucket; the notification kind `birthday`.
 - **Build notes, set 6:** the blocked menu shows Report only (14); your own row opens nothing until Sprint 11 (7); the birthday strip's sunny tile and ties (17).
 - **Design system, from Sprint 8:**
-  - `MvpMemberBlock`'s words name the menu for Unblock, where `MvpMemberBlocked` puts it in the banner (the open question);
+  - `MvpMemberBlock`'s last sentence: the build says "You can unblock from Jordan's profile any time.", pointing at `MvpMemberBlocked`'s banner, not the menu (Caleb, Dec 1);
+  - EmptyState, ListRow and Sheet READMEs: a word wider than its line shrinks the title rather than break (Caleb, Dec 1);
+  - Group settings' working state: "Removing" on Remove, the loader in place of a row's chevron (19);
   - `MvpManageRemove` and `MvpManageLeave` mention chats and money, which don't exist yet (6);
   - `MvpCrewInviteNew`'s inline link, against a 44-point reach (18);
-  - no board draws the Report sheet, the rename sheet, the Transfer button before a pick, the banner's fold, or a working state for Group settings (8, 14, 19);
+  - no board draws the Report sheet, the rename sheet, the Transfer button before a pick, or the banner's fold (8, 14);
   - the Block and Make a new code sheets have no close button on their boards (21).
 
 - **Sprint plan, Sprint 7 (Sprint 7's note):**
