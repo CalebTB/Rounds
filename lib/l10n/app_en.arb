@@ -3648,8 +3648,8 @@
   "@notifyNotNow": {
     "description": "Allow notifications: the quiet button under Turn on notifications, which goes to Home without the phone's prompt (MvpNotify; set 1's build notes; Sprint 6)."
   },
-  "pushBannerNow": "now",
-  "@pushBannerNow": {
+  "inAppBannerNow": "now",
+  "@inAppBannerNow": {
     "description": "The in-app push banner: when the push came, at its end (Motion 9, the banner's \"now\"; Sprint 6)."
   }
 }

@@ -3496,7 +3496,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'now'**
-  String get pushBannerNow;
+  String get inAppBannerNow;
 }
 
 class _AppLocalizationsDelegate

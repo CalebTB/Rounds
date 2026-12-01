@@ -92,7 +92,7 @@ class AppPushBanner extends StatelessWidget {
                 underGap: 0,
                 text: ScrollsWhenTaller(child: words),
                 end: Text(
-                  strings.pushBannerNow,
+                  strings.inAppBannerNow,
                   style: AppTextStyles.caption.copyWith(color: c.textMuted),
                 ),
               ),

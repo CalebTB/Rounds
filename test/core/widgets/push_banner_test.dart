@@ -72,7 +72,7 @@ void main() {
 
     expect(find.text(title), findsOneWidget);
     expect(find.text(body), findsOneWidget);
-    expect(find.text(strings.pushBannerNow), findsOneWidget);
+    expect(find.text(strings.inAppBannerNow), findsOneWidget);
     expect(liftOf(tester), closeTo(-MotionAmounts.toastDrop, 0.01));
 
     await tester.pump(AppDurations.durationBase ~/ 2);

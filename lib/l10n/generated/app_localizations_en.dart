@@ -2434,5 +2434,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifyNotNow => 'Not now';
 
   @override
-  String get pushBannerNow => 'now';
+  String get inAppBannerNow => 'now';
 }
