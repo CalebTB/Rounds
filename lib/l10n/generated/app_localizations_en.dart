@@ -3265,4 +3265,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageRenameSaving => 'Saving';
+
+  @override
+  String crewBirthdayYoursLabel(DateTime date, String countdown) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Your birthday, $dateString, $countdown';
+  }
+
+  @override
+  String get inviteNewCodeCancel => 'Cancel';
 }

@@ -1,4 +1,5 @@
-// The Crew tab and Invite to group hold on the smallest, an everyday and
+// The Crew tab, with its birthdays (Sprint 8), and Invite to group, with
+// Make a new code and its sheet, hold on the smallest, an everyday and
 // the largest phone, at the default and the largest text: every word
 // readable and none broken, every button whole, nothing cut short.
 import 'dart:async';
@@ -10,7 +11,9 @@ import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/crew/crew_birthday_card.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
+import 'package:rounds/features/crew/invite_new_code_button.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -54,6 +57,25 @@ void main() {
           onCrew(find.text(strings.crewMemberCount(7))),
         );
         await expectReachable(tester, button(strings.crewInvite), whole: true);
+        await expectReachable(
+          tester,
+          onCrew(find.byType(AppIconButton)),
+          whole: true,
+        );
+        await expectReachable(
+          tester,
+          onCrew(find.text(strings.birthdaysHeading)),
+        );
+        for (final card in onCrew(
+          find.byType(CrewBirthdayCard),
+        ).evaluate().toList()) {
+          await expectReachable(
+            tester,
+            find.byElementPredicate((e) => e == card),
+            whole: true,
+            tappable: false,
+          );
+        }
         await expectReachable(
           tester,
           onCrew(find.text(strings.crewMembersHeading)),
@@ -162,7 +184,9 @@ void main() {
         await pumpToTabs(tester);
         await tester.tap(tabBarLabel(strings.tabCrew));
         await tester.pump();
-        await tester.pump(const Duration(seconds: 1));
+        // Past the quiet start, once the skeleton has faded in.
+        await tester.pump(LoadingTiming.quietFor);
+        await tester.pump(AppDurations.durationSlow);
         expect(tester.takeException(), isNull);
         expect(onCrew(find.byType(SkeletonRow)), findsWidgets);
         expectNoBrokenWords(tester);
@@ -214,6 +238,42 @@ void main() {
         await expectReachable(
           tester,
           onInvite(find.text('Works until Sat, Dec 5.')),
+        );
+        await expectReachable(
+          tester,
+          onInvite(find.byType(InviteNewCodeButton)),
+          whole: true,
+        );
+        expectNoBrokenWords(tester);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('Make a new code? (MvpCrewInviteNew): nothing is clipped '
+          '$where', (tester) async {
+        await pumpApp(
+          tester,
+          auth: FakeAuth.signedInAs(sam),
+          phone: phone,
+          textScale: scale,
+        );
+        await openInvite(tester);
+        await tester.ensureVisible(onInvite(find.byType(InviteNewCodeButton)));
+        await tester.pumpAndSettle();
+        await tester.tap(onInvite(find.byType(InviteNewCodeButton)));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        await expectReachable(tester, find.text(strings.inviteNewCodeTitle));
+        await expectReachable(tester, find.text(strings.inviteNewCodeMessage));
+        await expectReachable(
+          tester,
+          find.widgetWithText(AppButton, strings.inviteNewCodeConfirm).first,
+          whole: true,
+        );
+        await expectReachable(
+          tester,
+          find.widgetWithText(AppButton, strings.inviteNewCodeCancel).first,
+          whole: true,
         );
         expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);

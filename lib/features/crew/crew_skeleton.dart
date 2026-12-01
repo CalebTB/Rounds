@@ -3,17 +3,22 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'crew_birthdays_skeleton.dart';
 import 'crew_invite_button.dart';
 import 'crew_group.dart';
 import 'crew_member_row.dart';
 
 /// The Crew tab while its first load runs (Loading README, Skeleton): the
-/// group card's shape, the "Members" heading as a block, as MvpHomeLoading
-/// draws its headings, and skeleton rows, shown only once the wait passes
-/// the quiet start. Screen readers hear "Loading" once.
+/// group card's shape, the Birthdays strip's (`CrewBirthdaysSkeleton`),
+/// the "Members" heading as a block, as MvpHomeLoading draws its headings,
+/// and skeleton rows, shown only once the wait passes the quiet start.
+/// Screen readers hear "Loading" once. A group of just you lands without
+/// the strip, shorter than its skeleton: the skeleton holds the taller
+/// shape.
 ///
-/// Each row holds the size of a member's row (`CrewMemberRow`, "You"),
-/// with the widest birthday a row can show: a day of two digits in each
+/// Each row holds the size of a friend's row (`CrewMemberRow`), with the
+/// chevron that opens their profile, which leaves the words less room than
+/// your own row has, and "You", with the widest birthday a row can show: a day of two digits in each
 /// month, worded in the phone's own order ("Birthday Mar 28" in the US,
 /// "Birthday 28 Mar" in the UK), the tallest of the twelve. So it wraps
 /// where any member's row wraps at large text sizes, and a row with a
@@ -37,6 +42,9 @@ class CrewSkeleton extends StatelessWidget {
 
   /// A day of two digits that every month has.
   static const _twoDigitDay = 28;
+
+  /// A held row's tap, so it keeps the chevron's room. Never shown.
+  static void _opensNothing() {}
 
   /// You, as the first row lands, born on [month]'s 28th, for the rows'
   /// size: never shown.
@@ -66,6 +74,7 @@ class CrewSkeleton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const QuietStart(child: ExcludeSemantics(child: _Card())),
+                  const CrewBirthdaysSkeleton(),
                   QuietStart(
                     child: ExcludeSemantics(
                       child: AppSectionHeading.skeleton(
@@ -87,6 +96,7 @@ class CrewSkeleton extends StatelessWidget {
                           CrewMemberRow(
                             member: _sample(strings.crewYou, month),
                             isYou: true,
+                            onOpen: _opensNothing,
                           ),
                       ],
                     ),

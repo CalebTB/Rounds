@@ -177,6 +177,17 @@ void main() {
       );
     });
 
+    testWidgets('a birthday: sunny-tint, sunny-ink label, text day (DateTile '
+        'README; MvpHome, MvpCrew)', (tester) async {
+      await expectTone(
+        tester,
+        DateTileState.birthday,
+        ground: colors.sunnyTint,
+        day: colors.text,
+        label: colors.sunnyInk,
+      );
+    });
+
     testWidgets('past, as a cancelled event\'s: fill ground, text-muted day '
         'and label', (tester) async {
       await expectTone(

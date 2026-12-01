@@ -24,7 +24,7 @@ import 'inbox_skeleton.dart';
 /// it into New and Earlier by when it was seen before; there is no
 /// mark-all-read (build notes, set 8). Every row opens what it is about,
 /// the event or its Secret Santa, inside the Home tab, and so does a row's
-/// Reply. The list fills from the server's rows, so it fills with pushes
+/// Reply; a friend's birthday opens the Crew tab. The list fills from the server's rows, so it fills with pushes
 /// off.
 ///
 /// It reads the list (`inboxProvider`) and the group, for each person's
@@ -61,7 +61,15 @@ class InboxScreen extends ConsumerWidget {
       }
     }
 
-    void open(InboxItem item) => unawaited(context.push(item.target.location));
+    // A birthday opens the Crew tab; the rest push over the list.
+    void open(InboxItem item) {
+      final target = item.target;
+      if (target.opensTab) {
+        context.go(target.location);
+      } else {
+        unawaited(context.push(target.location));
+      }
+    }
 
     return AppScreen(
       topBar: AppTopBar.pushed(parentTitle: strings.tabHome, onBack: back),

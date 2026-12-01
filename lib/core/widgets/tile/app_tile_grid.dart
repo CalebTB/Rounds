@@ -18,6 +18,8 @@ import '../../theme/theme.dart';
 /// a choice stacks its options (`ChoiceTrack`).
 ///
 /// [tiles] are pick tiles (`AppPersonTile`) or plain ones (`AppLinkTile`).
+/// With [columns] 3 it is a row of three, as the Crew tab's Birthdays strip
+/// is (MvpCrew, `repeat(3, minmax(0, 1fr))`), and stacks the same way.
 /// A screen reader hears the grid as one group named [semanticLabel]
 /// ("People who are in"); with [exclusive], as a radio group, for tiles
 /// where only one can be picked, such as Repeats or Transfer ownership.
@@ -27,11 +29,15 @@ class AppTileGrid extends StatelessWidget {
     required this.tiles,
     this.semanticLabel,
     this.exclusive = false,
+    this.columns = 2,
   });
 
   final List<Widget> tiles;
   final String? semanticLabel;
   final bool exclusive;
+
+  /// How many tiles sit side by side while they fit: 2, or 3.
+  final int columns;
 
   @override
   Widget build(BuildContext context) {
@@ -40,30 +46,41 @@ class AppTileGrid extends StatelessWidget {
       explicitChildNodes: true,
       role: exclusive ? SemanticsRole.radioGroup : null,
       label: semanticLabel,
-      child: TileGridLayout(gap: AppSpacing.space2, tiles: tiles),
+      child: TileGridLayout(
+        gap: AppSpacing.space2,
+        columns: columns,
+        tiles: tiles,
+      ),
     );
   }
 }
 
-/// Lays [tiles] out for [AppTileGrid]: two columns [gap] apart, or one
-/// once a tile's narrowest width is more than half.
+/// Lays [tiles] out for [AppTileGrid]: [columns] columns [gap] apart, or
+/// one once a tile's narrowest width is more than a column's share.
 class TileGridLayout extends MultiChildRenderObjectWidget {
   const TileGridLayout({
     super.key,
     required this.gap,
     required List<Widget> tiles,
-  }) : super(children: tiles);
+    this.columns = 2,
+  }) : assert(columns > 1),
+       super(children: tiles);
 
   final double gap;
+  final int columns;
 
   @override
-  RenderTileGrid createRenderObject(BuildContext context) =>
-      RenderTileGrid(gap: gap, textDirection: Directionality.of(context));
+  RenderTileGrid createRenderObject(BuildContext context) => RenderTileGrid(
+    gap: gap,
+    columns: columns,
+    textDirection: Directionality.of(context),
+  );
 
   @override
   void updateRenderObject(BuildContext context, RenderTileGrid renderObject) {
     renderObject
       ..gap = gap
+      ..columns = columns
       ..textDirection = Directionality.of(context);
   }
 }
@@ -75,9 +92,21 @@ class RenderTileGrid extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _CellData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _CellData> {
-  RenderTileGrid({required double gap, required TextDirection textDirection})
-    : _gap = gap,
-      _textDirection = textDirection;
+  RenderTileGrid({
+    required double gap,
+    required TextDirection textDirection,
+    int columns = 2,
+  }) : _gap = gap,
+       _columns = columns,
+       _textDirection = textDirection;
+
+  /// How many tiles sit side by side while they fit.
+  int _columns;
+  set columns(int value) {
+    if (value == _columns) return;
+    _columns = value;
+    markNeedsLayout();
+  }
 
   double _gap;
   set gap(double value) {
@@ -105,17 +134,17 @@ class RenderTileGrid extends RenderBox
 
   /// How many tiles sit side by side in a grid [width] wide.
   int _columnsAt(double width) {
-    final half = (width - _gap) / 2;
+    final share = _shareAt(width, _columns);
     final fits = getChildrenAsList().every(
       (tile) =>
           tile.getMinIntrinsicWidth(double.infinity) <=
-          half + precisionErrorTolerance,
+          share + precisionErrorTolerance,
     );
-    return fits ? 2 : 1;
+    return fits ? _columns : 1;
   }
 
   double _shareAt(double width, int columns) =>
-      columns == 2 ? (width - _gap) / 2 : width;
+      (width - _gap * (columns - 1)) / columns;
 
   /// The rows of tiles, [columns] to a row.
   List<List<RenderBox>> _rows(int columns) {
@@ -159,7 +188,8 @@ class RenderTileGrid extends RenderBox
     final widest = tiles
         .map((tile) => tile.getMaxIntrinsicWidth(double.infinity))
         .reduce(math.max);
-    return tiles.length == 1 ? widest : widest * 2 + _gap;
+    final across = math.min(tiles.length, _columns);
+    return widest * across + _gap * (across - 1);
   }
 
   @override

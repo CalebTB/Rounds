@@ -52,7 +52,11 @@ enum AppIcons {
 
   /// Leave group's arrow out of a door (MvpManage, MvpManageMember;
   /// Sprint 8).
-  leave('leave');
+  leave('leave'),
+
+  /// The sliders of the Crew tab's Group settings button (MvpCrew;
+  /// Sprint 8).
+  settings('settings');
 
   const AppIcons(this._file, {this.hasGround = false});
 

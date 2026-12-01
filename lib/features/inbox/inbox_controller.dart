@@ -97,6 +97,6 @@ class InboxController extends Notifier<InboxState> {
 
   static Set<String> _eventsAsking(List<InboxItem> items, InboxAsk ask) => {
     for (final item in items)
-      if (item.asks == ask) item.eventId,
+      if (item.asks == ask) ?item.eventId,
   };
 }

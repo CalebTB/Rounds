@@ -13,6 +13,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../crew/group_left_check.dart';
 import '../events/events_providers.dart';
 import '../events/live_answers.dart';
 import '../events/new_event_button.dart';
@@ -32,11 +33,11 @@ import 'up_next_skeleton.dart';
 /// group's plans are (`HomePlans`): a new group's card and its two Get
 /// started steps until the first event exists (MvpHomeNew,
 /// MvpHomeNewJoined), then the soonest event as Up next with the next ones
-/// under Coming up (MvpHome), each answerable in its card, or "No plans
-/// yet" once every event is over. The bell carries its dot while something
-/// is new (`BellButton`, Sprint 6). The birthday row and Balances wait for
-/// their sprints, and so does MvpHomeOffline's banner: nothing is saved on
-/// the phone yet (Sprint 1, decision 12).
+/// and the group's next birthday under Coming up (MvpHome), each event
+/// answerable in its card, or "No plans yet" once every event is over. The
+/// bell carries its dot while something is new (`BellButton`, Sprint 6).
+/// Balances wait for their sprint, and so does MvpHomeOffline's banner:
+/// nothing is saved on the phone yet (Sprint 1, decision 12).
 ///
 /// It reads the group, whether the group has any event at all, and its
 /// upcoming events (`HomeLoad`). The first load shows the skeleton after
@@ -49,7 +50,9 @@ import 'up_next_skeleton.dart';
 /// state a pull down tries again. When the app comes back to the front, or
 /// the phone's day turns while it is open, the plans load again quietly
 /// (`freshnessProvider`). While Home shows, answers are heard live
-/// (`liveGroupAnswersProvider`, `WhileShown`).
+/// (`liveGroupAnswersProvider`, `WhileShown`). A group read refused because
+/// you are no longer in it checks whether you were removed
+/// (`checkGroupLeftOnRefusal`).
 ///
 /// The first Home after starting or joining a group plays Motion 23: the
 /// top bar fades in and the title and what is under it rise in, block by
@@ -106,6 +109,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             upcoming: ref.watch(upcomingEventsProvider(groupId)),
           );
     final controller = ref.watch(tabScrollProvider(AppRoutes.home));
+    if (groupId != null) checkGroupLeftOnRefusal(ref, groupId);
     // Back at the front, or past midnight: load the plans again quietly,
     // so Up next moves on from an event that is over (decision 9).
     ref.listen(freshnessProvider, (_, _) {

@@ -1,26 +1,35 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/clock/calendar_day.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'crew_birthdays.dart';
 import 'crew_group.dart';
 import 'crew_invite_button.dart';
 import 'crew_member_row.dart';
 import 'crew_roster.dart';
+import 'group_mark.dart';
 
 /// The Crew tab once the group has loaded (MvpCrew, MvpCrewSolo): the
-/// group card with Invite, then "Members" and everyone in it, you first.
-/// When it's just you, the empty state fills the rest with Invite friends.
+/// group card, led by the group's photo or letter tile (`GroupMark`), with
+/// Invite; then "Birthdays", the next three (`CrewBirthdays`); then
+/// "Members" and everyone in it, you first, the owner tagged. A friend's
+/// card or row opens their profile. When it's just you, there are no
+/// birthdays to count down to but your own: the strip is left out, as
+/// MvpCrewSolo draws it, and the empty state fills the rest with Invite
+/// friends.
 ///
 /// It scrolls under the pinned title; the screen's `LoadView` lets it be
-/// pulled down to refresh (Motion 13). The Birthdays strip waits (Sprint
-/// 1's "Not yet").
+/// pulled down to refresh (Motion 13).
 class CrewList extends StatelessWidget {
   const CrewList({
     super.key,
     required this.group,
     required this.personId,
+    required this.today,
     required this.onInvite,
+    required this.onOpenMember,
     this.controller,
   });
 
@@ -29,8 +38,14 @@ class CrewList extends StatelessWidget {
   /// Who is signed in: their row comes first, as "You".
   final String? personId;
 
+  /// Today on this phone's calendar, for the birthdays' countdowns.
+  final CalendarDay today;
+
   /// Opens Invite to group.
   final VoidCallback onInvite;
+
+  /// Opens a friend's profile, by their id.
+  final ValueChanged<String> onOpenMember;
 
   /// The tab's scroll position, so tapping Crew again goes to the top.
   final ScrollController? controller;
@@ -57,7 +72,18 @@ class CrewList extends StatelessWidget {
                     name: group.name,
                     detail: strings.crewMemberCount(group.members.length),
                     action: CrewInviteButton(onPressed: onInvite),
+                    mark: GroupMark(
+                      name: group.name,
+                      photoPath: group.photoPath,
+                    ),
                   ),
+                  if (!justYou)
+                    CrewBirthdays(
+                      group: group,
+                      personId: personId,
+                      today: today,
+                      onOpenMember: onOpenMember,
+                    ),
                   AppSectionHeading(strings.crewMembersHeading),
                   AppListGroup(
                     children: [
@@ -65,6 +91,9 @@ class CrewList extends StatelessWidget {
                         CrewMemberRow(
                           member: member,
                           isYou: member.id == personId,
+                          onOpen: member.id == personId
+                              ? null
+                              : () => onOpenMember(member.id),
                         ),
                     ],
                   ),
