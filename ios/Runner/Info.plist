@@ -35,6 +35,10 @@
 	<string>Add to calendar puts an event you choose on your calendar. Nothing else on your calendar is read.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Add to calendar puts an event you choose on your calendar. Nothing else on your calendar is read.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>The group's owner can take a photo for the group. It is only taken when you tap Take photo.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>The group's owner can choose a photo for the group. Only the photo you pick is used.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>When you add an event to your calendar, Calendar can suggest places from your contacts.</string>
 	<key>UIApplicationSceneManifest</key>

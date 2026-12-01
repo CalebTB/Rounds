@@ -4389,5 +4389,581 @@
   "pollMenuSubtitle": "Picking a day · You’re hosting",
   "@pollMenuSubtitle": {
     "description": "The host's More menu on a date poll, which has Cancel only: the line under the title (Sprint 7, decision 3). No board draws it. Sprint 7, Builder B."
+  },
+  "birthdaysHeading": "Birthdays",
+  "@birthdaysHeading": {
+    "description": "Crew tab: the heading over the next three birthdays (MvpCrew). Sprint 8."
+  },
+  "birthdayCountdown": "{count, plural, =0{Today} =1{Tomorrow} other{in {count} days}}",
+  "@birthdayCountdown": {
+    "description": "Crew tab's Birthdays strip: how long until a member's next birthday, on its own line (MvpCrew: in 19 days). Today and Tomorrow have no board. Sprint 8.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "19"
+      }
+    }
+  },
+  "birthdayCountdownAfter": "{count, plural, =0{today} =1{tomorrow} other{in {count} days}}",
+  "@birthdayCountdownAfter": {
+    "description": "How long until a birthday, after a weekday and a dot (MvpHome: Tuesday · in 19 days; MvpMember: Friday, Jan 22 · in 57 days). Lower case, since it follows the dot. Sprint 8.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "57"
+      }
+    }
+  },
+  "crewBirthdayCountdownLabel": "{name}’s birthday, {date}, {countdown}",
+  "@crewBirthdayCountdownLabel": {
+    "description": "Crew tab's Birthdays strip: what a screen reader says for one birthday card. {countdown} is birthdayCountdown. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      },
+      "countdown": {
+        "type": "String",
+        "example": "in 19 days"
+      }
+    }
+  },
+  "homeBirthdayTitle": "{name}’s birthday",
+  "@homeBirthdayTitle": {
+    "description": "Home's Coming up: the birthday row's title (MvpHome: Priya’s birthday). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "homeBirthdayYours": "Your birthday",
+  "@homeBirthdayYours": {
+    "description": "Home's Coming up: the birthday row's title when the next birthday is your own. No board draws it. Sprint 8."
+  },
+  "homeBirthdayDetail": "{weekday} · {countdown}",
+  "@homeBirthdayDetail": {
+    "description": "Home's Coming up: the birthday row's second line, the weekday and how long until it (MvpHome: Tuesday · in 19 days). {countdown} is birthdayCountdownAfter. Sprint 8.",
+    "placeholders": {
+      "weekday": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Tuesday"
+      },
+      "countdown": {
+        "type": "String",
+        "example": "in 19 days"
+      }
+    }
+  },
+  "memberOwnerOf": "Owner of {groupName}",
+  "@memberOwnerOf": {
+    "description": "Member profile: the line under the name of the group's owner (MvpMember). Sprint 8.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "memberIn": "In {groupName}",
+  "@memberIn": {
+    "description": "Member profile: the line under the name of anyone else in the group (MvpMemberMenu). Sprint 8.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "memberBirthdayLabel": "Birthday",
+  "@memberBirthdayLabel": {
+    "description": "Member profile: the birthday card's label (MvpMember). Sprint 8."
+  },
+  "memberBirthdayLine": "{weekday}, {date} · {countdown}",
+  "@memberBirthdayLine": {
+    "description": "Member profile: the birthday card's line, the weekday and day of the next birthday and how long until it (MvpMember: Friday, Jan 22 · in 57 days). Never the year. {countdown} is birthdayCountdownAfter. Sprint 8.",
+    "placeholders": {
+      "weekday": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Friday"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Jan 22"
+      },
+      "countdown": {
+        "type": "String",
+        "example": "in 57 days"
+      }
+    }
+  },
+  "memberMoreLabel": "More for {name}",
+  "@memberMoreLabel": {
+    "description": "Member profile: what a screen reader says for the top bar's More button. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberBlockAction": "Block {name}",
+  "@memberBlockAction": {
+    "description": "Member profile's More menu: the Block row's title (MvpMemberMenu), and the Block sheet's button (MvpMemberBlock). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberBlockActionDetail": "Hide {name}’s chat messages from you.",
+  "@memberBlockActionDetail": {
+    "description": "Member profile's More menu: the Block row's second line (MvpMemberMenu). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberReportAction": "Report {name}",
+  "@memberReportAction": {
+    "description": "Member profile's More menu: the Report row's title (MvpMemberMenu), and the Report sheet's button. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberReportActionDetail": "Tell the {appName} team about a problem.",
+  "@memberReportActionDetail": {
+    "description": "Member profile's More menu: the Report row's second line (MvpMemberMenu: Tell the Rounds team about a problem.). {appName} is the app config's name. Sprint 8.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "memberBlockTitle": "Block {name}?",
+  "@memberBlockTitle": {
+    "description": "Block confirmation: the sheet's title (MvpMemberBlock). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberBlockMessage": "You won’t see {name}’s chat messages, and {name} isn’t told. You both stay in {groupName} and still see the same events. You can unblock from this menu any time.",
+  "@memberBlockMessage": {
+    "description": "Block confirmation: the sheet's words (MvpMemberBlock). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "memberBlockedTitle": "You blocked {name}",
+  "@memberBlockedTitle": {
+    "description": "Member profile, blocked: the banner's title (MvpMemberBlocked). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberBlockedMessage": "Their chat messages are hidden for you.",
+  "@memberBlockedMessage": {
+    "description": "Member profile, blocked: the banner's line (MvpMemberBlocked). Sprint 8."
+  },
+  "memberUnblock": "Unblock",
+  "@memberUnblock": {
+    "description": "Member profile, blocked: the banner's button (MvpMemberBlocked). Sprint 8."
+  },
+  "memberBlockFailed": "Couldn’t block {name}. Check your connection and try again.",
+  "@memberBlockFailed": {
+    "description": "The problem toast when Block doesn't save; Retry sends it again. No board words it. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberUnblockFailed": "Couldn’t unblock {name}. Check your connection and try again.",
+  "@memberUnblockFailed": {
+    "description": "The problem toast when Unblock doesn't save; Retry sends it again. No board words it. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberReportTitle": "Report {name}?",
+  "@memberReportTitle": {
+    "description": "Report confirmation: the sheet's title. No board draws it (Caleb, Dec 2: a sheet in the Block sheet's shape, then a toast). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberReportMessage": "The {appName} team will take a look. {name} isn’t told.",
+  "@memberReportMessage": {
+    "description": "Report confirmation: the sheet's words. No board draws it. {appName} is the app config's name. Sprint 8.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "memberReported": "Reported. Thanks for telling us.",
+  "@memberReported": {
+    "description": "The toast once a report is sent. No board draws it. Sprint 8."
+  },
+  "memberReportFailed": "Couldn’t send the report. Check your connection and try again.",
+  "@memberReportFailed": {
+    "description": "The problem toast when a report doesn't send; Retry sends it again. No board words it. Sprint 8."
+  },
+  "memberGoneTitle": "Not in your group anymore",
+  "@memberGoneTitle": {
+    "description": "Member profile: the title when the person has left or been removed since the list was read. No board words it. Sprint 8."
+  },
+  "memberGoneMessage": "They can come back with a new invite.",
+  "@memberGoneMessage": {
+    "description": "Member profile: the line under memberGoneTitle. No board words it. Sprint 8."
+  },
+  "memberLoadFailedTitle": "Couldn’t load this profile",
+  "@memberLoadFailedTitle": {
+    "description": "Member profile: the error state's title when the first load fails. No board words it. Sprint 8."
+  },
+  "memberLoadFailedMessage": "Check your connection and try again.",
+  "@memberLoadFailedMessage": {
+    "description": "Member profile: the error state's line. No board words it. Sprint 8."
+  },
+  "manageTitle": "Group settings",
+  "@manageTitle": {
+    "description": "Manage group: the top bar's title. The boards draw only the back button (Crew); the build notes call it Group settings. Sprint 8."
+  },
+  "manageOpenLabel": "Group settings",
+  "@manageOpenLabel": {
+    "description": "Crew tab: what a screen reader says for the group card, which opens Group settings. Sprint 8."
+  },
+  "manageYouOwn": "You own this group · {count, plural, =1{1 member} other{{count} members}}",
+  "@manageYouOwn": {
+    "description": "Manage group, owner: the line under the group's name (MvpManage: You own this group · 8 members). Sprint 8.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "manageOwnedBy": "{name} owns this group · {count, plural, =1{1 member} other{{count} members}}",
+  "@manageOwnedBy": {
+    "description": "Manage group, member: the line under the group's name (MvpManageMember: Jordan owns this group · 8 members). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "manageGroupName": "Group name",
+  "@manageGroupName": {
+    "description": "Manage group: the group name row's label (MvpManage), and the rename sheet's field label. Sprint 8."
+  },
+  "manageGroupPhoto": "Group photo",
+  "@manageGroupPhoto": {
+    "description": "Manage group, owner: the photo row's label (MvpManage). Sprint 8."
+  },
+  "manageAddPhoto": "Add",
+  "@manageAddPhoto": {
+    "description": "Manage group, owner: the photo row's button with no photo yet (MvpManage). Sprint 8."
+  },
+  "manageChangePhoto": "Change",
+  "@manageChangePhoto": {
+    "description": "Manage group, owner: the photo row's button once there is a photo (MvpManagePhoto). Sprint 8."
+  },
+  "manageTransfer": "Transfer ownership",
+  "@manageTransfer": {
+    "description": "Manage group, owner: the transfer row's title (MvpManage), and the Transfer sheet's title (MvpManageTransfer). Sprint 8."
+  },
+  "manageTransferDetail": "Hand the group to another member.",
+  "@manageTransferDetail": {
+    "description": "Manage group, owner: the transfer row's second line (MvpManage). Sprint 8."
+  },
+  "manageLeave": "Leave group",
+  "@manageLeave": {
+    "description": "Manage group: the leave row (MvpManage, MvpManageMember), and the Leave sheet's button (MvpManageLeave). Sprint 8."
+  },
+  "manageLeaveOwnerDetail": "Transfer ownership first.",
+  "@manageLeaveOwnerDetail": {
+    "description": "Manage group, owner: the leave row's second line, the row turned off (MvpManage). Sprint 8."
+  },
+  "manageOwnerHeading": "Owner",
+  "@manageOwnerHeading": {
+    "description": "Manage group, member: the heading over the owner's row (MvpManageMember). Sprint 8."
+  },
+  "manageOnlyOwner": "Only the owner can rename the group, change its photo or remove members.",
+  "@manageOnlyOwner": {
+    "description": "Manage group, member: the note under the owner's row (MvpManageMember). Sprint 8."
+  },
+  "manageRemove": "Remove",
+  "@manageRemove": {
+    "description": "Manage group, owner: the small button on each member's row (MvpManage). Sprint 8."
+  },
+  "manageRemoveLabel": "Remove {name}",
+  "@manageRemoveLabel": {
+    "description": "Manage group, owner: what a screen reader says for a member's Remove button, and the Remove sheet's button (MvpManageRemove). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "manageRemoveTitle": "Remove {name}?",
+  "@manageRemoveTitle": {
+    "description": "Remove a member: the sheet's title (MvpManageRemove). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "manageRemoveMessage": "{name} loses {groupName}’s events right away and can only come back with a new invite.",
+  "@manageRemoveMessage": {
+    "description": "Remove a member: the sheet's words. MvpManageRemove adds the chats and what is owed, which wait for Sprints 9 and 10, as Sprint 5's cancel words did. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      },
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageRemoveFailed": "Couldn’t remove {name}. Check your connection and try again.",
+  "@manageRemoveFailed": {
+    "description": "The problem toast when Remove doesn't go; Retry sends it again. No board words it. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "manageLeaveTitle": "Leave {groupName}?",
+  "@manageLeaveTitle": {
+    "description": "Leave confirmation: the sheet's title (MvpManageLeave). Sprint 8.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageLeaveMessage": "You lose its events right away and can only come back with a new invite.",
+  "@manageLeaveMessage": {
+    "description": "Leave confirmation: the sheet's words. MvpManageLeave adds the chats and what is owed, which wait for Sprints 9 and 10, as Sprint 5's cancel words did. Sprint 8."
+  },
+  "manageLeaveFailed": "Couldn’t leave {groupName}. Check your connection and try again.",
+  "@manageLeaveFailed": {
+    "description": "The problem toast when Leave doesn't go; Retry sends it again. No board words it. Sprint 8.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageTransferMessage": "Pick who runs {groupName} next. You stay in the group as a member.",
+  "@manageTransferMessage": {
+    "description": "Transfer ownership: the sheet's words (MvpManageTransfer). Sprint 8.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageTransferTo": "Make {name} the owner",
+  "@manageTransferTo": {
+    "description": "Transfer ownership: the sheet's button, naming the person picked (MvpManageTransfer). Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "manageTransferPickFirst": "Pick a member",
+  "@manageTransferPickFirst": {
+    "description": "Transfer ownership: the sheet's button, turned off, before anyone is picked. No board draws it. Sprint 8."
+  },
+  "manageTransferred": "{name} owns {groupName} now",
+  "@manageTransferred": {
+    "description": "The toast once ownership moves. No board draws it. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageTransferFailed": "Couldn’t transfer ownership. Check your connection and try again.",
+  "@manageTransferFailed": {
+    "description": "The problem toast when a transfer doesn't go; Retry sends it again. No board words it. Sprint 8."
+  },
+  "manageRenameTitle": "Rename group",
+  "@manageRenameTitle": {
+    "description": "The rename sheet's title, from the owner's Group name row. No board draws it. Sprint 8."
+  },
+  "manageRenameSave": "Save",
+  "@manageRenameSave": {
+    "description": "The rename sheet's button. No board draws it. Sprint 8."
+  },
+  "manageRenameFailed": "Couldn’t rename the group. Check your connection and try again.",
+  "@manageRenameFailed": {
+    "description": "The problem toast when a rename doesn't save; Retry sends it again. No board words it. Sprint 8."
+  },
+  "managePhotoTake": "Take photo",
+  "@managePhotoTake": {
+    "description": "The group photo's action sheet: open the camera. No board draws the phone's own sheet. Sprint 8."
+  },
+  "managePhotoChoose": "Choose photo",
+  "@managePhotoChoose": {
+    "description": "The group photo's action sheet: open the photo library. No board draws the phone's own sheet. Sprint 8."
+  },
+  "managePhotoRemove": "Remove photo",
+  "@managePhotoRemove": {
+    "description": "The group photo's action sheet, once there is a photo: go back to the letter tile. No board draws the phone's own sheet. Sprint 8."
+  },
+  "managePhotoFailed": "Couldn’t save the photo. Check your connection and try again.",
+  "@managePhotoFailed": {
+    "description": "The problem toast when a group photo doesn't upload or save; Retry sends it again. No board words it. Sprint 8."
+  },
+  "managePhotoLabel": "Photo of {groupName}",
+  "@managePhotoLabel": {
+    "description": "What a screen reader says for the group photo, everywhere it stands in for the letter tile. Sprint 8.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageNotOwner": "Only the owner can do that now.",
+  "@manageNotOwner": {
+    "description": "The problem toast when the server says the caller isn't the owner any more (ownership moved on another phone); the page is read again. No board words it. Sprint 8."
+  },
+  "manageMemberGone": "{name} isn’t in the group anymore.",
+  "@manageMemberGone": {
+    "description": "The problem toast when the person picked for Remove or Transfer has already left; the page is read again. No board words it. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "manageLoadFailedTitle": "Couldn’t load group settings",
+  "@manageLoadFailedTitle": {
+    "description": "Manage group: the error state's title when the first load fails. No board words it. Sprint 8."
+  },
+  "manageLoadFailedMessage": "Check your connection and try again.",
+  "@manageLoadFailedMessage": {
+    "description": "Manage group: the error state's line. No board words it. Sprint 8."
+  },
+  "inviteNewCode": "Make a new code",
+  "@inviteNewCode": {
+    "description": "Invite to group: the quiet button under the code (MvpCrewInviteNew: Make a new link). Says code until Sprint 13's link (Sprint 4, decision 1). Sprint 8."
+  },
+  "inviteNewCodeTitle": "Make a new code?",
+  "@inviteNewCodeTitle": {
+    "description": "Make a new code: the sheet's title (MvpCrewInviteNew: Make a new link?). Code until Sprint 13. Sprint 8."
+  },
+  "inviteNewCodeMessage": "The old code stops working right away. Friends who already joined aren’t affected.",
+  "@inviteNewCodeMessage": {
+    "description": "Make a new code: the sheet's words (MvpCrewInviteNew: The old QR, code and link stop working…). Code alone until Sprint 13. Sprint 8."
+  },
+  "inviteNewCodeConfirm": "Make a new code",
+  "@inviteNewCodeConfirm": {
+    "description": "Make a new code: the sheet's button (MvpCrewInviteNew). Sprint 8."
+  },
+  "inviteNewCodeMade": "New code made. The old one no longer works.",
+  "@inviteNewCodeMade": {
+    "description": "The toast once a new code is made. No board draws it. Sprint 8."
+  },
+  "inviteNewCodeFailed": "Couldn’t make a new code. Check your connection and try again.",
+  "@inviteNewCodeFailed": {
+    "description": "The problem toast when a new code isn't made; the old one still works, and Retry asks again. No board words it. Sprint 8."
+  },
+  "pushBirthdayTitle": "{name}’s birthday",
+  "@pushBirthdayTitle": {
+    "description": "Push, a friend's birthday, at 09:00 on the day in your phone's zone (Caleb, Dec 2). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayBody": "It’s {name}’s birthday today. Wish them a happy one!",
+  "@pushBirthdayBody": {
+    "description": "Push, a friend's birthday: its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "inboxBirthday": "It’s {name}’s birthday today.",
+  "@inboxBirthday": {
+    "description": "Notifications: a friend's birthday (birthday), their first name in bold. No board draws it. Sprint 8.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
   }
 }

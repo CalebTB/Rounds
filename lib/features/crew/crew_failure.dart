@@ -27,6 +27,17 @@ enum CrewProblem {
   /// an hour old.
   tooManyCodeTries,
 
+  /// The caller isn't the group's owner (any more: ownership may have
+  /// moved on another phone).
+  notTheOwner,
+
+  /// The owner tried to leave before transferring ownership.
+  ownerMustTransfer,
+
+  /// The person picked to remove or make owner isn't an active member now,
+  /// or is the caller.
+  memberGone,
+
   /// Anything else, no connection included.
   unreachable,
 }

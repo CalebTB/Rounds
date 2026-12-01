@@ -67,11 +67,17 @@ class CrewGroup {
     required this.name,
     required this.ownerId,
     required this.members,
+    this.photoPath,
   });
 
   final String id;
   final String name;
   final String ownerId;
+
+  /// The group photo's path in the private `group-photos` bucket
+  /// (`<group id>/<file>`), or null while the letter tile stands in. A
+  /// screen draws it through `GroupMark`, which signs the path.
+  final String? photoPath;
 
   /// Everyone in the group now, in the order they joined: the owner first.
   /// A screen puts "you" first itself.
@@ -85,6 +91,9 @@ class CrewGroup {
     return null;
   }
 
+  /// The group's owner.
+  CrewMember? get owner => member(ownerId);
+
   /// Everyone but [personId], in the order they joined.
   List<CrewMember> others(String personId) => [
     for (final member in members)
@@ -97,10 +106,12 @@ class CrewGroup {
       other.id == id &&
       other.name == name &&
       other.ownerId == ownerId &&
+      other.photoPath == photoPath &&
       listEquals(other.members, members);
 
   @override
-  int get hashCode => Object.hash(id, name, ownerId, Object.hashAll(members));
+  int get hashCode =>
+      Object.hash(id, name, ownerId, photoPath, Object.hashAll(members));
 
   @override
   String toString() => 'CrewGroup($name, ${members.length} members)';

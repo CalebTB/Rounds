@@ -60,6 +60,16 @@ abstract final class AppRoutes {
   /// its back button reads Crew.
   static const crewInvite = '$crew/$inviteSegment';
 
+  /// Group settings (MvpManage, MvpManageMember), pushed inside the Crew
+  /// tab from the group card, keeping the tab bar. Its back button reads
+  /// Crew.
+  static const crewManage = '$crew/$manageSegment';
+
+  /// A member's profile (MvpMember), pushed inside the Crew tab from their
+  /// row, keeping the tab bar. Its back button reads Crew.
+  static String crewMember(String personId) =>
+      '$crew/$memberSegment/$personId';
+
   /// Allow notifications (MvpNotify): once per phone, after Join or start a
   /// group, or at the next open for someone set up before Sprint 6.
   /// Outside the tabs, with no tab bar. Both its buttons lead to Home.
@@ -127,6 +137,18 @@ abstract final class AppRoutes {
 
   /// The last part of [crewInvite], for the router.
   static const inviteSegment = 'invite';
+
+  /// The last part of [crewManage], for the router.
+  static const manageSegment = 'manage';
+
+  /// The part of [crewMember] before the person's id.
+  static const memberSegment = 'member';
+
+  /// The name of the person's id in [memberPattern].
+  static const personIdParameter = 'personId';
+
+  /// [crewMember] for the router, inside the Crew tab.
+  static const memberPattern = '$memberSegment/:$personIdParameter';
 
   /// The part of [eventOn] after the tab, for the router.
   static const eventSegment = 'event';

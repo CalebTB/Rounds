@@ -4061,6 +4061,484 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Picking a day · You’re hosting'**
   String get pollMenuSubtitle;
+
+  /// Crew tab: the heading over the next three birthdays (MvpCrew). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthdays'**
+  String get birthdaysHeading;
+
+  /// Crew tab's Birthdays strip: how long until a member's next birthday, on its own line (MvpCrew: in 19 days). Today and Tomorrow have no board. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Today} =1{Tomorrow} other{in {count} days}}'**
+  String birthdayCountdown(int count);
+
+  /// How long until a birthday, after a weekday and a dot (MvpHome: Tuesday · in 19 days; MvpMember: Friday, Jan 22 · in 57 days). Lower case, since it follows the dot. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{today} =1{tomorrow} other{in {count} days}}'**
+  String birthdayCountdownAfter(int count);
+
+  /// Crew tab's Birthdays strip: what a screen reader says for one birthday card. {countdown} is birthdayCountdown. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday, {date}, {countdown}'**
+  String crewBirthdayCountdownLabel(
+    String name,
+    DateTime date,
+    String countdown,
+  );
+
+  /// Home's Coming up: the birthday row's title (MvpHome: Priya’s birthday). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday'**
+  String homeBirthdayTitle(String name);
+
+  /// Home's Coming up: the birthday row's title when the next birthday is your own. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Your birthday'**
+  String get homeBirthdayYours;
+
+  /// Home's Coming up: the birthday row's second line, the weekday and how long until it (MvpHome: Tuesday · in 19 days). {countdown} is birthdayCountdownAfter. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday} · {countdown}'**
+  String homeBirthdayDetail(DateTime weekday, String countdown);
+
+  /// Member profile: the line under the name of the group's owner (MvpMember). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner of {groupName}'**
+  String memberOwnerOf(String groupName);
+
+  /// Member profile: the line under the name of anyone else in the group (MvpMemberMenu). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'In {groupName}'**
+  String memberIn(String groupName);
+
+  /// Member profile: the birthday card's label (MvpMember). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get memberBirthdayLabel;
+
+  /// Member profile: the birthday card's line, the weekday and day of the next birthday and how long until it (MvpMember: Friday, Jan 22 · in 57 days). Never the year. {countdown} is birthdayCountdownAfter. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {date} · {countdown}'**
+  String memberBirthdayLine(DateTime weekday, DateTime date, String countdown);
+
+  /// Member profile: what a screen reader says for the top bar's More button. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'More for {name}'**
+  String memberMoreLabel(String name);
+
+  /// Member profile's More menu: the Block row's title (MvpMemberMenu), and the Block sheet's button (MvpMemberBlock). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}'**
+  String memberBlockAction(String name);
+
+  /// Member profile's More menu: the Block row's second line (MvpMemberMenu). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide {name}’s chat messages from you.'**
+  String memberBlockActionDetail(String name);
+
+  /// Member profile's More menu: the Report row's title (MvpMemberMenu), and the Report sheet's button. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}'**
+  String memberReportAction(String name);
+
+  /// Member profile's More menu: the Report row's second line (MvpMemberMenu: Tell the Rounds team about a problem.). {appName} is the app config's name. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the {appName} team about a problem.'**
+  String memberReportActionDetail(String appName);
+
+  /// Block confirmation: the sheet's title (MvpMemberBlock). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String memberBlockTitle(String name);
+
+  /// Block confirmation: the sheet's words (MvpMemberBlock). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'You won’t see {name}’s chat messages, and {name} isn’t told. You both stay in {groupName} and still see the same events. You can unblock from this menu any time.'**
+  String memberBlockMessage(String name, String groupName);
+
+  /// Member profile, blocked: the banner's title (MvpMemberBlocked). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'You blocked {name}'**
+  String memberBlockedTitle(String name);
+
+  /// Member profile, blocked: the banner's line (MvpMemberBlocked). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Their chat messages are hidden for you.'**
+  String get memberBlockedMessage;
+
+  /// Member profile, blocked: the banner's button (MvpMemberBlocked). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get memberUnblock;
+
+  /// The problem toast when Block doesn't save; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t block {name}. Check your connection and try again.'**
+  String memberBlockFailed(String name);
+
+  /// The problem toast when Unblock doesn't save; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t unblock {name}. Check your connection and try again.'**
+  String memberUnblockFailed(String name);
+
+  /// Report confirmation: the sheet's title. No board draws it (Caleb, Dec 2: a sheet in the Block sheet's shape, then a toast). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Report {name}?'**
+  String memberReportTitle(String name);
+
+  /// Report confirmation: the sheet's words. No board draws it. {appName} is the app config's name. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'The {appName} team will take a look. {name} isn’t told.'**
+  String memberReportMessage(String appName, String name);
+
+  /// The toast once a report is sent. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported. Thanks for telling us.'**
+  String get memberReported;
+
+  /// The problem toast when a report doesn't send; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the report. Check your connection and try again.'**
+  String get memberReportFailed;
+
+  /// Member profile: the title when the person has left or been removed since the list was read. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your group anymore'**
+  String get memberGoneTitle;
+
+  /// Member profile: the line under memberGoneTitle. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'They can come back with a new invite.'**
+  String get memberGoneMessage;
+
+  /// Member profile: the error state's title when the first load fails. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this profile'**
+  String get memberLoadFailedTitle;
+
+  /// Member profile: the error state's line. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get memberLoadFailedMessage;
+
+  /// Manage group: the top bar's title. The boards draw only the back button (Crew); the build notes call it Group settings. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Group settings'**
+  String get manageTitle;
+
+  /// Crew tab: what a screen reader says for the group card, which opens Group settings. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Group settings'**
+  String get manageOpenLabel;
+
+  /// Manage group, owner: the line under the group's name (MvpManage: You own this group · 8 members). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'You own this group · {count, plural, =1{1 member} other{{count} members}}'**
+  String manageYouOwn(int count);
+
+  /// Manage group, member: the line under the group's name (MvpManageMember: Jordan owns this group · 8 members). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owns this group · {count, plural, =1{1 member} other{{count} members}}'**
+  String manageOwnedBy(String name, int count);
+
+  /// Manage group: the group name row's label (MvpManage), and the rename sheet's field label. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get manageGroupName;
+
+  /// Manage group, owner: the photo row's label (MvpManage). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Group photo'**
+  String get manageGroupPhoto;
+
+  /// Manage group, owner: the photo row's button with no photo yet (MvpManage). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get manageAddPhoto;
+
+  /// Manage group, owner: the photo row's button once there is a photo (MvpManagePhoto). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get manageChangePhoto;
+
+  /// Manage group, owner: the transfer row's title (MvpManage), and the Transfer sheet's title (MvpManageTransfer). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership'**
+  String get manageTransfer;
+
+  /// Manage group, owner: the transfer row's second line (MvpManage). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand the group to another member.'**
+  String get manageTransferDetail;
+
+  /// Manage group: the leave row (MvpManage, MvpManageMember), and the Leave sheet's button (MvpManageLeave). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave group'**
+  String get manageLeave;
+
+  /// Manage group, owner: the leave row's second line, the row turned off (MvpManage). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership first.'**
+  String get manageLeaveOwnerDetail;
+
+  /// Manage group, member: the heading over the owner's row (MvpManageMember). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get manageOwnerHeading;
+
+  /// Manage group, member: the note under the owner's row (MvpManageMember). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can rename the group, change its photo or remove members.'**
+  String get manageOnlyOwner;
+
+  /// Manage group, owner: the small button on each member's row (MvpManage). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get manageRemove;
+
+  /// Manage group, owner: what a screen reader says for a member's Remove button, and the Remove sheet's button (MvpManageRemove). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String manageRemoveLabel(String name);
+
+  /// Remove a member: the sheet's title (MvpManageRemove). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String manageRemoveTitle(String name);
+
+  /// Remove a member: the sheet's words. MvpManageRemove adds the chats and what is owed, which wait for Sprints 9 and 10, as Sprint 5's cancel words did. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loses {groupName}’s events right away and can only come back with a new invite.'**
+  String manageRemoveMessage(String name, String groupName);
+
+  /// The problem toast when Remove doesn't go; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove {name}. Check your connection and try again.'**
+  String manageRemoveFailed(String name);
+
+  /// Leave confirmation: the sheet's title (MvpManageLeave). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {groupName}?'**
+  String manageLeaveTitle(String groupName);
+
+  /// Leave confirmation: the sheet's words. MvpManageLeave adds the chats and what is owed, which wait for Sprints 9 and 10, as Sprint 5's cancel words did. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'You lose its events right away and can only come back with a new invite.'**
+  String get manageLeaveMessage;
+
+  /// The problem toast when Leave doesn't go; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t leave {groupName}. Check your connection and try again.'**
+  String manageLeaveFailed(String groupName);
+
+  /// Transfer ownership: the sheet's words (MvpManageTransfer). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who runs {groupName} next. You stay in the group as a member.'**
+  String manageTransferMessage(String groupName);
+
+  /// Transfer ownership: the sheet's button, naming the person picked (MvpManageTransfer). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Make {name} the owner'**
+  String manageTransferTo(String name);
+
+  /// Transfer ownership: the sheet's button, turned off, before anyone is picked. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a member'**
+  String get manageTransferPickFirst;
+
+  /// The toast once ownership moves. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owns {groupName} now'**
+  String manageTransferred(String name, String groupName);
+
+  /// The problem toast when a transfer doesn't go; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t transfer ownership. Check your connection and try again.'**
+  String get manageTransferFailed;
+
+  /// The rename sheet's title, from the owner's Group name row. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename group'**
+  String get manageRenameTitle;
+
+  /// The rename sheet's button. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get manageRenameSave;
+
+  /// The problem toast when a rename doesn't save; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t rename the group. Check your connection and try again.'**
+  String get manageRenameFailed;
+
+  /// The group photo's action sheet: open the camera. No board draws the phone's own sheet. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get managePhotoTake;
+
+  /// The group photo's action sheet: open the photo library. No board draws the phone's own sheet. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get managePhotoChoose;
+
+  /// The group photo's action sheet, once there is a photo: go back to the letter tile. No board draws the phone's own sheet. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get managePhotoRemove;
+
+  /// The problem toast when a group photo doesn't upload or save; Retry sends it again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the photo. Check your connection and try again.'**
+  String get managePhotoFailed;
+
+  /// What a screen reader says for the group photo, everywhere it stands in for the letter tile. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of {groupName}'**
+  String managePhotoLabel(String groupName);
+
+  /// The problem toast when the server says the caller isn't the owner any more (ownership moved on another phone); the page is read again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner can do that now.'**
+  String get manageNotOwner;
+
+  /// The problem toast when the person picked for Remove or Transfer has already left; the page is read again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} isn’t in the group anymore.'**
+  String manageMemberGone(String name);
+
+  /// Manage group: the error state's title when the first load fails. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load group settings'**
+  String get manageLoadFailedTitle;
+
+  /// Manage group: the error state's line. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get manageLoadFailedMessage;
+
+  /// Invite to group: the quiet button under the code (MvpCrewInviteNew: Make a new link). Says code until Sprint 13's link (Sprint 4, decision 1). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get inviteNewCode;
+
+  /// Make a new code: the sheet's title (MvpCrewInviteNew: Make a new link?). Code until Sprint 13. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code?'**
+  String get inviteNewCodeTitle;
+
+  /// Make a new code: the sheet's words (MvpCrewInviteNew: The old QR, code and link stop working…). Code alone until Sprint 13. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'The old code stops working right away. Friends who already joined aren’t affected.'**
+  String get inviteNewCodeMessage;
+
+  /// Make a new code: the sheet's button (MvpCrewInviteNew). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get inviteNewCodeConfirm;
+
+  /// The toast once a new code is made. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'New code made. The old one no longer works.'**
+  String get inviteNewCodeMade;
+
+  /// The problem toast when a new code isn't made; the old one still works, and Retry asks again. No board words it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t make a new code. Check your connection and try again.'**
+  String get inviteNewCodeFailed;
+
+  /// Push, a friend's birthday, at 09:00 on the day in your phone's zone (Caleb, Dec 2). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday'**
+  String pushBirthdayTitle(String name);
+
+  /// Push, a friend's birthday: its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s {name}’s birthday today. Wish them a happy one!'**
+  String pushBirthdayBody(String name);
+
+  /// Notifications: a friend's birthday (birthday), their first name in bold. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s {name}’s birthday today.'**
+  String inboxBirthday(String name);
 }
 
 class _AppLocalizationsDelegate
