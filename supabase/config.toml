@@ -120,10 +120,13 @@ port = 54324
 # sender_name = "Admin"
 
 [storage]
-# Off until profile and group photos (after the December build).
-enabled = false
-# The maximum file size allowed (e.g. "5MB", "500KB").
-file_size_limit = "50MiB"
+# On from Sprint 8: group photos, in the private bucket group-photos, which the
+# 20261201060013_finish_crew migration makes with its access rules. Profile photos
+# join in Sprint 11.
+enabled = true
+# The maximum file size allowed (e.g. "5MB", "500KB"). The group-photos bucket
+# sets its own 5MiB limit too.
+file_size_limit = "5MiB"
 
 # Uncomment to configure local storage buckets
 # [storage.buckets.images]
