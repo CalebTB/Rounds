@@ -3259,4 +3259,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String inboxBirthday(String name) {
     return 'It’s $name’s birthday today.';
   }
+
+  @override
+  String get manageRenameSaving => 'Saving';
 }

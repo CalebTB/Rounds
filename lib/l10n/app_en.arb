@@ -4965,5 +4965,9 @@
         "example": "Priya"
       }
     }
+  },
+  "manageRenameSaving": "Saving",
+  "@manageRenameSaving": {
+    "description": "The rename sheet's Save button while the new name is on its way. No board draws it. Sprint 8."
   }
 }
