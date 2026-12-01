@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../poll/poll_section.dart';
+import '../poll/poll_view.dart';
 import 'bringing_anyone.dart';
 import 'cancelled_banner.dart';
 import 'event_details.dart';
@@ -23,6 +26,21 @@ import 'whos_coming_card.dart';
 /// be answered. Its Secret Santa card goes too: a cancelled swap can't be
 /// set up or drawn (RD015), and the board draws none.
 ///
+/// A date poll still open (MvpPoll, MvpPollHost) has the "Picking a day"
+/// chip above its title, "Day not set yet" for its day line, and its
+/// [poll] part (`PollSection`) in place of Who's coming and the RSVP:
+/// those, "Bringing anyone?" and the Secret Santa card never show on a
+/// poll. A poll cancelled before its pick has no day line and no Who was
+/// coming: the banner says it is off (Sprint 7, decision 6).
+///
+/// With [landing], on the host's phone the moment their pick lands (Motion
+/// 22 · Poll becomes the event), the page that showed the poll turns into
+/// the event in place: the chip folds away above the title (`Unfold`), the
+/// day line takes the day (`TickIn`), and Who's coming, then the RSVP,
+/// rise into place a `durationStagger` apart after `durationFast`
+/// (`RiseIn`). The screen gives the plain crossfade instead with Reduce
+/// Motion on, and on a friend's phone.
+///
 /// With [opening], as when it opens from an event card (Motion 14 · Card
 /// to event page, "Title and details rise in, in order"), the title, the
 /// details, and Who's coming with the RSVP rise in one after another, a
@@ -33,14 +51,21 @@ class EventPage extends StatelessWidget {
     super.key,
     required this.view,
     required this.when,
+    this.poll,
+    this.landing = false,
     this.opening = false,
     this.riseAfter = Duration.zero,
   });
 
   final EventView view;
 
-  /// The day and time line (`EventWhenWords`).
-  final String when;
+  /// The day and time line (`EventWhenWords`, or `PollWords.pollWhen`
+  /// for a poll), or null for a poll cancelled with no day.
+  final String? when;
+
+  /// The poll's part, while it is a poll still open; null otherwise.
+  final PollView? poll;
+  final bool landing;
   final bool opening;
   final Duration riseAfter;
 
@@ -48,6 +73,7 @@ class EventPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final cancelled = view.event.isCancelled;
+    final poll = this.poll;
     Widget rising(int order, Widget child) =>
         RiseIn(order: order, after: riseAfter, play: opening, child: child);
     return ListView(
@@ -59,78 +85,137 @@ class EventPage extends StatelessWidget {
             children: [
               rising(
                 1,
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.space1,
-                    AppSpacing.space2,
-                    AppSpacing.space1,
-                    AppSpacing.space3,
-                  ),
-                  // A one-word title wider than the screen shrinks to
-                  // fit rather than break (Sprint 1, decision 28).
-                  child: Semantics(
-                    header: true,
-                    child: OneWordFits(
-                      view.event.title,
-                      style: cancelled
-                          ? AppTextStyles.title1.copyWith(
-                              color: c.textMuted,
-                              decoration: TextDecoration.lineThrough,
-                              decorationColor: c.textMuted,
-                            )
-                          : AppTextStyles.title1.copyWith(color: c.text),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Motion 22: "Picking a day" folds away above the
+                    // title once the day is picked.
+                    Unfold(
+                      open: view.event.isPolling,
+                      child: const _PickingChip(),
                     ),
-                  ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.space1,
+                        AppSpacing.space2,
+                        AppSpacing.space1,
+                        AppSpacing.space3,
+                      ),
+                      // A one-word title wider than the screen shrinks to
+                      // fit rather than break (Sprint 1, decision 28).
+                      child: Semantics(
+                        header: true,
+                        child: OneWordFits(
+                          view.event.title,
+                          style: cancelled
+                              ? AppTextStyles.title1.copyWith(
+                                  color: c.textMuted,
+                                  decoration: TextDecoration.lineThrough,
+                                  decorationColor: c.textMuted,
+                                )
+                              : AppTextStyles.title1.copyWith(color: c.text),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               rising(2, EventDetails(view: view, when: when)),
               rising(
                 3,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (cancelled)
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.space4),
-                        child: CancelledBanner(view: view),
-                      ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.space4),
-                      child: WhosComingCard(view: view),
-                    ),
-                    if (!cancelled)
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.space3),
-                        child: EventRsvp(
-                          eventId: view.event.id,
-                          answer: view.myAnswer,
-                        ),
-                      ),
-                    if (!cancelled)
-                      Unfold(
-                        open: view.youreGoing,
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            top: AppSpacing.space2,
-                          ),
-                          child: BringingAnyone(
-                            eventId: view.event.id,
-                            guests: view.myGuests,
-                          ),
-                        ),
-                      ),
-                    if (view.event.secretSanta && !cancelled)
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.space3),
-                        child: SantaEventCard(eventId: view.event.id),
-                      ),
-                  ],
-                ),
+                poll != null ? PollSection(view: poll) : _eventBody(cancelled),
               ),
             ],
           ),
         ),
       ],
+    );
+  }
+
+  /// Who's coming, your RSVP and what follows them: an event's own part.
+  /// With [landing], each block rises in as Motion 22 has the choices give
+  /// way to Who's coming.
+  Widget _eventBody(bool cancelled) {
+    Widget landed(int order, Widget child) => landing
+        ? RiseIn(order: order, after: AppDurations.durationFast, child: child)
+        : child;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (cancelled)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.space4),
+            child: CancelledBanner(view: view),
+          ),
+        // A poll cancelled before its pick had no answers to show.
+        if (!view.event.hasNoDay)
+          landed(
+            1,
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.space4),
+              child: WhosComingCard(view: view),
+            ),
+          ),
+        if (!cancelled)
+          landed(
+            2,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space3),
+                  child: EventRsvp(
+                    eventId: view.event.id,
+                    answer: view.myAnswer,
+                  ),
+                ),
+                Unfold(
+                  open: view.youreGoing,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.space2),
+                    child: BringingAnyone(
+                      eventId: view.event.id,
+                      guests: view.myGuests,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (view.event.secretSanta && !cancelled)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.space3),
+            child: SantaEventCard(eventId: view.event.id),
+          ),
+      ],
+    );
+  }
+}
+
+/// "Picking a day" above a poll's title (MvpPoll): the compact `pending`
+/// chip, `space-2` under the top bar and `space-1` in from the side.
+class _PickingChip extends StatelessWidget {
+  const _PickingChip();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.space1,
+        AppSpacing.space2,
+        AppSpacing.space1,
+        0,
+      ),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppChip(
+          label: AppLocalizations.of(context).pollPickingChip,
+          tone: AppChipTone.pending,
+          compact: true,
+        ),
+      ),
     );
   }
 }

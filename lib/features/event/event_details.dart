@@ -15,13 +15,18 @@ import 'event_view.dart';
 /// the end (`EventPlace`). Hosting reads "You're
 /// hosting" for the host and "Hosted by Jordan" for everyone else, and is
 /// left out once the host has left the group.
+///
+/// The day line ticks when it changes (`TickIn`), as Motion 22 has it
+/// take the day once a poll's host picks; a poll cancelled before its pick
+/// has none ([when] null).
 class EventDetails extends StatelessWidget {
   const EventDetails({super.key, required this.view, required this.when});
 
   final EventView view;
 
-  /// The day and time line, "Sat, Nov 28 · 5 PM" (`EventWhenWords`).
-  final String when;
+  /// The day and time line, "Sat, Nov 28 · 5 PM" (`EventWhenWords`), or
+  /// "Day not set yet · 7 PM" for a poll; null for none.
+  final String? when;
 
   @override
   Widget build(BuildContext context) {
@@ -45,10 +50,14 @@ class EventDetails extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space2,
         children: [
-          _Line(
-            icon: AppIcons.calendar,
-            child: Text(when, style: callout),
-          ),
+          if (when case final day?)
+            _Line(
+              icon: AppIcons.calendar,
+              child: TickIn(
+                value: day,
+                child: Text(day, style: callout),
+              ),
+            ),
           if (place != null || address != null)
             _Line(
               icon: AppIcons.place,
