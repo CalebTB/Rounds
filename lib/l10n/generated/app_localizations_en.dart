@@ -3262,4 +3262,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberCancel => 'Cancel';
+
+  @override
+  String get manageRenameSaving => 'Saving';
 }

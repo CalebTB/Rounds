@@ -1,0 +1,123 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_group.dart';
+import 'manage_header.dart';
+
+/// Group settings for a member (MvpManageMember): the header, "Jordan owns
+/// this group · 8 members"; the group's name, to read only; the Owner row
+/// with their face at `avatar-xs` and first name; under them, `space-2`
+/// down and `space-4` in, "Only the owner can rename the group, change its
+/// photo or remove members."; then, `space-5` under it, Leave group in
+/// `danger`, which asks first.
+class ManageMemberBody extends StatelessWidget {
+  const ManageMemberBody({
+    super.key,
+    required this.group,
+    required this.onLeave,
+  });
+
+  final CrewGroup group;
+  final VoidCallback onLeave;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final strings = AppLocalizations.of(context);
+    final owner = group.owner;
+    final count = group.members.length;
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: ContentMargins(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ManageHeader(
+                    group: group,
+                    line: owner == null
+                        ? strings.crewMemberCount(count)
+                        : strings.manageOwnedBy(owner.firstName, count),
+                  ),
+                  AppListGroup(
+                    children: [
+                      AppListRow(
+                        title: strings.manageGroupName,
+                        kind: AppListRowKind.setting,
+                        // A long name's widest word shrinks it rather than break.
+                        trailing: WidestWordFits(
+                          child: AppRowValue(group.name),
+                        ),
+                      ),
+                      if (owner != null)
+                        AppListRow(
+                          title: strings.manageOwnerHeading,
+                          kind: AppListRowKind.setting,
+                          trailing: _OwnerValue(owner: owner),
+                        ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.space4,
+                      AppSpacing.space2,
+                      AppSpacing.space4,
+                      0,
+                    ),
+                    child: Text(
+                      strings.manageOnlyOwner,
+                      style: AppTextStyles.footnote.copyWith(
+                        color: c.textMuted,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.space5),
+                    child: AppListGroup(
+                      children: [
+                        AppListRow(
+                          title: strings.manageLeave,
+                          kind: AppListRowKind.setting,
+                          destructive: true,
+                          onTap: onLeave,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The owner's face at `avatar-xs` and their first name in `text-muted`,
+/// `space-2` apart, ending the Owner row. A long name wraps.
+class _OwnerValue extends StatelessWidget {
+  const _OwnerValue({required this.owner});
+
+  final CrewMember owner;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.space2,
+      children: [
+        AppAvatar(
+          name: owner.firstName,
+          color: AvatarColor.forJoinOrder(owner.joinOrder),
+          size: AvatarSize.xs,
+        ),
+        Flexible(child: AppRowValue(owner.firstName)),
+      ],
+    );
+  }
+}

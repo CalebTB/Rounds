@@ -4545,6 +4545,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get memberCancel;
+
+  /// The rename sheet's Save button while the new name is on its way. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get manageRenameSaving;
 }
 
 class _AppLocalizationsDelegate
