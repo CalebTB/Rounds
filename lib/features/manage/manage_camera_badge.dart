@@ -9,9 +9,8 @@ import '../../core/widgets/widgets.dart';
 /// and takes no room. Decoration: the mark is the button, and says what
 /// it does.
 ///
-/// The board draws the camera at 16 and the ring at 3px; neither has a
-/// token or a named amount yet, so these are `icon-sm` and the 2px ring
-/// (`Hairlines.ring`), the nearest.
+/// The camera (16) and the ring (3px) are the board's own amounts, named
+/// in `ComponentAmounts` since no token has them.
 class ManageCameraBadge extends StatelessWidget {
   const ManageCameraBadge({super.key});
 
@@ -25,12 +24,12 @@ class ManageCameraBadge extends StatelessWidget {
           decoration: BoxDecoration(
             color: c.coral,
             shape: BoxShape.circle,
-            boxShadow: [BoxShadow(color: c.bg, spreadRadius: Hairlines.ring)],
+            boxShadow: [BoxShadow(color: c.bg, spreadRadius: ComponentAmounts.cameraBadgeRing)],
           ),
           child: Center(
             child: AppIcon(
               AppIcons.camera,
-              size: AppSizes.iconSm,
+              size: ComponentAmounts.cameraBadgeIcon,
               color: c.onCoral,
             ),
           ),

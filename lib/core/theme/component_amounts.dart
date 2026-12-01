@@ -199,4 +199,14 @@ abstract final class ComponentAmounts {
   /// The coral dot on the bell in Home's top bar (MvpHome,
   /// `calc(var(--space-2) + 1px)`). The tab bar's dot stays `space-2`.
   static const double bellDot = AppSpacing.space2 + 1;
+
+  /// The camera inside the owner's badge on the group mark, in points
+  /// (MvpManage, the badge's `width="16"`). The icon tokens start at
+  /// `icon-sm`, 18.
+  static const double cameraBadgeIcon = 16;
+
+  /// The `bg` ring round that badge, which sets it clear of the photo
+  /// (MvpManage, `box-shadow: 0 0 0 3px var(--bg)`). The other rings are
+  /// `Hairlines.ring`, 2.
+  static const double cameraBadgeRing = 3;
 }
