@@ -2396,6 +2396,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushPollNewTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPollNewBody(String name) {
+    return '$name wants to find a date. Which days work for you?';
+  }
+
+  @override
+  String pushPollNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPollNudgeBody(String name) {
+    return '$name nudged you to vote. Which days work for you?';
+  }
+
+  @override
+  String pushPollPickedTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPollPickedBody(String name, String when) {
+    return '$name set the date. $when.';
+  }
+
+  @override
   String get notifyTitle => 'Stay in the loop';
 
   @override
@@ -2435,4 +2465,440 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inAppBannerNow => 'now';
+
+  @override
+  String get newEventSheetTitle => 'New event';
+
+  @override
+  String get newEventSheetSubtitle => 'Two ways to get it going.';
+
+  @override
+  String get newEventSheetSetADate => 'Set a date';
+
+  @override
+  String get newEventSheetSetADateNote =>
+      'You pick the day. Friends say if they can make it.';
+
+  @override
+  String get newEventSheetPoll => 'Poll the group';
+
+  @override
+  String get newEventSheetPollNote =>
+      'Offer a few days. Friends vote, then you pick.';
+
+  @override
+  String get pollFormTitle => 'Find a date';
+
+  @override
+  String get pollFormDaysHeading => 'Days to offer';
+
+  @override
+  String pollFormTileWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollFormTileMonth(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMM(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollFormDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMMEEEEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollFormRemoveDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMMEEEEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Remove $dayString';
+  }
+
+  @override
+  String get pollFormAddDay => 'Add a day';
+
+  @override
+  String get pollFormAdd => 'Add';
+
+  @override
+  String get pollFormTimeNote => 'The same for every day.';
+
+  @override
+  String pollFormSendTo(String groupName) {
+    return 'Send poll to $groupName';
+  }
+
+  @override
+  String get pollFormSend => 'Send poll';
+
+  @override
+  String get pollFormSentNote =>
+      'Friends vote on the day. You pick when you’re ready.';
+
+  @override
+  String pollFormHint(int minDays, int maxDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minDays,
+      locale: localeName,
+      other: '$minDays days',
+      one: '1 day',
+    );
+    return 'Add a name and at least $_temp0. You can offer up to $maxDays.';
+  }
+
+  @override
+  String get pollFormSendFailed =>
+      'Couldn’t send the poll. Check your connection and try again.';
+
+  @override
+  String get pollFormDayPassed =>
+      'One of the days is already over. Take it out and try again.';
+
+  @override
+  String get pollFormLoadFailedTitle => 'Couldn’t start a poll';
+
+  @override
+  String get pollFormLoadingLabel => 'Getting the poll ready';
+
+  @override
+  String get eventCardPollDay => '?';
+
+  @override
+  String eventCardPollLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Picking a day · $count to choose from',
+      one: 'Picking a day · 1 to choose from',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get eventCardPollVote => 'Vote';
+
+  @override
+  String inboxPollNew(String name, String title) {
+    return '$name wants to find a date for $title.';
+  }
+
+  @override
+  String inboxPollNudge(String name, String title) {
+    return '$name nudged you to vote on $title.';
+  }
+
+  @override
+  String inboxPollPicked(String name, String title, String when) {
+    return '$name set the date for $title: $when.';
+  }
+
+  @override
+  String get inboxPollVote => 'Vote';
+
+  @override
+  String get pollAnswersTitle => 'Everyone’s answers';
+
+  @override
+  String pollAnswersAnswered(int answered, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answered,
+      locale: localeName,
+      other: '$answered of $total have answered.',
+      one: '1 of $total has answered.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollAnswersAhead(String day) {
+    return '$day is ahead.';
+  }
+
+  @override
+  String pollAnswersTiedTwo(String first, String second) {
+    return '$first and $second are tied.';
+  }
+
+  @override
+  String pollAnswersTiedMany(int count) {
+    return '$count days are tied.';
+  }
+
+  @override
+  String get pollAnswersNobodyCan => 'Nobody can make any day yet.';
+
+  @override
+  String pollAnswersLine(String answered, String standing) {
+    return '$answered $standing';
+  }
+
+  @override
+  String pollAnswersWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollAnswersDate(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollAnswersAllAt(String time) {
+    return 'All $time';
+  }
+
+  @override
+  String pollAnswersDaySpoken(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMMEEEEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollAnswersBestSpoken(String day) {
+    return '$day, most can make it';
+  }
+
+  @override
+  String get pollAnswersYou => 'You';
+
+  @override
+  String get pollAnswersCan => 'Can';
+
+  @override
+  String get pollAnswersCant => 'Can’t';
+
+  @override
+  String get pollAnswersNoAnswer => 'No answer yet';
+
+  @override
+  String get pollAnswersNoAnswerMark => '–';
+
+  @override
+  String get pollAnswersTotal => 'Can make it';
+
+  @override
+  String pollAnswersTotalSpoken(int count) {
+    return '$count can make it';
+  }
+
+  @override
+  String get pollAnswersLoadingLabel => 'Loading everyone’s answers';
+
+  @override
+  String get pollPickingChip => 'Picking a day';
+
+  @override
+  String get pollDayNotSet => 'Day not set yet';
+
+  @override
+  String pollDayNotSetAt(String time) {
+    return 'Day not set yet · $time';
+  }
+
+  @override
+  String get pollVoteHeading => 'Which days work for you?';
+
+  @override
+  String pollVoteHostPicks(String name) {
+    return '$name picks the day once the votes are in.';
+  }
+
+  @override
+  String get pollVoteHostPicksNoHost =>
+      'The host picks the day once the votes are in.';
+
+  @override
+  String get pollVoteYours =>
+      'Yours count too. Change any until you pick the day.';
+
+  @override
+  String get pollVoteStart => 'Answer each day. Your votes save as you tap.';
+
+  @override
+  String pollVoteLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left to answer.',
+      one: '1 left to answer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollVoteAllAnswered(String name) {
+    return 'All answered. $name picks the day and you’ll get the invite.';
+  }
+
+  @override
+  String get pollVoteAllAnsweredNoHost =>
+      'All answered. You’ll get the invite once the day is picked.';
+
+  @override
+  String get pollCan => 'Can';
+
+  @override
+  String get pollCant => 'Can’t';
+
+  @override
+  String pollWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollDayLabel(DateTime weekday, DateTime day) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$weekdayString, $dayString';
+  }
+
+  @override
+  String pollCanCount(int can, int total) {
+    return '$can of $total can';
+  }
+
+  @override
+  String pollCanCountMost(int can, int total) {
+    return '$can of $total can · most so far';
+  }
+
+  @override
+  String get pollAnswersLink => 'See everyone’s answers';
+
+  @override
+  String get pollPickHeading => 'Pick the day';
+
+  @override
+  String pollPickAnswered(int answered, int total) {
+    return '$answered of $total have answered. You can pick whenever you’re ready.';
+  }
+
+  @override
+  String get pollPick => 'Pick';
+
+  @override
+  String pollPickLabel(DateTime weekday, DateTime day) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Pick $weekdayString, $dayString';
+  }
+
+  @override
+  String pollNotAnswered(String name) {
+    return '$name hasn’t answered';
+  }
+
+  @override
+  String pollAsked(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Asked $days days ago',
+      one: 'Asked yesterday',
+      zero: 'Asked today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollPickTitle(DateTime weekday, DateTime day) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Set it for $weekdayString, $dayString?';
+  }
+
+  @override
+  String pollPickGoing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count friends who can make it are marked Going.',
+      one: 'You’re marked Going.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pollPickRestOne(String name) {
+    return '$name is asked to reply.';
+  }
+
+  @override
+  String pollPickRestTwo(String first, String second) {
+    return '$first and $second are asked to reply.';
+  }
+
+  @override
+  String get pollPickRestMany => 'The rest are asked to reply.';
+
+  @override
+  String pollPickBody(String going, String rest) {
+    return '$going $rest Everyone is told the day.';
+  }
+
+  @override
+  String pollPickBodyAll(String going) {
+    return '$going Everyone is told the day.';
+  }
+
+  @override
+  String get pollPickConfirm => 'Set the date';
+
+  @override
+  String get pollPickNotYet => 'Not yet';
+
+  @override
+  String pollPickDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Date set. $count friends are marked Going.',
+      one: 'Date set. You’re marked Going.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollPickFailed =>
+      'Couldn’t set the date. Check your connection and try again.';
+
+  @override
+  String get pollPickDayPassed => 'That day is over now. Pick another one.';
+
+  @override
+  String get pollVoteFailed =>
+      'Couldn’t save your vote. Check your connection and try again.';
+
+  @override
+  String get pollMenuSubtitle => 'Picking a day · You’re hosting';
 }

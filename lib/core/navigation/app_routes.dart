@@ -76,6 +76,11 @@ abstract final class AppRoutes {
   /// and Edit hide the tab bar").
   static const newEvent = '/new-event';
 
+  /// Start a poll (MvpPollNew), from the New event sheet's Poll the group:
+  /// full screen, outside the tabs, with no tab bar ("The poll form hides
+  /// the tab bar"), as Create event is.
+  static const newPoll = '/new-poll';
+
   /// Edit event, from the host's More menu: full screen, outside the tabs,
   /// with no tab bar.
   static String editEvent(String eventId) => '/edit-event/$eventId';
@@ -98,6 +103,13 @@ abstract final class AppRoutes {
   /// back button reads the event's title.
   static String guestsOn(String tabRoot, String eventId) =>
       '$tabRoot/$guestsSegment/$eventId';
+
+  /// A date poll's Everyone's answers (MvpPollGrid), pushed inside the tab
+  /// its event page is in, [home] or [events], keeping the tab bar ("the
+  /// vote, answers and host screens keep it"), from See everyone's
+  /// answers. Its back button reads the event's title.
+  static String answersOn(String tabRoot, String eventId) =>
+      '$tabRoot/$answersSegment/$eventId';
 
   /// Your wish list after the draw, pushed over the Secret Santa from its
   /// Your wish list row (MvpSantaMatch).
@@ -136,6 +148,12 @@ abstract final class AppRoutes {
 
   /// [guestsOn]'s path under a tab, for the router.
   static const guestsPattern = '$guestsSegment/:$eventIdParameter';
+
+  /// The part of [answersOn] after the tab, before the event's id.
+  static const answersSegment = 'answers';
+
+  /// [answersOn]'s path under a tab, for the router.
+  static const answersPattern = '$answersSegment/:$eventIdParameter';
 
   /// The last part of [santaWishOn], for the router.
   static const santaWishSegment = 'wish';

@@ -11,7 +11,7 @@ extension PastEventWords on AppLocalizations {
   /// earlier year than [today]'s, and the day alone with no place. No
   /// time: the board has none.
   String pastEventLine(Event event, PhoneTimeZone zone, CalendarDay today) {
-    final day = event.start.dayIn(zone);
+    final day = event.datedStart.dayIn(zone);
     final place = event.placeName;
     final reading = day.toDateTime();
     final thisYear = day.year == today.year;

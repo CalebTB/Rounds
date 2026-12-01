@@ -5,7 +5,11 @@ enum NudgeKind {
 
   /// Secret Santa host setup's Nudge: they haven't said "I'm in" or "Not
   /// this year", before the draw (MvpSantaHost).
-  santa('santa');
+  santa('santa'),
+
+  /// The host's Nudge on a date poll: they haven't voted on any day yet
+  /// (MvpPollHost, Sprint 7).
+  poll('poll');
 
   const NudgeKind(this.wire);
 

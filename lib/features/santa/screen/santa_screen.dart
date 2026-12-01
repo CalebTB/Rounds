@@ -131,7 +131,7 @@ class _SantaScreenState extends ConsumerState<SantaScreen> {
             people: SantaPeople(crew!.requireValue),
             line: strings.santaLine(
               detail,
-              event.requireValue.event.start,
+              event.requireValue.event.datedStart,
               zone,
             ),
             matchCard: _matchCard,

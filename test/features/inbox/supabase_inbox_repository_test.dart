@@ -155,7 +155,7 @@ void main() {
       server.answer = (_) => (
         status: 200,
         body: [
-          row(id: 'poll', kind: 'poll_new'),
+          row(id: 'chat', kind: 'chat_message'),
           row(id: 'no-event', eventId: null),
           row(id: 'no-start', data: {'title': 'Holiday party'}),
           row(
@@ -220,7 +220,7 @@ void main() {
           body: [
             {'id': 'a', 'kind': 'event_new'},
             {'id': 'b', 'kind': 'reminder'},
-            {'id': 'c', 'kind': 'poll_new'},
+            {'id': 'c', 'kind': 'chat_message'},
           ],
         ),
       };
@@ -332,6 +332,75 @@ void main() {
         now: DateTime.utc(2026, 11, 28, 23),
       );
       expect(waiting.santa, isEmpty);
+    });
+
+    test('a date poll still open waits on the caller\'s vote until they have '
+        'voted on a day: its days with the caller\'s own votes only '
+        '(Sprint 7)', () async {
+      const poll = 'b7e1d9a4-3c2f-4d5e-8a6b-1f0e9d8c7b6a';
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          {
+            'id': poll,
+            'date_poll_options': [
+              {'date_poll_votes': <Object?>[]},
+              {'date_poll_votes': <Object?>[]},
+            ],
+          },
+          {
+            'id': 'voted',
+            'date_poll_options': [
+              {'date_poll_votes': <Object?>[]},
+              {
+                'date_poll_votes': [
+                  {'user_id': alex},
+                ],
+              },
+            ],
+          },
+        ],
+      );
+      final waiting = await inbox.unanswered(
+        personId: alex,
+        rsvpEvents: {},
+        santaEvents: {},
+        pollEvents: {poll, 'voted'},
+        now: DateTime.utc(2026, 11, 28, 23),
+      );
+
+      final request = seenAt('events');
+      expect(
+        request.query['select'],
+        'id,date_poll_options(date_poll_votes(user_id))',
+      );
+      expect(request.query['id'], 'in.("$poll","voted")');
+      expect(request.query['status'], 'eq.polling');
+      expect(
+        request.query['date_poll_options.date_poll_votes.user_id'],
+        'eq.$alex',
+      );
+      expect(waiting.poll, {poll});
+      expect(waiting.rsvp, isEmpty);
+      expect(waiting.santa, isEmpty);
+    });
+
+    test('no poll asked, nothing is read for polls', () async {
+      server.answer = (_) => (status: 200, body: <Object?>[]);
+      final waiting = await inbox.unanswered(
+        personId: alex,
+        rsvpEvents: {party},
+        santaEvents: {},
+        now: DateTime.utc(2026, 11, 28, 23),
+      );
+      expect(
+        server.seen.where(
+          (request) =>
+              request.query['select']?.contains('date_poll_options') ?? false,
+        ),
+        isEmpty,
+      );
+      expect(waiting.poll, isEmpty);
     });
   });
 

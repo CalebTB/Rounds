@@ -349,7 +349,7 @@ void main() {
         groupId: groupId,
         creatorId: jordan.id,
         title: 'Friendsgiving',
-        start: world.events.eventWith(world.friendsgiving())!.start,
+        start: world.events.eventWith(world.friendsgiving())!.datedStart,
       );
       for (var i = 0; i < 9; i++) {
         events.putAnswer(id, 'friend-$i', RsvpResponse.going);

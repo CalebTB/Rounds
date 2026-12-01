@@ -27,7 +27,9 @@ import 'up_next_card.dart';
 ///   steps (`NewGroupHome`), until the first event exists;
 /// - then the soonest upcoming event that isn't cancelled as Up next
 ///   (MvpHome; `upNextOf`), and the next events under Coming up
-///   (`comingUpOf`). The birthday row and Balances come later;
+///   (`comingUpOf`), date polls still picking a day first. With only
+///   polls there is no Up next, and Coming up holds them (Sprint 7,
+///   decision 2). The birthday row and Balances come later;
 /// - and once every event is over, the Events tab's "No plans yet" with
 ///   Start an event (Sprint 2, decision 9). Centre it under the title.
 ///
@@ -63,7 +65,7 @@ class HomePlans extends ConsumerWidget {
           wait: wait,
         );
       case HomeShape.upNext:
-        final soonest = upNextOf(upcoming)!;
+        final soonest = upNextOf(upcoming);
         final zone = ref.watch(phoneTimeZoneProvider);
         // Read here: the card is built again outside this build, for the
         // copy that fades as it grows into its page.
@@ -72,26 +74,27 @@ class HomePlans extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            RiseIn(
-              after: wait,
-              play: arriving,
-              child: EventCardOpener(
-                tabRoot: AppRoutes.home,
-                eventId: soonest.event.id,
-                radius: AppRadii.radiusLg,
-                card: (context, open) => UpNextCard(
-                  summary: soonest,
-                  going: goingMembers(soonest, group),
-                  goingCount: goingHeadcount(soonest, group),
-                  today: today,
-                  zone: zone,
-                  onOpen: open,
+            if (soonest != null)
+              RiseIn(
+                after: wait,
+                play: arriving,
+                child: EventCardOpener(
+                  tabRoot: AppRoutes.home,
+                  eventId: soonest.event.id,
+                  radius: AppRadii.radiusLg,
+                  card: (context, open) => UpNextCard(
+                    summary: soonest,
+                    going: goingMembers(soonest, group),
+                    goingCount: goingHeadcount(soonest, group),
+                    today: today,
+                    zone: zone,
+                    onOpen: open,
+                  ),
                 ),
               ),
-            ),
             if (comingUp.isNotEmpty)
               RiseIn(
-                order: 1,
+                order: soonest == null ? 0 : 1,
                 after: wait,
                 play: arriving,
                 child: ComingUpSection(

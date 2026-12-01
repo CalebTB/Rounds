@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/limits_repository.dart';
 import 'package:rounds/core/config/name_limits.dart';
+import 'package:rounds/core/config/poll_limits.dart';
 import 'package:rounds/core/config/santa_limits.dart';
 
 /// The event limits `app_config` has (Sprint 2, decision 16; Sprint 5's
@@ -26,6 +27,9 @@ const fakeSantaLimits = SantaLimits(
   linkUrl: 2000,
 );
 
+/// A date poll's limits as `app_config` has them (Sprint 7): 2 to 5 days.
+const fakePollLimits = PollLimits(minDays: 2, maxDays: 5);
+
 /// The limits, as `app_config` has them: names 40 and 40,
 /// [fakeEventLimits] and [fakeSantaLimits]. With [error] set reading them
 /// fails; while [hold] is set it waits on it.
@@ -34,16 +38,19 @@ class FakeLimitsRepository implements LimitsRepository {
     this.limits = const NameLimits(firstName: 40, groupName: 40),
     this.events = fakeEventLimits,
     this.santa = fakeSantaLimits,
+    this.polls = fakePollLimits,
   });
 
   NameLimits limits;
   EventLimits events;
   SantaLimits santa;
+  PollLimits polls;
   Object? error;
   Completer<void>? hold;
   int reads = 0;
   int eventReads = 0;
   int santaReads = 0;
+  int pollReads = 0;
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -70,5 +77,14 @@ class FakeLimitsRepository implements LimitsRepository {
     final failure = error;
     if (failure != null) throw failure;
     return santa;
+  }
+
+  @override
+  Future<PollLimits> pollLimits() async {
+    pollReads++;
+    await hold?.future;
+    final failure = error;
+    if (failure != null) throw failure;
+    return polls;
   }
 }

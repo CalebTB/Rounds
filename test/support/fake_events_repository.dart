@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock.dart';
+import 'package:rounds/core/clock/clock_time.dart';
 import 'package:rounds/core/clock/phone_time_zone.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/features/events/event.dart';
@@ -12,6 +13,8 @@ import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/events_failure.dart';
 import 'package:rounds/features/events/events_repository.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/poll/poll_detail.dart';
+import 'package:rounds/features/poll/poll_option.dart';
 
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
@@ -136,7 +139,8 @@ class FakeEventsRepository implements EventsRepository {
   }) {
     id ??= 'event-${++_made}';
     final madeIn = dayZone ?? zone;
-    _events[id] = _FakeEvent(madeIn,
+    _events[id] = _FakeEvent(
+      madeIn,
       Event(
         id: id,
         groupId: groupId,
@@ -262,22 +266,23 @@ class FakeEventsRepository implements EventsRepository {
       final tip = stored.event;
       final repeat = tip.repeat;
       if (repeat == null || repeat.unit != RepeatUnit.week) continue;
-      if (tip.endsAt.isAfter(now)) continue;
+      final ends = tip.endsAt;
+      if (ends == null || ends.isAfter(now)) continue;
       final series = tip.seriesId ?? tip.id;
       final later = _events.values.any(
         (each) =>
             (each.event.seriesId ?? each.event.id) == series &&
-            each.event.endsAt.isAfter(tip.endsAt),
+            (each.event.endsAt?.isAfter(ends) ?? false),
       );
       if (later) continue;
       final tipZone = stored.dayZone;
       final day = CalendarDay.of(
-        tip.start
+        tip.datedStart
             .dayIn(tipZone)
             .toDateTime()
             .add(Duration(days: 7 * repeat.every)),
       );
-      final at = tip.start.timeIn(tipZone);
+      final at = tip.datedStart.timeIn(tipZone);
       final start = at == null
           ? StartsOn(day) as EventStart
           : StartsAt(tipZone.momentAt(day, at));
@@ -314,6 +319,124 @@ class FakeEventsRepository implements EventsRepository {
     return made;
   }
 
+  /// Puts a date poll in place, as if [creatorId] had sent it (Sprint 7):
+  /// an event with no day, offering [days] at [time] on [dayZone]'s clock
+  /// (the zone of the phone that made it, [zone] when null), or as plain
+  /// dates with no [time]. Each day becomes the option `<id>-day-<n>`, the
+  /// first day 1, and the host is Can on every one (decision 1). Returns
+  /// its id.
+  String addPoll({
+    String? id,
+    required String groupId,
+    required String creatorId,
+    required String title,
+    required List<CalendarDay> days,
+    ClockTime? time,
+    String? note,
+    String? placeName,
+    String? address,
+    DateTime? createdAt,
+    String? timeZone,
+    PhoneTimeZone? dayZone,
+  }) {
+    id ??= 'event-${++_made}';
+    final madeIn = dayZone ?? zone;
+    final made = (createdAt ?? clock.now()).toUtc();
+    final stored = _events[id] = _FakeEvent(
+      madeIn,
+      Event(
+        id: id,
+        groupId: groupId,
+        creatorId: creatorId,
+        title: title,
+        note: note,
+        start: null,
+        endsAt: null,
+        placeName: placeName,
+        address: address,
+        secretSanta: false,
+        createdAt: made,
+        timeZone: timeZone,
+        status: EventStatus.polling,
+      ),
+    );
+    final sorted = days.toSet().toList()..sort();
+    for (final (i, day) in sorted.indexed) {
+      final at = time;
+      stored.options.add(
+        PollOption(
+          id: '$id-day-${i + 1}',
+          start: at == null
+              ? StartsOn(day)
+              : StartsAt(madeIn.momentAt(day, at)),
+        ),
+      );
+    }
+    for (final option in stored.options) {
+      putVote(id, option.id, creatorId, available: true, at: made);
+    }
+    return id;
+  }
+
+  /// Puts [personId]'s vote on [optionId] in place, as a friend voting on
+  /// another phone would, at [at] (the clock's now when null).
+  void putVote(
+    String eventId,
+    String optionId,
+    String personId, {
+    required bool available,
+    DateTime? at,
+  }) {
+    final stored = _events[eventId]!;
+    (stored.votes[optionId] ??= {})[personId] = available;
+    stored.votedAt[personId] = (at ?? clock.now()).toUtc();
+  }
+
+  /// What `pick_poll_day` does once its checks pass: the poll becomes a
+  /// normal event on [optionId]'s day, ending at midnight after it in the
+  /// zone it was made in; everyone who said Can, and the host, is Going,
+  /// as the latest answers, and nobody else has an answer.
+  void putPick(String eventId, String optionId) {
+    final stored = _events[eventId]!;
+    final was = stored.event;
+    final start = stored.options.singleWhere((o) => o.id == optionId).start;
+    stored.event = Event(
+      id: was.id,
+      groupId: was.groupId,
+      creatorId: was.creatorId,
+      title: was.title,
+      note: was.note,
+      start: start,
+      endsAt: _endOfDay(start, stored.dayZone),
+      placeName: was.placeName,
+      address: was.address,
+      secretSanta: false,
+      createdAt: was.createdAt,
+      timeZone: was.timeZone,
+    );
+    final can = stored.votes[optionId] ?? const {};
+    for (final person in {
+      was.creatorId,
+      for (final vote in can.entries)
+        if (vote.value) vote.key,
+    }) {
+      if (groupOf(person) == was.groupId) {
+        putAnswer(eventId, person, RsvpResponse.going);
+      }
+    }
+  }
+
+  /// The days the poll with [id] offers, earliest first; empty for an event
+  /// that was never a poll.
+  List<PollOption> optionsOf(String id) =>
+      List.of(_events[id]?.options ?? const []);
+
+  /// Every event's id, in the order they were put in place.
+  Iterable<String> get eventIds => _events.keys;
+
+  /// The zone the event with [id] ends its day in, as stored now.
+  PhoneTimeZone dayZoneOf(String id) => _events[id]!.dayZone;
+
   /// The event with [id] as stored now, whoever asks, or null.
   Event? eventWith(String id) => _events[id]?.event;
 
@@ -331,9 +454,17 @@ class FakeEventsRepository implements EventsRepository {
     if (groupOf(_me()) != groupId) return [];
     return [
       for (final stored in _events.values)
-        if (stored.event.groupId == groupId && !stored.event.isPastAt(now))
+        if (stored.event.groupId == groupId && _isUpcoming(stored.event, now))
           stored.detail,
     ];
+  }
+
+  /// Not over at [now], or a poll still open; a poll cancelled before its
+  /// pick has no day and is in no list, as on the server.
+  static bool _isUpcoming(Event event, DateTime now) {
+    if (event.isPolling) return true;
+    final ends = event.endsAt;
+    return ends != null && ends.isAfter(now);
   }
 
   @override
@@ -351,7 +482,7 @@ class FakeEventsRepository implements EventsRepository {
       for (final stored in _events.values)
         if (stored.event.groupId == groupId && stored.event.isPastAt(now))
           stored.detail,
-    ]..sort((a, b) => b.event.endsAt.compareTo(a.event.endsAt));
+    ]..sort((a, b) => b.event.endsAt!.compareTo(a.event.endsAt!));
     return over.take(limit).toList();
   }
 
@@ -438,6 +569,7 @@ class FakeEventsRepository implements EventsRepository {
       throw const EventsFailure(EventsProblem.notFound);
     }
     if (was.isCancelled) throw const EventsFailure(EventsProblem.cancelled);
+    if (was.isPolling) throw const EventsFailure(EventsProblem.polling);
     _check(draft);
     final start = draft.startIn(zone);
     stored.dayZone = zone;
@@ -513,9 +645,9 @@ class FakeEventsRepository implements EventsRepository {
     final failure = answerFailure;
     if (failure != null) throw failure;
     final me = _me();
-    if (_visible(eventId, me).event.isCancelled) {
-      throw const EventsFailure(EventsProblem.cancelled);
-    }
+    final asked = _visible(eventId, me).event;
+    if (asked.isCancelled) throw const EventsFailure(EventsProblem.cancelled);
+    if (asked.isPolling) throw const EventsFailure(EventsProblem.polling);
     // The access rules take an answer from its own person only.
     if (personId != me) throw const EventsFailure(EventsProblem.notFound);
     if (guests != null && (guests < 0 || guests > limits.plusOnesMax)) {
@@ -570,9 +702,28 @@ class _FakeEvent {
   /// By person, for those going with guests.
   final guests = <String, int>{};
 
+  /// A date poll's days, earliest first; empty for an event that was
+  /// never a poll.
+  final options = <PollOption>[];
+
+  /// A date poll's votes, by option, then by person.
+  final votes = <String, Map<String, bool>>{};
+
+  /// When each person last voted on the poll.
+  final votedAt = <String, DateTime>{};
+
   EventDetail get detail => EventDetail(
     event: event,
     answers: Map.of(answers),
     guests: Map.of(guests),
+    poll: options.isEmpty
+        ? null
+        : PollDetail(
+            options: options,
+            votes: {
+              for (final day in votes.entries) day.key: Map.of(day.value),
+            },
+            votedAt: Map.of(votedAt),
+          ),
   );
 }

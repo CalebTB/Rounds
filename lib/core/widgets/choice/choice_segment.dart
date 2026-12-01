@@ -7,7 +7,8 @@ import '../motion/reduce_motion.dart';
 import 'choice_tick_label.dart';
 
 /// One option of a choice (SegmentedControl README, Choice): its [label] in
-/// `callout-strong`, centred in a segment at least `choiceSegmentMin` tall,
+/// [labelStyle], `callout-strong` unless given, [sidePadding] in from its
+/// sides (`space-2` unless given), centred in a segment at least `choiceSegmentMin` tall,
 /// `on-plum` once [picked] and `text` until then, the ink changing in
 /// `durationFast` (Motion 5 · RSVP pick, `transition: color`). It presses
 /// as everything tappable does (Motion 11 · Press feedback), and a screen
@@ -38,6 +39,8 @@ class ChoiceSegment extends StatelessWidget {
     this.fill,
     this.fillRadius = AppRadii.radiusSm,
     this.minHeight = ComponentAmounts.choiceSegmentMin,
+    this.labelStyle = AppTextStyles.calloutStrong,
+    this.sidePadding = AppSpacing.space2,
   });
 
   final String label;
@@ -54,6 +57,8 @@ class ChoiceSegment extends StatelessWidget {
   final Color? fill;
   final double fillRadius;
   final double minHeight;
+  final TextStyle labelStyle;
+  final double sidePadding;
 
   @override
   Widget build(BuildContext context) {
@@ -70,8 +75,8 @@ class ChoiceSegment extends StatelessWidget {
       constraints: BoxConstraints(minHeight: minHeight),
       // Room inside the plum's edges once the words outgrow the segment.
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.space2,
+        padding: EdgeInsets.symmetric(
+          horizontal: sidePadding,
           vertical: AppSpacing.space1,
         ),
         child: Center(
@@ -85,7 +90,7 @@ class ChoiceSegment extends StatelessWidget {
               final words = Text(
                 label,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.calloutStrong.copyWith(color: ink),
+                style: labelStyle.copyWith(color: ink),
               );
               if (!ticks) return words;
               return ChoiceTickLabel(label: words, picked: picked, color: ink);

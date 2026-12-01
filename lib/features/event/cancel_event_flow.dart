@@ -76,8 +76,13 @@ Future<void> _send(
           strings.eventCancelFailed,
           onRetry: reload,
         ),
+        // Cancel takes a poll as it takes any event (Sprint 7): none of
+        // the poll problems can come back from it.
         EventsProblem.notAMember ||
         EventsProblem.refused ||
+        EventsProblem.polling ||
+        EventsProblem.pollClosed ||
+        EventsProblem.dayPassed ||
         EventsProblem.idTaken ||
         EventsProblem.unreachable => AppToastMessage.problem(
           strings.eventCancelFailed,

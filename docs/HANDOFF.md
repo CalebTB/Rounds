@@ -5,45 +5,49 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 5 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 6 · Pushes and the bell,** finished in code up to the send on Dec 1, on `sprint-6/pushes`, for a pull request to Caleb. Built:
-    - Allow notifications, once per phone;
-    - each phone registering its token and zone;
-    - tapping a push opens what it is about, and the in-app banner;
-    - Notifications and the bell with Motion 9;
-    - Nudge on the guest list and Secret Santa setup;
-    - the cancel words held back in Sprint 5;
-    - reminders, and the bell's rows for new, changed and cancelled events, nudges and names drawn;
-    - the `send-push` Edge Function, which only logs until Firebase exists.
+  - Bootstrap and Sprints 0 to 6 are merged to `main`. Their notes are in `docs/sprints/`.
+  - **Sprint 7 · Find a date,** finished in code on Dec 1, on `sprint-7/find-a-date`, for a pull request to Caleb. Built:
+    - the New event sheet: Set a date or Poll the group;
+    - Start a poll, with 2 to 5 days, one time, where and a note;
+    - the poll on the event page: Can and Can't (Motion 5), and the host's Pick, Nudge and own votes;
+    - Confirm the day, Motion 22 and Date set;
+    - Everyone's answers, the five-day grid;
+    - poll cards on Events and Home;
+    - the bell's poll rows and the poll pushes' words.
 
-    `docs/sprints/sprint-6.md` has the details, its 26 decisions (7 to 26 waiting on Caleb) and the steps on real phones.
+    `docs/sprints/sprint-7.md` has the details, its 29 decisions (6 to 29 waiting on Caleb) and the steps on real phones.
   - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 5's migrations (Sprints 3 to 5 pushed on Dec 1, on Caleb's word, after a dry run). `pg_cron`, `pg_net` and Vault are on, `make_next_repeats` runs every 15 minutes, and `rsvps` is in Realtime's publication. Sprint 6's migration goes with `supabase db push --remote` once PR 11 is merged. Pushing from an agent needs `--yes`, and this worktree isn't linked: push with `--workdir` pointing at the main folder.
-- **Current sprint:** Sprint 6, waiting on Caleb. Its last run, Dec 1:
-  - **Database:** `supabase test db` 1,645 (251 new); `db lint` and the security advisors clean; `/rls-audit` passes.
-  - **Flutter:** the whole suite but `system_tz`: 3,134 passed, 16 skipped.
-  - **Checks:** analyze, names, references, Dart rules, release guards and the new push-words check clean.
-  - **send-push:** 59 tests pass under node, but not under Deno, which isn't installed here.
-  - **Native builds:** the Android debug and iOS simulator builds compile.
-  - **Not yet:** real phones, live, and a real push.
-- **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-6.md`. The one before is `docs/sprints/sprint-5.md`.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 5's migrations (checked Dec 1). Sprint 6's (`20261201002555_create_pushes.sql`) and Sprint 7's (`20261201025648_create_date_polls.sql`) go with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`. `pg_net` must be on for Sprint 6's.
+- **Current sprint:** Sprint 7, waiting on Caleb. Its last run, Dec 1:
+  - **Database:** `supabase test db` 1,836 (191 new); `db lint` and the security advisors clean; `/rls-audit` passes.
+  - **Flutter:** the whole suite but `system_tz`: 3,420 passed, 17 skipped. The local-stack poll test: 6 passed.
+  - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
+  - **Design checks:** no must-fix on any screen. Two should-fixes on Motion 22 were fixed, with tests.
+  - **Not yet:** real phones, live, a real push, `send-push` under Deno, the native builds.
+- **Sprint 6:** merged (PR 11), waiting on its phone steps and Firebase. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-7.md`. The one before is `docs/sprints/sprint-6.md`.
 
 ## Next three tasks
 
 1. **Caleb's part on paper:**
-   - answer Sprint 6's decisions 7 to 26 and its open questions below;
-   - approve the 17 new server function names (the note's "Names added or changed");
-   - say whether CI should run `send-push`'s Deno tests.
-2. **Live:** after PR 11 merges, push Sprint 6's migration (dry run first), then run Part A of Sprint 6's phone steps.
-3. **Pushes for real:**
-   - make the Firebase project and the Apple push key;
-   - set the build-time settings and the function's secrets, and deploy `send-push` (all in its README);
-   - run Part B.
+   - answer Sprint 7's decisions 6 to 29 and its open questions below;
+   - approve the six new server function names (the note's "Names added or changed");
+   - Sprint 6's decisions 7 to 26 and its 17 names are still open too.
+2. **Live:** push Sprint 6's then Sprint 7's migration (dry run first), then run Sprint 6's Part A and Sprint 7's steps 1, 2, 4, 5 and 6 on real phones.
+3. **Pushes for real:** make the Firebase project and the Apple push key, set the secrets and deploy `send-push` (its README), then run Sprint 6's Part B and Sprint 7's step 3.
 
-   Sprint 7 · Find a date can start meanwhile.
+   Sprint 8 · Crew and birthdays, finished can start meanwhile.
 
 ## Open questions
+
+From Sprint 7 (each is in `docs/sprints/sprint-7.md`):
+
+- **Decisions 6 to 29** were made while building, each to keep or change.
+- **The cancel sheet on a poll** says "Everyone who was invited will be told", but only those who voted are told (decision 9). It joins Sprint 6's question on the same sheet, below.
+- **`refuse_answer_after_cancel`** now also refuses an answer to a poll. Rename it (`/change-name`)?
+- **The bell's coral button** goes to the first waiting row, whatever its kind; `MvpInbox` draws Vote as fill under a coral Reply. Keep "one coral per screen", or Reply coral and Vote always fill?
+- **A cancelled poll is in no list** (decision 11): it has no day, so it is neither upcoming nor past, and opens only from the bell. Fine?
+- **Votes aren't live** (decision 12). Add `date_poll_votes` to Realtime, as `rsvps` is?
 
 From Sprint 6 (each is in `docs/sprints/sprint-6.md`):
 
@@ -148,7 +152,7 @@ From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 - **Git:** nothing is pushed to `main`. Work is pushed to its own branch (`sprint-<n>/<topic>`) and reaches `main` through a pull request that Caleb merges (Caleb, Nov 28). `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
   - `.claude/hooks/pre_bash.py` enforces it. Before a command runs, it blocks a push that would update `main`, a commit on `main`, `gh pr create` from `main`, and `gh pr merge`.
   - It reads compound commands, `cd`, `git -C`, `bash -c` and git aliases. `scripts/selftest.py` covers each case.
-- **CI** (`.github/workflows/ci.yml`, Caleb, Nov 28): a push that changes only files under `docs/` and Markdown files runs the names and references checks and the Flutter tests that read `docs/` or `design/`, found by searching `test/` for those paths, but only when every check on the push before it passed (Nov 29); otherwise, or for anything else, or a push the runner can't compare with the last one, it runs everything. Every push's run finishes; a newer push no longer cancels an older one (Caleb, Nov 29). The Flutter tests run in four parts, one runner each. Since Sprint 3 the database job also runs `supabase db lint --fail-on error` and `supabase db advisors --type security --fail-on error`, the guards job runs a gitleaks secret scan, and Dependabot (`.github/dependabot.yml`) opens one grouped pull request a week for actions and pub packages, majors on their own.
+- **CI** (`.github/workflows/ci.yml`, Caleb, Nov 28): a push that changes only files under `docs/` and Markdown files runs the names and references checks and the Flutter tests that read `docs/` or `design/`, found by searching `test/` for those paths, but only when every check on the push before it passed (Nov 29); otherwise, or for anything else, or a push the runner can't compare with the last one, it runs everything. Every push's run finishes; a newer push no longer cancels an older one (Caleb, Nov 29). The Flutter tests run in eight parts, one runner each (four until Dec 1, when each part had grown to 12 minutes). The parts are balanced by each file's seconds in `scripts/test_times.json` (`scripts/test_shards.py pick`), and each part uploads a "test times part N" report; refresh the file with `python3 scripts/test_shards.py times <reports>`. A new test file counts as the median until then. Since Sprint 3 the database job also runs `supabase db lint --fail-on error` and `supabase db advisors --type security --fail-on error`, the guards job runs a gitleaks secret scan, and Dependabot (`.github/dependabot.yml`) opens one grouped pull request a week for actions and pub packages, majors on their own.
 
 From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices made within the rules. The ones a later sprint must know:
 
@@ -173,7 +177,7 @@ From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices
 
 From Sprint 2: decisions 1 to 35 in `docs/sprints/sprint-2.md`, plus the choices made within the rules. The ones a later sprint must know:
 
-- **Testing:** the full suite runs on CI, not locally. Builders run only the tests for the files they change, plus `flutter analyze` and `check_all.py` (decision 32). CI splits the Flutter tests in four, every run finishes (no concurrency group, decision 33), each test fails after 2 minutes (`dart_test.yaml`) and each job has a time cap.
+- **Testing:** the full suite runs on CI, not locally. Builders run only the tests for the files they change, plus `flutter analyze` and `check_all.py` (decision 32). CI splits the Flutter tests in eight (four until Dec 1), every run finishes (no concurrency group, decision 33), each test fails after 2 minutes (`dart_test.yaml`) and each job has a time cap.
 - **Never change the process's time zone in a test.** Use `FakeTimeZone` through `phoneTimeZoneProvider`. Tests of the system zone itself carry the `system_tz` tag and run in CI's first part, one process per zone. A changed zone mid-run is what set off the endless midnight timer that hung CI.
 - **Read time through `Clock` and `PhoneTimeZone`, ids through `IdMaker`.** Format `zone.wallClock(moment)`, never `toLocal()`. An event with a time is an exact moment (`starts_at`); a day-only event is a date (`starts_on`).
 - **Events errors are read by SQLSTATE alone; signed out is `notFound`.** Read single rows as a list of one (`.limit(1)`), not `.maybeSingle()`, which loses the code. RD007 `event_not_found`, RD008 `event_id_taken` (the form retries once with a fresh id).
@@ -217,6 +221,16 @@ From Sprint 5: decisions 1 to 31 in `docs/sprints/sprint-5.md`. The ones a later
 - **Shared from Sprint 5:** `AppStepper`, `AppViewSwitch`, `Unfold`, `TapSlop`/`TapSlopScope` (a 44 pt reach that doesn't grow the layout), and `AppChip`'s `landing` and `easesTone`.
 - **Parallel builders:** set the names and interfaces first, then run the builders in parallel worktrees and merge them (Caleb, Nov 30).
 
+From Sprint 7: decisions 1 to 29 in `docs/sprints/sprint-7.md`. The ones a later sprint must know:
+
+- **An event can be a date poll** (`status` `polling`): `Event.start` and `endsAt` are null while it has no day. Code that only sees dated events reads `Event.datedStart`, which throws for one with no day. `EventDetail.poll` carries the days and votes, kept after the pick.
+- **Upcoming includes open polls,** first (`phoneOrder`) and at the head of This week; they are never Up next. A poll cancelled before its pick is in no list.
+- **Poll writes go through `PollsRepository`** (`createPoll`, `vote`, `pick`); a poll is read as an event. `FakePollsRepository` sits on `FakeEventsRepository` (`addPoll`, `putVote`, `putPick`), and `pumpApp(..., polls:)` overrides it.
+- **New errors:** RD018 `event_polling` (an answer, edit, Secret Santa step or RSVP nudge on a poll), RD019 `poll_closed`, RD020 `day_passed`. The next free code is RD021.
+- **"Past" for a poll's day is whole days in the event's zone:** today can be offered and picked after its time has passed.
+- **Only active members count** in a poll's counts, grid and Going.
+- **Shared from Sprint 7:** `DateTile`'s `mostCan` tone, `AppChoice`'s `small` look, `showPlaceSheet`, `PollLimits`/`pollLimitsProvider`, `AppIcons.poll`.
+
 From Sprint 6: decisions 1 to 26 in `docs/sprints/sprint-6.md`. The ones a later sprint must know:
 
 - **Every push goes through one writer,** `notify_people(recipients, kind, event_id, actor_id, data)`. It writes the bell's row first, for active members only and never the actor, and the rows wake `send-push`. A new kind needs:
@@ -244,6 +258,21 @@ From Sprint 6: decisions 1 to 26 in `docs/sprints/sprint-6.md`. The ones a later
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 7 (Sprint 7's note):**
+  - the host starts Can on every day and can change their votes (decision 1);
+  - polls lead Upcoming and Coming up, never Up next (2, 20);
+  - Cancel only on a poll's More (3);
+  - a poll whose days have passed stays open, and Pick shows on days still to come (4, 8);
+  - "Asked 2 days ago" counts from the poll's sending (5);
+  - a cancelled poll is in no list (11).
+- **Spec, data model (Sprint 7):** `app_config` gains `poll_min_days`; `nudges.kind` already had `poll`; the notification kinds `poll_new`, `poll_nudge`, `poll_picked`.
+- **Design system, from Sprint 7:**
+  - no board draws the host voting (decision 1), a cancelled poll, or the poll card's state after a vote (19);
+  - the poll card's "Picking a day" is the details line, not a chip (19);
+  - the grid's names shrink together at large text (22);
+  - `MvpPollPick` has no close button (27);
+  - the sheet's 20-point icons, the grid's tick and cross, and the 16-point chevron have no size token (26).
 
 - **Sprint plan, Sprint 6 (Sprint 6's note):**
   - the six decisions made before the build (1 to 6): `permission_handler`, who gets reminders, day-only reminders, push words in the strings file, asked once per phone, up to the send;

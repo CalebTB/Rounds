@@ -34,8 +34,8 @@ class EventDraft {
   /// phone's clock, so a host away from home edits in the zone they are in.
   factory EventDraft.fromEvent(Event event, PhoneTimeZone zone) => EventDraft(
     title: event.title,
-    day: event.start.dayIn(zone),
-    time: event.start.timeIn(zone),
+    day: event.datedStart.dayIn(zone),
+    time: event.datedStart.timeIn(zone),
     repeat: event.repeat,
     note: event.note,
     placeName: event.placeName,

@@ -52,6 +52,11 @@ class AppChoiceOption<T> {
 /// README has a choice inside a card, its segments `radius-xs` and at
 /// least `cardChoiceSegmentMin` tall, so the whole is still `tap-min`.
 ///
+/// [small] is a choice at the end of a row, as a date poll's Can and
+/// Can't (MvpPoll): with [tight]'s in-card track, its words in `label`
+/// with `space-3` either side, and as wide as its words need rather than
+/// all the room it is given (put it where the row gives it its own width).
+///
 /// [ticks] puts a check before the picked option's words, as "Are you
 /// in?" draws it (MvpSantaIn, MvpSantaEvent and MvpSantaInEdit); it rises
 /// in with the plum (`ChoiceTickLabel`). The RSVP has none (MvpEvent,
@@ -71,6 +76,7 @@ class AppChoice<T> extends StatefulWidget {
     this.inCard = false,
     this.tight = false,
     this.ticks = false,
+    this.small = false,
   });
 
   final List<AppChoiceOption<T>> options;
@@ -80,6 +86,7 @@ class AppChoice<T> extends StatefulWidget {
   final bool inCard;
   final bool tight;
   final bool ticks;
+  final bool small;
 
   @override
   State<AppChoice<T>> createState() => _AppChoiceState<T>();
@@ -179,6 +186,7 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
   Widget build(BuildContext context) {
     final c = context.colors;
     final crossfade = ReduceMotion.isOn(context);
+    final tight = widget.tight || widget.small;
     final options = [
       for (final option in widget.options)
         ChoiceSegment(
@@ -186,23 +194,27 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
           picked: option.value == widget.picked,
           fills: crossfade,
           ticks: widget.ticks,
-          fillRadius: widget.tight ? AppRadii.radiusXs : AppRadii.radiusSm,
-          minHeight: widget.tight
+          fillRadius: tight ? AppRadii.radiusXs : AppRadii.radiusSm,
+          minHeight: tight
               ? ComponentAmounts.cardChoiceSegmentMin
               : ComponentAmounts.choiceSegmentMin,
+          labelStyle: widget.small
+              ? AppTextStyles.label
+              : AppTextStyles.calloutStrong,
+          sidePadding: widget.small ? AppSpacing.space3 : AppSpacing.space2,
           onTap: () => _pick(option.value),
         ),
     ];
-    return Semantics(
+    final control = Semantics(
       container: true,
       explicitChildNodes: true,
       role: SemanticsRole.radioGroup,
       label: widget.semanticLabel,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: widget.inCard || widget.tight ? c.bg : c.surface,
+          color: widget.inCard || tight ? c.bg : c.surface,
           borderRadius: BorderRadius.circular(
-            widget.tight ? AppRadii.radiusSm : AppRadii.radiusMd,
+            tight ? AppRadii.radiusSm : AppRadii.radiusMd,
           ),
           border: Border.all(color: c.outline),
         ),
@@ -214,7 +226,7 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
             pillOpacity: crossfade ? 0 : _shown,
             pillScale: _scale,
             pillColor: c.plum,
-            pillRadius: widget.tight ? AppRadii.radiusXs : AppRadii.radiusSm,
+            pillRadius: tight ? AppRadii.radiusXs : AppRadii.radiusSm,
             padding: AppSpacing.space1,
             gap: AppSpacing.space1,
             options: options,
@@ -222,5 +234,7 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
         ),
       ),
     );
+    // As wide as its words need, its options still equal.
+    return widget.small ? IntrinsicWidth(child: control) : control;
   }
 }

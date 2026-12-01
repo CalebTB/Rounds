@@ -23,42 +23,52 @@ extension InboxWords on AppLocalizations {
   static const _nameMark = '\u{E000}';
 
   /// A row's sentence: "Marcus invited you to Holiday party, Sat, Dec 12."
+  /// A date poll's: "Sam wants to find a date for Game night." (MvpInbox),
+  /// and once picked, the day on this phone.
   InboxSentence inboxSentence(
     InboxItem item,
     PhoneTimeZone zone, {
     required bool twentyFourHour,
   }) {
     final title = item.title;
-    final day = _day(item.start, zone);
-    final dayAndTime = _dayAndTime(item.start, zone, twentyFourHour);
+    // Only a date poll's rows before its pick have no day; no other kind
+    // is read without one (`InboxRowReader`).
+    EventStart start() => item.start!;
+    String day() => _day(start(), zone);
+    String dayAndTime() => _dayAndTime(start(), zone, twentyFourHour);
     String about(String Function(String name) words) => words(_nameMark);
     final String marked = switch (item.kind) {
-      PushKind.eventNew => about((n) => inboxEventNew(n, title, day)),
+      PushKind.eventNew => about((n) => inboxEventNew(n, title, day())),
       PushKind.eventChanged => about(
         (n) => switch ((
           item.changed.contains(InboxChange.time),
           item.changed.contains(InboxChange.place),
         )) {
-          (true, true) => inboxEventMovedAndNewPlace(n, title, dayAndTime),
-          (true, false) => inboxEventMoved(n, title, dayAndTime),
+          (true, true) => inboxEventMovedAndNewPlace(n, title, dayAndTime()),
+          (true, false) => inboxEventMoved(n, title, dayAndTime()),
           (false, true) => inboxEventNewPlace(n, title),
           (false, false) => inboxEventChanged(n, title),
         },
       ),
       PushKind.eventCancelled => about(
-        (n) => inboxEventCancelled(n, title, day),
+        (n) => inboxEventCancelled(n, title, day()),
       ),
-      PushKind.rsvpNudge => about((n) => inboxRsvpNudge(n, title, day)),
+      PushKind.rsvpNudge => about((n) => inboxRsvpNudge(n, title, day())),
       PushKind.santaNudge => about((n) => inboxSantaNudge(n, title)),
       PushKind.santaDrawn => about((n) => inboxSantaDrawn(n, title)),
       PushKind.reminder => switch (item.lead) {
         ReminderLead.hours => inboxReminderHours(
           title,
-          _time(item.start, zone, twentyFourHour) ?? day,
+          _time(start(), zone, twentyFourHour) ?? day(),
         ),
-        ReminderLead.day => inboxReminderDay(title, dayAndTime),
-        ReminderLead.week || null => inboxReminderWeek(title, dayAndTime),
+        ReminderLead.day => inboxReminderDay(title, dayAndTime()),
+        ReminderLead.week || null => inboxReminderWeek(title, dayAndTime()),
       },
+      PushKind.pollNew => about((n) => inboxPollNew(n, title)),
+      PushKind.pollNudge => about((n) => inboxPollNudge(n, title)),
+      PushKind.pollPicked => about(
+        (n) => inboxPollPicked(n, title, dayAndTime()),
+      ),
     };
     final at = marked.indexOf(_nameMark);
     if (at < 0) return (before: marked, name: null, after: '');

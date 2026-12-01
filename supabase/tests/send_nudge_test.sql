@@ -12,7 +12,7 @@
 --   "Someone who has left the group gets nothing." (nudges)
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(37);
+select plan(38);
 
 select setseed(0.5);
 
@@ -217,11 +217,15 @@ select throws_ok(
 select throws_ok(
   $$ select public.send_nudge(current_setting('test.game')::uuid,
        '00000000-0000-4000-8000-000000000005', 'poll') $$,
-  '23514', 'nudge_kind must be rsvp or santa', 'poll and balance nudges come with their sprints');
+  'RD017', 'nothing_to_nudge', 'a poll nudge (Sprint 7) needs a poll: Game night has its day');
+select throws_ok(
+  $$ select public.send_nudge(current_setting('test.game')::uuid,
+       '00000000-0000-4000-8000-000000000005', 'balance') $$,
+  '23514', 'nudge_kind must be rsvp, santa or poll', 'balance nudges come with their sprint');
 select throws_ok(
   $$ select public.send_nudge(current_setting('test.game')::uuid,
        '00000000-0000-4000-8000-000000000005', null) $$,
-  '23514', 'nudge_kind must be rsvp or santa', 'a nudge needs a kind');
+  '23514', 'nudge_kind must be rsvp, santa or poll', 'a nudge needs a kind');
 select throws_ok(
   $$ select public.send_nudge('00000000-0000-4000-8000-0000000000ee',
        '00000000-0000-4000-8000-000000000005', 'rsvp') $$,

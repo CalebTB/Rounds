@@ -33,6 +33,19 @@ enum EventsProblem {
   /// its Secret Santa can't be turned off (Sprint 5, decision 3).
   alreadyDrawn,
 
+  /// The event is still a date poll (RD018): it has no day, so an answer,
+  /// an edit, a Secret Santa step or an RSVP nudge on it is refused until
+  /// its host picks one (Sprint 7).
+  polling,
+
+  /// The poll's day is already picked (RD019): a vote, or picking a
+  /// different day, is refused.
+  pollClosed,
+
+  /// A day already over in the poll's zone (RD020): offered when making a
+  /// poll, or picked by the host.
+  dayPassed,
+
   /// Anything else, no connection included.
   unreachable,
 }
@@ -57,6 +70,9 @@ EventsProblem eventsProblemForCode(String? code) => switch (code) {
   'RD008' => EventsProblem.idTaken,
   'RD009' => EventsProblem.alreadyDrawn,
   'RD015' => EventsProblem.cancelled,
+  'RD018' => EventsProblem.polling,
+  'RD019' => EventsProblem.pollClosed,
+  'RD020' => EventsProblem.dayPassed,
   '23514' => EventsProblem.refused,
   _ => EventsProblem.unreachable,
 };

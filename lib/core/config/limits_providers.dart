@@ -5,6 +5,7 @@ import '../state/no_retry.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'name_limits.dart';
+import 'poll_limits.dart';
 import 'santa_limits.dart';
 import 'supabase_limits_repository.dart';
 
@@ -33,5 +34,13 @@ final eventLimitsProvider = FutureProvider<EventLimits>(
 /// still has the last word.
 final santaLimitsProvider = FutureProvider<SantaLimits>(
   (ref) => ref.watch(limitsRepositoryProvider).santaLimits(),
+  retry: noAutomaticRetry,
+);
+
+/// A date poll's fewest and most days, for Start a poll, read once (Sprint
+/// 7). While they load, or if they couldn't be read, Send poll waits on
+/// them; the server still has the last word.
+final pollLimitsProvider = FutureProvider<PollLimits>(
+  (ref) => ref.watch(limitsRepositoryProvider).pollLimits(),
   retry: noAutomaticRetry,
 );

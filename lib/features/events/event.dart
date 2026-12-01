@@ -5,6 +5,10 @@ import 'event_start.dart';
 
 /// Where an event stands: `events.status`.
 enum EventStatus {
+  /// A date poll still open (Sprint 7): it has no day yet, only the days
+  /// offered (`EventDetail.poll`), until its host picks one.
+  polling('polling'),
+
   scheduled('scheduled'),
 
   /// Its host called it off. It stays, struck through, and can't be
@@ -57,11 +61,16 @@ class Event {
 
   /// The note to guests, or null.
   final String? note;
-  final EventStart start;
+
+  /// When it starts, or null while it has no day: a date poll still open,
+  /// or one cancelled before its host picked (Sprint 7). The days offered
+  /// are `EventDetail.poll`'s.
+  final EventStart? start;
 
   /// The moment its day is over in its own zone, which the server works
-  /// out: it is past from then on (Sprint 5, decision 8).
-  final DateTime endsAt;
+  /// out: it is past from then on (Sprint 5, decision 8). Null exactly
+  /// when [start] is.
+  final DateTime? endsAt;
 
   /// The place's name, such as "Jordan's place", or null.
   final String? placeName;
@@ -96,8 +105,26 @@ class Event {
 
   bool get isCancelled => status == EventStatus.cancelled;
 
-  /// Whether it is over at [now]: its day has ended (decision 8).
-  bool isPastAt(DateTime now) => !endsAt.isAfter(now);
+  /// Whether it is a date poll still open: friends vote on the days
+  /// offered until the host picks one (Sprint 7).
+  bool get isPolling => status == EventStatus.polling;
+
+  /// Whether it has no day: a poll still open, or one cancelled before a
+  /// day was picked.
+  bool get hasNoDay => start == null;
+
+  /// [start], for an event known to have a day: what the pages, cards and
+  /// lists that never hold a poll read (Past, Up next, Edit, Add to
+  /// calendar, Secret Santa). Throws a [StateError] for one with no day.
+  EventStart get datedStart =>
+      start ?? (throw StateError('$this has no day yet'));
+
+  /// Whether it is over at [now]: its day has ended (decision 8). Never,
+  /// for one with no day.
+  bool isPastAt(DateTime now) {
+    final ends = endsAt;
+    return ends != null && !ends.isAfter(now);
+  }
 
   @override
   bool operator ==(Object other) =>

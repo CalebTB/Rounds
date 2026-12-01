@@ -49,7 +49,14 @@ List<EventSection> eventSections(
   final thisWeek = <EventSummary>[];
   final months = <EventSection>[];
   for (final summary in upcoming) {
-    final day = summary.event.start.dayIn(zone);
+    // A date poll has no day yet: it leads This week, at the top of
+    // Upcoming (Sprint 7, decision 2).
+    final start = summary.event.start;
+    if (start == null) {
+      thisWeek.add(summary);
+      continue;
+    }
+    final day = start.dayIn(zone);
     if (today.daysUntil(day) <= lastThisWeek) {
       thisWeek.add(summary);
       continue;
@@ -81,7 +88,7 @@ List<EventSection> pastSections(
 }) {
   final months = <EventSection>[];
   for (final summary in past) {
-    final day = summary.event.start.dayIn(zone);
+    final day = summary.event.datedStart.dayIn(zone);
     final month = CalendarDay(day.year, day.month, 1);
     if (months.isEmpty || months.last.month != month) {
       months.add(EventSection.month(month, []));

@@ -311,7 +311,8 @@ void main() {
     expect(routerPath(tester), AppRoutes.newEvent);
   });
 
-  testWidgets('the "+" opens Create event; it and your avatar are the top '
+  testWidgets('the "+" opens the New event sheet, whose Set a date opens '
+      'Create event (Sprint 7); it and your avatar are the top '
       'bar\'s two buttons, and the Upcoming | Past switch sits under the bar, '
       'on Upcoming (Sprint 5)', (tester) async {
     final semantics = tester.ensureSemantics();
@@ -336,6 +337,9 @@ void main() {
     expect(tester.getRect(views).top, greaterThan(tester.getRect(bar).bottom));
 
     await tester.tap(plus);
+    await tester.pumpAndSettle();
+    expect(find.text(strings.newEventSheetTitle), findsOneWidget);
+    await tester.tap(find.text(strings.newEventSheetSetADate));
     await tester.pumpAndSettle();
     expect(routerPath(tester), AppRoutes.newEvent);
     semantics.dispose();

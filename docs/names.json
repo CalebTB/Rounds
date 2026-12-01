@@ -105,6 +105,24 @@
   "reminders_follow_person",
   "tell_about_event",
   "tell_names_drawn",
-  "wake_send_push"
+  "wake_send_push",
+  "create_poll",
+  "vote_on_poll",
+  "pick_poll_day",
+  "enforce_poll_max_days",
+  "refuse_change_while_polling",
+  "refuse_santa_while_polling"
+ ],
+ "notification_kinds": [
+  "event_new",
+  "event_changed",
+  "event_cancelled",
+  "rsvp_nudge",
+  "santa_nudge",
+  "santa_drawn",
+  "reminder",
+  "poll_new",
+  "poll_nudge",
+  "poll_picked"
  ]
 }

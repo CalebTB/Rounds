@@ -2,8 +2,8 @@
 /// that goes with it. The same names as `notifications.kind` on the server
 /// (`create_pushes` migration) and the `kind` in a push's data.
 ///
-/// Sprint 6's kinds only. Polls, chat, money and the bring list add theirs
-/// in their own sprints.
+/// Sprint 6's kinds and Sprint 7's date polls. Chat, money and the bring
+/// list add theirs in their own sprints.
 enum PushKind {
   /// A new event in your group (`event_new`).
   eventNew('event_new'),
@@ -25,7 +25,17 @@ enum PushKind {
 
   /// A reminder before an event (`reminder`): a week, a day or 2 hours
   /// ahead.
-  reminder('reminder');
+  reminder('reminder'),
+
+  /// A friend sent the group a date poll (`poll_new`).
+  pollNew('poll_new'),
+
+  /// The host nudged you to vote on their date poll (`poll_nudge`).
+  pollNudge('poll_nudge'),
+
+  /// The host picked the day for a date poll, which is now an event
+  /// (`poll_picked`).
+  pollPicked('poll_picked');
 
   const PushKind(this.serverName);
 

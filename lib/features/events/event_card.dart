@@ -8,11 +8,17 @@ import '../../l10n/generated/app_localizations.dart';
 import 'answer_chip.dart';
 import 'event_summary.dart';
 import 'event_words.dart';
+import 'poll_card_body.dart';
+import 'poll_swap.dart';
 
 /// One upcoming event on the Events tab (MvpEvents; Card README, Event
 /// card): a standard card that opens the event, holding [EventCardBody].
 /// A screen reader hears it as one button: the day, the title, the
 /// details and your answer.
+///
+/// A date poll with no day yet holds `PollCardBody` instead, with its "?"
+/// tile and Vote, at the top of Upcoming (Sprint 7, decision 2); once its
+/// host picks the day, the card crossfades to the event's (`PollSwap`).
 class EventCard extends StatelessWidget {
   const EventCard({
     super.key,
@@ -44,16 +50,22 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final polling = summary.event.hasNoDay;
     return MergeSemantics(
       child: AppCard(
         onTap: onOpen,
-        child: EventCardBody(
-          summary: summary,
-          today: today,
-          zone: zone,
-          going: going,
-          upNext: upNext,
-          cancelledLine: cancelledLine,
+        child: PollSwap(
+          polling: polling,
+          child: polling
+              ? PollCardBody(summary: summary, zone: zone)
+              : EventCardBody(
+                  summary: summary,
+                  today: today,
+                  zone: zone,
+                  going: going,
+                  upNext: upNext,
+                  cancelledLine: cancelledLine,
+                ),
         ),
       ),
     );
@@ -76,6 +88,8 @@ class EventCard extends StatelessWidget {
 /// The tile is coral for the soonest event ([upNext]), `coral-tint` for one
 /// waiting on your answer, and `bg` for one you've answered (DateTile
 /// README).
+///
+/// Only for an event with a day: a date poll's card is `PollCardBody`.
 ///
 /// A cancelled event stays (MvpEvents' Trivia night): its tile in the Past
 /// tone, its title struck through in `text-muted`, [cancelledLine] in
@@ -108,7 +122,7 @@ class EventCardBody extends StatelessWidget {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final event = summary.event;
-    final day = event.start.dayIn(zone);
+    final day = event.datedStart.dayIn(zone);
     final cancelled = event.isCancelled;
     final details = cancelled
         ? cancelledLine
