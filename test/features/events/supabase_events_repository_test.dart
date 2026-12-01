@@ -42,6 +42,48 @@ Answer signedOut(String what) => postgrestError(
   message: 'permission denied for $what',
 );
 
+/// [swapRow] as a date poll still open: no day, two days offered (out of
+/// order, as PostgREST may send them), Jordan Can't on Friday and Can on
+/// Saturday.
+Map<String, Object?> pollRow({List<Object?>? options}) => {
+  ...swapRow(secretSanta: null),
+  'starts_at': null,
+  'ends_at': null,
+  'status': 'polling',
+  'repeat_unit': null,
+  'repeat_every': null,
+  'series_id': null,
+  'rsvps': <Object?>[],
+  'date_poll_options':
+      options ??
+      [
+        {
+          'id': 'sat',
+          'starts_at': '2026-12-06T01:00:00+00:00',
+          'starts_on': null,
+          'date_poll_votes': [
+            {
+              'user_id': jordan,
+              'available': true,
+              'updated_at': '2026-11-28T20:00:00+00:00',
+            },
+          ],
+        },
+        {
+          'id': 'fri',
+          'starts_at': '2026-12-05T01:00:00+00:00',
+          'starts_on': null,
+          'date_poll_votes': [
+            {
+              'user_id': jordan,
+              'available': false,
+              'updated_at': '2026-11-28T19:00:00+00:00',
+            },
+          ],
+        },
+      ],
+};
+
 /// Noon on Nov 28 in Central.
 final central = DateTime.utc(2026, 11, 28, 18);
 
@@ -147,14 +189,17 @@ void main() {
       'address,created_at,status,cancelled_at,ends_at,time_zone,'
       'repeat_unit,repeat_every,series_id,'
       'rsvps(user_id,response,plus_ones,updated_at),'
-      'secret_santa(event_id)',
+      'secret_santa(event_id),'
+      'date_poll_options(id,starts_at,starts_on,'
+      'date_poll_votes(user_id,available,updated_at))',
     );
     expect(columns, isNot(contains('*')));
   }
 
   group('upcoming', () {
     test('asks for the group\'s events whose day hasn\'t ended (ends_at, '
-        'decision 8), with their answers and Secret Santa', () async {
+        'decision 8), and its open date polls, which have no day (Sprint '
+        '7), with their answers, Secret Santa and poll', () async {
       server.answer = (_) => (status: 200, body: [swapRow(), lunchRow]);
       await events.upcoming(usuals, central);
 
@@ -163,8 +208,11 @@ void main() {
       expect(request.target, 'events');
       expectNamedColumns(request);
       expect(request.query['group_id'], 'eq.$usuals');
-      expect(request.query['ends_at'], 'gt.2026-11-28T18:00:00.000Z');
-      expect(request.query['or'], isNull);
+      expect(request.query['ends_at'], isNull);
+      expect(
+        request.query['or'],
+        '(ends_at.gt.2026-11-28T18:00:00.000Z,status.eq.polling)',
+      );
     });
 
     test('reads each event, its answers in the order they were given, '
@@ -352,6 +400,63 @@ void main() {
       // A list of at most one, not `.maybeSingle()`, so an error keeps its
       // SQLSTATE.
       expect(request.query['limit'], '1');
+    });
+
+    test(
+      'reads a date poll: no day yet, its days earliest first, and '
+      'everyone\'s votes with when each person last voted (Sprint 7)',
+      () async {
+        server.answer = (_) => (status: 200, body: [pollRow()]);
+        final detail = await events.event(swap);
+
+        final event = detail.event;
+        expect(event.status, EventStatus.polling);
+        expect(event.isPolling, isTrue);
+        expect(event.start, isNull);
+        expect(event.endsAt, isNull);
+        expect(event.hasNoDay, isTrue);
+        expect(event.isPastAt(central), isFalse);
+        final poll = detail.poll!;
+        expect(poll.options.map((o) => o.id), ['fri', 'sat']);
+        expect(
+          poll.options.first.start,
+          StartsAt(DateTime.utc(2026, 12, 5, 1)),
+        );
+        expect(poll.voteOf('sat', jordan), isTrue);
+        expect(poll.voteOf('fri', jordan), isFalse);
+        expect(poll.voteOf('fri', alex), isNull);
+        expect(poll.hasAnswered(jordan), isTrue);
+        expect(poll.hasAnswered(alex), isFalse);
+        expect(poll.votedAt[jordan], DateTime.utc(2026, 11, 28, 20));
+      },
+    );
+
+    test('a poll with no time reads its days as plain dates', () async {
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          pollRow(
+            options: [
+              {
+                'id': 'sat',
+                'starts_at': null,
+                'starts_on': '2026-12-05',
+                'date_poll_votes': <Object?>[],
+              },
+            ],
+          ),
+        ],
+      );
+      final detail = await events.event(swap);
+      expect(
+        detail.poll!.options.single.start,
+        const StartsOn(CalendarDay(2026, 12, 5)),
+      );
+    });
+
+    test('an event that was never a poll has none', () async {
+      server.answer = (_) => (status: 200, body: [swapRow()]);
+      expect((await events.event(swap)).poll, isNull);
     });
 
     test('one the caller can\'t see is notFound', () async {

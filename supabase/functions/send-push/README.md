@@ -5,7 +5,7 @@ Sends every row of `notifications` with no `pushed_at` to the person's phones, t
 Each wake:
 
 1. Claims up to 100 unpushed rows at a time by setting `pushed_at` in one update that only takes rows still unpushed, so two wakes at once never send the same row. A claimed row counts as handled, so a push goes out at most once.
-2. Sends nothing for a row whose person has left the event's group, or has the push switched off in `notification_prefs` (`event_reminders` for reminders, `rsvp_nudges` for both nudges).
+2. Sends nothing for a row whose person has left the event's group, or has the push switched off in `notification_prefs` (`event_reminders` for reminders, `rsvp_nudges` for the RSVP, Secret Santa and poll nudges).
 3. Writes the title and body from the push words, with times in each phone's own zone, and sends one push per phone in `device_tokens`.
 4. Deletes a token that FCM calls `UNREGISTERED` or `INVALID_ARGUMENT`.
 

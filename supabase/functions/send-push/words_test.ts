@@ -40,6 +40,40 @@ Deno.test("every kind reads in the house voice", () => {
   assertEquals(body(row("reminder", { lead: "hours" })), "Starts in 2 hours. Sat, Nov 28 · 9 PM.");
 });
 
+// A poll's rows, as the database writes them: no day before the pick.
+const POLL = { title: "Game night", actor_name: "Sam", time_zone: "America/Chicago" };
+
+function pollRow(kind: string, extra: Record<string, unknown> = {}): Notification {
+  return { id: "n2", user_id: "u1", kind, event_id: "e2", data: { ...POLL, ...extra } };
+}
+
+Deno.test("a new poll and a nudge to vote read without a day", () => {
+  assertEquals(wordsFor(pollRow("poll_new"), EASTERN), {
+    title: "Game night",
+    body: "Sam wants to find a date. Which days work for you?",
+  });
+  assertEquals(wordsFor(pollRow("poll_nudge"), EASTERN), {
+    title: "Game night",
+    body: "Sam nudged you to vote. Which days work for you?",
+  });
+});
+
+Deno.test("Done when: a day picked at 8 PM Central reads 9 PM on an Eastern phone", () => {
+  // Saturday, Dec 5, 2026, 8 PM Central is 02:00 UTC on the 6th.
+  const picked = pollRow("poll_picked", { starts_at: "2026-12-06T02:00:00Z" });
+  assertEquals(wordsFor(picked, EASTERN), { title: "Game night", body: "Sam set the date. Sat, Dec 5 · 9 PM." });
+  assertEquals(wordsFor(picked, "America/Chicago")?.body, "Sam set the date. Sat, Dec 5 · 8 PM.");
+});
+
+Deno.test("a day picked from a poll with no time reads its day alone", () => {
+  const picked = pollRow("poll_picked", { starts_on: "2026-12-05" });
+  assertEquals(wordsFor(picked, "Pacific/Auckland")?.body, "Sam set the date. Sat, Dec 5.");
+});
+
+Deno.test("a pick with no day in its row isn't written", () => {
+  assertEquals(wordsFor(pollRow("poll_picked"), EASTERN), null);
+});
+
 Deno.test("a day with no time reads its day alone", () => {
   const dayOnly = row("reminder", { lead: "week", starts_at: undefined, starts_on: "2026-12-12" });
   assertEquals(wordsFor(dayOnly, EASTERN)?.body, "A week to go. Sat, Dec 12.");
@@ -50,10 +84,10 @@ Deno.test("the title is the event's title", () => {
 });
 
 Deno.test("kinds and details this build doesn't know have no words", () => {
-  assertEquals(wordsKey(row("poll_opened")), null);
+  assertEquals(wordsKey(row("not_a_kind")), null);
   assertEquals(wordsKey(row("event_changed", { changed: [] })), null);
   assertEquals(wordsKey(row("reminder", { lead: "month" })), null);
-  assertEquals(wordsFor(row("poll_opened"), EASTERN), null);
+  assertEquals(wordsFor(row("not_a_kind"), EASTERN), null);
 });
 
 Deno.test("a row missing a word it needs isn't written", () => {
@@ -66,6 +100,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushEventNew", "pushEventChangedTime", "pushEventChangedPlace", "pushEventChangedTimeAndPlace",
     "pushEventCancelled", "pushRsvpNudge", "pushSantaNudge", "pushSantaDrawn",
     "pushReminderWeek", "pushReminderDay", "pushReminderHours",
+    "pushPollNew", "pushPollNudge", "pushPollPicked",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

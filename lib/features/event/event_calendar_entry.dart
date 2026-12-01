@@ -27,7 +27,7 @@ CalendarEntry eventCalendarEntry(
   final location = place != null && address != null
       ? strings.eventCalendarPlace(place, address)
       : place ?? address;
-  return switch (event.start) {
+  return switch (event.datedStart) {
     StartsAt(:final moment) => CalendarEntry(
       title: event.title,
       start: moment,

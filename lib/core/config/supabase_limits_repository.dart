@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'name_limits.dart';
+import 'poll_limits.dart';
 import 'santa_limits.dart';
 
 /// Reads the limits from the `app_config` table.
@@ -26,6 +27,8 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _wishLinksKey = 'wish_links_max_count';
   static const _linkNameKey = 'wish_link_name_max_length';
   static const _linkUrlKey = 'wish_link_url_max_length';
+  static const _pollMinDaysKey = 'poll_min_days';
+  static const _pollMaxDaysKey = 'poll_max_days';
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -73,6 +76,15 @@ class SupabaseLimitsRepository implements LimitsRepository {
       links: _count(values, _wishLinksKey),
       linkName: _count(values, _linkNameKey),
       linkUrl: _count(values, _linkUrlKey),
+    );
+  }
+
+  @override
+  Future<PollLimits> pollLimits() async {
+    final values = await _read(const [_pollMinDaysKey, _pollMaxDaysKey]);
+    return PollLimits(
+      minDays: _count(values, _pollMinDaysKey),
+      maxDays: _count(values, _pollMaxDaysKey),
     );
   }
 

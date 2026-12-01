@@ -45,9 +45,14 @@ String eventSaveProblemWords(
   EventsProblem.refused => strings.eventFormTextRefused,
   EventsProblem.cancelled => strings.eventFormCancelledRefused,
   EventsProblem.alreadyDrawn => strings.eventFormDrawnRefused,
+  // A poll has no Edit (Sprint 7, decision 3), so the poll problems can't
+  // reach this form; if one did, it couldn't get through.
   EventsProblem.notFound ||
   EventsProblem.notAMember ||
   EventsProblem.idTaken ||
+  EventsProblem.polling ||
+  EventsProblem.pollClosed ||
+  EventsProblem.dayPassed ||
   EventsProblem.unreachable =>
     isNew ? strings.eventFormSendFailed : strings.eventFormSaveFailed,
 };

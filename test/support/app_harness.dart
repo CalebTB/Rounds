@@ -21,6 +21,7 @@ import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
+import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
@@ -32,6 +33,7 @@ import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
+import 'fake_polls_repository.dart';
 import 'fake_inbox_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
@@ -135,6 +137,7 @@ Future<void> pumpApp(
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
+  FakePollsRepository? polls,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
@@ -167,6 +170,7 @@ Future<void> pumpApp(
       profiles: profiles,
       crew: crew,
       events: events,
+      polls: polls,
       limits: limits,
       share: share,
       santa: santa,
@@ -217,6 +221,7 @@ Widget appOnFakes({
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
+  FakePollsRepository? polls,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
@@ -242,6 +247,14 @@ Widget appOnFakes({
         caller: () => auth.current?.id,
         clock: now,
       );
+  final theEvents =
+      events ??
+      FakeEventsRepository.forCrew(
+        theCrew,
+        caller: () => auth.current?.id,
+        clock: now,
+        zone: timeZone ?? const SystemTimeZone(),
+      );
   return ProviderScope(
     overrides: [
       authServiceProvider.overrideWithValue(auth),
@@ -257,14 +270,9 @@ Widget appOnFakes({
         profiles ?? FakeProfileRepository.everyone(),
       ),
       crewRepositoryProvider.overrideWithValue(theCrew),
-      eventsRepositoryProvider.overrideWithValue(
-        events ??
-            FakeEventsRepository.forCrew(
-              theCrew,
-              caller: () => auth.current?.id,
-              clock: now,
-              zone: timeZone ?? const SystemTimeZone(),
-            ),
+      eventsRepositoryProvider.overrideWithValue(theEvents),
+      pollsRepositoryProvider.overrideWithValue(
+        polls ?? FakePollsRepository(theEvents),
       ),
       limitsRepositoryProvider.overrideWithValue(
         limits ?? FakeLimitsRepository(),

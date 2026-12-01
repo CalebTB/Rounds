@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../poll/poll_detail.dart';
 import 'event.dart';
 import 'rsvp_response.dart';
 
@@ -13,6 +14,7 @@ class EventDetail {
     required this.event,
     required this.answers,
     this.guests = const {},
+    this.poll,
   });
 
   final Event event;
@@ -24,6 +26,11 @@ class EventDetail {
   /// How many guests each person going brings (`rsvps.plus_ones`), by the
   /// person's id. Someone bringing none has no entry.
   final Map<String, int> guests;
+
+  /// The days a date poll offered and everyone's votes, or null for an
+  /// event that was never a poll. Kept, read-only, after the host picks
+  /// (Sprint 7).
+  final PollDetail? poll;
 
   /// How many guests [personId] brings: 0 unless they are going with some.
   int guestsOf(String? personId) => guests[personId] ?? 0;
@@ -47,6 +54,7 @@ class EventDetail {
       other.event == event &&
       mapEquals(other.answers, answers) &&
       mapEquals(other.guests, guests) &&
+      other.poll == poll &&
       listEquals(other.answers.keys.toList(), answers.keys.toList());
 
   @override
@@ -58,6 +66,7 @@ class EventDetail {
     Object.hashAllUnordered([
       for (final entry in guests.entries) Object.hash(entry.key, entry.value),
     ]),
+    poll,
   );
 
   @override

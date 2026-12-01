@@ -3420,6 +3420,42 @@ abstract class AppLocalizations {
   /// **'Starts in 2 hours. {when}.'**
   String pushReminderHoursBody(String when);
 
+  /// Push, a friend sent a date poll to the group (Sprint 7). The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPollNewTitle(String title);
+
+  /// Push, a friend sent a date poll to the group: who sent it, in the bell's words (MvpInbox: “Sam wants to find a date for Game night.”), then the Vote screen's question (MvpPoll). A poll has no day yet, so no {when}. Tapping it opens the event page. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to find a date. Which days work for you?'**
+  String pushPollNewBody(String name);
+
+  /// Push, the host nudged you to vote on their date poll (Sprint 7). The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPollNudgeTitle(String title);
+
+  /// Push, the host nudged you from their poll's page to vote, as you haven't answered any day: who nudged you, in the voice of pushRsvpNudgeBody, then the Vote screen's question (MvpPoll). No board draws it. Tapping it opens the event page. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you to vote. Which days work for you?'**
+  String pushPollNudgeBody(String name);
+
+  /// Push, the host picked the day for a date poll (Sprint 7). The push's title: the event's title, as the bell's row names it (MvpInbox). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushPollPickedTitle(String title);
+
+  /// Push, the host picked the day for a date poll, which is now an event: who set it and the day (MvpPollPick: “Set the date”, “Everyone is told the day.”). {when} is the picked start on the phone's own clock, 12-hour (Sat, Dec 5 · 7 PM), or its day alone for a poll with no time. Tapping it opens the event page. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} set the date. {when}.'**
+  String pushPollPickedBody(String name, String when);
+
   /// Allow notifications: the title-1 heading (MvpNotify; Sprint 6).
   ///
   /// In en, this message translates to:

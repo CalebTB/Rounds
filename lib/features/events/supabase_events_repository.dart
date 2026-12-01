@@ -2,6 +2,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
+import '../poll/poll_detail.dart';
+import '../poll/poll_option.dart';
 import 'event.dart';
 import 'event_detail.dart';
 import 'event_draft.dart';
@@ -42,9 +44,13 @@ class SupabaseEventsRepository implements EventsRepository {
       'place_name, address, created_at, status, cancelled_at, ends_at, '
       'time_zone, repeat_unit, repeat_every, series_id, '
       'rsvps(user_id, response, plus_ones, updated_at), '
-      'secret_santa(event_id)';
+      'secret_santa(event_id), '
+      'date_poll_options(id, starts_at, starts_on, '
+      'date_poll_votes(user_id, available, updated_at))';
 
-  /// Not over yet: `ends_at` after [now] (decision 8).
+  /// Not over yet: `ends_at` after [now] (decision 8), or a date poll
+  /// still open, which has no day (Sprint 7, decision 2). A poll cancelled
+  /// before its day was picked has neither, and is in no list.
   @override
   Future<List<EventDetail>> upcoming(String groupId, DateTime now) =>
       _call(() async {
@@ -52,7 +58,10 @@ class SupabaseEventsRepository implements EventsRepository {
             .from(_events)
             .select(_eventColumns)
             .eq('group_id', groupId)
-            .gt('ends_at', now.toUtc().toIso8601String());
+            .or(
+              'ends_at.gt.${now.toUtc().toIso8601String()},'
+              'status.eq.${EventStatus.polling.wireName}',
+            );
         return [for (final row in rows) _detail(row)];
       });
 
@@ -210,8 +219,50 @@ class SupabaseEventsRepository implements EventsRepository {
           if (((answer['plus_ones'] as num?) ?? 0) > 0)
             answer['user_id'] as String: (answer['plus_ones'] as num).toInt(),
       },
+      poll: _poll(row['date_poll_options']),
     );
   }
+
+  /// A date poll's days, earliest first, and everyone's votes; null for an
+  /// event that was never a poll.
+  static PollDetail? _poll(Object? embedded) {
+    final rows = [
+      for (final option in (embedded as List<dynamic>?) ?? const [])
+        option as Map<String, dynamic>,
+    ];
+    if (rows.isEmpty) return null;
+    final options = [
+      for (final row in rows)
+        PollOption(
+          id: row['id'] as String,
+          start:
+              _start(row) ??
+              (throw const FormatException('A poll day with no start')),
+        ),
+    ]..sort((a, b) => _startOrder(a.start, b.start));
+    final votes = <String, Map<String, bool>>{};
+    final votedAt = <String, DateTime>{};
+    for (final row in rows) {
+      final day = votes[row['id'] as String] = {};
+      for (final vote in row['date_poll_votes'] as List<dynamic>) {
+        final each = vote as Map<String, dynamic>;
+        final person = each['user_id'] as String;
+        day[person] = each['available'] as bool;
+        final at = DateTime.parse(each['updated_at'] as String);
+        final last = votedAt[person];
+        if (last == null || at.isAfter(last)) votedAt[person] = at;
+      }
+    }
+    return PollDetail(options: options, votes: votes, votedAt: votedAt);
+  }
+
+  /// Earliest first. A poll's days are all moments or all dates.
+  static int _startOrder(EventStart a, EventStart b) => switch ((a, b)) {
+    (StartsAt(moment: final x), StartsAt(moment: final y)) => x.compareTo(y),
+    (StartsOn(day: final x), StartsOn(day: final y)) => x.compareTo(y),
+    (StartsOn(), StartsAt()) => -1,
+    (StartsAt(), StartsOn()) => 1,
+  };
 
   /// Earliest answer first; two at the same moment by the person's id.
   static int _byWhenAnswered(Map<String, dynamic> a, Map<String, dynamic> b) {
@@ -234,7 +285,10 @@ class SupabaseEventsRepository implements EventsRepository {
     address: row['address'] as String?,
     secretSanta: _hasRow(row['secret_santa']),
     createdAt: DateTime.parse(row['created_at'] as String),
-    endsAt: DateTime.parse(row['ends_at'] as String),
+    endsAt: switch (row['ends_at']) {
+      final String at => DateTime.parse(at),
+      _ => null,
+    },
     status: EventStatus.fromWire(row['status'] as String),
     cancelledAt: switch (row['cancelled_at']) {
       final String at => DateTime.parse(at),
@@ -248,12 +302,14 @@ class SupabaseEventsRepository implements EventsRepository {
     seriesId: row['series_id'] as String?,
   );
 
-  static EventStart _start(Map<String, dynamic> row) {
+  /// The start a row stores, or null for an event with no day: a date
+  /// poll, open or cancelled before its pick.
+  static EventStart? _start(Map<String, dynamic> row) {
     final at = row['starts_at'] as String?;
     if (at != null) return StartsAt(DateTime.parse(at));
     final on = row['starts_on'] as String?;
     if (on != null) return StartsOn(CalendarDay.parse(on));
-    throw const FormatException('An event with no starts_at or starts_on');
+    return null;
   }
 
   /// PostgREST embeds a one-to-one row as an object, or null when there is

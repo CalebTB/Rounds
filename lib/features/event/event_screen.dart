@@ -178,7 +178,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
             return EventPage(
               view: view,
               when: strings.eventWhen(
-                view.event.start,
+                view.event.datedStart,
                 zone,
                 twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
               ),
@@ -282,7 +282,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
           context,
           title: event.title,
           subtitle: strings.eventMemberMenuLine(
-            event.start,
+            event.datedStart,
             zone,
             hostName: host?.firstName,
           ),
@@ -295,7 +295,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
       showEventHostMenu(
         context,
         title: event.title,
-        subtitle: strings.eventMenuLine(event.start, zone),
+        subtitle: strings.eventMenuLine(event.datedStart, zone),
         onEdit: () => unawaited(router.push(AppRoutes.editEvent(event.id))),
         onAddToCalendar: addToCalendar,
         onCancel: () => unawaited(

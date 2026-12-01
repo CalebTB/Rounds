@@ -2396,6 +2396,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushPollNewTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPollNewBody(String name) {
+    return '$name wants to find a date. Which days work for you?';
+  }
+
+  @override
+  String pushPollNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPollNudgeBody(String name) {
+    return '$name nudged you to vote. Which days work for you?';
+  }
+
+  @override
+  String pushPollPickedTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushPollPickedBody(String name, String when) {
+    return '$name set the date. $when.';
+  }
+
+  @override
   String get notifyTitle => 'Stay in the loop';
 
   @override

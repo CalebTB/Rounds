@@ -30,6 +30,12 @@ export function wordsKey(row: Notification): string | null {
       return "pushSantaDrawn";
     case "reminder":
       return reminderKey(row.data["lead"]);
+    case "poll_new":
+      return "pushPollNew";
+    case "poll_nudge":
+      return "pushPollNudge";
+    case "poll_picked":
+      return "pushPollPicked";
     default:
       return null;
   }

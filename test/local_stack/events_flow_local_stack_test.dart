@@ -319,7 +319,7 @@ void main() {
       final start = upcoming
           .singleWhere((detail) => detail.event.id == swapId)
           .event
-          .start;
+          .datedStart;
       expect(
         start.dayIn(FakeTimeZone.eastern),
         const CalendarDay(2026, 12, 19),

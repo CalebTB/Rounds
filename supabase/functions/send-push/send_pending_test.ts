@@ -120,6 +120,30 @@ Deno.test("a switch turned off stops its push, but the row is still handled", as
   assertEquals(store.pushed.size, 3);
 });
 
+Deno.test("a poll's rows go out in each phone's zone, and a tap opens the event; the nudge switch stops the poll nudge", async () => {
+  const poll = { title: "Game night", actor_name: "Sam", time_zone: "America/Chicago" };
+  const store = new FakeStore(
+    [
+      { id: "p1", user_id: "ana", kind: "poll_new", event_id: "e1", data: poll },
+      { id: "p2", user_id: "ana", kind: "poll_picked", event_id: "e1", data: { ...poll, starts_at: "2026-12-06T02:00:00Z" } },
+      { id: "p3", user_id: "ben", kind: "poll_nudge", event_id: "e1", data: poll },
+    ],
+    [ANA_EASTERN, BEN],
+    [{ user_id: "ben", event_reminders: true, rsvp_nudges: false }],
+  );
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.body]), [
+    ["token-ana-eastern", "Sam wants to find a date. Which days work for you?"],
+    ["token-ana-eastern", "Sam set the date. Sat, Dec 5 · 9 PM."],
+  ]);
+  assertEquals(sender.sent.map((m) => m.data), [
+    { kind: "poll_new", notification_id: "p1", event_id: "e1" },
+    { kind: "poll_picked", notification_id: "p2", event_id: "e1" },
+  ]);
+  assertEquals(summary, { claimed: 3, sent: 2, skipped: 1, gone: 0, failed: 0 });
+});
+
 Deno.test("a token FCM calls gone is deleted, and not tried again in the same wake", async () => {
   const store = new FakeStore(
     [row("n1", "ana", "event_new"), row("n2", "ana", "event_cancelled")],
@@ -146,7 +170,7 @@ Deno.test("a failed send keeps the token; a sender that throws counts as failed"
 
 Deno.test("a row that can't be written, or a person with no phone, is handled and not sent", async () => {
   const store = new FakeStore(
-    [row("n1", "ana", "poll_opened"), row("n2", "ben", "event_new")],
+    [row("n1", "ana", "not_a_kind"), row("n2", "ben", "event_new")],
     [ANA_EASTERN],
   );
   const sender = new FakeSender();

@@ -53,7 +53,7 @@ class PastEventCard extends StatelessWidget {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final event = summary.event;
-    final day = event.start.dayIn(zone);
+    final day = event.datedStart.dayIn(zone);
     final cancelled = event.isCancelled;
     final line = cancelled
         ? cancelledLine
