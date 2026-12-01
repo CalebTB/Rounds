@@ -106,6 +106,35 @@ void main() {
     expect(find.byType(AppTabBar), findsOneWidget);
   });
 
+  testWidgets('when everyone who went is named, the rest are called guests, '
+      'never "more"', (tester) async {
+    final world = EventWorld(alex);
+    final id = world.friendsgiving(
+      host: sam,
+      title: 'Bonfire night',
+      start: bonfireStart(),
+      placeName: 'Sam’s backyard',
+    );
+    world.answers(id, {sam: RsvpResponse.going, alex: RsvpResponse.going});
+    world.events.putAnswer(id, jordan.id, RsvpResponse.going, guests: 1);
+    await world.pump(tester);
+    await openEvent(tester, id);
+
+    final card = onEvent(find.byType(WhoCameCard));
+    expect(
+      find.descendant(
+        of: card,
+        matching: find.text('You, Sam, Jordan and 1 guest'),
+      ),
+      findsOneWidget,
+    );
+    expect(strings.pastEventCameOneGuests('You', 2), 'You and 2 guests');
+    expect(
+      strings.pastEventCameFourGuests('You', 'Sam', 'Jordan', 'Riley', 3),
+      'You, Sam, Jordan, Riley and 3 guests',
+    );
+  });
+
   testWidgets('the same event earlier today is still the event page: past '
       'only once its day is over (decision 8)', (tester) async {
     final world = EventWorld(alex);

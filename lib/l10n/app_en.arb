@@ -2838,6 +2838,86 @@
       }
     }
   },
+  "pastEventCameOneGuests": "{first} and {count, plural, =1{1 guest} other{{count} guests}}",
+  "@pastEventCameOneGuests": {
+    "description": "Past event, Who came: 1 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "pastEventCameTwoGuests": "{first}, {second} and {count, plural, =1{1 guest} other{{count} guests}}",
+  "@pastEventCameTwoGuests": {
+    "description": "Past event, Who came: 2 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "pastEventCameThreeGuests": "{first}, {second}, {third} and {count, plural, =1{1 guest} other{{count} guests}}",
+  "@pastEventCameThreeGuests": {
+    "description": "Past event, Who came: 3 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "pastEventCameFourGuests": "{first}, {second}, {third}, {fourth} and {count, plural, =1{1 guest} other{{count} guests}}",
+  "@pastEventCameFourGuests": {
+    "description": "Past event, Who came: 4 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "You"
+      },
+      "second": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "third": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "fourth": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
   "pastEventNobodyCame": "Nobody said they were going.",
   "@pastEventNobodyCame": {
     "description": "Past event, Who came, when nobody had said Going. No board draws it."

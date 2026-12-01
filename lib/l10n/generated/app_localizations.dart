@@ -2947,6 +2947,41 @@ abstract class AppLocalizations {
     int count,
   );
 
+  /// Past event, Who came: 1 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {count, plural, =1{1 guest} other{{count} guests}}'**
+  String pastEventCameOneGuests(String first, int count);
+
+  /// Past event, Who came: 2 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second} and {count, plural, =1{1 guest} other{{count} guests}}'**
+  String pastEventCameTwoGuests(String first, String second, int count);
+
+  /// Past event, Who came: 3 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}, {third} and {count, plural, =1{1 guest} other{{count} guests}}'**
+  String pastEventCameThreeGuests(
+    String first,
+    String second,
+    String third,
+    int count,
+  );
+
+  /// Past event, Who came: 4 named, everyone who went is named, and the rest are guests they brought (Sprint 5, no board).
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {second}, {third}, {fourth} and {count, plural, =1{1 guest} other{{count} guests}}'**
+  String pastEventCameFourGuests(
+    String first,
+    String second,
+    String third,
+    String fourth,
+    int count,
+  );
+
   /// Past event, Who came, when nobody had said Going. No board draws it.
   ///
   /// In en, this message translates to:

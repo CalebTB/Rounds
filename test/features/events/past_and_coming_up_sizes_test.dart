@@ -158,7 +158,7 @@ void main() {
             '8',
             strings.pastEventWent,
             strings.pastEventWhoCame,
-            'You, Jordan, Alex, Riley and 4 more',
+            'You, Jordan, Alex, Riley and 4 guests',
           ]) {
             await expectReachable(
               tester,
