@@ -26,11 +26,33 @@ extension PastEventWords on AppLocalizations {
   /// Who came, as the names line words it (MvpEventPast: "You, Sam,
   /// Jordan, Priya and 4 more"): the first four of [names], in the order
   /// their faces show, and everyone else counted, [guests] among them.
-  /// Null when nobody went.
+  /// When every friend who went is named and only guests are left, they
+  /// are called guests ("You, Jordan, Casey and 1 guest"), so a guest
+  /// never reads as a friend left out. Null when nobody went.
   String? pastEventCame(List<String> names, {int guests = 0}) {
     final named = names.take(4).toList();
     final more = names.length - named.length + guests;
     if (named.isEmpty) return null;
+    if (names.length == named.length && guests > 0) {
+      return switch (named) {
+        [final a] => pastEventCameOneGuests(a, guests),
+        [final a, final b] => pastEventCameTwoGuests(a, b, guests),
+        [final a, final b, final c] => pastEventCameThreeGuests(
+          a,
+          b,
+          c,
+          guests,
+        ),
+        [final a, final b, final c, final d, ...] => pastEventCameFourGuests(
+          a,
+          b,
+          c,
+          d,
+          guests,
+        ),
+        _ => null,
+      };
+    }
     if (more == 0) {
       return switch (named) {
         [final a] => pastEventCameOne(a),

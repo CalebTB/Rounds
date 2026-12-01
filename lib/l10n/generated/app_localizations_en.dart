@@ -1992,6 +1992,61 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pastEventCameOneGuests(String first, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guests',
+      one: '1 guest',
+    );
+    return '$first and $_temp0';
+  }
+
+  @override
+  String pastEventCameTwoGuests(String first, String second, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guests',
+      one: '1 guest',
+    );
+    return '$first, $second and $_temp0';
+  }
+
+  @override
+  String pastEventCameThreeGuests(
+    String first,
+    String second,
+    String third,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guests',
+      one: '1 guest',
+    );
+    return '$first, $second, $third and $_temp0';
+  }
+
+  @override
+  String pastEventCameFourGuests(
+    String first,
+    String second,
+    String third,
+    String fourth,
+    int count,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guests',
+      one: '1 guest',
+    );
+    return '$first, $second, $third, $fourth and $_temp0';
+  }
+
+  @override
   String get pastEventNobodyCame => 'Nobody said they were going.';
 
   @override
