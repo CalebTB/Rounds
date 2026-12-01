@@ -110,6 +110,7 @@ Made while building, each to keep or change:
 27. **The confirm sheet has a close button,** as every sheet does (Sprint 0), though the board draws none.
 28. **The event page's day line ticks when it changes** on every event, as Motion 22 needs.
 29. **The page skeleton is the event's shape,** since the app doesn't know it's a poll until it loads.
+30. **The poll's Nudge is the board's width at rest** (found on the simulator, Dec 1). Sprint 6's Nudge holds the width of "Nudged" at all times, which wrapped "Jordan hasn't answered" onto two lines at 1x. `NudgeButton` gains `keepsWidth` (default true, so the guest list and Secret Santa are unchanged). The poll's rows pass false: "Nudge" is as wide as `MvpPollHost` draws it, and the button grows to "Nudged" as it settles, over `durationFast`, at once with Reduce Motion on, its words never scaled. Once nudged, a long name may wrap.
 
 
 ## Names added or changed

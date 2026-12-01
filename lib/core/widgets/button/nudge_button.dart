@@ -33,7 +33,12 @@ enum NudgeButtonState {
 /// `button-sm` tall, `space-4` sides, a pill. "Nudged" keeps the `fill`
 /// ground with a check and its word in `text-subtle`, the disabled look
 /// MvpOwedNudged draws for "Nudged today", and can't be tapped. Both faces
-/// are always laid out, so the button never changes width.
+/// are always laid out, so the button never changes width, unless
+/// [keepsWidth] is false: then it is the width of "Nudge" as the boards
+/// draw it at rest, and grows to "Nudged" as it settles, over the same
+/// `durationFast` (at once with Reduce Motion on). A row whose words are a
+/// sentence (MvpPollHost's "Alex hasn't answered") keeps its words on one
+/// line at rest that way.
 ///
 /// The board flies the plane in 650 ms; the nearest token is
 /// `durationSlow`. It flies over everything around it, so the row's group
@@ -49,6 +54,7 @@ class NudgeButton extends StatefulWidget {
     required this.onPressed,
     this.semanticLabel,
     this.nudgedSemanticLabel,
+    this.keepsWidth = true,
   });
 
   final NudgeButtonState state;
@@ -61,6 +67,10 @@ class NudgeButton extends StatefulWidget {
   /// What a screen reader hears once it is sent, such as "You nudged
   /// Alex". Defaults to "Nudged".
   final String? nudgedSemanticLabel;
+
+  /// Whether it holds the width of "Nudged" while it reads "Nudge", so it
+  /// never changes width (the default), or is only as wide as its face.
+  final bool keepsWidth;
 
   @override
   State<NudgeButton> createState() => _NudgeButtonState();
@@ -160,7 +170,26 @@ class _NudgeButtonState extends State<NudgeButton>
         color: c.fill,
         borderRadius: BorderRadius.circular(AppRadii.radiusPill),
       ),
-      child: Stack(alignment: Alignment.center, children: [resting, done]),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          resting,
+          if (widget.keepsWidth)
+            done
+          else
+            // "Nudged" takes room only as it settles: none while the
+            // button reads "Nudge", all of it once nudged. It is clipped
+            // to the room it has while it grows, and never scaled.
+            KeptTween<double>(
+              tween: Tween(end: nudged ? 1 : 0),
+              duration: plan.moves ? plan.duration : Duration.zero,
+              curve: plan.curve,
+              child: done,
+              builder: (context, room, face) =>
+                  Align(widthFactor: room, child: face),
+            ),
+        ],
+      ),
     );
 
     // Drawn `button-sm` tall, so the row stays `row-min` as the boards

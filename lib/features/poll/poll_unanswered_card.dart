@@ -106,6 +106,9 @@ class _UnansweredRow extends StatelessWidget {
                     personId: member.id,
                     name: member.firstName,
                     onStale: onStale,
+                    // "Nudge" at the boards' width, so "Alex hasn't
+                    // answered" stays on one line, as MvpPollHost draws it.
+                    keepsWidth: false,
                   ),
                 ),
               ),

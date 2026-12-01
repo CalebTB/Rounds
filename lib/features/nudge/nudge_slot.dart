@@ -31,6 +31,7 @@ class NudgeSlot extends ConsumerStatefulWidget {
     required this.personId,
     required this.name,
     required this.onStale,
+    this.keepsWidth = true,
   });
 
   final NudgeTopic topic;
@@ -41,6 +42,9 @@ class NudgeSlot extends ConsumerStatefulWidget {
 
   /// Reads the list the row is on again.
   final VoidCallback onStale;
+
+  /// `NudgeButton.keepsWidth`: false for a row whose words are a sentence.
+  final bool keepsWidth;
 
   @override
   ConsumerState<NudgeSlot> createState() => _NudgeSlotState();
@@ -64,6 +68,7 @@ class _NudgeSlotState extends ConsumerState<NudgeSlot> {
       onPressed: () => unawaited(_send()),
       semanticLabel: strings.nudgeButtonLabel(widget.name),
       nudgedSemanticLabel: strings.nudgeButtonNudgedLabel(widget.name),
+      keepsWidth: widget.keepsWidth,
     );
   }
 

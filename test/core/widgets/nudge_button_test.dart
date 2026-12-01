@@ -16,9 +16,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 
 /// A Nudge whose state the test sets, counting its taps.
 class _Host extends StatefulWidget {
-  const _Host({required this.enabled});
+  const _Host({required this.enabled, this.keepsWidth = true});
 
   final bool enabled;
+  final bool keepsWidth;
 
   @override
   State<_Host> createState() => _HostState();
@@ -43,6 +44,7 @@ class _HostState extends State<_Host> {
           : null,
       semanticLabel: 'Nudge Alex',
       nudgedSemanticLabel: 'You nudged Alex',
+      keepsWidth: widget.keepsWidth,
     ),
   );
 }
@@ -53,8 +55,12 @@ Future<void> pumpNudge(
   WidgetTester tester, {
   bool enabled = true,
   bool reduceMotion = false,
-}) =>
-    pumpComponent(tester, _Host(enabled: enabled), reduceMotion: reduceMotion);
+  bool keepsWidth = true,
+}) => pumpComponent(
+  tester,
+  _Host(enabled: enabled, keepsWidth: keepsWidth),
+  reduceMotion: reduceMotion,
+);
 
 double faceOpacity(WidgetTester tester, String words) => tester
     .widget<KeptOpacity>(
@@ -85,6 +91,43 @@ void main() {
     expect(words.style?.color, AppColors.light.text);
     expect(buttonSize(tester).height, AppSizes.buttonSm);
     expect(find.bySemanticsLabel('Nudge Alex'), findsOneWidget);
+  });
+
+  testWidgets('not keeping its width, it is as wide as Nudge at rest, as the '
+      'boards draw it, and grows to Nudged as it settles, its words never '
+      'scaled (MvpPollHost, Sprint 7)', (tester) async {
+    await pumpNudge(tester);
+    final held = buttonSize(tester).width;
+    await pumpNudge(tester, keepsWidth: false);
+    await tester.pumpAndSettle();
+    final resting = buttonSize(tester).width;
+    final label = tester.getSize(find.text(strings.nudgeButton)).width;
+    expect(resting, closeTo(label + 2 * AppSpacing.space4, 0.5));
+    expect(resting, lessThan(held));
+
+    final nudged = tester.getSize(find.text(strings.nudgeButtonNudged));
+    _host(tester).set(NudgeButtonState.nudged);
+    await tester.pump();
+    await tester.pump(AppDurations.durationFast ~/ 2);
+    final growing = buttonSize(tester).width;
+    expect(growing, greaterThan(resting));
+    expect(growing, lessThan(held));
+    expect(tester.getSize(find.text(strings.nudgeButtonNudged)), nudged);
+
+    await tester.pumpAndSettle();
+    expect(buttonSize(tester).width, held);
+  });
+
+  testWidgets('not keeping its width, with Reduce Motion on it is Nudged\'s '
+      'width at once', (tester) async {
+    await pumpNudge(tester);
+    final held = buttonSize(tester).width;
+    await pumpNudge(tester, keepsWidth: false, reduceMotion: true);
+    await tester.pumpAndSettle();
+    _host(tester).set(NudgeButtonState.nudged);
+    await tester.pump();
+    await tester.pump();
+    expect(buttonSize(tester).width, held);
   });
 
   testWidgets('a tap sends it once and the plane flies off, then it '

@@ -103,6 +103,24 @@ Set<String> pageExemptions(WidgetTester tester, Phone phone) =>
 void main() {
   setUpAll(loadRoboto);
 
+  for (final phone in [everydayPhone, largestPhone]) {
+    testWidgets('on the ${phone.name} at 1x, "Taylor hasn\'t answered" sits '
+        'on one line beside Nudge, as MvpPollHost draws "Alex hasn\'t '
+        'answered"', (tester) async {
+      final world = PollWorld(sam);
+      final id = world.gameNight();
+      await world.pump(tester, phone: phone);
+      await openEvent(tester, id);
+
+      final title = onEvent(find.text(strings.pollNotAnswered('Taylor')));
+      await tester.ensureVisible(title);
+      await tester.pumpAndSettle();
+      final style = AppTextStyles.bodyStrong;
+      final oneLine = style.fontSize! * (style.height ?? 1);
+      expect(tester.getSize(title).height, lessThan(oneLine * 1.5));
+    });
+  }
+
   for (final phone in [smallestPhone, everydayPhone, largestPhone]) {
     for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
