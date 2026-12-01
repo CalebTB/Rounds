@@ -9,11 +9,11 @@ import 'event_view.dart';
 /// `radius-md` corners, `space-3` by `space-4` in, a `text-muted` × and,
 /// `space-3` after it, who cancelled it in `callout-strong`: "Jordan
 /// cancelled this event", "You cancelled this event" for its host, or
-/// "This event was cancelled" once the host has left the group.
+/// "This event was cancelled" once the host has left the group. Under it,
+/// in `footnote` and `text-muted`, "Everyone who replied has been told.",
+/// held back until pushes told them (Sprint 6; Sprint 5, decision 5).
 ///
-/// The board's second line, "Everyone who replied has been told.", waits
-/// for pushes (Sprint 6; Sprint 5, decision 5). A screen reader hears it
-/// as a status.
+/// A screen reader hears it as a status.
 class CancelledBanner extends StatelessWidget {
   const CancelledBanner({super.key, required this.view});
 
@@ -51,9 +51,23 @@ class CancelledBanner extends StatelessWidget {
                 color: c.textMuted,
               ),
               Expanded(
-                child: Text(
-                  words,
-                  style: AppTextStyles.calloutStrong.copyWith(color: c.text),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      words,
+                      style: AppTextStyles.calloutStrong.copyWith(
+                        color: c.text,
+                      ),
+                    ),
+                    Text(
+                      strings.eventCancelledTold,
+                      style: AppTextStyles.footnote.copyWith(
+                        color: c.textMuted,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

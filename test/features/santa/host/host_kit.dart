@@ -11,7 +11,9 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_group.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/santa/host/santa_draw_stage.dart';
+import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/santa/host/santa_host_setup.dart';
+import 'package:rounds/features/santa/host/santa_nudges_on.dart';
 import 'package:rounds/features/santa/models/santa_answer.dart';
 import 'package:rounds/features/santa/models/santa_pair.dart';
 import 'package:rounds/features/santa/state/santa_answer_controller.dart';
@@ -21,6 +23,7 @@ import 'package:rounds/l10n/generated/app_localizations.dart';
 import '../../../core/widgets/harness.dart';
 import '../../../support/fake_auth.dart';
 import '../../../support/fake_limits_repository.dart';
+import '../../../support/fake_nudge_repository.dart';
 import '../../../support/fake_santa_repository.dart';
 
 final sam = testPeople[0];
@@ -83,11 +86,15 @@ FakeSantaRepository theSwap() {
   return santa;
 }
 
-/// Pumps host setup for Sam on [santa], [width] wide at [textScale].
+/// Pumps host setup for Sam on [santa], [width] wide at [textScale], with
+/// Sam's nudges going to [nudges], and the event still on unless
+/// [eventOn] is false (cancelled or over).
 Future<void> pumpHostSetup(
   WidgetTester tester,
   FakeSantaRepository santa, {
   FakeLimitsRepository? limits,
+  FakeNudgeRepository? nudges,
+  bool eventOn = true,
   double width = 390,
   double textScale = 1,
   bool reduceMotion = false,
@@ -102,6 +109,10 @@ Future<void> pumpHostSetup(
           limits ?? FakeLimitsRepository(),
         ),
         crewGroupProvider.overrideWith((ref, id) async => usuals),
+        nudgeRepositoryProvider.overrideWithValue(
+          nudges ?? FakeNudgeRepository(),
+        ),
+        santaNudgesOnProvider.overrideWith((ref, id) => eventOn),
       ],
       child: const _Screen(),
     ),

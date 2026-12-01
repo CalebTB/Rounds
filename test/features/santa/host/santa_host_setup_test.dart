@@ -1,5 +1,6 @@
 // Host setup (MvpSantaHost, MvpSantaPair, MvpSantaDraw, Motion 24): the
-// gift limit, the pairs and Add a pair, who's in, and Draw names with its
+// gift limit, the pairs and Add a pair, who's in (its Nudge is in
+// santa_host_nudge_test.dart), and Draw names with its
 // confirm sheet and each way the draw comes out.
 import 'dart:async';
 
@@ -292,9 +293,8 @@ void main() {
   });
 
   group("who's in", () {
-    testWidgets('counts who is in and names who has not answered, no Nudge', (
-      tester,
-    ) async {
+    testWidgets('counts who is in and names who has not answered, each '
+        'with Nudge', (tester) async {
       await pumpHostSetup(tester, theSwap());
       expect(find.text(strings.santaHostWhosIn.toUpperCase()), findsOne);
       expect(find.text(strings.santaHostInCount(3)), findsOneWidget);
@@ -306,7 +306,10 @@ void main() {
         find.text(strings.santaHostNotAnswered(casey.firstName)),
         findsOneWidget,
       );
-      expect(find.textContaining('Nudge'), findsNothing);
+      // Sprint 6: the board's Nudge, on each of their rows (Sprint 3,
+      // decision 9, held it back until pushes).
+      expect(find.byType(NudgeButton), findsNWidgets(2));
+      expect(find.text(strings.nudgeButton), findsNWidgets(2));
     });
 
     testWidgets('the host who has not answered is "You"', (tester) async {

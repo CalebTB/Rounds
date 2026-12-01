@@ -21,6 +21,7 @@ import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_maps_opener.dart';
+import '../../support/fake_nudge_repository.dart';
 import '../../support/fake_time_zone.dart';
 
 final sam = testPeople[0];
@@ -86,6 +87,9 @@ class EventWorld {
   /// The phone's add-event screen.
   final calendar = FakeCalendarAdder();
 
+  /// The host's nudges.
+  final nudges = FakeNudgeRepository();
+
   /// Friendsgiving as MvpEvent has it: Jordan's, Sat, Nov 28 at 5 PM in
   /// Central, at Jordan's place, with the note.
   String friendsgiving({
@@ -136,6 +140,7 @@ class EventWorld {
     events: events,
     maps: maps,
     calendar: calendar,
+    nudges: nudges,
     clock: clock,
     timeZone: timeZone,
     phone: phone,

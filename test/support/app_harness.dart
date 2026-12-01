@@ -19,6 +19,7 @@ import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
+import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/santa/state/santa_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
@@ -34,6 +35,7 @@ import 'fake_calendar_adder.dart';
 import 'fake_link_opener.dart';
 import 'fake_maps_opener.dart';
 import 'fake_mail_app_opener.dart';
+import 'fake_nudge_repository.dart';
 import 'fake_profile_repository.dart';
 import 'fake_santa_repository.dart';
 import 'fake_share_sheet.dart';
@@ -99,7 +101,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// event's, come from [ids], or a [FakeIdMaker] of the test's own seeded
 /// ones.
 ///
-/// Secret Santa reads [santa], when given, and links open in [links]
+/// Secret Santa reads [santa], when given, the host's nudges go to
+/// [nudges] (`FakeNudgeRepository`), and links open in [links]
 /// (`FakeLinkOpener`). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
@@ -122,6 +125,7 @@ Future<void> pumpApp(
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
+  FakeNudgeRepository? nudges,
   FakeLinkOpener? links,
   FakeMapsOpener? maps,
   FakeCalendarAdder? calendar,
@@ -148,6 +152,7 @@ Future<void> pumpApp(
       limits: limits,
       share: share,
       santa: santa,
+      nudges: nudges,
       links: links,
       maps: maps,
       calendar: calendar,
@@ -192,6 +197,7 @@ Widget appOnFakes({
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
   FakeSantaRepository? santa,
+  FakeNudgeRepository? nudges,
   FakeLinkOpener? links,
   FakeMapsOpener? maps,
   FakeCalendarAdder? calendar,
@@ -237,6 +243,9 @@ Widget appOnFakes({
       ),
       shareSheetProvider.overrideWithValue(share ?? FakeShareSheet()),
       if (santa != null) santaRepositoryProvider.overrideWithValue(santa),
+      nudgeRepositoryProvider.overrideWithValue(
+        nudges ?? FakeNudgeRepository(),
+      ),
       linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
       mapsOpenerProvider.overrideWithValue(maps ?? FakeMapsOpener()),
       calendarAdderProvider.overrideWithValue(calendar ?? FakeCalendarAdder()),

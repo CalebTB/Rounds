@@ -28,6 +28,7 @@ enum AppIcons {
   edit('edit'),
   link('link'),
   mail('mail'),
+  plane('plane'),
   repeat('repeat');
 
   const AppIcons(this._file, {this.hasGround = false});

@@ -164,4 +164,15 @@ abstract final class MotionAmounts {
   /// The ring turns this share of a full turn each beat of the loader
   /// (Motion 24, "The ring turns half a turn per beat").
   static const double drawRingTurnPerBeat = 0.5;
+
+  /// Nudge's paper plane flies off this far from the button's middle, in
+  /// points, up and to the end (Motion 12 · Nudge, `plane` to
+  /// `translate(80px, -70px)`)…
+  static const Offset nudgePlaneTravel = Offset(80, -70);
+
+  /// …turning this many degrees (`rotate(-12deg)`)…
+  static const double nudgePlaneTurnDegrees = -12;
+
+  /// …and shrinking to this scale as it fades (`scale(.6)`, `opacity: 0`).
+  static const double nudgePlaneScale = 0.6;
 }

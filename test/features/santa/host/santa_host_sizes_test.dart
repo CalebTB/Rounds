@@ -1,14 +1,17 @@
-// Host setup, its Add a pair sheet and its Draw names sheet on the small
+// Host setup, Who's in with Nudge and Nudged, its Add a pair sheet and its
+// Draw names sheet on the small
 // and the large phone at 1x, 2x and 3.1x (decision 28): every line on
 // screen and never a word broken.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/nudge/nudge_kind.dart';
 import 'package:rounds/features/santa/data/santa_failure.dart';
 import 'package:rounds/features/santa/models/santa_answer.dart';
 
 import '../../../core/widgets/harness.dart' show largePhone, smallPhone;
 import '../../../support/app_harness.dart' show phoneTextScales;
+import '../../../support/fake_nudge_repository.dart';
 import '../../../support/reachable.dart';
 import '../../../support/real_font.dart';
 import '../santa_widgets_kit.dart' show frames;
@@ -42,6 +45,35 @@ void main() {
           strings.santaHostDollars('1000'),
         );
         await expectReachable(tester, limit, tappable: false);
+        expectNoBrokenWords(tester);
+      });
+
+      testWidgets('Who\'s in with Nudge and Nudged holds $at', (tester) async {
+        final nudges = FakeNudgeRepository()
+          ..nudgedBefore.add((
+            eventId: swapId,
+            personId: casey.id,
+            kind: NudgeKind.santa,
+          ));
+        await pumpHostSetup(
+          tester,
+          theSwap(),
+          nudges: nudges,
+          width: width,
+          textScale: scale,
+        );
+        expect(tester.takeException(), isNull);
+        final buttons = find.byType(NudgeButton);
+        expect(buttons, findsNWidgets(2));
+        for (final button in [buttons.first, buttons.last]) {
+          await expectReachable(tester, button, whole: true);
+        }
+        for (final words in [
+          strings.santaHostNotAnswered(riley.firstName),
+          strings.santaHostNotAnswered(casey.firstName),
+        ]) {
+          await expectReachable(tester, find.text(words), tappable: false);
+        }
         expectNoBrokenWords(tester);
       });
 

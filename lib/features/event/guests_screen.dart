@@ -15,6 +15,8 @@ import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import '../events/live_answers.dart';
 import '../events/rsvp_response.dart';
+import '../nudge/nudge_kind.dart';
+import '../nudge/nudge_providers.dart';
 import 'event_answer_controller.dart';
 import 'event_tab.dart';
 import 'guest_list.dart';
@@ -36,6 +38,11 @@ import 'guests_skeleton.dart';
 ///
 /// A cancelled event's list reads the same, under "Who was coming", and
 /// leaves out when people were invited (`GuestsPage`).
+///
+/// The host sees Nudge on each No reply yet row while the event is on:
+/// never on a cancelled or past one, and never for a member (screen build
+/// notes, set 3). Who they nudged in the last day is read with the list
+/// (`nudgedRecentlyProvider`), and read again with it on a pull down.
 class GuestsScreen extends ConsumerWidget {
   const GuestsScreen({super.key, required this.eventId});
 
@@ -51,11 +58,20 @@ class GuestsScreen extends ConsumerWidget {
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final picked = ref.watch(eventAnswerProvider(eventId));
     final zone = ref.watch(phoneTimeZoneProvider);
-    final today = PhoneToday.of(ref.watch(clockProvider), zone).day;
+    final clock = ref.watch(clockProvider);
+    final today = PhoneToday.of(clock, zone).day;
     final title = detail.value?.event.title;
     final detailFailed = detail.hasError && !detail.hasValue;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = detailFailed || crewFailed;
+    final event = detail.value?.event;
+    final NudgeTopic? nudges =
+        event != null &&
+            event.isHostedBy(personId) &&
+            !event.isCancelled &&
+            !event.isPastAt(clock.now())
+        ? (eventId, NudgeKind.rsvp)
+        : null;
 
     void back() {
       final navigator = Navigator.of(context);
@@ -82,10 +98,14 @@ class GuestsScreen extends ConsumerWidget {
               ? (detailFailed && detail.isLoading) ||
                     (crewFailed && crew.isLoading)
               : detail.isLoading || (crew?.isLoading ?? false),
-          onRefresh: () => Future.wait([
-            ref.refresh(eventDetailProvider(eventId).future),
-            if (groupId != null) ref.refresh(crewGroupProvider(groupId).future),
-          ]),
+          onRefresh: () {
+            if (nudges != null) ref.invalidate(nudgedRecentlyProvider(nudges));
+            return Future.wait([
+              ref.refresh(eventDetailProvider(eventId).future),
+              if (groupId != null)
+                ref.refresh(crewGroupProvider(groupId).future),
+            ]);
+          },
           content: (context) {
             final shown = detail.requireValue;
             final myAnswer = picked == null
@@ -103,6 +123,13 @@ class GuestsScreen extends ConsumerWidget {
                 today: today,
                 zone: zone,
               ),
+              nudges: nudges,
+              onStale: () {
+                ref.invalidate(eventDetailProvider(eventId));
+                if (nudges != null) {
+                  ref.invalidate(nudgedRecentlyProvider(nudges));
+                }
+              },
             );
           },
           loading: (context) => const GuestsSkeleton(),

@@ -1814,7 +1814,7 @@
   },
   "santaHostNotAnswered": "{name} hasn’t answered",
   "@santaHostNotAnswered": {
-    "description": "Secret Santa host setup: a row for a member who hasn't said \"I'm in\" or \"Not this year\" (MvpSantaHost). No Nudge (Sprint 3, decision 9).",
+    "description": "Secret Santa host setup: a row for a member who hasn't said \"I'm in\" or \"Not this year\" (MvpSantaHost), with Nudge at its end from Sprint 6.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -2265,9 +2265,9 @@
       }
     }
   },
-  "eventCancelBody": "This can’t be undone.",
+  "eventCancelBody": "Everyone who was invited will be told. This can’t be undone.",
   "@eventCancelBody": {
-    "description": "// Sprint 6: cancel told. // Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; until pushes (Sprint 6), the chat (Sprint 9) and the bring list (Sprint 12) exist it says the last sentence only (Sprint 5, decision 5). Each sprint puts its sentence back."
+    "description": "// Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; pushes put the first sentence back (Sprint 6). Until the chat (Sprint 9) and the bring list (Sprint 12) exist the middle sentence stays out (Sprint 5, decision 5). Each sprint puts its part back."
   },
   "eventCancelConfirm": "Cancel event",
   "@eventCancelConfirm": {
@@ -2331,7 +2331,7 @@
   },
   "eventCancelledBanner": "{name} cancelled this event",
   "@eventCancelledBanner": {
-    "description": "// Sprint 6: cancel told. Event page, cancelled: the banner's line, the host's first name (MvpEventCancelled: Jordan cancelled this event). The board's “Everyone who replied has been told.” waits for pushes (Sprint 5, decision 5).",
+    "description": "Event page, cancelled: the banner's line, the host's first name (MvpEventCancelled: Jordan cancelled this event). The line under it is eventCancelledTold.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -2346,6 +2346,10 @@
   "eventCancelledBannerNoHost": "This event was cancelled",
   "@eventCancelledBannerNoHost": {
     "description": "Event page, cancelled: the banner's line once its host has left the group and can't be named."
+  },
+  "eventCancelledTold": "Everyone who replied has been told.",
+  "@eventCancelledTold": {
+    "description": "Event page, cancelled: the banner's second line, under who cancelled it (MvpEventCancelled). Held back until pushes told them (Sprint 5, decision 5); back in Sprint 6."
   },
   "eventWhoWasComing": "Who was coming",
   "@eventWhoWasComing": {
@@ -2600,6 +2604,94 @@
   "guestsLoadingLabel": "Loading who’s coming",
   "@guestsLoadingLabel": {
     "description": "Guest list: what a screen reader says once while the skeleton shows."
+  },
+  "nudgeButton": "Nudge",
+  "@nudgeButton": {
+    "description": "The small Nudge button, the host's, on a row of someone who hasn't answered: the guest list's No reply yet (MvpGuests) and Secret Santa host setup's Who's in (MvpSantaHost). Sprint 6."
+  },
+  "nudgeButtonNudged": "Nudged",
+  "@nudgeButtonNudged": {
+    "description": "The Nudge button once sent, quiet and disabled for a day (Motion 12 · Nudge: the button settles into “Nudged”). No screen board draws it on a row; MvpOwedNudged draws Money's as “Nudged today”. Sprint 6."
+  },
+  "nudgeButtonLabel": "Nudge {name}",
+  "@nudgeButtonLabel": {
+    "description": "What a screen reader hears for the Nudge button on someone's row. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeButtonNudgedLabel": "You nudged {name}",
+  "@nudgeButtonNudgedLabel": {
+    "description": "What a screen reader hears for the Nudge button once sent. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeFailed": "Couldn’t nudge {name}. Check your connection and try again.",
+  "@nudgeFailed": {
+    "description": "The problem toast when a nudge didn't get through; Retry sends it again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeTooSoon": "{name} already got a nudge today",
+  "@nudgeTooSoon": {
+    "description": "The toast when the server refused a nudge because this person had one about this in the last 24 hours (RD016): the button shows Nudged. No board words it; Motion 12 · Nudge says “You can nudge again tomorrow”. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeAnswered": "{name} just answered, so there’s no need to nudge",
+  "@nudgeAnswered": {
+    "description": "The toast when the server refused a nudge because there was nothing to nudge about (RD017): they answered meanwhile. The list is read again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeCancelled": "Couldn’t nudge {name}. This event was cancelled.",
+  "@nudgeCancelled": {
+    "description": "The problem toast when the server refused a nudge because the event was cancelled meanwhile (RD015); Retry reads it again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeDrawn": "Couldn’t nudge {name}. Names are already drawn.",
+  "@nudgeDrawn": {
+    "description": "Secret Santa host setup: the problem toast when the server refused a nudge because names were drawn meanwhile (RD009); Retry reads the Secret Santa again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "nudgeOutOfDate": "Couldn’t nudge {name}. Something changed since this loaded.",
+  "@nudgeOutOfDate": {
+    "description": "The problem toast when the server refused a nudge for any other reason: the event is gone, you aren't its host or in its group, or Secret Santa was switched off (RD007, RD012, 42501); Retry reads it again. No board words it. Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
   },
   "eventsViewLabel": "Which events",
   "@eventsViewLabel": {

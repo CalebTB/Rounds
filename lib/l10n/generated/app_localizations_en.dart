@@ -1637,7 +1637,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get eventCancelBody => 'This can’t be undone.';
+  String get eventCancelBody =>
+      'Everyone who was invited will be told. This can’t be undone.';
 
   @override
   String get eventCancelConfirm => 'Cancel event';
@@ -1694,6 +1695,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventCancelledBannerNoHost => 'This event was cancelled';
+
+  @override
+  String get eventCancelledTold => 'Everyone who replied has been told.';
 
   @override
   String get eventWhoWasComing => 'Who was coming';
@@ -1876,6 +1880,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestsLoadingLabel => 'Loading who’s coming';
+
+  @override
+  String get nudgeButton => 'Nudge';
+
+  @override
+  String get nudgeButtonNudged => 'Nudged';
+
+  @override
+  String nudgeButtonLabel(String name) {
+    return 'Nudge $name';
+  }
+
+  @override
+  String nudgeButtonNudgedLabel(String name) {
+    return 'You nudged $name';
+  }
+
+  @override
+  String nudgeFailed(String name) {
+    return 'Couldn’t nudge $name. Check your connection and try again.';
+  }
+
+  @override
+  String nudgeTooSoon(String name) {
+    return '$name already got a nudge today';
+  }
+
+  @override
+  String nudgeAnswered(String name) {
+    return '$name just answered, so there’s no need to nudge';
+  }
+
+  @override
+  String nudgeCancelled(String name) {
+    return 'Couldn’t nudge $name. This event was cancelled.';
+  }
+
+  @override
+  String nudgeDrawn(String name) {
+    return 'Couldn’t nudge $name. Names are already drawn.';
+  }
+
+  @override
+  String nudgeOutOfDate(String name) {
+    return 'Couldn’t nudge $name. Something changed since this loaded.';
+  }
 
   @override
   String get eventsViewLabel => 'Which events';

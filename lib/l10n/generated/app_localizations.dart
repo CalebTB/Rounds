@@ -1977,7 +1977,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Nobody’s in yet} =1{1 is in} other{{count} are in}}'**
   String santaHostInCount(int count);
 
-  /// Secret Santa host setup: a row for a member who hasn't said "I'm in" or "Not this year" (MvpSantaHost). No Nudge (Sprint 3, decision 9).
+  /// Secret Santa host setup: a row for a member who hasn't said "I'm in" or "Not this year" (MvpSantaHost), with Nudge at its end from Sprint 6.
   ///
   /// In en, this message translates to:
   /// **'{name} hasn’t answered'**
@@ -2493,10 +2493,10 @@ abstract class AppLocalizations {
   /// **'Cancel {title}?'**
   String eventCancelTitle(String title);
 
-  /// // Sprint 6: cancel told. // Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; until pushes (Sprint 6), the chat (Sprint 9) and the bring list (Sprint 12) exist it says the last sentence only (Sprint 5, decision 5). Each sprint puts its sentence back.
+  /// // Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; pushes put the first sentence back (Sprint 6). Until the chat (Sprint 9) and the bring list (Sprint 12) exist the middle sentence stays out (Sprint 5, decision 5). Each sprint puts its part back.
   ///
   /// In en, this message translates to:
-  /// **'This can’t be undone.'**
+  /// **'Everyone who was invited will be told. This can’t be undone.'**
   String get eventCancelBody;
 
   /// Cancel event's confirmation sheet: the danger button (MvpEditCancel).
@@ -2571,7 +2571,7 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get eventCardCancelledNoHost;
 
-  /// // Sprint 6: cancel told. Event page, cancelled: the banner's line, the host's first name (MvpEventCancelled: Jordan cancelled this event). The board's “Everyone who replied has been told.” waits for pushes (Sprint 5, decision 5).
+  /// Event page, cancelled: the banner's line, the host's first name (MvpEventCancelled: Jordan cancelled this event). The line under it is eventCancelledTold.
   ///
   /// In en, this message translates to:
   /// **'{name} cancelled this event'**
@@ -2588,6 +2588,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This event was cancelled'**
   String get eventCancelledBannerNoHost;
+
+  /// Event page, cancelled: the banner's second line, under who cancelled it (MvpEventCancelled). Held back until pushes told them (Sprint 5, decision 5); back in Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who replied has been told.'**
+  String get eventCancelledTold;
 
   /// Event page, cancelled: Who's coming's title (MvpEventCancelled).
   ///
@@ -2804,6 +2810,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading who’s coming'**
   String get guestsLoadingLabel;
+
+  /// The small Nudge button, the host's, on a row of someone who hasn't answered: the guest list's No reply yet (MvpGuests) and Secret Santa host setup's Who's in (MvpSantaHost). Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge'**
+  String get nudgeButton;
+
+  /// The Nudge button once sent, quiet and disabled for a day (Motion 12 · Nudge: the button settles into “Nudged”). No screen board draws it on a row; MvpOwedNudged draws Money's as “Nudged today”. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged'**
+  String get nudgeButtonNudged;
+
+  /// What a screen reader hears for the Nudge button on someone's row. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge {name}'**
+  String nudgeButtonLabel(String name);
+
+  /// What a screen reader hears for the Nudge button once sent. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'You nudged {name}'**
+  String nudgeButtonNudgedLabel(String name);
+
+  /// The problem toast when a nudge didn't get through; Retry sends it again. No board words it. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge {name}. Check your connection and try again.'**
+  String nudgeFailed(String name);
+
+  /// The toast when the server refused a nudge because this person had one about this in the last 24 hours (RD016): the button shows Nudged. No board words it; Motion 12 · Nudge says “You can nudge again tomorrow”. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already got a nudge today'**
+  String nudgeTooSoon(String name);
+
+  /// The toast when the server refused a nudge because there was nothing to nudge about (RD017): they answered meanwhile. The list is read again. No board words it. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} just answered, so there’s no need to nudge'**
+  String nudgeAnswered(String name);
+
+  /// The problem toast when the server refused a nudge because the event was cancelled meanwhile (RD015); Retry reads it again. No board words it. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge {name}. This event was cancelled.'**
+  String nudgeCancelled(String name);
+
+  /// Secret Santa host setup: the problem toast when the server refused a nudge because names were drawn meanwhile (RD009); Retry reads the Secret Santa again. No board words it. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge {name}. Names are already drawn.'**
+  String nudgeDrawn(String name);
+
+  /// The problem toast when the server refused a nudge for any other reason: the event is gone, you aren't its host or in its group, or Secret Santa was switched off (RD007, RD012, 42501); Retry reads it again. No board words it. Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge {name}. Something changed since this loaded.'**
+  String nudgeOutOfDate(String name);
 
   /// Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label).
   ///

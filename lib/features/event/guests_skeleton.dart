@@ -6,8 +6,9 @@ import '../../l10n/generated/app_localizations.dart';
 
 /// The guest list on its first load (Loading README, Skeleton): the
 /// title's line, the counts' line, and a part's heading over a group of
-/// rows, each an avatar, a name and a second line, held as tall as a real
-/// row with a line ("Invited 5 days ago").
+/// rows, each an avatar, a name and a second line, held as tall as the
+/// tallest real row: one with a line ("Invited 5 days ago") and the
+/// host's Nudge.
 ///
 /// It shows nothing for its first 300 ms. Screen readers hear "Loading
 /// who's coming" once. Its blocks pulse together (`SkeletonPulse`).
@@ -75,6 +76,12 @@ class GuestsSkeleton extends StatelessWidget {
                     leading: AppAvatar(
                       name: strings.guestsYou,
                       color: AvatarColor.forJoinOrder(0),
+                    ),
+                    // The host's No reply yet rows end in Nudge, which goes
+                    // under the words at the largest text.
+                    trailing: const NudgeButton(
+                      state: NudgeButtonState.ready,
+                      onPressed: null,
                     ),
                   ),
                 ),

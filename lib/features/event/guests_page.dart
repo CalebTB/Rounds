@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../nudge/nudge_providers.dart';
+import '../nudge/nudge_slot.dart';
 import 'guest_list.dart';
 import 'guest_words.dart';
 
@@ -14,26 +16,40 @@ import 'guest_words.dart';
 ///
 /// Each row is the person's face at `avatar-sm`, their name ("You" for
 /// yours) and a line saying they host, the guests they bring, or how long
-/// ago they were invited (`GuestWords.guestLine`). Nothing on it is
-/// tapped: Nudge, the host's, comes in Sprint 6.
+/// ago they were invited (`GuestWords.guestLine`). With [nudges], for the
+/// host while the event is on, each No reply yet row but their own ends in
+/// Nudge (`NudgeSlot`), as MvpGuests draws it; nothing else is tapped.
 ///
 /// A cancelled event's reads "Who was coming", as its page does
 /// (MvpEventCancelled), and leaves out when people were invited.
 class GuestsPage extends StatelessWidget {
-  const GuestsPage({super.key, required this.list});
+  const GuestsPage({
+    super.key,
+    required this.list,
+    this.nudges,
+    required this.onStale,
+  });
 
   final GuestList list;
+
+  /// What a Nudge here is about, or null when nobody may be nudged: a
+  /// member's list, or a cancelled or past event's.
+  final NudgeTopic? nudges;
+
+  /// Reads the list again, when a nudge found it out of date.
+  final VoidCallback onStale;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final cancelled = list.event.isCancelled;
+    final topic = nudges;
     final parts = [
-      (strings.guestsNoReplySection(list.noReply.length), list.noReply),
-      (strings.guestsGoingSection(list.goingCount), list.going),
-      (strings.guestsMaybeSection(list.maybe.length), list.maybe),
-      (strings.guestsCantGoSection(list.cantGo.length), list.cantGo),
+      (strings.guestsNoReplySection(list.noReply.length), list.noReply, true),
+      (strings.guestsGoingSection(list.goingCount), list.going, false),
+      (strings.guestsMaybeSection(list.maybe.length), list.maybe, false),
+      (strings.guestsCantGoSection(list.cantGo.length), list.cantGo, false),
     ].where((part) => part.$2.isNotEmpty).toList();
     final counts = strings.guestCounts(list);
     return ListView(
@@ -70,7 +86,7 @@ class GuestsPage extends StatelessWidget {
                   ),
                 ),
               ),
-              for (final (i, (heading, rows)) in parts.indexed)
+              for (final (i, (heading, rows, unanswered)) in parts.indexed)
                 Padding(
                   padding: EdgeInsets.only(
                     top: i == 0 ? AppSpacing.space4 : AppSpacing.space5,
@@ -90,6 +106,14 @@ class GuestsPage extends StatelessWidget {
                             ),
                             photo: null,
                           ),
+                          trailing: topic == null || !unanswered || row.isYou
+                              ? null
+                              : NudgeSlot(
+                                  topic: topic,
+                                  personId: row.member.id,
+                                  name: row.member.firstName,
+                                  onStale: onStale,
+                                ),
                         ),
                     ],
                   ),
