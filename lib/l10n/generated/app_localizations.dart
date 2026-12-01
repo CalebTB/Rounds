@@ -3671,6 +3671,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Getting the poll ready'**
   String get pollFormLoadingLabel;
+
+  /// Events tab and Home's Coming up: the date tile's day on a date poll that has no day yet (MvpEvents' Game night), under the month of its first day offered (Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'?'**
+  String get eventCardPollDay;
+
+  /// Events tab and Home's Coming up: the details line of a date poll's card, with how many days it offers (MvpEvents: Picking a day · 3 to choose from), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Picking a day · 1 to choose from} other{Picking a day · {count} to choose from}}'**
+  String eventCardPollLine(int count);
+
+  /// Events tab and Home's Coming up: the chip on a date poll's card until you have voted on a day (MvpEvents' Game night), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote'**
+  String get eventCardPollVote;
+
+  /// Notifications: a friend sent the group a date poll (poll_new): their first name, in bold, and the poll's title (MvpInbox: Sam wants to find a date for Game night.), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to find a date for {title}.'**
+  String inboxPollNew(String name, String title);
+
+  /// Notifications: the host nudged you to vote on their date poll (poll_nudge): their first name, in bold, and the poll's title. No board draws it; in the voice of inboxRsvpNudge, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you to vote on {title}.'**
+  String inboxPollNudge(String name, String title);
+
+  /// Notifications: the host picked the day for a date poll (poll_picked): their first name, in bold, the title, and the day and time picked on this phone, or the day alone for a poll with no time (inboxDayAt or eventDay). No board draws it; it follows pushPollPickedBody, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} set the date for {title}: {when}.'**
+  String inboxPollPicked(String name, String title, String when);
+
+  /// Notifications: the button on a date poll's row (poll_new, poll_nudge) while the poll is open and you haven't voted on any day (MvpInbox), Sprint 7. Opens the event page.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote'**
+  String get inboxPollVote;
+
+  /// Everyone's answers: the large title (MvpPollGrid), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone’s answers'**
+  String get pollAnswersTitle;
+
+  /// Everyone's answers: how many of the group's active members have voted on at least one day (MvpPollGrid: 7 of 8 have answered.), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered, plural, =1{1 of {total} has answered.} other{{answered} of {total} have answered.}}'**
+  String pollAnswersAnswered(int answered, int total);
+
+  /// Everyone's answers: the one day most can make (MvpPollGrid: Saturday is ahead.). {day} is pollAnswersWeekday, or pollAnswersDate when two days offered share the weekday, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} is ahead.'**
+  String pollAnswersAhead(String day);
+
+  /// Everyone's answers: two days most can make, as many each, earliest first. No board draws it. Each day as in pollAnswersAhead, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second} are tied.'**
+  String pollAnswersTiedTwo(String first, String second);
+
+  /// Everyone's answers: three or more days most can make, as many each. No board draws it, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days are tied.'**
+  String pollAnswersTiedMany(int count);
+
+  /// Everyone's answers: no day has anyone who can make it. No board draws it, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can make any day yet.'**
+  String get pollAnswersNobodyCan;
+
+  /// Everyone's answers: the line under the title (MvpPollGrid: 7 of 8 have answered. Saturday is ahead.): pollAnswersAnswered, then pollAnswersAhead, pollAnswersTiedTwo, pollAnswersTiedMany or pollAnswersNobodyCan, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} {standing}'**
+  String pollAnswersLine(String answered, String standing);
+
+  /// Everyone's answers: a day offered, by its weekday on this phone's calendar (MvpPollGrid: Saturday), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pollAnswersWeekday(DateTime day);
+
+  /// Everyone's answers: a day offered, when another day offered falls on the same weekday: the weekday, month and day in the order of the phone's region (Sat, Dec 5), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pollAnswersDate(DateTime day);
+
+  /// Everyone's answers: above the names, the one time every day offered is at, on this phone's clock (MvpPollGrid: All 7 PM). {time} is eventTimeOnTheHour, eventTimeWithMinutes or eventTime24Hour. Left out for a poll with no time, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'All {time}'**
+  String pollAnswersAllAt(String time);
+
+  /// Everyone's answers: what a screen reader says for a day's date tile at the top of the grid, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pollAnswersDaySpoken(DateTime day);
+
+  /// Everyone's answers: what a screen reader says for a tinted day at the top of the grid, the one or more with the most who can, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, most can make it'**
+  String pollAnswersBestSpoken(String day);
+
+  /// Everyone's answers: your own row's name, first in the grid (MvpPollGrid), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get pollAnswersYou;
+
+  /// Everyone's answers: what a screen reader says for a mint tick, someone who can make a day (MvpPollGrid's aria-label), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Can'**
+  String get pollAnswersCan;
+
+  /// Everyone's answers: what a screen reader says for a cross, someone who can't make a day (MvpPollGrid's aria-label), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t'**
+  String get pollAnswersCant;
+
+  /// Everyone's answers: what a screen reader says for a dash, someone who hasn't answered a day (MvpPollGrid's aria-label), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet'**
+  String get pollAnswersNoAnswer;
+
+  /// Everyone's answers: the dash drawn for someone who hasn't answered a day (MvpPollGrid), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'–'**
+  String get pollAnswersNoAnswerMark;
+
+  /// Everyone's answers: the total row's name under the grid (MvpPollGrid), Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Can make it'**
+  String get pollAnswersTotal;
+
+  /// Everyone's answers: what a screen reader says for a day's total under the grid, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} can make it'**
+  String pollAnswersTotalSpoken(int count);
+
+  /// Everyone's answers: what a screen reader says once while the skeleton shows, Sprint 7.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading everyone’s answers'**
+  String get pollAnswersLoadingLabel;
 }
 
 class _AppLocalizationsDelegate

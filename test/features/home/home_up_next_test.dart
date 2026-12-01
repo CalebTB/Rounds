@@ -311,7 +311,8 @@ void main() {
     expect(routerPath(tester), AppRoutes.newEvent);
   });
 
-  testWidgets('the "+" opens Create event', (tester) async {
+  testWidgets('the "+" opens the New event sheet, whose Set a date opens '
+      'Create event (Sprint 7)', (tester) async {
     await friendsgiving().pump(tester);
     await tester.tap(
       find.descendant(
@@ -321,6 +322,9 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
+    expect(find.text(strings.newEventSheetTitle), findsOneWidget);
+    await tester.tap(find.text(strings.newEventSheetSetADate));
     await tester.pumpAndSettle();
     expect(routerPath(tester), AppRoutes.newEvent);
   });

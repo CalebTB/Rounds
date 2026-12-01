@@ -17,9 +17,10 @@ import 'inbox_words.dart';
 /// each headed in `overline`, `space-3` under the title and `space-5`
 /// apart. With no rows at all, "Nothing new" (MvpInboxEmpty).
 ///
-/// A row that still waits on your answer carries Reply. The first one down
-/// the list is `coral`, as MvpInbox draws it, and the rest `fill`, since a
-/// screen has one coral button at most (Button README, Tones).
+/// A row that still waits on your answer carries Reply, or Vote for a date
+/// poll you haven't voted on (MvpInbox). The first one down the list is
+/// `coral`, as MvpInbox draws it, and the rest `fill`, since a screen has
+/// one coral button at most (Button README, Tones).
 class InboxPage extends StatelessWidget {
   const InboxPage({
     super.key,
@@ -83,7 +84,11 @@ class InboxPage extends StatelessWidget {
           zone: zone,
           twentyFourHour: twentyFourHour,
         ),
-        action: waits ? strings.inboxReply : null,
+        action: !waits
+            ? null
+            : item.asks == InboxAsk.poll
+            ? strings.inboxPollVote
+            : strings.inboxReply,
         actionTone: accent ? AppButtonTone.accent : AppButtonTone.secondary,
         onOpen: () => onOpen(item),
       );

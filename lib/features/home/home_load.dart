@@ -11,7 +11,10 @@ enum HomeShape {
   /// started steps (MvpHomeNew, MvpHomeNewJoined).
   newGroup,
 
-  /// The soonest upcoming event that isn't cancelled, as Up next (MvpHome).
+  /// The soonest upcoming event that isn't cancelled, as Up next (MvpHome),
+  /// and the next ones under Coming up; or, with only date polls still
+  /// picking a day, those polls under Coming up and no Up next (Sprint 7,
+  /// decision 2).
   upNext,
 
   /// Every event is over, or every one still to come is cancelled: "No
@@ -52,9 +55,12 @@ class HomeLoad {
 
   /// What Home shows, once [hasContent]. An upcoming event wins, so one
   /// made between the two reads still shows; a cancelled one is never Up
-  /// next.
+  /// next. A date poll still picking a day counts as upcoming.
   HomeShape get shape {
-    if (upNextOf(upcoming.requireValue) != null) return HomeShape.upNext;
+    final soon = upcoming.requireValue;
+    if (upNextOf(soon) != null || soon.any((each) => each.event.isPolling)) {
+      return HomeShape.upNext;
+    }
     return hasAnyEvent.requireValue ? HomeShape.allOver : HomeShape.newGroup;
   }
 }

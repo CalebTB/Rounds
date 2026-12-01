@@ -82,12 +82,14 @@ class InboxController extends Notifier<InboxState> {
     final items = await inbox.recent();
     final rsvp = _eventsAsking(items, InboxAsk.rsvp);
     final santa = _eventsAsking(items, InboxAsk.santa);
+    final poll = _eventsAsking(items, InboxAsk.poll);
     final waiting = personId == null
-        ? (rsvp: <String>{}, santa: <String>{})
+        ? (rsvp: <String>{}, santa: <String>{}, poll: <String>{})
         : await inbox.unanswered(
             personId: personId,
             rsvpEvents: rsvp,
             santaEvents: santa,
+            pollEvents: poll,
             now: now,
           );
     return InboxView(items: items, seenBefore: _seenBefore, waiting: waiting);

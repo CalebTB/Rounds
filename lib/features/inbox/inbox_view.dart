@@ -22,7 +22,8 @@ class InboxView {
   /// list is open, through a pull down.
   final DateTime? seenBefore;
 
-  /// The events whose RSVP or Secret Santa answer is still yours to give.
+  /// The events whose RSVP, Secret Santa answer or poll vote is still
+  /// yours to give.
   final Unanswered waiting;
 
   bool get isEmpty => items.isEmpty;
@@ -40,10 +41,11 @@ class InboxView {
   ];
 
   /// Whether [item] asks for something you haven't given yet, so it
-  /// carries its button (Reply).
+  /// carries its button (Reply, or Vote for a date poll).
   bool waitsOnYou(InboxItem item) => switch (item.asks) {
     InboxAsk.rsvp => waiting.rsvp.contains(item.eventId),
     InboxAsk.santa => waiting.santa.contains(item.eventId),
+    InboxAsk.poll => waiting.poll.contains(item.eventId),
     null => false,
   };
 
@@ -53,7 +55,8 @@ class InboxView {
       listEquals(other.items, items) &&
       other.seenBefore == seenBefore &&
       setEquals(other.waiting.rsvp, waiting.rsvp) &&
-      setEquals(other.waiting.santa, waiting.santa);
+      setEquals(other.waiting.santa, waiting.santa) &&
+      setEquals(other.waiting.poll, waiting.poll);
 
   @override
   int get hashCode => Object.hash(
@@ -61,5 +64,6 @@ class InboxView {
     seenBefore,
     Object.hashAllUnordered(waiting.rsvp),
     Object.hashAllUnordered(waiting.santa),
+    Object.hashAllUnordered(waiting.poll),
   );
 }

@@ -53,7 +53,10 @@ void main() {
       expect(
         pushArrivalOf(
           const RemoteMessage(
-            data: {PushTarget.kindKey: 'poll_new', PushTarget.eventIdKey: 'e1'},
+            data: {
+              PushTarget.kindKey: 'chat_message',
+              PushTarget.eventIdKey: 'e1',
+            },
           ),
         ),
         isNull,
