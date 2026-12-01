@@ -36,7 +36,7 @@ jobs:
     outputs:
       code: ${{ steps.diff.outputs.code }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: diff
@@ -73,10 +73,10 @@ jobs:
       contents: read
       pull-requests: read   # the secret scan lists a pull request's commits
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # the secret scan reads the commits, not just the files
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python3 scripts/selftest.py
@@ -112,7 +112,7 @@ jobs:
           - { part: 3, shard: 2 }
           - { part: 4, shard: 3 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: has
         run: echo "app=$([ -f pubspec.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       # On a docs-only push only the first part has tests to run, so the
@@ -169,11 +169,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: has
         run: echo "db=$([ -f supabase/config.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - if: steps.has.outputs.db == 'true'
-        uses: supabase/setup-cli@v1
+        uses: supabase/setup-cli@v3
         with:
           version: latest
       - if: steps.has.outputs.db == 'true'
