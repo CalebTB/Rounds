@@ -8,6 +8,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../crew/crew_group.dart';
+import '../crew/next_birthday.dart';
 import '../events/event_card_opener.dart';
 import '../events/event_navigation.dart';
 import '../events/event_order.dart';
@@ -27,9 +28,10 @@ import 'up_next_card.dart';
 ///   steps (`NewGroupHome`), until the first event exists;
 /// - then the soonest upcoming event that isn't cancelled as Up next
 ///   (MvpHome; `upNextOf`), and the next events under Coming up
-///   (`comingUpOf`), date polls still picking a day first. With only
-///   polls there is no Up next, and Coming up holds them (Sprint 7,
-///   decision 2). The birthday row and Balances come later;
+///   (`comingUpOf`), date polls still picking a day first, with the
+///   group's next birthday, yours included, among them by its day. With
+///   only polls there is no Up next, and Coming up holds them (Sprint 7,
+///   decision 2). Balances come later (Sprint 10);
 /// - and once every event is over, the Events tab's "No plans yet" with
 ///   Start an event (Sprint 2, decision 9). Centre it under the title.
 ///
@@ -71,6 +73,12 @@ class HomePlans extends ConsumerWidget {
         // copy that fades as it grows into its page.
         final today = PhoneToday.of(ref.watch(clockProvider), zone).day;
         final comingUp = comingUpOf(upcoming, soonest);
+        final birthdays = upcomingBirthdays(
+          group.members,
+          today: today,
+          count: 1,
+        );
+        final birthday = birthdays.isEmpty ? null : birthdays.first;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -92,7 +100,7 @@ class HomePlans extends ConsumerWidget {
                   ),
                 ),
               ),
-            if (comingUp.isNotEmpty)
+            if (comingUp.isNotEmpty || birthday != null)
               RiseIn(
                 order: soonest == null ? 0 : 1,
                 after: wait,
@@ -103,6 +111,7 @@ class HomePlans extends ConsumerWidget {
                   personId: personId,
                   today: today,
                   zone: zone,
+                  birthday: birthday,
                 ),
               ),
           ],

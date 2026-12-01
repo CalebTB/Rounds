@@ -8,21 +8,31 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'group_invite.dart';
 import 'invite_code_row.dart';
+import 'invite_new_code_button.dart';
 import 'invite_share_button.dart';
 
 /// Invite to group's page (MvpCrewInvite, decisions 1 to 3): "Invite
 /// friends", the approved line naming the group, the Code row with Copy,
 /// Share, and the day the code stops working, on the phone's own calendar
-/// (decision 3), read through the phone's zone.
+/// (decision 3), read through the phone's zone; then, once the code is
+/// there, Make a new code under it (MvpCrewInviteNew; Sprint 8).
 ///
 /// Before the code lands, the Code row shows its skeleton and Share waits;
-/// before the group's name lands, its line does. The QR, the Link row and
-/// Make a new link wait (Sprint 1's "Not yet").
+/// before the group's name lands, its line does. The QR and the Link row
+/// wait for Sprint 13.
 class InviteBody extends ConsumerWidget {
-  const InviteBody({super.key, required this.groupName, required this.invite});
+  const InviteBody({
+    super.key,
+    required this.groupName,
+    required this.invite,
+    this.groupId,
+  });
 
   final String? groupName;
   final GroupInvite? invite;
+
+  /// The group, for Make a new code; without it there is none.
+  final String? groupId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -108,6 +118,8 @@ class InviteBody extends ConsumerWidget {
                     style: AppTextStyles.footnote.copyWith(color: c.textMuted),
                   ),
                 ),
+              if (live != null && groupId != null)
+                InviteNewCodeButton(groupId: groupId!),
             ],
           ),
         ),

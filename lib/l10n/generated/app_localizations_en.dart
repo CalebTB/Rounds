@@ -3259,4 +3259,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String inboxBirthday(String name) {
     return 'It’s $name’s birthday today.';
   }
+
+  @override
+  String crewBirthdayYoursLabel(DateTime date, String countdown) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Your birthday, $dateString, $countdown';
+  }
+
+  @override
+  String get inviteNewCodeCancel => 'Cancel';
 }

@@ -8,8 +8,10 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'crew_providers.dart';
 import 'invite_body.dart';
+import 'invite_new_code.dart';
 
-/// Invite to group (MvpCrewInvite): the code with Copy, and Share. Pushed
+/// Invite to group (MvpCrewInvite, MvpCrewInviteNew): the code with Copy,
+/// Share, and Make a new code, which shows the new code here. Pushed
 /// inside the Crew tab, keeping the tab bar, with back to Crew (decision
 /// 1). Home's Invite buttons open it on the Crew tab too.
 ///
@@ -55,6 +57,7 @@ class _InviteLoad extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final group = ref.watch(crewGroupProvider(groupId));
     final invite = ref.watch(groupInviteProvider(groupId));
+    final made = ref.watch(inviteNewCodeProvider(groupId)).made;
     final groupFailed = group.hasError && !group.hasValue;
     final inviteFailed = invite.hasError && !invite.hasValue;
     final failed = groupFailed || inviteFailed;
@@ -68,7 +71,8 @@ class _InviteLoad extends ConsumerWidget {
           : group.isLoading || invite.isLoading,
       content: (context) => InviteBody(
         groupName: group.requireValue.name,
-        invite: invite.requireValue,
+        invite: made ?? invite.requireValue,
+        groupId: groupId,
       ),
       loading: (context) =>
           InviteBody(groupName: group.value?.name, invite: invite.value),

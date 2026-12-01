@@ -31,8 +31,8 @@ extension InboxWords on AppLocalizations {
     required bool twentyFourHour,
   }) {
     final title = item.title;
-    // Only a date poll's rows before its pick have no day; no other kind
-    // is read without one (`InboxRowReader`).
+    // Only a date poll's rows before its pick and a birthday have no day;
+    // no other kind is read without one (`InboxRowReader`).
     EventStart start() => item.start!;
     String day() => _day(start(), zone);
     String dayAndTime() => _dayAndTime(start(), zone, twentyFourHour);
@@ -69,6 +69,7 @@ extension InboxWords on AppLocalizations {
       PushKind.pollPicked => about(
         (n) => inboxPollPicked(n, title, dayAndTime()),
       ),
+      PushKind.birthday => about(inboxBirthday),
     };
     final at = marked.indexOf(_nameMark);
     if (at < 0) return (before: marked, name: null, after: '');

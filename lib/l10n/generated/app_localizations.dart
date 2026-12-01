@@ -4539,6 +4539,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It’s {name}’s birthday today.'**
   String inboxBirthday(String name);
+
+  /// Crew tab's Birthdays strip: what a screen reader says for your own birthday card, which shows You. {countdown} is birthdayCountdown. No board draws it. Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Your birthday, {date}, {countdown}'**
+  String crewBirthdayYoursLabel(DateTime date, String countdown);
+
+  /// Make a new code: the sheet's quiet button under Make a new code, which keeps the code as it is (MvpCrewInviteNew). Sprint 8.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get inviteNewCodeCancel;
 }
 
 class _AppLocalizationsDelegate

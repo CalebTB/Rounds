@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/crew/live_membership.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../setup/first_arrival.dart';
 import '../widgets/widgets.dart';
@@ -10,7 +11,8 @@ import 'tab_bar_arrival.dart';
 import 'tab_scroll.dart';
 
 /// The tabs' frame: the current tab's screen, toasts above the tab bar,
-/// and the tab bar built from [appTabs].
+/// and the tab bar built from [appTabs]. While it shows, a removal on
+/// another phone is heard live (`LiveMembership`).
 ///
 /// On the first Home after starting or joining a group the tab bar slides
 /// up (Motion 23). The shell reads that before Home is built, because Home
@@ -39,7 +41,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     final strings = AppLocalizations.of(context);
     final shell = widget.shell;
     return Scaffold(
-      body: ToastHost(child: shell),
+      body: LiveMembership(child: ToastHost(child: shell)),
       bottomNavigationBar: TabBarArrival(
         arriving: _arriving,
         child: AppTabBar(

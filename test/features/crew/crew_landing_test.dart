@@ -102,10 +102,15 @@ void main() {
           await tester.pump(LoadingTiming.quietFor);
           await tester.pump(AppDurations.durationSlow);
           expect(onCrew(find.byType(SkeletonRow)), findsWidgets);
-          final card = tester.getRect(onCrew(find.byType(AppCard)));
-          final heading = tester.getRect(
-            onCrew(find.byType(AppSectionHeading)),
-          );
+          final card = tester.getRect(onCrew(find.byType(AppCard)).first);
+          // Birthdays, then Members.
+          final headings = [
+            for (final heading in onCrew(
+              find.byType(AppSectionHeading),
+            ).evaluate())
+              tester.getRect(find.byElementPredicate((e) => e == heading)),
+          ];
+          expect(headings, hasLength(2));
           final firstRow = tester.getRect(
             onCrew(find.byType(SkeletonRow)).first,
           );
@@ -116,10 +121,12 @@ void main() {
           await tester.pumpAndSettle();
           expect(tester.getRect(onCrew(find.byType(GroupCard))), card);
           expect(tester.getRect(onCrew(find.byType(CrewInviteButton))), invite);
-          expect(
-            tester.getRect(onCrew(find.byType(AppSectionHeading))),
-            heading,
-          );
+          expect([
+            for (final heading in onCrew(
+              find.byType(AppSectionHeading),
+            ).evaluate())
+              tester.getRect(find.byElementPredicate((e) => e == heading)),
+          ], headings);
           expect(
             tester.getRect(onCrew(find.byType(AppListRow)).first),
             firstRow,
@@ -188,8 +195,9 @@ void main() {
               tester.getSize(find.byElementPredicate((e) => e == row)).height,
           ];
           expect(rows, isNotEmpty);
+          // Members.
           final heading = tester
-              .getSize(onCrew(find.byType(AppSectionHeading)))
+              .getSize(onCrew(find.byType(AppSectionHeading)).last)
               .height;
 
           crew.groupHold!.complete();
@@ -210,7 +218,7 @@ void main() {
             });
           }
           expect(
-            tester.getSize(onCrew(find.byType(AppSectionHeading))).height,
+            tester.getSize(onCrew(find.byType(AppSectionHeading)).last).height,
             heading,
           );
           expect(tester.takeException(), isNull);
@@ -249,7 +257,7 @@ void main() {
       await tester.pump(LoadingTiming.quietFor);
       await tester.pump(AppDurations.durationSlow);
       expect(onCrew(find.byType(SkeletonRow)), findsWidgets);
-      final card = tester.getRect(onCrew(find.byType(AppCard)));
+      final card = tester.getRect(onCrew(find.byType(AppCard)).first);
       final invite = tester.getRect(onCrew(find.byType(CrewInviteButton)));
 
       crew.groupHold!.complete();

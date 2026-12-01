@@ -2,8 +2,8 @@
 /// that goes with it. The same names as `notifications.kind` on the server
 /// (`create_pushes` migration) and the `kind` in a push's data.
 ///
-/// Sprint 6's kinds and Sprint 7's date polls. Chat, money and the bring
-/// list add theirs in their own sprints.
+/// Sprint 6's kinds, Sprint 7's date polls and Sprint 8's birthdays. Chat,
+/// money and the bring list add theirs in their own sprints.
 enum PushKind {
   /// A new event in your group (`event_new`).
   eventNew('event_new'),
@@ -35,7 +35,11 @@ enum PushKind {
 
   /// The host picked the day for a date poll, which is now an event
   /// (`poll_picked`).
-  pollPicked('poll_picked');
+  pollPicked('poll_picked'),
+
+  /// It's a friend's birthday today (`birthday`, Sprint 8): about no
+  /// event; the actor is the person whose birthday it is.
+  birthday('birthday');
 
   const PushKind(this.serverName);
 
@@ -54,6 +58,10 @@ enum PushKind {
   /// Whether it is about the event's Secret Santa rather than the event, so
   /// tapping it opens the Secret Santa.
   bool get isSanta => this == santaNudge || this == santaDrawn;
+
+  /// Whether it is about an event, and so carries the event's id. Only a
+  /// birthday isn't.
+  bool get aboutEvent => this != birthday;
 }
 
 /// How far ahead of an event a reminder goes: `reminders.kind` and a

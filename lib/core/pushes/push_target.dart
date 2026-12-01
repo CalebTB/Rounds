@@ -7,17 +7,24 @@ import 'push_kind.dart';
 /// it goes ("Tapping a push opens what it is about").
 @immutable
 class PushTarget {
-  const PushTarget({required this.kind, required this.eventId});
+  const PushTarget({required this.kind, this.eventId})
+    : assert(eventId != null || kind == PushKind.birthday);
 
   final PushKind kind;
-  final String eventId;
+
+  /// The event it is about; null only for a kind about no event, a
+  /// birthday (`PushKind.aboutEvent`).
+  final String? eventId;
 
   /// The target in a push's data: `kind` and `event_id`, as `send-push`
-  /// writes them. Null when either is missing or the kind is unknown.
+  /// writes them. Null when the kind is unknown, or the event is missing
+  /// for a kind about an event.
   static PushTarget? fromData(Map<String, Object?> data) {
     final kind = PushKind.fromServer(data[kindKey] as String?);
+    if (kind == null) return null;
+    if (!kind.aboutEvent) return PushTarget(kind: kind);
     final eventId = data[eventIdKey];
-    if (kind == null || eventId is! String || eventId.isEmpty) return null;
+    if (eventId is! String || eventId.isEmpty) return null;
     return PushTarget(kind: kind, eventId: eventId);
   }
 
@@ -26,11 +33,20 @@ class PushTarget {
   static const eventIdKey = 'event_id';
   static const notificationIdKey = 'notification_id';
 
-  /// Where it opens, inside the Home tab, keeping the tab bar: the event's
-  /// Secret Santa for a Secret Santa kind, otherwise the event page.
-  String get location => kind.isSanta
-      ? AppRoutes.santaOn(AppRoutes.home, eventId)
-      : AppRoutes.eventOn(AppRoutes.home, eventId);
+  /// Where it opens: a birthday, the Crew tab, where the birthdays are
+  /// (Sprint 8); otherwise, inside the Home tab, keeping the tab bar, the
+  /// event's Secret Santa for a Secret Santa kind, or the event page.
+  String get location {
+    final event = eventId;
+    if (event == null) return AppRoutes.crew;
+    return kind.isSanta
+        ? AppRoutes.santaOn(AppRoutes.home, event)
+        : AppRoutes.eventOn(AppRoutes.home, event);
+  }
+
+  /// Whether [location] is a tab of its own, to go to rather than push
+  /// over the screen the tap came from.
+  bool get opensTab => eventId == null;
 
   @override
   bool operator ==(Object other) =>
