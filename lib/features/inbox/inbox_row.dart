@@ -89,7 +89,10 @@ class InboxRow extends StatelessWidget {
                   end: -AppSpacing.space1 / 2,
                   child: Semantics(
                     label: strings.inboxNewDot,
-                    child: NewDot(ring: c.surface),
+                    child: NewDot(
+                      ring: c.surface,
+                      size: ComponentAmounts.inboxNewDot,
+                    ),
                   ),
                 ),
             ],

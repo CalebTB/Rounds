@@ -10,14 +10,26 @@ import 'list_group_position.dart';
 /// A row whose text can move, such as a step whose circle goes over its
 /// words, lays out [lineFor] itself, from wherever its words start
 /// (`TextAndEnd.edge`).
+///
+/// A group that pads its rows on both sides, as MvpNotify's does, gives
+/// [endInset]: the line then stops that far short of the right edge.
 class RowHairline extends StatelessWidget {
-  const RowHairline({super.key, required this.hasLeading, required this.child});
+  const RowHairline({
+    super.key,
+    required this.hasLeading,
+    required this.child,
+    this.endInset = 0,
+  });
 
   /// True when the row starts with an `avatar-sm` avatar or icon tile, so
   /// the line starts after it.
   final bool hasLeading;
 
   final Widget child;
+
+  /// How far short of the row's end edge the line stops. Zero, the right
+  /// edge, unless the board pads the group's rows on both sides.
+  final double endInset;
 
   /// The line alone, or null for the first row in a group, which has none.
   static Widget? lineFor(BuildContext context) =>
@@ -37,7 +49,7 @@ class RowHairline extends StatelessWidget {
           start: hasLeading
               ? AppSpacing.space4 + AppSizes.avatarSm + AppSpacing.space3
               : AppSpacing.space4,
-          end: 0,
+          end: endInset,
           child: line,
         ),
       ],

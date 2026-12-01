@@ -10,8 +10,8 @@ import 'package:rounds/core/pushes/push_target.dart';
 
 void main() {
   group('a push that arrives while the app is open', () {
-    test('carries its target from the data and its words from the '
-        'notification', () {
+    test('carries its target and its bell row from the data, and its words '
+        'from the notification', () {
       final arrival = pushArrivalOf(
         const RemoteMessage(
           data: {
@@ -29,6 +29,7 @@ void main() {
         arrival,
         const PushArrival(
           target: PushTarget(kind: PushKind.reminder, eventId: 'e1'),
+          notificationId: 'n1',
           title: 'Friendsgiving is tomorrow',
           body: 'Sat at 5 PM',
         ),

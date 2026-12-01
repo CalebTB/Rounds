@@ -14,15 +14,6 @@ import '../../support/reachable.dart';
 import '../../support/real_font.dart';
 import '../../support/router_path.dart';
 
-/// The words that may break inside a word: "Turn on notifications" at
-/// about 3.1x on the smallest phone, where "notifications" in `headline`
-/// is wider than the whole button's room for its label (320 less the
-/// screen's `space-6` margins and the button's `space-5` padding, 232 pt),
-/// as Join's longest group name is in its button.
-Set<String> widerThanTheirBox(Phone phone, double scale) => {
-  if (phone == smallestPhone && scale == largestTextScale) strings.notifyTurnOn,
-};
-
 void main() {
   setUpAll(loadRoboto);
 
@@ -68,10 +59,7 @@ void main() {
           find.text(strings.notifyNotNow),
           whole: true,
         );
-        expectNoBrokenWords(
-          tester,
-          widerThanBox: widerThanTheirBox(phone, scale),
-        );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
 
         // Not now still works from where it is at this size.

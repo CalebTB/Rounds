@@ -59,10 +59,15 @@ double dotOpacity(WidgetTester tester) => tester
 /// A push arrives about a row the server has just written, and reaches
 /// the bell: through the push service's stream, then the provider, a frame
 /// each.
-Future<void> arrive(WidgetTester tester, InboxWorld world) async {
-  final row = inboxRow(id: 'arrived', ago: Duration.zero);
+Future<void> arrive(
+  WidgetTester tester,
+  InboxWorld world, {
+  String id = 'arrived',
+  String eventId = 'holiday-party',
+}) async {
+  final row = inboxRow(id: id, eventId: eventId, ago: Duration.zero);
   world.inbox.items.add(row);
-  world.pushes.arrive(row.target);
+  world.pushes.arrive(row.target, notificationId: id);
   await tester.pump();
   await tester.pump();
 }
@@ -199,6 +204,84 @@ void main() {
     expect(dotScale(tester), greaterThan(1.2));
     await tester.pumpAndSettle();
     expect(dotScale(tester), 1);
+  });
+
+  testWidgets('a second push while the dot is on rings the bell again but '
+      'doesn\'t replay the dot\'s pop: it stays full size', (tester) async {
+    final world = InboxWorld();
+    await world.pump(tester);
+    await arrive(tester, world);
+    await tester.pumpAndSettle();
+    expect(bellButton(tester).showDot, isTrue);
+    expect(bellTurn(tester), 0);
+    expect(dotScale(tester), 1);
+
+    // Another push, about another plan.
+    await arrive(tester, world, id: 'next', eventId: 'game-night');
+
+    final slow = AppDurations.durationSlow;
+    final fast = AppDurations.durationFast;
+    expect(dotScale(tester), 1, reason: 'no pop from nothing');
+    await tester.pump(slow * 0.1);
+    expect(bellTurn(tester), closeTo(16, 0.5), reason: 'rings again');
+    expect(dotScale(tester), 1);
+    // Through where a pop would wait, peak and land, and the rest of the
+    // ring, the dot never moves.
+    for (final step in [
+      fast - slow * 0.1,
+      fast * MotionAmounts.bellDotPopPeakAt,
+      fast,
+      slow,
+    ]) {
+      await tester.pump(step);
+      expect(dotScale(tester), 1);
+      expect(bellButton(tester).showDot, isTrue);
+    }
+    expect(bellTurn(tester), 0, reason: 'once, then still');
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(strings.inboxBellNew(2)), findsOneWidget);
+  });
+
+  testWidgets('two alike pushes about the same plan, one after the other, '
+      'each ring the bell', (tester) async {
+    final world = InboxWorld();
+    await world.pump(tester);
+    await arrive(tester, world, id: 'first');
+    await tester.pumpAndSettle();
+    expect(bellTurn(tester), 0);
+
+    // The same kind, plan and words: only its row differs.
+    await arrive(tester, world, id: 'second');
+    await tester.pump(AppDurations.durationSlow * 0.1);
+    expect(bellTurn(tester), closeTo(16, 0.5), reason: 'rings again');
+    await tester.pumpAndSettle();
+    expect(bellTurn(tester), 0);
+  });
+
+  testWidgets('the bell\'s dot and a row\'s New dot are the boards\' sizes', (
+    tester,
+  ) async {
+    // MvpHome draws the bell's at `space-2` + 1, MvpInbox a face's at
+    // `space-2` + 2; the tab bar's stays `space-2`.
+    expect(ComponentAmounts.bellDot, AppSpacing.space2 + 1);
+    expect(ComponentAmounts.inboxNewDot, AppSpacing.space2 + 2);
+
+    final world = threeNew();
+    await world.pump(tester);
+    final bellDot = find.descendant(of: bell, matching: find.byType(NewDot));
+    expect(tester.widget<NewDot>(bellDot).size, ComponentAmounts.bellDot);
+    expect(
+      tester.getSize(bellDot),
+      const Size.square(ComponentAmounts.bellDot),
+    );
+
+    await openInbox(tester);
+    final rowDots = onInbox(find.byType(NewDot));
+    expect(rowDots, findsNWidgets(3));
+    for (final dot in rowDots.evaluate()) {
+      expect((dot.widget as NewDot).size, ComponentAmounts.inboxNewDot);
+      expect(dot.size, const Size.square(ComponentAmounts.inboxNewDot));
+    }
   });
 
   testWidgets('with Reduce Motion on, the bell stays still and the dot fades '

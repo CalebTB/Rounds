@@ -23,7 +23,7 @@ class NotifyPerks extends StatelessWidget {
           note: strings.notifyRemindersNote,
         ),
         _Perk(
-          icon: AppIcons.check,
+          icon: AppIcons.checkLight,
           title: strings.notifyAnswersTitle,
           note: strings.notifyAnswersNote,
         ),
@@ -46,7 +46,9 @@ class NotifyPerks extends StatelessWidget {
 /// `row-min` tall. The lines wrap in full rather than end in "…", since
 /// they are the app's own few words; once the widest word wouldn't fit
 /// beside the tile, the tile goes over them (`TextAndEnd`). The hairline
-/// above it runs the width of the group's inside, as the board draws it.
+/// above it starts and stops `space-4` in from the group's edges: the board
+/// pads the group by `space-4` on both sides and draws each row's top line
+/// inside that padding.
 class _Perk extends StatelessWidget {
   const _Perk({required this.icon, required this.title, required this.note});
 
@@ -59,6 +61,7 @@ class _Perk extends StatelessWidget {
     final c = context.colors;
     return RowHairline(
       hasLeading: false,
+      endInset: AppSpacing.space4,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
         child: Padding(

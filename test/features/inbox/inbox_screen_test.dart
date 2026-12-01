@@ -407,7 +407,7 @@ void main() {
     expect(onInbox(find.byType(InboxRow)), findsOneWidget);
 
     world.inbox.items.add(invite);
-    world.pushes.arrive(invite.target);
+    world.pushes.arrive(invite.target, notificationId: invite.id);
     await tester.pumpAndSettle();
 
     expect(onInbox(find.byType(InboxRow)), findsNWidgets(2));

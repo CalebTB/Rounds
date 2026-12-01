@@ -46,9 +46,16 @@ final holidayParty = StartsAt(
 class FakePushes implements PushMessages {
   final _arrivals = StreamController<PushArrival>.broadcast();
 
-  /// A push arrives while the app is open.
-  void arrive(PushTarget target) =>
-      _arrivals.add(PushArrival(target: target, title: 'Rounds'));
+  /// A push arrives while the app is open, for the bell list's row
+  /// [notificationId].
+  void arrive(PushTarget target, {required String notificationId}) =>
+      _arrivals.add(
+        PushArrival(
+          target: target,
+          notificationId: notificationId,
+          title: 'Rounds',
+        ),
+      );
 
   @override
   PushPlatform get platform => PushPlatform.ios;

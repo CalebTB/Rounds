@@ -28,7 +28,8 @@ class AppBannerMessage {
 }
 
 /// How the in-app push banner looks (Motion 9 · Tabs + the bell): a
-/// `surface` card with `radius-lg` and `shadow-float`, the mark on a `plum`
+/// `surface` card with `radius-md` (the token for banners and toasts in
+/// `tokens.json`) and `shadow-float`, the mark on a `plum`
 /// circle at `avatar-md`, the push's title and line, and "now" at the end.
 /// The whole banner opens what the push is about.
 ///
@@ -73,7 +74,7 @@ class AppPushBanner extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: c.surface,
-          borderRadius: BorderRadius.circular(AppRadii.radiusLg),
+          borderRadius: BorderRadius.circular(AppRadii.radiusMd),
           boxShadow: context.shadows.shadowFloat,
         ),
         child: Padding(

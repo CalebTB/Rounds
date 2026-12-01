@@ -23,7 +23,10 @@ import 'inbox_providers.dart';
 /// which clears it.
 ///
 /// A push that arrives rings the bell once and pops the dot on (Motion 9,
-/// `BellMotion`). The dot shows at once, before the count has read again.
+/// `BellMotion`); a dot already on stays as it is. The dot shows at once,
+/// before the count has read again. Every Sprint 6 push rings: each is
+/// something that needs you. When chat comes (Sprint 9), its pushes get the
+/// dot only ("The bell rings only for things that need you").
 class BellButton extends ConsumerStatefulWidget {
   const BellButton({super.key});
 
@@ -45,8 +48,10 @@ class _BellButtonState extends ConsumerState<BellButton>
   }
 
   void _arrived() {
+    final dotShowing =
+        _heard || (ref.read(inboxNewCountProvider).value ?? 0) > 0;
     setState(() => _heard = true);
-    _motion.ring(still: ReduceMotion.isOn(context));
+    _motion.ring(still: ReduceMotion.isOn(context), dotShowing: dotShowing);
     ref.invalidate(inboxNewCountProvider);
   }
 

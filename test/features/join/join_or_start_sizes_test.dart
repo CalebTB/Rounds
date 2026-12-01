@@ -75,29 +75,6 @@ void expectGaveWayForRoom(WidgetTester tester, {required double bottom}) {
   );
 }
 
-/// The words that may break inside a word on [phone] at [scale]: only a
-/// word wider than all the room it could have. "Create Wednesday Night
-/// Mario Kart Champions WWW" at about 3.1x on the smallest phone: its
-/// widest word in the button's `headline` is 272.6 pt, and the label's
-/// whole room is 232 pt, the screen less the `space-6` margins and the
-/// button's `space-5` sides.
-Set<String> widerThanTheirBox(Phone phone, double scale) => {
-  if (phone == smallestPhone && scale == largestTextScale)
-    strings.joinCreateGroup(longestName),
-};
-
-/// The working words that may break inside a word: "Creating Wednesday
-/// Night Mario Kart Champions WWW" at about 3.1x on the smallest phone,
-/// where "Wednesday" (272.6 pt in `headline`) is wider than the whole
-/// button's room for its words (232 pt), the loader over them or not.
-Set<String> workingWiderThanTheirBox(Phone phone, double scale, String? name) =>
-    {
-      if (phone == smallestPhone &&
-          scale == largestTextScale &&
-          name == longestName)
-        strings.joinCreating(longestName),
-    };
-
 void main() {
   setUpAll(loadRoboto);
 
@@ -135,10 +112,7 @@ void main() {
             findsOneWidget,
           );
           expect(tester.getSize(mainButton), resting);
-          expectNoBrokenWords(
-            tester,
-            widerThanBox: workingWiderThanTheirBox(phone, scale, name),
-          );
+          expectNoBrokenWords(tester);
           expect(tester.takeException(), isNull);
 
           world.crew.hold!.complete();
@@ -230,10 +204,7 @@ void main() {
           expect(scale, largestTextScale);
           expectGaveWayForRoom(tester, bottom: phone.size.height);
         }
-        expectNoBrokenWords(
-          tester,
-          widerThanBox: widerThanTheirBox(phone, scale),
-        );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 
@@ -251,10 +222,7 @@ void main() {
           tappable: false,
         );
         await expectReachable(tester, find.text(strings.toastRetry));
-        expectNoBrokenWords(
-          tester,
-          widerThanBox: widerThanTheirBox(phone, scale),
-        );
+        expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);
       });
 

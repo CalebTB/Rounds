@@ -52,7 +52,9 @@ class BellMotion {
   );
 
   /// Rings the bell and pops the dot on, or, [still], fades the dot in.
-  void ring({required bool still}) {
+  /// With [dotShowing] the dot is already on and stays as it is: the board
+  /// pops it only as it appears (`.n-dot` plays when `unread` turns on).
+  void ring({required bool still, bool dotShowing = false}) {
     _still = still;
     if (still) {
       _ring.value = 1;
@@ -61,7 +63,7 @@ class BellMotion {
       _dot.duration = AppDurations.durationFast * 2;
       _ring.forward(from: 0);
     }
-    _dot.forward(from: 0);
+    if (!dotShowing) _dot.forward(from: 0);
   }
 
   /// Wraps the bell's icon in its ring.

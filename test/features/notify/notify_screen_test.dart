@@ -90,7 +90,7 @@ void main() {
           .map((tile) => tile.icon);
       expect(icons, [
         AppIcons.calendar,
-        AppIcons.check,
+        AppIcons.checkLight,
         AppIcons.gift,
         AppIcons.money,
       ]);

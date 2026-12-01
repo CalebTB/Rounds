@@ -45,7 +45,7 @@ class AppIconButton extends StatelessWidget {
       size: AppSizes.iconSm,
       color: onPressed == null ? c.textSubtle : c.text,
     );
-    final dot = NewDot(ring: c.bg);
+    final dot = NewDot(ring: c.bg, size: ComponentAmounts.bellDot);
     return Pressable(
       onTap: onPressed,
       semanticLabel: semanticLabel,

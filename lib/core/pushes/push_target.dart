@@ -45,11 +45,24 @@ class PushTarget {
 
 /// A push that came in while the app is open: what it is about, and the
 /// words the phone would have shown, for the in-app banner (Motion 9).
+///
+/// Two pushes are the same only with the same [notificationId], the bell
+/// list's row the push was sent for: two alike pushes about one event are
+/// still two arrivals, and each rings the bell.
 @immutable
 class PushArrival {
-  const PushArrival({required this.target, this.title, this.body});
+  const PushArrival({
+    required this.target,
+    this.notificationId,
+    this.title,
+    this.body,
+  });
 
   final PushTarget target;
+
+  /// The `notifications` row's id, from the push's data
+  /// ([PushTarget.notificationIdKey]); null when the push didn't carry one.
+  final String? notificationId;
   final String? title;
   final String? body;
 
@@ -57,9 +70,10 @@ class PushArrival {
   bool operator ==(Object other) =>
       other is PushArrival &&
       other.target == target &&
+      other.notificationId == notificationId &&
       other.title == title &&
       other.body == body;
 
   @override
-  int get hashCode => Object.hash(target, title, body);
+  int get hashCode => Object.hash(target, notificationId, title, body);
 }

@@ -80,5 +80,11 @@ PushArrival? pushArrivalOf(RemoteMessage message) {
   final target = PushTarget.fromData(message.data);
   if (target == null) return null;
   final shown = message.notification;
-  return PushArrival(target: target, title: shown?.title, body: shown?.body);
+  final id = message.data[PushTarget.notificationIdKey];
+  return PushArrival(
+    target: target,
+    notificationId: id is String ? id : null,
+    title: shown?.title,
+    body: shown?.body,
+  );
 }
