@@ -752,6 +752,332 @@
   "@homeLoadFailedMessage": {
     "description": "Home: the error state's line (MvpHomeError's line)."
   },
+  "inboxTitle": "Notifications",
+  "@inboxTitle": {
+    "description": "Notifications: the title under the top bar (MvpInbox, MvpInboxEmpty), Sprint 6."
+  },
+  "inboxBell": "Notifications",
+  "@inboxBell": {
+    "description": "Home: what a screen reader says for the bell in the top bar while nothing is new (Motion 9's aria-label \"Notifications\"), Sprint 6."
+  },
+  "inboxBellNew": "{count, plural, =1{Notifications, 1 new} other{Notifications, {count} new}}",
+  "@inboxBellNew": {
+    "description": "Home: what a screen reader says for the bell while it carries the coral dot, with how many rows are new (MvpHome's aria-label \"Notifications, 3 new\"; TopBar README), Sprint 6.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "inboxSectionNew": "New",
+  "@inboxSectionNew": {
+    "description": "Notifications: the heading over the rows that came since the list was last opened, shown in capitals (MvpInbox: New), Sprint 6."
+  },
+  "inboxSectionEarlier": "Earlier",
+  "@inboxSectionEarlier": {
+    "description": "Notifications: the heading over the rows seen before (MvpInbox: Earlier), Sprint 6."
+  },
+  "inboxNewDot": "New",
+  "@inboxNewDot": {
+    "description": "Notifications: what a screen reader says for the coral dot on a new row's picture (MvpInbox's aria-label \"New\"), Sprint 6."
+  },
+  "inboxReply": "Reply",
+  "@inboxReply": {
+    "description": "Notifications: the button on a row that still waits on your RSVP or Secret Santa answer; it opens the event or its Secret Santa (MvpInbox: Reply; build notes, set 8), Sprint 6."
+  },
+  "inboxLoadingLabel": "Loading notifications",
+  "@inboxLoadingLabel": {
+    "description": "Notifications: what a screen reader says once while the skeleton shows, Sprint 6. No board draws it."
+  },
+  "inboxLoadFailedTitle": "Couldn’t load what’s new",
+  "@inboxLoadFailedTitle": {
+    "description": "Notifications: the error state when the first load fails, as Home's and the Events tab's, Sprint 6. No board draws it. Not \"notifications\", a word too wide for the error state's heading at the largest text."
+  },
+  "inboxLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@inboxLoadFailedMessage": {
+    "description": "Notifications: the error state's line, as Home's and the Events tab's, Sprint 6."
+  },
+  "inboxEmptyTitle": "Nothing new",
+  "@inboxEmptyTitle": {
+    "description": "Notifications with nothing in it: the heading (MvpInboxEmpty), Sprint 6."
+  },
+  "inboxEmptyMessage": "Invites, plan changes and reminders show up here, even if you turn pushes off.",
+  "@inboxEmptyMessage": {
+    "description": "Notifications with nothing in it: the line under the heading (MvpInboxEmpty). The board says \"paybacks\" where this says \"reminders\": money pushes are Sprint 10's, and Sprint 6 sends reminders. Back to the board's words with Money."
+  },
+  "inboxSomeone": "Someone",
+  "@inboxSomeone": {
+    "description": "Notifications: the name in a row whose person's name wasn't kept, Sprint 6. No board draws it."
+  },
+  "inboxEventNew": "{name} invited you to {title}, {when}.",
+  "@inboxEventNew": {
+    "description": "Notifications: a new event in your group (event_new): the host's first name, in bold, the event's title and its day on this phone (MvpInbox: Marcus invited you to Holiday party, Sat, Dec 12.), Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Marcus"
+      },
+      "title": {
+        "type": "String",
+        "example": "Holiday party"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Dec 12"
+      }
+    }
+  },
+  "inboxEventMoved": "{name} moved {title} to {when}.",
+  "@inboxEventMoved": {
+    "description": "Notifications: an event you replied to moved (event_changed, time): its new day and time on this phone, or its day alone for a day with no time (MvpInbox: Jordan moved Friendsgiving to 5 PM.). The day is written too, since the row can't tell whether it changed, Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxEventNewPlace": "{name} changed the place for {title}.",
+  "@inboxEventNewPlace": {
+    "description": "Notifications: an event you replied to changed its place (event_changed, place), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "inboxEventMovedAndNewPlace": "{name} moved {title} to {when}, at a new place.",
+  "@inboxEventMovedAndNewPlace": {
+    "description": "Notifications: an event you replied to moved and changed its place (event_changed, time and place), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxEventChanged": "{name} changed {title}.",
+  "@inboxEventChanged": {
+    "description": "Notifications: an event you replied to changed, for a row that doesn't say what (event_changed with no parts), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "inboxEventCancelled": "{name} cancelled {title}, {when}.",
+  "@inboxEventCancelled": {
+    "description": "Notifications: an event you replied to was cancelled (event_cancelled), with its day on this phone, Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21"
+      }
+    }
+  },
+  "inboxRsvpNudge": "{name} nudged you to reply to {title}, {when}.",
+  "@inboxRsvpNudge": {
+    "description": "Notifications: the host nudged you to RSVP (rsvp_nudge), with the event's day on this phone, worded as MvpInbox's nudge row (\"Jordan nudged you about…\"), Sprint 6.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21"
+      }
+    }
+  },
+  "inboxSantaNudge": "{name} nudged you to answer the Secret Santa for {title}.",
+  "@inboxSantaNudge": {
+    "description": "Notifications: the host nudged you to say whether you're in their Secret Santa (santa_nudge), Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "title": {
+        "type": "String",
+        "example": "Gift swap"
+      }
+    }
+  },
+  "inboxSantaDrawn": "{name} drew names for the Secret Santa at {title}.",
+  "@inboxSantaDrawn": {
+    "description": "Notifications: names are drawn for a Secret Santa you're in (santa_drawn), never who drew whom, Sprint 6. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "title": {
+        "type": "String",
+        "example": "Gift swap"
+      }
+    }
+  },
+  "inboxReminderWeek": "{title} is a week away, {when}.",
+  "@inboxReminderWeek": {
+    "description": "Notifications: the reminder a week ahead (reminder, week), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxReminderDay": "{title} is a day away, {when}.",
+  "@inboxReminderDay": {
+    "description": "Notifications: the reminder a day ahead (reminder, day), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 21 at 5 PM"
+      }
+    }
+  },
+  "inboxReminderHours": "{title} starts in 2 hours, at {when}.",
+  "@inboxReminderHours": {
+    "description": "Notifications: the reminder 2 hours ahead (reminder, hours), with the event's time on this phone, so an 8 PM Central event reads 9 PM in Eastern, Sprint 6. No board draws it.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "5 PM"
+      }
+    }
+  },
+  "inboxDayAt": "{day} at {time}",
+  "@inboxDayAt": {
+    "description": "Notifications: an event's day and time inside a row's sentence, both on this phone's clock. The time is eventTimeOnTheHour, eventTimeWithMinutes or eventTime24Hour, Sprint 6.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Nov 21"
+      },
+      "time": {
+        "type": "String",
+        "example": "5 PM"
+      }
+    }
+  },
+  "inboxJustNow": "Just now",
+  "@inboxJustNow": {
+    "description": "Notifications: when a row came, under a minute ago, Sprint 6. No board draws it."
+  },
+  "inboxMinutesAgo": "{minutes, plural, =1{1 minute ago} other{{minutes} minutes ago}}",
+  "@inboxMinutesAgo": {
+    "description": "Notifications: when a row came, under an hour ago, Sprint 6. No board draws it.",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "inboxHoursAgo": "{hours, plural, =1{1 hour ago} other{{hours} hours ago}}",
+  "@inboxHoursAgo": {
+    "description": "Notifications: when a row came, under 4 hours ago (MvpInbox: 2 hours ago), Sprint 6.",
+    "placeholders": {
+      "hours": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "inboxYesterday": "Yesterday",
+  "@inboxYesterday": {
+    "description": "Notifications: when a row came, yesterday on this phone's calendar (MvpInbox), Sprint 6."
+  },
+  "inboxWeekday": "{day}",
+  "@inboxWeekday": {
+    "description": "Notifications: when a row came, 2 to 6 days ago on this phone's calendar: the weekday (MvpInbox: Monday), Sprint 6.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Monday"
+      }
+    }
+  },
+  "inboxLastWeek": "Last week",
+  "@inboxLastWeek": {
+    "description": "Notifications: when a row came, 7 to 13 days ago on this phone's calendar (MvpInbox), Sprint 6."
+  },
+  "inboxDate": "{day}",
+  "@inboxDate": {
+    "description": "Notifications: when a row came, 2 weeks ago or more, this year: the month and day, in the order of the phone's region, Sprint 6. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Nov 3"
+      }
+    }
+  },
+  "inboxDateWithYear": "{day}",
+  "@inboxDateWithYear": {
+    "description": "Notifications: when a row came, in an earlier year: the month, day and year, in the order of the phone's region, Sprint 6. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd",
+        "example": "Nov 3, 2025"
+      }
+    }
+  },
   "homeLoadingLabel": "Loading your plans",
   "@homeLoadingLabel": {
     "description": "Home: what a screen reader says once while the skeleton shows (MvpHomeLoading's aria-label)."

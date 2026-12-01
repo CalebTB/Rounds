@@ -175,4 +175,24 @@ abstract final class MotionAmounts {
 
   /// …and shrinking to this scale as it fades (`scale(.6)`, `opacity: 0`).
   static const double nudgePlaneScale = 0.6;
+
+  /// When a push arrives, the bell rings once: it swings to each of these
+  /// angles in degrees in turn and back to rest (Motion 9 · Tabs + the
+  /// bell, `nRingA`: 16deg, -14deg, 10deg, -7deg, 4deg and -2deg)…
+  static const List<double> bellRingDegrees = [16, -14, 10, -7, 4, -2];
+
+  /// …reaching each at this share of the ring (10%, 25%, 40%, 55%, 70% and
+  /// 85%)…
+  static const List<double> bellRingStops = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85];
+
+  /// …swinging from a point this far down the bell, as a share of its
+  /// height (`transform-origin: 50% 12%`).
+  static const double bellRingPivot = 0.12;
+
+  /// The coral dot pops onto the bell from nothing, past full size to this
+  /// scale… (Motion 9, `nPop`: from `scale(0)` to `scale(1.3)`, then 1)
+  static const double bellDotPopPeak = 1.3;
+
+  /// …at this share of its pop (60%).
+  static const double bellDotPopPeakAt = 0.6;
 }

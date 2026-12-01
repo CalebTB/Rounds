@@ -15,11 +15,14 @@ import 'package:rounds/core/calendar/calendar_providers.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/maps/maps_providers.dart';
 import 'package:rounds/core/mail/mail_providers.dart';
+import 'package:rounds/core/pushes/push_messages.dart';
+import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
+import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/santa/state/santa_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
@@ -29,6 +32,7 @@ import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
+import 'fake_inbox_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_calendar_adder.dart';
@@ -102,7 +106,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// ones.
 ///
 /// Secret Santa reads [santa], when given, the host's nudges go to
-/// [nudges] (`FakeNudgeRepository`), and links open in [links]
+/// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
+/// empty one by default), pushes come from [pushes] (none by default),
+/// and links open in [links]
 /// (`FakeLinkOpener`). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
@@ -126,6 +132,8 @@ Future<void> pumpApp(
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
+  FakeInboxRepository? inbox,
+  PushMessages? pushes,
   FakeLinkOpener? links,
   FakeMapsOpener? maps,
   FakeCalendarAdder? calendar,
@@ -153,6 +161,8 @@ Future<void> pumpApp(
       share: share,
       santa: santa,
       nudges: nudges,
+      inbox: inbox,
+      pushes: pushes,
       links: links,
       maps: maps,
       calendar: calendar,
@@ -198,6 +208,8 @@ Widget appOnFakes({
   FakeShareSheet? share,
   FakeSantaRepository? santa,
   FakeNudgeRepository? nudges,
+  FakeInboxRepository? inbox,
+  PushMessages? pushes,
   FakeLinkOpener? links,
   FakeMapsOpener? maps,
   FakeCalendarAdder? calendar,
@@ -246,6 +258,10 @@ Widget appOnFakes({
       nudgeRepositoryProvider.overrideWithValue(
         nudges ?? FakeNudgeRepository(),
       ),
+      inboxRepositoryProvider.overrideWithValue(
+        inbox ?? FakeInboxRepository(clock: now),
+      ),
+      if (pushes != null) pushMessagesProvider.overrideWithValue(pushes),
       linkOpenerProvider.overrideWithValue(links ?? FakeLinkOpener()),
       mapsOpenerProvider.overrideWithValue(maps ?? FakeMapsOpener()),
       calendarAdderProvider.overrideWithValue(calendar ?? FakeCalendarAdder()),

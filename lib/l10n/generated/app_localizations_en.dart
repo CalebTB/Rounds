@@ -519,6 +519,178 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your connection and try again. Nothing has been lost.';
 
   @override
+  String get inboxTitle => 'Notifications';
+
+  @override
+  String get inboxBell => 'Notifications';
+
+  @override
+  String inboxBellNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count new',
+      one: 'Notifications, 1 new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxSectionNew => 'New';
+
+  @override
+  String get inboxSectionEarlier => 'Earlier';
+
+  @override
+  String get inboxNewDot => 'New';
+
+  @override
+  String get inboxReply => 'Reply';
+
+  @override
+  String get inboxLoadingLabel => 'Loading notifications';
+
+  @override
+  String get inboxLoadFailedTitle => 'Couldn’t load what’s new';
+
+  @override
+  String get inboxLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get inboxEmptyTitle => 'Nothing new';
+
+  @override
+  String get inboxEmptyMessage =>
+      'Invites, plan changes and reminders show up here, even if you turn pushes off.';
+
+  @override
+  String get inboxSomeone => 'Someone';
+
+  @override
+  String inboxEventNew(String name, String title, String when) {
+    return '$name invited you to $title, $when.';
+  }
+
+  @override
+  String inboxEventMoved(String name, String title, String when) {
+    return '$name moved $title to $when.';
+  }
+
+  @override
+  String inboxEventNewPlace(String name, String title) {
+    return '$name changed the place for $title.';
+  }
+
+  @override
+  String inboxEventMovedAndNewPlace(String name, String title, String when) {
+    return '$name moved $title to $when, at a new place.';
+  }
+
+  @override
+  String inboxEventChanged(String name, String title) {
+    return '$name changed $title.';
+  }
+
+  @override
+  String inboxEventCancelled(String name, String title, String when) {
+    return '$name cancelled $title, $when.';
+  }
+
+  @override
+  String inboxRsvpNudge(String name, String title, String when) {
+    return '$name nudged you to reply to $title, $when.';
+  }
+
+  @override
+  String inboxSantaNudge(String name, String title) {
+    return '$name nudged you to answer the Secret Santa for $title.';
+  }
+
+  @override
+  String inboxSantaDrawn(String name, String title) {
+    return '$name drew names for the Secret Santa at $title.';
+  }
+
+  @override
+  String inboxReminderWeek(String title, String when) {
+    return '$title is a week away, $when.';
+  }
+
+  @override
+  String inboxReminderDay(String title, String when) {
+    return '$title is a day away, $when.';
+  }
+
+  @override
+  String inboxReminderHours(String title, String when) {
+    return '$title starts in 2 hours, at $when.';
+  }
+
+  @override
+  String inboxDayAt(DateTime day, String time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString at $time';
+  }
+
+  @override
+  String get inboxJustNow => 'Just now';
+
+  @override
+  String inboxMinutesAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inboxHoursAgo(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inboxYesterday => 'Yesterday';
+
+  @override
+  String inboxWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get inboxLastWeek => 'Last week';
+
+  @override
+  String inboxDate(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String inboxDateWithYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
   String get homeLoadingLabel => 'Loading your plans';
 
   @override

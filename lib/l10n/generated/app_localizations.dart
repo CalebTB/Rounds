@@ -915,6 +915,210 @@ abstract class AppLocalizations {
   /// **'Check your connection and try again. Nothing has been lost.'**
   String get homeLoadFailedMessage;
 
+  /// Notifications: the title under the top bar (MvpInbox, MvpInboxEmpty), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get inboxTitle;
+
+  /// Home: what a screen reader says for the bell in the top bar while nothing is new (Motion 9's aria-label "Notifications"), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get inboxBell;
+
+  /// Home: what a screen reader says for the bell while it carries the coral dot, with how many rows are new (MvpHome's aria-label "Notifications, 3 new"; TopBar README), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Notifications, 1 new} other{Notifications, {count} new}}'**
+  String inboxBellNew(int count);
+
+  /// Notifications: the heading over the rows that came since the list was last opened, shown in capitals (MvpInbox: New), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get inboxSectionNew;
+
+  /// Notifications: the heading over the rows seen before (MvpInbox: Earlier), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get inboxSectionEarlier;
+
+  /// Notifications: what a screen reader says for the coral dot on a new row's picture (MvpInbox's aria-label "New"), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get inboxNewDot;
+
+  /// Notifications: the button on a row that still waits on your RSVP or Secret Santa answer; it opens the event or its Secret Santa (MvpInbox: Reply; build notes, set 8), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get inboxReply;
+
+  /// Notifications: what a screen reader says once while the skeleton shows, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading notifications'**
+  String get inboxLoadingLabel;
+
+  /// Notifications: the error state when the first load fails, as Home's and the Events tab's, Sprint 6. No board draws it. Not "notifications", a word too wide for the error state's heading at the largest text.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load what’s new'**
+  String get inboxLoadFailedTitle;
+
+  /// Notifications: the error state's line, as Home's and the Events tab's, Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get inboxLoadFailedMessage;
+
+  /// Notifications with nothing in it: the heading (MvpInboxEmpty), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get inboxEmptyTitle;
+
+  /// Notifications with nothing in it: the line under the heading (MvpInboxEmpty). The board says "paybacks" where this says "reminders": money pushes are Sprint 10's, and Sprint 6 sends reminders. Back to the board's words with Money.
+  ///
+  /// In en, this message translates to:
+  /// **'Invites, plan changes and reminders show up here, even if you turn pushes off.'**
+  String get inboxEmptyMessage;
+
+  /// Notifications: the name in a row whose person's name wasn't kept, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get inboxSomeone;
+
+  /// Notifications: a new event in your group (event_new): the host's first name, in bold, the event's title and its day on this phone (MvpInbox: Marcus invited you to Holiday party, Sat, Dec 12.), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to {title}, {when}.'**
+  String inboxEventNew(String name, String title, String when);
+
+  /// Notifications: an event you replied to moved (event_changed, time): its new day and time on this phone, or its day alone for a day with no time (MvpInbox: Jordan moved Friendsgiving to 5 PM.). The day is written too, since the row can't tell whether it changed, Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved {title} to {when}.'**
+  String inboxEventMoved(String name, String title, String when);
+
+  /// Notifications: an event you replied to changed its place (event_changed, place), Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the place for {title}.'**
+  String inboxEventNewPlace(String name, String title);
+
+  /// Notifications: an event you replied to moved and changed its place (event_changed, time and place), Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved {title} to {when}, at a new place.'**
+  String inboxEventMovedAndNewPlace(String name, String title, String when);
+
+  /// Notifications: an event you replied to changed, for a row that doesn't say what (event_changed with no parts), Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed {title}.'**
+  String inboxEventChanged(String name, String title);
+
+  /// Notifications: an event you replied to was cancelled (event_cancelled), with its day on this phone, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled {title}, {when}.'**
+  String inboxEventCancelled(String name, String title, String when);
+
+  /// Notifications: the host nudged you to RSVP (rsvp_nudge), with the event's day on this phone, worded as MvpInbox's nudge row ("Jordan nudged you about…"), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you to reply to {title}, {when}.'**
+  String inboxRsvpNudge(String name, String title, String when);
+
+  /// Notifications: the host nudged you to say whether you're in their Secret Santa (santa_nudge), Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you to answer the Secret Santa for {title}.'**
+  String inboxSantaNudge(String name, String title);
+
+  /// Notifications: names are drawn for a Secret Santa you're in (santa_drawn), never who drew whom, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} drew names for the Secret Santa at {title}.'**
+  String inboxSantaDrawn(String name, String title);
+
+  /// Notifications: the reminder a week ahead (reminder, week), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is a week away, {when}.'**
+  String inboxReminderWeek(String title, String when);
+
+  /// Notifications: the reminder a day ahead (reminder, day), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is a day away, {when}.'**
+  String inboxReminderDay(String title, String when);
+
+  /// Notifications: the reminder 2 hours ahead (reminder, hours), with the event's time on this phone, so an 8 PM Central event reads 9 PM in Eastern, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} starts in 2 hours, at {when}.'**
+  String inboxReminderHours(String title, String when);
+
+  /// Notifications: an event's day and time inside a row's sentence, both on this phone's clock. The time is eventTimeOnTheHour, eventTimeWithMinutes or eventTime24Hour, Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} at {time}'**
+  String inboxDayAt(DateTime day, String time);
+
+  /// Notifications: when a row came, under a minute ago, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get inboxJustNow;
+
+  /// Notifications: when a row came, under an hour ago, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute ago} other{{minutes} minutes ago}}'**
+  String inboxMinutesAgo(int minutes);
+
+  /// Notifications: when a row came, under 4 hours ago (MvpInbox: 2 hours ago), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour ago} other{{hours} hours ago}}'**
+  String inboxHoursAgo(int hours);
+
+  /// Notifications: when a row came, yesterday on this phone's calendar (MvpInbox), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get inboxYesterday;
+
+  /// Notifications: when a row came, 2 to 6 days ago on this phone's calendar: the weekday (MvpInbox: Monday), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String inboxWeekday(DateTime day);
+
+  /// Notifications: when a row came, 7 to 13 days ago on this phone's calendar (MvpInbox), Sprint 6.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get inboxLastWeek;
+
+  /// Notifications: when a row came, 2 weeks ago or more, this year: the month and day, in the order of the phone's region, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String inboxDate(DateTime day);
+
+  /// Notifications: when a row came, in an earlier year: the month, day and year, in the order of the phone's region, Sprint 6. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String inboxDateWithYear(DateTime day);
+
   /// Home: what a screen reader says once while the skeleton shows (MvpHomeLoading's aria-label).
   ///
   /// In en, this message translates to:

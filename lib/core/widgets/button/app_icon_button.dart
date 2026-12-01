@@ -13,6 +13,10 @@ import '../new_dot.dart';
 ///
 /// It always has an accessibility label. With [showDot] it carries the
 /// `coral` new-things dot, and the label should say how many are new.
+///
+/// [iconMotion] and [dotMotion], when given, wrap the icon and the dot for
+/// a motion of their own, such as the bell's ring and the dot's pop
+/// (Motion 9). The circle stays still.
 class AppIconButton extends StatelessWidget {
   const AppIconButton({
     super.key,
@@ -21,6 +25,8 @@ class AppIconButton extends StatelessWidget {
     required this.onPressed,
     this.showDot = false,
     this.raised = false,
+    this.iconMotion,
+    this.dotMotion,
   });
 
   final AppIcons icon;
@@ -28,10 +34,18 @@ class AppIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool showDot;
   final bool raised;
+  final Widget Function(Widget icon)? iconMotion;
+  final Widget Function(Widget dot)? dotMotion;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final glyph = AppIcon(
+      icon,
+      size: AppSizes.iconSm,
+      color: onPressed == null ? c.textSubtle : c.text,
+    );
+    final dot = NewDot(ring: c.bg);
     return Pressable(
       onTap: onPressed,
       semanticLabel: semanticLabel,
@@ -56,18 +70,12 @@ class AppIconButton extends StatelessWidget {
                     ),
                   ),
                 ),
-                Center(
-                  child: AppIcon(
-                    icon,
-                    size: AppSizes.iconSm,
-                    color: onPressed == null ? c.textSubtle : c.text,
-                  ),
-                ),
+                Center(child: iconMotion?.call(glyph) ?? glyph),
                 if (showDot)
                   PositionedDirectional(
                     top: AppSpacing.space1,
                     end: AppSpacing.space1,
-                    child: NewDot(ring: c.bg),
+                    child: dotMotion?.call(dot) ?? dot,
                   ),
               ],
             ),

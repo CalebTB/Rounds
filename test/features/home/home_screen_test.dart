@@ -66,18 +66,19 @@ void main() {
     expect(find.byType(AppAvatarStack), findsNothing);
     expect(onHome(strings.homeNewFootnoteJoined), findsNothing);
 
-    // The "+" for a new event, since Sprint 2 builds Create event (Sprint
-    // 1's decision 8 held it until then), and your avatar. No bell yet.
-    final icons = find.descendant(
-      of: find.byType(AppTopBar),
-      matching: find.byType(AppIconButton),
-    );
-    expect(icons, findsOneWidget);
-    expect(tester.widget<AppIconButton>(icons).icon, AppIcons.plus);
-    expect(
-      tester.widget<AppIconButton>(icons).semanticLabel,
-      strings.eventsNewEvent,
-    );
+    // The bell (Sprint 6), then the "+" for a new event, since Sprint 2
+    // builds Create event (Sprint 1's decision 8 held it until then), and
+    // your avatar.
+    final icons = tester
+        .widgetList<AppIconButton>(
+          find.descendant(
+            of: find.byType(AppTopBar),
+            matching: find.byType(AppIconButton),
+          ),
+        )
+        .toList();
+    expect(icons.map((button) => button.icon), [AppIcons.bell, AppIcons.plus]);
+    expect(icons.last.semanticLabel, strings.eventsNewEvent);
 
     // Step 1 is the plum 1 with the coral Invite; step 2 waits on fill.
     final circles = markers(tester);

@@ -1,0 +1,72 @@
+import '../../core/clock/calendar_day.dart';
+import '../../core/pushes/push_kind.dart';
+import '../events/event_start.dart';
+import 'inbox_item.dart';
+
+/// Reads one `notifications` row, as PostgREST returns it, into an
+/// [InboxItem]. Only the inbox's repository uses it.
+///
+/// `data` holds the snapshots (the `create_pushes` migration): `title`,
+/// `starts_at` (UTC ISO 8601) or `starts_on`, `time_zone`, `actor_name`,
+/// and `changed` or `lead` for their kinds.
+abstract final class InboxRowReader {
+  /// The columns it reads.
+  static const columns = 'id, kind, event_id, actor_id, data, created_at';
+
+  /// The row as an item, or null for a kind this build doesn't know (a
+  /// later sprint's), a row with no event or no start, or one whose fields
+  /// can't be read: the list leaves it out rather than fail.
+  static InboxItem? read(Map<String, dynamic> row) {
+    try {
+      return _read(row);
+    } on FormatException {
+      return null;
+    } on TypeError {
+      return null;
+    }
+  }
+
+  static InboxItem? _read(Map<String, dynamic> row) {
+    final kind = PushKind.fromServer(row['kind'] as String?);
+    final eventId = row['event_id'] as String?;
+    if (kind == null || eventId == null) return null;
+    final data = switch (row['data']) {
+      final Map<String, dynamic> map => map,
+      _ => const <String, dynamic>{},
+    };
+    final start = _start(data);
+    if (start == null) return null;
+    return InboxItem(
+      id: row['id'] as String,
+      kind: kind,
+      eventId: eventId,
+      actorId: row['actor_id'] as String?,
+      actorName: _text(data['actor_name']),
+      title: _text(data['title']) ?? '',
+      start: start,
+      timeZone: _text(data['time_zone']),
+      changed: {
+        if (data['changed'] case final List<dynamic> changed)
+          for (final part in changed)
+            ?switch (part) {
+              'time' => InboxChange.time,
+              'place' => InboxChange.place,
+              _ => null,
+            },
+      },
+      lead: ReminderLead.fromServer(data['lead'] as String?),
+      createdAt: DateTime.parse(row['created_at'] as String).toUtc(),
+    );
+  }
+
+  static String? _text(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value : null;
+
+  static EventStart? _start(Map<String, dynamic> data) {
+    final at = data['starts_at'];
+    if (at is String) return StartsAt(DateTime.parse(at));
+    final on = data['starts_on'];
+    if (on is String) return StartsOn(CalendarDay.parse(on));
+    return null;
+  }
+}
