@@ -3715,5 +3715,141 @@
   "inAppBannerNow": "now",
   "@inAppBannerNow": {
     "description": "The in-app push banner: when the push came, at its end (Motion 9, the banner's \"now\"; Sprint 6)."
+  },
+  "newEventSheetTitle": "New event",
+  "@newEventSheetTitle": {
+    "description": "The New event sheet, from the + on Home and the Events tab: its title (MvpNew; Sprint 7)."
+  },
+  "newEventSheetSubtitle": "Two ways to get it going.",
+  "@newEventSheetSubtitle": {
+    "description": "The New event sheet: the line under its title (MvpNew; Sprint 7)."
+  },
+  "newEventSheetSetADate": "Set a date",
+  "@newEventSheetSetADate": {
+    "description": "The New event sheet: the first tile's title, which opens Create event (MvpNew; Sprint 7)."
+  },
+  "newEventSheetSetADateNote": "You pick the day. Friends say if they can make it.",
+  "@newEventSheetSetADateNote": {
+    "description": "The New event sheet: the line under Set a date (MvpNew; Sprint 7)."
+  },
+  "newEventSheetPoll": "Poll the group",
+  "@newEventSheetPoll": {
+    "description": "The New event sheet: the second tile's title, which opens Start a poll (MvpNew; Sprint 7)."
+  },
+  "newEventSheetPollNote": "Offer a few days. Friends vote, then you pick.",
+  "@newEventSheetPollNote": {
+    "description": "The New event sheet: the line under Poll the group (MvpNew; Sprint 7)."
+  },
+  "pollFormTitle": "Find a date",
+  "@pollFormTitle": {
+    "description": "Start a poll: the title in the top bar, beside Cancel (MvpPollNew; Sprint 7)."
+  },
+  "pollFormDaysHeading": "Days to offer",
+  "@pollFormDaysHeading": {
+    "description": "Start a poll: the heading over the strip of days, shown in capitals (MvpPollNew; Sprint 7)."
+  },
+  "pollFormTileWeekday": "{day}",
+  "@pollFormTileWeekday": {
+    "description": "Start a poll: the weekday on an offered day's tile, cut to three letters and shown in capitals: FRI (MvpPollNew; Sprint 7).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "E",
+        "example": "Fri"
+      }
+    }
+  },
+  "pollFormTileMonth": "{day}",
+  "@pollFormTileMonth": {
+    "description": "Start a poll: the month under an offered day's tile: Dec (MvpPollNew; Sprint 7).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMM",
+        "example": "Dec"
+      }
+    }
+  },
+  "pollFormDay": "{day}",
+  "@pollFormDay": {
+    "description": "Start a poll: what a screen reader says for an offered day's tile, in the order of the phone’s region: Friday, December 4 (MvpPollNew's aria-label on its remove badge; Sprint 7).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMMEEEEd",
+        "example": "Friday, December 4"
+      }
+    }
+  },
+  "pollFormRemoveDay": "Remove {day}",
+  "@pollFormRemoveDay": {
+    "description": "Start a poll: what a screen reader says for the remove badge on an offered day's tile (MvpPollNew's aria-label; Sprint 7).",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMMEEEEd",
+        "example": "Friday, December 4"
+      }
+    }
+  },
+  "pollFormAddDay": "Add a day",
+  "@pollFormAddDay": {
+    "description": "Start a poll: what a screen reader says for the Add tile, which opens the phone's own date picker (MvpPollNew's aria-label; Sprint 7)."
+  },
+  "pollFormAdd": "Add",
+  "@pollFormAdd": {
+    "description": "Start a poll: the word under the Add tile (MvpPollNew; Sprint 7)."
+  },
+  "pollFormTimeNote": "The same for every day.",
+  "@pollFormTimeNote": {
+    "description": "Start a poll: the line under the Time row's title (MvpPollNew; Sprint 7)."
+  },
+  "pollFormSendTo": "Send poll to {groupName}",
+  "@pollFormSendTo": {
+    "description": "Start a poll: the main button, naming the group (MvpPollNew; Sprint 7).",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "pollFormSend": "Send poll",
+  "@pollFormSend": {
+    "description": "Start a poll: the main button while the group's name isn't known yet. Not on a board (Sprint 7)."
+  },
+  "pollFormSentNote": "Friends vote on the day. You pick when you’re ready.",
+  "@pollFormSentNote": {
+    "description": "Start a poll: the line under the main button once it can be pressed (MvpPollNew; Sprint 7)."
+  },
+  "pollFormHint": "Add a name and at least {minDays, plural, =1{1 day} other{{minDays} days}}. You can offer up to {maxDays}.",
+  "@pollFormHint": {
+    "description": "Start a poll: the line under the main button until it can be pressed, from the shared limits poll_min_days and poll_max_days (MvpPollNewEmpty; Sprint 7).",
+    "placeholders": {
+      "minDays": {
+        "type": "int",
+        "example": "2"
+      },
+      "maxDays": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "pollFormSendFailed": "Couldn’t send the poll. Check your connection and try again.",
+  "@pollFormSendFailed": {
+    "description": "Start a poll: the problem toast when Send poll didn't get through. Everything typed is kept. Not on a board (Sprint 7)."
+  },
+  "pollFormDayPassed": "One of the days is already over. Take it out and try again.",
+  "@pollFormDayPassed": {
+    "description": "Start a poll: the problem toast when the server says a day offered is already over (RD020), as when the form was left open past midnight. Not on a board (Sprint 7)."
+  },
+  "pollFormLoadFailedTitle": "Couldn’t start a poll",
+  "@pollFormLoadFailedTitle": {
+    "description": "Start a poll: the error state's title when the poll's limits couldn't be read. Not on a board (Sprint 7)."
+  },
+  "pollFormLoadingLabel": "Getting the poll ready",
+  "@pollFormLoadingLabel": {
+    "description": "Start a poll: what a screen reader hears once while the form's skeleton shows. Not on a board (Sprint 7)."
   }
 }

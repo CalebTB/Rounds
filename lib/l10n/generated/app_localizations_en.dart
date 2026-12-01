@@ -2465,4 +2465,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inAppBannerNow => 'now';
+
+  @override
+  String get newEventSheetTitle => 'New event';
+
+  @override
+  String get newEventSheetSubtitle => 'Two ways to get it going.';
+
+  @override
+  String get newEventSheetSetADate => 'Set a date';
+
+  @override
+  String get newEventSheetSetADateNote =>
+      'You pick the day. Friends say if they can make it.';
+
+  @override
+  String get newEventSheetPoll => 'Poll the group';
+
+  @override
+  String get newEventSheetPollNote =>
+      'Offer a few days. Friends vote, then you pick.';
+
+  @override
+  String get pollFormTitle => 'Find a date';
+
+  @override
+  String get pollFormDaysHeading => 'Days to offer';
+
+  @override
+  String pollFormTileWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollFormTileMonth(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMM(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollFormDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMMEEEEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String pollFormRemoveDay(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMMEEEEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Remove $dayString';
+  }
+
+  @override
+  String get pollFormAddDay => 'Add a day';
+
+  @override
+  String get pollFormAdd => 'Add';
+
+  @override
+  String get pollFormTimeNote => 'The same for every day.';
+
+  @override
+  String pollFormSendTo(String groupName) {
+    return 'Send poll to $groupName';
+  }
+
+  @override
+  String get pollFormSend => 'Send poll';
+
+  @override
+  String get pollFormSentNote =>
+      'Friends vote on the day. You pick when you’re ready.';
+
+  @override
+  String pollFormHint(int minDays, int maxDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minDays,
+      locale: localeName,
+      other: '$minDays days',
+      one: '1 day',
+    );
+    return 'Add a name and at least $_temp0. You can offer up to $maxDays.';
+  }
+
+  @override
+  String get pollFormSendFailed =>
+      'Couldn’t send the poll. Check your connection and try again.';
+
+  @override
+  String get pollFormDayPassed =>
+      'One of the days is already over. Take it out and try again.';
+
+  @override
+  String get pollFormLoadFailedTitle => 'Couldn’t start a poll';
+
+  @override
+  String get pollFormLoadingLabel => 'Getting the poll ready';
 }

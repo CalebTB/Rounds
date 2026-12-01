@@ -7,10 +7,16 @@ import '../../core/navigation/app_routes.dart';
 import 'event.dart';
 import 'event_copy.dart';
 
-/// Opens Create event, full screen over the tabs, from the "+" on Home and
-/// the Events tab, Home's Start and Start an event.
+/// Opens Create event, full screen over the tabs, from the New event
+/// sheet's Set a date (the "+" on Home and the Events tab), Home's Start
+/// and Start an event.
 void openNewEvent(BuildContext context) =>
     unawaited(context.push(AppRoutes.newEvent));
+
+/// Opens Start a poll, full screen over the tabs, from the New event
+/// sheet's Poll the group (Sprint 7).
+void openNewPoll(BuildContext context) =>
+    unawaited(context.push(AppRoutes.newPoll));
 
 /// Opens Create event filled in from [past], from a past event's Do it
 /// again (Sprint 5, decision 11): its name, place, address and note, with

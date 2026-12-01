@@ -3533,6 +3533,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'now'**
   String get inAppBannerNow;
+
+  /// The New event sheet, from the + on Home and the Events tab: its title (MvpNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get newEventSheetTitle;
+
+  /// The New event sheet: the line under its title (MvpNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Two ways to get it going.'**
+  String get newEventSheetSubtitle;
+
+  /// The New event sheet: the first tile's title, which opens Create event (MvpNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Set a date'**
+  String get newEventSheetSetADate;
+
+  /// The New event sheet: the line under Set a date (MvpNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'You pick the day. Friends say if they can make it.'**
+  String get newEventSheetSetADateNote;
+
+  /// The New event sheet: the second tile's title, which opens Start a poll (MvpNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Poll the group'**
+  String get newEventSheetPoll;
+
+  /// The New event sheet: the line under Poll the group (MvpNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Offer a few days. Friends vote, then you pick.'**
+  String get newEventSheetPollNote;
+
+  /// Start a poll: the title in the top bar, beside Cancel (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Find a date'**
+  String get pollFormTitle;
+
+  /// Start a poll: the heading over the strip of days, shown in capitals (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Days to offer'**
+  String get pollFormDaysHeading;
+
+  /// Start a poll: the weekday on an offered day's tile, cut to three letters and shown in capitals: FRI (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pollFormTileWeekday(DateTime day);
+
+  /// Start a poll: the month under an offered day's tile: Dec (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pollFormTileMonth(DateTime day);
+
+  /// Start a poll: what a screen reader says for an offered day's tile, in the order of the phone’s region: Friday, December 4 (MvpPollNew's aria-label on its remove badge; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String pollFormDay(DateTime day);
+
+  /// Start a poll: what a screen reader says for the remove badge on an offered day's tile (MvpPollNew's aria-label; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {day}'**
+  String pollFormRemoveDay(DateTime day);
+
+  /// Start a poll: what a screen reader says for the Add tile, which opens the phone's own date picker (MvpPollNew's aria-label; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a day'**
+  String get pollFormAddDay;
+
+  /// Start a poll: the word under the Add tile (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get pollFormAdd;
+
+  /// Start a poll: the line under the Time row's title (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'The same for every day.'**
+  String get pollFormTimeNote;
+
+  /// Start a poll: the main button, naming the group (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Send poll to {groupName}'**
+  String pollFormSendTo(String groupName);
+
+  /// Start a poll: the main button while the group's name isn't known yet. Not on a board (Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Send poll'**
+  String get pollFormSend;
+
+  /// Start a poll: the line under the main button once it can be pressed (MvpPollNew; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Friends vote on the day. You pick when you’re ready.'**
+  String get pollFormSentNote;
+
+  /// Start a poll: the line under the main button until it can be pressed, from the shared limits poll_min_days and poll_max_days (MvpPollNewEmpty; Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name and at least {minDays, plural, =1{1 day} other{{minDays} days}}. You can offer up to {maxDays}.'**
+  String pollFormHint(int minDays, int maxDays);
+
+  /// Start a poll: the problem toast when Send poll didn't get through. Everything typed is kept. Not on a board (Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the poll. Check your connection and try again.'**
+  String get pollFormSendFailed;
+
+  /// Start a poll: the problem toast when the server says a day offered is already over (RD020), as when the form was left open past midnight. Not on a board (Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'One of the days is already over. Take it out and try again.'**
+  String get pollFormDayPassed;
+
+  /// Start a poll: the error state's title when the poll's limits couldn't be read. Not on a board (Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t start a poll'**
+  String get pollFormLoadFailedTitle;
+
+  /// Start a poll: what a screen reader hears once while the form's skeleton shows. Not on a board (Sprint 7).
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the poll ready'**
+  String get pollFormLoadingLabel;
 }
 
 class _AppLocalizationsDelegate
