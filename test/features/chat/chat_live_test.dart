@@ -16,12 +16,15 @@ import '../../support/fake_time_zone.dart';
 import '../../support/friend_phones.dart';
 import 'chat_test_kit.dart';
 
+/// The thread's scroll view: the one that scrolls in reverse.
+final thread = inChat(
+  find.byWidgetPredicate(
+    (widget) => widget is SingleChildScrollView && widget.reverse,
+  ),
+);
+
 ChatScrollController threadScroll(WidgetTester tester) =>
-    tester
-            .widget<SingleChildScrollView>(
-              inChat(find.byType(SingleChildScrollView)),
-            )
-            .controller!
+    tester.widget<SingleChildScrollView>(thread).controller!
         as ChatScrollController;
 
 void main() {
@@ -92,10 +95,7 @@ void main() {
     await world.open(tester, id);
     expect(threadScroll(tester).atNewest, isTrue);
 
-    await tester.drag(
-      inChat(find.byType(SingleChildScrollView)),
-      const Offset(0, 300),
-    );
+    await tester.drag(thread, const Offset(0, 300));
     await tester.pumpAndSettle();
     expect(threadScroll(tester).atNewest, isFalse);
     final shown = inChat(find.text('Message 20'));
