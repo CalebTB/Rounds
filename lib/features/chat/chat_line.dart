@@ -42,6 +42,39 @@ sealed class ChatLine {
     }
   }
 
+  /// The line as the `data` [fromData] reads, for the copy kept on the
+  /// phone (`ChatThreadCopy`).
+  Map<String, Object?> toData() => {
+    'actor_id': actorId,
+    'actor_name': actorName,
+    ...switch (this) {
+      ChatLineEdited(
+        :final time,
+        :final place,
+        :final start,
+        :final placeName,
+        :final address,
+      ) =>
+        {
+          'change': 'edited',
+          'changed': [if (time) 'time', if (place) 'place'],
+          ..._startData(start),
+          'place_name': placeName,
+          'address': address,
+        },
+      ChatLinePicked(:final start) => {
+        'change': 'picked',
+        ..._startData(start),
+      },
+      ChatLineCancelled() => {'change': 'cancelled'},
+    },
+  };
+
+  static Map<String, Object?> _startData(EventStart start) => switch (start) {
+    StartsAt(:final moment) => {'starts_at': moment.toIso8601String()},
+    StartsOn(:final day) => {'starts_on': day.isoDate},
+  };
+
   static ChatLine? _read(Map<String, dynamic> data) {
     final actorId = _text(data['actor_id']);
     final actorName = _text(data['actor_name']);

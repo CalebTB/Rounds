@@ -18,6 +18,7 @@ import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_chat_outbox.dart';
 import '../../support/fake_chat_repository.dart';
+import '../../support/fake_chat_thread_copies.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
@@ -76,11 +77,17 @@ class ChatWorld {
   late final FakeChatRepository chat;
   final outbox = FakeChatOutbox();
   final online = FakeOnlineStatus();
+  final copies = FakeChatThreadCopies();
   final limits = FakeLimitsRepository();
 
   /// The phone's push service, when a test needs pushes to arrive; none
   /// otherwise, as before Firebase.
   FakePushMessages? pushes;
+
+  /// From now on the chat server is out of reach while the phone is
+  /// offline, as it is for a real phone: every read and write fails as a
+  /// dropped connection does, and nothing is heard live.
+  void serverFollowsConnection() => chat.reachable = () => online.online;
 
   /// Friendsgiving, Jordan's, Sat, Nov 28 at 5 PM in Central.
   String friendsgiving({
@@ -125,6 +132,7 @@ class ChatWorld {
     limits: limits,
     chat: chat,
     chatOutbox: outbox,
+    chatCopies: copies,
     online: online,
     clock: clock,
     timeZone: zone,

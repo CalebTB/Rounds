@@ -35,6 +35,7 @@ import 'package:rounds/l10n/generated/app_localizations.dart';
 import 'fake_auth.dart';
 import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
+import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_email_code_sign_in.dart';
@@ -169,6 +170,7 @@ Future<void> pumpApp(
   FakeGroupPhotoStore? groupPhotos,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
+  FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   Phone phone = everydayPhone,
   double textScale = 1,
@@ -209,6 +211,7 @@ Future<void> pumpApp(
       groupPhotos: groupPhotos,
       chat: chat,
       chatOutbox: chatOutbox,
+      chatCopies: chatCopies,
       online: online,
       textScale: textScale,
     ),
@@ -267,6 +270,7 @@ Widget appOnFakes({
   FakeGroupPhotoStore? groupPhotos,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
+  FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   double textScale = 1,
 }) {
@@ -351,6 +355,9 @@ Widget appOnFakes({
             ),
       ),
       chatOutboxProvider.overrideWithValue(chatOutbox ?? FakeChatOutbox()),
+      chatThreadCopiesProvider.overrideWithValue(
+        chatCopies ?? FakeChatThreadCopies(),
+      ),
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
     ],
     child: Builder(

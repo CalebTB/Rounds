@@ -11,8 +11,10 @@
 //      (test/local_stack/event_chat_local_stack_test.dart, line 1) and two
 //      real phones (docs/sprints/sprint-9-phone-steps.md).
 //   2. "A message typed offline goes out once when the phone is back online,
-//      never twice." The second test: typed offline, the app closed and
-//      opened, the phone back online: one message, on Jordan's phone too.
+//      never twice." The second test: with the server out of reach while
+//      the phone is offline, as on a real phone, the chat opens from the
+//      copy on the phone; typed offline, the app closed and opened twice,
+//      the phone back online: one message, on Jordan's phone too.
 //      The same client id sent again posts once: the local stack test, line
 //      2, and supabase/tests/event_chat_flow_test.sql.
 //   3. "A reported message is hidden for the reporter only, and a blocked
@@ -43,6 +45,7 @@ import 'package:rounds/features/events/event_start.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_clock.dart';
+import '../../support/fake_id_maker.dart';
 import '../../support/fake_time_zone.dart';
 import '../../support/friend_phones.dart';
 import 'chat_menu_kit.dart' show openMenu, menuItem, sheetButton;
@@ -96,39 +99,64 @@ void main() {
       'is back online, never twice, though the app was closed', (tester) async {
     final phones = FriendPhones(clock: FakeClock(noonInCentral));
     final id = friendsgivingOn(phones);
-    final sams = FriendPhone(sam, FakeTimeZone.central);
-    final jordans = FriendPhone(jordan, FakeTimeZone.central);
+    // Each phone picks its own client ids, as real phones do.
+    final sams = FriendPhone(
+      sam,
+      FakeTimeZone.central,
+      ids: FakeIdMaker(['sam-1', 'sam-2']),
+    );
+    final jordans = FriendPhone(
+      jordan,
+      FakeTimeZone.central,
+      ids: FakeIdMaker(['jordan-1', 'jordan-2']),
+    );
     await phones.restart(tester, jordans);
     await openChat(tester, id);
+    await type(tester, 'Who is coming?');
+    await tapSend(tester);
+    // Sam has read the chat online before, as in step 1 on the phones.
+    await phones.restart(tester, sams);
+    await openChat(tester, id);
 
+    // Offline, the server is out of reach, as on a real phone: the chat
+    // opens from the copy on the phone, with a working box.
     sams.online.online = false;
     await phones.restart(tester, sams);
     await openChat(tester, id);
+    expect(inChat(find.text('Who is coming?')), findsOneWidget);
+    expect(inChat(find.text(strings.chatLoadFailedTitle)), findsNothing);
     await type(tester, 'Save me a seat');
     await tapSend(tester);
     expect(inChat(find.text(strings.chatWaiting)), findsOneWidget);
-    expect(phones.chat.messagesIn(id), isEmpty);
+    expect(phones.chat.messagesIn(id), hasLength(1));
 
     // Closed and opened again, still without a connection: still waiting.
-    await phones.restart(tester, sams);
-    await openChat(tester, id);
-    expect(inChat(find.text('Save me a seat')), findsOneWidget);
-    expect(inChat(find.text(strings.chatWaiting)), findsOneWidget);
-    expect(phones.chat.messagesIn(id), isEmpty);
+    for (var i = 0; i < 2; i++) {
+      await phones.restart(tester, sams);
+      await openChat(tester, id);
+      expect(inChat(find.text('Who is coming?')), findsOneWidget);
+      expect(inChat(find.text('Save me a seat')), findsOneWidget);
+      expect(inChat(find.text(strings.chatWaiting)), findsOneWidget);
+      expect(phones.chat.messagesIn(id), hasLength(1));
+    }
 
     // Back online, with the connection flickering as it does.
     sams.online.online = true;
     sams.online.online = false;
     sams.online.online = true;
     await tester.pumpAndSettle();
-    expect(phones.chat.messagesIn(id), hasLength(1));
-    expect(phones.chat.messagesIn(id).single.body, 'Save me a seat');
+    List<String> seats() => [
+      for (final message in phones.chat.messagesIn(id))
+        if (message.body == 'Save me a seat') message.id,
+    ];
+    expect(seats(), hasLength(1));
+    expect(phones.chat.messagesIn(id), hasLength(2));
     expect(inChat(find.text(strings.chatWaiting)), findsNothing);
     expect(sams.chatOutbox.entries, isEmpty);
 
     // Opened once more: nothing is sent a second time.
     await phones.restart(tester, sams);
-    expect(phones.chat.messagesIn(id), hasLength(1));
+    expect(seats(), hasLength(1));
 
     await phones.show(tester, jordans);
     expect(inChat(find.text('Save me a seat')), findsOneWidget);

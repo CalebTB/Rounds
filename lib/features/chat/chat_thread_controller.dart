@@ -9,6 +9,7 @@ import 'chat_outbox_controller.dart';
 import 'chat_providers.dart';
 import 'chat_repository.dart';
 import 'chat_thread.dart';
+import 'chat_thread_copy.dart';
 
 /// Where one chat's load stands: what it shows, whether its first load
 /// runs, and whether that failed with nothing to show (`LoadView`).
@@ -40,6 +41,12 @@ final chatThreadProvider = NotifierProvider.autoDispose
 /// a Report, and when one of this phone's messages lands. Only the latest
 /// read is kept, so one that started before a message landed never takes
 /// it away again. The New line stays where it opened.
+///
+/// Each read that lands is kept on the phone (`ChatThreadCopies`). A read
+/// that fails never takes away a thread that shows: offline, the thread
+/// and its box stay, and sends wait. With nothing showing yet, the chat
+/// opens from the phone's copy, with no New line, and fails only with no
+/// copy either (Sprint 9's phone finding 5).
 ///
 /// When the screen closes it marks the chat read once more, and the event
 /// page's Chat card reads its count again (`chatSummaryProvider`).
@@ -77,7 +84,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
         ).then((_) => container.invalidate(chatSummaryProvider(eventId))),
       );
     });
-    unawaited(_load());
+    unawaited(_show());
     return const ChatThreadState(working: true);
   }
 
@@ -88,23 +95,12 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       working: true,
       failed: state.failed,
     );
-    unawaited(_load());
+    unawaited(_show());
   }
 
   /// Reads the chat again, keeping what shows; when that fails, what
   /// shows stays.
-  Future<void> refresh() async {
-    try {
-      final thread = await _read();
-      if (thread != null && ref.mounted) {
-        state = ChatThreadState(thread: thread);
-      }
-    } on ChatFailure {
-      return;
-    } on ParallelWaitError<Object?, Object?> {
-      return;
-    }
-  }
+  Future<void> refresh() => _show();
 
   /// A change heard live: reads again, and marks the chat read, since the
   /// person is looking at it.
@@ -140,22 +136,66 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     }
   }
 
-  Future<void> _load() async {
+  /// Reads the chat and shows it, keeping a copy on the phone; when that
+  /// fails, [_couldNotRead].
+  Future<void> _show() async {
+    final ChatThread? thread;
     try {
-      final thread = await _read();
-      if (thread != null && ref.mounted) {
-        state = ChatThreadState(thread: thread);
-      }
+      thread = await _read();
     } on ChatFailure {
-      _loadFailed();
+      return _couldNotRead();
     } on ParallelWaitError<Object?, Object?> {
-      _loadFailed();
+      return _couldNotRead();
+    }
+    if (thread == null || !ref.mounted) return;
+    state = ChatThreadState(thread: thread);
+    unawaited(_keepCopy(thread));
+  }
+
+  /// A read failed: what shows stays. With nothing showing yet, the copy
+  /// on the phone shows, or, with none, the failure.
+  Future<void> _couldNotRead() async {
+    if (!ref.mounted) return;
+    if (state.thread == null) {
+      final copy = await _copy();
+      if (!ref.mounted) return;
+      if (copy != null && state.thread == null) {
+        state = ChatThreadState(thread: copy.thread);
+        return;
+      }
+    }
+    final shown = state.thread;
+    state = shown == null
+        ? const ChatThreadState(failed: true)
+        : ChatThreadState(thread: shown);
+  }
+
+  /// The signed-in person's copy of this chat on the phone, or null.
+  Future<ChatThreadCopy?> _copy() async {
+    final personId = ref.read(currentPersonProvider)?.id;
+    if (personId == null) return null;
+    final copies = ref.read(chatThreadCopiesProvider);
+    try {
+      return await copies.read(personId: personId, eventId: eventId);
+    } on Exception {
+      return null;
     }
   }
 
-  void _loadFailed() {
-    if (ref.mounted) {
-      state = ChatThreadState(thread: state.thread, failed: true);
+  /// Keeps [thread] on the phone, in place of the copy before, best
+  /// effort: when the phone can't write it, the chat still works online.
+  Future<void> _keepCopy(ChatThread thread) async {
+    final personId = ref.read(currentPersonProvider)?.id;
+    if (personId == null) return;
+    final copies = ref.read(chatThreadCopiesProvider);
+    try {
+      await copies.keep(
+        personId: personId,
+        eventId: eventId,
+        copy: ChatThreadCopy.of(thread),
+      );
+    } on Exception {
+      return;
     }
   }
 
@@ -188,6 +228,9 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       _opening ??= _markOpening(repository),
     ).wait;
     if (read != _reads || !ref.mounted) return null;
+    // The first read to land says whether it's muted; after it, the bell
+    // as it shows, which a mute changes at once.
+    final shownMuted = _opened ? state.thread?.muted : null;
     if (!_opened) {
       _opened = true;
       _firstUnreadId = readBefore.known
@@ -202,7 +245,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     return ChatThread(
       messages: messages,
       reported: reported,
-      muted: state.thread?.muted ?? muted,
+      muted: shownMuted ?? muted,
       firstUnreadId: _firstUnreadId,
     );
   }
