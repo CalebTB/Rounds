@@ -14,13 +14,15 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the `chat_message` push and one bell row per chat. A chat push gives the bell its dot only.
 
     `docs/sprints/sprint-9.md` has the details and its 28 decisions. Caleb approved 1 to 5 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-9-phone-steps.md`.
-  - **Pushes are wired up but haven't reached a phone yet** (Caleb, Dec 2):
+  - **Pushes work: the first real push reached Caleb's iPhone on Dec 2,** a chat message from Jordan, with the app in profile mode on live. The setup (Caleb, Dec 2):
     - the Apple App ID `com.calebbyers.rounds` has Push Notifications, and its APNs key covers both Sandbox and Production;
     - the Firebase project is `rounds-34679`, with its iOS and Android apps, and the APNs key uploaded for development and production;
     - `send-push` is deployed on live with its secrets, and the two Vault values are set;
     - the Firebase settings are in the three git-ignored `.env*.json` files, all but `FIREBASE_APP_ID_ANDROID`.
 
-    Next is a build on a real iPhone with `.env.live.json`. No device token is registered yet.
+    - Caleb's iPhone is registered, signed in as Sam.
+
+    Live now holds real test data: Sam's profile is named "Caleb" in the group Miners, with Jordan as a member, and the event Game night. A release build hides "Sign in as", so run the test people on a phone with `flutter run --profile --dart-define-from-file=.env.live.json`.
   - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 9's migrations. Sprint 9's (`20261202003445_create_event_chat.sql`) was pushed on Dec 2, on Caleb's word, after a dry run. Pushing from an agent needs `--yes`, and only on Caleb's word, after a dry run.
 - **Current sprint:** Sprint 9, waiting on Caleb. Its last run, Dec 2:
   - **Database:** `supabase test db` 2,348 (208 new); `db lint` and the security advisors clean; `/rls-audit` passes.
@@ -39,11 +41,10 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
    - Caleb answers Sprint 9's decisions 6 to 28, and the earlier sprints' open decisions (below).
 2. **Real phones:** with everything on live, run Sprint 9's steps 1 to 4 and 6, and the earlier sprints' steps still waiting (Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8).
 3. **Pushes for real:**
-   - add `FIREBASE_APP_ID_ANDROID` to the `.env*.json` files;
-   - install a build on a real iPhone and an Android phone with `.env.live.json`, and allow notifications;
-   - run Sprint 6's Part B, Sprint 7's step 3, Sprint 8's step 7 and Sprint 9's step 5.
+   - add `FIREBASE_APP_ID_ANDROID` to the `.env*.json` files, and try an Android phone;
+   - run Sprint 6's Part B, Sprint 7's step 3, Sprint 8's step 7 and Sprint 9's step 5 (mute, and tapping a push).
 
-   The Firebase project, the Apple key and `send-push`'s deploy were done on Dec 2.
+   The Firebase project, the Apple key and `send-push`'s deploy were done on Dec 2, and an iPhone has received a chat push.
 
    Before friends use the live build, change the test people's password on live, which the access audit calls weak and guessable.
 

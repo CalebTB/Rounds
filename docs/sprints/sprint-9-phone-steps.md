@@ -5,7 +5,7 @@ Sprint 9 adds one migration, `20261202003445_create_event_chat.sql`. It has been
 **Before you start**
 
 1. The migration is on live (Dec 2). To check it in the dashboard's SQL editor: `select count(*) from public.event_messages;` answers 0, and `select jobname from cron.job where jobname = 'clear_old_chats';` answers one row. The same migration puts `event_messages` into Realtime; without it, steps 1 and 2 show nothing until a pull down.
-2. Install the build of the `sprint-9/event-chat` branch on both phones, pointed at live: `flutter build ios --release --dart-define-from-file=.env.live.json` (or the simulator build with `.env.json` for a local-stack try, which needs `supabase db reset` first).
+2. Install the build of the `sprint-9/event-chat` branch on both phones, pointed at live, in **profile** mode: `flutter run --profile --dart-define-from-file=.env.live.json` with the phone plugged in. A release build hides "Sign in as" (it is behind `kReleaseMode`), so the test people can't sign in on it. (Or the simulator build with `.env.json` for a local-stack try, which needs `supabase db reset` first).
 3. The test people are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor; Sam owns The Usuals, and Riley is in no group with them unless you put her there. Sign phone 1 in as Sam and phone 2 as Jordan. Sam makes an event, "Game night", for tomorrow evening; both open it and tap its Chat card. Expect "No messages yet" and the box above the keyboard, with no tab bar.
 4. Steps marked **waiting on Firebase** need the Firebase project, the Apple key, `send-push` redeployed (it learned chat pushes this sprint) and the `send-push` secrets (Sprint 6's Part B). They can't pass until then.
 
