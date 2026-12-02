@@ -1,6 +1,12 @@
 {
   "_about": "Made by scripts/export_push_words.py from the push* keys in lib/l10n/app_en.arb. Change the words there, then run the script. Don't edit this file.",
   "words": {
+    "pushBalanceNudgeBody": "You owe {name} {amount}. Pay them back when you can.",
+    "pushBalanceNudgeTitle": "{name} nudged you",
+    "pushBalancePaidByCreditorBody": "{name} marked the {amount} you owed them as paid.",
+    "pushBalancePaidByCreditorTitle": "{name} marked it paid",
+    "pushBalancePaidByDebtorBody": "{name} marked the {amount} they owed you as paid.",
+    "pushBalancePaidByDebtorTitle": "{name} paid you back",
     "pushBirthdayBody": "It’s {name}’s birthday today. Wish them a happy one!",
     "pushBirthdayTitle": "{name}’s birthday",
     "pushChatMessageBody": "{name}: {message}",
@@ -15,6 +21,8 @@
     "pushEventChangedTimeTitle": "{title}",
     "pushEventNewBody": "{name} invited you. {when}.",
     "pushEventNewTitle": "{title}",
+    "pushExpenseNewBody": "{name} added {amount} for {note}. Your share is {share}.",
+    "pushExpenseNewTitle": "{title}",
     "pushPollNewBody": "{name} wants to find a date. Which days work for you?",
     "pushPollNewTitle": "{title}",
     "pushPollNudgeBody": "{name} nudged you to vote. Which days work for you?",

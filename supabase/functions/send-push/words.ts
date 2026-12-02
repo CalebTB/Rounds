@@ -40,6 +40,24 @@ export function wordsKey(row: Notification): string | null {
       return "pushBirthday";
     case "chat_message":
       return "pushChatMessage";
+    case "expense_new":
+      return "pushExpenseNew";
+    case "balance_paid":
+      return paidKey(row.data["side"]);
+    case "balance_nudge":
+      return "pushBalanceNudge";
+    default:
+      return null;
+  }
+}
+
+/** Who marked it paid: the person who owed it, or the person owed. */
+function paidKey(side: unknown): string | null {
+  switch (side) {
+    case "debtor":
+      return "pushBalancePaidByDebtor";
+    case "creditor":
+      return "pushBalancePaidByCreditor";
     default:
       return null;
   }
@@ -80,6 +98,9 @@ export function wordsFor(row: Notification, timeZone: string, words: WordList = 
     title: text(row.data["title"]),
     name: text(row.data["actor_name"]),
     message: text(row.data["message"]),
+    note: text(row.data["note"]),
+    amount: dollars(row.data["amount_cents"]),
+    share: dollars(row.data["share_cents"]),
     when: eventWhen(row.data, zones(timeZone, row.data["time_zone"])),
   };
   const title = fill(words[`${key}Title`], values);
@@ -100,6 +121,19 @@ export function fill(template: string | undefined, values: Record<string, string
     return value;
   });
   return missing ? null : filled;
+}
+
+/**
+ * Whole cents as US dollars, the way the money screens write them: "$18"
+ * for whole dollars, "$18.50" otherwise, with thousands grouped
+ * ("$1,234.50"). Null for anything but a whole number of cents, zero or
+ * more. The database only ever stores cents (Sprint 10).
+ */
+export function dollars(cents: unknown): string | null {
+  if (typeof cents !== "number" || !Number.isSafeInteger(cents) || cents < 0) return null;
+  const whole = Math.floor(cents / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const part = cents % 100;
+  return part === 0 ? `$${whole}` : `$${whole}.${part.toString().padStart(2, "0")}`;
 }
 
 function text(value: unknown): string | null {

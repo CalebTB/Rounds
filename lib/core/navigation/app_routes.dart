@@ -5,6 +5,9 @@ abstract final class AppRoutes {
   static const events = '/events';
   static const crew = '/crew';
 
+  /// The Money tab (MvpMoney, Sprint 10).
+  static const money = '/money';
+
   /// Welcome (MvpWelcome): where a signed-out person lands. Every place
   /// before sign-in is under it, so the back arrow and the back swipe
   /// return to it.
@@ -67,8 +70,7 @@ abstract final class AppRoutes {
 
   /// A member's profile (MvpMember), pushed inside the Crew tab from their
   /// row, keeping the tab bar. Its back button reads Crew.
-  static String crewMember(String personId) =>
-      '$crew/$memberSegment/$personId';
+  static String crewMember(String personId) => '$crew/$memberSegment/$personId';
 
   /// Allow notifications (MvpNotify): once per phone, after Join or start a
   /// group, or at the next open for someone set up before Sprint 6.
@@ -196,4 +198,73 @@ abstract final class AppRoutes {
 
   /// [editEvent]'s path, for the router.
   static const editEventPattern = '/edit-event/:$eventIdParameter';
+
+  /// Your pay links (MvpPay): step 2 of 3, pushed over Your profile by its
+  /// Continue (Sprint 10). Skip and Continue push Join or start over it.
+  static const payLinksAfterProfile = '$profile/$payLinksSegment';
+
+  /// The last part of [payLinksAfterProfile], for the router.
+  static const payLinksSegment = 'pay-links';
+
+  /// Add expense (MvpExpenseNew): full screen, outside the tabs, with no
+  /// tab bar ("Add expense is a form with the tab bar hidden"). Opened from
+  /// an event, the event's id comes in the query ([eventQuery]) and is
+  /// filled in.
+  static String newExpense({String? eventId}) => eventId == null
+      ? newExpensePattern
+      : Uri(
+          path: newExpensePattern,
+          queryParameters: {eventQuery: eventId},
+        ).toString();
+
+  /// [newExpense]'s path, for the router.
+  static const newExpensePattern = '/new-expense';
+
+  /// The query name of the event Add expense opens with.
+  static const eventQuery = 'event';
+
+  /// Change an expense, from its payer's Expense screen: Add expense's
+  /// form, filled in, full screen with no tab bar.
+  static String editExpense(String expenseId) => '/edit-expense/$expenseId';
+
+  /// The name of the cost's id in the expense patterns.
+  static const expenseIdParameter = 'expenseId';
+
+  /// [editExpense]'s path, for the router.
+  static const editExpensePattern = '/edit-expense/:$expenseIdParameter';
+
+  /// A cost's Expense screen (MvpExpense), pushed inside the tab it was
+  /// opened from: [money] (Activity), or [home] or [events] (the event
+  /// page's Costs card), keeping the tab bar.
+  static String expenseOn(String tabRoot, String expenseId) =>
+      '$tabRoot/$expenseSegment/$expenseId';
+
+  /// The part of [expenseOn] after the tab, before the cost's id.
+  static const expenseSegment = 'expense';
+
+  /// [expenseOn]'s path under a tab, for the router.
+  static const expensePattern = '$expenseSegment/:$expenseIdParameter';
+
+  /// Settle up with a person (MvpSettle): what you owe them, pushed inside
+  /// the tab it was opened from ([money], [home] or [crew]), keeping the
+  /// tab bar.
+  static String settleOn(String tabRoot, String personId) =>
+      '$tabRoot/$settleSegment/$personId';
+
+  /// The part of [settleOn] after the tab, before the person's id.
+  static const settleSegment = 'settle';
+
+  /// [settleOn]'s path under a tab, for the router.
+  static const settlePattern = '$settleSegment/:$personIdParameter';
+
+  /// Owed to you by a person (MvpOwed), pushed inside the tab it was
+  /// opened from ([money], [home] or [crew]), keeping the tab bar.
+  static String owedOn(String tabRoot, String personId) =>
+      '$tabRoot/$owedSegment/$personId';
+
+  /// The part of [owedOn] after the tab, before the person's id.
+  static const owedSegment = 'owed';
+
+  /// [owedOn]'s path under a tab, for the router.
+  static const owedPattern = '$owedSegment/:$personIdParameter';
 }

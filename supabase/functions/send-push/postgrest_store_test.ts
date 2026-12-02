@@ -54,7 +54,7 @@ Deno.test("the settings read includes the chat switch", async () => {
   await new PostgrestStore(URL_, JWT_KEY, fetcher).prefs(["u1"]);
   assertEquals(
     calls[0].url,
-    'http://127.0.0.1:54321/rest/v1/notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages&user_id=in.("u1")',
+    'http://127.0.0.1:54321/rest/v1/notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages,balance_reminders&user_id=in.("u1")',
   );
 });
 

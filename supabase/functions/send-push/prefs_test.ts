@@ -2,12 +2,19 @@ import { assertEquals } from "jsr:@std/assert@1";
 import { allowsPush } from "./prefs.ts";
 import type { Prefs } from "./types.ts";
 
-const ALL_ON: Prefs = { user_id: "u1", event_reminders: true, rsvp_nudges: true, chat_messages: true };
+const ALL_ON: Prefs = {
+  user_id: "u1",
+  event_reminders: true,
+  rsvp_nudges: true,
+  chat_messages: true,
+  balance_reminders: true,
+};
 
 Deno.test("everything goes out with every switch on, or with no settings row", () => {
   for (const kind of [
     "event_new", "event_changed", "event_cancelled", "rsvp_nudge", "santa_nudge", "santa_drawn", "reminder",
     "poll_new", "poll_nudge", "poll_picked", "birthday", "chat_message",
+    "expense_new", "balance_paid", "balance_nudge",
   ]) {
     assertEquals(allowsPush(kind, ALL_ON), true, kind);
     assertEquals(allowsPush(kind, undefined), true, kind);
@@ -42,4 +49,20 @@ Deno.test("chat messages off stops the chat push only", () => {
 
 Deno.test("the other switches leave the chat push alone", () => {
   assertEquals(allowsPush("chat_message", { ...ALL_ON, event_reminders: false, rsvp_nudges: false }), true);
+});
+
+Deno.test("balance reminders off stops the balance nudge only", () => {
+  const prefs = { ...ALL_ON, balance_reminders: false };
+  assertEquals(allowsPush("balance_nudge", prefs), false);
+  assertEquals(allowsPush("expense_new", prefs), true);
+  assertEquals(allowsPush("balance_paid", prefs), true);
+  assertEquals(allowsPush("rsvp_nudge", prefs), true);
+  assertEquals(allowsPush("chat_message", prefs), true);
+});
+
+Deno.test("the other switches leave the money pushes alone", () => {
+  const prefs = { ...ALL_ON, event_reminders: false, rsvp_nudges: false, chat_messages: false };
+  assertEquals(allowsPush("balance_nudge", prefs), true);
+  assertEquals(allowsPush("expense_new", prefs), true);
+  assertEquals(allowsPush("balance_paid", prefs), true);
 });

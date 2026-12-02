@@ -92,6 +92,40 @@
   "@tabCrew": {
     "description": "Tab bar label, and the Crew tab's large title."
   },
+  "tabMoney": "Money",
+  "@tabMoney": {
+    "description": "The fourth tab's label (MvpMoney's tab bar; Sprint 10)."
+  },
+  "moneyAmountWhole": "{amount}",
+  "@moneyAmountWhole": {
+    "description": "An amount of whole dollars, with no cents: \"$18\" (MvpMoney's rows and totals). Read through MoneyWords.amount, never on its own.",
+    "placeholders": {
+      "amount": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "name": "USD",
+          "symbol": "$",
+          "decimalDigits": 0
+        }
+      }
+    }
+  },
+  "moneyAmountCents": "{amount}",
+  "@moneyAmountCents": {
+    "description": "An amount with its cents: \"$96.00\", \"$12.50\" (MvpExpense's total and each share, Add expense's amount, and any amount with cents). Read through MoneyWords.",
+    "placeholders": {
+      "amount": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "name": "USD",
+          "symbol": "$",
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
   "homeEmptyTitle": "Nothing here yet",
   "@homeEmptyTitle": {
     "description": "Home's empty state until Sprint 1 fills it."
@@ -5412,6 +5446,178 @@
       "count": {
         "type": "int",
         "example": "3"
+      }
+    }
+  },
+  "pushExpenseNewTitle": "{title}",
+  "@pushExpenseNewTitle": {
+    "description": "Push, a new cost you're in (expense_new): the push's title, the event's title. Sent to everyone in the cost but the payer, right away (MvpExpenseNew: \"They're told right away.\"). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushExpenseNewBody": "{name} added {amount} for {note}. Your share is {share}.",
+  "@pushExpenseNewBody": {
+    "description": "Push, a new cost you're in: the payer's first name, the whole cost, what it was for and your share. send-push writes each amount from cents as the money screens do: $96 for whole dollars, $3.33 otherwise. No board draws it. Tapping it opens the expense. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "share": {
+        "type": "String",
+        "example": "$16"
+      }
+    }
+  },
+  "pushBalancePaidByDebtorTitle": "{name} paid you back",
+  "@pushBalancePaidByDebtorTitle": {
+    "description": "Push, marked paid by the person who owed you (balance_paid, side debtor): the push's title. Every unpaid share they had on your costs was marked at once (MvpSettlePaid: \"Jordan has been told.\"). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "pushBalancePaidByDebtorBody": "{name} marked the {amount} they owed you as paid.",
+  "@pushBalancePaidByDebtorBody": {
+    "description": "Push, marked paid by the person who owed you: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "pushBalancePaidByCreditorTitle": "{name} marked it paid",
+  "@pushBalancePaidByCreditorTitle": {
+    "description": "Push, the person you owed marked it paid (balance_paid, side creditor): the push's title. Every unpaid share you had on their costs was marked at once. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "pushBalancePaidByCreditorBody": "{name} marked the {amount} you owed them as paid.",
+  "@pushBalancePaidByCreditorBody": {
+    "description": "Push, the person you owed marked it paid: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "pushBalanceNudgeTitle": "{name} nudged you",
+  "@pushBalanceNudgeTitle": {
+    "description": "Push, a balance nudge from someone you owe (balance_nudge): the push's title. Once a day at most per person (MvpOwed: \"A nudge sends Sam one reminder.\"). Off with Settings' balance reminders switch. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "pushBalanceNudgeBody": "You owe {name} {amount}. Pay them back when you can.",
+  "@pushBalanceNudgeBody": {
+    "description": "Push, a balance nudge: who nudged and everything you owe them, at the moment of the nudge. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "inboxExpenseNew": "{name} added {amount} for {note} at {title}. Your share is {share}.",
+  "@inboxExpenseNew": {
+    "description": "Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "share": {
+        "type": "String",
+        "example": "$16"
+      }
+    }
+  },
+  "inboxBalancePaidByDebtor": "{name} marked the {amount} they owed you as paid.",
+  "@inboxBalancePaidByDebtor": {
+    "description": "Notifications: the person who owed you marked it paid (balance_paid, side debtor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "inboxBalancePaidByCreditor": "{name} marked the {amount} you owed them as paid.",
+  "@inboxBalancePaidByCreditor": {
+    "description": "Notifications: the person you owed marked it paid (balance_paid, side creditor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "inboxBalanceNudge": "{name} nudged you about the {amount} you owe them.",
+  "@inboxBalanceNudge": {
+    "description": "Notifications: a balance nudge (balance_nudge), the nudger's first name in bold. {amount} is written from amount_cents, what you owed them when they nudged. No board draws it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
       }
     }
   }

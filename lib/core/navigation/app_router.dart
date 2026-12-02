@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
+import '../../features/expense_form/expense_form_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/poll_form/start_poll_screen.dart';
@@ -180,6 +181,27 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           EditEventScreen(
             eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+          ),
+        ),
+      ),
+      // Add expense rises over the tab it was opened from, with no tab bar
+      // ("Add expense is a form with the tab bar hidden", Sprint 10).
+      // Opened from an event, the event's id comes in the query.
+      GoRoute(
+        path: AppRoutes.newExpensePattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          ExpenseFormScreen(
+            eventId: state.uri.queryParameters[AppRoutes.eventQuery],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.editExpensePattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          ExpenseFormScreen(
+            expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
           ),
         ),
       ),

@@ -196,6 +196,24 @@ abstract class AppLocalizations {
   /// **'Crew'**
   String get tabCrew;
 
+  /// The fourth tab's label (MvpMoney's tab bar; Sprint 10).
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get tabMoney;
+
+  /// An amount of whole dollars, with no cents: "$18" (MvpMoney's rows and totals). Read through MoneyWords.amount, never on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}'**
+  String moneyAmountWhole(double amount);
+
+  /// An amount with its cents: "$96.00", "$12.50" (MvpExpense's total and each share, Add expense's amount, and any amount with cents). Read through MoneyWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}'**
+  String moneyAmountCents(double amount);
+
   /// Home's empty state until Sprint 1 fills it.
   ///
   /// In en, this message translates to:
@@ -4929,6 +4947,89 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} new'**
   String chatCardNewLabel(int count);
+
+  /// Push, a new cost you're in (expense_new): the push's title, the event's title. Sent to everyone in the cost but the payer, right away (MvpExpenseNew: "They're told right away."). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushExpenseNewTitle(String title);
+
+  /// Push, a new cost you're in: the payer's first name, the whole cost, what it was for and your share. send-push writes each amount from cents as the money screens do: $96 for whole dollars, $3.33 otherwise. No board draws it. Tapping it opens the expense. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added {amount} for {note}. Your share is {share}.'**
+  String pushExpenseNewBody(
+    String name,
+    String amount,
+    String note,
+    String share,
+  );
+
+  /// Push, marked paid by the person who owed you (balance_paid, side debtor): the push's title. Every unpaid share they had on your costs was marked at once (MvpSettlePaid: "Jordan has been told."). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid you back'**
+  String pushBalancePaidByDebtorTitle(String name);
+
+  /// Push, marked paid by the person who owed you: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} they owed you as paid.'**
+  String pushBalancePaidByDebtorBody(String name, String amount);
+
+  /// Push, the person you owed marked it paid (balance_paid, side creditor): the push's title. Every unpaid share you had on their costs was marked at once. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked it paid'**
+  String pushBalancePaidByCreditorTitle(String name);
+
+  /// Push, the person you owed marked it paid: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} you owed them as paid.'**
+  String pushBalancePaidByCreditorBody(String name, String amount);
+
+  /// Push, a balance nudge from someone you owe (balance_nudge): the push's title. Once a day at most per person (MvpOwed: "A nudge sends Sam one reminder."). Off with Settings' balance reminders switch. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you'**
+  String pushBalanceNudgeTitle(String name);
+
+  /// Push, a balance nudge: who nudged and everything you owe them, at the moment of the nudge. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}. Pay them back when you can.'**
+  String pushBalanceNudgeBody(String name, String amount);
+
+  /// Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added {amount} for {note} at {title}. Your share is {share}.'**
+  String inboxExpenseNew(
+    String name,
+    String amount,
+    String note,
+    String title,
+    String share,
+  );
+
+  /// Notifications: the person who owed you marked it paid (balance_paid, side debtor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} they owed you as paid.'**
+  String inboxBalancePaidByDebtor(String name, String amount);
+
+  /// Notifications: the person you owed marked it paid (balance_paid, side creditor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} you owed them as paid.'**
+  String inboxBalancePaidByCreditor(String name, String amount);
+
+  /// Notifications: a balance nudge (balance_nudge), the nudger's first name in bold. {amount} is written from amount_cents, what you owed them when they nudged. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you about the {amount} you owe them.'**
+  String inboxBalanceNudge(String name, String amount);
 }
 
 class _AppLocalizationsDelegate

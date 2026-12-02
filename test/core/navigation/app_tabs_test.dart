@@ -100,11 +100,6 @@ void main() {
     final names =
         jsonDecode(File('docs/names.json').readAsStringSync())
             as Map<String, dynamic>;
-    // Money joins appTabs in its own sprint; then this line goes.
-    final planned = [
-      for (final tab in names['tabs'] as List)
-        if (tab != 'Money') tab as String,
-    ];
-    expect(shown, planned);
+    expect(shown, [for (final tab in names['tabs'] as List) tab as String]);
   });
 }

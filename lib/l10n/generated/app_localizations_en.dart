@@ -68,6 +68,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabCrew => 'Crew';
 
   @override
+  String get tabMoney => 'Money';
+
+  @override
+  String moneyAmountWhole(double amount) {
+    final intl.NumberFormat amountNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      name: 'USD',
+      symbol: '\$',
+      decimalDigits: 0,
+    );
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString';
+  }
+
+  @override
+  String moneyAmountCents(double amount) {
+    final intl.NumberFormat amountNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      name: 'USD',
+      symbol: '\$',
+      decimalDigits: 2,
+    );
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString';
+  }
+
+  @override
   String get homeEmptyTitle => 'Nothing here yet';
 
   @override
@@ -3544,5 +3573,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String chatCardNewLabel(int count) {
     return '$count new';
+  }
+
+  @override
+  String pushExpenseNewTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushExpenseNewBody(
+    String name,
+    String amount,
+    String note,
+    String share,
+  ) {
+    return '$name added $amount for $note. Your share is $share.';
+  }
+
+  @override
+  String pushBalancePaidByDebtorTitle(String name) {
+    return '$name paid you back';
+  }
+
+  @override
+  String pushBalancePaidByDebtorBody(String name, String amount) {
+    return '$name marked the $amount they owed you as paid.';
+  }
+
+  @override
+  String pushBalancePaidByCreditorTitle(String name) {
+    return '$name marked it paid';
+  }
+
+  @override
+  String pushBalancePaidByCreditorBody(String name, String amount) {
+    return '$name marked the $amount you owed them as paid.';
+  }
+
+  @override
+  String pushBalanceNudgeTitle(String name) {
+    return '$name nudged you';
+  }
+
+  @override
+  String pushBalanceNudgeBody(String name, String amount) {
+    return 'You owe $name $amount. Pay them back when you can.';
+  }
+
+  @override
+  String inboxExpenseNew(
+    String name,
+    String amount,
+    String note,
+    String title,
+    String share,
+  ) {
+    return '$name added $amount for $note at $title. Your share is $share.';
+  }
+
+  @override
+  String inboxBalancePaidByDebtor(String name, String amount) {
+    return '$name marked the $amount they owed you as paid.';
+  }
+
+  @override
+  String inboxBalancePaidByCreditor(String name, String amount) {
+    return '$name marked the $amount you owed them as paid.';
+  }
+
+  @override
+  String inboxBalanceNudge(String name, String amount) {
+    return '$name nudged you about the $amount you owe them.';
   }
 }

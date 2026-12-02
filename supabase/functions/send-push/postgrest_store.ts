@@ -50,7 +50,7 @@ export class PostgrestStore implements PushStore {
 
   prefs(userIds: string[]): Promise<Prefs[]> {
     return this.inList<Prefs>(
-      "notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages",
+      "notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages,balance_reminders",
       "user_id",
       userIds,
     );

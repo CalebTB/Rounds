@@ -24,6 +24,7 @@ export type Prefs = {
   event_reminders: boolean;
   rsvp_nudges: boolean;
   chat_messages: boolean;
+  balance_reminders: boolean;
 };
 
 /** What a push says. */
