@@ -55,6 +55,10 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
    The Firebase project, the Apple key and `send-push`'s deploy were done on Dec 2, and an iPhone has received a chat push.
 
+   **Held for later (Caleb, Dec 2):**
+   - Android: its Firebase app ID (`FIREBASE_APP_ID_ANDROID`) and an Android phone test.
+   - The domain and Resend for sign-in email. Supabase's built-in email only reaches the project's own team and sends a couple an hour, so both are needed before friends sign in with their own emails. The plan's start-by date for the domain is Jan 4.
+
    Before friends use the live build, change the test people's password on live, which the access audit calls weak and guessable.
 
    Sprint 10 · Money can start meanwhile. Its first tasks are at the end of Sprint 9's note.
