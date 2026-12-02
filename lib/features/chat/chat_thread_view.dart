@@ -66,8 +66,14 @@ class ChatThreadView extends StatefulWidget {
 class _ChatThreadViewState extends State<ChatThreadView> {
   /// Every row's key seen so far, and the ones that came in later, each
   /// with whether its room grows.
-  late final Set<String> _seen = {for (final row in widget.rows) row.key};
+  final _seen = <String>{};
   final _arrived = <String, bool>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _seen.addAll([for (final row in widget.rows) row.key]);
+  }
 
   @override
   void didUpdateWidget(ChatThreadView oldWidget) {

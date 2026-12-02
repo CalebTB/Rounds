@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import 'package:rounds/core/clock/clock_time.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
+import 'package:rounds/features/chat/chat_send_button.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/home/home_screen.dart';
 
@@ -166,8 +168,32 @@ Future<void> type(WidgetTester tester, String text) async {
   await tester.pump();
 }
 
-/// Taps Send and lets the send run.
-Future<void> tapSend(WidgetTester tester) async {
+/// Taps Send and lets the send run, unless [settle] is false.
+Future<void> tapSend(WidgetTester tester, {bool settle = true}) async {
   await tester.tap(inChat(find.bySemanticsLabel(strings.chatSend)));
-  await tester.pumpAndSettle();
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
+}
+
+/// Send as it shows now: null while it is off.
+VoidCallback? sendAction(WidgetTester tester) =>
+    tester.widget<ChatSendButton>(inChat(find.byType(ChatSendButton))).onSend;
+
+/// Records every haptic the app asks for.
+List<String> recordHaptics(WidgetTester tester) {
+  final haptics = <String>[];
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'HapticFeedback.vibrate') {
+      haptics.add(call.arguments as String);
+    }
+    return null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
+  return haptics;
 }
