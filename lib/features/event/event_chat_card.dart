@@ -24,7 +24,8 @@ import 'event_tab.dart';
 ///
 /// Senders are named from the group's members, as the rest of the page
 /// names them; your own message reads "You", and a grey line its own
-/// words. With no messages it says "No messages yet".
+/// words. With no messages it says "No messages yet", wrapping at a large
+/// text size rather than cut.
 ///
 /// It reads its own summary (`chatSummaryProvider`). While that loads its
 /// line is a skeleton, after the quiet wait; if it can't load, the card
@@ -82,7 +83,11 @@ class EventChatCard extends ConsumerWidget {
                     if (unread > 0) _NewCount(count: unread),
                   ],
                 ),
-                if (line != null)
+                // A message is cut to one line; "No messages yet" says
+                // where the chat stands, so it wraps rather than be cut.
+                if (line != null && shown?.last == null)
+                  Text(line, style: lineStyle)
+                else if (line != null)
                   OneLineText(line, style: lineStyle)
                 else if (shown == null && !summary.hasError)
                   QuietStart(

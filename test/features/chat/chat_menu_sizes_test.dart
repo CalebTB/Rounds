@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
-import 'package:rounds/core/widgets/widgets.dart';
 
 import '../../support/app_harness.dart'
     show largestPhone, phoneTextScales, smallestPhone;
