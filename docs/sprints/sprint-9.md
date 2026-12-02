@@ -178,7 +178,7 @@ Every one is in `docs/names.json`.
   - `send-push` claimed the row 0.2 seconds after the post and answered 200;
   - the push read "Game night" and "Jordan: I can bring the cards. Who is in?".
 
-  Not yet tried on a phone: mute, tapping the push, and Android, which needs `FIREBASE_APP_ID_ANDROID`.
+  A second push, tapped on the lock screen, opened the app on Game night's chat. Not yet tried on a phone: mute, and Android, which needs `FIREBASE_APP_ID_ANDROID`.
 - **`send-push`'s tests have never run under Deno,** and Sprint 9's changes to them weren't run at all. Deno isn't installed here.
 - **Realtime's join signal comes slightly before inserts are delivered.** A message sent in that first moment is caught on the next signal. The first channel after a reset needed about 4 seconds locally. Phone step 1 checks the real feel.
 - **The fake chat repository keeps no per-person reports or blocks,** and never deletes on a cancel or the clear. Those are proved by the database and local-stack tests, not the phone tests.
