@@ -51,9 +51,13 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   int _reads = 0;
   bool _opened = false;
 
-  /// Set once the opening mark has been tried: when the chat was read
-  /// before it, and whether that is known.
-  ({bool known, DateTime? at})? _readBefore;
+  /// The one opening mark, started by the first read: when the chat was
+  /// read before this visit, and whether that is known. Every read until
+  /// one lands waits on this same mark, so a read started meanwhile, by
+  /// the live channel's join signal say, never marks the chat read a
+  /// second time and takes the New line's place from it (Sprint 9's
+  /// phone finding 4).
+  Future<({bool known, DateTime? at})>? _opening;
   String? _firstUnreadId;
 
   @override
@@ -181,9 +185,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       opening
           ? repository.summary(eventId).then((summary) => summary.muted)
           : Future.value(state.thread!.muted),
-      _readBefore == null
-          ? _markOpening(repository)
-          : Future.value(_readBefore!),
+      _opening ??= _markOpening(repository),
     ).wait;
     if (read != _reads || !ref.mounted) return null;
     if (!_opened) {
@@ -210,14 +212,11 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   Future<({bool known, DateTime? at})> _markOpening(
     ChatRepository repository,
   ) async {
-    ({bool known, DateTime? at}) before;
     try {
-      before = (known: true, at: await repository.markRead(eventId));
+      return (known: true, at: await repository.markRead(eventId));
     } on ChatFailure {
-      before = (known: false, at: null);
+      return (known: false, at: null);
     }
-    _readBefore = before;
-    return before;
   }
 
   Future<void> _markRead(ChatRepository repository) async {

@@ -24,7 +24,12 @@ import 'fake_clock.dart';
 /// [changes] is heard only when the test, or a write, announces it:
 /// [announce] for a message in one event, [announceDelete] for a delete,
 /// which reaches every listener, as Realtime's unfiltered deletes do.
-/// [listening] says which events are heard now.
+/// [listening] says which events are heard now. With [signalsOnJoin] each
+/// listener also hears one change as it joins, as the real channel does
+/// (`SupabaseChatChanges`).
+///
+/// [markReadHold] and [messagesHold] hold just [markRead] or just
+/// [messages], so a test can land them in either order.
 class FakeChatRepository implements ChatRepository {
   FakeChatRepository({
     String? callerId,
@@ -63,6 +68,13 @@ class FakeChatRepository implements ChatRepository {
   ChatFailure? readFailure;
   ChatFailure? summaryFailure;
   Completer<void>? hold;
+  Completer<void>? markReadHold;
+  Completer<void>? messagesHold;
+
+  /// Whether [changes] fires once as each listener joins, as Realtime's
+  /// channel does when it subscribes, the first time and after a lost
+  /// connection.
+  bool signalsOnJoin = false;
 
   final sends = <({String eventId, String clientId, String body})>[];
   final deletes = <String>[];
@@ -131,6 +143,7 @@ class FakeChatRepository implements ChatRepository {
   @override
   Future<List<ChatMessage>> messages(String eventId) async {
     messageReads++;
+    await messagesHold?.future;
     await _check(messagesFailure);
     return messagesIn(eventId);
   }
@@ -211,6 +224,7 @@ class FakeChatRepository implements ChatRepository {
   @override
   Future<DateTime?> markRead(String eventId) async {
     reads.add(eventId);
+    await markReadHold?.future;
     await _check(readFailure);
     final before = readAt[eventId];
     readAt[eventId] = _now().toUtc();
@@ -253,6 +267,11 @@ class FakeChatRepository implements ChatRepository {
         heard = _announced.stream
             .where((id) => id == null || id == eventId)
             .listen((_) => out.add(null));
+        if (signalsOnJoin) {
+          scheduleMicrotask(() {
+            if (!out.isClosed) out.add(null);
+          });
+        }
       },
       onCancel: () async {
         listening.remove(eventId);
