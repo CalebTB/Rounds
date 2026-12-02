@@ -185,6 +185,11 @@ Every one is in `docs/names.json`.
    - The fix: keep the thread when a re-read fails, and keep a copy on the phone so an offline open still shows the messages and the box.
    - The server's side, a resend posting once, is proven.
 6. **Drop "Chat clears in N days" from the past event page** (Caleb, Dec 2). The chat's own notice already says it. This reverses decision 25.
+7. **"See all" on Home's Coming up switches to Events with no motion.** Motion 9 has a tab switch crossfade the screen with the rows rising (`TabCrossfade`). See all must look like tapping Events in the tab bar.
+8. **Birthdays within a month** (Caleb, Dec 2), a change to Sprint 8's plan:
+   - the Events tab's Upcoming shows birthdays in the next 30 days, by date, with the sunny birthday tile and no RSVP;
+   - Home's Coming up shows its birthday row only when a birthday is within 30 days. It showed "in 103 days" before;
+   - Crew's Birthdays still shows the next three, however far.
 
 - **A chat push reached a real iPhone on Dec 2,** the app's first real push. Jordan posted in Miners' Game night on live, and the push landed on Caleb's locked iPhone, signed in as Sam:
   - `send-push` claimed the row 0.2 seconds after the post and answered 200;
