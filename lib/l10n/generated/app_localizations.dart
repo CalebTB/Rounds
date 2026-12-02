@@ -214,6 +214,299 @@ abstract class AppLocalizations {
   /// **'{amount}'**
   String moneyAmountCents(double amount);
 
+  /// Settle up: the line under the person's circle, over the amount (MvpSettle: “You owe Jordan”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name}'**
+  String settleYouOwe(String name);
+
+  /// Settle up and Owed to you: a share's second line, the event, the whole cost and how many it is split between (MvpSettle: “Cabin weekend · $108 split 6 ways”; MvpOwed). {total} is written through MoneyWords. A cost split one way has no “split”. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{event} · {total}} other{{event} · {total} split {count} ways}}'**
+  String settleItemLine(int count, String event, String total);
+
+  /// Settle up: the heading over the pay-link rows (MvpSettle: “Pay Jordan with”). Shown uppercase. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name} with'**
+  String settlePayWith(String name);
+
+  /// The pay-link row's name for Venmo (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Venmo'**
+  String get settlePayVenmo;
+
+  /// The pay-link row's name for Cash App (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash App'**
+  String get settlePayCashApp;
+
+  /// The pay-link row's name for Zelle (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Zelle'**
+  String get settlePayZelle;
+
+  /// The letter on Venmo's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'V'**
+  String get settlePayVenmoMark;
+
+  /// The sign on Cash App's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'\$'**
+  String get settlePayCashAppMark;
+
+  /// The letter on Zelle's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Z'**
+  String get settlePayZelleMark;
+
+  /// The small button on a Venmo or Cash App row: opens it with the person and amount filled in (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get settlePayOpen;
+
+  /// The small button on the Zelle row: copies the handle (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get settlePayCopy;
+
+  /// The problem toast when the phone couldn't open a Venmo or Cash App link; Retry opens it again. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open {payApp}. Try again.'**
+  String settlePayOpenFailed(String payApp);
+
+  /// The one line in place of the pay-link rows when the person gave none (MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'No pay links yet'**
+  String get settleNoPayLinks;
+
+  /// Under “No pay links yet” (MvpMemberNoPay: “Alex can add them in their profile.”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can add them in their profile.'**
+  String settleNoPayLinksDetail(String name);
+
+  /// The toast once Zelle's handle is copied on Settle up (MvpSettleZelle). {amount} is written through MoneyWords. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Send {name} {amount} from your bank app.'**
+  String settleZelleCopied(String name, String amount);
+
+  /// The toast once Zelle's handle is copied where no amount is owed, as on a member's profile. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get settleZelleCopiedPlain;
+
+  /// Settle up's and Owed to you's button that marks every unpaid share on that side paid (MvpSettle, MvpOwed). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get settleMarkPaid;
+
+  /// Mark as paid while it works, once it is slow, with the loader (Motion 6 · Mark as paid: “The button takes the loader if it's slow”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking as paid'**
+  String get settleMarkingPaid;
+
+  /// Settle up: the line under Mark as paid when the person gave Venmo and Cash App (MvpSettle). {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Venmo and Cash App open with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.'**
+  String settleCaptionBoth(String amount, String name, String app);
+
+  /// Settle up: the line under Mark as paid when the person gave only one of Venmo and Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{payApp} opens with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.'**
+  String settleCaptionOne(
+    String payApp,
+    String amount,
+    String name,
+    String app,
+  );
+
+  /// Settle up: the line under Mark as paid when the person gave neither Venmo nor Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name} your own way, then mark it paid so they know. {app} never touches the money.'**
+  String settleCaptionNone(String name, String app);
+
+  /// The Paid state's heading once nothing is owed either way (MvpSettlePaid), from Settle up or Owed to you. Also when nothing was left to mark. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} are all square'**
+  String settlePaidTitle(String name);
+
+  /// The Paid state's heading from Settle up when they still owe you on another cost, so the two aren't all square. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You don’t owe {name} anything now'**
+  String settlePaidStillOwedTitle(String name);
+
+  /// Settle up's Paid state, under the heading (MvpSettlePaid: “$18 for Cabin weekend, marked paid just now. Jordan has been told.”). {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for {events}, marked paid just now. {name} has been told.'**
+  String settlePaidLine(String amount, String events, String name);
+
+  /// Two events in the Paid line: “Cabin weekend and Pizza night”. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String settlePaidEventsTwo(String first, String second);
+
+  /// Three events or more in the Paid line: “$40 for 3 events”. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} events'**
+  String settlePaidEventsMore(int count);
+
+  /// The Paid state's main button: back to where Settle up was opened from (MvpSettlePaid). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get settleDone;
+
+  /// The Paid state's second button: puts the shares back as they were (MvpSettlePaid). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get settleUndo;
+
+  /// Undo while it works, once it is slow, with the loader. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Undoing'**
+  String get settleUndoing;
+
+  /// Settle up when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to pay {name}. It was marked paid already.'**
+  String settleNothingLine(String name);
+
+  /// The problem toast when Mark as paid didn't get through; Retry marks it again. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t mark it paid. Check your connection and try again.'**
+  String get settleMarkFailed;
+
+  /// The problem toast when Undo didn't get through; Retry undoes it again. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t undo. Check your connection and try again.'**
+  String get settleUndoFailed;
+
+  /// The toast when Undo is refused because the shares changed since. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'That changed on another phone, so it can’t be undone.'**
+  String get settleUndoStale;
+
+  /// Settle up's one-line offline banner, at its end: Open, Copy and Mark as paid are off (Caleb, Dec 1). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when you’re back'**
+  String get settleOfflineDetail;
+
+  /// Settle up's error state heading when its first load failed. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load what you owe'**
+  String get settleLoadFailedTitle;
+
+  /// Settle up's and Owed to you's error state line. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get settleLoadFailedMessage;
+
+  /// The note sent with a Venmo link when it pays several costs at once: each cost's note, in turn (“Cabin + groceries, Pizza”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {rest}'**
+  String settlePayNoteJoin(String first, String rest);
+
+  /// Owed to you: the line under the person's circle, over the amount (MvpOwed: “Sam owes you”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you'**
+  String owedOwesYou(String name);
+
+  /// Owed to you's wide Nudge (MvpOwed: “Nudge Sam”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge {name}'**
+  String owedNudge(String name);
+
+  /// The wide Nudge while it sends, with the loader. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging {name}'**
+  String owedNudging(String name);
+
+  /// The wide Nudge once sent, quiet and disabled for a day (MvpOwedNudged). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get owedNudgedToday;
+
+  /// The toast once a nudge landed (MvpOwedNudged: “Nudge sent to Sam”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge sent to {name}'**
+  String owedNudgeSent(String name);
+
+  /// Owed to you: the line under its buttons (MvpOwed, MvpOwedNudged). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge sends {name} one reminder. You can nudge again tomorrow. Mark it paid if {name} already paid you.'**
+  String owedCaption(String name);
+
+  /// The Paid state's heading from Owed to you when you still owe them on another cost, so the two aren't all square. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} doesn’t owe you anything now'**
+  String owedPaidTitleStillOwed(String name);
+
+  /// Owed to you's Paid state, under the heading: MvpSettlePaid's line, worded for what they owed you. {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {name} for {events}, marked paid just now. {name} has been told.'**
+  String owedPaidLine(String amount, String name, String events);
+
+  /// Owed to you when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left for {name} to pay you. It was marked paid already.'**
+  String owedNothingLine(String name);
+
+  /// Owed to you's one-line offline banner, at its end: Nudge and Mark as paid are off (Caleb, Dec 1). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge when you’re back'**
+  String get owedOfflineDetail;
+
+  /// Owed to you's error state heading when its first load failed. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load what you’re owed'**
+  String get owedLoadFailedTitle;
+
   /// Home's empty state until Sprint 1 fills it.
   ///
   /// In en, this message translates to:

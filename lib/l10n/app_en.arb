@@ -126,6 +126,398 @@
       }
     }
   },
+  "settleYouOwe": "You owe {name}",
+  "@settleYouOwe": {
+    "description": "Settle up: the line under the person's circle, over the amount (MvpSettle: “You owe Jordan”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settleItemLine": "{count, plural, =1{{event} · {total}} other{{event} · {total} split {count} ways}}",
+  "@settleItemLine": {
+    "description": "Settle up and Owed to you: a share's second line, the event, the whole cost and how many it is split between (MvpSettle: “Cabin weekend · $108 split 6 ways”; MvpOwed). {total} is written through MoneyWords. A cost split one way has no “split”. Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      },
+      "event": {
+        "type": "String",
+        "example": "Cabin weekend"
+      },
+      "total": {
+        "type": "String",
+        "example": "$108"
+      }
+    }
+  },
+  "settlePayWith": "Pay {name} with",
+  "@settlePayWith": {
+    "description": "Settle up: the heading over the pay-link rows (MvpSettle: “Pay Jordan with”). Shown uppercase. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePayVenmo": "Venmo",
+  "@settlePayVenmo": {
+    "description": "The pay-link row's name for Venmo (MvpSettle). Sprint 10."
+  },
+  "settlePayCashApp": "Cash App",
+  "@settlePayCashApp": {
+    "description": "The pay-link row's name for Cash App (MvpSettle). Sprint 10."
+  },
+  "settlePayZelle": "Zelle",
+  "@settlePayZelle": {
+    "description": "The pay-link row's name for Zelle (MvpSettle). Sprint 10."
+  },
+  "settlePayVenmoMark": "V",
+  "@settlePayVenmoMark": {
+    "description": "The letter on Venmo's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10."
+  },
+  "settlePayCashAppMark": "$",
+  "@settlePayCashAppMark": {
+    "description": "The sign on Cash App's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10."
+  },
+  "settlePayZelleMark": "Z",
+  "@settlePayZelleMark": {
+    "description": "The letter on Zelle's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10."
+  },
+  "settlePayOpen": "Open",
+  "@settlePayOpen": {
+    "description": "The small button on a Venmo or Cash App row: opens it with the person and amount filled in (MvpSettle). Sprint 10."
+  },
+  "settlePayCopy": "Copy",
+  "@settlePayCopy": {
+    "description": "The small button on the Zelle row: copies the handle (MvpSettle). Sprint 10."
+  },
+  "settlePayOpenFailed": "Couldn’t open {payApp}. Try again.",
+  "@settlePayOpenFailed": {
+    "description": "The problem toast when the phone couldn't open a Venmo or Cash App link; Retry opens it again. No board words it. Sprint 10.",
+    "placeholders": {
+      "payApp": {
+        "type": "String",
+        "example": "Venmo"
+      }
+    }
+  },
+  "settleNoPayLinks": "No pay links yet",
+  "@settleNoPayLinks": {
+    "description": "The one line in place of the pay-link rows when the person gave none (MvpMemberNoPay). Sprint 10."
+  },
+  "settleNoPayLinksDetail": "{name} can add them in their profile.",
+  "@settleNoPayLinksDetail": {
+    "description": "Under “No pay links yet” (MvpMemberNoPay: “Alex can add them in their profile.”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "settleZelleCopied": "Copied. Send {name} {amount} from your bank app.",
+  "@settleZelleCopied": {
+    "description": "The toast once Zelle's handle is copied on Settle up (MvpSettleZelle). {amount} is written through MoneyWords. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "settleZelleCopiedPlain": "Copied",
+  "@settleZelleCopiedPlain": {
+    "description": "The toast once Zelle's handle is copied where no amount is owed, as on a member's profile. No board words it. Sprint 10."
+  },
+  "settleMarkPaid": "Mark as paid",
+  "@settleMarkPaid": {
+    "description": "Settle up's and Owed to you's button that marks every unpaid share on that side paid (MvpSettle, MvpOwed). Sprint 10."
+  },
+  "settleMarkingPaid": "Marking as paid",
+  "@settleMarkingPaid": {
+    "description": "Mark as paid while it works, once it is slow, with the loader (Motion 6 · Mark as paid: “The button takes the loader if it's slow”). Sprint 10."
+  },
+  "settleCaptionBoth": "Venmo and Cash App open with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.",
+  "@settleCaptionBoth": {
+    "description": "Settle up: the line under Mark as paid when the person gave Venmo and Cash App (MvpSettle). {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settleCaptionOne": "{payApp} opens with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.",
+  "@settleCaptionOne": {
+    "description": "Settle up: the line under Mark as paid when the person gave only one of Venmo and Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "payApp": {
+        "type": "String",
+        "example": "Venmo"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settleCaptionNone": "Pay {name} your own way, then mark it paid so they know. {app} never touches the money.",
+  "@settleCaptionNone": {
+    "description": "Settle up: the line under Mark as paid when the person gave neither Venmo nor Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settlePaidTitle": "You and {name} are all square",
+  "@settlePaidTitle": {
+    "description": "The Paid state's heading once nothing is owed either way (MvpSettlePaid), from Settle up or Owed to you. Also when nothing was left to mark. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePaidStillOwedTitle": "You don’t owe {name} anything now",
+  "@settlePaidStillOwedTitle": {
+    "description": "The Paid state's heading from Settle up when they still owe you on another cost, so the two aren't all square. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePaidLine": "{amount} for {events}, marked paid just now. {name} has been told.",
+  "@settlePaidLine": {
+    "description": "Settle up's Paid state, under the heading (MvpSettlePaid: “$18 for Cabin weekend, marked paid just now. Jordan has been told.”). {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "events": {
+        "type": "String",
+        "example": "Cabin weekend"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePaidEventsTwo": "{first} and {second}",
+  "@settlePaidEventsTwo": {
+    "description": "Two events in the Paid line: “Cabin weekend and Pizza night”. Sprint 10.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Cabin weekend"
+      },
+      "second": {
+        "type": "String",
+        "example": "Pizza night"
+      }
+    }
+  },
+  "settlePaidEventsMore": "{count} events",
+  "@settlePaidEventsMore": {
+    "description": "Three events or more in the Paid line: “$40 for 3 events”. Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "settleDone": "Done",
+  "@settleDone": {
+    "description": "The Paid state's main button: back to where Settle up was opened from (MvpSettlePaid). Sprint 10."
+  },
+  "settleUndo": "Undo",
+  "@settleUndo": {
+    "description": "The Paid state's second button: puts the shares back as they were (MvpSettlePaid). Sprint 10."
+  },
+  "settleUndoing": "Undoing",
+  "@settleUndoing": {
+    "description": "Undo while it works, once it is slow, with the loader. No board words it. Sprint 10."
+  },
+  "settleNothingLine": "Nothing left to pay {name}. It was marked paid already.",
+  "@settleNothingLine": {
+    "description": "Settle up when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settleMarkFailed": "Couldn’t mark it paid. Check your connection and try again.",
+  "@settleMarkFailed": {
+    "description": "The problem toast when Mark as paid didn't get through; Retry marks it again. No board words it. Sprint 10."
+  },
+  "settleUndoFailed": "Couldn’t undo. Check your connection and try again.",
+  "@settleUndoFailed": {
+    "description": "The problem toast when Undo didn't get through; Retry undoes it again. No board words it. Sprint 10."
+  },
+  "settleOfflineDetail": "Pay when you’re back",
+  "@settleOfflineDetail": {
+    "description": "Settle up's one-line offline banner, at its end: Open, Copy and Mark as paid are off (Caleb, Dec 1). Sprint 10."
+  },
+  "settleLoadFailedTitle": "Couldn’t load what you owe",
+  "@settleLoadFailedTitle": {
+    "description": "Settle up's error state heading when its first load failed. Sprint 10."
+  },
+  "settleLoadFailedMessage": "Check your connection and try again.",
+  "@settleLoadFailedMessage": {
+    "description": "Settle up's and Owed to you's error state line. Sprint 10."
+  },
+  "settlePayNoteJoin": "{first}, {rest}",
+  "@settlePayNoteJoin": {
+    "description": "The note sent with a Venmo link when it pays several costs at once: each cost's note, in turn (“Cabin + groceries, Pizza”). Sprint 10.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Cabin + groceries"
+      },
+      "rest": {
+        "type": "String",
+        "example": "Pizza"
+      }
+    }
+  },
+  "owedOwesYou": "{name} owes you",
+  "@owedOwesYou": {
+    "description": "Owed to you: the line under the person's circle, over the amount (MvpOwed: “Sam owes you”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedNudge": "Nudge {name}",
+  "@owedNudge": {
+    "description": "Owed to you's wide Nudge (MvpOwed: “Nudge Sam”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedNudging": "Nudging {name}",
+  "@owedNudging": {
+    "description": "The wide Nudge while it sends, with the loader. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedNudgedToday": "Nudged today",
+  "@owedNudgedToday": {
+    "description": "The wide Nudge once sent, quiet and disabled for a day (MvpOwedNudged). Sprint 10."
+  },
+  "owedNudgeSent": "Nudge sent to {name}",
+  "@owedNudgeSent": {
+    "description": "The toast once a nudge landed (MvpOwedNudged: “Nudge sent to Sam”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedCaption": "A nudge sends {name} one reminder. You can nudge again tomorrow. Mark it paid if {name} already paid you.",
+  "@owedCaption": {
+    "description": "Owed to you: the line under its buttons (MvpOwed, MvpOwedNudged). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedPaidTitleStillOwed": "{name} doesn’t owe you anything now",
+  "@owedPaidTitleStillOwed": {
+    "description": "The Paid state's heading from Owed to you when you still owe them on another cost, so the two aren't all square. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedPaidLine": "{amount} from {name} for {events}, marked paid just now. {name} has been told.",
+  "@owedPaidLine": {
+    "description": "Owed to you's Paid state, under the heading: MvpSettlePaid's line, worded for what they owed you. {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "events": {
+        "type": "String",
+        "example": "Pizza night"
+      }
+    }
+  },
+  "owedNothingLine": "Nothing left for {name} to pay you. It was marked paid already.",
+  "@owedNothingLine": {
+    "description": "Owed to you when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedOfflineDetail": "Nudge when you’re back",
+  "@owedOfflineDetail": {
+    "description": "Owed to you's one-line offline banner, at its end: Nudge and Mark as paid are off (Caleb, Dec 1). Sprint 10."
+  },
+  "owedLoadFailedTitle": "Couldn’t load what you’re owed",
+  "@owedLoadFailedTitle": {
+    "description": "Owed to you's error state heading when its first load failed. Sprint 10."
+  },
   "homeEmptyTitle": "Nothing here yet",
   "@homeEmptyTitle": {
     "description": "Home's empty state until Sprint 1 fills it."

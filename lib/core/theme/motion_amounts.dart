@@ -195,4 +195,13 @@ abstract final class MotionAmounts {
 
   /// …at this share of its pop (60%).
   static const double bellDotPopPeakAt = 0.6;
+
+  /// Marked paid, the two circles slide together, each from `avatar-lg`
+  /// out, in from clear by this share of their glide… (Motion 6 · Mark as
+  /// paid, `mMeetL` and `mMeetR`: `opacity: 1` at 25%)
+  static const double paidCirclesShownBy = 0.25;
+
+  /// …meeting at this share, and fading out after it as the mint tick
+  /// pops where they meet (`transform: none` at 80%, `opacity: 0` at 100%).
+  static const double paidCirclesMeetAt = 0.8;
 }
