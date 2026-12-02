@@ -209,4 +209,34 @@ abstract final class ComponentAmounts {
   /// (MvpManage, `box-shadow: 0 0 0 3px var(--bg)`). The other rings are
   /// `Hairlines.ring`, 2.
   static const double cameraBadgeRing = 3;
+
+  /// A chat bubble, with its name line or time, is at most this share of
+  /// the thread's width (MvpChat, `max-width: 76%`).
+  static const double chatBubbleMaxShare = 0.76;
+
+  /// The clock before chat's notice and the bell-off before its Muted
+  /// pill, in points (MvpChat and MvpChatMuted, `width="14"`). The icon
+  /// tokens start at `icon-sm`, 18.
+  static const double chatNoticeIcon = 14;
+
+  /// The clock before "Waiting to send" and the alert before "Not sent.
+  /// Tap to retry.", in points (MvpChatOffline and MvpChatFailed,
+  /// `width="12"`).
+  static const double chatStatusIcon = 12;
+
+  /// The flag in a reported message's place, in points (MvpChatReported,
+  /// `width="16"`).
+  static const double chatReportedIcon = 16;
+
+  /// The arrow on chat's Send button, in points (MvpChat, `width="20"`),
+  /// between `icon-sm` and `icon-md`.
+  static const double chatSendIcon = 20;
+
+  /// Chat's message box grows with what is typed to this many lines, then
+  /// scrolls ("a few lines"; no board draws a long draft)…
+  static const int chatBoxMaxLines = 5;
+
+  /// …and never past this share of the room the chat has, so at the
+  /// largest text with the keyboard up the thread keeps room above it.
+  static const double chatBoxMaxShare = 1 / 3;
 }

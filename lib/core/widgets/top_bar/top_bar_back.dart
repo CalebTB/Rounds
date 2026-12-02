@@ -7,19 +7,28 @@ import '../icons/app_icons.dart';
 import '../motion/pressable.dart';
 
 /// The back button of a pushed screen: the chevron and the parent's name
-/// in `headline`. When the name would not fit, the chevron shows alone
-/// (TopBar README).
+/// in `headline`, or in [nameStyle] where a board draws it otherwise
+/// (Event chat's `body`, MvpChat). When the name would not fit, the
+/// chevron shows alone (TopBar README).
 class TopBarBack extends StatelessWidget {
-  const TopBarBack({super.key, required this.parent, required this.onBack});
+  const TopBarBack({
+    super.key,
+    required this.parent,
+    required this.onBack,
+    this.nameStyle,
+  });
 
   /// The parent screen's title.
   final String parent;
   final VoidCallback onBack;
 
+  /// The name's style: `headline` unless given.
+  final TextStyle? nameStyle;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final style = AppTextStyles.headline.copyWith(color: c.text);
+    final style = (nameStyle ?? AppTextStyles.headline).copyWith(color: c.text);
     return LayoutBuilder(
       builder: (context, constraints) {
         final showName = _nameFits(context, style, constraints.maxWidth);

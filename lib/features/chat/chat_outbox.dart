@@ -9,6 +9,7 @@ class ChatOutboxEntry {
   const ChatOutboxEntry({
     required this.clientId,
     required this.eventId,
+    required this.authorId,
     required this.body,
     required this.createdAt,
     this.failed = false,
@@ -20,6 +21,11 @@ class ChatOutboxEntry {
   final String clientId;
 
   final String eventId;
+
+  /// Who typed it: the person signed in then. Only their own entries are
+  /// sent, so "Sign in as" switching people on one phone never sends one
+  /// person's message as another's.
+  final String authorId;
 
   /// The text as typed.
   final String body;
@@ -34,6 +40,7 @@ class ChatOutboxEntry {
   ChatOutboxEntry withFailed(bool failed) => ChatOutboxEntry(
     clientId: clientId,
     eventId: eventId,
+    authorId: authorId,
     body: body,
     createdAt: createdAt,
     failed: failed,
@@ -43,6 +50,7 @@ class ChatOutboxEntry {
   Map<String, Object?> toJson() => {
     'client_id': clientId,
     'event_id': eventId,
+    'author_id': authorId,
     'body': body,
     'created_at': createdAt.toUtc().toIso8601String(),
     'failed': failed,
@@ -54,6 +62,7 @@ class ChatOutboxEntry {
       ChatOutboxEntry(
         clientId: json['client_id'] as String,
         eventId: json['event_id'] as String,
+        authorId: json['author_id'] as String,
         body: json['body'] as String,
         createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
         failed: json['failed'] as bool? ?? false,
@@ -64,12 +73,14 @@ class ChatOutboxEntry {
       other is ChatOutboxEntry &&
       other.clientId == clientId &&
       other.eventId == eventId &&
+      other.authorId == authorId &&
       other.body == body &&
       other.createdAt == createdAt &&
       other.failed == failed;
 
   @override
-  int get hashCode => Object.hash(clientId, eventId, body, createdAt, failed);
+  int get hashCode =>
+      Object.hash(clientId, eventId, authorId, body, createdAt, failed);
 
   @override
   String toString() =>
