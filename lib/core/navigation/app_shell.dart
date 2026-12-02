@@ -10,11 +10,14 @@ import '../widgets/widgets.dart';
 import 'app_tabs.dart';
 import 'tab_bar_arrival.dart';
 import 'tab_scroll.dart';
+import 'tab_switch.dart';
 
 /// The tabs' frame: the current tab's screen, toasts above the tab bar,
 /// and the tab bar built from [appTabs]. While it shows, a removal on
 /// another phone is heard live (`LiveMembership`), and chat messages
 /// typed offline go out when the phone is back (`ChatOutboxSending`).
+/// A screen inside the tabs that sends you to another tab, as Home's See
+/// all does, switches through the tab bar's own path (`TabSwitch`).
 ///
 /// On the first Home after starting or joining a group the tab bar slides
 /// up (Motion 23). The shell reads that before Home is built, because Home
@@ -44,7 +47,11 @@ class _AppShellState extends ConsumerState<AppShell> {
     final shell = widget.shell;
     return Scaffold(
       body: LiveMembership(
-        child: ChatOutboxSending(child: ToastHost(child: shell)),
+        child: ChatOutboxSending(
+          child: ToastHost(
+            child: TabSwitch(select: _select, child: shell),
+          ),
+        ),
       ),
       bottomNavigationBar: TabBarArrival(
         arriving: _arriving,
@@ -58,7 +65,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               ),
           ],
           currentIndex: shell.currentIndex,
-          onSelected: _select,
+          onSelected: (index) => _select(index),
         ),
       ),
     );
@@ -69,15 +76,19 @@ class _AppShellState extends ConsumerState<AppShell> {
   /// screens above the root, and a page an event card opened over it
   /// (Motion 14's `CardOpenRoute`), which sits on the tab's navigator
   /// outside the router.
-  void _select(int index) {
+  ///
+  /// With [toRoot] another tab lands on its root screen the same way, as
+  /// See all lands on Events' list (`TabSwitch`); its list keeps its place.
+  void _select(int index, {bool toRoot = false}) {
     final shell = widget.shell;
     final again = index == shell.currentIndex;
-    if (again) {
+    final reset = again || toRoot;
+    if (reset) {
       shell.route.branches[index].navigatorKey.currentState?.popUntil(
         (route) => route.settings is Page,
       );
     }
-    shell.goBranch(index, initialLocation: again);
+    shell.goBranch(index, initialLocation: reset);
     if (!again) return;
     scrollTabToTop(
       ref.read(tabScrollProvider(appTabs[index].path)),
