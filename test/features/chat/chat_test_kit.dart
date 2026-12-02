@@ -24,6 +24,7 @@ import '../../support/fake_events_repository.dart';
 import '../../support/fake_id_maker.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_online_status.dart';
+import '../../support/fake_pushes.dart';
 import '../../support/fake_time_zone.dart';
 
 final sam = testPeople[0];
@@ -77,6 +78,10 @@ class ChatWorld {
   final online = FakeOnlineStatus();
   final limits = FakeLimitsRepository();
 
+  /// The phone's push service, when a test needs pushes to arrive; none
+  /// otherwise, as before Firebase.
+  FakePushMessages? pushes;
+
   /// Friendsgiving, Jordan's, Sat, Nov 28 at 5 PM in Central.
   String friendsgiving({
     String? id,
@@ -124,6 +129,7 @@ class ChatWorld {
     clock: clock,
     timeZone: zone,
     ids: ids,
+    pushMessages: pushes,
     phone: phone,
     textScale: textScale,
   );
