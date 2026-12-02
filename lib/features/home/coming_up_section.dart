@@ -41,7 +41,8 @@ class ComingUpSection extends ConsumerWidget {
   /// In the order they happen; not empty when there is no [birthday].
   final List<EventSummary> events;
 
-  /// The group's next birthday, yours included (`upcomingBirthdays`).
+  /// The group's next birthday, yours included, when it is within 30 days
+  /// (`birthdaysSoon`).
   final UpcomingBirthday? birthday;
   final CrewGroup crew;
   final String personId;

@@ -226,10 +226,11 @@ void main() {
     expect(comingUpOrder(tester), ['birthday']);
   });
 
-  testWidgets('a birthday after the shown events, however far, still shows '
-      'last; never a year', (tester) async {
-    // Sam, Jan 10, is the next of the test people's own birthdays.
-    final world = birthdayWorld();
+  testWidgets('a birthday 30 days away still shows, last; never a year', (
+    tester,
+  ) async {
+    // Nov 28 and 30 days is Dec 28.
+    final world = birthdayWorld(born: {jordan: december(28)});
     await pumpHome(tester, world);
 
     expect(comingUpOrder(tester), [
@@ -238,9 +239,65 @@ void main() {
       'birthday',
     ]);
     expect(birthdayWords(tester), [
-      strings.homeBirthdayYours,
-      'Sunday · in 43 days',
+      strings.homeBirthdayTitle('Jordan'),
+      'Monday · in 30 days',
     ]);
-    expect(find.textContaining('2027'), findsNothing);
+    expect(find.textContaining('2026'), findsNothing);
+  });
+
+  testWidgets('a birthday 31 days away doesn\'t show', (tester) async {
+    final world = birthdayWorld(born: {jordan: december(29)});
+    await pumpHome(tester, world);
+
+    expect(birthdayRow, findsNothing);
+    expect(comingUpOrder(tester), ['Pizza + Mario Kart', 'Holiday party']);
+  });
+
+  testWidgets('the next birthday doesn\'t show past 30 days, however soon '
+      'it is among the group: Sam\'s, in 43 days, is left to Crew', (
+    tester,
+  ) async {
+    // Sam, Jan 10, is the next of the test people's own birthdays.
+    final world = birthdayWorld();
+    await pumpHome(tester, world);
+
+    expect(birthdayRow, findsNothing);
+    expect(find.textContaining('in 43 days'), findsNothing);
+  });
+
+  testWidgets('with only Up next and no birthday within 30 days, there is '
+      'no Coming up', (tester) async {
+    final world = birthdayWorld(events: [('Friendsgiving', saturday)]);
+    await pumpHome(tester, world);
+
+    expect(onHome(strings.homeComingUp), findsNothing);
+    expect(birthdayRow, findsNothing);
+  });
+
+  testWidgets('across a year end: on Dec 20, Jan 19 is within 30 days and '
+      'Jan 20 is not', (tester) async {
+    for (final (born, shows) in [
+      (const CalendarDay(2027, 1, 19), true),
+      (const CalendarDay(2027, 1, 20), false),
+    ]) {
+      final world = birthdayWorld(
+        // Sam's own Jan 10 moves to summer, out of the way.
+        born: {jordan: born, sam: const CalendarDay(2027, 7, 1)},
+        events: [('Cookie swap', december(21)), ('New Year', december(31))],
+      );
+      world.clock.current = FakeTimeZone.central.momentAt(
+        december(20),
+        const ClockTime(12, 0),
+      );
+      await pumpHome(tester, world);
+
+      expect(birthdayRow, shows ? findsOneWidget : findsNothing);
+      if (shows) {
+        expect(comingUpOrder(tester), ['New Year', 'birthday']);
+        expect(birthdayWords(tester).last, 'Tuesday · in 30 days');
+        expect(find.textContaining('2027'), findsNothing);
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 }

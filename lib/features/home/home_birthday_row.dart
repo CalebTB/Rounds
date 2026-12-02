@@ -14,6 +14,9 @@ import '../events/event_words.dart';
 /// card's are. It has no button and opens nothing (set 2: "a reminder with
 /// a countdown and no button"). Never the year.
 ///
+/// The Events tab's Upcoming draws each birthday within the month the same
+/// way, among its event cards (`EventsList`, Caleb, Dec 2).
+///
 /// A screen reader hears the whole day first, as on an event card, since
 /// it skips the tile.
 class HomeBirthdayRow extends StatelessWidget {

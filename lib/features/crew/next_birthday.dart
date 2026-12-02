@@ -72,9 +72,30 @@ List<UpcomingBirthday> upcomingBirthdays(
   all.sort((a, b) {
     final byDay = a.next.daysAway.compareTo(b.next.daysAway);
     if (byDay != 0) return byDay;
-    return nameSortKey(a.member.firstName).compareTo(
-      nameSortKey(b.member.firstName),
-    );
+    return nameSortKey(
+      a.member.firstName,
+    ).compareTo(nameSortKey(b.member.firstName));
   });
   return all.take(count).toList();
 }
+
+/// How far ahead a birthday shows on the Events tab's Upcoming and in
+/// Home's Coming up: today and the 30 days after it, on this phone's
+/// calendar (Caleb, Dec 2: Sprint 9's phone finding 8). Crew's Birthdays
+/// shows the next three however far (`upcomingBirthdays`).
+const birthdaySoonDays = 30;
+
+/// Every birthday among [members] from [today] to [birthdaySoonDays] days
+/// on, inclusive, soonest first; two on the same day go by name. Everyone
+/// counts, you included.
+List<UpcomingBirthday> birthdaysSoon(
+  Iterable<CrewMember> members, {
+  required CalendarDay today,
+}) => [
+  for (final birthday in upcomingBirthdays(
+    members,
+    today: today,
+    count: members.length,
+  ))
+    if (birthday.next.daysAway <= birthdaySoonDays) birthday,
+];
