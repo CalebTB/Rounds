@@ -126,6 +126,390 @@
       }
     }
   },
+  "expenseFormNewTitle": "Add expense",
+  "@expenseFormNewTitle": {
+    "description": "Add expense: the title in the form top bar (MvpExpenseNew), Sprint 10."
+  },
+  "expenseFormChangeTitle": "Change expense",
+  "@expenseFormChangeTitle": {
+    "description": "Change an expense, from its payer's Expense screen: the title in the form top bar, Sprint 10. No board draws this mode; it is Add expense's form filled in."
+  },
+  "expenseFormYouPaid": "You paid",
+  "@expenseFormYouPaid": {
+    "description": "Add expense: the overline over the amount (MvpExpenseNew: YOU PAID). Shown in upper case, Sprint 10."
+  },
+  "expenseFormAmountLabel": "Amount you paid",
+  "@expenseFormAmountLabel": {
+    "description": "Add expense: what a screen reader calls the amount, which opens the phone's own number keyboard (Motion 16's aria-label), Sprint 10."
+  },
+  "expenseFormAmountTyping": "${amount}",
+  "@expenseFormAmountTyping": {
+    "description": "Add expense: the amount while it is typed, as typed, with the dollar sign (Motion 16: $96, $12.5). Once the keyboard goes it reads as an amount with its cents, through MoneyWords, Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormNoteLabel": "What was it for?",
+  "@expenseFormNoteLabel": {
+    "description": "Add expense: the label inside the note field (MvpExpenseNew), capped by expense_note_max_length, Sprint 10."
+  },
+  "expenseFormEventLabel": "Event",
+  "@expenseFormEventLabel": {
+    "description": "Add expense: the event row's title (MvpExpenseNew). It opens the Which event? sheet, Sprint 10."
+  },
+  "expenseFormPickAnEvent": "Pick an event",
+  "@expenseFormPickAnEvent": {
+    "description": "Add expense: the event row's value until one is picked (MvpExpenseNewEmpty), Sprint 10."
+  },
+  "expenseFormSplitHeading": "Split evenly between",
+  "@expenseFormSplitHeading": {
+    "description": "Add expense: the overline over the people tiles (MvpExpenseNew: SPLIT EVENLY BETWEEN). Shown in upper case, Sprint 10."
+  },
+  "expenseFormSplitGroupLabel": "Who is in on this cost",
+  "@expenseFormSplitGroupLabel": {
+    "description": "Add expense: what a screen reader calls the people tiles together (MvpExpenseNew's aria-label), Sprint 10."
+  },
+  "expenseFormPickEventFirst": "Pick the event first. The cost is split between the members who are going, and you can leave anyone out.",
+  "@expenseFormPickEventFirst": {
+    "description": "Add expense: the line in place of the people tiles until an event is picked (MvpExpenseNewEmpty), Sprint 10."
+  },
+  "expenseFormYou": "You",
+  "@expenseFormYou": {
+    "description": "Add expense: the signed-in person's own tile among the people (MvpExpenseNew: You), Sprint 10."
+  },
+  "expenseFormEach": "{amount} each",
+  "@expenseFormEach": {
+    "description": "Add expense: the share each person in owes, in callout-strong (MvpExpenseNew: $16.00 each). The amount comes through MoneyWords, Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormPeopleCount": "{count, plural, =1{· 1 person} other{· {count} people}}",
+  "@expenseFormPeopleCount": {
+    "description": "Add expense: after the share, how many it is split between, in text-muted (MvpExpenseNew: · 6 people), Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormPickSomeone": "Pick at least one person",
+  "@expenseFormPickSomeone": {
+    "description": "Add expense: the share line with nobody picked (Motion 16), Sprint 10."
+  },
+  "expenseFormAddAnAmount": "Add an amount",
+  "@expenseFormAddAnAmount": {
+    "description": "Add expense: the share line with people picked and no amount yet (Motion 16), Sprint 10."
+  },
+  "expenseFormAdd": "Add expense",
+  "@expenseFormAdd": {
+    "description": "Add expense: the main button (MvpExpenseNew), Sprint 10."
+  },
+  "expenseFormAdding": "Adding expense",
+  "@expenseFormAdding": {
+    "description": "Add expense: the main button while the cost is added, beside the loader (Motion 16), Sprint 10."
+  },
+  "expenseFormAddHint": "Add an amount, what it was for and the event.",
+  "@expenseFormAddHint": {
+    "description": "Add expense: the line under the button while it can't be pressed (MvpExpenseNewEmpty), Sprint 10."
+  },
+  "expenseFormAddNote": "Everyone else owes you their share. They’re told right away.",
+  "@expenseFormAddNote": {
+    "description": "Add expense: the line under the button once it can be pressed (MvpExpenseNew), Sprint 10."
+  },
+  "expenseFormSomeoneElseHint": "Pick at least one friend to split it with.",
+  "@expenseFormSomeoneElseHint": {
+    "description": "Add expense: the line under the button when only the payer is in, which the server refuses, Sprint 10. No board draws it."
+  },
+  "expenseFormSave": "Save changes",
+  "@expenseFormSave": {
+    "description": "Change an expense: the main button, Sprint 10. No board draws this mode."
+  },
+  "expenseFormSaving": "Saving",
+  "@expenseFormSaving": {
+    "description": "Change an expense: the main button while it saves, beside the loader, Sprint 10."
+  },
+  "expenseFormSaveNote": "Everyone’s share is worked out again. Nobody is told.",
+  "@expenseFormSaveNote": {
+    "description": "Change an expense: the line under the button once it can be pressed, Sprint 10. No board draws this mode."
+  },
+  "expenseFormAddFailed": "Couldn’t add the expense.",
+  "@expenseFormAddFailed": {
+    "description": "Add expense: the problem toast when the cost didn't get through, with Retry, above the button. Everything typed stays, Sprint 10."
+  },
+  "expenseFormSaveFailed": "Couldn’t save your changes.",
+  "@expenseFormSaveFailed": {
+    "description": "Change an expense: the problem toast when the change didn't get through, with Retry, above the button, Sprint 10."
+  },
+  "expenseFormEventClosed": "This event can’t take costs now. Pick another.",
+  "@expenseFormEventClosed": {
+    "description": "Add expense: the problem toast when the server says the event was cancelled, or is an open poll, since it was picked, Sprint 10. Its Retry sends again."
+  },
+  "expenseFormLoadingLabel": "Loading the form",
+  "@expenseFormLoadingLabel": {
+    "description": "Add expense and Change an expense: what a screen reader hears once while the form's skeleton shows, Sprint 10."
+  },
+  "expenseFormLoadFailedTitle": "Couldn’t load the form",
+  "@expenseFormLoadFailedTitle": {
+    "description": "Add expense and Change an expense: the error state's title when the group, the event or the cost couldn't be read, Sprint 10."
+  },
+  "expenseFormLoadFailedMessage": "Check your connection and try again.",
+  "@expenseFormLoadFailedMessage": {
+    "description": "Add expense and Change an expense: the error state's line, above Try again, Sprint 10."
+  },
+  "expenseFormAlreadyPaid": "Someone paid their share, so this expense can’t be changed.",
+  "@expenseFormAlreadyPaid": {
+    "description": "Change an expense: the problem toast on the screen under the form once it closes because someone paid meanwhile (RD034), Sprint 10."
+  },
+  "expenseFormGone": "This expense was deleted.",
+  "@expenseFormGone": {
+    "description": "Change an expense: the problem toast on the screen under the form once it closes because the cost is gone, Sprint 10."
+  },
+  "expenseFormNotYours": "Only the person who paid can change this expense.",
+  "@expenseFormNotYours": {
+    "description": "Change an expense: the problem toast on the screen under the form once it closes because it isn't the signed-in person's cost, Sprint 10."
+  },
+  "expenseFormDelete": "Delete expense",
+  "@expenseFormDelete": {
+    "description": "Change an expense: the danger row at the bottom of the form, as Edit event ends in Cancel event, Sprint 10. No board draws it."
+  },
+  "expenseFormDeleteTitle": "Delete this expense?",
+  "@expenseFormDeleteTitle": {
+    "description": "Change an expense: the title of the sheet Delete expense opens, Sprint 10. No board draws it; it is the house's ask-first sheet."
+  },
+  "expenseFormDeleteNote": "Everyone’s share goes with it. This can’t be undone.",
+  "@expenseFormDeleteNote": {
+    "description": "Change an expense: the delete sheet's line, above its buttons, Sprint 10."
+  },
+  "expenseFormDeleteConfirm": "Delete",
+  "@expenseFormDeleteConfirm": {
+    "description": "Change an expense: the delete sheet's danger button, Sprint 10."
+  },
+  "expenseFormDeleteKeep": "Keep it",
+  "@expenseFormDeleteKeep": {
+    "description": "Change an expense: the delete sheet's ghost button, which leaves the cost as it is, Sprint 10."
+  },
+  "expenseFormDeleting": "Deleting",
+  "@expenseFormDeleting": {
+    "description": "Change an expense: the main button's place while the cost is deleted, beside the loader, Sprint 10."
+  },
+  "expenseFormDeleteFailed": "Couldn’t delete the expense.",
+  "@expenseFormDeleteFailed": {
+    "description": "Change an expense: the problem toast when the delete didn't get through, with Retry, above the button, Sprint 10."
+  },
+  "expenseFormDeleted": "Expense deleted",
+  "@expenseFormDeleted": {
+    "description": "Change an expense: the confirm toast on the screen the form goes back to after a delete, Sprint 10."
+  },
+  "expenseFormEventSheetTitle": "Which event?",
+  "@expenseFormEventSheetTitle": {
+    "description": "Add expense: the event sheet's title (MvpExpenseEvent), Sprint 10."
+  },
+  "expenseFormEventSheetNote": "The cost is split between the members who are going.",
+  "@expenseFormEventSheetNote": {
+    "description": "Add expense: the event sheet's line under its title (MvpExpenseEvent), Sprint 10."
+  },
+  "expenseFormEventSheetEmpty": "No events with a day yet. A cost goes on an event.",
+  "@expenseFormEventSheetEmpty": {
+    "description": "Add expense: the event sheet when the group has no event a cost can go on, Sprint 10. No board draws it."
+  },
+  "expenseFormEventSheetFailed": "Couldn’t load your events.",
+  "@expenseFormEventSheetFailed": {
+    "description": "Add expense: the event sheet when the events couldn't be read, above Try again, Sprint 10. No board draws it."
+  },
+  "expenseFormEventSheetRetry": "Try again",
+  "@expenseFormEventSheetRetry": {
+    "description": "Add expense: the event sheet's button that reads the events again, Sprint 10."
+  },
+  "expenseFormEventPicked": "Picked",
+  "@expenseFormEventPicked": {
+    "description": "Add expense: what a screen reader calls the tick on the picked event (MvpExpenseEvent's aria-label), Sprint 10."
+  },
+  "expenseFormEventLine": "{when} · {people}",
+  "@expenseFormEventLine": {
+    "description": "Add expense: an event's line in the event sheet (MvpExpenseEvent: This Saturday · 6 going, 2 weeks ago · 4 went), Sprint 10.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormGoing": "{count} going",
+  "@expenseFormGoing": {
+    "description": "Add expense: how many members are going, for an event still to come (MvpExpenseEvent: 6 going), Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWent": "{count} went",
+  "@expenseFormWent": {
+    "description": "Add expense: how many members went, for a past event (MvpExpenseEvent: 4 went), Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWhenToday": "Today",
+  "@expenseFormWhenToday": {
+    "description": "Add expense: an event in the sheet on today's date, Sprint 10."
+  },
+  "expenseFormWhenTomorrow": "Tomorrow",
+  "@expenseFormWhenTomorrow": {
+    "description": "Add expense: an event in the sheet on tomorrow's date, Sprint 10."
+  },
+  "expenseFormWhenYesterday": "Yesterday",
+  "@expenseFormWhenYesterday": {
+    "description": "Add expense: a past event in the sheet from yesterday, Sprint 10."
+  },
+  "expenseFormWhenThis": "This {day}",
+  "@expenseFormWhenThis": {
+    "description": "Add expense: an event later this week on the phone's calendar, by its weekday (MvpExpenseEvent: This Saturday), Sprint 10.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE"
+      }
+    }
+  },
+  "expenseFormWhenNext": "Next {day}",
+  "@expenseFormWhenNext": {
+    "description": "Add expense: an event next week on the phone's calendar, by its weekday (MvpExpenseEvent: Next Thursday), Sprint 10.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE"
+      }
+    }
+  },
+  "expenseFormWhenDate": "{day}",
+  "@expenseFormWhenDate": {
+    "description": "Add expense: an event further off or longer ago this year: the month and day, in the order of the phone's region, Sprint 10. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "expenseFormWhenDateYear": "{day}",
+  "@expenseFormWhenDateYear": {
+    "description": "Add expense: an event in another year: the month, day and year, in the order of the phone's region, Sprint 10. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "expenseFormWhenDaysAgo": "{days} days ago",
+  "@expenseFormWhenDaysAgo": {
+    "description": "Add expense: a past event 2 to 6 days ago, Sprint 10.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWhenLastWeek": "Last week",
+  "@expenseFormWhenLastWeek": {
+    "description": "Add expense: a past event 7 to 13 days ago, Sprint 10."
+  },
+  "expenseFormWhenWeeksAgo": "{weeks} weeks ago",
+  "@expenseFormWhenWeeksAgo": {
+    "description": "Add expense: a past event 2 to 4 weeks ago (MvpExpenseEvent: 2 weeks ago), Sprint 10.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWhenLastMonth": "Last month",
+  "@expenseFormWhenLastMonth": {
+    "description": "Add expense: a past event in last month on the phone's calendar, over 4 weeks ago (MvpExpenseEvent: Last month), Sprint 10."
+  },
+  "payLinksName": "Pay links",
+  "@payLinksName": {
+    "description": "Pay links' name, for the back button on Join or start a group: \"Back to Pay links\" (MvpPay), Sprint 10."
+  },
+  "payLinksTitle": "How do friends pay you back?",
+  "@payLinksTitle": {
+    "description": "Pay links: the title-1 heading (MvpPay), and the pay links sheet's title (MvpExpensePayLinks), Sprint 10."
+  },
+  "payLinksNote": "Add any you use. When you cover the pizza, paying you back is one tap. {appName} never touches the money.",
+  "@payLinksNote": {
+    "description": "Pay links: the line under the heading (MvpPay). {appName} is the app config's name, Sprint 10.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "payLinksWhoSees": "Only people in your group can see these. You can change them any time in your profile.",
+  "@payLinksWhoSees": {
+    "description": "Pay links: the footnote under the three fields (MvpPay), Sprint 10."
+  },
+  "payLinksVenmo": "Venmo",
+  "@payLinksVenmo": {
+    "description": "Pay links: the Venmo field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading @, Sprint 10."
+  },
+  "payLinksCashApp": "Cash App",
+  "@payLinksCashApp": {
+    "description": "Pay links: the Cash App field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading $, Sprint 10."
+  },
+  "payLinksVenmoMark": "V",
+  "@payLinksVenmoMark": {
+    "description": "Pay links: the letter in the Venmo field's tile (MvpPay: V), Sprint 10. Screen readers skip it."
+  },
+  "payLinksCashAppMark": "$",
+  "@payLinksCashAppMark": {
+    "description": "Pay links: the sign in the Cash App field's tile (MvpPay: $), Sprint 10. Screen readers skip it."
+  },
+  "payLinksZelleMark": "Z",
+  "@payLinksZelleMark": {
+    "description": "Pay links: the letter in the Zelle field's tile (MvpPay: Z), Sprint 10. Screen readers skip it."
+  },
+  "payLinksZelle": "Zelle phone or email",
+  "@payLinksZelle": {
+    "description": "Pay links: the Zelle field's label (MvpPay, MvpExpensePayLinks), Sprint 10."
+  },
+  "payLinksSkip": "Skip",
+  "@payLinksSkip": {
+    "description": "Pay links: the top bar's Skip (MvpPay). Goes on to Join or start a group without saving, Sprint 10."
+  },
+  "payLinksContinue": "Continue",
+  "@payLinksContinue": {
+    "description": "Pay links: the main button (MvpPay). Saves what is filled in and opens Join or start a group, Sprint 10."
+  },
+  "payLinksSaving": "Saving",
+  "@payLinksSaving": {
+    "description": "Pay links: the main button while the links save, beside the loader, Sprint 10."
+  },
+  "payLinksSaveFailed": "Couldn’t save your pay links.",
+  "@payLinksSaveFailed": {
+    "description": "Pay links, and Add expense after the pay links sheet: the problem toast when the links didn't save, with Retry. Everything typed stays, Sprint 10."
+  },
+  "payLinksSheetNote": "Add at least one so paying you is one tap. You can skip this.",
+  "@payLinksSheetNote": {
+    "description": "Add expense's pay links sheet: the line under its title (MvpExpensePayLinks), Sprint 10."
+  },
+  "payLinksSheetSave": "Save and add expense",
+  "@payLinksSheetSave": {
+    "description": "Add expense's pay links sheet: the main button (MvpExpensePayLinks). Saves the links, then adds the cost, Sprint 10."
+  },
+  "payLinksSheetNotNow": "Not now",
+  "@payLinksSheetNotNow": {
+    "description": "Add expense's pay links sheet: the ghost button (MvpExpensePayLinks). Adds the cost without saving links; the sheet isn't shown again on this phone, Sprint 10."
+  },
   "homeEmptyTitle": "Nothing here yet",
   "@homeEmptyTitle": {
     "description": "Home's empty state until Sprint 1 fills it."

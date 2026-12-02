@@ -7,7 +7,8 @@ const places = SetupPlaces(
   waiting: '/setup',
   profile: '/profile',
   join: '/join',
-  joinAfterProfile: '/profile/join',
+  payLinks: '/profile/pay-links',
+  joinAfterProfile: '/profile/pay-links/join',
   notify: '/notify',
   home: '/home',
 );
@@ -19,7 +20,8 @@ const everywhere = [
   '/setup',
   '/profile',
   '/join',
-  '/profile/join',
+  '/profile/pay-links',
+  '/profile/pay-links/join',
   '/notify',
   '/home',
   '/events',
@@ -68,11 +70,16 @@ void main() {
     }
   });
 
-  test('a profile but no group: Join or start, with Your profile allowed '
-      'under it; Allow notifications is out of reach', () {
+  test('a profile but no group: Join or start, with Pay links and Your '
+      'profile allowed under it; Allow notifications is out of reach', () {
     for (final notify in NotifyAsk.values) {
       for (final at in everywhere) {
-        final stays = {'/join', '/profile/join', '/profile'}.contains(at);
+        final stays = {
+          '/join',
+          '/profile/pay-links/join',
+          '/profile/pay-links',
+          '/profile',
+        }.contains(at);
         expect(
           go(SetupStage.needsGroup, at, notify: notify),
           stays ? isNull : '/join',
@@ -89,7 +96,8 @@ void main() {
         '/setup',
         '/profile',
         '/join',
-        '/profile/join',
+        '/profile/pay-links',
+        '/profile/pay-links/join',
         '/notify',
       }.contains(at);
       expect(go(SetupStage.ready, at), inSetup ? '/home' : isNull, reason: at);

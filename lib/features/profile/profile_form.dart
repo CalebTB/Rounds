@@ -14,7 +14,7 @@ enum ContinueOutcome {
   /// Nobody is signed in any more, so there is no one to save for.
   incomplete,
 
-  /// The profile is saved: Join or start a group is next.
+  /// The profile is saved: Pay links is next.
   saved,
 
   /// The server refused the first name; the name field says so.

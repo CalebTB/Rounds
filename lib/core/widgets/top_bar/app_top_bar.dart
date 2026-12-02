@@ -83,19 +83,23 @@ class AppTopBar extends StatelessWidget {
 
   /// A setup step (MvpProfile, MvpGroup): the [StepDots] in the middle,
   /// and the bare back chevron on the left when [onBack] is given. [backTo]
-  /// names where it goes, for the screen reader. No actions.
+  /// names where it goes, for the screen reader. With [skipLabel], a word
+  /// on the right in `callout` and `text-muted` that calls [onSkip]
+  /// (MvpPay's Skip). No icon actions.
   const AppTopBar.steps({
     super.key,
     required int this.step,
     required int this.total,
     this.onBack,
     String? backTo,
+    String? skipLabel,
+    VoidCallback? onSkip,
   }) : _form = _Form.steps,
        title = backTo,
        actions = const [],
        onCancel = null,
-       actionLabel = null,
-       onAction = null;
+       actionLabel = skipLabel,
+       onAction = onSkip;
 
   /// A sign-in step (MvpEmail, MvpLogin, MvpCode): the bare back chevron
   /// on the left, lined up with the screen's `space-6` margin, and nothing
@@ -206,8 +210,10 @@ class AppTopBar extends StatelessWidget {
         );
       case _Form.steps:
         final back = onBack;
+        final skip = actionLabel;
         // The same room on both sides, so the dots sit in the middle.
         const side = BoxConstraints(minWidth: AppSizes.tapMin);
+        if (skip != null) return _stepsWithSkip(back, skip);
         return Row(
           children: [
             ConstrainedBox(
@@ -251,6 +257,35 @@ class AppTopBar extends StatelessWidget {
               : TopBarTextButton.confirm(label: action, onTap: onAction),
         );
     }
+  }
+
+  /// A setup step with Skip on the right (MvpPay): the back chevron and
+  /// Skip share the room beside the dots equally, so the dots stay in the
+  /// middle of the bar. Skip, one word, shrinks to fit its half rather
+  /// than break at the largest text on a small phone.
+  Widget _stepsWithSkip(VoidCallback? back, String skip) {
+    return Row(
+      children: [
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: back == null
+                ? null
+                : TopBarBackArrow(onBack: back, parent: title),
+          ),
+        ),
+        StepDots(step: step!, total: total!),
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: TopBarTextButton.cancel(label: skip, onTap: onAction),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _withActions(Widget lead) {

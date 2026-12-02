@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/config/chat_limits.dart';
 import 'package:rounds/core/config/event_limits.dart';
+import 'package:rounds/core/config/money_limits.dart';
 import 'package:rounds/core/config/name_limits.dart';
 import 'package:rounds/core/config/supabase_limits_repository.dart';
 
@@ -116,6 +117,33 @@ void main() {
     expect(
       server.seen.single.query['key'],
       'in.("chat_message_max_length","chat_keep_days")',
+    );
+  });
+
+  test('reads money\'s three limits from app_config (Sprint 10)', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'expense_amount_max_cents', 'value': 1000000},
+        {'key': 'expense_note_max_length', 'value': 60},
+        {'key': 'pay_link_max_length', 'value': 100},
+      ],
+    );
+
+    final limits = await SupabaseLimitsRepository(server.client).moneyLimits();
+
+    expect(
+      limits,
+      const MoneyLimits(
+        amountMaxCents: 1000000,
+        noteMaxLength: 60,
+        payLinkMaxLength: 100,
+      ),
+    );
+    expect(
+      server.seen.single.query['key'],
+      'in.("expense_amount_max_cents","expense_note_max_length",'
+      '"pay_link_max_length")',
     );
   });
 }

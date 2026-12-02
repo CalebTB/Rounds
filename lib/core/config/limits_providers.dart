@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../state/no_retry.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
+import 'money_limits.dart';
 import 'name_limits.dart';
 import 'poll_limits.dart';
 import 'santa_limits.dart';
@@ -42,5 +43,14 @@ final santaLimitsProvider = FutureProvider<SantaLimits>(
 /// them; the server still has the last word.
 final pollLimitsProvider = FutureProvider<PollLimits>(
   (ref) => ref.watch(limitsRepositoryProvider).pollLimits(),
+  retry: noAutomaticRetry,
+);
+
+/// Money's limits, for Add expense and the pay links, read once (Sprint
+/// 10): the largest cost, what it was for's most characters and a pay
+/// link's. While they load, or if they couldn't be read, a field has no
+/// maximum and the server still has the last word.
+final moneyLimitsProvider = FutureProvider<MoneyLimits>(
+  (ref) => ref.watch(limitsRepositoryProvider).moneyLimits(),
   retry: noAutomaticRetry,
 );

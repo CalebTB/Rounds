@@ -97,6 +97,298 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get expenseFormNewTitle => 'Add expense';
+
+  @override
+  String get expenseFormChangeTitle => 'Change expense';
+
+  @override
+  String get expenseFormYouPaid => 'You paid';
+
+  @override
+  String get expenseFormAmountLabel => 'Amount you paid';
+
+  @override
+  String expenseFormAmountTyping(String amount) {
+    return '\$$amount';
+  }
+
+  @override
+  String get expenseFormNoteLabel => 'What was it for?';
+
+  @override
+  String get expenseFormEventLabel => 'Event';
+
+  @override
+  String get expenseFormPickAnEvent => 'Pick an event';
+
+  @override
+  String get expenseFormSplitHeading => 'Split evenly between';
+
+  @override
+  String get expenseFormSplitGroupLabel => 'Who is in on this cost';
+
+  @override
+  String get expenseFormPickEventFirst =>
+      'Pick the event first. The cost is split between the members who are going, and you can leave anyone out.';
+
+  @override
+  String get expenseFormYou => 'You';
+
+  @override
+  String expenseFormEach(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String expenseFormPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '· $count people',
+      one: '· 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expenseFormPickSomeone => 'Pick at least one person';
+
+  @override
+  String get expenseFormAddAnAmount => 'Add an amount';
+
+  @override
+  String get expenseFormAdd => 'Add expense';
+
+  @override
+  String get expenseFormAdding => 'Adding expense';
+
+  @override
+  String get expenseFormAddHint =>
+      'Add an amount, what it was for and the event.';
+
+  @override
+  String get expenseFormAddNote =>
+      'Everyone else owes you their share. They’re told right away.';
+
+  @override
+  String get expenseFormSomeoneElseHint =>
+      'Pick at least one friend to split it with.';
+
+  @override
+  String get expenseFormSave => 'Save changes';
+
+  @override
+  String get expenseFormSaving => 'Saving';
+
+  @override
+  String get expenseFormSaveNote =>
+      'Everyone’s share is worked out again. Nobody is told.';
+
+  @override
+  String get expenseFormAddFailed => 'Couldn’t add the expense.';
+
+  @override
+  String get expenseFormSaveFailed => 'Couldn’t save your changes.';
+
+  @override
+  String get expenseFormEventClosed =>
+      'This event can’t take costs now. Pick another.';
+
+  @override
+  String get expenseFormLoadingLabel => 'Loading the form';
+
+  @override
+  String get expenseFormLoadFailedTitle => 'Couldn’t load the form';
+
+  @override
+  String get expenseFormLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get expenseFormAlreadyPaid =>
+      'Someone paid their share, so this expense can’t be changed.';
+
+  @override
+  String get expenseFormGone => 'This expense was deleted.';
+
+  @override
+  String get expenseFormNotYours =>
+      'Only the person who paid can change this expense.';
+
+  @override
+  String get expenseFormDelete => 'Delete expense';
+
+  @override
+  String get expenseFormDeleteTitle => 'Delete this expense?';
+
+  @override
+  String get expenseFormDeleteNote =>
+      'Everyone’s share goes with it. This can’t be undone.';
+
+  @override
+  String get expenseFormDeleteConfirm => 'Delete';
+
+  @override
+  String get expenseFormDeleteKeep => 'Keep it';
+
+  @override
+  String get expenseFormDeleting => 'Deleting';
+
+  @override
+  String get expenseFormDeleteFailed => 'Couldn’t delete the expense.';
+
+  @override
+  String get expenseFormDeleted => 'Expense deleted';
+
+  @override
+  String get expenseFormEventSheetTitle => 'Which event?';
+
+  @override
+  String get expenseFormEventSheetNote =>
+      'The cost is split between the members who are going.';
+
+  @override
+  String get expenseFormEventSheetEmpty =>
+      'No events with a day yet. A cost goes on an event.';
+
+  @override
+  String get expenseFormEventSheetFailed => 'Couldn’t load your events.';
+
+  @override
+  String get expenseFormEventSheetRetry => 'Try again';
+
+  @override
+  String get expenseFormEventPicked => 'Picked';
+
+  @override
+  String expenseFormEventLine(String when, String people) {
+    return '$when · $people';
+  }
+
+  @override
+  String expenseFormGoing(int count) {
+    return '$count going';
+  }
+
+  @override
+  String expenseFormWent(int count) {
+    return '$count went';
+  }
+
+  @override
+  String get expenseFormWhenToday => 'Today';
+
+  @override
+  String get expenseFormWhenTomorrow => 'Tomorrow';
+
+  @override
+  String get expenseFormWhenYesterday => 'Yesterday';
+
+  @override
+  String expenseFormWhenThis(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'This $dayString';
+  }
+
+  @override
+  String expenseFormWhenNext(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Next $dayString';
+  }
+
+  @override
+  String expenseFormWhenDate(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String expenseFormWhenDateYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String expenseFormWhenDaysAgo(int days) {
+    return '$days days ago';
+  }
+
+  @override
+  String get expenseFormWhenLastWeek => 'Last week';
+
+  @override
+  String expenseFormWhenWeeksAgo(int weeks) {
+    return '$weeks weeks ago';
+  }
+
+  @override
+  String get expenseFormWhenLastMonth => 'Last month';
+
+  @override
+  String get payLinksName => 'Pay links';
+
+  @override
+  String get payLinksTitle => 'How do friends pay you back?';
+
+  @override
+  String payLinksNote(String appName) {
+    return 'Add any you use. When you cover the pizza, paying you back is one tap. $appName never touches the money.';
+  }
+
+  @override
+  String get payLinksWhoSees =>
+      'Only people in your group can see these. You can change them any time in your profile.';
+
+  @override
+  String get payLinksVenmo => 'Venmo';
+
+  @override
+  String get payLinksCashApp => 'Cash App';
+
+  @override
+  String get payLinksVenmoMark => 'V';
+
+  @override
+  String get payLinksCashAppMark => '\$';
+
+  @override
+  String get payLinksZelleMark => 'Z';
+
+  @override
+  String get payLinksZelle => 'Zelle phone or email';
+
+  @override
+  String get payLinksSkip => 'Skip';
+
+  @override
+  String get payLinksContinue => 'Continue';
+
+  @override
+  String get payLinksSaving => 'Saving';
+
+  @override
+  String get payLinksSaveFailed => 'Couldn’t save your pay links.';
+
+  @override
+  String get payLinksSheetNote =>
+      'Add at least one so paying you is one tap. You can skip this.';
+
+  @override
+  String get payLinksSheetSave => 'Save and add expense';
+
+  @override
+  String get payLinksSheetNotNow => 'Not now';
+
+  @override
   String get homeEmptyTitle => 'Nothing here yet';
 
   @override

@@ -54,7 +54,10 @@ void main() {
     await tester.tap(find.text(strings.toastRetry));
     await tester.pump();
     await tester.pump(AppDurations.durationFast ~/ 2);
-    expect(under(groupNameField, strings.joinStartAlreadyInGroup), findsNothing);
+    expect(
+      under(groupNameField, strings.joinStartAlreadyInGroup),
+      findsNothing,
+    );
     expect(
       tester.widget<TabBarArrival>(find.byType(TabBarArrival)).arriving,
       isTrue,
