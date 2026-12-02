@@ -214,6 +214,54 @@ abstract class AppLocalizations {
   /// **'{amount}'**
   String moneyAmountCents(double amount);
 
+  /// Home: the heading over what you owe and are owed, under Coming up (MvpHome). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get homeBalancesHeading;
+
+  /// Home: Balances' link to the Money tab, at the end of its heading (MvpHome). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up'**
+  String get homeBalancesSettleUp;
+
+  /// Home's Balances and a member's Between you two: the title of a row of someone you owe (MvpHome, MvpMember: “You owe Jordan”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name}'**
+  String homeBalancesRowYouOwe(String name);
+
+  /// Home's Balances and a member's Between you two: the title of a row of someone who owes you (MvpHome: “Sam owes you”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you'**
+  String homeBalancesRowOwesYou(String name);
+
+  /// A member's profile: the overline over their pay links (MvpMember: “Pay Jordan”; MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name}'**
+  String memberMoneyPayHeading(String name);
+
+  /// A member's profile: the overline over what you owe each other (MvpMember, MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Between you two'**
+  String get memberMoneyBetweenHeading;
+
+  /// A member's profile: Between you two's one row when nothing is owed either way (MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'All square'**
+  String get memberMoneySquareTitle;
+
+  /// A member's profile: the line under “All square” (MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing owed either way.'**
+  String get memberMoneySquareMessage;
+
   /// Money tab: what a screen reader hears for the “+” in the top bar (MvpMoney, aria-label). Opens Add expense.
   ///
   /// In en, this message translates to:

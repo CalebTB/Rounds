@@ -1,7 +1,8 @@
 // A member's profile (MvpMember, MvpMemberMenu): their avatar, name and
 // part in the group, and their next birthday with its weekday and
-// countdown, never a year or an age; the pay links and "Between you two"
-// left for Money (Sprint 10). More shows for others only. Its first load,
+// countdown, never a year or an age; for someone else, the pay links and
+// "Between you two" (Sprint 10; in full in member_money_test.dart). More
+// shows for others only. Its first load,
 // a load that fails, someone who has left, back to Crew and pull to
 // refresh.
 import 'dart:async';
@@ -146,16 +147,26 @@ void main() {
       );
     });
 
-    testWidgets('Pay and "Between you two" wait for Money (Sprint 10)', (
-      tester,
-    ) async {
+    testWidgets('someone else\'s profile has "Pay Jordan" and "Between you '
+        'two" under the birthday (Sprint 10)', (tester) async {
       await pumpAs(tester, auth: FakeAuth.signedInAs(alex));
       await openMember(tester, jordan.id);
 
-      expect(onMember(find.textContaining('Pay')), findsNothing);
-      expect(onMember(find.textContaining('Between you')), findsNothing);
-      expect(onMember(find.textContaining('square')), findsNothing);
+      // With no costs and no pay links: MvpMemberNoPay's two lines.
+      expect(onMember(find.text('PAY JORDAN')), findsOneWidget);
+      expect(onMember(find.text(strings.settleNoPayLinks)), findsOneWidget);
+      expect(onMember(find.text('BETWEEN YOU TWO')), findsOneWidget);
+      expect(
+        onMember(find.text(strings.memberMoneySquareTitle)),
+        findsOneWidget,
+      );
       expect(onMember(find.byType(AppCard)), findsOneWidget);
+      expect(
+        tester.getRect(onMember(find.text('PAY JORDAN'))).top,
+        greaterThan(
+          tester.getRect(onMember(find.byType(MemberBirthdayCard))).bottom,
+        ),
+      );
     });
 
     testWidgets('More is in the top bar for someone else, labelled for them', (
@@ -182,6 +193,9 @@ void main() {
         findsOneWidget,
       );
       expect(moreButton, findsNothing);
+      // Nobody pays themselves: no pay links, no balance.
+      expect(onMember(find.textContaining('PAY')), findsNothing);
+      expect(onMember(find.text('BETWEEN YOU TWO')), findsNothing);
     });
 
     testWidgets('the owner\'s own profile has no More either', (tester) async {

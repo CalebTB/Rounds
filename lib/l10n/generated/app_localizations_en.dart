@@ -97,6 +97,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeBalancesHeading => 'Balances';
+
+  @override
+  String get homeBalancesSettleUp => 'Settle up';
+
+  @override
+  String homeBalancesRowYouOwe(String name) {
+    return 'You owe $name';
+  }
+
+  @override
+  String homeBalancesRowOwesYou(String name) {
+    return '$name owes you';
+  }
+
+  @override
+  String memberMoneyPayHeading(String name) {
+    return 'Pay $name';
+  }
+
+  @override
+  String get memberMoneyBetweenHeading => 'Between you two';
+
+  @override
+  String get memberMoneySquareTitle => 'All square';
+
+  @override
+  String get memberMoneySquareMessage => 'Nothing owed either way.';
+
+  @override
   String get moneyTabAddExpense => 'Add expense';
 
   @override
