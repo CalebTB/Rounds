@@ -24,7 +24,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
     Live now holds real test data: Sam's profile is named "Caleb" in the group Miners, with Jordan as a member, and the event Game night. A release build hides "Sign in as", so run the test people on a phone with `flutter run --profile --dart-define-from-file=.env.live.json`.
   - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 9's migrations. Sprint 9's (`20261202003445_create_event_chat.sql`) was pushed on Dec 2, on Caleb's word, after a dry run. Pushing from an agent needs `--yes`, and only on Caleb's word, after a dry run.
-- **Current sprint:** Sprint 9. **The real-phone run on Dec 2 found eight things to fix** (Sprint 9's note, "Known bugs", 1 to 8):
+- **Current sprint:** Sprint 9, waiting on Caleb. PR 14 merged at 8:34 PM on Dec 1 Central (02:34 UTC Dec 2), before the phone run. The run's notes and fixes are on `sprint-9/phone-fixes`. **The real-phone run on Dec 2 found eight things, all fixed and checked again on the iPhone** (Sprint 9's note, "Known bugs", 1 to 8):
   - the banner's yellow underlines;
   - the banner showing inside its own chat;
   - the Chat card not updating live;
@@ -34,7 +34,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - See all switching tabs with no crossfade;
   - birthdays within a month on Events and Home (Caleb, Dec 2).
 
-  Steps 1, 3, 4, 5 (iPhone) and 6 passed on live, with Caleb's iPhone as Sam and Jordan played from the server. Its last checks run, Dec 2:
+  After the fixes, all six steps pass on the iPhone, step 2 with the chat open (a full close while offline can't reach the chat yet). Steps 1, 3, 4, 5 (iPhone) and 6 passed on live, with Caleb's iPhone as Sam and Jordan played from the server. Its last checks run, Dec 2:
   - **Database:** `supabase test db` 2,348 (208 new); `db lint` and the security advisors clean; `/rls-audit` passes.
   - **Flutter:** the whole suite but `system_tz`: 3,914 passed, 19 skipped (the 11 local-stack files and 8 others). Sprint 9's local-stack test: 6 passed.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
@@ -46,8 +46,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Next three tasks
 
-1. **Fix Sprint 9's eight phone findings** (its note, "Known bugs"), then re-run step 2 (offline) and step 1's New line on the iPhone. Then:
-   - Caleb merges PR 14 (the migration is already on live);
+1. **Merge `sprint-9/phone-fixes`** (the eight fixes and the phone-run notes), then:
    - Caleb answers Sprint 9's decisions 6 to 28, and the earlier sprints' open decisions (below).
 2. **Real phones:** with everything on live, run Sprint 9's steps 1 to 4 and 6, and the earlier sprints' steps still waiting (Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8).
 3. **Pushes for real:**
@@ -64,6 +63,8 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 From Sprint 9 (each is in `docs/sprints/sprint-9.md`):
 
+- **Motion 9's rising rows on a tab switch:** no tab switch has them, because the TabBar README says "Nothing slides". Which wins?
+- **Keeping chats on the phone** (the offline fix): fine as built, with the last 200 messages per chat?
 - **Decisions 6 to 28** were made while building, each to keep or change.
 - **A muted chat still gets its bell row** (decision 8). Should mute also leave the bell alone?
 - **The grey lines' words** (decision 12). Only "moved the time" has a board. The build adds the day ("Sat, Nov 28 at 5 PM") and words the other changes itself.
@@ -311,6 +312,9 @@ From Sprint 9: decisions 1 to 28 in `docs/sprints/sprint-9.md`. The ones a later
 - **Grey lines** come from `chat_follows_event`, a trigger on `events`. A change to an event's time, place, cancel or pick writes one, with a snapshot in `event_messages.data`. Word it through `chatLineText`.
 - **A cancel deletes the chat at once,** and `clear_old_chats` (`pg_cron`, every 15 minutes) deletes it `chat_keep_days` after `ends_at`. Sprint 12's bring list goes on a cancel the same way. Its words go back into the cancel sheet beside "The chat goes with it."
 - **The bell keeps one `chat_message` row per person per chat** until it is read (`notify_people` merges them), and each message still pushes once (`claim_chat_pushes`). Sprint 11's switch for all chats is `notification_prefs.chat_messages`, which `send-push` already reads.
+- **Chats are kept on the phone** (`ChatThreadCopies`, `shared_preferences`, key `chat_copy:<person>:<event>`, the last 200 messages), replaced on every online read. A failed read never removes a thread on screen. Sprint 11's sign out and delete account should clear the copies, with the outbox.
+- **Tab switches from inside a tab go through `TabSwitch`,** the tab bar's own path, not `context.go`.
+- **Birthdays within 30 days** (`birthdaysSoon()`, `birthdaySoonDays`) show on Events' Upcoming and Home. Crew shows the next three however far (Caleb, Dec 2).
 - **Online status:** read it through `isOnlineProvider` (`lib/core/connectivity/`, on `connectivity_plus`), treating "loading" as online. Sprint 10's Pay and Nudge are off offline through it. Tests take `online:` through `pumpApp`.
 - **Waiting messages** are in `ChatOutbox` (`shared_preferences`, key `chat_outbox`), each with its `authorId`. An app-wide sender in the tab shell drains them when the phone comes back. Sprint 11's sign out and delete account should clear the outbox.
 - **Screens over the tab bar** go on the root navigator through `AppTab.coveringRoutes`, as the chat does. A screen there needs its own `ToastHost`.
