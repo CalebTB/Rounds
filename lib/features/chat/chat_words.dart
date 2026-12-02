@@ -1,6 +1,7 @@
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'chat_clearing.dart';
 
 /// Chat's notice under the top bar: its words, and whether it is counting
 /// down to the clear, which MvpChatAfter draws in `sunny`.
@@ -39,15 +40,12 @@ extension ChatWords on AppLocalizations {
     if (ends == null || now.isBefore(ends)) {
       return (words: chatClearsAfter(keepDays), countingDown: false);
     }
-    final clears = ends.add(Duration(days: keepDays));
-    // Cleared at the very start of a day on this phone, the day before is
-    // the last it can be read.
-    final clearsAtMidnight = zone
-        .momentAt(zone.dayOf(clears))
-        .isAtSameMomentAs(clears);
-    final left =
-        zone.dayOf(now).daysUntil(zone.dayOf(clears)) -
-        (clearsAtMidnight ? 1 : 0);
-    return (words: chatClearsIn(left < 0 ? 0 : left), countingDown: true);
+    final left = ChatClearing.daysLeftOf(
+      endsAt: ends,
+      keepDays: keepDays,
+      now: now,
+      zone: zone,
+    );
+    return (words: chatClearsIn(left), countingDown: true);
   }
 }

@@ -41,13 +41,37 @@ class ChatClearing {
     final ends = event.endsAt;
     final cleared =
         ends != null && !now.isBefore(ends.add(Duration(days: keepDays)));
-    final left = today.day.daysUntil(day);
+    final left = ends == null
+        ? today.day.daysUntil(day)
+        : daysLeftOf(endsAt: ends, keepDays: keepDays, now: now, zone: zone);
     return ChatClearing(
       day: day,
       keepDays: keepDays,
       daysLeft: left < 0 ? 0 : left,
       cleared: cleared,
     );
+  }
+
+  /// Whole days on this phone's calendar from [now] to the last day the
+  /// chat can still be read: the server clears it [keepDays] days of 24
+  /// hours after [endsAt], so when that lands at the very start of a day
+  /// here, the day before is the last. 0 on that day ("Chat clears
+  /// today"); never below 0. The chat screen's notice and the past event's
+  /// page both count with this, so they never disagree.
+  static int daysLeftOf({
+    required DateTime endsAt,
+    required int keepDays,
+    required DateTime now,
+    required PhoneTimeZone zone,
+  }) {
+    final clears = endsAt.add(Duration(days: keepDays));
+    final clearsAtMidnight = zone
+        .momentAt(zone.dayOf(clears))
+        .isAtSameMomentAs(clears);
+    final left =
+        zone.dayOf(now).daysUntil(zone.dayOf(clears)) -
+        (clearsAtMidnight ? 1 : 0);
+    return left < 0 ? 0 : left;
   }
 
   /// The day it clears, as the board counts it.

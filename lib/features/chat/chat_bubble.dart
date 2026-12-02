@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'chat_message_menu.dart';
 
 /// One message's bubble (MvpChat): `body` text with `space-2` by `space-3`
 /// padding and `radius-lg` corners. A friend's is `surface` with an
@@ -42,15 +43,20 @@ class ChatBubble extends StatelessWidget {
       bottomRight: own ? corner : round,
     );
     final text = body;
+    // Its menu open, the bubble takes the boards' tint: `lavender` with
+    // `text` for yours, `fill` with no edge for a friend's (MvpChatMenuOwn,
+    // MvpChatMenu).
+    final tapped = !reported && ChatMessageMenu.isShownOf(context);
+    final edged = !own && !reported && !tapped;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: reported
             ? c.fill
             : own
-            ? c.plum
-            : c.surface,
+            ? (tapped ? c.lavender : c.plum)
+            : (tapped ? c.fill : c.surface),
         borderRadius: shape,
-        border: own || reported ? null : Border.all(color: c.outline),
+        border: edged ? Border.all(color: c.outline) : null,
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -62,7 +68,7 @@ class ChatBubble extends StatelessWidget {
             : Text(
                 text,
                 style: AppTextStyles.body.copyWith(
-                  color: own ? c.onPlum : c.text,
+                  color: own && !tapped ? c.onPlum : c.text,
                 ),
               ),
       ),
