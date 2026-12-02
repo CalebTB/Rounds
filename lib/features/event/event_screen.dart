@@ -16,6 +16,7 @@ import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../chat/chat_providers.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../events/event.dart';
@@ -327,7 +328,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
 
   /// A pull down: the event and the group again, throwing when either
   /// fails, so the toast says so and what shows stays; and its Secret
-  /// Santa, when it has one.
+  /// Santa, when it has one, and its Chat card.
   Future<void> _refresh(String? groupId) async {
     // The Secret Santa card reads its own; it loads again beside the page,
     // and keeps what it shows if that fails.
@@ -339,6 +340,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
         false) {
       ref.invalidate(santaDetailProvider(widget.eventId));
     }
+    // The Chat card reads its own too, and keeps its line while it does.
+    ref.invalidate(chatSummaryProvider(widget.eventId));
     final event = ref.read(eventDetailProvider(widget.eventId)).value?.event;
     if (event != null && event.isPolling) {
       ref.invalidate(nudgedRecentlyProvider((event.id, NudgeKind.poll)));

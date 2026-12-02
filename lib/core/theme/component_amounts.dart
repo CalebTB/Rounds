@@ -209,4 +209,15 @@ abstract final class ComponentAmounts {
   /// (MvpManage, `box-shadow: 0 0 0 3px var(--bg)`). The other rings are
   /// `Hairlines.ring`, 2.
   static const double cameraBadgeRing = 3;
+
+  /// The phone's own small menu over a chat message grows with the phone's
+  /// text size up to this much and no further, as iPhone's own edit menu
+  /// stops growing: the same limit as the wheels, xxxLarge (Sprint 9).
+  /// Past it, at about 3.1x, "Report" alone with the menu's page arrows
+  /// is wider than the smallest phone, and the phone's menu cuts it short.
+  static const double phoneMenuTextScaleMax = wheelTextScaleMax;
+
+  /// The side padding of the event page's coral count of new chat
+  /// messages (MvpEvent, `padding: 0 calc(var(--space-1) * 1.5)`), Sprint 9.
+  static const double chatCountInset = AppSpacing.space1 * 1.5;
 }

@@ -5,6 +5,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/event_navigation.dart';
 import 'event_view.dart';
+import 'past_event_chat.dart';
 import 'who_came_card.dart';
 
 /// A past event's page (MvpEventPast), what the event page shows once the
@@ -13,9 +14,10 @@ import 'who_came_card.dart';
 /// again, which opens Create event filled in from it (Sprint 5, decision
 /// 11). No RSVP: it can't be answered any more.
 ///
+/// Under the stats, the chat: the board's note that it was cleared, or
+/// until then its countdown and the Chat card (`PastEventChat`, Sprint 9).
 /// The board's "spent" and "Settled" stats and its costs row are Money's
-/// (Sprint 10), and its note that the chat was cleared is the chat's
-/// (Sprint 9): they come with their sprints.
+/// (Sprint 10): they come with their sprint.
 ///
 /// With [opening] the parts rise in after [riseAfter], as the event page's
 /// do when a card grows into it (Motion 14, `RiseIn`).
@@ -94,6 +96,10 @@ class PastEventPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _WentStat(count: view.goingCount),
+                    Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.space3),
+                      child: PastEventChat(event: view.event),
+                    ),
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.space3),
                       child: WhoCameCard(view: view),

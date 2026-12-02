@@ -3264,6 +3264,18 @@ abstract class AppLocalizations {
   /// **'Do it again'**
   String get pastEventDoItAgain;
 
+  /// Past event: the note under the stats once the chat has been cleared (MvpEventPast: The chat was cleared on Oct 24, 7 days after the event. Here’s what’s kept.). day is the event's day on this phone's calendar plus days, as the board counts it; days is app_config's chat_keep_days. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat was cleared on {day}, {days, plural, =1{1 day} other{{days} days}} after the event. Here’s what’s kept.'**
+  String pastEventChatCleared(DateTime day, int days);
+
+  /// Past event: the same note for a chat cleared in an earlier year, with its year, as pastEventDayAndPlaceOfYear has it. No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat was cleared on {day}, {days, plural, =1{1 day} other{{days} days}} after the event. Here’s what’s kept.'**
+  String pastEventChatClearedOfYear(DateTime day, int days);
+
   /// Home: the heading over the events after Up next (MvpHome).
   ///
   /// In en, this message translates to:
