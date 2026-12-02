@@ -24,6 +24,10 @@ class SetupStatus {
   SetupStatus withGroup(String id) =>
       SetupStatus(personId: personId, hasProfile: true, groupId: id);
 
+  /// Out of the group: left it, or removed from it.
+  SetupStatus withoutGroup() =>
+      SetupStatus(personId: personId, hasProfile: hasProfile);
+
   @override
   bool operator ==(Object other) =>
       other is SetupStatus &&

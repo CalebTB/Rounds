@@ -38,7 +38,25 @@ enum AppIcons {
   money('money'),
 
   /// The bars on the New event sheet's Poll the group (MvpNew; Sprint 7).
-  poll('poll');
+  poll('poll'),
+
+  /// Block, a circle with a slash, on a member's More menu and the Blocked
+  /// banner (MvpMemberMenu, MvpMemberBlocked; Sprint 8).
+  block('block'),
+
+  /// Report's flag, on a member's More menu (MvpMemberMenu; Sprint 8).
+  flag('flag'),
+
+  /// The camera on the owner's group mark (MvpManage; Sprint 8).
+  camera('camera'),
+
+  /// Leave group's arrow out of a door (MvpManage, MvpManageMember;
+  /// Sprint 8).
+  leave('leave'),
+
+  /// The sliders of the Crew tab's Group settings button (MvpCrew;
+  /// Sprint 8).
+  settings('settings');
 
   const AppIcons(this._file, {this.hasGround = false});
 

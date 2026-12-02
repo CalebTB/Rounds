@@ -4,6 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
+import '../../core/clock/clock_provider.dart';
+import '../../core/clock/freshness.dart';
+import '../../core/clock/phone_today.dart';
+import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/setup_gate.dart';
@@ -12,16 +16,21 @@ import '../../l10n/generated/app_localizations.dart';
 import 'crew_list.dart';
 import 'crew_providers.dart';
 import 'crew_skeleton.dart';
+import 'group_left_check.dart';
 
 /// The Crew tab (MvpCrew, MvpCrewSolo): "Crew" pinned in the top bar with
-/// your avatar, then the group and everyone in it.
+/// the Group settings button and your avatar, then the group, the next
+/// birthdays and everyone in it (`CrewList`). Group settings opens inside
+/// the tab, as a friend's card or row opens their profile.
 ///
 /// The first load shows the skeleton, after the quiet start; a failed one
 /// shows the error state with Try again (`LoadView`). Pull down to refresh
 /// (Motion 13): the list stays while it refreshes, and when that fails or
 /// gives up a toast says so (decision 12); on the error state a pull down
-/// tries again, as on Home. Group settings and the Birthdays strip wait
-/// (Sprint 1's "Not yet").
+/// tries again, as on Home. The birthdays count down from today on this
+/// phone, and move on when its day turns (`freshnessProvider`). A read
+/// refused because you are no longer in the group checks whether you were
+/// removed (`checkGroupLeftOnRefusal`).
 class CrewScreen extends ConsumerWidget {
   const CrewScreen({super.key});
 
@@ -32,7 +41,15 @@ class CrewScreen extends ConsumerWidget {
     return AppScreen(
       topBar: AppTopBar.tabRoot(
         title: strings.tabCrew,
-        actions: const [AccountButton()],
+        actions: [
+          if (groupId != null)
+            AppIconButton(
+              icon: AppIcons.settings,
+              semanticLabel: strings.manageOpenLabel,
+              onPressed: () => context.go(AppRoutes.crewManage),
+            ),
+          const AccountButton(),
+        ],
       ),
       body: groupId == null
           ? const CrewSkeleton()
@@ -52,6 +69,13 @@ class _CrewBody extends ConsumerWidget {
     final crew = ref.watch(crewGroupProvider(groupId));
     final personId = ref.watch(currentPersonProvider)?.id;
     final scroll = ref.watch(tabScrollProvider(AppRoutes.crew));
+    // Read again when the phone's day turns, so the countdowns move on.
+    ref.watch(freshnessProvider);
+    final today = PhoneToday.of(
+      ref.watch(clockProvider),
+      ref.watch(phoneTimeZoneProvider),
+    ).day;
+    checkGroupLeftOnRefusal(ref, groupId);
     return LoadView(
       hasContent: crew.hasValue,
       failed: crew.hasError,
@@ -60,8 +84,10 @@ class _CrewBody extends ConsumerWidget {
       content: (context) => CrewList(
         group: crew.requireValue,
         personId: personId,
+        today: today,
         controller: scroll,
         onInvite: () => context.go(AppRoutes.crewInvite),
+        onOpenMember: (id) => context.go(AppRoutes.crewMember(id)),
       ),
       loading: (context) => const CrewSkeleton(),
       failure: (context, {required onRetry, required retrying}) =>

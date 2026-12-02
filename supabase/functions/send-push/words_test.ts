@@ -74,6 +74,20 @@ Deno.test("a pick with no day in its row isn't written", () => {
   assertEquals(wordsFor(pollRow("poll_picked"), EASTERN), null);
 });
 
+Deno.test("a friend's birthday names them, with no event, no year and no age", () => {
+  // Sprint 8: a birthday row has no event; its data is the birthday person's
+  // first name and the year it's for.
+  const birthday: Notification = {
+    id: "b1", user_id: "u1", kind: "birthday", event_id: null,
+    data: { actor_name: "Priya", year: 2026 },
+  };
+  assertEquals(wordsFor(birthday, EASTERN), {
+    title: "Priya’s birthday",
+    body: "It’s Priya’s birthday today. Wish them a happy one!",
+  });
+  assertEquals(wordsFor({ ...birthday, data: { year: 2026 } }, EASTERN), null);
+});
+
 Deno.test("a day with no time reads its day alone", () => {
   const dayOnly = row("reminder", { lead: "week", starts_at: undefined, starts_on: "2026-12-12" });
   assertEquals(wordsFor(dayOnly, EASTERN)?.body, "A week to go. Sat, Dec 12.");
@@ -100,7 +114,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushEventNew", "pushEventChangedTime", "pushEventChangedPlace", "pushEventChangedTimeAndPlace",
     "pushEventCancelled", "pushRsvpNudge", "pushSantaNudge", "pushSantaDrawn",
     "pushReminderWeek", "pushReminderDay", "pushReminderHours",
-    "pushPollNew", "pushPollNudge", "pushPollPicked",
+    "pushPollNew", "pushPollNudge", "pushPollPicked", "pushBirthday",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

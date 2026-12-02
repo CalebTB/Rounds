@@ -11,6 +11,7 @@ import 'package:rounds/features/home/up_next_card.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/real_font.dart';
+import '../../support/one_line_words.dart';
 import '../../support/reachable.dart';
 import '../events/events_support.dart';
 import 'home_support.dart';
@@ -66,7 +67,9 @@ void main() {
           await tester.ensureVisible(card);
           await tester.pumpAndSettle();
           expect(card.hitTestable(at: Alignment.topCenter), findsOneWidget);
-          expectNoBrokenWords(
+          // Coming up's birthday row (Sprint 8) ends its lines in "…" by
+          // design, as an event card does.
+          expectNoBrokenWordsWithEllipses(
             tester,
             within: find.byType(HomeScreen),
             widerThanBox: widerThanBox,

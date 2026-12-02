@@ -1,19 +1,26 @@
 // The Crew tab (MvpCrew, MvpCrewSolo): the group card with Invite, then
-// everyone, you first; the just-you state; and its loading, failed and
-// refreshing states (Sprint 1 entry, set 6 notes, decision 12).
+// the birthdays and everyone, you first; Group settings and a friend's
+// profile from it (Sprint 8); the just-you state; and its loading, failed
+// and refreshing states (Sprint 1 entry, set 6 notes, decision 12).
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/crew/crew_birthdays.dart';
 import 'package:rounds/features/crew/crew_screen.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
+import 'package:rounds/features/manage/manage_screen.dart';
+import 'package:rounds/features/member/member_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_crew_repository.dart';
+import '../../support/router_path.dart';
 import 'crew_test_kit.dart';
 
 final sam = testPeople[0];
@@ -142,24 +149,69 @@ void main() {
       expect(colourOf('Taylor'), AvatarColor.forJoinOrder(6));
     });
 
-    testWidgets('rows have no chevron and do nothing when tapped: member '
-        'profiles wait', (tester) async {
+    testWidgets('a friend\'s row ends in the chevron and opens their '
+        'profile in the Crew tab, keeping the tab bar; back returns to Crew', (
+      tester,
+    ) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
       await openCrew(tester);
 
-      expect(onCrew(find.byType(AppRowChevron)), findsNothing);
+      // Every row but yours: MvpCrew links yours to Your profile, which is
+      // Sprint 11's.
+      expect(
+        find.descendant(
+          of: rowFor('Alex'),
+          matching: find.byType(AppRowChevron),
+        ),
+        findsOneWidget,
+      );
+      expect(onCrew(find.byType(AppRowChevron)), findsNWidgets(6));
+      await tester.ensureVisible(rowFor('Alex'));
+      await tester.pumpAndSettle();
       // On the name, where a tap lands on the row itself.
       await tester.tap(
         find.descendant(of: rowFor('Alex'), matching: find.text('Alex')),
       );
       await tester.pumpAndSettle();
+      final profile = tester.widget<MemberScreen>(find.byType(MemberScreen));
+      expect(profile.personId, testPeople[2].id);
+      expect(find.byType(AppTabBar).hitTestable(), findsOneWidget);
+      expect(routerPath(tester), AppRoutes.crewMember(testPeople[2].id));
+
+      GoRouter.of(tester.element(find.byType(AppTabBar))).pop();
+      await tester.pumpAndSettle();
+      expect(find.byType(MemberScreen), findsNothing);
       expect(find.byType(CrewScreen).hitTestable(), findsOneWidget);
-      expect(find.byType(InviteScreen), findsNothing);
     });
 
-    testWidgets('left out for now: group settings and the Birthdays strip', (
+    testWidgets('your own row has no chevron and opens nothing', (
       tester,
     ) async {
+      await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
+      await openCrew(tester);
+
+      expect(
+        find.descendant(
+          of: rowFor(strings.crewYou),
+          matching: find.byType(AppRowChevron),
+        ),
+        findsNothing,
+      );
+      await tester.ensureVisible(rowFor(strings.crewYou));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: rowFor(strings.crewYou),
+          matching: find.text(strings.crewYou),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(CrewScreen).hitTestable(), findsOneWidget);
+      expect(find.byType(MemberScreen), findsNothing);
+    });
+
+    testWidgets('Group settings sits in the top bar, as MvpCrew draws it, '
+        'and opens Group settings in the Crew tab', (tester) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
       await openCrew(tester);
 
@@ -167,24 +219,45 @@ void main() {
         of: find.byType(CrewScreen),
         matching: find.byType(AppTopBar),
       );
-      expect(
-        find.descendant(of: bar, matching: find.byType(AppIconButton)),
-        findsNothing,
+      final settings = find.descendant(
+        of: bar,
+        matching: find.byType(AppIconButton),
       );
-      // One section, Members, straight under the card. Home, behind it,
-      // has its own heading.
-      final heading = onCrew(find.byType(AppSectionHeading));
-      expect(heading, findsOneWidget);
+      expect(settings, findsOneWidget);
+      final button = tester.widget<AppIconButton>(settings);
+      expect(button.icon, AppIcons.settings);
+      expect(button.semanticLabel, strings.manageOpenLabel);
+
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      expect(find.byType(ManageScreen), findsOneWidget);
+      expect(find.byType(AppTabBar).hitTestable(), findsOneWidget);
+      expect(routerPath(tester), AppRoutes.crewManage);
+    });
+
+    testWidgets('the sections in order: the card, Birthdays, then Members', (
+      tester,
+    ) async {
+      await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
+      await openCrew(tester);
+
+      final headings = onCrew(find.byType(AppSectionHeading));
       expect(
-        find.descendant(
-          of: heading,
-          matching: onCrew(find.text(strings.crewMembersHeading)),
-        ),
-        findsOneWidget,
+        [
+          for (final heading in tester.widgetList<AppSectionHeading>(headings))
+            heading.text,
+        ],
+        [strings.birthdaysHeading, strings.crewMembersHeading],
       );
       expect(
-        tester.getTopLeft(heading).dy,
+        tester.getTopLeft(headings.first).dy,
         tester.getBottomLeft(onCrew(find.byType(GroupCard))).dy,
+      );
+      expect(
+        tester.getBottomLeft(onCrew(find.byType(CrewBirthdays))).dy,
+        lessThanOrEqualTo(
+          tester.getTopLeft(onCrew(find.byType(AppListGroup))).dy,
+        ),
       );
     });
 
@@ -236,6 +309,9 @@ void main() {
       expect(onCrew(find.text(strings.crewMemberCount(1))), findsOneWidget);
       expect(strings.crewMemberCount(1), 'Just you so far');
       expect(rowTitles(tester), [strings.crewYou]);
+      // No birthdays to count down to but your own: MvpCrewSolo has none.
+      expect(onCrew(find.byType(CrewBirthdays)), findsNothing);
+      expect(onCrew(find.text(strings.birthdaysHeading)), findsNothing);
       expect(
         find.descendant(
           of: rowFor(strings.crewYou),

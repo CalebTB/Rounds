@@ -243,10 +243,9 @@ void main() {
           expectNoBrokenWords(
             tester,
             within: sheet,
-            widerThanBox: widerThanTheirBox(tester, {
-              heading: sheetRoom(phone),
-              line: sheetRoom(phone),
-            }),
+            // The title shrinks rather than break (`AppSheetPanel`); the
+            // line under it may still hold a word wider than its room.
+            widerThanBox: widerThanTheirBox(tester, {line: sheetRoom(phone)}),
           );
           expect(tester.takeException(), isNull);
         });

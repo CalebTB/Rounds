@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../layout/widest_word_fits.dart';
 import '../layout/text_and_end.dart';
 import '../motion/pressable.dart';
 import 'row_hairline.dart';
@@ -71,17 +72,21 @@ class AppListRow extends StatelessWidget {
     // "…", and its second line two (ListRow README). A setting's are the
     // app's own few words, which wrap in full at large text sizes rather
     // than lose their end ("never clip").
+    // A setting's word wider than its line, as "ownership" is beside a
+    // chevron at the largest text on a small phone, shrinks the title
+    // rather than break inside itself.
     final capped = kind == AppListRowKind.item;
+    final titleText = Text(
+      title,
+      maxLines: capped ? 1 : null,
+      overflow: capped ? TextOverflow.ellipsis : null,
+      style: titleStyle.copyWith(color: destructive ? c.danger : c.text),
+    );
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          title,
-          maxLines: capped ? 1 : null,
-          overflow: capped ? TextOverflow.ellipsis : null,
-          style: titleStyle.copyWith(color: destructive ? c.danger : c.text),
-        ),
+        capped ? titleText : WidestWordFits(child: titleText),
         if (sub != null)
           Text(
             sub,

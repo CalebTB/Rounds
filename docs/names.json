@@ -111,7 +111,20 @@
   "pick_poll_day",
   "enforce_poll_max_days",
   "refuse_change_while_polling",
-  "refuse_santa_while_polling"
+  "refuse_santa_while_polling",
+  "is_group_owner",
+  "shares_group_with",
+  "group_photo_group_id",
+  "remove_from_group",
+  "rename_group",
+  "remove_member",
+  "leave_group",
+  "transfer_ownership",
+  "replace_group_invite",
+  "set_group_photo",
+  "birthday_reminders_on",
+  "resolve_report",
+  "queue_birthday_pushes"
  ],
  "notification_kinds": [
   "event_new",
@@ -123,6 +136,7 @@
   "reminder",
   "poll_new",
   "poll_nudge",
-  "poll_picked"
+  "poll_picked",
+  "birthday"
  ]
 }

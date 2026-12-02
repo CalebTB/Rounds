@@ -52,12 +52,13 @@ void main() {
       expect(onInvite(find.text('Works until Sat, Dec 5.')), findsOneWidget);
     });
 
-    testWidgets('left out for now: the QR, the Link row, Text it and Make a '
-        'new link', (tester) async {
+    testWidgets('left out for now: the QR, the Link row and Text it (Sprint '
+        '13)', (tester) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(sam));
       await openInvite(tester);
 
-      // One row, the code; one Copy; one button, Share.
+      // One row, the code; one Copy; one button, Share. Make a new code is
+      // a quiet link (Sprint 8, invite_new_code_test.dart).
       expect(onInvite(find.byType(AppListGroup)), findsOneWidget);
       expect(onInvite(find.byType(CopyButton)), findsOneWidget);
       expect(onInvite(find.byType(AppButton)), findsOneWidget);

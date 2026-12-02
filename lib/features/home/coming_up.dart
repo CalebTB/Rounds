@@ -1,8 +1,12 @@
+import '../../core/clock/calendar_day.dart';
+import '../../core/clock/phone_time_zone.dart';
 import '../events/event_summary.dart';
 
 /// How many events Coming up shows under Up next: MvpHome draws two, so
 /// Home shows the next three events in all, as set 2's build notes say
-/// ("Next 3 events"). See all opens the rest on the Events tab.
+/// ("Next 3 events"). See all opens the rest on the Events tab. The
+/// birthday row is one more, not one of them (MvpHome draws two events and
+/// the birthday).
 const comingUpShown = 2;
 
 /// The events Coming up lists (MvpHome): the [comingUpShown] first of the
@@ -31,4 +35,23 @@ List<EventSummary> comingUpOf(
       if (!each.event.hasNoDay) each,
   ];
   return [...polls, ...dated].take(comingUpShown).toList();
+}
+
+/// Where the group's next birthday goes among Coming up's [events]
+/// (`comingUpOf`), by its [day] on this phone's calendar: after the date
+/// polls, which have no day, and after every event on that day or before
+/// it, as MvpHome draws Dec 15's birthday after Thu 3 and Dec 12. An
+/// event on the birthday's own day comes first.
+int birthdayPlaceIn(
+  List<EventSummary> events,
+  CalendarDay day,
+  PhoneTimeZone zone,
+) {
+  var at = 0;
+  for (final each in events) {
+    final event = each.event;
+    if (!event.hasNoDay && event.datedStart.dayIn(zone).isAfter(day)) break;
+    at++;
+  }
+  return at;
 }

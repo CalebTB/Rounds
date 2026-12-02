@@ -61,7 +61,9 @@ void main() {
       );
       await expectLater(
         crew.myGroupId(sam),
-        throwsA(isA<PostgrestException>().having((e) => e.code, 'code', '42501')),
+        throwsA(
+          isA<PostgrestException>().having((e) => e.code, 'code', '42501'),
+        ),
       );
     });
   });
@@ -116,14 +118,34 @@ void main() {
         expect(group.members.last.joinedAt, DateTime.utc(2026, 11, 29, 9));
         expect(group.member(jordan)?.firstName, 'Jordan');
         expect(group.others(sam).map((m) => m.id), [jordan]);
+        expect(group.photoPath, isNull);
       },
     );
+
+    test('reads the group photo\'s path (Sprint 8)', () async {
+      final answer = server.answer;
+      server.answer = (request) => request.target == 'groups'
+          ? (
+              status: 200,
+              body: {
+                'id': usuals,
+                'name': 'The Usuals',
+                'owner_id': sam,
+                'photo_url': '$usuals/one.jpg',
+              },
+            )
+          : answer(request);
+
+      final group = await crew.group(usuals);
+
+      expect(group.photoPath, '$usuals/one.jpg');
+    });
 
     test('names every column it reads, and never birth_year', () async {
       await crew.group(usuals);
 
       final groups = server.seen.firstWhere((r) => r.target == 'groups');
-      expect(groups.query['select'], 'id,name,owner_id');
+      expect(groups.query['select'], 'id,name,owner_id,photo_url');
       expect(groups.query['id'], 'eq.$usuals');
 
       final members = server.seen.firstWhere((r) => r.target == 'memberships');
@@ -244,5 +266,91 @@ void main() {
       server.answer = (_) => postgrestError('RD006');
       await expectLater(crew.invite(usuals), failsWith(CrewProblem.notAMember));
     });
+  });
+
+  // Sprint 8: the owner's and members' calls, each by its server function
+  // and arguments, and the three new codes the screens tell apart.
+  group('Sprint 8 calls', () {
+    final calls = <String, (Future<Object?> Function(), Map<String, Object?>)>{
+      'replace_group_invite': (
+        () => crew.replaceInvite(usuals),
+        {'group_id': usuals},
+      ),
+      'rename_group': (
+        () => crew.renameGroup(usuals, 'The Regulars'),
+        {'group_id': usuals, 'new_name': 'The Regulars'},
+      ),
+      'set_group_photo': (
+        () => crew.setGroupPhoto(usuals, '$usuals/one.jpg'),
+        {'group_id': usuals, 'photo_path': '$usuals/one.jpg'},
+      ),
+      'remove_member': (
+        () => crew.removeMember(usuals, jordan),
+        {'group_id': usuals, 'member_id': jordan},
+      ),
+      'leave_group': (() => crew.leaveGroup(usuals), {'group_id': usuals}),
+      'transfer_ownership': (
+        () => crew.transferOwnership(usuals, jordan),
+        {'group_id': usuals, 'new_owner_id': jordan},
+      ),
+    };
+
+    for (final MapEntry(key: name, value: (call, params)) in calls.entries) {
+      test('calls $name with its arguments', () async {
+        server.answer = (_) => name == 'replace_group_invite'
+            ? (
+                status: 200,
+                body: [
+                  {'code': 'P3R8TN', 'expires_at': '2026-12-08T18:00:00+00:00'},
+                ],
+              )
+            : (status: 200, body: null);
+
+        await call();
+
+        final request = server.seen.single;
+        expect(request.target, 'rpc/$name');
+        expect(request.body, params);
+      });
+    }
+
+    test('replace_group_invite gives the fresh code', () async {
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          {'code': 'P3R8TN', 'expires_at': '2026-12-08T18:00:00+00:00'},
+        ],
+      );
+
+      final invite = await crew.replaceInvite(usuals);
+
+      expect(invite.code, 'P3R8TN');
+      expect(invite.expiresAt, DateTime.utc(2026, 12, 8, 18));
+    });
+
+    test('clearing the photo sends a null path', () async {
+      server.answer = (_) => (status: 200, body: null);
+
+      await crew.setGroupPhoto(usuals, null);
+
+      expect(server.seen.single.body, {'group_id': usuals, 'photo_path': null});
+    });
+
+    for (final (code, problem) in [
+      ('RD021', CrewProblem.notTheOwner),
+      ('RD022', CrewProblem.ownerMustTransfer),
+      ('RD023', CrewProblem.memberGone),
+      ('RD006', CrewProblem.notAMember),
+      ('23514', CrewProblem.nameRefused),
+      ('RD024', CrewProblem.unreachable),
+    ]) {
+      test('$code is ${problem.name}, read from the code alone', () async {
+        server.answer = (_) => postgrestError(code);
+        await expectLater(
+          crew.removeMember(usuals, jordan),
+          failsWith(problem),
+        );
+      });
+    }
   });
 }

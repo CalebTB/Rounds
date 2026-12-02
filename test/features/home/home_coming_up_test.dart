@@ -13,6 +13,7 @@ import 'package:rounds/features/events/events_view.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/home/coming_up.dart';
 import 'package:rounds/features/home/coming_up_card.dart';
+import 'package:rounds/features/home/home_birthday_row.dart';
 import 'package:rounds/features/home/up_next_card.dart';
 
 import '../../support/app_harness.dart';
@@ -126,12 +127,15 @@ void main() {
     );
   });
 
-  testWidgets('with only Up next, there is no Coming up', (tester) async {
+  testWidgets('with only Up next, Coming up holds no event card, only the '
+      'next birthday (Sprint 8, home_birthday_test.dart)', (tester) async {
     final world = EventsWorld.of(sam, [sam, jordan])
       ..add('Friendsgiving', central(saturday, 17));
     await world.pump(tester);
     expect(find.byType(UpNextCard), findsOneWidget);
-    expect(onHome(strings.homeComingUp), findsNothing);
+    expect(onHome(strings.homeComingUp), findsOneWidget);
+    expect(find.byType(ComingUpCard), findsNothing);
+    expect(find.byType(HomeBirthdayRow), findsOneWidget);
   });
 
   testWidgets('a cancelled event after Up next shows in Coming up, struck '

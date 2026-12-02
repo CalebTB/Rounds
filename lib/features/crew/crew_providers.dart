@@ -1,11 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/ids/id_maker_provider.dart';
 import '../../core/state/no_retry.dart';
 import 'crew_group.dart';
 import 'crew_repository.dart';
 import 'group_invite.dart';
+import 'group_photo_store.dart';
 import 'supabase_crew_repository.dart';
+import 'supabase_group_photo_store.dart';
 
 /// What the crew screens and the setup gate read the crew through.
 final crewRepositoryProvider = Provider<CrewRepository>(
@@ -32,3 +35,19 @@ final groupInviteProvider = FutureProvider.autoDispose
       (ref, groupId) => ref.watch(crewRepositoryProvider).invite(groupId),
       retry: noAutomaticRetry,
     );
+
+/// The group photos in Storage.
+final groupPhotoStoreProvider = Provider<GroupPhotoStore>(
+  (ref) => SupabaseGroupPhotoStore(
+    Supabase.instance.client,
+    ref.watch(idMakerProvider),
+  ),
+);
+
+/// A link to the group photo at a path, kept while anything shows it and
+/// for as long as the app runs after, so every tile of one photo loads
+/// from one link. A new photo has a new path, so it gets a new link.
+final groupPhotoLinkProvider = FutureProvider.family<Uri, String>(
+  (ref, path) => ref.watch(groupPhotoStoreProvider).link(path),
+  retry: noAutomaticRetry,
+);

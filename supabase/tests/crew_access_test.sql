@@ -98,8 +98,10 @@ select policies_are('public', 'profiles', array[
 ], 'profiles: read, insert and update policies, and no delete');
 select policies_are('public', 'groups', array['Members read their group'],
   'groups: a read policy only');
-select policies_are('public', 'memberships', array['Members read their group''s memberships'],
-  'memberships: a read policy only');
+select policies_are('public', 'memberships', array[
+  'Members read their group''s memberships',
+  'People read their own memberships'
+], 'memberships: read policies only: the group''s rows for its members, and each person''s own (Sprint 8)');
 select policies_are('public', 'group_invites', array['Members read their group''s invites'],
   'group_invites: a read policy only');
 
@@ -167,17 +169,21 @@ select results_eq(
   $$ select proname from pg_proc
       where pronamespace = 'public'::regnamespace and prosecdef
       order by proname $$,
-  $$ values ('add_ss_exclusion'::name), ('cancel_event'::name), ('create_poll'::name),
-            ('draw_secret_santa'::name),
+  $$ values ('add_ss_exclusion'::name), ('birthday_reminders_on'::name), ('cancel_event'::name),
+            ('create_poll'::name), ('draw_secret_santa'::name),
             ('forget_device'::name), ('group_invite'::name), ('inbox_seen_at'::name),
-            ('is_group_member'::name), ('join_group'::name), ('make_notification_prefs'::name),
+            ('is_group_member'::name), ('is_group_owner'::name), ('join_group'::name),
+            ('leave_group'::name), ('make_notification_prefs'::name),
             ('mark_inbox_seen'::name), ('notify_people'::name), ('pick_poll_day'::name),
             ('register_device'::name),
             ('reminders_follow_event'::name), ('reminders_follow_person'::name),
-            ('reminders_follow_rsvp'::name), ('remove_ss_exclusion'::name), ('send_nudge'::name),
-            ('set_secret_santa_budget'::name), ('start_group'::name), ('tell_about_event'::name),
-            ('tell_names_drawn'::name), ('vote_on_poll'::name), ('wake_send_push'::name) $$,
-  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, and Sprint 7''s three poll functions are security definer'
+            ('reminders_follow_rsvp'::name), ('remove_member'::name), ('remove_ss_exclusion'::name),
+            ('rename_group'::name), ('replace_group_invite'::name), ('send_nudge'::name),
+            ('set_group_photo'::name), ('set_secret_santa_budget'::name),
+            ('shares_group_with'::name), ('start_group'::name), ('tell_about_event'::name),
+            ('tell_names_drawn'::name), ('transfer_ownership'::name), ('vote_on_poll'::name),
+            ('wake_send_push'::name) $$,
+  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, and Sprint 8''s two helpers and seven server functions are security definer'
 );
 select is(
   (select count(*)::int from pg_proc
@@ -294,8 +300,14 @@ set local request.jwt.claims to
 
 select is((select count(*)::int from public.groups), 0,
   'past member: reads no group');
-select is((select count(*)::int from public.memberships), 0,
-  'past member: reads no membership, their own old one included');
+-- From Sprint 8 a person reads their own rows always, so a removal reaches
+-- their phone through Realtime. Only their own: nobody else's, the group's
+-- other rows included.
+select results_eq(
+  $$ select user_id, group_id, left_at is not null from public.memberships $$,
+  $$ values ('00000000-0000-4000-8000-000000000006'::uuid, current_setting('test.usuals')::uuid, true) $$,
+  'past member: reads only their own old membership, and no one else''s'
+);
 select is((select count(*)::int from public.group_invites), 0,
   'past member: reads no invite');
 select results_eq(

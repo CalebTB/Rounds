@@ -2901,4 +2901,388 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pollMenuSubtitle => 'Picking a day · You’re hosting';
+
+  @override
+  String get birthdaysHeading => 'Birthdays';
+
+  @override
+  String birthdayCountdown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayCountdownAfter(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crewBirthdayCountdownLabel(
+    String name,
+    DateTime date,
+    String countdown,
+  ) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$name’s birthday, $dateString, $countdown';
+  }
+
+  @override
+  String homeBirthdayTitle(String name) {
+    return '$name’s birthday';
+  }
+
+  @override
+  String get homeBirthdayYours => 'Your birthday';
+
+  @override
+  String homeBirthdayDetail(DateTime weekday, String countdown) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+
+    return '$weekdayString · $countdown';
+  }
+
+  @override
+  String memberOwnerOf(String groupName) {
+    return 'Owner of $groupName';
+  }
+
+  @override
+  String memberIn(String groupName) {
+    return 'In $groupName';
+  }
+
+  @override
+  String get memberBirthdayLabel => 'Birthday';
+
+  @override
+  String memberBirthdayLine(DateTime weekday, DateTime date, String countdown) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$weekdayString, $dateString · $countdown';
+  }
+
+  @override
+  String memberMoreLabel(String name) {
+    return 'More for $name';
+  }
+
+  @override
+  String memberBlockAction(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String memberBlockActionDetail(String name) {
+    return 'Hide $name’s chat messages from you.';
+  }
+
+  @override
+  String memberReportAction(String name) {
+    return 'Report $name';
+  }
+
+  @override
+  String memberReportActionDetail(String appName) {
+    return 'Tell the $appName team about a problem.';
+  }
+
+  @override
+  String memberBlockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String memberBlockMessage(String name, String groupName) {
+    return 'You won’t see $name’s chat messages, and $name isn’t told. You both stay in $groupName and still see the same events. You can unblock from $name’s profile any time.';
+  }
+
+  @override
+  String memberBlockedTitle(String name) {
+    return 'You blocked $name';
+  }
+
+  @override
+  String get memberBlockedMessage => 'Their chat messages are hidden for you.';
+
+  @override
+  String get memberUnblock => 'Unblock';
+
+  @override
+  String memberBlockFailed(String name) {
+    return 'Couldn’t block $name. Check your connection and try again.';
+  }
+
+  @override
+  String memberUnblockFailed(String name) {
+    return 'Couldn’t unblock $name. Check your connection and try again.';
+  }
+
+  @override
+  String memberReportTitle(String name) {
+    return 'Report $name?';
+  }
+
+  @override
+  String memberReportMessage(String appName, String name) {
+    return 'The $appName team will take a look. $name isn’t told.';
+  }
+
+  @override
+  String get memberReported => 'Reported. Thanks for telling us.';
+
+  @override
+  String get memberReportFailed =>
+      'Couldn’t send the report. Check your connection and try again.';
+
+  @override
+  String get memberGoneTitle => 'Not in your group anymore';
+
+  @override
+  String get memberGoneMessage => 'They can come back with a new invite.';
+
+  @override
+  String get memberLoadFailedTitle => 'Couldn’t load this profile';
+
+  @override
+  String get memberLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get manageTitle => 'Group settings';
+
+  @override
+  String get manageOpenLabel => 'Group settings';
+
+  @override
+  String manageYouOwn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return 'You own this group · $_temp0';
+  }
+
+  @override
+  String manageOwnedBy(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$name owns this group · $_temp0';
+  }
+
+  @override
+  String get manageGroupName => 'Group name';
+
+  @override
+  String get manageGroupPhoto => 'Group photo';
+
+  @override
+  String get manageAddPhoto => 'Add';
+
+  @override
+  String get manageChangePhoto => 'Change';
+
+  @override
+  String get manageTransfer => 'Transfer ownership';
+
+  @override
+  String get manageTransferDetail => 'Hand the group to another member.';
+
+  @override
+  String get manageLeave => 'Leave group';
+
+  @override
+  String get manageLeaveOwnerDetail => 'Transfer ownership first.';
+
+  @override
+  String get manageOwnerHeading => 'Owner';
+
+  @override
+  String get manageOnlyOwner =>
+      'Only the owner can rename the group, change its photo or remove members.';
+
+  @override
+  String get manageRemove => 'Remove';
+
+  @override
+  String get manageRemoving => 'Removing';
+
+  @override
+  String manageRemoveLabel(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String manageRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String manageRemoveMessage(String name, String groupName) {
+    return '$name loses $groupName’s events right away and can only come back with a new invite.';
+  }
+
+  @override
+  String manageRemoveFailed(String name) {
+    return 'Couldn’t remove $name. Check your connection and try again.';
+  }
+
+  @override
+  String manageLeaveTitle(String groupName) {
+    return 'Leave $groupName?';
+  }
+
+  @override
+  String get manageLeaveMessage =>
+      'You lose its events right away and can only come back with a new invite.';
+
+  @override
+  String manageLeaveFailed(String groupName) {
+    return 'Couldn’t leave $groupName. Check your connection and try again.';
+  }
+
+  @override
+  String manageTransferMessage(String groupName) {
+    return 'Pick who runs $groupName next. You stay in the group as a member.';
+  }
+
+  @override
+  String manageTransferTo(String name) {
+    return 'Make $name the owner';
+  }
+
+  @override
+  String get manageTransferPickFirst => 'Pick a member';
+
+  @override
+  String manageTransferred(String name, String groupName) {
+    return '$name owns $groupName now';
+  }
+
+  @override
+  String get manageTransferFailed =>
+      'Couldn’t transfer ownership. Check your connection and try again.';
+
+  @override
+  String get manageRenameTitle => 'Rename group';
+
+  @override
+  String get manageRenameSave => 'Save';
+
+  @override
+  String get manageRenameFailed =>
+      'Couldn’t rename the group. Check your connection and try again.';
+
+  @override
+  String get managePhotoTake => 'Take photo';
+
+  @override
+  String get managePhotoChoose => 'Choose photo';
+
+  @override
+  String get managePhotoRemove => 'Remove photo';
+
+  @override
+  String get managePhotoFailed =>
+      'Couldn’t save the photo. Check your connection and try again.';
+
+  @override
+  String managePhotoLabel(String groupName) {
+    return 'Photo of $groupName';
+  }
+
+  @override
+  String get manageNotOwner => 'Only the owner can do that now.';
+
+  @override
+  String manageMemberGone(String name) {
+    return '$name isn’t in the group anymore.';
+  }
+
+  @override
+  String get manageLoadFailedTitle => 'Couldn’t load group settings';
+
+  @override
+  String get manageLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get inviteNewCode => 'Make a new code';
+
+  @override
+  String get inviteNewCodeTitle => 'Make a new code?';
+
+  @override
+  String get inviteNewCodeMessage =>
+      'The old code stops working right away. Friends who already joined aren’t affected.';
+
+  @override
+  String get inviteNewCodeConfirm => 'Make a new code';
+
+  @override
+  String get inviteNewCodeMade => 'New code made. The old one no longer works.';
+
+  @override
+  String get inviteNewCodeFailed =>
+      'Couldn’t make a new code. Check your connection and try again.';
+
+  @override
+  String pushBirthdayTitle(String name) {
+    return '$name’s birthday';
+  }
+
+  @override
+  String pushBirthdayBody(String name) {
+    return 'It’s $name’s birthday today. Wish them a happy one!';
+  }
+
+  @override
+  String inboxBirthday(String name) {
+    return 'It’s $name’s birthday today.';
+  }
+
+  @override
+  String get memberCancel => 'Cancel';
+
+  @override
+  String get manageRenameSaving => 'Saving';
+
+  @override
+  String crewBirthdayYoursLabel(DateTime date, String countdown) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Your birthday, $dateString, $countdown';
+  }
+
+  @override
+  String get inviteNewCodeCancel => 'Cancel';
+
+  @override
+  String get manageAddPhotoLabel => 'Add a group photo';
+
+  @override
+  String get manageChangePhotoLabel => 'Change the group photo';
 }

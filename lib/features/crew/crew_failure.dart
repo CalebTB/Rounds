@@ -27,6 +27,17 @@ enum CrewProblem {
   /// an hour old.
   tooManyCodeTries,
 
+  /// The caller isn't the group's owner (any more: ownership may have
+  /// moved on another phone) (RD021).
+  notTheOwner,
+
+  /// The owner tried to leave before transferring ownership (RD022).
+  ownerMustTransfer,
+
+  /// The person picked to remove or make owner isn't an active member now,
+  /// or is the caller (RD023).
+  memberGone,
+
   /// Anything else, no connection included.
   unreachable,
 }
@@ -53,6 +64,9 @@ CrewProblem crewProblemForCode(String? code) => switch (code) {
   'RD005' => CrewProblem.codeExpired,
   'RD006' => CrewProblem.notAMember,
   'RD014' => CrewProblem.tooManyCodeTries,
+  'RD021' => CrewProblem.notTheOwner,
+  'RD022' => CrewProblem.ownerMustTransfer,
+  'RD023' => CrewProblem.memberGone,
   '23514' => CrewProblem.nameRefused,
   _ => CrewProblem.unreachable,
 };

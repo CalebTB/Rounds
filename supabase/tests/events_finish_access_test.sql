@@ -221,8 +221,8 @@ select is(
 select results_eq(
   $$ select tablename::text collate "default" from pg_publication_tables
       where pubname = 'supabase_realtime' and schemaname = 'public' order by tablename $$,
-  $$ values ('rsvps') $$,
-  'Done when: rsvps, and only rsvps, is published to Realtime, so counts update live'
+  $$ values ('memberships'), ('rsvps') $$,
+  'Done when: rsvps is published to Realtime, so counts update live; memberships joins it in Sprint 8, and nothing else is'
 );
 select is(
   (select relreplident::text from pg_class where oid = 'public.rsvps'::regclass),

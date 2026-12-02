@@ -242,16 +242,12 @@ void main() {
           tester,
           find.text(strings.eventMenuAddToCalendar),
         );
-        // As the host's menu: a header word wider than the sheet's room, as
-        // "Friendsgiving" in headline at 3.1x on the smallest phone, is the
-        // only one that may break (event_sizes_test.dart).
+        // As the host's menu: the title shrinks rather than break, and the
+        // line under it is the only one that may (event_sizes_test.dart).
         expectNoBrokenWords(
           tester,
           within: sheet,
-          widerThanBox: widerThanTheirBox(tester, {
-            heading: sheetRoom(phone),
-            line: sheetRoom(phone),
-          }),
+          widerThanBox: widerThanTheirBox(tester, {line: sheetRoom(phone)}),
         );
         expect(tester.takeException(), isNull);
       });

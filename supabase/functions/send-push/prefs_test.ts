@@ -7,7 +7,7 @@ const ALL_ON: Prefs = { user_id: "u1", event_reminders: true, rsvp_nudges: true 
 Deno.test("everything goes out with every switch on, or with no settings row", () => {
   for (const kind of [
     "event_new", "event_changed", "event_cancelled", "rsvp_nudge", "santa_nudge", "santa_drawn", "reminder",
-    "poll_new", "poll_nudge", "poll_picked",
+    "poll_new", "poll_nudge", "poll_picked", "birthday",
   ]) {
     assertEquals(allowsPush(kind, ALL_ON), true, kind);
     assertEquals(allowsPush(kind, undefined), true, kind);

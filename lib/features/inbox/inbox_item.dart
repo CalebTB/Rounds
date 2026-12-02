@@ -12,7 +12,8 @@ enum InboxChange { time, place }
 enum InboxAsk { rsvp, santa, poll }
 
 /// One row of the bell's list (MvpInbox): what happened, about which
-/// event, who did it, and when it was written.
+/// event, who did it, and when it was written. A birthday is about no
+/// event: its actor is the friend whose birthday it is (Sprint 8).
 ///
 /// Its words are snapshots taken when it was written (`notifications.data`),
 /// so it reads the same later: the event's [title] and [start] as they
@@ -23,7 +24,7 @@ class InboxItem {
   const InboxItem({
     required this.id,
     required this.kind,
-    required this.eventId,
+    this.eventId,
     required this.title,
     required this.createdAt,
     this.start,
@@ -38,17 +39,18 @@ class InboxItem {
   final PushKind kind;
 
   /// The event it is about. Tapping the row opens it, or its Secret Santa.
-  final String eventId;
+  /// Null for a birthday, whose row opens the Crew tab.
+  final String? eventId;
 
-  /// Who did it: the host for an event, a nudge or a draw. Null for a
-  /// reminder.
+  /// Who did it: the host for an event, a nudge or a draw, or the friend
+  /// whose birthday it is. Null for a reminder.
   final String? actorId;
 
   /// Their name when it was written, or null when there is no actor or it
   /// wasn't kept.
   final String? actorName;
 
-  /// The event's title when it was written.
+  /// The event's title when it was written; empty for a birthday.
   final String title;
 
   /// The event's start when it was written; null for a date poll's rows
@@ -82,9 +84,11 @@ class InboxItem {
   };
 
   /// Whether its row has a day to say: every kind but a date poll's rows
-  /// before its pick.
+  /// before its pick, and a birthday, which is today.
   static bool hasDay(PushKind kind) =>
-      kind != PushKind.pollNew && kind != PushKind.pollNudge;
+      kind != PushKind.pollNew &&
+      kind != PushKind.pollNudge &&
+      kind != PushKind.birthday;
 
   /// Whether it is New against [seenBefore], when the list was last opened
   /// before this time: written after it, or the list was never opened.

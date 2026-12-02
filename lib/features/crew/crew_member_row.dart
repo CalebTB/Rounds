@@ -8,13 +8,20 @@ import 'crew_group.dart';
 /// their first name ("You" on your own row), "Birthday Mar 9", and the
 /// Owner chip on the owner.
 ///
-/// No chevron and no tap: member profiles aren't built yet (Sprint 1's
-/// "Not yet").
+/// With [onOpen], a friend's row opens their profile and ends in the
+/// chevron. Your own row has none: MvpCrew links it to Your profile, which
+/// is Sprint 11's.
 class CrewMemberRow extends StatelessWidget {
-  const CrewMemberRow({super.key, required this.member, required this.isYou});
+  const CrewMemberRow({
+    super.key,
+    required this.member,
+    required this.isYou,
+    this.onOpen,
+  });
 
   final CrewMember member;
   final bool isYou;
+  final VoidCallback? onOpen;
 
   /// Any leap year, so a Feb 29 birthday stays Feb 29. The year is never
   /// shown.
@@ -34,6 +41,7 @@ class CrewMemberRow extends StatelessWidget {
       trailing: member.isOwner
           ? AppChip(label: strings.crewOwner, compact: true)
           : null,
+      onTap: onOpen,
     );
   }
 }

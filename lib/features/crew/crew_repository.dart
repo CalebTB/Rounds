@@ -39,4 +39,51 @@ abstract interface class CrewRepository {
   ///
   /// Throws a [CrewFailure]: notAMember or unreachable.
   Future<GroupInvite> invite(String groupId);
+
+  /// Revokes the group's live invite and makes a fresh one good for 7
+  /// days: the old code is refused from then on (Make a new code). Any
+  /// active member can ask.
+  ///
+  /// Throws a [CrewFailure]: notAMember or unreachable.
+  Future<GroupInvite> replaceInvite(String groupId);
+
+  /// Renames the group. Owner only; the server trims the name.
+  ///
+  /// Throws a [CrewFailure]: notTheOwner, nameRefused, notAMember or
+  /// unreachable.
+  Future<void> renameGroup(String groupId, String name);
+
+  /// Points the group at a photo already uploaded to [photoPath] in the
+  /// `group-photos` bucket (`GroupPhotoStore.upload`), or back to the
+  /// letter tile with null. Owner only.
+  ///
+  /// Throws a [CrewFailure]: notTheOwner, notAMember or unreachable.
+  Future<void> setGroupPhoto(String groupId, String? photoPath);
+
+  /// Takes [memberId] out of the group at once. Owner only, never
+  /// themselves.
+  ///
+  /// Throws a [CrewFailure]: notTheOwner, memberGone (not an active member
+  /// now, or the caller), notAMember or unreachable.
+  Future<void> removeMember(String groupId, String memberId);
+
+  /// Takes the caller out of the group at once. The owner is refused until
+  /// they transfer ownership.
+  ///
+  /// Throws a [CrewFailure]: ownerMustTransfer, notAMember or unreachable.
+  Future<void> leaveGroup(String groupId);
+
+  /// Makes [newOwnerId] the owner; the caller stays in as a member. Owner
+  /// only.
+  ///
+  /// Throws a [CrewFailure]: notTheOwner, memberGone, notAMember or
+  /// unreachable.
+  Future<void> transferOwnership(String groupId, String newOwnerId);
+
+  /// Fires when [personId]'s own memberships change: above all when they
+  /// are removed, so the phone can leave the group's screens at once
+  /// (Realtime on `memberships`). Also fires each time it joins, as
+  /// `SupabaseAnswerChanges` does. A change carries nothing: read
+  /// [myGroupId] again. It never fails; without a connection it is quiet.
+  Stream<void> membershipChanges(String personId);
 }

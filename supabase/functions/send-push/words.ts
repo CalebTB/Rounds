@@ -36,6 +36,8 @@ export function wordsKey(row: Notification): string | null {
       return "pushPollNudge";
     case "poll_picked":
       return "pushPollPicked";
+    case "birthday":
+      return "pushBirthday";
     default:
       return null;
   }

@@ -4,9 +4,12 @@ import 'crew_failure.dart';
 import 'crew_group.dart';
 import 'crew_repository.dart';
 import 'group_invite.dart';
+import 'supabase_membership_changes.dart';
 
 /// The crew in `groups`, `memberships` and `profiles`, and the server
-/// functions `start_group`, `join_group` and `group_invite`.
+/// functions `start_group`, `join_group`, `group_invite`,
+/// `replace_group_invite`, `rename_group`, `set_group_photo`,
+/// `remove_member`, `leave_group` and `transfer_ownership`.
 ///
 /// Profiles are read by named columns: nobody has the select privilege on
 /// `birth_year`, so `select *` is refused.
@@ -56,7 +59,7 @@ class SupabaseCrewRepository implements CrewRepository {
   Future<CrewGroup> _readGroup(String groupId) async {
     final group = await _client
         .from(_groups)
-        .select('id, name, owner_id')
+        .select('id, name, owner_id, photo_url')
         .eq('id', groupId)
         .single();
     final rows = await _client
@@ -73,6 +76,7 @@ class SupabaseCrewRepository implements CrewRepository {
       id: group['id'] as String,
       name: group['name'] as String,
       ownerId: group['owner_id'] as String,
+      photoPath: group['photo_url'] as String?,
       members: [for (var i = 0; i < rows.length; i++) _member(rows[i], i)],
     );
   }
@@ -118,6 +122,60 @@ class SupabaseCrewRepository implements CrewRepository {
       expiresAt: DateTime.parse(row['expires_at'] as String),
     );
   });
+
+  @override
+  Future<GroupInvite> replaceInvite(String groupId) => _call(() async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'replace_group_invite',
+      params: {'group_id': groupId},
+    );
+    final row = rows.single as Map<String, dynamic>;
+    return GroupInvite(
+      code: row['code'] as String,
+      expiresAt: DateTime.parse(row['expires_at'] as String),
+    );
+  });
+
+  @override
+  Future<void> renameGroup(String groupId, String name) => _call(
+    () => _client.rpc<void>(
+      'rename_group',
+      params: {'group_id': groupId, 'new_name': name},
+    ),
+  );
+
+  @override
+  Future<void> setGroupPhoto(String groupId, String? photoPath) => _call(
+    () => _client.rpc<void>(
+      'set_group_photo',
+      params: {'group_id': groupId, 'photo_path': photoPath},
+    ),
+  );
+
+  @override
+  Future<void> removeMember(String groupId, String memberId) => _call(
+    () => _client.rpc<void>(
+      'remove_member',
+      params: {'group_id': groupId, 'member_id': memberId},
+    ),
+  );
+
+  @override
+  Future<void> leaveGroup(String groupId) => _call(
+    () => _client.rpc<void>('leave_group', params: {'group_id': groupId}),
+  );
+
+  @override
+  Future<void> transferOwnership(String groupId, String newOwnerId) => _call(
+    () => _client.rpc<void>(
+      'transfer_ownership',
+      params: {'group_id': groupId, 'new_owner_id': newOwnerId},
+    ),
+  );
+
+  @override
+  Stream<void> membershipChanges(String personId) =>
+      SupabaseMembershipChanges(_client).forPerson(personId);
 
   /// Runs a server function, and turns its error into a [CrewFailure] by
   /// the error's code alone.

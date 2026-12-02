@@ -1,6 +1,8 @@
 {
   "_about": "Made by scripts/export_push_words.py from the push* keys in lib/l10n/app_en.arb. Change the words there, then run the script. Don't edit this file.",
   "words": {
+    "pushBirthdayBody": "It’s {name}’s birthday today. Wish them a happy one!",
+    "pushBirthdayTitle": "{name}’s birthday",
     "pushEventCancelledBody": "{name} cancelled it.",
     "pushEventCancelledTitle": "{title}",
     "pushEventChangedPlaceBody": "{name} changed the place. {when}.",

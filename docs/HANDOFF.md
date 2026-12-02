@@ -5,40 +5,44 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 6 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 7 · Find a date,** finished in code on Dec 1, on `sprint-7/find-a-date`, for a pull request to Caleb. Built:
-    - the New event sheet: Set a date or Poll the group;
-    - Start a poll, with 2 to 5 days, one time, where and a note;
-    - the poll on the event page: Can and Can't (Motion 5), and the host's Pick, Nudge and own votes;
-    - Confirm the day, Motion 22 and Date set;
-    - Everyone's answers, the five-day grid;
-    - poll cards on Events and Home;
-    - the bell's poll rows and the poll pushes' words.
+  - Bootstrap and Sprints 0 to 7 are merged to `main`. Their notes are in `docs/sprints/`.
+  - **Sprint 8 · Crew and birthdays, finished,** done in code on Dec 1, on `sprint-8/crew-and-birthdays`, in pull request [CalebTB/Rounds#13](https://github.com/CalebTB/Rounds/pull/13) for Caleb to merge. Built:
+    - Member profile, with the birthday, Block (the banner and Unblock) and Report;
+    - Group settings for the owner and a member: rename, the group photo, remove, Transfer ownership (Motion 19) and leave;
+    - Crew's next three birthdays, the Owner chip and the sliders button to Group settings;
+    - Home's birthday row;
+    - Make a new code on Invite;
+    - a removed person's open app moving to Join or start a group;
+    - the birthday push at 09:00 and its bell row.
 
-    `docs/sprints/sprint-7.md` has the details, its 29 decisions (6 to 29 waiting on Caleb) and the steps on real phones.
+    `docs/sprints/sprint-8.md` has the details and its 26 decisions. Caleb answered 5, 14, 18 and 19 and approved the names on Dec 1; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-8-phone-steps.md`.
   - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 5's migrations (checked Dec 1). Sprint 6's (`20261201002555_create_pushes.sql`) and Sprint 7's (`20261201025648_create_date_polls.sql`) go with `supabase db push --remote`, after a `--dry-run`, on Caleb's word. Pushing from an agent needs `--yes`. `pg_net` must be on for Sprint 6's.
-- **Current sprint:** Sprint 7, waiting on Caleb. Its last run, Dec 1:
-  - **Database:** `supabase test db` 1,836 (191 new); `db lint` and the security advisors clean; `/rls-audit` passes.
-  - **Flutter:** the whole suite but `system_tz`: 3,420 passed, 17 skipped. The local-stack poll test: 6 passed.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 8's migrations (pushed Dec 1, each after a dry run). Pushing from an agent needs `--yes`, and only on Caleb's word.
+- **Current sprint:** Sprint 8, waiting on Caleb. Its last run, Dec 1:
+  - **Database:** `supabase test db` 2,140 (304 new); `db lint` and the security advisors clean; `/rls-audit` passes.
+  - **Flutter:** the whole suite but `system_tz` and the local-stack files: 3,711 passed, 8 skipped. Sprint 8's local-stack test: 6 passed.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
-  - **Design checks:** no must-fix on any screen. Two should-fixes on Motion 22 were fixed, with tests.
-  - **Not yet:** real phones, live, a real push, `send-push` under Deno, the native builds.
-- **Sprint 6:** merged (PR 11), waiting on its phone steps and Firebase. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-7.md`. The one before is `docs/sprints/sprint-6.md`.
+  - **Design checks:** no must-fix on any screen. Two should-fixes were fixed: the bell's birthday row and the photo mark's label.
+  - **Not yet:** real phones, a real push, `send-push` under Deno.
+- **Sprint 7:** merged (PR 12), waiting on its phone steps and Firebase. **Sprint 6:** merged (PR 11), the same. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-8.md`. The one before is `docs/sprints/sprint-7.md`.
 
 ## Next three tasks
 
 1. **Caleb's part on paper:**
-   - answer Sprint 7's decisions 6 to 29 and its open questions below;
-   - approve the six new server function names (the note's "Names added or changed");
-   - Sprint 6's decisions 7 to 26 and its 17 names are still open too.
-2. **Live:** push Sprint 6's then Sprint 7's migration (dry run first), then run Sprint 6's Part A and Sprint 7's steps 1, 2, 4, 5 and 6 on real phones.
-3. **Pushes for real:** make the Firebase project and the Apple push key, set the secrets and deploy `send-push` (its README), then run Sprint 6's Part B and Sprint 7's step 3.
+   - merge PR 13;
+   - answer Sprint 8's decisions still open (below);
+   - Sprint 7's decisions 6 to 29 and its six names, and Sprint 6's decisions 7 to 26 and its 17 names, are still open too.
+2. **Real phones:** with everything on live, run Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8.
+3. **Pushes for real:** make the Firebase project and the Apple push key, set the secrets and deploy `send-push` (its README), then run Sprint 6's Part B, Sprint 7's step 3 and Sprint 8's step 7.
 
-   Sprint 8 · Crew and birthdays, finished can start meanwhile.
+   Sprint 9 · Event chat can start meanwhile. Its first tasks are at the end of Sprint 8's note.
 
 ## Open questions
+
+From Sprint 8 (each is in `docs/sprints/sprint-8.md`):
+
+- **Decisions 6 to 13, 15 to 17 and 20 to 26** were made while building, each to keep or change. Caleb answered 5, 14, 18 and 19 on Dec 1 (the note's "Answered by Caleb").
 
 From Sprint 7 (each is in `docs/sprints/sprint-7.md`):
 
@@ -122,13 +126,13 @@ Carried from bootstrap:
   - from Sprint 3, `url_launcher` for opening a wish list's link in the phone's browser.
 - **The bundle ID** is still the placeholder `com.example.rounds`. Caleb picks the real one before TestFlight.
 - **The test people** are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
-- **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. Only `.env.live.json` exists today; the local stack's `.env.json` has to be made again, or the three values passed as `--dart-define` flags (the local key from `supabase status`, the local password `test-person-local`).
+- **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. Three files exist: `.env.json` (the local stack), `.env.android.json` (the local stack from the Android emulator, at `10.0.2.2`) and `.env.live.json` (live). The simulator build is `flutter build ios --simulator --debug --dart-define-from-file=.env.json`.
 - **The theme generator** is `tool/generate_theme.dart`. A test fails when the generated files are older than `tokens.json`. Never run `dart format` on `lib/core/theme/generated/`: it changes the files, and that test fails.
 - **The local stack** runs only what the December build uses: the database, auth, the REST API, its gateway and Studio. Each one turned off in `supabase/config.toml` comes back when it's needed:
   - `local_smtp` (local email): back on since Sprint 4. Sign-in emails land in Mailpit at `http://127.0.0.1:54324`.
-  - `realtime`: live chat and RSVP counts, after December.
-  - `storage`: profile and group photos, after December.
-  - `edge_runtime`: the first Edge Function (`send-push`, `ics`), after December.
+  - `realtime`: on since Sprint 5 (RSVP counts), and Sprint 8 (removals).
+  - `storage`: on since Sprint 8 (group photos).
+  - `edge_runtime`: on since Sprint 6 (`send-push`).
   - `analytics` (logs explorer): only when debugging needs logs.
 - **Docker Desktop** keeps its disk image on the external Coding drive (`/Volumes/Coding/Docker/DockerDesktop`). Plug the drive in before starting Docker.
 - **The project's home** is `/Volumes/Coding/Code/Rounds`. `~/Code/Rounds` is the old copy until it's removed.
@@ -255,9 +259,40 @@ From Sprint 6: decisions 1 to 26 in `docs/sprints/sprint-6.md`. The ones a later
 - **Agents' worktrees** live in the main folder's `.claude` worktrees folder, or an agent's scratchpad. The repo checks skip any folder that is another git worktree.
 - **CI's database job** starts the stack with `-x edge-runtime`.
 
+From Sprint 8: decisions 1 to 26 in `docs/sprints/sprint-8.md`. The ones a later sprint must know:
+
+- **Removing and leaving set `left_at`,** and every policy keys on `is_group_member`, so the person loses the group at once. A person always reads their own membership rows, and `memberships` is in Realtime: the phone listens in the tab shell (`live_membership.dart`) and moves to Join or start a group. Removing also ends the group's invite code.
+- **The owner's and members' calls** are server functions (`rename_group`, `remove_member`, `leave_group`, `transfer_ownership`, `replace_group_invite`, `set_group_photo`); `groups`, `memberships` and `group_invites` are still never written directly.
+- **`blocks` is read by the blocker alone.** Sprint 9 hides a blocked person's messages from the blocker with it, and fills `reports.message_id` and `message_body`.
+- **Photos:** pick through `PhotoPicker` (`lib/core/photos/`), store through `GroupPhotoStore`; `groups.photo_url` holds a path in the private `group-photos` bucket, read through a signed link (`groupPhotoLinkProvider`). Sprint 11's profile photos can follow the same shape.
+- **The birthday push** is written by `queue_birthday_pushes` on `pg_cron` every 15 minutes, at 09:00 in each recipient's zone, skipping anyone with `birthday_reminders` off. Sprint 11's Settings switches that column; `birthday_reminders_on()` reads it.
+- **New errors:** RD021 `not_owner`, RD022 `owner_must_transfer`, RD023 `member_not_found`, RD024 `photo_not_found`, RD025 `report_not_found`, RD026 `report_resolved`. The next free code is RD027.
+- **A too-wide word shrinks a shared title rather than break** (Caleb, Dec 1): `EmptyState` and `ErrorState`'s headings, a setting row's `AppListRow` title and `AppSheetPanel`'s title go through `WidestWordFits`. A size test no longer needs an exemption for those; a thing's row title still ends in "…".
+- **Group settings' working state** watches `manageControllerProvider` (a `ManageWork`: the job, and the member for a Remove) and shows `ManageWorking` on the row.
+- **Shared from Sprint 8:** `GroupMark` and `GroupCard`'s `mark`, `DateTileState.birthday`, `AppTileGrid`'s `columns`, `NextBirthday` and `upcomingBirthdays`, `AppIcons.block`, `flag`, `camera`, `leave` and `settings`. The test harness takes `blocks`, `reports`, `photoPicker` and `groupPhotos`.
+- **The local data:** a reset leaves only the seven accounts. Sprint 8's local-stack test, run on a fresh reset, leaves Sam owning The Usuals with Jordan and Taylor, Game night on Jan 15, and Alex in no group: a good place to try the app on the simulator.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 8 (Sprint 8's note):**
+  - the four decisions made before the build (1 to 4): Report's sheet then toast, the push at 09:00 local, live removal, `image_picker` and a private bucket;
+  - removing someone ends the invite code (5);
+  - Group settings opens from Crew's sliders button (10);
+  - Home's birthday row is extra to Coming up's two, and shows only with something coming up (11);
+  - the birthday push and its row open Crew (12);
+  - reports are resolved in the dashboard, and a message's report waits for chat (15).
+- **Spec, data model (Sprint 8):** `reports.resolution`; `profiles.birthday_reminders`; `groups.photo_url` holds a storage path; the `group-photos` bucket; the notification kind `birthday`.
+- **Build notes, set 6:** the blocked menu shows Report only (14); your own row opens nothing until Sprint 11 (7); the birthday strip's sunny tile and ties (17).
+- **Design system, from Sprint 8:**
+  - `MvpMemberBlock`'s last sentence: the build says "You can unblock from Jordan's profile any time.", pointing at `MvpMemberBlocked`'s banner, not the menu (Caleb, Dec 1);
+  - EmptyState, ListRow and Sheet READMEs: a word wider than its line shrinks the title rather than break (Caleb, Dec 1);
+  - Group settings' working state: "Removing" on Remove, the loader in place of a row's chevron (19);
+  - `MvpManageRemove` and `MvpManageLeave` mention chats and money, which don't exist yet (6);
+  - `MvpCrewInviteNew`'s inline link, against a 44-point reach (18);
+  - no board draws the Report sheet, the rename sheet, the Transfer button before a pick, or the banner's fold (8, 14);
+  - the Block and Make a new code sheets have no close button on their boards (21).
 
 - **Sprint plan, Sprint 7 (Sprint 7's note):**
   - the host starts Can on every day and can change their votes (decision 1);

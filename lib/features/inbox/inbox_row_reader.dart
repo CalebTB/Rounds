@@ -10,13 +10,15 @@ import 'inbox_item.dart';
 /// `starts_at` (UTC ISO 8601) or `starts_on`, `time_zone`, `actor_name`,
 /// and `changed` or `lead` for their kinds. A date poll's rows before its
 /// pick (`poll_new`, `poll_nudge`) have no start; `poll_picked` has the
-/// day picked (Sprint 7).
+/// day picked (Sprint 7). A birthday (Sprint 8) has no event and no start:
+/// `actor_id` and `actor_name` are the friend whose birthday it is.
 abstract final class InboxRowReader {
   /// The columns it reads.
   static const columns = 'id, kind, event_id, actor_id, data, created_at';
 
   /// The row as an item, or null for a kind this build doesn't know (a
-  /// later sprint's), a row with no event, a row with no start of a kind
+  /// later sprint's), a row with no event of a kind about one
+  /// (`PushKind.aboutEvent`), a row with no start of a kind
   /// that has a day (`InboxItem.hasDay`), or one whose fields can't be
   /// read: the list leaves it out rather than fail.
   static InboxItem? read(Map<String, dynamic> row) {
@@ -32,7 +34,7 @@ abstract final class InboxRowReader {
   static InboxItem? _read(Map<String, dynamic> row) {
     final kind = PushKind.fromServer(row['kind'] as String?);
     final eventId = row['event_id'] as String?;
-    if (kind == null || eventId == null) return null;
+    if (kind == null || (eventId == null && kind.aboutEvent)) return null;
     final data = switch (row['data']) {
       final Map<String, dynamic> map => map,
       _ => const <String, dynamic>{},

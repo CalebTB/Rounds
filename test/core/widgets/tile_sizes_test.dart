@@ -3,6 +3,8 @@
 // half the width, a row each once one doesn't, the tiles of a row as tall
 // as each other, and never a word broken or a line cut.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/tile/app_tile_grid.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 
@@ -114,5 +116,68 @@ void main() {
       tester.renderObject<RenderTileGrid>(find.byType(TileGridLayout)).stacked,
       isTrue,
     );
+  });
+
+  group('three across (the Crew tab\'s Birthdays strip)', () {
+    Widget three(List<String> words) => AppTileGrid(
+      columns: 3,
+      tiles: [
+        for (final word in words)
+          AppCard(child: Text(word, style: AppTextStyles.footnote)),
+      ],
+    );
+
+    testWidgets('three short tiles sit side by side, a third each, as tall '
+        'as each other', (tester) async {
+      await pumpComponent(
+        tester,
+        three(['Sam', 'Alex', 'Jordan']),
+        width: smallPhone,
+      );
+      final grid = tester.getRect(find.byType(TileGridLayout));
+      final rects = [
+        for (final element in find.byType(AppCard).evaluate())
+          tester.getRect(find.byWidget(element.widget)),
+      ];
+      expect(
+        tester
+            .renderObject<RenderTileGrid>(find.byType(TileGridLayout))
+            .stacked,
+        isFalse,
+      );
+      for (final rect in rects) {
+        expect(rect.top, rects.first.top);
+        expect(
+          rect.width,
+          closeTo((grid.width - AppSpacing.space2 * 2) / 3, 0.01),
+        );
+      }
+      expect(rects[1].left, closeTo(rects[0].right + AppSpacing.space2, 0.01));
+    });
+
+    testWidgets('once a word won\'t fit a third, each tile takes a row', (
+      tester,
+    ) async {
+      await pumpComponent(
+        tester,
+        three(['Sam', 'Alex', 'Jordan']),
+        width: smallPhone,
+        textScale: 3.1,
+      );
+      expect(
+        tester
+            .renderObject<RenderTileGrid>(find.byType(TileGridLayout))
+            .stacked,
+        isTrue,
+      );
+      final grid = tester.getRect(find.byType(TileGridLayout));
+      for (final element in find.byType(AppCard).evaluate()) {
+        expect(
+          tester.getRect(find.byWidget(element.widget)).width,
+          closeTo(grid.width, 0.01),
+        );
+      }
+      expectNoBrokenWords(tester);
+    });
   });
 }

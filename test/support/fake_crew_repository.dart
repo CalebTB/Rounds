@@ -94,6 +94,12 @@ class FakeCrewRepository implements CrewRepository {
   CrewFailure? startFailure;
   CrewFailure? joinFailure;
   CrewFailure? inviteFailure;
+  CrewFailure? replaceInviteFailure;
+  CrewFailure? renameFailure;
+  CrewFailure? photoFailure;
+  CrewFailure? removeFailure;
+  CrewFailure? leaveFailure;
+  CrewFailure? transferFailure;
   Object? lookUpError;
   Object? groupError;
   Completer<void>? hold;
@@ -102,6 +108,12 @@ class FakeCrewRepository implements CrewRepository {
   final started = <String>[];
   final joinedWith = <String>[];
   final invitesAsked = <String>[];
+  final invitesReplaced = <String>[];
+  final renamedTo = <String>[];
+  final photosSet = <String?>[];
+  final removed = <String>[];
+  final left = <String>[];
+  final transferredTo = <String>[];
   int groupReads = 0;
 
   final _groups = <String, _FakeGroup>{};
@@ -135,6 +147,32 @@ class FakeCrewRepository implements CrewRepository {
   void addMember(String groupId, String personId) =>
       _groups[groupId]!.members.add(personId);
 
+  /// Takes [personId] out of [groupId], as the owner removing them on
+  /// another phone would, and tells their [membershipChanges] unless
+  /// [heard] is false: a phone offline at the time never hears it.
+  void removeElsewhere(String groupId, String personId, {bool heard = true}) {
+    _groups[groupId]!.members.remove(personId);
+    if (heard) _changed(personId);
+  }
+
+  /// Makes [personId] the owner of [groupId], as a transfer on another
+  /// phone would.
+  void transferElsewhere(String groupId, String personId) =>
+      _groups[groupId]!.ownerId = personId;
+
+  /// Points [groupId] at a photo, as the owner would on another phone.
+  void setPhotoElsewhere(String groupId, String? path) =>
+      _groups[groupId]!.photoPath = path;
+
+  /// [groupId]'s owner now.
+  String ownerOf(String groupId) => _groups[groupId]!.ownerId;
+
+  /// [groupId]'s name now.
+  String nameOf(String groupId) => _groups[groupId]!.name;
+
+  /// [groupId]'s photo path now.
+  String? photoOf(String groupId) => _groups[groupId]!.photoPath;
+
   /// The group [personId] is in, or null.
   String? groupOf(String personId) {
     for (final entry in _groups.entries) {
@@ -166,6 +204,7 @@ class FakeCrewRepository implements CrewRepository {
       id: groupId,
       name: group.name,
       ownerId: group.ownerId,
+      photoPath: group.photoPath,
       members: [
         for (var i = 0; i < group.members.length; i++)
           _member(group, group.members[i], i),
@@ -254,6 +293,114 @@ class FakeCrewRepository implements CrewRepository {
     return GroupInvite(code: code, expiresAt: expiresAt);
   }
 
+  @override
+  Future<GroupInvite> replaceInvite(String groupId) async {
+    invitesReplaced.add(groupId);
+    await hold?.future;
+    final failure = replaceInviteFailure;
+    if (failure != null) throw failure;
+    _memberOf(groupId);
+    for (final old in invites.values) {
+      if (old.groupId == groupId) old.revoked = true;
+    }
+    final code = _freshCode();
+    final expiresAt = now.add(const Duration(days: 7));
+    addInvite(groupId, code, expiresAt: expiresAt);
+    return GroupInvite(code: code, expiresAt: expiresAt);
+  }
+
+  @override
+  Future<void> renameGroup(String groupId, String name) async {
+    renamedTo.add(name);
+    await hold?.future;
+    final failure = renameFailure;
+    if (failure != null) throw failure;
+    final group = _ownedBy(groupId);
+    final trimmed = name.trim();
+    if (trimmed.isEmpty || trimmed.runes.length > groupNameMax) {
+      throw const CrewFailure(CrewProblem.nameRefused);
+    }
+    group.name = trimmed;
+  }
+
+  @override
+  Future<void> setGroupPhoto(String groupId, String? photoPath) async {
+    photosSet.add(photoPath);
+    await hold?.future;
+    final failure = photoFailure;
+    if (failure != null) throw failure;
+    _ownedBy(groupId).photoPath = photoPath;
+  }
+
+  @override
+  Future<void> removeMember(String groupId, String memberId) async {
+    removed.add(memberId);
+    await hold?.future;
+    final failure = removeFailure;
+    if (failure != null) throw failure;
+    final group = _ownedBy(groupId);
+    if (memberId == _me() || !group.members.contains(memberId)) {
+      throw const CrewFailure(CrewProblem.memberGone);
+    }
+    group.members.remove(memberId);
+    _changed(memberId);
+  }
+
+  @override
+  Future<void> leaveGroup(String groupId) async {
+    left.add(groupId);
+    await hold?.future;
+    final failure = leaveFailure;
+    if (failure != null) throw failure;
+    final group = _memberOf(groupId);
+    final me = _me();
+    if (group.ownerId == me) {
+      throw const CrewFailure(CrewProblem.ownerMustTransfer);
+    }
+    group.members.remove(me);
+    _changed(me);
+  }
+
+  @override
+  Future<void> transferOwnership(String groupId, String newOwnerId) async {
+    transferredTo.add(newOwnerId);
+    await hold?.future;
+    final failure = transferFailure;
+    if (failure != null) throw failure;
+    final group = _ownedBy(groupId);
+    if (newOwnerId == _me() || !group.members.contains(newOwnerId)) {
+      throw const CrewFailure(CrewProblem.memberGone);
+    }
+    group.ownerId = newOwnerId;
+  }
+
+  @override
+  Stream<void> membershipChanges(String personId) => _membershipChanges
+      .putIfAbsent(personId, StreamController.broadcast)
+      .stream;
+
+  final _membershipChanges = <String, StreamController<void>>{};
+
+  void _changed(String personId) => _membershipChanges[personId]?.add(null);
+
+  /// The group, when the caller is an active member of it.
+  _FakeGroup _memberOf(String groupId) {
+    final group = _groups[groupId];
+    if (group == null || !group.members.contains(_me())) {
+      throw const CrewFailure(CrewProblem.notAMember);
+    }
+    return group;
+  }
+
+  /// The group, when the caller owns it.
+  _FakeGroup _ownedBy(String groupId) {
+    final group = _memberOf(groupId);
+    if (group.ownerId != _me()) {
+      throw const CrewFailure(CrewProblem.notTheOwner);
+    }
+    return group;
+  }
+
   /// The first of [_codes] no invite has, then codes counted out of the
   /// invite alphabet, so no two invites ever share a code.
   String _freshCode() {
@@ -304,7 +451,8 @@ class FakeCrewRepository implements CrewRepository {
 class _FakeGroup {
   _FakeGroup({required this.name, required this.ownerId});
 
-  final String name;
-  final String ownerId;
+  String name;
+  String ownerId;
+  String? photoPath;
   final members = <String>[];
 }

@@ -5,6 +5,7 @@ import 'package:rounds/core/auth/stand_in/sign_in_as_screen.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/crew/crew_birthday_card.dart';
 import 'package:rounds/features/crew/crew_member_row.dart';
 import 'package:rounds/features/crew/crew_screen.dart';
 import 'package:rounds/features/events/events_screen.dart';
@@ -181,9 +182,11 @@ void main() {
           buttons: [strings.eventsStartEvent],
         );
 
-        // Crew (MvpCrew): the group's card with Invite, then Members, you
-        // first with the Owner chip, and every row whole, its birthday
-        // line too.
+        // Crew (MvpCrew): Group settings in the top bar, the group's card
+        // with Invite, the next three birthdays (Sprint 8), then Members,
+        // you first with the Owner chip, and every row whole, its name and
+        // birthday line too. The names show on the birthday cards as well,
+        // so they are checked in their rows.
         await tester.tap(tabBarLabel(strings.tabCrew));
         await tester.pumpAndSettle();
         final rows = find.descendant(
@@ -198,14 +201,34 @@ void main() {
           lines: [
             groupName,
             strings.crewMemberCount(testPeople.length),
+            strings.birthdaysHeading,
             strings.crewMembersHeading,
-            strings.crewYou,
-            for (final friend in friends) friend.firstName,
             strings.crewOwner,
           ],
           rows: [for (var i = 0; i < testPeople.length; i++) rows.at(i)],
           buttons: [strings.crewInvite],
         );
+        await expectReachable(
+          tester,
+          find.descendant(
+            of: find.byType(CrewScreen),
+            matching: find.byType(AppIconButton),
+          ),
+          whole: true,
+        );
+        final birthdays = find.descendant(
+          of: find.byType(CrewScreen),
+          matching: find.byType(CrewBirthdayCard),
+        );
+        expect(birthdays, findsNWidgets(3));
+        for (var i = 0; i < 3; i++) {
+          await expectReachable(
+            tester,
+            birthdays.at(i),
+            whole: true,
+            tappable: false,
+          );
+        }
       });
 
       testWidgets('the sign-out sheet: nothing is clipped $where', (

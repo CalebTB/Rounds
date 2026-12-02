@@ -65,6 +65,10 @@ class SetupGate extends AsyncNotifier<SetupStatus?> {
     ref.read(firstArrivalProvider).arm();
   }
 
+  /// Out of the group, having left it or been removed from it: Join or
+  /// start a group is next, and Home, Crew and Invite stop reading it.
+  void groupLeft() => _update((status) => status.withoutGroup());
+
   void _update(SetupStatus Function(SetupStatus status) change) {
     final person = ref.read(currentPersonProvider);
     if (person == null) return;

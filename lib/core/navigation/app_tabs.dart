@@ -8,6 +8,8 @@ import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inbox/inbox_screen.dart';
+import '../../features/manage/manage_screen.dart';
+import '../../features/member/member_screen.dart';
 import '../../features/poll_answers/answers_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
@@ -80,6 +82,19 @@ final appTabs = <AppTab>[
       GoRoute(
         path: AppRoutes.inviteSegment,
         pageBuilder: (context, state) => pushPage(state, const InviteScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.manageSegment,
+        pageBuilder: (context, state) => pushPage(state, const ManageScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.memberPattern,
+        pageBuilder: (context, state) => pushPage(
+          state,
+          MemberScreen(
+            personId: state.pathParameters[AppRoutes.personIdParameter]!,
+          ),
+        ),
       ),
     ],
   ),

@@ -1,0 +1,141 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_group.dart';
+import '../crew/crew_roster.dart';
+import 'manage_controller.dart';
+import 'manage_header.dart';
+import 'manage_member_row.dart';
+import 'manage_off_row.dart';
+import 'manage_working.dart';
+
+/// Group settings for its owner (MvpManage, MvpManagePhoto): the header,
+/// whose mark opens the photo's action sheet; Group name, which opens the
+/// rename sheet; Group photo with Add, or Change once there is one;
+/// Transfer ownership; and Leave group turned off with "Transfer ownership
+/// first.". Then "Members", `space-5` under them: you first with the Owner
+/// tag, then everyone by name, each with Remove.
+///
+/// Alone in the group there is nobody to hand it to, so Transfer ownership
+/// is turned off too.
+///
+/// While [work] is on its way its row shows it: the loader in place of the
+/// chevron on Group name, Group photo or Transfer ownership, and "Removing"
+/// on that member's Remove (Caleb, Dec 1).
+class ManageOwnerBody extends StatelessWidget {
+  const ManageOwnerBody({
+    super.key,
+    required this.group,
+    required this.personId,
+    this.work,
+    required this.onRename,
+    required this.onPhoto,
+    required this.onTransfer,
+    required this.onRemove,
+  });
+
+  final CrewGroup group;
+  final String personId;
+
+  /// The change on its way, if any.
+  final ManageWork? work;
+  final VoidCallback onRename;
+  final VoidCallback onPhoto;
+  final VoidCallback onTransfer;
+  final void Function(CrewMember member) onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final hasPhoto = group.photoPath != null;
+    final alone = group.members.length <= 1;
+    Widget? working(ManageJob job) =>
+        work?.job == job ? const ManageWorking() : null;
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: ContentMargins(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ManageHeader(
+                    group: group,
+                    line: strings.manageYouOwn(group.members.length),
+                    onPhoto: onPhoto,
+                    photoLabel: hasPhoto
+                        ? strings.manageChangePhotoLabel
+                        : strings.manageAddPhotoLabel,
+                  ),
+                  AppListGroup(
+                    children: [
+                      AppListRow(
+                        title: strings.manageGroupName,
+                        kind: AppListRowKind.setting,
+                        // A long name's widest word shrinks it rather than break.
+                        trailing: WidestWordFits(
+                          child: AppRowValue(group.name),
+                        ),
+                        onTap: onRename,
+                        inPlaceOfChevron: working(ManageJob.rename),
+                      ),
+                      AppListRow(
+                        title: strings.manageGroupPhoto,
+                        kind: AppListRowKind.setting,
+                        trailing: AppRowValue(
+                          hasPhoto
+                              ? strings.manageChangePhoto
+                              : strings.manageAddPhoto,
+                        ),
+                        onTap: onPhoto,
+                        inPlaceOfChevron: working(ManageJob.photo),
+                      ),
+                      if (alone)
+                        ManageOffRow(
+                          title: strings.manageTransfer,
+                          detail: strings.manageTransferDetail,
+                        )
+                      else
+                        AppListRow(
+                          title: strings.manageTransfer,
+                          subtitle: strings.manageTransferDetail,
+                          kind: AppListRowKind.setting,
+                          onTap: onTransfer,
+                          inPlaceOfChevron: working(ManageJob.transfer),
+                        ),
+                      ManageOffRow(
+                        title: strings.manageLeave,
+                        detail: strings.manageLeaveOwnerDetail,
+                        icon: AppIcons.leave,
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.space5),
+                    child: AppListGroup(
+                      label: strings.crewMembersHeading,
+                      children: [
+                        for (final member in crewRoster(group, personId))
+                          ManageMemberRow(
+                            member: member,
+                            isYou: member.id == personId,
+                            removing:
+                                work?.job == ManageJob.remove &&
+                                work?.memberId == member.id,
+                            onRemove: () => onRemove(member),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

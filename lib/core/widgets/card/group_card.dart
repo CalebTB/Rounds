@@ -30,6 +30,7 @@ class GroupCard extends StatelessWidget {
     this.detail,
     this.detailLine,
     this.action,
+    this.mark,
   }) : assert(detail == null || detailLine == null);
 
   final String name;
@@ -41,6 +42,10 @@ class GroupCard extends StatelessWidget {
 
   /// A small button, such as Invite.
   final Widget? action;
+
+  /// What leads the card: the group's photo (`GroupMark`), or, when null,
+  /// the letter tile. It is `avatar-lg` square either way.
+  final Widget? mark;
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +82,7 @@ class GroupCard extends StatelessWidget {
         endMaxShare: null,
         beside: AppSpacing.space4,
         underGap: AppSpacing.space4,
-        end: GroupLetterTile(name: name),
+        end: mark ?? GroupLetterTile(name: name),
         text: end == null ? words : GroupCardWords(words: words, action: end),
       ),
     );
