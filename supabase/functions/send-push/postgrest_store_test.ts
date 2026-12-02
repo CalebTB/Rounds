@@ -49,6 +49,31 @@ Deno.test("only active memberships are read", async () => {
   assertEquals(calls[0].url, 'http://127.0.0.1:54321/rest/v1/memberships?select=user_id,group_id&left_at=is.null&user_id=in.("u1")');
 });
 
+Deno.test("the settings read includes the chat switch", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [])]);
+  await new PostgrestStore(URL_, JWT_KEY, fetcher).prefs(["u1"]);
+  assertEquals(
+    calls[0].url,
+    'http://127.0.0.1:54321/rest/v1/notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages&user_id=in.("u1")',
+  );
+});
+
+Deno.test("a chat message's words are read by id, text messages only", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [{ id: "m1", body: "Hi" }])]);
+  const bodies = await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies(["m1", "m2"]);
+  assertEquals([...bodies], [["m1", "Hi"]]);
+  assertEquals(
+    calls[0].url,
+    'http://127.0.0.1:54321/rest/v1/event_messages?select=id,body&kind=eq.text&id=in.("m1","m2")',
+  );
+});
+
+Deno.test("no message ids asks nothing", async () => {
+  const { fetcher, calls } = scriptedFetch([]);
+  assertEquals((await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies([])).size, 0);
+  assertEquals(calls.length, 0);
+});
+
 Deno.test("a dead token is deleted by its value", async () => {
   const { fetcher, calls } = scriptedFetch([() => new Response(null, { status: 204 })]);
   await new PostgrestStore(URL_, JWT_KEY, fetcher).forgetToken("abc:DEF-1_2");

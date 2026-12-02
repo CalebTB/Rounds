@@ -18,11 +18,12 @@ export type Device = {
   time_zone: string;
 };
 
-/** The two switches of public.notification_prefs that gate Sprint 6's pushes. */
+/** The switches of public.notification_prefs that gate a push. */
 export type Prefs = {
   user_id: string;
   event_reminders: boolean;
   rsvp_nudges: boolean;
+  chat_messages: boolean;
 };
 
 /** What a push says. */

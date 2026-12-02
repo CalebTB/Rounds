@@ -5,7 +5,12 @@
 // set before it is sent, so a push goes out at most once. A row is claimed
 // and not sent when its person has left the event's group, has the push
 // switched off, has no phone, or the row can't be written.
+//
+// A chat_message row is one bell row per chat, and sends one push per
+// message in its data.sending (chat.ts): none for a muted chat, whose row
+// has nothing to send, and none for a message deleted since.
 
+import { chatPushes, sendingIds } from "./chat.ts";
 import { stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
@@ -43,11 +48,13 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   if (rows.length === 0) return;
   const people = unique(rows.map((row) => row.user_id));
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
-  const [devices, prefs, eventGroups, memberships] = await Promise.all([
+  const messages = unique(rows.flatMap((row) => (row.kind === "chat_message" ? sendingIds(row) : [])));
+  const [devices, prefs, eventGroups, memberships, bodies] = await Promise.all([
     store.devices(people),
     store.prefs(people),
     store.eventGroups(events),
     store.memberships(people),
+    store.messageBodies(messages),
   ]);
   const phones = byUser(devices);
   const settings = new Map<string, Prefs>(prefs.map((p) => [p.user_id, p]));
@@ -58,20 +65,39 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       summary.skipped++;
       continue;
     }
-    for (const phone of phones.get(row.user_id) ?? []) {
-      if (dead.has(phone.token)) continue;
-      const words = wordsFor(row, phone.time_zone);
-      if (!words) {
-        summary.skipped++;
-        break;
-      }
-      const data = { kind: row.kind, notification_id: row.id, ...(row.event_id ? { event_id: row.event_id } : {}) };
-      const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
-      summary[result]++;
-      if (result === "gone") {
-        dead.add(phone.token);
-        await store.forgetToken(phone.token);
-      }
+    const pushes = row.kind === "chat_message" ? chatPushes(row, bodies) : [row];
+    if (pushes.length === 0) {
+      summary.skipped++;
+      continue;
+    }
+    for (const push of pushes) {
+      await sendToPhones(push, phones.get(row.user_id) ?? [], dead, store, sender, summary);
+    }
+  }
+}
+
+/** One push to each of a person's phones, in that phone's zone. */
+async function sendToPhones(
+  row: Notification,
+  phones: Device[],
+  dead: Set<string>,
+  store: PushStore,
+  sender: PushSender,
+  summary: Summary,
+) {
+  for (const phone of phones) {
+    if (dead.has(phone.token)) continue;
+    const words = wordsFor(row, phone.time_zone);
+    if (!words) {
+      summary.skipped++;
+      return;
+    }
+    const data = { kind: row.kind, notification_id: row.id, ...(row.event_id ? { event_id: row.event_id } : {}) };
+    const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
+    summary[result]++;
+    if (result === "gone") {
+      dead.add(phone.token);
+      await store.forgetToken(phone.token);
     }
   }
 }

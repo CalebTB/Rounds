@@ -3,6 +3,8 @@
   "words": {
     "pushBirthdayBody": "It’s {name}’s birthday today. Wish them a happy one!",
     "pushBirthdayTitle": "{name}’s birthday",
+    "pushChatMessageBody": "{name}: {message}",
+    "pushChatMessageTitle": "{title}",
     "pushEventCancelledBody": "{name} cancelled it.",
     "pushEventCancelledTitle": "{title}",
     "pushEventChangedPlaceBody": "{name} changed the place. {when}.",

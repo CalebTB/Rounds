@@ -4581,6 +4581,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change the group photo'**
   String get manageChangePhotoLabel;
+
+  /// Push, a new message in an event's chat (chat_message): the push's title, the event's title. One push per message, never to its sender, nor from someone you blocked, nor for a muted chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatMessageTitle(String title);
+
+  /// Push, a new message in an event's chat: the sender's first name and the message, cut to 200 characters with an ellipsis so the push fits. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String pushChatMessageBody(String name, String message);
+
+  /// Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}'**
+  String inboxChatMessage(int others, String name, String title);
 }
 
 class _AppLocalizationsDelegate

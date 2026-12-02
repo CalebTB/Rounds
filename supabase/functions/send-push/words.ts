@@ -38,6 +38,8 @@ export function wordsKey(row: Notification): string | null {
       return "pushPollPicked";
     case "birthday":
       return "pushBirthday";
+    case "chat_message":
+      return "pushChatMessage";
     default:
       return null;
   }
@@ -77,6 +79,7 @@ export function wordsFor(row: Notification, timeZone: string, words: WordList = 
   const values: Record<string, string | null> = {
     title: text(row.data["title"]),
     name: text(row.data["actor_name"]),
+    message: text(row.data["message"]),
     when: eventWhen(row.data, zones(timeZone, row.data["time_zone"])),
   };
   const title = fill(words[`${key}Title`], values);

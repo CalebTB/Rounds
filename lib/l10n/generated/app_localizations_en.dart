@@ -3285,4 +3285,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageChangePhotoLabel => 'Change the group photo';
+
+  @override
+  String pushChatMessageTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatMessageBody(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String inboxChatMessage(int others, String name, String title) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: '$name and $others others wrote in the $title chat.',
+      one: '$name and 1 other wrote in the $title chat.',
+      zero: '$name wrote in the $title chat.',
+    );
+    return '$_temp0';
+  }
 }

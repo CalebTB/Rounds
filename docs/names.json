@@ -124,7 +124,16 @@
   "set_group_photo",
   "birthday_reminders_on",
   "resolve_report",
-  "queue_birthday_pushes"
+  "queue_birthday_pushes",
+  "send_message",
+  "delete_message",
+  "report_message",
+  "set_chat_muted",
+  "mark_chat_read",
+  "chat_summary",
+  "chat_follows_event",
+  "claim_chat_pushes",
+  "clear_old_chats"
  ],
  "notification_kinds": [
   "event_new",
@@ -137,6 +146,7 @@
   "poll_new",
   "poll_nudge",
   "poll_picked",
-  "birthday"
+  "birthday",
+  "chat_message"
  ]
 }
