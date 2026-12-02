@@ -126,6 +126,294 @@
       }
     }
   },
+  "moneyTabAddExpense": "Add expense",
+  "@moneyTabAddExpense": {
+    "description": "Money tab: what a screen reader hears for the “+” in the top bar (MvpMoney, aria-label). Opens Add expense."
+  },
+  "moneyTabYouOweTotal": "You owe",
+  "@moneyTabYouOweTotal": {
+    "description": "Money tab: the words under the left total, everything you owe (MvpMoney)."
+  },
+  "moneyTabOwedTotal": "You’re owed",
+  "@moneyTabOwedTotal": {
+    "description": "Money tab: the words under the right total, everything owed to you (MvpMoney)."
+  },
+  "moneyTabYouOweHeading": "You owe",
+  "@moneyTabYouOweHeading": {
+    "description": "Money tab: the label over the rows of people you owe (MvpMoney). Shown in capitals."
+  },
+  "moneyTabOwedHeading": "Owed to you",
+  "@moneyTabOwedHeading": {
+    "description": "Money tab: the label over the rows of people who owe you (MvpMoney). Shown in capitals."
+  },
+  "moneyTabActivityHeading": "Activity",
+  "@moneyTabActivityHeading": {
+    "description": "Money tab: the heading over every cost you're in, newest first (MvpMoney)."
+  },
+  "moneyTabEventsJoin": "{before}, {next}",
+  "@moneyTabEventsJoin": {
+    "description": "Money tab: a balance row's second line when its costs are on more than one event, joining one more title on (Motion 16: “Pizza night, Friendsgiving”).",
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "Pizza night"
+      },
+      "next": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "moneyTabPay": "Pay",
+  "@moneyTabPay": {
+    "description": "Money tab and Home's Balances: the coral button on a row of someone you owe (MvpMoney). Opens Settle up. Off while offline."
+  },
+  "moneyTabRowYouOwe": "You owe {name} {amount}",
+  "@moneyTabRowYouOwe": {
+    "description": "What a screen reader hears for a row of someone you owe (MvpMoney): the row opens Settle up.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "moneyTabRowOwesYou": "{name} owes you {amount}",
+  "@moneyTabRowOwesYou": {
+    "description": "What a screen reader hears for a row of someone who owes you (MvpMoney): the row opens Owed to you.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "moneyTabNudgeSettled": "{name} doesn’t owe you anything now",
+  "@moneyTabNudgeSettled": {
+    "description": "The toast when the server refused a balance nudge because the person owes you nothing any more (RD017): the list is read again. No board words it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "moneyTabActivityDetail": "{event} · {amount}",
+  "@moneyTabActivityDetail": {
+    "description": "Money tab: an Activity row's second line, the cost's event and its whole amount (MvpMoney: “Friendsgiving · $96”).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "moneyTabActivityPaid": "Paid",
+  "@moneyTabActivityPaid": {
+    "description": "Money tab: the chip on a cost with nothing left owed between you and it (MvpMoney)."
+  },
+  "moneyTabActivityOwes": "{name} owes {amount}",
+  "@moneyTabActivityOwes": {
+    "description": "Money tab: the chip on a cost you paid that one person still owes you on (MvpMoney: “Sam owes $12”).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "moneyTabActivityOweCount": "{count} owe {amount}",
+  "@moneyTabActivityOweCount": {
+    "description": "Money tab: the chip on a cost you paid that several people still owe you on, with what they owe together (Motion 16: “4 owe $64”).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$64"
+      }
+    }
+  },
+  "moneyTabActivityYouOwe": "You owe {amount}",
+  "@moneyTabActivityYouOwe": {
+    "description": "Money tab: the chip on a cost someone else paid that you still owe your share of (MvpMoney: “You owe $18”).",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "moneyTabSquareTitle": "All square",
+  "@moneyTabSquareTitle": {
+    "description": "Money tab, all square: the card's heading when there are costs but nobody owes anybody (MvpMoneySquare, Motion 6)."
+  },
+  "moneyTabSquareMessage": "Nobody owes anybody.",
+  "@moneyTabSquareMessage": {
+    "description": "Money tab, all square: the card's line (MvpMoneySquare)."
+  },
+  "moneyTabEmptyTitle": "No costs yet",
+  "@moneyTabEmptyTitle": {
+    "description": "Money tab, no costs yet: the empty state's heading (MvpMoneyEmpty)."
+  },
+  "moneyTabEmptyMessage": "Paid for something at an event? Add it and {appName} splits it evenly between everyone going.",
+  "@moneyTabEmptyMessage": {
+    "description": "Money tab, no costs yet: the empty state's line (MvpMoneyEmpty).",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "moneyTabEmptyAction": "Add an expense",
+  "@moneyTabEmptyAction": {
+    "description": "Money tab, no costs yet: the empty state's button (MvpMoneyEmpty). Opens Add expense."
+  },
+  "moneyTabLoadFailedTitle": "Couldn’t load your money",
+  "@moneyTabLoadFailedTitle": {
+    "description": "Money tab: the error state when the first load fails. No board draws it; worded as Crew's."
+  },
+  "moneyTabLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@moneyTabLoadFailedMessage": {
+    "description": "Money tab: the error state's line, as Crew's."
+  },
+  "expenseScreenDetail": "{event} · {name} paid",
+  "@expenseScreenDetail": {
+    "description": "Expense screen: the line under the cost's name, its event and who paid (MvpExpense: “Friendsgiving · Jordan paid”).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "expenseScreenDetailYou": "{event} · You paid",
+  "@expenseScreenDetailYou": {
+    "description": "Expense screen, when you paid: the line under the cost's name (MvpExpenseMine: “Pizza night · You paid”).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Pizza night"
+      }
+    }
+  },
+  "expenseScreenSplit": "Split evenly between {count} · {each} each",
+  "@expenseScreenSplit": {
+    "description": "Expense screen: the line under the amount (MvpExpense: “Split evenly between 6 · $16.00 each”).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      },
+      "each": {
+        "type": "String",
+        "example": "$16.00"
+      }
+    }
+  },
+  "expenseScreenWhosIn": "Who’s in",
+  "@expenseScreenWhosIn": {
+    "description": "Expense screen: the label over everyone in the cost (MvpExpense). Shown in capitals."
+  },
+  "expenseScreenYou": "You",
+  "@expenseScreenYou": {
+    "description": "Expense screen: your own row's name (MvpExpense)."
+  },
+  "expenseScreenPaidForIt": "Paid for it",
+  "@expenseScreenPaidForIt": {
+    "description": "Expense screen: the chip on the payer's row (MvpExpense)."
+  },
+  "expenseScreenPaid": "Paid",
+  "@expenseScreenPaid": {
+    "description": "Expense screen: the chip on the row of someone who has paid their share (MvpExpense)."
+  },
+  "expenseScreenOwes": "Owes {amount}",
+  "@expenseScreenOwes": {
+    "description": "Expense screen: what someone still owes on this cost (MvpExpense: “Owes $16”).",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$16"
+      }
+    }
+  },
+  "expenseScreenOnlyPayer": "Only {name} can change this expense, and only until someone pays their share.",
+  "@expenseScreenOnlyPayer": {
+    "description": "Expense screen, someone else paid: the line under the list (MvpExpense).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "expenseScreenOnlyYou": "Only you can change this expense, and only until someone pays their share.",
+  "@expenseScreenOnlyYou": {
+    "description": "Expense screen, you paid and nobody has paid you yet: the line under the list. No board draws it; worded as MvpExpense's (Sprint 10 decision)."
+  },
+  "expenseScreenLocked": "{count, plural, =1{One friend has paid, so this expense can’t be changed or deleted any more.} =2{Two friends have paid, so this expense can’t be changed or deleted any more.} other{{count} friends have paid, so this expense can’t be changed or deleted any more.}}",
+  "@expenseScreenLocked": {
+    "description": "Expense screen, you paid and someone has paid you: the line under the list (MvpExpenseMine: “Two friends have paid, …”).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "expenseScreenEdit": "Edit expense",
+  "@expenseScreenEdit": {
+    "description": "Expense screen, you paid and nobody has paid you yet: what a screen reader hears for the pencil in the top bar, which opens the form to change or delete it. No board draws it (Sprint 10 decision)."
+  },
+  "expenseScreenLoadFailedTitle": "Couldn’t load this expense",
+  "@expenseScreenLoadFailedTitle": {
+    "description": "Expense screen: the error state when the first load fails. No board draws it; worded as the event page's."
+  },
+  "expenseScreenLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@expenseScreenLoadFailedMessage": {
+    "description": "Expense screen: the error state's line, as the event page's."
+  },
+  "expenseScreenNotFoundTitle": "Couldn’t find this expense",
+  "@expenseScreenNotFoundTitle": {
+    "description": "Expense screen: the state for a cost that was deleted or that you can't see any more. Trying again can't help, so it offers the way back (ErrorState README). No board draws it."
+  },
+  "expenseScreenNotFoundMessage": "It may have been deleted, or be for a group you’re not in any more.",
+  "@expenseScreenNotFoundMessage": {
+    "description": "Expense screen: the not found state's line."
+  },
+  "expenseScreenNotFoundBack": "Back to {screen}",
+  "@expenseScreenNotFoundBack": {
+    "description": "Expense screen: the not found state's button, back to where it was opened from: Money, or the event page.",
+    "placeholders": {
+      "screen": {
+        "type": "String",
+        "example": "Money"
+      }
+    }
+  },
   "homeEmptyTitle": "Nothing here yet",
   "@homeEmptyTitle": {
     "description": "Home's empty state until Sprint 1 fills it."

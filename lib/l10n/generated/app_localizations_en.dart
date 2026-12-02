@@ -97,6 +97,172 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get moneyTabAddExpense => 'Add expense';
+
+  @override
+  String get moneyTabYouOweTotal => 'You owe';
+
+  @override
+  String get moneyTabOwedTotal => 'You’re owed';
+
+  @override
+  String get moneyTabYouOweHeading => 'You owe';
+
+  @override
+  String get moneyTabOwedHeading => 'Owed to you';
+
+  @override
+  String get moneyTabActivityHeading => 'Activity';
+
+  @override
+  String moneyTabEventsJoin(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get moneyTabPay => 'Pay';
+
+  @override
+  String moneyTabRowYouOwe(String name, String amount) {
+    return 'You owe $name $amount';
+  }
+
+  @override
+  String moneyTabRowOwesYou(String name, String amount) {
+    return '$name owes you $amount';
+  }
+
+  @override
+  String moneyTabNudgeSettled(String name) {
+    return '$name doesn’t owe you anything now';
+  }
+
+  @override
+  String moneyTabActivityDetail(String event, String amount) {
+    return '$event · $amount';
+  }
+
+  @override
+  String get moneyTabActivityPaid => 'Paid';
+
+  @override
+  String moneyTabActivityOwes(String name, String amount) {
+    return '$name owes $amount';
+  }
+
+  @override
+  String moneyTabActivityOweCount(int count, String amount) {
+    return '$count owe $amount';
+  }
+
+  @override
+  String moneyTabActivityYouOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String get moneyTabSquareTitle => 'All square';
+
+  @override
+  String get moneyTabSquareMessage => 'Nobody owes anybody.';
+
+  @override
+  String get moneyTabEmptyTitle => 'No costs yet';
+
+  @override
+  String moneyTabEmptyMessage(String appName) {
+    return 'Paid for something at an event? Add it and $appName splits it evenly between everyone going.';
+  }
+
+  @override
+  String get moneyTabEmptyAction => 'Add an expense';
+
+  @override
+  String get moneyTabLoadFailedTitle => 'Couldn’t load your money';
+
+  @override
+  String get moneyTabLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String expenseScreenDetail(String event, String name) {
+    return '$event · $name paid';
+  }
+
+  @override
+  String expenseScreenDetailYou(String event) {
+    return '$event · You paid';
+  }
+
+  @override
+  String expenseScreenSplit(int count, String each) {
+    return 'Split evenly between $count · $each each';
+  }
+
+  @override
+  String get expenseScreenWhosIn => 'Who’s in';
+
+  @override
+  String get expenseScreenYou => 'You';
+
+  @override
+  String get expenseScreenPaidForIt => 'Paid for it';
+
+  @override
+  String get expenseScreenPaid => 'Paid';
+
+  @override
+  String expenseScreenOwes(String amount) {
+    return 'Owes $amount';
+  }
+
+  @override
+  String expenseScreenOnlyPayer(String name) {
+    return 'Only $name can change this expense, and only until someone pays their share.';
+  }
+
+  @override
+  String get expenseScreenOnlyYou =>
+      'Only you can change this expense, and only until someone pays their share.';
+
+  @override
+  String expenseScreenLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count friends have paid, so this expense can’t be changed or deleted any more.',
+      two:
+          'Two friends have paid, so this expense can’t be changed or deleted any more.',
+      one:
+          'One friend has paid, so this expense can’t be changed or deleted any more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expenseScreenEdit => 'Edit expense';
+
+  @override
+  String get expenseScreenLoadFailedTitle => 'Couldn’t load this expense';
+
+  @override
+  String get expenseScreenLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get expenseScreenNotFoundTitle => 'Couldn’t find this expense';
+
+  @override
+  String get expenseScreenNotFoundMessage =>
+      'It may have been deleted, or be for a group you’re not in any more.';
+
+  @override
+  String expenseScreenNotFoundBack(String screen) {
+    return 'Back to $screen';
+  }
+
+  @override
   String get homeEmptyTitle => 'Nothing here yet';
 
   @override
