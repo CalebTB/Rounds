@@ -214,6 +214,246 @@ abstract class AppLocalizations {
   /// **'{amount}'**
   String moneyAmountCents(double amount);
 
+  /// Money tab: what a screen reader hears for the “+” in the top bar (MvpMoney, aria-label). Opens Add expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get moneyTabAddExpense;
+
+  /// Money tab: the words under the left total, everything you owe (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get moneyTabYouOweTotal;
+
+  /// Money tab: the words under the right total, everything owed to you (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'You’re owed'**
+  String get moneyTabOwedTotal;
+
+  /// Money tab: the label over the rows of people you owe (MvpMoney). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get moneyTabYouOweHeading;
+
+  /// Money tab: the label over the rows of people who owe you (MvpMoney). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get moneyTabOwedHeading;
+
+  /// Money tab: the heading over every cost you're in, newest first (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get moneyTabActivityHeading;
+
+  /// Money tab: a balance row's second line when its costs are on more than one event, joining one more title on (Motion 16: “Pizza night, Friendsgiving”).
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String moneyTabEventsJoin(String before, String next);
+
+  /// Money tab and Home's Balances: the coral button on a row of someone you owe (MvpMoney). Opens Settle up. Off while offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get moneyTabPay;
+
+  /// What a screen reader hears for a row of someone you owe (MvpMoney): the row opens Settle up.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}'**
+  String moneyTabRowYouOwe(String name, String amount);
+
+  /// What a screen reader hears for a row of someone who owes you (MvpMoney): the row opens Owed to you.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you {amount}'**
+  String moneyTabRowOwesYou(String name, String amount);
+
+  /// The toast when the server refused a balance nudge because the person owes you nothing any more (RD017): the list is read again. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} doesn’t owe you anything now'**
+  String moneyTabNudgeSettled(String name);
+
+  /// Money tab: an Activity row's second line, the cost's event and its whole amount (MvpMoney: “Friendsgiving · $96”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · {amount}'**
+  String moneyTabActivityDetail(String event, String amount);
+
+  /// Money tab: the chip on a cost with nothing left owed between you and it (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get moneyTabActivityPaid;
+
+  /// Money tab: the chip on a cost you paid that one person still owes you on (MvpMoney: “Sam owes $12”).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes {amount}'**
+  String moneyTabActivityOwes(String name, String amount);
+
+  /// Money tab: the chip on a cost you paid that several people still owe you on, with what they owe together (Motion 16: “4 owe $64”).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} owe {amount}'**
+  String moneyTabActivityOweCount(int count, String amount);
+
+  /// Money tab: the chip on a cost someone else paid that you still owe your share of (MvpMoney: “You owe $18”).
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String moneyTabActivityYouOwe(String amount);
+
+  /// Money tab, all square: the card's heading when there are costs but nobody owes anybody (MvpMoneySquare, Motion 6).
+  ///
+  /// In en, this message translates to:
+  /// **'All square'**
+  String get moneyTabSquareTitle;
+
+  /// Money tab, all square: the card's line (MvpMoneySquare).
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody owes anybody.'**
+  String get moneyTabSquareMessage;
+
+  /// Money tab, no costs yet: the empty state's heading (MvpMoneyEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'No costs yet'**
+  String get moneyTabEmptyTitle;
+
+  /// Money tab, no costs yet: the empty state's line (MvpMoneyEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for something at an event? Add it and {appName} splits it evenly between everyone going.'**
+  String moneyTabEmptyMessage(String appName);
+
+  /// Money tab, no costs yet: the empty state's button (MvpMoneyEmpty). Opens Add expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an expense'**
+  String get moneyTabEmptyAction;
+
+  /// Money tab: the error state when the first load fails. No board draws it; worded as Crew's.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your money'**
+  String get moneyTabLoadFailedTitle;
+
+  /// Money tab: the error state's line, as Crew's.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get moneyTabLoadFailedMessage;
+
+  /// Expense screen: the line under the cost's name, its event and who paid (MvpExpense: “Friendsgiving · Jordan paid”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · {name} paid'**
+  String expenseScreenDetail(String event, String name);
+
+  /// Expense screen, when you paid: the line under the cost's name (MvpExpenseMine: “Pizza night · You paid”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · You paid'**
+  String expenseScreenDetailYou(String event);
+
+  /// Expense screen: the line under the amount (MvpExpense: “Split evenly between 6 · $16.00 each”).
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly between {count} · {each} each'**
+  String expenseScreenSplit(int count, String each);
+
+  /// Expense screen: the label over everyone in the cost (MvpExpense). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in'**
+  String get expenseScreenWhosIn;
+
+  /// Expense screen: your own row's name (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get expenseScreenYou;
+
+  /// Expense screen: the chip on the payer's row (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for it'**
+  String get expenseScreenPaidForIt;
+
+  /// Expense screen: the chip on the row of someone who has paid their share (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get expenseScreenPaid;
+
+  /// Expense screen: what someone still owes on this cost (MvpExpense: “Owes $16”).
+  ///
+  /// In en, this message translates to:
+  /// **'Owes {amount}'**
+  String expenseScreenOwes(String amount);
+
+  /// Expense screen, someone else paid: the line under the list (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name} can change this expense, and only until someone pays their share.'**
+  String expenseScreenOnlyPayer(String name);
+
+  /// Expense screen, you paid and nobody has paid you yet: the line under the list. No board draws it; worded as MvpExpense's (Sprint 10 decision).
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can change this expense, and only until someone pays their share.'**
+  String get expenseScreenOnlyYou;
+
+  /// Expense screen, you paid and someone has paid you: the line under the list (MvpExpenseMine: “Two friends have paid, …”).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One friend has paid, so this expense can’t be changed or deleted any more.} =2{Two friends have paid, so this expense can’t be changed or deleted any more.} other{{count} friends have paid, so this expense can’t be changed or deleted any more.}}'**
+  String expenseScreenLocked(int count);
+
+  /// Expense screen, you paid and nobody has paid you yet: what a screen reader hears for the pencil in the top bar, which opens the form to change or delete it. No board draws it (Sprint 10 decision).
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get expenseScreenEdit;
+
+  /// Expense screen: the error state when the first load fails. No board draws it; worded as the event page's.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this expense'**
+  String get expenseScreenLoadFailedTitle;
+
+  /// Expense screen: the error state's line, as the event page's.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get expenseScreenLoadFailedMessage;
+
+  /// Expense screen: the state for a cost that was deleted or that you can't see any more. Trying again can't help, so it offers the way back (ErrorState README). No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this expense'**
+  String get expenseScreenNotFoundTitle;
+
+  /// Expense screen: the not found state's line.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or be for a group you’re not in any more.'**
+  String get expenseScreenNotFoundMessage;
+
+  /// Expense screen: the not found state's button, back to where it was opened from: Money, or the event page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {screen}'**
+  String expenseScreenNotFoundBack(String screen);
+
   /// Home's empty state until Sprint 1 fills it.
   ///
   /// In en, this message translates to:
