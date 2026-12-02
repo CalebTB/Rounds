@@ -24,7 +24,15 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
     Live now holds real test data: Sam's profile is named "Caleb" in the group Miners, with Jordan as a member, and the event Game night. A release build hides "Sign in as", so run the test people on a phone with `flutter run --profile --dart-define-from-file=.env.live.json`.
   - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 9's migrations. Sprint 9's (`20261202003445_create_event_chat.sql`) was pushed on Dec 2, on Caleb's word, after a dry run. Pushing from an agent needs `--yes`, and only on Caleb's word, after a dry run.
-- **Current sprint:** Sprint 9, waiting on Caleb. Its last run, Dec 2:
+- **Current sprint:** Sprint 9. **The real-phone run on Dec 2 found six things to fix** (Sprint 9's note, "Known bugs", 1 to 6):
+  - the banner's yellow underlines;
+  - the banner showing inside its own chat;
+  - the Chat card not updating live;
+  - no New line;
+  - offline replacing the chat with "Couldn't load", which fails step 2;
+  - dropping the past page's countdown.
+
+  Steps 1, 3, 4, 5 (iPhone) and 6 passed on live, with Caleb's iPhone as Sam and Jordan played from the server. Its last checks run, Dec 2:
   - **Database:** `supabase test db` 2,348 (208 new); `db lint` and the security advisors clean; `/rls-audit` passes.
   - **Flutter:** the whole suite but `system_tz`: 3,914 passed, 19 skipped (the 11 local-stack files and 8 others). Sprint 9's local-stack test: 6 passed.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
@@ -36,7 +44,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Next three tasks
 
-1. **Ship Sprint 9 on paper:**
+1. **Fix Sprint 9's six phone bugs** (its note, "Known bugs"), then re-run step 2 (offline) and step 1's New line on the iPhone. Then:
    - Caleb merges PR 14 (the migration is already on live);
    - Caleb answers Sprint 9's decisions 6 to 28, and the earlier sprints' open decisions (below).
 2. **Real phones:** with everything on live, run Sprint 9's steps 1 to 4 and 6, and the earlier sprints' steps still waiting (Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8).
