@@ -274,6 +274,64 @@ void main() {
     );
   });
 
+  testWidgets('while the page shows, a new message updates the count and '
+      'the last line, with no pull down', (tester) async {
+    final (world, id) = friendsgivingWorld();
+    await world.pump(tester);
+    await openEvent(tester, id);
+    expect(onCard(find.text(strings.chatCardEmpty)), findsOneWidget);
+    expect(world.chat.listening, contains(id));
+
+    world.chat.addText(id, authorId: jordan.id, body: 'On my way');
+    world.chat.announce(id);
+    await tester.pumpAndSettle();
+    expect(
+      onCard(find.text(strings.chatCardLast('Jordan', 'On my way'))),
+      findsOneWidget,
+    );
+    expect(onCard(find.text('1')), findsOneWidget);
+
+    world.chat.addText(id, authorId: riley.id, body: 'Bringing pie');
+    world.chat.announce(id);
+    await tester.pumpAndSettle();
+    expect(
+      onCard(find.text(strings.chatCardLast('Riley', 'Bringing pie'))),
+      findsOneWidget,
+    );
+    expect(onCard(find.text('2')), findsOneWidget);
+  });
+
+  testWidgets('a live re-read that fails keeps what showed, quietly', (
+    tester,
+  ) async {
+    final (world, id) = friendsgivingWorld();
+    world.chat.addText(id, authorId: jordan.id, body: 'On my way');
+    await world.pump(tester);
+    await openEvent(tester, id);
+    final line = strings.chatCardLast('Jordan', 'On my way');
+    expect(onCard(find.text(line)), findsOneWidget);
+
+    world.chat.summaryFailure = const ChatFailure(ChatFailureKind.offline);
+    world.chat.announce(id);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(onCard(find.text(line)), findsOneWidget);
+    expect(onCard(find.text('1')), findsOneWidget);
+  });
+
+  testWidgets('a message heard for another event leaves the card alone', (
+    tester,
+  ) async {
+    final (world, id) = friendsgivingWorld();
+    await world.pump(tester);
+    await openEvent(tester, id);
+    final reads = world.chat.summaryReads;
+
+    world.chat.announce('another-event');
+    await tester.pumpAndSettle();
+    expect(world.chat.summaryReads, reads);
+  });
+
   testWidgets('a pull down reads the card again', (tester) async {
     final (world, id) = friendsgivingWorld();
     await world.pump(tester);
