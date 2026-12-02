@@ -69,10 +69,15 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
     if (me == null || crew == null) return null;
     final form = _form;
     if (form != null) {
-      form.people = SplitPerson.everyone(
+      final people = SplitPerson.everyone(
         crew,
         shares: load.expense?.shares ?? const [],
       );
+      // Not while the screen is still being built: the form redraws parts
+      // of it.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) form.people = people;
+      });
       return form;
     }
     final changing = widget.expenseId;

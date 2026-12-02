@@ -7,6 +7,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/navigation/app_router.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
@@ -179,11 +180,33 @@ Finder get noteField => find.descendant(
 Finder get eventRow =>
     find.widgetWithText(AppListRow, strings.expenseFormEventLabel);
 
+/// Add expense, or Save changes: the form's one button.
 Finder get mainButton =>
-    find.descendant(of: formScreen, matching: find.byType(AppButton)).last;
+    find.descendant(of: formScreen, matching: find.byType(AppButton));
 
 /// The split tile that says [label].
 Finder tileOf(String label) => find.widgetWithText(SplitTile, label);
+
+/// Scrolls the form until its main button is built and in view: at the
+/// largest text on a small phone it goes after the parts, and scrolls with
+/// them (`PinnedActionBody`).
+Future<void> showMainButton(WidgetTester tester) async {
+  await tester.scrollUntilVisible(
+    mainButton,
+    AppSpacing.space8,
+    scrollable: find
+        .descendant(of: formScreen, matching: find.byType(Scrollable))
+        .first,
+  );
+  await tester.pumpAndSettle();
+}
+
+/// Taps Add expense, or Save changes, once it is in view.
+Future<void> tapMain(WidgetTester tester) async {
+  await showMainButton(tester);
+  await tester.tap(mainButton);
+  await tester.pumpAndSettle();
+}
 
 bool picked(WidgetTester tester, String label) =>
     tester.widget<SplitTile>(tileOf(label)).picked;

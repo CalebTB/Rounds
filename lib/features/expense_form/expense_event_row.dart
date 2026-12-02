@@ -79,10 +79,12 @@ class ExpenseEventRow extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Text(
-                        line,
-                        style: AppTextStyles.footnote.copyWith(
-                          color: c.textMuted,
+                      WidestWordFits(
+                        child: Text(
+                          line,
+                          style: AppTextStyles.footnote.copyWith(
+                            color: c.textMuted,
+                          ),
                         ),
                       ),
                     ],

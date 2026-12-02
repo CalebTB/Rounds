@@ -29,13 +29,16 @@ void closeExpenseForm(
   } else {
     context.go(AppRoutes.money);
   }
-  if (expenseUnder) {
-    // Once the form is off the list, the Expense screen is on top.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (router.canPop()) router.pop();
-    });
+  if (!expenseUnder) {
+    if (message != null) toasts?.show(message);
+    return;
   }
-  if (message != null) toasts?.show(message);
+  // Once the form is off the list, the Expense screen is on top; the
+  // message waits for it to go too.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (router.canPop()) router.pop();
+    if (message != null) toasts?.show(message);
+  });
 }
 
 /// Every place in [matches], the tabs' and the pushed ones' included.
