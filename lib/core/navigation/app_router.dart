@@ -64,8 +64,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     fireImmediately: true,
   );
   final signInAs = !kReleaseMode && ref.read(signInAsOfferedProvider);
+  // This router's own root navigator, for the screens that cover the tabs'
+  // bar (`AppTab.coveringRoutes`). One per router: several phones' apps
+  // share a test.
+  final root = GlobalKey<NavigatorState>(debugLabel: 'root');
 
   final router = GoRouter(
+    navigatorKey: root,
     initialLocation: appTabs.first.path,
     refreshListenable: gate,
     redirect: (context, state) {
@@ -190,7 +195,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(
                   path: tab.path,
                   builder: (context, state) => tab.root(context),
-                  routes: tab.routes,
+                  routes: [...tab.routes, ...tab.coveringRoutes(root)],
                 ),
               ],
             ),

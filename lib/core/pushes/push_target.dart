@@ -34,11 +34,16 @@ class PushTarget {
   static const notificationIdKey = 'notification_id';
 
   /// Where it opens: a birthday, the Crew tab, where the birthdays are
-  /// (Sprint 8); otherwise, inside the Home tab, keeping the tab bar, the
-  /// event's Secret Santa for a Secret Santa kind, or the event page.
+  /// (Sprint 8); a chat message, the event's chat over the Home tab, with
+  /// no tab bar (Sprint 9); otherwise, inside the Home tab, keeping the tab
+  /// bar, the event's Secret Santa for a Secret Santa kind, or the event
+  /// page.
   String get location {
     final event = eventId;
     if (event == null) return AppRoutes.crew;
+    if (kind == PushKind.chatMessage) {
+      return AppRoutes.chatOn(AppRoutes.home, event);
+    }
     return kind.isSanta
         ? AppRoutes.santaOn(AppRoutes.home, event)
         : AppRoutes.eventOn(AppRoutes.home, event);

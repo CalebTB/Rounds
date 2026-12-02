@@ -1,11 +1,11 @@
+import 'chat_limits.dart';
 import 'event_limits.dart';
 import 'name_limits.dart';
 import 'poll_limits.dart';
 import 'santa_limits.dart';
 
-/// The limits the server checks names, events, Secret Santa and date polls
-/// against,
-/// readable signed out.
+/// The limits the server checks names, events, Secret Santa, date polls
+/// and chat messages against, readable signed out.
 abstract interface class LimitsRepository {
   Future<NameLimits> nameLimits();
 
@@ -14,4 +14,6 @@ abstract interface class LimitsRepository {
   Future<SantaLimits> santaLimits();
 
   Future<PollLimits> pollLimits();
+
+  Future<ChatLimits> chatLimits();
 }

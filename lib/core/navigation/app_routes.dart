@@ -121,6 +121,14 @@ abstract final class AppRoutes {
   static String answersOn(String tabRoot, String eventId) =>
       '$tabRoot/$answersSegment/$eventId';
 
+  /// An event's chat (MvpChat), opened from the event page's Chat card in
+  /// [home] or [events], or from a chat push. Its path is under that tab,
+  /// but it covers the tab bar ("The tab bar is hidden and the message box
+  /// sits above the keyboard"), as the event form does, sitting over the
+  /// tabs rather than in the tab. Its back button reads the event's title.
+  static String chatOn(String tabRoot, String eventId) =>
+      '$tabRoot/$chatSegment/$eventId';
+
   /// Your wish list after the draw, pushed over the Secret Santa from its
   /// Your wish list row (MvpSantaMatch).
   static String santaWishOn(String tabRoot, String eventId) =>
@@ -176,6 +184,12 @@ abstract final class AppRoutes {
 
   /// [answersOn]'s path under a tab, for the router.
   static const answersPattern = '$answersSegment/:$eventIdParameter';
+
+  /// The part of [chatOn] after the tab, before the event's id.
+  static const chatSegment = 'chat';
+
+  /// [chatOn]'s path under a tab, for the router.
+  static const chatPattern = '$chatSegment/:$eventIdParameter';
 
   /// The last part of [santaWishOn], for the router.
   static const santaWishSegment = 'wish';

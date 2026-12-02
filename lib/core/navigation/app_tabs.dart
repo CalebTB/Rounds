@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/chat/chat_screen.dart';
 import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
 import '../../features/event/event_screen.dart';
@@ -18,8 +19,9 @@ import '../widgets/widgets.dart';
 import 'app_routes.dart';
 import 'push_page.dart';
 
-/// One tab: where it lives, what the tab bar shows, its root screen and
-/// the screens pushed inside it, which keep the tab bar.
+/// One tab: where it lives, what the tab bar shows, its root screen, the
+/// screens pushed inside it, which keep the tab bar, and the screens opened
+/// from it that cover the tab bar.
 @immutable
 class AppTab {
   const AppTab({
@@ -29,6 +31,7 @@ class AppTab {
     required this.currentIcon,
     required this.root,
     this.routes = const [],
+    this.coveringRoutes = _noRoutes,
   });
 
   final String path;
@@ -39,7 +42,16 @@ class AppTab {
 
   /// The screens pushed inside this tab, by paths under [path].
   final List<RouteBase> routes;
+
+  /// The screens opened from this tab, by paths under [path], that sit
+  /// over the tabs on the router's [root] navigator and so cover the tab
+  /// bar, such as Event chat. Made for each router, since the root
+  /// navigator is its own.
+  final List<RouteBase> Function(GlobalKey<NavigatorState> root) coveringRoutes;
 }
+
+/// No covering routes: the tabs that open none.
+List<RouteBase> _noRoutes(GlobalKey<NavigatorState> root) => const [];
 
 /// The tabs, in order. The one list: the tab bar and the router both read
 /// it, so Money is one more entry in its own sprint. The first tab is
@@ -63,6 +75,7 @@ final appTabs = <AppTab>[
         pageBuilder: (context, state) => pushPage(state, const InboxScreen()),
       ),
     ],
+    coveringRoutes: _chatPage,
   ),
   AppTab(
     path: AppRoutes.events,
@@ -71,6 +84,7 @@ final appTabs = <AppTab>[
     currentIcon: AppIcons.tabEventsCurrent,
     root: (_) => const EventsScreen(),
     routes: [_eventPage(), _santaPage(), _guestsPage(), _answersPage()],
+    coveringRoutes: _chatPage,
   ),
   AppTab(
     path: AppRoutes.crew,
@@ -135,6 +149,21 @@ GoRoute _answersPage() => GoRoute(
     AnswersScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
 );
+
+/// An event's chat, opened from Home or Events beside the event page it
+/// opens from (`AppRoutes.chatOn`), on the router's [root] navigator, so it
+/// covers the tab bar as the event form does. The event page, and one a
+/// card opened (Motion 14), stays under it in its tab.
+List<RouteBase> _chatPage(GlobalKey<NavigatorState> root) => [
+  GoRoute(
+    path: AppRoutes.chatPattern,
+    parentNavigatorKey: root,
+    pageBuilder: (context, state) => pushPage(
+      state,
+      ChatScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+    ),
+  ),
+];
 
 /// An event's Secret Santa, pushed inside Home or Events beside the event
 /// page it opens from, keeping the tab bar (`AppRoutes.santaOn`), with

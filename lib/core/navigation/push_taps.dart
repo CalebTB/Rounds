@@ -12,8 +12,9 @@ import 'route_gate.dart';
 /// from closed, a push tapped while it was in the background, and the
 /// in-app banner (Motion 9).
 ///
-/// It opens the event page, or the Secret Santa, inside the Home tab, or
-/// for a friend's birthday the Crew tab (`PushTarget.location`), once the tabs are open to the person
+/// It opens the event page, or the Secret Santa, inside the Home tab, a
+/// chat message's chat over it, or for a friend's birthday the Crew tab
+/// (`PushTarget.location`), once the tabs are open to the person
 /// (`RouteGate.tabsOpen`): set up, and past Allow notifications. Until
 /// then the tap waits, the latest one winning. A tap while nobody is
 /// signed in is let go, and so is one waiting when they sign out.

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:rounds/core/config/chat_limits.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/limits_repository.dart';
 import 'package:rounds/core/config/name_limits.dart';
@@ -30,6 +31,10 @@ const fakeSantaLimits = SantaLimits(
 /// A date poll's limits as `app_config` has them (Sprint 7): 2 to 5 days.
 const fakePollLimits = PollLimits(minDays: 2, maxDays: 5);
 
+/// Chat's limits as `app_config` has them (Sprint 9): 1000 characters, and
+/// cleared 7 days after the event.
+const fakeChatLimits = ChatLimits(messageMaxLength: 1000, keepDays: 7);
+
 /// The limits, as `app_config` has them: names 40 and 40,
 /// [fakeEventLimits] and [fakeSantaLimits]. With [error] set reading them
 /// fails; while [hold] is set it waits on it.
@@ -39,18 +44,21 @@ class FakeLimitsRepository implements LimitsRepository {
     this.events = fakeEventLimits,
     this.santa = fakeSantaLimits,
     this.polls = fakePollLimits,
+    this.chat = fakeChatLimits,
   });
 
   NameLimits limits;
   EventLimits events;
   SantaLimits santa;
   PollLimits polls;
+  ChatLimits chat;
   Object? error;
   Completer<void>? hold;
   int reads = 0;
   int eventReads = 0;
   int santaReads = 0;
   int pollReads = 0;
+  int chatReads = 0;
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -86,5 +94,14 @@ class FakeLimitsRepository implements LimitsRepository {
     final failure = error;
     if (failure != null) throw failure;
     return polls;
+  }
+
+  @override
+  Future<ChatLimits> chatLimits() async {
+    chatReads++;
+    await hold?.future;
+    final failure = error;
+    if (failure != null) throw failure;
+    return chat;
   }
 }

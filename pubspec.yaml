@@ -21,9 +21,15 @@ environment:
 # lib/core/pushes/, and start only with the Firebase build-time settings;
 # permission_handler shows the phone's own notification prompt, and
 # shared_preferences keeps whether Allow notifications was answered (Sprint 6,
-# decisions 1, 5 and 6, approved). Ask before adding anything else.
+# decisions 1, 5 and 6, approved). image_picker opens the phone's own camera
+# and photo library, behind lib/core/photos/ (Sprint 8, approved Dec 1).
+# connectivity_plus tells whether the phone has a connection, behind
+# lib/core/connectivity/, for chat's offline banner and its waiting messages,
+# which shared_preferences keeps on the phone (Sprint 9, approved Dec 2).
+# Ask before adding anything else.
 dependencies:
   add_2_calendar: ^3.1.1
+  connectivity_plus: ^7.3.2
   cupertino_ui: ^1.1.7
   firebase_core: ^5.2.0
   firebase_messaging: ^17.1.0

@@ -19,6 +19,8 @@ import 'package:rounds/core/clock/phone_time_zone.dart';
 
 import 'app_harness.dart';
 import 'fake_auth.dart';
+import 'fake_chat_outbox.dart';
+import 'fake_chat_repository.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_events_repository.dart';
@@ -27,6 +29,7 @@ import 'fake_limits_repository.dart';
 import 'fake_link_opener.dart';
 import 'fake_maps_opener.dart';
 import 'fake_member_actions.dart';
+import 'fake_online_status.dart';
 import 'fake_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_santa_repository.dart';
@@ -43,6 +46,12 @@ class FriendPhone {
   final PhoneTimeZone zone;
   final FakeAuth auth;
   final FakeIdMaker ids;
+
+  /// Its own waiting chat messages, kept across a restart as the phone
+  /// keeps them, and its own connection: set `online` to false to take it
+  /// offline.
+  final chatOutbox = FakeChatOutbox();
+  final online = FakeOnlineStatus();
 
   /// How many times the app has been opened from scratch on it.
   int opened = 0;
@@ -82,6 +91,13 @@ class FriendPhones {
   /// set [photoPicker]'s `photo` before a phone chooses one.
   final groupPhotos = FakeGroupPhotoStore();
   final photoPicker = FakePhotoPicker();
+
+  /// Every event's chat, one server for every phone, hearing from the
+  /// phone on screen.
+  late final chat = FakeChatRepository(
+    caller: _caller,
+    now: () => clock.now().toUtc(),
+  );
   late final FakeCrewRepository crew;
   late final FakeEventsRepository events;
   late final String groupId;
@@ -131,6 +147,9 @@ class FriendPhones {
           reports: reports,
           photoPicker: photoPicker,
           groupPhotos: groupPhotos,
+          chat: chat,
+          chatOutbox: phone.chatOutbox,
+          online: phone.online,
           santa: santa,
           links: links,
           maps: maps,

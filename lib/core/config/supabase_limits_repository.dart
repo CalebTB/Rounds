@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'chat_limits.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'name_limits.dart';
@@ -29,6 +30,8 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _linkUrlKey = 'wish_link_url_max_length';
   static const _pollMinDaysKey = 'poll_min_days';
   static const _pollMaxDaysKey = 'poll_max_days';
+  static const _chatMessageKey = 'chat_message_max_length';
+  static const _chatKeepDaysKey = 'chat_keep_days';
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -85,6 +88,15 @@ class SupabaseLimitsRepository implements LimitsRepository {
     return PollLimits(
       minDays: _count(values, _pollMinDaysKey),
       maxDays: _count(values, _pollMaxDaysKey),
+    );
+  }
+
+  @override
+  Future<ChatLimits> chatLimits() async {
+    final values = await _read(const [_chatMessageKey, _chatKeepDaysKey]);
+    return ChatLimits(
+      messageMaxLength: _count(values, _chatMessageKey),
+      keepDays: _count(values, _chatKeepDaysKey),
     );
   }
 

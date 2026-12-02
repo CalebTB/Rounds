@@ -13,7 +13,9 @@ enum InboxAsk { rsvp, santa, poll }
 
 /// One row of the bell's list (MvpInbox): what happened, about which
 /// event, who did it, and when it was written. A birthday is about no
-/// event: its actor is the friend whose birthday it is (Sprint 8).
+/// event: its actor is the friend whose birthday it is (Sprint 8). A chat
+/// row stands for every message since the chat was last read: its actor
+/// is the latest sender (Sprint 9).
 ///
 /// Its words are snapshots taken when it was written (`notifications.data`),
 /// so it reads the same later: the event's [title] and [start] as they
@@ -33,6 +35,7 @@ class InboxItem {
     this.timeZone,
     this.changed = const {},
     this.lead,
+    this.senderCount = 0,
   });
 
   final String id;
@@ -66,6 +69,11 @@ class InboxItem {
   /// For [PushKind.reminder]: how far ahead it came.
   final ReminderLead? lead;
 
+  /// For [PushKind.chatMessage]: how many people wrote in the chat since
+  /// it was last read, the latest sender ([actorName]) included
+  /// (`data.sender_ids`). 0 for every other kind.
+  final int senderCount;
+
   /// When it was written, in UTC: after the time you last opened the list
   /// is New.
   final DateTime createdAt;
@@ -84,11 +92,13 @@ class InboxItem {
   };
 
   /// Whether its row has a day to say: every kind but a date poll's rows
-  /// before its pick, and a birthday, which is today.
+  /// before its pick, a birthday, which is today, and a chat row, whose
+  /// event may be a poll with no day yet and which says none.
   static bool hasDay(PushKind kind) =>
       kind != PushKind.pollNew &&
       kind != PushKind.pollNudge &&
-      kind != PushKind.birthday;
+      kind != PushKind.birthday &&
+      kind != PushKind.chatMessage;
 
   /// Whether it is New against [seenBefore], when the list was last opened
   /// before this time: written after it, or the list was never opened.
@@ -108,6 +118,7 @@ class InboxItem {
       other.timeZone == timeZone &&
       setEquals(other.changed, changed) &&
       other.lead == lead &&
+      other.senderCount == senderCount &&
       other.createdAt == createdAt;
 
   @override
@@ -122,6 +133,7 @@ class InboxItem {
     timeZone,
     Object.hashAllUnordered(changed),
     lead,
+    senderCount,
     createdAt,
   );
 

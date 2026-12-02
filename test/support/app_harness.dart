@@ -9,6 +9,7 @@ import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/clock/phone_time_zone.dart';
 import 'package:rounds/core/clock/time_zone_provider.dart';
 import 'package:rounds/core/config/limits_providers.dart';
+import 'package:rounds/core/connectivity/connectivity_providers.dart';
 import 'package:rounds/core/ids/id_maker.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
 import 'package:rounds/core/calendar/calendar_providers.dart';
@@ -20,6 +21,7 @@ import 'package:rounds/core/pushes/push_messages.dart';
 import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/chat/chat_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
@@ -31,6 +33,8 @@ import 'package:rounds/features/santa/state/santa_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import 'fake_auth.dart';
+import 'fake_chat_outbox.dart';
+import 'fake_chat_repository.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_email_code_sign_in.dart';
@@ -46,6 +50,7 @@ import 'fake_mail_app_opener.dart';
 import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
+import 'fake_online_status.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
@@ -162,6 +167,9 @@ Future<void> pumpApp(
   FakeReportsRepository? reports,
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
+  FakeChatRepository? chat,
+  FakeChatOutbox? chatOutbox,
+  FakeOnlineStatus? online,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -199,6 +207,9 @@ Future<void> pumpApp(
       reports: reports,
       photoPicker: photoPicker,
       groupPhotos: groupPhotos,
+      chat: chat,
+      chatOutbox: chatOutbox,
+      online: online,
       textScale: textScale,
     ),
   );
@@ -254,6 +265,9 @@ Widget appOnFakes({
   FakeReportsRepository? reports,
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
+  FakeChatRepository? chat,
+  FakeChatOutbox? chatOutbox,
+  FakeOnlineStatus? online,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -329,6 +343,15 @@ Widget appOnFakes({
       groupPhotoStoreProvider.overrideWithValue(
         groupPhotos ?? FakeGroupPhotoStore(),
       ),
+      chatRepositoryProvider.overrideWithValue(
+        chat ??
+            FakeChatRepository(
+              caller: () => auth.current?.id,
+              now: () => now.now().toUtc(),
+            ),
+      ),
+      chatOutboxProvider.overrideWithValue(chatOutbox ?? FakeChatOutbox()),
+      onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
     ],
     child: Builder(
       builder: (context) => MediaQuery(

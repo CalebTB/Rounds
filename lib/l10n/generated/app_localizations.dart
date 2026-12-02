@@ -1983,7 +1983,7 @@ abstract class AppLocalizations {
   /// **'Nothing on their list yet. Check back closer to the swap.'**
   String get santaNoWishYet;
 
-  /// Secret Santa screen after the draw: your match's name when they have left the group and their name can't be read (Sprint 3 note, decision 5).
+  /// Secret Santa screen after the draw: your match's name when they have left the group and their name can't be read (Sprint 3 note, decision 5). Also event chat's name for a message's sender who has left the group, over the message and on the Chat card (Sprint 9). No board draws it in chat.
   ///
   /// In en, this message translates to:
   /// **'Someone who left'**
@@ -2697,10 +2697,10 @@ abstract class AppLocalizations {
   /// **'Cancel {title}?'**
   String eventCancelTitle(String title);
 
-  /// // Sprint 9: cancel chat. // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; pushes put the first sentence back (Sprint 6). Until the chat (Sprint 9) and the bring list (Sprint 12) exist the middle sentence stays out (Sprint 5, decision 5). Each sprint puts its part back.
+  /// // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; pushes put the first sentence back (Sprint 6), and the chat its part of the middle one (Sprint 9: cancelling deletes the messages). Until the bring list (Sprint 12) exists it stays out of the middle sentence (Sprint 5, decision 5), which then reads “The chat and the bring list go with it.”
   ///
   /// In en, this message translates to:
-  /// **'Everyone who was invited will be told. This can’t be undone.'**
+  /// **'Everyone who was invited will be told. The chat goes with it. This can’t be undone.'**
   String get eventCancelBody;
 
   /// Cancel event's confirmation sheet: the danger button (MvpEditCancel).
@@ -4360,10 +4360,10 @@ abstract class AppLocalizations {
   /// **'Remove {name}?'**
   String manageRemoveTitle(String name);
 
-  /// Remove a member: the sheet's words. MvpManageRemove adds the chats and what is owed, which wait for Sprints 9 and 10, as Sprint 5's cancel words did. Sprint 8.
+  /// Remove a member: the sheet's words (MvpManageRemove). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'{name} loses {groupName}’s events right away and can only come back with a new invite.'**
+  /// **'{name} loses {groupName}’s events and chats right away and can only come back with a new invite.'**
   String manageRemoveMessage(String name, String groupName);
 
   /// The problem toast when Remove doesn't go; Retry sends it again. No board words it. Sprint 8.
@@ -4378,10 +4378,10 @@ abstract class AppLocalizations {
   /// **'Leave {groupName}?'**
   String manageLeaveTitle(String groupName);
 
-  /// Leave confirmation: the sheet's words. MvpManageLeave adds the chats and what is owed, which wait for Sprints 9 and 10, as Sprint 5's cancel words did. Sprint 8.
+  /// Leave confirmation: the sheet's words (MvpManageLeave). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'You lose its events right away and can only come back with a new invite.'**
+  /// **'You lose its events and chats right away and can only come back with a new invite.'**
   String get manageLeaveMessage;
 
   /// The problem toast when Leave doesn't go; Retry sends it again. No board words it. Sprint 8.
@@ -4599,6 +4599,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}'**
   String inboxChatMessage(int others, String name, String title);
+
+  /// Event chat: the top bar's title, between the back button (the event's title) and the mute bell (MvpChat). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chatTitle;
+
+  /// Event chat: the top bar's bell while pushes are on, what a screen reader hears; tapping it mutes this chat's pushes (MvpChat). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute this chat'**
+  String get chatMute;
+
+  /// Event chat: the top bar's bell while the chat is muted, what a screen reader hears; tapping it turns this chat's pushes back on (MvpChatMuted). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute this chat'**
+  String get chatUnmute;
+
+  /// Event chat: the notice under the top bar until the event is over (MvpChat: Chat clears 7 days after the event). days is app_config's chat_keep_days. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Chat clears 1 day after the event} other{Chat clears {days} days after the event}}'**
+  String chatClearsAfter(int days);
+
+  /// Event chat: the notice under the top bar once the event is over, counting the whole days left until the server clears the chat (MvpChatAfter: Chat clears in 5 days). Today and 1 day have no board. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Chat clears today} =1{Chat clears in 1 day} other{Chat clears in {days} days}}'**
+  String chatClearsIn(int days);
+
+  /// Event chat: the pill beside the notice while this chat is muted (MvpChatMuted). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get chatMuted;
+
+  /// Event chat: the coral line where unread messages start (MvpChat). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get chatNew;
+
+  /// Event chat: what a screen reader hears for the New line (MvpChat's separator). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages'**
+  String get chatNewLabel;
+
+  /// Event chat: the day separator over today's messages, on this phone's calendar (MvpChat). Yesterday is inboxYesterday; earlier this week the weekday (inboxWeekday, MvpChatAfter: Saturday); before that inboxDate or inboxDateWithYear. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatToday;
+
+  /// Event chat: the line over a friend's message: their first name, in bold, and when it was sent on this phone's clock (MvpChat: Jordan · 6:05 PM). time is eventClockTime. Your own message has the time alone, under it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {time}'**
+  String chatFriendLine(String name, String time);
+
+  /// Event chat: the name for yourself, in a grey line about your own change (You moved the time to 5 PM) and on the event page's Chat card for your own last message (You: I can. Pick you up at 4:30.). No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// Event chat: under your message typed while offline, until the phone is back online and it goes (MvpChatOffline, Motion 21). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to send'**
+  String get chatWaiting;
+
+  /// Event chat: under your message whose send failed, in red; tapping it sends again (MvpChatFailed, Motion 21). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Tap to retry.'**
+  String get chatNotSent;
+
+  /// Event chat: in place of a message you reported, for you alone; the sender isn't told (MvpChatReported). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'You reported this message'**
+  String get chatReportedMessage;
+
+  /// Event chat: the message box's placeholder, and what a screen reader hears for the box (MvpChat, Motion 21). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatComposerPlaceholder;
+
+  /// Event chat: the send button beside the message box, what a screen reader hears; off until something is typed (MvpChat, Motion 21). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// Event chat: the error under the message box once it is longer than the server takes, counted in characters as the server counts them. max is app_config's chat_message_max_length. No board draws it; it follows profileFirstNameTooLong. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it to {max} characters.'**
+  String chatMessageTooLong(int max);
+
+  /// Event chat with no messages: the empty state's title (MvpChatEmpty). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatEmptyTitle;
+
+  /// Event chat with no messages: the empty state's line, with the group's name (MvpChatEmpty). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort out rides, snacks and who’s bringing what. Everyone in {groupName} can see this chat.'**
+  String chatEmptyMessage(String groupName);
+
+  /// Event chat offline: the banner's second part, after offlineBannerTitle (MvpChatOffline: You’re offline · Messages send later). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages send later'**
+  String get chatOfflineDetail;
+
+  /// Event chat: what a screen reader hears for the phone's own small menu over a tapped message (MvpChatMenu). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Message actions'**
+  String get chatMenuLabel;
+
+  /// Event chat: the menu's first action on any message, copying its text (MvpChatMenu, MvpChatMenuOwn). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get chatCopy;
+
+  /// Event chat: the menu's action on a friend's message, which asks first (MvpChatMenu). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get chatReport;
+
+  /// Event chat: the menu's action on your own message, which asks first (MvpChatMenuOwn). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chatDelete;
+
+  /// Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get chatCopied;
+
+  /// Event chat: the Delete confirmation sheet's title (MvpChatDelete). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this message?'**
+  String get chatDeleteTitle;
+
+  /// Event chat: the Delete confirmation sheet's words (MvpChatDelete). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s removed for everyone in the chat. This can’t be undone.'**
+  String get chatDeleteMessage;
+
+  /// Event chat: the Delete confirmation sheet's danger button (MvpChatDelete). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete message'**
+  String get chatDeleteConfirm;
+
+  /// Event chat: the Delete and Report confirmation sheets' ghost button, which closes the sheet and changes nothing (MvpChatDelete, MvpChatReport). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get chatSheetCancel;
+
+  /// Event chat: the Report confirmation sheet's title (MvpChatReport). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this message?'**
+  String get chatReportTitle;
+
+  /// Event chat: the Report confirmation sheet's words, naming the sender by first name (MvpChatReport). {appName} is the app config's name. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s hidden for you right away and sent to the {appName} team to review. {name} isn’t told who reported it.'**
+  String chatReportMessage(String appName, String name);
+
+  /// Event chat: the Report confirmation sheet's danger button (MvpChatReport). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Report message'**
+  String get chatReportConfirm;
+
+  /// Event chat: the grey line when the host moved the event's time (MvpChat: Jordan moved the time to 5 PM). name is the host's first name, or chatYou for your own change. when is the event's new day and time on this phone, as the bell's list writes a moved event (inboxDayAt, or eventDay for a day with no time); the line can't tell whether the day changed, so it says both (inboxEventMoved); the board writes the time alone. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved the time to {when}'**
+  String chatLineMovedTime(String name, String when);
+
+  /// Event chat: the grey line when the host changed the place: its new name, or its address when it has no name. name is the host's first name, or chatYou. No board draws it; it follows chatLineMovedTime. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved it to {place}'**
+  String chatLineMovedPlace(String name, String place);
+
+  /// Event chat: the grey line when the host moved the time and changed the place. name is the host's first name, or chatYou; when is the event's new day and time on this phone, as the bell's list writes a moved event (inboxDayAt, or eventDay for a day with no time); the line can't tell whether the day changed, so it says both (inboxEventMoved); place is the new place's name, or its address. No board draws it; it follows inboxEventMovedAndNewPlace. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved it to {when}, at {place}'**
+  String chatLineMovedTimeAndPlace(String name, String when, String place);
+
+  /// Event chat: the grey line when the host took the place off the event, so there is none to name. name is the host's first name, or chatYou. No board draws it; it follows inboxEventNewPlace. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed the place'**
+  String chatLineChangedPlace(String name);
+
+  /// Event chat: the grey line when the host moved the time and took the place off the event. name is the host's first name, or chatYou; when is the event's new day and time on this phone, as the bell's list writes a moved event (inboxDayAt, or eventDay for a day with no time); the line can't tell whether the day changed, so it says both (inboxEventMoved). No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} moved the time to {when} and changed the place'**
+  String chatLineMovedTimeChangedPlace(String name, String when);
+
+  /// Event chat: the grey line when the event was cancelled; the server deletes every other message, so it is all the chat holds. name is the host's first name, or chatYou. No board draws it; it follows inboxEventCancelled. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled the event'**
+  String chatLineCancelled(String name);
+
+  /// Event chat: the grey line when the host picked a date poll's day. name is the host's first name, or chatYou; when is the picked day and time on this phone (inboxDayAt, or eventDay for a day with no time), as inboxPollPicked writes it. No board draws it (Sprint 7's Not yet). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} picked {when}'**
+  String chatLinePicked(String name, String when);
+
+  /// Event chat: the error state when the first load fails. No board draws it; it follows eventLoadFailedTitle. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this chat'**
+  String get chatLoadFailedTitle;
+
+  /// Event chat: the error state when the event is gone or isn't in your group any more. No board draws it; it follows eventNotFoundTitle. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this chat'**
+  String get chatNotFoundTitle;
+
+  /// Event chat: the problem toast when a send fails and the message can't wait, where Not sent. Tap to retry. doesn't say enough. No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send your message. Check your connection and try again.'**
+  String get chatSendFailed;
+
+  /// Event chat: the problem toast when the event was cancelled before the message went (RD015); reading still works. No board draws it; it follows eventFormCancelledRefused. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send your message. This event was cancelled.'**
+  String get chatSendCancelled;
+
+  /// Event chat: the problem toast when the server refuses a message's text (23514) that the box let through. No board draws it; it follows eventFormTextRefused. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send your message. Some of its characters can’t be shown.'**
+  String get chatSendRefused;
+
+  /// Event chat: the problem toast when Delete fails. No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete the message. Check your connection and try again.'**
+  String get chatDeleteFailed;
+
+  /// Event chat: the problem toast when Report fails. No board draws it; it says what memberReportFailed says. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the report. Check your connection and try again.'**
+  String get chatReportFailed;
+
+  /// Event chat: the problem toast when Delete or Report finds the message gone (RD027). No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'That message was already deleted.'**
+  String get chatMessageGone;
+
+  /// Event chat: the problem toast when the bell fails to mute. No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t mute this chat. Check your connection and try again.'**
+  String get chatMuteFailed;
+
+  /// Event chat: the problem toast when the bell fails to unmute. No board draws it. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t unmute this chat. Check your connection and try again.'**
+  String get chatUnmuteFailed;
+
+  /// Event page: the Chat card's heading, which opens the chat (MvpEvent). Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chatCardTitle;
+
+  /// Event page: the Chat card's line, the last message with its sender's first name, or chatYou for your own, on one line ending in … (MvpEvent: Priya: anyone doing green beans?). A grey line shows its own words instead. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {text}'**
+  String chatCardLast(String name, String text);
+
+  /// Event page: the Chat card's line while nobody has written. No board draws it; it says what chatEmptyTitle says. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get chatCardEmpty;
+
+  /// Event page: what a screen reader hears for the Chat card's coral count of unread messages (MvpEvent's aria-label: 3 new). The pill shows the number alone. Sprint 9.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String chatCardNewLabel(int count);
 }
 
 class _AppLocalizationsDelegate

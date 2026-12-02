@@ -11,7 +11,9 @@ import 'inbox_item.dart';
 /// and `changed` or `lead` for their kinds. A date poll's rows before its
 /// pick (`poll_new`, `poll_nudge`) have no start; `poll_picked` has the
 /// day picked (Sprint 7). A birthday (Sprint 8) has no event and no start:
-/// `actor_id` and `actor_name` are the friend whose birthday it is.
+/// `actor_id` and `actor_name` are the friend whose birthday it is. A chat
+/// row (Sprint 9) adds `sender_ids`, everyone who wrote since it was last
+/// read, latest first, and has a start only once its event has a day.
 abstract final class InboxRowReader {
   /// The columns it reads.
   static const columns = 'id, kind, event_id, actor_id, data, created_at';
@@ -60,6 +62,10 @@ abstract final class InboxRowReader {
             },
       },
       lead: ReminderLead.fromServer(data['lead'] as String?),
+      senderCount: switch (data['sender_ids']) {
+        final List<dynamic> senders => senders.length,
+        _ => 0,
+      },
       createdAt: DateTime.parse(row['created_at'] as String).toUtc(),
     );
   }
