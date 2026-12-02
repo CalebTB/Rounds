@@ -1,0 +1,230 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/auth/auth_providers.dart';
+import 'chat_message.dart';
+import 'chat_outbox_controller.dart';
+import 'chat_providers.dart';
+import 'chat_repository.dart';
+import 'chat_thread.dart';
+
+/// Where one chat's load stands: what it shows, whether its first load
+/// runs, and whether that failed with nothing to show (`LoadView`).
+@immutable
+class ChatThreadState {
+  const ChatThreadState({
+    this.thread,
+    this.working = false,
+    this.failed = false,
+  });
+
+  final ChatThread? thread;
+  final bool working;
+  final bool failed;
+}
+
+/// One event's chat while its screen is open, by the event's id (MvpChat).
+final chatThreadProvider = NotifierProvider.autoDispose
+    .family<ChatThreadController, ChatThreadState, String>(
+      ChatThreadController.new,
+    );
+
+/// Opens the chat: marks it read, which says where the New line goes
+/// (the last read before this one), and reads the messages, the ones the
+/// signed-in person reported, and whether they muted it.
+///
+/// Afterwards it reads again quietly, keeping what shows: for each change
+/// heard live ([heard], which marks it read again too), after a Delete or
+/// a Report, and when one of this phone's messages lands. Only the latest
+/// read is kept, so one that started before a message landed never takes
+/// it away again. The New line stays where it opened.
+///
+/// When the screen closes it marks the chat read once more, and the event
+/// page's Chat card reads its count again (`chatSummaryProvider`).
+class ChatThreadController extends Notifier<ChatThreadState> {
+  ChatThreadController(this.eventId);
+
+  final String eventId;
+
+  int _reads = 0;
+  bool _opened = false;
+
+  /// Set once the opening mark has been tried: when the chat was read
+  /// before it, and whether that is known.
+  ({bool known, DateTime? at})? _readBefore;
+  String? _firstUnreadId;
+
+  @override
+  ChatThreadState build() {
+    final repository = ref.read(chatRepositoryProvider);
+    final container = ref.container;
+    final landed = ref
+        .read(chatOutboxControllerProvider.notifier)
+        .sent
+        .listen(_landed);
+    ref.onDispose(() {
+      unawaited(landed.cancel());
+      if (!_opened) return;
+      unawaited(
+        _markRead(
+          repository,
+        ).then((_) => container.invalidate(chatSummaryProvider(eventId))),
+      );
+    });
+    unawaited(_load());
+    return const ChatThreadState(working: true);
+  }
+
+  /// Tries a failed or given-up first load again.
+  void retry() {
+    state = ChatThreadState(
+      thread: state.thread,
+      working: true,
+      failed: state.failed,
+    );
+    unawaited(_load());
+  }
+
+  /// Reads the chat again, keeping what shows; when that fails, what
+  /// shows stays.
+  Future<void> refresh() async {
+    try {
+      final thread = await _read();
+      if (thread != null && ref.mounted) {
+        state = ChatThreadState(thread: thread);
+      }
+    } on ChatFailure {
+      return;
+    } on ParallelWaitError<Object?, Object?> {
+      return;
+    }
+  }
+
+  /// A change heard live: reads again, and marks the chat read, since the
+  /// person is looking at it.
+  Future<void> heard() async {
+    await refresh();
+    if (!ref.mounted || !_opened) return;
+    await _markRead(ref.read(chatRepositoryProvider));
+    if (ref.mounted) ref.invalidate(chatSummaryProvider(eventId));
+  }
+
+  /// Mutes or unmutes the chat's pushes, showing it at once. False when
+  /// the server didn't take it, and the bell is back as it was.
+  Future<bool> setMuted(bool muted) async {
+    final before = state.thread;
+    if (before == null) return false;
+    state = ChatThreadState(thread: before.copyWith(muted: muted));
+    try {
+      final saved = await ref
+          .read(chatRepositoryProvider)
+          .setMuted(eventId, muted: muted);
+      final now = state.thread;
+      if (ref.mounted && now != null) {
+        state = ChatThreadState(thread: now.copyWith(muted: saved));
+        ref.invalidate(chatSummaryProvider(eventId));
+      }
+      return true;
+    } on ChatFailure {
+      final now = state.thread;
+      if (ref.mounted && now != null) {
+        state = ChatThreadState(thread: now.copyWith(muted: before.muted));
+      }
+      return false;
+    }
+  }
+
+  Future<void> _load() async {
+    try {
+      final thread = await _read();
+      if (thread != null && ref.mounted) {
+        state = ChatThreadState(thread: thread);
+      }
+    } on ChatFailure {
+      _loadFailed();
+    } on ParallelWaitError<Object?, Object?> {
+      _loadFailed();
+    }
+  }
+
+  void _loadFailed() {
+    if (ref.mounted) {
+      state = ChatThreadState(thread: state.thread, failed: true);
+    }
+  }
+
+  /// One of this phone's messages landed: it shows in its waiting
+  /// bubble's place at once, then the chat is read again.
+  void _landed(ChatMessage message) {
+    final thread = state.thread;
+    if (message.eventId != eventId || thread == null || !ref.mounted) return;
+    if (!thread.messages.any((shown) => shown.id == message.id)) {
+      final messages = [...thread.messages, message]
+        ..sort((a, b) => a.sentAt.compareTo(b.sentAt));
+      state = ChatThreadState(thread: thread.copyWith(messages: messages));
+    }
+    unawaited(refresh());
+  }
+
+  /// The chat as the server has it now, or null when a later read has
+  /// started since, whose answer wins.
+  Future<ChatThread?> _read() async {
+    final read = ++_reads;
+    final repository = ref.read(chatRepositoryProvider);
+    // Until the first read lands; read before the state is set, in build.
+    final opening = !_opened;
+    final (messages, reported, muted, readBefore) = await (
+      repository.messages(eventId),
+      repository.reportedMessageIds(),
+      opening
+          ? repository.summary(eventId).then((summary) => summary.muted)
+          : Future.value(state.thread!.muted),
+      _readBefore == null
+          ? _markOpening(repository)
+          : Future.value(_readBefore!),
+    ).wait;
+    if (read != _reads || !ref.mounted) return null;
+    if (!_opened) {
+      _opened = true;
+      _firstUnreadId = readBefore.known
+          ? ChatThread.firstUnread(
+              messages,
+              readBefore: readBefore.at,
+              viewerId: ref.read(currentPersonProvider)?.id,
+            )
+          : null;
+      ref.invalidate(chatSummaryProvider(eventId));
+    }
+    return ChatThread(
+      messages: messages,
+      reported: reported,
+      muted: state.thread?.muted ?? muted,
+      firstUnreadId: _firstUnreadId,
+    );
+  }
+
+  /// The opening mark: when the chat was read before, or not known when
+  /// the mark didn't go through, and then the thread has no New line.
+  Future<({bool known, DateTime? at})> _markOpening(
+    ChatRepository repository,
+  ) async {
+    ({bool known, DateTime? at}) before;
+    try {
+      before = (known: true, at: await repository.markRead(eventId));
+    } on ChatFailure {
+      before = (known: false, at: null);
+    }
+    _readBefore = before;
+    return before;
+  }
+
+  Future<void> _markRead(ChatRepository repository) async {
+    try {
+      await repository.markRead(eventId);
+    } on ChatFailure {
+      return;
+    }
+  }
+}

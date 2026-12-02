@@ -26,6 +26,12 @@ export interface PushStore {
   /** The active memberships of [userIds]. */
   memberships(userIds: string[]): Promise<Membership[]>;
 
+  /**
+   * The words of those of [messageIds] still in event_messages: message id
+   * to body. A deleted message isn't there.
+   */
+  messageBodies(messageIds: string[]): Promise<Map<string, string>>;
+
   /** Deletes a phone's token that FCM says is dead. */
   forgetToken(token: string): Promise<void>;
 }

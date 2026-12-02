@@ -170,20 +170,22 @@ select results_eq(
       where pronamespace = 'public'::regnamespace and prosecdef
       order by proname $$,
   $$ values ('add_ss_exclusion'::name), ('birthday_reminders_on'::name), ('cancel_event'::name),
-            ('create_poll'::name), ('draw_secret_santa'::name),
+            ('chat_follows_event'::name),
+            ('create_poll'::name), ('delete_message'::name), ('draw_secret_santa'::name),
             ('forget_device'::name), ('group_invite'::name), ('inbox_seen_at'::name),
             ('is_group_member'::name), ('is_group_owner'::name), ('join_group'::name),
-            ('leave_group'::name), ('make_notification_prefs'::name),
+            ('leave_group'::name), ('make_notification_prefs'::name), ('mark_chat_read'::name),
             ('mark_inbox_seen'::name), ('notify_people'::name), ('pick_poll_day'::name),
             ('register_device'::name),
             ('reminders_follow_event'::name), ('reminders_follow_person'::name),
             ('reminders_follow_rsvp'::name), ('remove_member'::name), ('remove_ss_exclusion'::name),
-            ('rename_group'::name), ('replace_group_invite'::name), ('send_nudge'::name),
+            ('rename_group'::name), ('replace_group_invite'::name), ('report_message'::name),
+            ('send_message'::name), ('send_nudge'::name), ('set_chat_muted'::name),
             ('set_group_photo'::name), ('set_secret_santa_budget'::name),
             ('shares_group_with'::name), ('start_group'::name), ('tell_about_event'::name),
             ('tell_names_drawn'::name), ('transfer_ownership'::name), ('vote_on_poll'::name),
             ('wake_send_push'::name) $$,
-  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, and Sprint 8''s two helpers and seven server functions are security definer'
+  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, Sprint 8''s two helpers and seven server functions, and Sprint 9''s five chat functions and its system-line trigger are security definer'
 );
 select is(
   (select count(*)::int from pg_proc

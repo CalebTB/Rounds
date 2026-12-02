@@ -56,7 +56,17 @@ enum AppIcons {
 
   /// The sliders of the Crew tab's Group settings button (MvpCrew;
   /// Sprint 8).
-  settings('settings');
+  settings('settings'),
+
+  /// Chat's notice and a message waiting to send (MvpChat, MvpChatOffline;
+  /// Sprint 9).
+  clock('clock'),
+
+  /// The bell of a muted chat, and its Muted pill (MvpChatMuted; Sprint 9).
+  bellOff('bell_off'),
+
+  /// Chat's Send (MvpChat; Sprint 9).
+  send('send');
 
   const AppIcons(this._file, {this.hasGround = false});
 

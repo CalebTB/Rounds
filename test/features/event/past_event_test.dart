@@ -99,9 +99,15 @@ void main() {
     expect(onEvent(find.byType(AppChoice<RsvpResponse>)), findsNothing);
     expect(moreButton, findsNothing);
     expect(onEvent(find.text(strings.eventWhosComing)), findsNothing);
-    // Money and the chat come later.
+    // Money comes later. The chat was cleared on Oct 24, 7 days after the
+    // event (Sprint 9).
     expect(onEvent(find.textContaining('spent')), findsNothing);
-    expect(onEvent(find.textContaining('chat')), findsNothing);
+    expect(
+      onEvent(
+        find.text(strings.pastEventChatCleared(DateTime.utc(2026, 10, 24), 7)),
+      ),
+      findsOneWidget,
+    );
     // The tab bar stays.
     expect(find.byType(AppTabBar), findsOneWidget);
   });

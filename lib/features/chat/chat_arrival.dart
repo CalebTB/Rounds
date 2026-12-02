@@ -1,0 +1,113 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+
+/// A row coming into the thread after it opened (Motion 21): your bubble
+/// out of the box, or a friend's message arriving. It rises `space-2`
+/// from clear on Settle in `durationFast`, while, with [grows], its room
+/// opens from nothing on Settle in `durationBase`, so the thread slides up
+/// to make room. Without [grows], as when you are reading further up, it
+/// takes its room at once and the thread keeps its place
+/// (`ChatScrollController.keepPlace`).
+///
+/// With Reduce Motion on nothing moves or grows: it takes its room at once
+/// and fades in over `durationFast`. Text never changes size; it moves and
+/// is clipped whole. A row that was there when the thread opened, or
+/// [arrives] false, shows as it is.
+class ChatArrival extends StatefulWidget {
+  const ChatArrival({
+    super.key,
+    required this.arrives,
+    required this.grows,
+    required this.child,
+  });
+
+  final bool arrives;
+  final bool grows;
+  final Widget child;
+
+  @override
+  State<ChatArrival> createState() => _ChatArrivalState();
+}
+
+class _ChatArrivalState extends State<ChatArrival>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _run = AnimationController(
+    vsync: this,
+    duration: AppDurations.durationBase,
+    animationBehavior: ReduceMotion.behavior,
+  );
+
+  /// The rise and fade: `durationFast` of the run's `durationBase`.
+  late final Animation<double> _rise = _run.drive(
+    CurveTween(
+      curve: Interval(
+        0,
+        AppDurations.durationFast.inMicroseconds /
+            AppDurations.durationBase.inMicroseconds,
+        curve: AppEasing.easeSettle,
+      ),
+    ),
+  );
+
+  late final Animation<double> _grow = _run.drive(
+    CurveTween(curve: AppEasing.easeSettle),
+  );
+
+  bool _still = false;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    _still = ReduceMotion.isOn(context);
+    if (widget.arrives) {
+      _run.forward();
+    } else {
+      _run.value = 1;
+    }
+  }
+
+  @override
+  void dispose() {
+    _run.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // The same widgets whatever runs, so what is inside keeps its state.
+    final grows = widget.arrives && widget.grows && !_still;
+    return AnimatedBuilder(
+      animation: _run,
+      child: widget.child,
+      builder: (context, child) {
+        final opening = grows && !_run.isCompleted;
+        return ClipRect(
+          clipBehavior: opening ? Clip.hardEdge : Clip.none,
+          child: Align(
+            alignment: AlignmentDirectional.topStart,
+            heightFactor: opening ? _grow.value.clamp(0.0, 1.0) : 1,
+            // The row keeps the thread's whole width, as it would without.
+            child: SizedBox(
+              width: double.infinity,
+              child: Opacity(
+                opacity: _rise.value.clamp(0.0, 1.0),
+                child: Transform.translate(
+                  offset: Offset(
+                    0,
+                    _still ? 0 : AppSpacing.space2 * (1 - _rise.value),
+                  ),
+                  child: child,
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

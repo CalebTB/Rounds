@@ -5,40 +5,54 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 7 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 8 · Crew and birthdays, finished,** done in code on Dec 1, on `sprint-8/crew-and-birthdays`, in pull request [CalebTB/Rounds#13](https://github.com/CalebTB/Rounds/pull/13) for Caleb to merge. Built:
-    - Member profile, with the birthday, Block (the banner and Unblock) and Report;
-    - Group settings for the owner and a member: rename, the group photo, remove, Transfer ownership (Motion 19) and leave;
-    - Crew's next three birthdays, the Owner chip and the sliders button to Group settings;
-    - Home's birthday row;
-    - Make a new code on Invite;
-    - a removed person's open app moving to Join or start a group;
-    - the birthday push at 09:00 and its bell row.
+  - Bootstrap and Sprints 0 to 8 are merged to `main`. Their notes are in `docs/sprints/`.
+  - **Sprint 9 · Event chat, finished in code** on Dec 2, on `sprint-9/event-chat`, in pull request [CalebTB/Rounds#14](https://github.com/CalebTB/Rounds/pull/14) for Caleb to merge. Built:
+    - the Event chat screen from the event page's Chat card: the thread, the New line, the grey lines, mute, and the 7-day notice and countdown;
+    - Motion 21, live messages, "Waiting to send" offline (saved on the phone, sent once when it's back) and "Not sent. Tap to retry.";
+    - the phone's own menu with Copy, Report and Delete, and both confirmations;
+    - the Chat card on the event page and the chat on the past event page;
+    - the `chat_message` push and one bell row per chat. A chat push gives the bell its dot only.
 
-    `docs/sprints/sprint-8.md` has the details and its 26 decisions. Caleb answered 5, 14, 18 and 19 and approved the names on Dec 1; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-8-phone-steps.md`.
-  - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 8's migrations (pushed Dec 1, each after a dry run). Pushing from an agent needs `--yes`, and only on Caleb's word.
-- **Current sprint:** Sprint 8, waiting on Caleb. Its last run, Dec 1:
-  - **Database:** `supabase test db` 2,140 (304 new); `db lint` and the security advisors clean; `/rls-audit` passes.
-  - **Flutter:** the whole suite but `system_tz` and the local-stack files: 3,711 passed, 8 skipped. Sprint 8's local-stack test: 6 passed.
+    `docs/sprints/sprint-9.md` has the details and its 28 decisions. Caleb approved 1 to 5 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-9-phone-steps.md`.
+  - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6). `send-push` needs deploying again for `chat_message`.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 9's migrations. Sprint 9's (`20261202003445_create_event_chat.sql`) was pushed on Dec 2, on Caleb's word, after a dry run. Pushing from an agent needs `--yes`, and only on Caleb's word, after a dry run.
+- **Current sprint:** Sprint 9, waiting on Caleb. Its last run, Dec 2:
+  - **Database:** `supabase test db` 2,348 (208 new); `db lint` and the security advisors clean; `/rls-audit` passes.
+  - **Flutter:** the whole suite but `system_tz`: 3,914 passed, 19 skipped (the 11 local-stack files and 8 others). Sprint 9's local-stack test: 6 passed.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
-  - **Design checks:** no must-fix on any screen. Two should-fixes were fixed: the bell's birthday row and the photo mark's label.
+  - **Design checks:** one must-fix, a chat push ringing the bell. It was fixed and checked again.
+  - **Live:** the migration is on, with both tables, Realtime, the clear job, the functions and the settings. The security advisor shows only the known kinds.
   - **Not yet:** real phones, a real push, `send-push` under Deno.
-- **Sprint 7:** merged (PR 12), waiting on its phone steps and Firebase. **Sprint 6:** merged (PR 11), the same. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-8.md`. The one before is `docs/sprints/sprint-7.md`.
+- **Sprint 8:** merged (PR 13), waiting on its phone steps and Firebase. **Sprints 6 and 7:** merged, the same. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-9.md`. The one before is `docs/sprints/sprint-8.md`.
 
 ## Next three tasks
 
-1. **Caleb's part on paper:**
-   - merge PR 13;
-   - answer Sprint 8's decisions still open (below);
-   - Sprint 7's decisions 6 to 29 and its six names, and Sprint 6's decisions 7 to 26 and its 17 names, are still open too.
-2. **Real phones:** with everything on live, run Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8.
-3. **Pushes for real:** make the Firebase project and the Apple push key, set the secrets and deploy `send-push` (its README), then run Sprint 6's Part B, Sprint 7's step 3 and Sprint 8's step 7.
+1. **Ship Sprint 9 on paper:**
+   - Caleb merges PR 14 (the migration is already on live);
+   - Caleb answers Sprint 9's decisions 6 to 28, and the earlier sprints' open decisions (below).
+2. **Real phones:** with everything on live, run Sprint 9's steps 1 to 4 and 6, and the earlier sprints' steps still waiting (Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8).
+3. **Pushes for real:**
+   - make the Firebase project and the Apple push key;
+   - set the secrets and deploy `send-push` (its README);
+   - run Sprint 6's Part B, Sprint 7's step 3, Sprint 8's step 7 and Sprint 9's step 5.
 
-   Sprint 9 · Event chat can start meanwhile. Its first tasks are at the end of Sprint 8's note.
+   Before friends use the live build, change the test people's password on live, which the access audit calls weak and guessable.
+
+   Sprint 10 · Money can start meanwhile. Its first tasks are at the end of Sprint 9's note.
 
 ## Open questions
+
+From Sprint 9 (each is in `docs/sprints/sprint-9.md`):
+
+- **Decisions 6 to 28** were made while building, each to keep or change.
+- **A muted chat still gets its bell row** (decision 8). Should mute also leave the bell alone?
+- **The grey lines' words** (decision 12). Only "moved the time" has a board. The build adds the day ("Sat, Nov 28 at 5 PM") and words the other changes itself.
+- **A cancelled event's chat** has no message box and no notice (decision 15). Does it need a board?
+- **The push is cut to 200 characters** (decision 7). Is that the right length?
+- **Reports have no "remove message" action** in the app (decision 10 and the note's "left out"). Is the dashboard enough?
+- **One shared ask-first sheet?** The chat's sheet is the third copy of the shape, after cancel and the member sheets (decision 28).
+- **Deno in CI** (Sprint 6's question) is more pressing now: Sprint 9's `send-push` changes have never run.
 
 From Sprint 8 (each is in `docs/sprints/sprint-8.md`):
 
@@ -124,7 +138,7 @@ Carried from bootstrap:
   - from Sprint 0, `flutter_svg` for the icons;
   - from Sprint 1, `share_plus` for the phone's share sheet;
   - from Sprint 3, `url_launcher` for opening a wish list's link in the phone's browser.
-- **The bundle ID** is still the placeholder `com.example.rounds`. Caleb picks the real one before TestFlight.
+- **The bundle ID** is `com.calebbyers.rounds` on iPhone and Android (Caleb, Dec 2), registered with Apple as an explicit App ID with Push Notifications. It replaced the placeholder `com.example.rounds`; Android's `MainActivity` moved to the new package. Firebase's two apps use it, and so does `FIREBASE_IOS_BUNDLE_ID`. It never changes once the app is in a store.
 - **The test people** are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
 - **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. Three files exist: `.env.json` (the local stack), `.env.android.json` (the local stack from the Android emulator, at `10.0.2.2`) and `.env.live.json` (live). The simulator build is `flutter build ios --simulator --debug --dart-define-from-file=.env.json`.
 - **The theme generator** is `tool/generate_theme.dart`. A test fails when the generated files are older than `tokens.json`. Never run `dart format` on `lib/core/theme/generated/`: it changes the files, and that test fails.
@@ -272,9 +286,53 @@ From Sprint 8: decisions 1 to 26 in `docs/sprints/sprint-8.md`. The ones a later
 - **Shared from Sprint 8:** `GroupMark` and `GroupCard`'s `mark`, `DateTileState.birthday`, `AppTileGrid`'s `columns`, `NextBirthday` and `upcomingBirthdays`, `AppIcons.block`, `flag`, `camera`, `leave` and `settings`. The test harness takes `blocks`, `reports`, `photoPicker` and `groupPhotos`.
 - **The local data:** a reset leaves only the seven accounts. Sprint 8's local-stack test, run on a fresh reset, leaves Sam owning The Usuals with Jordan and Taylor, Game night on Jan 15, and Alex in no group: a good place to try the app on the simulator.
 
+From Sprint 9: decisions 1 to 28 in `docs/sprints/sprint-9.md`. The ones a later sprint must know:
+
+- **Chat writes go through server functions,** never directly: `send_message` (keyed by the phone's `client_id`, so a retry never posts twice), `delete_message`, `report_message`, `set_chat_muted`, `mark_chat_read` and `chat_summary`. `event_messages`' policy hides anyone the reader blocked, so Realtime and every read obey it.
+- **Grey lines** come from `chat_follows_event`, a trigger on `events`. A change to an event's time, place, cancel or pick writes one, with a snapshot in `event_messages.data`. Word it through `chatLineText`.
+- **A cancel deletes the chat at once,** and `clear_old_chats` (`pg_cron`, every 15 minutes) deletes it `chat_keep_days` after `ends_at`. Sprint 12's bring list goes on a cancel the same way. Its words go back into the cancel sheet beside "The chat goes with it."
+- **The bell keeps one `chat_message` row per person per chat** until it is read (`notify_people` merges them), and each message still pushes once (`claim_chat_pushes`). Sprint 11's switch for all chats is `notification_prefs.chat_messages`, which `send-push` already reads.
+- **Online status:** read it through `isOnlineProvider` (`lib/core/connectivity/`, on `connectivity_plus`), treating "loading" as online. Sprint 10's Pay and Nudge are off offline through it. Tests take `online:` through `pumpApp`.
+- **Waiting messages** are in `ChatOutbox` (`shared_preferences`, key `chat_outbox`), each with its `authorId`. An app-wide sender in the tab shell drains them when the phone comes back. Sprint 11's sign out and delete account should clear the outbox.
+- **Screens over the tab bar** go on the root navigator through `AppTab.coveringRoutes`, as the chat does. A screen there needs its own `ToastHost`.
+- **The phone's own menu** is `ContextMenuController` with `AdaptiveTextSelectionToolbar`. Its words stop growing at `phoneMenuTextScaleMax`.
+- **A chat push gets the bell's dot only** (`BellMotion.ring(swing: false)`). Any other kind that doesn't need you should do the same.
+- **New errors:** RD027 `message_not_found`, RD028 `not_your_message`, RD029 `not_reportable`, RD030 `client_id_taken`. The next free code is RD031.
+- **Shared from Sprint 9:**
+  - `ChatClearing` (the countdown, one count for every screen);
+  - `OfflineBanner.offline(oneLine:)`;
+  - the back button's optional name style;
+  - `AppIcons.clock`, `bellOff` and `send`.
+
+  The test harness takes `chat`, `chatOutbox` and `online`, and `FriendPhones` shares one chat.
+- **The local data:** Sprint 9's local-stack test leaves two chat events, one cancelled. Reset first, and run Sprint 8's local-stack test to get back Sam owning The Usuals with Jordan and Taylor.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 9 (Sprint 9's note):**
+  - the five decisions made before the build (1 to 5): a cancel deletes and leaves one grey line, one bell row per chat, `connectivity_plus` and the saved waiting messages, chat on polls, the 15-minute clear and the 1,000-character cap;
+  - a muted chat keeps its bell row (8);
+  - a chat push opens on Home (11).
+- **Spec, data model (Sprint 9):**
+  - `event_messages.data` for a grey line's snapshot (6);
+  - `reports.message_id` references `event_messages`, set null on delete;
+  - `app_config` gains `chat_message_max_length` and `chat_keep_days`;
+  - the notification kind `chat_message`;
+  - the clear runs every 15 minutes, not nightly (5).
+- **Build notes, set 5:**
+  - a cancelled chat reads without a message box (15);
+  - runs within 5 minutes (16);
+  - the New line's rule (18);
+  - only waiting messages go when the phone is back, and failed ones wait for a tap (20).
+- **Design system, from Sprint 9:**
+  - the grey lines' words beyond "moved the time", and the day in it (12);
+  - no board draws a cancelled chat (15), the past event before its clear (25), the Chat card on a poll (26), or the countdown's today form (13);
+  - the phone's own menu against the drawn bubble, with Delete not red (24);
+  - Motion 21's avatar pop and its plain ease (27, and the note's "left out");
+  - the Delete and Report boards have no close button (28);
+  - the chat icons at 12, 14, 16 and 20 have no size token.
 
 - **Sprint plan, Sprint 8 (Sprint 8's note):**
   - the four decisions made before the build (1 to 4): Report's sheet then toast, the push at 09:00 local, live removal, `image_picker` and a private bucket;

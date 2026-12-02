@@ -45,6 +45,12 @@ class FakeStore implements PushStore {
   memberships(userIds: string[]) {
     return Promise.resolve(this.members.filter((m) => userIds.includes(m.user_id)));
   }
+  bodies = new Map<string, string>();
+  askedForBodies: string[][] = [];
+  messageBodies(messageIds: string[]) {
+    this.askedForBodies.push(messageIds);
+    return Promise.resolve(new Map([...this.bodies].filter(([id]) => messageIds.includes(id))));
+  }
   forgetToken(token: string) {
     this.forgotten.push(token);
     this.phones = this.phones.filter((d) => d.token !== token);
@@ -111,7 +117,7 @@ Deno.test("a switch turned off stops its push, but the row is still handled", as
   const store = new FakeStore(
     [row("n1", "ana", "reminder", { lead: "hours" }), row("n2", "ana", "rsvp_nudge"), row("n3", "ana", "event_new")],
     [ANA_EASTERN],
-    [{ user_id: "ana", event_reminders: false, rsvp_nudges: false }],
+    [{ user_id: "ana", event_reminders: false, rsvp_nudges: false, chat_messages: true }],
   );
   const sender = new FakeSender();
   const summary = await sendPending(store, sender);
@@ -129,7 +135,7 @@ Deno.test("a poll's rows go out in each phone's zone, and a tap opens the event;
       { id: "p3", user_id: "ben", kind: "poll_nudge", event_id: "e1", data: poll },
     ],
     [ANA_EASTERN, BEN],
-    [{ user_id: "ben", event_reminders: true, rsvp_nudges: false }],
+    [{ user_id: "ben", event_reminders: true, rsvp_nudges: false, chat_messages: true }],
   );
   const sender = new FakeSender();
   const summary = await sendPending(store, sender);
@@ -196,4 +202,95 @@ Deno.test("it works in batches until nothing is left, up to its limit", async ()
   assertEquals(summary.claimed, 5);
   const capped = new FakeStore(rows.map((r) => ({ ...r })), [ANA_EASTERN]);
   assertEquals((await sendPending(capped, new FakeSender(), { batchSize: 2, maxBatches: 2 })).claimed, 4);
+});
+
+// A chat row as the claim hands it over: the messages to push in sending.
+function chatRow(id: string, user: string, sending: Array<[string, string]>): Notification {
+  return {
+    id,
+    user_id: user,
+    kind: "chat_message",
+    event_id: "e1",
+    data: {
+      title: "Friendsgiving",
+      starts_at: "2026-11-29T02:00:00Z",
+      time_zone: "America/Chicago",
+      actor_name: sending.at(-1)?.[1] ?? "Priya",
+      message_count: sending.length,
+      sender_ids: [],
+      sending: sending.map(([message_id, actor_name]) => ({ message_id, actor_name })),
+    },
+  };
+}
+
+Deno.test("a chat row sends one push per message, each with its sender and words, titled with the event", async () => {
+  const store = new FakeStore(
+    [chatRow("c1", "ana", [["m1", "Priya"], ["m2", "Jordan"]])],
+    [ANA_EASTERN, ANA_CENTRAL],
+  );
+  store.bodies = new Map([["m1", "Who's bringing pie?"], ["m2", "Me!"]]);
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.title, m.body]), [
+    ["token-ana-eastern", "Friendsgiving", "Priya: Who's bringing pie?"],
+    ["token-ana-central", "Friendsgiving", "Priya: Who's bringing pie?"],
+    ["token-ana-eastern", "Friendsgiving", "Jordan: Me!"],
+    ["token-ana-central", "Friendsgiving", "Jordan: Me!"],
+  ]);
+  assertEquals(sender.sent[0].data, { kind: "chat_message", notification_id: "c1", event_id: "e1" });
+  assertEquals(summary, { claimed: 1, sent: 4, skipped: 0, gone: 0, failed: 0 });
+  assertEquals(store.askedForBodies, [["m1", "m2"]]);
+});
+
+Deno.test("Done when: a muted chat's row has nothing to send, and no push goes out", async () => {
+  const store = new FakeStore([chatRow("c1", "ana", [])], [ANA_EASTERN]);
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent, []);
+  assertEquals(summary, { claimed: 1, sent: 0, skipped: 1, gone: 0, failed: 0 });
+  assertEquals(store.pushed.has("c1"), true);
+});
+
+Deno.test("a message deleted before its push is never pushed; the rest of the row still is", async () => {
+  const store = new FakeStore([chatRow("c1", "ana", [["m1", "Priya"], ["m2", "Jordan"]])], [ANA_EASTERN]);
+  store.bodies = new Map([["m2", "Still here"]]);
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.body), ["Jordan: Still here"]);
+});
+
+Deno.test("a chat row whose every message is gone is handled and not sent", async () => {
+  const store = new FakeStore([chatRow("c1", "ana", [["m1", "Priya"]])], [ANA_EASTERN]);
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent, []);
+  assertEquals(summary.skipped, 1);
+});
+
+Deno.test("chat messages switched off: no chat push, other kinds still go", async () => {
+  const store = new FakeStore(
+    [chatRow("c1", "ana", [["m1", "Priya"]]), row("n1", "ana", "event_new")],
+    [ANA_EASTERN],
+    [{ user_id: "ana", event_reminders: true, rsvp_nudges: true, chat_messages: false }],
+  );
+  store.bodies = new Map([["m1", "Hi"]]);
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.data.kind), ["event_new"]);
+  assertEquals(summary, { claimed: 2, sent: 1, skipped: 1, gone: 0, failed: 0 });
+});
+
+Deno.test("someone who left the group gets no chat push", async () => {
+  const store = new FakeStore([chatRow("c1", "ana", [["m1", "Priya"]])], [ANA_EASTERN]);
+  store.members = [{ user_id: "ana", group_id: "other" }];
+  store.bodies = new Map([["m1", "Hi"]]);
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent, []);
+});
+
+Deno.test("with no chat rows, the batch asks for no message ids", async () => {
+  const store = new FakeStore([row("n1", "ana", "event_new")], [ANA_EASTERN]);
+  await sendPending(store, new FakeSender());
+  assertEquals(store.askedForBodies, [[]]);
 });

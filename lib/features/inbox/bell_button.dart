@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/freshness.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/pushes/push_kind.dart';
 import '../../core/pushes/push_providers.dart';
+import '../../core/pushes/push_target.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'bell_motion.dart';
@@ -24,9 +26,10 @@ import 'inbox_providers.dart';
 ///
 /// A push that arrives rings the bell once and pops the dot on (Motion 9,
 /// `BellMotion`); a dot already on stays as it is. The dot shows at once,
-/// before the count has read again. Every Sprint 6 push rings: each is
-/// something that needs you. When chat comes (Sprint 9), its pushes get the
-/// dot only ("The bell rings only for things that need you").
+/// before the count has read again. Every push rings, each being something
+/// that needs you, but a chat message's, which gets the dot only (Sprint 9;
+/// MotionNav: "The bell rings only for things that need you. Chat messages
+/// just get the dot.").
 class BellButton extends ConsumerStatefulWidget {
   const BellButton({super.key});
 
@@ -47,11 +50,15 @@ class _BellButtonState extends ConsumerState<BellButton>
     super.dispose();
   }
 
-  void _arrived() {
+  void _arrived(PushArrival arrival) {
     final dotShowing =
         _heard || (ref.read(inboxNewCountProvider).value ?? 0) > 0;
     setState(() => _heard = true);
-    _motion.ring(still: ReduceMotion.isOn(context), dotShowing: dotShowing);
+    _motion.ring(
+      still: ReduceMotion.isOn(context),
+      dotShowing: dotShowing,
+      swing: arrival.target.kind != PushKind.chatMessage,
+    );
     ref.invalidate(inboxNewCountProvider);
   }
 
@@ -69,7 +76,8 @@ class _BellButtonState extends ConsumerState<BellButton>
       ref.invalidate(inboxNewCountProvider);
     });
     ref.listen(pushArrivalsProvider, (_, next) {
-      if (next.hasValue) _arrived();
+      final arrival = next.value;
+      if (arrival != null) _arrived(arrival);
     });
     // The count has read again since the push: it says what is new.
     ref.listen(inboxNewCountProvider, (_, next) {

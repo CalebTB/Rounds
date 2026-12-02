@@ -88,6 +88,13 @@ Deno.test("a friend's birthday names them, with no event, no year and no age", (
   assertEquals(wordsFor({ ...birthday, data: { year: 2026 } }, EASTERN), null);
 });
 
+Deno.test("a chat message is titled with the event and says who wrote what", () => {
+  // Sprint 9: one push per message, from the row chatPushes makes.
+  const chat = row("chat_message", { actor_name: "Priya", message: "Who's bringing {pie}?" });
+  assertEquals(wordsFor(chat, EASTERN), { title: "Holiday party", body: "Priya: Who's bringing {pie}?" });
+  assertEquals(wordsFor(row("chat_message", { actor_name: "Priya" }), EASTERN), null);
+});
+
 Deno.test("a day with no time reads its day alone", () => {
   const dayOnly = row("reminder", { lead: "week", starts_at: undefined, starts_on: "2026-12-12" });
   assertEquals(wordsFor(dayOnly, EASTERN)?.body, "A week to go. Sat, Dec 12.");
@@ -114,7 +121,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushEventNew", "pushEventChangedTime", "pushEventChangedPlace", "pushEventChangedTimeAndPlace",
     "pushEventCancelled", "pushRsvpNudge", "pushSantaNudge", "pushSantaDrawn",
     "pushReminderWeek", "pushReminderDay", "pushReminderHours",
-    "pushPollNew", "pushPollNudge", "pushPollPicked", "pushBirthday",
+    "pushPollNew", "pushPollNudge", "pushPollPicked", "pushBirthday", "pushChatMessage",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

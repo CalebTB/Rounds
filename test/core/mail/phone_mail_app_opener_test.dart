@@ -124,7 +124,7 @@ void main() {
   test('MainActivity.kt answers on the same channel and method', () {
     // The Kotlin side is read here, since no Dart test can run it.
     final kotlin = File(
-      'android/app/src/main/kotlin/com/example/rounds/MainActivity.kt',
+      'android/app/src/main/kotlin/com/calebbyers/rounds/MainActivity.kt',
     ).readAsStringSync();
     expect(kotlin, contains('"${PhoneMailAppOpener.mailChannel.name}"'));
     expect(kotlin, contains('"${PhoneMailAppOpener.openMethod}"'));

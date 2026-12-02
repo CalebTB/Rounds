@@ -49,7 +49,11 @@ export class PostgrestStore implements PushStore {
   }
 
   prefs(userIds: string[]): Promise<Prefs[]> {
-    return this.inList<Prefs>("notification_prefs?select=user_id,event_reminders,rsvp_nudges", "user_id", userIds);
+    return this.inList<Prefs>(
+      "notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages",
+      "user_id",
+      userIds,
+    );
   }
 
   async eventGroups(eventIds: string[]): Promise<Map<string, string>> {
@@ -59,6 +63,15 @@ export class PostgrestStore implements PushStore {
 
   memberships(userIds: string[]): Promise<Membership[]> {
     return this.inList<Membership>("memberships?select=user_id,group_id&left_at=is.null", "user_id", userIds);
+  }
+
+  async messageBodies(messageIds: string[]): Promise<Map<string, string>> {
+    const rows = await this.inList<{ id: string; body: string }>(
+      "event_messages?select=id,body&kind=eq.text",
+      "id",
+      messageIds,
+    );
+    return new Map(rows.map((row) => [row.id, row.body]));
   }
 
   async forgetToken(token: string): Promise<void> {

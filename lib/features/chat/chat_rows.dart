@@ -1,0 +1,205 @@
+import 'package:flutter/foundation.dart';
+
+import '../../core/clock/calendar_day.dart';
+import '../../core/clock/phone_time_zone.dart';
+import '../../core/theme/theme.dart';
+import 'chat_message.dart';
+import 'chat_outbox.dart';
+
+/// One row of the thread, top to bottom (MvpChat): a day, the New line, a
+/// grey line, or a person's message. [key] stays the same for as long as
+/// the row shows, so a row that is new can rise in (Motion 21), and your
+/// waiting message keeps its place as it becomes the message sent.
+@immutable
+sealed class ChatRow {
+  const ChatRow();
+
+  String get key;
+}
+
+/// The day the messages under it were sent, on this phone's calendar.
+final class ChatDayRow extends ChatRow {
+  const ChatDayRow(this.day);
+
+  final CalendarDay day;
+
+  @override
+  String get key => 'day ${day.isoDate}';
+}
+
+/// The coral line above the first unread message.
+final class ChatNewRow extends ChatRow {
+  const ChatNewRow();
+
+  @override
+  String get key => 'new';
+}
+
+/// A grey line for a plan change.
+final class ChatLineRow extends ChatRow {
+  const ChatLineRow(this.message);
+
+  final ChatMessage message;
+
+  @override
+  String get key => 'line ${message.id}';
+}
+
+/// What shows under your own message: its time, "Waiting to send", or
+/// "Not sent. Tap to retry." (Motion 21).
+enum ChatOwnStatus { time, waiting, failed }
+
+/// A person's message: sent ([message]), or yours waiting in the outbox
+/// ([entry]). Consecutive messages from one person sit together as a run
+/// ([startsRun], [endsRun]): a friend's name and time over the first,
+/// their face beside the last; your time under the last.
+final class ChatTextRow extends ChatRow {
+  const ChatTextRow({
+    required this.authorId,
+    required this.own,
+    required this.body,
+    required this.at,
+    required this.startsRun,
+    required this.endsRun,
+    this.message,
+    this.entry,
+    this.reported = false,
+    this.status = ChatOwnStatus.time,
+  });
+
+  final String authorId;
+  final bool own;
+  final String body;
+
+  /// When it was sent, or typed while it waits.
+  final DateTime at;
+  final bool startsRun;
+  final bool endsRun;
+
+  /// The message the server has; null while it waits.
+  final ChatMessage? message;
+
+  /// The waiting message; null once sent.
+  final ChatOutboxEntry? entry;
+
+  /// Whether you reported it: "You reported this message" in its place.
+  final bool reported;
+
+  /// For your own: what shows under it.
+  final ChatOwnStatus status;
+
+  /// Whether it is still in the outbox.
+  bool get waits => entry != null;
+
+  @override
+  String get key {
+    final clientId = entry?.clientId ?? message?.clientId;
+    return own && clientId != null ? 'own $clientId' : 'text ${message!.id}';
+  }
+
+  ChatTextRow _run({required bool startsRun, required bool endsRun}) =>
+      ChatTextRow(
+        authorId: authorId,
+        own: own,
+        body: body,
+        at: at,
+        startsRun: startsRun,
+        endsRun: endsRun,
+        message: message,
+        entry: entry,
+        reported: reported,
+        status: status,
+      );
+}
+
+/// The thread's rows: the sent messages oldest first, then your waiting
+/// ones, with a day row wherever the day changes on this phone, and the
+/// New line above [firstUnreadId]. A grey line this build can't word is
+/// left out. A waiting message the server already has (the same client
+/// id) shows once, as sent.
+///
+/// A message joins the run before it when it comes from the same person
+/// within `ChatTiming.runBreak` of the last, with nothing between them,
+/// and both are sent; a waiting message stands alone, its status under it.
+List<ChatRow> chatRows({
+  required List<ChatMessage> messages,
+  required Set<String> reported,
+  required String? firstUnreadId,
+  required List<ChatOutboxEntry> waiting,
+  required Set<String> sending,
+  required String? viewerId,
+  required PhoneTimeZone zone,
+}) {
+  final sentIds = {for (final message in messages) ?message.clientId};
+  final rows = <ChatRow>[];
+  CalendarDay? lastDay;
+  void dayOf(DateTime at) {
+    final day = zone.dayOf(at);
+    if (day != lastDay) rows.add(ChatDayRow(day));
+    lastDay = day;
+  }
+
+  for (final message in messages) {
+    if (message.isSystem && message.line == null) continue;
+    dayOf(message.sentAt);
+    if (message.id == firstUnreadId) rows.add(const ChatNewRow());
+    if (message.isSystem) {
+      rows.add(ChatLineRow(message));
+      continue;
+    }
+    rows.add(
+      ChatTextRow(
+        authorId: message.authorId ?? '',
+        own: message.authorId != null && message.authorId == viewerId,
+        body: message.body,
+        at: message.sentAt,
+        startsRun: true,
+        endsRun: true,
+        message: message,
+        reported: reported.contains(message.id),
+      ),
+    );
+  }
+  for (final entry in waiting) {
+    if (sentIds.contains(entry.clientId)) continue;
+    dayOf(entry.createdAt);
+    rows.add(
+      ChatTextRow(
+        authorId: entry.authorId,
+        own: true,
+        body: entry.body,
+        at: entry.createdAt,
+        startsRun: true,
+        endsRun: true,
+        entry: entry,
+        status: entry.failed
+            ? ChatOwnStatus.failed
+            : sending.contains(entry.clientId)
+            ? ChatOwnStatus.time
+            : ChatOwnStatus.waiting,
+      ),
+    );
+  }
+  return _runs(rows);
+}
+
+/// Marks where each run starts and ends.
+List<ChatRow> _runs(List<ChatRow> rows) {
+  bool joins(ChatRow before, ChatRow row) =>
+      before is ChatTextRow &&
+      row is ChatTextRow &&
+      !before.waits &&
+      !row.waits &&
+      before.authorId == row.authorId &&
+      row.at.difference(before.at) <= ChatTiming.runBreak;
+  return [
+    for (var i = 0; i < rows.length; i++)
+      switch (rows[i]) {
+        final ChatTextRow row => row._run(
+          startsRun: i == 0 || !joins(rows[i - 1], row),
+          endsRun: i == rows.length - 1 || !joins(row, rows[i + 1]),
+        ),
+        final other => other,
+      },
+  ];
+}

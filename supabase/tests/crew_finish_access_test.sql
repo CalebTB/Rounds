@@ -160,8 +160,8 @@ select is(
 select results_eq(
   $$ select tablename::text collate "default" from pg_publication_tables
       where pubname = 'supabase_realtime' and schemaname = 'public' order by tablename $$,
-  $$ values ('memberships'), ('rsvps') $$,
-  'memberships joins rsvps in Realtime, and nothing else is published');
+  $$ values ('event_messages'), ('memberships'), ('rsvps') $$,
+  'memberships joins rsvps in Realtime, and from Sprint 9 event_messages; nothing else is published');
 select is(
   (select relreplident::text from pg_class where oid = 'public.memberships'::regclass),
   'd', 'memberships keeps the default replica identity: the phone reads the new row');

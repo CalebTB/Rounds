@@ -1,0 +1,292 @@
+import 'dart:async';
+
+import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/features/chat/chat_message.dart';
+import 'package:rounds/features/chat/chat_repository.dart';
+import 'package:rounds/features/chat/chat_summary.dart';
+
+import 'fake_clock.dart';
+
+/// Events' chats in memory, as the server keeps them, for the signed-in
+/// person, [callerId]: who [caller] says, or [callerId] as given, or Sam.
+/// Sends are stamped with [now] (the test's day unless set).
+///
+/// Seed with [addText], [addLine], [reported], [readAt] and [muted]; a
+/// summary is worked out from them as `chat_summary` does, unless one is
+/// put in [summaries]. Each call has its own failure to set
+/// ([messagesFailure], [sendFailure], …), and while [hold] is set every
+/// call waits on it first.
+///
+/// It records [sends], [deletes], [reports], [mutes] and [reads]. A send
+/// with a client id already used returns the message it made, as
+/// `send_message` does, and posts nothing.
+///
+/// [changes] is heard only when the test, or a write, announces it:
+/// [announce] for a message in one event, [announceDelete] for a delete,
+/// which reaches every listener, as Realtime's unfiltered deletes do.
+/// [listening] says which events are heard now.
+class FakeChatRepository implements ChatRepository {
+  FakeChatRepository({
+    String? callerId,
+    String? Function()? caller,
+    DateTime Function()? now,
+  }) : _caller = caller ?? (() => callerId),
+       _now = now ?? (() => testToday.toUtc());
+
+  final String? Function() _caller;
+  final DateTime Function() _now;
+
+  /// Who is signed in now.
+  String get callerId => _caller() ?? testPeople.first.id;
+
+  /// Every event's messages, oldest first.
+  final _messages = <String, List<ChatMessage>>{};
+
+  /// The caller's reported messages, by id.
+  final reported = <String>{};
+
+  /// When the caller last read each event's chat.
+  final readAt = <String, DateTime>{};
+
+  /// The events whose chat the caller muted.
+  final muted = <String>{};
+
+  /// A summary to give for an event, in place of the one worked out.
+  final summaries = <String, ChatSummary>{};
+
+  ChatFailure? messagesFailure;
+  ChatFailure? reportedFailure;
+  ChatFailure? sendFailure;
+  ChatFailure? deleteFailure;
+  ChatFailure? reportFailure;
+  ChatFailure? muteFailure;
+  ChatFailure? readFailure;
+  ChatFailure? summaryFailure;
+  Completer<void>? hold;
+
+  final sends = <({String eventId, String clientId, String body})>[];
+  final deletes = <String>[];
+  final reports = <String>[];
+  final mutes = <({String eventId, bool muted})>[];
+  final reads = <String>[];
+  int messageReads = 0;
+  int summaryReads = 0;
+
+  /// An event's id for each listener of [changes] now.
+  final listening = <String>[];
+
+  final _announced = StreamController<String?>.broadcast();
+  var _made = 0;
+
+  /// The event's messages as stored now, oldest first.
+  List<ChatMessage> messagesIn(String eventId) =>
+      List.unmodifiable(_messages[eventId] ?? const <ChatMessage>[]);
+
+  /// Puts [authorId]'s text message in the event's chat, as if sent at
+  /// [sentAt] (now unless set). Returns it.
+  ChatMessage addText(
+    String eventId, {
+    required String authorId,
+    required String body,
+    DateTime? sentAt,
+    String? id,
+    String? clientId,
+  }) => _put(
+    ChatMessage(
+      id: id ?? _nextId(),
+      eventId: eventId,
+      authorId: authorId,
+      kind: ChatMessageKind.text,
+      body: body,
+      clientId: clientId ?? 'client-${_made + 1}',
+      sentAt: (sentAt ?? _now()).toUtc(),
+    ),
+  );
+
+  /// Puts a grey line in the event's chat, as the server writes one for a
+  /// plan change. Returns it.
+  ChatMessage addLine(
+    String eventId,
+    ChatLine line, {
+    DateTime? sentAt,
+    String? id,
+  }) => _put(
+    ChatMessage(
+      id: id ?? _nextId(),
+      eventId: eventId,
+      kind: ChatMessageKind.system,
+      body: '',
+      clientId: 'line-${_made + 1}',
+      sentAt: (sentAt ?? _now()).toUtc(),
+      line: line,
+    ),
+  );
+
+  /// Fires [changes] for the event, as Realtime does for an insert.
+  void announce(String eventId) => _announced.add(eventId);
+
+  /// Fires [changes] for every listener, as Realtime does for a delete.
+  void announceDelete() => _announced.add(null);
+
+  @override
+  Future<List<ChatMessage>> messages(String eventId) async {
+    messageReads++;
+    await _check(messagesFailure);
+    return messagesIn(eventId);
+  }
+
+  @override
+  Future<Set<String>> reportedMessageIds() async {
+    await _check(reportedFailure);
+    return {
+      for (final id in reported)
+        if (_find(id) != null) id,
+    };
+  }
+
+  @override
+  Future<ChatMessage> send({
+    required String eventId,
+    required String clientId,
+    required String body,
+  }) async {
+    sends.add((eventId: eventId, clientId: clientId, body: body));
+    await _check(sendFailure);
+    for (final messages in _messages.values) {
+      for (final sent in messages) {
+        if (sent.authorId != callerId || sent.clientId != clientId) continue;
+        if (sent.eventId != eventId) {
+          throw const ChatFailure(ChatFailureKind.refused);
+        }
+        return sent;
+      }
+    }
+    final message = addText(
+      eventId,
+      authorId: callerId,
+      body: body.trim(),
+      clientId: clientId,
+    );
+    announce(eventId);
+    return message;
+  }
+
+  @override
+  Future<void> delete(String messageId) async {
+    deletes.add(messageId);
+    await _check(deleteFailure);
+    final message = _find(messageId);
+    if (message == null) throw const ChatFailure(ChatFailureKind.notFound);
+    if (message.isSystem || message.authorId != callerId) {
+      throw const ChatFailure(ChatFailureKind.notYours);
+    }
+    _messages[message.eventId]!.remove(message);
+    announceDelete();
+  }
+
+  @override
+  Future<void> report(String messageId) async {
+    reports.add(messageId);
+    await _check(reportFailure);
+    final message = _find(messageId);
+    if (message == null) throw const ChatFailure(ChatFailureKind.notFound);
+    if (message.isSystem || message.authorId == callerId) {
+      throw const ChatFailure(ChatFailureKind.notReportable);
+    }
+    reported.add(messageId);
+  }
+
+  @override
+  Future<bool> setMuted(String eventId, {required bool muted}) async {
+    mutes.add((eventId: eventId, muted: muted));
+    await _check(muteFailure);
+    if (muted) {
+      this.muted.add(eventId);
+    } else {
+      this.muted.remove(eventId);
+    }
+    return muted;
+  }
+
+  @override
+  Future<DateTime?> markRead(String eventId) async {
+    reads.add(eventId);
+    await _check(readFailure);
+    final before = readAt[eventId];
+    readAt[eventId] = _now().toUtc();
+    return before;
+  }
+
+  @override
+  Future<ChatSummary> summary(String eventId) async {
+    summaryReads++;
+    await _check(summaryFailure);
+    final given = summaries[eventId];
+    if (given != null) return given;
+    final shown = [
+      for (final message in messagesIn(eventId))
+        if (!reported.contains(message.id)) message,
+    ];
+    final read = readAt[eventId];
+    return ChatSummary(
+      last: shown.isEmpty ? null : shown.last,
+      unreadCount: shown
+          .where(
+            (message) =>
+                (read == null || message.sentAt.isAfter(read)) &&
+                message.authorId != callerId &&
+                message.line?.actorId != callerId,
+          )
+          .length,
+      muted: muted.contains(eventId),
+      readAt: read,
+    );
+  }
+
+  @override
+  Stream<void> changes(String eventId) {
+    StreamSubscription<String?>? heard;
+    late final StreamController<void> out;
+    out = StreamController<void>(
+      onListen: () {
+        listening.add(eventId);
+        heard = _announced.stream
+            .where((id) => id == null || id == eventId)
+            .listen((_) => out.add(null));
+      },
+      onCancel: () async {
+        listening.remove(eventId);
+        await heard?.cancel();
+      },
+    );
+    return out.stream;
+  }
+
+  /// Keeps each chat oldest first, a message sent at the same moment as
+  /// another after it.
+  ChatMessage _put(ChatMessage message) {
+    _made++;
+    final messages = _messages[message.eventId] ??= [];
+    final at = messages.indexWhere(
+      (kept) => kept.sentAt.isAfter(message.sentAt),
+    );
+    messages.insert(at < 0 ? messages.length : at, message);
+    return message;
+  }
+
+  String _nextId() => 'message-${_made + 1}';
+
+  ChatMessage? _find(String id) {
+    for (final messages in _messages.values) {
+      for (final message in messages) {
+        if (message.id == id) return message;
+      }
+    }
+    return null;
+  }
+
+  Future<void> _check(ChatFailure? failure) async {
+    await hold?.future;
+    if (failure != null) throw failure;
+  }
+}

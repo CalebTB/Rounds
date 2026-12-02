@@ -12,6 +12,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/pushes/push_kind.dart';
+import 'package:rounds/core/pushes/push_target.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/new_dot.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -190,6 +192,34 @@ void main() {
     expect(bellTurn(tester), 0, reason: 'once, then still');
     expect(world.inbox.counts, 2, reason: 'the count reads again');
     expect(find.bySemanticsLabel(strings.inboxBellNew(1)), findsOneWidget);
+  });
+
+  testWidgets('a chat message\'s push gives the dot only: the bell never '
+      'rings (MotionNav)', (tester) async {
+    final world = InboxWorld();
+    await world.pump(tester);
+
+    world.inbox.items.add(
+      inboxRow(id: 'chat', eventId: 'holiday-party', ago: Duration.zero),
+    );
+    world.pushes.arrive(
+      const PushTarget(kind: PushKind.chatMessage, eventId: 'holiday-party'),
+      notificationId: 'chat',
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(bellButton(tester).showDot, isTrue);
+    expect(bellTurn(tester), 0);
+    // The dot still waits durationFast, then pops in durationFast.
+    final fast = AppDurations.durationFast;
+    await tester.pump(fast + fast ~/ 2);
+    expect(bellTurn(tester), 0, reason: 'no swing');
+    expect(dotScale(tester), greaterThan(0), reason: 'popping');
+    await tester.pump(fast ~/ 2);
+    expect(dotScale(tester), closeTo(1, 0.01), reason: 'popped');
+    await tester.pump(AppDurations.durationSlow);
+    expect(bellTurn(tester), 0, reason: 'still at rest');
   });
 
   testWidgets('the dot reaches past full size at the peak of its pop', (

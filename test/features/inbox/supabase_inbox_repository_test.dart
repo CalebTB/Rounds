@@ -155,7 +155,7 @@ void main() {
       server.answer = (_) => (
         status: 200,
         body: [
-          row(id: 'chat', kind: 'chat_message'),
+          row(id: 'money', kind: 'expense_added'),
           row(id: 'no-event', eventId: null),
           row(id: 'no-start', data: {'title': 'Holiday party'}),
           row(
@@ -220,7 +220,7 @@ void main() {
           body: [
             {'id': 'a', 'kind': 'event_new'},
             {'id': 'b', 'kind': 'reminder'},
-            {'id': 'c', 'kind': 'chat_message'},
+            {'id': 'c', 'kind': 'expense_added'},
           ],
         ),
       };

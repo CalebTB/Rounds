@@ -24,7 +24,9 @@ extension InboxWords on AppLocalizations {
 
   /// A row's sentence: "Marcus invited you to Holiday party, Sat, Dec 12."
   /// A date poll's: "Sam wants to find a date for Game night." (MvpInbox),
-  /// and once picked, the day on this phone.
+  /// and once picked, the day on this phone. A chat's: "Priya and 2 others
+  /// wrote in the Friendsgiving chat." (MvpInbox), the others counted from
+  /// everyone who wrote, less the latest sender.
   InboxSentence inboxSentence(
     InboxItem item,
     PhoneTimeZone zone, {
@@ -70,6 +72,13 @@ extension InboxWords on AppLocalizations {
         (n) => inboxPollPicked(n, title, dayAndTime()),
       ),
       PushKind.birthday => about(inboxBirthday),
+      PushKind.chatMessage => about(
+        (n) => inboxChatMessage(
+          item.senderCount > 1 ? item.senderCount - 1 : 0,
+          n,
+          title,
+        ),
+      ),
     };
     final at = marked.indexOf(_nameMark);
     if (at < 0) return (before: marked, name: null, after: '');

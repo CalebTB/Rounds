@@ -2,6 +2,7 @@
 // until Settings (Sprint 11), and for anyone with no settings row.
 //   rsvp_nudges      gates rsvp_nudge, santa_nudge and poll_nudge
 //   event_reminders  gates reminder
+//   chat_messages    gates chat_message (Sprint 9)
 // Every other kind goes out. The bell's row is written either way.
 
 import type { Prefs } from "./types.ts";
@@ -14,6 +15,8 @@ export function allowsPush(kind: string, prefs: Prefs | undefined): boolean {
     case "santa_nudge":
     case "poll_nudge":
       return prefs?.rsvp_nudges ?? true;
+    case "chat_message":
+      return prefs?.chat_messages ?? true;
     default:
       return true;
   }

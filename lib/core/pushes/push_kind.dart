@@ -2,8 +2,9 @@
 /// that goes with it. The same names as `notifications.kind` on the server
 /// (`create_pushes` migration) and the `kind` in a push's data.
 ///
-/// Sprint 6's kinds, Sprint 7's date polls and Sprint 8's birthdays. Chat,
-/// money and the bring list add theirs in their own sprints.
+/// Sprint 6's kinds, Sprint 7's date polls, Sprint 8's birthdays and
+/// Sprint 9's chat. Money and the bring list add theirs in their own
+/// sprints.
 enum PushKind {
   /// A new event in your group (`event_new`).
   eventNew('event_new'),
@@ -39,7 +40,12 @@ enum PushKind {
 
   /// It's a friend's birthday today (`birthday`, Sprint 8): about no
   /// event; the actor is the person whose birthday it is.
-  birthday('birthday');
+  birthday('birthday'),
+
+  /// A friend wrote in an event's chat (`chat_message`, Sprint 9): one
+  /// push per message, but one bell row per chat until it is read, which
+  /// counts the senders and the messages.
+  chatMessage('chat_message');
 
   const PushKind(this.serverName);
 

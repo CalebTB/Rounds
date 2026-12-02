@@ -54,14 +54,18 @@ class BellMotion {
   /// Rings the bell and pops the dot on, or, [still], fades the dot in.
   /// With [dotShowing] the dot is already on and stays as it is: the board
   /// pops it only as it appears (`.n-dot` plays when `unread` turns on).
-  void ring({required bool still, bool dotShowing = false}) {
+  /// With [swing] off the bell stays at rest and only the dot comes: a
+  /// chat message ("Chat messages just get the dot", MotionNav).
+  void ring({required bool still, bool dotShowing = false, bool swing = true}) {
     _still = still;
     if (still) {
       _ring.value = 1;
       _dot.duration = AppDurations.durationFast;
     } else {
       _dot.duration = AppDurations.durationFast * 2;
-      _ring.forward(from: 0);
+      // A chat message's dot leaves the bell as it is: at rest, or
+      // finishing a ring already under way.
+      if (swing) _ring.forward(from: 0);
     }
     if (!dotShowing) _dot.forward(from: 0);
   }

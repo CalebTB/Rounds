@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/config/chat_limits.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/name_limits.dart';
 import 'package:rounds/core/config/supabase_limits_repository.dart';
@@ -97,6 +98,24 @@ void main() {
     await expectLater(
       SupabaseLimitsRepository(server.client).eventLimits(),
       throwsStateError,
+    );
+  });
+
+  test('reads chat\'s two limits from app_config (Sprint 9)', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'chat_message_max_length', 'value': 1000},
+        {'key': 'chat_keep_days', 'value': 7},
+      ],
+    );
+
+    final limits = await SupabaseLimitsRepository(server.client).chatLimits();
+
+    expect(limits, const ChatLimits(messageMaxLength: 1000, keepDays: 7));
+    expect(
+      server.seen.single.query['key'],
+      'in.("chat_message_max_length","chat_keep_days")',
     );
   });
 }

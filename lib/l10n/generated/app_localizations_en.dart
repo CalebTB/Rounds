@@ -1809,7 +1809,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventCancelBody =>
-      'Everyone who was invited will be told. This can’t be undone.';
+      'Everyone who was invited will be told. The chat goes with it. This can’t be undone.';
 
   @override
   String get eventCancelConfirm => 'Cancel event';
@@ -2273,6 +2273,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pastEventDoItAgain => 'Do it again';
+
+  @override
+  String pastEventChatCleared(DateTime day, int days) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'The chat was cleared on $dayString, $_temp0 after the event. Here’s what’s kept.';
+  }
+
+  @override
+  String pastEventChatClearedOfYear(DateTime day, int days) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'The chat was cleared on $dayString, $_temp0 after the event. Here’s what’s kept.';
+  }
 
   @override
   String get homeComingUp => 'Coming up';
@@ -3142,7 +3170,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String manageRemoveMessage(String name, String groupName) {
-    return '$name loses $groupName’s events right away and can only come back with a new invite.';
+    return '$name loses $groupName’s events and chats right away and can only come back with a new invite.';
   }
 
   @override
@@ -3157,7 +3185,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageLeaveMessage =>
-      'You lose its events right away and can only come back with a new invite.';
+      'You lose its events and chats right away and can only come back with a new invite.';
 
   @override
   String manageLeaveFailed(String groupName) {
@@ -3285,4 +3313,236 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageChangePhotoLabel => 'Change the group photo';
+
+  @override
+  String pushChatMessageTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatMessageBody(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String inboxChatMessage(int others, String name, String title) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: '$name and $others others wrote in the $title chat.',
+      one: '$name and 1 other wrote in the $title chat.',
+      zero: '$name wrote in the $title chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatTitle => 'Chat';
+
+  @override
+  String get chatMute => 'Mute this chat';
+
+  @override
+  String get chatUnmute => 'Unmute this chat';
+
+  @override
+  String chatClearsAfter(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Chat clears $days days after the event',
+      one: 'Chat clears 1 day after the event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatClearsIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Chat clears in $days days',
+      one: 'Chat clears in 1 day',
+      zero: 'Chat clears today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatMuted => 'Muted';
+
+  @override
+  String get chatNew => 'New';
+
+  @override
+  String get chatNewLabel => 'New messages';
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String chatFriendLine(String name, String time) {
+    return '$name · $time';
+  }
+
+  @override
+  String get chatYou => 'You';
+
+  @override
+  String get chatWaiting => 'Waiting to send';
+
+  @override
+  String get chatNotSent => 'Not sent. Tap to retry.';
+
+  @override
+  String get chatReportedMessage => 'You reported this message';
+
+  @override
+  String get chatComposerPlaceholder => 'Message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String chatMessageTooLong(int max) {
+    return 'Keep it to $max characters.';
+  }
+
+  @override
+  String get chatEmptyTitle => 'No messages yet';
+
+  @override
+  String chatEmptyMessage(String groupName) {
+    return 'Sort out rides, snacks and who’s bringing what. Everyone in $groupName can see this chat.';
+  }
+
+  @override
+  String get chatOfflineDetail => 'Messages send later';
+
+  @override
+  String get chatMenuLabel => 'Message actions';
+
+  @override
+  String get chatCopy => 'Copy';
+
+  @override
+  String get chatReport => 'Report';
+
+  @override
+  String get chatDelete => 'Delete';
+
+  @override
+  String get chatCopied => 'Message copied';
+
+  @override
+  String get chatDeleteTitle => 'Delete this message?';
+
+  @override
+  String get chatDeleteMessage =>
+      'It’s removed for everyone in the chat. This can’t be undone.';
+
+  @override
+  String get chatDeleteConfirm => 'Delete message';
+
+  @override
+  String get chatSheetCancel => 'Cancel';
+
+  @override
+  String get chatReportTitle => 'Report this message?';
+
+  @override
+  String chatReportMessage(String appName, String name) {
+    return 'It’s hidden for you right away and sent to the $appName team to review. $name isn’t told who reported it.';
+  }
+
+  @override
+  String get chatReportConfirm => 'Report message';
+
+  @override
+  String chatLineMovedTime(String name, String when) {
+    return '$name moved the time to $when';
+  }
+
+  @override
+  String chatLineMovedPlace(String name, String place) {
+    return '$name moved it to $place';
+  }
+
+  @override
+  String chatLineMovedTimeAndPlace(String name, String when, String place) {
+    return '$name moved it to $when, at $place';
+  }
+
+  @override
+  String chatLineChangedPlace(String name) {
+    return '$name changed the place';
+  }
+
+  @override
+  String chatLineMovedTimeChangedPlace(String name, String when) {
+    return '$name moved the time to $when and changed the place';
+  }
+
+  @override
+  String chatLineCancelled(String name) {
+    return '$name cancelled the event';
+  }
+
+  @override
+  String chatLinePicked(String name, String when) {
+    return '$name picked $when';
+  }
+
+  @override
+  String get chatLoadFailedTitle => 'Couldn’t load this chat';
+
+  @override
+  String get chatNotFoundTitle => 'Couldn’t find this chat';
+
+  @override
+  String get chatSendFailed =>
+      'Couldn’t send your message. Check your connection and try again.';
+
+  @override
+  String get chatSendCancelled =>
+      'Couldn’t send your message. This event was cancelled.';
+
+  @override
+  String get chatSendRefused =>
+      'Couldn’t send your message. Some of its characters can’t be shown.';
+
+  @override
+  String get chatDeleteFailed =>
+      'Couldn’t delete the message. Check your connection and try again.';
+
+  @override
+  String get chatReportFailed =>
+      'Couldn’t send the report. Check your connection and try again.';
+
+  @override
+  String get chatMessageGone => 'That message was already deleted.';
+
+  @override
+  String get chatMuteFailed =>
+      'Couldn’t mute this chat. Check your connection and try again.';
+
+  @override
+  String get chatUnmuteFailed =>
+      'Couldn’t unmute this chat. Check your connection and try again.';
+
+  @override
+  String get chatCardTitle => 'Chat';
+
+  @override
+  String chatCardLast(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get chatCardEmpty => 'No messages yet';
+
+  @override
+  String chatCardNewLabel(int count) {
+    return '$count new';
+  }
 }

@@ -236,6 +236,24 @@ void main() {
       expect(find.text('Saved at 4:12 PM'), findsOneWidget);
     });
 
+    testWidgets('in chat it is one line, what waits at its end', (
+      tester,
+    ) async {
+      await pumpComponent(
+        tester,
+        const OfflineBanner.offline(
+          waiting: 'Messages send later',
+          oneLine: true,
+        ),
+        // Room for both in the test font, whose letters are a square each.
+        width: 900,
+      );
+      final title = tester.getRect(find.text('You’re offline'));
+      final waiting = tester.getRect(find.text('Messages send later'));
+      expect(waiting.left, greaterThan(title.right));
+      expect(waiting.center.dy, closeTo(title.center.dy, 1));
+    });
+
     testWidgets('back online is mint', (tester) async {
       await pumpComponent(tester, const OfflineBanner.backOnline());
       expect(find.text('Back online'), findsOneWidget);

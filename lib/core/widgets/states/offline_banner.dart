@@ -4,6 +4,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../theme/theme.dart';
 import '../icons/app_icon.dart';
 import '../icons/app_icons.dart';
+import '../layout/text_and_end.dart';
 
 /// The quiet strip under the top bar while the phone has no connection
 /// (OfflineBanner README): `sunny-tint`, `radius-md`, `space-3` by
@@ -17,7 +18,10 @@ class OfflineBanner extends StatelessWidget {
   /// "You're offline", with when the content was saved, or what will send
   /// when the connection returns ([waiting], such as "Your RSVP will send
   /// when you're back."). On a tab root, [oneLine] puts "Saved at 4:12 PM"
-  /// at the right end instead.
+  /// at the right end instead; on a screen that sends later, as chat does
+  /// (MvpChatOffline: "You're offline · Messages send later"), it puts
+  /// [waiting] there, under the title once a word of it wouldn't fit
+  /// beside it (`TextAndEnd`).
   const OfflineBanner.offline({
     super.key,
     this.savedAt,
@@ -54,7 +58,14 @@ class OfflineBanner extends StatelessWidget {
         waiting ?? (time == null ? null : words.offlineBannerSavedAt(time));
 
     final Widget body;
-    if (oneLine && time != null) {
+    final waitingLine = waiting;
+    if (oneLine && time == null && waitingLine != null) {
+      body = TextAndEnd(
+        text: title,
+        end: Text(waitingLine, style: detailStyle),
+        endMaxShare: null,
+      );
+    } else if (oneLine && time != null) {
       body = Row(
         spacing: AppSpacing.space3,
         children: [

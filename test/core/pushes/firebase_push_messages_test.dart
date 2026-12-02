@@ -54,7 +54,7 @@ void main() {
         pushArrivalOf(
           const RemoteMessage(
             data: {
-              PushTarget.kindKey: 'chat_message',
+              PushTarget.kindKey: 'expense_added',
               PushTarget.eventIdKey: 'e1',
             },
           ),
