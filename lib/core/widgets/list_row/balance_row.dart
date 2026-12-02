@@ -19,11 +19,11 @@ import 'row_hairline.dart';
 /// rolls to the new one (Motion 11 · Amount stepper, `TickIn`).
 ///
 /// A row with a button is not itself tappable (ListRow README): its
-/// action, Pay or Nudge, is the only target, and it has no chevron. When the amount and the action would crowd
-/// the words, at the largest text on a small phone, they go under them
-/// (`TextAndEnd`), and the action goes under the amount once the two
-/// don't fit side by side; an amount wider than the whole line shrinks to
-/// fit rather than break (`OneWordFits`).
+/// action, Pay or Nudge, is the only target, and it has no chevron. When
+/// the amount and the action would crowd the words, at the largest text on
+/// a small phone, they go under them (`TextAndEnd`), and the action goes
+/// under the amount once the two don't fit side by side; an amount wider
+/// than the whole line shrinks to fit rather than break (`OneWordFits`).
 ///
 /// Every word on it is passed in, so each screen says it its own way:
 /// "Cabin weekend" on the Money tab, "You owe Jordan" on Home.
