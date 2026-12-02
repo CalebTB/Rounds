@@ -17,9 +17,11 @@ import 'package:rounds/features/events/rsvp_response.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_calendar_adder.dart';
+import '../../support/fake_chat_repository.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
+import '../../support/fake_limits_repository.dart';
 import '../../support/fake_maps_opener.dart';
 import '../../support/fake_nudge_repository.dart';
 import '../../support/fake_time_zone.dart';
@@ -90,6 +92,15 @@ class EventWorld {
   /// The host's nudges.
   final nudges = FakeNudgeRepository();
 
+  /// `app_config`'s limits, chat's 7 days among them.
+  final limits = FakeLimitsRepository();
+
+  /// The events' chats, read as the signed-in person (Sprint 9).
+  late final chat = FakeChatRepository(
+    caller: () => auth.current?.id,
+    now: () => clock.now().toUtc(),
+  );
+
   /// Friendsgiving as MvpEvent has it: Jordan's, Sat, Nov 28 at 5 PM in
   /// Central, at Jordan's place, with the note.
   String friendsgiving({
@@ -141,6 +152,8 @@ class EventWorld {
     maps: maps,
     calendar: calendar,
     nudges: nudges,
+    chat: chat,
+    limits: limits,
     clock: clock,
     timeZone: timeZone,
     phone: phone,

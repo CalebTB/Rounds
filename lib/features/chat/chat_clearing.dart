@@ -1,0 +1,81 @@
+import 'package:flutter/foundation.dart';
+
+import '../../core/clock/calendar_day.dart';
+import '../../core/clock/phone_time_zone.dart';
+import '../../core/clock/phone_today.dart';
+import '../events/event.dart';
+
+/// Where an event's chat stands against its 7-day clear, on this phone
+/// (Sprint 9): the server deletes every message `chat_keep_days` after the
+/// event's day is over (`clear_old_chats`, from `ends_at`), and the past
+/// event's page says it is coming, then that it happened (MvpEventPast:
+/// "The chat was cleared on Oct 24, 7 days after the event.").
+///
+/// The day it clears is counted as the board counts it, the event's own
+/// day on this phone's calendar plus [keepDays]: Oct 17 and 7 days is Oct
+/// 24. Whether it [cleared] is the server's moment, `ends_at` plus
+/// [keepDays] whole days, so the page never says it is gone while it is
+/// still there.
+@immutable
+class ChatClearing {
+  const ChatClearing({
+    required this.day,
+    required this.keepDays,
+    required this.daysLeft,
+    required this.cleared,
+  });
+
+  /// [event]'s clear as of [today], with [keepDays] from `app_config`.
+  /// Only for an event with a day.
+  factory ChatClearing.of(
+    Event event, {
+    required int keepDays,
+    required PhoneToday today,
+    required DateTime now,
+    required PhoneTimeZone zone,
+  }) {
+    final eventDay = event.datedStart.dayIn(zone);
+    final day = CalendarDay.of(
+      eventDay.toDateTime().add(Duration(days: keepDays)),
+    );
+    final ends = event.endsAt;
+    final cleared =
+        ends != null && !now.isBefore(ends.add(Duration(days: keepDays)));
+    final left = today.day.daysUntil(day);
+    return ChatClearing(
+      day: day,
+      keepDays: keepDays,
+      daysLeft: left < 0 ? 0 : left,
+      cleared: cleared,
+    );
+  }
+
+  /// The day it clears, as the board counts it.
+  final CalendarDay day;
+
+  /// How many days after the event it clears.
+  final int keepDays;
+
+  /// Whole days on this phone's calendar until [day]: 0 on the day itself
+  /// ("Chat clears today"), and after it while the server hasn't cleared
+  /// it yet.
+  final int daysLeft;
+
+  /// Whether the server has cleared it by now.
+  final bool cleared;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatClearing &&
+      other.day == day &&
+      other.keepDays == keepDays &&
+      other.daysLeft == daysLeft &&
+      other.cleared == cleared;
+
+  @override
+  int get hashCode => Object.hash(day, keepDays, daysLeft, cleared);
+
+  @override
+  String toString() =>
+      'ChatClearing($day, $daysLeft days left, cleared: $cleared)';
+}

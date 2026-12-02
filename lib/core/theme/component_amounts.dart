@@ -209,4 +209,8 @@ abstract final class ComponentAmounts {
   /// (MvpManage, `box-shadow: 0 0 0 3px var(--bg)`). The other rings are
   /// `Hairlines.ring`, 2.
   static const double cameraBadgeRing = 3;
+
+  /// The side padding of the event page's coral count of new chat
+  /// messages (MvpEvent, `padding: 0 calc(var(--space-1) * 1.5)`), Sprint 9.
+  static const double chatCountInset = AppSpacing.space1 * 1.5;
 }

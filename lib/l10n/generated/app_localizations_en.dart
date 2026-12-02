@@ -2275,6 +2275,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pastEventDoItAgain => 'Do it again';
 
   @override
+  String pastEventChatCleared(DateTime day, int days) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'The chat was cleared on $dayString, $_temp0 after the event. Here’s what’s kept.';
+  }
+
+  @override
+  String pastEventChatClearedOfYear(DateTime day, int days) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'The chat was cleared on $dayString, $_temp0 after the event. Here’s what’s kept.';
+  }
+
+  @override
   String get homeComingUp => 'Coming up';
 
   @override
