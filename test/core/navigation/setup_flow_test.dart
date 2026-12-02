@@ -1,11 +1,12 @@
 // The setup gate through the real router, on fake repositories: where a
-// signed-in person lands, and how they move from Your profile to Join or
-// start a group to Home (Done when: "A brand-new test person is walked
-// through Your profile, then Join or start a group, and lands on Home").
+// signed-in person lands, and how they move from Your profile to Pay links
+// to Join or start a group to Home (Done when: "A brand-new test person is
+// walked through Your profile, then Join or start a group, and lands on
+// Home"; Pay links is step 2 of 3 since Sprint 10).
 //
 // These tests are about the gate and the router, so they do what the
 // screens' buttons do: save or start through the repository, tell the
-// gate, and, for Continue, go to Join. The same walk typed and tapped on
+// gate, and, for Continue, go to Pay links, and for its Skip, to Join. The same walk typed and tapped on
 // the real screens is test/core/setup/brand_new_walk_test.dart.
 import 'dart:async';
 
@@ -28,6 +29,7 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/join/join_or_start_screen.dart';
+import 'package:rounds/features/pay_links/pay_links_screen.dart';
 import 'package:rounds/features/profile/profile_draft.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/profile/your_profile_screen.dart';
@@ -65,8 +67,8 @@ ProviderContainer containerOf(WidgetTester tester) =>
 GoRouter routerOf(WidgetTester tester) =>
     GoRouter.of(tester.element(find.byType(Navigator).last));
 
-/// What Your profile's Continue will do. Unless [settle] is false, it waits
-/// for the push to finish.
+/// What Your profile's Continue will do: push Pay links over it. Unless
+/// [settle] is false, it waits for the push to finish.
 Future<void> continueFromProfile(
   WidgetTester tester, {
   bool settle = true,
@@ -79,6 +81,17 @@ Future<void> continueFromProfile(
         ProfileDraft(firstName: 'Taylor ', birthMonth: 3, birthDay: 9),
       );
   container.read(setupGateProvider.notifier).profileSaved();
+  routerOf(tester).go(AppRoutes.payLinksAfterProfile);
+  if (settle) {
+    await tester.pumpAndSettle();
+  } else {
+    await tester.pump();
+  }
+}
+
+/// What Pay links' Skip will do: push Join or start over it. Unless
+/// [settle] is false, it waits for the push to finish.
+Future<void> skipPayLinks(WidgetTester tester, {bool settle = true}) async {
   routerOf(tester).go(AppRoutes.joinAfterProfile);
   if (settle) {
     await tester.pumpAndSettle();
@@ -115,6 +128,7 @@ void expectOnlyScreen(Type screen) {
   for (final other in [
     SetupScreen,
     YourProfileScreen,
+    PayLinksScreen,
     JoinOrStartScreen,
     HomeScreen,
   ]) {
@@ -127,8 +141,8 @@ void expectOnlyScreen(Type screen) {
 }
 
 void main() {
-  testWidgets('a brand-new person goes Your profile, then Join or start, then '
-      'Home', (tester) async {
+  testWidgets('a brand-new person goes Your profile, then Pay links, then '
+      'Join or start, then Home', (tester) async {
     final semantics = tester.ensureSemantics();
     final world = brandNew();
     await pumpApp(
@@ -138,31 +152,50 @@ void main() {
       crew: world.crew,
     );
 
-    // Your profile: step 1 of 2, no tab bar, nothing to go back to.
+    // Your profile: step 1 of 3, no tab bar, nothing to go back to.
     expectOnlyScreen(YourProfileScreen);
     expect(find.text(strings.profileTitle), findsOneWidget);
     expect(find.byType(AppTabBar), findsNothing);
-    expect(find.bySemanticsLabel(strings.stepDotsLabel(1, 2)), findsOneWidget);
+    expect(find.bySemanticsLabel(strings.stepDotsLabel(1, 3)), findsOneWidget);
     expect(find.byType(TopBarBackArrow), findsNothing);
 
-    // Continue pushes Join or start over it.
+    // Continue pushes Pay links over it: step 2 of 3, back to Your profile.
     await continueFromProfile(tester);
-    expectOnlyScreen(JoinOrStartScreen);
+    expectOnlyScreen(PayLinksScreen);
     expect(find.byType(YourProfileScreen, skipOffstage: false), findsOneWidget);
-    expect(find.text(strings.joinTitle), findsOneWidget);
+    expect(find.text(strings.payLinksTitle), findsOneWidget);
     expect(find.byType(AppTabBar), findsNothing);
-    expect(find.bySemanticsLabel(strings.stepDotsLabel(2, 2)), findsOneWidget);
-    expect(world.profiles.latest(taylor.id)?.firstName, 'Taylor');
-
-    // Its back arrow returns to Your profile, and Continue again works.
+    expect(find.bySemanticsLabel(strings.stepDotsLabel(2, 3)), findsOneWidget);
     expect(
       find.bySemanticsLabel(strings.topBarBack(strings.profileName)),
       findsOneWidget,
     );
+    expect(world.profiles.latest(taylor.id)?.firstName, 'Taylor');
+
+    // Skip pushes Join or start over Pay links: step 3 of 3.
+    await skipPayLinks(tester);
+    expectOnlyScreen(JoinOrStartScreen);
+    expect(find.byType(PayLinksScreen, skipOffstage: false), findsOneWidget);
+    expect(find.byType(YourProfileScreen, skipOffstage: false), findsOneWidget);
+    expect(find.text(strings.joinTitle), findsOneWidget);
+    expect(find.byType(AppTabBar), findsNothing);
+    expect(find.bySemanticsLabel(strings.stepDotsLabel(3, 3)), findsOneWidget);
+
+    // Its back arrow returns to Pay links, whose back arrow returns to Your
+    // profile, and Continue again works.
+    expect(
+      find.bySemanticsLabel(strings.topBarBack(strings.payLinksName)),
+      findsOneWidget,
+    );
+    await tester.tap(find.byType(TopBarBackArrow));
+    await tester.pumpAndSettle();
+    expectOnlyScreen(PayLinksScreen);
     await tester.tap(find.byType(TopBarBackArrow));
     await tester.pumpAndSettle();
     expectOnlyScreen(YourProfileScreen);
     await continueFromProfile(tester);
+    expectOnlyScreen(PayLinksScreen);
+    await skipPayLinks(tester);
     expectOnlyScreen(JoinOrStartScreen);
     expect(world.profiles.saved, hasLength(2));
 
@@ -171,6 +204,7 @@ void main() {
     await tester.pumpAndSettle();
     expectOnlyScreen(HomeScreen);
     expect(find.byType(YourProfileScreen, skipOffstage: false), findsNothing);
+    expect(find.byType(PayLinksScreen, skipOffstage: false), findsNothing);
     expect(find.byType(JoinOrStartScreen, skipOffstage: false), findsNothing);
     expect(find.byType(AppTabBar), findsOneWidget);
     expect(routerOf(tester).canPop(), isFalse);
@@ -191,6 +225,7 @@ void main() {
       crew: world.crew,
     );
     await continueFromProfile(tester);
+    await skipPayLinks(tester);
 
     final container = containerOf(tester);
     final id = await container.read(crewRepositoryProvider).joinGroup('k7q2xm');
@@ -211,6 +246,7 @@ void main() {
       crew: world.crew,
     );
     await continueFromProfile(tester);
+    await skipPayLinks(tester);
     await startTheUsuals(tester);
     await tester.pump();
     await tester.pump(AppDurations.durationFast ~/ 2);
@@ -259,8 +295,8 @@ void main() {
     expect(signal.take(), isFalse);
   });
 
-  testWidgets('Join pushes over Your profile, which drifts left and dims, '
-      'and comes back on Back (Motion 10)', (tester) async {
+  testWidgets('Pay links pushes over Your profile, which drifts left and '
+      'dims, and comes back on Back (Motion 10)', (tester) async {
     final world = brandNew();
     await pumpApp(
       tester,
@@ -279,7 +315,7 @@ void main() {
       inExclusiveRange(MotionAmounts.pushUnderBrightness, 1),
     );
     expect(
-      lookOf(tester, JoinOrStartScreen).x,
+      lookOf(tester, PayLinksScreen).x,
       inExclusiveRange(0, everydayPhone.size.width),
     );
 
@@ -303,8 +339,8 @@ void main() {
     expect(lookOf(tester, YourProfileScreen), (x: 0.0, brightness: 1.0));
   });
 
-  testWidgets('on iPhone the back swipe from Join brings Your profile back '
-      'with the finger', (tester) async {
+  testWidgets('on iPhone the back swipe from Pay links brings Your profile '
+      'back with the finger', (tester) async {
     final world = brandNew();
     await pumpApp(
       tester,
@@ -351,11 +387,11 @@ void main() {
     expect(find.byType(AppTabBar), findsNothing);
     expect(routerOf(tester).canPop(), isFalse);
 
-    // Its top bar is there, step 2 of 2, with nothing to go back to.
-    expect(find.bySemanticsLabel(strings.stepDotsLabel(2, 2)), findsOneWidget);
+    // Its top bar is there, step 3 of 3, with nothing to go back to.
+    expect(find.bySemanticsLabel(strings.stepDotsLabel(3, 3)), findsOneWidget);
     expect(find.byType(TopBarBackArrow), findsNothing);
     expect(
-      find.bySemanticsLabel(strings.topBarBack(strings.profileName)),
+      find.bySemanticsLabel(strings.topBarBack(strings.payLinksName)),
       findsNothing,
     );
     expect(find.bySemanticsLabel(strings.topBarBackAlone), findsNothing);

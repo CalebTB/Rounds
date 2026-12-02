@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:rounds/core/config/chat_limits.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/limits_repository.dart';
+import 'package:rounds/core/config/money_limits.dart';
 import 'package:rounds/core/config/name_limits.dart';
 import 'package:rounds/core/config/poll_limits.dart';
 import 'package:rounds/core/config/santa_limits.dart';
@@ -35,6 +36,14 @@ const fakePollLimits = PollLimits(minDays: 2, maxDays: 5);
 /// cleared 7 days after the event.
 const fakeChatLimits = ChatLimits(messageMaxLength: 1000, keepDays: 7);
 
+/// Money's limits as `app_config` has them (Sprint 10): $10,000, what it
+/// was for 60 characters, a pay link 100.
+const fakeMoneyLimits = MoneyLimits(
+  amountMaxCents: 1000000,
+  noteMaxLength: 60,
+  payLinkMaxLength: 100,
+);
+
 /// The limits, as `app_config` has them: names 40 and 40,
 /// [fakeEventLimits] and [fakeSantaLimits]. With [error] set reading them
 /// fails; while [hold] is set it waits on it.
@@ -45,6 +54,7 @@ class FakeLimitsRepository implements LimitsRepository {
     this.santa = fakeSantaLimits,
     this.polls = fakePollLimits,
     this.chat = fakeChatLimits,
+    this.money = fakeMoneyLimits,
   });
 
   NameLimits limits;
@@ -52,6 +62,7 @@ class FakeLimitsRepository implements LimitsRepository {
   SantaLimits santa;
   PollLimits polls;
   ChatLimits chat;
+  MoneyLimits money;
   Object? error;
   Completer<void>? hold;
   int reads = 0;
@@ -59,6 +70,7 @@ class FakeLimitsRepository implements LimitsRepository {
   int santaReads = 0;
   int pollReads = 0;
   int chatReads = 0;
+  int moneyReads = 0;
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -103,5 +115,14 @@ class FakeLimitsRepository implements LimitsRepository {
     final failure = error;
     if (failure != null) throw failure;
     return chat;
+  }
+
+  @override
+  Future<MoneyLimits> moneyLimits() async {
+    moneyReads++;
+    await hold?.future;
+    final failure = error;
+    if (failure != null) throw failure;
+    return money;
   }
 }

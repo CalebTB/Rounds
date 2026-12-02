@@ -43,16 +43,14 @@ class SupabaseBlocksRepository implements BlocksRepository {
       });
 
   @override
-  Future<void> unblock({
-    required String blockerId,
-    required String personId,
-  }) => _guard(
-    () => _client
-        .from(_blocks)
-        .delete()
-        .eq('blocker_id', blockerId)
-        .eq('blocked_id', personId),
-  );
+  Future<void> unblock({required String blockerId, required String personId}) =>
+      _guard(
+        () => _client
+            .from(_blocks)
+            .delete()
+            .eq('blocker_id', blockerId)
+            .eq('blocked_id', personId),
+      );
 
   static Future<T> _guard<T>(Future<T> Function() request) async {
     try {

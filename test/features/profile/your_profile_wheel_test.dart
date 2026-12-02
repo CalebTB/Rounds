@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/core/widgets/wheels/wheel_column.dart';
-import 'package:rounds/features/join/join_or_start_screen.dart';
+import 'package:rounds/features/pay_links/pay_links_screen.dart';
 import 'package:rounds/features/profile/profile_draft.dart';
 
 import '../../support/app_harness.dart';
@@ -153,7 +153,7 @@ void main() {
           birthYear: 1990,
         ),
       );
-      expect(find.byType(JoinOrStartScreen), findsOneWidget);
+      expect(find.byType(PayLinksScreen), findsOneWidget);
     }, variant: iPhone);
 
     testWidgets('with "No year" it saves no year', (tester) async {

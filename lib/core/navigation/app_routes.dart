@@ -45,18 +45,19 @@ abstract final class AppRoutes {
   /// have a profile and a group. Outside the tabs.
   static const setup = '/setup';
 
-  /// Your profile: step 1 of 2. Outside the tabs, with no tab bar.
+  /// Your profile: step 1 of 3. Outside the tabs, with no tab bar.
   static const profile = '/profile';
 
-  /// Join or start a group, step 2 of 2, on its own: a cold start for
+  /// Join or start a group, step 3 of 3, on its own: a cold start for
   /// someone with a profile and no group. Nothing is under it and it is the
   /// only step left, so it has no back arrow, and the phone's own back
   /// leaves the app (decision 17).
   static const join = '/join';
 
-  /// Join or start a group pushed over Your profile by its Continue
-  /// (Motion 10). Its back arrow returns to Your profile.
-  static const joinAfterProfile = '$profile/$joinSegment';
+  /// Join or start a group pushed over Pay links by its Skip or Continue,
+  /// in the same visit as Your profile under it (Motion 10; Sprint 10). Its
+  /// back arrow returns to Pay links.
+  static const joinAfterProfile = '$payLinksAfterProfile/$joinSegment';
 
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1). Home's Invite buttons open it on the Crew tab too, so

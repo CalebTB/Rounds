@@ -256,4 +256,8 @@ abstract final class ComponentAmounts {
   /// text on a small phone, so the thread keeps room between them and the
   /// box.
   static const double chatNoticesMaxShare = 1 / 3;
+
+  /// Between Add expense's amount and its caret while it is typed (Motion
+  /// 16, `gap: calc(var(--space-1) * 0.5)`).
+  static const double amountCaretGap = AppSpacing.space1 * 0.5;
 }

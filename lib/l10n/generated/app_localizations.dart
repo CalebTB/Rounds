@@ -813,6 +813,474 @@ abstract class AppLocalizations {
   /// **'Pay'**
   String get inboxPay;
 
+  /// Add expense: the title in the form top bar (MvpExpenseNew), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get expenseFormNewTitle;
+
+  /// Change an expense, from its payer's Expense screen: the title in the form top bar, Sprint 10. No board draws this mode; it is Add expense's form filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Change expense'**
+  String get expenseFormChangeTitle;
+
+  /// Add expense: the overline over the amount (MvpExpenseNew: YOU PAID). Shown in upper case, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid'**
+  String get expenseFormYouPaid;
+
+  /// Add expense: what a screen reader calls the amount, which opens the phone's own number keyboard (Motion 16's aria-label), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount you paid'**
+  String get expenseFormAmountLabel;
+
+  /// Add expense: the amount while it is typed, as typed, with the dollar sign (Motion 16: $96, $12.5). Once the keyboard goes it reads as an amount with its cents, through MoneyWords, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'\${amount}'**
+  String expenseFormAmountTyping(String amount);
+
+  /// Add expense: the label inside the note field (MvpExpenseNew), capped by expense_note_max_length, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it for?'**
+  String get expenseFormNoteLabel;
+
+  /// Add expense: the event row's title (MvpExpenseNew). It opens the Which event? sheet, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get expenseFormEventLabel;
+
+  /// Add expense: the event row's value until one is picked (MvpExpenseNewEmpty), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an event'**
+  String get expenseFormPickAnEvent;
+
+  /// Add expense: the overline over the people tiles (MvpExpenseNew: SPLIT EVENLY BETWEEN). Shown in upper case, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly between'**
+  String get expenseFormSplitHeading;
+
+  /// Add expense: what a screen reader calls the people tiles together (MvpExpenseNew's aria-label), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is in on this cost'**
+  String get expenseFormSplitGroupLabel;
+
+  /// Add expense: the line in place of the people tiles until an event is picked (MvpExpenseNewEmpty), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the event first. The cost is split between the members who are going, and you can leave anyone out.'**
+  String get expenseFormPickEventFirst;
+
+  /// Add expense: the signed-in person's own tile among the people (MvpExpenseNew: You), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get expenseFormYou;
+
+  /// Add expense: the share each person in owes, in callout-strong (MvpExpenseNew: $16.00 each). The amount comes through MoneyWords, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String expenseFormEach(String amount);
+
+  /// Add expense: after the share, how many it is split between, in text-muted (MvpExpenseNew: · 6 people), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{· 1 person} other{· {count} people}}'**
+  String expenseFormPeopleCount(int count);
+
+  /// Add expense: the share line with nobody picked (Motion 16), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one person'**
+  String get expenseFormPickSomeone;
+
+  /// Add expense: the share line with people picked and no amount yet (Motion 16), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an amount'**
+  String get expenseFormAddAnAmount;
+
+  /// Add expense: the main button (MvpExpenseNew), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get expenseFormAdd;
+
+  /// Add expense: the main button while the cost is added, beside the loader (Motion 16), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding expense'**
+  String get expenseFormAdding;
+
+  /// Add expense: the line under the button while it can't be pressed (MvpExpenseNewEmpty), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an amount, what it was for and the event.'**
+  String get expenseFormAddHint;
+
+  /// Add expense: the line under the button once it can be pressed (MvpExpenseNew), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone else owes you their share. They’re told right away.'**
+  String get expenseFormAddNote;
+
+  /// Add expense: the line under the button when only the payer is in, which the server refuses, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one friend to split it with.'**
+  String get expenseFormSomeoneElseHint;
+
+  /// Change an expense: the main button, Sprint 10. No board draws this mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get expenseFormSave;
+
+  /// Change an expense: the main button while it saves, beside the loader, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get expenseFormSaving;
+
+  /// Change an expense: the line under the button once it can be pressed, Sprint 10. No board draws this mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone’s share is worked out again. Nobody is told.'**
+  String get expenseFormSaveNote;
+
+  /// Add expense: the problem toast when the cost didn't get through, with Retry, above the button. Everything typed stays, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t add the expense.'**
+  String get expenseFormAddFailed;
+
+  /// Change an expense: the problem toast when the change didn't get through, with Retry, above the button, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your changes.'**
+  String get expenseFormSaveFailed;
+
+  /// Add expense: the problem toast when the server says the event was cancelled, or is an open poll, since it was picked, Sprint 10. Its Retry sends again.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can’t take costs now. Pick another.'**
+  String get expenseFormEventClosed;
+
+  /// Add expense and Change an expense: what a screen reader hears once while the form's skeleton shows, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the form'**
+  String get expenseFormLoadingLabel;
+
+  /// Add expense and Change an expense: the error state's title when the group, the event or the cost couldn't be read, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the form'**
+  String get expenseFormLoadFailedTitle;
+
+  /// Add expense and Change an expense: the error state's line, above Try again, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get expenseFormLoadFailedMessage;
+
+  /// Change an expense: the problem toast on the screen under the form once it closes because someone paid meanwhile (RD034), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone paid their share, so this expense can’t be changed.'**
+  String get expenseFormAlreadyPaid;
+
+  /// Change an expense: the problem toast on the screen under the form once it closes because the cost is gone, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'This expense was deleted.'**
+  String get expenseFormGone;
+
+  /// Change an expense: the problem toast on the screen under the form once it closes because it isn't the signed-in person's cost, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who paid can change this expense.'**
+  String get expenseFormNotYours;
+
+  /// Change an expense: the danger row at the bottom of the form, as Edit event ends in Cancel event, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete expense'**
+  String get expenseFormDelete;
+
+  /// Change an expense: the title of the sheet Delete expense opens, Sprint 10. No board draws it; it is the house's ask-first sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this expense?'**
+  String get expenseFormDeleteTitle;
+
+  /// Change an expense: the delete sheet's line, above its buttons, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone’s share goes with it. This can’t be undone.'**
+  String get expenseFormDeleteNote;
+
+  /// Change an expense: the delete sheet's danger button, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get expenseFormDeleteConfirm;
+
+  /// Change an expense: the delete sheet's ghost button, which leaves the cost as it is, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get expenseFormDeleteKeep;
+
+  /// Change an expense: the main button's place while the cost is deleted, beside the loader, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting'**
+  String get expenseFormDeleting;
+
+  /// Change an expense: the problem toast when the delete didn't get through, with Retry, above the button, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete the expense.'**
+  String get expenseFormDeleteFailed;
+
+  /// Change an expense: the confirm toast on the screen the form goes back to after a delete, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense deleted'**
+  String get expenseFormDeleted;
+
+  /// Add expense: the event sheet's title (MvpExpenseEvent), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Which event?'**
+  String get expenseFormEventSheetTitle;
+
+  /// Add expense: the event sheet's line under its title (MvpExpenseEvent), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'The cost is split between the members who are going.'**
+  String get expenseFormEventSheetNote;
+
+  /// Add expense: the event sheet when the group has no event a cost can go on, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'No events with a day yet. A cost goes on an event.'**
+  String get expenseFormEventSheetEmpty;
+
+  /// Add expense: the event sheet when the events couldn't be read, above Try again, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your events.'**
+  String get expenseFormEventSheetFailed;
+
+  /// Add expense: the event sheet's button that reads the events again, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get expenseFormEventSheetRetry;
+
+  /// Add expense: what a screen reader calls the tick on the picked event (MvpExpenseEvent's aria-label), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get expenseFormEventPicked;
+
+  /// Add expense: an event's line in the event sheet (MvpExpenseEvent: This Saturday · 6 going, 2 weeks ago · 4 went), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {people}'**
+  String expenseFormEventLine(String when, String people);
+
+  /// Add expense: how many members are going, for an event still to come (MvpExpenseEvent: 6 going), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} going'**
+  String expenseFormGoing(int count);
+
+  /// Add expense: how many members went, for a past event (MvpExpenseEvent: 4 went), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} went'**
+  String expenseFormWent(int count);
+
+  /// Add expense: an event in the sheet on today's date, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get expenseFormWhenToday;
+
+  /// Add expense: an event in the sheet on tomorrow's date, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get expenseFormWhenTomorrow;
+
+  /// Add expense: a past event in the sheet from yesterday, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get expenseFormWhenYesterday;
+
+  /// Add expense: an event later this week on the phone's calendar, by its weekday (MvpExpenseEvent: This Saturday), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'This {day}'**
+  String expenseFormWhenThis(DateTime day);
+
+  /// Add expense: an event next week on the phone's calendar, by its weekday (MvpExpenseEvent: Next Thursday), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {day}'**
+  String expenseFormWhenNext(DateTime day);
+
+  /// Add expense: an event further off or longer ago this year: the month and day, in the order of the phone's region, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String expenseFormWhenDate(DateTime day);
+
+  /// Add expense: an event in another year: the month, day and year, in the order of the phone's region, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String expenseFormWhenDateYear(DateTime day);
+
+  /// Add expense: a past event 2 to 6 days ago, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days ago'**
+  String expenseFormWhenDaysAgo(int days);
+
+  /// Add expense: a past event 7 to 13 days ago, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get expenseFormWhenLastWeek;
+
+  /// Add expense: a past event 2 to 4 weeks ago (MvpExpenseEvent: 2 weeks ago), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} weeks ago'**
+  String expenseFormWhenWeeksAgo(int weeks);
+
+  /// Add expense: a past event in last month on the phone's calendar, over 4 weeks ago (MvpExpenseEvent: Last month), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get expenseFormWhenLastMonth;
+
+  /// Pay links' name, for the back button on Join or start a group: "Back to Pay links" (MvpPay), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay links'**
+  String get payLinksName;
+
+  /// Pay links: the title-1 heading (MvpPay), and the pay links sheet's title (MvpExpensePayLinks), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'How do friends pay you back?'**
+  String get payLinksTitle;
+
+  /// Pay links: the line under the heading (MvpPay). {appName} is the app config's name, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add any you use. When you cover the pizza, paying you back is one tap. {appName} never touches the money.'**
+  String payLinksNote(String appName);
+
+  /// Pay links: the footnote under the three fields (MvpPay), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in your group can see these. You can change them any time in your profile.'**
+  String get payLinksWhoSees;
+
+  /// Pay links: the Venmo field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading @, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Venmo'**
+  String get payLinksVenmo;
+
+  /// Pay links: the Cash App field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading $, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash App'**
+  String get payLinksCashApp;
+
+  /// Pay links: the letter in the Venmo field's tile (MvpPay: V), Sprint 10. Screen readers skip it.
+  ///
+  /// In en, this message translates to:
+  /// **'V'**
+  String get payLinksVenmoMark;
+
+  /// Pay links: the sign in the Cash App field's tile (MvpPay: $), Sprint 10. Screen readers skip it.
+  ///
+  /// In en, this message translates to:
+  /// **'\$'**
+  String get payLinksCashAppMark;
+
+  /// Pay links: the letter in the Zelle field's tile (MvpPay: Z), Sprint 10. Screen readers skip it.
+  ///
+  /// In en, this message translates to:
+  /// **'Z'**
+  String get payLinksZelleMark;
+
+  /// Pay links: the Zelle field's label (MvpPay, MvpExpensePayLinks), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Zelle phone or email'**
+  String get payLinksZelle;
+
+  /// Pay links: the top bar's Skip (MvpPay). Goes on to Join or start a group without saving, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get payLinksSkip;
+
+  /// Pay links: the main button (MvpPay). Saves what is filled in and opens Join or start a group, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get payLinksContinue;
+
+  /// Pay links: the main button while the links save, beside the loader, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get payLinksSaving;
+
+  /// Pay links, and Add expense after the pay links sheet: the problem toast when the links didn't save, with Retry. Everything typed stays, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your pay links.'**
+  String get payLinksSaveFailed;
+
+  /// Add expense's pay links sheet: the line under its title (MvpExpensePayLinks), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one so paying you is one tap. You can skip this.'**
+  String get payLinksSheetNote;
+
+  /// Add expense's pay links sheet: the main button (MvpExpensePayLinks). Saves the links, then adds the cost, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and add expense'**
+  String get payLinksSheetSave;
+
+  /// Add expense's pay links sheet: the ghost button (MvpExpensePayLinks). Adds the cost without saving links; the sheet isn't shown again on this phone, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get payLinksSheetNotNow;
+
   /// Home's empty state until Sprint 1 fills it.
   ///
   /// In en, this message translates to:

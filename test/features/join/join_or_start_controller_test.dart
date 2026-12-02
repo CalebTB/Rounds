@@ -391,17 +391,20 @@ void main() {
       expect(world.state.next, const JoinTry.start('The Usuals'));
     });
 
-    test('the name field\'s key with only a code typed doesn\'t join', () async {
-      final world = await worldFor();
-      world.form.codeChanged('K7Q2XM');
+    test(
+      'the name field\'s key with only a code typed doesn\'t join',
+      () async {
+        final world = await worldFor();
+        world.form.codeChanged('K7Q2XM');
 
-      expect(await world.form.submit(from: JoinField.groupName), isNull);
+        expect(await world.form.submit(from: JoinField.groupName), isNull);
 
-      expect(world.crew.joinedWith, isEmpty);
-      expect(world.crew.started, isEmpty);
-      expect(world.stage, SetupStage.needsGroup);
-      expect(world.state.next, const JoinTry.join('K7Q2XM'));
-    });
+        expect(world.crew.joinedWith, isEmpty);
+        expect(world.crew.started, isEmpty);
+        expect(world.stage, SetupStage.needsGroup);
+        expect(world.state.next, const JoinTry.join('K7Q2XM'));
+      },
+    );
 
     test('nor do spaces and hyphens alone in the code field', () async {
       final world = await worldFor();

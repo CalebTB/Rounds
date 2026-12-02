@@ -21,6 +21,9 @@ import 'field_label.dart';
 /// it. Once a word of the label or the value would not fit beside it, at
 /// the largest text on a small phone, it goes under them, at the end
 /// (`TextAndEnd`), so the word isn't broken.
+///
+/// [leading], such as a pay link's letter tile (MvpPay's V, $ and Z), sits
+/// at the start, `space-3` before the words, in the middle of the box.
 class FieldBox extends StatelessWidget {
   const FieldBox({
     super.key,
@@ -31,6 +34,7 @@ class FieldBox extends StatelessWidget {
     required this.hasError,
     required this.enabled,
     this.trailing,
+    this.leading,
     this.tall = false,
   });
 
@@ -43,6 +47,7 @@ class FieldBox extends StatelessWidget {
   final bool hasError;
   final bool enabled;
   final Widget? trailing;
+  final Widget? leading;
 
   /// A note's box (MvpSantaIn): at least twice `field-min` tall, `space-3`
   /// above and below, its words at the top.
@@ -123,13 +128,18 @@ class FieldBox extends StatelessWidget {
   }
 
   Widget _withTrailing(Widget words) {
+    final start = leading;
+    final led = start == null
+        ? words
+        : Row(
+            spacing: AppSpacing.space3,
+            children: [
+              start,
+              Expanded(child: words),
+            ],
+          );
     final end = trailing;
-    if (end == null) return words;
-    return TextAndEnd(
-      text: words,
-      end: end,
-      endMaxShare: null,
-      underAtEnd: true,
-    );
+    if (end == null) return led;
+    return TextAndEnd(text: led, end: end, endMaxShare: null, underAtEnd: true);
   }
 }

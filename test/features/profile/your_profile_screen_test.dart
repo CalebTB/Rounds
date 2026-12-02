@@ -10,7 +10,7 @@ import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/toast/toast_view.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back_arrow.dart';
 import 'package:rounds/core/widgets/widgets.dart';
-import 'package:rounds/features/join/join_or_start_screen.dart';
+import 'package:rounds/features/pay_links/pay_links_screen.dart';
 import 'package:rounds/features/profile/profile_draft.dart';
 import 'package:rounds/features/profile/profile_repository.dart';
 import 'package:rounds/features/profile/your_profile_screen.dart';
@@ -47,7 +47,7 @@ void main() {
         expect(find.text(label), findsWidgets, reason: label);
       }
       expect(
-        find.bySemanticsLabel(strings.stepDotsLabel(1, 2)),
+        find.bySemanticsLabel(strings.stepDotsLabel(1, 3)),
         findsOneWidget,
       );
       expect(find.byType(TopBarBackArrow), findsNothing);
@@ -117,7 +117,7 @@ void main() {
   });
 
   group('Continue', () {
-    testWidgets('saves the trimmed name, month and day, then pushes Join '
+    testWidgets('saves the trimmed name, month and day, then pushes Pay links '
         'over Your profile', (tester) async {
       final profiles = await pumpYourProfile(tester);
       await type(tester, nameField, '  Caleb  ');
@@ -132,7 +132,7 @@ void main() {
         ProfileDraft(firstName: 'Caleb', birthMonth: 3, birthDay: 9),
       );
       expect(profiles.saved.single.profile.firstName, 'Caleb');
-      expect(find.byType(JoinOrStartScreen), findsOneWidget);
+      expect(find.byType(PayLinksScreen), findsOneWidget);
       expect(
         find.byType(YourProfileScreen, skipOffstage: false),
         findsOneWidget,
@@ -171,7 +171,7 @@ void main() {
       profiles.hold!.complete();
       await tester.pumpAndSettle();
       expect(profiles.saved, hasLength(1));
-      expect(find.byType(JoinOrStartScreen), findsOneWidget);
+      expect(find.byType(PayLinksScreen), findsOneWidget);
     });
 
     testWidgets('a failed save says so in a toast, keeps everything typed, '
@@ -201,7 +201,7 @@ void main() {
       await tester.tap(find.text(strings.toastRetry));
       await tester.pumpAndSettle();
       expect(profiles.saved, hasLength(2));
-      expect(find.byType(JoinOrStartScreen), findsOneWidget);
+      expect(find.byType(PayLinksScreen), findsOneWidget);
     });
 
     testWidgets('a save that never answers gives up after '
