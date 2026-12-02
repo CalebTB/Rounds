@@ -2,8 +2,8 @@
 
 Dates: Dec 2. Status: finished in code, waiting on Caleb. He still has the steps on real phones to run. The chat push also waits for Firebase (Sprint 6, decision 6).
 
-- **Branch:** `sprint-9/event-chat`, cut from `main` at cf047ba (Sprint 8 merged, PR 13). Not pushed yet, and no pull request.
-- **Live:** the migration is **not** on live, which has Sprints 1 to 8.
+- **Branch:** `sprint-9/event-chat`, cut from `main` at cf047ba (Sprint 8 merged, PR 13). Pull request [CalebTB/Rounds#14](https://github.com/CalebTB/Rounds/pull/14).
+- **Live:** the migration has been on live since Dec 2, pushed on Caleb's word after a dry run.
 
 ## What was built
 
@@ -63,7 +63,7 @@ The build ran in four stages, then merged:
 
 ## Schema changes
 
-**`20261202003445_create_event_chat.sql`** adds 208 new database tests in five files, for 2,348 in all across 56 files. It is not on live.
+**`20261202003445_create_event_chat.sql`** adds 208 new database tests in five files, for 2,348 in all across 56 files. It has been on live since Dec 2.
 
 - **New tables,** each with row-level security, policies and tests:
   - `event_messages` (`id, event_id, user_id?, kind` text or system, `body, client_id, data, created_at`).
@@ -204,7 +204,7 @@ Also on the simulator (iPhone 17, Dec 2, against the local stack, signed in as S
 
 ### Steps on real phones
 
-`docs/sprints/sprint-9-phone-steps.md` has a before-you-start list and six steps. The migration must reach live first, with a dry run and then the push.
+`docs/sprints/sprint-9-phone-steps.md` has a before-you-start list and six steps. The migration they need is on live.
 
 ## Checks, Dec 2
 
@@ -218,7 +218,8 @@ Also on the simulator (iPhone 17, Dec 2, against the local stack, signed in as S
   - the past page's gap while loading;
   - the Report button's string description;
   - a ring already under way now finishes.
-- **Not run:** real phones, a real push, `send-push` under Deno, and the migration on live.
+- **Live:** the migration pushed after a dry run. Both tables have row-level security, `event_messages` is in Realtime, `clear_old_chats` runs every 15 minutes, and the functions and both `app_config` values are there. The security advisor shows only the known kinds: signed-in people can run the app's definer functions, now including the five chat calls, and leaked-password protection is off.
+- **Not run:** real phones, a real push, `send-push` under Deno.
 
 ## Where the next sprint picks up
 

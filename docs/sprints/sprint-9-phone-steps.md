@@ -1,10 +1,10 @@
 ### Steps on real phones
 
-Sprint 9 adds one migration, `20261202003445_create_event_chat.sql`, and it is **not on live yet** (live has Sprints 1 to 8). Steps 1 to 6 need two real phones, Sam's and a second, as each friend. Steps 3 (the clear) and 5 (the push) need more, as each says.
+Sprint 9 adds one migration, `20261202003445_create_event_chat.sql`. It has been on live since Dec 2. Steps 1 to 6 need two real phones, Sam's and a second, as each friend. Steps 3 (the clear) and 5 (the push) need more, as each says.
 
 **Before you start**
 
-1. Put the migration on live: `supabase db push --remote --dry-run`, read it, then `supabase db push --remote` (Caleb's word; an agent needs `--yes`). Check it in the dashboard's SQL editor: `select count(*) from public.event_messages;` answers 0, and `select jobname from cron.job where jobname = 'clear_old_chats';` answers one row. The same migration puts `event_messages` into Realtime; without it, steps 1 and 2 show nothing until a pull down.
+1. The migration is on live (Dec 2). To check it in the dashboard's SQL editor: `select count(*) from public.event_messages;` answers 0, and `select jobname from cron.job where jobname = 'clear_old_chats';` answers one row. The same migration puts `event_messages` into Realtime; without it, steps 1 and 2 show nothing until a pull down.
 2. Install the build of the `sprint-9/event-chat` branch on both phones, pointed at live: `flutter build ios --release --dart-define-from-file=.env.live.json` (or the simulator build with `.env.json` for a local-stack try, which needs `supabase db reset` first).
 3. The test people are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor; Sam owns The Usuals, and Riley is in no group with them unless you put her there. Sign phone 1 in as Sam and phone 2 as Jordan. Sam makes an event, "Game night", for tomorrow evening; both open it and tap its Chat card. Expect "No messages yet" and the box above the keyboard, with no tab bar.
 4. Steps marked **waiting on Firebase** need the Firebase project, the Apple key, `send-push` redeployed (it learned chat pushes this sprint) and the `send-push` secrets (Sprint 6's Part B). They can't pass until then.

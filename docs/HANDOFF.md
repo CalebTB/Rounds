@@ -6,7 +6,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 - **Built so far:**
   - Bootstrap and Sprints 0 to 8 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 9 · Event chat, finished in code** on Dec 2, on `sprint-9/event-chat`. It is not pushed and has no pull request yet. Built:
+  - **Sprint 9 · Event chat, finished in code** on Dec 2, on `sprint-9/event-chat`, in pull request [CalebTB/Rounds#14](https://github.com/CalebTB/Rounds/pull/14) for Caleb to merge. Built:
     - the Event chat screen from the event page's Chat card: the thread, the New line, the grey lines, mute, and the 7-day notice and countdown;
     - Motion 21, live messages, "Waiting to send" offline (saved on the phone, sent once when it's back) and "Not sent. Tap to retry.";
     - the phone's own menu with Copy, Report and Delete, and both confirmations;
@@ -15,21 +15,21 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
     `docs/sprints/sprint-9.md` has the details and its 28 decisions. Caleb approved 1 to 5 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-9-phone-steps.md`.
   - **No push has reached a phone.** The Firebase project and the Apple push key don't exist yet (Sprint 6, decision 6). `send-push` needs deploying again for `chat_message`.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 8's migrations. **Sprint 9's (`20261202003445_create_event_chat.sql`) is not on live.** Pushing from an agent needs `--yes`, and only on Caleb's word, after a dry run.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 9's migrations. Sprint 9's (`20261202003445_create_event_chat.sql`) was pushed on Dec 2, on Caleb's word, after a dry run. Pushing from an agent needs `--yes`, and only on Caleb's word, after a dry run.
 - **Current sprint:** Sprint 9, waiting on Caleb. Its last run, Dec 2:
   - **Database:** `supabase test db` 2,348 (208 new); `db lint` and the security advisors clean; `/rls-audit` passes.
   - **Flutter:** the whole suite but `system_tz`: 3,914 passed, 19 skipped (the 11 local-stack files and 8 others). Sprint 9's local-stack test: 6 passed.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
   - **Design checks:** one must-fix, a chat push ringing the bell. It was fixed and checked again.
-  - **Not yet:** real phones, a real push, `send-push` under Deno, and the migration on live.
+  - **Live:** the migration is on, with both tables, Realtime, the clear job, the functions and the settings. The security advisor shows only the known kinds.
+  - **Not yet:** real phones, a real push, `send-push` under Deno.
 - **Sprint 8:** merged (PR 13), waiting on its phone steps and Firebase. **Sprints 6 and 7:** merged, the same. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-9.md`. The one before is `docs/sprints/sprint-8.md`.
 
 ## Next three tasks
 
 1. **Ship Sprint 9 on paper:**
-   - push `sprint-9/event-chat` and open its pull request for Caleb to merge;
-   - on Caleb's word, push the migration to live after a `--dry-run`;
+   - Caleb merges PR 14 (the migration is already on live);
    - Caleb answers Sprint 9's decisions 6 to 28, and the earlier sprints' open decisions (below).
 2. **Real phones:** with everything on live, run Sprint 9's steps 1 to 4 and 6, and the earlier sprints' steps still waiting (Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8).
 3. **Pushes for real:**
