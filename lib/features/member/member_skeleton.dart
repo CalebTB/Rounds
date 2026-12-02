@@ -9,12 +9,17 @@ import '../events/held_date_tile.dart';
 /// shape in `fill` blocks, laid out as `MemberPage` lays out MvpMember.
 /// The `avatar-lg` circle beside the name's and the group line's lines,
 /// then the birthday card with its date tile held at the widest a tile
-/// can land and its two lines.
+/// can land and its two lines; and on someone else's profile ([money]),
+/// the "Pay" and "Between you two" labels as blocks, each over a group of
+/// one row, as `MemberMoney` lays them out.
 ///
 /// It shows nothing for its first 300 ms. Screen readers hear "Loading"
 /// once. Its blocks pulse together (`SkeletonPulse`).
 class MemberSkeleton extends StatelessWidget {
-  const MemberSkeleton({super.key});
+  const MemberSkeleton({super.key, this.money = true});
+
+  /// Whether the profile will have the money part: not on your own.
+  final bool money;
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +96,32 @@ class MemberSkeleton extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (money)
+                      for (final (i, width) in [
+                        details.first,
+                        titles.last,
+                      ].indexed)
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            top: AppSpacing.space5,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: AppSpacing.space2,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpacing.space1,
+                                ),
+                                child: SkeletonText(
+                                  style: AppTextStyles.overline,
+                                  widthFactor: width,
+                                ),
+                              ),
+                              AppListGroup(children: [SkeletonRow(index: i)]),
+                            ],
+                          ),
+                        ),
                   ],
                 ),
               ),

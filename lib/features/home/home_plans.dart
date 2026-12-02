@@ -17,6 +17,7 @@ import '../events/going_members.dart';
 import '../events/no_plans_state.dart';
 import 'coming_up.dart';
 import 'coming_up_section.dart';
+import 'home_balances.dart';
 import 'home_load.dart';
 import 'new_group_home.dart';
 import 'new_group_progress.dart';
@@ -32,9 +33,12 @@ import 'up_next_card.dart';
 ///   group's next birthday, yours included, among them by its day when it
 ///   is within 30 days (`birthdaysSoon`, Caleb, Dec 2). With
 ///   only polls there is no Up next, and Coming up holds them (Sprint 7,
-///   decision 2). Balances come later (Sprint 10);
+///   decision 2). Then Balances, while anything is owed either way
+///   (`HomeBalances`, Sprint 10);
 /// - and once every event is over, the Events tab's "No plans yet" with
-///   Start an event (Sprint 2, decision 9). Centre it under the title.
+///   Start an event (Sprint 2, decision 9), centred under the title; with
+///   something still owed from a past event, Balances under it, and the
+///   screen starts under the title instead.
 ///
 /// On the first arrival ([arriving]) its blocks rise in after [wait]
 /// (Motion 23; `ArrivalSchedule`).
@@ -111,15 +115,27 @@ class HomePlans extends ConsumerWidget {
                   birthday: birthday,
                 ),
               ),
+            RiseIn(
+              order: soonest == null ? 1 : 2,
+              after: wait,
+              play: arriving,
+              child: HomeBalances(crew: group),
+            ),
           ],
         );
       case HomeShape.allOver:
         return RiseIn(
           after: wait,
           play: arriving,
-          child: NoPlansState(
-            groupName: group.name,
-            onStart: () => openNewEvent(context),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              NoPlansState(
+                groupName: group.name,
+                onStart: () => openNewEvent(context),
+              ),
+              HomeBalances(crew: group),
+            ],
           ),
         );
     }

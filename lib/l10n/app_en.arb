@@ -126,6 +126,56 @@
       }
     }
   },
+  "homeBalancesHeading": "Balances",
+  "@homeBalancesHeading": {
+    "description": "Home: the heading over what you owe and are owed, under Coming up (MvpHome). Sprint 10."
+  },
+  "homeBalancesSettleUp": "Settle up",
+  "@homeBalancesSettleUp": {
+    "description": "Home: Balances' link to the Money tab, at the end of its heading (MvpHome). Sprint 10."
+  },
+  "homeBalancesRowYouOwe": "You owe {name}",
+  "@homeBalancesRowYouOwe": {
+    "description": "Home's Balances and a member's Between you two: the title of a row of someone you owe (MvpHome, MvpMember: “You owe Jordan”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "homeBalancesRowOwesYou": "{name} owes you",
+  "@homeBalancesRowOwesYou": {
+    "description": "Home's Balances and a member's Between you two: the title of a row of someone who owes you (MvpHome: “Sam owes you”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "memberMoneyPayHeading": "Pay {name}",
+  "@memberMoneyPayHeading": {
+    "description": "A member's profile: the overline over their pay links (MvpMember: “Pay Jordan”; MvpMemberNoPay). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "memberMoneyBetweenHeading": "Between you two",
+  "@memberMoneyBetweenHeading": {
+    "description": "A member's profile: the overline over what you owe each other (MvpMember, MvpMemberNoPay). Sprint 10."
+  },
+  "memberMoneySquareTitle": "All square",
+  "@memberMoneySquareTitle": {
+    "description": "A member's profile: Between you two's one row when nothing is owed either way (MvpMemberNoPay). Sprint 10."
+  },
+  "memberMoneySquareMessage": "Nothing owed either way.",
+  "@memberMoneySquareMessage": {
+    "description": "A member's profile: the line under “All square” (MvpMemberNoPay). Sprint 10."
+  },
   "moneyTabAddExpense": "Add expense",
   "@moneyTabAddExpense": {
     "description": "Money tab: what a screen reader hears for the “+” in the top bar (MvpMoney, aria-label). Opens Add expense."
