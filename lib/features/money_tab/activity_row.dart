@@ -6,7 +6,8 @@ import 'activity_chip.dart';
 import 'activity_end.dart';
 
 /// One cost in Activity (MvpMoney): the money icon on a `bg` tile, what it
-/// was for in `body-strong`, its event and whole amount in `footnote` and
+/// was for in `body-strong` (two lines at most, the board's one line
+/// wrapping at large text sizes), its event and whole amount in `footnote` and
 /// `text-muted` ("Friendsgiving · $96"), and the chip that says where you
 /// stand with it (`ActivityEnd`). `space-2` by `space-4` padding, `space-3`
 /// between its parts, at least `row-min` tall, with the group's hairline
@@ -39,16 +40,18 @@ class ActivityRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
+        // Someone's words, up to 60 characters: two lines at most, then
+        // "…"; a word too wide for its line shrinks rather than break.
+        OneWordFits(
           note,
-          maxLines: 1,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.bodyStrong.copyWith(color: c.text),
         ),
-        Text(
+        // The event and the amount wrap in full at large text sizes; an
+        // event's name too wide for its line shrinks rather than break.
+        OneWordFits(
           detail,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
           style: AppTextStyles.footnote.copyWith(color: c.textMuted),
         ),
       ],

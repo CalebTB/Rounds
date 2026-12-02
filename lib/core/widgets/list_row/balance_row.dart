@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../layout/one_word_fits.dart';
 import '../layout/text_and_end.dart';
 import '../motion/pressable.dart';
 import '../motion/tick_in.dart';
@@ -22,7 +23,9 @@ import 'row_hairline.dart';
 /// action is a target of its own. As the boards draw it, and as the bell's
 /// rows are, it has no chevron. When the amount and the action would crowd
 /// the words, at the largest text on a small phone, they go under them
-/// (`TextAndEnd`).
+/// (`TextAndEnd`), and the action goes under the amount once the two
+/// don't fit side by side; an amount wider than the whole line shrinks to
+/// fit rather than break (`OneWordFits`).
 ///
 /// Every word on it is passed in, so each screen says it its own way:
 /// "Cabin weekend" on the Money tab, "You owe Jordan" on Home.
@@ -70,14 +73,16 @@ class BalanceRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
+        // A name one word too wide for its line shrinks rather than
+        // break; a longer title ends in "…".
+        OneWordFits(
           title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.bodyStrong.copyWith(color: c.text),
         ),
         if (sub != null)
-          Text(
+          OneWordFits(
             sub,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
@@ -87,19 +92,20 @@ class BalanceRow extends StatelessWidget {
     );
     final figure = TickIn(
       value: amount,
-      child: Text(
+      child: OneWordFits(
         amount,
-        maxLines: 1,
-        softWrap: false,
         style: AppTextStyles.bodyStrong.copyWith(
           color: owedToYou ? c.mintInk : c.text,
         ),
       ),
     );
     final act = action;
-    final end = Row(
-      mainAxisSize: MainAxisSize.min,
+    // Side by side as the boards draw them; once the two don't fit the
+    // room, as under the words at the largest text on a small phone, the
+    // action goes under the amount.
+    final end = OverflowBar(
       spacing: AppSpacing.space3,
+      overflowSpacing: AppSpacing.space1,
       children: [
         ExcludeSemantics(excluding: !heard, child: figure),
         ?act,

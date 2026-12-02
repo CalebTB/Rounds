@@ -10,6 +10,9 @@ import 'activity_end.dart';
 /// nothing on `easePop` in `durationFast` while its words fade in at full
 /// size (`AppChip.landing`).
 ///
+/// A chip wider than the whole line shrinks to fit, as a word too wide
+/// for its line does (`OneWordFits`).
+///
 /// Nothing moves on the first build. With Reduce Motion on, the old chip
 /// crossfades to the new one in `durationFast` (`TickIn`).
 class ActivityChip extends StatefulWidget {
@@ -55,7 +58,13 @@ class _ActivityChipState extends State<ActivityChip>
       showCheck: end.check,
       landing: still ? null : _pop,
     );
-    if (!still) return chip;
-    return TickIn(value: end, child: chip);
+    // A chip never wraps (Chip README): one wider than the whole line, as
+    // "You owe $4,115.22" is at the largest text on a small phone, shrinks
+    // to fit rather than run off the row.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: still ? TickIn(value: end, child: chip) : chip,
+    );
   }
 }
