@@ -4,10 +4,10 @@ Sprint 10 adds one migration, `20261202053619_create_money.sql`. Steps 1 to 3 ne
 
 **Before you start**
 
-1. The migration is on live only after Caleb's `supabase db push --remote` (after a `--dry-run`). To check it in the dashboard's SQL editor: `select count(*) from public.expenses;` answers a number, not an error, and `select count(*) from public.expense_shares;` too. (Or the simulator build with `.env.json` for a local-stack try, which needs `supabase db reset` first and then the Sprint 8 steps to make The Usuals.)
+1. The migration is on live (Caleb pushed it Dec 2). To check it in the dashboard's SQL editor: `select count(*) from public.expenses;` answers a number, not an error, and `select count(*) from public.expense_shares;` too. (Or the simulator build with `.env.json` for a local-stack try, which needs `supabase db reset` first and then the Sprint 8 steps to make The Usuals.)
 2. Install the build of the `sprint-10/money` branch on both phones, pointed at live, in **profile** mode: `flutter run --profile --dart-define-from-file=.env.live.json` with the phone plugged in. A release build hides "Sign in as" (it is behind `kReleaseMode`).
 3. The test people are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor; Sam owns The Usuals with Jordan and Taylor in it. Sign phone 1 in as Sam and phone 2 as Jordan. Sam makes an event, "Pizza night", for tomorrow evening, and Jordan and Taylor have answered Going.
-4. Steps marked **waiting on Firebase** need the Firebase project, the Apple key, `send-push` redeployed (it learned the three money pushes this sprint) and the `send-push` secrets (Sprint 6's Part B). They can't pass until then.
+4. Steps marked **waiting on Firebase** need the Firebase project, the Apple key, `send-push` redeployed (done Dec 2, version 2) and the `send-push` secrets (Sprint 6's Part B, done in Sprint 9). The first money push is `send-push`'s first run with this sprint's code.
 5. For step 1 the paying phone needs the Venmo app and the Cash App app signed in to any account. Don't send any money: stop on each app's own pay screen.
 
 **1. Pay opens Venmo and Cash App with the person and the amount filled in, and Zelle copies.**

@@ -14,22 +14,22 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
     `docs/sprints/sprint-10.md` has the details and its 53 decisions. Caleb approved 1 to 10 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-10-phone-steps.md`.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9). The Apple key, the Firebase project `rounds-34679` and `send-push` on live are set up; `FIREBASE_APP_ID_ANDROID` is still missing.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 9's migrations. **Sprint 10's (`20261202053619_create_money.sql`) is not on live,** and `send-push` there doesn't have Sprint 10's changes. Both wait on Caleb's word: the migration with `supabase db push --remote` after a `--dry-run`, and the function's redeploy, which only Caleb runs.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 10's migrations. Caleb pushed Sprint 10's (`20261202053619_create_money.sql`) on Dec 2 after a clean dry run, and a second dry run says live is up to date. The live security advisor shows nothing new: only the usual "signed-in users can call this function" warnings and leaked-password protection being off. Caleb also redeployed `send-push` with Sprint 10's changes on Dec 2. It is version 2 on live and hasn't been called yet, so the first money push is its first run under Deno.
 - **Current sprint:** Sprint 10, waiting on Caleb. Its last checks, Dec 2:
   - **Database:** `supabase test db` 2,597 (249 new); `db lint` and the security advisors clean; `/rls-audit` passes.
   - **Local stack:** the money flow test, 6 passed.
   - **Flutter:** the whole suite but `system_tz`: 4,426 passed, 20 skipped (the local-stack files and the earlier skips).
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
   - **Design checks:** three must-fixes, all fixed and checked again.
-  - **Not yet:** real phones, a real money push, `send-push` under Deno, live.
+  - **On live (Dec 2):** the migration and `send-push` version 2.
+  - **Not yet:** real phones, a real money push, `send-push` under Deno.
 - **Sprints 6 to 9:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-10.md`. The one before is `docs/sprints/sprint-9.md`.
 
 ## Next three tasks
 
-1. **Push `sprint-10/money` and open its pull request** for Caleb to merge. Then Caleb answers Sprint 10's decisions 11 to 53 and the open questions below.
-2. **Sprint 10 on live and on phones:**
-   - the migration to live after a dry run, and `send-push` redeployed, both on Caleb's word;
+1. **Caleb merges [Sprint 10's pull request](https://github.com/CalebTB/Rounds/pull/16)** (`sprint-10/money`, open since Dec 2), then answers Sprint 10's decisions 11 to 53 and the open questions below.
+2. **Sprint 10 on phones** (the migration and `send-push` are on live since Dec 2):
    - Sprint 10's phone steps (`docs/sprints/sprint-10-phone-steps.md`): Venmo and Cash App opening with the amount, Zelle copying, the mark-paid and nudge pushes, All square, offline;
    - the earlier sprints' steps still waiting (Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
 3. **Sprint 11 · You:** Your profile with its Edit form and pay links, Settings' four switches (balance reminders among them), sign out and delete account. Its first tasks are at the end of Sprint 10's note.

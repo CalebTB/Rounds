@@ -1,9 +1,9 @@
 # Sprint 10 · Money
 
-Dates: Dec 1 to Dec 2. Status: finished in code, waiting on Caleb. He still has the steps on real phones to run (`docs/sprints/sprint-10-phone-steps.md`). The money pushes also wait on `send-push` being redeployed (below).
+Dates: Dec 1 to Dec 2. Status: finished in code, waiting on Caleb. He still has the steps on real phones to run (`docs/sprints/sprint-10-phone-steps.md`).
 
-- **Branch:** `sprint-10/money`, cut from `main` at 43732f5 (Sprint 9's phone fixes merged, PR 15).
-- **Live:** nothing pushed. The migration waits for Caleb's word, after a dry run.
+- **Branch:** `sprint-10/money`, cut from `main` at 43732f5 (Sprint 9's phone fixes merged, PR 15). Its pull request is PR 16.
+- **Live (Dec 2):** Caleb pushed the migration after a clean dry run, and a second dry run says live is up to date. The live security advisor shows nothing new. Caleb also redeployed `send-push`, which is now version 2 on live.
 
 ## What was built
 
@@ -130,7 +130,7 @@ The build ran in five stages:
 45. The Costs card: one line per cost, newest first, each its own target; no card while loading, on failure, or with no costs.
 46. The past event's third figure: "Settled · all paid back", or "$X still owed" until then. A payer who left reads "Someone paid…".
 47. Pay on a bell row: on a nudge row and a new-cost row while you still owe that person.
-48. Where rows and push taps open: a new cost, its Expense screen on Home; a balance marked paid, the Money tab; a nudge, Settle up on Home. Until `send-push` is redeployed, a new-cost push opens its event and a nudge the Money tab.
+48. Where rows and push taps open: a new cost, its Expense screen on Home; a balance marked paid, the Money tab; a nudge, Settle up on Home. Before `send-push` was redeployed (Dec 2), a new-cost push opened its event and a nudge the Money tab.
 49. `PushKind.needsYou` decides whether the bell rings: a balance marked paid gets the dot only.
 
 *From the design check (b54d918)*
@@ -151,7 +151,7 @@ All in `docs/names.json`:
 
 ## Known bugs and rough edges
 
-- **`send-push` has never run** with Sprint 10's changes: Deno isn't installed here and CI doesn't run it (Sprint 6's open question). It needs a redeploy for money pushes to open the right screen.
+- **`send-push` has never run** with Sprint 10's changes: Deno isn't installed here and CI doesn't run it (Sprint 6's open question). It is redeployed on live (version 2, Dec 2) but hasn't been called yet. The first money push in the phone steps is its first run.
 - **Fixed during the sprint:** the Money tab's and the Expense screen's two side-by-side reads threw a wrapped error, so a failed read would have shown a raw error (e8ecb26). The local-stack test found it.
 - **Two unused parameters** on `ExpenseAmountField` (`focusNode`, `enabled`) and the string `moneyTabNudgeSettled`: for `/prune`.
 - **Not tested:** two phones marking or changing the same cost at once (the server takes row and pair locks); Realtime actually delivering money changes; Venmo reading `+` in its note as a space.
@@ -177,7 +177,8 @@ All in `docs/names.json`:
 - **Flutter:** the whole suite but `system_tz`, after the design-check fixes: 4,426 passed, 20 skipped (the local-stack files and the earlier skips). Each builder also ran its own tests.
 - **Checks:** `flutter analyze` and `scripts/check_all.py` (names, references, Dart rules, release guards, push words) clean.
 - **Design checks:** four reviewers over every screen. Three must-fixes, all on the Money tab's side: Nudge in a list sending instead of opening Owed to you, whole balance rows tappable, Activity's note on two lines. Fixed with ten should-fixes (b54d918) and checked again: no must-fix.
-- **Not run:** real phones, a real push, `send-push` under Deno, live.
+- **Live (Dec 2):** the dry run would push only this sprint's migration. After Caleb's push, a second dry run says live is up to date. The live security advisor shows nothing new. `send-push` is version 2.
+- **Not run:** real phones, a real push, `send-push` under Deno.
 
 ## Where the next sprint picks up
 
