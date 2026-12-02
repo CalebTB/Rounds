@@ -156,6 +156,8 @@ void main() {
     await tester.tap(onBalance(find.text('Pizza')));
     await tester.pumpAndSettle();
     expect(routerPath(tester), AppRoutes.expenseOn(AppRoutes.money, 'pizza'));
+    // Its back names where it goes: Owed to you.
+    expect(topBarText(strings.expenseScreenBackOwed), findsOneWidget);
   });
 
   testWidgets('from Crew, back reads Crew and a share opens nothing', (

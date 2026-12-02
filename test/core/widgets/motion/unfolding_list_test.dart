@@ -87,6 +87,29 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('with Reduce Motion on rows landing together come in at once, '
+      'with no stagger', (tester) async {
+    await pumpComponent(tester, rows(['Jordan']), reduceMotion: true);
+    await pumpComponent(
+      tester,
+      rows(['Jordan', 'Riley', 'Alex', 'Sam']),
+      reduceMotion: true,
+    );
+    await tester.pump();
+    double fadeOf(String name) => tester
+        .widgetList<Opacity>(
+          find.ancestor(of: find.text(name), matching: find.byType(Opacity)),
+        )
+        .first
+        .opacity;
+    // The fade starts a frame after the rows open.
+    await tester.pump(AppDurations.durationFast ~/ 4);
+    await tester.pump(AppDurations.durationFast ~/ 4);
+    expect(fadeOf('Riley'), fadeOf('Sam'));
+    expect(fadeOf('Sam'), inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('HeldUnfold folds away with what it last showed', (tester) async {
     Widget held({required bool open, required String words}) =>
         HeldUnfold(open: open, child: Text(words));

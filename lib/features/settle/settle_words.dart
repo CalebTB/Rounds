@@ -67,7 +67,8 @@ extension SettleWords on AppLocalizations {
   }
 
   /// Settle up's line under Mark as paid (MvpSettle), for the links
-  /// [name] gave.
+  /// [name] gave: Venmo and Cash App open, Zelle only is copied, and with
+  /// none they pay their own way.
   String settleCaption(PayLinks links, int cents, String name) {
     final app = AppConfig.appName;
     final total = amount(cents);
@@ -76,6 +77,8 @@ extension SettleWords on AppLocalizations {
     if (venmo && cashApp) return settleCaptionBoth(total, name, app);
     if (venmo) return settleCaptionOne(settlePayVenmo, total, name, app);
     if (cashApp) return settleCaptionOne(settlePayCashApp, total, name, app);
+    // Zelle has Copy, not Open: send it from the bank app.
+    if (links.zelle != null) return settleCaptionZelle(total, name, app);
     return settleCaptionNone(name, app);
   }
 }

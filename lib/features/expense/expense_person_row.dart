@@ -6,7 +6,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../money/expense.dart';
 import '../money/money_face.dart';
-import '../money/money_nudge_slot.dart';
+import '../money/money_nudge_link.dart';
 import '../money/money_words.dart';
 
 /// One person in a cost, under Who's in (MvpExpense, MvpExpenseMine):
@@ -38,7 +38,7 @@ class ExpensePersonRow extends StatelessWidget {
   final CrewGroup crew;
 
   /// Nudge for them, when you paid and they still owe their share.
-  final MoneyNudgeSlot? nudge;
+  final MoneyNudgeLink? nudge;
 
   @override
   Widget build(BuildContext context) {

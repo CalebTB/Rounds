@@ -3,17 +3,21 @@
 // the largest phone, at 1x, 2x and 3.1x text: every word readable and
 // none broken, every button whole, nothing cut short; and with long
 // content, nothing overflows (Sprint 10).
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show RichText;
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/expense/expense_screen.dart';
 import 'package:rounds/features/money_tab/activity_row.dart';
+import 'package:rounds/features/money_tab/money_screen.dart';
 import 'package:rounds/features/money_tab/money_totals.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/real_font.dart';
+import '../../support/one_line_words.dart';
 import '../../support/reachable.dart';
 import 'money_test_kit.dart';
 
@@ -39,10 +43,13 @@ Future<HeldMoney> pumpSam(
   return money;
 }
 
+/// The longest note a cost can have: 60 characters.
+final longNoteText = ('Groceries, firewood, ice and the long drive up ' * 2)
+    .substring(0, 60);
+
 /// Many costs, with the longest note and event title a cost can have.
 void seedLong(HeldMoney money) {
   seedMvpMoney(money);
-  final note = 'Groceries, firewood, ice and the long drive up ' * 2;
   for (final (i, person) in [alex, riley, casey, morgan].indexed) {
     money.split(
       id: 'long-$i',
@@ -50,20 +57,27 @@ void seedLong(HeldMoney money) {
       eventTitle: 'The very long annual end of summer cabin weekend',
       payerId: person.id,
       amountCents: 1234567,
-      note: note.substring(0, 60),
+      note: longNoteText,
       people: [person.id, sam.id, jordan.id],
     );
   }
 }
 
-/// [finder] can be scrolled whole into view and tapped: for a row with
-/// long content, whose note and events end in "…" by design, which
-/// `expectReachable` would count as cut short.
-Future<void> expectShown(WidgetTester tester, Finder finder) async {
+/// [finder] can be scrolled into view, inside the screen's sides, and
+/// [target] in it tapped: for a row with long content, whose note and
+/// events end in "…" by design, which `expectReachable` would count as cut
+/// short. A balance row isn't tappable itself; its button is the target.
+Future<void> expectShown(
+  WidgetTester tester,
+  Finder finder, {
+  required Finder target,
+}) async {
   expect(finder, findsOneWidget);
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
-  expect(finder.hitTestable(), findsOneWidget);
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
+  expect(target.hitTestable(), findsOneWidget);
   final box = tester.getRect(finder);
   final view = tester.view;
   final screen = Offset.zero & view.physicalSize / view.devicePixelRatio;
@@ -107,10 +121,15 @@ void main() {
           onMoney(find.byType(NudgeButton)),
           whole: true,
         );
+        // A cost's note is one line, ending in "…" where it runs long, as
+        // "Cabin + groceries" does beside its chip on a small phone (ListRow
+        // README): each row shows whole and opens, and its chip is whole.
         for (final note in ['Cabin + groceries', 'Pizza', 'Groceries']) {
+          final row = onMoney(find.widgetWithText(ActivityRow, note));
+          await expectShown(tester, row, target: row);
           await expectReachable(
             tester,
-            onMoney(find.widgetWithText(ActivityRow, note)),
+            find.descendant(of: row, matching: find.byType(AppChip)),
             whole: true,
             tappable: false,
           );
@@ -121,7 +140,11 @@ void main() {
           whole: true,
           tappable: false,
         );
-        expectNoBrokenWords(tester);
+        // A cost's note is one line, ending in "…" when it runs long.
+        expectNoBrokenWordsWithEllipses(
+          tester,
+          within: find.byType(MoneyScreen),
+        );
         expect(tester.takeException(), isNull);
       });
 
@@ -192,7 +215,37 @@ void main() {
         for (final row in onMoney(
           find.byType(BalanceRow),
         ).evaluate().toList()) {
-          await expectShown(tester, find.byElementPredicate((e) => e == row));
+          final shown = find.byElementPredicate((e) => e == row);
+          await expectShown(
+            tester,
+            shown,
+            target: find.descendant(
+              of: shown,
+              matching: find.byWidgetPredicate(
+                (w) => w is AppButton || w is NudgeButton,
+              ),
+            ),
+          );
+        }
+        // A cost's note in Activity is one line, ending in "…" (ListRow
+        // README): the longest note is cut short on every phone.
+        final longNote = onMoney(
+          find.descendant(
+            of: find.byType(ActivityRow),
+            matching: find.text(longNoteText),
+          ),
+        );
+        await tester.ensureVisible(longNote.first);
+        await tester.pumpAndSettle();
+        for (final note in tester.renderObjectList<RenderParagraph>(
+          find.descendant(
+            of: longNote,
+            matching: find.byType(RichText),
+            matchRoot: true,
+          ),
+        )) {
+          expect(note.maxLines, 1);
+          expect(note.didExceedMaxLines, isTrue);
         }
         // A cost's note and a row's events run long by design: one line,
         // and two, ending in "…" (ListRow README, "Long titles truncate

@@ -1,14 +1,12 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/navigation/app_routes.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import 'balance.dart';
 import 'balance_side.dart';
 import 'money_face.dart';
-import 'money_nudge_slot.dart';
+import 'money_nudge_link.dart';
 import 'money_pay_button.dart';
 import 'money_words.dart';
 
@@ -18,9 +16,9 @@ import 'money_words.dart';
 /// the amount, and Pay or Nudge (`BalanceRow`).
 ///
 /// Pay opens Settle up with them inside the tab the row is on ([tabRoot]),
-/// keeping the tab bar (`MoneyPayButton`); Nudge reminds them at once,
-/// once a day at most (`MoneyNudgeSlot`). Both are off while offline. The
-/// row opens Settle up, or Owed to you, in the same tab.
+/// keeping the tab bar (`MoneyPayButton`); Nudge opens Owed to you there
+/// (`MoneyNudgeLink`). Both are off while offline. The row isn't tappable
+/// itself; its button is the target (ListRow README).
 ///
 /// Nothing is netted: a person owed both ways has a row for each side
 /// ([sidesOf]).
@@ -32,7 +30,6 @@ class PersonBalanceRow extends StatelessWidget {
     required this.overview,
     required this.crew,
     required this.tabRoot,
-    required this.onStale,
   });
 
   final Balance balance;
@@ -46,9 +43,6 @@ class PersonBalanceRow extends StatelessWidget {
 
   /// The root path of the tab the row is on: `AppRoutes.home` or `crew`.
   final String tabRoot;
-
-  /// Reads the money again, when a nudge finds it out of date.
-  final VoidCallback onStale;
 
   /// The sides [balance] has something unpaid on: you owe first, as the
   /// boards draw them.
@@ -79,18 +73,13 @@ class PersonBalanceRow extends StatelessWidget {
           ? strings.moneyTabRowOwesYou(name, amount)
           : strings.moneyTabRowYouOwe(name, amount),
       action: owedToYou
-          ? MoneyNudgeSlot(
+          ? MoneyNudgeLink(
+              tabRoot: tabRoot,
               personId: id,
               name: name,
               nudgedAt: balance.nudgedAt,
-              onStale: onStale,
             )
           : MoneyPayButton(tabRoot: tabRoot, personId: id),
-      onTap: () => context.go(
-        owedToYou
-            ? AppRoutes.owedOn(tabRoot, id)
-            : AppRoutes.settleOn(tabRoot, id),
-      ),
     );
   }
 }

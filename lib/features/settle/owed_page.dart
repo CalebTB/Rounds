@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/clock_provider.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/expense_back.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -38,10 +39,6 @@ class OwedPage extends ConsumerWidget {
   final MarkPaidState paid;
   final VoidCallback onMark;
 
-  /// A balance nudge goes once in this long (the server's
-  /// `send_balance_nudge`): "You can nudge again tomorrow".
-  static const nudgeWindow = Duration(hours: 24);
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
@@ -51,7 +48,7 @@ class OwedPage extends ConsumerWidget {
     final last = view.nudgedAt;
     final nudged =
         nudges.sent.contains(view.personId) ||
-        (last != null && now.difference(last) < nudgeWindow);
+        (last != null && now.difference(last) < NudgeTiming.onceIn);
     final sending = nudges.sending.contains(view.personId);
     final tab = view.tab;
 
@@ -75,7 +72,11 @@ class OwedPage extends ConsumerWidget {
                   onOpen: tab.opensExpenses
                       ? (item) => unawaited(
                           context.push(
-                            AppRoutes.expenseOn(tab.root, item.expenseId),
+                            AppRoutes.expenseOn(
+                              tab.root,
+                              item.expenseId,
+                              back: ExpenseBack.owed,
+                            ),
                           ),
                         )
                       : null,

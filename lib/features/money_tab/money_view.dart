@@ -37,7 +37,6 @@ class MoneyView extends StatefulWidget {
     required this.crew,
     required this.me,
     required this.online,
-    required this.onStale,
     this.controller,
   });
 
@@ -47,9 +46,6 @@ class MoneyView extends StatefulWidget {
   /// Who is signed in.
   final String me;
   final bool online;
-
-  /// Reads the tab again.
-  final VoidCallback onStale;
 
   /// The tab's scroll position, so tapping Money again goes to the top.
   final ScrollController? controller;
@@ -121,7 +117,6 @@ class _MoneyViewState extends State<MoneyView> {
                         side: side,
                         overview: overview,
                         crew: widget.crew,
-                        onStale: widget.onStale,
                       ),
                     ),
                   AppSectionHeading(strings.moneyTabActivityHeading),

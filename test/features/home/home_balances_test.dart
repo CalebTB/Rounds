@@ -90,8 +90,8 @@ void main() {
     expect(find.byType(MoneyScreen).hitTestable(), findsOneWidget);
   });
 
-  testWidgets('Pay and its row open Settle up in Home; the Owed row opens '
-      'Owed to you in Home', (tester) async {
+  testWidgets('Pay opens Settle up in Home and Nudge Owed to you in Home; '
+      'the rows themselves open nothing', (tester) async {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
@@ -114,18 +114,27 @@ void main() {
       AppRoutes.settleOn(AppRoutes.home, jordan.id),
     );
     await tapThenBack(
-      inRow(homeRow('You owe Jordan'), find.text('Cabin weekend')),
-      AppRoutes.settleOn(AppRoutes.home, jordan.id),
-    );
-    await tapThenBack(
-      inRow(homeRow('Alex owes you'), find.text('Pizza night')),
+      inRow(homeRow('Alex owes you'), find.byType(NudgeButton)),
       AppRoutes.owedOn(AppRoutes.home, alex.id),
     );
+    // A row with a button is not itself tappable (ListRow README).
+    for (final words in ['Cabin weekend', 'Pizza night']) {
+      final row = words == 'Pizza night' ? 'Alex owes you' : 'You owe Jordan';
+      await tester.ensureVisible(inRow(homeRow(row), find.text(words)));
+      await tester.tap(
+        inRow(homeRow(row), find.text(words)),
+        warnIfMissed: false,
+      );
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.home);
+    }
     // The tab bar stays.
     expect(find.byType(AppTabBar), findsOneWidget);
   });
 
-  testWidgets('Nudge reminds them once and turns to Nudged', (tester) async {
+  testWidgets('Nudge opens Owed to you and sends nothing itself', (
+    tester,
+  ) async {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
@@ -135,13 +144,12 @@ void main() {
     await tester.ensureVisible(nudge);
     await tester.tap(nudge);
     await tester.pumpAndSettle();
-    expect(money.nudged, [alex.id]);
-    expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.nudged);
+    expect(money.nudged, isEmpty);
+    expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.home, alex.id));
   });
 
-  testWidgets('someone nudged in the last 24 hours reads Nudged', (
-    tester,
-  ) async {
+  testWidgets('someone nudged in the last 24 hours reads Nudged, and it '
+      'still opens Owed to you', (tester) async {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
@@ -158,6 +166,12 @@ void main() {
           .state,
       NudgeButtonState.nudged,
     );
+    final nudge = inRow(homeRow('Alex owes you'), find.byType(NudgeButton));
+    await tester.ensureVisible(nudge);
+    await tester.tap(nudge);
+    await tester.pumpAndSettle();
+    expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.home, alex.id));
+    expect(money.nudged, isEmpty);
   });
 
   testWidgets('a person owed both ways has both rows: nothing is netted', (
@@ -317,8 +331,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(rowTitles(tester), ['Alex owes you']);
 
+    // The last balance cleared: Balances folds away with its last row
+    // still in it, not empty.
     await money.markPaid(alex.id, BalanceSide.owedToYou);
     money.emitChange();
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(AppDurations.durationFast ~/ 2);
+    expect(onHome(strings.homeBalancesHeading), findsOneWidget);
+    expect(onHome('Alex owes you'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(onHome(strings.homeBalancesHeading), findsNothing);
   });

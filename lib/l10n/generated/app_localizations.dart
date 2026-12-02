@@ -496,7 +496,13 @@ abstract class AppLocalizations {
   /// **'It may have been deleted, or be for a group you’re not in any more.'**
   String get expenseScreenNotFoundMessage;
 
-  /// Expense screen: the not found state's button, back to where it was opened from: Money, or the event page.
+  /// Expense screen: its back button, opened from Owed to you's list of what someone owes you.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get expenseScreenBackOwed;
+
+  /// Expense screen: the not found state's button, back to where it was opened from: Money, Home, Owed to you, or the event page.
   ///
   /// In en, this message translates to:
   /// **'Back to {screen}'**
@@ -627,7 +633,13 @@ abstract class AppLocalizations {
     String app,
   );
 
-  /// Settle up: the line under Mark as paid when the person gave neither Venmo nor Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.
+  /// Settle up: the line under Mark as paid when the person gave only Zelle, which has Copy rather than Open (MvpSettleZelle's "Send Jordan $18 from your bank app"). {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}’s Zelle and send {amount} from your bank app. Come back and mark it paid so {name} knows. {app} never touches the money.'**
+  String settleCaptionZelle(String amount, String name, String app);
+
+  /// Settle up: the line under Mark as paid when the person gave no pay links at all; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.
   ///
   /// In en, this message translates to:
   /// **'Pay {name} your own way, then mark it paid so they know. {app} never touches the money.'**
@@ -662,6 +674,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} events'**
   String settlePaidEventsMore(int count);
+
+  /// The Paid state's mint tick, as a screen reader hears it (Motion 6 · Settle up, the tick's aria-label). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get settlePaidTickLabel;
 
   /// The Paid state's main button: back to where Settle up was opened from (MvpSettlePaid). Sprint 10.
   ///
@@ -776,6 +794,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing left for {name} to pay you. It was marked paid already.'**
   String owedNothingLine(String name);
+
+  /// A member's profile: its one-line offline banner, at its end, while Open, Copy, Pay and Nudge are off, as Settle up's says. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when you’re back'**
+  String get memberMoneyOfflineDetail;
 
   /// Owed to you's one-line offline banner, at its end: Nudge and Mark as paid are off (Caleb, Dec 1). Sprint 10.
   ///

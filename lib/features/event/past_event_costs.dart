@@ -23,9 +23,12 @@ import 'open_event_cost.dart';
 /// opens its cost's Expense screen in the tab the page is in.
 ///
 /// The payer is named from the group's members, as the rest of the page
-/// names them; "You" for your own, and "Someone" for a payer who left.
+/// names them; "You" for your own, and "Someone" for a payer who left. The
+/// costs wait for the group to have read, so a payer who is still in the
+/// group is never "Someone" for a moment.
 ///
-/// With no costs, or while they read or when they can't, nothing shows.
+/// With no costs, or while they or the group read, or when they can't,
+/// nothing shows.
 class PastEventCosts extends ConsumerWidget {
   const PastEventCosts({super.key, required this.eventId});
 
@@ -33,12 +36,17 @@ class PastEventCosts extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final costs = ref.watch(eventCostsProvider(eventId)).value ?? const [];
+    final read = ref.watch(eventCostsProvider(eventId)).value ?? const [];
     final personId = ref.watch(currentPersonProvider)?.id;
     final groupId = ref.watch(currentGroupIdProvider);
     final crew = groupId == null
         ? null
         : ref.watch(crewGroupProvider(groupId)).value;
+    // Someone else's cost names its payer from the group: held until the
+    // group has read.
+    final waiting =
+        crew == null && read.any((cost) => cost.payerId != personId);
+    final costs = waiting ? const <Expense>[] : read;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,

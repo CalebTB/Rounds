@@ -31,12 +31,14 @@ List<(Balance, BalanceSide)> homeBalanceRowsOf(MoneyOverview overview) => [
 /// to the Money tab as tapping Money in the tab bar does (`TabSwitch`),
 /// then a list group of rows: "You owe Jordan · Cabin weekend · $18 ·
 /// Pay" and "Sam owes you · Pizza night · $12 · Nudge"
-/// (`PersonBalanceRow`). Pay opens Settle up in the Home tab; Nudge
-/// reminds them; a row opens Settle up or Owed to you in the Home tab.
-/// Offline, Pay and Nudge are off.
+/// (`PersonBalanceRow`). Pay opens Settle up in the Home tab, and Nudge
+/// Owed to you; the rows themselves aren't tappable. Offline, Pay and
+/// Nudge are off.
 ///
 /// With nothing owed either way the section isn't there. It shows once the
-/// money read lands, unfolding under Coming up (`Unfold`); a money read
+/// money read lands, unfolding under Coming up, and folds away with its
+/// last rows still in it when the last balance clears (`HeldUnfold`); a
+/// money read
 /// that fails leaves it out rather than failing Home, and a pull down or a
 /// change heard live reads it again. A later read that fails keeps what
 /// shows.
@@ -55,7 +57,9 @@ class HomeBalances extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final overview = ref.watch(moneyOverviewProvider).value;
     final open = shows(overview);
-    return Unfold(
+    // Folding away once the last balance clears, it keeps its last look,
+    // as the Money tab's sections do (`HeldUnfold`).
+    return HeldUnfold(
       open: open,
       child: !open
           ? const SizedBox.shrink()
@@ -84,8 +88,6 @@ class HomeBalances extends ConsumerWidget {
                             overview: overview,
                             crew: crew,
                             tabRoot: AppRoutes.home,
-                            onStale: () =>
-                                ref.invalidate(moneyOverviewProvider),
                           ),
                       ],
                     ),

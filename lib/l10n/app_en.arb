@@ -454,9 +454,13 @@
   "@expenseScreenNotFoundMessage": {
     "description": "Expense screen: the not found state's line."
   },
+  "expenseScreenBackOwed": "Owed to you",
+  "@expenseScreenBackOwed": {
+    "description": "Expense screen: its back button, opened from Owed to you's list of what someone owes you."
+  },
   "expenseScreenNotFoundBack": "Back to {screen}",
   "@expenseScreenNotFoundBack": {
-    "description": "Expense screen: the not found state's button, back to where it was opened from: Money, or the event page.",
+    "description": "Expense screen: the not found state's button, back to where it was opened from: Money, Home, Owed to you, or the event page.",
     "placeholders": {
       "screen": {
         "type": "String",
@@ -624,9 +628,27 @@
       }
     }
   },
+  "settleCaptionZelle": "Copy {name}’s Zelle and send {amount} from your bank app. Come back and mark it paid so {name} knows. {app} never touches the money.",
+  "@settleCaptionZelle": {
+    "description": "Settle up: the line under Mark as paid when the person gave only Zelle, which has Copy rather than Open (MvpSettleZelle's \"Send Jordan $18 from your bank app\"). {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
   "settleCaptionNone": "Pay {name} your own way, then mark it paid so they know. {app} never touches the money.",
   "@settleCaptionNone": {
-    "description": "Settle up: the line under Mark as paid when the person gave neither Venmo nor Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.",
+    "description": "Settle up: the line under Mark as paid when the person gave no pay links at all; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -699,6 +721,10 @@
         "example": "3"
       }
     }
+  },
+  "settlePaidTickLabel": "Done",
+  "@settlePaidTickLabel": {
+    "description": "The Paid state's mint tick, as a screen reader hears it (Motion 6 · Settle up, the tick's aria-label). Sprint 10."
   },
   "settleDone": "Done",
   "@settleDone": {
@@ -847,6 +873,10 @@
         "example": "Sam"
       }
     }
+  },
+  "memberMoneyOfflineDetail": "Pay when you’re back",
+  "@memberMoneyOfflineDetail": {
+    "description": "A member's profile: its one-line offline banner, at its end, while Open, Copy, Pay and Nudge are off, as Settle up's says. Sprint 10."
   },
   "owedOfflineDetail": "Nudge when you’re back",
   "@owedOfflineDetail": {

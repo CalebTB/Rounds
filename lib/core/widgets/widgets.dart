@@ -81,6 +81,7 @@ export 'states/empty_state.dart';
 export 'states/error_state.dart';
 export 'states/load_view.dart';
 export 'states/offline_banner.dart';
+export 'states/offline_strip.dart';
 export 'stepper/app_stepper.dart';
 export 'steps/step_dots.dart';
 export 'switch/app_switch.dart';

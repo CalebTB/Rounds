@@ -224,6 +224,40 @@ void main() {
     expect(plane, findsNothing);
   });
 
+  testWidgets('one that opens where it is sent flies no plane, and once '
+      'Nudged it still takes a tap in its quiet look', (tester) async {
+    var opened = 0;
+    Widget opens(NudgeButtonState state, {bool enabled = true}) => Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: NudgeButton(
+        state: state,
+        opens: true,
+        onPressed: enabled ? () => opened++ : null,
+      ),
+    );
+    await pumpComponent(tester, opens(NudgeButtonState.ready));
+    await tester.tap(find.byType(NudgeButton));
+    await tester.pump(AppDurations.durationSlow ~/ 2);
+    expect(opened, 1);
+    expect(plane, findsNothing);
+
+    await pumpComponent(tester, opens(NudgeButtonState.nudged));
+    await tester.pumpAndSettle();
+    expect(faceOpacity(tester, strings.nudgeButtonNudged), 1);
+    final quiet = tester.widget<Text>(find.text(strings.nudgeButtonNudged));
+    expect(quiet.style?.color, AppColors.light.textSubtle);
+    await tester.tap(find.byType(NudgeButton));
+    await tester.pump();
+    expect(opened, 2);
+    expect(plane, findsNothing);
+
+    // Off, as offline, it takes no tap either way.
+    await pumpComponent(tester, opens(NudgeButtonState.nudged, enabled: false));
+    await tester.tap(find.byType(NudgeButton), warnIfMissed: false);
+    await tester.pump();
+    expect(opened, 2);
+  });
+
   testWidgets('at the end of a list row, the row is no taller than one '
       'without it, as the boards draw it', (tester) async {
     AppListRow row({Widget? trailing}) => AppListRow(

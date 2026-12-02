@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import '../layout/one_word_fits.dart';
 import '../layout/text_and_end.dart';
-import '../motion/pressable.dart';
 import '../motion/tick_in.dart';
 import 'row_hairline.dart';
 
@@ -19,9 +18,8 @@ import 'row_hairline.dart';
 /// `text` when you owe it (ListRow README, Trailing). When it changes it
 /// rolls to the new one (Motion 11 · Amount stepper, `TickIn`).
 ///
-/// The whole row is the target and opens the balance ([onTap]); its
-/// action is a target of its own. As the boards draw it, and as the bell's
-/// rows are, it has no chevron. When the amount and the action would crowd
+/// A row with a button is not itself tappable (ListRow README): its
+/// action, Pay or Nudge, is the only target, and it has no chevron. When the amount and the action would crowd
 /// the words, at the largest text on a small phone, they go under them
 /// (`TextAndEnd`), and the action goes under the amount once the two
 /// don't fit side by side; an amount wider than the whole line shrinks to
@@ -39,7 +37,6 @@ class BalanceRow extends StatelessWidget {
     required this.title,
     required this.amount,
     required this.owedToYou,
-    required this.onTap,
     this.subtitle,
     this.action,
     this.semanticLabel,
@@ -61,7 +58,6 @@ class BalanceRow extends StatelessWidget {
   /// The small button at the end: Pay, or a Nudge.
   final Widget? action;
 
-  final VoidCallback? onTap;
   final String? semanticLabel;
 
   @override
@@ -132,9 +128,9 @@ class BalanceRow extends StatelessWidget {
         ),
       ),
     );
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: semanticLabel,
+    return Semantics(
+      container: true,
+      label: semanticLabel,
       child: RowHairline(hasLeading: true, child: row),
     );
   }

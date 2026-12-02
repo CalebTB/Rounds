@@ -119,11 +119,21 @@ void main() {
           unorderedEquals(['You owe Jordan', 'You owe ${longName}s']),
         );
         expect(titles.last, '${longName}s owes you');
+        // Each row shows, and its button, the row's only target, can be
+        // tapped.
         for (var i = 0; i < homeBalancesShown; i++) {
           final row = rows.at(i);
+          final button = find.descendant(
+            of: row,
+            matching: find.byWidgetPredicate(
+              (w) => w is AppButton || w is NudgeButton,
+            ),
+          );
           await tester.ensureVisible(row);
           await tester.pumpAndSettle();
-          expect(row.hitTestable(), findsOneWidget);
+          await tester.ensureVisible(button);
+          await tester.pumpAndSettle();
+          expect(button.hitTestable(), findsOneWidget);
         }
         expect(
           find.descendant(of: balances, matching: find.text(r'$6,173')),

@@ -118,6 +118,18 @@ void main() {
       routerPath(tester),
       AppRoutes.expenseOn(AppRoutes.home, 'groceries'),
     );
+    // Its back names the event it goes back to, not the tab.
+    expect(
+      tester
+          .widget<AppTopBar>(
+            find.descendant(
+              of: find.byType(ExpenseScreen),
+              matching: find.byType(AppTopBar),
+            ),
+          )
+          .title,
+      'Friendsgiving',
+    );
   });
 
   testWidgets('a cost you aren\'t in reads its amount alone', (tester) async {

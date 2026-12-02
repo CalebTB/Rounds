@@ -1,4 +1,3 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/navigation/app_routes.dart';
@@ -9,7 +8,7 @@ import '../crew/crew_group.dart';
 import '../money/balance.dart';
 import '../money/balance_side.dart';
 import '../money/money_face.dart';
-import '../money/money_nudge_slot.dart';
+import '../money/money_nudge_link.dart';
 import '../money/money_pay_button.dart';
 import '../money/money_words.dart';
 
@@ -19,10 +18,10 @@ import '../money/money_words.dart';
 /// the events it is for ("Cabin weekend"; "Pizza night, Friendsgiving"),
 /// the amount, and Pay or Nudge.
 ///
-/// A row of someone you owe opens Settle up with them, as Pay does; a row
-/// of someone who owes you opens Owed to you. Both open inside the Money
-/// tab, keeping the tab bar. A person can be on both sides: nothing is
-/// netted.
+/// The row isn't tappable itself; its button is the target (ListRow
+/// README): Pay opens Settle up with them, and Nudge opens Owed to you,
+/// both inside the Money tab, keeping the tab bar. A person can be on both
+/// sides: nothing is netted.
 ///
 /// A row that lands unfolds and one that is paid folds away
 /// (`UnfoldingList`, Motions 6 and 16); its amount rolls when it changes.
@@ -32,15 +31,11 @@ class BalanceSection extends StatelessWidget {
     required this.side,
     required this.overview,
     required this.crew,
-    required this.onStale,
   });
 
   final BalanceSide side;
   final MoneyOverview overview;
   final CrewGroup crew;
-
-  /// Reads the tab again, when a nudge finds it out of date.
-  final VoidCallback onStale;
 
   /// Whether anyone is on [side] of [overview].
   static bool hasRows(MoneyOverview overview, BalanceSide side) =>
@@ -61,7 +56,7 @@ class BalanceSection extends StatelessWidget {
             children: [
               for (final balance in overview.balances)
                 if (balance.centsOn(side) > 0)
-                  _row(context, strings, balance, owedToYou),
+                  _row(strings, balance, owedToYou),
             ],
           ),
         ],
@@ -69,12 +64,7 @@ class BalanceSection extends StatelessWidget {
     );
   }
 
-  Widget _row(
-    BuildContext context,
-    AppLocalizations strings,
-    Balance balance,
-    bool owedToYou,
-  ) {
+  Widget _row(AppLocalizations strings, Balance balance, bool owedToYou) {
     final id = balance.personId;
     final amount = strings.amount(balance.centsOn(side));
     final events = overview.eventTitlesWith(id, side);
@@ -91,18 +81,13 @@ class BalanceSection extends StatelessWidget {
           ? strings.moneyTabRowOwesYou(balance.name, amount)
           : strings.moneyTabRowYouOwe(balance.name, amount),
       action: owedToYou
-          ? MoneyNudgeSlot(
+          ? MoneyNudgeLink(
+              tabRoot: AppRoutes.money,
               personId: id,
               name: balance.name,
               nudgedAt: balance.nudgedAt,
-              onStale: onStale,
             )
           : MoneyPayButton(tabRoot: AppRoutes.money, personId: id),
-      onTap: () => context.go(
-        owedToYou
-            ? AppRoutes.owedOn(AppRoutes.money, id)
-            : AppRoutes.settleOn(AppRoutes.money, id),
-      ),
     );
   }
 }

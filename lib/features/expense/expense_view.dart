@@ -5,7 +5,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../money/expense.dart';
-import '../money/money_nudge_slot.dart';
+import '../money/money_nudge_link.dart';
 import '../money/money_words.dart';
 import 'expense_person_row.dart';
 
@@ -23,7 +23,8 @@ import 'expense_person_row.dart';
 ///   * you paid and nobody has yet: "Only you can change this expense, …",
 ///     in MvpExpense's words, as no board draws it.
 ///
-/// When you paid, each row that still owes has Nudge, off while offline.
+/// When you paid, each row that still owes has Nudge, opening Owed to you
+/// with them in the same tab (`MoneyNudgeLink`), off while offline.
 class ExpenseView extends StatelessWidget {
   const ExpenseView({
     super.key,
@@ -31,7 +32,7 @@ class ExpenseView extends StatelessWidget {
     required this.crew,
     required this.me,
     required this.nudgedAt,
-    required this.onStale,
+    required this.tabRoot,
   });
 
   final Expense expense;
@@ -43,8 +44,9 @@ class ExpenseView extends StatelessWidget {
   /// When you last nudged a person about money, by their id.
   final DateTime? Function(String personId) nudgedAt;
 
-  /// Reads the cost again, when a nudge finds it out of date.
-  final VoidCallback onStale;
+  /// The root path of the tab the screen is in, where Nudge opens Owed to
+  /// you.
+  final String tabRoot;
 
   /// Everyone in, in the boards' order: the payer, you, those who have
   /// paid, then those who still owe.
@@ -162,11 +164,11 @@ class ExpenseView extends StatelessWidget {
                         isYou: share.personId == me,
                         crew: crew,
                         nudge: mine && !share.paid
-                            ? MoneyNudgeSlot(
+                            ? MoneyNudgeLink(
+                                tabRoot: tabRoot,
                                 personId: share.personId,
                                 name: nameOf(share.personId),
                                 nudgedAt: nudgedAt(share.personId),
-                                onStale: onStale,
                               )
                             : null,
                       ),

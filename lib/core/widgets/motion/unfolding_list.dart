@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../theme/theme.dart';
 import '../list_row/list_group_position.dart';
+import 'reduce_motion.dart';
 import 'unfold.dart';
 
 /// Rows of a list group that land and leave in place (Motion 15 · Add to
@@ -20,7 +21,8 @@ import 'unfold.dart';
 /// Put it in an `AppListGroup` as its one child: it tells each row whether
 /// it is the group's first, so only the rows under it draw the hairline.
 ///
-/// With Reduce Motion on nothing grows: `Unfold`'s fast crossfade.
+/// With Reduce Motion on nothing grows and nothing waits its turn: every
+/// row landing together crossfades in at once, `Unfold`'s fast crossfade.
 class UnfoldingList extends StatefulWidget {
   const UnfoldingList({super.key, required this.children});
 
@@ -51,6 +53,10 @@ class _UnfoldingListState extends State<UnfoldingList> {
     final was = {for (final row in _rows) row.key: row};
     final now = <_Row>[];
     var landing = 0;
+    // With Reduce Motion on, no stagger: the fast crossfade only.
+    final stagger = ReduceMotion.isOn(context)
+        ? Duration.zero
+        : AppDurations.durationStagger;
     for (final child in widget.children) {
       final row = was[child.key!];
       if (row != null) {
@@ -61,7 +67,7 @@ class _UnfoldingListState extends State<UnfoldingList> {
       } else {
         final fresh = _Row(child.key!, child, open: false);
         now.add(fresh);
-        _later(AppDurations.durationStagger * landing++, () {
+        _later(stagger * landing++, () {
           fresh.open = true;
         });
       }

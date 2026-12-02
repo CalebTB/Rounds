@@ -28,7 +28,7 @@ class MoneySkeleton extends StatelessWidget {
   /// Balance rows: one under You owe and one under Owed to you.
   static const _balanceRows = 2;
 
-  /// A held row's tap. Never shown.
+  /// A held row's tap, and its button's. Never shown.
   static void _opensNothing() {}
 
   @override
@@ -67,7 +67,6 @@ class MoneySkeleton extends StatelessWidget {
                           size: AppButtonSize.small,
                           onPressed: _opensNothing,
                         ),
-                        onTap: _opensNothing,
                       ),
                     ),
                   ),

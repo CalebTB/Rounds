@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
-import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
@@ -18,6 +17,7 @@ import 'balance_tab.dart';
 import 'balance_view.dart';
 import 'live_balance.dart';
 import 'mark_paid_controller.dart';
+import 'run_mark_paid.dart';
 import 'settle_skeleton.dart';
 import 'settle_words.dart';
 import 'square_view.dart';
@@ -51,8 +51,9 @@ typedef BalancePageBuilder =
 /// view is the fast crossfade. A mark or an undo that didn't get through
 /// says so in a problem toast with Retry.
 ///
-/// Offline, a one-line banner sits under the top bar ([offlineDetail])
-/// and the page turns its actions off.
+/// Offline, a one-line banner sits under the top bar ([offlineDetail],
+/// `OfflineStrip`) and the page turns its actions off. Mark as paid and
+/// Undo run through `runMarkPaid`.
 class BalanceScreen extends ConsumerStatefulWidget {
   const BalanceScreen({
     super.key,
@@ -123,78 +124,51 @@ class _BalanceScreenState extends ConsumerState<BalanceScreen> {
       listen: liveBalanceProvider(_personId),
       child: AppScreen(
         topBar: AppTopBar.pushed(parentTitle: tab.title(strings), onBack: back),
-        body: LayoutBuilder(
-          builder: (context, room) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // At the largest text on a small phone the banner scrolls in
-              // its own room, as chat's does, so the page keeps some.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight:
-                      room.maxHeight * ComponentAmounts.chatNoticesMaxShare,
-                ),
-                child: SingleChildScrollView(
-                  child: Unfold(
-                    open: !online,
-                    child: ContentMargins(
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.space2),
-                        child: OfflineBanner.offline(
-                          waiting: widget.offlineDetail,
-                          oneLine: true,
-                        ),
-                      ),
-                    ),
+        body: OfflineStrip(
+          offline: !online,
+          waiting: widget.offlineDetail,
+          child: LoadView(
+            hasContent: hasContent,
+            failed: failed,
+            working: failed
+                ? (itemsFailed && items.isLoading) ||
+                      (linksFailed && links.isLoading)
+                : items.isLoading || (links?.isLoading ?? false),
+            onRefresh: _refresh,
+            content: (context) {
+              final shown = name ?? strings.santaSomeoneWhoLeft;
+              final view = BalanceView(
+                personId: _personId,
+                name: shown,
+                color: member == null
+                    ? AvatarColor.lavender
+                    : AvatarColor.forJoinOrder(member.joinOrder),
+                items: [
+                  for (final item in items.requireValue)
+                    if (item.side == widget.side) item,
+                ],
+                nudgedAt: balance?.nudgedAt,
+                links: links?.value,
+                online: online,
+                tab: tab,
+              );
+              return _shown(context, view, paid, balance, back);
+            },
+            loading: (context) => const SettleSkeleton(),
+            failure: (context, {required onRetry, required retrying}) =>
+                AppCenteredBody(
+                  child: ErrorState(
+                    title: widget.failedTitle,
+                    message: strings.settleLoadFailedMessage,
+                    retrying: retrying,
+                    onRetry: onRetry,
                   ),
                 ),
-              ),
-              Expanded(
-                child: LoadView(
-                  hasContent: hasContent,
-                  failed: failed,
-                  working: failed
-                      ? (itemsFailed && items.isLoading) ||
-                            (linksFailed && links.isLoading)
-                      : items.isLoading || (links?.isLoading ?? false),
-                  onRefresh: _refresh,
-                  content: (context) {
-                    final shown = name ?? strings.santaSomeoneWhoLeft;
-                    final view = BalanceView(
-                      personId: _personId,
-                      name: shown,
-                      color: member == null
-                          ? AvatarColor.lavender
-                          : AvatarColor.forJoinOrder(member.joinOrder),
-                      items: [
-                        for (final item in items.requireValue)
-                          if (item.side == widget.side) item,
-                      ],
-                      nudgedAt: balance?.nudgedAt,
-                      links: links?.value,
-                      online: online,
-                      tab: tab,
-                    );
-                    return _shown(context, view, paid, balance, back);
-                  },
-                  loading: (context) => const SettleSkeleton(),
-                  failure: (context, {required onRetry, required retrying}) =>
-                      AppCenteredBody(
-                        child: ErrorState(
-                          title: widget.failedTitle,
-                          message: strings.settleLoadFailedMessage,
-                          retrying: retrying,
-                          onRetry: onRetry,
-                        ),
-                      ),
-                  onRetry: () {
-                    ref.invalidate(balanceItemsProvider(_personId));
-                    ref.invalidate(moneyOverviewProvider);
-                    if (_settling) ref.invalidate(payLinksProvider(_personId));
-                  },
-                ),
-              ),
-            ],
+            onRetry: () {
+              ref.invalidate(balanceItemsProvider(_personId));
+              ref.invalidate(moneyOverviewProvider);
+              if (_settling) ref.invalidate(payLinksProvider(_personId));
+            },
           ),
         ),
       ),
@@ -277,24 +251,7 @@ class _BalanceScreenState extends ConsumerState<BalanceScreen> {
     ]);
   }
 
-  void _mark() => unawaited(_run(mark: true));
+  void _mark() => unawaited(runMarkPaid(context, ref, _key, mark: true));
 
-  void _undo() => unawaited(_run(mark: false));
-
-  Future<void> _run({required bool mark}) async {
-    final strings = AppLocalizations.of(context);
-    final toasts = ToastHost.maybeOf(context);
-    final controller = ref.read(markPaidProvider(_key).notifier);
-    final outcome = mark ? await controller.mark() : await controller.undo();
-    if (outcome != PaidOutcome.failed || !mounted) return;
-    toasts?.show(
-      AppToastMessage.problem(
-        mark ? strings.settleMarkFailed : strings.settleUndoFailed,
-        onRetry: () {
-          toasts.hide();
-          if (mounted) unawaited(_run(mark: mark));
-        },
-      ),
-    );
-  }
+  void _undo() => unawaited(runMarkPaid(context, ref, _key, mark: false));
 }

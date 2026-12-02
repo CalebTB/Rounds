@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/settle/paid_meet.dart';
 
+import '../../support/app_harness.dart' show strings;
 import '../../support/reachable.dart';
 import 'settle_test_kit.dart';
 
@@ -52,6 +53,24 @@ void main() {
     expect(paintedOpacity(tester, find.text(title)), 1);
     // Text never changes size: the title's box is the same before and after.
     expect(tester.getSize(find.text(title)).height, greaterThan(0));
+  });
+
+  testWidgets('the tick is heard as one picture, "Done", as Motion 6 labels '
+      'it', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await openSettle(tester);
+    await tapButton(tester, 'Mark as paid');
+    await tester.pumpAndSettle();
+    final tick = find.descendant(
+      of: find.byType(PaidMeet),
+      matching: find.bySemanticsLabel(strings.settlePaidTickLabel),
+    );
+    expect(tick, findsOneWidget);
+    expect(
+      tester.getSemantics(tick),
+      matchesSemantics(label: strings.settlePaidTickLabel, isImage: true),
+    );
+    semantics.dispose();
   });
 
   testWidgets('Undo is a fast crossfade back to Settle up', (tester) async {

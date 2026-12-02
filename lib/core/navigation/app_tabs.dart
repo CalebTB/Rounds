@@ -21,6 +21,7 @@ import '../../features/settle/settle_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
+import 'expense_back.dart';
 import 'push_page.dart';
 
 /// One tab: where it lives, what the tab bar shows, its root screen, the
@@ -94,6 +95,8 @@ final appTabs = <AppTab>[
       _guestsPage(),
       _answersPage(),
       _expensePage(),
+      // A cost's Nudge opens Owed to you in the tab it is in.
+      _owedPage(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -138,8 +141,9 @@ final appTabs = <AppTab>[
 /// Money's pages, pushed inside the tab they were opened from, keeping the
 /// tab bar: a cost's Expense screen, Settle up and Owed to you (Sprint 10).
 /// Home's Balances and the Money tab open all three; Events opens the
-/// Expense screen from the event page's Costs card, and Crew opens Settle
-/// up and Owed to you from a member's profile.
+/// Expense screen from the event page's Costs card, and Owed to you from a
+/// cost's Nudge; Crew opens Settle up and Owed to you from a member's
+/// profile.
 List<RouteBase> _moneyPages() => [_expensePage(), _settlePage(), _owedPage()];
 
 /// A cost's Expense screen (`AppRoutes.expenseOn`).
@@ -149,6 +153,9 @@ GoRoute _expensePage() => GoRoute(
     state,
     ExpenseScreen(
       expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
+      back: ExpenseBack.fromWire(
+        state.uri.queryParameters[AppRoutes.expenseBackQuery],
+      ),
     ),
   ),
 );

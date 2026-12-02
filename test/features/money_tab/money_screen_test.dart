@@ -158,9 +158,9 @@ void main() {
       );
     });
 
-    testWidgets('Pay and a You owe row open Settle up; an Owed to you row '
-        'opens Owed to you; a cost opens its Expense screen; "+" opens Add '
-        'expense', (tester) async {
+    testWidgets('Pay opens Settle up and Nudge Owed to you; the balance rows '
+        'themselves open nothing; a cost opens its Expense screen; "+" opens '
+        'Add expense', (tester) async {
       await pumpSam(tester);
 
       await tester.tap(
@@ -173,17 +173,22 @@ void main() {
       );
 
       await goTo(tester, AppRoutes.money);
-      await tester.tap(inRow(balanceRow('Jordan'), find.text('Cabin weekend')));
-      await tester.pumpAndSettle();
-      expect(
-        routerPath(tester),
-        AppRoutes.settleOn(AppRoutes.money, jordan.id),
-      );
-
-      await goTo(tester, AppRoutes.money);
-      await tester.tap(inRow(balanceRow('Alex'), find.text('Pizza night')));
+      await tester.tap(inRow(balanceRow('Alex'), find.byType(NudgeButton)));
       await tester.pumpAndSettle();
       expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.money, alex.id));
+
+      // A row with a button is not itself tappable (ListRow README).
+      await goTo(tester, AppRoutes.money);
+      await tester.tap(
+        inRow(balanceRow('Jordan'), find.text('Cabin weekend')),
+        warnIfMissed: false,
+      );
+      await tester.tap(
+        inRow(balanceRow('Alex'), find.text('Pizza night')),
+        warnIfMissed: false,
+      );
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.money);
 
       await goTo(tester, AppRoutes.money);
       await tester.tap(onMoney(find.text('Groceries')));
@@ -199,25 +204,19 @@ void main() {
       expect(routerPath(tester), AppRoutes.newExpense());
     });
 
-    testWidgets('Nudge reminds them once and turns to Nudged', (tester) async {
+    testWidgets('Nudge opens Owed to you and sends nothing itself', (
+      tester,
+    ) async {
       final money = await pumpSam(tester);
       await tester.tap(inRow(balanceRow('Alex'), find.byType(NudgeButton)));
       await tester.pumpAndSettle();
-      expect(money.nudged, [alex.id]);
-      expect(
-        tester
-            .widget<NudgeButton>(
-              inRow(balanceRow('Alex'), find.byType(NudgeButton)),
-            )
-            .state,
-        NudgeButtonState.nudged,
-      );
+      expect(money.nudged, isEmpty);
+      expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.money, alex.id));
     });
 
-    testWidgets('someone nudged in the last 24 hours reads Nudged', (
-      tester,
-    ) async {
-      await pumpSam(
+    testWidgets('someone nudged in the last 24 hours reads Nudged, and it '
+        'still opens Owed to you, where Mark as paid is', (tester) async {
+      final money = await pumpSam(
         tester,
         seed: (money) {
           seedMvpMoney(money);
@@ -234,6 +233,10 @@ void main() {
             .state,
         NudgeButtonState.nudged,
       );
+      await tester.tap(inRow(balanceRow('Alex'), find.byType(NudgeButton)));
+      await tester.pumpAndSettle();
+      expect(money.nudged, isEmpty);
+      expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.money, alex.id));
     });
 
     testWidgets('offline, the banner shows and Pay and Nudge are off', (
@@ -256,6 +259,14 @@ void main() {
       );
       final nudge = inRow(balanceRow('Alex'), find.byType(NudgeButton));
       expect(tester.widget<NudgeButton>(nudge).onPressed, isNull);
+      // Off, so a tap on it, or on its row, goes nowhere.
+      await tester.tap(nudge, warnIfMissed: false);
+      await tester.tap(
+        inRow(balanceRow('Alex'), find.text('Pizza night')),
+        warnIfMissed: false,
+      );
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.money);
       expect(money.nudged, isEmpty);
 
       online.online = true;

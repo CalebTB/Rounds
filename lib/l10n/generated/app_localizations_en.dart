@@ -288,6 +288,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'It may have been deleted, or be for a group you’re not in any more.';
 
   @override
+  String get expenseScreenBackOwed => 'Owed to you';
+
+  @override
   String expenseScreenNotFoundBack(String screen) {
     return 'Back to $screen';
   }
@@ -380,6 +383,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String settleCaptionZelle(String amount, String name, String app) {
+    return 'Copy $name’s Zelle and send $amount from your bank app. Come back and mark it paid so $name knows. $app never touches the money.';
+  }
+
+  @override
   String settleCaptionNone(String name, String app) {
     return 'Pay $name your own way, then mark it paid so they know. $app never touches the money.';
   }
@@ -408,6 +416,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String settlePaidEventsMore(int count) {
     return '$count events';
   }
+
+  @override
+  String get settlePaidTickLabel => 'Done';
 
   @override
   String get settleDone => 'Done';
@@ -487,6 +498,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String owedNothingLine(String name) {
     return 'Nothing left for $name to pay you. It was marked paid already.';
   }
+
+  @override
+  String get memberMoneyOfflineDetail => 'Pay when you’re back';
 
   @override
   String get owedOfflineDetail => 'Nudge when you’re back';

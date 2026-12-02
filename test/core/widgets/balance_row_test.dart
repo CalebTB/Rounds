@@ -1,6 +1,7 @@
 // BalanceRow (MvpMoney's You owe and Owed to you rows): the face, the
 // name and what it is for, the amount in its colour, and an action that is
-// its own target, with the whole row tappable and no chevron; it holds at
+// the row's only target (a row with a button is not itself tappable), and
+// no chevron; it holds at
 // the smallest and largest phone and the largest text (Sprint 10).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +13,6 @@ import 'harness.dart';
 
 Widget row({
   bool owedToYou = false,
-  VoidCallback? onTap,
   VoidCallback? onAction,
   String amount = r'$18',
 }) => AppListGroup(
@@ -29,7 +29,6 @@ Widget row({
         tone: AppButtonTone.accent,
         onPressed: onAction ?? () {},
       ),
-      onTap: onTap ?? () {},
     ),
   ],
 );
@@ -44,21 +43,23 @@ void main() {
     expect(inkOf(tester, r'$18'), colors.mintInk);
   });
 
-  testWidgets('the whole row opens the balance and the action is its own '
+  testWidgets('the row is not tappable itself: its action is the only '
       'target; no chevron', (tester) async {
-    var opened = 0;
     var acted = 0;
-    await pumpComponent(
-      tester,
-      row(onTap: () => opened++, onAction: () => acted++),
-    );
-    await tester.tap(find.text('Cabin weekend'));
+    await pumpComponent(tester, row(onAction: () => acted++));
+    await tester.tap(find.text('Cabin weekend'), warnIfMissed: false);
     await tester.pumpAndSettle();
-    expect(opened, 1);
+    expect(acted, 0);
+    expect(
+      find.ancestor(
+        of: find.text('Cabin weekend'),
+        matching: find.byType(Pressable),
+      ),
+      findsNothing,
+    );
     await tester.tap(find.text('Pay').first);
     await tester.pumpAndSettle();
     expect(acted, 1);
-    expect(opened, 1);
     expect(find.byType(AppRowChevron), findsNothing);
   });
 

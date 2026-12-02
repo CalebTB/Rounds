@@ -135,7 +135,6 @@ class _MoneyBody extends ConsumerWidget {
                   me: me!,
                   online: online,
                   controller: scroll,
-                  onStale: () => ref.invalidate(moneyOverviewProvider),
                 ),
         );
       },

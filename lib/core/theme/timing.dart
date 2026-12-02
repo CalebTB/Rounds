@@ -72,3 +72,11 @@ abstract final class PushBannerTiming {
 abstract final class ChatTiming {
   static const Duration runBreak = Duration(minutes: 5);
 }
+
+/// How long a nudge lasts: the server takes one per person a day
+/// (`send_nudge` for an event's nudges, `send_balance_nudge` for money),
+/// and a nudged person reads "Nudged" until it has passed. The server's
+/// functions must say the same.
+abstract final class NudgeTiming {
+  static const Duration onceIn = Duration(hours: 24);
+}

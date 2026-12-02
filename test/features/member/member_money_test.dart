@@ -1,8 +1,9 @@
 // A member's pay links and the balance between you two (MvpMember,
 // MvpMemberNoPay; Sprint 10): "Pay Jordan" with Open and Copy, no amount
 // filled in; "Between you two" with Pay or Nudge, both ways at once, or
-// All square; Pay and the rows opening Settle up and Owed to you in Crew;
-// blocked; offline; loading, couldn't load, live, and Reduce Motion. On
+// All square; Pay opening Settle up and Nudge Owed to you in Crew, the
+// rows themselves opening nothing; blocked; offline, with the line that
+// says why; loading, couldn't load, live, and Reduce Motion. On
 // fake repositories through the real app.
 import 'dart:async';
 
@@ -119,9 +120,8 @@ void main() {
       expect(copied, 'jordan@example.com');
     });
 
-    testWidgets('Pay and the row open Settle up in Crew, keeping the tab bar', (
-      tester,
-    ) async {
+    testWidgets('Pay opens Settle up in Crew, keeping the tab bar; the row '
+        'itself opens nothing', (tester) async {
       final auth = FakeAuth.signedInAs(sam);
       final money = moneyForSam(auth);
       seedYouOweJordan(money);
@@ -146,15 +146,13 @@ void main() {
       );
       await tester.ensureVisible(words);
       await tester.pumpAndSettle();
-      await tester.tap(words);
+      await tester.tap(words, warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(routerPath(tester), AppRoutes.settleOn(AppRoutes.crew, jordan.id));
+      expect(routerPath(tester), AppRoutes.crewMember(jordan.id));
     });
 
-    testWidgets('owed both ways: both rows, nothing netted; the Owed row '
-        'opens Owed to you in Crew, and Nudge reminds them once', (
-      tester,
-    ) async {
+    testWidgets('owed both ways: both rows, nothing netted; Nudge opens Owed '
+        'to you in Crew and sends nothing itself', (tester) async {
       final auth = FakeAuth.signedInAs(sam);
       final money = moneyForSam(auth);
       seedYouOweJordan(money);
@@ -173,13 +171,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(nudge);
       await tester.pumpAndSettle();
-      expect(money.nudged, [jordan.id]);
-      expect(tester.widget<NudgeButton>(nudge).state, NudgeButtonState.nudged);
-
-      final words = inside(owes, find.text('Friendsgiving'));
-      await tester.tap(words);
-      await tester.pumpAndSettle();
+      expect(money.nudged, isEmpty);
       expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.crew, jordan.id));
+      expect(find.byType(AppTabBar), findsOneWidget);
     });
 
     testWidgets('blocked, their money shows as before (MvpMemberBlocked)', (
@@ -241,8 +235,8 @@ void main() {
   });
 
   group('offline', () {
-    testWidgets('Open, Copy, Pay and Nudge are off, and come back with the '
-        'connection', (tester) async {
+    testWidgets('Open, Copy, Pay and Nudge are off, a line says they need a '
+        'connection, and they come back with it', (tester) async {
       final auth = FakeAuth.signedInAs(sam);
       final money = moneyForSam(auth)..putPayLinks(jordan.id, jordanLinks);
       seedYouOweJordan(money);
@@ -268,6 +262,12 @@ void main() {
         expect(enabled(tester, button), isFalse);
       }
       expect(tester.widget<NudgeButton>(nudge).onPressed, isNull);
+      // The same one-line banner Settle up has, saying why.
+      expect(onMember(find.byType(OfflineBanner)), findsOneWidget);
+      expect(
+        onMember(find.text(strings.memberMoneyOfflineDetail)),
+        findsOneWidget,
+      );
 
       online.online = true;
       await tester.pumpAndSettle();
@@ -275,6 +275,7 @@ void main() {
         expect(enabled(tester, button), isTrue);
       }
       expect(tester.widget<NudgeButton>(nudge).onPressed, isNotNull);
+      expect(onMember(find.byType(OfflineBanner)), findsNothing);
     });
   });
 

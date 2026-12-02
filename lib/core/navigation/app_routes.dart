@@ -1,3 +1,5 @@
+import 'expense_back.dart';
+
 /// Every place's path, in one list. The tabs' order and icons are in
 /// `app_tabs.dart`.
 abstract final class AppRoutes {
@@ -236,9 +238,24 @@ abstract final class AppRoutes {
 
   /// A cost's Expense screen (MvpExpense), pushed inside the tab it was
   /// opened from: [money] (Activity), or [home] or [events] (the event
-  /// page's Costs card), keeping the tab bar.
-  static String expenseOn(String tabRoot, String expenseId) =>
-      '$tabRoot/$expenseSegment/$expenseId';
+  /// page's Costs card), keeping the tab bar. [back], when given, says
+  /// what its back button names, in the query ([expenseBackQuery]).
+  static String expenseOn(
+    String tabRoot,
+    String expenseId, {
+    ExpenseBack? back,
+  }) {
+    final path = '$tabRoot/$expenseSegment/$expenseId';
+    return back == null
+        ? path
+        : Uri(
+            path: path,
+            queryParameters: {expenseBackQuery: back.wire},
+          ).toString();
+  }
+
+  /// The query name of what an Expense screen's back names.
+  static const expenseBackQuery = 'back';
 
   /// The part of [expenseOn] after the tab, before the cost's id.
   static const expenseSegment = 'expense';

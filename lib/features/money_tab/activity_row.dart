@@ -6,9 +6,10 @@ import 'activity_chip.dart';
 import 'activity_end.dart';
 
 /// One cost in Activity (MvpMoney): the money icon on a `bg` tile, what it
-/// was for in `body-strong` (two lines at most, the board's one line
-/// wrapping at large text sizes), its event and whole amount in `footnote` and
-/// `text-muted` ("Friendsgiving · $96"), and the chip that says where you
+/// was for in `body-strong` (one line, then "…", as a row's title is),
+/// its event and whole amount in `footnote` and `text-muted`
+/// ("Friendsgiving · $96", wrapping in full at large text sizes, so the
+/// amount is never cut), and the chip that says where you
 /// stand with it (`ActivityEnd`). `space-2` by `space-4` padding, `space-3`
 /// between its parts, at least `row-min` tall, with the group's hairline
 /// above it.
@@ -40,16 +41,16 @@ class ActivityRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Someone's words, up to 60 characters: two lines at most, then
-        // "…"; a word too wide for its line shrinks rather than break.
-        OneWordFits(
+        // Someone's words, up to 60 characters: one line, then "…"
+        // (ListRow README); a word too wide for its line shrinks rather
+        // than break (`OneLineText`).
+        OneLineText(
           note,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
           style: AppTextStyles.bodyStrong.copyWith(color: c.text),
         ),
-        // The event and the amount wrap in full at large text sizes; an
-        // event's name too wide for its line shrinks rather than break.
+        // The event and the amount wrap in full at large text sizes, so
+        // the amount is never cut; an event's name too wide for its line
+        // shrinks rather than break.
         OneWordFits(
           detail,
           style: AppTextStyles.footnote.copyWith(color: c.textMuted),

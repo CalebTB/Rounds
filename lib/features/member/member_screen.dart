@@ -113,92 +113,97 @@ class MemberScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: _live(
-        pair != null,
-        LoadView(
-          hasContent: hasContent,
-          failed: failed,
-          // Once something failed, only its own retry counts as working.
-          working: failed
-              ? (crewFailed && crew.isLoading) ||
-                    (blockFailed && blockRead!.isLoading) ||
-                    (failedRead(overview) && overview!.isLoading) ||
-                    (failedRead(links) && links!.isLoading)
-              : (crew?.isLoading ?? true) ||
-                    (blockRead?.isLoading ?? false) ||
-                    (overview?.isLoading ?? false) ||
-                    (links?.isLoading ?? false),
-          onRefresh: groupId == null
-              ? null
-              : () => _refresh(ref, groupId, pair),
-          content: (context) {
-            if (member == null) {
-              return AppCenteredBody(
-                child: EmptyState(
-                  title: strings.memberGoneTitle,
-                  message: strings.memberGoneMessage,
+      // Offline, a line says why Open, Copy, Pay and Nudge are off, as
+      // Settle up's does (OfflineBanner README).
+      body: OfflineStrip(
+        offline: pair != null && !online,
+        waiting: strings.memberMoneyOfflineDetail,
+        child: _live(
+          pair != null,
+          LoadView(
+            hasContent: hasContent,
+            failed: failed,
+            // Once something failed, only its own retry counts as working.
+            working: failed
+                ? (crewFailed && crew.isLoading) ||
+                      (blockFailed && blockRead!.isLoading) ||
+                      (failedRead(overview) && overview!.isLoading) ||
+                      (failedRead(links) && links!.isLoading)
+                : (crew?.isLoading ?? true) ||
+                      (blockRead?.isLoading ?? false) ||
+                      (overview?.isLoading ?? false) ||
+                      (links?.isLoading ?? false),
+            onRefresh: groupId == null
+                ? null
+                : () => _refresh(ref, groupId, pair),
+            content: (context) {
+              if (member == null) {
+                return AppCenteredBody(
+                  child: EmptyState(
+                    title: strings.memberGoneTitle,
+                    message: strings.memberGoneMessage,
+                  ),
+                );
+              }
+              final zone = ref.read(phoneTimeZoneProvider);
+              final today = PhoneToday.of(ref.read(clockProvider), zone).day;
+              return MemberPage(
+                member: member,
+                groupName: group!.name,
+                next: NextBirthday.of(
+                  month: member.birthMonth,
+                  day: member.birthDay,
+                  today: today,
+                ),
+                today: today,
+                money: pair == null
+                    ? null
+                    : MemberMoney(
+                        personId: personId,
+                        name: member.firstName,
+                        links: links!.requireValue,
+                        overview: overview!.requireValue,
+                        crew: group,
+                        online: online,
+                      ),
+                blocked: blocked,
+                unblocking: block?.sending ?? false,
+                onUnblock: () => unawaited(
+                  unblockMember(
+                    context,
+                    pair: pair!,
+                    name: member.firstName,
+                    toasts: ToastHost.maybeOf(context),
+                  ),
                 ),
               );
-            }
-            final zone = ref.read(phoneTimeZoneProvider);
-            final today = PhoneToday.of(ref.read(clockProvider), zone).day;
-            return MemberPage(
-              member: member,
-              groupName: group!.name,
-              next: NextBirthday.of(
-                month: member.birthMonth,
-                day: member.birthDay,
-                today: today,
-              ),
-              today: today,
-              money: pair == null
-                  ? null
-                  : MemberMoney(
-                      personId: personId,
-                      name: member.firstName,
-                      links: links!.requireValue,
-                      overview: overview!.requireValue,
-                      crew: group,
-                      online: online,
-                      onStale: () => ref.invalidate(moneyOverviewProvider),
-                    ),
-              blocked: blocked,
-              unblocking: block?.sending ?? false,
-              onUnblock: () => unawaited(
-                unblockMember(
-                  context,
-                  pair: pair!,
-                  name: member.firstName,
-                  toasts: ToastHost.maybeOf(context),
+            },
+            loading: (context) => MemberSkeleton(money: pair != null),
+            failure: (context, {required onRetry, required retrying}) =>
+                AppCenteredBody(
+                  child: ErrorState(
+                    title: strings.memberLoadFailedTitle,
+                    message: strings.memberLoadFailedMessage,
+                    retrying: retrying,
+                    onRetry: onRetry,
+                  ),
                 ),
-              ),
-            );
-          },
-          loading: (context) => MemberSkeleton(money: pair != null),
-          failure: (context, {required onRetry, required retrying}) =>
-              AppCenteredBody(
-                child: ErrorState(
-                  title: strings.memberLoadFailedTitle,
-                  message: strings.memberLoadFailedMessage,
-                  retrying: retrying,
-                  onRetry: onRetry,
-                ),
-              ),
-          // Whatever isn't here yet: what failed, or what ran too long.
-          onRetry: () {
-            if (groupId != null && !(crew?.hasValue ?? false)) {
-              ref.invalidate(crewGroupProvider(groupId));
-            }
-            if (pair != null && !(blockRead?.hasValue ?? false)) {
-              ref.invalidate(isBlockedProvider(pair));
-            }
-            if (pair != null && !(overview?.hasValue ?? false)) {
-              ref.invalidate(moneyOverviewProvider);
-            }
-            if (pair != null && !(links?.hasValue ?? false)) {
-              ref.invalidate(payLinksProvider(personId));
-            }
-          },
+            // Whatever isn't here yet: what failed, or what ran too long.
+            onRetry: () {
+              if (groupId != null && !(crew?.hasValue ?? false)) {
+                ref.invalidate(crewGroupProvider(groupId));
+              }
+              if (pair != null && !(blockRead?.hasValue ?? false)) {
+                ref.invalidate(isBlockedProvider(pair));
+              }
+              if (pair != null && !(overview?.hasValue ?? false)) {
+                ref.invalidate(moneyOverviewProvider);
+              }
+              if (pair != null && !(links?.hasValue ?? false)) {
+                ref.invalidate(payLinksProvider(personId));
+              }
+            },
+          ),
         ),
       ),
     );

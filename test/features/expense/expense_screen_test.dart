@@ -1,9 +1,11 @@
 // The Expense screen (MvpExpense, MvpExpenseMine): who is in and who has
 // paid; the payer's Nudge and lock line; the payer's Edit while nobody
-// has paid; back to where it came from; not found, couldn't load, offline
+// has paid; Nudge opening Owed to you in the same tab; back naming where
+// it goes; not found, couldn't load, offline
 // and live (Sprint 10).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/navigation/expense_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/expense/expense_screen.dart';
 import 'package:rounds/features/money/balance_side.dart';
@@ -57,13 +59,14 @@ Future<HeldMoney> openExpense(
   String id, {
   required void Function(HeldMoney money) seed,
   String tabRoot = AppRoutes.money,
+  ExpenseBack? back,
   FakeOnlineStatus? online,
 }) async {
   final auth = FakeAuth.signedInAs(sam);
   final money = moneyFor(() => auth.current?.id);
   seed(money);
   await pumpApp(tester, auth: auth, money: money, online: online);
-  await goTo(tester, AppRoutes.expenseOn(tabRoot, id));
+  await goTo(tester, AppRoutes.expenseOn(tabRoot, id, back: back));
   return money;
 }
 
@@ -135,9 +138,42 @@ void main() {
         'groceries',
         seed: seedGroceries,
         tabRoot: AppRoutes.events,
+        back: ExpenseBack.event,
       );
       expect(onExpense(find.text('Friendsgiving')), findsOneWidget);
       expect(onExpense(find.text(strings.tabMoney)), findsNothing);
+    });
+
+    testWidgets('opened in Home from the bell or a push, back reads Home', (
+      tester,
+    ) async {
+      await openExpense(
+        tester,
+        'groceries',
+        seed: seedGroceries,
+        tabRoot: AppRoutes.home,
+      );
+      expect(onExpense(find.text(strings.tabHome)), findsOneWidget);
+      // The event's title is only the detail line, not the back button.
+      expect(
+        tester.widget<AppTopBar>(onExpense(find.byType(AppTopBar))).title,
+        strings.tabHome,
+      );
+    });
+
+    testWidgets('opened from Owed to you, back reads "Owed to you"', (
+      tester,
+    ) async {
+      await openExpense(
+        tester,
+        'groceries',
+        seed: seedGroceries,
+        back: ExpenseBack.owed,
+      );
+      expect(
+        tester.widget<AppTopBar>(onExpense(find.byType(AppTopBar))).title,
+        strings.expenseScreenBackOwed,
+      );
     });
   });
 
@@ -176,9 +212,26 @@ void main() {
       );
       expect(find.bySemanticsLabel(strings.expenseScreenEdit), findsNothing);
 
+      // Nudge opens Owed to you with them, in the same tab; it sends
+      // nothing itself.
       await tester.tap(inRow(caseyRow, find.byType(NudgeButton)));
       await tester.pumpAndSettle();
-      expect(money.nudged, [casey.id]);
+      expect(money.nudged, isEmpty);
+      expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.money, casey.id));
+    });
+
+    testWidgets('in Events, Nudge opens Owed to you in Events', (tester) async {
+      await openExpense(
+        tester,
+        'pizza',
+        seed: seedPizza,
+        tabRoot: AppRoutes.events,
+        back: ExpenseBack.event,
+      );
+      await tester.tap(inRow(personRow('Casey'), find.byType(NudgeButton)));
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.events, casey.id));
+      expect(find.byType(AppTabBar), findsOneWidget);
     });
 
     testWidgets('offline, Nudge is off', (tester) async {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/generated/app_localizations.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 
@@ -113,25 +114,30 @@ class _PaidMeetState extends State<PaidMeet>
   Widget build(BuildContext context) {
     final c = context.colors;
     const lg = AppSizes.avatarLg;
-    return ExcludeSemantics(
-      child: SizedBox(
-        width: lg * 3,
-        height: lg,
-        child: AnimatedBuilder(
-          animation: _meet,
-          builder: (context, _) {
-            final apart = lg * (1 - _glide.value);
-            final shown = _meet.isCompleted ? 0.0 : _shown.value;
-            return Stack(
-              alignment: Alignment.center,
-              clipBehavior: Clip.none,
-              children: [
-                _circle(c.plum, -apart, shown),
-                _circle(c.coral, apart, shown),
-                Transform.scale(scale: _pop.value, child: _tick(c)),
-              ],
-            );
-          },
+    // Heard as one picture, "Done", as Motion 6's board labels it.
+    return Semantics(
+      image: true,
+      label: AppLocalizations.of(context).settlePaidTickLabel,
+      child: ExcludeSemantics(
+        child: SizedBox(
+          width: lg * 3,
+          height: lg,
+          child: AnimatedBuilder(
+            animation: _meet,
+            builder: (context, _) {
+              final apart = lg * (1 - _glide.value);
+              final shown = _meet.isCompleted ? 0.0 : _shown.value;
+              return Stack(
+                alignment: Alignment.center,
+                clipBehavior: Clip.none,
+                children: [
+                  _circle(c.plum, -apart, shown),
+                  _circle(c.coral, apart, shown),
+                  Transform.scale(scale: _pop.value, child: _tick(c)),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

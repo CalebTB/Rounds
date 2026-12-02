@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/clock/clock.dart';
+import '../../core/theme/timing.dart';
 import 'nudge_failure.dart';
 import 'nudge_kind.dart';
 import 'nudge_repository.dart';
@@ -9,9 +10,9 @@ import 'nudge_repository.dart';
 /// from `nudges`, whose access rules give the caller only the rows they
 /// sent, while they are an active member of the event's group.
 ///
-/// "Lately" is the server's 24 hours, counted back from [_clock]'s now.
-/// Every request's error is read by its SQLSTATE alone
-/// (`nudgeProblemForCode`).
+/// "Lately" is the server's one nudge a day (`NudgeTiming.onceIn`),
+/// counted back from [_clock]'s now. Every request's error is read by its
+/// SQLSTATE alone (`nudgeProblemForCode`).
 class SupabaseNudgeRepository implements NudgeRepository {
   SupabaseNudgeRepository(this._client, this._clock);
 
@@ -19,9 +20,6 @@ class SupabaseNudgeRepository implements NudgeRepository {
   final Clock _clock;
 
   static const _nudges = 'nudges';
-
-  /// The server's rule: one nudge per person, kind and event in this long.
-  static const window = Duration(hours: 24);
 
   @override
   Future<void> send(String eventId, String personId, NudgeKind kind) => _call(
@@ -38,7 +36,7 @@ class SupabaseNudgeRepository implements NudgeRepository {
   @override
   Future<Set<String>> nudgedRecently(String eventId, NudgeKind kind) =>
       _call(() async {
-        final since = _clock.now().subtract(window).toUtc();
+        final since = _clock.now().subtract(NudgeTiming.onceIn).toUtc();
         final rows = await _client
             .from(_nudges)
             .select('to_user')

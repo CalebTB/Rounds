@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/auth_providers.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/expense_back.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/widgets/widgets.dart';
@@ -20,8 +21,10 @@ import 'live_expense.dart';
 
 /// One cost (MvpExpense, MvpExpenseMine): who is in and who has paid,
 /// pushed inside the tab it was opened from, keeping the tab bar. Back
-/// reads where it came from: "Money" from Activity, or the event's title
-/// from the event page's Costs card (MvpExpense's "‹ Friendsgiving").
+/// names where it goes ([back]): the event's title from the event page's
+/// Costs card (MvpExpense's "‹ Friendsgiving"), "Owed to you" from Owed
+/// to you, and otherwise the tab: "Money" from Activity, "Home" from the
+/// bell or a push.
 ///
 /// Its payer, while nobody else has paid, has the pencil in the top bar,
 /// opening the form to change or delete it (`AppRoutes.editExpense`); no
@@ -34,9 +37,13 @@ import 'live_expense.dart';
 /// heard live (`liveExpenseProvider`, `WhileShown`), so a share marked paid
 /// turns to Paid, and a deleted cost says so, without a pull down.
 class ExpenseScreen extends ConsumerWidget {
-  const ExpenseScreen({super.key, required this.expenseId});
+  const ExpenseScreen({super.key, required this.expenseId, this.back});
 
   final String expenseId;
+
+  /// What it was opened from, when back names something other than the
+  /// tab.
+  final ExpenseBack? back;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -54,9 +61,11 @@ class ExpenseScreen extends ConsumerWidget {
       AppRoutes.events => strings.tabEvents,
       _ => strings.tabMoney,
     };
-    final backTitle = root == AppRoutes.money
-        ? tabTitle
-        : expense.value?.eventTitle ?? tabTitle;
+    final backTitle = switch (this.back) {
+      ExpenseBack.event => expense.value?.eventTitle ?? tabTitle,
+      ExpenseBack.owed => strings.expenseScreenBackOwed,
+      null => tabTitle,
+    };
     final expenseFailed = expense.hasError && !expense.hasValue || gone;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = expenseFailed || crewFailed;
@@ -69,11 +78,6 @@ class ExpenseScreen extends ConsumerWidget {
       } else {
         context.go(root);
       }
-    }
-
-    void stale() {
-      ref.invalidate(expenseProvider(expenseId));
-      ref.invalidate(moneyOverviewProvider);
     }
 
     return WhileShown(
@@ -109,7 +113,7 @@ class ExpenseScreen extends ConsumerWidget {
             crew: crew!.requireValue,
             me: me!,
             nudgedAt: (id) => balances?.balanceWith(id)?.nudgedAt,
-            onStale: stale,
+            tabRoot: root,
           ),
           loading: (context) => const ExpenseSkeleton(),
           failure: (context, {required onRetry, required retrying}) =>

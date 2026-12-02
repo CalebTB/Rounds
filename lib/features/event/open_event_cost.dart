@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/expense_back.dart';
 import '../money/money_providers.dart';
 import 'event_tab.dart';
 
@@ -16,8 +17,12 @@ Future<void> openEventCost(
   required String expenseId,
 }) async {
   final container = ProviderScope.containerOf(context, listen: false);
-  await GoRouter.of(
-    context,
-  ).push<void>(AppRoutes.expenseOn(EventTab.of(context).root, expenseId));
+  await GoRouter.of(context).push<void>(
+    AppRoutes.expenseOn(
+      EventTab.of(context).root,
+      expenseId,
+      back: ExpenseBack.event,
+    ),
+  );
   container.invalidate(eventCostsProvider(eventId));
 }

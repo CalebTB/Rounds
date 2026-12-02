@@ -1,15 +1,12 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/links/link_opener.dart';
-import '../../core/links/link_providers.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'money_words.dart';
+import 'pay_link_actions.dart';
 import 'pay_links.dart';
 
 /// One person's pay links (MvpSettle's "Pay Jordan with"): Venmo and Cash
@@ -17,12 +14,9 @@ import 'pay_links.dart';
 /// group under [label]. With none, one line says so in their place
 /// (MvpMemberNoPay: "No pay links yet").
 ///
-/// Open opens the link through `LinkOpener`, with [amountCents] and [note]
-/// filled in when there is an amount (Caleb, Dec 1, decision 7); a link the
-/// phone couldn't open says so in a problem toast with Retry. Copy puts the
-/// Zelle handle on the phone's clipboard with a light haptic and shows the
-/// toast (MvpSettleZelle: "Copied. Send Jordan $18 from your bank app.";
-/// without an amount, "Copied").
+/// Open opens the link, with [amountCents] and [note] filled in when there
+/// is an amount (`openPayLink`, `PayLinkTargets`); Copy copies the Zelle
+/// handle and says so in a toast (`copyZelle`).
 ///
 /// With [enabled] false, as while offline, Open and Copy show their
 /// disabled look and can't be tapped.
@@ -74,7 +68,12 @@ class PayLinksCard extends ConsumerWidget {
             handle: venmo,
             action: strings.settlePayOpen,
             onTap: enabled
-                ? () => _open(context, ref, strings.settlePayVenmo, _venmo)
+                ? () => openPayLink(
+                    context,
+                    ref,
+                    strings.settlePayVenmo,
+                    links.venmoOpenLink(amountCents, note),
+                  )
                 : null,
           ),
         if (cashApp != null)
@@ -84,7 +83,12 @@ class PayLinksCard extends ConsumerWidget {
             handle: cashApp,
             action: strings.settlePayOpen,
             onTap: enabled
-                ? () => _open(context, ref, strings.settlePayCashApp, _cashApp)
+                ? () => openPayLink(
+                    context,
+                    ref,
+                    strings.settlePayCashApp,
+                    links.cashAppOpenLink(amountCents),
+                  )
                 : null,
           ),
         if (zelle != null)
@@ -93,74 +97,19 @@ class PayLinksCard extends ConsumerWidget {
             title: strings.settlePayZelle,
             handle: zelle,
             action: strings.settlePayCopy,
-            onTap: enabled ? () => _copy(context, zelle) : null,
+            onTap: enabled
+                ? () => unawaited(
+                    copyZelle(
+                      context,
+                      name: name,
+                      handle: zelle,
+                      amountCents: amountCents,
+                    ),
+                  )
+                : null,
           ),
       ],
     );
-  }
-
-  Uri? _venmo() {
-    final cents = amountCents;
-    final handle = links.venmo;
-    if (cents != null) return links.venmoPayLink(cents, note);
-    return handle == null ? null : Uri.https('venmo.com', '/u/$handle');
-  }
-
-  Uri? _cashApp() {
-    final cents = amountCents;
-    final tag = links.cashApp;
-    if (cents != null) return links.cashAppPayLink(cents);
-    return tag == null ? null : Uri.https('cash.app', '/\$$tag');
-  }
-
-  void _open(
-    BuildContext context,
-    WidgetRef ref,
-    String payApp,
-    Uri? Function() link,
-  ) {
-    final uri = link();
-    if (uri == null) return;
-    unawaited(
-      _openOnce(
-        ref.read(linkOpenerProvider),
-        uri,
-        ToastHost.maybeOf(context),
-        AppLocalizations.of(context).settlePayOpenFailed(payApp),
-      ),
-    );
-  }
-
-  /// Opens [uri]; when the phone couldn't, [failed] shows in a problem
-  /// toast whose Retry opens it again.
-  static Future<void> _openOnce(
-    LinkOpener opener,
-    Uri uri,
-    ToastController? toasts,
-    String failed,
-  ) async {
-    if (await opener.open(uri)) return;
-    toasts?.show(
-      AppToastMessage.problem(
-        failed,
-        onRetry: () {
-          toasts.hide();
-          unawaited(_openOnce(opener, uri, toasts, failed));
-        },
-      ),
-    );
-  }
-
-  Future<void> _copy(BuildContext context, String handle) async {
-    final strings = AppLocalizations.of(context);
-    final toasts = ToastHost.maybeOf(context);
-    final cents = amountCents;
-    final message = cents == null
-        ? strings.settleZelleCopiedPlain
-        : strings.settleZelleCopied(name, strings.amount(cents));
-    await Clipboard.setData(ClipboardData(text: handle));
-    unawaited(HapticFeedback.lightImpact());
-    toasts?.show(AppToastMessage.confirm(message));
   }
 }
 

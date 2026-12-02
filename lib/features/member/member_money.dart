@@ -23,7 +23,8 @@ import 'member_square_row.dart';
 ///   Settle up and Owed to you inside the Crew tab; or, with nothing owed
 ///   either way, "All square" (`MemberSquareRow`).
 ///
-/// Offline ([online] false), Open, Copy, Pay and Nudge are off.
+/// Offline ([online] false), Open, Copy, Pay and Nudge are off, and the
+/// profile's offline banner says why (`OfflineStrip`).
 class MemberMoney extends StatelessWidget {
   const MemberMoney({
     super.key,
@@ -33,7 +34,6 @@ class MemberMoney extends StatelessWidget {
     required this.overview,
     required this.crew,
     required this.online,
-    required this.onStale,
   });
 
   final String personId;
@@ -48,9 +48,6 @@ class MemberMoney extends StatelessWidget {
   /// The group, for their face's colour.
   final CrewGroup crew;
   final bool online;
-
-  /// Reads the money again, when a nudge finds it out of date.
-  final VoidCallback onStale;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +83,6 @@ class MemberMoney extends StatelessWidget {
                         overview: overview,
                         crew: crew,
                         tabRoot: AppRoutes.crew,
-                        onStale: onStale,
                       ),
                   ],
                 ),
