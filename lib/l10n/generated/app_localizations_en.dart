@@ -263,6 +263,208 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String settleYouOwe(String name) {
+    return 'You owe $name';
+  }
+
+  @override
+  String settleItemLine(int count, String event, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$event · $total split $count ways',
+      one: '$event · $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settlePayWith(String name) {
+    return 'Pay $name with';
+  }
+
+  @override
+  String get settlePayVenmo => 'Venmo';
+
+  @override
+  String get settlePayCashApp => 'Cash App';
+
+  @override
+  String get settlePayZelle => 'Zelle';
+
+  @override
+  String get settlePayVenmoMark => 'V';
+
+  @override
+  String get settlePayCashAppMark => '\$';
+
+  @override
+  String get settlePayZelleMark => 'Z';
+
+  @override
+  String get settlePayOpen => 'Open';
+
+  @override
+  String get settlePayCopy => 'Copy';
+
+  @override
+  String settlePayOpenFailed(String payApp) {
+    return 'Couldn’t open $payApp. Try again.';
+  }
+
+  @override
+  String get settleNoPayLinks => 'No pay links yet';
+
+  @override
+  String settleNoPayLinksDetail(String name) {
+    return '$name can add them in their profile.';
+  }
+
+  @override
+  String settleZelleCopied(String name, String amount) {
+    return 'Copied. Send $name $amount from your bank app.';
+  }
+
+  @override
+  String get settleZelleCopiedPlain => 'Copied';
+
+  @override
+  String get settleMarkPaid => 'Mark as paid';
+
+  @override
+  String get settleMarkingPaid => 'Marking as paid';
+
+  @override
+  String settleCaptionBoth(String amount, String name, String app) {
+    return 'Venmo and Cash App open with $amount filled in. Come back and mark it paid so $name knows. $app never touches the money.';
+  }
+
+  @override
+  String settleCaptionOne(
+    String payApp,
+    String amount,
+    String name,
+    String app,
+  ) {
+    return '$payApp opens with $amount filled in. Come back and mark it paid so $name knows. $app never touches the money.';
+  }
+
+  @override
+  String settleCaptionNone(String name, String app) {
+    return 'Pay $name your own way, then mark it paid so they know. $app never touches the money.';
+  }
+
+  @override
+  String settlePaidTitle(String name) {
+    return 'You and $name are all square';
+  }
+
+  @override
+  String settlePaidStillOwedTitle(String name) {
+    return 'You don’t owe $name anything now';
+  }
+
+  @override
+  String settlePaidLine(String amount, String events, String name) {
+    return '$amount for $events, marked paid just now. $name has been told.';
+  }
+
+  @override
+  String settlePaidEventsTwo(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String settlePaidEventsMore(int count) {
+    return '$count events';
+  }
+
+  @override
+  String get settleDone => 'Done';
+
+  @override
+  String get settleUndo => 'Undo';
+
+  @override
+  String get settleUndoing => 'Undoing';
+
+  @override
+  String settleNothingLine(String name) {
+    return 'Nothing left to pay $name. It was marked paid already.';
+  }
+
+  @override
+  String get settleMarkFailed =>
+      'Couldn’t mark it paid. Check your connection and try again.';
+
+  @override
+  String get settleUndoFailed =>
+      'Couldn’t undo. Check your connection and try again.';
+
+  @override
+  String get settleOfflineDetail => 'Pay when you’re back';
+
+  @override
+  String get settleLoadFailedTitle => 'Couldn’t load what you owe';
+
+  @override
+  String get settleLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String settlePayNoteJoin(String first, String rest) {
+    return '$first, $rest';
+  }
+
+  @override
+  String owedOwesYou(String name) {
+    return '$name owes you';
+  }
+
+  @override
+  String owedNudge(String name) {
+    return 'Nudge $name';
+  }
+
+  @override
+  String owedNudging(String name) {
+    return 'Nudging $name';
+  }
+
+  @override
+  String get owedNudgedToday => 'Nudged today';
+
+  @override
+  String owedNudgeSent(String name) {
+    return 'Nudge sent to $name';
+  }
+
+  @override
+  String owedCaption(String name) {
+    return 'A nudge sends $name one reminder. You can nudge again tomorrow. Mark it paid if $name already paid you.';
+  }
+
+  @override
+  String owedPaidTitleStillOwed(String name) {
+    return '$name doesn’t owe you anything now';
+  }
+
+  @override
+  String owedPaidLine(String amount, String name, String events) {
+    return '$amount from $name for $events, marked paid just now. $name has been told.';
+  }
+
+  @override
+  String owedNothingLine(String name) {
+    return 'Nothing left for $name to pay you. It was marked paid already.';
+  }
+
+  @override
+  String get owedOfflineDetail => 'Nudge when you’re back';
+
+  @override
+  String get owedLoadFailedTitle => 'Couldn’t load what you’re owed';
+
+  @override
   String get homeEmptyTitle => 'Nothing here yet';
 
   @override
