@@ -1,7 +1,8 @@
 // The chat on a past event's page (MvpEventPast; Sprint 9): until the
-// server clears it, 7 days after the event, the chat's own countdown and
-// the Chat card, which still opens it; then the board's note that it was
-// cleared, and no card. Today is noon on Sat, Nov 28 in Central.
+// server clears it, 7 days after the event, just the Chat card, which
+// still opens it, with no countdown (Caleb, Dec 2: the chat's own notice
+// says it); then the board's note that it was cleared, and no card.
+// Today is noon on Sat, Nov 28 in Central.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
@@ -28,16 +29,18 @@ import 'event_test_kit.dart';
 }
 
 void main() {
-  testWidgets('three days after the event the chat counts down, and its card '
-      'opens it', (tester) async {
+  testWidgets('three days after the event the Chat card shows alone, with '
+      'no countdown, and opens the chat', (tester) async {
     final (world, id) = pastAt(const CalendarDay(2026, 11, 25));
     world.chat.addText(id, authorId: sam.id, body: 'Thanks for coming!');
     await world.pump(tester);
     await openEvent(tester, id);
 
     expect(onEvent(find.byType(PastEventPage)), findsOneWidget);
-    // Nov 25 and 7 days is Dec 2: 4 days from today.
-    expect(onEvent(find.text(strings.chatClearsIn(4))), findsOneWidget);
+    // Nov 25 and 7 days is Dec 2: 4 days from today, which the chat's own
+    // notice says, not the page.
+    expect(onEvent(find.text(strings.chatClearsIn(4))), findsNothing);
+    expect(onEvent(find.textContaining('Chat clears')), findsNothing);
     expect(
       onEvent(find.text(strings.chatCardLast('Sam', 'Thanks for coming!'))),
       findsOneWidget,
@@ -50,12 +53,13 @@ void main() {
     expect(tester.widget<ChatScreen>(find.byType(ChatScreen)).eventId, id);
   });
 
-  testWidgets('on its last day it clears today', (tester) async {
+  testWidgets('on its last day the card still shows alone', (tester) async {
     final (world, id) = pastAt(const CalendarDay(2026, 11, 21));
     await world.pump(tester);
     await openEvent(tester, id);
 
-    expect(onEvent(find.text(strings.chatClearsIn(0))), findsOneWidget);
+    expect(onEvent(find.text(strings.chatClearsIn(0))), findsNothing);
+    expect(onEvent(find.textContaining('was cleared')), findsNothing);
     expect(onEvent(find.byType(EventChatCard)), findsOneWidget);
   });
 

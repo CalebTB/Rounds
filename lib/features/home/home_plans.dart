@@ -29,7 +29,8 @@ import 'up_next_card.dart';
 /// - then the soonest upcoming event that isn't cancelled as Up next
 ///   (MvpHome; `upNextOf`), and the next events under Coming up
 ///   (`comingUpOf`), date polls still picking a day first, with the
-///   group's next birthday, yours included, among them by its day. With
+///   group's next birthday, yours included, among them by its day when it
+///   is within 30 days (`birthdaysSoon`, Caleb, Dec 2). With
 ///   only polls there is no Up next, and Coming up holds them (Sprint 7,
 ///   decision 2). Balances come later (Sprint 10);
 /// - and once every event is over, the Events tab's "No plans yet" with
@@ -73,12 +74,8 @@ class HomePlans extends ConsumerWidget {
         // copy that fades as it grows into its page.
         final today = PhoneToday.of(ref.watch(clockProvider), zone).day;
         final comingUp = comingUpOf(upcoming, soonest);
-        final birthdays = upcomingBirthdays(
-          group.members,
-          today: today,
-          count: 1,
-        );
-        final birthday = birthdays.isEmpty ? null : birthdays.first;
+        // Only a birthday within the month shows (`birthdaySoonDays`).
+        final birthday = birthdaysSoon(group.members, today: today).firstOrNull;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
