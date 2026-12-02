@@ -42,7 +42,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 2. **Real phones:** with everything on live, run Sprint 9's steps 1 to 4 and 6, and the earlier sprints' steps still waiting (Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8).
 3. **Pushes for real:**
    - add `FIREBASE_APP_ID_ANDROID` to the `.env*.json` files, and try an Android phone;
-   - run Sprint 6's Part B, Sprint 7's step 3, Sprint 8's step 7 and Sprint 9's step 5 (mute is left; tapping a push opened the chat on Dec 2).
+   - run Sprint 6's Part B, Sprint 7's step 3, Sprint 8's step 7 and Sprint 9's step 5 on Android (on iPhone it passed on Dec 2: a push, a tap that opens the chat, and mute).
 
    The Firebase project, the Apple key and `send-push`'s deploy were done on Dec 2, and an iPhone has received a chat push.
 
