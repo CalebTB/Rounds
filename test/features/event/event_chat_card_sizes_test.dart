@@ -1,4 +1,4 @@
-// The Chat card and the past event's chat note hold on the smallest, an
+// The Chat card and the past event's cleared note hold on the smallest, an
 // everyday and the largest phone, at 1x, 2x and 3.1x text (decision 28):
 // the heading and the count whole, the last message on its one line
 // ending in "…", the notes whole, and no word broken.
@@ -76,8 +76,8 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('the past event\'s countdown and cleared note: nothing is '
-          'clipped $where', (tester) async {
+      testWidgets('the past event\'s card before the clear and its note '
+          'after: nothing is clipped $where', (tester) async {
         final world = EventWorld(alex);
         StartsAt noonOn(int day) => StartsAt(
           zone.momentAt(CalendarDay(2026, 11, day), const ClockTime(12, 0)),
@@ -93,11 +93,7 @@ void main() {
         await world.pump(tester, phone: phone, textScale: scale);
 
         await openEvent(tester, counting);
-        await expectReachable(
-          tester,
-          onEvent(find.text(strings.chatClearsIn(4))),
-          tappable: false,
-        );
+        expect(onEvent(find.text(strings.chatClearsIn(4))), findsNothing);
         await expectReachable(tester, onEvent(find.byType(EventChatCard)));
         await expectReachable(
           tester,

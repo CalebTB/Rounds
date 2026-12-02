@@ -17,10 +17,10 @@ import 'event_chat_card.dart';
 /// `text-muted`, `space-1` in from the sides: "The chat was cleared on Oct
 /// 24, 7 days after the event. Here's what's kept.", with the year for a
 /// day in an earlier year. Until then the chat is still open (build notes,
-/// set 5: "After the event it counts down and the chat stays open"), so
-/// the note counts down in the same place and words as the chat's own
-/// notice ("Chat clears in 5 days", MvpChatAfter), with the Chat card
-/// `space-3` under it. No board draws the past page before the clear.
+/// set 5), and the page shows just the Chat card. The countdown ("Chat
+/// clears in 5 days", MvpChatAfter) is the chat's own notice, not the
+/// page's (Caleb, Dec 2, Sprint 9's phone finding 6, reversing decision
+/// 25). No board draws the past page before the clear.
 ///
 /// How many days it keeps comes from `app_config` (`chatLimitsProvider`).
 /// While that loads nothing shows, so the page never shows the card and
@@ -42,7 +42,7 @@ class PastEventChat extends ConsumerWidget {
           );
   }
 
-  /// The note, the card, or both; null while the chat's settings load.
+  /// The cleared note or the card; null while the chat's settings load.
   Widget? _chat(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final limits = ref.watch(chatLimitsProvider);
@@ -68,15 +68,7 @@ class PastEventChat extends ConsumerWidget {
             : strings.pastEventChatClearedOfYear(day, keepDays),
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.space3,
-      children: [
-        _Note(strings.chatClearsIn(clearing.daysLeft)),
-        EventChatCard(eventId: event.id),
-      ],
-    );
+    return EventChatCard(eventId: event.id);
   }
 }
 
