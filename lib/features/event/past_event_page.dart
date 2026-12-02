@@ -96,10 +96,9 @@ class PastEventPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _WentStat(count: view.goingCount),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.space3),
-                      child: PastEventChat(event: view.event),
-                    ),
+                    // Its own space-3 above, so nothing stands there
+                    // while the chat's settings load.
+                    PastEventChat(event: view.event),
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.space3),
                       child: WhoCameCard(view: view),

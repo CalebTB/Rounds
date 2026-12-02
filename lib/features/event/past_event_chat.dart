@@ -33,13 +33,22 @@ class PastEventChat extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final chat = _chat(context, ref);
+    return chat == null
+        ? const SizedBox.shrink()
+        : Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.space3),
+            child: chat,
+          );
+  }
+
+  /// The note, the card, or both; null while the chat's settings load.
+  Widget? _chat(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final limits = ref.watch(chatLimitsProvider);
     final keepDays = limits.value?.keepDays;
     if (keepDays == null) {
-      return limits.hasError
-          ? EventChatCard(eventId: event.id)
-          : const SizedBox.shrink();
+      return limits.hasError ? EventChatCard(eventId: event.id) : null;
     }
     final zone = ref.watch(phoneTimeZoneProvider);
     final clock = ref.watch(clockProvider);

@@ -4798,7 +4798,7 @@ abstract class AppLocalizations {
   /// **'It’s hidden for you right away and sent to the {appName} team to review. {name} isn’t told who reported it.'**
   String chatReportMessage(String appName, String name);
 
-  /// Event chat: the Report confirmation sheet's danger button (MvpChatReport). Sprint 9.
+  /// Event chat: the Report confirmation sheet's main button, plum as MvpChatReport draws it (Delete's is the danger one). Sprint 9.
   ///
   /// In en, this message translates to:
   /// **'Report message'**

@@ -5247,7 +5247,7 @@
   },
   "chatReportConfirm": "Report message",
   "@chatReportConfirm": {
-    "description": "Event chat: the Report confirmation sheet's danger button (MvpChatReport). Sprint 9."
+    "description": "Event chat: the Report confirmation sheet's main button, plum as MvpChatReport draws it (Delete's is the danger one). Sprint 9."
   },
   "chatLineMovedTime": "{name} moved the time to {when}",
   "@chatLineMovedTime": {
