@@ -41,6 +41,11 @@ class AppBannerMessage {
 /// (`TextAndEnd`), a word wider than the whole line shrinks its words to
 /// fit rather than break (`OneWordFits`), and words taller than the room
 /// scroll inside it.
+///
+/// It brings its own transparent `Material`, and with it the theme's
+/// default text style: its host sits above every route, in the app's
+/// builder, where the only text style is Flutter's debug one, the double
+/// yellow underline (Sprint 9's phone finding 1).
 class AppPushBanner extends StatelessWidget {
   const AppPushBanner({super.key, required this.message});
 
@@ -68,33 +73,36 @@ class AppPushBanner extends StatelessWidget {
           ),
       ],
     );
-    return Pressable(
-      onTap: message.onOpen,
-      semanticLabel: [title, body].where((s) => s.isNotEmpty).join('. '),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(AppRadii.radiusMd),
-          boxShadow: context.shadows.shadowFloat,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.space4,
-            vertical: AppSpacing.space3,
+    return Material(
+      type: MaterialType.transparency,
+      child: Pressable(
+        onTap: message.onOpen,
+        semanticLabel: [title, body].where((s) => s.isNotEmpty).join('. '),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(AppRadii.radiusMd),
+            boxShadow: context.shadows.shadowFloat,
           ),
-          child: ExcludeSemantics(
-            child: TextAndEnd(
-              endLeads: true,
-              endMaxShare: null,
-              underGap: AppSpacing.space2,
-              end: const _Mark(),
-              text: TextAndEnd(
-                topAligned: true,
-                underGap: 0,
-                text: ScrollsWhenTaller(child: words),
-                end: Text(
-                  strings.inAppBannerNow,
-                  style: AppTextStyles.caption.copyWith(color: c.textMuted),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.space4,
+              vertical: AppSpacing.space3,
+            ),
+            child: ExcludeSemantics(
+              child: TextAndEnd(
+                endLeads: true,
+                endMaxShare: null,
+                underGap: AppSpacing.space2,
+                end: const _Mark(),
+                text: TextAndEnd(
+                  topAligned: true,
+                  underGap: 0,
+                  text: ScrollsWhenTaller(child: words),
+                  end: Text(
+                    strings.inAppBannerNow,
+                    style: AppTextStyles.caption.copyWith(color: c.textMuted),
+                  ),
                 ),
               ),
             ),

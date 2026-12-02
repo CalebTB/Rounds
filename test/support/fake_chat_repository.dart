@@ -24,7 +24,17 @@ import 'fake_clock.dart';
 /// [changes] is heard only when the test, or a write, announces it:
 /// [announce] for a message in one event, [announceDelete] for a delete,
 /// which reaches every listener, as Realtime's unfiltered deletes do.
-/// [listening] says which events are heard now.
+/// [listening] says which events are heard now. With [signalsOnJoin] each
+/// listener also hears one change as it joins, as the real channel does
+/// (`SupabaseChatChanges`).
+///
+/// [markReadHold] and [messagesHold] hold just [markRead] or just
+/// [messages], so a test can land them in either order.
+///
+/// With [reachable] set, the server answers only while it says so: every
+/// call fails as a dropped connection does (`ChatFailure(offline)`), and
+/// [changes] hears nothing, as on a phone with no connection. Unset, the
+/// server always answers, whatever the phone's connection says.
 class FakeChatRepository implements ChatRepository {
   FakeChatRepository({
     String? callerId,
@@ -63,6 +73,18 @@ class FakeChatRepository implements ChatRepository {
   ChatFailure? readFailure;
   ChatFailure? summaryFailure;
   Completer<void>? hold;
+  Completer<void>? markReadHold;
+  Completer<void>? messagesHold;
+
+  /// Whether [changes] fires once as each listener joins, as Realtime's
+  /// channel does when it subscribes, the first time and after a lost
+  /// connection.
+  bool signalsOnJoin = false;
+
+  /// Whether the phone calling can reach the server now; null for always.
+  bool Function()? reachable;
+
+  bool get _reachable => reachable?.call() ?? true;
 
   final sends = <({String eventId, String clientId, String body})>[];
   final deletes = <String>[];
@@ -122,6 +144,13 @@ class FakeChatRepository implements ChatRepository {
     ),
   );
 
+  /// Deletes every message in the event's chat, as `clear_old_chats` does
+  /// 7 days after it, and fires [changes] as Realtime does for a delete.
+  void clear(String eventId) {
+    _messages.remove(eventId);
+    announceDelete();
+  }
+
   /// Fires [changes] for the event, as Realtime does for an insert.
   void announce(String eventId) => _announced.add(eventId);
 
@@ -131,6 +160,7 @@ class FakeChatRepository implements ChatRepository {
   @override
   Future<List<ChatMessage>> messages(String eventId) async {
     messageReads++;
+    await messagesHold?.future;
     await _check(messagesFailure);
     return messagesIn(eventId);
   }
@@ -211,6 +241,7 @@ class FakeChatRepository implements ChatRepository {
   @override
   Future<DateTime?> markRead(String eventId) async {
     reads.add(eventId);
+    await markReadHold?.future;
     await _check(readFailure);
     final before = readAt[eventId];
     readAt[eventId] = _now().toUtc();
@@ -251,8 +282,13 @@ class FakeChatRepository implements ChatRepository {
       onListen: () {
         listening.add(eventId);
         heard = _announced.stream
-            .where((id) => id == null || id == eventId)
+            .where((id) => _reachable && (id == null || id == eventId))
             .listen((_) => out.add(null));
+        if (signalsOnJoin) {
+          scheduleMicrotask(() {
+            if (!out.isClosed && _reachable) out.add(null);
+          });
+        }
       },
       onCancel: () async {
         listening.remove(eventId);
@@ -287,6 +323,7 @@ class FakeChatRepository implements ChatRepository {
 
   Future<void> _check(ChatFailure? failure) async {
     await hold?.future;
+    if (!_reachable) throw const ChatFailure(ChatFailureKind.offline);
     if (failure != null) throw failure;
   }
 }

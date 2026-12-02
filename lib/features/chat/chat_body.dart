@@ -11,6 +11,7 @@ import '../../core/clock/phone_time_zone.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/pushes/chat_on_screen.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
@@ -45,7 +46,8 @@ import 'live_chat.dart';
 /// Try again (`LoadView`); an event that isn't there, or that the person
 /// can't see, offers the way back instead. With no messages it shows the
 /// empty state (MvpChatEmpty). While it shows, the chat is heard live
-/// (`liveChatProvider`, `WhileShown`).
+/// (`liveChatProvider`, `WhileShown`), and it is the chat on screen
+/// (`showingChatProvider`), so a push about it shows no banner.
 ///
 /// A cancelled event's chat can still be read, but nothing can be posted
 /// (Caleb, Dec 2): it has no message box. No board draws it, so nothing
@@ -96,101 +98,105 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
 
     return WhileShown(
       listen: liveChatProvider(_eventId),
-      child: LayoutBuilder(
-        builder: (context, room) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ChatTopBar(
-              eventTitle: event?.title,
-              muted: thread?.muted ?? false,
-              onBack: _back,
-              onMute: thread == null ? null : () => _mute(!thread.muted),
-            ),
-            // At the largest text on a small phone the banner and the
-            // notice scroll in their own room, so the thread keeps some.
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight:
-                    room.maxHeight * ComponentAmounts.chatNoticesMaxShare,
+      child: WhileShown(
+        listen: showingChatProvider(_eventId),
+        child: LayoutBuilder(
+          builder: (context, room) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ChatTopBar(
+                eventTitle: event?.title,
+                muted: thread?.muted ?? false,
+                onBack: _back,
+                onMute: thread == null ? null : () => _mute(!thread.muted),
               ),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Unfold(
-                      open: !online,
-                      child: ContentMargins(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: AppSpacing.space1,
-                          ),
-                          child: OfflineBanner.offline(
-                            waiting: words.chatOfflineDetail,
-                            oneLine: true,
+              // At the largest text on a small phone the banner and the
+              // notice scroll in their own room, so the thread keeps some.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight:
+                      room.maxHeight * ComponentAmounts.chatNoticesMaxShare,
+                ),
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Unfold(
+                        open: !online,
+                        child: ContentMargins(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.space1,
+                            ),
+                            child: OfflineBanner.offline(
+                              waiting: words.chatOfflineDetail,
+                              oneLine: true,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    if (event != null && (thread != null || limits != null))
-                      ChatNoticeRow(
-                        notice: limits == null || event.isCancelled
-                            ? null
-                            : words.chatNotice(
-                                endsAt: event.endsAt,
-                                now: now,
-                                keepDays: limits.keepDays,
-                                zone: zone,
+                      if (event != null && (thread != null || limits != null))
+                        ChatNoticeRow(
+                          notice: limits == null || event.isCancelled
+                              ? null
+                              : words.chatNotice(
+                                  endsAt: event.endsAt,
+                                  now: now,
+                                  keepDays: limits.keepDays,
+                                  zone: zone,
+                                ),
+                          muted: thread?.muted ?? false,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                child: LoadView(
+                  hasContent: hasContent,
+                  failed: state.failed || detailFailed || crewFailed,
+                  working:
+                      state.working ||
+                      detail.isLoading ||
+                      (crew?.isLoading ?? false),
+                  content: (context) => _thread(
+                    context,
+                    thread: thread!,
+                    crew: crew!.requireValue,
+                    zone: zone,
+                    now: now,
+                  ),
+                  loading: (context) => const ChatSkeleton(),
+                  failure: (context, {required onRetry, required retrying}) =>
+                      AppCenteredBody(
+                        child: _isNotFound(detail.error)
+                            ? ErrorState.wayBack(
+                                title: words.chatNotFoundTitle,
+                                message: words.eventNotFoundMessage,
+                                backLabel: words.eventNotFoundBack(
+                                  _tabTitle(words),
+                                ),
+                                onBack: () => context.go(_tabRoot()),
+                              )
+                            : ErrorState(
+                                title: words.chatLoadFailedTitle,
+                                message: words.eventLoadFailedMessage,
+                                retrying: retrying,
+                                onRetry: onRetry,
                               ),
-                        muted: thread?.muted ?? false,
                       ),
-                  ],
+                  onRetry: () => _retryLoad(groupId, crew),
                 ),
               ),
-            ),
-            Expanded(
-              child: LoadView(
-                hasContent: hasContent,
-                failed: state.failed || detailFailed || crewFailed,
-                working:
-                    state.working ||
-                    detail.isLoading ||
-                    (crew?.isLoading ?? false),
-                content: (context) => _thread(
-                  context,
-                  thread: thread!,
-                  crew: crew!.requireValue,
-                  zone: zone,
-                  now: now,
+              if (hasContent && !readOnly)
+                ChatComposer(
+                  maxLength: limits?.messageMaxLength,
+                  maxBoxHeight:
+                      room.maxHeight * ComponentAmounts.chatBoxMaxShare,
+                  onSend: _send,
                 ),
-                loading: (context) => const ChatSkeleton(),
-                failure: (context, {required onRetry, required retrying}) =>
-                    AppCenteredBody(
-                      child: _isNotFound(detail.error)
-                          ? ErrorState.wayBack(
-                              title: words.chatNotFoundTitle,
-                              message: words.eventNotFoundMessage,
-                              backLabel: words.eventNotFoundBack(
-                                _tabTitle(words),
-                              ),
-                              onBack: () => context.go(_tabRoot()),
-                            )
-                          : ErrorState(
-                              title: words.chatLoadFailedTitle,
-                              message: words.eventLoadFailedMessage,
-                              retrying: retrying,
-                              onRetry: onRetry,
-                            ),
-                    ),
-                onRetry: () => _retryLoad(groupId, crew),
-              ),
-            ),
-            if (hasContent && !readOnly)
-              ChatComposer(
-                maxLength: limits?.messageMaxLength,
-                maxBoxHeight: room.maxHeight * ComponentAmounts.chatBoxMaxShare,
-                onSend: _send,
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
