@@ -106,32 +106,47 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
               onBack: _back,
               onMute: thread == null ? null : () => _mute(!thread.muted),
             ),
-            Unfold(
-              open: !online,
-              child: ContentMargins(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: AppSpacing.space1,
-                  ),
-                  child: OfflineBanner.offline(
-                    waiting: words.chatOfflineDetail,
-                    oneLine: true,
-                  ),
+            // At the largest text on a small phone the banner and the
+            // notice scroll in their own room, so the thread keeps some.
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight:
+                    room.maxHeight * ComponentAmounts.chatNoticesMaxShare,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Unfold(
+                      open: !online,
+                      child: ContentMargins(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSpacing.space1,
+                          ),
+                          child: OfflineBanner.offline(
+                            waiting: words.chatOfflineDetail,
+                            oneLine: true,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (event != null && (thread != null || limits != null))
+                      ChatNoticeRow(
+                        notice: limits == null || event.isCancelled
+                            ? null
+                            : words.chatNotice(
+                                endsAt: event.endsAt,
+                                now: now,
+                                keepDays: limits.keepDays,
+                                zone: zone,
+                              ),
+                        muted: thread?.muted ?? false,
+                      ),
+                  ],
                 ),
               ),
             ),
-            if (event != null && (thread != null || limits != null))
-              ChatNoticeRow(
-                notice: limits == null || event.isCancelled
-                    ? null
-                    : words.chatNotice(
-                        endsAt: event.endsAt,
-                        now: now,
-                        keepDays: limits.keepDays,
-                        zone: zone,
-                      ),
-                muted: thread?.muted ?? false,
-              ),
             Expanded(
               child: LoadView(
                 hasContent: hasContent,

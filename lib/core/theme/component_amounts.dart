@@ -239,4 +239,10 @@ abstract final class ComponentAmounts {
   /// …and never past this share of the room the chat has, so at the
   /// largest text with the keyboard up the thread keeps room above it.
   static const double chatBoxMaxShare = 1 / 3;
+
+  /// Chat's offline banner and notice, under its top bar, take at most this
+  /// share of its room, and scroll past it, as they would at the largest
+  /// text on a small phone, so the thread keeps room between them and the
+  /// box.
+  static const double chatNoticesMaxShare = 1 / 3;
 }

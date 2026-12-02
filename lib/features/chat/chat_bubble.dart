@@ -78,10 +78,14 @@ class ChatBubble extends StatelessWidget {
         color: c.textMuted,
         size: ComponentAmounts.chatReportedIcon,
       ),
+      // At the largest text in a small phone's bubble, "reported" is wider
+      // than the room: the words shrink rather than break.
       Flexible(
-        child: Text(
-          AppLocalizations.of(context).chatReportedMessage,
-          style: AppTextStyles.callout.copyWith(color: c.textMuted),
+        child: WidestWordFits(
+          child: Text(
+            AppLocalizations.of(context).chatReportedMessage,
+            style: AppTextStyles.callout.copyWith(color: c.textMuted),
+          ),
         ),
       ),
     ],
