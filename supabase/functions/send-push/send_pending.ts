@@ -92,7 +92,7 @@ async function sendToPhones(
       summary.skipped++;
       return;
     }
-    const data = { kind: row.kind, notification_id: row.id, ...(row.event_id ? { event_id: row.event_id } : {}) };
+    const data = pushData(row);
     const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
     summary[result]++;
     if (result === "gone") {
@@ -100,6 +100,20 @@ async function sendToPhones(
       await store.forgetToken(phone.token);
     }
   }
+}
+
+/**
+ * The push's data, what the app's PushTarget opens: the kind, the row and
+ * its event; a new cost's expense_id, and a balance nudge's actor_id, so
+ * the tap opens the cost, or Settle up with whoever nudged (Sprint 10).
+ */
+function pushData(row: Notification): PushMessage["data"] {
+  const data: PushMessage["data"] = { kind: row.kind, notification_id: row.id };
+  if (row.event_id) data.event_id = row.event_id;
+  const expense = row.data.expense_id;
+  if (row.kind === "expense_new" && typeof expense === "string") data.expense_id = expense;
+  if (row.kind === "balance_nudge" && row.actor_id) data.actor_id = row.actor_id;
+  return data;
 }
 
 /** One push; a sender that throws (no network, no access token) counts as failed. */

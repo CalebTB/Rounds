@@ -741,6 +741,78 @@ abstract class AppLocalizations {
   /// **'Couldn’t load what you’re owed'**
   String get owedLoadFailedTitle;
 
+  /// The event page's Costs card: its heading (MvpEvent, MvpEventCancelled). The card shows only while the event has a cost. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs'**
+  String get costsCardTitle;
+
+  /// The event page's Costs card: one cost you're in, on one line ending in "…" (MvpEvent: "Groceries $96 · your share $16"). {amount} and {share} are written through MoneyWords.amount. With several costs, one line each, newest first. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · your share {share}'**
+  String costsCardLine(String note, String amount, String share);
+
+  /// The event page's Costs card: one cost you aren't in, so it has no share of yours: what it was for and the whole cost. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount}'**
+  String costsCardLineNotIn(String note, String amount);
+
+  /// The event's More menu, the host's and a member's: the tile that opens Add expense with the event filled in (build notes, set 7: "Opened from an event, the event is already filled in"). No board draws it there; never on a cancelled event or an open poll. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get costsMenuAddExpense;
+
+  /// A past event's second stat, under the sum of its costs (MvpEventPast: "$64" over "spent"). Shows only when it has a cost. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'spent'**
+  String get costsPastSpent;
+
+  /// A past event once every share of its costs is paid: the third stat's figure, and the chip on each settled cost (MvpEventPast). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get costsSettled;
+
+  /// A past event's third stat, under "Settled" (MvpEventPast). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'all paid back'**
+  String get costsPastAllPaidBack;
+
+  /// A past event's third stat while a share is unpaid, under what is still owed on its costs ("$16"). MvpEventPast draws only the settled stat. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'still owed'**
+  String get costsPastStillOwed;
+
+  /// A past event's cost, under what it was for (MvpEventPast: "Sam paid $64 · $8 each"). {amount} and {each} are written through MoneyWords.amount; {each} is everyone's share but the payer's. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid {amount} · {each} each'**
+  String costsPastPaidBy(String name, String amount, String each);
+
+  /// A past event's cost you paid, under what it was for: as "Sam paid $64 · $8 each" (MvpEventPast), said to you. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid {amount} · {each} each'**
+  String costsPastYouPaid(String amount, String each);
+
+  /// A past event's cost whose payer has left the group, so their name can't be read: "Someone paid $64 · $8 each". Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get costsSomeone;
+
+  /// Notifications: the button on a balance nudge's row (MvpInbox: "Jordan nudged you about $18 for Cabin weekend." with Pay), and on a new cost's, while you still owe its payer. It opens Settle up with them, and is off while offline. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get inboxPay;
+
   /// Home's empty state until Sprint 1 fills it.
   ///
   /// In en, this message translates to:
@@ -1526,10 +1598,10 @@ abstract class AppLocalizations {
   /// **'Nothing new'**
   String get inboxEmptyTitle;
 
-  /// Notifications with nothing in it: the line under the heading (MvpInboxEmpty). The board says "paybacks" where this says "reminders": money pushes are Sprint 10's, and Sprint 6 sends reminders. Back to the board's words with Money.
+  /// Notifications with nothing in it: the line under the heading (MvpInboxEmpty). Sprint 6 said "reminders" until Money's pushes came; the board's "paybacks" since Sprint 10.
   ///
   /// In en, this message translates to:
-  /// **'Invites, plan changes and reminders show up here, even if you turn pushes off.'**
+  /// **'Invites, plan changes and paybacks show up here, even if you turn pushes off.'**
   String get inboxEmptyMessage;
 
   /// Notifications: the name in a row whose person's name wasn't kept, Sprint 6. No board draws it.
@@ -4917,10 +4989,10 @@ abstract class AppLocalizations {
   /// **'Remove {name}?'**
   String manageRemoveTitle(String name);
 
-  /// Remove a member: the sheet's words (MvpManageRemove). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8.
+  /// Remove a member: the sheet's words (MvpManageRemove). Sprint 8; the chats came back in Sprint 9, and the second sentence, about what is owed, with Money in Sprint 10.
   ///
   /// In en, this message translates to:
-  /// **'{name} loses {groupName}’s events and chats right away and can only come back with a new invite.'**
+  /// **'{name} loses {groupName}’s events and chats right away and can only come back with a new invite. Anything {name} owes or is owed stays on the books until it’s settled.'**
   String manageRemoveMessage(String name, String groupName);
 
   /// The problem toast when Remove doesn't go; Retry sends it again. No board words it. Sprint 8.
@@ -4935,10 +5007,10 @@ abstract class AppLocalizations {
   /// **'Leave {groupName}?'**
   String manageLeaveTitle(String groupName);
 
-  /// Leave confirmation: the sheet's words (MvpManageLeave). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8.
+  /// Leave confirmation: the sheet's words (MvpManageLeave). Sprint 8; the chats came back in Sprint 9, and the second sentence, about what is owed, with Money in Sprint 10.
   ///
   /// In en, this message translates to:
-  /// **'You lose its events and chats right away and can only come back with a new invite.'**
+  /// **'You lose its events and chats right away and can only come back with a new invite. Anything you owe or are owed stays on the books until it’s settled.'**
   String get manageLeaveMessage;
 
   /// The problem toast when Leave doesn't go; Retry sends it again. No board words it. Sprint 8.
@@ -5522,7 +5594,7 @@ abstract class AppLocalizations {
   /// **'{name} nudged you'**
   String pushBalanceNudgeTitle(String name);
 
-  /// Push, a balance nudge: who nudged and everything you owe them, at the moment of the nudge. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  /// Push, a balance nudge: who nudged and everything you owe them, at the moment of the nudge. No board draws it. Tapping it opens Settle up with them inside Home (the Money tab from a send-push that doesn't name them). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
   ///
   /// In en, this message translates to:
   /// **'You owe {name} {amount}. Pay them back when you can.'**
@@ -5552,10 +5624,10 @@ abstract class AppLocalizations {
   /// **'{name} marked the {amount} you owed them as paid.'**
   String inboxBalancePaidByCreditor(String name, String amount);
 
-  /// Notifications: a balance nudge (balance_nudge), the nudger's first name in bold. {amount} is written from amount_cents, what you owed them when they nudged. No board draws it. Sprint 10.
+  /// Notifications: a balance nudge (balance_nudge), the nudger's first name in bold (MvpInbox: "Jordan nudged you about $18 for Cabin weekend."). {amount} is written from amount_cents, what you owed them when they nudged. The board's "for Cabin weekend" is left out: a nudge spans every event between you, and its row keeps no event. Sprint 10.
   ///
   /// In en, this message translates to:
-  /// **'{name} nudged you about the {amount} you owe them.'**
+  /// **'{name} nudged you about {amount}.'**
   String inboxBalanceNudge(String name, String amount);
 }
 

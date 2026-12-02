@@ -14,7 +14,7 @@ Deno.test("claiming is one update that only takes rows still unpushed", async ()
   assertEquals(call.init?.method, "PATCH");
   assertEquals(
     call.url,
-    'http://127.0.0.1:54321/rest/v1/notifications?select=id,user_id,kind,event_id,data&id=in.("a","b")&pushed_at=is.null',
+    'http://127.0.0.1:54321/rest/v1/notifications?select=id,user_id,kind,event_id,actor_id,data&id=in.("a","b")&pushed_at=is.null',
   );
   assertEquals(call.init?.body, JSON.stringify({ pushed_at: "2026-11-30T12:00:00.000Z" }));
   assertEquals((call.init?.headers as Record<string, string>)["Prefer"], "return=representation");

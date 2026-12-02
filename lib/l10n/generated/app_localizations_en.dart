@@ -465,6 +465,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get owedLoadFailedTitle => 'Couldn’t load what you’re owed';
 
   @override
+  String get costsCardTitle => 'Costs';
+
+  @override
+  String costsCardLine(String note, String amount, String share) {
+    return '$note $amount · your share $share';
+  }
+
+  @override
+  String costsCardLineNotIn(String note, String amount) {
+    return '$note $amount';
+  }
+
+  @override
+  String get costsMenuAddExpense => 'Add expense';
+
+  @override
+  String get costsPastSpent => 'spent';
+
+  @override
+  String get costsSettled => 'Settled';
+
+  @override
+  String get costsPastAllPaidBack => 'all paid back';
+
+  @override
+  String get costsPastStillOwed => 'still owed';
+
+  @override
+  String costsPastPaidBy(String name, String amount, String each) {
+    return '$name paid $amount · $each each';
+  }
+
+  @override
+  String costsPastYouPaid(String amount, String each) {
+    return 'You paid $amount · $each each';
+  }
+
+  @override
+  String get costsSomeone => 'Someone';
+
+  @override
+  String get inboxPay => 'Pay';
+
+  @override
   String get homeEmptyTitle => 'Nothing here yet';
 
   @override
@@ -959,7 +1003,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxEmptyMessage =>
-      'Invites, plan changes and reminders show up here, even if you turn pushes off.';
+      'Invites, plan changes and paybacks show up here, even if you turn pushes off.';
 
   @override
   String get inboxSomeone => 'Someone';
@@ -3567,7 +3611,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String manageRemoveMessage(String name, String groupName) {
-    return '$name loses $groupName’s events and chats right away and can only come back with a new invite.';
+    return '$name loses $groupName’s events and chats right away and can only come back with a new invite. Anything $name owes or is owed stays on the books until it’s settled.';
   }
 
   @override
@@ -3582,7 +3626,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageLeaveMessage =>
-      'You lose its events and chats right away and can only come back with a new invite.';
+      'You lose its events and chats right away and can only come back with a new invite. Anything you owe or are owed stays on the books until it’s settled.';
 
   @override
   String manageLeaveFailed(String groupName) {
@@ -4011,6 +4055,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inboxBalanceNudge(String name, String amount) {
-    return '$name nudged you about the $amount you owe them.';
+    return '$name nudged you about $amount.';
   }
 }

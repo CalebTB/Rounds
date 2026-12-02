@@ -23,6 +23,7 @@ import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_maps_opener.dart';
+import '../../support/fake_money_repository.dart';
 import '../../support/fake_nudge_repository.dart';
 import '../../support/fake_time_zone.dart';
 
@@ -101,6 +102,12 @@ class EventWorld {
     now: () => clock.now().toUtc(),
   );
 
+  /// The group's costs, read as the signed-in person (Sprint 10).
+  late final money = FakeMoneyRepository(
+    me: () => auth.current?.id,
+    now: () => clock.now().toUtc(),
+  );
+
   /// Friendsgiving as MvpEvent has it: Jordan's, Sat, Nov 28 at 5 PM in
   /// Central, at Jordan's place, with the note.
   String friendsgiving({
@@ -153,6 +160,7 @@ class EventWorld {
     calendar: calendar,
     nudges: nudges,
     chat: chat,
+    money: money,
     limits: limits,
     clock: clock,
     timeZone: timeZone,

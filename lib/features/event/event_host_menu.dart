@@ -5,20 +5,22 @@ import '../../l10n/generated/app_localizations.dart';
 
 /// The host's More menu (MvpEventMenu): a sheet with the event's [title]
 /// and [subtitle], "Sat, Nov 28 · You're hosting" (`EventWhenWords`), in
-/// its header, and its action tiles: Edit event, Add to calendar, then
-/// Cancel event last, in `danger`. Copy invite link waits for Sprint 13.
+/// its header, and its action tiles: Edit event, Add to calendar, Add
+/// expense (Sprint 10; no board draws it here), then Cancel event last, in
+/// `danger`. Copy invite link waits for Sprint 13.
 ///
 /// A cancelled event has no menu at all: it can't be edited or cancelled
 /// again (MvpEventCancelled draws no More).
 ///
-/// Each action closes the sheet, then calls [onEdit], [onAddToCalendar] or
-/// [onCancel].
+/// Each action closes the sheet, then calls [onEdit], [onAddToCalendar],
+/// [onAddExpense] or [onCancel].
 Future<void> showEventHostMenu(
   BuildContext context, {
   required String title,
   required String subtitle,
   required VoidCallback onEdit,
   required VoidCallback onAddToCalendar,
+  required VoidCallback onAddExpense,
   required VoidCallback onCancel,
 }) {
   final strings = AppLocalizations.of(context);
@@ -42,6 +44,14 @@ Future<void> showEventHostMenu(
           onTap: () {
             Navigator.of(sheet).pop();
             onAddToCalendar();
+          },
+        ),
+        AppSheetAction(
+          label: strings.costsMenuAddExpense,
+          icon: AppIcons.money,
+          onTap: () {
+            Navigator.of(sheet).pop();
+            onAddExpense();
           },
         ),
         AppSheetAction(

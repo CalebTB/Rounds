@@ -2,9 +2,9 @@
 /// that goes with it. The same names as `notifications.kind` on the server
 /// (`create_pushes` migration) and the `kind` in a push's data.
 ///
-/// Sprint 6's kinds, Sprint 7's date polls, Sprint 8's birthdays and
-/// Sprint 9's chat. Money and the bring list add theirs in their own
-/// sprints.
+/// Sprint 6's kinds, Sprint 7's date polls, Sprint 8's birthdays,
+/// Sprint 9's chat and Sprint 10's money. The bring list adds its own in
+/// its sprint.
 enum PushKind {
   /// A new event in your group (`event_new`).
   eventNew('event_new'),
@@ -45,7 +45,20 @@ enum PushKind {
   /// A friend wrote in an event's chat (`chat_message`, Sprint 9): one
   /// push per message, but one bell row per chat until it is read, which
   /// counts the senders and the messages.
-  chatMessage('chat_message');
+  chatMessage('chat_message'),
+
+  /// A friend added a cost you're in (`expense_new`, Sprint 10): about the
+  /// cost's event; the actor is the payer. Its data names the cost.
+  expenseNew('expense_new'),
+
+  /// The other side marked paid what was owed between you
+  /// (`balance_paid`, Sprint 10): about no event, as it can span several;
+  /// the actor is who marked it. It only tells.
+  balancePaid('balance_paid'),
+
+  /// Someone you owe nudged you to pay them back (`balance_nudge`, Sprint
+  /// 10): about no event; the actor is who nudged.
+  balanceNudge('balance_nudge');
 
   const PushKind(this.serverName);
 
@@ -65,9 +78,17 @@ enum PushKind {
   /// tapping it opens the Secret Santa.
   bool get isSanta => this == santaNudge || this == santaDrawn;
 
-  /// Whether it is about an event, and so carries the event's id. Only a
-  /// birthday isn't.
-  bool get aboutEvent => this != birthday;
+  /// Whether it is about an event, and so carries the event's id. A
+  /// birthday isn't, and nor is a balance marked paid or a balance nudge,
+  /// which can span events.
+  bool get aboutEvent =>
+      this != birthday && this != balancePaid && this != balanceNudge;
+
+  /// Whether it is something that needs you, so its push rings the bell
+  /// (Motion 9). A chat message and a balance marked paid only tell, and
+  /// get the bell's dot alone (Sprint 9; MotionNav: "The bell rings only
+  /// for things that need you. Chat messages just get the dot.").
+  bool get needsYou => this != chatMessage && this != balancePaid;
 }
 
 /// How far ahead of an event a reminder goes: `reminders.kind` and a

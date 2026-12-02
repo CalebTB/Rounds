@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/event_navigation.dart';
 import 'event_view.dart';
+import 'live_event_costs.dart';
 import 'past_event_chat.dart';
+import 'past_event_costs.dart';
+import 'past_event_stats.dart';
 import 'who_came_card.dart';
 
 /// A past event's page (MvpEventPast), what the event page shows once the
@@ -16,8 +20,13 @@ import 'who_came_card.dart';
 ///
 /// Under the stats, the chat: the board's note that it was cleared, or
 /// until then the Chat card alone (`PastEventChat`, Sprint 9).
-/// The board's "spent" and "Settled" stats and its costs row are Money's
-/// (Sprint 10): they come with their sprint.
+///
+/// "A past event keeps its costs" (Sprint 10): the stats add what was
+/// spent and whether it is settled (`PastEventStats`), and each cost has
+/// its card under Who came (`PastEventCosts`), opening its Expense screen.
+/// While the page shows, its costs are heard live
+/// (`liveEventCostsProvider`, `WhileShown`): a share paid on another phone
+/// shows with no pull down.
 ///
 /// With [opening] the parts rise in after [riseAfter], as the event page's
 /// do when a card grows into it (Motion 14, `RiseIn`).
@@ -43,7 +52,8 @@ class PastEventPage extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     Widget rising(int order, Widget child) =>
         RiseIn(order: order, after: riseAfter, play: opening, child: child);
-    return ListView(
+    final eventId = view.event.id;
+    final page = ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
         ContentMargins(
@@ -95,7 +105,10 @@ class PastEventPage extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _WentStat(count: view.goingCount),
+                    PastEventStats(
+                      eventId: eventId,
+                      wentCount: view.goingCount,
+                    ),
                     // Its own space-3 above, so nothing stands there
                     // while the chat's settings load.
                     PastEventChat(event: view.event),
@@ -103,6 +116,7 @@ class PastEventPage extends StatelessWidget {
                       padding: const EdgeInsets.only(top: AppSpacing.space3),
                       child: WhoCameCard(view: view),
                     ),
+                    PastEventCosts(eventId: eventId),
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.space4),
                       child: AppButton(
@@ -120,51 +134,6 @@ class PastEventPage extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-/// How many went (MvpEventPast's first stat): the number in `title-2`
-/// over "went" in `footnote` and `text-muted`, in a standard card a third
-/// of the row wide, as the board's grid of three draws it with its other
-/// two stats still to come. It grows past its third when its words would
-/// break, at a large text size.
-class _WentStat extends StatelessWidget {
-  const _WentStat({required this.count});
-
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final strings = AppLocalizations.of(context);
-    return LayoutBuilder(
-      builder: (context, constraints) => Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            // One of three, `space-2` apart.
-            minWidth: (constraints.maxWidth - AppSpacing.space2 * 2) / 3,
-          ),
-          child: MergeSemantics(
-            child: AppCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    strings.pastEventWentCount(count),
-                    style: AppTextStyles.title2.copyWith(color: c.text),
-                  ),
-                  Text(
-                    strings.pastEventWent,
-                    style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    return WhileShown(listen: liveEventCostsProvider(eventId), child: page);
   }
 }
