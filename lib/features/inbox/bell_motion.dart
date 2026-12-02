@@ -63,11 +63,9 @@ class BellMotion {
       _dot.duration = AppDurations.durationFast;
     } else {
       _dot.duration = AppDurations.durationFast * 2;
-      if (swing) {
-        _ring.forward(from: 0);
-      } else {
-        _ring.value = 1;
-      }
+      // A chat message's dot leaves the bell as it is: at rest, or
+      // finishing a ring already under way.
+      if (swing) _ring.forward(from: 0);
     }
     if (!dotShowing) _dot.forward(from: 0);
   }
