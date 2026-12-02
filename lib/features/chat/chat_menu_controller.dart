@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/theme.dart';
 
 /// Shows the phone's own small menu just above one chat message, and
 /// closes it again: on a tap outside it and the message, when the thread
@@ -29,7 +33,7 @@ class ChatMenuController {
   bool get isShown => _menu?.isShown ?? false;
 
   /// Shows [items] just above the message laid out at [context], or under
-  /// it when there is no room above. [label] is what a screen reader hears
+  /// it when there is no room above (`_anchorsFor`). [label] is what a screen reader hears
   /// for the menu.
   void show(
     BuildContext context, {
@@ -38,11 +42,15 @@ class ChatMenuController {
   }) {
     final box = context.findRenderObject();
     if (box is! RenderBox || !box.hasSize) return;
-    final bubble = box.localToGlobal(Offset.zero) & box.size;
+    final scrollable = Scrollable.maybeOf(context);
+    final anchors = _anchorsFor(
+      box.localToGlobal(Offset.zero) & box.size,
+      scrollable?.context.findRenderObject(),
+    );
     hide();
     final menu = ContextMenuController(onRemove: _removed);
     _menu = menu;
-    _scroll = Scrollable.maybeOf(context)?.position?..addListener(hide);
+    _scroll = scrollable?.position?..addListener(hide);
     menu.show(
       context: context,
       contextMenuBuilder: (_) => TapRegion(
@@ -52,17 +60,45 @@ class ChatMenuController {
           container: true,
           explicitChildNodes: true,
           label: label,
-          child: AdaptiveTextSelectionToolbar.buttonItems(
-            anchors: TextSelectionToolbarAnchors(
-              primaryAnchor: bubble.topCenter,
-              secondaryAnchor: bubble.bottomCenter,
+          // Its words stop growing where iPhone's own menu's do.
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: ComponentAmounts.phoneMenuTextScaleMax,
+            child: AdaptiveTextSelectionToolbar.buttonItems(
+              anchors: anchors,
+              buttonItems: items,
             ),
-            buttonItems: items,
           ),
         ),
       ),
     );
     onChanged();
+  }
+
+  /// Where the menu goes for a message laid out at [bubble] in [thread]:
+  /// above the part of it the thread shows, or, with no room there, under
+  /// it. A message taller than the thread, at a large text size, has the
+  /// menu over it no lower than the thread's middle, so it is never off
+  /// the screen.
+  static TextSelectionToolbarAnchors _anchorsFor(
+    Rect bubble,
+    RenderObject? thread,
+  ) {
+    if (thread is! RenderBox || !thread.hasSize) {
+      return TextSelectionToolbarAnchors(
+        primaryAnchor: bubble.topCenter,
+        secondaryAnchor: bubble.bottomCenter,
+      );
+    }
+    final view = thread.localToGlobal(Offset.zero) & thread.size;
+    final cut = bubble.intersect(view);
+    final shown = cut.isEmpty ? bubble : cut;
+    final under = shown.bottom < view.center.dy
+        ? shown.bottom
+        : math.max(shown.top, view.center.dy);
+    return TextSelectionToolbarAnchors(
+      primaryAnchor: shown.topCenter,
+      secondaryAnchor: Offset(shown.center.dx, under),
+    );
   }
 
   /// Closes the menu, if it is showing.

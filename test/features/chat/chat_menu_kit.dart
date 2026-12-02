@@ -2,6 +2,8 @@
 // in, one of Jordan's messages and one of Sam's own, each a plain bubble
 // wrapped in the menu as the thread wraps it, in a scrolling list inside a
 // toast host. Not the chat screen: its thread is tested on its own.
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoTextSelectionToolbarButton;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,17 +93,21 @@ class MenuWorld {
           ),
           home: Scaffold(
             body: ToastHost(
-              child: ListView(
+              // Every bubble built, wherever the list is scrolled to.
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.all(AppSpacing.space4),
-                children: [
-                  // Room above the first bubble for its menu.
-                  const SizedBox(height: AppSizes.tapMin * 3),
-                  bubble(friends, own: false),
-                  const SizedBox(height: AppSizes.tapMin * 3),
-                  bubble(own, own: true),
-                  // Room to scroll.
-                  const SizedBox(height: AppSizes.tapMin * 30),
-                ],
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Room above the first bubble for its menu.
+                    const SizedBox(height: AppSizes.tapMin * 3),
+                    bubble(friends, own: false),
+                    const SizedBox(height: AppSizes.tapMin * 3),
+                    bubble(own, own: true),
+                    // Room to scroll.
+                    const SizedBox(height: AppSizes.tapMin * 30),
+                  ],
+                ),
               ),
             ),
           ),
@@ -146,6 +152,47 @@ Finder menuItem(String label) =>
 Future<void> openMenu(WidgetTester tester, String words) async {
   await tester.tap(bubbleOf(words));
   await tester.pumpAndSettle();
+}
+
+/// Brings [label] into view in the phone's own menu. At a large text size
+/// the phone's menu holds fewer choices: iPhone's pages through them with
+/// its arrows, Android's puts the rest under its overflow button. This
+/// steps on with the phone's own control until [label] shows, as a friend
+/// would.
+Future<void> showInMenu(WidgetTester tester, String label) async {
+  for (var step = 0; step < 4 && menuItem(label).evaluate().isEmpty; step++) {
+    final material = find.descendant(
+      of: phoneMenu,
+      matching: find.byType(IconButton),
+    );
+    if (material.evaluate().isNotEmpty) {
+      await tester.tap(material.last);
+    } else {
+      // iPhone's next arrow: the rightmost arrow showing. The back arrow
+      // is laid out on the first page too, but not shown.
+      final arrows = find
+          .descendant(
+            of: phoneMenu,
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is CupertinoTextSelectionToolbarButton &&
+                  widget.text == null &&
+                  widget.buttonItem == null,
+            ),
+          )
+          .hitTestable();
+      final next = arrows.evaluate().reduce(
+        (a, b) =>
+            tester.getCenter(find.byElementPredicate((e) => e == a)).dx >
+                tester.getCenter(find.byElementPredicate((e) => e == b)).dx
+            ? a
+            : b,
+      );
+      await tester.tap(find.byElementPredicate((e) => e == next));
+    }
+    await tester.pumpAndSettle();
+  }
+  expect(menuItem(label), findsOneWidget);
 }
 
 /// The button labelled [label] in the open sheet.
