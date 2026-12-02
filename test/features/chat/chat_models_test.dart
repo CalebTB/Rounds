@@ -203,13 +203,27 @@ void main() {
     final entry = ChatOutboxEntry(
       clientId: 'c1',
       eventId: 'e1',
+      authorId: 'p1',
       body: 'Waiting',
       createdAt: DateTime.utc(2026, 11, 28, 18),
     );
     expect(ChatOutboxEntry.fromJson(entry.toJson()), entry);
+    expect(entry.toJson()['author_id'], 'p1');
     final failed = entry.withFailed(true);
     expect(failed.failed, isTrue);
     expect(ChatOutboxEntry.fromJson(failed.toJson()), failed);
+    expect(failed.authorId, 'p1');
+  });
+
+  test('an outbox entry stored without who typed it can\'t be read', () {
+    final json = ChatOutboxEntry(
+      clientId: 'c1',
+      eventId: 'e1',
+      authorId: 'p1',
+      body: 'Waiting',
+      createdAt: DateTime.utc(2026, 11, 28, 18),
+    ).toJson()..remove('author_id');
+    expect(() => ChatOutboxEntry.fromJson(json), throwsA(isA<TypeError>()));
   });
 
   test('a chat push opens the event\'s chat over Home', () {

@@ -65,3 +65,10 @@ abstract final class SignInTiming {
 abstract final class PushBannerTiming {
   static const Duration showsFor = Duration(seconds: 3);
 }
+
+/// Consecutive chat messages from one person sit together as one run, the
+/// name and time shown once, unless this long passed between two of them
+/// (no board draws a run; Sprint 9).
+abstract final class ChatTiming {
+  static const Duration runBreak = Duration(minutes: 5);
+}

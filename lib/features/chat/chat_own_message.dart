@@ -1,0 +1,77 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import 'chat_bubble.dart';
+import 'chat_own_status.dart';
+import 'chat_rows.dart';
+
+/// Your own message on the right (MvpChat): the `plum` bubble, at most
+/// `ComponentAmounts.chatBubbleMaxShare` of the row, and under the last of
+/// a run, or under one still waiting, its line: the time, "Waiting to
+/// send" or "Not sent. Tap to retry." That line swaps with a fade in
+/// `durationFast` (Motion 21, "Waiting or Not sent swaps underneath").
+///
+/// [wrap] puts a sent bubble in the message's menu; a waiting one isn't.
+class ChatOwnMessage extends StatelessWidget {
+  const ChatOwnMessage({
+    super.key,
+    required this.row,
+    required this.time,
+    required this.wrap,
+    required this.onRetry,
+  });
+
+  final ChatTextRow row;
+
+  /// When it was sent, or typed while it waits, on this phone's clock.
+  final String time;
+  final Widget Function(Widget bubble) wrap;
+
+  /// Sends a failed one again.
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final bubble = ChatBubble(body: row.body, own: true, tail: row.endsRun);
+    final showsLine = row.endsRun || row.waits;
+    final fade = ReduceMotion.plan(
+      context,
+      duration: AppDurations.durationFast,
+      curve: AppEasing.easeSettle,
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) => Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.space1 / 2,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth:
+                  constraints.maxWidth * ComponentAmounts.chatBubbleMaxShare,
+            ),
+            child: row.waits ? bubble : wrap(bubble),
+          ),
+          KeptSwitcher(
+            duration: fade.duration,
+            switchInCurve: fade.curve,
+            switchOutCurve: fade.curve,
+            layoutBuilder: (current, previous) => Stack(
+              alignment: AlignmentDirectional.topEnd,
+              children: [...previous, ?current],
+            ),
+            child: showsLine
+                ? ChatOwnStatusLine(
+                    key: ValueKey((row.status, time)),
+                    status: row.status,
+                    time: time,
+                    onRetry: onRetry,
+                  )
+                : null,
+          ),
+        ],
+      ),
+    );
+  }
+}

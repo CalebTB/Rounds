@@ -1,0 +1,98 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import 'chat_words.dart';
+
+/// The notice under the top bar (MvpChat): "Chat clears 7 days after the
+/// event" with the clock, a `caption` pill on `fill` in `text-muted`;
+/// counting down once the event is over, on `sunny-tint` in `sunny-ink`
+/// (MvpChatAfter). While the chat is muted, the "Muted" pill with the
+/// bell-off sits beside it (MvpChatMuted). Centred, `space-2` apart,
+/// `space-1` above and `space-2` below; at large text the pills go one
+/// under the other and their words wrap.
+///
+/// [notice] is null while chat's limits load: only the Muted pill shows.
+class ChatNoticeRow extends StatelessWidget {
+  const ChatNoticeRow({super.key, required this.notice, required this.muted});
+
+  final ChatNotice? notice;
+  final bool muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final shown = notice;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.space4,
+        AppSpacing.space1,
+        AppSpacing.space4,
+        AppSpacing.space2,
+      ),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: AppSpacing.space2,
+        runSpacing: AppSpacing.space2,
+        children: [
+          if (shown != null)
+            _Pill(
+              icon: AppIcons.clock,
+              words: shown.words,
+              ground: shown.countingDown ? c.sunnyTint : c.fill,
+              ink: shown.countingDown ? c.sunnyInk : c.textMuted,
+            ),
+          if (muted)
+            _Pill(
+              icon: AppIcons.bellOff,
+              words: AppLocalizations.of(context).chatMuted,
+              ground: c.fill,
+              ink: c.textMuted,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill({
+    required this.icon,
+    required this.words,
+    required this.ground,
+    required this.ink,
+  });
+
+  final AppIcons icon;
+  final String words;
+  final Color ground;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: ground,
+      borderRadius: BorderRadius.circular(AppRadii.radiusPill),
+    ),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppSizes.chipSm),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space3),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.space1,
+          children: [
+            AppIcon(icon, color: ink, size: ComponentAmounts.chatNoticeIcon),
+            Flexible(
+              child: Text(
+                words,
+                style: AppTextStyles.caption.copyWith(color: ink),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
