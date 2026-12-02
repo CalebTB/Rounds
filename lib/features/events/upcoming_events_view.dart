@@ -11,6 +11,7 @@ import '../../core/navigation/tab_scroll.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../crew/next_birthday.dart';
 import 'event_navigation.dart';
 import 'events_list.dart';
 import 'events_providers.dart';
@@ -19,8 +20,11 @@ import 'no_plans_state.dart';
 
 /// The Events tab's Upcoming view, for the group with [groupId] (MvpEvents,
 /// MvpEventsEmpty): its upcoming events under This week and each month,
-/// and the group, for the faces and the empty state's words. With none,
-/// "No plans yet" and Start an event, naming the group.
+/// and the group, for the faces, the empty state's words and the
+/// birthdays within the month, which sit among the events by their day
+/// (`birthdaysSoon`, Caleb, Dec 2). With no events and no such birthday,
+/// "No plans yet" and Start an event, naming the group; with only
+/// birthdays, the list of them, and New event stays in the top bar.
 ///
 /// The first load shows the skeleton, after the quiet start; a failed one
 /// shows the error state with Try again (`LoadView`). Pull down to refresh
@@ -69,7 +73,9 @@ class UpcomingEventsView extends ConsumerWidget {
       content: (context) {
         final upcoming = events.requireValue;
         final group = crew.requireValue;
-        if (upcoming.isEmpty) {
+        final birthdays = birthdaysSoon(group.members, today: today);
+        // A birthday within the month shows rather than "No plans yet".
+        if (upcoming.isEmpty && birthdays.isEmpty) {
           return AppCenteredBody(
             controller: scroll,
             child: NoPlansState(
@@ -80,6 +86,7 @@ class UpcomingEventsView extends ConsumerWidget {
         }
         return EventsList(
           events: upcoming,
+          birthdays: birthdays,
           crew: group,
           today: today,
           zone: zone,

@@ -6,6 +6,7 @@ import '../../core/auth/auth_providers.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/setup/setup_gate.dart';
+import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -13,6 +14,7 @@ import '../chat/chat_card_words.dart';
 import '../chat/chat_providers.dart';
 import '../crew/crew_providers.dart';
 import 'event_tab.dart';
+import 'live_chat_card.dart';
 
 /// The Chat card on the event page (MvpEvent): "Chat" in `headline` with
 /// the coral count of new messages beside it, the last message under it
@@ -31,6 +33,10 @@ import 'event_tab.dart';
 /// line is a skeleton, after the quiet wait; if it can't load, the card
 /// keeps its heading alone and still opens the chat, which has its own
 /// loading and error states. It never stands in the page's way.
+///
+/// While it shows, the chat is heard live (`liveChatCardProvider`,
+/// `WhileShown`): a new message updates the count and the last line with
+/// no pull down. A re-read that fails keeps what showed.
 class EventChatCard extends ConsumerWidget {
   const EventChatCard({super.key, required this.eventId});
 
@@ -57,50 +63,53 @@ class EventChatCard extends ConsumerWidget {
           );
     final unread = shown?.unreadCount ?? 0;
     final lineStyle = AppTextStyles.footnote.copyWith(color: c.textMuted);
-    return AppCard(
-      kind: AppCardKind.section,
-      onTap: () => _open(context),
-      child: Row(
-        spacing: AppSpacing.space3,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Wrap(
-                  spacing: AppSpacing.space2,
-                  runSpacing: AppSpacing.space1,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        strings.chatCardTitle,
-                        style: AppTextStyles.headline.copyWith(color: c.text),
+    return WhileShown(
+      listen: liveChatCardProvider(eventId),
+      child: AppCard(
+        kind: AppCardKind.section,
+        onTap: () => _open(context),
+        child: Row(
+          spacing: AppSpacing.space3,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Wrap(
+                    spacing: AppSpacing.space2,
+                    runSpacing: AppSpacing.space1,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          strings.chatCardTitle,
+                          style: AppTextStyles.headline.copyWith(color: c.text),
+                        ),
+                      ),
+                      if (unread > 0) _NewCount(count: unread),
+                    ],
+                  ),
+                  // A message is cut to one line; "No messages yet" says
+                  // where the chat stands, so it wraps rather than be cut.
+                  if (line != null && shown?.last == null)
+                    Text(line, style: lineStyle)
+                  else if (line != null)
+                    OneLineText(line, style: lineStyle)
+                  else if (shown == null && !summary.hasError)
+                    QuietStart(
+                      child: SkeletonText(
+                        style: lineStyle,
+                        widthFactor: ComponentAmounts.skeletonDetailWidths.last,
                       ),
                     ),
-                    if (unread > 0) _NewCount(count: unread),
-                  ],
-                ),
-                // A message is cut to one line; "No messages yet" says
-                // where the chat stands, so it wraps rather than be cut.
-                if (line != null && shown?.last == null)
-                  Text(line, style: lineStyle)
-                else if (line != null)
-                  OneLineText(line, style: lineStyle)
-                else if (shown == null && !summary.hasError)
-                  QuietStart(
-                    child: SkeletonText(
-                      style: lineStyle,
-                      widthFactor: ComponentAmounts.skeletonDetailWidths.last,
-                    ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const AppRowChevron(),
-        ],
+            const AppRowChevron(),
+          ],
+        ),
       ),
     );
   }

@@ -92,6 +92,20 @@ class ChatMessage {
     );
   }
 
+  /// The message as the row [ChatMessage.fromRow] reads, for the copy
+  /// kept on the phone (`ChatThreadCopy`). A system line this build
+  /// couldn't read keeps no `data`, and reads back the same: left out.
+  Map<String, Object?> toRow() => {
+    'id': id,
+    'event_id': eventId,
+    'user_id': authorId,
+    'kind': kind.wireName,
+    'body': body,
+    'client_id': clientId,
+    'data': line?.toData(),
+    'created_at': sentAt.toUtc().toIso8601String(),
+  };
+
   static ChatLine? _line(Object? data) =>
       data is Map<String, dynamic> ? ChatLine.fromData(data) : null;
 

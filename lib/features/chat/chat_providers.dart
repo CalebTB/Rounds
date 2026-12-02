@@ -7,7 +7,9 @@ import '../../core/state/no_retry.dart';
 import 'chat_outbox.dart';
 import 'chat_repository.dart';
 import 'chat_summary.dart';
+import 'chat_thread_copies.dart';
 import 'shared_preferences_chat_outbox.dart';
+import 'shared_preferences_chat_thread_copies.dart';
 import 'supabase_chat_repository.dart';
 
 /// Events' chats on the server (Sprint 9).
@@ -18,6 +20,11 @@ final chatRepositoryProvider = Provider<ChatRepository>(
 /// The messages waiting to send, kept on the phone.
 final chatOutboxProvider = Provider<ChatOutbox>(
   (ref) => const SharedPreferencesChatOutbox(),
+);
+
+/// Each chat's last thread read, kept on the phone for opening offline.
+final chatThreadCopiesProvider = Provider<ChatThreadCopies>(
+  (ref) => const SharedPreferencesChatThreadCopies(),
 );
 
 /// One event's chat seen from outside, by the event's id: the event

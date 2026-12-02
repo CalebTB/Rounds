@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/tab_switch.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -20,7 +20,8 @@ import 'coming_up_card.dart';
 import 'home_birthday_row.dart';
 
 /// Coming up on Home (MvpHome): the `title-2` heading with See all at its
-/// end, which opens the Events tab on Upcoming, then a card for each of
+/// end, which switches to the Events tab on Upcoming as tapping Events in
+/// the tab bar does (`TabSwitch`), then a card for each of
 /// [events] (`comingUpOf`), `space-2` apart, each growing into its event's
 /// page in the Home tab (Motion 14, `EventCardOpener`), with the group's
 /// next [birthday] among them by its day (`birthdayPlaceIn`,
@@ -40,7 +41,8 @@ class ComingUpSection extends ConsumerWidget {
   /// In the order they happen; not empty when there is no [birthday].
   final List<EventSummary> events;
 
-  /// The group's next birthday, yours included (`upcomingBirthdays`).
+  /// The group's next birthday, yours included, when it is within 30 days
+  /// (`birthdaysSoon`).
   final UpcomingBirthday? birthday;
   final CrewGroup crew;
   final String personId;
@@ -73,7 +75,9 @@ class ComingUpSection extends ConsumerWidget {
           linkLabel: strings.homeSeeAll,
           onLink: () {
             ref.read(eventsViewProvider.notifier).pick(EventsView.upcoming);
-            context.go(AppRoutes.events);
+            // The tab bar's own switch, so it crossfades as a tap on Events
+            // does (Motion 9), landing on the list.
+            TabSwitch.of(context).open(AppRoutes.events, toRoot: true);
           },
         ),
         for (final (i, row) in rows.indexed)

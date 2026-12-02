@@ -174,7 +174,28 @@ Every one is in `docs/names.json`.
 
 ## Known bugs and rough edges
 
-- **No chat push has reached a phone.** Firebase, the Apple key and `send-push`'s deploy are still Caleb's (Sprint 6). `send-push` also needs deploying again for `chat_message`.
+**Found on the real-phone run, Dec 2, and all eight fixed the same day** on `sprint-9/phone-fixes`, each with a test that fails on the old code, and each checked again on Caleb's iPhone:
+
+1. **Yellow debug underlines on the in-app notification banner.** The text has no text style above it, most likely because the banner shows over the chat, which sits outside the tabs.
+2. **The in-app banner shows inside the chat it's about.** A message for the chat you're reading should only appear in the thread.
+3. **The event page's Chat card doesn't update live.** It reads only when the page opens, comes back from the chat, or is pulled down. A new message while the page shows should update its count and last line.
+4. **No "New" line when opening a chat with an unread message.** The server returned the earlier read time, so the app had what it needed. Something on the phone, perhaps a second "mark read" before the line is placed, loses it.
+5. **Going offline replaces the chat with "Couldn't load this chat",** whether it was opened online or offline, so offline sending can't happen at all.
+   - The likely cause: losing the connection makes the screen read the thread again, and the failed read replaces what was showing.
+   - The fix: keep the thread when a re-read fails, and keep a copy on the phone so an offline open still shows the messages and the box.
+   - The server's side, a resend posting once, is proven.
+6. **Drop "Chat clears in N days" from the past event page** (Caleb, Dec 2). Done. The chat's own notice already says it. This reverses decision 25.
+7. **"See all" on Home's Coming up switches to Events with no motion.** Motion 9 has a tab switch crossfade the screen with the rows rising (`TabCrossfade`). See all must look like tapping Events in the tab bar.
+8. **Birthdays within a month** (Caleb, Dec 2), a change to Sprint 8's plan:
+   - the Events tab's Upcoming shows birthdays in the next 30 days, by date, with the sunny birthday tile and no RSVP;
+   - Home's Coming up shows its birthday row only when a birthday is within 30 days. It showed "in 103 days" before;
+   - Crew's Birthdays still shows the next three, however far.
+
+- **A chat push reached a real iPhone on Dec 2,** the app's first real push. Jordan posted in Miners' Game night on live, and the push landed on Caleb's locked iPhone, signed in as Sam:
+  - `send-push` claimed the row 0.2 seconds after the post and answered 200;
+  - the push read "Game night" and "Jordan: I can bring the cards. Who is in?".
+
+  A second push, tapped on the lock screen, opened the app on Game night's chat. A muted chat sent nothing while still updating the bell (step 5 passes on iPhone). Not yet tried: Android, which needs `FIREBASE_APP_ID_ANDROID`.
 - **`send-push`'s tests have never run under Deno,** and Sprint 9's changes to them weren't run at all. Deno isn't installed here.
 - **Realtime's join signal comes slightly before inserts are delivered.** A message sent in that first moment is caught on the next signal. The first channel after a reset needed about 4 seconds locally. Phone step 1 checks the real feel.
 - **The fake chat repository keeps no per-person reports or blocks,** and never deletes on a cancel or the clear. Those are proved by the database and local-stack tests, not the phone tests.
@@ -183,16 +204,35 @@ Every one is in `docs/names.json`.
 - **Still broken from before:** `cold_start_local_stack_test.dart` fails, as on `main` (Sprint 8's note).
 - **The access audit's warning:** the seven test people on live share a weak, guessable password. Change it before friends use the live build.
 
+**How each was fixed:**
+
+| # | Cause found in the code | Fix |
+| --- | --- | --- |
+| 1 | The banner's host sits above every screen with only Flutter's debug text style, so it happened over the tabs too | `AppPushBanner` brings its own `Material` |
+| 2 | Nothing told the banner which chat was on screen | `chatOnScreen` (`lib/core/pushes/chat_on_screen.dart`), set inside `WhileShown`; `AppPushes` skips that chat's pushes |
+| 3 | The card read only on open, return and pull down | `liveChatCardProvider`, listening to the chat while the page shows |
+| 4 | Realtime's join signal re-read the thread and called `mark_chat_read` a second time, whose answer (this visit's own time) replaced the first | One opening mark per visit, which every read waits on |
+| 5 | Opening offline had nothing to show; a remade thread state was lost | A failed read never removes a thread on screen. Each chat's last 200 messages are kept on the phone (`ChatThreadCopies`, key `chat_copy:<person>:<event>`), replaced on every online read |
+| 6 | Decision 25 | Before the clear, the past page shows only the Chat card |
+| 7 | See all used `go`, which could land on an event page left open on Events | `TabSwitch`, the tab bar's own path |
+| 8 | Caleb's change | `birthdaysSoon()` with `birthdaySoonDays = 30`: on Events' Upcoming (reusing Home's birthday row) and on Home. Crew keeps the next three |
+
+**Decisions in the fixes, for Caleb:**
+- **The phone keeps a copy of each chat** (last 200 messages, per person), so a chat opened offline shows. Sprint 11's sign out should clear the copies and the outbox.
+- **No New line from a copy:** offline, a chat can't be marked read.
+- **Motion 9's rising rows on a tab switch aren't built**, for any tab switch. The TabBar README says "Nothing slides" where Motion 9 draws rows rising. Which should win?
+- **Events now imports Home's birthday row;** it could move to a shared place later.
+
 ## Done-when checks
 
 | Line | Checked by | Result |
 | --- | --- | --- |
-| A message sent on one phone shows on another within a couple of seconds, with no pull down. | `test/features/chat/chat_done_when_test.dart` line 1; `chat_live_test.dart` (two phones through `FriendPhones`); `test/local_stack/event_chat_local_stack_test.dart` line 1 (Jordan's stream fires under 2 seconds after Sam's send) | Passes. Two real phones: **not run** (step 1) |
-| A message typed offline goes out once when the phone is back online, never twice. | `chat_done_when_test.dart` line 2 (offline, the app closed and reopened twice, flickering back online: one message); `chat_send_test.dart`, `chat_outbox_controller_test.dart`; local-stack line 2 (the same id three times posts once); `event_chat_flow_test.sql` | Passes. Airplane mode on a phone: **not run** (step 2) |
-| A reported message is hidden for the reporter only, and a blocked person's messages for the blocker only. | `chat_done_when_test.dart` line 3; `chat_menu_test.dart`; local-stack line 3 (only Sam's reported ids list it; Taylor's block hides Jordan from her only); `event_chat_flow_test.sql`, `chat_pushes_test.sql` | Passes. On phones: **not run** (step 4) |
-| Seven days after the event ends the messages are gone from the server. Cancelling removes them at once. | `chat_lines_and_clear_test.sql` (a second before 7 days, kept; at 7 days, cleared; cancel deletes at once); local-stack line 4 (after Sam cancels, Jordan and Taylor read only the grey line, and a send is refused); `chat_done_when_test.dart` line 4 (the countdown and the cancelled chat) | Passes. On live: **not run** (step 3) |
-| A muted chat sends no push. | `chat_pushes_test.sql` (Casey muted: a bell row, no push); local-stack line 5 (the mute is saved for its person only); `chat_done_when_test.dart` line 5 | Passes in the database. A real push: **not run**, waiting on Firebase (step 5) |
-| Someone outside the group can't read or post. | `event_chat_access_test.sql` (Riley, Taylor, Morgan after leaving, signed out); local-stack line 6 (Alex reads nothing, is refused everything and hears nothing live); `chat_done_when_test.dart` line 6 | Passes. On a phone: **not run** (step 6) |
+| A message sent on one phone shows on another within a couple of seconds, with no pull down. | `test/features/chat/chat_done_when_test.dart` line 1; `chat_live_test.dart` (two phones through `FriendPhones`); `test/local_stack/event_chat_local_stack_test.dart` line 1 (Jordan's stream fires under 2 seconds after Sam's send) | Passes. **On live, Dec 2 (Caleb's iPhone as Sam, Jordan played from the server): passes** (step 1). Jordan's messages showed at once with no pull down, and Sam's reached Jordan. Bug 4 below: no New line |
+| A message typed offline goes out once when the phone is back online, never twice. | `chat_done_when_test.dart` line 2 (offline, the app closed and reopened twice, flickering back online: one message); `chat_send_test.dart`, `chat_outbox_controller_test.dart`; local-stack line 2 (the same id three times posts once); `event_chat_flow_test.sql` | Passes. **On a real iPhone, Dec 2: failed, then passed after fix 5** (step 2). Airplane mode inside the open chat kept the thread and the box. "Save me a seat" showed "Waiting to send", survived leaving and coming back, and reached the server exactly once on reconnecting. Step 2.3, a full close while offline, can't reach the chat: Home and the event page aren't kept on the phone, only the chat. The waiting message is still saved and goes once |
+| A reported message is hidden for the reporter only, and a blocked person's messages for the blocker only. | `chat_done_when_test.dart` line 3; `chat_menu_test.dart`; local-stack line 3 (only Sam's reported ids list it; Taylor's block hides Jordan from her only); `event_chat_flow_test.sql`, `chat_pushes_test.sql` | Passes. **On live, Dec 2: passes** (step 4). The report hid the message for Caleb only, kept its words, and Jordan saw no sign. Deletes from either side reached the other live. A block hid Jordan's messages and pushes from Caleb only, and Jordan read no block. Unblocking brought them back |
+| Seven days after the event ends the messages are gone from the server. Cancelling removes them at once. | `chat_lines_and_clear_test.sql` (a second before 7 days, kept; at 7 days, cleared; cancel deletes at once); local-stack line 4 (after Sam cancels, Jordan and Taylor read only the grey line, and a send is refused); `chat_done_when_test.dart` line 4 (the countdown and the cancelled chat) | Passes. **On live, Dec 2: passes** (step 3). A cancel left only the grey line, Caleb's, and a send was refused with RD015. With Clear Test moved 3 days back, the notice read "Chat clears in 5 days". `clear_old_chats` a second before 7 days cleared 0, and at 7 days it cleared the chat, leaving the other events' chats alone |
+| A muted chat sends no push. | `chat_pushes_test.sql` (Casey muted: a bell row, no push); local-stack line 5 (the mute is saved for its person only); `chat_done_when_test.dart` line 5 | Passes in the database. **On a real iPhone, Dec 2: passes** (step 5). Muted, Jordan's message wrote the bell row with nothing to send: no push arrived, and Home's bell dot and the Chat card showed it. Unmuted, pushes arrived, and a tap opened the chat. Android: not run |
+| Someone outside the group can't read or post. | `event_chat_access_test.sql` (Riley, Taylor, Morgan after leaving, signed out); local-stack line 6 (Alex reads nothing, is refused everything and hears nothing live); `chat_done_when_test.dart` line 6 | Passes. **On live, Dec 2: passes** (step 6). Removed, Jordan read 0 events and 0 messages, a post was refused, and his messages read "Someone who left". Back with a new code, he read the whole history under his name. Riley, in no group, saw nothing |
 
 Also on the simulator (iPhone 17, Dec 2, against the local stack, signed in as Sam). Two messages were sent as Jordan through `send_message` in the database. Seen:
 - the bell's dot on Home;

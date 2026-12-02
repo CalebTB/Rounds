@@ -21,6 +21,7 @@ import 'app_harness.dart';
 import 'fake_auth.dart';
 import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
+import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
 import 'fake_events_repository.dart';
@@ -52,6 +53,9 @@ class FriendPhone {
   /// offline.
   final chatOutbox = FakeChatOutbox();
   final online = FakeOnlineStatus();
+
+  /// Its own copies of the chats it last read, kept across a restart.
+  final chatCopies = FakeChatThreadCopies();
 
   /// How many times the app has been opened from scratch on it.
   int opened = 0;
@@ -93,11 +97,12 @@ class FriendPhones {
   final photoPicker = FakePhotoPicker();
 
   /// Every event's chat, one server for every phone, hearing from the
-  /// phone on screen.
+  /// phone on screen, and out of reach while that phone is offline, as a
+  /// real phone with no connection finds it.
   late final chat = FakeChatRepository(
     caller: _caller,
     now: () => clock.now().toUtc(),
-  );
+  )..reachable = () => _shown?.online.online ?? true;
   late final FakeCrewRepository crew;
   late final FakeEventsRepository events;
   late final String groupId;
@@ -149,6 +154,7 @@ class FriendPhones {
           groupPhotos: groupPhotos,
           chat: chat,
           chatOutbox: phone.chatOutbox,
+          chatCopies: phone.chatCopies,
           online: phone.online,
           santa: santa,
           links: links,

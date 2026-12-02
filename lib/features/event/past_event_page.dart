@@ -15,7 +15,7 @@ import 'who_came_card.dart';
 /// 11). No RSVP: it can't be answered any more.
 ///
 /// Under the stats, the chat: the board's note that it was cleared, or
-/// until then its countdown and the Chat card (`PastEventChat`, Sprint 9).
+/// until then the Chat card alone (`PastEventChat`, Sprint 9).
 /// The board's "spent" and "Settled" stats and its costs row are Money's
 /// (Sprint 10): they come with their sprint.
 ///
