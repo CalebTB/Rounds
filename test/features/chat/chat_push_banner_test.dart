@@ -8,7 +8,9 @@ import 'package:rounds/core/pushes/push_kind.dart';
 import 'package:rounds/core/pushes/push_target.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/chat/chat_screen.dart';
 
+import '../../support/app_harness.dart';
 import '../../support/fake_pushes.dart';
 import 'chat_test_kit.dart';
 
@@ -93,5 +95,68 @@ void main() {
 
     final style = paintedStyle(tester, 'Friendsgiving is tomorrow');
     expect(style.decoration, isNot(TextDecoration.underline));
+  });
+
+  group('a chat push while a chat shows', () {
+    PushArrival chatPush(String eventId, String title) => PushArrival(
+      target: PushTarget(kind: PushKind.chatMessage, eventId: eventId),
+      title: title,
+      body: 'Jordan: Who is bringing pie?',
+    );
+
+    testWidgets('for the chat on screen: no banner; the message just '
+        'arrives in the thread', (tester) async {
+      final app = await openWithPushes(tester);
+
+      app.world.say(app.id, jordan, 'Who is bringing pie?', noonInCentral);
+      app.world.chat.announce(app.id);
+      app.world.pushes!.arrive(chatPush(app.id, 'Friendsgiving'));
+      await landed(tester);
+
+      expect(banner, findsNothing);
+      expect(inChat(find.text('Who is bringing pie?')), findsOneWidget);
+    });
+
+    testWidgets("for another event's chat: the banner shows", (tester) async {
+      final app = await openWithPushes(tester);
+
+      app.world.pushes!.arrive(chatPush(app.other, 'Game night'));
+      await landed(tester);
+
+      expect(banner, findsOneWidget);
+      expect(find.text('Game night'), findsOneWidget);
+    });
+
+    testWidgets('any other kind about the same event: the banner shows', (
+      tester,
+    ) async {
+      final app = await openWithPushes(tester);
+
+      app.world.pushes!.arrive(
+        PushArrival(
+          target: PushTarget(kind: PushKind.reminder, eventId: app.id),
+          title: 'Friendsgiving is tomorrow',
+        ),
+      );
+      await landed(tester);
+
+      expect(banner, findsOneWidget);
+    });
+
+    testWidgets('once the chat has closed, its pushes show the banner again', (
+      tester,
+    ) async {
+      final app = await openWithPushes(tester);
+      await tester.tap(
+        inChat(find.bySemanticsLabel(strings.topBarBack('Friendsgiving'))),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ChatScreen), findsNothing);
+
+      app.world.pushes!.arrive(chatPush(app.id, 'Friendsgiving'));
+      await landed(tester);
+
+      expect(banner, findsOneWidget);
+    });
   });
 }
