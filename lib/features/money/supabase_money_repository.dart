@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'balance.dart';
@@ -35,10 +37,10 @@ class SupabaseMoneyRepository implements MoneyRepository {
 
   @override
   Future<MoneyOverview> overview() => _call(() async {
-    final (balances, activity) = await (
+    final (balances, activity) = await _both(
       _client.rpc<List<dynamic>>('money_balances'),
       _client.rpc<List<dynamic>>('money_activity'),
-    ).wait;
+    );
     final items = [for (final row in activity) activityFromRow(_map(row))]
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return MoneyOverview(
@@ -59,7 +61,7 @@ class SupabaseMoneyRepository implements MoneyRepository {
 
   @override
   Future<Expense> expense(String expenseId) => _call(() async {
-    final (rows, people) = await (
+    final (rows, people) = await _both(
       _client
           .from('expenses')
           .select(_expenseColumns)
@@ -69,7 +71,7 @@ class SupabaseMoneyRepository implements MoneyRepository {
         'expense_people',
         params: {'expense_id': expenseId},
       ),
-    ).wait;
+    );
     if (rows.isEmpty) throw const MoneyFailure(MoneyFailureKind.notFound);
     return expenseFromRow(
       rows.single,
@@ -201,6 +203,18 @@ class SupabaseMoneyRepository implements MoneyRepository {
 
   @override
   Stream<void> changes() => _changes.all();
+
+  /// Waits for both requests, which run side by side. When either fails,
+  /// its own error is thrown on, not the `ParallelWaitError` that wraps it,
+  /// so `_call` reads its code like any other.
+  static Future<(A, B)> _both<A, B>(Future<A> a, Future<B> b) async {
+    try {
+      return await (a, b).wait;
+    } on ParallelWaitError<(A?, B?), (AsyncError?, AsyncError?)> catch (e) {
+      final error = e.errors.$1 ?? e.errors.$2!;
+      Error.throwWithStackTrace(error.error, error.stackTrace);
+    }
+  }
 
   static Map<String, dynamic> _map(Object? row) =>
       (row! as Map).cast<String, dynamic>();
