@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
+import '../money/money_providers.dart';
 import 'inbox_item.dart';
 import 'inbox_providers.dart';
 import 'inbox_view.dart';
@@ -29,7 +30,8 @@ final inboxProvider = NotifierProvider.autoDispose<InboxController, InboxState>(
 /// Opens the list: marks it seen, which clears the bell's dot, and splits
 /// the rows into New and Earlier by when it was seen before
 /// (`mark_inbox_seen` returns that). Then it reads the rows, and which of
-/// them still wait on your answer.
+/// them still wait on your answer, or on you paying back the person
+/// behind them (Sprint 10).
 ///
 /// Every read marks the list seen, so the dot never comes back for a row
 /// that has shown, but the split is the first mark's: a retry after a
@@ -92,7 +94,34 @@ class InboxController extends Notifier<InboxState> {
             pollEvents: poll,
             now: now,
           );
-    return InboxView(items: items, seenBefore: _seenBefore, waiting: waiting);
+    return InboxView(
+      items: items,
+      seenBefore: _seenBefore,
+      waiting: waiting,
+      owing: await _owing(items),
+    );
+  }
+
+  /// Which of the people behind a row that asks you to pay you still owe
+  /// something, read from your balances (`MoneyRepository.overview`) only
+  /// when a row asks. When they can't be read, no row carries Pay: each
+  /// still opens Settle up, which says where things stand.
+  Future<Set<String>> _owing(List<InboxItem> items) async {
+    final payees = {
+      for (final item in items)
+        if (item.asks == InboxAsk.pay) ?item.actorId,
+    };
+    if (payees.isEmpty) return const {};
+    try {
+      final overview = await ref.read(moneyRepositoryProvider).overview();
+      return {
+        for (final balance in overview.balances)
+          if (balance.youOweCents > 0 && payees.contains(balance.personId))
+            balance.personId,
+      };
+    } on Exception {
+      return const {};
+    }
   }
 
   static Set<String> _eventsAsking(List<InboxItem> items, InboxAsk ask) => {

@@ -12,8 +12,8 @@ import '../../l10n/generated/app_localizations.dart';
 /// undone). Like every sheet it has the close button too, which the boards
 /// leave off (Sprint 0's sheets).
 ///
-/// The boards' words add the chats and what is owed; the strings leave
-/// those out until Sprints 9 and 10, as Sprint 5's cancel words did.
+/// The words are the boards' own: the chats came back in Sprint 9, and
+/// what is owed, "stays on the books until it's settled", in Sprint 10.
 ///
 /// Completes with true for [confirmLabel]; false for Cancel or any other
 /// way out of the sheet.

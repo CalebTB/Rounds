@@ -24,6 +24,7 @@ import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import '../events/live_answers.dart';
 import '../events/rsvp_response.dart';
+import '../money/money_providers.dart';
 import '../nudge/nudge_kind.dart';
 import '../nudge/nudge_providers.dart';
 import '../poll/poll_detail.dart';
@@ -53,8 +54,10 @@ import 'poll_host_menu.dart';
 /// decision 8), read from the clock as it builds; inside the tab it was
 /// opened from, keeping the tab bar. Back names that tab. More opens the host's menu, with Edit event,
 /// Add to calendar and Cancel event (Sprint 2, decision 11; MvpEventMenu;
-/// Sprint 5), or a member's, with Add to calendar. A cancelled event has
-/// no More (MvpEventCancelled). Share invite waits for the invite link.
+/// Sprint 5), or a member's, with Add to calendar; both with Add expense,
+/// which opens Add expense with the event filled in (Sprint 10). A
+/// cancelled event has no More (MvpEventCancelled). Share invite waits for
+/// the invite link.
 ///
 /// A date poll (Sprint 7) is the same page: its poll part, then, once its
 /// host picks a day, the event (`EventPage`). On the host's phone the
@@ -340,8 +343,10 @@ class _EventScreenState extends ConsumerState<EventScreen>
         false) {
       ref.invalidate(santaDetailProvider(widget.eventId));
     }
-    // The Chat card reads its own too, and keeps its line while it does.
+    // The Chat card reads its own too, and keeps its line while it does;
+    // so do the event's costs.
     ref.invalidate(chatSummaryProvider(widget.eventId));
+    ref.invalidate(eventCostsProvider(widget.eventId));
     final event = ref.read(eventDetailProvider(widget.eventId)).value?.event;
     if (event != null && event.isPolling) {
       ref.invalidate(nudgedRecentlyProvider((event.id, NudgeKind.poll)));
@@ -365,13 +370,21 @@ class _EventScreenState extends ConsumerState<EventScreen>
 
   /// The More menu: the host's, or a member's. Edit event opens the
   /// create form filled in, full screen over the tabs; Add to calendar the
-  /// phone's own add-event screen; Cancel event asks first, and says so
-  /// here once it is cancelled.
+  /// phone's own add-event screen; Add expense the expense form with the
+  /// event filled in, full screen over the tabs, and the costs read again
+  /// when it closes; Cancel event asks first, and says so here once it is
+  /// cancelled. A poll's More has Cancel alone: a cost can't go on a poll
+  /// with no day.
   void _openMenu(Event event, {required String? personId}) {
     final strings = AppLocalizations.of(context);
     final router = GoRouter.of(context);
     final toasts = ToastHost.maybeOf(context);
     final zone = ref.read(phoneTimeZoneProvider);
+    void addExpense() => unawaited(
+      router.push<void>(AppRoutes.newExpense(eventId: event.id)).then((_) {
+        if (mounted) ref.invalidate(eventCostsProvider(event.id));
+      }),
+    );
     void addToCalendar() => unawaited(
       addEventToCalendar(
         context,
@@ -412,6 +425,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
             hostName: host?.firstName,
           ),
           onAddToCalendar: addToCalendar,
+          onAddExpense: addExpense,
         ),
       );
       return;
@@ -423,6 +437,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
         subtitle: strings.eventMenuLine(event.datedStart, zone),
         onEdit: () => unawaited(router.push(AppRoutes.editEvent(event.id))),
         onAddToCalendar: addToCalendar,
+        onAddExpense: addExpense,
         onCancel: () => unawaited(
           askAndCancelEvent(
             context,

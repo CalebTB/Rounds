@@ -40,8 +40,14 @@ void main() {
       expect(PushKind.birthday.serverName, 'birthday');
       expect(PushKind.birthday.aboutEvent, isFalse);
       expect(PushKind.birthday.isSanta, isFalse);
+      // Sprint 10's balance kinds span events, so they are about none too.
+      const noEvent = {
+        PushKind.birthday,
+        PushKind.balancePaid,
+        PushKind.balanceNudge,
+      };
       for (final kind in PushKind.values) {
-        if (kind != PushKind.birthday) expect(kind.aboutEvent, isTrue);
+        expect(kind.aboutEvent, !noEvent.contains(kind), reason: '$kind');
       }
     });
 

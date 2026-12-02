@@ -39,7 +39,7 @@ export class PostgrestStore implements PushStore {
     if (ids.length === 0) return Promise.resolve([]);
     return this.request<Notification[]>(
       "PATCH",
-      `notifications?select=id,user_id,kind,event_id,data&id=in.(${list(ids)})&pushed_at=is.null`,
+      `notifications?select=id,user_id,kind,event_id,actor_id,data&id=in.(${list(ids)})&pushed_at=is.null`,
       { pushed_at: this.now().toISOString() },
     );
   }

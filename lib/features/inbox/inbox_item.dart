@@ -8,14 +8,23 @@ import '../events/event_start.dart';
 enum InboxChange { time, place }
 
 /// What a row asks of you, when it asks anything: your RSVP to the event,
-/// your answer to its Secret Santa, or your vote on its date poll.
-enum InboxAsk { rsvp, santa, poll }
+/// your answer to its Secret Santa, your vote on its date poll, or paying
+/// back the person behind it (Sprint 10).
+enum InboxAsk { rsvp, santa, poll, pay }
+
+/// Who marked a balance paid, told to the other side: the person who owed
+/// ("Jordan marked the $18 they owed you as paid.") or the person owed
+/// ("Sam marked the $12 you owed them as paid."). `data.side` on the
+/// server.
+enum InboxPaidBy { debtor, creditor }
 
 /// One row of the bell's list (MvpInbox): what happened, about which
 /// event, who did it, and when it was written. A birthday is about no
 /// event: its actor is the friend whose birthday it is (Sprint 8). A chat
 /// row stands for every message since the chat was last read: its actor
-/// is the latest sender (Sprint 9).
+/// is the latest sender (Sprint 9). A new cost is about its event, its
+/// actor the payer; a balance marked paid or nudged is about no event, its
+/// actor who marked or nudged (Sprint 10).
 ///
 /// Its words are snapshots taken when it was written (`notifications.data`),
 /// so it reads the same later: the event's [title] and [start] as they
@@ -36,6 +45,11 @@ class InboxItem {
     this.changed = const {},
     this.lead,
     this.senderCount = 0,
+    this.expenseId,
+    this.amountCents,
+    this.shareCents,
+    this.note,
+    this.paidBy,
   });
 
   final String id;
@@ -74,31 +88,63 @@ class InboxItem {
   /// (`data.sender_ids`). 0 for every other kind.
   final int senderCount;
 
+  /// For [PushKind.expenseNew]: the cost, whose Expense screen it opens.
+  final String? expenseId;
+
+  /// For a money kind: the whole cost ([PushKind.expenseNew]), the sum
+  /// marked paid ([PushKind.balancePaid]), or all you owed when nudged
+  /// ([PushKind.balanceNudge]), in cents. Null for every other kind.
+  final int? amountCents;
+
+  /// For [PushKind.expenseNew]: your share of it, in cents.
+  final int? shareCents;
+
+  /// For [PushKind.expenseNew]: what it was for ("Groceries").
+  final String? note;
+
+  /// For [PushKind.balancePaid]: who marked it.
+  final InboxPaidBy? paidBy;
+
   /// When it was written, in UTC: after the time you last opened the list
   /// is New.
   final DateTime createdAt;
 
-  /// Where tapping it goes.
-  PushTarget get target => PushTarget(kind: kind, eventId: eventId);
+  /// Where tapping it goes: a new cost's Expense screen, and a balance
+  /// nudge's Settle up with whoever nudged.
+  PushTarget get target => PushTarget(
+    kind: kind,
+    eventId: eventId,
+    expenseId: kind == PushKind.expenseNew ? expenseId : null,
+    personId: kind == PushKind.balanceNudge ? actorId : null,
+  );
 
   /// What it asks of you until you answer: a new event or a nudge to reply
   /// asks your RSVP, a Secret Santa nudge your answer to it, a new date
-  /// poll or a nudge to vote your vote. Null for the rest, which only tell.
+  /// poll or a nudge to vote your vote, and a new cost you're in or a
+  /// balance nudge paying its actor back. Null for the rest, which only
+  /// tell.
   InboxAsk? get asks => switch (kind) {
     PushKind.eventNew || PushKind.rsvpNudge => InboxAsk.rsvp,
     PushKind.santaNudge => InboxAsk.santa,
     PushKind.pollNew || PushKind.pollNudge => InboxAsk.poll,
+    PushKind.expenseNew || PushKind.balanceNudge => InboxAsk.pay,
     _ => null,
   };
 
   /// Whether its row has a day to say: every kind but a date poll's rows
-  /// before its pick, a birthday, which is today, and a chat row, whose
-  /// event may be a poll with no day yet and which says none.
-  static bool hasDay(PushKind kind) =>
-      kind != PushKind.pollNew &&
-      kind != PushKind.pollNudge &&
-      kind != PushKind.birthday &&
-      kind != PushKind.chatMessage;
+  /// before its pick, a birthday, which is today, a chat row, whose event
+  /// may be a poll with no day yet and which says none, and the money
+  /// rows, which say amounts instead.
+  static bool hasDay(PushKind kind) => switch (kind) {
+    PushKind.pollNew ||
+    PushKind.pollNudge ||
+    PushKind.birthday ||
+    PushKind.chatMessage ||
+    PushKind.expenseNew ||
+    PushKind.balancePaid ||
+    PushKind.balanceNudge => false,
+    _ => true,
+  };
 
   /// Whether it is New against [seenBefore], when the list was last opened
   /// before this time: written after it, or the list was never opened.
@@ -119,6 +165,11 @@ class InboxItem {
       setEquals(other.changed, changed) &&
       other.lead == lead &&
       other.senderCount == senderCount &&
+      other.expenseId == expenseId &&
+      other.amountCents == amountCents &&
+      other.shareCents == shareCents &&
+      other.note == note &&
+      other.paidBy == paidBy &&
       other.createdAt == createdAt;
 
   @override
@@ -134,6 +185,11 @@ class InboxItem {
     Object.hashAllUnordered(changed),
     lead,
     senderCount,
+    expenseId,
+    amountCents,
+    shareCents,
+    note,
+    paidBy,
     createdAt,
   );
 

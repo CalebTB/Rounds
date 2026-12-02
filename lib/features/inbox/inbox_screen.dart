@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/clock_provider.dart';
 import '../../core/clock/time_zone_provider.dart';
+import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/pushes/push_providers.dart';
 import '../../core/setup/setup_gate.dart';
@@ -24,8 +25,11 @@ import 'inbox_skeleton.dart';
 /// it into New and Earlier by when it was seen before; there is no
 /// mark-all-read (build notes, set 8). Every row opens what it is about,
 /// the event or its Secret Santa, inside the Home tab, and so does a row's
-/// Reply; a friend's birthday opens the Crew tab. The list fills from the server's rows, so it fills with pushes
-/// off.
+/// Reply; a friend's birthday opens the Crew tab. A new cost opens its
+/// Expense screen and a balance nudge Settle up with whoever nudged, both
+/// inside the Home tab, and so does a row's Pay, which is off offline; a
+/// balance marked paid opens the Money tab (Sprint 10). The list fills
+/// from the server's rows, so it fills with pushes off.
 ///
 /// It reads the list (`inboxProvider`) and the group, for each person's
 /// colour (`crewGroupProvider`). Its first load shows the skeleton after
@@ -46,6 +50,8 @@ class InboxScreen extends ConsumerWidget {
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final now = ref.watch(clockProvider).now();
     final zone = ref.watch(phoneTimeZoneProvider);
+    // Loading counts as online (Sprint 9).
+    final online = ref.watch(isOnlineProvider).value ?? true;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final failed = inbox.failed || crewFailed;
     ref.listen(pushArrivalsProvider, (_, next) {
@@ -61,7 +67,8 @@ class InboxScreen extends ConsumerWidget {
       }
     }
 
-    // A birthday opens the Crew tab; the rest push over the list. The
+    // A birthday and a balance marked paid open their tab; the rest push
+    // over the list. The
     // tabs keep their own stacks, so Home goes back to its root first, a
     // frame before the tab changes: coming back to Home finds Home, not
     // the list.
@@ -96,6 +103,7 @@ class InboxScreen extends ConsumerWidget {
           now: now,
           zone: zone,
           onOpen: open,
+          online: online,
         ),
         loading: (context) => const InboxSkeleton(),
         failure: (context, {required onRetry, required retrying}) =>

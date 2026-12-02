@@ -14,6 +14,12 @@ import 'inbox_item.dart';
 /// `actor_id` and `actor_name` are the friend whose birthday it is. A chat
 /// row (Sprint 9) adds `sender_ids`, everyone who wrote since it was last
 /// read, latest first, and has a start only once its event has a day.
+///
+/// The money rows (Sprint 10, the `create_money` migration) hold amounts in
+/// cents, never written out: a new cost (`expense_new`) its `expense_id`,
+/// `amount_cents`, `share_cents` and `note`; a balance marked paid
+/// (`balance_paid`, no event) `amount_cents` and `side`; a balance nudge
+/// (`balance_nudge`, no event) `amount_cents`.
 abstract final class InboxRowReader {
   /// The columns it reads.
   static const columns = 'id, kind, event_id, actor_id, data, created_at';
@@ -21,8 +27,9 @@ abstract final class InboxRowReader {
   /// The row as an item, or null for a kind this build doesn't know (a
   /// later sprint's), a row with no event of a kind about one
   /// (`PushKind.aboutEvent`), a row with no start of a kind
-  /// that has a day (`InboxItem.hasDay`), or one whose fields can't be
-  /// read: the list leaves it out rather than fail.
+  /// that has a day (`InboxItem.hasDay`), a money row missing what its
+  /// sentence says, or one whose fields can't be read: the list leaves it
+  /// out rather than fail.
   static InboxItem? read(Map<String, dynamic> row) {
     try {
       return _read(row);
@@ -43,6 +50,29 @@ abstract final class InboxRowReader {
     };
     final start = _start(data);
     if (start == null && InboxItem.hasDay(kind)) return null;
+    final amount = _cents(data['amount_cents']);
+    final share = _cents(data['share_cents']);
+    final note = _text(data['note']);
+    final expenseId = _text(data['expense_id']);
+    final paidBy = switch (data['side']) {
+      'debtor' => InboxPaidBy.debtor,
+      'creditor' => InboxPaidBy.creditor,
+      _ => null,
+    };
+    final complete = switch (kind) {
+      PushKind.expenseNew =>
+        amount != null && share != null && note != null && expenseId != null,
+      PushKind.balancePaid => amount != null && paidBy != null,
+      PushKind.balanceNudge => amount != null,
+      _ => true,
+    };
+    if (!complete) return null;
+    final money = switch (kind) {
+      PushKind.expenseNew ||
+      PushKind.balancePaid ||
+      PushKind.balanceNudge => true,
+      _ => false,
+    };
     return InboxItem(
       id: row['id'] as String,
       kind: kind,
@@ -66,9 +96,18 @@ abstract final class InboxRowReader {
         final List<dynamic> senders => senders.length,
         _ => 0,
       },
+      expenseId: kind == PushKind.expenseNew ? expenseId : null,
+      amountCents: money ? amount : null,
+      shareCents: kind == PushKind.expenseNew ? share : null,
+      note: kind == PushKind.expenseNew ? note : null,
+      paidBy: kind == PushKind.balancePaid ? paidBy : null,
       createdAt: DateTime.parse(row['created_at'] as String).toUtc(),
     );
   }
+
+  /// A whole number of cents, never below zero.
+  static int? _cents(Object? value) =>
+      value is int && value >= 0 ? value : null;
 
   static String? _text(Object? value) =>
       value is String && value.trim().isNotEmpty ? value : null;

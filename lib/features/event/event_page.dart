@@ -8,6 +8,7 @@ import '../poll/poll_view.dart';
 import 'bringing_anyone.dart';
 import 'cancelled_banner.dart';
 import 'event_chat_card.dart';
+import 'event_costs_card.dart';
 import 'event_details.dart';
 import 'event_rsvp.dart';
 import 'event_view.dart';
@@ -18,8 +19,9 @@ import 'whos_coming_card.dart';
 /// details, Who's coming, your RSVP under it, "Bringing anyone?" under
 /// that while you're going, opening and folding as Motion 5 has it
 /// (`Unfold`), and, for an event with Secret Santa on, its card
-/// (MvpSantaEvent), then the Chat card (`EventChatCard`). The Bring list
-/// and Costs come with their own sprints.
+/// (MvpSantaEvent), then the Chat card (`EventChatCard`), then, while the
+/// event has a cost, the Costs card (`EventCostsCard`, Sprint 10). The
+/// Bring list comes with its own sprint.
 ///
 /// A cancelled event (MvpEventCancelled) has its title struck through in
 /// `text-muted`, the banner saying who cancelled it under the details,
@@ -34,10 +36,11 @@ import 'whos_coming_card.dart';
 /// poll. A poll cancelled before its pick has no day line and no Who was
 /// coming: the banner says it is off (Sprint 7, decision 6).
 ///
-/// The Chat card ends the page on every one of them: an event, a
-/// cancelled one, whose chat is read-only and still opens, and a poll,
-/// where no board places it, so it sits where an event has it, last
-/// (Sprint 9).
+/// The Chat card is on every one of them: an event, a cancelled one,
+/// whose chat is read-only and still opens, and a poll, where no board
+/// places it, so it sits where an event has it (Sprint 9). The Costs card
+/// follows it on an event and a cancelled one, which keeps its costs
+/// until they are settled (MvpEventCancelled); a poll has none.
 ///
 /// With [landing], on the host's phone the moment their pick lands (Motion
 /// 22 · Poll becomes the event), the page that showed the poll turns into
@@ -139,6 +142,7 @@ class EventPage extends StatelessWidget {
                       padding: const EdgeInsets.only(top: AppSpacing.space3),
                       child: EventChatCard(eventId: view.event.id),
                     ),
+                    EventCostsCard(eventId: view.event.id),
                   ],
                 ),
               ),

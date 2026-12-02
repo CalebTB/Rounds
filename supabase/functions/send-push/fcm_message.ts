@@ -1,5 +1,6 @@
 // One push as the FCM HTTP v1 API takes it: the words as a notification for
-// both platforms, the app's push data (kind, event_id, notification_id),
+// both platforms, the app's push data (kind, event_id, notification_id,
+// and a money push's expense_id or actor_id),
 // the default sound on iPhone and Android, and high priority on Android so
 // it shows on a locked phone.
 

@@ -231,15 +231,23 @@ void main() {
           );
           await expectReachable(tester, heading, tappable: false);
           await expectReachable(tester, line, tappable: false);
-          // The stack whole; its tiles are what is tapped.
+          // The stack, scrolled through: with Add expense (Sprint 10) its
+          // four tiles are taller than the smallest phone at the largest
+          // text, so the sheet scrolls. Every tile is what is tapped, each
+          // reachable whole.
           await expectReachable(
             tester,
             find.byType(AppSheetActions),
-            whole: true,
             tappable: false,
           );
-          await expectReachable(tester, find.text(strings.eventMenuEdit));
-          await expectReachable(tester, find.text(strings.eventCancel));
+          for (final label in [
+            strings.eventMenuEdit,
+            strings.eventMenuAddToCalendar,
+            strings.costsMenuAddExpense,
+            strings.eventCancel,
+          ]) {
+            await expectReachable(tester, find.text(label));
+          }
           expectNoBrokenWords(
             tester,
             within: sheet,
