@@ -138,7 +138,7 @@ Carried from bootstrap:
   - from Sprint 0, `flutter_svg` for the icons;
   - from Sprint 1, `share_plus` for the phone's share sheet;
   - from Sprint 3, `url_launcher` for opening a wish list's link in the phone's browser.
-- **The bundle ID** is still the placeholder `com.example.rounds`. Caleb picks the real one before TestFlight.
+- **The bundle ID** is `com.calebbyers.rounds` on iPhone and Android (Caleb, Dec 2), registered with Apple as an explicit App ID with Push Notifications. It replaced the placeholder `com.example.rounds`; Android's `MainActivity` moved to the new package. Firebase's two apps use it, and so does `FIREBASE_IOS_BUNDLE_ID`. It never changes once the app is in a store.
 - **The test people** are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
 - **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. Three files exist: `.env.json` (the local stack), `.env.android.json` (the local stack from the Android emulator, at `10.0.2.2`) and `.env.live.json` (live). The simulator build is `flutter build ios --simulator --debug --dart-define-from-file=.env.json`.
 - **The theme generator** is `tool/generate_theme.dart`. A test fails when the generated files are older than `tokens.json`. Never run `dart format` on `lib/core/theme/generated/`: it changes the files, and that test fails.

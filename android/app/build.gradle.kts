@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.rounds"
+    namespace = "com.calebbyers.rounds"
     // permission_handler (Sprint 6, Allow notifications) compiles against
     // Android 17's APIs, one past Flutter 3.50's template. Only the compile
     // SDK moves: targetSdk and minSdk stay Flutter's.
@@ -19,7 +19,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.rounds"
+        applicationId = "com.calebbyers.rounds"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
