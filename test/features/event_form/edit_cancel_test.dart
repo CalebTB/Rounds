@@ -38,8 +38,8 @@ void main() {
     expect(inSheet('Cancel Friendsgiving?'), findsOneWidget);
     expect(
       inSheet(
-        'Everyone who was invited will be told. The chat goes with it. '
-        'This can’t be undone.',
+        'Everyone who was invited will be told. The chat and the bring list '
+        'go with it. This can’t be undone.',
       ),
       findsOneWidget,
     );

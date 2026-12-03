@@ -2204,6 +2204,12 @@ abstract class AppLocalizations {
   /// **'{name} drew names for the Secret Santa at {title}.'**
   String inboxSantaDrawn(String name, String title);
 
+  /// Notifications: the host took the thing you'd claimed off an event's bring list (slot_removed), with the thing as it was written and the event's title, Sprint 12. It only tells. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} took {label} off the bring list for {title}.'**
+  String inboxSlotRemoved(String name, String label, String title);
+
   /// Notifications: the reminder a week ahead (reminder, week), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.
   ///
   /// In en, this message translates to:
@@ -2635,6 +2641,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add to this event'**
   String get eventFormAddHeading;
+
+  /// Create and Edit event: the Bring list switch's row title, above Secret Santa (MvpCreate, MvpEdit), Sprint 12.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring list'**
+  String get eventFormBringList;
+
+  /// Create and Edit event: the line under the Bring list switch's title (MvpCreate, MvpEdit), Sprint 12. Switching it off on Edit hides the list; the server keeps its things.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends claim what they\'re bringing.'**
+  String get eventFormBringListNote;
 
   /// Create and Edit event: the Secret Santa switch's row title (MvpCreate).
   ///
@@ -3920,10 +3938,10 @@ abstract class AppLocalizations {
   /// **'Cancel {title}?'**
   String eventCancelTitle(String title);
 
-  /// // Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; pushes put the first sentence back (Sprint 6), and the chat its part of the middle one (Sprint 9: cancelling deletes the messages). Until the bring list (Sprint 12) exists it stays out of the middle sentence (Sprint 5, decision 5), which then reads “The chat and the bring list go with it.”
+  /// Cancel event's confirmation sheet: the line under the title (MvpEditCancel). Pushes put the first sentence back (Sprint 6), the chat its part of the middle one (Sprint 9: cancelling deletes the messages) and the bring list the rest (Sprint 12: a cancelled event's list is gone).
   ///
   /// In en, this message translates to:
-  /// **'Everyone who was invited will be told. The chat goes with it. This can’t be undone.'**
+  /// **'Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.'**
   String get eventCancelBody;
 
   /// Cancel event's confirmation sheet: the danger button (MvpEditCancel).

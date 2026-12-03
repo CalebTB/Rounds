@@ -107,6 +107,10 @@ extension InboxWords on AppLocalizations {
       PushKind.balanceNudge => about(
         (n) => inboxBalanceNudge(n, money(item.amountCents)),
       ),
+      // Read only with its thing (`InboxRowReader`).
+      PushKind.slotRemoved => about(
+        (n) => inboxSlotRemoved(n, item.label!, title),
+      ),
     };
     final at = marked.indexOf(_nameMark);
     if (at < 0) return (before: marked, name: null, after: '');

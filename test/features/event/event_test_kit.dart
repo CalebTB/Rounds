@@ -119,6 +119,7 @@ class EventWorld {
     String? note = 'Doors at 5, food around 6.',
     DateTime? createdAt,
     bool cancelled = false,
+    bool bringListOn = false,
   }) => events.addEvent(
     groupId: groupId,
     creatorId: (host ?? jordan).id,
@@ -136,6 +137,7 @@ class EventWorld {
     note: note,
     createdAt: createdAt,
     cancelled: cancelled,
+    bringListOn: bringListOn,
   );
 
   /// [people]'s answers, given on their own phones, in this order.

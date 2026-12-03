@@ -121,6 +121,16 @@ class _Parts extends StatelessWidget {
                   children: [
                     AppListRow(
                       kind: AppListRowKind.setting,
+                      title: strings.eventFormBringList,
+                      subtitle: strings.eventFormBringListNote,
+                      trailing: AppSwitch(
+                        value: false,
+                        onChanged: null,
+                        semanticLabel: strings.eventFormBringList,
+                      ),
+                    ),
+                    AppListRow(
+                      kind: AppListRowKind.setting,
                       title: strings.eventFormSecretSanta,
                       subtitle: strings.eventFormSecretSantaNote,
                       trailing: AppSwitch(

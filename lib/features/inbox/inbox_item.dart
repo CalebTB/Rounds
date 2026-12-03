@@ -24,7 +24,8 @@ enum InboxPaidBy { debtor, creditor }
 /// row stands for every message since the chat was last read: its actor
 /// is the latest sender (Sprint 9). A new cost is about its event, its
 /// actor the payer; a balance marked paid or nudged is about no event, its
-/// actor who marked or nudged (Sprint 10).
+/// actor who marked or nudged (Sprint 10). A thing taken off the bring
+/// list is about its event, its actor the host (Sprint 12).
 ///
 /// Its words are snapshots taken when it was written (`notifications.data`),
 /// so it reads the same later: the event's [title] and [start] as they
@@ -50,6 +51,7 @@ class InboxItem {
     this.shareCents,
     this.note,
     this.paidBy,
+    this.label,
   });
 
   final String id;
@@ -105,6 +107,10 @@ class InboxItem {
   /// For [PushKind.balancePaid]: who marked it.
   final InboxPaidBy? paidBy;
 
+  /// For [PushKind.slotRemoved]: the thing taken off the bring list, as it
+  /// was written ("Cranberry sauce").
+  final String? label;
+
   /// When it was written, in UTC: after the time you last opened the list
   /// is New.
   final DateTime createdAt;
@@ -134,7 +140,8 @@ class InboxItem {
   /// Whether its row has a day to say: every kind but a date poll's rows
   /// before its pick, a birthday, which is today, a chat row, whose event
   /// may be a poll with no day yet and which says none, and the money
-  /// rows, which say amounts instead.
+  /// rows, which say amounts instead, and a thing taken off the bring
+  /// list, which says the thing.
   static bool hasDay(PushKind kind) => switch (kind) {
     PushKind.pollNew ||
     PushKind.pollNudge ||
@@ -142,7 +149,8 @@ class InboxItem {
     PushKind.chatMessage ||
     PushKind.expenseNew ||
     PushKind.balancePaid ||
-    PushKind.balanceNudge => false,
+    PushKind.balanceNudge ||
+    PushKind.slotRemoved => false,
     _ => true,
   };
 
@@ -170,6 +178,7 @@ class InboxItem {
       other.shareCents == shareCents &&
       other.note == note &&
       other.paidBy == paidBy &&
+      other.label == label &&
       other.createdAt == createdAt;
 
   @override
@@ -190,6 +199,7 @@ class InboxItem {
     shareCents,
     note,
     paidBy,
+    label,
     createdAt,
   );
 

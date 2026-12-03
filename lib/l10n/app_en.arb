@@ -2230,6 +2230,24 @@
       }
     }
   },
+  "inboxSlotRemoved": "{name} took {label} off the bring list for {title}.",
+  "@inboxSlotRemoved": {
+    "description": "Notifications: the host took the thing you'd claimed off an event's bring list (slot_removed), with the thing as it was written and the event's title, Sprint 12. It only tells. No board draws it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
   "inboxReminderWeek": "{title} is a week away, {when}.",
   "@inboxReminderWeek": {
     "description": "Notifications: the reminder a week ahead (reminder, week), with the event's day and time on this phone, or its day alone, Sprint 6. No board draws it.",
@@ -2751,6 +2769,14 @@
   "eventFormAddHeading": "Add to this event",
   "@eventFormAddHeading": {
     "description": "Create and Edit event: the heading over the Secret Santa switch, shown in capitals (MvpCreate)."
+  },
+  "eventFormBringList": "Bring list",
+  "@eventFormBringList": {
+    "description": "Create and Edit event: the Bring list switch's row title, above Secret Santa (MvpCreate, MvpEdit), Sprint 12."
+  },
+  "eventFormBringListNote": "Friends claim what they're bringing.",
+  "@eventFormBringListNote": {
+    "description": "Create and Edit event: the line under the Bring list switch's title (MvpCreate, MvpEdit), Sprint 12. Switching it off on Edit hides the list; the server keeps its things."
   },
   "eventFormSecretSanta": "Secret Santa",
   "@eventFormSecretSanta": {
@@ -3931,9 +3957,9 @@
       }
     }
   },
-  "eventCancelBody": "Everyone who was invited will be told. The chat goes with it. This can’t be undone.",
+  "eventCancelBody": "Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.",
   "@eventCancelBody": {
-    "description": "// Sprint 12: cancel bring list. Cancel event's confirmation sheet: the line under the title. MvpEditCancel says “Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.”; pushes put the first sentence back (Sprint 6), and the chat its part of the middle one (Sprint 9: cancelling deletes the messages). Until the bring list (Sprint 12) exists it stays out of the middle sentence (Sprint 5, decision 5), which then reads “The chat and the bring list go with it.”"
+    "description": "Cancel event's confirmation sheet: the line under the title (MvpEditCancel). Pushes put the first sentence back (Sprint 6), the chat its part of the middle one (Sprint 9: cancelling deletes the messages) and the bring list the rest (Sprint 12: a cancelled event's list is gone)."
   },
   "eventCancelConfirm": "Cancel event",
   "@eventCancelConfirm": {

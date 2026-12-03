@@ -41,6 +41,7 @@ class Event {
     required this.endsAt,
     required this.secretSanta,
     required this.createdAt,
+    this.bringListOn = false,
     this.note,
     this.placeName,
     this.address,
@@ -81,6 +82,10 @@ class Event {
   /// Whether the Secret Santa switch is on: the event has a `secret_santa`
   /// row (decision 2).
   final bool secretSanta;
+
+  /// Whether the Bring list switch is on (`events.bring_list_on`). Off
+  /// hides the list; the server keeps its things (Sprint 12, decision 5).
+  final bool bringListOn;
 
   /// An exact moment.
   final DateTime createdAt;
@@ -139,6 +144,7 @@ class Event {
       other.placeName == placeName &&
       other.address == address &&
       other.secretSanta == secretSanta &&
+      other.bringListOn == bringListOn &&
       other.createdAt == createdAt &&
       other.status == status &&
       other.cancelledAt == cancelledAt &&
@@ -158,6 +164,7 @@ class Event {
     placeName,
     address,
     secretSanta,
+    bringListOn,
     createdAt,
     status,
     cancelledAt,

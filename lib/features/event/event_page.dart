@@ -5,6 +5,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../poll/poll_section.dart';
 import '../poll/poll_view.dart';
+import 'bring_event_card.dart';
 import 'bringing_anyone.dart';
 import 'cancelled_banner.dart';
 import 'event_chat_card.dart';
@@ -18,22 +19,24 @@ import 'whos_coming_card.dart';
 /// The event page's one scroll (MvpEvent): the title in `title-1`, the
 /// details, Who's coming, your RSVP under it, "Bringing anyone?" under
 /// that while you're going, opening and folding as Motion 5 has it
-/// (`Unfold`), and, for an event with Secret Santa on, its card
-/// (MvpSantaEvent), then the Chat card (`EventChatCard`), then, while the
-/// event has a cost, the Costs card (`EventCostsCard`, Sprint 10). The
-/// Bring list comes with its own sprint.
+/// (`Unfold`), then, for an event with its bring list on, the Bring list
+/// card (`BringEventCard`, Sprint 12), and, for an event with Secret Santa
+/// on, its card (MvpSantaEvent), then the Chat card (`EventChatCard`),
+/// then, while the event has a cost, the Costs card (`EventCostsCard`,
+/// Sprint 10). MvpEvent's order: the RSVP, the Bring list, the Chat.
 ///
 /// A cancelled event (MvpEventCancelled) has its title struck through in
 /// `text-muted`, the banner saying who cancelled it under the details,
 /// and "Who was coming" in place of Who's coming, with no RSVP: it can't
-/// be answered. Its Secret Santa card goes too: a cancelled swap can't be
-/// set up or drawn (RD015), and the board draws none.
+/// be answered. Its Bring list and Secret Santa cards go too: a cancelled
+/// event's list is gone and a cancelled swap can't be set up or drawn
+/// (RD015), and the board draws neither.
 ///
 /// A date poll still open (MvpPoll, MvpPollHost) has the "Picking a day"
 /// chip above its title, "Day not set yet" for its day line, and its
 /// [poll] part (`PollSection`) in place of Who's coming and the RSVP:
-/// those, "Bringing anyone?" and the Secret Santa card never show on a
-/// poll. A poll cancelled before its pick has no day line and no Who was
+/// those, "Bringing anyone?" and the Bring list and Secret Santa cards
+/// never show on a poll. A poll cancelled before its pick has no day line and no Who was
 /// coming: the banner says it is off (Sprint 7, decision 6).
 ///
 /// The Chat card is on every one of them: an event, a cancelled one,
@@ -225,6 +228,11 @@ class EventPage extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        if (view.event.bringListOn && !cancelled)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.space3),
+            child: BringEventCard(eventId: view.event.id),
           ),
         if (view.event.secretSanta && !cancelled)
           Padding(

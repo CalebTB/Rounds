@@ -107,6 +107,7 @@ Map<String, Object?> swapRow({
   'repeat_unit': 'week',
   'repeat_every': 2,
   'series_id': swap,
+  'bring_list_on': true,
   'rsvps': [
     {
       'user_id': jordan,
@@ -148,6 +149,7 @@ final lunchRow = {
   'repeat_unit': null,
   'repeat_every': null,
   'series_id': null,
+  'bring_list_on': false,
   'rsvps': <Object?>[],
   'secret_santa': null,
 };
@@ -160,6 +162,7 @@ final timedDraft = EventDraft(
   address: '12 Elm Street',
   note: 'Bring a gift',
   secretSanta: true,
+  bringList: true,
   repeat: const EventRepeat(RepeatUnit.month, 1),
 );
 
@@ -187,7 +190,7 @@ void main() {
       columns,
       'id,group_id,creator_id,title,note,starts_at,starts_on,place_name,'
       'address,created_at,status,cancelled_at,ends_at,time_zone,'
-      'repeat_unit,repeat_every,series_id,'
+      'repeat_unit,repeat_every,series_id,bring_list_on,'
       'rsvps(user_id,response,plus_ones,updated_at),'
       'secret_santa(event_id),'
       'date_poll_options(id,starts_at,starts_on,'
@@ -232,6 +235,7 @@ void main() {
       expect(event.placeName, 'Priya\'s');
       expect(event.address, '12 Elm Street');
       expect(event.secretSanta, isTrue);
+      expect(event.bringListOn, isTrue);
       expect(event.createdAt, DateTime.parse('2026-11-28T17:35:20.949258Z'));
       expect(swapEvent.answers.keys, [sam, alex, jordan]);
       expect(swapEvent.answerOf(jordan), RsvpResponse.maybe);
@@ -255,6 +259,7 @@ void main() {
       expect(lunchEvent.event.note, isNull);
       expect(lunchEvent.event.placeName, isNull);
       expect(lunchEvent.event.secretSanta, isFalse);
+      expect(lunchEvent.event.bringListOn, isFalse);
       expect(lunchEvent.answers, isEmpty);
       expect(lunchEvent.event.isCancelled, isTrue);
       expect(lunchEvent.event.cancelledAt, DateTime.utc(2026, 11, 28, 15));
@@ -520,6 +525,7 @@ void main() {
         'event_address': '12 Elm Street',
         'event_note': 'Bring a gift',
         'secret_santa_on': true,
+        'bring_list_on': true,
         'event_time_zone': 'America/Chicago',
         'event_repeat_unit': 'month',
         'event_repeat_every': 1,
@@ -553,6 +559,7 @@ void main() {
           'event_address': null,
           'event_note': null,
           'secret_santa_on': false,
+          'bring_list_on': false,
           // No zone name from the phone: the server uses UTC.
           'event_time_zone': null,
           // Never: both repeat fields, as null.
@@ -643,6 +650,7 @@ void main() {
         'event_address': null,
         'event_note': null,
         'secret_santa_on': false,
+        'bring_list_on': false,
         'event_time_zone': null,
         'event_repeat_unit': null,
         'event_repeat_every': null,
@@ -674,6 +682,7 @@ void main() {
       expect(body['event_starts_at'], '2026-12-06T02:00:00.000Z');
       expect(body['event_starts_on'], isNull);
       expect(body['secret_santa_on'], isTrue);
+      expect(body['bring_list_on'], isTrue);
     });
 
     for (final (code, problem) in [

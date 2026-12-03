@@ -77,6 +77,7 @@ class FormWorld {
     String? placeName,
     String? address,
     bool secretSanta = false,
+    bool bringListOn = false,
   }) => events.addEvent(
     groupId: groupId,
     creatorId: sam.id,
@@ -86,6 +87,7 @@ class FormWorld {
     placeName: placeName,
     address: address,
     secretSanta: secretSanta,
+    bringListOn: bringListOn,
   );
 
   /// Pumps the app on the tabs, signed in, on [phone] at [textScale].
@@ -172,7 +174,14 @@ Finder get timeRow =>
 Finder get clearTime => find.bySemanticsLabel(strings.eventFormClearTime);
 
 /// The Secret Santa switch.
-Finder get santaSwitch => find.byType(AppSwitch);
+Finder get santaSwitch => _switchFor(strings.eventFormSecretSanta);
+
+/// The Bring list switch, above it.
+Finder get bringSwitch => _switchFor(strings.eventFormBringList);
+
+Finder _switchFor(String label) => find.byWidgetPredicate(
+  (widget) => widget is AppSwitch && widget.semanticLabel == label,
+);
 
 /// The editable text inside [field].
 Finder editableIn(Finder field) =>
