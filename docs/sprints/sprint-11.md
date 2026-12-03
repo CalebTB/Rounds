@@ -1,12 +1,41 @@
 # Sprint 11 · You
 
-Dates: Dec 2 to . Status: in progress.
+Dates: Dec 2 to Dec 2. Status: in progress, finished in code and waiting on Caleb's phone steps. Branch `sprint-11/you`, [PR 17](https://github.com/CalebTB/Rounds/pull/17).
 
 ## What was built
 
+- **Your profile** (`MvpYou`): your face (photo or initial), name and "In The Usuals" or "Owner of The Usuals"; the birthday card with its weekday and "in 89 days"; How friends pay you, with Add on a missing link; the group card, which opens Group settings over your profile; and the Settings row. Your initial in every tab's top bar opens it inside that tab, and so does your own row on Crew (`lib/features/you/`).
+- **Edit profile** (`MvpYouEdit`): full screen with Cancel and Save, rising over your profile. The photo opens the phone's own action sheet (Take photo, Choose photo, Remove photo), then its camera or picker; first name; birthday on the wheel with "No year", your year read through `my_birth_year()`; the Birthday reminders switch with "Your group gets a heads-up a week before."; and the three pay link fields (`PayLinksFields`). While saving the top bar reads "Saving".
+- **Settings** (`MvpSettings`, `MvpSettingsEnd`, `MvpSettingsOff`): the four switches (Event reminders, RSVP nudges, Chat messages, Balance reminders), the 1 week, 1 day and 2 hours tiles (Motion 19), the "Pushes are off for Rounds" banner with Turn on, Calendar feed, Sign out, Delete account, and the footer "Rounds 1.0 · signed in as …". Help and contact and Terms and privacy are hidden until there is an address and a domain.
+- **Sign out** (`MvpSettingsSignOut`): asks first, then forgets this phone's push token, the person's waiting messages, saved chats and the pay links ask, and signs out. In development builds it lands on Welcome, from which "Sign in as" still opens.
+- **Delete account** (`MvpSettingsDelete`): asks first, deletes the photo, then calls `delete_account`, then signs out. An owner gets "Give The Usuals to someone else first" (no board) with a way to Group settings.
+- **Calendar feed** (`MvpCalFeed`, `MvpCalFeedNew`): your private link with Copy, Add to Apple Calendar (`webcal://`), Add to Google Calendar, the Friends' birthdays switch, and Make a new link, which asks first.
+- **Profile photos** on every face: `AppAvatar(personId:)` looks a person's photo up itself, from the private `profile-photos` bucket through a signed link, about 25 places in all.
+- **The `ics` edge function** serves the feed as an iCalendar file by the token in the link, with no sign-in.
+- **`send-push`:** Balance reminders also stops "paid you back"; the birthday push words say "a week from today".
+- **Drafts in `web/`:** the Terms and privacy page and the page for asking to delete an account without the app, to host when the domain comes.
+- **Shared from this sprint:** `showAppConfirmSheet` (an ask-first sheet whose working button can't be closed away), `PayLinkRow`, `tabOfPage`, `QuietTabReset`, `CalendarSubscriber`, the icons `help`, `document` and `trash`.
+- **Fixed after trying it in the simulator (Dec 2, 4df815e):** the Events tab never had Your profile's pages, so its initial opened a missing page; Group settings now opens over Your profile or Settings with back to them; and a tab left on Your profile comes back on its root screen with no slide (decisions 17 and 38).
+
 ## What was left out, and why
 
+- **Help and contact** stays hidden: Caleb left the help address empty for now (decision 8). It shows once `AppConfig.helpEmail` is filled.
+- **Terms and privacy** stays hidden, and the two `web/` pages aren't hosted: there is no domain yet (decision 1). Their `HELP_EMAIL` and `DATE` are placeholders.
+- **"or with Apple"** in the Sign out sheet waits for Apple sign-in (decision 23).
+- **The member, manage, chat and cancel sheets** aren't moved onto the new `showAppConfirmSheet` (decision 29): not this sprint's job.
+- **The Santa reveal's popping face** keeps its initials: it is its own drawing, not on the list of faces (decision 37).
+
 ## Schema changes
+
+`20261203005248_finish_you.sql`:
+
+- **`profiles`** gains `avatar_url` (a path in `profile-photos`), `ics_token` (48 lowercase hex, unique, checked), `ics_birthdays` and `deleted_at`. Its foreign key to `auth.users` is dropped, so a deleted person's scrubbed row stays.
+- **The `profile-photos` bucket**, private: the owner writes their own folder; group-mates read through `profile_photo_user_id`.
+- **Server functions:** `my_birth_year`, `set_profile_photo`, `my_notification_prefs`, `set_notification_prefs`, `my_calendar_feed`, `set_calendar_birthdays`, `replace_calendar_link`, `calendar_feed` (the service role only, for `ics`), `delete_account` (refuses an owner with RD022).
+- **Trigger** `refuse_deleted_account`: no write to a deleted profile, and no join or return to a group, for the minutes an old sign-in stays valid.
+- **The birthday push** moves to 7 days before, only for someone with Birthday reminders on, and its `notifications.data` gains `days_before: 7`.
+- **Tests:** `settings_test.sql`, `calendar_feed_test.sql`, `delete_account_test.sql`, `profile_photos_test.sql`, with the seven test people, a non-member and the signed-out caller.
+- **On live since Dec 2:** Caleb pushed it, and deployed `ics` (version 1, no sign-in) and `send-push` (version 3).
 
 ## Decisions made along the way
 
@@ -73,8 +102,51 @@ After trying it in the simulator:
 
 ## Names added or changed
 
+- **Server functions** (in `docs/names.json`): `profile_photo_user_id`, `refuse_deleted_account`, `my_birth_year`, `set_profile_photo`, `my_notification_prefs`, `set_notification_prefs`, `my_calendar_feed`, `set_calendar_birthdays`, `replace_calendar_link`, `calendar_feed`, `delete_account`.
+- **Edge function:** `ics`.
+- **Routes:** `AppRoutes.youOn`, `settingsOn`, `calendarFeedOn`, `groupSettingsOn`, `groupSettingsOverSettingsOn`, `editProfile`.
+- **No renames.** The development sign-out sheet is gone; its five strings are unused (below).
+
 ## Known bugs and rough edges
+
+- **A group's only member can't delete their account.** `delete_account` refuses any owner, an owner can't leave, and with nobody else in the group there's nobody to transfer to. The plan says "An owner has to transfer the group first", which didn't think of this, and Apple's rule needs deletion to be possible from inside the app. Caleb's call (open question): for example, a solo owner's delete also deletes the group.
+- **The Deno tests never ran:** 34 for `ics` and `send-push`'s. Deno isn't installed here or in CI. `ics` does answer on live (a made-up link gets its own empty 404), but a real feed and the changed `send-push` haven't run there yet.
+- **A changed event is slow to show in a calendar:** events have no `updated_at`, so the feed's "last changed" is when the event was made (decision 11). Calendars refresh hourly anyway, Google's up to a day.
+- **On Android, `webcal://` opens only if some app handles it** (decision 36); otherwise the "couldn't open" toast shows.
+- **Fixed during the sprint:**
+  - two sign-out tests hung on an unmocked phone store, and Sign out now gives up on a stuck clean-up step after the usual wait;
+  - a working sheet could be dragged away, losing the new calendar link (55059be);
+  - the Events tab's initial opened a missing page, Group settings moved to Crew, and a tab left on Your profile kept it, slid away on return (4df815e).
+- **`/prune` candidates:** the strings `accountSheetTitle`, `accountSheetNote`, `accountSignOut`, `accountCancel` and `accountSignOutFailed`, unused since the development sign-out sheet went.
+- **The local data:** the local-stack test deletes Taylor, so reset after it. On Dec 2 the simulator was left with Jordan owning The Usuals alone.
 
 ## Done-when checks
 
+| Done when | How it was checked | Result |
+| --- | --- | --- |
+| Turning one switch off stops that kind of push and no other | `settings_test.sql`; `settings_prefs_test.dart`; `you_local_stack_test.dart` line 1 (each choice saves and reads back alone). The gate itself is `send-push/prefs_test.ts` | Database and app passed. **The Deno gate and a real push not run** (phone steps part 1) |
+| The feed in Apple Calendar shows every event you haven't said no to, plus birthdays when on; after Make a new link the old link returns nothing | `calendar_feed_test.sql`; `test/features/calendar_feed/`; local-stack line 2 (the feed over HTTP, the old token 404 after a new link) | Passed. **Apple Calendar not run** (part 8). The `ics` Deno tests not run |
+| Sign out goes to Welcome, and signing in again brings everything back | `settings_account_test.dart`; `account_path_test.dart`; local-stack line 3 | Passed. **Phones not run** (part 9) |
+| After Delete account, friends still read "You owe Sam $12", and the old sign-in no longer works | `delete_account_test.sql`; local-stack line 4 (with Taylor) | Passed. **Phones not run** (part 6) |
+| An owner who taps Delete account is told to transfer first | `delete_account_test.sql`; `settings_account_test.dart`; local-stack line 5; seen in the simulator | Passed. A solo owner can't delete at all (known bugs) |
+| Deleting can be started from inside the app | `account_path_test.dart` (Home, your initial, Settings, Delete account) | Passed, except for a group's only member. **Phones not run** (part 6) |
+| A profile photo set on one phone shows on another | `profile_photos_test.sql`; `avatar_photo_test.dart`; `crew_member_photo_test.dart`; local-stack line 7 | Passed. **The phone's picker and camera not run** (part 7) |
+
+## Checks, Dec 2
+
+- **Database:** `supabase test db` after a reset: 2,772 tests pass. `db lint` and the local security advisors clean. `/rls-audit`: all six checks pass.
+- **Local stack:** `you_local_stack_test.dart`: 6 passed, with `ics` served by `supabase functions serve`.
+- **Flutter:** the whole suite but `system_tz`, after the simulator fixes: 4,577 passed, 22 skipped.
+- **Checks:** `flutter analyze` and `scripts/check_all.py` clean.
+- **Design checks:** a reviewer per screen. No must-fix; two should-fixes applied (55059be).
+- **The simulator (Dec 2):** setup as Jordan, Your profile, Settings, Group settings and the tab switches tried by hand; the three fixes above came from it. The tab return was recorded and checked frame by frame.
+- **Live (Dec 2):** `supabase migration list --linked` shows this sprint's migration applied; `ics` is version 1 with no sign-in, `send-push` version 3; a made-up feed link answers an empty 404. The live security advisor shows nothing new: the usual "signed-in users can call this function" warnings and leaked-password protection off. `calendar_feed` isn't callable by signed-in people.
+- **Not run:** real phones, the Deno tests, a real push.
+
 ## Where the next sprint picks up
+
+Sprint 12 · Bring list (`slots`, Motion 20):
+
+1. **Schema first:** `slots` with its row-level security and tests, claims through server functions (one claim per person per event, a race won by one), and the cancel deleting the list beside the chat (Sprint 9's `chat_follows_event` shape). Add `slots` to `docs/names.json`.
+2. **The Bring list switch** on the create and edit form, and the card on the event page; the cancel sheet's words gain the bring list.
+3. **The Bring list screen** from its board, with Motion 20's claim, the Add tile, Undo, and the host's remove with its push (a new notification kind: the four steps in Sprint 6's list).
