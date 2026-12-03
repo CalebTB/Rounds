@@ -1847,6 +1847,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSantaTitle => 'Secret Santa';
 
   @override
+  String get eventBringTitle => 'Bring list';
+
+  @override
+  String get eventBringNothingYet => 'Nothing yet';
+
+  @override
+  String get bringClaim => 'Claim';
+
+  @override
+  String get bringUndo => 'Undo';
+
+  @override
+  String get bringStillOpen => 'Still open';
+
+  @override
+  String get bringYou => 'You';
+
+  @override
+  String bringRemove(String label) {
+    return 'Remove $label';
+  }
+
+  @override
+  String bringClaimedCount(int claimed, int total) {
+    return '$claimed of $total claimed';
+  }
+
+  @override
+  String get bringCouldntSave =>
+      'Couldn’t save. Check your connection and try again.';
+
+  @override
+  String bringTakenBy(String name) {
+    return '$name claimed it first.';
+  }
+
+  @override
+  String get bringTakenBySomeone => 'A friend claimed it first.';
+
+  @override
   String get eventSantaAsk => 'Are you in?';
 
   @override

@@ -2834,6 +2834,72 @@ abstract class AppLocalizations {
   /// **'Secret Santa'**
   String get eventSantaTitle;
 
+  /// Sprint 12. Event page: the Bring list card's heading, which opens the Bring list screen (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Bring list'**
+  String get eventBringTitle;
+
+  /// Sprint 12. Event page: the Bring list card's line on the right of its heading while nothing is on the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet'**
+  String get eventBringNothingYet;
+
+  /// Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get bringClaim;
+
+  /// Sprint 12. A bring list tile you claimed: the small button that gives it back (MvpBringMine).
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get bringUndo;
+
+  /// Sprint 12. A bring list tile that's open while you already claim another thing (MvpBringMine).
+  ///
+  /// In en, this message translates to:
+  /// **'Still open'**
+  String get bringStillOpen;
+
+  /// Sprint 12. A bring list tile you claimed: the word beside your face (MvpBringMine).
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get bringYou;
+
+  /// Sprint 12. A bring list tile's cross in its corner: what a screen reader hears (MvpBringHost, `aria-label`).
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {label}'**
+  String bringRemove(String label);
+
+  /// Sprint 12. How much of the bring list is claimed: on the event page's card beside its heading (MvpEvent).
+  ///
+  /// In en, this message translates to:
+  /// **'{claimed} of {total} claimed'**
+  String bringClaimedCount(int claimed, int total);
+
+  /// Sprint 12. The problem toast when a claim, an Undo or a removal on the bring list doesn't save; it has Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save. Check your connection and try again.'**
+  String get bringCouldntSave;
+
+  /// Sprint 12. The toast when a friend claimed the thing you tapped Claim on just before you (Motion 20).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} claimed it first.'**
+  String bringTakenBy(String name);
+
+  /// Sprint 12. The toast when a friend claimed the thing you tapped Claim on just before you, and their name isn't known (Motion 20).
+  ///
+  /// In en, this message translates to:
+  /// **'A friend claimed it first.'**
+  String get bringTakenBySomeone;
+
   /// Event page: the coral chip beside the Secret Santa card's heading before you answer (MvpSantaEvent).
   ///
   /// In en, this message translates to:

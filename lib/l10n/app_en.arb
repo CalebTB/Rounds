@@ -2896,6 +2896,72 @@
   "@eventSantaTitle": {
     "description": "Event page: the Secret Santa card's heading, which opens the Secret Santa screen (MvpSantaEvent)."
   },
+  "eventBringTitle": "Bring list",
+  "@eventBringTitle": {
+    "description": "Sprint 12. Event page: the Bring list card's heading, which opens the Bring list screen (MvpEvent)."
+  },
+  "eventBringNothingYet": "Nothing yet",
+  "@eventBringNothingYet": {
+    "description": "Sprint 12. Event page: the Bring list card's line on the right of its heading while nothing is on the list."
+  },
+  "bringClaim": "Claim",
+  "@bringClaim": {
+    "description": "Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent)."
+  },
+  "bringUndo": "Undo",
+  "@bringUndo": {
+    "description": "Sprint 12. A bring list tile you claimed: the small button that gives it back (MvpBringMine)."
+  },
+  "bringStillOpen": "Still open",
+  "@bringStillOpen": {
+    "description": "Sprint 12. A bring list tile that's open while you already claim another thing (MvpBringMine)."
+  },
+  "bringYou": "You",
+  "@bringYou": {
+    "description": "Sprint 12. A bring list tile you claimed: the word beside your face (MvpBringMine)."
+  },
+  "bringRemove": "Remove {label}",
+  "@bringRemove": {
+    "description": "Sprint 12. A bring list tile's cross in its corner: what a screen reader hears (MvpBringHost, `aria-label`).",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Turkey"
+      }
+    }
+  },
+  "bringClaimedCount": "{claimed} of {total} claimed",
+  "@bringClaimedCount": {
+    "description": "Sprint 12. How much of the bring list is claimed: on the event page's card beside its heading (MvpEvent).",
+    "placeholders": {
+      "claimed": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "bringCouldntSave": "Couldn’t save. Check your connection and try again.",
+  "@bringCouldntSave": {
+    "description": "Sprint 12. The problem toast when a claim, an Undo or a removal on the bring list doesn't save; it has Retry."
+  },
+  "bringTakenBy": "{name} claimed it first.",
+  "@bringTakenBy": {
+    "description": "Sprint 12. The toast when a friend claimed the thing you tapped Claim on just before you (Motion 20).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "bringTakenBySomeone": "A friend claimed it first.",
+  "@bringTakenBySomeone": {
+    "description": "Sprint 12. The toast when a friend claimed the thing you tapped Claim on just before you, and their name isn't known (Motion 20)."
+  },
   "eventSantaAsk": "Are you in?",
   "@eventSantaAsk": {
     "description": "Event page: the coral chip beside the Secret Santa card's heading before you answer (MvpSantaEvent)."
