@@ -7,6 +7,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'pay_link_actions.dart';
+import 'pay_link_row.dart';
 import 'pay_links.dart';
 
 /// One person's pay links (MvpSettle's "Pay Jordan with"): Venmo and Cash
@@ -62,7 +63,7 @@ class PayLinksCard extends ConsumerWidget {
       label: label,
       children: [
         if (venmo != null)
-          _LinkRow(
+          PayLinkRow(
             mark: strings.settlePayVenmoMark,
             title: strings.settlePayVenmo,
             handle: venmo,
@@ -77,7 +78,7 @@ class PayLinksCard extends ConsumerWidget {
                 : null,
           ),
         if (cashApp != null)
-          _LinkRow(
+          PayLinkRow(
             mark: strings.settlePayCashAppMark,
             title: strings.settlePayCashApp,
             handle: cashApp,
@@ -92,7 +93,7 @@ class PayLinksCard extends ConsumerWidget {
                 : null,
           ),
         if (zelle != null)
-          _LinkRow(
+          PayLinkRow(
             mark: strings.settlePayZelleMark,
             title: strings.settlePayZelle,
             handle: zelle,
@@ -109,113 +110,6 @@ class PayLinksCard extends ConsumerWidget {
                 : null,
           ),
       ],
-    );
-  }
-}
-
-/// One pay link: its letter tile, its name over the handle, and Open or
-/// Copy, small and secondary (MvpSettle).
-class _LinkRow extends StatelessWidget {
-  const _LinkRow({
-    required this.mark,
-    required this.title,
-    required this.handle,
-    required this.action,
-    required this.onTap,
-  });
-
-  final String mark;
-  final String title;
-  final String handle;
-  final String action;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    // As a thing's `AppListRow`, but the name and the handle wrap rather
-    // than end in "…", and a handle with no spaces, as an email is,
-    // shrinks to fit its line rather than break (`WidestWordFits`).
-    final words = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        WidestWordFits(
-          child: Text(
-            title,
-            style: AppTextStyles.bodyStrong.copyWith(color: c.text),
-          ),
-        ),
-        WidestWordFits(
-          child: Text(
-            handle,
-            style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-          ),
-        ),
-      ],
-    );
-    return RowHairline(
-      hasLeading: true,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.space4,
-            vertical: AppSpacing.space2,
-          ),
-          child: Row(
-            spacing: AppSpacing.space3,
-            children: [
-              _MarkTile(mark),
-              Expanded(
-                child: TextAndEnd(
-                  text: words,
-                  end: AppButton(
-                    label: action,
-                    size: AppButtonSize.small,
-                    tone: AppButtonTone.secondary,
-                    onPressed: onTap,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A pay app's letter in `body-strong` on a `bg` tile with `radius-xs`, as
-/// wide as a row avatar (MvpSettle's "V", "$" and "Z"). Screen readers
-/// skip it; the row's name says which.
-class _MarkTile extends StatelessWidget {
-  const _MarkTile(this.mark);
-
-  final String mark;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return ExcludeSemantics(
-      child: SizedBox.fromSize(
-        size: const Size.square(AppSizes.avatarSm),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: c.bg,
-            borderRadius: BorderRadius.circular(AppRadii.radiusXs),
-          ),
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                mark,
-                style: AppTextStyles.bodyStrong.copyWith(color: c.text),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

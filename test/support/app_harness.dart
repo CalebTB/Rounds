@@ -25,6 +25,7 @@ import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
+import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
 import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
@@ -59,6 +60,7 @@ import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
+import 'fake_you_repository.dart';
 import 'fake_online_status.dart';
 import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
@@ -135,7 +137,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// costs by default, for whoever [auth] signs in; Sprint 10). Calendar
 /// feed reads [calendarFeed] (`FakeCalendarFeedRepository`, the board's
 /// link by default) and subscribes through [calendarSubscriber]
-/// (`FakeCalendarSubscriber`; Sprint 11). The sign-in screens send and check codes through
+/// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
+/// (`FakeYouRepository`, everyone as the default crew has them; Sprint
+/// 11). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
@@ -204,6 +208,7 @@ Future<void> pumpApp(
   FakeAccountRepository? account,
   FakeHelpMail? helpMail,
   ({String helpEmail, Uri? termsPage})? settingsLinks,
+  FakeYouRepository? you,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -254,6 +259,7 @@ Future<void> pumpApp(
       account: account,
       helpMail: helpMail,
       settingsLinks: settingsLinks,
+      you: you,
       textScale: textScale,
     ),
   );
@@ -322,6 +328,7 @@ Widget appOnFakes({
   FakeAccountRepository? account,
   FakeHelpMail? helpMail,
   ({String helpEmail, Uri? termsPage})? settingsLinks,
+  FakeYouRepository? you,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -434,6 +441,9 @@ Widget appOnFakes({
       helpMailProvider.overrideWithValue(helpMail ?? FakeHelpMail()),
       if (settingsLinks != null)
         settingsLinksProvider.overrideWithValue(settingsLinks),
+      youRepositoryProvider.overrideWithValue(
+        you ?? FakeYouRepository(caller: () => auth.current?.id),
+      ),
     ],
     child: Builder(
       builder: (context) => MediaQuery(

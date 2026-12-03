@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/auth/auth_service.dart';
 import '../../core/pushes/device_registration.dart';
+import '../../core/theme/timing.dart';
 import '../chat/chat_outbox.dart';
 import '../chat/chat_providers.dart';
 import '../chat/chat_thread_copies.dart';
@@ -62,9 +63,11 @@ class SignOutFlow {
     }
   }
 
+  /// Runs [step], giving up on it after the loading wait: a store that
+  /// fails or never answers doesn't keep anyone signed in.
   static Future<void> _letGo(Future<void> Function() step) async {
     try {
-      await step();
+      await step().timeout(LoadingTiming.giveUpAfter);
     } catch (_) {
       // Signing out goes on.
     }

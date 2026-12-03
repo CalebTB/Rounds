@@ -19,10 +19,15 @@ class MemberHeader extends StatelessWidget {
     super.key,
     required this.member,
     required this.groupName,
+    this.avatar,
   });
 
   final CrewMember member;
   final String groupName;
+
+  /// In place of the circle, as Your profile's with your photo
+  /// (`YouAvatar`); the same `avatar-lg` size.
+  final Widget? avatar;
 
   @override
   Widget build(BuildContext context) {
@@ -33,12 +38,14 @@ class MemberHeader extends StatelessWidget {
       endMaxShare: null,
       beside: AppSpacing.space4,
       underGap: AppSpacing.space3,
-      end: AppAvatar(
-        name: member.firstName,
-        color: AvatarColor.forJoinOrder(member.joinOrder),
-        personId: member.id,
-        size: AvatarSize.lg,
-      ),
+      end:
+          avatar ??
+          AppAvatar(
+            name: member.firstName,
+            color: AvatarColor.forJoinOrder(member.joinOrder),
+            personId: member.id,
+            size: AvatarSize.lg,
+          ),
       text: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

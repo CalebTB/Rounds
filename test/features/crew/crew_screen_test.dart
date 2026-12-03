@@ -16,6 +16,7 @@ import 'package:rounds/features/crew/crew_screen.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
 import 'package:rounds/features/member/member_screen.dart';
+import 'package:rounds/features/you/you_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
@@ -156,8 +157,7 @@ void main() {
       await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
       await openCrew(tester);
 
-      // Every row but yours: MvpCrew links yours to Your profile, which is
-      // Sprint 11's.
+      // Every row, yours too: it opens Your profile (Sprint 11).
       expect(
         find.descendant(
           of: rowFor('Alex'),
@@ -165,7 +165,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(onCrew(find.byType(AppRowChevron)), findsNWidgets(6));
+      expect(onCrew(find.byType(AppRowChevron)), findsNWidgets(7));
       await tester.ensureVisible(rowFor('Alex'));
       await tester.pumpAndSettle();
       // On the name, where a tap lands on the row itself.
@@ -184,9 +184,8 @@ void main() {
       expect(find.byType(CrewScreen).hitTestable(), findsOneWidget);
     });
 
-    testWidgets('your own row has no chevron and opens nothing', (
-      tester,
-    ) async {
+    testWidgets('your own row ends in the chevron and opens Your profile '
+        'in the Crew tab (Sprint 11)', (tester) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
       await openCrew(tester);
 
@@ -195,7 +194,7 @@ void main() {
           of: rowFor(strings.crewYou),
           matching: find.byType(AppRowChevron),
         ),
-        findsNothing,
+        findsOneWidget,
       );
       await tester.ensureVisible(rowFor(strings.crewYou));
       await tester.pumpAndSettle();
@@ -206,8 +205,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byType(CrewScreen).hitTestable(), findsOneWidget);
+      expect(find.byType(YouScreen), findsOneWidget);
       expect(find.byType(MemberScreen), findsNothing);
+      expect(routerPath(tester), AppRoutes.youOn(AppRoutes.crew));
     });
 
     testWidgets('Group settings sits in the top bar, as MvpCrew draws it, '

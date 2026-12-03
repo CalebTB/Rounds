@@ -29,6 +29,7 @@ class ProfileNameRow extends StatelessWidget {
     required this.form,
     required this.focusNode,
     required this.onNext,
+    this.avatar,
   });
 
   final ProfileForm form;
@@ -36,6 +37,10 @@ class ProfileNameRow extends StatelessWidget {
 
   /// The keyboard's next key: on to the month.
   final VoidCallback onNext;
+
+  /// In place of the initial on `plum`, as Edit profile's photo control;
+  /// `avatar-lg` too. Null for setup's, which follows the name as typed.
+  final Widget? avatar;
 
   static const double _avatarDrop = AppSizes.fieldMin > AppSizes.avatarLg
       ? (AppSizes.fieldMin - AppSizes.avatarLg) / 2
@@ -60,17 +65,19 @@ class ProfileNameRow extends StatelessWidget {
       underGap: _overGap,
       end: Padding(
         padding: const EdgeInsets.only(top: _avatarDrop),
-        child: ListenableBuilder(
-          listenable: form.name,
-          builder: (context, _) => Consumer(
-            builder: (context, ref, _) => AppAvatar(
-              name: form.name.text,
-              color: AvatarColor.plum,
-              personId: ref.watch(currentPersonProvider)?.id,
-              size: AvatarSize.lg,
+        child:
+            avatar ??
+            ListenableBuilder(
+              listenable: form.name,
+              builder: (context, _) => Consumer(
+                builder: (context, ref, _) => AppAvatar(
+                  name: form.name.text,
+                  color: AvatarColor.plum,
+                  personId: ref.watch(currentPersonProvider)?.id,
+                  size: AvatarSize.lg,
+                ),
+              ),
             ),
-          ),
-        ),
       ),
       text: Padding(
         padding: const EdgeInsets.only(top: _fieldDrop),

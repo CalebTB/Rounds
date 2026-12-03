@@ -30,9 +30,14 @@ class BirthdayFields extends StatefulWidget {
     required this.yearFocus,
     required this.onPrevious,
     required this.onDone,
+    this.headingGap = AppSpacing.space6,
   });
 
   final ProfileForm form;
+
+  /// Above the "Birthday" heading: `space-6` in setup (MvpProfile),
+  /// `space-5` in Edit profile (MvpYouEdit).
+  final double headingGap;
   final FocusNode dayFocus;
   final FocusNode yearFocus;
 
@@ -74,9 +79,9 @@ class BirthdayFieldsState extends State<BirthdayFields> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
+          padding: EdgeInsets.fromLTRB(
             AppSpacing.space1,
-            AppSpacing.space6,
+            widget.headingGap,
             AppSpacing.space1,
             AppSpacing.space2,
           ),
