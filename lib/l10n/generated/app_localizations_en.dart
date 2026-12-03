@@ -4393,4 +4393,98 @@ class AppLocalizationsEn extends AppLocalizations {
   String inboxBalanceNudge(String name, String amount) {
     return '$name nudged you about $amount.';
   }
+
+  @override
+  String get calendarFeedBack => 'Settings';
+
+  @override
+  String get calendarFeedTitle => 'Calendar feed';
+
+  @override
+  String calendarFeedIntro(String appName) {
+    return 'Your $appName plans in the calendar you already use. It keeps itself up to date.';
+  }
+
+  @override
+  String get calendarFeedLinkTitle => 'Your private link';
+
+  @override
+  String get calendarFeedLinkLabel => 'Your private calendar link';
+
+  @override
+  String get calendarFeedCopyLabel => 'Copy your private calendar link';
+
+  @override
+  String get calendarFeedAddApple => 'Add to Apple Calendar';
+
+  @override
+  String get calendarFeedAddGoogle => 'Add to Google Calendar';
+
+  @override
+  String get calendarFeedGoogleDelay =>
+      'Google Calendar can take up to a day to show changes.';
+
+  @override
+  String get calendarFeedOpenFailed =>
+      'Couldn’t open the calendar. Copy the link and add it there instead.';
+
+  @override
+  String get calendarFeedWhatsIn => 'What’s in it';
+
+  @override
+  String get calendarFeedEvents => 'Events';
+
+  @override
+  String get calendarFeedEventsDetail => 'Everything you haven’t said no to.';
+
+  @override
+  String get calendarFeedAlways => 'Always';
+
+  @override
+  String get calendarFeedBirthdays => 'Friends’ birthdays';
+
+  @override
+  String get calendarFeedBirthdaysDetail => 'One all-day entry each.';
+
+  @override
+  String get calendarFeedBirthdaysFailed =>
+      'Couldn’t save that. Check your connection and try again.';
+
+  @override
+  String get calendarFeedPrivate =>
+      'Anyone with this link can see your plans, so keep it to yourself.';
+
+  @override
+  String get calendarFeedNewLink => 'Make a new link';
+
+  @override
+  String get calendarFeedNewLinkTitle => 'Make a new link?';
+
+  @override
+  String get calendarFeedNewLinkMessage =>
+      'The old link stops working right away. Any calendar that uses it stops updating until you add the new one.';
+
+  @override
+  String get calendarFeedNewLinkConfirm => 'Make a new link';
+
+  @override
+  String get calendarFeedNewLinkCancel => 'Cancel';
+
+  @override
+  String get calendarFeedNewLinkMaking => 'Making a new link';
+
+  @override
+  String get calendarFeedNewLinkMade =>
+      'New link made. The old one no longer works.';
+
+  @override
+  String get calendarFeedNewLinkFailed =>
+      'Couldn’t make a new link. Check your connection and try again.';
+
+  @override
+  String get calendarFeedLoadFailedTitle => 'Couldn’t load your calendar feed';
+
+  @override
+  String get calendarFeedLoadFailedMessage =>
+      'Check your connection and try again.';
 }

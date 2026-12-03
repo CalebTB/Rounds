@@ -22,6 +22,7 @@ import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/money_providers.dart';
+import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
@@ -46,6 +47,8 @@ import 'fake_inbox_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_calendar_adder.dart';
+import 'fake_calendar_feed_repository.dart';
+import 'fake_calendar_subscriber.dart';
 import 'fake_link_opener.dart';
 import 'fake_maps_opener.dart';
 import 'fake_mail_app_opener.dart';
@@ -124,7 +127,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
 /// empty one by default), and links open in [links]
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
-/// costs by default, for whoever [auth] signs in; Sprint 10). The sign-in screens send and check codes through
+/// costs by default, for whoever [auth] signs in; Sprint 10). Calendar
+/// feed reads [calendarFeed] (`FakeCalendarFeedRepository`, the board's
+/// link by default) and subscribes through [calendarSubscriber]
+/// (`FakeCalendarSubscriber`; Sprint 11). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
@@ -176,6 +182,8 @@ Future<void> pumpApp(
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeCalendarFeedRepository? calendarFeed,
+  FakeCalendarSubscriber? calendarSubscriber,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -218,6 +226,8 @@ Future<void> pumpApp(
       chatCopies: chatCopies,
       online: online,
       money: money,
+      calendarFeed: calendarFeed,
+      calendarSubscriber: calendarSubscriber,
       textScale: textScale,
     ),
   );
@@ -278,6 +288,8 @@ Widget appOnFakes({
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeCalendarFeedRepository? calendarFeed,
+  FakeCalendarSubscriber? calendarSubscriber,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -367,6 +379,12 @@ Widget appOnFakes({
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
       moneyRepositoryProvider.overrideWithValue(
         money ?? FakeMoneyRepository(me: () => auth.current?.id, now: now.now),
+      ),
+      calendarFeedRepositoryProvider.overrideWithValue(
+        calendarFeed ?? FakeCalendarFeedRepository(),
+      ),
+      calendarSubscriberProvider.overrideWithValue(
+        calendarSubscriber ?? FakeCalendarSubscriber(),
       ),
     ],
     child: Builder(
