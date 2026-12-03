@@ -7,7 +7,7 @@ import '../../../core/widgets/widgets.dart';
 /// Every change of a tile's look is a fade over `durationFast`: its ground
 /// and outline, and its bottom line, each crossfade from the old to the
 /// new. On a claim your face also pops in beside "You" ([BringFacePop]).
-/// Nothing moves or scales but the face, so with Reduce Motion on the
+/// Nothing moves or scales but the face's circle opening, so with Reduce Motion on the
 /// tile asks for no pop and what is left is the fast crossfade.
 
 /// [child], the tile's ground and outline for its look, crossfading from
@@ -55,6 +55,9 @@ class BringLineFade extends StatelessWidget {
 
 /// Your face, popping in from nothing on `easePop` in `durationFast` when
 /// [pop] ("Your photo pops in beside “You”"); otherwise simply there.
+///
+/// The circle opens from its centre around the face rather than the face
+/// growing, so an initial never changes size (build rule 6).
 class BringFacePop extends StatelessWidget {
   const BringFacePop({super.key, required this.pop, required this.child});
 
@@ -69,7 +72,27 @@ class BringFacePop extends StatelessWidget {
     child: child,
     builder: (context, grown, face) => Opacity(
       opacity: grown.clamp(0, 1),
-      child: Transform.scale(scale: grown, child: face),
+      child: ClipPath(clipper: _OpeningCircle(grown), child: face),
     ),
   );
+}
+
+/// A circle at the middle of the face, [open] of the way to covering it:
+/// past 1 on `easePop`'s overshoot, still all of the face.
+class _OpeningCircle extends CustomClipper<Path> {
+  const _OpeningCircle(this.open);
+
+  final double open;
+
+  @override
+  Path getClip(Size size) => Path()
+    ..addOval(
+      Rect.fromCircle(
+        center: size.center(Offset.zero),
+        radius: size.longestSide / 2 * open.clamp(0, double.infinity),
+      ),
+    );
+
+  @override
+  bool shouldReclip(_OpeningCircle oldClipper) => oldClipper.open != open;
 }

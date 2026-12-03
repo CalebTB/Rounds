@@ -14,7 +14,7 @@ enum BringTileLook {
   /// `outline`, their face and first name.
   friends,
 
-  /// You're bringing it: `mint`, your face, "You" and Undo.
+  /// You're bringing it: `mintTint`, your face, "You" and Undo.
   yours;
 
   /// [slot]'s look in [list].

@@ -66,16 +66,21 @@ Iterable<BoxDecoration> groundsOf(WidgetTester tester) => tester
     )
     .map((box) => box.decoration as BoxDecoration);
 
-/// How far your face has grown, 1 once it is in.
-double faceScale(WidgetTester tester) => tester
-    .widget<Transform>(
-      find.descendant(
-        of: find.byType(BringFacePop),
-        matching: find.byType(Transform),
-      ),
-    )
-    .transform
-    .entry(0, 0);
+/// How far your face has popped in, 1 once it is in: the circle opens
+/// around it and it fades in on the same curve. Nothing under it scales,
+/// so an initial never changes size (build rule 6).
+double faceScale(WidgetTester tester) {
+  final face = find.byType(BringFacePop);
+  expect(
+    find.descendant(of: face, matching: find.byType(Transform)),
+    findsNothing,
+  );
+  return tester
+      .widget<Opacity>(
+        find.descendant(of: face, matching: find.byType(Opacity)).first,
+      )
+      .opacity;
+}
 
 List<String?> recordHaptics(WidgetTester tester) {
   final haptics = <String?>[];
