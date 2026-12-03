@@ -59,9 +59,9 @@ GUARDS = {
         ("hand-off", r"final signInAsProvider = Provider<SignInAs>\(\s*\(ref\)\s*=>"
                      r"\s*ref\.watch\(standInAuthProvider\)\s*,?\s*\);"),
     ],
-    "lib/core/auth/account_button.dart": [
-        ("block", r"Widget build\(BuildContext context, WidgetRef ref\)\s*\{"),
-    ],
+    # lib/core/auth/account_button.dart read the test people's names until
+    # Sprint 11, when it began reading the group instead (decision 19). It
+    # is off this list, so a use there now fails as unlisted.
     "lib/core/navigation/app_router.dart": [("flag", "signInAs")],
     "lib/features/sign_in/welcome_actions.dart": [("flag", "testPeople")],
     # The places' names, written once. A name reaches nothing without the

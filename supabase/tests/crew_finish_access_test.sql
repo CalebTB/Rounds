@@ -191,6 +191,11 @@ select is(
     where v.schemaname in ('public', 'storage') and v.definition ~ 'birth_year'),
   0, 'no view reads a birth year');
 
+-- The years are looked for as whole numbers (\m and \M, Postgres's word
+-- edges): a leaked year stands alone, as a value, in JSON or in a date
+-- such as 1994-03-14, while the same digits inside a random id or a
+-- timestamp's microseconds (a1994b, .199412) are not a year. Matching bare
+-- digits failed CI once (Dec 2): a random id or timestamp held a year's digits.
 -- A group to look in: Sam owns The Usuals, Jordan is in it, Morgan has left.
 -- Everyone has a birth year on file.
 insert into public.profiles (id, display_name, birth_month, birth_day, birth_year) values
@@ -227,7 +232,7 @@ do $$ begin perform public.queue_birthday_pushes('2030-03-07 12:00 UTC'); end $$
 
 select is(
   (select count(*)::int from public.notifications
-    where data::text ~ '(1990|1992|1993|1994|1995|1996)'),
+    where data::text ~ '\m(1990|1992|1993|1994|1995|1996)\M'),
   0, 'no notification written carries anyone''s birth year');
 
 -- Every test person, and signed out, reads every row they can reach through
@@ -260,7 +265,7 @@ end $$;
 reset role;
 
 select is(
-  (select count(*)::int from seen where rows_text ~ '(1990|1992|1993|1994|1995|1996)'),
+  (select count(*)::int from seen where rows_text ~ '\m(1990|1992|1993|1994|1995|1996)\M'),
   0, 'Done when: no test person reads a birth year from the group, memberships, profiles, notifications, blocks or reports');
 select is(
   (select array_agg(person order by person) from seen
@@ -330,7 +335,7 @@ select is(
      public.is_group_owner(current_setting('test.usuals')::uuid)::text,
      public.shares_group_with('00000000-0000-4000-8000-000000000002')::text,
      public.group_photo_group_id(current_setting('test.usuals') || '/x.jpg')::text)
-   ~ '(1990|1992|1993|1994|1995|1996)'),
+   ~ '\m(1990|1992|1993|1994|1995|1996)\M'),
   false, 'no function the app calls returns a birth year');
 select is(public.is_group_owner(current_setting('test.usuals')::uuid), true,
   'is_group_owner: true for the owner');

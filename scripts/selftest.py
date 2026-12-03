@@ -132,7 +132,7 @@ def expect(label, got, want):
 # The files that reach "Sign in as", copied from the real lib/, and one way
 # to break each one's guard (Sprint 4, decision 11).
 GUARDED = ["lib/core/config/app_config.dart", "lib/core/auth/auth_providers.dart",
-           "lib/core/auth/account_button.dart", "lib/core/navigation/app_router.dart",
+           "lib/core/navigation/app_router.dart",
            "lib/core/navigation/app_routes.dart", "lib/features/sign_in/welcome_actions.dart"]
 BROKEN_GUARDS = [
     ("the password with no release check", "lib/core/config/app_config.dart",
@@ -141,8 +141,6 @@ BROKEN_GUARDS = [
      "if (kReleaseMode) {", "if (kDebugMode) {"),
     ("Sign in as offered in a release build", "lib/core/auth/auth_providers.dart",
      "Provider<bool>((ref) => !kReleaseMode)", "Provider<bool>((ref) => true)"),
-    ("the account button reading the test people first", "lib/core/auth/account_button.dart",
-     "if (kReleaseMode) return const SizedBox.shrink();", ""),
     ("the route built whatever the build", "lib/core/navigation/app_router.dart",
      "final signInAs = !kReleaseMode &&", "final signInAs = true &&"),
     ("the screen outside its flag", "lib/core/navigation/app_router.dart",
