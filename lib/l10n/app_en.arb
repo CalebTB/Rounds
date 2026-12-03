@@ -6860,5 +6860,123 @@
         "example": "$12"
       }
     }
+  },
+  "calendarFeedBack": "Settings",
+  "@calendarFeedBack": {
+    "description": "Calendar feed's back button, to Settings. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedTitle": "Calendar feed",
+  "@calendarFeedTitle": {
+    "description": "Calendar feed's title. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedIntro": "Your {appName} plans in the calendar you already use. It keeps itself up to date.",
+  "@calendarFeedIntro": {
+    "description": "The line under Calendar feed's title. MvpCalFeed. Sprint 11.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "calendarFeedLinkTitle": "Your private link",
+  "@calendarFeedLinkTitle": {
+    "description": "The link row's title. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedLinkLabel": "Your private calendar link",
+  "@calendarFeedLinkLabel": {
+    "description": "What a screen reader hears for the shortened link, without reading its secret. No board draws it. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedCopyLabel": "Copy your private calendar link",
+  "@calendarFeedCopyLabel": {
+    "description": "What a screen reader hears for the link row's Copy. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedAddApple": "Add to Apple Calendar",
+  "@calendarFeedAddApple": {
+    "description": "Opens the phone's own subscribe prompt. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedAddGoogle": "Add to Google Calendar",
+  "@calendarFeedAddGoogle": {
+    "description": "Opens Google Calendar's add-from-link page. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedGoogleDelay": "Google Calendar can take up to a day to show changes.",
+  "@calendarFeedGoogleDelay": {
+    "description": "The caption under the two Add buttons, from the build notes. No board draws it. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedOpenFailed": "Couldn’t open the calendar. Copy the link and add it there instead.",
+  "@calendarFeedOpenFailed": {
+    "description": "The toast when Add to Apple or Google Calendar couldn't open. No board draws it. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedWhatsIn": "What’s in it",
+  "@calendarFeedWhatsIn": {
+    "description": "The heading over what the feed holds. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedEvents": "Events",
+  "@calendarFeedEvents": {
+    "description": "The Events row. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedEventsDetail": "Everything you haven’t said no to.",
+  "@calendarFeedEventsDetail": {
+    "description": "The Events row's second line. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedAlways": "Always",
+  "@calendarFeedAlways": {
+    "description": "The chip on the Events row: events are always in the feed. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedBirthdays": "Friends’ birthdays",
+  "@calendarFeedBirthdays": {
+    "description": "The birthdays switch row, and the switch's name for screen readers. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedBirthdaysDetail": "One all-day entry each.",
+  "@calendarFeedBirthdaysDetail": {
+    "description": "The birthdays row's second line. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedBirthdaysFailed": "Couldn’t save that. Check your connection and try again.",
+  "@calendarFeedBirthdaysFailed": {
+    "description": "The toast when the birthdays switch couldn't be saved and went back. No board draws it. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedPrivate": "Anyone with this link can see your plans, so keep it to yourself.",
+  "@calendarFeedPrivate": {
+    "description": "The caption at the foot of Calendar feed. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedNewLink": "Make a new link",
+  "@calendarFeedNewLink": {
+    "description": "The link at the end of the caption, which asks before making a new link. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedNewLinkTitle": "Make a new link?",
+  "@calendarFeedNewLinkTitle": {
+    "description": "The sheet's title. MvpCalFeedNew. Sprint 11."
+  },
+  "calendarFeedNewLinkMessage": "The old link stops working right away. Any calendar that uses it stops updating until you add the new one.",
+  "@calendarFeedNewLinkMessage": {
+    "description": "The sheet's line. MvpCalFeedNew. Sprint 11."
+  },
+  "calendarFeedNewLinkConfirm": "Make a new link",
+  "@calendarFeedNewLinkConfirm": {
+    "description": "The sheet's main button. MvpCalFeedNew. Sprint 11."
+  },
+  "calendarFeedNewLinkCancel": "Cancel",
+  "@calendarFeedNewLinkCancel": {
+    "description": "The sheet's ghost button. MvpCalFeedNew. Sprint 11."
+  },
+  "calendarFeedNewLinkMaking": "Making a new link",
+  "@calendarFeedNewLinkMaking": {
+    "description": "The sheet's main button while the new link is made, with the loader. No board draws it. MvpCalFeedNew. Sprint 11."
+  },
+  "calendarFeedNewLinkMade": "New link made. The old one no longer works.",
+  "@calendarFeedNewLinkMade": {
+    "description": "The toast once a new link is made. No board draws it. MvpCalFeedNew. Sprint 11."
+  },
+  "calendarFeedNewLinkFailed": "Couldn’t make a new link. Check your connection and try again.",
+  "@calendarFeedNewLinkFailed": {
+    "description": "The toast when a new link couldn't be made; the old one still works. No board draws it. MvpCalFeedNew. Sprint 11."
+  },
+  "calendarFeedLoadFailedTitle": "Couldn’t load your calendar feed",
+  "@calendarFeedLoadFailedTitle": {
+    "description": "Calendar feed's error state title. No board draws it. MvpCalFeed. Sprint 11."
+  },
+  "calendarFeedLoadFailedMessage": "Check your connection and try again.",
+  "@calendarFeedLoadFailedMessage": {
+    "description": "Calendar feed's error state message. No board draws it. MvpCalFeed. Sprint 11."
   }
 }

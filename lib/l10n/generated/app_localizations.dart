@@ -6169,6 +6169,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} nudged you about {amount}.'**
   String inboxBalanceNudge(String name, String amount);
+
+  /// Calendar feed's back button, to Settings. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get calendarFeedBack;
+
+  /// Calendar feed's title. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar feed'**
+  String get calendarFeedTitle;
+
+  /// The line under Calendar feed's title. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {appName} plans in the calendar you already use. It keeps itself up to date.'**
+  String calendarFeedIntro(String appName);
+
+  /// The link row's title. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private link'**
+  String get calendarFeedLinkTitle;
+
+  /// What a screen reader hears for the shortened link, without reading its secret. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private calendar link'**
+  String get calendarFeedLinkLabel;
+
+  /// What a screen reader hears for the link row's Copy. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your private calendar link'**
+  String get calendarFeedCopyLabel;
+
+  /// Opens the phone's own subscribe prompt. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Apple Calendar'**
+  String get calendarFeedAddApple;
+
+  /// Opens Google Calendar's add-from-link page. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Google Calendar'**
+  String get calendarFeedAddGoogle;
+
+  /// The caption under the two Add buttons, from the build notes. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Calendar can take up to a day to show changes.'**
+  String get calendarFeedGoogleDelay;
+
+  /// The toast when Add to Apple or Google Calendar couldn't open. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the calendar. Copy the link and add it there instead.'**
+  String get calendarFeedOpenFailed;
+
+  /// The heading over what the feed holds. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s in it'**
+  String get calendarFeedWhatsIn;
+
+  /// The Events row. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get calendarFeedEvents;
+
+  /// The Events row's second line. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you haven’t said no to.'**
+  String get calendarFeedEventsDetail;
+
+  /// The chip on the Events row: events are always in the feed. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get calendarFeedAlways;
+
+  /// The birthdays switch row, and the switch's name for screen readers. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends’ birthdays'**
+  String get calendarFeedBirthdays;
+
+  /// The birthdays row's second line. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'One all-day entry each.'**
+  String get calendarFeedBirthdaysDetail;
+
+  /// The toast when the birthdays switch couldn't be saved and went back. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save that. Check your connection and try again.'**
+  String get calendarFeedBirthdaysFailed;
+
+  /// The caption at the foot of Calendar feed. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this link can see your plans, so keep it to yourself.'**
+  String get calendarFeedPrivate;
+
+  /// The link at the end of the caption, which asks before making a new link. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link'**
+  String get calendarFeedNewLink;
+
+  /// The sheet's title. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link?'**
+  String get calendarFeedNewLinkTitle;
+
+  /// The sheet's line. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working right away. Any calendar that uses it stops updating until you add the new one.'**
+  String get calendarFeedNewLinkMessage;
+
+  /// The sheet's main button. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link'**
+  String get calendarFeedNewLinkConfirm;
+
+  /// The sheet's ghost button. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get calendarFeedNewLinkCancel;
+
+  /// The sheet's main button while the new link is made, with the loader. No board draws it. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Making a new link'**
+  String get calendarFeedNewLinkMaking;
+
+  /// The toast once a new link is made. No board draws it. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'New link made. The old one no longer works.'**
+  String get calendarFeedNewLinkMade;
+
+  /// The toast when a new link couldn't be made; the old one still works. No board draws it. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t make a new link. Check your connection and try again.'**
+  String get calendarFeedNewLinkFailed;
+
+  /// Calendar feed's error state title. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your calendar feed'**
+  String get calendarFeedLoadFailedTitle;
+
+  /// Calendar feed's error state message. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get calendarFeedLoadFailedMessage;
 }
 
 class _AppLocalizationsDelegate
