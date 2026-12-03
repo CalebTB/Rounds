@@ -23,6 +23,7 @@ class SantaPeople {
       name: member.firstName,
       color: AvatarColor.forJoinOrder(member.joinOrder),
       photo: null,
+      id: member.id,
     );
   }
 

@@ -61,6 +61,7 @@ class _TransferPickerState extends State<TransferPicker> {
               AppPersonTile(
                 name: member.firstName,
                 color: AvatarColor.forJoinOrder(member.joinOrder),
+                personId: member.id,
                 picked: picked?.id == member.id,
                 exclusive: true,
                 onTap: () => setState(() => _picked = member),

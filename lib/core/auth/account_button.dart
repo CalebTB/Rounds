@@ -50,6 +50,7 @@ class AccountButton extends ConsumerWidget {
       child: AppAvatar(
         name: name,
         color: AvatarColor.forJoinOrder(order),
+        personId: id,
         size: AvatarSize.topBar,
         onTap: () => _openSheet(context, ref),
       ),

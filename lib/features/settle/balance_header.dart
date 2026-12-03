@@ -13,12 +13,14 @@ import '../money/money_words.dart';
 class BalanceHeader extends StatelessWidget {
   const BalanceHeader({
     super.key,
+    required this.personId,
     required this.name,
     required this.color,
     required this.line,
     required this.cents,
   });
 
+  final String personId;
   final String name;
   final AvatarColor color;
   final String line;
@@ -34,7 +36,12 @@ class BalanceHeader extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space1,
         children: [
-          AppAvatar(name: name, color: color, size: AvatarSize.lg),
+          AppAvatar(
+            name: name,
+            color: color,
+            personId: personId,
+            size: AvatarSize.lg,
+          ),
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.space2),
             child: Text(

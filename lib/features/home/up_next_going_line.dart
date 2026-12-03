@@ -47,6 +47,7 @@ class UpNextGoingLine extends StatelessWidget {
               name: person.firstName,
               color: AvatarColor.forJoinOrder(person.joinOrder),
               photo: null,
+              id: person.id,
             ),
         ],
       ),

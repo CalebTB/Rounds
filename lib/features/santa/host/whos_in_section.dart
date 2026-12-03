@@ -61,6 +61,7 @@ class WhosInSection extends StatelessWidget {
             face: AppAvatar(
               name: people.faceOf(id).name,
               color: people.faceOf(id).color,
+              personId: id,
             ),
             nudge: topic == null || people.isYou(id)
                 ? null

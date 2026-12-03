@@ -45,6 +45,7 @@ class SettlePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BalanceHeader(
+                personId: view.personId,
                 name: view.name,
                 color: view.color,
                 line: strings.settleYouOwe(view.name),
