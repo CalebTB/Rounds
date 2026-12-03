@@ -24,4 +24,9 @@ abstract interface class PushPermission {
   /// Shows the phone's own prompt when it is [PushPermissionState.askable],
   /// and returns where it stands after. Never called by "Not now".
   Future<PushPermissionState> request();
+
+  /// Opens the phone's own Settings page for Rounds, where pushes turned
+  /// off for good can be turned back on (Settings' Turn on, Sprint 11,
+  /// decision 9). The answer is read afresh when the app comes back.
+  Future<void> openSettings();
 }

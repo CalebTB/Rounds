@@ -31,6 +31,18 @@ class FakePushPermission implements PushPermission {
     if (state == PushPermissionState.askable) state = afterRequest;
     return state;
   }
+
+  /// How many times the phone's Settings page for Rounds was opened.
+  int settingsOpened = 0;
+
+  /// Where the person leaves it in the phone's Settings, if they change it.
+  PushPermissionState? afterSettings;
+
+  @override
+  Future<void> openSettings() async {
+    settingsOpened++;
+    state = afterSettings ?? state;
+  }
 }
 
 /// Whether Allow notifications was answered, kept in memory. By default

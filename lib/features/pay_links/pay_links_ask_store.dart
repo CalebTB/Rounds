@@ -11,4 +11,8 @@ abstract interface class PayLinksAskStore {
 
   /// Records that [personId] was asked, so the sheet doesn't show again.
   Future<void> markAsked(String personId);
+
+  /// Forgets that [personId] was asked, when they sign out or delete their
+  /// account (Settings, Sprint 11), so the next sign-in asks afresh.
+  Future<void> forget(String personId);
 }

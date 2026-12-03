@@ -23,4 +23,8 @@ abstract interface class ChatThreadCopies {
     required String eventId,
     required ChatThreadCopy copy,
   });
+
+  /// Removes every copy [personId] has on this phone, when they sign out
+  /// or delete their account (Settings, Sprint 11).
+  Future<void> clear(String personId);
 }

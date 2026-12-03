@@ -66,7 +66,17 @@ enum AppIcons {
   bellOff('bell_off'),
 
   /// Chat's Send (MvpChat; Sprint 9).
-  send('send');
+  send('send'),
+
+  /// Settings' Help and contact, a question in a circle (MvpSettings;
+  /// Sprint 11).
+  help('help'),
+
+  /// Settings' Terms and privacy, a page (MvpSettings; Sprint 11).
+  document('document'),
+
+  /// Settings' Delete account, a bin (MvpSettings; Sprint 11).
+  trash('trash');
 
   const AppIcons(this._file, {this.hasGround = false});
 

@@ -6337,6 +6337,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get calendarFeedLoadFailedMessage;
+
+  /// Settings (MvpSettings): the large title, and the screen's name for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Settings (MvpSettings): the back button's word, naming Your profile under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsBack;
+
+  /// Settings (MvpSettings): the heading over the four switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me about'**
+  String get settingsNotifyHeading;
+
+  /// Settings (MvpSettings): the first switch's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Event reminders'**
+  String get settingsEventReminders;
+
+  /// Settings (MvpSettings): the line under Event reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Before plans you’re going to.'**
+  String get settingsEventRemindersDetail;
+
+  /// Settings (MvpSettings): the second switch's title.
+  ///
+  /// In en, this message translates to:
+  /// **'RSVP nudges'**
+  String get settingsRsvpNudges;
+
+  /// Settings (MvpSettings): the line under RSVP nudges.
+  ///
+  /// In en, this message translates to:
+  /// **'When a host is waiting on your answer.'**
+  String get settingsRsvpNudgesDetail;
+
+  /// Settings (MvpSettings): the third switch's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat messages'**
+  String get settingsChatMessages;
+
+  /// Settings (MvpSettings): the line under Chat messages.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages in an event’s chat.'**
+  String get settingsChatMessagesDetail;
+
+  /// Settings (MvpSettings): the fourth switch's title. Covers the balance nudge and paid you back (Sprint 11, decision 4).
+  ///
+  /// In en, this message translates to:
+  /// **'Balance reminders'**
+  String get settingsBalanceReminders;
+
+  /// Settings (MvpSettings): the line under Balance reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'When you owe, or someone pays you.'**
+  String get settingsBalanceRemindersDetail;
+
+  /// Settings (MvpSettings): the heading over the three reminder time tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before an event'**
+  String get settingsLeadHeading;
+
+  /// Settings (MvpSettings): what a screen reader calls the three reminder time tiles together.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder times'**
+  String get settingsLeadLabel;
+
+  /// Settings (MvpSettings): the reminder time tile for a week before an event.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get settingsLeadWeek;
+
+  /// Settings (MvpSettings): the reminder time tile for a day before an event.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get settingsLeadDay;
+
+  /// Settings (MvpSettings): the reminder time tile for two hours before an event.
+  ///
+  /// In en, this message translates to:
+  /// **'2 hours'**
+  String get settingsLeadHours;
+
+  /// Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed).
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar feed'**
+  String get settingsCalendarFeed;
+
+  /// Settings (MvpSettings): the line under Calendar feed.
+  ///
+  /// In en, this message translates to:
+  /// **'See your plans in Apple or Google Calendar.'**
+  String get settingsCalendarFeedDetail;
+
+  /// Settings (MvpSettings): the row that writes an email to the team. Hidden until the app config has an address (Sprint 11, decision 8).
+  ///
+  /// In en, this message translates to:
+  /// **'Help and contact'**
+  String get settingsHelp;
+
+  /// Settings (MvpSettings): the line under Help and contact. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Email the {appName} team.'**
+  String settingsHelpDetail(String appName);
+
+  /// Settings (MvpSettings): the row that opens the terms and privacy page. Hidden until the domain exists (Sprint 11, decision 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and privacy'**
+  String get settingsTerms;
+
+  /// Settings (MvpSettings): the problem toast when the phone can't open the email or the terms page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open that.'**
+  String get settingsOpenFailed;
+
+  /// Settings (MvpSettings): the row that opens the Sign out sheet (MvpSettingsSignOut).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
+
+  /// Settings (MvpSettings): the red row that opens the Delete account sheet (MvpSettingsDelete).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccount;
+
+  /// Settings (MvpSettingsEnd): the line at the end when the account has no email. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} {version}'**
+  String settingsFooter(String appName, String version);
+
+  /// Settings (MvpSettingsEnd): the line at the end. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} {version} · signed in as {email}'**
+  String settingsFooterSignedIn(String appName, String version, String email);
+
+  /// Settings (MvpSettingsOff): the banner's title while the phone has notifications off. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushes are off for {appName}'**
+  String settingsPushesOffTitle(String appName);
+
+  /// Settings (MvpSettingsOff): the banner's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices below are kept for when you turn them on.'**
+  String get settingsPushesOffDetail;
+
+  /// Settings (MvpSettingsOff): the banner's button. Shows the phone's prompt if it can, else opens the phone's Settings (Sprint 11, decision 9).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get settingsPushesTurnOn;
+
+  /// Settings (MvpSettings): the problem toast when a switch or reminder time can't be saved; it is put back.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save that change.'**
+  String get settingsSaveFailed;
+
+  /// Settings (MvpSettings): the offline banner's end while the switches and times are off.
+  ///
+  /// In en, this message translates to:
+  /// **'Change these when you’re back'**
+  String get settingsOfflineDetail;
+
+  /// Settings (MvpSettings): the section error in place of the switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your choices'**
+  String get settingsPrefsLoadFailedTitle;
+
+  /// Settings (MvpSettings): the section error's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get settingsPrefsLoadFailedMessage;
+
+  /// Sign out sheet (MvpSettingsSignOut): the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get settingsSignOutTitle;
+
+  /// Sign out sheet (MvpSettingsSignOut): the line, while Sign in with Apple is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted. You’ll sign back in with your email or with Apple.'**
+  String get settingsSignOutBody;
+
+  /// Sign out sheet (MvpSettingsSignOut): the line while Sign in with Apple is off (Sprint 11).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted. You’ll sign back in with your email.'**
+  String get settingsSignOutBodyEmail;
+
+  /// Sign out sheet (MvpSettingsSignOut): the button that signs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOutConfirm;
+
+  /// Settings: the problem toast when signing out fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign out. You’re still signed in.'**
+  String get settingsSignOutFailed;
+
+  /// Settings' sheets (MvpSettingsSignOut, MvpSettingsDelete): the button that closes the sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsCancel;
+
+  /// Delete account sheet (MvpSettingsDelete): the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get settingsDeleteTitle;
+
+  /// Delete account sheet (MvpSettingsDelete): the line. {group} is the group's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, pay links, RSVPs and chat messages are removed and you leave {group}. Anything you owe or are owed stays on the group’s books until it’s settled. This can’t be undone.'**
+  String settingsDeleteBody(String group);
+
+  /// Delete account sheet (MvpSettingsDelete): the red button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteConfirm;
+
+  /// Delete account sheet (MvpSettingsDelete): the red button while the account is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting account'**
+  String get settingsDeleting;
+
+  /// Settings: the problem toast when the account can't be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete your account. Nothing was removed.'**
+  String get settingsDeleteFailed;
+
+  /// The owner's Delete account sheet (no board; Sprint 11): the title. {group} is the group's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {group} to someone else first'**
+  String settingsOwnerTitle(String group);
+
+  /// The owner's Delete account sheet (no board; Sprint 11): the line. {group} is the group's name.
+  ///
+  /// In en, this message translates to:
+  /// **'You own {group}. Transfer it in the group’s settings, then you can delete your account.'**
+  String settingsOwnerBody(String group);
+
+  /// The owner's Delete account sheet (no board; Sprint 11): the button to Group settings (MvpManage).
+  ///
+  /// In en, this message translates to:
+  /// **'Open group settings'**
+  String get settingsOwnerConfirm;
 }
 
 class _AppLocalizationsDelegate

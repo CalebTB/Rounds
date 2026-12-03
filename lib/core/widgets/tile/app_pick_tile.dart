@@ -32,6 +32,17 @@ class TileInk {
     picked: t,
   );
 
+  /// A pill tile on a screen's `bg` (MvpSettings' reminder times):
+  /// resting is `surface` with a `fill` ring, `text-muted` words; picked is
+  /// `plum` with no ring and `on-plum` words, as [TileInk.at].
+  factory TileInk.pill(AppColors c, double t) => TileInk(
+    ground: Color.lerp(c.surface, c.plum, t)!,
+    edge: Color.lerp(c.fill, c.fill.withValues(alpha: 0), t)!,
+    ink: Color.lerp(c.textMuted, c.onPlum, t)!,
+    muted: Color.lerp(c.textMuted, c.onPlumMuted, t)!,
+    picked: t,
+  );
+
   final Color ground;
   final Color edge;
   final Color ink;
@@ -50,6 +61,10 @@ class TileInk {
 /// light haptic. Picked is never colour alone: the tick is always there.
 /// With Reduce Motion on nothing scales; the fill already fades.
 ///
+/// With [pill] it is the pill a screen's own short choices use, as
+/// Settings' reminder times (MvpSettings): `radius-pill`, `surface` with a
+/// `fill` ring until picked (`TileInk.pill`).
+///
 /// The caller owns the pick: a tap calls [onTap], and the tile shows what
 /// it is passed back as [picked]. A null [onTap] can't be tapped. A screen
 /// reader hears it as a checkbox, ticked or not; with [exclusive], as one
@@ -61,12 +76,14 @@ class AppPickTile extends StatelessWidget {
     required this.onTap,
     required this.builder,
     this.exclusive = false,
+    this.pill = false,
   });
 
   final bool picked;
   final VoidCallback? onTap;
   final Widget Function(BuildContext context, TileInk ink) builder;
   final bool exclusive;
+  final bool pill;
 
   @override
   Widget build(BuildContext context) {
@@ -95,12 +112,16 @@ class AppPickTile extends StatelessWidget {
         duration: plan.duration,
         curve: plan.curve,
         builder: (context, t, _) {
-          final ink = TileInk.at(c, t);
+          final ink = pill ? TileInk.pill(c, t) : TileInk.at(c, t);
           return DecoratedBox(
             decoration: BoxDecoration(
               color: ink.ground,
-              borderRadius: BorderRadius.circular(AppRadii.radiusMd),
-              border: Border.all(color: ink.edge),
+              borderRadius: BorderRadius.circular(
+                pill ? AppRadii.radiusPill : AppRadii.radiusMd,
+              ),
+              border: pill
+                  ? Border.all(color: ink.edge, width: Hairlines.ring)
+                  : Border.all(color: ink.edge),
             ),
             child: builder(context, ink),
           );

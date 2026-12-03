@@ -18,6 +18,7 @@ import 'package:rounds/core/maps/maps_providers.dart';
 import 'package:rounds/core/mail/mail_providers.dart';
 import 'package:rounds/core/photos/person_photo_providers.dart';
 import 'package:rounds/core/photos/photo_providers.dart';
+import 'package:rounds/core/photos/profile_photo_store.dart';
 import 'package:rounds/core/pushes/push_messages.dart';
 import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
@@ -25,6 +26,7 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
+import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
@@ -62,6 +64,7 @@ import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
+import 'fake_settings.dart';
 import 'fake_share_sheet.dart';
 import 'fake_time_zone.dart';
 
@@ -149,6 +152,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// default; change the map and invalidate `profilePhotoPathsProvider` to
 /// read it again), stored in [profilePhotoStore], and drawn as
 /// `TestPhoto`s, so no network is touched.
+/// Settings goes through fakes too (Sprint 11): the notification choices
+/// ([settings], everything on), the account ([account]), the mail app
+/// ([helpMail]) and, when given, Help's address and the terms page
+/// ([settingsLinks]; otherwise the app config's, both empty).
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
@@ -185,7 +192,7 @@ Future<void> pumpApp(
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
   Map<String, String>? profilePhotos,
-  FakeProfilePhotoStore? profilePhotoStore,
+  ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
@@ -193,6 +200,10 @@ Future<void> pumpApp(
   FakeMoneyRepository? money,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
+  FakeSettingsRepository? settings,
+  FakeAccountRepository? account,
+  FakeHelpMail? helpMail,
+  ({String helpEmail, Uri? termsPage})? settingsLinks,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -239,6 +250,10 @@ Future<void> pumpApp(
       money: money,
       calendarFeed: calendarFeed,
       calendarSubscriber: calendarSubscriber,
+      settings: settings,
+      account: account,
+      helpMail: helpMail,
+      settingsLinks: settingsLinks,
       textScale: textScale,
     ),
   );
@@ -295,7 +310,7 @@ Widget appOnFakes({
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
   Map<String, String>? profilePhotos,
-  FakeProfilePhotoStore? profilePhotoStore,
+  ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
@@ -303,6 +318,10 @@ Widget appOnFakes({
   FakeMoneyRepository? money,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
+  FakeSettingsRepository? settings,
+  FakeAccountRepository? account,
+  FakeHelpMail? helpMail,
+  ({String helpEmail, Uri? termsPage})? settingsLinks,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -406,6 +425,15 @@ Widget appOnFakes({
       calendarSubscriberProvider.overrideWithValue(
         calendarSubscriber ?? FakeCalendarSubscriber(),
       ),
+      settingsRepositoryProvider.overrideWithValue(
+        settings ?? FakeSettingsRepository(),
+      ),
+      accountRepositoryProvider.overrideWithValue(
+        account ?? FakeAccountRepository(),
+      ),
+      helpMailProvider.overrideWithValue(helpMail ?? FakeHelpMail()),
+      if (settingsLinks != null)
+        settingsLinksProvider.overrideWithValue(settingsLinks),
     ],
     child: Builder(
       builder: (context) => MediaQuery(

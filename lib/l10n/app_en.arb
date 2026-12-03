@@ -6978,5 +6978,247 @@
   "calendarFeedLoadFailedMessage": "Check your connection and try again.",
   "@calendarFeedLoadFailedMessage": {
     "description": "Calendar feed's error state message. No board draws it. MvpCalFeed. Sprint 11."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Settings (MvpSettings): the large title, and the screen's name for screen readers."
+  },
+  "settingsBack": "Profile",
+  "@settingsBack": {
+    "description": "Settings (MvpSettings): the back button's word, naming Your profile under it."
+  },
+  "settingsNotifyHeading": "Notify me about",
+  "@settingsNotifyHeading": {
+    "description": "Settings (MvpSettings): the heading over the four switches."
+  },
+  "settingsEventReminders": "Event reminders",
+  "@settingsEventReminders": {
+    "description": "Settings (MvpSettings): the first switch's title."
+  },
+  "settingsEventRemindersDetail": "Before plans you’re going to.",
+  "@settingsEventRemindersDetail": {
+    "description": "Settings (MvpSettings): the line under Event reminders."
+  },
+  "settingsRsvpNudges": "RSVP nudges",
+  "@settingsRsvpNudges": {
+    "description": "Settings (MvpSettings): the second switch's title."
+  },
+  "settingsRsvpNudgesDetail": "When a host is waiting on your answer.",
+  "@settingsRsvpNudgesDetail": {
+    "description": "Settings (MvpSettings): the line under RSVP nudges."
+  },
+  "settingsChatMessages": "Chat messages",
+  "@settingsChatMessages": {
+    "description": "Settings (MvpSettings): the third switch's title."
+  },
+  "settingsChatMessagesDetail": "New messages in an event’s chat.",
+  "@settingsChatMessagesDetail": {
+    "description": "Settings (MvpSettings): the line under Chat messages."
+  },
+  "settingsBalanceReminders": "Balance reminders",
+  "@settingsBalanceReminders": {
+    "description": "Settings (MvpSettings): the fourth switch's title. Covers the balance nudge and paid you back (Sprint 11, decision 4)."
+  },
+  "settingsBalanceRemindersDetail": "When you owe, or someone pays you.",
+  "@settingsBalanceRemindersDetail": {
+    "description": "Settings (MvpSettings): the line under Balance reminders."
+  },
+  "settingsLeadHeading": "Remind me before an event",
+  "@settingsLeadHeading": {
+    "description": "Settings (MvpSettings): the heading over the three reminder time tiles."
+  },
+  "settingsLeadLabel": "Reminder times",
+  "@settingsLeadLabel": {
+    "description": "Settings (MvpSettings): what a screen reader calls the three reminder time tiles together."
+  },
+  "settingsLeadWeek": "1 week",
+  "@settingsLeadWeek": {
+    "description": "Settings (MvpSettings): the reminder time tile for a week before an event."
+  },
+  "settingsLeadDay": "1 day",
+  "@settingsLeadDay": {
+    "description": "Settings (MvpSettings): the reminder time tile for a day before an event."
+  },
+  "settingsLeadHours": "2 hours",
+  "@settingsLeadHours": {
+    "description": "Settings (MvpSettings): the reminder time tile for two hours before an event."
+  },
+  "settingsCalendarFeed": "Calendar feed",
+  "@settingsCalendarFeed": {
+    "description": "Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed)."
+  },
+  "settingsCalendarFeedDetail": "See your plans in Apple or Google Calendar.",
+  "@settingsCalendarFeedDetail": {
+    "description": "Settings (MvpSettings): the line under Calendar feed."
+  },
+  "settingsHelp": "Help and contact",
+  "@settingsHelp": {
+    "description": "Settings (MvpSettings): the row that writes an email to the team. Hidden until the app config has an address (Sprint 11, decision 8)."
+  },
+  "settingsHelpDetail": "Email the {appName} team.",
+  "@settingsHelpDetail": {
+    "description": "Settings (MvpSettings): the line under Help and contact. {appName} is the app config's name.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settingsTerms": "Terms and privacy",
+  "@settingsTerms": {
+    "description": "Settings (MvpSettings): the row that opens the terms and privacy page. Hidden until the domain exists (Sprint 11, decision 1)."
+  },
+  "settingsOpenFailed": "Couldn’t open that.",
+  "@settingsOpenFailed": {
+    "description": "Settings (MvpSettings): the problem toast when the phone can't open the email or the terms page."
+  },
+  "settingsSignOut": "Sign out",
+  "@settingsSignOut": {
+    "description": "Settings (MvpSettings): the row that opens the Sign out sheet (MvpSettingsSignOut)."
+  },
+  "settingsDeleteAccount": "Delete account",
+  "@settingsDeleteAccount": {
+    "description": "Settings (MvpSettings): the red row that opens the Delete account sheet (MvpSettingsDelete)."
+  },
+  "settingsFooter": "{appName} {version}",
+  "@settingsFooter": {
+    "description": "Settings (MvpSettingsEnd): the line at the end when the account has no email. {appName} is the app config's name.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "version": {
+        "type": "String",
+        "example": "1.0"
+      }
+    }
+  },
+  "settingsFooterSignedIn": "{appName} {version} · signed in as {email}",
+  "@settingsFooterSignedIn": {
+    "description": "Settings (MvpSettingsEnd): the line at the end. {appName} is the app config's name.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "version": {
+        "type": "String",
+        "example": "1.0"
+      },
+      "email": {
+        "type": "String",
+        "example": "caleb@example.com"
+      }
+    }
+  },
+  "settingsPushesOffTitle": "Pushes are off for {appName}",
+  "@settingsPushesOffTitle": {
+    "description": "Settings (MvpSettingsOff): the banner's title while the phone has notifications off. {appName} is the app config's name.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settingsPushesOffDetail": "Your choices below are kept for when you turn them on.",
+  "@settingsPushesOffDetail": {
+    "description": "Settings (MvpSettingsOff): the banner's line."
+  },
+  "settingsPushesTurnOn": "Turn on",
+  "@settingsPushesTurnOn": {
+    "description": "Settings (MvpSettingsOff): the banner's button. Shows the phone's prompt if it can, else opens the phone's Settings (Sprint 11, decision 9)."
+  },
+  "settingsSaveFailed": "Couldn’t save that change.",
+  "@settingsSaveFailed": {
+    "description": "Settings (MvpSettings): the problem toast when a switch or reminder time can't be saved; it is put back."
+  },
+  "settingsOfflineDetail": "Change these when you’re back",
+  "@settingsOfflineDetail": {
+    "description": "Settings (MvpSettings): the offline banner's end while the switches and times are off."
+  },
+  "settingsPrefsLoadFailedTitle": "Couldn’t load your choices",
+  "@settingsPrefsLoadFailedTitle": {
+    "description": "Settings (MvpSettings): the section error in place of the switches."
+  },
+  "settingsPrefsLoadFailedMessage": "Check your connection and try again.",
+  "@settingsPrefsLoadFailedMessage": {
+    "description": "Settings (MvpSettings): the section error's line."
+  },
+  "settingsSignOutTitle": "Sign out?",
+  "@settingsSignOutTitle": {
+    "description": "Sign out sheet (MvpSettingsSignOut): the title."
+  },
+  "settingsSignOutBody": "Nothing is deleted. You’ll sign back in with your email or with Apple.",
+  "@settingsSignOutBody": {
+    "description": "Sign out sheet (MvpSettingsSignOut): the line, while Sign in with Apple is on."
+  },
+  "settingsSignOutBodyEmail": "Nothing is deleted. You’ll sign back in with your email.",
+  "@settingsSignOutBodyEmail": {
+    "description": "Sign out sheet (MvpSettingsSignOut): the line while Sign in with Apple is off (Sprint 11)."
+  },
+  "settingsSignOutConfirm": "Sign out",
+  "@settingsSignOutConfirm": {
+    "description": "Sign out sheet (MvpSettingsSignOut): the button that signs out."
+  },
+  "settingsSignOutFailed": "Couldn’t sign out. You’re still signed in.",
+  "@settingsSignOutFailed": {
+    "description": "Settings: the problem toast when signing out fails."
+  },
+  "settingsCancel": "Cancel",
+  "@settingsCancel": {
+    "description": "Settings' sheets (MvpSettingsSignOut, MvpSettingsDelete): the button that closes the sheet."
+  },
+  "settingsDeleteTitle": "Delete your account?",
+  "@settingsDeleteTitle": {
+    "description": "Delete account sheet (MvpSettingsDelete): the title."
+  },
+  "settingsDeleteBody": "Your profile, pay links, RSVPs and chat messages are removed and you leave {group}. Anything you owe or are owed stays on the group’s books until it’s settled. This can’t be undone.",
+  "@settingsDeleteBody": {
+    "description": "Delete account sheet (MvpSettingsDelete): the line. {group} is the group's name.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "settingsDeleteConfirm": "Delete account",
+  "@settingsDeleteConfirm": {
+    "description": "Delete account sheet (MvpSettingsDelete): the red button."
+  },
+  "settingsDeleting": "Deleting account",
+  "@settingsDeleting": {
+    "description": "Delete account sheet (MvpSettingsDelete): the red button while the account is deleted."
+  },
+  "settingsDeleteFailed": "Couldn’t delete your account. Nothing was removed.",
+  "@settingsDeleteFailed": {
+    "description": "Settings: the problem toast when the account can't be deleted."
+  },
+  "settingsOwnerTitle": "Give {group} to someone else first",
+  "@settingsOwnerTitle": {
+    "description": "The owner's Delete account sheet (no board; Sprint 11): the title. {group} is the group's name.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "settingsOwnerBody": "You own {group}. Transfer it in the group’s settings, then you can delete your account.",
+  "@settingsOwnerBody": {
+    "description": "The owner's Delete account sheet (no board; Sprint 11): the line. {group} is the group's name.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "settingsOwnerConfirm": "Open group settings",
+  "@settingsOwnerConfirm": {
+    "description": "The owner's Delete account sheet (no board; Sprint 11): the button to Group settings (MvpManage)."
   }
 }
