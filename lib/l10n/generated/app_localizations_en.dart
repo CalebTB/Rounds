@@ -4393,4 +4393,168 @@ class AppLocalizationsEn extends AppLocalizations {
   String inboxBalanceNudge(String name, String amount) {
     return '$name nudged you about $amount.';
   }
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsBack => 'Profile';
+
+  @override
+  String get settingsNotifyHeading => 'Notify me about';
+
+  @override
+  String get settingsEventReminders => 'Event reminders';
+
+  @override
+  String get settingsEventRemindersDetail => 'Before plans you’re going to.';
+
+  @override
+  String get settingsRsvpNudges => 'RSVP nudges';
+
+  @override
+  String get settingsRsvpNudgesDetail =>
+      'When a host is waiting on your answer.';
+
+  @override
+  String get settingsChatMessages => 'Chat messages';
+
+  @override
+  String get settingsChatMessagesDetail => 'New messages in an event’s chat.';
+
+  @override
+  String get settingsBalanceReminders => 'Balance reminders';
+
+  @override
+  String get settingsBalanceRemindersDetail =>
+      'When you owe, or someone pays you.';
+
+  @override
+  String get settingsLeadHeading => 'Remind me before an event';
+
+  @override
+  String get settingsLeadLabel => 'Reminder times';
+
+  @override
+  String get settingsLeadWeek => '1 week';
+
+  @override
+  String get settingsLeadDay => '1 day';
+
+  @override
+  String get settingsLeadHours => '2 hours';
+
+  @override
+  String get settingsCalendarFeed => 'Calendar feed';
+
+  @override
+  String get settingsCalendarFeedDetail =>
+      'See your plans in Apple or Google Calendar.';
+
+  @override
+  String get settingsHelp => 'Help and contact';
+
+  @override
+  String settingsHelpDetail(String appName) {
+    return 'Email the $appName team.';
+  }
+
+  @override
+  String get settingsTerms => 'Terms and privacy';
+
+  @override
+  String get settingsOpenFailed => 'Couldn’t open that.';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String get settingsDeleteAccount => 'Delete account';
+
+  @override
+  String settingsFooter(String appName, String version) {
+    return '$appName $version';
+  }
+
+  @override
+  String settingsFooterSignedIn(String appName, String version, String email) {
+    return '$appName $version · signed in as $email';
+  }
+
+  @override
+  String settingsPushesOffTitle(String appName) {
+    return 'Pushes are off for $appName';
+  }
+
+  @override
+  String get settingsPushesOffDetail =>
+      'Your choices below are kept for when you turn them on.';
+
+  @override
+  String get settingsPushesTurnOn => 'Turn on';
+
+  @override
+  String get settingsSaveFailed => 'Couldn’t save that change.';
+
+  @override
+  String get settingsOfflineDetail => 'Change these when you’re back';
+
+  @override
+  String get settingsPrefsLoadFailedTitle => 'Couldn’t load your choices';
+
+  @override
+  String get settingsPrefsLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get settingsSignOutTitle => 'Sign out?';
+
+  @override
+  String get settingsSignOutBody =>
+      'Nothing is deleted. You’ll sign back in with your email or with Apple.';
+
+  @override
+  String get settingsSignOutBodyEmail =>
+      'Nothing is deleted. You’ll sign back in with your email.';
+
+  @override
+  String get settingsSignOutConfirm => 'Sign out';
+
+  @override
+  String get settingsSignOutFailed =>
+      'Couldn’t sign out. You’re still signed in.';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsDeleteTitle => 'Delete your account?';
+
+  @override
+  String settingsDeleteBody(String group) {
+    return 'Your profile, pay links, RSVPs and chat messages are removed and you leave $group. Anything you owe or are owed stays on the group’s books until it’s settled. This can’t be undone.';
+  }
+
+  @override
+  String get settingsDeleteConfirm => 'Delete account';
+
+  @override
+  String get settingsDeleting => 'Deleting account';
+
+  @override
+  String get settingsDeleteFailed =>
+      'Couldn’t delete your account. Nothing was removed.';
+
+  @override
+  String settingsOwnerTitle(String group) {
+    return 'Give $group to someone else first';
+  }
+
+  @override
+  String settingsOwnerBody(String group) {
+    return 'You own $group. Transfer it in the group’s settings, then you can delete your account.';
+  }
+
+  @override
+  String get settingsOwnerConfirm => 'Open group settings';
 }

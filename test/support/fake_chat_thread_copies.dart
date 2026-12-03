@@ -40,6 +40,16 @@ class FakeChatThreadCopies implements ChatThreadCopies {
     copies['$personId:$eventId'] = copy;
   }
 
+  /// Every person whose copies were cleared, in order.
+  final cleared = <String>[];
+
+  @override
+  Future<void> clear(String personId) async {
+    await _check();
+    cleared.add(personId);
+    copies.removeWhere((key, _) => key.startsWith('$personId:'));
+  }
+
   Future<void> _check() async {
     await hold?.future;
     final refused = failure;

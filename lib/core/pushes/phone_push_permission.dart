@@ -27,6 +27,17 @@ class PhonePushPermission implements PushPermission {
   Future<PushPermissionState> request() =>
       _read(() => Permission.notification.request());
 
+  @override
+  Future<void> openSettings() async {
+    try {
+      await openAppSettings();
+    } on PlatformException {
+      // Nothing to open: the banner stays.
+    } on MissingPluginException {
+      // Nothing to open: the banner stays.
+    }
+  }
+
   /// The phone's answer, or askable when it gives none (no plugin, as in a
   /// widget test), so nothing is shown that can't be undone.
   static Future<PushPermissionState> _read(

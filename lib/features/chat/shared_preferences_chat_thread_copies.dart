@@ -44,4 +44,13 @@ class SharedPreferencesChatThreadCopies implements ChatThreadCopies {
       jsonEncode(copy.toJson()),
     );
   }
+
+  @override
+  Future<void> clear(String personId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final prefix = 'chat_copy:$personId:';
+    for (final key in prefs.getKeys().where((k) => k.startsWith(prefix))) {
+      await prefs.remove(key);
+    }
+  }
 }
