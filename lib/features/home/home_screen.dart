@@ -19,8 +19,11 @@ import '../events/live_answers.dart';
 import '../events/new_event_button.dart';
 import '../inbox/bell_button.dart';
 import '../inbox/inbox_providers.dart';
+import '../money/money_providers.dart';
+import '../money_tab/live_money_overview.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
+import 'home_balances.dart';
 import 'coming_up_skeleton.dart';
 import 'home_load.dart';
 import 'home_plans.dart';
@@ -34,10 +37,11 @@ import 'up_next_skeleton.dart';
 /// started steps until the first event exists (MvpHomeNew,
 /// MvpHomeNewJoined), then the soonest event as Up next with the next ones
 /// and the group's next birthday under Coming up (MvpHome), each event
-/// answerable in its card, or "No plans yet" once every event is over. The
+/// answerable in its card, then Balances while anything is owed either way
+/// (`HomeBalances`), or "No plans yet" once every event is over. The
 /// bell carries its dot while something is new (`BellButton`, Sprint 6).
-/// Balances wait for their sprint, and so does MvpHomeOffline's banner:
-/// nothing is saved on the phone yet (Sprint 1, decision 12).
+/// MvpHomeOffline's banner waits: nothing is saved on the phone yet
+/// (Sprint 1, decision 12). Offline, Balances' Pay and Nudge are off.
 ///
 /// It reads the group, whether the group has any event at all, and its
 /// upcoming events (`HomeLoad`). The first load shows the skeleton after
@@ -50,7 +54,10 @@ import 'up_next_skeleton.dart';
 /// state a pull down tries again. When the app comes back to the front, or
 /// the phone's day turns while it is open, the plans load again quietly
 /// (`freshnessProvider`). While Home shows, answers are heard live
-/// (`liveGroupAnswersProvider`, `WhileShown`). A group read refused because
+/// (`liveGroupAnswersProvider`, `WhileShown`), and so are costs and
+/// shares (`liveMoneyOverviewProvider`). The money read is Balances' own:
+/// it is no part of Home's first load, and a failed one leaves Balances
+/// out rather than failing Home. A group read refused because
 /// you are no longer in it checks whether you were removed
 /// (`checkGroupLeftOnRefusal`).
 ///
@@ -116,6 +123,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       if (groupId == null) return;
       ref.invalidate(hasAnyEventProvider(groupId));
       ref.invalidate(upcomingEventsProvider(groupId));
+      ref.invalidate(moneyOverviewProvider);
     });
 
     // One scroll body for every state, so the tab's scroll position and
@@ -156,8 +164,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             );
             final group = load!.group.requireValue;
             final shape = load.shape;
+            final owing = HomeBalances.shows(
+              ref.watch(moneyOverviewProvider).value,
+            );
             return scrolling(
-              centered: shape == HomeShape.allOver,
+              centered: shape == HomeShape.allOver && !owing,
               ArrivalWelcome(
                 play: _arriving,
                 groupName: group.name,
@@ -197,10 +208,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   }
 
   /// While Home shows, answers to the group's events are heard live, so
-  /// Up next's and Coming up's counts follow without a pull down.
+  /// Up next's and Coming up's counts follow without a pull down, and so
+  /// are costs and shares, so Balances does too.
   static Widget _live(String? groupId, Widget child) => groupId == null
       ? child
-      : WhileShown(listen: liveGroupAnswersProvider(groupId), child: child);
+      : WhileShown(
+          listen: liveGroupAnswersProvider(groupId),
+          child: WhileShown(listen: liveMoneyOverviewProvider, child: child),
+        );
 
   /// Loads again what hasn't loaded, after a failed first load or one that
   /// gave up.
@@ -217,10 +232,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   /// A pull down with Home on screen: loads the group, whether it has
   /// events and its upcoming events again, throwing when any fails, so the
-  /// toast says so. The bell's count reads again beside them; it keeps its
-  /// dot if that fails.
+  /// toast says so. The bell's count and Balances read again beside them;
+  /// each keeps what it shows if that fails.
   Future<void> _refresh(String? groupId) async {
     ref.invalidate(inboxNewCountProvider);
+    ref.invalidate(moneyOverviewProvider);
     if (groupId == null) return;
     await Future.wait([
       ref.refresh(crewGroupProvider(groupId).future),

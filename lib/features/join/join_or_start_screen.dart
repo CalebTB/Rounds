@@ -13,12 +13,13 @@ import 'join_or_start_form.dart';
 import 'join_try.dart';
 import 'start_group_card.dart';
 
-/// Join or start a group, step 2 of 2 (MvpGroup, MvpGroupBadCode,
+/// Join or start a group, step 3 of 3 (MvpGroup, MvpGroupBadCode,
 /// MvpGroupNew): type an invite code, or name a new group. Outside the
 /// tabs, with no tab bar.
 ///
-/// Its back arrow shows only when Your profile is under it in the same
-/// visit (`AppRoutes.joinAfterProfile`, decision 17), and returns to it:
+/// Its back arrow shows only when Pay links and Your profile are under it
+/// in the same visit (`AppRoutes.joinAfterProfile`, decision 17; Sprint
+/// 10), and returns to Pay links:
 /// Motion 10 in reverse, or the back swipe. A cold start opens on it with
 /// nothing under it (`AppRoutes.join`): it is the only step left, so there
 /// is no arrow, and the phone's own back leaves the app.
@@ -91,10 +92,10 @@ class _StepsState extends ConsumerState<_Steps> {
         GoRouterState.of(context).matchedLocation == AppRoutes.joinAfterProfile;
     return AppScreen(
       topBar: AppTopBar.steps(
-        step: 2,
-        total: 2,
+        step: 3,
+        total: 3,
         onBack: overProfile ? router.pop : null,
-        backTo: overProfile ? strings.profileName : null,
+        backTo: overProfile ? strings.payLinksName : null,
       ),
       body: PinnedActionBody(
         content: _Choices(

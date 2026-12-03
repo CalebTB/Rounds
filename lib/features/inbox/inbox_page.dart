@@ -18,9 +18,11 @@ import 'inbox_words.dart';
 /// apart. With no rows at all, "Nothing new" (MvpInboxEmpty).
 ///
 /// A row that still waits on your answer carries Reply, or Vote for a date
-/// poll you haven't voted on (MvpInbox). The first one down the list is
-/// `coral`, as MvpInbox draws it, and the rest `fill`, since a screen has
-/// one coral button at most (Button README, Tones).
+/// poll you haven't voted on, and a balance nudge or a new cost carries
+/// Pay while you still owe its person (MvpInbox). The first one down the
+/// list is `coral`, as MvpInbox draws it, and the rest `fill`, since a
+/// screen has one coral button at most (Button README, Tones). Pay is off
+/// while [online] is false; its row still opens Settle up.
 class InboxPage extends StatelessWidget {
   const InboxPage({
     super.key,
@@ -29,6 +31,7 @@ class InboxPage extends StatelessWidget {
     required this.now,
     required this.zone,
     required this.onOpen,
+    this.online = true,
   });
 
   final InboxView view;
@@ -40,6 +43,9 @@ class InboxPage extends StatelessWidget {
 
   /// Opens what [item] is about.
   final void Function(InboxItem item) onOpen;
+
+  /// Whether the phone is online: Pay is off while it isn't.
+  final bool online;
 
   @override
   Widget build(BuildContext context) {
@@ -86,9 +92,12 @@ class InboxPage extends StatelessWidget {
         ),
         action: !waits
             ? null
-            : item.asks == InboxAsk.poll
-            ? strings.inboxPollVote
-            : strings.inboxReply,
+            : switch (item.asks) {
+                InboxAsk.poll => strings.inboxPollVote,
+                InboxAsk.pay => strings.inboxPay,
+                _ => strings.inboxReply,
+              },
+        actionEnabled: online || item.asks != InboxAsk.pay,
         actionTone: accent ? AppButtonTone.accent : AppButtonTone.secondary,
         onOpen: () => onOpen(item),
       );

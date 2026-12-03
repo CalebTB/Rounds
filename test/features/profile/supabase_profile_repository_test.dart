@@ -54,7 +54,9 @@ void main() {
       );
       await expectLater(
         profiles.hasProfile(taylor),
-        throwsA(isA<PostgrestException>().having((e) => e.code, 'code', '42501')),
+        throwsA(
+          isA<PostgrestException>().having((e) => e.code, 'code', '42501'),
+        ),
       );
     });
   });

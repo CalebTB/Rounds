@@ -7,61 +7,120 @@ import 'push_kind.dart';
 /// it goes ("Tapping a push opens what it is about").
 @immutable
 class PushTarget {
-  const PushTarget({required this.kind, this.eventId})
-    : assert(eventId != null || kind == PushKind.birthday);
+  const PushTarget({
+    required this.kind,
+    this.eventId,
+    this.expenseId,
+    this.personId,
+  }) : assert(
+         eventId != null ||
+             kind == PushKind.birthday ||
+             kind == PushKind.balancePaid ||
+             kind == PushKind.balanceNudge,
+       );
 
   final PushKind kind;
 
-  /// The event it is about; null only for a kind about no event, a
-  /// birthday (`PushKind.aboutEvent`).
+  /// The event it is about; null only for a kind about no event: a
+  /// birthday, a balance marked paid or a balance nudge
+  /// (`PushKind.aboutEvent`).
   final String? eventId;
 
-  /// The target in a push's data: `kind` and `event_id`, as `send-push`
-  /// writes them. Null when the kind is unknown, or the event is missing
-  /// for a kind about an event.
+  /// For a new cost (`PushKind.expenseNew`): the cost, whose Expense
+  /// screen it opens. Null when the push didn't name it, and it opens the
+  /// cost's event instead.
+  final String? expenseId;
+
+  /// For a balance nudge (`PushKind.balanceNudge`): who nudged, whom it
+  /// opens Settle up with. Null when the push didn't name them, and it
+  /// opens the Money tab instead.
+  final String? personId;
+
+  /// The target in a push's data: `kind` and `event_id`, and a new cost's
+  /// `expense_id` or a balance nudge's `actor_id`, as `send-push` writes
+  /// them. Null when the kind is unknown, or the event is missing for a
+  /// kind about an event.
   static PushTarget? fromData(Map<String, Object?> data) {
     final kind = PushKind.fromServer(data[kindKey] as String?);
     if (kind == null) return null;
-    if (!kind.aboutEvent) return PushTarget(kind: kind);
-    final eventId = data[eventIdKey];
-    if (eventId is! String || eventId.isEmpty) return null;
-    return PushTarget(kind: kind, eventId: eventId);
+    String? id(String key) => switch (data[key]) {
+      final String value when value.isNotEmpty => value,
+      _ => null,
+    };
+    final expenseId = kind == PushKind.expenseNew ? id(expenseIdKey) : null;
+    final personId = kind == PushKind.balanceNudge ? id(actorIdKey) : null;
+    if (!kind.aboutEvent) return PushTarget(kind: kind, personId: personId);
+    final eventId = id(eventIdKey);
+    if (eventId == null) return null;
+    return PushTarget(kind: kind, eventId: eventId, expenseId: expenseId);
   }
 
   /// The names of the push data's fields, shared with `send-push`.
   static const kindKey = 'kind';
   static const eventIdKey = 'event_id';
   static const notificationIdKey = 'notification_id';
+  static const expenseIdKey = 'expense_id';
+  static const actorIdKey = 'actor_id';
 
   /// Where it opens: a birthday, the Crew tab, where the birthdays are
   /// (Sprint 8); a chat message, the event's chat over the Home tab, with
-  /// no tab bar (Sprint 9); otherwise, inside the Home tab, keeping the tab
-  /// bar, the event's Secret Santa for a Secret Santa kind, or the event
-  /// page.
+  /// no tab bar (Sprint 9); a balance marked paid, the Money tab, and a
+  /// balance nudge, Settle up with whoever nudged inside the Home tab, or
+  /// the Money tab when they aren't named (Sprint 10); a new cost, its
+  /// Expense screen inside the Home tab, or its event's page when the cost
+  /// isn't named; otherwise, inside the Home tab, keeping the tab bar, the
+  /// event's Secret Santa for a Secret Santa kind, or the event page.
   String get location {
-    final event = eventId;
-    if (event == null) return AppRoutes.crew;
-    if (kind == PushKind.chatMessage) {
-      return AppRoutes.chatOn(AppRoutes.home, event);
-    }
-    return kind.isSanta
-        ? AppRoutes.santaOn(AppRoutes.home, event)
-        : AppRoutes.eventOn(AppRoutes.home, event);
+    // Only the kinds about no event read no event (`PushKind.aboutEvent`).
+    String event() => eventId!;
+    final person = personId;
+    final expense = expenseId;
+    return switch (kind) {
+      PushKind.birthday => AppRoutes.crew,
+      PushKind.balancePaid => AppRoutes.money,
+      PushKind.balanceNudge =>
+        person == null
+            ? AppRoutes.money
+            : AppRoutes.settleOn(AppRoutes.home, person),
+      PushKind.expenseNew =>
+        expense == null
+            ? AppRoutes.eventOn(AppRoutes.home, event())
+            : AppRoutes.expenseOn(AppRoutes.home, expense),
+      PushKind.chatMessage => AppRoutes.chatOn(AppRoutes.home, event()),
+      PushKind.santaNudge ||
+      PushKind.santaDrawn => AppRoutes.santaOn(AppRoutes.home, event()),
+      PushKind.eventNew ||
+      PushKind.eventChanged ||
+      PushKind.eventCancelled ||
+      PushKind.rsvpNudge ||
+      PushKind.reminder ||
+      PushKind.pollNew ||
+      PushKind.pollNudge ||
+      PushKind.pollPicked => AppRoutes.eventOn(AppRoutes.home, event()),
+    };
   }
 
   /// Whether [location] is a tab of its own, to go to rather than push
-  /// over the screen the tap came from.
-  bool get opensTab => eventId == null;
+  /// over the screen the tap came from: the Crew tab or the Money tab.
+  bool get opensTab =>
+      kind == PushKind.birthday ||
+      kind == PushKind.balancePaid ||
+      (kind == PushKind.balanceNudge && personId == null);
 
   @override
   bool operator ==(Object other) =>
-      other is PushTarget && other.kind == kind && other.eventId == eventId;
+      other is PushTarget &&
+      other.kind == kind &&
+      other.eventId == eventId &&
+      other.expenseId == expenseId &&
+      other.personId == personId;
 
   @override
-  int get hashCode => Object.hash(kind, eventId);
+  int get hashCode => Object.hash(kind, eventId, expenseId, personId);
 
   @override
-  String toString() => 'PushTarget(${kind.serverName}, $eventId)';
+  String toString() =>
+      'PushTarget(${kind.serverName}, $eventId, $expenseId, $personId)';
 }
 
 /// A push that came in while the app is open: what it is about, and the

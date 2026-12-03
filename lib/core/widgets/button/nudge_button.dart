@@ -47,6 +47,11 @@ enum NudgeButtonState {
 /// flies, and the two faces only crossfade.
 ///
 /// A null [onPressed] shows "Nudge" disabled, as while offline.
+///
+/// A Nudge in a list of balances ([opens]: MvpMoney, MvpHome and
+/// MvpExpenseMine link it to MvpOwed) doesn't send: a tap opens Owed to
+/// you, where the wide Nudge sends and Mark as paid is. No plane flies, and
+/// "Nudged" keeps its quiet look but can still be tapped.
 class NudgeButton extends StatefulWidget {
   const NudgeButton({
     super.key,
@@ -55,6 +60,7 @@ class NudgeButton extends StatefulWidget {
     this.semanticLabel,
     this.nudgedSemanticLabel,
     this.keepsWidth = true,
+    this.opens = false,
   });
 
   final NudgeButtonState state;
@@ -71,6 +77,10 @@ class NudgeButton extends StatefulWidget {
   /// Whether it holds the width of "Nudged" while it reads "Nudge", so it
   /// never changes width (the default), or is only as wide as its face.
   final bool keepsWidth;
+
+  /// Whether a tap opens the screen the nudge is sent from, rather than
+  /// send it: no plane, and tappable while it reads "Nudged".
+  final bool opens;
 
   @override
   State<NudgeButton> createState() => _NudgeButtonState();
@@ -105,7 +115,7 @@ class _NudgeButtonState extends State<NudgeButton>
 
   void _tap() {
     widget.onPressed?.call();
-    if (ReduceMotion.isOn(context)) return;
+    if (widget.opens || ReduceMotion.isOn(context)) return;
     _portal.show();
     _flight.forward(from: 0);
   }
@@ -122,6 +132,7 @@ class _NudgeButtonState extends State<NudgeButton>
     final state = widget.state;
     final nudged = state == NudgeButtonState.nudged;
     final live = state == NudgeButtonState.ready && widget.onPressed != null;
+    final tappable = widget.onPressed != null && (live || widget.opens);
 
     final resting = KeptOpacity(
       opacity: nudged ? 0 : 1,
@@ -198,7 +209,7 @@ class _NudgeButtonState extends State<NudgeButton>
       liveRegion: nudged,
       child: TapSlop(
         child: Pressable(
-          onTap: live ? _tap : null,
+          onTap: tappable ? _tap : null,
           semanticLabel: nudged
               ? widget.nudgedSemanticLabel ?? strings.nudgeButtonNudged
               : widget.semanticLabel ?? strings.nudgeButton,

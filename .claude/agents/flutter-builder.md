@@ -13,6 +13,14 @@ Read first, for the screen you were given:
 - `design/README.md`, for how to read a board.
 - The component's folder in `design/system/components/` before you build or change a shared component.
 
+How to read: everything you read stays in your context, and every step reads all of it again. In Sprint 10 one builder read about 700k characters in whole files and ended at 442k tokens of context, so 201 steps cost 53M tokens. Keep it small:
+- Your brief carries the contract, the names and the decisions you need. Trust it, and don't go looking in `docs/HANDOFF.md` or the sprint note for them.
+- Find a spot with `grep -n`, then read only that range (`sed -n 'a,bp'` or Read with an offset and limit). Never `cat` a whole file, and never read several files in one command.
+- Read each file once. Note what you need, rather than reading it again.
+- From a board, read only the part for your screen or state. Skip the SVG paths and the parts you aren't building.
+- From the build notes, read only your screen's set.
+- Cut test, analyze and build output to what you need, such as `| tail -5`, or just the failures.
+
 Rules you don't bend:
 - Every colour, text style, space, radius, size, curve and duration comes from the generated theme. Never write the value. A hook rejects files that do.
 - No fixed widths or heights. Lay out with flexible rows and columns, minimum sizes and padding. The screen must hold at 320 and 430 points wide and at the largest text size.

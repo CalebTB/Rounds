@@ -22,6 +22,7 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/join/join_or_start_screen.dart';
+import 'package:rounds/features/pay_links/pay_links_screen.dart';
 import 'package:rounds/features/profile/your_profile_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -74,7 +75,7 @@ void main() {
       expect(find.bySemanticsLabel(strings.joinCodeLabel), findsOneWidget);
       expect(find.bySemanticsLabel(strings.joinGroupNameLabel), findsOneWidget);
       expect(
-        find.bySemanticsLabel(strings.stepDotsLabel(2, 2)),
+        find.bySemanticsLabel(strings.stepDotsLabel(3, 3)),
         findsOneWidget,
       );
       expect(find.byType(AppTabBar), findsNothing);
@@ -112,9 +113,8 @@ void main() {
       expect(find.byType(JoinOrStartScreen), findsOneWidget);
     });
 
-    testWidgets('over Your profile the back arrow shows and returns to it', (
-      tester,
-    ) async {
+    testWidgets('over Pay links and Your profile the back arrow shows and '
+        'returns to Pay links (Sprint 10)', (tester) async {
       final semantics = tester.ensureSemantics();
       await openJoin(tester);
       GoRouter.of(
@@ -123,13 +123,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.bySemanticsLabel(strings.topBarBack(strings.profileName)),
+        find.bySemanticsLabel(strings.topBarBack(strings.payLinksName)),
         findsOneWidget,
       );
       await tester.tap(find.byType(TopBarBackArrow));
       await tester.pumpAndSettle();
-      expect(find.byType(YourProfileScreen), findsOneWidget);
+      expect(find.byType(PayLinksScreen), findsOneWidget);
       expect(find.byType(JoinOrStartScreen), findsNothing);
+      await tester.tap(find.byType(TopBarBackArrow));
+      await tester.pumpAndSettle();
+      expect(find.byType(YourProfileScreen), findsOneWidget);
+      expect(find.byType(PayLinksScreen), findsNothing);
       semantics.dispose();
     });
   });

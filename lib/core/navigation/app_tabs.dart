@@ -10,13 +10,18 @@ import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/inbox/inbox_screen.dart';
 import '../../features/manage/manage_screen.dart';
+import '../../features/expense/expense_screen.dart';
 import '../../features/member/member_screen.dart';
+import '../../features/money_tab/money_screen.dart';
 import '../../features/poll_answers/answers_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
+import '../../features/settle/owed_screen.dart';
+import '../../features/settle/settle_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
+import 'expense_back.dart';
 import 'push_page.dart';
 
 /// One tab: where it lives, what the tab bar shows, its root screen, the
@@ -74,6 +79,7 @@ final appTabs = <AppTab>[
         path: AppRoutes.notificationsSegment,
         pageBuilder: (context, state) => pushPage(state, const InboxScreen()),
       ),
+      ..._moneyPages(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -83,7 +89,15 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabEvents,
     currentIcon: AppIcons.tabEventsCurrent,
     root: (_) => const EventsScreen(),
-    routes: [_eventPage(), _santaPage(), _guestsPage(), _answersPage()],
+    routes: [
+      _eventPage(),
+      _santaPage(),
+      _guestsPage(),
+      _answersPage(),
+      _expensePage(),
+      // A cost's Nudge opens Owed to you in the tab it is in.
+      _owedPage(),
+    ],
     coveringRoutes: _chatPage,
   ),
   AppTab(
@@ -110,9 +124,59 @@ final appTabs = <AppTab>[
           ),
         ),
       ),
+      _settlePage(),
+      _owedPage(),
     ],
   ),
+  AppTab(
+    path: AppRoutes.money,
+    label: (s) => s.tabMoney,
+    icon: AppIcons.tabMoney,
+    currentIcon: AppIcons.tabMoneyCurrent,
+    root: (_) => const MoneyScreen(),
+    routes: _moneyPages(),
+  ),
 ];
+
+/// Money's pages, pushed inside the tab they were opened from, keeping the
+/// tab bar: a cost's Expense screen, Settle up and Owed to you (Sprint 10).
+/// Home's Balances and the Money tab open all three; Events opens the
+/// Expense screen from the event page's Costs card, and Owed to you from a
+/// cost's Nudge; Crew opens Settle up and Owed to you from a member's
+/// profile.
+List<RouteBase> _moneyPages() => [_expensePage(), _settlePage(), _owedPage()];
+
+/// A cost's Expense screen (`AppRoutes.expenseOn`).
+GoRoute _expensePage() => GoRoute(
+  path: AppRoutes.expensePattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    ExpenseScreen(
+      expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
+      back: ExpenseBack.fromWire(
+        state.uri.queryParameters[AppRoutes.expenseBackQuery],
+      ),
+    ),
+  ),
+);
+
+/// Settle up with a person (`AppRoutes.settleOn`).
+GoRoute _settlePage() => GoRoute(
+  path: AppRoutes.settlePattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    SettleScreen(personId: state.pathParameters[AppRoutes.personIdParameter]!),
+  ),
+);
+
+/// Owed to you by a person (`AppRoutes.owedOn`).
+GoRoute _owedPage() => GoRoute(
+  path: AppRoutes.owedPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    OwedScreen(personId: state.pathParameters[AppRoutes.personIdParameter]!),
+  ),
+);
 
 /// The event page, pushed inside Home or Events, keeping the tab bar
 /// ("event detail … keep[s] it"), its back reading that tab

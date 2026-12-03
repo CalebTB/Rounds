@@ -196,6 +196,1163 @@ abstract class AppLocalizations {
   /// **'Crew'**
   String get tabCrew;
 
+  /// The fourth tab's label (MvpMoney's tab bar; Sprint 10).
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get tabMoney;
+
+  /// An amount of whole dollars, with no cents: "$18" (MvpMoney's rows and totals). Read through MoneyWords.amount, never on its own.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}'**
+  String moneyAmountWhole(double amount);
+
+  /// An amount with its cents: "$96.00", "$12.50" (MvpExpense's total and each share, Add expense's amount, and any amount with cents). Read through MoneyWords.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}'**
+  String moneyAmountCents(double amount);
+
+  /// Home: the heading over what you owe and are owed, under Coming up (MvpHome). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get homeBalancesHeading;
+
+  /// Home: Balances' link to the Money tab, at the end of its heading (MvpHome). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up'**
+  String get homeBalancesSettleUp;
+
+  /// Home's Balances and a member's Between you two: the title of a row of someone you owe (MvpHome, MvpMember: “You owe Jordan”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name}'**
+  String homeBalancesRowYouOwe(String name);
+
+  /// Home's Balances and a member's Between you two: the title of a row of someone who owes you (MvpHome: “Sam owes you”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you'**
+  String homeBalancesRowOwesYou(String name);
+
+  /// A member's profile: the overline over their pay links (MvpMember: “Pay Jordan”; MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name}'**
+  String memberMoneyPayHeading(String name);
+
+  /// A member's profile: the overline over what you owe each other (MvpMember, MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Between you two'**
+  String get memberMoneyBetweenHeading;
+
+  /// A member's profile: Between you two's one row when nothing is owed either way (MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'All square'**
+  String get memberMoneySquareTitle;
+
+  /// A member's profile: the line under “All square” (MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing owed either way.'**
+  String get memberMoneySquareMessage;
+
+  /// Money tab: what a screen reader hears for the “+” in the top bar (MvpMoney, aria-label). Opens Add expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get moneyTabAddExpense;
+
+  /// Money tab: the words under the left total, everything you owe (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get moneyTabYouOweTotal;
+
+  /// Money tab: the words under the right total, everything owed to you (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'You’re owed'**
+  String get moneyTabOwedTotal;
+
+  /// Money tab: the label over the rows of people you owe (MvpMoney). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get moneyTabYouOweHeading;
+
+  /// Money tab: the label over the rows of people who owe you (MvpMoney). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get moneyTabOwedHeading;
+
+  /// Money tab: the heading over every cost you're in, newest first (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get moneyTabActivityHeading;
+
+  /// Money tab: a balance row's second line when its costs are on more than one event, joining one more title on (Motion 16: “Pizza night, Friendsgiving”).
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String moneyTabEventsJoin(String before, String next);
+
+  /// Money tab and Home's Balances: the coral button on a row of someone you owe (MvpMoney). Opens Settle up. Off while offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get moneyTabPay;
+
+  /// What a screen reader hears for a row of someone you owe (MvpMoney): the row opens Settle up.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}'**
+  String moneyTabRowYouOwe(String name, String amount);
+
+  /// What a screen reader hears for a row of someone who owes you (MvpMoney): the row opens Owed to you.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you {amount}'**
+  String moneyTabRowOwesYou(String name, String amount);
+
+  /// The toast when the server refused a balance nudge because the person owes you nothing any more (RD017): the list is read again. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} doesn’t owe you anything now'**
+  String moneyTabNudgeSettled(String name);
+
+  /// Money tab: an Activity row's second line, the cost's event and its whole amount (MvpMoney: “Friendsgiving · $96”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · {amount}'**
+  String moneyTabActivityDetail(String event, String amount);
+
+  /// Money tab: the chip on a cost with nothing left owed between you and it (MvpMoney).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get moneyTabActivityPaid;
+
+  /// Money tab: the chip on a cost you paid that one person still owes you on (MvpMoney: “Sam owes $12”).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes {amount}'**
+  String moneyTabActivityOwes(String name, String amount);
+
+  /// Money tab: the chip on a cost you paid that several people still owe you on, with what they owe together (Motion 16: “4 owe $64”).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} owe {amount}'**
+  String moneyTabActivityOweCount(int count, String amount);
+
+  /// Money tab: the chip on a cost someone else paid that you still owe your share of (MvpMoney: “You owe $18”).
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String moneyTabActivityYouOwe(String amount);
+
+  /// Money tab, all square: the card's heading when there are costs but nobody owes anybody (MvpMoneySquare, Motion 6).
+  ///
+  /// In en, this message translates to:
+  /// **'All square'**
+  String get moneyTabSquareTitle;
+
+  /// Money tab, all square: the card's line (MvpMoneySquare).
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody owes anybody.'**
+  String get moneyTabSquareMessage;
+
+  /// Money tab, no costs yet: the empty state's heading (MvpMoneyEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'No costs yet'**
+  String get moneyTabEmptyTitle;
+
+  /// Money tab, no costs yet: the empty state's line (MvpMoneyEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for something at an event? Add it and {appName} splits it evenly between everyone going.'**
+  String moneyTabEmptyMessage(String appName);
+
+  /// Money tab, no costs yet: the empty state's button (MvpMoneyEmpty). Opens Add expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an expense'**
+  String get moneyTabEmptyAction;
+
+  /// Money tab: the error state when the first load fails. No board draws it; worded as Crew's.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your money'**
+  String get moneyTabLoadFailedTitle;
+
+  /// Money tab: the error state's line, as Crew's.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get moneyTabLoadFailedMessage;
+
+  /// Expense screen: the line under the cost's name, its event and who paid (MvpExpense: “Friendsgiving · Jordan paid”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · {name} paid'**
+  String expenseScreenDetail(String event, String name);
+
+  /// Expense screen, when you paid: the line under the cost's name (MvpExpenseMine: “Pizza night · You paid”).
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · You paid'**
+  String expenseScreenDetailYou(String event);
+
+  /// Expense screen: the line under the amount (MvpExpense: “Split evenly between 6 · $16.00 each”).
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly between {count} · {each} each'**
+  String expenseScreenSplit(int count, String each);
+
+  /// Expense screen: the label over everyone in the cost (MvpExpense). Shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in'**
+  String get expenseScreenWhosIn;
+
+  /// Expense screen: your own row's name (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get expenseScreenYou;
+
+  /// Expense screen: the chip on the payer's row (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for it'**
+  String get expenseScreenPaidForIt;
+
+  /// Expense screen: the chip on the row of someone who has paid their share (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get expenseScreenPaid;
+
+  /// Expense screen: what someone still owes on this cost (MvpExpense: “Owes $16”).
+  ///
+  /// In en, this message translates to:
+  /// **'Owes {amount}'**
+  String expenseScreenOwes(String amount);
+
+  /// Expense screen, someone else paid: the line under the list (MvpExpense).
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name} can change this expense, and only until someone pays their share.'**
+  String expenseScreenOnlyPayer(String name);
+
+  /// Expense screen, you paid and nobody has paid you yet: the line under the list. No board draws it; worded as MvpExpense's (Sprint 10 decision).
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can change this expense, and only until someone pays their share.'**
+  String get expenseScreenOnlyYou;
+
+  /// Expense screen, you paid and someone has paid you: the line under the list (MvpExpenseMine: “Two friends have paid, …”).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One friend has paid, so this expense can’t be changed or deleted any more.} =2{Two friends have paid, so this expense can’t be changed or deleted any more.} other{{count} friends have paid, so this expense can’t be changed or deleted any more.}}'**
+  String expenseScreenLocked(int count);
+
+  /// Expense screen, you paid and nobody has paid you yet: what a screen reader hears for the pencil in the top bar, which opens the form to change or delete it. No board draws it (Sprint 10 decision).
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get expenseScreenEdit;
+
+  /// Expense screen: the error state when the first load fails. No board draws it; worded as the event page's.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this expense'**
+  String get expenseScreenLoadFailedTitle;
+
+  /// Expense screen: the error state's line, as the event page's.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get expenseScreenLoadFailedMessage;
+
+  /// Expense screen: the state for a cost that was deleted or that you can't see any more. Trying again can't help, so it offers the way back (ErrorState README). No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this expense'**
+  String get expenseScreenNotFoundTitle;
+
+  /// Expense screen: the not found state's line.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or be for a group you’re not in any more.'**
+  String get expenseScreenNotFoundMessage;
+
+  /// Expense screen: its back button, opened from Owed to you's list of what someone owes you.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to you'**
+  String get expenseScreenBackOwed;
+
+  /// Expense screen: the not found state's button, back to where it was opened from: Money, Home, Owed to you, or the event page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {screen}'**
+  String expenseScreenNotFoundBack(String screen);
+
+  /// Settle up: the line under the person's circle, over the amount (MvpSettle: “You owe Jordan”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name}'**
+  String settleYouOwe(String name);
+
+  /// Settle up and Owed to you: a share's second line, the event, the whole cost and how many it is split between (MvpSettle: “Cabin weekend · $108 split 6 ways”; MvpOwed). {total} is written through MoneyWords. A cost split one way has no “split”. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{event} · {total}} other{{event} · {total} split {count} ways}}'**
+  String settleItemLine(int count, String event, String total);
+
+  /// Settle up: the heading over the pay-link rows (MvpSettle: “Pay Jordan with”). Shown uppercase. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name} with'**
+  String settlePayWith(String name);
+
+  /// The pay-link row's name for Venmo (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Venmo'**
+  String get settlePayVenmo;
+
+  /// The pay-link row's name for Cash App (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash App'**
+  String get settlePayCashApp;
+
+  /// The pay-link row's name for Zelle (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Zelle'**
+  String get settlePayZelle;
+
+  /// The letter on Venmo's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'V'**
+  String get settlePayVenmoMark;
+
+  /// The sign on Cash App's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'\$'**
+  String get settlePayCashAppMark;
+
+  /// The letter on Zelle's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Z'**
+  String get settlePayZelleMark;
+
+  /// The small button on a Venmo or Cash App row: opens it with the person and amount filled in (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get settlePayOpen;
+
+  /// The small button on the Zelle row: copies the handle (MvpSettle). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get settlePayCopy;
+
+  /// The problem toast when the phone couldn't open a Venmo or Cash App link; Retry opens it again. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open {payApp}. Try again.'**
+  String settlePayOpenFailed(String payApp);
+
+  /// The one line in place of the pay-link rows when the person gave none (MvpMemberNoPay). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'No pay links yet'**
+  String get settleNoPayLinks;
+
+  /// Under “No pay links yet” (MvpMemberNoPay: “Alex can add them in their profile.”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can add them in their profile.'**
+  String settleNoPayLinksDetail(String name);
+
+  /// The toast once Zelle's handle is copied on Settle up (MvpSettleZelle). {amount} is written through MoneyWords. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Send {name} {amount} from your bank app.'**
+  String settleZelleCopied(String name, String amount);
+
+  /// The toast once Zelle's handle is copied where no amount is owed, as on a member's profile. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get settleZelleCopiedPlain;
+
+  /// Settle up's and Owed to you's button that marks every unpaid share on that side paid (MvpSettle, MvpOwed). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get settleMarkPaid;
+
+  /// Mark as paid while it works, once it is slow, with the loader (Motion 6 · Mark as paid: “The button takes the loader if it's slow”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking as paid'**
+  String get settleMarkingPaid;
+
+  /// Settle up: the line under Mark as paid when the person gave Venmo and Cash App (MvpSettle). {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Venmo and Cash App open with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.'**
+  String settleCaptionBoth(String amount, String name, String app);
+
+  /// Settle up: the line under Mark as paid when the person gave only one of Venmo and Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{payApp} opens with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.'**
+  String settleCaptionOne(
+    String payApp,
+    String amount,
+    String name,
+    String app,
+  );
+
+  /// Settle up: the line under Mark as paid when the person gave only Zelle, which has Copy rather than Open (MvpSettleZelle's "Send Jordan $18 from your bank app"). {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}’s Zelle and send {amount} from your bank app. Come back and mark it paid so {name} knows. {app} never touches the money.'**
+  String settleCaptionZelle(String amount, String name, String app);
+
+  /// Settle up: the line under Mark as paid when the person gave no pay links at all; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name} your own way, then mark it paid so they know. {app} never touches the money.'**
+  String settleCaptionNone(String name, String app);
+
+  /// The Paid state's heading once nothing is owed either way (MvpSettlePaid), from Settle up or Owed to you. Also when nothing was left to mark. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} are all square'**
+  String settlePaidTitle(String name);
+
+  /// The Paid state's heading from Settle up when they still owe you on another cost, so the two aren't all square. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You don’t owe {name} anything now'**
+  String settlePaidStillOwedTitle(String name);
+
+  /// Settle up's Paid state, under the heading (MvpSettlePaid: “$18 for Cabin weekend, marked paid just now. Jordan has been told.”). {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for {events}, marked paid just now. {name} has been told.'**
+  String settlePaidLine(String amount, String events, String name);
+
+  /// Two events in the Paid line: “Cabin weekend and Pizza night”. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String settlePaidEventsTwo(String first, String second);
+
+  /// Three events or more in the Paid line: “$40 for 3 events”. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} events'**
+  String settlePaidEventsMore(int count);
+
+  /// The Paid state's mint tick, as a screen reader hears it (Motion 6 · Settle up, the tick's aria-label). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get settlePaidTickLabel;
+
+  /// The Paid state's main button: back to where Settle up was opened from (MvpSettlePaid). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get settleDone;
+
+  /// The Paid state's second button: puts the shares back as they were (MvpSettlePaid). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get settleUndo;
+
+  /// Undo while it works, once it is slow, with the loader. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Undoing'**
+  String get settleUndoing;
+
+  /// Settle up when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to pay {name}. It was marked paid already.'**
+  String settleNothingLine(String name);
+
+  /// The problem toast when Mark as paid didn't get through; Retry marks it again. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t mark it paid. Check your connection and try again.'**
+  String get settleMarkFailed;
+
+  /// The problem toast when Undo didn't get through; Retry undoes it again. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t undo. Check your connection and try again.'**
+  String get settleUndoFailed;
+
+  /// Settle up's one-line offline banner, at its end: Open, Copy and Mark as paid are off (Caleb, Dec 1). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when you’re back'**
+  String get settleOfflineDetail;
+
+  /// Settle up's error state heading when its first load failed. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load what you owe'**
+  String get settleLoadFailedTitle;
+
+  /// Settle up's and Owed to you's error state line. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get settleLoadFailedMessage;
+
+  /// The note sent with a Venmo link when it pays several costs at once: each cost's note, in turn (“Cabin + groceries, Pizza”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}, {rest}'**
+  String settlePayNoteJoin(String first, String rest);
+
+  /// Owed to you: the line under the person's circle, over the amount (MvpOwed: “Sam owes you”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} owes you'**
+  String owedOwesYou(String name);
+
+  /// Owed to you's wide Nudge (MvpOwed: “Nudge Sam”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge {name}'**
+  String owedNudge(String name);
+
+  /// The wide Nudge while it sends, with the loader. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging {name}'**
+  String owedNudging(String name);
+
+  /// The wide Nudge once sent, quiet and disabled for a day (MvpOwedNudged). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get owedNudgedToday;
+
+  /// The toast once a nudge landed (MvpOwedNudged: “Nudge sent to Sam”). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge sent to {name}'**
+  String owedNudgeSent(String name);
+
+  /// Owed to you: the line under its buttons (MvpOwed, MvpOwedNudged). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge sends {name} one reminder. You can nudge again tomorrow. Mark it paid if {name} already paid you.'**
+  String owedCaption(String name);
+
+  /// The Paid state's heading from Owed to you when you still owe them on another cost, so the two aren't all square. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} doesn’t owe you anything now'**
+  String owedPaidTitleStillOwed(String name);
+
+  /// Owed to you's Paid state, under the heading: MvpSettlePaid's line, worded for what they owed you. {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} from {name} for {events}, marked paid just now. {name} has been told.'**
+  String owedPaidLine(String amount, String name, String events);
+
+  /// Owed to you when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left for {name} to pay you. It was marked paid already.'**
+  String owedNothingLine(String name);
+
+  /// A member's profile: its one-line offline banner, at its end, while Open, Copy, Pay and Nudge are off, as Settle up's says. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when you’re back'**
+  String get memberMoneyOfflineDetail;
+
+  /// Owed to you's one-line offline banner, at its end: Nudge and Mark as paid are off (Caleb, Dec 1). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge when you’re back'**
+  String get owedOfflineDetail;
+
+  /// Owed to you's error state heading when its first load failed. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load what you’re owed'**
+  String get owedLoadFailedTitle;
+
+  /// The event page's Costs card: its heading (MvpEvent, MvpEventCancelled). The card shows only while the event has a cost. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Costs'**
+  String get costsCardTitle;
+
+  /// The event page's Costs card: one cost you're in, on one line ending in "…" (MvpEvent: "Groceries $96 · your share $16"). {amount} and {share} are written through MoneyWords.amount. With several costs, one line each, newest first. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · your share {share}'**
+  String costsCardLine(String note, String amount, String share);
+
+  /// The event page's Costs card: one cost you aren't in, so it has no share of yours: what it was for and the whole cost. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount}'**
+  String costsCardLineNotIn(String note, String amount);
+
+  /// The event's More menu, the host's and a member's: the tile that opens Add expense with the event filled in (build notes, set 7: "Opened from an event, the event is already filled in"). No board draws it there; never on a cancelled event or an open poll. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get costsMenuAddExpense;
+
+  /// A past event's second stat, under the sum of its costs (MvpEventPast: "$64" over "spent"). Shows only when it has a cost. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'spent'**
+  String get costsPastSpent;
+
+  /// A past event once every share of its costs is paid: the third stat's figure, and the chip on each settled cost (MvpEventPast). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get costsSettled;
+
+  /// A past event's third stat, under "Settled" (MvpEventPast). Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'all paid back'**
+  String get costsPastAllPaidBack;
+
+  /// A past event's third stat while a share is unpaid, under what is still owed on its costs ("$16"). MvpEventPast draws only the settled stat. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'still owed'**
+  String get costsPastStillOwed;
+
+  /// A past event's cost, under what it was for (MvpEventPast: "Sam paid $64 · $8 each"). {amount} and {each} are written through MoneyWords.amount; {each} is everyone's share but the payer's. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid {amount} · {each} each'**
+  String costsPastPaidBy(String name, String amount, String each);
+
+  /// A past event's cost you paid, under what it was for: as "Sam paid $64 · $8 each" (MvpEventPast), said to you. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid {amount} · {each} each'**
+  String costsPastYouPaid(String amount, String each);
+
+  /// A past event's cost whose payer has left the group, so their name can't be read: "Someone paid $64 · $8 each". Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get costsSomeone;
+
+  /// Notifications: the button on a balance nudge's row (MvpInbox: "Jordan nudged you about $18 for Cabin weekend." with Pay), and on a new cost's, while you still owe its payer. It opens Settle up with them, and is off while offline. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get inboxPay;
+
+  /// Add expense: the title in the form top bar (MvpExpenseNew), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get expenseFormNewTitle;
+
+  /// Change an expense, from its payer's Expense screen: the title in the form top bar, Sprint 10. No board draws this mode; it is Add expense's form filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Change expense'**
+  String get expenseFormChangeTitle;
+
+  /// Add expense: the overline over the amount (MvpExpenseNew: YOU PAID). Shown in upper case, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid'**
+  String get expenseFormYouPaid;
+
+  /// Add expense: what a screen reader calls the amount, which opens the phone's own number keyboard (Motion 16's aria-label), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount you paid'**
+  String get expenseFormAmountLabel;
+
+  /// Add expense: the amount while it is typed, as typed, with the dollar sign (Motion 16: $96, $12.5). Once the keyboard goes it reads as an amount with its cents, through MoneyWords, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'\${amount}'**
+  String expenseFormAmountTyping(String amount);
+
+  /// Add expense: the label inside the note field (MvpExpenseNew), capped by expense_note_max_length, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it for?'**
+  String get expenseFormNoteLabel;
+
+  /// Add expense: the event row's title (MvpExpenseNew). It opens the Which event? sheet, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get expenseFormEventLabel;
+
+  /// Add expense: the event row's value until one is picked (MvpExpenseNewEmpty), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an event'**
+  String get expenseFormPickAnEvent;
+
+  /// Add expense: the overline over the people tiles (MvpExpenseNew: SPLIT EVENLY BETWEEN). Shown in upper case, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly between'**
+  String get expenseFormSplitHeading;
+
+  /// Add expense: what a screen reader calls the people tiles together (MvpExpenseNew's aria-label), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is in on this cost'**
+  String get expenseFormSplitGroupLabel;
+
+  /// Add expense: the line in place of the people tiles until an event is picked (MvpExpenseNewEmpty), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the event first. The cost is split between the members who are going, and you can leave anyone out.'**
+  String get expenseFormPickEventFirst;
+
+  /// Add expense: the signed-in person's own tile among the people (MvpExpenseNew: You), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get expenseFormYou;
+
+  /// Add expense: the share each person in owes, in callout-strong (MvpExpenseNew: $16.00 each). The amount comes through MoneyWords, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String expenseFormEach(String amount);
+
+  /// Add expense: after the share, how many it is split between, in text-muted (MvpExpenseNew: · 6 people), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{· 1 person} other{· {count} people}}'**
+  String expenseFormPeopleCount(int count);
+
+  /// Add expense: the share line with nobody picked (Motion 16), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one person'**
+  String get expenseFormPickSomeone;
+
+  /// Add expense: the share line with people picked and no amount yet (Motion 16), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an amount'**
+  String get expenseFormAddAnAmount;
+
+  /// Add expense: the main button (MvpExpenseNew), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get expenseFormAdd;
+
+  /// Add expense: the main button while the cost is added, beside the loader (Motion 16), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding expense'**
+  String get expenseFormAdding;
+
+  /// Add expense: the line under the button while it can't be pressed (MvpExpenseNewEmpty), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an amount, what it was for and the event.'**
+  String get expenseFormAddHint;
+
+  /// Add expense: the line under the button once it can be pressed (MvpExpenseNew), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone else owes you their share. They’re told right away.'**
+  String get expenseFormAddNote;
+
+  /// Add expense: the line under the button when only the payer is in, which the server refuses, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one friend to split it with.'**
+  String get expenseFormSomeoneElseHint;
+
+  /// Change an expense: the main button, Sprint 10. No board draws this mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get expenseFormSave;
+
+  /// Change an expense: the main button while it saves, beside the loader, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get expenseFormSaving;
+
+  /// Change an expense: the line under the button once it can be pressed, Sprint 10. No board draws this mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone’s share is worked out again. Nobody is told.'**
+  String get expenseFormSaveNote;
+
+  /// Add expense: the problem toast when the cost didn't get through, with Retry, above the button. Everything typed stays, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t add the expense.'**
+  String get expenseFormAddFailed;
+
+  /// Change an expense: the problem toast when the change didn't get through, with Retry, above the button, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your changes.'**
+  String get expenseFormSaveFailed;
+
+  /// Add expense: the problem toast when the server says the event was cancelled, or is an open poll, since it was picked, Sprint 10. Its Retry sends again.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can’t take costs now. Pick another.'**
+  String get expenseFormEventClosed;
+
+  /// Add expense and Change an expense: what a screen reader hears once while the form's skeleton shows, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the form'**
+  String get expenseFormLoadingLabel;
+
+  /// Add expense and Change an expense: the error state's title when the group, the event or the cost couldn't be read, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the form'**
+  String get expenseFormLoadFailedTitle;
+
+  /// Add expense and Change an expense: the error state's line, above Try again, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get expenseFormLoadFailedMessage;
+
+  /// Change an expense: the problem toast on the screen under the form once it closes because someone paid meanwhile (RD034), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone paid their share, so this expense can’t be changed.'**
+  String get expenseFormAlreadyPaid;
+
+  /// Change an expense: the problem toast on the screen under the form once it closes because the cost is gone, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'This expense was deleted.'**
+  String get expenseFormGone;
+
+  /// Change an expense: the problem toast on the screen under the form once it closes because it isn't the signed-in person's cost, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who paid can change this expense.'**
+  String get expenseFormNotYours;
+
+  /// Change an expense: the danger row at the bottom of the form, as Edit event ends in Cancel event, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete expense'**
+  String get expenseFormDelete;
+
+  /// Change an expense: the title of the sheet Delete expense opens, Sprint 10. No board draws it; it is the house's ask-first sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this expense?'**
+  String get expenseFormDeleteTitle;
+
+  /// Change an expense: the delete sheet's line, above its buttons, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone’s share goes with it. This can’t be undone.'**
+  String get expenseFormDeleteNote;
+
+  /// Change an expense: the delete sheet's danger button, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get expenseFormDeleteConfirm;
+
+  /// Change an expense: the delete sheet's ghost button, which leaves the cost as it is, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get expenseFormDeleteKeep;
+
+  /// Change an expense: the main button's place while the cost is deleted, beside the loader, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting'**
+  String get expenseFormDeleting;
+
+  /// Change an expense: the problem toast when the delete didn't get through, with Retry, above the button, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete the expense.'**
+  String get expenseFormDeleteFailed;
+
+  /// Change an expense: the confirm toast on the screen the form goes back to after a delete, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense deleted'**
+  String get expenseFormDeleted;
+
+  /// Add expense: the event sheet's title (MvpExpenseEvent), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Which event?'**
+  String get expenseFormEventSheetTitle;
+
+  /// Add expense: the event sheet's line under its title (MvpExpenseEvent), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'The cost is split between the members who are going.'**
+  String get expenseFormEventSheetNote;
+
+  /// Add expense: the event sheet when the group has no event a cost can go on, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'No events with a day yet. A cost goes on an event.'**
+  String get expenseFormEventSheetEmpty;
+
+  /// Add expense: the event sheet when the events couldn't be read, above Try again, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your events.'**
+  String get expenseFormEventSheetFailed;
+
+  /// Add expense: the event sheet's button that reads the events again, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get expenseFormEventSheetRetry;
+
+  /// Add expense: what a screen reader calls the tick on the picked event (MvpExpenseEvent's aria-label), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get expenseFormEventPicked;
+
+  /// Add expense: an event's line in the event sheet (MvpExpenseEvent: This Saturday · 6 going, 2 weeks ago · 4 went), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {people}'**
+  String expenseFormEventLine(String when, String people);
+
+  /// Add expense: how many members are going, for an event still to come (MvpExpenseEvent: 6 going), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} going'**
+  String expenseFormGoing(int count);
+
+  /// Add expense: how many members went, for a past event (MvpExpenseEvent: 4 went), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} went'**
+  String expenseFormWent(int count);
+
+  /// Add expense: an event in the sheet on today's date, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get expenseFormWhenToday;
+
+  /// Add expense: an event in the sheet on tomorrow's date, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get expenseFormWhenTomorrow;
+
+  /// Add expense: a past event in the sheet from yesterday, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get expenseFormWhenYesterday;
+
+  /// Add expense: an event later this week on the phone's calendar, by its weekday (MvpExpenseEvent: This Saturday), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'This {day}'**
+  String expenseFormWhenThis(DateTime day);
+
+  /// Add expense: an event next week on the phone's calendar, by its weekday (MvpExpenseEvent: Next Thursday), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Next {day}'**
+  String expenseFormWhenNext(DateTime day);
+
+  /// Add expense: an event further off or longer ago this year: the month and day, in the order of the phone's region, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String expenseFormWhenDate(DateTime day);
+
+  /// Add expense: an event in another year: the month, day and year, in the order of the phone's region, Sprint 10. No board draws it.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String expenseFormWhenDateYear(DateTime day);
+
+  /// Add expense: a past event 2 to 6 days ago, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days ago'**
+  String expenseFormWhenDaysAgo(int days);
+
+  /// Add expense: a past event 7 to 13 days ago, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get expenseFormWhenLastWeek;
+
+  /// Add expense: a past event 2 to 4 weeks ago (MvpExpenseEvent: 2 weeks ago), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks} weeks ago'**
+  String expenseFormWhenWeeksAgo(int weeks);
+
+  /// Add expense: a past event in last month on the phone's calendar, over 4 weeks ago (MvpExpenseEvent: Last month), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get expenseFormWhenLastMonth;
+
+  /// Pay links' name, for the back button on Join or start a group: "Back to Pay links" (MvpPay), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay links'**
+  String get payLinksName;
+
+  /// Pay links: the title-1 heading (MvpPay), and the pay links sheet's title (MvpExpensePayLinks), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'How do friends pay you back?'**
+  String get payLinksTitle;
+
+  /// Pay links: the line under the heading (MvpPay). {appName} is the app config's name, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add any you use. When you cover the pizza, paying you back is one tap. {appName} never touches the money.'**
+  String payLinksNote(String appName);
+
+  /// Pay links: the footnote under the three fields (MvpPay), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in your group can see these. You can change them any time in your profile.'**
+  String get payLinksWhoSees;
+
+  /// Pay links: the Venmo field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading @, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Venmo'**
+  String get payLinksVenmo;
+
+  /// Pay links: the Cash App field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading $, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash App'**
+  String get payLinksCashApp;
+
+  /// Pay links: the letter in the Venmo field's tile (MvpPay: V), Sprint 10. Screen readers skip it.
+  ///
+  /// In en, this message translates to:
+  /// **'V'**
+  String get payLinksVenmoMark;
+
+  /// Pay links: the sign in the Cash App field's tile (MvpPay: $), Sprint 10. Screen readers skip it.
+  ///
+  /// In en, this message translates to:
+  /// **'\$'**
+  String get payLinksCashAppMark;
+
+  /// Pay links: the letter in the Zelle field's tile (MvpPay: Z), Sprint 10. Screen readers skip it.
+  ///
+  /// In en, this message translates to:
+  /// **'Z'**
+  String get payLinksZelleMark;
+
+  /// Pay links: the Zelle field's label (MvpPay, MvpExpensePayLinks), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Zelle phone or email'**
+  String get payLinksZelle;
+
+  /// Pay links: the top bar's Skip (MvpPay). Goes on to Join or start a group without saving, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get payLinksSkip;
+
+  /// Pay links: the main button (MvpPay). Saves what is filled in and opens Join or start a group, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get payLinksContinue;
+
+  /// Pay links: the main button while the links save, beside the loader, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get payLinksSaving;
+
+  /// Pay links, and Add expense after the pay links sheet: the problem toast when the links didn't save, with Retry. Everything typed stays, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your pay links.'**
+  String get payLinksSaveFailed;
+
+  /// Add expense's pay links sheet: the line under its title (MvpExpensePayLinks), Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one so paying you is one tap. You can skip this.'**
+  String get payLinksSheetNote;
+
+  /// Add expense's pay links sheet: the main button (MvpExpensePayLinks). Saves the links, then adds the cost, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and add expense'**
+  String get payLinksSheetSave;
+
+  /// Add expense's pay links sheet: the ghost button (MvpExpensePayLinks). Adds the cost without saving links; the sheet isn't shown again on this phone, Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get payLinksSheetNotNow;
+
   /// Home's empty state until Sprint 1 fills it.
   ///
   /// In en, this message translates to:
@@ -981,10 +2138,10 @@ abstract class AppLocalizations {
   /// **'Nothing new'**
   String get inboxEmptyTitle;
 
-  /// Notifications with nothing in it: the line under the heading (MvpInboxEmpty). The board says "paybacks" where this says "reminders": money pushes are Sprint 10's, and Sprint 6 sends reminders. Back to the board's words with Money.
+  /// Notifications with nothing in it: the line under the heading (MvpInboxEmpty). Sprint 6 said "reminders" until Money's pushes came; the board's "paybacks" since Sprint 10.
   ///
   /// In en, this message translates to:
-  /// **'Invites, plan changes and reminders show up here, even if you turn pushes off.'**
+  /// **'Invites, plan changes and paybacks show up here, even if you turn pushes off.'**
   String get inboxEmptyMessage;
 
   /// Notifications: the name in a row whose person's name wasn't kept, Sprint 6. No board draws it.
@@ -4372,10 +5529,10 @@ abstract class AppLocalizations {
   /// **'Remove {name}?'**
   String manageRemoveTitle(String name);
 
-  /// Remove a member: the sheet's words (MvpManageRemove). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8.
+  /// Remove a member: the sheet's words (MvpManageRemove). Sprint 8; the chats came back in Sprint 9, and the second sentence, about what is owed, with Money in Sprint 10.
   ///
   /// In en, this message translates to:
-  /// **'{name} loses {groupName}’s events and chats right away and can only come back with a new invite.'**
+  /// **'{name} loses {groupName}’s events and chats right away and can only come back with a new invite. Anything {name} owes or is owed stays on the books until it’s settled.'**
   String manageRemoveMessage(String name, String groupName);
 
   /// The problem toast when Remove doesn't go; Retry sends it again. No board words it. Sprint 8.
@@ -4390,10 +5547,10 @@ abstract class AppLocalizations {
   /// **'Leave {groupName}?'**
   String manageLeaveTitle(String groupName);
 
-  /// Leave confirmation: the sheet's words (MvpManageLeave). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8.
+  /// Leave confirmation: the sheet's words (MvpManageLeave). Sprint 8; the chats came back in Sprint 9, and the second sentence, about what is owed, with Money in Sprint 10.
   ///
   /// In en, this message translates to:
-  /// **'You lose its events and chats right away and can only come back with a new invite.'**
+  /// **'You lose its events and chats right away and can only come back with a new invite. Anything you owe or are owed stays on the books until it’s settled.'**
   String get manageLeaveMessage;
 
   /// The problem toast when Leave doesn't go; Retry sends it again. No board words it. Sprint 8.
@@ -4929,6 +6086,89 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} new'**
   String chatCardNewLabel(int count);
+
+  /// Push, a new cost you're in (expense_new): the push's title, the event's title. Sent to everyone in the cost but the payer, right away (MvpExpenseNew: "They're told right away."). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushExpenseNewTitle(String title);
+
+  /// Push, a new cost you're in: the payer's first name, the whole cost, what it was for and your share. send-push writes each amount from cents as the money screens do: $96 for whole dollars, $3.33 otherwise. No board draws it. Tapping it opens the expense. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added {amount} for {note}. Your share is {share}.'**
+  String pushExpenseNewBody(
+    String name,
+    String amount,
+    String note,
+    String share,
+  );
+
+  /// Push, marked paid by the person who owed you (balance_paid, side debtor): the push's title. Every unpaid share they had on your costs was marked at once (MvpSettlePaid: "Jordan has been told."). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid you back'**
+  String pushBalancePaidByDebtorTitle(String name);
+
+  /// Push, marked paid by the person who owed you: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} they owed you as paid.'**
+  String pushBalancePaidByDebtorBody(String name, String amount);
+
+  /// Push, the person you owed marked it paid (balance_paid, side creditor): the push's title. Every unpaid share you had on their costs was marked at once. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked it paid'**
+  String pushBalancePaidByCreditorTitle(String name);
+
+  /// Push, the person you owed marked it paid: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} you owed them as paid.'**
+  String pushBalancePaidByCreditorBody(String name, String amount);
+
+  /// Push, a balance nudge from someone you owe (balance_nudge): the push's title. Once a day at most per person (MvpOwed: "A nudge sends Sam one reminder."). Off with Settings' balance reminders switch. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you'**
+  String pushBalanceNudgeTitle(String name);
+
+  /// Push, a balance nudge: who nudged and everything you owe them, at the moment of the nudge. No board draws it. Tapping it opens Settle up with them inside Home (the Money tab from a send-push that doesn't name them). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}. Pay them back when you can.'**
+  String pushBalanceNudgeBody(String name, String amount);
+
+  /// Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added {amount} for {note} at {title}. Your share is {share}.'**
+  String inboxExpenseNew(
+    String name,
+    String amount,
+    String note,
+    String title,
+    String share,
+  );
+
+  /// Notifications: the person who owed you marked it paid (balance_paid, side debtor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} they owed you as paid.'**
+  String inboxBalancePaidByDebtor(String name, String amount);
+
+  /// Notifications: the person you owed marked it paid (balance_paid, side creditor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked the {amount} you owed them as paid.'**
+  String inboxBalancePaidByCreditor(String name, String amount);
+
+  /// Notifications: a balance nudge (balance_nudge), the nudger's first name in bold (MvpInbox: "Jordan nudged you about $18 for Cabin weekend."). {amount} is written from amount_cents, what you owed them when they nudged. The board's "for Cabin weekend" is left out: a nudge spans every event between you, and its row keeps no event. Sprint 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you about {amount}.'**
+  String inboxBalanceNudge(String name, String amount);
 }
 
 class _AppLocalizationsDelegate

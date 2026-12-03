@@ -11,6 +11,13 @@ Read first:
 - The Data model section of `docs/spec/v1-feature-spec.md`, for columns and notes. Use its table and column names exactly.
 - `docs/names.json`. Every table and server function you create must be listed there. Add a new server function to it in the same change.
 
+How to read: everything you read stays in your context, and every step reads all of it again, so a long run over a big context costs tens of millions of tokens (Sprint 10's builders reached 50M). Keep it small:
+- Your brief carries what you need: the names, the contract and the decisions. Trust it, and don't go looking in `docs/HANDOFF.md` or the sprint note for them.
+- Find a spot with `grep -n`, then read only that range (`sed -n 'a,bp'` or Read with an offset and limit). Never `cat` a whole file, and never read several files in one command.
+- Read each file once. Note what you need, rather than reading it again.
+- From the spec, read only the Data model rows for your tables. From older migrations, `grep -n` for the helper or policy you need; don't read them whole.
+- Cut `supabase test db` and `db lint` output to the summary and the failures, such as `| tail -15` or `| grep -E 'not ok|Failed|#'`.
+
 How you work:
 - One new migration per change, made with `supabase migration new <name>`. Never edit a migration that is already committed; write a new one.
 - Every table gets row-level security switched on in the migration that creates it, with policies in the same file. A table with no policy is a bug.

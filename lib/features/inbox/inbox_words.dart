@@ -3,6 +3,7 @@ import '../../core/pushes/push_kind.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../event/event_when_words.dart';
 import '../events/event_start.dart';
+import '../money/money_words.dart';
 import 'inbox_item.dart';
 
 /// A row's sentence, around the actor's name, which shows in bold
@@ -26,13 +27,18 @@ extension InboxWords on AppLocalizations {
   /// A date poll's: "Sam wants to find a date for Game night." (MvpInbox),
   /// and once picked, the day on this phone. A chat's: "Priya and 2 others
   /// wrote in the Friendsgiving chat." (MvpInbox), the others counted from
-  /// everyone who wrote, less the latest sender.
+  /// everyone who wrote, less the latest sender. The money rows' amounts
+  /// read as the money screens write them (`MoneyWords.amount`): "Jordan
+  /// nudged you about $18." (MvpInbox).
   InboxSentence inboxSentence(
     InboxItem item,
     PhoneTimeZone zone, {
     required bool twentyFourHour,
   }) {
     final title = item.title;
+    // A money row is read only with what its sentence says
+    // (`InboxRowReader`).
+    String money(int? cents) => amount(cents!);
     // Only a date poll's rows before its pick and a birthday have no day;
     // no other kind is read without one (`InboxRowReader`).
     EventStart start() => item.start!;
@@ -78,6 +84,28 @@ extension InboxWords on AppLocalizations {
           n,
           title,
         ),
+      ),
+      PushKind.expenseNew => about(
+        (n) => inboxExpenseNew(
+          n,
+          money(item.amountCents),
+          item.note ?? '',
+          title,
+          money(item.shareCents),
+        ),
+      ),
+      PushKind.balancePaid => about(
+        (n) => switch (item.paidBy) {
+          InboxPaidBy.creditor => inboxBalancePaidByCreditor(
+            n,
+            money(item.amountCents),
+          ),
+          InboxPaidBy.debtor ||
+          null => inboxBalancePaidByDebtor(n, money(item.amountCents)),
+        },
+      ),
+      PushKind.balanceNudge => about(
+        (n) => inboxBalanceNudge(n, money(item.amountCents)),
       ),
     };
     final at = marked.indexOf(_nameMark);

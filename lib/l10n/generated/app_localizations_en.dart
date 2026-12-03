@@ -68,6 +68,783 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabCrew => 'Crew';
 
   @override
+  String get tabMoney => 'Money';
+
+  @override
+  String moneyAmountWhole(double amount) {
+    final intl.NumberFormat amountNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      name: 'USD',
+      symbol: '\$',
+      decimalDigits: 0,
+    );
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString';
+  }
+
+  @override
+  String moneyAmountCents(double amount) {
+    final intl.NumberFormat amountNumberFormat = intl.NumberFormat.currency(
+      locale: localeName,
+      name: 'USD',
+      symbol: '\$',
+      decimalDigits: 2,
+    );
+    final String amountString = amountNumberFormat.format(amount);
+
+    return '$amountString';
+  }
+
+  @override
+  String get homeBalancesHeading => 'Balances';
+
+  @override
+  String get homeBalancesSettleUp => 'Settle up';
+
+  @override
+  String homeBalancesRowYouOwe(String name) {
+    return 'You owe $name';
+  }
+
+  @override
+  String homeBalancesRowOwesYou(String name) {
+    return '$name owes you';
+  }
+
+  @override
+  String memberMoneyPayHeading(String name) {
+    return 'Pay $name';
+  }
+
+  @override
+  String get memberMoneyBetweenHeading => 'Between you two';
+
+  @override
+  String get memberMoneySquareTitle => 'All square';
+
+  @override
+  String get memberMoneySquareMessage => 'Nothing owed either way.';
+
+  @override
+  String get moneyTabAddExpense => 'Add expense';
+
+  @override
+  String get moneyTabYouOweTotal => 'You owe';
+
+  @override
+  String get moneyTabOwedTotal => 'You’re owed';
+
+  @override
+  String get moneyTabYouOweHeading => 'You owe';
+
+  @override
+  String get moneyTabOwedHeading => 'Owed to you';
+
+  @override
+  String get moneyTabActivityHeading => 'Activity';
+
+  @override
+  String moneyTabEventsJoin(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get moneyTabPay => 'Pay';
+
+  @override
+  String moneyTabRowYouOwe(String name, String amount) {
+    return 'You owe $name $amount';
+  }
+
+  @override
+  String moneyTabRowOwesYou(String name, String amount) {
+    return '$name owes you $amount';
+  }
+
+  @override
+  String moneyTabNudgeSettled(String name) {
+    return '$name doesn’t owe you anything now';
+  }
+
+  @override
+  String moneyTabActivityDetail(String event, String amount) {
+    return '$event · $amount';
+  }
+
+  @override
+  String get moneyTabActivityPaid => 'Paid';
+
+  @override
+  String moneyTabActivityOwes(String name, String amount) {
+    return '$name owes $amount';
+  }
+
+  @override
+  String moneyTabActivityOweCount(int count, String amount) {
+    return '$count owe $amount';
+  }
+
+  @override
+  String moneyTabActivityYouOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String get moneyTabSquareTitle => 'All square';
+
+  @override
+  String get moneyTabSquareMessage => 'Nobody owes anybody.';
+
+  @override
+  String get moneyTabEmptyTitle => 'No costs yet';
+
+  @override
+  String moneyTabEmptyMessage(String appName) {
+    return 'Paid for something at an event? Add it and $appName splits it evenly between everyone going.';
+  }
+
+  @override
+  String get moneyTabEmptyAction => 'Add an expense';
+
+  @override
+  String get moneyTabLoadFailedTitle => 'Couldn’t load your money';
+
+  @override
+  String get moneyTabLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String expenseScreenDetail(String event, String name) {
+    return '$event · $name paid';
+  }
+
+  @override
+  String expenseScreenDetailYou(String event) {
+    return '$event · You paid';
+  }
+
+  @override
+  String expenseScreenSplit(int count, String each) {
+    return 'Split evenly between $count · $each each';
+  }
+
+  @override
+  String get expenseScreenWhosIn => 'Who’s in';
+
+  @override
+  String get expenseScreenYou => 'You';
+
+  @override
+  String get expenseScreenPaidForIt => 'Paid for it';
+
+  @override
+  String get expenseScreenPaid => 'Paid';
+
+  @override
+  String expenseScreenOwes(String amount) {
+    return 'Owes $amount';
+  }
+
+  @override
+  String expenseScreenOnlyPayer(String name) {
+    return 'Only $name can change this expense, and only until someone pays their share.';
+  }
+
+  @override
+  String get expenseScreenOnlyYou =>
+      'Only you can change this expense, and only until someone pays their share.';
+
+  @override
+  String expenseScreenLocked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count friends have paid, so this expense can’t be changed or deleted any more.',
+      two:
+          'Two friends have paid, so this expense can’t be changed or deleted any more.',
+      one:
+          'One friend has paid, so this expense can’t be changed or deleted any more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expenseScreenEdit => 'Edit expense';
+
+  @override
+  String get expenseScreenLoadFailedTitle => 'Couldn’t load this expense';
+
+  @override
+  String get expenseScreenLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get expenseScreenNotFoundTitle => 'Couldn’t find this expense';
+
+  @override
+  String get expenseScreenNotFoundMessage =>
+      'It may have been deleted, or be for a group you’re not in any more.';
+
+  @override
+  String get expenseScreenBackOwed => 'Owed to you';
+
+  @override
+  String expenseScreenNotFoundBack(String screen) {
+    return 'Back to $screen';
+  }
+
+  @override
+  String settleYouOwe(String name) {
+    return 'You owe $name';
+  }
+
+  @override
+  String settleItemLine(int count, String event, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$event · $total split $count ways',
+      one: '$event · $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String settlePayWith(String name) {
+    return 'Pay $name with';
+  }
+
+  @override
+  String get settlePayVenmo => 'Venmo';
+
+  @override
+  String get settlePayCashApp => 'Cash App';
+
+  @override
+  String get settlePayZelle => 'Zelle';
+
+  @override
+  String get settlePayVenmoMark => 'V';
+
+  @override
+  String get settlePayCashAppMark => '\$';
+
+  @override
+  String get settlePayZelleMark => 'Z';
+
+  @override
+  String get settlePayOpen => 'Open';
+
+  @override
+  String get settlePayCopy => 'Copy';
+
+  @override
+  String settlePayOpenFailed(String payApp) {
+    return 'Couldn’t open $payApp. Try again.';
+  }
+
+  @override
+  String get settleNoPayLinks => 'No pay links yet';
+
+  @override
+  String settleNoPayLinksDetail(String name) {
+    return '$name can add them in their profile.';
+  }
+
+  @override
+  String settleZelleCopied(String name, String amount) {
+    return 'Copied. Send $name $amount from your bank app.';
+  }
+
+  @override
+  String get settleZelleCopiedPlain => 'Copied';
+
+  @override
+  String get settleMarkPaid => 'Mark as paid';
+
+  @override
+  String get settleMarkingPaid => 'Marking as paid';
+
+  @override
+  String settleCaptionBoth(String amount, String name, String app) {
+    return 'Venmo and Cash App open with $amount filled in. Come back and mark it paid so $name knows. $app never touches the money.';
+  }
+
+  @override
+  String settleCaptionOne(
+    String payApp,
+    String amount,
+    String name,
+    String app,
+  ) {
+    return '$payApp opens with $amount filled in. Come back and mark it paid so $name knows. $app never touches the money.';
+  }
+
+  @override
+  String settleCaptionZelle(String amount, String name, String app) {
+    return 'Copy $name’s Zelle and send $amount from your bank app. Come back and mark it paid so $name knows. $app never touches the money.';
+  }
+
+  @override
+  String settleCaptionNone(String name, String app) {
+    return 'Pay $name your own way, then mark it paid so they know. $app never touches the money.';
+  }
+
+  @override
+  String settlePaidTitle(String name) {
+    return 'You and $name are all square';
+  }
+
+  @override
+  String settlePaidStillOwedTitle(String name) {
+    return 'You don’t owe $name anything now';
+  }
+
+  @override
+  String settlePaidLine(String amount, String events, String name) {
+    return '$amount for $events, marked paid just now. $name has been told.';
+  }
+
+  @override
+  String settlePaidEventsTwo(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String settlePaidEventsMore(int count) {
+    return '$count events';
+  }
+
+  @override
+  String get settlePaidTickLabel => 'Done';
+
+  @override
+  String get settleDone => 'Done';
+
+  @override
+  String get settleUndo => 'Undo';
+
+  @override
+  String get settleUndoing => 'Undoing';
+
+  @override
+  String settleNothingLine(String name) {
+    return 'Nothing left to pay $name. It was marked paid already.';
+  }
+
+  @override
+  String get settleMarkFailed =>
+      'Couldn’t mark it paid. Check your connection and try again.';
+
+  @override
+  String get settleUndoFailed =>
+      'Couldn’t undo. Check your connection and try again.';
+
+  @override
+  String get settleOfflineDetail => 'Pay when you’re back';
+
+  @override
+  String get settleLoadFailedTitle => 'Couldn’t load what you owe';
+
+  @override
+  String get settleLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String settlePayNoteJoin(String first, String rest) {
+    return '$first, $rest';
+  }
+
+  @override
+  String owedOwesYou(String name) {
+    return '$name owes you';
+  }
+
+  @override
+  String owedNudge(String name) {
+    return 'Nudge $name';
+  }
+
+  @override
+  String owedNudging(String name) {
+    return 'Nudging $name';
+  }
+
+  @override
+  String get owedNudgedToday => 'Nudged today';
+
+  @override
+  String owedNudgeSent(String name) {
+    return 'Nudge sent to $name';
+  }
+
+  @override
+  String owedCaption(String name) {
+    return 'A nudge sends $name one reminder. You can nudge again tomorrow. Mark it paid if $name already paid you.';
+  }
+
+  @override
+  String owedPaidTitleStillOwed(String name) {
+    return '$name doesn’t owe you anything now';
+  }
+
+  @override
+  String owedPaidLine(String amount, String name, String events) {
+    return '$amount from $name for $events, marked paid just now. $name has been told.';
+  }
+
+  @override
+  String owedNothingLine(String name) {
+    return 'Nothing left for $name to pay you. It was marked paid already.';
+  }
+
+  @override
+  String get memberMoneyOfflineDetail => 'Pay when you’re back';
+
+  @override
+  String get owedOfflineDetail => 'Nudge when you’re back';
+
+  @override
+  String get owedLoadFailedTitle => 'Couldn’t load what you’re owed';
+
+  @override
+  String get costsCardTitle => 'Costs';
+
+  @override
+  String costsCardLine(String note, String amount, String share) {
+    return '$note $amount · your share $share';
+  }
+
+  @override
+  String costsCardLineNotIn(String note, String amount) {
+    return '$note $amount';
+  }
+
+  @override
+  String get costsMenuAddExpense => 'Add expense';
+
+  @override
+  String get costsPastSpent => 'spent';
+
+  @override
+  String get costsSettled => 'Settled';
+
+  @override
+  String get costsPastAllPaidBack => 'all paid back';
+
+  @override
+  String get costsPastStillOwed => 'still owed';
+
+  @override
+  String costsPastPaidBy(String name, String amount, String each) {
+    return '$name paid $amount · $each each';
+  }
+
+  @override
+  String costsPastYouPaid(String amount, String each) {
+    return 'You paid $amount · $each each';
+  }
+
+  @override
+  String get costsSomeone => 'Someone';
+
+  @override
+  String get inboxPay => 'Pay';
+
+  @override
+  String get expenseFormNewTitle => 'Add expense';
+
+  @override
+  String get expenseFormChangeTitle => 'Change expense';
+
+  @override
+  String get expenseFormYouPaid => 'You paid';
+
+  @override
+  String get expenseFormAmountLabel => 'Amount you paid';
+
+  @override
+  String expenseFormAmountTyping(String amount) {
+    return '\$$amount';
+  }
+
+  @override
+  String get expenseFormNoteLabel => 'What was it for?';
+
+  @override
+  String get expenseFormEventLabel => 'Event';
+
+  @override
+  String get expenseFormPickAnEvent => 'Pick an event';
+
+  @override
+  String get expenseFormSplitHeading => 'Split evenly between';
+
+  @override
+  String get expenseFormSplitGroupLabel => 'Who is in on this cost';
+
+  @override
+  String get expenseFormPickEventFirst =>
+      'Pick the event first. The cost is split between the members who are going, and you can leave anyone out.';
+
+  @override
+  String get expenseFormYou => 'You';
+
+  @override
+  String expenseFormEach(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String expenseFormPeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '· $count people',
+      one: '· 1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get expenseFormPickSomeone => 'Pick at least one person';
+
+  @override
+  String get expenseFormAddAnAmount => 'Add an amount';
+
+  @override
+  String get expenseFormAdd => 'Add expense';
+
+  @override
+  String get expenseFormAdding => 'Adding expense';
+
+  @override
+  String get expenseFormAddHint =>
+      'Add an amount, what it was for and the event.';
+
+  @override
+  String get expenseFormAddNote =>
+      'Everyone else owes you their share. They’re told right away.';
+
+  @override
+  String get expenseFormSomeoneElseHint =>
+      'Pick at least one friend to split it with.';
+
+  @override
+  String get expenseFormSave => 'Save changes';
+
+  @override
+  String get expenseFormSaving => 'Saving';
+
+  @override
+  String get expenseFormSaveNote =>
+      'Everyone’s share is worked out again. Nobody is told.';
+
+  @override
+  String get expenseFormAddFailed => 'Couldn’t add the expense.';
+
+  @override
+  String get expenseFormSaveFailed => 'Couldn’t save your changes.';
+
+  @override
+  String get expenseFormEventClosed =>
+      'This event can’t take costs now. Pick another.';
+
+  @override
+  String get expenseFormLoadingLabel => 'Loading the form';
+
+  @override
+  String get expenseFormLoadFailedTitle => 'Couldn’t load the form';
+
+  @override
+  String get expenseFormLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get expenseFormAlreadyPaid =>
+      'Someone paid their share, so this expense can’t be changed.';
+
+  @override
+  String get expenseFormGone => 'This expense was deleted.';
+
+  @override
+  String get expenseFormNotYours =>
+      'Only the person who paid can change this expense.';
+
+  @override
+  String get expenseFormDelete => 'Delete expense';
+
+  @override
+  String get expenseFormDeleteTitle => 'Delete this expense?';
+
+  @override
+  String get expenseFormDeleteNote =>
+      'Everyone’s share goes with it. This can’t be undone.';
+
+  @override
+  String get expenseFormDeleteConfirm => 'Delete';
+
+  @override
+  String get expenseFormDeleteKeep => 'Keep it';
+
+  @override
+  String get expenseFormDeleting => 'Deleting';
+
+  @override
+  String get expenseFormDeleteFailed => 'Couldn’t delete the expense.';
+
+  @override
+  String get expenseFormDeleted => 'Expense deleted';
+
+  @override
+  String get expenseFormEventSheetTitle => 'Which event?';
+
+  @override
+  String get expenseFormEventSheetNote =>
+      'The cost is split between the members who are going.';
+
+  @override
+  String get expenseFormEventSheetEmpty =>
+      'No events with a day yet. A cost goes on an event.';
+
+  @override
+  String get expenseFormEventSheetFailed => 'Couldn’t load your events.';
+
+  @override
+  String get expenseFormEventSheetRetry => 'Try again';
+
+  @override
+  String get expenseFormEventPicked => 'Picked';
+
+  @override
+  String expenseFormEventLine(String when, String people) {
+    return '$when · $people';
+  }
+
+  @override
+  String expenseFormGoing(int count) {
+    return '$count going';
+  }
+
+  @override
+  String expenseFormWent(int count) {
+    return '$count went';
+  }
+
+  @override
+  String get expenseFormWhenToday => 'Today';
+
+  @override
+  String get expenseFormWhenTomorrow => 'Tomorrow';
+
+  @override
+  String get expenseFormWhenYesterday => 'Yesterday';
+
+  @override
+  String expenseFormWhenThis(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'This $dayString';
+  }
+
+  @override
+  String expenseFormWhenNext(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return 'Next $dayString';
+  }
+
+  @override
+  String expenseFormWhenDate(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String expenseFormWhenDateYear(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String expenseFormWhenDaysAgo(int days) {
+    return '$days days ago';
+  }
+
+  @override
+  String get expenseFormWhenLastWeek => 'Last week';
+
+  @override
+  String expenseFormWhenWeeksAgo(int weeks) {
+    return '$weeks weeks ago';
+  }
+
+  @override
+  String get expenseFormWhenLastMonth => 'Last month';
+
+  @override
+  String get payLinksName => 'Pay links';
+
+  @override
+  String get payLinksTitle => 'How do friends pay you back?';
+
+  @override
+  String payLinksNote(String appName) {
+    return 'Add any you use. When you cover the pizza, paying you back is one tap. $appName never touches the money.';
+  }
+
+  @override
+  String get payLinksWhoSees =>
+      'Only people in your group can see these. You can change them any time in your profile.';
+
+  @override
+  String get payLinksVenmo => 'Venmo';
+
+  @override
+  String get payLinksCashApp => 'Cash App';
+
+  @override
+  String get payLinksVenmoMark => 'V';
+
+  @override
+  String get payLinksCashAppMark => '\$';
+
+  @override
+  String get payLinksZelleMark => 'Z';
+
+  @override
+  String get payLinksZelle => 'Zelle phone or email';
+
+  @override
+  String get payLinksSkip => 'Skip';
+
+  @override
+  String get payLinksContinue => 'Continue';
+
+  @override
+  String get payLinksSaving => 'Saving';
+
+  @override
+  String get payLinksSaveFailed => 'Couldn’t save your pay links.';
+
+  @override
+  String get payLinksSheetNote =>
+      'Add at least one so paying you is one tap. You can skip this.';
+
+  @override
+  String get payLinksSheetSave => 'Save and add expense';
+
+  @override
+  String get payLinksSheetNotNow => 'Not now';
+
+  @override
   String get homeEmptyTitle => 'Nothing here yet';
 
   @override
@@ -562,7 +1339,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inboxEmptyMessage =>
-      'Invites, plan changes and reminders show up here, even if you turn pushes off.';
+      'Invites, plan changes and paybacks show up here, even if you turn pushes off.';
 
   @override
   String get inboxSomeone => 'Someone';
@@ -3170,7 +3947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String manageRemoveMessage(String name, String groupName) {
-    return '$name loses $groupName’s events and chats right away and can only come back with a new invite.';
+    return '$name loses $groupName’s events and chats right away and can only come back with a new invite. Anything $name owes or is owed stays on the books until it’s settled.';
   }
 
   @override
@@ -3185,7 +3962,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageLeaveMessage =>
-      'You lose its events and chats right away and can only come back with a new invite.';
+      'You lose its events and chats right away and can only come back with a new invite. Anything you owe or are owed stays on the books until it’s settled.';
 
   @override
   String manageLeaveFailed(String groupName) {
@@ -3544,5 +4321,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String chatCardNewLabel(int count) {
     return '$count new';
+  }
+
+  @override
+  String pushExpenseNewTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushExpenseNewBody(
+    String name,
+    String amount,
+    String note,
+    String share,
+  ) {
+    return '$name added $amount for $note. Your share is $share.';
+  }
+
+  @override
+  String pushBalancePaidByDebtorTitle(String name) {
+    return '$name paid you back';
+  }
+
+  @override
+  String pushBalancePaidByDebtorBody(String name, String amount) {
+    return '$name marked the $amount they owed you as paid.';
+  }
+
+  @override
+  String pushBalancePaidByCreditorTitle(String name) {
+    return '$name marked it paid';
+  }
+
+  @override
+  String pushBalancePaidByCreditorBody(String name, String amount) {
+    return '$name marked the $amount you owed them as paid.';
+  }
+
+  @override
+  String pushBalanceNudgeTitle(String name) {
+    return '$name nudged you';
+  }
+
+  @override
+  String pushBalanceNudgeBody(String name, String amount) {
+    return 'You owe $name $amount. Pay them back when you can.';
+  }
+
+  @override
+  String inboxExpenseNew(
+    String name,
+    String amount,
+    String note,
+    String title,
+    String share,
+  ) {
+    return '$name added $amount for $note at $title. Your share is $share.';
+  }
+
+  @override
+  String inboxBalancePaidByDebtor(String name, String amount) {
+    return '$name marked the $amount they owed you as paid.';
+  }
+
+  @override
+  String inboxBalancePaidByCreditor(String name, String amount) {
+    return '$name marked the $amount you owed them as paid.';
+  }
+
+  @override
+  String inboxBalanceNudge(String name, String amount) {
+    return '$name nudged you about $amount.';
   }
 }

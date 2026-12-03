@@ -14,7 +14,7 @@ Deno.test("claiming is one update that only takes rows still unpushed", async ()
   assertEquals(call.init?.method, "PATCH");
   assertEquals(
     call.url,
-    'http://127.0.0.1:54321/rest/v1/notifications?select=id,user_id,kind,event_id,data&id=in.("a","b")&pushed_at=is.null',
+    'http://127.0.0.1:54321/rest/v1/notifications?select=id,user_id,kind,event_id,actor_id,data&id=in.("a","b")&pushed_at=is.null',
   );
   assertEquals(call.init?.body, JSON.stringify({ pushed_at: "2026-11-30T12:00:00.000Z" }));
   assertEquals((call.init?.headers as Record<string, string>)["Prefer"], "return=representation");
@@ -54,7 +54,7 @@ Deno.test("the settings read includes the chat switch", async () => {
   await new PostgrestStore(URL_, JWT_KEY, fetcher).prefs(["u1"]);
   assertEquals(
     calls[0].url,
-    'http://127.0.0.1:54321/rest/v1/notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages&user_id=in.("u1")',
+    'http://127.0.0.1:54321/rest/v1/notification_prefs?select=user_id,event_reminders,rsvp_nudges,chat_messages,balance_reminders&user_id=in.("u1")',
   );
 });
 

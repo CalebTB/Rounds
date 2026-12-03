@@ -12,13 +12,12 @@ import 'member_header.dart';
 /// A member's profile in one scroll (MvpMember): their header, `space-3`
 /// under the top bar and `space-1` in from the screen's margins; the
 /// Blocked banner while you have blocked them (MvpMemberBlocked); and
-/// their birthday, each `space-4` under what is above it.
+/// their birthday, each `space-4` under what is above it; then, on someone
+/// else's profile, their pay links and "Between you two" ([money],
+/// `MemberMoney`), blocked or not, as MvpMemberBlocked draws them.
 ///
 /// The banner opens under the header as the block lands and folds away as
 /// the unblock does (`Unfold`); with Reduce Motion on it crossfades.
-///
-/// Their pay links and "Between you two" come with Money (Sprint 10's
-/// "Not yet"), though every board draws them.
 class MemberPage extends StatelessWidget {
   const MemberPage({
     super.key,
@@ -29,6 +28,7 @@ class MemberPage extends StatelessWidget {
     required this.blocked,
     required this.unblocking,
     required this.onUnblock,
+    this.money,
   });
 
   final CrewMember member;
@@ -38,6 +38,9 @@ class MemberPage extends StatelessWidget {
   final bool blocked;
   final bool unblocking;
   final VoidCallback onUnblock;
+
+  /// Their pay links and your balance with them; null on your own.
+  final Widget? money;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +75,7 @@ class MemberPage extends StatelessWidget {
                 padding: const EdgeInsets.only(top: AppSpacing.space4),
                 child: MemberBirthdayCard(next: next, today: today),
               ),
+              ?money,
             ],
           ),
         ),

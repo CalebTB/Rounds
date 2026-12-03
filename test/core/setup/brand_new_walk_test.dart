@@ -1,9 +1,11 @@
 // Done when: "A brand-new test person is walked through Your profile, then
-// Join or start a group, and lands on Home."
+// Join or start a group, and lands on Home." Since Sprint 10 Pay links is
+// the step between them, and Taylor skips it.
 //
 // The whole walk on the real screens through the real router, typed and
 // tapped as a friend would, on fake repositories. Taylor, with no profile
-// and no group, fills in Your profile, then joins Sam's group with the code
+// and no group, fills in Your profile, skips Pay links, then joins Sam's
+// group with the code
 // he sent, or starts one of her own, and lands on Home. It runs on an
 // everyday phone, and on the smallest and the largest phone at about 3.1x
 // text, iPhone's largest size (decision 28), with text measured in
@@ -20,6 +22,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/join/join_or_start_screen.dart';
+import 'package:rounds/features/pay_links/pay_links_screen.dart';
 import 'package:rounds/features/profile/profile_draft.dart';
 import 'package:rounds/features/profile/your_profile_screen.dart';
 
@@ -86,12 +89,20 @@ Future<void> typeShown(WidgetTester tester, Finder field, String text) async {
 Future<void> fillInYourProfile(WidgetTester tester) async {
   expect(find.byType(YourProfileScreen), findsOneWidget);
   expect(find.byType(AppTabBar), findsNothing);
-  expect(find.bySemanticsLabel(strings.stepDotsLabel(1, 2)), findsOneWidget);
+  expect(find.bySemanticsLabel(strings.stepDotsLabel(1, 3)), findsOneWidget);
 
   await typeShown(tester, profile.nameField, 'Taylor');
   await profile.pickMonth(tester, 'March');
   await typeShown(tester, profile.dayField, '9');
   await tapShown(tester, profile.continueButton);
+}
+
+/// Pay links, step 2 of 3, as Taylor skips it.
+Future<void> skipPayLinks(WidgetTester tester) async {
+  expect(find.byType(PayLinksScreen), findsOneWidget);
+  expect(find.byType(AppTabBar), findsNothing);
+  expect(find.bySemanticsLabel(strings.stepDotsLabel(2, 3)), findsOneWidget);
+  await tapShown(tester, find.text(strings.payLinksSkip));
 }
 
 /// Taps Join or start's main button, then watches Home arrive: "You're in
@@ -117,6 +128,7 @@ void expectOnHome(WidgetTester tester) {
   expect(find.byType(HomeScreen), findsOneWidget);
   expect(find.byType(AppTabBar), findsOneWidget);
   expect(find.byType(YourProfileScreen, skipOffstage: false), findsNothing);
+  expect(find.byType(PayLinksScreen, skipOffstage: false), findsNothing);
   expect(find.byType(JoinOrStartScreen, skipOffstage: false), findsNothing);
   expect(
     GoRouter.of(tester.element(find.byType(HomeScreen))).canPop(),
@@ -154,10 +166,12 @@ walkInWithSamsCode(WidgetTester tester, Phone phone, double scale) async {
     ProfileDraft(firstName: 'Taylor', birthMonth: 3, birthDay: 9),
   );
 
-  // Join or start a group: step 2 of 2, the code as she might type it.
+  await skipPayLinks(tester);
+
+  // Join or start a group: step 3 of 3, the code as she might type it.
   expect(find.byType(JoinOrStartScreen), findsOneWidget);
   expect(find.byType(AppTabBar), findsNothing);
-  expect(find.bySemanticsLabel(strings.stepDotsLabel(2, 2)), findsOneWidget);
+  expect(find.bySemanticsLabel(strings.stepDotsLabel(3, 3)), findsOneWidget);
   await typeShown(tester, join.codeField, 'k7q 2xm');
   expect(join.buttonOf(tester).label, strings.joinJoinGroup);
   await enterAndWatchForYoureIn(tester);
@@ -214,6 +228,7 @@ void main() {
     );
 
     await fillInYourProfile(tester);
+    await skipPayLinks(tester);
     await typeShown(tester, join.groupNameField, 'The Usuals');
     expect(join.buttonOf(tester).label, strings.joinCreateGroup('The Usuals'));
     await enterAndWatchForYoureIn(tester);

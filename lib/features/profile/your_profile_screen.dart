@@ -15,13 +15,13 @@ import 'profile_form.dart';
 import 'profile_form_view.dart';
 import 'profile_providers.dart';
 
-/// Your profile, step 1 of 2 (MvpProfile): what friends call you, and your
+/// Your profile, step 1 of 3 (MvpProfile): what friends call you, and your
 /// birthday's month and day, the year optional. Outside the tabs, with no
 /// tab bar and no back arrow: it is the first step.
 ///
 /// Continue is pinned under the form (`PinnedActionBody`). It checks the
 /// form, saves it through the profile repository, tells the setup gate,
-/// and pushes Join or start a group over it (Motion 10). A save that fails
+/// and pushes Pay links over it (Motion 10; Sprint 10). A save that fails
 /// says so in a problem toast with Retry, above Continue, and everything
 /// typed stays.
 class YourProfileScreen extends ConsumerStatefulWidget {
@@ -90,7 +90,7 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
     switch (outcome) {
       case ContinueOutcome.saved:
         ref.read(setupGateProvider.notifier).profileSaved();
-        context.go(AppRoutes.joinAfterProfile);
+        context.go(AppRoutes.payLinksAfterProfile);
       case ContinueOutcome.unreachable:
         _toasts?.show(
           AppToastMessage.problem(
@@ -142,7 +142,7 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
     ref.watch(nameLimitsProvider);
     return Scaffold(
       body: AppScreen(
-        topBar: const AppTopBar.steps(step: 1, total: 2),
+        topBar: const AppTopBar.steps(step: 1, total: 3),
         // Only what reads the form listens to it, so a turn of the date
         // wheel redraws the birthday, not the whole page under the wheel.
         body: PinnedActionBody(

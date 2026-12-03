@@ -57,8 +57,7 @@ class VanishingProfiles extends FakeProfileRepository {
   void forget(String personId) => _gone.add(personId);
 
   @override
-  bool has(String personId) =>
-      !_gone.contains(personId) && super.has(personId);
+  bool has(String personId) => !_gone.contains(personId) && super.has(personId);
 
   @override
   Future<bool> hasProfile(String personId) async =>

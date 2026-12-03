@@ -235,8 +235,8 @@ void main() {
   });
 
   group('More', () {
-    testWidgets('a member\'s More has Add to calendar alone, under "Sat, '
-        'Nov 28 · Hosted by Jordan"', (tester) async {
+    testWidgets('a member\'s More has Add to calendar, then Add expense '
+        '(Sprint 10), under "Sat, Nov 28 · Hosted by Jordan"', (tester) async {
       final world = EventWorld(alex);
       final id = world.friendsgiving();
       await world.pump(tester);
@@ -258,14 +258,16 @@ void main() {
       );
       expect(
         [for (final action in actions.actions) action.label],
-        [strings.eventMenuAddToCalendar],
+        [strings.eventMenuAddToCalendar, strings.costsMenuAddExpense],
       );
-      expect(actions.actions.single.icon, AppIcons.calendar);
+      expect(actions.actions.first.icon, AppIcons.calendar);
+      expect(actions.actions.last.icon, AppIcons.money);
+      expect(actions.actions.last.destructive, isFalse);
     });
 
     testWidgets('the host sees More; its sheet has the title, "Sat, Nov 28 · '
-        'You\'re hosting", Edit event, Add to calendar, then Cancel event in '
-        'danger', (tester) async {
+        'You\'re hosting", Edit event, Add to calendar, Add expense, then '
+        'Cancel event in danger', (tester) async {
       final semantics = tester.ensureSemantics();
       final world = EventWorld(jordan);
       final id = world.friendsgiving();
@@ -298,9 +300,12 @@ void main() {
         [
           strings.eventMenuEdit,
           strings.eventMenuAddToCalendar,
+          strings.costsMenuAddExpense,
           strings.eventCancel,
         ],
       );
+      expect(actions.actions[2].icon, AppIcons.money);
+      expect(actions.actions[2].destructive, isFalse);
       expect(actions.actions.first.icon, AppIcons.edit);
       expect(actions.actions.first.destructive, isFalse);
       expect(actions.actions.last.icon, AppIcons.close);

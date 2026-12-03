@@ -45,7 +45,12 @@ enum DateTileState {
   /// A birthday: `sunny-tint` ground, `sunny-ink` label, `text` day
   /// (DateTile README, Birthday; MvpHome's birthday row and the next
   /// birthday on MvpCrew; Sprint 8).
-  birthday;
+  birthday,
+
+  /// A tile on a `bg` row: `surface` ground, `text` day, `text-muted`
+  /// label (MvpExpenseEvent's event rows in the Which event? sheet; Sprint
+  /// 10). The README's tones don't name it; the board draws it.
+  raised;
 
   /// The state of an event that is or isn't the screen's [upNext] and that
   /// you have or haven't [answered]. Up next wins: the soonest event is
@@ -104,6 +109,7 @@ class DateTile extends StatelessWidget {
       DateTileState.past => (c.fill, c.textMuted, c.textMuted),
       DateTileState.mostCan => (c.mintTint, c.text, c.mintInk),
       DateTileState.birthday => (c.sunnyTint, c.text, c.sunnyInk),
+      DateTileState.raised => (c.surface, c.text, c.textMuted),
     };
     // Colours only ease, never its size: Motion 5's Home card, the
     // board's `transition: background, color var(--duration-fast) ease`,

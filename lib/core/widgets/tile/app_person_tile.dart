@@ -1,6 +1,3 @@
-import 'dart:math' as math;
-
-import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
@@ -8,6 +5,7 @@ import '../avatar/app_avatar.dart';
 import '../avatar/avatar_color.dart';
 import '../layout/one_line_text.dart';
 import 'app_pick_tile.dart';
+import 'tile_name_room.dart';
 import 'tile_tick.dart';
 
 /// A person to pick, as a tile (MvpSantaPair, "Who can't draw each
@@ -73,7 +71,7 @@ class AppPersonTile extends StatelessWidget {
                 ring: c.onPlum.withValues(alpha: ink.picked),
               ),
               Expanded(
-                child: _NameRoom(
+                child: TileNameRoom(
                   room:
                       MediaQuery.textScalerOf(
                         context,
@@ -92,35 +90,4 @@ class AppPersonTile extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Asks for at most [room] as its narrowest width, however wide its words.
-class _NameRoom extends SingleChildRenderObjectWidget {
-  const _NameRoom({required this.room, required super.child});
-
-  final double room;
-
-  @override
-  RenderObject createRenderObject(BuildContext context) =>
-      _RenderNameRoom(room);
-
-  @override
-  void updateRenderObject(BuildContext context, RenderObject renderObject) {
-    (renderObject as _RenderNameRoom).room = room;
-  }
-}
-
-class _RenderNameRoom extends RenderProxyBox {
-  _RenderNameRoom(this._room);
-
-  double _room;
-  set room(double value) {
-    if (value == _room) return;
-    _room = value;
-    markNeedsLayout();
-  }
-
-  @override
-  double computeMinIntrinsicWidth(double height) =>
-      math.min(super.computeMinIntrinsicWidth(height), _room);
 }

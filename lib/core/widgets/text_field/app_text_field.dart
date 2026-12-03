@@ -49,6 +49,7 @@ class AppTextField extends StatefulWidget {
     this.valueMovesLayout = true,
     this.multiline = false,
     this.note = false,
+    this.leading,
   });
 
   /// A noun ("Event name", "Email"), never an example value.
@@ -120,6 +121,10 @@ class AppTextField extends StatefulWidget {
   /// above and below, the label always at the top, and what is typed in
   /// `body`, as words someone writes rather than a value they set.
   final bool note;
+
+  /// At the start of the box, before the label and the value: a pay
+  /// link's letter tile (MvpPay). Not for a [note].
+  final Widget? leading;
 
   bool get _multiline => multiline || note;
 
@@ -222,6 +227,7 @@ class _AppTextFieldState extends State<AppTextField> {
             floated:
                 widget.note || _focus.hasFocus || _controller.text.isNotEmpty,
             tall: widget.note,
+            leading: widget.leading,
             focused: _focus.hasFocus,
             hasError:
                 (widget.errorText != null && widget.errorIsValue) ||

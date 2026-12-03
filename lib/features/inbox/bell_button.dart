@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/freshness.dart';
 import '../../core/navigation/app_routes.dart';
-import '../../core/pushes/push_kind.dart';
 import '../../core/pushes/push_providers.dart';
 import '../../core/pushes/push_target.dart';
 import '../../core/widgets/widgets.dart';
@@ -27,9 +26,10 @@ import 'inbox_providers.dart';
 /// A push that arrives rings the bell once and pops the dot on (Motion 9,
 /// `BellMotion`); a dot already on stays as it is. The dot shows at once,
 /// before the count has read again. Every push rings, each being something
-/// that needs you, but a chat message's, which gets the dot only (Sprint 9;
-/// MotionNav: "The bell rings only for things that need you. Chat messages
-/// just get the dot.").
+/// that needs you, but a chat message's and a balance marked paid's, which
+/// only tell and get the dot only (`PushKind.needsYou`; Sprint 9, Sprint
+/// 10; MotionNav: "The bell rings only for things that need you. Chat
+/// messages just get the dot.").
 class BellButton extends ConsumerStatefulWidget {
   const BellButton({super.key});
 
@@ -57,7 +57,7 @@ class _BellButtonState extends ConsumerState<BellButton>
     _motion.ring(
       still: ReduceMotion.isOn(context),
       dotShowing: dotShowing,
-      swing: arrival.target.kind != PushKind.chatMessage,
+      swing: arrival.target.kind.needsYou,
     );
     ref.invalidate(inboxNewCountProvider);
   }

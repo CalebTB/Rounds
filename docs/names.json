@@ -133,7 +133,20 @@
   "chat_summary",
   "chat_follows_event",
   "claim_chat_pushes",
-  "clear_old_chats"
+  "clear_old_chats",
+  "share_expense",
+  "refuse_delete_while_owed",
+  "set_pay_links",
+  "add_expense",
+  "update_expense",
+  "delete_expense",
+  "mark_paid",
+  "undo_mark_paid",
+  "send_balance_nudge",
+  "money_balances",
+  "balance_items",
+  "money_activity",
+  "expense_people"
  ],
  "notification_kinds": [
   "event_new",
@@ -147,6 +160,9 @@
   "poll_nudge",
   "poll_picked",
   "birthday",
-  "chat_message"
+  "chat_message",
+  "expense_new",
+  "balance_paid",
+  "balance_nudge"
  ]
 }

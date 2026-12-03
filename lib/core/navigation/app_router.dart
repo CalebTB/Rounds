@@ -6,8 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
+import '../../features/expense_form/expense_form_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/notify/notify_screen.dart';
+import '../../features/pay_links/pay_links_screen.dart';
 import '../../features/poll_form/start_poll_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
 import '../../features/sign_in/code_screen.dart';
@@ -37,14 +39,16 @@ const _setupPlaces = SetupPlaces(
   waiting: AppRoutes.setup,
   profile: AppRoutes.profile,
   join: AppRoutes.join,
+  payLinks: AppRoutes.payLinksAfterProfile,
   joinAfterProfile: AppRoutes.joinAfterProfile,
   notify: AppRoutes.notify,
   home: AppRoutes.home,
 );
 
 /// The app's routes: Welcome and the sign-in screens while signed out,
-/// "You've been signed out" after a lapse; then Your profile and Join or
-/// start a group until the person has both, outside the tabs; then Allow
+/// "You've been signed out" after a lapse; then Your profile, Pay links and
+/// Join or start a group until the person has a profile and a group,
+/// outside the tabs; then Allow
 /// notifications, once per phone; then the tabs. It follows sign-in, sign-out, the lapse and the setup gate on its
 /// own, through one value (`routeGateProvider`).
 ///
@@ -133,11 +137,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             fadePage(state, const YourProfileScreen()),
         routes: [
-          // Continue pushes Join over Your profile (Motion 10).
+          // Continue pushes Pay links over Your profile, and its Skip and
+          // Continue push Join over that (Motion 10; Sprint 10).
           GoRoute(
-            path: AppRoutes.joinSegment,
+            path: AppRoutes.payLinksSegment,
             pageBuilder: (context, state) =>
-                pushPage(state, const JoinOrStartScreen()),
+                pushPage(state, const PayLinksScreen()),
+            routes: [
+              GoRoute(
+                path: AppRoutes.joinSegment,
+                pageBuilder: (context, state) =>
+                    pushPage(state, const JoinOrStartScreen()),
+              ),
+            ],
           ),
         ],
       ),
@@ -180,6 +192,27 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           EditEventScreen(
             eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+          ),
+        ),
+      ),
+      // Add expense rises over the tab it was opened from, with no tab bar
+      // ("Add expense is a form with the tab bar hidden", Sprint 10).
+      // Opened from an event, the event's id comes in the query.
+      GoRoute(
+        path: AppRoutes.newExpensePattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          ExpenseFormScreen(
+            eventId: state.uri.queryParameters[AppRoutes.eventQuery],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.editExpensePattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          ExpenseFormScreen(
+            expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
           ),
         ),
       ),

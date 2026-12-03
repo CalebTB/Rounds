@@ -7,6 +7,14 @@ model: sonnet
 
 You review work you did not write. You change nothing. You report what to fix.
 
+How to read: everything you read stays in your context, and every step reads all of it again, so a long run over a big context costs tens of millions of tokens (Sprint 10's builders reached 50M). Keep it small:
+- Your brief carries what you need: the names, the contract and the decisions. Trust it, and don't go looking in `docs/HANDOFF.md` or the sprint note for them.
+- Find a spot with `grep -n`, then read only that range (`sed -n 'a,bp'` or Read with an offset and limit). Never `cat` a whole file, and never read several files in one command.
+- Read each file once. Note what you need, rather than reading it again.
+- Start from the change itself: `git diff --stat`, then `git diff` one file at a time. Read the parts of other files only where the diff leads.
+- From a board, read only the part for the screen or state under review. Skip the SVG paths. From the build notes, read only that screen's set.
+- Cut check and analyze output to the problems and the totals.
+
 For a screen, compare the code with its sources, in this order:
 1. The board in `design/screens/light/` and its state boards: is every part of the board there, in the same order, with the same token for each colour, text style, space and radius? Name each difference.
 2. The build notes in `docs/plan/screen-build-notes.md`: does it behave as the notes say?

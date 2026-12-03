@@ -21,6 +21,7 @@ import 'package:rounds/core/pushes/push_messages.dart';
 import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
@@ -51,6 +52,7 @@ import 'fake_mail_app_opener.dart';
 import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
+import 'fake_money_repository.dart';
 import 'fake_online_status.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
@@ -121,7 +123,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// Secret Santa reads [santa], when given, the host's nudges go to
 /// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
 /// empty one by default), and links open in [links]
-/// (`FakeLinkOpener`). The sign-in screens send and check codes through
+/// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
+/// costs by default, for whoever [auth] signs in; Sprint 10). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
@@ -172,6 +175,7 @@ Future<void> pumpApp(
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
+  FakeMoneyRepository? money,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -213,6 +217,7 @@ Future<void> pumpApp(
       chatOutbox: chatOutbox,
       chatCopies: chatCopies,
       online: online,
+      money: money,
       textScale: textScale,
     ),
   );
@@ -272,6 +277,7 @@ Widget appOnFakes({
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
+  FakeMoneyRepository? money,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -359,6 +365,9 @@ Widget appOnFakes({
         chatCopies ?? FakeChatThreadCopies(),
       ),
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
+      moneyRepositoryProvider.overrideWithValue(
+        money ?? FakeMoneyRepository(me: () => auth.current?.id, now: now.now),
+      ),
     ],
     child: Builder(
       builder: (context) => MediaQuery(

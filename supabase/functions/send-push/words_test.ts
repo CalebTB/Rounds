@@ -1,7 +1,7 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import pushWords from "./push_words.json" with { type: "json" };
 import type { Notification } from "./types.ts";
-import { fill, wordsFor, wordsKey } from "./words.ts";
+import { dollars, fill, wordsFor, wordsKey } from "./words.ts";
 
 const EVENT = {
   title: "Holiday party",
@@ -95,6 +95,67 @@ Deno.test("a chat message is titled with the event and says who wrote what", () 
   assertEquals(wordsFor(row("chat_message", { actor_name: "Priya" }), EASTERN), null);
 });
 
+Deno.test("a new cost names the payer, the cost, what it was for and your share", () => {
+  // Sprint 10: amounts arrive in cents, never written out.
+  const cost = row("expense_new", {
+    actor_name: "Sam", expense_id: "x1", amount_cents: 9600, share_cents: 1600, note: "Groceries",
+  });
+  assertEquals(wordsFor(cost, EASTERN), {
+    title: "Holiday party",
+    body: "Sam added $96 for Groceries. Your share is $16.",
+  });
+  assertEquals(
+    wordsFor(row("expense_new", { actor_name: "Sam", amount_cents: 1000, share_cents: 333, note: "Ice" }), EASTERN)
+      ?.body,
+    "Sam added $10 for Ice. Your share is $3.33.",
+  );
+  assertEquals(wordsFor(row("expense_new", { actor_name: "Sam", amount_cents: 9600, note: "Ice" }), EASTERN), null);
+});
+
+// A mark or a nudge spans events, so its row has none.
+function moneyRow(kind: string, data: Record<string, unknown>): Notification {
+  return { id: "m1", user_id: "u1", kind, event_id: null, data };
+}
+
+Deno.test("marked paid reads from the side of the person told", () => {
+  const byDebtor = moneyRow("balance_paid", {
+    actor_name: "Jordan", side: "debtor", amount_cents: 1800, share_count: 1,
+    paid_at: "2026-12-01T10:00:00.123456Z",
+  });
+  assertEquals(wordsFor(byDebtor, EASTERN), {
+    title: "Jordan paid you back",
+    body: "Jordan marked the $18 they owed you as paid.",
+  });
+  const byCreditor = moneyRow("balance_paid", { actor_name: "Sam", side: "creditor", amount_cents: 633 });
+  assertEquals(wordsFor(byCreditor, EASTERN), {
+    title: "Sam marked it paid",
+    body: "Sam marked the $6.33 you owed them as paid.",
+  });
+  assertEquals(wordsKey(moneyRow("balance_paid", { side: "nobody" })), null);
+  assertEquals(wordsFor(moneyRow("balance_paid", { actor_name: "Sam", amount_cents: 633 }), EASTERN), null);
+});
+
+Deno.test("a balance nudge says who and how much", () => {
+  assertEquals(wordsFor(moneyRow("balance_nudge", { actor_name: "Sam", amount_cents: 123456 }), EASTERN), {
+    title: "Sam nudged you",
+    body: "You owe Sam $1,234.56. Pay them back when you can.",
+  });
+  assertEquals(wordsFor(moneyRow("balance_nudge", { actor_name: "Sam" }), EASTERN), null);
+});
+
+Deno.test("dollars writes whole cents as the money screens do", () => {
+  assertEquals(dollars(0), "$0");
+  assertEquals(dollars(5), "$0.05");
+  assertEquals(dollars(1800), "$18");
+  assertEquals(dollars(1850), "$18.50");
+  assertEquals(dollars(1000000), "$10,000");
+  assertEquals(dollars(123456789), "$1,234,567.89");
+  assertEquals(dollars(-1), null);
+  assertEquals(dollars(1.5), null);
+  assertEquals(dollars("1800"), null);
+  assertEquals(dollars(undefined), null);
+});
+
 Deno.test("a day with no time reads its day alone", () => {
   const dayOnly = row("reminder", { lead: "week", starts_at: undefined, starts_on: "2026-12-12" });
   assertEquals(wordsFor(dayOnly, EASTERN)?.body, "A week to go. Sat, Dec 12.");
@@ -122,6 +183,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushEventCancelled", "pushRsvpNudge", "pushSantaNudge", "pushSantaDrawn",
     "pushReminderWeek", "pushReminderDay", "pushReminderHours",
     "pushPollNew", "pushPollNudge", "pushPollPicked", "pushBirthday", "pushChatMessage",
+    "pushExpenseNew", "pushBalancePaidByDebtor", "pushBalancePaidByCreditor", "pushBalanceNudge",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

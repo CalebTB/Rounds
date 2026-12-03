@@ -5,65 +5,54 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 8 are merged to `main`. Their notes are in `docs/sprints/`.
-  - **Sprint 9 · Event chat, finished in code** on Dec 2, on `sprint-9/event-chat`, in pull request [CalebTB/Rounds#14](https://github.com/CalebTB/Rounds/pull/14) for Caleb to merge. Built:
-    - the Event chat screen from the event page's Chat card: the thread, the New line, the grey lines, mute, and the 7-day notice and countdown;
-    - Motion 21, live messages, "Waiting to send" offline (saved on the phone, sent once when it's back) and "Not sent. Tap to retry.";
-    - the phone's own menu with Copy, Report and Delete, and both confirmations;
-    - the Chat card on the event page and the chat on the past event page;
-    - the `chat_message` push and one bell row per chat. A chat push gives the bell its dot only.
+  - Bootstrap and Sprints 0 to 9 are merged to `main`, with Sprint 9's phone fixes (PR 15). Their notes are in `docs/sprints/`.
+  - **Sprint 10 · Money, finished in code** on Dec 2, on `sprint-10/money`, which is pushed and in [PR 16](https://github.com/CalebTB/Rounds/pull/16) for Caleb to merge. Built:
+    - the Money tab: totals, You owe, Owed to you, Activity, "No costs yet" and "All square", with Motions 6, 11 and 16;
+    - Add expense (and changing or deleting a cost), the first-time pay links sheet, and Pay links as setup's step 2 of 3;
+    - the Expense screen, Settle up and Owed to you, with Venmo and Cash App links, Zelle copy, Mark as paid with Undo, and Nudge;
+    - Home's Balances, a member's pay links and "Between you two", the event page's Costs card, the past event's costs, the bell's three money rows, and Remove and Leave's money sentence.
 
-    `docs/sprints/sprint-9.md` has the details and its 28 decisions. Caleb approved 1 to 5 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-9-phone-steps.md`.
-  - **Pushes work: the first real push reached Caleb's iPhone on Dec 2,** a chat message from Jordan, with the app in profile mode on live. The setup (Caleb, Dec 2):
-    - the Apple App ID `com.calebbyers.rounds` has Push Notifications, and its APNs key covers both Sandbox and Production;
-    - the Firebase project is `rounds-34679`, with its iOS and Android apps, and the APNs key uploaded for development and production;
-    - `send-push` is deployed on live with its secrets, and the two Vault values are set;
-    - the Firebase settings are in the three git-ignored `.env*.json` files, all but `FIREBASE_APP_ID_ANDROID`.
+    After the hand-off, a look on the simulator found one more bug, fixed in b931b9e. At the normal text size, a balance row with Nudge put its amount and Nudge under the name. The list Nudge is now only as wide as its word, and a size test checks it (the sprint note has the details).
 
-    - Caleb's iPhone is registered, signed in as Sam.
-
-    Live now holds real test data: Sam's profile is named "Caleb" in the group Miners, with Jordan as a member, and the event Game night. A release build hides "Sign in as", so run the test people on a phone with `flutter run --profile --dart-define-from-file=.env.live.json`.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 9's migrations. Sprint 9's (`20261202003445_create_event_chat.sql`) was pushed on Dec 2, on Caleb's word, after a dry run. Pushing from an agent needs `--yes`, and only on Caleb's word, after a dry run.
-- **Current sprint:** Sprint 9, waiting on Caleb. PR 14 merged at 8:34 PM on Dec 1 Central (02:34 UTC Dec 2), before the phone run. The run's notes and fixes are on `sprint-9/phone-fixes`. **The real-phone run on Dec 2 found eight things, all fixed and checked again on the iPhone** (Sprint 9's note, "Known bugs", 1 to 8):
-  - the banner's yellow underlines;
-  - the banner showing inside its own chat;
-  - the Chat card not updating live;
-  - no New line;
-  - offline replacing the chat with "Couldn't load", which fails step 2;
-  - dropping the past page's countdown;
-  - See all switching tabs with no crossfade;
-  - birthdays within a month on Events and Home (Caleb, Dec 2).
-
-  After the fixes, all six steps pass on the iPhone, step 2 with the chat open (a full close while offline can't reach the chat yet). Steps 1, 3, 4, 5 (iPhone) and 6 passed on live, with Caleb's iPhone as Sam and Jordan played from the server. Its last checks run, Dec 2:
-  - **Database:** `supabase test db` 2,348 (208 new); `db lint` and the security advisors clean; `/rls-audit` passes.
-  - **Flutter:** the whole suite but `system_tz`: 3,914 passed, 19 skipped (the 11 local-stack files and 8 others). Sprint 9's local-stack test: 6 passed.
+    `docs/sprints/sprint-10.md` has the details and its 53 decisions. Caleb approved 1 to 10 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-10-phone-steps.md`.
+  - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9). The Apple key, the Firebase project `rounds-34679` and `send-push` on live are set up; `FIREBASE_APP_ID_ANDROID` is still missing.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 10's migrations. Caleb pushed Sprint 10's (`20261202053619_create_money.sql`) on Dec 2 after a clean dry run, and a second dry run says live is up to date. The live security advisor shows nothing new: only the usual "signed-in users can call this function" warnings and leaked-password protection being off. Caleb also redeployed `send-push` with Sprint 10's changes on Dec 2. It is version 2 on live and hasn't been called yet, so the first money push is its first run under Deno.
+- **Current sprint:** Sprint 10, waiting on Caleb. Its last checks, Dec 2:
+  - **Database:** `supabase test db` 2,597 (249 new); `db lint` and the security advisors clean; `/rls-audit` passes.
+  - **Local stack:** the money flow test, 6 passed.
+  - **Flutter:** the whole suite but `system_tz`: 4,426 passed, 20 skipped (the local-stack files and the earlier skips).
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
-  - **Design checks:** one must-fix, a chat push ringing the bell. It was fixed and checked again.
-  - **Live:** the migration is on, with both tables, Realtime, the clear job, the functions and the settings. The security advisor shows only the known kinds.
-  - **Not yet:** real phones, a real push, `send-push` under Deno.
-- **Sprint 8:** merged (PR 13), waiting on its phone steps and Firebase. **Sprints 6 and 7:** merged, the same. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-9.md`. The one before is `docs/sprints/sprint-8.md`.
+  - **Design checks:** three must-fixes, all fixed and checked again.
+  - **On live (Dec 2):** the migration and `send-push` version 2.
+  - **Not yet:** real phones, a real money push, `send-push` under Deno.
+- **Sprints 6 to 9:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-10.md`. The one before is `docs/sprints/sprint-9.md`.
 
 ## Next three tasks
 
-1. **Merge `sprint-9/phone-fixes`** (the eight fixes and the phone-run notes), then:
-   - Caleb answers Sprint 9's decisions 6 to 28, and the earlier sprints' open decisions (below).
-2. **Real phones:** with everything on live, run Sprint 9's steps 1 to 4 and 6, and the earlier sprints' steps still waiting (Sprint 6's Part A, Sprint 7's steps 1, 2, 4, 5 and 6, and Sprint 8's steps 1 to 6 and 8).
-3. **Pushes for real:**
-   - add `FIREBASE_APP_ID_ANDROID` to the `.env*.json` files, and try an Android phone;
-   - run Sprint 6's Part B, Sprint 7's step 3, Sprint 8's step 7 and Sprint 9's step 5 on Android (on iPhone it passed on Dec 2: a push, a tap that opens the chat, and mute).
+1. **Caleb merges [Sprint 10's pull request](https://github.com/CalebTB/Rounds/pull/16)** (`sprint-10/money`, open since Dec 2), then answers Sprint 10's decisions 11 to 53 and the open questions below.
+2. **Sprint 10 on phones** (the migration and `send-push` are on live since Dec 2):
+   - Sprint 10's phone steps (`docs/sprints/sprint-10-phone-steps.md`): Venmo and Cash App opening with the amount, Zelle copying, the mark-paid and nudge pushes, All square, offline;
+   - the earlier sprints' steps still waiting (Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
+3. **Sprint 11 · You:** Your profile with its Edit form and pay links, Settings' four switches (balance reminders among them), sign out and delete account. Its first tasks are at the end of Sprint 10's note.
 
-   The Firebase project, the Apple key and `send-push`'s deploy were done on Dec 2, and an iPhone has received a chat push.
-
-   **Held for later (Caleb, Dec 2):**
-   - Android: its Firebase app ID (`FIREBASE_APP_ID_ANDROID`) and an Android phone test.
-   - The domain and Resend for sign-in email. Supabase's built-in email only reaches the project's own team and sends a couple an hour, so both are needed before friends sign in with their own emails. The plan's start-by date for the domain is Jan 4.
-
-   Before friends use the live build, change the test people's password on live, which the access audit calls weak and guessable.
-
-   Sprint 10 · Money can start meanwhile. Its first tasks are at the end of Sprint 9's note.
+   **Held for later (Caleb, Dec 2):** Android's Firebase app ID and an Android phone; the domain and Resend for sign-in email (start-by Jan 4). Before friends use the live build, change the test people's password on live.
 
 ## Open questions
+
+From Sprint 10 (each is in `docs/sprints/sprint-10.md`):
+
+- **Decisions 11 to 53** were made while building, each to keep or change.
+- **The push words** (decision 16) were written by the build: "Jordan paid you back", "You owe Jordan $18. Pay them back when you can." and the new-cost line.
+- **The bell's nudge row** drops `MvpInbox`'s "for Cabin weekend": a nudge covers every event between two people. Keep it short, or name the events?
+- **Cost and pay-link rows wrap** on Settle up and the pay links card, against the ListRow README's one line and "…" (decision 39). Fine, or cap the note and event line?
+- **Home's Balances shows at most three rows** (decision 41). The boards draw two.
+- **The pay links sheet asks once per person per phone** (decision 27): someone who taps Not now has no way to add links until Sprint 11.
+- **The Events tab's Past list money line** (`MvpEventsPast`: "You owe $18", "all settled") isn't in the entry, so it isn't built. Add it?
+- **The host's More menu scrolls** at the largest text on the smallest phone, with four tiles. Fine?
+- **Shared names:** the offline banner's cap reuses `chatNoticesMaxShare`, and someone who left reads `santaSomeoneWhoLeft`. Rename them to general names (`/change-name`)?
+- **`/prune` candidates from Sprint 10:** `ExpenseAmountField`'s `focusNode` and `enabled`, and the string `moneyTabNudgeSettled`.
+- **Deno in CI** matters more again: `send-push` changed twice this sprint and has never run.
 
 From Sprint 9 (each is in `docs/sprints/sprint-9.md`):
 
@@ -295,6 +284,13 @@ From Sprint 6: decisions 1 to 26 in `docs/sprints/sprint-6.md`. The ones a later
 
   A one-word `AppButton` label shrinks to fit rather than break.
 - **Agents' worktrees** live in the main folder's `.claude` worktrees folder, or an agent's scratchpad. The repo checks skip any folder that is another git worktree.
+- **Agents read in ranges (Dec 2).** All five agent files in `.claude/agents/` now have a "How to read" section:
+  - trust the brief;
+  - `grep -n` to find a spot, then read only that range, never a whole file;
+  - read each file once;
+  - cut tool output short.
+
+  A subagent's cost is its steps times its context. Sprint 10's largest builder reached 442k tokens of context and used 53.9M tokens, about $16 at API prices; the sprint's 14 agents came to about $73. So keep each builder's slice narrow, and put the contract and the decisions it needs in its brief.
 - **CI's database job** starts the stack with `-x edge-runtime`.
 
 From Sprint 8: decisions 1 to 26 in `docs/sprints/sprint-8.md`. The ones a later sprint must know:
@@ -334,9 +330,38 @@ From Sprint 9: decisions 1 to 28 in `docs/sprints/sprint-9.md`. The ones a later
   The test harness takes `chat`, `chatOutbox` and `online`, and `FriendPhones` shares one chat.
 - **The local data:** Sprint 9's local-stack test leaves two chat events, one cancelled. Reset first, and run Sprint 8's local-stack test to get back Sam owning The Usuals with Jordan and Taylor.
 
+From Sprint 10: decisions 1 to 53 in `docs/sprints/sprint-10.md`. The ones a later sprint must know:
+
+- **Money writes go through server functions,** never directly: `add_expense` (the phone's id; a retry returns the first row), `update_expense`, `delete_expense`, `mark_paid`, `undo_mark_paid`, `send_balance_nudge`, `set_pay_links`. The reads `money_balances`, `balance_items`, `money_activity` and `expense_people` run as owner so someone who left is still named.
+- **Amounts are whole cents everywhere,** and every amount on screen goes through `MoneyWords` (`strings.amount`, `strings.amountWithCents`).
+- **Nothing is netted:** `mark_paid(person, direction)` marks every unpaid share one way between two people; Undo sends back the `paid_at` it returned.
+- **An event with unpaid shares can't be deleted** (`refuse_delete_while_owed`). Sprint 11's delete account must leave a person's shares on the books (the profile is scrubbed, not deleted).
+- **Pay links:** `profiles.venmo`, `cashapp`, `zelle`, read by group-mates; written only by `set_pay_links`. The fields are `PayLinksFields` (`lib/features/pay_links/`), for Sprint 11's Edit form. Whether someone was asked is `PayLinksAskStore` (`shared_preferences`); Sprint 11's sign out should clear it with the chat outbox.
+- **Balance nudges** are `nudges` kind `balance` with no event, once in 24 hours per pair (`NudgeTiming.onceIn`). Nudge in a list opens Owed to you (`MoneyNudgeLink`); only Owed to you's sends.
+- **A push's `data` can carry `expense_id` and `actor_id`** (`send-push` reads `actor_id` since Sprint 10). `PushKind.needsYou` decides whether the bell rings.
+- **Setup is three steps:** Your profile, Pay links (`/profile/pay-links`), Join or start (under it).
+- **New errors:** RD031 to RD038. The next free code is RD039.
+- **Shared from Sprint 10:** `BalanceRow`, `PayLinksCard`, `OfflineStrip`, `UnfoldingList`, `HeldUnfold`, `TileNameRoom`, `DateTileState.raised`, `AppTextField`'s `leading`, `AppTopBar.steps`' Skip, `NudgeButton`'s `opens`, `MoneyFace`. The test harness takes `money` (`FakeMoneyRepository`).
+- **Parallel reads:** waiting on two requests with a record's `.wait` throws a `ParallelWaitError`; unwrap it (`SupabaseMoneyRepository._both`) so the error's code is read.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 10 (Sprint 10's note):**
+  - the ten decisions made before the build (1 to 10);
+  - Nudge in a list opens Owed to you (50);
+  - Add expense in the event's More menu (44);
+  - Home's Balances shows up to three rows (41).
+- **Spec, data model (Sprint 10):** `app_config` gains `expense_amount_max_cents`, `expense_note_max_length`, `pay_link_max_length`; the notification kinds `expense_new`, `balance_paid`, `balance_nudge`; a payer left out of the split charges the leftover cents to nobody (13).
+- **Build notes, set 1:** Pay links is setup's step 2 of 3 for everyone until invite links (Sprint 13).
+- **Build notes, set 7:** change mode and Delete (24); the pay links sheet asked once per phone (27); "All square" only when nothing is owed either way (31); the captions by the links given (34).
+- **Design system, from Sprint 10:**
+  - no board draws the payer's Expense screen before anyone pays (21), change mode (24), Settle up's nothing-left state (33), a past event's unpaid costs (46), or the member profile offline;
+  - `MvpInbox`'s nudge row names an event a nudge doesn't have;
+  - `MvpMoney` mixes link and non-link Activity rows; the ListRow README's one-line rule against Settle up's wrapping rows (39);
+  - Motion 16's plain-ease fade has no curve token;
+  - the sheets' close buttons, which the boards leave off (28).
 
 - **Sprint plan, Sprint 8, and build notes set 6 (Caleb, Dec 2):** birthdays in the next 30 days show on the Events tab's Upcoming, and Home's birthday row shows only within 30 days. Crew keeps the next three.
 - **Sprint plan, Sprint 9 (Sprint 9's note):**

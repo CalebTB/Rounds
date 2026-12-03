@@ -21,6 +21,8 @@ import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_inbox_repository.dart';
+import '../../support/fake_money_repository.dart';
+import '../../support/fake_online_status.dart';
 import '../../support/fake_time_zone.dart';
 
 final sam = testPeople[0];
@@ -126,6 +128,10 @@ class InboxWorld {
       zone: zone,
     );
     inbox = FakeInboxRepository(items: items, clock: clock);
+    money = FakeMoneyRepository(
+      me: () => auth.current?.id,
+      now: () => clock.now().toUtc(),
+    );
   }
 
   final FakeAuth auth;
@@ -134,6 +140,12 @@ class InboxWorld {
   late final String groupId;
   late final FakeEventsRepository events;
   late final FakeInboxRepository inbox;
+
+  /// Costs and shares (Sprint 10): what you still owe decides a Pay.
+  late final FakeMoneyRepository money;
+
+  /// The phone's connection: online unless a test says.
+  final online = FakeOnlineStatus();
   final pushes = FakePushes();
 
   /// Pumps the app on [phone] at [textScale], the phone in [timeZone].
@@ -149,6 +161,8 @@ class InboxWorld {
     crew: crew,
     events: events,
     inbox: inbox,
+    money: money,
+    online: online,
     pushMessages: pushes,
     clock: clock,
     timeZone: timeZone,

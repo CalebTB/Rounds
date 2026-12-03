@@ -92,6 +92,1280 @@
   "@tabCrew": {
     "description": "Tab bar label, and the Crew tab's large title."
   },
+  "tabMoney": "Money",
+  "@tabMoney": {
+    "description": "The fourth tab's label (MvpMoney's tab bar; Sprint 10)."
+  },
+  "moneyAmountWhole": "{amount}",
+  "@moneyAmountWhole": {
+    "description": "An amount of whole dollars, with no cents: \"$18\" (MvpMoney's rows and totals). Read through MoneyWords.amount, never on its own.",
+    "placeholders": {
+      "amount": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "name": "USD",
+          "symbol": "$",
+          "decimalDigits": 0
+        }
+      }
+    }
+  },
+  "moneyAmountCents": "{amount}",
+  "@moneyAmountCents": {
+    "description": "An amount with its cents: \"$96.00\", \"$12.50\" (MvpExpense's total and each share, Add expense's amount, and any amount with cents). Read through MoneyWords.",
+    "placeholders": {
+      "amount": {
+        "type": "double",
+        "format": "currency",
+        "optionalParameters": {
+          "name": "USD",
+          "symbol": "$",
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
+  "homeBalancesHeading": "Balances",
+  "@homeBalancesHeading": {
+    "description": "Home: the heading over what you owe and are owed, under Coming up (MvpHome). Sprint 10."
+  },
+  "homeBalancesSettleUp": "Settle up",
+  "@homeBalancesSettleUp": {
+    "description": "Home: Balances' link to the Money tab, at the end of its heading (MvpHome). Sprint 10."
+  },
+  "homeBalancesRowYouOwe": "You owe {name}",
+  "@homeBalancesRowYouOwe": {
+    "description": "Home's Balances and a member's Between you two: the title of a row of someone you owe (MvpHome, MvpMember: “You owe Jordan”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "homeBalancesRowOwesYou": "{name} owes you",
+  "@homeBalancesRowOwesYou": {
+    "description": "Home's Balances and a member's Between you two: the title of a row of someone who owes you (MvpHome: “Sam owes you”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "memberMoneyPayHeading": "Pay {name}",
+  "@memberMoneyPayHeading": {
+    "description": "A member's profile: the overline over their pay links (MvpMember: “Pay Jordan”; MvpMemberNoPay). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "memberMoneyBetweenHeading": "Between you two",
+  "@memberMoneyBetweenHeading": {
+    "description": "A member's profile: the overline over what you owe each other (MvpMember, MvpMemberNoPay). Sprint 10."
+  },
+  "memberMoneySquareTitle": "All square",
+  "@memberMoneySquareTitle": {
+    "description": "A member's profile: Between you two's one row when nothing is owed either way (MvpMemberNoPay). Sprint 10."
+  },
+  "memberMoneySquareMessage": "Nothing owed either way.",
+  "@memberMoneySquareMessage": {
+    "description": "A member's profile: the line under “All square” (MvpMemberNoPay). Sprint 10."
+  },
+  "moneyTabAddExpense": "Add expense",
+  "@moneyTabAddExpense": {
+    "description": "Money tab: what a screen reader hears for the “+” in the top bar (MvpMoney, aria-label). Opens Add expense."
+  },
+  "moneyTabYouOweTotal": "You owe",
+  "@moneyTabYouOweTotal": {
+    "description": "Money tab: the words under the left total, everything you owe (MvpMoney)."
+  },
+  "moneyTabOwedTotal": "You’re owed",
+  "@moneyTabOwedTotal": {
+    "description": "Money tab: the words under the right total, everything owed to you (MvpMoney)."
+  },
+  "moneyTabYouOweHeading": "You owe",
+  "@moneyTabYouOweHeading": {
+    "description": "Money tab: the label over the rows of people you owe (MvpMoney). Shown in capitals."
+  },
+  "moneyTabOwedHeading": "Owed to you",
+  "@moneyTabOwedHeading": {
+    "description": "Money tab: the label over the rows of people who owe you (MvpMoney). Shown in capitals."
+  },
+  "moneyTabActivityHeading": "Activity",
+  "@moneyTabActivityHeading": {
+    "description": "Money tab: the heading over every cost you're in, newest first (MvpMoney)."
+  },
+  "moneyTabEventsJoin": "{before}, {next}",
+  "@moneyTabEventsJoin": {
+    "description": "Money tab: a balance row's second line when its costs are on more than one event, joining one more title on (Motion 16: “Pizza night, Friendsgiving”).",
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "Pizza night"
+      },
+      "next": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "moneyTabPay": "Pay",
+  "@moneyTabPay": {
+    "description": "Money tab and Home's Balances: the coral button on a row of someone you owe (MvpMoney). Opens Settle up. Off while offline."
+  },
+  "moneyTabRowYouOwe": "You owe {name} {amount}",
+  "@moneyTabRowYouOwe": {
+    "description": "What a screen reader hears for a row of someone you owe (MvpMoney): the row opens Settle up.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "moneyTabRowOwesYou": "{name} owes you {amount}",
+  "@moneyTabRowOwesYou": {
+    "description": "What a screen reader hears for a row of someone who owes you (MvpMoney): the row opens Owed to you.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "moneyTabNudgeSettled": "{name} doesn’t owe you anything now",
+  "@moneyTabNudgeSettled": {
+    "description": "The toast when the server refused a balance nudge because the person owes you nothing any more (RD017): the list is read again. No board words it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "moneyTabActivityDetail": "{event} · {amount}",
+  "@moneyTabActivityDetail": {
+    "description": "Money tab: an Activity row's second line, the cost's event and its whole amount (MvpMoney: “Friendsgiving · $96”).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "moneyTabActivityPaid": "Paid",
+  "@moneyTabActivityPaid": {
+    "description": "Money tab: the chip on a cost with nothing left owed between you and it (MvpMoney)."
+  },
+  "moneyTabActivityOwes": "{name} owes {amount}",
+  "@moneyTabActivityOwes": {
+    "description": "Money tab: the chip on a cost you paid that one person still owes you on (MvpMoney: “Sam owes $12”).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "moneyTabActivityOweCount": "{count} owe {amount}",
+  "@moneyTabActivityOweCount": {
+    "description": "Money tab: the chip on a cost you paid that several people still owe you on, with what they owe together (Motion 16: “4 owe $64”).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$64"
+      }
+    }
+  },
+  "moneyTabActivityYouOwe": "You owe {amount}",
+  "@moneyTabActivityYouOwe": {
+    "description": "Money tab: the chip on a cost someone else paid that you still owe your share of (MvpMoney: “You owe $18”).",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "moneyTabSquareTitle": "All square",
+  "@moneyTabSquareTitle": {
+    "description": "Money tab, all square: the card's heading when there are costs but nobody owes anybody (MvpMoneySquare, Motion 6)."
+  },
+  "moneyTabSquareMessage": "Nobody owes anybody.",
+  "@moneyTabSquareMessage": {
+    "description": "Money tab, all square: the card's line (MvpMoneySquare)."
+  },
+  "moneyTabEmptyTitle": "No costs yet",
+  "@moneyTabEmptyTitle": {
+    "description": "Money tab, no costs yet: the empty state's heading (MvpMoneyEmpty)."
+  },
+  "moneyTabEmptyMessage": "Paid for something at an event? Add it and {appName} splits it evenly between everyone going.",
+  "@moneyTabEmptyMessage": {
+    "description": "Money tab, no costs yet: the empty state's line (MvpMoneyEmpty).",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "moneyTabEmptyAction": "Add an expense",
+  "@moneyTabEmptyAction": {
+    "description": "Money tab, no costs yet: the empty state's button (MvpMoneyEmpty). Opens Add expense."
+  },
+  "moneyTabLoadFailedTitle": "Couldn’t load your money",
+  "@moneyTabLoadFailedTitle": {
+    "description": "Money tab: the error state when the first load fails. No board draws it; worded as Crew's."
+  },
+  "moneyTabLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@moneyTabLoadFailedMessage": {
+    "description": "Money tab: the error state's line, as Crew's."
+  },
+  "expenseScreenDetail": "{event} · {name} paid",
+  "@expenseScreenDetail": {
+    "description": "Expense screen: the line under the cost's name, its event and who paid (MvpExpense: “Friendsgiving · Jordan paid”).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "expenseScreenDetailYou": "{event} · You paid",
+  "@expenseScreenDetailYou": {
+    "description": "Expense screen, when you paid: the line under the cost's name (MvpExpenseMine: “Pizza night · You paid”).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Pizza night"
+      }
+    }
+  },
+  "expenseScreenSplit": "Split evenly between {count} · {each} each",
+  "@expenseScreenSplit": {
+    "description": "Expense screen: the line under the amount (MvpExpense: “Split evenly between 6 · $16.00 each”).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      },
+      "each": {
+        "type": "String",
+        "example": "$16.00"
+      }
+    }
+  },
+  "expenseScreenWhosIn": "Who’s in",
+  "@expenseScreenWhosIn": {
+    "description": "Expense screen: the label over everyone in the cost (MvpExpense). Shown in capitals."
+  },
+  "expenseScreenYou": "You",
+  "@expenseScreenYou": {
+    "description": "Expense screen: your own row's name (MvpExpense)."
+  },
+  "expenseScreenPaidForIt": "Paid for it",
+  "@expenseScreenPaidForIt": {
+    "description": "Expense screen: the chip on the payer's row (MvpExpense)."
+  },
+  "expenseScreenPaid": "Paid",
+  "@expenseScreenPaid": {
+    "description": "Expense screen: the chip on the row of someone who has paid their share (MvpExpense)."
+  },
+  "expenseScreenOwes": "Owes {amount}",
+  "@expenseScreenOwes": {
+    "description": "Expense screen: what someone still owes on this cost (MvpExpense: “Owes $16”).",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$16"
+      }
+    }
+  },
+  "expenseScreenOnlyPayer": "Only {name} can change this expense, and only until someone pays their share.",
+  "@expenseScreenOnlyPayer": {
+    "description": "Expense screen, someone else paid: the line under the list (MvpExpense).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "expenseScreenOnlyYou": "Only you can change this expense, and only until someone pays their share.",
+  "@expenseScreenOnlyYou": {
+    "description": "Expense screen, you paid and nobody has paid you yet: the line under the list. No board draws it; worded as MvpExpense's (Sprint 10 decision)."
+  },
+  "expenseScreenLocked": "{count, plural, =1{One friend has paid, so this expense can’t be changed or deleted any more.} =2{Two friends have paid, so this expense can’t be changed or deleted any more.} other{{count} friends have paid, so this expense can’t be changed or deleted any more.}}",
+  "@expenseScreenLocked": {
+    "description": "Expense screen, you paid and someone has paid you: the line under the list (MvpExpenseMine: “Two friends have paid, …”).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "expenseScreenEdit": "Edit expense",
+  "@expenseScreenEdit": {
+    "description": "Expense screen, you paid and nobody has paid you yet: what a screen reader hears for the pencil in the top bar, which opens the form to change or delete it. No board draws it (Sprint 10 decision)."
+  },
+  "expenseScreenLoadFailedTitle": "Couldn’t load this expense",
+  "@expenseScreenLoadFailedTitle": {
+    "description": "Expense screen: the error state when the first load fails. No board draws it; worded as the event page's."
+  },
+  "expenseScreenLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@expenseScreenLoadFailedMessage": {
+    "description": "Expense screen: the error state's line, as the event page's."
+  },
+  "expenseScreenNotFoundTitle": "Couldn’t find this expense",
+  "@expenseScreenNotFoundTitle": {
+    "description": "Expense screen: the state for a cost that was deleted or that you can't see any more. Trying again can't help, so it offers the way back (ErrorState README). No board draws it."
+  },
+  "expenseScreenNotFoundMessage": "It may have been deleted, or be for a group you’re not in any more.",
+  "@expenseScreenNotFoundMessage": {
+    "description": "Expense screen: the not found state's line."
+  },
+  "expenseScreenBackOwed": "Owed to you",
+  "@expenseScreenBackOwed": {
+    "description": "Expense screen: its back button, opened from Owed to you's list of what someone owes you."
+  },
+  "expenseScreenNotFoundBack": "Back to {screen}",
+  "@expenseScreenNotFoundBack": {
+    "description": "Expense screen: the not found state's button, back to where it was opened from: Money, Home, Owed to you, or the event page.",
+    "placeholders": {
+      "screen": {
+        "type": "String",
+        "example": "Money"
+      }
+    }
+  },
+  "settleYouOwe": "You owe {name}",
+  "@settleYouOwe": {
+    "description": "Settle up: the line under the person's circle, over the amount (MvpSettle: “You owe Jordan”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settleItemLine": "{count, plural, =1{{event} · {total}} other{{event} · {total} split {count} ways}}",
+  "@settleItemLine": {
+    "description": "Settle up and Owed to you: a share's second line, the event, the whole cost and how many it is split between (MvpSettle: “Cabin weekend · $108 split 6 ways”; MvpOwed). {total} is written through MoneyWords. A cost split one way has no “split”. Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      },
+      "event": {
+        "type": "String",
+        "example": "Cabin weekend"
+      },
+      "total": {
+        "type": "String",
+        "example": "$108"
+      }
+    }
+  },
+  "settlePayWith": "Pay {name} with",
+  "@settlePayWith": {
+    "description": "Settle up: the heading over the pay-link rows (MvpSettle: “Pay Jordan with”). Shown uppercase. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePayVenmo": "Venmo",
+  "@settlePayVenmo": {
+    "description": "The pay-link row's name for Venmo (MvpSettle). Sprint 10."
+  },
+  "settlePayCashApp": "Cash App",
+  "@settlePayCashApp": {
+    "description": "The pay-link row's name for Cash App (MvpSettle). Sprint 10."
+  },
+  "settlePayZelle": "Zelle",
+  "@settlePayZelle": {
+    "description": "The pay-link row's name for Zelle (MvpSettle). Sprint 10."
+  },
+  "settlePayVenmoMark": "V",
+  "@settlePayVenmoMark": {
+    "description": "The letter on Venmo's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10."
+  },
+  "settlePayCashAppMark": "$",
+  "@settlePayCashAppMark": {
+    "description": "The sign on Cash App's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10."
+  },
+  "settlePayZelleMark": "Z",
+  "@settlePayZelleMark": {
+    "description": "The letter on Zelle's tile, beside its row (MvpSettle). Screen readers skip it. Sprint 10."
+  },
+  "settlePayOpen": "Open",
+  "@settlePayOpen": {
+    "description": "The small button on a Venmo or Cash App row: opens it with the person and amount filled in (MvpSettle). Sprint 10."
+  },
+  "settlePayCopy": "Copy",
+  "@settlePayCopy": {
+    "description": "The small button on the Zelle row: copies the handle (MvpSettle). Sprint 10."
+  },
+  "settlePayOpenFailed": "Couldn’t open {payApp}. Try again.",
+  "@settlePayOpenFailed": {
+    "description": "The problem toast when the phone couldn't open a Venmo or Cash App link; Retry opens it again. No board words it. Sprint 10.",
+    "placeholders": {
+      "payApp": {
+        "type": "String",
+        "example": "Venmo"
+      }
+    }
+  },
+  "settleNoPayLinks": "No pay links yet",
+  "@settleNoPayLinks": {
+    "description": "The one line in place of the pay-link rows when the person gave none (MvpMemberNoPay). Sprint 10."
+  },
+  "settleNoPayLinksDetail": "{name} can add them in their profile.",
+  "@settleNoPayLinksDetail": {
+    "description": "Under “No pay links yet” (MvpMemberNoPay: “Alex can add them in their profile.”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "settleZelleCopied": "Copied. Send {name} {amount} from your bank app.",
+  "@settleZelleCopied": {
+    "description": "The toast once Zelle's handle is copied on Settle up (MvpSettleZelle). {amount} is written through MoneyWords. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "settleZelleCopiedPlain": "Copied",
+  "@settleZelleCopiedPlain": {
+    "description": "The toast once Zelle's handle is copied where no amount is owed, as on a member's profile. No board words it. Sprint 10."
+  },
+  "settleMarkPaid": "Mark as paid",
+  "@settleMarkPaid": {
+    "description": "Settle up's and Owed to you's button that marks every unpaid share on that side paid (MvpSettle, MvpOwed). Sprint 10."
+  },
+  "settleMarkingPaid": "Marking as paid",
+  "@settleMarkingPaid": {
+    "description": "Mark as paid while it works, once it is slow, with the loader (Motion 6 · Mark as paid: “The button takes the loader if it's slow”). Sprint 10."
+  },
+  "settleCaptionBoth": "Venmo and Cash App open with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.",
+  "@settleCaptionBoth": {
+    "description": "Settle up: the line under Mark as paid when the person gave Venmo and Cash App (MvpSettle). {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settleCaptionOne": "{payApp} opens with {amount} filled in. Come back and mark it paid so {name} knows. {app} never touches the money.",
+  "@settleCaptionOne": {
+    "description": "Settle up: the line under Mark as paid when the person gave only one of Venmo and Cash App; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "payApp": {
+        "type": "String",
+        "example": "Venmo"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settleCaptionZelle": "Copy {name}’s Zelle and send {amount} from your bank app. Come back and mark it paid so {name} knows. {app} never touches the money.",
+  "@settleCaptionZelle": {
+    "description": "Settle up: the line under Mark as paid when the person gave only Zelle, which has Copy rather than Open (MvpSettleZelle's \"Send Jordan $18 from your bank app\"). {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settleCaptionNone": "Pay {name} your own way, then mark it paid so they know. {app} never touches the money.",
+  "@settleCaptionNone": {
+    "description": "Settle up: the line under Mark as paid when the person gave no pay links at all; MvpSettle words it for both. {app} is the app's name, from the app config. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "settlePaidTitle": "You and {name} are all square",
+  "@settlePaidTitle": {
+    "description": "The Paid state's heading once nothing is owed either way (MvpSettlePaid), from Settle up or Owed to you. Also when nothing was left to mark. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePaidStillOwedTitle": "You don’t owe {name} anything now",
+  "@settlePaidStillOwedTitle": {
+    "description": "The Paid state's heading from Settle up when they still owe you on another cost, so the two aren't all square. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePaidLine": "{amount} for {events}, marked paid just now. {name} has been told.",
+  "@settlePaidLine": {
+    "description": "Settle up's Paid state, under the heading (MvpSettlePaid: “$18 for Cabin weekend, marked paid just now. Jordan has been told.”). {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      },
+      "events": {
+        "type": "String",
+        "example": "Cabin weekend"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settlePaidEventsTwo": "{first} and {second}",
+  "@settlePaidEventsTwo": {
+    "description": "Two events in the Paid line: “Cabin weekend and Pizza night”. Sprint 10.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Cabin weekend"
+      },
+      "second": {
+        "type": "String",
+        "example": "Pizza night"
+      }
+    }
+  },
+  "settlePaidEventsMore": "{count} events",
+  "@settlePaidEventsMore": {
+    "description": "Three events or more in the Paid line: “$40 for 3 events”. Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "settlePaidTickLabel": "Done",
+  "@settlePaidTickLabel": {
+    "description": "The Paid state's mint tick, as a screen reader hears it (Motion 6 · Settle up, the tick's aria-label). Sprint 10."
+  },
+  "settleDone": "Done",
+  "@settleDone": {
+    "description": "The Paid state's main button: back to where Settle up was opened from (MvpSettlePaid). Sprint 10."
+  },
+  "settleUndo": "Undo",
+  "@settleUndo": {
+    "description": "The Paid state's second button: puts the shares back as they were (MvpSettlePaid). Sprint 10."
+  },
+  "settleUndoing": "Undoing",
+  "@settleUndoing": {
+    "description": "Undo while it works, once it is slow, with the loader. No board words it. Sprint 10."
+  },
+  "settleNothingLine": "Nothing left to pay {name}. It was marked paid already.",
+  "@settleNothingLine": {
+    "description": "Settle up when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "settleMarkFailed": "Couldn’t mark it paid. Check your connection and try again.",
+  "@settleMarkFailed": {
+    "description": "The problem toast when Mark as paid didn't get through; Retry marks it again. No board words it. Sprint 10."
+  },
+  "settleUndoFailed": "Couldn’t undo. Check your connection and try again.",
+  "@settleUndoFailed": {
+    "description": "The problem toast when Undo didn't get through; Retry undoes it again. No board words it. Sprint 10."
+  },
+  "settleOfflineDetail": "Pay when you’re back",
+  "@settleOfflineDetail": {
+    "description": "Settle up's one-line offline banner, at its end: Open, Copy and Mark as paid are off (Caleb, Dec 1). Sprint 10."
+  },
+  "settleLoadFailedTitle": "Couldn’t load what you owe",
+  "@settleLoadFailedTitle": {
+    "description": "Settle up's error state heading when its first load failed. Sprint 10."
+  },
+  "settleLoadFailedMessage": "Check your connection and try again.",
+  "@settleLoadFailedMessage": {
+    "description": "Settle up's and Owed to you's error state line. Sprint 10."
+  },
+  "settlePayNoteJoin": "{first}, {rest}",
+  "@settlePayNoteJoin": {
+    "description": "The note sent with a Venmo link when it pays several costs at once: each cost's note, in turn (“Cabin + groceries, Pizza”). Sprint 10.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Cabin + groceries"
+      },
+      "rest": {
+        "type": "String",
+        "example": "Pizza"
+      }
+    }
+  },
+  "owedOwesYou": "{name} owes you",
+  "@owedOwesYou": {
+    "description": "Owed to you: the line under the person's circle, over the amount (MvpOwed: “Sam owes you”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedNudge": "Nudge {name}",
+  "@owedNudge": {
+    "description": "Owed to you's wide Nudge (MvpOwed: “Nudge Sam”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedNudging": "Nudging {name}",
+  "@owedNudging": {
+    "description": "The wide Nudge while it sends, with the loader. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedNudgedToday": "Nudged today",
+  "@owedNudgedToday": {
+    "description": "The wide Nudge once sent, quiet and disabled for a day (MvpOwedNudged). Sprint 10."
+  },
+  "owedNudgeSent": "Nudge sent to {name}",
+  "@owedNudgeSent": {
+    "description": "The toast once a nudge landed (MvpOwedNudged: “Nudge sent to Sam”). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedCaption": "A nudge sends {name} one reminder. You can nudge again tomorrow. Mark it paid if {name} already paid you.",
+  "@owedCaption": {
+    "description": "Owed to you: the line under its buttons (MvpOwed, MvpOwedNudged). Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedPaidTitleStillOwed": "{name} doesn’t owe you anything now",
+  "@owedPaidTitleStillOwed": {
+    "description": "The Paid state's heading from Owed to you when you still owe them on another cost, so the two aren't all square. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "owedPaidLine": "{amount} from {name} for {events}, marked paid just now. {name} has been told.",
+  "@owedPaidLine": {
+    "description": "Owed to you's Paid state, under the heading: MvpSettlePaid's line, worded for what they owed you. {events} is one event, two (settlePaidEventsTwo) or a count (settlePaidEventsMore). Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      },
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "events": {
+        "type": "String",
+        "example": "Pizza night"
+      }
+    }
+  },
+  "owedNothingLine": "Nothing left for {name} to pay you. It was marked paid already.",
+  "@owedNothingLine": {
+    "description": "Owed to you when nothing is owed any more, paid on another phone or marked by the other side: the line under the heading. No board words it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "memberMoneyOfflineDetail": "Pay when you’re back",
+  "@memberMoneyOfflineDetail": {
+    "description": "A member's profile: its one-line offline banner, at its end, while Open, Copy, Pay and Nudge are off, as Settle up's says. Sprint 10."
+  },
+  "owedOfflineDetail": "Nudge when you’re back",
+  "@owedOfflineDetail": {
+    "description": "Owed to you's one-line offline banner, at its end: Nudge and Mark as paid are off (Caleb, Dec 1). Sprint 10."
+  },
+  "owedLoadFailedTitle": "Couldn’t load what you’re owed",
+  "@owedLoadFailedTitle": {
+    "description": "Owed to you's error state heading when its first load failed. Sprint 10."
+  },
+  "costsCardTitle": "Costs",
+  "@costsCardTitle": {
+    "description": "The event page's Costs card: its heading (MvpEvent, MvpEventCancelled). The card shows only while the event has a cost. Sprint 10."
+  },
+  "costsCardLine": "{note} {amount} · your share {share}",
+  "@costsCardLine": {
+    "description": "The event page's Costs card: one cost you're in, on one line ending in \"…\" (MvpEvent: \"Groceries $96 · your share $16\"). {amount} and {share} are written through MoneyWords.amount. With several costs, one line each, newest first. Sprint 10.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "share": {
+        "type": "String",
+        "example": "$16"
+      }
+    }
+  },
+  "costsCardLineNotIn": "{note} {amount}",
+  "@costsCardLineNotIn": {
+    "description": "The event page's Costs card: one cost you aren't in, so it has no share of yours: what it was for and the whole cost. No board draws it. Sprint 10.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "costsMenuAddExpense": "Add expense",
+  "@costsMenuAddExpense": {
+    "description": "The event's More menu, the host's and a member's: the tile that opens Add expense with the event filled in (build notes, set 7: \"Opened from an event, the event is already filled in\"). No board draws it there; never on a cancelled event or an open poll. Sprint 10."
+  },
+  "costsPastSpent": "spent",
+  "@costsPastSpent": {
+    "description": "A past event's second stat, under the sum of its costs (MvpEventPast: \"$64\" over \"spent\"). Shows only when it has a cost. Sprint 10."
+  },
+  "costsSettled": "Settled",
+  "@costsSettled": {
+    "description": "A past event once every share of its costs is paid: the third stat's figure, and the chip on each settled cost (MvpEventPast). Sprint 10."
+  },
+  "costsPastAllPaidBack": "all paid back",
+  "@costsPastAllPaidBack": {
+    "description": "A past event's third stat, under \"Settled\" (MvpEventPast). Sprint 10."
+  },
+  "costsPastStillOwed": "still owed",
+  "@costsPastStillOwed": {
+    "description": "A past event's third stat while a share is unpaid, under what is still owed on its costs (\"$16\"). MvpEventPast draws only the settled stat. Sprint 10."
+  },
+  "costsPastPaidBy": "{name} paid {amount} · {each} each",
+  "@costsPastPaidBy": {
+    "description": "A past event's cost, under what it was for (MvpEventPast: \"Sam paid $64 · $8 each\"). {amount} and {each} are written through MoneyWords.amount; {each} is everyone's share but the payer's. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$64"
+      },
+      "each": {
+        "type": "String",
+        "example": "$8"
+      }
+    }
+  },
+  "costsPastYouPaid": "You paid {amount} · {each} each",
+  "@costsPastYouPaid": {
+    "description": "A past event's cost you paid, under what it was for: as \"Sam paid $64 · $8 each\" (MvpEventPast), said to you. Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$64"
+      },
+      "each": {
+        "type": "String",
+        "example": "$8"
+      }
+    }
+  },
+  "costsSomeone": "Someone",
+  "@costsSomeone": {
+    "description": "A past event's cost whose payer has left the group, so their name can't be read: \"Someone paid $64 · $8 each\". Sprint 10."
+  },
+  "inboxPay": "Pay",
+  "@inboxPay": {
+    "description": "Notifications: the button on a balance nudge's row (MvpInbox: \"Jordan nudged you about $18 for Cabin weekend.\" with Pay), and on a new cost's, while you still owe its payer. It opens Settle up with them, and is off while offline. Sprint 10."
+  },
+  "expenseFormNewTitle": "Add expense",
+  "@expenseFormNewTitle": {
+    "description": "Add expense: the title in the form top bar (MvpExpenseNew), Sprint 10."
+  },
+  "expenseFormChangeTitle": "Change expense",
+  "@expenseFormChangeTitle": {
+    "description": "Change an expense, from its payer's Expense screen: the title in the form top bar, Sprint 10. No board draws this mode; it is Add expense's form filled in."
+  },
+  "expenseFormYouPaid": "You paid",
+  "@expenseFormYouPaid": {
+    "description": "Add expense: the overline over the amount (MvpExpenseNew: YOU PAID). Shown in upper case, Sprint 10."
+  },
+  "expenseFormAmountLabel": "Amount you paid",
+  "@expenseFormAmountLabel": {
+    "description": "Add expense: what a screen reader calls the amount, which opens the phone's own number keyboard (Motion 16's aria-label), Sprint 10."
+  },
+  "expenseFormAmountTyping": "${amount}",
+  "@expenseFormAmountTyping": {
+    "description": "Add expense: the amount while it is typed, as typed, with the dollar sign (Motion 16: $96, $12.5). Once the keyboard goes it reads as an amount with its cents, through MoneyWords, Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormNoteLabel": "What was it for?",
+  "@expenseFormNoteLabel": {
+    "description": "Add expense: the label inside the note field (MvpExpenseNew), capped by expense_note_max_length, Sprint 10."
+  },
+  "expenseFormEventLabel": "Event",
+  "@expenseFormEventLabel": {
+    "description": "Add expense: the event row's title (MvpExpenseNew). It opens the Which event? sheet, Sprint 10."
+  },
+  "expenseFormPickAnEvent": "Pick an event",
+  "@expenseFormPickAnEvent": {
+    "description": "Add expense: the event row's value until one is picked (MvpExpenseNewEmpty), Sprint 10."
+  },
+  "expenseFormSplitHeading": "Split evenly between",
+  "@expenseFormSplitHeading": {
+    "description": "Add expense: the overline over the people tiles (MvpExpenseNew: SPLIT EVENLY BETWEEN). Shown in upper case, Sprint 10."
+  },
+  "expenseFormSplitGroupLabel": "Who is in on this cost",
+  "@expenseFormSplitGroupLabel": {
+    "description": "Add expense: what a screen reader calls the people tiles together (MvpExpenseNew's aria-label), Sprint 10."
+  },
+  "expenseFormPickEventFirst": "Pick the event first. The cost is split between the members who are going, and you can leave anyone out.",
+  "@expenseFormPickEventFirst": {
+    "description": "Add expense: the line in place of the people tiles until an event is picked (MvpExpenseNewEmpty), Sprint 10."
+  },
+  "expenseFormYou": "You",
+  "@expenseFormYou": {
+    "description": "Add expense: the signed-in person's own tile among the people (MvpExpenseNew: You), Sprint 10."
+  },
+  "expenseFormEach": "{amount} each",
+  "@expenseFormEach": {
+    "description": "Add expense: the share each person in owes, in callout-strong (MvpExpenseNew: $16.00 each). The amount comes through MoneyWords, Sprint 10.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormPeopleCount": "{count, plural, =1{· 1 person} other{· {count} people}}",
+  "@expenseFormPeopleCount": {
+    "description": "Add expense: after the share, how many it is split between, in text-muted (MvpExpenseNew: · 6 people), Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormPickSomeone": "Pick at least one person",
+  "@expenseFormPickSomeone": {
+    "description": "Add expense: the share line with nobody picked (Motion 16), Sprint 10."
+  },
+  "expenseFormAddAnAmount": "Add an amount",
+  "@expenseFormAddAnAmount": {
+    "description": "Add expense: the share line with people picked and no amount yet (Motion 16), Sprint 10."
+  },
+  "expenseFormAdd": "Add expense",
+  "@expenseFormAdd": {
+    "description": "Add expense: the main button (MvpExpenseNew), Sprint 10."
+  },
+  "expenseFormAdding": "Adding expense",
+  "@expenseFormAdding": {
+    "description": "Add expense: the main button while the cost is added, beside the loader (Motion 16), Sprint 10."
+  },
+  "expenseFormAddHint": "Add an amount, what it was for and the event.",
+  "@expenseFormAddHint": {
+    "description": "Add expense: the line under the button while it can't be pressed (MvpExpenseNewEmpty), Sprint 10."
+  },
+  "expenseFormAddNote": "Everyone else owes you their share. They’re told right away.",
+  "@expenseFormAddNote": {
+    "description": "Add expense: the line under the button once it can be pressed (MvpExpenseNew), Sprint 10."
+  },
+  "expenseFormSomeoneElseHint": "Pick at least one friend to split it with.",
+  "@expenseFormSomeoneElseHint": {
+    "description": "Add expense: the line under the button when only the payer is in, which the server refuses, Sprint 10. No board draws it."
+  },
+  "expenseFormSave": "Save changes",
+  "@expenseFormSave": {
+    "description": "Change an expense: the main button, Sprint 10. No board draws this mode."
+  },
+  "expenseFormSaving": "Saving",
+  "@expenseFormSaving": {
+    "description": "Change an expense: the main button while it saves, beside the loader, Sprint 10."
+  },
+  "expenseFormSaveNote": "Everyone’s share is worked out again. Nobody is told.",
+  "@expenseFormSaveNote": {
+    "description": "Change an expense: the line under the button once it can be pressed, Sprint 10. No board draws this mode."
+  },
+  "expenseFormAddFailed": "Couldn’t add the expense.",
+  "@expenseFormAddFailed": {
+    "description": "Add expense: the problem toast when the cost didn't get through, with Retry, above the button. Everything typed stays, Sprint 10."
+  },
+  "expenseFormSaveFailed": "Couldn’t save your changes.",
+  "@expenseFormSaveFailed": {
+    "description": "Change an expense: the problem toast when the change didn't get through, with Retry, above the button, Sprint 10."
+  },
+  "expenseFormEventClosed": "This event can’t take costs now. Pick another.",
+  "@expenseFormEventClosed": {
+    "description": "Add expense: the problem toast when the server says the event was cancelled, or is an open poll, since it was picked, Sprint 10. Its Retry sends again."
+  },
+  "expenseFormLoadingLabel": "Loading the form",
+  "@expenseFormLoadingLabel": {
+    "description": "Add expense and Change an expense: what a screen reader hears once while the form's skeleton shows, Sprint 10."
+  },
+  "expenseFormLoadFailedTitle": "Couldn’t load the form",
+  "@expenseFormLoadFailedTitle": {
+    "description": "Add expense and Change an expense: the error state's title when the group, the event or the cost couldn't be read, Sprint 10."
+  },
+  "expenseFormLoadFailedMessage": "Check your connection and try again.",
+  "@expenseFormLoadFailedMessage": {
+    "description": "Add expense and Change an expense: the error state's line, above Try again, Sprint 10."
+  },
+  "expenseFormAlreadyPaid": "Someone paid their share, so this expense can’t be changed.",
+  "@expenseFormAlreadyPaid": {
+    "description": "Change an expense: the problem toast on the screen under the form once it closes because someone paid meanwhile (RD034), Sprint 10."
+  },
+  "expenseFormGone": "This expense was deleted.",
+  "@expenseFormGone": {
+    "description": "Change an expense: the problem toast on the screen under the form once it closes because the cost is gone, Sprint 10."
+  },
+  "expenseFormNotYours": "Only the person who paid can change this expense.",
+  "@expenseFormNotYours": {
+    "description": "Change an expense: the problem toast on the screen under the form once it closes because it isn't the signed-in person's cost, Sprint 10."
+  },
+  "expenseFormDelete": "Delete expense",
+  "@expenseFormDelete": {
+    "description": "Change an expense: the danger row at the bottom of the form, as Edit event ends in Cancel event, Sprint 10. No board draws it."
+  },
+  "expenseFormDeleteTitle": "Delete this expense?",
+  "@expenseFormDeleteTitle": {
+    "description": "Change an expense: the title of the sheet Delete expense opens, Sprint 10. No board draws it; it is the house's ask-first sheet."
+  },
+  "expenseFormDeleteNote": "Everyone’s share goes with it. This can’t be undone.",
+  "@expenseFormDeleteNote": {
+    "description": "Change an expense: the delete sheet's line, above its buttons, Sprint 10."
+  },
+  "expenseFormDeleteConfirm": "Delete",
+  "@expenseFormDeleteConfirm": {
+    "description": "Change an expense: the delete sheet's danger button, Sprint 10."
+  },
+  "expenseFormDeleteKeep": "Keep it",
+  "@expenseFormDeleteKeep": {
+    "description": "Change an expense: the delete sheet's ghost button, which leaves the cost as it is, Sprint 10."
+  },
+  "expenseFormDeleting": "Deleting",
+  "@expenseFormDeleting": {
+    "description": "Change an expense: the main button's place while the cost is deleted, beside the loader, Sprint 10."
+  },
+  "expenseFormDeleteFailed": "Couldn’t delete the expense.",
+  "@expenseFormDeleteFailed": {
+    "description": "Change an expense: the problem toast when the delete didn't get through, with Retry, above the button, Sprint 10."
+  },
+  "expenseFormDeleted": "Expense deleted",
+  "@expenseFormDeleted": {
+    "description": "Change an expense: the confirm toast on the screen the form goes back to after a delete, Sprint 10."
+  },
+  "expenseFormEventSheetTitle": "Which event?",
+  "@expenseFormEventSheetTitle": {
+    "description": "Add expense: the event sheet's title (MvpExpenseEvent), Sprint 10."
+  },
+  "expenseFormEventSheetNote": "The cost is split between the members who are going.",
+  "@expenseFormEventSheetNote": {
+    "description": "Add expense: the event sheet's line under its title (MvpExpenseEvent), Sprint 10."
+  },
+  "expenseFormEventSheetEmpty": "No events with a day yet. A cost goes on an event.",
+  "@expenseFormEventSheetEmpty": {
+    "description": "Add expense: the event sheet when the group has no event a cost can go on, Sprint 10. No board draws it."
+  },
+  "expenseFormEventSheetFailed": "Couldn’t load your events.",
+  "@expenseFormEventSheetFailed": {
+    "description": "Add expense: the event sheet when the events couldn't be read, above Try again, Sprint 10. No board draws it."
+  },
+  "expenseFormEventSheetRetry": "Try again",
+  "@expenseFormEventSheetRetry": {
+    "description": "Add expense: the event sheet's button that reads the events again, Sprint 10."
+  },
+  "expenseFormEventPicked": "Picked",
+  "@expenseFormEventPicked": {
+    "description": "Add expense: what a screen reader calls the tick on the picked event (MvpExpenseEvent's aria-label), Sprint 10."
+  },
+  "expenseFormEventLine": "{when} · {people}",
+  "@expenseFormEventLine": {
+    "description": "Add expense: an event's line in the event sheet (MvpExpenseEvent: This Saturday · 6 going, 2 weeks ago · 4 went), Sprint 10.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseFormGoing": "{count} going",
+  "@expenseFormGoing": {
+    "description": "Add expense: how many members are going, for an event still to come (MvpExpenseEvent: 6 going), Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWent": "{count} went",
+  "@expenseFormWent": {
+    "description": "Add expense: how many members went, for a past event (MvpExpenseEvent: 4 went), Sprint 10.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWhenToday": "Today",
+  "@expenseFormWhenToday": {
+    "description": "Add expense: an event in the sheet on today's date, Sprint 10."
+  },
+  "expenseFormWhenTomorrow": "Tomorrow",
+  "@expenseFormWhenTomorrow": {
+    "description": "Add expense: an event in the sheet on tomorrow's date, Sprint 10."
+  },
+  "expenseFormWhenYesterday": "Yesterday",
+  "@expenseFormWhenYesterday": {
+    "description": "Add expense: a past event in the sheet from yesterday, Sprint 10."
+  },
+  "expenseFormWhenThis": "This {day}",
+  "@expenseFormWhenThis": {
+    "description": "Add expense: an event later this week on the phone's calendar, by its weekday (MvpExpenseEvent: This Saturday), Sprint 10.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE"
+      }
+    }
+  },
+  "expenseFormWhenNext": "Next {day}",
+  "@expenseFormWhenNext": {
+    "description": "Add expense: an event next week on the phone's calendar, by its weekday (MvpExpenseEvent: Next Thursday), Sprint 10.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE"
+      }
+    }
+  },
+  "expenseFormWhenDate": "{day}",
+  "@expenseFormWhenDate": {
+    "description": "Add expense: an event further off or longer ago this year: the month and day, in the order of the phone's region, Sprint 10. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "expenseFormWhenDateYear": "{day}",
+  "@expenseFormWhenDateYear": {
+    "description": "Add expense: an event in another year: the month, day and year, in the order of the phone's region, Sprint 10. No board draws it.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "expenseFormWhenDaysAgo": "{days} days ago",
+  "@expenseFormWhenDaysAgo": {
+    "description": "Add expense: a past event 2 to 6 days ago, Sprint 10.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWhenLastWeek": "Last week",
+  "@expenseFormWhenLastWeek": {
+    "description": "Add expense: a past event 7 to 13 days ago, Sprint 10."
+  },
+  "expenseFormWhenWeeksAgo": "{weeks} weeks ago",
+  "@expenseFormWhenWeeksAgo": {
+    "description": "Add expense: a past event 2 to 4 weeks ago (MvpExpenseEvent: 2 weeks ago), Sprint 10.",
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseFormWhenLastMonth": "Last month",
+  "@expenseFormWhenLastMonth": {
+    "description": "Add expense: a past event in last month on the phone's calendar, over 4 weeks ago (MvpExpenseEvent: Last month), Sprint 10."
+  },
+  "payLinksName": "Pay links",
+  "@payLinksName": {
+    "description": "Pay links' name, for the back button on Join or start a group: \"Back to Pay links\" (MvpPay), Sprint 10."
+  },
+  "payLinksTitle": "How do friends pay you back?",
+  "@payLinksTitle": {
+    "description": "Pay links: the title-1 heading (MvpPay), and the pay links sheet's title (MvpExpensePayLinks), Sprint 10."
+  },
+  "payLinksNote": "Add any you use. When you cover the pizza, paying you back is one tap. {appName} never touches the money.",
+  "@payLinksNote": {
+    "description": "Pay links: the line under the heading (MvpPay). {appName} is the app config's name, Sprint 10.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "payLinksWhoSees": "Only people in your group can see these. You can change them any time in your profile.",
+  "@payLinksWhoSees": {
+    "description": "Pay links: the footnote under the three fields (MvpPay), Sprint 10."
+  },
+  "payLinksVenmo": "Venmo",
+  "@payLinksVenmo": {
+    "description": "Pay links: the Venmo field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading @, Sprint 10."
+  },
+  "payLinksCashApp": "Cash App",
+  "@payLinksCashApp": {
+    "description": "Pay links: the Cash App field's label (MvpPay, MvpExpensePayLinks). Letters, digits, - and _, with or without a leading $, Sprint 10."
+  },
+  "payLinksVenmoMark": "V",
+  "@payLinksVenmoMark": {
+    "description": "Pay links: the letter in the Venmo field's tile (MvpPay: V), Sprint 10. Screen readers skip it."
+  },
+  "payLinksCashAppMark": "$",
+  "@payLinksCashAppMark": {
+    "description": "Pay links: the sign in the Cash App field's tile (MvpPay: $), Sprint 10. Screen readers skip it."
+  },
+  "payLinksZelleMark": "Z",
+  "@payLinksZelleMark": {
+    "description": "Pay links: the letter in the Zelle field's tile (MvpPay: Z), Sprint 10. Screen readers skip it."
+  },
+  "payLinksZelle": "Zelle phone or email",
+  "@payLinksZelle": {
+    "description": "Pay links: the Zelle field's label (MvpPay, MvpExpensePayLinks), Sprint 10."
+  },
+  "payLinksSkip": "Skip",
+  "@payLinksSkip": {
+    "description": "Pay links: the top bar's Skip (MvpPay). Goes on to Join or start a group without saving, Sprint 10."
+  },
+  "payLinksContinue": "Continue",
+  "@payLinksContinue": {
+    "description": "Pay links: the main button (MvpPay). Saves what is filled in and opens Join or start a group, Sprint 10."
+  },
+  "payLinksSaving": "Saving",
+  "@payLinksSaving": {
+    "description": "Pay links: the main button while the links save, beside the loader, Sprint 10."
+  },
+  "payLinksSaveFailed": "Couldn’t save your pay links.",
+  "@payLinksSaveFailed": {
+    "description": "Pay links, and Add expense after the pay links sheet: the problem toast when the links didn't save, with Retry. Everything typed stays, Sprint 10."
+  },
+  "payLinksSheetNote": "Add at least one so paying you is one tap. You can skip this.",
+  "@payLinksSheetNote": {
+    "description": "Add expense's pay links sheet: the line under its title (MvpExpensePayLinks), Sprint 10."
+  },
+  "payLinksSheetSave": "Save and add expense",
+  "@payLinksSheetSave": {
+    "description": "Add expense's pay links sheet: the main button (MvpExpensePayLinks). Saves the links, then adds the cost, Sprint 10."
+  },
+  "payLinksSheetNotNow": "Not now",
+  "@payLinksSheetNotNow": {
+    "description": "Add expense's pay links sheet: the ghost button (MvpExpensePayLinks). Adds the cost without saving links; the sheet isn't shown again on this phone, Sprint 10."
+  },
   "homeEmptyTitle": "Nothing here yet",
   "@homeEmptyTitle": {
     "description": "Home's empty state until Sprint 1 fills it."
@@ -802,9 +2076,9 @@
   "@inboxEmptyTitle": {
     "description": "Notifications with nothing in it: the heading (MvpInboxEmpty), Sprint 6."
   },
-  "inboxEmptyMessage": "Invites, plan changes and reminders show up here, even if you turn pushes off.",
+  "inboxEmptyMessage": "Invites, plan changes and paybacks show up here, even if you turn pushes off.",
   "@inboxEmptyMessage": {
-    "description": "Notifications with nothing in it: the line under the heading (MvpInboxEmpty). The board says \"paybacks\" where this says \"reminders\": money pushes are Sprint 10's, and Sprint 6 sends reminders. Back to the board's words with Money."
+    "description": "Notifications with nothing in it: the line under the heading (MvpInboxEmpty). Sprint 6 said \"reminders\" until Money's pushes came; the board's \"paybacks\" since Sprint 10."
   },
   "inboxSomeone": "Someone",
   "@inboxSomeone": {
@@ -4796,9 +6070,9 @@
       }
     }
   },
-  "manageRemoveMessage": "{name} loses {groupName}’s events and chats right away and can only come back with a new invite.",
+  "manageRemoveMessage": "{name} loses {groupName}’s events and chats right away and can only come back with a new invite. Anything {name} owes or is owed stays on the books until it’s settled.",
   "@manageRemoveMessage": {
-    "description": "Remove a member: the sheet's words (MvpManageRemove). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8.",
+    "description": "Remove a member: the sheet's words (MvpManageRemove). Sprint 8; the chats came back in Sprint 9, and the second sentence, about what is owed, with Money in Sprint 10.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -4830,9 +6104,9 @@
       }
     }
   },
-  "manageLeaveMessage": "You lose its events and chats right away and can only come back with a new invite.",
+  "manageLeaveMessage": "You lose its events and chats right away and can only come back with a new invite. Anything you owe or are owed stays on the books until it’s settled.",
   "@manageLeaveMessage": {
-    "description": "Leave confirmation: the sheet's words (MvpManageLeave). The board's second sentence, about what is owed, waits for Sprint 10, as Sprint 5's cancel words did; the chats came back in Sprint 9. Sprint 8."
+    "description": "Leave confirmation: the sheet's words (MvpManageLeave). Sprint 8; the chats came back in Sprint 9, and the second sentence, about what is owed, with Money in Sprint 10."
   },
   "manageLeaveFailed": "Couldn’t leave {groupName}. Check your connection and try again.",
   "@manageLeaveFailed": {
@@ -5412,6 +6686,178 @@
       "count": {
         "type": "int",
         "example": "3"
+      }
+    }
+  },
+  "pushExpenseNewTitle": "{title}",
+  "@pushExpenseNewTitle": {
+    "description": "Push, a new cost you're in (expense_new): the push's title, the event's title. Sent to everyone in the cost but the payer, right away (MvpExpenseNew: \"They're told right away.\"). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushExpenseNewBody": "{name} added {amount} for {note}. Your share is {share}.",
+  "@pushExpenseNewBody": {
+    "description": "Push, a new cost you're in: the payer's first name, the whole cost, what it was for and your share. send-push writes each amount from cents as the money screens do: $96 for whole dollars, $3.33 otherwise. No board draws it. Tapping it opens the expense. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "share": {
+        "type": "String",
+        "example": "$16"
+      }
+    }
+  },
+  "pushBalancePaidByDebtorTitle": "{name} paid you back",
+  "@pushBalancePaidByDebtorTitle": {
+    "description": "Push, marked paid by the person who owed you (balance_paid, side debtor): the push's title. Every unpaid share they had on your costs was marked at once (MvpSettlePaid: \"Jordan has been told.\"). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "pushBalancePaidByDebtorBody": "{name} marked the {amount} they owed you as paid.",
+  "@pushBalancePaidByDebtorBody": {
+    "description": "Push, marked paid by the person who owed you: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "pushBalancePaidByCreditorTitle": "{name} marked it paid",
+  "@pushBalancePaidByCreditorTitle": {
+    "description": "Push, the person you owed marked it paid (balance_paid, side creditor): the push's title. Every unpaid share you had on their costs was marked at once. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "pushBalancePaidByCreditorBody": "{name} marked the {amount} you owed them as paid.",
+  "@pushBalancePaidByCreditorBody": {
+    "description": "Push, the person you owed marked it paid: their first name and the sum marked. No board draws it. Tapping it opens Money. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "pushBalanceNudgeTitle": "{name} nudged you",
+  "@pushBalanceNudgeTitle": {
+    "description": "Push, a balance nudge from someone you owe (balance_nudge): the push's title. Once a day at most per person (MvpOwed: \"A nudge sends Sam one reminder.\"). Off with Settings' balance reminders switch. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "pushBalanceNudgeBody": "You owe {name} {amount}. Pay them back when you can.",
+  "@pushBalanceNudgeBody": {
+    "description": "Push, a balance nudge: who nudged and everything you owe them, at the moment of the nudge. No board draws it. Tapping it opens Settle up with them inside Home (the Money tab from a send-push that doesn't name them). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "inboxExpenseNew": "{name} added {amount} for {note} at {title}. Your share is {share}.",
+  "@inboxExpenseNew": {
+    "description": "Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "share": {
+        "type": "String",
+        "example": "$16"
+      }
+    }
+  },
+  "inboxBalancePaidByDebtor": "{name} marked the {amount} they owed you as paid.",
+  "@inboxBalancePaidByDebtor": {
+    "description": "Notifications: the person who owed you marked it paid (balance_paid, side debtor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$18"
+      }
+    }
+  },
+  "inboxBalancePaidByCreditor": "{name} marked the {amount} you owed them as paid.",
+  "@inboxBalancePaidByCreditor": {
+    "description": "Notifications: the person you owed marked it paid (balance_paid, side creditor), their first name in bold. {amount} is written from amount_cents. No board draws it. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
+  "inboxBalanceNudge": "{name} nudged you about {amount}.",
+  "@inboxBalanceNudge": {
+    "description": "Notifications: a balance nudge (balance_nudge), the nudger's first name in bold (MvpInbox: \"Jordan nudged you about $18 for Cabin weekend.\"). {amount} is written from amount_cents, what you owed them when they nudged. The board's \"for Cabin weekend\" is left out: a nudge spans every event between you, and its row keeps no event. Sprint 10.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$12"
       }
     }
   }

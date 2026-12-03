@@ -117,7 +117,7 @@ Deno.test("a switch turned off stops its push, but the row is still handled", as
   const store = new FakeStore(
     [row("n1", "ana", "reminder", { lead: "hours" }), row("n2", "ana", "rsvp_nudge"), row("n3", "ana", "event_new")],
     [ANA_EASTERN],
-    [{ user_id: "ana", event_reminders: false, rsvp_nudges: false, chat_messages: true }],
+    [{ user_id: "ana", event_reminders: false, rsvp_nudges: false, chat_messages: true, balance_reminders: true }],
   );
   const sender = new FakeSender();
   const summary = await sendPending(store, sender);
@@ -135,7 +135,7 @@ Deno.test("a poll's rows go out in each phone's zone, and a tap opens the event;
       { id: "p3", user_id: "ben", kind: "poll_nudge", event_id: "e1", data: poll },
     ],
     [ANA_EASTERN, BEN],
-    [{ user_id: "ben", event_reminders: true, rsvp_nudges: false, chat_messages: true }],
+    [{ user_id: "ben", event_reminders: true, rsvp_nudges: false, chat_messages: true, balance_reminders: true }],
   );
   const sender = new FakeSender();
   const summary = await sendPending(store, sender);
@@ -271,7 +271,7 @@ Deno.test("chat messages switched off: no chat push, other kinds still go", asyn
   const store = new FakeStore(
     [chatRow("c1", "ana", [["m1", "Priya"]]), row("n1", "ana", "event_new")],
     [ANA_EASTERN],
-    [{ user_id: "ana", event_reminders: true, rsvp_nudges: true, chat_messages: false }],
+    [{ user_id: "ana", event_reminders: true, rsvp_nudges: true, chat_messages: false, balance_reminders: true }],
   );
   store.bodies = new Map([["m1", "Hi"]]);
   const sender = new FakeSender();
@@ -293,4 +293,39 @@ Deno.test("with no chat rows, the batch asks for no message ids", async () => {
   const store = new FakeStore([row("n1", "ana", "event_new")], [ANA_EASTERN]);
   await sendPending(store, new FakeSender());
   assertEquals(store.askedForBodies, [[]]);
+});
+
+Deno.test("a new cost's push names its expense, and a balance nudge's who nudged, so a tap opens them", async () => {
+  const cost: Notification = {
+    id: "x1",
+    user_id: "ana",
+    kind: "expense_new",
+    event_id: "e1",
+    actor_id: "sam",
+    data: { ...EVENT_DATA, actor_name: "Sam", expense_id: "cost-1", amount_cents: 9600, share_cents: 1600, note: "Groceries" },
+  };
+  const nudge: Notification = {
+    id: "x2",
+    user_id: "ana",
+    kind: "balance_nudge",
+    event_id: null,
+    actor_id: "jordan",
+    data: { actor_name: "Jordan", amount_cents: 1800 },
+  };
+  const paid: Notification = {
+    id: "x3",
+    user_id: "ana",
+    kind: "balance_paid",
+    event_id: null,
+    actor_id: "jordan",
+    data: { actor_name: "Jordan", side: "debtor", amount_cents: 1800, expense_id: "cost-1" },
+  };
+  const store = new FakeStore([cost, nudge, paid], [ANA_EASTERN]);
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.data), [
+    { kind: "expense_new", notification_id: "x1", event_id: "e1", expense_id: "cost-1" },
+    { kind: "balance_nudge", notification_id: "x2", actor_id: "jordan" },
+    { kind: "balance_paid", notification_id: "x3" },
+  ]);
 });

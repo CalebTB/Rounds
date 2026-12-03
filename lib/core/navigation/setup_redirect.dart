@@ -7,6 +7,7 @@ class SetupPlaces {
     required this.waiting,
     required this.profile,
     required this.join,
+    required this.payLinks,
     required this.joinAfterProfile,
     required this.notify,
     required this.home,
@@ -19,7 +20,10 @@ class SetupPlaces {
   /// Join or start a group on its own, with nothing under it.
   final String join;
 
-  /// Join or start a group over Your profile.
+  /// Pay links over Your profile (Sprint 10).
+  final String payLinks;
+
+  /// Join or start a group over Pay links and Your profile.
   final String joinAfterProfile;
 
   /// Allow notifications, once per phone after setup.
@@ -34,7 +38,8 @@ class SetupPlaces {
 /// found out or couldn't be. Returns null to stay put.
 ///
 /// Signed out is `authRedirect`'s; this lets it be. With no group, Your
-/// profile stays open, so Join's back arrow can return to it. Once in a
+/// profile and Pay links over it stay open, so Join's back arrow can return
+/// to Pay links, and Pay links' to Your profile. Once in a
 /// group, every setup place leads to Allow notifications while it is
 /// pending, and to [SetupPlaces.home] once it is settled; while that is
 /// still being found out, the person stays where they are. Nobody reaches
@@ -59,7 +64,7 @@ String? setupRedirect({
     case SetupStage.needsGroup:
       return goTo(
         places.join,
-        alsoFine: {places.joinAfterProfile, places.profile},
+        alsoFine: {places.joinAfterProfile, places.payLinks, places.profile},
       );
     case SetupStage.ready:
       switch (notify) {
@@ -72,6 +77,7 @@ String? setupRedirect({
             places.waiting,
             places.profile,
             places.join,
+            places.payLinks,
             places.joinAfterProfile,
             places.notify,
           }.contains(location);

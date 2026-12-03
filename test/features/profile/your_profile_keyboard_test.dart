@@ -5,7 +5,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPicker;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rounds/features/join/join_or_start_screen.dart';
+import 'package:rounds/features/pay_links/pay_links_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/wheels.dart';
@@ -64,7 +64,7 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     expect(profiles.saved.single.profile.birthYear, 1990);
-    expect(find.byType(JoinOrStartScreen), findsOneWidget);
+    expect(find.byType(PayLinksScreen), findsOneWidget);
   });
 
   testWidgets('closing the month menu without a pick leaves the day alone', (
