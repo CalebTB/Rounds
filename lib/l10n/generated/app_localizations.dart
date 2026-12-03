@@ -6751,6 +6751,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get editProfileLoadFailedMessage;
+
+  /// Bring list (MvpBring). Sprint 12. The screen's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring list'**
+  String get bringTitle;
+
+  /// Bring list (MvpBring). Sprint 12. The line under the title while the list is empty (MvpBringEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Add what’s needed. Anyone can, and friends each claim one thing.'**
+  String get bringLineEmpty;
+
+  /// Bring list (MvpBring). Sprint 12. The line under the title for a friend who hasn't claimed anything.
+  ///
+  /// In en, this message translates to:
+  /// **'{claimed} of {total} claimed. One thing each, so it all gets covered.'**
+  String bringLine(int claimed, int total);
+
+  /// Bring list (MvpBring). Sprint 12. The line under the title once you claim something; label is the thing as it was typed (MvpBringMine).
+  ///
+  /// In en, this message translates to:
+  /// **'{claimed} of {total} claimed. You’re bringing {label}.'**
+  String bringLineMine(int claimed, int total, String label);
+
+  /// Bring list (MvpBring). Sprint 12. The line under the title for the host (MvpBringHost).
+  ///
+  /// In en, this message translates to:
+  /// **'{claimed} of {total} claimed. You’re hosting, so you can remove anything.'**
+  String bringLineHost(int claimed, int total);
+
+  /// Bring list (MvpBring). Sprint 12. The note under the tiles for a friend who hasn't claimed anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone can add something. You can take back what you added until a friend claims it.'**
+  String get bringFoot;
+
+  /// Bring list (MvpBring). Sprint 12. The note under the tiles once you claim something (MvpBringMine).
+  ///
+  /// In en, this message translates to:
+  /// **'One thing each. Undo yours if you’d rather bring something else.'**
+  String get bringFootMine;
+
+  /// Bring list (MvpBring). Sprint 12. The note under the tiles for the host (MvpBringHost).
+  ///
+  /// In en, this message translates to:
+  /// **'Removing something a friend has claimed tells them.'**
+  String get bringFootHost;
+
+  /// Bring list (MvpBring). Sprint 12. The empty state's heading (MvpBringEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on the list yet'**
+  String get bringEmptyTitle;
+
+  /// Bring list (MvpBring). Sprint 12. The note under the empty state's heading (MvpBringEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Turkey, two sides, dessert, drinks. Or a ride, or a board game.'**
+  String get bringEmptyFoot;
+
+  /// Bring list (MvpBring). Sprint 12. The Add tile at the end of the tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get bringAdd;
+
+  /// Bring list (MvpBring). Sprint 12. The hint in the Add field tile (MvpBringEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'What’s needed?'**
+  String get bringAddHint;
+
+  /// Bring list (MvpBring). Sprint 12. The note under the Add field tile's hint (MvpBringEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Type it, then press return.'**
+  String get bringAddNote;
+
+  /// Bring list (MvpBring). Sprint 12. The name on a tile you claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get bringYou;
+
+  /// Bring list (MvpBring). Sprint 12. The ask-first sheet's title when the host removes something a friend claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {label}?'**
+  String bringRemoveTitle(String label);
+
+  /// Bring list (MvpBring). Sprint 12. The ask-first sheet's line: the friend who claimed it is told.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be told.'**
+  String bringRemoveBody(String name);
+
+  /// Bring list (MvpBring). Sprint 12. The ask-first sheet's line when the friend who claimed it isn't in the group any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever claimed it will be told.'**
+  String get bringRemoveBodySomeone;
+
+  /// Bring list (MvpBring). Sprint 12. The ask-first sheet's destructive button.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get bringRemoveConfirm;
+
+  /// Bring list (MvpBring). Sprint 12. The ask-first sheet's button that keeps the thing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get bringRemoveKeep;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} claimed it first.'**
+  String bringTakenBy(String name);
+
+  /// Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you, when their name isn't known.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend claimed it first.'**
+  String get bringTakenBySomeone;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: you tried to claim a second thing.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re already bringing something. Undo it first.'**
+  String get bringAlreadyClaimed;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: the bring list was switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'The host switched the bring list off.'**
+  String get bringOff;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: the event was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled.'**
+  String get bringCancelled;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: the thing was removed.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s no longer on the list.'**
+  String get bringGone;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: a friend claimed what you added, so only the host can remove it.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the host can remove that now.'**
+  String get bringNotYours;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: the list holds as many things as it can.
+  ///
+  /// In en, this message translates to:
+  /// **'The list is full.'**
+  String get bringFull;
+
+  /// Bring list (MvpBring). Sprint 12. Toast: the thing's name is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s too long for the list.'**
+  String get bringBadLabel;
+
+  /// Bring list (MvpBring). Sprint 12. The problem toast when a change couldn't be saved; it has Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save. Check your connection and try again.'**
+  String get bringCouldntSave;
+
+  /// Bring list (MvpBring). Sprint 12. The error state's heading when its first load failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the bring list'**
+  String get bringLoadFailedTitle;
+
+  /// Bring list (MvpBring). Sprint 12. The error state's line when its first load failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get bringLoadFailedMessage;
+
+  /// Bring list (MvpBring). Sprint 12. The heading when the host has switched the bring list off for this event.
+  ///
+  /// In en, this message translates to:
+  /// **'The bring list is off'**
+  String get bringOffTitle;
+
+  /// Bring list (MvpBring). Sprint 12. The line when the host has switched the bring list off for this event.
+  ///
+  /// In en, this message translates to:
+  /// **'The host switched it off for this event.'**
+  String get bringOffMessage;
+
+  /// Bring list (MvpBring). Sprint 12. The heading when the event isn't there or the signed-in person can't see it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this bring list'**
+  String get bringNotFoundTitle;
+
+  /// Bring list (MvpBring). Sprint 12. The line when the event isn't there or the signed-in person can't see it.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be for a group you’re not in any more.'**
+  String get bringNotFoundMessage;
+
+  /// Bring list (MvpBring). Sprint 12. The heading when the event was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled'**
+  String get bringCancelledTitle;
+
+  /// Bring list (MvpBring). Sprint 12. The line when the event was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Its bring list went with it.'**
+  String get bringCancelledMessage;
 }
 
 class _AppLocalizationsDelegate

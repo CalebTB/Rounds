@@ -1,12 +1,138 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The Bring list screen (MvpBring). CONTRACT STUB: the screen builder
-/// replaces this file.
-class BringScreen extends StatelessWidget {
+import '../../../core/config/limits_providers.dart';
+import '../../../core/navigation/app_routes.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/generated/app_localizations.dart';
+import '../../crew/crew_providers.dart';
+import '../../event/event_tab.dart';
+import '../../events/events_providers.dart';
+import '../data/bring_failure.dart';
+import '../state/bring_controller.dart';
+import '../state/bring_providers.dart';
+import '../widgets/bring_faces.dart';
+import 'bring_actions.dart';
+import 'bring_page.dart';
+import 'bring_skeleton.dart';
+
+/// An event's bring list, pushed inside the tab its event page is in,
+/// keeping the tab bar; back names the event (MvpBring). What it shows is
+/// `BringPage`'s.
+///
+/// Its first load shows the skeleton after the quiet wait, and a failed
+/// one, or one still running after 10 seconds, the error state with Try
+/// again (`LoadView`). A list switched off, or for an event that was
+/// cancelled or isn't there, says so and offers the way back instead.
+/// Pull down to read it again: what shows stays while it does, and when
+/// that fails a toast says so.
+class BringScreen extends ConsumerWidget {
   const BringScreen({super.key, required this.eventId});
 
   final String eventId;
 
   @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    final tab = EventTab.of(context);
+    final list = ref.watch(shownBringListProvider(eventId));
+    final title = ref.watch(eventDetailProvider(eventId)).value?.event.title;
+    final groupId = list.value?.groupId;
+    final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    final limits = ref.watch(bringLimitsProvider).value;
+
+    final listFailed = list.hasError && !list.hasValue;
+    final crewFailed = crew != null && crew.hasError && !crew.hasValue;
+    final failed = listFailed || crewFailed;
+
+    return AppScreen(
+      topBar: AppTopBar.pushed(
+        parentTitle: title ?? tab.title(strings),
+        onBack: () => _back(context, tab),
+      ),
+      body: LoadView(
+        hasContent: list.hasValue && (crew?.hasValue ?? false),
+        failed: failed,
+        // Once something failed, only its own retry counts as working.
+        working: failed
+            ? (listFailed && list.isLoading) || (crewFailed && crew.isLoading)
+            : list.isLoading || (crew?.isLoading ?? true),
+        onRefresh: () async {
+          await ref.read(bringControllerProvider(eventId).notifier).refresh();
+        },
+        content: (context) => BringPage(
+          list: list.requireValue,
+          faces: BringFaces(crew!.requireValue),
+          actions: BringActions.of(context, eventId),
+          labelMaxLength: limits?.labelMaxLength,
+          maxPerEvent: limits?.maxPerEvent,
+        ),
+        loading: (context) => const BringSkeleton(),
+        failure: (context, {required onRetry, required retrying}) {
+          final gone = _gone(strings, list.error);
+          return AppCenteredBody(
+            child: gone == null
+                ? ErrorState(
+                    title: strings.bringLoadFailedTitle,
+                    message: strings.bringLoadFailedMessage,
+                    retrying: retrying,
+                    onRetry: onRetry,
+                  )
+                : ErrorState.wayBack(
+                    title: gone.title,
+                    message: gone.message,
+                    backLabel: strings.eventNotFoundBack(
+                      title ?? tab.title(strings),
+                    ),
+                    onBack: () => _back(context, tab),
+                  ),
+          );
+        },
+        // Whatever isn't here yet: what failed, or what ran too long.
+        onRetry: () {
+          if (!list.hasValue) ref.invalidate(bringListProvider(eventId));
+          if (groupId != null && !(crew?.hasValue ?? false)) {
+            ref.invalidate(crewGroupProvider(groupId));
+          }
+        },
+      ),
+    );
+  }
+
+  /// The words for a list that trying again can't bring back: switched
+  /// off, its event cancelled, or not there for the signed-in person. Null
+  /// for anything else.
+  static ({String title, String message})? _gone(
+    AppLocalizations strings,
+    Object? error,
+  ) {
+    if (error is! BringFailure) return null;
+    return switch (error.problem) {
+      BringProblem.off => (
+        title: strings.bringOffTitle,
+        message: strings.bringOffMessage,
+      ),
+      BringProblem.cancelled => (
+        title: strings.bringCancelledTitle,
+        message: strings.bringCancelledMessage,
+      ),
+      BringProblem.notFound => (
+        title: strings.bringNotFoundTitle,
+        message: strings.bringNotFoundMessage,
+      ),
+      _ => null,
+    };
+  }
+
+  /// Back to the event page under this one, or to it when nothing is
+  /// under it.
+  void _back(BuildContext context, EventTab tab) {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+    } else {
+      context.go(AppRoutes.eventOn(tab.root, eventId));
+    }
+  }
 }
