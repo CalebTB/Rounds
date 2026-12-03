@@ -1390,6 +1390,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String inboxSlotRemoved(String name, String label, String title) {
+    return '$name took $label off the bring list for $title.';
+  }
+
+  @override
   String inboxReminderWeek(String title, String when) {
     return '$title is a week away, $when.';
   }
@@ -1735,6 +1740,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventFormAddHeading => 'Add to this event';
+
+  @override
+  String get eventFormBringList => 'Bring list';
+
+  @override
+  String get eventFormBringListNote => 'Friends claim what they\'re bringing.';
 
   @override
   String get eventFormSecretSanta => 'Secret Santa';
@@ -2586,7 +2597,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventCancelBody =>
-      'Everyone who was invited will be told. The chat goes with it. This can’t be undone.';
+      'Everyone who was invited will be told. The chat and the bring list go with it. This can’t be undone.';
 
   @override
   String get eventCancelConfirm => 'Cancel event';

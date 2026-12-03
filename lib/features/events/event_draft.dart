@@ -25,6 +25,7 @@ class EventDraft {
     String? placeName,
     String? address,
     this.secretSanta = false,
+    this.bringList = false,
   }) : title = title.trim(),
        note = _orNull(note),
        placeName = _orNull(placeName),
@@ -41,6 +42,7 @@ class EventDraft {
     placeName: event.placeName,
     address: event.address,
     secretSanta: event.secretSanta,
+    bringList: event.bringListOn,
   );
 
   final String title;
@@ -57,6 +59,9 @@ class EventDraft {
   final String? placeName;
   final String? address;
   final bool secretSanta;
+
+  /// Whether the Bring list switch is on (`bring_list_on`).
+  final bool bringList;
 
   /// What is stored: with a time, the exact moment the phone's clock reads
   /// [time] on [day] in [zone] (`starts_at`); without one, [day] itself
@@ -81,7 +86,8 @@ class EventDraft {
       other.note == note &&
       other.placeName == placeName &&
       other.address == address &&
-      other.secretSanta == secretSanta;
+      other.secretSanta == secretSanta &&
+      other.bringList == bringList;
 
   @override
   int get hashCode => Object.hash(
@@ -93,6 +99,7 @@ class EventDraft {
     placeName,
     address,
     secretSanta,
+    bringList,
   );
 
   @override

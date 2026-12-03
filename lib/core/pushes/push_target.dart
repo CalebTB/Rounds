@@ -68,8 +68,10 @@ class PushTarget {
   /// balance nudge, Settle up with whoever nudged inside the Home tab, or
   /// the Money tab when they aren't named (Sprint 10); a new cost, its
   /// Expense screen inside the Home tab, or its event's page when the cost
-  /// isn't named; otherwise, inside the Home tab, keeping the tab bar, the
-  /// event's Secret Santa for a Secret Santa kind, or the event page.
+  /// isn't named; a thing taken off the bring list, the event's Bring list
+  /// inside the Home tab (Sprint 12); otherwise, inside the Home tab,
+  /// keeping the tab bar, the event's Secret Santa for a Secret Santa kind,
+  /// or the event page.
   String get location {
     // Only the kinds about no event read no event (`PushKind.aboutEvent`).
     String event() => eventId!;
@@ -87,6 +89,7 @@ class PushTarget {
             ? AppRoutes.eventOn(AppRoutes.home, event())
             : AppRoutes.expenseOn(AppRoutes.home, expense),
       PushKind.chatMessage => AppRoutes.chatOn(AppRoutes.home, event()),
+      PushKind.slotRemoved => AppRoutes.bringOn(AppRoutes.home, event()),
       PushKind.santaNudge ||
       PushKind.santaDrawn => AppRoutes.santaOn(AppRoutes.home, event()),
       PushKind.eventNew ||
