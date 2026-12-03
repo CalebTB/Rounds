@@ -96,6 +96,11 @@ abstract final class AppRoutes {
   /// the tab bar"), as Create event is.
   static const newPoll = '/new-poll';
 
+  /// Edit profile (MvpYouEdit): full screen, outside the tabs, with no tab
+  /// bar, rising over Your profile with Cancel and Save, as Create event
+  /// does (Sprint 11).
+  static const editProfile = '/edit-profile';
+
   /// Edit event, from the host's More menu: full screen, outside the tabs,
   /// with no tab bar.
   static String editEvent(String eventId) => '/edit-event/$eventId';
@@ -105,6 +110,28 @@ abstract final class AppRoutes {
   /// button reads that tab.
   static String eventOn(String tabRoot, String eventId) =>
       '$tabRoot/$eventSegment/$eventId';
+
+  /// Your profile (MvpYou), pushed inside the tab it was opened from,
+  /// keeping the tab bar: your initial in the top bar, or your own row on
+  /// Crew (Sprint 11).
+  static String youOn(String tabRoot) => '$tabRoot/$youSegment';
+
+  /// Settings (MvpSettings), pushed over Your profile in the same tab.
+  static String settingsOn(String tabRoot) =>
+      '$tabRoot/$youSegment/$settingsSegment';
+
+  /// Calendar feed (MvpCalFeed), pushed over Settings in the same tab.
+  static String calendarFeedOn(String tabRoot) =>
+      '$tabRoot/$youSegment/$settingsSegment/$calendarFeedSegment';
+
+  /// The part of [youOn] after the tab.
+  static const youSegment = 'you';
+
+  /// The part of [settingsOn] after Your profile.
+  static const settingsSegment = 'settings';
+
+  /// The part of [calendarFeedOn] after Settings.
+  static const calendarFeedSegment = 'calendar';
 
   /// An event's Secret Santa, pushed inside the tab its event page is in,
   /// [home] or [events], keeping the tab bar (MvpSantaEvent's card opens

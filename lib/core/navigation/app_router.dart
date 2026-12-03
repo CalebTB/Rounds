@@ -18,6 +18,7 @@ import '../../features/sign_in/email_screen.dart';
 import '../../features/sign_in/sign_in_kind.dart';
 import '../../features/sign_in/signed_out_screen.dart';
 import '../../features/sign_in/welcome_screen.dart';
+import '../../features/you/edit_profile_screen.dart';
 import '../auth/auth_providers.dart';
 import '../auth/session_lapse.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
@@ -185,6 +186,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.newPoll,
         pageBuilder: (context, state) =>
             risePage(state, const StartPollScreen()),
+      ),
+      // Edit profile rises over Your profile with no tab bar, as Create
+      // does (Sprint 11).
+      GoRoute(
+        path: AppRoutes.editProfile,
+        pageBuilder: (context, state) =>
+            risePage(state, const EditProfileScreen()),
       ),
       GoRoute(
         path: AppRoutes.editEventPattern,
