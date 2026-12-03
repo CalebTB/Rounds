@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../state/no_retry.dart';
+import 'bring_limits.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'money_limits.dart';
@@ -52,5 +53,14 @@ final pollLimitsProvider = FutureProvider<PollLimits>(
 /// maximum and the server still has the last word.
 final moneyLimitsProvider = FutureProvider<MoneyLimits>(
   (ref) => ref.watch(limitsRepositoryProvider).moneyLimits(),
+  retry: noAutomaticRetry,
+);
+
+/// The bring list's limits, for its Add field, read once (Sprint 12): a
+/// thing's longest name and the most things a list holds. While they load,
+/// or if they couldn't be read, the field has no maximum and the server
+/// still has the last word.
+final bringLimitsProvider = FutureProvider<BringLimits>(
+  (ref) => ref.watch(limitsRepositoryProvider).bringLimits(),
   retry: noAutomaticRetry,
 );
