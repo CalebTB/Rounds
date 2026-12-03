@@ -4832,9 +4832,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bringAddNote => 'Type it, then press return.';
 
   @override
-  String get bringYou => 'You';
-
-  @override
   String bringRemoveTitle(String label) {
     return 'Remove $label?';
   }
@@ -4852,14 +4849,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bringRemoveKeep => 'Keep it';
-
-  @override
-  String bringTakenBy(String name) {
-    return '$name claimed it first.';
-  }
-
-  @override
-  String get bringTakenBySomeone => 'A friend claimed it first.';
 
   @override
   String get bringAlreadyClaimed =>
@@ -4882,10 +4871,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bringBadLabel => 'That’s too long for the list.';
-
-  @override
-  String get bringCouldntSave =>
-      'Couldn’t save. Check your connection and try again.';
 
   @override
   String get bringLoadFailedTitle => 'Couldn’t load the bring list';

@@ -6896,12 +6896,6 @@ abstract class AppLocalizations {
   /// **'Type it, then press return.'**
   String get bringAddNote;
 
-  /// Bring list (MvpBring). Sprint 12. The name on a tile you claimed.
-  ///
-  /// In en, this message translates to:
-  /// **'You'**
-  String get bringYou;
-
   /// Bring list (MvpBring). Sprint 12. The ask-first sheet's title when the host removes something a friend claimed.
   ///
   /// In en, this message translates to:
@@ -6931,18 +6925,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep it'**
   String get bringRemoveKeep;
-
-  /// Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} claimed it first.'**
-  String bringTakenBy(String name);
-
-  /// Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you, when their name isn't known.
-  ///
-  /// In en, this message translates to:
-  /// **'A friend claimed it first.'**
-  String get bringTakenBySomeone;
 
   /// Bring list (MvpBring). Sprint 12. Toast: you tried to claim a second thing.
   ///
@@ -6985,12 +6967,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That’s too long for the list.'**
   String get bringBadLabel;
-
-  /// Bring list (MvpBring). Sprint 12. The problem toast when a change couldn't be saved; it has Retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t save. Check your connection and try again.'**
-  String get bringCouldntSave;
 
   /// Bring list (MvpBring). Sprint 12. The error state's heading when its first load failed.
   ///

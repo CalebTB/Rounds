@@ -7493,10 +7493,6 @@
   "@bringAddNote": {
     "description": "Bring list (MvpBring). Sprint 12. The note under the Add field tile's hint (MvpBringEmpty)."
   },
-  "bringYou": "You",
-  "@bringYou": {
-    "description": "Bring list (MvpBring). Sprint 12. The name on a tile you claimed."
-  },
   "bringRemoveTitle": "Remove {label}?",
   "@bringRemoveTitle": {
     "description": "Bring list (MvpBring). Sprint 12. The ask-first sheet's title when the host removes something a friend claimed.",
@@ -7529,20 +7525,6 @@
   "@bringRemoveKeep": {
     "description": "Bring list (MvpBring). Sprint 12. The ask-first sheet's button that keeps the thing."
   },
-  "bringTakenBy": "{name} claimed it first.",
-  "@bringTakenBy": {
-    "description": "Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Jordan"
-      }
-    }
-  },
-  "bringTakenBySomeone": "A friend claimed it first.",
-  "@bringTakenBySomeone": {
-    "description": "Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you, when their name isn't known."
-  },
   "bringAlreadyClaimed": "You’re already bringing something. Undo it first.",
   "@bringAlreadyClaimed": {
     "description": "Bring list (MvpBring). Sprint 12. Toast: you tried to claim a second thing."
@@ -7570,10 +7552,6 @@
   "bringBadLabel": "That’s too long for the list.",
   "@bringBadLabel": {
     "description": "Bring list (MvpBring). Sprint 12. Toast: the thing's name is too long."
-  },
-  "bringCouldntSave": "Couldn’t save. Check your connection and try again.",
-  "@bringCouldntSave": {
-    "description": "Bring list (MvpBring). Sprint 12. The problem toast when a change couldn't be saved; it has Retry."
   },
   "bringLoadFailedTitle": "Couldn’t load the bring list",
   "@bringLoadFailedTitle": {
