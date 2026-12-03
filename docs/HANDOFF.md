@@ -6,11 +6,13 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 - **Built so far:**
   - Bootstrap and Sprints 0 to 9 are merged to `main`, with Sprint 9's phone fixes (PR 15). Their notes are in `docs/sprints/`.
-  - **Sprint 10 · Money, finished in code** on Dec 2, on `sprint-10/money` (not yet pushed or in a pull request). Built:
+  - **Sprint 10 · Money, finished in code** on Dec 2, on `sprint-10/money`, which is pushed and in [PR 16](https://github.com/CalebTB/Rounds/pull/16) for Caleb to merge. Built:
     - the Money tab: totals, You owe, Owed to you, Activity, "No costs yet" and "All square", with Motions 6, 11 and 16;
     - Add expense (and changing or deleting a cost), the first-time pay links sheet, and Pay links as setup's step 2 of 3;
     - the Expense screen, Settle up and Owed to you, with Venmo and Cash App links, Zelle copy, Mark as paid with Undo, and Nudge;
     - Home's Balances, a member's pay links and "Between you two", the event page's Costs card, the past event's costs, the bell's three money rows, and Remove and Leave's money sentence.
+
+    After the hand-off, a look on the simulator found one more bug, fixed in b931b9e. At the normal text size, a balance row with Nudge put its amount and Nudge under the name. The list Nudge is now only as wide as its word, and a size test checks it (the sprint note has the details).
 
     `docs/sprints/sprint-10.md` has the details and its 53 decisions. Caleb approved 1 to 10 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-10-phone-steps.md`.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9). The Apple key, the Firebase project `rounds-34679` and `send-push` on live are set up; `FIREBASE_APP_ID_ANDROID` is still missing.
@@ -282,6 +284,13 @@ From Sprint 6: decisions 1 to 26 in `docs/sprints/sprint-6.md`. The ones a later
 
   A one-word `AppButton` label shrinks to fit rather than break.
 - **Agents' worktrees** live in the main folder's `.claude` worktrees folder, or an agent's scratchpad. The repo checks skip any folder that is another git worktree.
+- **Agents read in ranges (Dec 2).** All five agent files in `.claude/agents/` now have a "How to read" section:
+  - trust the brief;
+  - `grep -n` to find a spot, then read only that range, never a whole file;
+  - read each file once;
+  - cut tool output short.
+
+  A subagent's cost is its steps times its context. Sprint 10's largest builder reached 442k tokens of context and used 53.9M tokens, about $16 at API prices; the sprint's 14 agents came to about $73. So keep each builder's slice narrow, and put the contract and the decisions it needs in its brief.
 - **CI's database job** starts the stack with `-x edge-runtime`.
 
 From Sprint 8: decisions 1 to 26 in `docs/sprints/sprint-8.md`. The ones a later sprint must know:
