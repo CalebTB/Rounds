@@ -7,7 +7,9 @@ import '../../features/crew/live_membership.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../setup/first_arrival.dart';
 import '../widgets/widgets.dart';
+import 'app_routes.dart';
 import 'app_tabs.dart';
+import 'quiet_tab_reset.dart';
 import 'tab_bar_arrival.dart';
 import 'tab_scroll.dart';
 import 'tab_switch.dart';
@@ -42,6 +44,13 @@ class _AppShellState extends ConsumerState<AppShell> {
   }
 
   @override
+  void didUpdateWidget(AppShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A tab coming back drops its pages in this frame.
+    QuietTabReset.endAfterFrame();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final shell = widget.shell;
@@ -71,6 +80,12 @@ class _AppShellState extends ConsumerState<AppShell> {
     );
   }
 
+  /// The tabs left with Your profile open, or a page over it: each comes
+  /// back on its root screen, crossfading in with no slide (Caleb, Sprint
+  /// 11; `QuietTabReset`). Other pages wait in their tab, as iOS keeps
+  /// them.
+  final _rootOnReturn = <int>{};
+
   /// Another tab switches to it. The current tab goes back to its root
   /// screen and its list goes back to the top (TabBar README): the router's
   /// screens above the root, and a page an event card opened over it
@@ -79,10 +94,20 @@ class _AppShellState extends ConsumerState<AppShell> {
   ///
   /// With [toRoot] another tab lands on its root screen the same way, as
   /// See all lands on Events' list (`TabSwitch`); its list keeps its place.
+  /// A tab left on Your profile lands on its root screen too.
   void _select(int index, {bool toRoot = false}) {
     final shell = widget.shell;
     final again = index == shell.currentIndex;
-    final reset = again || toRoot;
+    if (!again && _onYourProfile(shell.currentIndex)) {
+      _rootOnReturn.add(shell.currentIndex);
+    }
+    final quiet = _rootOnReturn.remove(index);
+    final reset = quiet || again || toRoot;
+    if (quiet) {
+      QuietTabReset.start(
+        shell.route.branches[index].navigatorKey.currentState,
+      );
+    }
     if (reset) {
       shell.route.branches[index].navigatorKey.currentState?.popUntil(
         (route) => route.settings is Page,
@@ -94,5 +119,13 @@ class _AppShellState extends ConsumerState<AppShell> {
       ref.read(tabScrollProvider(appTabs[index].path)),
       reduceMotion: ReduceMotion.isOn(context),
     );
+  }
+
+  /// Whether the tab at [index], the current one, shows Your profile or a
+  /// page over it (`AppRoutes.youOn`).
+  bool _onYourProfile(int index) {
+    final location = GoRouter.of(context).state.matchedLocation;
+    final you = AppRoutes.youOn(appTabs[index].path);
+    return location == you || location.startsWith('$you/');
   }
 }

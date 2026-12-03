@@ -19,6 +19,7 @@ const AvatarPerson longName = (
   name: 'Alexandria Montgomery',
   color: AvatarColor.lavender,
   photo: null,
+  id: null,
 );
 
 void main() {

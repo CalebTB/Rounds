@@ -9,17 +9,22 @@ import 'package:rounds/features/santa/widgets/revealed_match.dart';
 
 /// Everyone who is in, as on Motion 24's board.
 const List<AvatarPerson> everyoneIn = [
-  (name: 'Caleb', color: AvatarColor.plum, photo: null),
-  (name: 'Dana', color: AvatarColor.lavender, photo: null),
-  (name: 'Jordan', color: AvatarColor.plum, photo: null),
-  (name: 'Marcus', color: AvatarColor.coral, photo: null),
-  (name: 'Priya', color: AvatarColor.sunny, photo: null),
-  (name: 'Sam', color: AvatarColor.mint, photo: null),
-  (name: 'Tess', color: AvatarColor.sunny, photo: null),
+  (name: 'Caleb', color: AvatarColor.plum, photo: null, id: null),
+  (name: 'Dana', color: AvatarColor.lavender, photo: null, id: null),
+  (name: 'Jordan', color: AvatarColor.plum, photo: null, id: null),
+  (name: 'Marcus', color: AvatarColor.coral, photo: null, id: null),
+  (name: 'Priya', color: AvatarColor.sunny, photo: null, id: null),
+  (name: 'Sam', color: AvatarColor.mint, photo: null, id: null),
+  (name: 'Tess', color: AvatarColor.sunny, photo: null, id: null),
 ];
 
 /// Your match, as on MvpSantaRevealed.
-const AvatarPerson sam = (name: 'Sam', color: AvatarColor.mint, photo: null);
+const AvatarPerson sam = (
+  name: 'Sam',
+  color: AvatarColor.mint,
+  photo: null,
+  id: null,
+);
 
 /// Your match card, revealing [match], still unless it [wiggles].
 MatchCard matchCard({

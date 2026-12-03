@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/widgets.dart' show Row;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/navigation/tab_scroll.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/events/new_event_button.dart';
 import 'package:rounds/features/home/home_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -53,7 +54,14 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, auth: FakeAuth.signedInAs(testPeople.first));
-    await tester.tap(find.byType(AccountButton));
+    // New event's sheet (Sprint 5): the top bar avatar opens Your profile
+    // now, not a sheet (Sprint 11).
+    await tester.tap(
+      find.descendant(
+        of: find.byType(HomeScreen),
+        matching: find.byType(NewEventButton),
+      ),
+    );
     await tester.pumpAndSettle();
 
     final sheet = find.byType(AppSheetPanel);
@@ -67,7 +75,10 @@ void main() {
       of: sheet,
       matching: find.byType(AppIconButton),
     );
-    final gap = tester.getTopLeft(close).dy - tester.getBottomLeft(grabber).dy;
+    // The header's row: its title, and here its line, beside the close
+    // button, which sits in the middle of the two.
+    final header = find.ancestor(of: close, matching: find.byType(Row)).first;
+    final gap = tester.getTopLeft(header).dy - tester.getBottomLeft(grabber).dy;
 
     expect(gap, AppSpacing.space4);
   });

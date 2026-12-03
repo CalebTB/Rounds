@@ -15,10 +15,19 @@ import 'pay_links_form.dart';
 /// read; until then any, and the server has the last word. The keyboard's
 /// next key moves down the three, and Zelle's done key calls [onDone].
 class PayLinksFields extends ConsumerWidget {
-  const PayLinksFields({super.key, required this.form, this.onDone});
+  const PayLinksFields({
+    super.key,
+    required this.form,
+    this.onDone,
+    this.gap = AppSpacing.space3,
+  });
 
   final PayLinksForm form;
   final VoidCallback? onDone;
+
+  /// Between the fields: `space-3`, or `space-2` in Edit profile
+  /// (MvpYouEdit).
+  final double gap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,7 +36,7 @@ class PayLinksFields extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.space3,
+      spacing: gap,
       children: [
         AppTextField(
           label: strings.payLinksVenmo,

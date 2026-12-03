@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
@@ -17,7 +18,9 @@ import '../../features/poll_answers/answers_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../features/settle/owed_screen.dart';
+import '../../features/settings/settings_screen.dart';
 import '../../features/settle/settle_screen.dart';
+import '../../features/you/you_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
@@ -80,6 +83,7 @@ final appTabs = <AppTab>[
         pageBuilder: (context, state) => pushPage(state, const InboxScreen()),
       ),
       ..._moneyPages(),
+      _youPage(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -97,6 +101,7 @@ final appTabs = <AppTab>[
       _expensePage(),
       // A cost's Nudge opens Owed to you in the tab it is in.
       _owedPage(),
+      _youPage(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -126,6 +131,7 @@ final appTabs = <AppTab>[
       ),
       _settlePage(),
       _owedPage(),
+      _youPage(),
     ],
   ),
   AppTab(
@@ -134,7 +140,7 @@ final appTabs = <AppTab>[
     icon: AppIcons.tabMoney,
     currentIcon: AppIcons.tabMoneyCurrent,
     root: (_) => const MoneyScreen(),
-    routes: _moneyPages(),
+    routes: [..._moneyPages(), _youPage()],
   ),
 ];
 
@@ -145,6 +151,38 @@ final appTabs = <AppTab>[
 /// cost's Nudge; Crew opens Settle up and Owed to you from a member's
 /// profile.
 List<RouteBase> _moneyPages() => [_expensePage(), _settlePage(), _owedPage()];
+
+/// Your profile, with Settings and Calendar feed pushed over it, inside the
+/// tab it was opened from (`AppRoutes.youOn`, Sprint 11). Every tab's top
+/// bar has your initial, so every tab has these. Group settings opens over
+/// Your profile or Settings in the same tab, so its back returns there.
+GoRoute _youPage() => GoRoute(
+  path: AppRoutes.youSegment,
+  pageBuilder: (context, state) => pushPage(state, const YouScreen()),
+  routes: [
+    _groupSettingsPage(back: (s) => s.settingsBack),
+    GoRoute(
+      path: AppRoutes.settingsSegment,
+      pageBuilder: (context, state) => pushPage(state, const SettingsScreen()),
+      routes: [
+        GoRoute(
+          path: AppRoutes.calendarFeedSegment,
+          pageBuilder: (context, state) =>
+              pushPage(state, const CalendarFeedScreen()),
+        ),
+        _groupSettingsPage(back: (s) => s.calendarFeedBack),
+      ],
+    ),
+  ],
+);
+
+/// Group settings pushed over the page under it, its back reading [back].
+GoRoute _groupSettingsPage({
+  required String Function(AppLocalizations strings) back,
+}) => GoRoute(
+  path: AppRoutes.manageSegment,
+  pageBuilder: (context, state) => pushPage(state, ManageScreen(back: back)),
+);
 
 /// A cost's Expense screen (`AppRoutes.expenseOn`).
 GoRoute _expensePage() => GoRoute(

@@ -1,0 +1,141 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/auth/auth_providers.dart';
+import '../../core/config/app_config.dart';
+import '../../core/links/link_providers.dart';
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+import '../../l10n/generated/app_localizations.dart';
+import 'settings_action_row.dart';
+import 'settings_providers.dart';
+
+/// Settings under the reminder times (MvpSettings, MvpSettingsEnd), each
+/// group `space-5` under the one before: Calendar feed; Help and contact
+/// and Terms and privacy, each hidden until the app config has its value
+/// (Sprint 11, decisions 1 and 8); Sign out and the red Delete account;
+/// then, `space-4` down, "Rounds 1.0 · signed in as …" in `caption` and
+/// `text-subtle`, centred.
+class SettingsMoreRows extends ConsumerWidget {
+  const SettingsMoreRows({
+    super.key,
+    required this.onCalendarFeed,
+    required this.onSignOut,
+    required this.onDelete,
+  });
+
+  final VoidCallback onCalendarFeed;
+  final VoidCallback onSignOut;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    final c = context.colors;
+    final links = ref.watch(settingsLinksProvider);
+    final terms = links.termsPage;
+    final email = ref.watch(currentPersonProvider)?.email;
+    final help = [
+      if (links.helpEmail.isNotEmpty)
+        AppListRow(
+          leading: const ExcludeSemantics(child: AppRowIcon(AppIcons.help)),
+          title: strings.settingsHelp,
+          subtitle: strings.settingsHelpDetail(AppConfig.appName),
+          kind: AppListRowKind.setting,
+          onTap: () => _open(
+            context,
+            () => ref.read(helpMailProvider).write(links.helpEmail),
+          ),
+        ),
+      if (terms != null)
+        AppListRow(
+          leading: const ExcludeSemantics(child: AppRowIcon(AppIcons.document)),
+          title: strings.settingsTerms,
+          kind: AppListRowKind.setting,
+          onTap: () =>
+              _open(context, () => ref.read(linkOpenerProvider).open(terms)),
+        ),
+    ];
+    final groups = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.space5,
+      children: [
+        AppListGroup(
+          children: [
+            AppListRow(
+              leading: const ExcludeSemantics(
+                child: AppRowIcon(AppIcons.calendar),
+              ),
+              title: strings.settingsCalendarFeed,
+              subtitle: strings.settingsCalendarFeedDetail,
+              kind: AppListRowKind.setting,
+              onTap: onCalendarFeed,
+            ),
+          ],
+        ),
+        if (help.isNotEmpty) AppListGroup(children: help),
+        AppListGroup(
+          children: [
+            SettingsActionRow(
+              icon: AppIcons.leave,
+              title: strings.settingsSignOut,
+              onTap: onSignOut,
+            ),
+            SettingsActionRow(
+              icon: AppIcons.trash,
+              title: strings.settingsDeleteAccount,
+              danger: true,
+              onTap: onDelete,
+            ),
+          ],
+        ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        groups,
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.space4),
+          // A long address shrinks the line rather than break inside it.
+          child: Center(
+            child: WidestWordFits(
+              child: Text(
+                email == null || email.isEmpty
+                    ? strings.settingsFooter(
+                        AppConfig.appName,
+                        AppConfig.versionName,
+                      )
+                    : strings.settingsFooterSignedIn(
+                        AppConfig.appName,
+                        AppConfig.versionName,
+                        email,
+                      ),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.caption.copyWith(color: c.textSubtle),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Opens the phone's mail app or browser with [open]; when it can't, a
+  /// problem toast says so, and its Retry tries again.
+  static void _open(BuildContext context, Future<bool> Function() open) {
+    final toasts = ToastHost.of(context);
+    final failed = AppLocalizations.of(context).settingsOpenFailed;
+    Future<void> run() async {
+      if (!await open()) {
+        toasts.show(AppToastMessage.problem(failed, onRetry: run));
+      }
+    }
+
+    unawaited(run());
+  }
+}

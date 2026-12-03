@@ -87,6 +87,7 @@ class _PairPickerState extends State<PairPicker> {
                 // "You" on the host's tile, their own initial in its face.
                 faceName: people.faceOf(id).name,
                 color: people.faceOf(id).color,
+                personId: id,
                 picked: _picked.contains(id),
                 onTap: () => _tap(id),
               ),

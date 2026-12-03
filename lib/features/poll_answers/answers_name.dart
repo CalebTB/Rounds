@@ -83,6 +83,7 @@ class AnswersName extends StatelessWidget {
         AppAvatar(
           name: member.firstName,
           color: AvatarColor.forJoinOrder(member.joinOrder),
+          personId: member.id,
           size: AvatarSize.xs,
         ),
         Flexible(

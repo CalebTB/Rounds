@@ -32,6 +32,7 @@ class MoneyFace extends StatelessWidget {
       color: member == null
           ? AvatarColor.lavender
           : AvatarColor.forJoinOrder(member.joinOrder),
+      personId: personId,
     );
   }
 }

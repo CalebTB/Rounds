@@ -403,7 +403,8 @@ authorization_url_path = "/oauth/consent"
 allow_dynamic_registration = false
 
 [edge_runtime]
-# On from Sprint 6: send-push (supabase/functions/send-push) sends the pushes. ics comes later.
+# On from Sprint 6: send-push (supabase/functions/send-push) sends the pushes. From Sprint 11,
+# ics (supabase/functions/ics) serves the calendar feed.
 enabled = true
 # Supported request policies: `oneshot`, `per_worker`.
 # `per_worker` (default) — enables hot reload during local development.
@@ -421,6 +422,11 @@ deno_version = 2
 # person, so it takes no JWT: it refuses any call without the shared secret in its
 # x-send-push-secret header instead (SEND_PUSH_SECRET; see supabase/functions/send-push/README.md).
 [functions.send-push]
+verify_jwt = false
+
+# ics is read by calendar apps, which carry no JWT: the token in the link is the key. An
+# unknown or replaced token answers 404 (see supabase/functions/ics/README.md).
+[functions.ics]
 verify_jwt = false
 
 [analytics]

@@ -5,19 +5,18 @@
 // this phone's token off the person first, never held up by it.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rounds/core/pushes/device_failure.dart';
 import 'package:rounds/core/pushes/push_kind.dart';
 import 'package:rounds/core/pushes/push_permission.dart';
 import 'package:rounds/core/pushes/push_target.dart';
 import 'package:rounds/core/theme/theme.dart';
-import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/event_screen.dart';
-import 'package:rounds/features/home/home_screen.dart';
 
 import '../../features/event/event_test_kit.dart';
+import '../../features/settings/settings_test_kit.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_pushes.dart';
 import '../../support/router_path.dart';
@@ -59,24 +58,18 @@ Future<void> landed(WidgetTester tester) async {
   await tester.pump(AppDurations.durationBase + AppDurations.durationPress);
 }
 
+/// Signs out the way a person does: Settings' Sign out, then its sheet's
+/// (Sprint 11; the top bar's development sheet is gone).
 Future<void> signOut(WidgetTester tester) async {
-  await tester.tap(
-    find.descendant(
-      of: find.byType(HomeScreen),
-      matching: find.byType(AccountButton),
-    ),
-  );
-  await tester.pumpAndSettle();
-  await tester.tap(
-    find.descendant(
-      of: find.byType(AppSheetPanel),
-      matching: find.text(strings.accountSignOut),
-    ),
-  );
-  await tester.pumpAndSettle();
+  await openSettings(tester);
+  await tapAndSettle(tester, actionRow(strings.settingsSignOut));
+  await tapAndSettle(tester, sheetButton(strings.settingsSignOutConfirm));
 }
 
 void main() {
+  // Sign out forgets the pay links ask, kept in the phone's preferences.
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   tearDown(() {
     // Leave the binding in front for the next test.
     TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(

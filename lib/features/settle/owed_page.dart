@@ -60,6 +60,7 @@ class OwedPage extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BalanceHeader(
+                personId: view.personId,
                 name: view.name,
                 color: view.color,
                 line: strings.owedOwesYou(view.name),

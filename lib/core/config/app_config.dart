@@ -93,6 +93,28 @@ abstract final class AppConfig {
   static const appleSignInOn = false;
   static const googleSignInOn = false;
 
+  /// The app's version as Settings' last line shows it ("Rounds 1.0"):
+  /// pubspec's version name without its patch when that is 0.
+  static const versionName = '1.0';
+
+  /// Rounds' web address, such as `https://rounds.app`, with no slash at
+  /// the end. Empty until the domain is bought (Sprint 11, decision 1):
+  /// then Terms and privacy is hidden, and the calendar feed is served
+  /// from the Supabase function's own address.
+  static const webBase = String.fromEnvironment('WEB_BASE');
+
+  /// Terms and privacy, one page on the domain; null with no domain.
+  static Uri? get termsPage =>
+      webBase.isEmpty ? null : Uri.parse('$webBase/terms');
+
+  /// Where the calendar feed's links point: `<base>/<token>.ics`.
+  static String get calendarFeedBase =>
+      webBase.isEmpty ? '$supabaseUrl/functions/v1/ics' : '$webBase/ics';
+
+  /// The address Help and contact writes to. Empty until Caleb gives one
+  /// (Sprint 11, decision 8), and Settings hides the row until then.
+  static const helpEmail = '';
+
   /// Stops the app early, with the fix, when the Supabase settings are missing.
   static void checkSupabaseSettings() {
     if (supabaseUrl.isEmpty || supabasePublishableKey.isEmpty) {

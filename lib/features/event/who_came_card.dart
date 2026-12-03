@@ -25,6 +25,7 @@ class WhoCameCard extends StatelessWidget {
     name: member.firstName,
     color: AvatarColor.forJoinOrder(member.joinOrder),
     photo: null,
+    id: member.id,
   );
 
   @override

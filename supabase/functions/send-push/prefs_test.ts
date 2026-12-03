@@ -51,11 +51,11 @@ Deno.test("the other switches leave the chat push alone", () => {
   assertEquals(allowsPush("chat_message", { ...ALL_ON, event_reminders: false, rsvp_nudges: false }), true);
 });
 
-Deno.test("balance reminders off stops the balance nudge only", () => {
+Deno.test("balance reminders off stops the nudge and paid you back, not a new cost", () => {
   const prefs = { ...ALL_ON, balance_reminders: false };
   assertEquals(allowsPush("balance_nudge", prefs), false);
+  assertEquals(allowsPush("balance_paid", prefs), false);
   assertEquals(allowsPush("expense_new", prefs), true);
-  assertEquals(allowsPush("balance_paid", prefs), true);
   assertEquals(allowsPush("rsvp_nudge", prefs), true);
   assertEquals(allowsPush("chat_message", prefs), true);
 });

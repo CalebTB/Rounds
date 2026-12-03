@@ -7,7 +7,7 @@
     "pushBalancePaidByCreditorTitle": "{name} marked it paid",
     "pushBalancePaidByDebtorBody": "{name} marked the {amount} they owed you as paid.",
     "pushBalancePaidByDebtorTitle": "{name} paid you back",
-    "pushBirthdayBody": "It’s {name}’s birthday today. Wish them a happy one!",
+    "pushBirthdayBody": "{name}’s birthday is a week from today.",
     "pushBirthdayTitle": "{name}’s birthday",
     "pushChatMessageBody": "{name}: {message}",
     "pushChatMessageTitle": "{title}",

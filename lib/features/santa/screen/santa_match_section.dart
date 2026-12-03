@@ -44,6 +44,7 @@ class SantaMatchSection extends StatelessWidget {
           name: name ?? strings.santaSomeoneWhoLeft,
           color: AvatarColor.lavender,
           photo: null,
+          id: null,
         );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

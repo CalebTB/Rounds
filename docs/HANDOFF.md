@@ -5,40 +5,51 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 9 are merged to `main`, with Sprint 9's phone fixes (PR 15). Their notes are in `docs/sprints/`.
-  - **Sprint 10 · Money, finished in code** on Dec 2, on `sprint-10/money`, which is pushed and in [PR 16](https://github.com/CalebTB/Rounds/pull/16) for Caleb to merge. Built:
-    - the Money tab: totals, You owe, Owed to you, Activity, "No costs yet" and "All square", with Motions 6, 11 and 16;
-    - Add expense (and changing or deleting a cost), the first-time pay links sheet, and Pay links as setup's step 2 of 3;
-    - the Expense screen, Settle up and Owed to you, with Venmo and Cash App links, Zelle copy, Mark as paid with Undo, and Nudge;
-    - Home's Balances, a member's pay links and "Between you two", the event page's Costs card, the past event's costs, the bell's three money rows, and Remove and Leave's money sentence.
+  - Bootstrap and Sprints 0 to 10 are merged to `main`: Sprint 10 · Money in PR 16, and Sprint 9's phone fixes in PR 15. Their notes are in `docs/sprints/`.
+  - **Sprint 11 · You, finished in code** on Dec 2, on `sprint-11/you`, which is pushed and in [PR 17](https://github.com/CalebTB/Rounds/pull/17) for Caleb to merge, with Auto-fix on. Built:
+    - Your profile, from your initial in every tab's top bar or your own row on Crew, and Edit profile (photo, first name, birthday with its private year, Birthday reminders, pay links);
+    - Settings: the four switches, the reminder-time tiles, the pushes-off banner, Calendar feed, Sign out and Delete account;
+    - the Calendar feed screen and the `ics` edge function behind it;
+    - profile photos on every face.
 
-    After the hand-off, a look on the simulator found one more bug, fixed in b931b9e. At the normal text size, a balance row with Nudge put its amount and Nudge under the name. The list Nudge is now only as wide as its word, and a size test checks it (the sprint note has the details).
+    Caleb tried it in the simulator on Dec 2, and three fixes came of it (4df815e): the Events tab's initial opened a missing page, Group settings now returns to where it was opened, and a tab left on Your profile comes back on its own screen with no slide.
 
-    `docs/sprints/sprint-10.md` has the details and its 53 decisions. Caleb approved 1 to 10 before the build; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-10-phone-steps.md`.
+    `docs/sprints/sprint-11.md` has the details and its 38 decisions. Caleb approved 1 to 9 before the build, and set 17 and 38 in the simulator; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-11-phone-steps.md`.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9). The Apple key, the Firebase project `rounds-34679` and `send-push` on live are set up; `FIREBASE_APP_ID_ANDROID` is still missing.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 10's migrations. Caleb pushed Sprint 10's (`20261202053619_create_money.sql`) on Dec 2 after a clean dry run, and a second dry run says live is up to date. The live security advisor shows nothing new: only the usual "signed-in users can call this function" warnings and leaked-password protection being off. Caleb also redeployed `send-push` with Sprint 10's changes on Dec 2. It is version 2 on live and hasn't been called yet, so the first money push is its first run under Deno.
-- **Current sprint:** Sprint 10, waiting on Caleb. Its last checks, Dec 2:
-  - **Database:** `supabase test db` 2,597 (249 new); `db lint` and the security advisors clean; `/rls-audit` passes.
-  - **Local stack:** the money flow test, 6 passed.
-  - **Flutter:** the whole suite but `system_tz`: 4,426 passed, 20 skipped (the local-stack files and the earlier skips).
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 11's migrations. Caleb pushed Sprint 11's (`20261203005248_finish_you.sql`) on Dec 2, deployed `ics` (version 1, no sign-in) and redeployed `send-push` (version 3). A made-up feed link answers an empty 404, the function's own answer. The live security advisor shows nothing new: the usual "signed-in users can call this function" warnings and leaked-password protection off.
+- **Current sprint:** Sprint 11, waiting on Caleb. Its last checks, Dec 2:
+  - **Database:** `supabase test db` 2,772; `db lint` and the security advisors clean; `/rls-audit` passes all six checks.
+  - **Local stack:** `you_local_stack_test.dart`, 6 passed (the feed over HTTP, delete keeping balances, a photo seen by a crewmate).
+  - **Flutter:** the whole suite but `system_tz`: 4,577 passed, 22 skipped.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
-  - **Design checks:** three must-fixes, all fixed and checked again.
-  - **On live (Dec 2):** the migration and `send-push` version 2.
-  - **Not yet:** real phones, a real money push, `send-push` under Deno.
-- **Sprints 6 to 9:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-10.md`. The one before is `docs/sprints/sprint-9.md`.
+  - **Design checks:** no must-fix; two should-fixes applied.
+  - **On live (Dec 2):** the migration, `ics` and `send-push` version 3.
+  - **Not yet:** real phones, a real push, the Deno tests (34 for `ics`, and `send-push`'s).
+- **Sprints 6 to 10:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-11.md`. The one before is `docs/sprints/sprint-10.md`.
 
 ## Next three tasks
 
-1. **Caleb merges [Sprint 10's pull request](https://github.com/CalebTB/Rounds/pull/16)** (`sprint-10/money`, open since Dec 2), then answers Sprint 10's decisions 11 to 53 and the open questions below.
-2. **Sprint 10 on phones** (the migration and `send-push` are on live since Dec 2):
-   - Sprint 10's phone steps (`docs/sprints/sprint-10-phone-steps.md`): Venmo and Cash App opening with the amount, Zelle copying, the mark-paid and nudge pushes, All square, offline;
-   - the earlier sprints' steps still waiting (Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
-3. **Sprint 11 · You:** Your profile with its Edit form and pay links, Settings' four switches (balance reminders among them), sign out and delete account. Its first tasks are at the end of Sprint 10's note.
+1. **Caleb merges [Sprint 11's pull request](https://github.com/CalebTB/Rounds/pull/17)** (`sprint-11/you`), then answers the solo-owner question below, Sprint 11's decisions 10 to 37, and the other open questions.
+2. **Sprint 11 on phones** (everything is on live since Dec 2):
+   - Sprint 11's phone steps (`docs/sprints/sprint-11-phone-steps.md`): one switch off stops one kind of push, the feed in Apple Calendar and Make a new link, Sign out and back, Delete account with a spare account, a photo seen on the other phone;
+   - the earlier sprints' steps still waiting (Sprint 10's, Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
+3. **Sprint 12 · Bring list:** `slots`, the switch on the event form, the card on the event page and the Bring list screen with Motion 20. Its first tasks are at the end of Sprint 11's note.
 
-   **Held for later (Caleb, Dec 2):** Android's Firebase app ID and an Android phone; the domain and Resend for sign-in email (start-by Jan 4). Before friends use the live build, change the test people's password on live.
+   **Held for later (Caleb, Dec 2):** Android's Firebase app ID and an Android phone; the domain and Resend for sign-in email (start-by Jan 4). The domain also brings Terms and privacy, the delete-account page and the calendar link's own address. Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
 
 ## Open questions
+
+From Sprint 11 (each is in `docs/sprints/sprint-11.md`):
+
+- **A group's only member can't delete their account.** `delete_account` refuses any owner, an owner can't leave, and there's nobody to transfer to. Apple wants deletion possible from inside the app. One way: when the owner is the group's only member, deleting the account deletes the group too. Which?
+- **Decisions 10 to 37** were made while building, each to keep or change. The ones most worth a look: 25 (Delete account stops before anything is removed if the photo can't be deleted), 33 ("Make a new link" inline, its tap area the words alone), 24 (the owner's sheet words, no board), 11 (what the feed holds: no open polls, the last 90 days, a timed event two hours long).
+- **The `web/` drafts** need Caleb's read, the help address and a date before they're hosted.
+- **The other ask-first sheets** (member, manage, chat, cancel) could move onto `showAppConfirmSheet` (decision 29), which settles Sprint 9's "one shared ask-first sheet?" for the new ones only.
+- **`/prune` candidates from Sprint 11:** the strings `accountSheetTitle`, `accountSheetNote`, `accountSignOut`, `accountCancel` and `accountSignOutFailed`.
+- **Deno in CI:** `ics` adds 34 tests that never run here or in CI.
+
+Settled by Sprint 11: Sprint 10's "no way to add pay links after Not now" (Edit profile has them), Sprint 6's "Not now is final until Settings" (Turn on asks the phone if it was never asked, decision 9), and Sprint 4's "real accounts can't sign out" (Settings has Sign out).
 
 From Sprint 10 (each is in `docs/sprints/sprint-10.md`):
 
@@ -47,7 +58,7 @@ From Sprint 10 (each is in `docs/sprints/sprint-10.md`):
 - **The bell's nudge row** drops `MvpInbox`'s "for Cabin weekend": a nudge covers every event between two people. Keep it short, or name the events?
 - **Cost and pay-link rows wrap** on Settle up and the pay links card, against the ListRow README's one line and "…" (decision 39). Fine, or cap the note and event line?
 - **Home's Balances shows at most three rows** (decision 41). The boards draw two.
-- **The pay links sheet asks once per person per phone** (decision 27): someone who taps Not now has no way to add links until Sprint 11.
+- **The pay links sheet asks once per person per phone** (decision 27). Since Sprint 11, Edit profile adds links any time.
 - **The Events tab's Past list money line** (`MvpEventsPast`: "You owe $18", "all settled") isn't in the entry, so it isn't built. Add it?
 - **The host's More menu scrolls** at the largest text on the smallest phone, with four tiles. Fine?
 - **Shared names:** the offline banner's cap reuses `chatNoticesMaxShare`, and someone who left reads `santaSomeoneWhoLeft`. Rename them to general names (`/change-name`)?
@@ -167,7 +178,7 @@ Carried from bootstrap:
 From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 
 - **Icons** are the boards' own SVGs in `assets/icons/`, drawn by `AppIcon`.
-- **"Sign in as"** and the empty tabs are built from the design system with no board. Sign out is behind the avatar in every tab's top bar, in development and profile builds only. A release build has no sign-in until Sprint 4.
+- **"Sign in as"** and the empty tabs are built from the design system with no board. Since Sprint 11 the avatar in every tab's top bar opens Your profile, and Sign out is in Settings in every build.
 - **Motions 13 and 15** come with the first screen that shows them. Sprint 1 built Pull to refresh and Field error.
 - **Sheets:** the scrim only, with no sink behind, and a close button on every sheet. Padding follows the 24 screen boards (`space-6` sides, `space-4` gaps), not the Sheet preview.
 - **Toast lifetimes** (3 s and 5 s) are an allowed exception, named once in `lib/core/theme/timing.dart`.
@@ -189,7 +200,7 @@ From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices
 
 - **On iPhone every date and time is picked on a wheel** (decision 31): month, day and year in the phone's region order, and hour, minute and AM/PM (or 24-hour, as the phone is set), with ‹ › and Done above. Their text stops growing at the larger sizes, as iPhone's own wheels do. Built in Sprint 2. Android keeps its own pickers. A birthday's Year column starts with "No year".
 
-- **Nobody can read `profiles.birth_year`,** its owner included. Name your columns, because `select *` on `profiles` is refused. Sprint 11's edit form needs its own way to show the owner their year.
+- **Nobody can read `profiles.birth_year`,** its owner included. Name your columns, because `select *` on `profiles` is refused. The owner reads their year through `my_birth_year()` (Sprint 11).
 - **Every SECURITY DEFINER function sets `search_path = pg_catalog, pg_temp`.** An empty search path still lets a caller's temporary types run as the owner (`supabase/tests/definer_search_path_test.sql`).
 - **Server errors are told apart by SQLSTATE,** never by message text: RD001 to RD006, listed at the top of `20261128163602_create_crew_and_invites.sql`. A new function picks the next free RD code.
 - **Limits the app shows live in `app_config`,** read through `LimitsRepository`.
@@ -344,9 +355,39 @@ From Sprint 10: decisions 1 to 53 in `docs/sprints/sprint-10.md`. The ones a lat
 - **Shared from Sprint 10:** `BalanceRow`, `PayLinksCard`, `OfflineStrip`, `UnfoldingList`, `HeldUnfold`, `TileNameRoom`, `DateTileState.raised`, `AppTextField`'s `leading`, `AppTopBar.steps`' Skip, `NudgeButton`'s `opens`, `MoneyFace`. The test harness takes `money` (`FakeMoneyRepository`).
 - **Parallel reads:** waiting on two requests with a record's `.wait` throws a `ParallelWaitError`; unwrap it (`SupabaseMoneyRepository._both`) so the error's code is read.
 
+From Sprint 11: decisions 1 to 38 in `docs/sprints/sprint-11.md`. The ones a later sprint must know:
+
+- **Your profile and its pages open inside the tab they came from:** `AppRoutes.youOn(tab)`, with Settings, Calendar feed and Group settings under it. A new tab adds `_youPage()` to its routes. Leaving a tab on any of them brings it back on its root screen, and the dropped pages go at once (`QuietTabReset`, read by `PushPage`), so only the tab's crossfade shows (Caleb, Dec 2).
+- **Group settings takes its back label** (`ManageScreen(back:)`): Crew from the group card on Crew, Profile over Your profile, Settings over Settings.
+- **Settings writes go through server functions:** `set_notification_prefs` (lead times stored once each, in the order week, day, hours), `set_calendar_birthdays`, `replace_calendar_link`, `set_profile_photo`. Read with `my_notification_prefs`, `my_calendar_feed`, `my_birth_year`.
+- **Delete account** is `delete_account`: it refuses an owner (RD022), scrubs the profile to id and first name with `deleted_at`, removes the rest (RSVPs, votes, chat messages, wish lists, phones, reminders, settings, blocks, nudges), keeps costs and shares, and deletes the sign-in. `profiles` no longer cascades from `auth.users`; `refuse_deleted_account` blocks an old sign-in. The phone deletes the photo first.
+- **Sign out clears the phone** (`SignOutFlow`): the push token, the person's outbox entries, saved chats (`ChatThreadCopies.clear`) and the pay links ask (`PayLinksAskStore.forget`). A failing clean-up step never stops the sign-out.
+- **The calendar feed:** the link is `AppConfig.calendarFeedBase` plus the 48-hex token. Until the domain it is the Supabase function's own address (`/functions/v1/ics`). `calendar_feed(token)` runs for the service role only. Phone-side opening goes through `CalendarSubscriber`.
+- **Photos:** `profile-photos` bucket, `profiles.avatar_url` a path, read through `profilePhotoLinkProvider` (a signed link, 7 days). `AppAvatar(personId:)` looks a photo up; the initial shows while it loads or if it fails. Invalidate `profilePhotoPathsProvider` after saving one.
+- **The birthday push** goes 7 days before, only for someone with Birthday reminders on: that switch now means "tell my group about my birthday" (decision 5).
+- **Balance reminders** gates `balance_nudge` and `balance_paid`; `expense_new` always goes (decision 4).
+- **App config:** `versionName`, `webBase` (`WEB_BASE` at build time), `termsPage`, `calendarFeedBase`, `helpEmail` (empty, so Help and contact is hidden).
+- **Shared from Sprint 11:** `showAppConfirmSheet`, `PayLinkRow`, `tabOfPage`, `AppSheetRoute`'s rule that a working sheet can't be dragged away, `AppIcons.help`, `document` and `trash`. The test harness takes `you`, `settings`, `account`, `helpMail`, `settingsLinks`, `calendarFeed`, `calendarSubscriber`, `profilePhotos` and `profilePhotoStore`.
+- **No new error codes.** The next free code is still RD039.
+- **The local data:** `you_local_stack_test.dart` deletes Taylor's account, so reset after it. A reset leaves only the seven accounts, and signing in goes through setup.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 11 (Sprint 11's note):**
+  - the nine decisions made before the build (1 to 9): the domain as one config value with the feed on the function's address until then, Caleb deploys `ics`, delete account as one server function with the profile kept scrubbed, Balance reminders covering paid-you-back, Birthday reminders meaning "tell my group" a week before, photos on every face, the development sign-out gone, the help address empty for now, Turn on asking the phone first;
+  - the group card opens Group settings over Your profile, and the owner's sheet opens it over Settings (17);
+  - a tab left on Your profile comes back on its root screen (38);
+  - what an owner who is the group's only member does on Delete account (the open question).
+- **Spec, data model (Sprint 11):** `profiles.avatar_url`, `ics_token`, `ics_birthdays`, `deleted_at`; the `profiles` foreign key to `auth.users` dropped; the `profile-photos` bucket; `notifications.data.days_before` on the birthday push; the feed's contents (11).
+- **Build notes, set 8 (You):** Sign out's words without Apple (23); the owner's sheet (24); Delete account's order, photo first (25); Settings with choices that can't be read, and offline (26); the Google Calendar caption (31).
+- **Design system, from Sprint 11:**
+  - no board draws the owner's "transfer first" sheet (24), the problem toasts (35), or Edit's saving state;
+  - `MvpYou` draws the top bar's avatar plum, where the build uses your colour from the join order (19);
+  - `MvpCalFeed`'s inline "Make a new link" against a 44-point reach (33);
+  - an unpicked reminder tile keeps room for its tick (28);
+  - a setting row's second line shrinks a too-wide word (21).
 
 - **Sprint plan, Sprint 10 (Sprint 10's note):**
   - the ten decisions made before the build (1 to 10);

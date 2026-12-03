@@ -45,6 +45,7 @@ class HomeFriendsLine extends StatelessWidget {
               name: friend.firstName,
               color: AvatarColor.forJoinOrder(friend.joinOrder),
               photo: null,
+              id: friend.id,
             ),
         ],
       ),

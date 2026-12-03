@@ -35,6 +35,7 @@ class AppPersonTile extends StatelessWidget {
     required this.picked,
     required this.onTap,
     this.photo,
+    this.personId,
     this.exclusive = false,
     this.faceName,
   });
@@ -43,6 +44,9 @@ class AppPersonTile extends StatelessWidget {
   final String? faceName;
   final AvatarColor color;
   final ImageProvider? photo;
+
+  /// Whose face this is, for their profile photo (`AppAvatar.personId`).
+  final String? personId;
   final bool picked;
   final VoidCallback? onTap;
   final bool exclusive;
@@ -68,6 +72,7 @@ class AppPersonTile extends StatelessWidget {
                 name: faceName ?? name,
                 color: color,
                 photo: photo,
+                personId: personId,
                 ring: c.onPlum.withValues(alpha: ink.picked),
               ),
               Expanded(

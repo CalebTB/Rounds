@@ -9,11 +9,14 @@ import '../icons/app_icons.dart';
 import '../motion/pressable.dart';
 
 /// The leading icon of a destination row: an `icon-sm` icon on a `bg`
-/// tile with `radius-xs`, as wide as a row avatar (ListRow README).
+/// tile with `radius-xs`, as wide as a row avatar (ListRow README), in
+/// `text`, or in [color] when the row's words are another colour, as
+/// Settings' Delete account is `danger` (MvpSettings).
 class AppRowIcon extends StatelessWidget {
-  const AppRowIcon(this.icon, {super.key});
+  const AppRowIcon(this.icon, {super.key, this.color});
 
   final AppIcons icon;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +29,7 @@ class AppRowIcon extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadii.radiusXs),
         ),
         child: Center(
-          child: AppIcon(icon, size: AppSizes.iconSm, color: c.text),
+          child: AppIcon(icon, size: AppSizes.iconSm, color: color ?? c.text),
         ),
       ),
     );

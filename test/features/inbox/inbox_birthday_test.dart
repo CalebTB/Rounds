@@ -98,16 +98,16 @@ void main() {
       );
     });
 
-    test('its sentence: "It\'s Jordan\'s birthday today.", the name apart '
+    test('its sentence: "Jordan\'s birthday is in a week.", the name apart '
         'for bold, and never a year or an age', () {
       final words = strings.inboxSentence(
         birthdayRow(),
         zone,
         twentyFourHour: false,
       );
-      expect(words.before, 'It’s ');
+      expect(words.before, '');
       expect(words.name, 'Jordan');
-      expect(words.after, '’s birthday today.');
+      expect(words.after, '’s birthday is in a week.');
       expect(
         strings.inboxSentenceText(birthdayRow(), zone, twentyFourHour: false),
         strings.inboxBirthday('Jordan'),
@@ -187,7 +187,7 @@ void main() {
       await openInbox(tester);
       expect(onInbox(find.byType(InboxRow)), findsNWidgets(2));
       expect(
-        onInbox(find.textContaining('birthday today', findRichText: true)),
+        onInbox(find.textContaining('birthday is in a week', findRichText: true)),
         findsOneWidget,
       );
     });

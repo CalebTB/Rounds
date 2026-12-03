@@ -1425,10 +1425,10 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get accountSignOut;
 
-  /// Development builds only: what tapping the top bar avatar does, for screen readers.
+  /// What tapping your avatar in a tab's top bar does, for screen readers (Sprint 11: opens Your profile).
   ///
   /// In en, this message translates to:
-  /// **'Opens sign out'**
+  /// **'Opens your profile'**
   String get accountButtonHint;
 
   /// The button that closes the sign-out sheet without signing out.
@@ -5697,22 +5697,22 @@ abstract class AppLocalizations {
   /// **'Couldn’t make a new code. Check your connection and try again.'**
   String get inviteNewCodeFailed;
 
-  /// Push, a friend's birthday, at 09:00 on the day in your phone's zone (Caleb, Dec 2). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  /// Push, a friend's birthday, at 09:00 seven days before it in your phone's zone, unless they turned Birthday reminders off (Sprint 11, decision 5). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
   ///
   /// In en, this message translates to:
   /// **'{name}’s birthday'**
   String pushBirthdayTitle(String name);
 
-  /// Push, a friend's birthday: its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  /// Push, a friend's birthday a week away (Sprint 11, decision 5): its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
   ///
   /// In en, this message translates to:
-  /// **'It’s {name}’s birthday today. Wish them a happy one!'**
+  /// **'{name}’s birthday is a week from today.'**
   String pushBirthdayBody(String name);
 
-  /// Notifications: a friend's birthday (birthday), their first name in bold. No board draws it. Sprint 8.
+  /// Notifications: a friend's birthday a week away (birthday, Sprint 11, decision 5), their first name in bold. No board draws it. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'It’s {name}’s birthday today.'**
+  /// **'{name}’s birthday is in a week.'**
   String inboxBirthday(String name);
 
   /// Member profile's Block and Report confirmations: the ghost button that closes the sheet without blocking or reporting (MvpMemberBlock). Sprint 8.
@@ -6169,6 +6169,576 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} nudged you about {amount}.'**
   String inboxBalanceNudge(String name, String amount);
+
+  /// Calendar feed's back button, to Settings. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get calendarFeedBack;
+
+  /// Calendar feed's title. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar feed'**
+  String get calendarFeedTitle;
+
+  /// The line under Calendar feed's title. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {appName} plans in the calendar you already use. It keeps itself up to date.'**
+  String calendarFeedIntro(String appName);
+
+  /// The link row's title. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private link'**
+  String get calendarFeedLinkTitle;
+
+  /// What a screen reader hears for the shortened link, without reading its secret. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private calendar link'**
+  String get calendarFeedLinkLabel;
+
+  /// What a screen reader hears for the link row's Copy. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your private calendar link'**
+  String get calendarFeedCopyLabel;
+
+  /// Opens the phone's own subscribe prompt. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Apple Calendar'**
+  String get calendarFeedAddApple;
+
+  /// Opens Google Calendar's add-from-link page. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Google Calendar'**
+  String get calendarFeedAddGoogle;
+
+  /// The caption under the two Add buttons, from the build notes. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Calendar can take up to a day to show changes.'**
+  String get calendarFeedGoogleDelay;
+
+  /// The toast when Add to Apple or Google Calendar couldn't open. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the calendar. Copy the link and add it there instead.'**
+  String get calendarFeedOpenFailed;
+
+  /// The heading over what the feed holds. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s in it'**
+  String get calendarFeedWhatsIn;
+
+  /// The Events row. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get calendarFeedEvents;
+
+  /// The Events row's second line. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you haven’t said no to.'**
+  String get calendarFeedEventsDetail;
+
+  /// The chip on the Events row: events are always in the feed. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get calendarFeedAlways;
+
+  /// The birthdays switch row, and the switch's name for screen readers. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends’ birthdays'**
+  String get calendarFeedBirthdays;
+
+  /// The birthdays row's second line. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'One all-day entry each.'**
+  String get calendarFeedBirthdaysDetail;
+
+  /// The toast when the birthdays switch couldn't be saved and went back. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save that. Check your connection and try again.'**
+  String get calendarFeedBirthdaysFailed;
+
+  /// The caption at the foot of Calendar feed. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this link can see your plans, so keep it to yourself.'**
+  String get calendarFeedPrivate;
+
+  /// The link at the end of the caption, which asks before making a new link. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link'**
+  String get calendarFeedNewLink;
+
+  /// The sheet's title. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link?'**
+  String get calendarFeedNewLinkTitle;
+
+  /// The sheet's line. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working right away. Any calendar that uses it stops updating until you add the new one.'**
+  String get calendarFeedNewLinkMessage;
+
+  /// The sheet's main button. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link'**
+  String get calendarFeedNewLinkConfirm;
+
+  /// The sheet's ghost button. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get calendarFeedNewLinkCancel;
+
+  /// The sheet's main button while the new link is made, with the loader. No board draws it. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Making a new link'**
+  String get calendarFeedNewLinkMaking;
+
+  /// The toast once a new link is made. No board draws it. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'New link made. The old one no longer works.'**
+  String get calendarFeedNewLinkMade;
+
+  /// The toast when a new link couldn't be made; the old one still works. No board draws it. MvpCalFeedNew. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t make a new link. Check your connection and try again.'**
+  String get calendarFeedNewLinkFailed;
+
+  /// Calendar feed's error state title. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your calendar feed'**
+  String get calendarFeedLoadFailedTitle;
+
+  /// Calendar feed's error state message. No board draws it. MvpCalFeed. Sprint 11.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get calendarFeedLoadFailedMessage;
+
+  /// Settings (MvpSettings): the large title, and the screen's name for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Settings (MvpSettings): the back button's word, naming Your profile under it.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsBack;
+
+  /// Settings (MvpSettings): the heading over the four switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me about'**
+  String get settingsNotifyHeading;
+
+  /// Settings (MvpSettings): the first switch's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Event reminders'**
+  String get settingsEventReminders;
+
+  /// Settings (MvpSettings): the line under Event reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Before plans you’re going to.'**
+  String get settingsEventRemindersDetail;
+
+  /// Settings (MvpSettings): the second switch's title.
+  ///
+  /// In en, this message translates to:
+  /// **'RSVP nudges'**
+  String get settingsRsvpNudges;
+
+  /// Settings (MvpSettings): the line under RSVP nudges.
+  ///
+  /// In en, this message translates to:
+  /// **'When a host is waiting on your answer.'**
+  String get settingsRsvpNudgesDetail;
+
+  /// Settings (MvpSettings): the third switch's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat messages'**
+  String get settingsChatMessages;
+
+  /// Settings (MvpSettings): the line under Chat messages.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages in an event’s chat.'**
+  String get settingsChatMessagesDetail;
+
+  /// Settings (MvpSettings): the fourth switch's title. Covers the balance nudge and paid you back (Sprint 11, decision 4).
+  ///
+  /// In en, this message translates to:
+  /// **'Balance reminders'**
+  String get settingsBalanceReminders;
+
+  /// Settings (MvpSettings): the line under Balance reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'When you owe, or someone pays you.'**
+  String get settingsBalanceRemindersDetail;
+
+  /// Settings (MvpSettings): the heading over the three reminder time tiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before an event'**
+  String get settingsLeadHeading;
+
+  /// Settings (MvpSettings): what a screen reader calls the three reminder time tiles together.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder times'**
+  String get settingsLeadLabel;
+
+  /// Settings (MvpSettings): the reminder time tile for a week before an event.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get settingsLeadWeek;
+
+  /// Settings (MvpSettings): the reminder time tile for a day before an event.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get settingsLeadDay;
+
+  /// Settings (MvpSettings): the reminder time tile for two hours before an event.
+  ///
+  /// In en, this message translates to:
+  /// **'2 hours'**
+  String get settingsLeadHours;
+
+  /// Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed).
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar feed'**
+  String get settingsCalendarFeed;
+
+  /// Settings (MvpSettings): the line under Calendar feed.
+  ///
+  /// In en, this message translates to:
+  /// **'See your plans in Apple or Google Calendar.'**
+  String get settingsCalendarFeedDetail;
+
+  /// Settings (MvpSettings): the row that writes an email to the team. Hidden until the app config has an address (Sprint 11, decision 8).
+  ///
+  /// In en, this message translates to:
+  /// **'Help and contact'**
+  String get settingsHelp;
+
+  /// Settings (MvpSettings): the line under Help and contact. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Email the {appName} team.'**
+  String settingsHelpDetail(String appName);
+
+  /// Settings (MvpSettings): the row that opens the terms and privacy page. Hidden until the domain exists (Sprint 11, decision 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and privacy'**
+  String get settingsTerms;
+
+  /// Settings (MvpSettings): the problem toast when the phone can't open the email or the terms page.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open that.'**
+  String get settingsOpenFailed;
+
+  /// Settings (MvpSettings): the row that opens the Sign out sheet (MvpSettingsSignOut).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOut;
+
+  /// Settings (MvpSettings): the red row that opens the Delete account sheet (MvpSettingsDelete).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteAccount;
+
+  /// Settings (MvpSettingsEnd): the line at the end when the account has no email. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} {version}'**
+  String settingsFooter(String appName, String version);
+
+  /// Settings (MvpSettingsEnd): the line at the end. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} {version} · signed in as {email}'**
+  String settingsFooterSignedIn(String appName, String version, String email);
+
+  /// Settings (MvpSettingsOff): the banner's title while the phone has notifications off. {appName} is the app config's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushes are off for {appName}'**
+  String settingsPushesOffTitle(String appName);
+
+  /// Settings (MvpSettingsOff): the banner's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices below are kept for when you turn them on.'**
+  String get settingsPushesOffDetail;
+
+  /// Settings (MvpSettingsOff): the banner's button. Shows the phone's prompt if it can, else opens the phone's Settings (Sprint 11, decision 9).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get settingsPushesTurnOn;
+
+  /// Settings (MvpSettings): the problem toast when a switch or reminder time can't be saved; it is put back.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save that change.'**
+  String get settingsSaveFailed;
+
+  /// Settings (MvpSettings): the offline banner's end while the switches and times are off.
+  ///
+  /// In en, this message translates to:
+  /// **'Change these when you’re back'**
+  String get settingsOfflineDetail;
+
+  /// Settings (MvpSettings): the section error in place of the switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your choices'**
+  String get settingsPrefsLoadFailedTitle;
+
+  /// Settings (MvpSettings): the section error's line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get settingsPrefsLoadFailedMessage;
+
+  /// Sign out sheet (MvpSettingsSignOut): the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get settingsSignOutTitle;
+
+  /// Sign out sheet (MvpSettingsSignOut): the line, while Sign in with Apple is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted. You’ll sign back in with your email or with Apple.'**
+  String get settingsSignOutBody;
+
+  /// Sign out sheet (MvpSettingsSignOut): the line while Sign in with Apple is off (Sprint 11).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted. You’ll sign back in with your email.'**
+  String get settingsSignOutBodyEmail;
+
+  /// Sign out sheet (MvpSettingsSignOut): the button that signs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settingsSignOutConfirm;
+
+  /// Settings: the problem toast when signing out fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign out. You’re still signed in.'**
+  String get settingsSignOutFailed;
+
+  /// Settings' sheets (MvpSettingsSignOut, MvpSettingsDelete): the button that closes the sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsCancel;
+
+  /// Delete account sheet (MvpSettingsDelete): the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get settingsDeleteTitle;
+
+  /// Delete account sheet (MvpSettingsDelete): the line. {group} is the group's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, pay links, RSVPs and chat messages are removed and you leave {group}. Anything you owe or are owed stays on the group’s books until it’s settled. This can’t be undone.'**
+  String settingsDeleteBody(String group);
+
+  /// Delete account sheet (MvpSettingsDelete): the red button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDeleteConfirm;
+
+  /// Delete account sheet (MvpSettingsDelete): the red button while the account is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting account'**
+  String get settingsDeleting;
+
+  /// Settings: the problem toast when the account can't be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete your account. Nothing was removed.'**
+  String get settingsDeleteFailed;
+
+  /// The owner's Delete account sheet (no board; Sprint 11): the title. {group} is the group's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {group} to someone else first'**
+  String settingsOwnerTitle(String group);
+
+  /// The owner's Delete account sheet (no board; Sprint 11): the line. {group} is the group's name.
+  ///
+  /// In en, this message translates to:
+  /// **'You own {group}. Transfer it in the group’s settings, then you can delete your account.'**
+  String settingsOwnerBody(String group);
+
+  /// The owner's Delete account sheet (no board; Sprint 11): the button to Group settings (MvpManage).
+  ///
+  /// In en, this message translates to:
+  /// **'Open group settings'**
+  String get settingsOwnerConfirm;
+
+  /// Your profile (MvpYou). Sprint 11. The top bar's word on the right that opens Edit profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get youEdit;
+
+  /// Your profile (MvpYou). Sprint 11. The heading over your pay links; also Edit profile's (MvpYouEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'How friends pay you'**
+  String get youPayHeading;
+
+  /// Your profile (MvpYou). Sprint 11. Under a pay app you haven't added.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get youPayNotAdded;
+
+  /// Your profile (MvpYou). Sprint 11. The small button on a pay app you haven't added; opens Edit profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get youPayAdd;
+
+  /// Your profile (MvpYou). Sprint 11. Under your group's name: how many are in it and who owns it (8 members · Jordan owns it).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Just you so far} other{{count} members}} · {owner} owns it'**
+  String youGroupLine(int count, String owner);
+
+  /// Your profile (MvpYou). Sprint 11. Under your group's name when you own it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Just you so far} other{{count} members}} · You own it'**
+  String youGroupLineYours(int count);
+
+  /// Your profile (MvpYou). Sprint 11. The row that opens Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get youSettings;
+
+  /// Your profile (MvpYou). Sprint 11. Under Settings: what is in it.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, calendar feed, account'**
+  String get youSettingsDetail;
+
+  /// Your profile (MvpYou). Sprint 11. The title when your profile can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your profile'**
+  String get youLoadFailedTitle;
+
+  /// Your profile (MvpYou). Sprint 11. The line under the title when your profile can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get youLoadFailedMessage;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The top bar's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfileTitle;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The top bar's confirming word.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get editProfileSave;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The top bar's word while the profile saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get editProfileSaving;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The avatar's name for screen readers: it opens the phone's photo choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your photo'**
+  String get editProfilePhotoLabel;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The switch's row: whether your group is told about your birthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday reminders'**
+  String get editProfileRemindersTitle;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. Under Birthday reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group gets a heads-up a week before.'**
+  String get editProfileRemindersDetail;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The line under the pay links.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in your group can see these.'**
+  String get editProfilePayNote;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The problem toast when Save fails; it has Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your profile. Check your connection and try again.'**
+  String get editProfileSaveFailed;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The title when the form's values can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your profile'**
+  String get editProfileLoadFailedTitle;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The line under the title when the form's values can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get editProfileLoadFailedMessage;
 }
 
 class _AppLocalizationsDelegate

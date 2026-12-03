@@ -1,7 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../../photos/person_photo_providers.dart';
 import '../motion/pressable.dart';
+import 'avatar_circle.dart';
 import 'avatar_color.dart';
 
 /// Avatar sizes and the initial's style at each (Avatar README).
@@ -40,6 +43,7 @@ class AppAvatar extends StatelessWidget {
     required this.color,
     this.size = AvatarSize.sm,
     this.photo,
+    this.personId,
     this.onTap,
     this.ring,
   });
@@ -50,6 +54,11 @@ class AppAvatar extends StatelessWidget {
 
   /// Replaces the ground and the initial when there is one.
   final ImageProvider? photo;
+
+  /// Whose face this is. Without a [photo], their profile photo shows
+  /// once it has loaded, and the initial until then and when there is
+  /// none.
+  final String? personId;
   final VoidCallback? onTap;
 
   /// A 2px ring in the colour of the ground behind, for a stack.
@@ -63,40 +72,19 @@ class AppAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    final image = photo;
-    final edge = ring;
-    final initial = initialOf(name);
-    final circle = SizedBox.fromSize(
-      size: Size.square(size.box),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: image == null ? color.ground(c) : null,
-          image: image == null
-              ? null
-              : DecorationImage(image: image, fit: BoxFit.cover),
-          border: edge == null
-              ? null
-              : Border.all(
-                  color: edge,
-                  width: Hairlines.ring,
-                  strokeAlign: BorderSide.strokeAlignOutside,
-                ),
-        ),
-        child: image != null
-            ? null
-            : Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    initial,
-                    style: size.initialStyle.copyWith(color: color.ink(c)),
-                  ),
-                ),
-              ),
-      ),
-    );
+    final given = photo;
+    final id = personId;
+    // Drawn on its own, outside the app (a component preview), there is
+    // nowhere to look a photo up: the initial shows.
+    final canLookUp =
+        context.findAncestorWidgetOfExactType<UncontrolledProviderScope>() !=
+        null;
+    final circle = given != null || id == null || !canLookUp
+        ? _circle(given)
+        : Consumer(
+            builder: (context, ref, _) =>
+                _circle(ref.watch(personPhotoProvider(id))),
+          );
     if (onTap == null) return ExcludeSemantics(child: circle);
     return Pressable(
       onTap: onTap,
@@ -114,4 +102,13 @@ class AppAvatar extends StatelessWidget {
       ),
     );
   }
+
+  Widget _circle(ImageProvider? image) => AvatarCircle(
+    initial: initialOf(name),
+    color: color,
+    box: size.box,
+    initialStyle: size.initialStyle,
+    photo: image,
+    ring: ring,
+  );
 }

@@ -146,7 +146,18 @@
   "money_balances",
   "balance_items",
   "money_activity",
-  "expense_people"
+  "expense_people",
+  "profile_photo_user_id",
+  "refuse_deleted_account",
+  "my_birth_year",
+  "set_profile_photo",
+  "my_notification_prefs",
+  "set_notification_prefs",
+  "my_calendar_feed",
+  "set_calendar_birthdays",
+  "replace_calendar_link",
+  "calendar_feed",
+  "delete_account"
  ],
  "notification_kinds": [
   "event_new",

@@ -24,4 +24,9 @@ class PrefsPayLinksAskStore implements PayLinksAskStore {
       true,
     );
   }
+
+  @override
+  Future<void> forget(String personId) async {
+    await (await SharedPreferences.getInstance()).remove(keyFor(personId));
+  }
 }

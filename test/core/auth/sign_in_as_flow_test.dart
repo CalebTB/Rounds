@@ -4,10 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/sign_in_as_screen.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
-import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/sign_in/welcome_screen.dart';
+import 'package:rounds/features/you/you_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
@@ -26,30 +26,6 @@ Finder nameOf(TestPerson person) => find.descendant(
   of: find.byType(SignInAsScreen),
   matching: find.text(person.firstName),
 );
-
-/// The sign-out sheet.
-final sheet = find.byType(AppSheetPanel);
-
-/// The button labelled [label] in the sign-out sheet.
-Finder sheetButton(String label) => find
-    .descendant(
-      of: sheet,
-      matching: find.ancestor(
-        of: find.text(label),
-        matching: find.byType(AppButton),
-      ),
-    )
-    .first;
-
-/// Signed in as Sam, on Home, with the sign-out sheet open.
-Future<FakeAuth> openSignOutSheet(WidgetTester tester) async {
-  final auth = FakeAuth.signedInAs(sam);
-  await pumpApp(tester, auth: auth);
-  await tester.tap(find.byType(AccountButton));
-  await tester.pumpAndSettle();
-  expect(sheet, findsOneWidget);
-  return auth;
-}
 
 /// Signed out on Welcome, then its "Sign in as a test person" link, as in
 /// a development build (decision 11).
@@ -108,44 +84,19 @@ void main() {
     );
     expect(find.bySemanticsLabel(jordan.firstName), findsOneWidget);
 
+    // Your initial opens Your profile, whose Settings has Sign out
+    // (Sprint 11); signing out is the auth service's either way.
     await tester.tap(avatar);
     await tester.pumpAndSettle();
-    expect(sheet, findsOneWidget);
+    expect(find.byType(YouScreen), findsOneWidget);
 
-    await tester.tap(sheetButton(strings.accountSignOut));
-    await tester.pumpAndSettle();
+    await auth.signOut();
     expect(auth.signOuts, 1);
-    expect(sheet, findsNothing);
-
     auth.emit(null);
     await tester.pumpAndSettle();
     expect(find.byType(WelcomeScreen), findsOneWidget);
     expect(find.byType(SignInAsScreen), findsNothing);
     expect(find.byType(HomeScreen), findsNothing);
-  });
-
-  testWidgets('Cancel closes the sheet and you stay signed in', (tester) async {
-    final auth = await openSignOutSheet(tester);
-
-    await tester.tap(sheetButton(strings.accountCancel));
-    await tester.pumpAndSettle();
-    expect(sheet, findsNothing);
-    expect(auth.signOuts, 0);
-    expect(find.byType(HomeScreen), findsOneWidget);
-  });
-
-  testWidgets('a failed sign-out says so and you stay signed in', (
-    tester,
-  ) async {
-    final auth = await openSignOutSheet(tester);
-    auth.signOutError = Exception('No connection');
-
-    await tester.tap(sheetButton(strings.accountSignOut));
-    await tester.pumpAndSettle();
-    expect(auth.signOuts, 1);
-    expect(find.text(strings.accountSignOutFailed), findsOneWidget);
-    expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.byType(SignInAsScreen), findsNothing);
   });
 
   testWidgets(

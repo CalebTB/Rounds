@@ -88,5 +88,5 @@ abstract class SupabaseAuthBase implements AuthService {
   }
 
   static SignedInPerson? _person(User? user) =>
-      user == null ? null : SignedInPerson(id: user.id);
+      user == null ? null : SignedInPerson(id: user.id, email: user.email);
 }

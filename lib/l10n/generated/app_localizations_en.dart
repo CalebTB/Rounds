@@ -889,7 +889,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSignOut => 'Sign out';
 
   @override
-  String get accountButtonHint => 'Opens sign out';
+  String get accountButtonHint => 'Opens your profile';
 
   @override
   String get accountCancel => 'Cancel';
@@ -4060,12 +4060,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pushBirthdayBody(String name) {
-    return 'It’s $name’s birthday today. Wish them a happy one!';
+    return '$name’s birthday is a week from today.';
   }
 
   @override
   String inboxBirthday(String name) {
-    return 'It’s $name’s birthday today.';
+    return '$name’s birthday is in a week.';
   }
 
   @override
@@ -4393,4 +4393,341 @@ class AppLocalizationsEn extends AppLocalizations {
   String inboxBalanceNudge(String name, String amount) {
     return '$name nudged you about $amount.';
   }
+
+  @override
+  String get calendarFeedBack => 'Settings';
+
+  @override
+  String get calendarFeedTitle => 'Calendar feed';
+
+  @override
+  String calendarFeedIntro(String appName) {
+    return 'Your $appName plans in the calendar you already use. It keeps itself up to date.';
+  }
+
+  @override
+  String get calendarFeedLinkTitle => 'Your private link';
+
+  @override
+  String get calendarFeedLinkLabel => 'Your private calendar link';
+
+  @override
+  String get calendarFeedCopyLabel => 'Copy your private calendar link';
+
+  @override
+  String get calendarFeedAddApple => 'Add to Apple Calendar';
+
+  @override
+  String get calendarFeedAddGoogle => 'Add to Google Calendar';
+
+  @override
+  String get calendarFeedGoogleDelay =>
+      'Google Calendar can take up to a day to show changes.';
+
+  @override
+  String get calendarFeedOpenFailed =>
+      'Couldn’t open the calendar. Copy the link and add it there instead.';
+
+  @override
+  String get calendarFeedWhatsIn => 'What’s in it';
+
+  @override
+  String get calendarFeedEvents => 'Events';
+
+  @override
+  String get calendarFeedEventsDetail => 'Everything you haven’t said no to.';
+
+  @override
+  String get calendarFeedAlways => 'Always';
+
+  @override
+  String get calendarFeedBirthdays => 'Friends’ birthdays';
+
+  @override
+  String get calendarFeedBirthdaysDetail => 'One all-day entry each.';
+
+  @override
+  String get calendarFeedBirthdaysFailed =>
+      'Couldn’t save that. Check your connection and try again.';
+
+  @override
+  String get calendarFeedPrivate =>
+      'Anyone with this link can see your plans, so keep it to yourself.';
+
+  @override
+  String get calendarFeedNewLink => 'Make a new link';
+
+  @override
+  String get calendarFeedNewLinkTitle => 'Make a new link?';
+
+  @override
+  String get calendarFeedNewLinkMessage =>
+      'The old link stops working right away. Any calendar that uses it stops updating until you add the new one.';
+
+  @override
+  String get calendarFeedNewLinkConfirm => 'Make a new link';
+
+  @override
+  String get calendarFeedNewLinkCancel => 'Cancel';
+
+  @override
+  String get calendarFeedNewLinkMaking => 'Making a new link';
+
+  @override
+  String get calendarFeedNewLinkMade =>
+      'New link made. The old one no longer works.';
+
+  @override
+  String get calendarFeedNewLinkFailed =>
+      'Couldn’t make a new link. Check your connection and try again.';
+
+  @override
+  String get calendarFeedLoadFailedTitle => 'Couldn’t load your calendar feed';
+
+  @override
+  String get calendarFeedLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsBack => 'Profile';
+
+  @override
+  String get settingsNotifyHeading => 'Notify me about';
+
+  @override
+  String get settingsEventReminders => 'Event reminders';
+
+  @override
+  String get settingsEventRemindersDetail => 'Before plans you’re going to.';
+
+  @override
+  String get settingsRsvpNudges => 'RSVP nudges';
+
+  @override
+  String get settingsRsvpNudgesDetail =>
+      'When a host is waiting on your answer.';
+
+  @override
+  String get settingsChatMessages => 'Chat messages';
+
+  @override
+  String get settingsChatMessagesDetail => 'New messages in an event’s chat.';
+
+  @override
+  String get settingsBalanceReminders => 'Balance reminders';
+
+  @override
+  String get settingsBalanceRemindersDetail =>
+      'When you owe, or someone pays you.';
+
+  @override
+  String get settingsLeadHeading => 'Remind me before an event';
+
+  @override
+  String get settingsLeadLabel => 'Reminder times';
+
+  @override
+  String get settingsLeadWeek => '1 week';
+
+  @override
+  String get settingsLeadDay => '1 day';
+
+  @override
+  String get settingsLeadHours => '2 hours';
+
+  @override
+  String get settingsCalendarFeed => 'Calendar feed';
+
+  @override
+  String get settingsCalendarFeedDetail =>
+      'See your plans in Apple or Google Calendar.';
+
+  @override
+  String get settingsHelp => 'Help and contact';
+
+  @override
+  String settingsHelpDetail(String appName) {
+    return 'Email the $appName team.';
+  }
+
+  @override
+  String get settingsTerms => 'Terms and privacy';
+
+  @override
+  String get settingsOpenFailed => 'Couldn’t open that.';
+
+  @override
+  String get settingsSignOut => 'Sign out';
+
+  @override
+  String get settingsDeleteAccount => 'Delete account';
+
+  @override
+  String settingsFooter(String appName, String version) {
+    return '$appName $version';
+  }
+
+  @override
+  String settingsFooterSignedIn(String appName, String version, String email) {
+    return '$appName $version · signed in as $email';
+  }
+
+  @override
+  String settingsPushesOffTitle(String appName) {
+    return 'Pushes are off for $appName';
+  }
+
+  @override
+  String get settingsPushesOffDetail =>
+      'Your choices below are kept for when you turn them on.';
+
+  @override
+  String get settingsPushesTurnOn => 'Turn on';
+
+  @override
+  String get settingsSaveFailed => 'Couldn’t save that change.';
+
+  @override
+  String get settingsOfflineDetail => 'Change these when you’re back';
+
+  @override
+  String get settingsPrefsLoadFailedTitle => 'Couldn’t load your choices';
+
+  @override
+  String get settingsPrefsLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get settingsSignOutTitle => 'Sign out?';
+
+  @override
+  String get settingsSignOutBody =>
+      'Nothing is deleted. You’ll sign back in with your email or with Apple.';
+
+  @override
+  String get settingsSignOutBodyEmail =>
+      'Nothing is deleted. You’ll sign back in with your email.';
+
+  @override
+  String get settingsSignOutConfirm => 'Sign out';
+
+  @override
+  String get settingsSignOutFailed =>
+      'Couldn’t sign out. You’re still signed in.';
+
+  @override
+  String get settingsCancel => 'Cancel';
+
+  @override
+  String get settingsDeleteTitle => 'Delete your account?';
+
+  @override
+  String settingsDeleteBody(String group) {
+    return 'Your profile, pay links, RSVPs and chat messages are removed and you leave $group. Anything you owe or are owed stays on the group’s books until it’s settled. This can’t be undone.';
+  }
+
+  @override
+  String get settingsDeleteConfirm => 'Delete account';
+
+  @override
+  String get settingsDeleting => 'Deleting account';
+
+  @override
+  String get settingsDeleteFailed =>
+      'Couldn’t delete your account. Nothing was removed.';
+
+  @override
+  String settingsOwnerTitle(String group) {
+    return 'Give $group to someone else first';
+  }
+
+  @override
+  String settingsOwnerBody(String group) {
+    return 'You own $group. Transfer it in the group’s settings, then you can delete your account.';
+  }
+
+  @override
+  String get settingsOwnerConfirm => 'Open group settings';
+
+  @override
+  String get youEdit => 'Edit';
+
+  @override
+  String get youPayHeading => 'How friends pay you';
+
+  @override
+  String get youPayNotAdded => 'Not added';
+
+  @override
+  String get youPayAdd => 'Add';
+
+  @override
+  String youGroupLine(int count, String owner) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: 'Just you so far',
+    );
+    return '$_temp0 · $owner owns it';
+  }
+
+  @override
+  String youGroupLineYours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: 'Just you so far',
+    );
+    return '$_temp0 · You own it';
+  }
+
+  @override
+  String get youSettings => 'Settings';
+
+  @override
+  String get youSettingsDetail => 'Notifications, calendar feed, account';
+
+  @override
+  String get youLoadFailedTitle => 'Couldn’t load your profile';
+
+  @override
+  String get youLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get editProfileSave => 'Save';
+
+  @override
+  String get editProfileSaving => 'Saving';
+
+  @override
+  String get editProfilePhotoLabel => 'Change your photo';
+
+  @override
+  String get editProfileRemindersTitle => 'Birthday reminders';
+
+  @override
+  String get editProfileRemindersDetail =>
+      'Your group gets a heads-up a week before.';
+
+  @override
+  String get editProfilePayNote => 'Only people in your group can see these.';
+
+  @override
+  String get editProfileSaveFailed =>
+      'Couldn’t save your profile. Check your connection and try again.';
+
+  @override
+  String get editProfileLoadFailedTitle => 'Couldn’t load your profile';
+
+  @override
+  String get editProfileLoadFailedMessage =>
+      'Check your connection and try again.';
 }

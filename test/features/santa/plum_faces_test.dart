@@ -20,6 +20,7 @@ const AvatarPerson _morgan = (
   name: 'Morgan',
   color: AvatarColor.plum,
   photo: null,
+  id: null,
 );
 
 /// The circle of the one face under [of]: its ground and its edge.

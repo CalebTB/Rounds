@@ -16,13 +16,18 @@ import 'package:rounds/core/calendar/calendar_providers.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/maps/maps_providers.dart';
 import 'package:rounds/core/mail/mail_providers.dart';
+import 'package:rounds/core/photos/person_photo_providers.dart';
 import 'package:rounds/core/photos/photo_providers.dart';
+import 'package:rounds/core/photos/profile_photo_store.dart';
 import 'package:rounds/core/pushes/push_messages.dart';
 import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/money_providers.dart';
+import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
+import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
+import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
@@ -46,6 +51,8 @@ import 'fake_inbox_repository.dart';
 import 'fake_id_maker.dart';
 import 'fake_limits_repository.dart';
 import 'fake_calendar_adder.dart';
+import 'fake_calendar_feed_repository.dart';
+import 'fake_calendar_subscriber.dart';
 import 'fake_link_opener.dart';
 import 'fake_maps_opener.dart';
 import 'fake_mail_app_opener.dart';
@@ -53,10 +60,13 @@ import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
+import 'fake_you_repository.dart';
 import 'fake_online_status.dart';
+import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
+import 'fake_settings.dart';
 import 'fake_share_sheet.dart';
 import 'fake_time_zone.dart';
 
@@ -124,7 +134,12 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
 /// empty one by default), and links open in [links]
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
-/// costs by default, for whoever [auth] signs in; Sprint 10). The sign-in screens send and check codes through
+/// costs by default, for whoever [auth] signs in; Sprint 10). Calendar
+/// feed reads [calendarFeed] (`FakeCalendarFeedRepository`, the board's
+/// link by default) and subscribes through [calendarSubscriber]
+/// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
+/// (`FakeYouRepository`, everyone as the default crew has them; Sprint
+/// 11). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
@@ -136,6 +151,15 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// the tabs), this phone's token on the server ([devices]), and, when
 /// given, the push service ([pushMessages]; otherwise none, as before
 /// Firebase).
+///
+/// Profile photos are [profilePhotos], person id to path (none by
+/// default; change the map and invalidate `profilePhotoPathsProvider` to
+/// read it again), stored in [profilePhotoStore], and drawn as
+/// `TestPhoto`s, so no network is touched.
+/// Settings goes through fakes too (Sprint 11): the notification choices
+/// ([settings], everything on), the account ([account]), the mail app
+/// ([helpMail]) and, when given, Help's address and the terms page
+/// ([settingsLinks]; otherwise the app config's, both empty).
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
@@ -171,11 +195,20 @@ Future<void> pumpApp(
   FakeReportsRepository? reports,
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
+  Map<String, String>? profilePhotos,
+  ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeCalendarFeedRepository? calendarFeed,
+  FakeCalendarSubscriber? calendarSubscriber,
+  FakeSettingsRepository? settings,
+  FakeAccountRepository? account,
+  FakeHelpMail? helpMail,
+  ({String helpEmail, Uri? termsPage})? settingsLinks,
+  FakeYouRepository? you,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -213,11 +246,20 @@ Future<void> pumpApp(
       reports: reports,
       photoPicker: photoPicker,
       groupPhotos: groupPhotos,
+      profilePhotos: profilePhotos,
+      profilePhotoStore: profilePhotoStore,
       chat: chat,
       chatOutbox: chatOutbox,
       chatCopies: chatCopies,
       online: online,
       money: money,
+      calendarFeed: calendarFeed,
+      calendarSubscriber: calendarSubscriber,
+      settings: settings,
+      account: account,
+      helpMail: helpMail,
+      settingsLinks: settingsLinks,
+      you: you,
       textScale: textScale,
     ),
   );
@@ -273,11 +315,20 @@ Widget appOnFakes({
   FakeReportsRepository? reports,
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
+  Map<String, String>? profilePhotos,
+  ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeCalendarFeedRepository? calendarFeed,
+  FakeCalendarSubscriber? calendarSubscriber,
+  FakeSettingsRepository? settings,
+  FakeAccountRepository? account,
+  FakeHelpMail? helpMail,
+  ({String helpEmail, Uri? termsPage})? settingsLinks,
+  FakeYouRepository? you,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -353,6 +404,13 @@ Widget appOnFakes({
       groupPhotoStoreProvider.overrideWithValue(
         groupPhotos ?? FakeGroupPhotoStore(),
       ),
+      profilePhotoStoreProvider.overrideWithValue(
+        profilePhotoStore ?? FakeProfilePhotoStore(),
+      ),
+      profilePhotoPathsProvider.overrideWith(
+        (ref) async => {...?profilePhotos},
+      ),
+      photoImageMakerProvider.overrideWithValue(TestPhoto.new),
       chatRepositoryProvider.overrideWithValue(
         chat ??
             FakeChatRepository(
@@ -367,6 +425,24 @@ Widget appOnFakes({
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
       moneyRepositoryProvider.overrideWithValue(
         money ?? FakeMoneyRepository(me: () => auth.current?.id, now: now.now),
+      ),
+      calendarFeedRepositoryProvider.overrideWithValue(
+        calendarFeed ?? FakeCalendarFeedRepository(),
+      ),
+      calendarSubscriberProvider.overrideWithValue(
+        calendarSubscriber ?? FakeCalendarSubscriber(),
+      ),
+      settingsRepositoryProvider.overrideWithValue(
+        settings ?? FakeSettingsRepository(),
+      ),
+      accountRepositoryProvider.overrideWithValue(
+        account ?? FakeAccountRepository(),
+      ),
+      helpMailProvider.overrideWithValue(helpMail ?? FakeHelpMail()),
+      if (settingsLinks != null)
+        settingsLinksProvider.overrideWithValue(settingsLinks),
+      youRepositoryProvider.overrideWithValue(
+        you ?? FakeYouRepository(caller: () => auth.current?.id),
       ),
     ],
     child: Builder(

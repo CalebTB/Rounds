@@ -43,6 +43,7 @@ class ManageMemberRow extends StatelessWidget {
       leading: AppAvatar(
         name: member.firstName,
         color: AvatarColor.forJoinOrder(member.joinOrder),
+        personId: member.id,
       ),
       trailing: member.isOwner
           ? AppChip(label: strings.crewOwner, compact: true)

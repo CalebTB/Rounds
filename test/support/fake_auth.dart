@@ -13,7 +13,7 @@ class FakeAuth implements AuthService {
   FakeAuth.signedOut() : current = null;
 
   FakeAuth.signedInAs(TestPerson person)
-    : current = SignedInPerson(id: person.id);
+    : current = SignedInPerson(id: person.id, email: person.email);
 
   @override
   SignedInPerson? current;
@@ -41,7 +41,9 @@ class FakeAuth implements AuthService {
   /// lands. A sign-in ends a lapse, after the person is emitted, as the
   /// real one does.
   void emit(TestPerson? person) {
-    current = person == null ? null : SignedInPerson(id: person.id);
+    current = person == null
+        ? null
+        : SignedInPerson(id: person.id, email: person.email);
     _changes.add(current);
     if (current != null) _setLapsed(false);
   }
