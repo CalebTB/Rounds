@@ -6246,7 +6246,7 @@
   },
   "pushBirthdayTitle": "{name}’s birthday",
   "@pushBirthdayTitle": {
-    "description": "Push, a friend's birthday, at 09:00 on the day in your phone's zone (Caleb, Dec 2). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "description": "Push, a friend's birthday, at 09:00 seven days before it in your phone's zone, unless they turned Birthday reminders off (Sprint 11, decision 5). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -6254,9 +6254,9 @@
       }
     }
   },
-  "pushBirthdayBody": "It’s {name}’s birthday today. Wish them a happy one!",
+  "pushBirthdayBody": "{name}’s birthday is a week from today.",
   "@pushBirthdayBody": {
-    "description": "Push, a friend's birthday: its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "description": "Push, a friend's birthday a week away (Sprint 11, decision 5): its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -6264,9 +6264,9 @@
       }
     }
   },
-  "inboxBirthday": "It’s {name}’s birthday today.",
+  "inboxBirthday": "{name}’s birthday is in a week.",
   "@inboxBirthday": {
-    "description": "Notifications: a friend's birthday (birthday), their first name in bold. No board draws it. Sprint 8.",
+    "description": "Notifications: a friend's birthday a week away (birthday, Sprint 11, decision 5), their first name in bold. No board draws it. Sprint 8.",
     "placeholders": {
       "name": {
         "type": "String",

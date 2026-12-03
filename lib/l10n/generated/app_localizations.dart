@@ -5697,22 +5697,22 @@ abstract class AppLocalizations {
   /// **'Couldn’t make a new code. Check your connection and try again.'**
   String get inviteNewCodeFailed;
 
-  /// Push, a friend's birthday, at 09:00 on the day in your phone's zone (Caleb, Dec 2). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  /// Push, a friend's birthday, at 09:00 seven days before it in your phone's zone, unless they turned Birthday reminders off (Sprint 11, decision 5). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
   ///
   /// In en, this message translates to:
   /// **'{name}’s birthday'**
   String pushBirthdayTitle(String name);
 
-  /// Push, a friend's birthday: its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  /// Push, a friend's birthday a week away (Sprint 11, decision 5): its words. No board draws it. Never an age or a year. Tapping it opens Crew. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
   ///
   /// In en, this message translates to:
-  /// **'It’s {name}’s birthday today. Wish them a happy one!'**
+  /// **'{name}’s birthday is a week from today.'**
   String pushBirthdayBody(String name);
 
-  /// Notifications: a friend's birthday (birthday), their first name in bold. No board draws it. Sprint 8.
+  /// Notifications: a friend's birthday a week away (birthday, Sprint 11, decision 5), their first name in bold. No board draws it. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'It’s {name}’s birthday today.'**
+  /// **'{name}’s birthday is in a week.'**
   String inboxBirthday(String name);
 
   /// Member profile's Block and Report confirmations: the ghost button that closes the sheet without blocking or reporting (MvpMemberBlock). Sprint 8.

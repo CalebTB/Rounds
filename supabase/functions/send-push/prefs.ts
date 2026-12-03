@@ -3,9 +3,9 @@
 //   rsvp_nudges      gates rsvp_nudge, santa_nudge and poll_nudge
 //   event_reminders  gates reminder
 //   chat_messages    gates chat_message (Sprint 9)
-//   balance_reminders  gates balance_nudge (Sprint 10). A new cost
-//                    (expense_new) and a mark (balance_paid) always go, as
-//                    a new event does.
+//   balance_reminders  gates balance_nudge (Sprint 10) and balance_paid,
+//                    "paid you back" (Sprint 11). A new cost (expense_new)
+//                    always goes, as a new event does.
 // Every other kind goes out. The bell's row is written either way.
 
 import type { Prefs } from "./types.ts";
@@ -21,6 +21,7 @@ export function allowsPush(kind: string, prefs: Prefs | undefined): boolean {
     case "chat_message":
       return prefs?.chat_messages ?? true;
     case "balance_nudge":
+    case "balance_paid":
       return prefs?.balance_reminders ?? true;
     default:
       return true;

@@ -38,7 +38,8 @@ enum PushKind {
   /// (`poll_picked`).
   pollPicked('poll_picked'),
 
-  /// It's a friend's birthday today (`birthday`, Sprint 8): about no
+  /// A friend's birthday is a week away (`birthday`, Sprint 8; a week
+  /// ahead since Sprint 11): about no
   /// event; the actor is the person whose birthday it is.
   birthday('birthday'),
 

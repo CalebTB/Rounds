@@ -83,7 +83,7 @@ Deno.test("a friend's birthday names them, with no event, no year and no age", (
   };
   assertEquals(wordsFor(birthday, EASTERN), {
     title: "Priya’s birthday",
-    body: "It’s Priya’s birthday today. Wish them a happy one!",
+    body: "Priya’s birthday is a week from today.",
   });
   assertEquals(wordsFor({ ...birthday, data: { year: 2026 } }, EASTERN), null);
 });

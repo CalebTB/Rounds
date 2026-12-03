@@ -4060,12 +4060,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pushBirthdayBody(String name) {
-    return 'It’s $name’s birthday today. Wish them a happy one!';
+    return '$name’s birthday is a week from today.';
   }
 
   @override
   String inboxBirthday(String name) {
-    return 'It’s $name’s birthday today.';
+    return '$name’s birthday is in a week.';
   }
 
   @override
