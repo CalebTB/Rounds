@@ -153,6 +153,7 @@ All in `docs/names.json`:
 
 - **`send-push` has never run** with Sprint 10's changes: Deno isn't installed here and CI doesn't run it (Sprint 6's open question). It is redeployed on live (version 2, Dec 2) but hasn't been called yet. The first money push in the phone steps is its first run.
 - **Fixed during the sprint:** the Money tab's and the Expense screen's two side-by-side reads threw a wrapped error, so a failed read would have shown a raw error (e8ecb26). The local-stack test found it.
+- **Fixed on the simulator (Dec 2):** at the normal text size, a balance row with Nudge put its amount and Nudge under the name, on Home, the Money tab and a member's profile. The list Nudge held room for "Nudged", so the two took over half the row. It is now only as wide as its word, as the boards draw it, and `home_balances_sizes_test.dart` checks that both sit beside the words on an everyday phone.
 - **Two unused parameters** on `ExpenseAmountField` (`focusNode`, `enabled`) and the string `moneyTabNudgeSettled`: for `/prune`.
 - **Not tested:** two phones marking or changing the same cost at once (the server takes row and pair locks); Realtime actually delivering money changes; Venmo reading `+` in its note as a space.
 - **The fade in Motion 16** uses `easeSettle`, where the board draws a plain ease that has no token.

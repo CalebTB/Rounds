@@ -144,4 +144,40 @@ void main() {
       });
     }
   }
+
+  // The boards draw the amount and Pay or Nudge beside the words, at the
+  // row's end. A Nudge holding room for "Nudged" once pushed them under
+  // the name at the normal text size on an everyday phone (Dec 2).
+  testWidgets('at the normal text, the amount and its button sit beside '
+      'the words on an everyday phone', (tester) async {
+    final world = balancesWorld();
+    final money = moneyOf(world);
+    seedMvpHome(money, world);
+    await pumpHome(tester, world, money, phone: everydayPhone);
+    expect(tester.takeException(), isNull);
+
+    for (final (title, event, amount) in [
+      ('You owe Jordan', 'Cabin weekend', r'$18'),
+      ('Alex owes you', 'Pizza night', r'$12'),
+    ]) {
+      final row = homeRow(title);
+      final button = inRow(
+        row,
+        find.byWidgetPredicate((w) => w is AppButton || w is NudgeButton),
+      ).first;
+      final words = tester.getRect(
+        find.descendant(of: row, matching: find.text(title)),
+      ).expandToInclude(
+        tester.getRect(find.descendant(of: row, matching: find.text(event))),
+      );
+      for (final part in [
+        find.descendant(of: row, matching: find.text(amount)),
+        button,
+      ]) {
+        final rect = tester.getRect(part);
+        expect(rect.left, greaterThan(words.right), reason: '$title: $part');
+        expect(rect.center.dy, inInclusiveRange(words.top, words.bottom));
+      }
+    }
+  });
 }

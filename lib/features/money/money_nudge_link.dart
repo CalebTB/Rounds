@@ -24,6 +24,12 @@ import 'money_nudge_controller.dart';
 /// Off while the phone is offline (Caleb, Dec 1), as Pay is: it shows
 /// disabled and can't be tapped. Still loading whether it is online counts
 /// as online.
+///
+/// It is only as wide as its word, as the boards draw it
+/// (`NudgeButton.keepsWidth` false): holding room for "Nudged" made the
+/// amount and the button take over half the row, so `BalanceRow` put
+/// them under the name at the normal text size. It never settles in
+/// place, since a tap opens Owed to you.
 class MoneyNudgeLink extends ConsumerWidget {
   const MoneyNudgeLink({
     super.key,
@@ -57,6 +63,7 @@ class MoneyNudgeLink extends ConsumerWidget {
           ? NudgeButtonState.nudged
           : NudgeButtonState.ready,
       opens: true,
+      keepsWidth: false,
       onPressed: online
           ? () => context.go(AppRoutes.owedOn(tabRoot, personId))
           : null,
