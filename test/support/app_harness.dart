@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/app.dart';
@@ -22,6 +23,7 @@ import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/money_providers.dart';
+import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
@@ -53,6 +55,7 @@ import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
+import 'fake_you_repository.dart';
 import 'fake_online_status.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
@@ -124,7 +127,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
 /// empty one by default), and links open in [links]
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
-/// costs by default, for whoever [auth] signs in; Sprint 10). The sign-in screens send and check codes through
+/// costs by default, for whoever [auth] signs in; Sprint 10). Your own profile is
+/// [you] (`FakeYouRepository`, everyone as the default crew has them;
+/// Sprint 11). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
@@ -176,6 +181,7 @@ Future<void> pumpApp(
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeYouRepository? you,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -218,6 +224,7 @@ Future<void> pumpApp(
       chatCopies: chatCopies,
       online: online,
       money: money,
+      you: you,
       textScale: textScale,
     ),
   );
@@ -242,6 +249,8 @@ void usePhone(WidgetTester tester, Phone phone) {
 /// The whole app on fakes, as [pumpApp] pumps it, for a test that puts it
 /// in a tree of its own: several friends' phones side by side, say
 /// (`test/support/friend_phones.dart`). Each argument is as [pumpApp]'s.
+/// [extraOverrides] go after the fakes, for a provider the harness leaves
+/// alone, such as the profile photo store in Sprint 11's builders' tests.
 Widget appOnFakes({
   required FakeAuth auth,
   FakeSignInAs? signInAs,
@@ -278,6 +287,8 @@ Widget appOnFakes({
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeYouRepository? you,
+  List<Override> extraOverrides = const [],
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -368,6 +379,10 @@ Widget appOnFakes({
       moneyRepositoryProvider.overrideWithValue(
         money ?? FakeMoneyRepository(me: () => auth.current?.id, now: now.now),
       ),
+      youRepositoryProvider.overrideWithValue(
+        you ?? FakeYouRepository(caller: () => auth.current?.id),
+      ),
+      ...extraOverrides,
     ],
     child: Builder(
       builder: (context) => MediaQuery(

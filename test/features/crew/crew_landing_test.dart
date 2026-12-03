@@ -85,7 +85,10 @@ void main() {
         'group lands, $where',
         skip: !nameFitsOneLine,
         (tester) async {
-          final auth = FakeAuth.signedInAs(sam);
+          // Jordan, not the owner: his own row, first, has no Owner chip,
+          // which the skeleton can't know of (Sprint 11: your row has the
+          // chevron too, so the owner's chip goes under its words at 2x).
+          final auth = FakeAuth.signedInAs(testPeople[1]);
           final crew = HeldCrew.usuals(caller: () => auth.current?.id)
             ..groupHold = Completer();
           await pumpApp(

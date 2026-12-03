@@ -1,18 +1,19 @@
 // The avatar in a tab's top bar, for a real account (Sprint 4, decision
-// 18): in development and profile builds it shows for anyone signed in,
-// with their own initial and join-order colour, and opens Sign out. A
-// release build shows none, by `kReleaseMode`, which a test can't set.
+// 18): it shows for anyone signed in, with their own initial and
+// join-order colour, and opens Your profile (Sprint 11, decision 7).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
-import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/home/home_screen.dart';
+import 'package:rounds/features/you/you_profile.dart';
+import 'package:rounds/features/you/you_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_profile_repository.dart';
+import '../../support/fake_you_repository.dart';
 
 /// Someone who signed up by email: not one of the test people.
 const caleb = TestPerson(
@@ -23,7 +24,7 @@ const caleb = TestPerson(
 
 void main() {
   testWidgets('a real account in a group gets its avatar, with its initial '
-      'and colour, and it opens Sign out', (tester) async {
+      'and colour, and it opens Your profile', (tester) async {
     final sam = testPeople.first;
     final auth = FakeAuth.signedInAs(caleb);
     final profiles = FakeProfileRepository(withProfile: [sam.id, caleb.id]);
@@ -35,7 +36,12 @@ void main() {
         caleb.id: (firstName: caleb.firstName, birthMonth: 3, birthDay: 9),
       },
     )..addGroup(name: 'The Usuals', members: [sam.id, caleb.id]);
-    await pumpApp(tester, auth: auth, profiles: profiles, crew: crew);
+    final you = FakeYouRepository(caller: () => auth.current?.id)
+      ..put(
+        caleb.id,
+        YouProfile(firstName: caleb.firstName, birthMonth: 3, birthDay: 9),
+      );
+    await pumpApp(tester, auth: auth, profiles: profiles, crew: crew, you: you);
     expect(find.byType(HomeScreen), findsOneWidget);
 
     final avatar = find.descendant(
@@ -49,9 +55,8 @@ void main() {
 
     await tester.tap(find.byType(AccountButton));
     await tester.pumpAndSettle();
-    expect(find.byType(AppSheetPanel), findsOneWidget);
-    await tester.tap(find.text(strings.accountSignOut));
-    await tester.pumpAndSettle();
-    expect(auth.signOuts, 1);
+    expect(find.byType(YouScreen), findsOneWidget);
+    expect(find.text(caleb.firstName), findsOneWidget);
+    expect(auth.signOuts, 0);
   });
 }

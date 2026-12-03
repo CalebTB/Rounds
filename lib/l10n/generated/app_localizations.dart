@@ -1425,10 +1425,10 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get accountSignOut;
 
-  /// Development builds only: what tapping the top bar avatar does, for screen readers.
+  /// What tapping your avatar in a tab's top bar does, for screen readers (Sprint 11: opens Your profile).
   ///
   /// In en, this message translates to:
-  /// **'Opens sign out'**
+  /// **'Opens your profile'**
   String get accountButtonHint;
 
   /// The button that closes the sign-out sheet without signing out.
@@ -6169,6 +6169,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} nudged you about {amount}.'**
   String inboxBalanceNudge(String name, String amount);
+
+  /// Your profile (MvpYou). Sprint 11. The top bar's word on the right that opens Edit profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get youEdit;
+
+  /// Your profile (MvpYou). Sprint 11. The heading over your pay links; also Edit profile's (MvpYouEdit).
+  ///
+  /// In en, this message translates to:
+  /// **'How friends pay you'**
+  String get youPayHeading;
+
+  /// Your profile (MvpYou). Sprint 11. Under a pay app you haven't added.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get youPayNotAdded;
+
+  /// Your profile (MvpYou). Sprint 11. The small button on a pay app you haven't added; opens Edit profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get youPayAdd;
+
+  /// Your profile (MvpYou). Sprint 11. Under your group's name: how many are in it and who owns it (8 members · Jordan owns it).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Just you so far} other{{count} members}} · {owner} owns it'**
+  String youGroupLine(int count, String owner);
+
+  /// Your profile (MvpYou). Sprint 11. Under your group's name when you own it.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Just you so far} other{{count} members}} · You own it'**
+  String youGroupLineYours(int count);
+
+  /// Your profile (MvpYou). Sprint 11. The row that opens Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get youSettings;
+
+  /// Your profile (MvpYou). Sprint 11. Under Settings: what is in it.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, calendar feed, account'**
+  String get youSettingsDetail;
+
+  /// Your profile (MvpYou). Sprint 11. The title when your profile can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your profile'**
+  String get youLoadFailedTitle;
+
+  /// Your profile (MvpYou). Sprint 11. The line under the title when your profile can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get youLoadFailedMessage;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The top bar's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfileTitle;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The top bar's confirming word.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get editProfileSave;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The top bar's word while the profile saves.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get editProfileSaving;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The avatar's name for screen readers: it opens the phone's photo choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your photo'**
+  String get editProfilePhotoLabel;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The switch's row: whether your group is told about your birthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday reminders'**
+  String get editProfileRemindersTitle;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. Under Birthday reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Your group gets a heads-up a week before.'**
+  String get editProfileRemindersDetail;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The line under the pay links.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in your group can see these.'**
+  String get editProfilePayNote;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The problem toast when Save fails; it has Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your profile. Check your connection and try again.'**
+  String get editProfileSaveFailed;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The title when the form's values can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your profile'**
+  String get editProfileLoadFailedTitle;
+
+  /// Edit profile (MvpYouEdit). Sprint 11. The line under the title when the form's values can't be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get editProfileLoadFailedMessage;
 }
 
 class _AppLocalizationsDelegate

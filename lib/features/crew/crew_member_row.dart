@@ -8,9 +8,8 @@ import 'crew_group.dart';
 /// their first name ("You" on your own row), "Birthday Mar 9", and the
 /// Owner chip on the owner.
 ///
-/// With [onOpen], a friend's row opens their profile and ends in the
-/// chevron. Your own row has none: MvpCrew links it to Your profile, which
-/// is Sprint 11's.
+/// With [onOpen] the row opens a profile, a friend's or, on your own row,
+/// Your profile (Sprint 11), and ends in the chevron.
 class CrewMemberRow extends StatelessWidget {
   const CrewMemberRow({
     super.key,

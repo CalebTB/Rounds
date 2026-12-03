@@ -498,7 +498,7 @@ void main() {
   });
 
   testWidgets('a quick first read never shows your avatar in a colour that '
-      'then changes; a slow one keeps Sign out in reach', (tester) async {
+      'then changes; a slow one keeps Your profile in reach', (tester) async {
     final taylor = testPeople[6];
     final avatar = find.descendant(
       of: find.byType(AccountButton),
@@ -522,7 +522,8 @@ void main() {
     expect(colour(), AvatarColor.plum);
 
     // Slow, then failing: after the quiet wait it shows anyway, in the
-    // stand-in's colour, and stays tappable on the error state.
+    // first colour with no initial (Sprint 11: no test people's list in a
+    // release build), and stays tappable on the error state.
     await tester.pumpWidget(const SizedBox.shrink());
     final slowAuth = FakeAuth.signedInAs(taylor);
     final slow = groupOf(slowAuth, [taylor]);
@@ -531,7 +532,7 @@ void main() {
     await tester.pump();
     await tester.pump(LoadingTiming.quietFor);
     expect(avatar.hitTestable(), findsOneWidget);
-    expect(colour(), AvatarColor.forJoinOrder(testPeople.indexOf(taylor)));
+    expect(colour(), AvatarColor.forJoinOrder(0));
     slow.crew.groupError = const CrewFailure(CrewProblem.unreachable);
     slow.crew.groupHold!.complete();
     await tester.pumpAndSettle();

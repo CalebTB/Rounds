@@ -73,7 +73,8 @@ class AppListRow extends StatelessWidget {
     // app's own few words, which wrap in full at large text sizes rather
     // than lose their end ("never clip").
     // A setting's word wider than its line, as "ownership" is beside a
-    // chevron at the largest text on a small phone, shrinks the title
+    // chevron at the largest text on a small phone, shrinks the title, or
+    // the second line ("Notifications," under Your profile's Settings),
     // rather than break inside itself.
     final capped = kind == AppListRowKind.item;
     final titleText = Text(
@@ -88,12 +89,19 @@ class AppListRow extends StatelessWidget {
       children: [
         capped ? titleText : WidestWordFits(child: titleText),
         if (sub != null)
-          Text(
-            sub,
-            maxLines: capped ? 2 : null,
-            overflow: capped ? TextOverflow.ellipsis : null,
-            style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-          ),
+          capped
+              ? Text(
+                  sub,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+                )
+              : WidestWordFits(
+                  child: Text(
+                    sub,
+                    style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+                  ),
+                ),
       ],
     );
 

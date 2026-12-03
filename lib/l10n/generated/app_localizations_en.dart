@@ -889,7 +889,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSignOut => 'Sign out';
 
   @override
-  String get accountButtonHint => 'Opens sign out';
+  String get accountButtonHint => 'Opens your profile';
 
   @override
   String get accountCancel => 'Cancel';
@@ -4393,4 +4393,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String inboxBalanceNudge(String name, String amount) {
     return '$name nudged you about $amount.';
   }
+
+  @override
+  String get youEdit => 'Edit';
+
+  @override
+  String get youPayHeading => 'How friends pay you';
+
+  @override
+  String get youPayNotAdded => 'Not added';
+
+  @override
+  String get youPayAdd => 'Add';
+
+  @override
+  String youGroupLine(int count, String owner) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: 'Just you so far',
+    );
+    return '$_temp0 · $owner owns it';
+  }
+
+  @override
+  String youGroupLineYours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: 'Just you so far',
+    );
+    return '$_temp0 · You own it';
+  }
+
+  @override
+  String get youSettings => 'Settings';
+
+  @override
+  String get youSettingsDetail => 'Notifications, calendar feed, account';
+
+  @override
+  String get youLoadFailedTitle => 'Couldn’t load your profile';
+
+  @override
+  String get youLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get editProfileSave => 'Save';
+
+  @override
+  String get editProfileSaving => 'Saving';
+
+  @override
+  String get editProfilePhotoLabel => 'Change your photo';
+
+  @override
+  String get editProfileRemindersTitle => 'Birthday reminders';
+
+  @override
+  String get editProfileRemindersDetail =>
+      'Your group gets a heads-up a week before.';
+
+  @override
+  String get editProfilePayNote => 'Only people in your group can see these.';
+
+  @override
+  String get editProfileSaveFailed =>
+      'Couldn’t save your profile. Check your connection and try again.';
+
+  @override
+  String get editProfileLoadFailedTitle => 'Couldn’t load your profile';
+
+  @override
+  String get editProfileLoadFailedMessage =>
+      'Check your connection and try again.';
 }

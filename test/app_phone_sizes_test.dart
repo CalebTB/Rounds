@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/sign_in_as_screen.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
-import 'package:rounds/core/widgets/sheet/app_sheet_panel.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_birthday_card.dart';
 import 'package:rounds/features/crew/crew_member_row.dart';
@@ -229,53 +228,6 @@ void main() {
             tappable: false,
           );
         }
-      });
-
-      testWidgets('the sign-out sheet: nothing is clipped $where', (
-        tester,
-      ) async {
-        final sam = testPeople.first;
-        await pumpApp(
-          tester,
-          auth: FakeAuth.signedInAs(sam),
-          phone: phone,
-          textScale: scale,
-        );
-        await tester.tap(find.byType(AccountButton));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-
-        // Every line of words in the sheet, read by scrolling if need be,
-        // and every button seen whole.
-        final sheet = find.byType(AppSheetPanel);
-        final buttons = find.descendant(
-          of: sheet,
-          matching: find.byType(AppButton),
-        );
-        final words = [
-          for (final element
-              in find
-                  .descendant(of: sheet, matching: find.byType(Text))
-                  .evaluate())
-            if (find
-                .ancestor(
-                  of: find.byElementPredicate((e) => e == element),
-                  matching: find.byType(AppButton),
-                )
-                .evaluate()
-                .isEmpty)
-              find.byElementPredicate((e) => e == element),
-        ];
-        expect(words, isNotEmpty);
-        expect(buttons, findsWidgets);
-        for (final line in words) {
-          await expectReachable(tester, line);
-        }
-        for (var i = 0; i < buttons.evaluate().length; i++) {
-          await expectReachable(tester, buttons.at(i), whole: true);
-        }
-        expectNoBrokenWords(tester);
-        expect(tester.takeException(), isNull);
       });
     }
   }

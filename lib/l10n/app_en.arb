@@ -1426,9 +1426,9 @@
   "@accountSignOut": {
     "description": "The button that signs out."
   },
-  "accountButtonHint": "Opens sign out",
+  "accountButtonHint": "Opens your profile",
   "@accountButtonHint": {
-    "description": "Development builds only: what tapping the top bar avatar does, for screen readers."
+    "description": "What tapping your avatar in a tab's top bar does, for screen readers (Sprint 11: opens Your profile)."
   },
   "accountCancel": "Cancel",
   "@accountCancel": {
@@ -6860,5 +6860,101 @@
         "example": "$12"
       }
     }
+  },
+  "youEdit": "Edit",
+  "@youEdit": {
+    "description": "Your profile (MvpYou). Sprint 11. The top bar's word on the right that opens Edit profile."
+  },
+  "youPayHeading": "How friends pay you",
+  "@youPayHeading": {
+    "description": "Your profile (MvpYou). Sprint 11. The heading over your pay links; also Edit profile's (MvpYouEdit)."
+  },
+  "youPayNotAdded": "Not added",
+  "@youPayNotAdded": {
+    "description": "Your profile (MvpYou). Sprint 11. Under a pay app you haven't added."
+  },
+  "youPayAdd": "Add",
+  "@youPayAdd": {
+    "description": "Your profile (MvpYou). Sprint 11. The small button on a pay app you haven't added; opens Edit profile."
+  },
+  "youGroupLine": "{count, plural, =1{Just you so far} other{{count} members}} · {owner} owns it",
+  "@youGroupLine": {
+    "description": "Your profile (MvpYou). Sprint 11. Under your group's name: how many are in it and who owns it (8 members · Jordan owns it).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      },
+      "owner": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "youGroupLineYours": "{count, plural, =1{Just you so far} other{{count} members}} · You own it",
+  "@youGroupLineYours": {
+    "description": "Your profile (MvpYou). Sprint 11. Under your group's name when you own it.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "youSettings": "Settings",
+  "@youSettings": {
+    "description": "Your profile (MvpYou). Sprint 11. The row that opens Settings."
+  },
+  "youSettingsDetail": "Notifications, calendar feed, account",
+  "@youSettingsDetail": {
+    "description": "Your profile (MvpYou). Sprint 11. Under Settings: what is in it."
+  },
+  "youLoadFailedTitle": "Couldn’t load your profile",
+  "@youLoadFailedTitle": {
+    "description": "Your profile (MvpYou). Sprint 11. The title when your profile can't be read."
+  },
+  "youLoadFailedMessage": "Check your connection and try again.",
+  "@youLoadFailedMessage": {
+    "description": "Your profile (MvpYou). Sprint 11. The line under the title when your profile can't be read."
+  },
+  "editProfileTitle": "Edit profile",
+  "@editProfileTitle": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The top bar's title."
+  },
+  "editProfileSave": "Save",
+  "@editProfileSave": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The top bar's confirming word."
+  },
+  "editProfileSaving": "Saving",
+  "@editProfileSaving": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The top bar's word while the profile saves."
+  },
+  "editProfilePhotoLabel": "Change your photo",
+  "@editProfilePhotoLabel": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The avatar's name for screen readers: it opens the phone's photo choices."
+  },
+  "editProfileRemindersTitle": "Birthday reminders",
+  "@editProfileRemindersTitle": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The switch's row: whether your group is told about your birthday."
+  },
+  "editProfileRemindersDetail": "Your group gets a heads-up a week before.",
+  "@editProfileRemindersDetail": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. Under Birthday reminders."
+  },
+  "editProfilePayNote": "Only people in your group can see these.",
+  "@editProfilePayNote": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The line under the pay links."
+  },
+  "editProfileSaveFailed": "Couldn’t save your profile. Check your connection and try again.",
+  "@editProfileSaveFailed": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The problem toast when Save fails; it has Retry."
+  },
+  "editProfileLoadFailedTitle": "Couldn’t load your profile",
+  "@editProfileLoadFailedTitle": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The title when the form's values can't be read."
+  },
+  "editProfileLoadFailedMessage": "Check your connection and try again.",
+  "@editProfileLoadFailedMessage": {
+    "description": "Edit profile (MvpYouEdit). Sprint 11. The line under the title when the form's values can't be read."
   }
 }

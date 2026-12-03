@@ -40,8 +40,10 @@ enum ContinueOutcome {
 /// A name the server refused stays refused until its text changes, since
 /// only the server can tell.
 class ProfileForm extends ChangeNotifier {
+  /// With no [profiles] the form only checks, as Edit profile's does, and
+  /// [save] has nothing to save through.
   ProfileForm({
-    required ProfileRepository profiles,
+    ProfileRepository? profiles,
     required String? Function() personId,
     required int? Function() nameLimit,
     required Clock clock,
@@ -50,7 +52,7 @@ class ProfileForm extends ChangeNotifier {
        _nameLimit = nameLimit,
        _clock = clock;
 
-  final ProfileRepository _profiles;
+  final ProfileRepository? _profiles;
   final String? Function() _personId;
   final int? Function() _nameLimit;
   final Clock _clock;
@@ -180,6 +182,36 @@ class ProfileForm extends ChangeNotifier {
     if (_checkYear() != _yearProblem) _yearProblem = null;
   }
 
+  /// Fills the form with a profile already saved, as Edit profile opens
+  /// with yours. Nothing is marked wrong.
+  void fill({
+    required String name,
+    required int month,
+    required int day,
+    int? year,
+  }) {
+    this.name.text = name;
+    pickBirthday(month: month, day: day, year: year);
+  }
+
+  /// Whether every field is right as it stands, checked quietly: nothing
+  /// is marked and nothing shakes. A name the server refused stays wrong
+  /// until it changes.
+  bool get isValid =>
+      _nameProblem != NameProblem.refused &&
+      _checkName() == null &&
+      checkMonth(_month) == null &&
+      _checkDay() == null &&
+      _checkYear() == null;
+
+  /// The server refused the first name: the name field says so, and it
+  /// shakes, until its text changes.
+  void nameRefused() {
+    _nameProblem = NameProblem.refused;
+    _nameTries++;
+    notifyListeners();
+  }
+
   /// Continue's check of every field. Returns what to save, or null when
   /// something is wrong, with each wrong field marked and shaking again.
   ProfileDraft? check() {
@@ -206,12 +238,15 @@ class ProfileForm extends ChangeNotifier {
   /// `LoadingTiming.giveUpAfter`. Nothing typed is lost either way.
   Future<ContinueOutcome> save(ProfileDraft draft) async {
     final personId = _personId();
+    final profiles = _profiles;
     if (_saving) return ContinueOutcome.busy;
-    if (personId == null) return ContinueOutcome.incomplete;
+    if (personId == null || profiles == null) {
+      return ContinueOutcome.incomplete;
+    }
     _saving = true;
     notifyListeners();
     try {
-      await _profiles
+      await profiles
           .saveProfile(personId, draft)
           .timeout(LoadingTiming.giveUpAfter);
       return ContinueOutcome.saved;

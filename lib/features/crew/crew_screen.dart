@@ -88,6 +88,7 @@ class _CrewBody extends ConsumerWidget {
         controller: scroll,
         onInvite: () => context.go(AppRoutes.crewInvite),
         onOpenMember: (id) => context.go(AppRoutes.crewMember(id)),
+        onOpenYou: () => context.go(AppRoutes.youOn(AppRoutes.crew)),
       ),
       loading: (context) => const CrewSkeleton(),
       failure: (context, {required onRetry, required retrying}) =>

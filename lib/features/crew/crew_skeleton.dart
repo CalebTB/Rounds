@@ -16,9 +16,8 @@ import 'crew_member_row.dart';
 /// the strip, shorter than its skeleton: the skeleton holds the taller
 /// shape.
 ///
-/// Each row holds the size of a friend's row (`CrewMemberRow`), with the
-/// chevron that opens their profile, which leaves the words less room than
-/// your own row has, and "You", with the widest birthday a row can show: a day of two digits in each
+/// Each row holds the size of a row (`CrewMemberRow`), with the chevron
+/// that opens a profile (yours too, from Sprint 11), and "You", with the widest birthday a row can show: a day of two digits in each
 /// month, worded in the phone's own order ("Birthday Mar 28" in the US,
 /// "Birthday 28 Mar" in the UK), the tallest of the twelve. So it wraps
 /// where any member's row wraps at large text sizes, and a row with a
@@ -28,8 +27,7 @@ import 'crew_member_row.dart';
 ///
 /// It can't know who owns the group. Where the owner's Owner chip goes
 /// under their words, the owner's own row lands taller than its skeleton:
-/// 132 pt against 96 on the smallest phone at 2x, and on an everyday phone
-/// at 2x with Bold Text; at about 3.1x 250 against 196 on the smallest
+/// 132 pt against 96 on the smallest and an everyday phone at 2x; at about 3.1x 250 against 196 on the smallest
 /// phone, and on an everyday phone with Bold Text, and 196 against 140 on
 /// the largest.
 ///
