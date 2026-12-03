@@ -80,14 +80,19 @@ class AppSheetRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
   @override
   Duration get reverseTransitionDuration => transitionDuration;
 
+  /// False while the sheet's body refuses to close (a `PopScope` that
+  /// can't pop, as a working ask-first sheet's): a drag can't take it away.
+  bool get _canDragAway =>
+      isCurrent && popDisposition != RoutePopDisposition.doNotPop;
+
   void _dragUpdate(double delta, double panelHeight) {
-    if (!isCurrent || panelHeight <= 0) return;
+    if (!_canDragAway || panelHeight <= 0) return;
     _dragging.value = true;
     controller!.value -= delta / panelHeight;
   }
 
   void _dragEnd(double velocity) {
-    if (!isCurrent) return;
+    if (!_canDragAway) return;
     final closes =
         velocity > GestureAmounts.sheetFlingSpeed ||
         (velocity > -GestureAmounts.sheetFlingSpeed &&

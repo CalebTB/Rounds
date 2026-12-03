@@ -49,37 +49,43 @@ class _NewLinkBodyState extends State<_NewLinkBody> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.space4,
-      children: [
-        Text(
-          strings.calendarFeedNewLinkMessage,
-          style: AppTextStyles.callout.copyWith(
-            color: context.colors.textMuted,
+    // While the new link is being made the sheet stays, so its answer
+    // always reaches the screen (the scrim, a drag, the close button and
+    // back wait too).
+    return PopScope(
+      canPop: !_making,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        spacing: AppSpacing.space4,
+        children: [
+          Text(
+            strings.calendarFeedNewLinkMessage,
+            style: AppTextStyles.callout.copyWith(
+              color: context.colors.textMuted,
+            ),
           ),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          spacing: AppSpacing.space2,
-          children: [
-            AppButton(
-              label: strings.calendarFeedNewLinkConfirm,
-              loading: _making,
-              loadingLabel: strings.calendarFeedNewLinkMaking,
-              onPressed: _make,
-            ),
-            AppButton(
-              label: strings.calendarFeedNewLinkCancel,
-              size: AppButtonSize.medium,
-              tone: AppButtonTone.ghost,
-              onPressed: _making ? null : () => navigator.pop(),
-            ),
-          ],
-        ),
-      ],
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.space2,
+            children: [
+              AppButton(
+                label: strings.calendarFeedNewLinkConfirm,
+                loading: _making,
+                loadingLabel: strings.calendarFeedNewLinkMaking,
+                onPressed: _make,
+              ),
+              AppButton(
+                label: strings.calendarFeedNewLinkCancel,
+                size: AppButtonSize.medium,
+                tone: AppButtonTone.ghost,
+                onPressed: _making ? null : () => navigator.pop(),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

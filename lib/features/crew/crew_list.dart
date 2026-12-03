@@ -15,10 +15,10 @@ import 'group_mark.dart';
 /// group card, led by the group's photo or letter tile (`GroupMark`), with
 /// Invite; then "Birthdays", the next three (`CrewBirthdays`); then
 /// "Members" and everyone in it, you first, the owner tagged. A friend's
-/// card or row opens their profile; your own row opens Your profile. When it's just you, there are no
-/// birthdays to count down to but your own: the strip is left out, as
-/// MvpCrewSolo draws it, and the empty state fills the rest with Invite
-/// friends.
+/// card or row opens their profile; your own row opens Your profile.
+/// When it's just you, there are no birthdays to count down to but your
+/// own: the strip is left out, as MvpCrewSolo draws it, and the empty
+/// state fills the rest with Invite friends.
 ///
 /// It scrolls under the pinned title; the screen's `LoadView` lets it be
 /// pulled down to refresh (Motion 13).
