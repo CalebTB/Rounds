@@ -18,15 +18,21 @@ import 'manage_skeleton.dart';
 /// Group settings (MvpManage, MvpManagePhoto, MvpManageMember): one screen
 /// with the owner's rows or a member's (set 6 build notes). Pushed inside
 /// the Crew tab from the group card, keeping the tab bar, with back to
-/// Crew. The boards draw no title; screen readers hear "Group settings" as
-/// the screen's name.
+/// Crew; or over Your profile or Settings in their tab, with back to them
+/// ([back], Sprint 11). The boards draw no title; screen readers hear
+/// "Group settings" as the screen's name.
 ///
 /// The first load shows the skeleton, after the quiet start; a failed one
 /// the error state with Try again (`LoadView`). Pull down to read it again
 /// (Motion 13). After a change it is read again, so a transfer turns the
 /// owner's rows into a member's.
 class ManageScreen extends ConsumerWidget {
-  const ManageScreen({super.key});
+  const ManageScreen({super.key, this.back = _crew});
+
+  /// What the back button reads: the page under this one.
+  final String Function(AppLocalizations strings) back;
+
+  static String _crew(AppLocalizations strings) => strings.tabCrew;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,7 +40,7 @@ class ManageScreen extends ConsumerWidget {
     final groupId = ref.watch(currentGroupIdProvider);
     return AppScreen(
       topBar: AppTopBar.pushed(
-        parentTitle: strings.tabCrew,
+        parentTitle: back(strings),
         onBack: () => _back(context),
       ),
       body: Semantics(
@@ -47,8 +53,8 @@ class ManageScreen extends ConsumerWidget {
     );
   }
 
-  /// Back to Crew: the screen under this one, or the Crew tab when nothing
-  /// is under it.
+  /// Back to the screen under this one, or the Crew tab when nothing is
+  /// under it.
   static void _back(BuildContext context) {
     if (context.canPop()) {
       context.pop();

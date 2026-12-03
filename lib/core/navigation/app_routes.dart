@@ -124,6 +124,16 @@ abstract final class AppRoutes {
   static String calendarFeedOn(String tabRoot) =>
       '$tabRoot/$youSegment/$settingsSegment/$calendarFeedSegment';
 
+  /// Group settings (MvpManage) pushed over Your profile by its group card,
+  /// in the same tab, so its back returns to Your profile.
+  static String groupSettingsOn(String tabRoot) =>
+      '${youOn(tabRoot)}/$manageSegment';
+
+  /// Group settings pushed over Settings by the owner's "Open group
+  /// settings" (Delete account), so its back returns to Settings.
+  static String groupSettingsOverSettingsOn(String tabRoot) =>
+      '${settingsOn(tabRoot)}/$manageSegment';
+
   /// The part of [youOn] after the tab.
   static const youSegment = 'you';
 

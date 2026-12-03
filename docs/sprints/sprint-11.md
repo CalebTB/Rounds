@@ -36,7 +36,7 @@ Server:
 
 Your profile and Edit:
 
-17. **The group card opens Group settings** (`AppRoutes.crewManage`), as the board links it, which moves to the Crew tab.
+17. **The group card opens Group settings over Your profile, in the same tab** (`AppRoutes.groupSettingsOn`), its back reading "Profile" (Caleb, Dec 2, after trying it in the simulator; it first moved to the Crew tab). The owner's "Open group settings" opens it over Settings the same way, its back reading "Settings". The same try found the Events tab's initial opening a missing page: Your profile was on every tab but Events. Fixed, with a test for each tab.
 18. **Edit saves in this order:** a new photo is uploaded, then the profile row, the pay links, the photo's path, and the old photo is deleted last. A photo already uploaded isn't sent again on Retry. While saving, the top bar reads "Saving".
 19. **The top bar's avatar** shows your colour from the join order, as Crew does (the board draws plum). If the group can't be read it shows the first colour with no initial, and still opens Your profile. It no longer falls back to the test people's list, so that list stays out of release builds.
 20. **Edit's first load** reuses the member profile's skeleton.
@@ -66,6 +66,10 @@ Calendar feed:
 Photos:
 
 37. **A face with a known person** looks their photo up itself (`AppAvatar(personId:)`): the initial shows while it loads or if it fails. Photos also show in Secret Santa's pair and Transfer sheets; the Santa reveal's popping face keeps its initials (its own drawing, not on the list).
+
+After trying it in the simulator:
+
+38. **A tab left on Your profile comes back on its root screen** (Caleb, Dec 2): leave Home with Your profile, Settings, Calendar feed or Group settings open, and Home shows Home when you come back, crossfading in like any tab switch, with no slide (the dropped pages go at once: `QuietTabReset`). Every other page still waits in its tab when you leave it, as iOS keeps them (Caleb chose this over resetting every tab).
 
 ## Names added or changed
 

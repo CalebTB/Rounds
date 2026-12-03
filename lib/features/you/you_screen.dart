@@ -73,7 +73,7 @@ class YouScreen extends ConsumerWidget {
             ref.read(phoneTimeZoneProvider),
           ).day,
           onEdit: edit,
-          onOpenGroup: () => context.go(AppRoutes.crewManage),
+          onOpenGroup: () => context.go(AppRoutes.groupSettingsOn(tab.path)),
           onOpenSettings: () => context.go(AppRoutes.settingsOn(tab.path)),
         ),
         loading: (context) => const MemberSkeleton(money: true),

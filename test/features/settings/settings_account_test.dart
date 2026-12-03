@@ -8,7 +8,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/pushes/push_permission.dart';
+import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/features/chat/chat_outbox.dart';
 import 'package:rounds/features/chat/chat_thread_copy.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
@@ -23,6 +25,7 @@ import '../../support/fake_chat_thread_copies.dart';
 import '../../support/fake_online_status.dart';
 import '../../support/fake_pushes.dart';
 import '../../support/fake_settings.dart';
+import '../../support/router_path.dart';
 import 'settings_test_kit.dart';
 
 void main() {
@@ -167,8 +170,27 @@ void main() {
 
       await tapAndSettle(tester, sheetButton(strings.settingsOwnerConfirm));
       expect(find.byType(ManageScreen), findsOneWidget);
+      expect(
+        routerPath(tester),
+        AppRoutes.groupSettingsOverSettingsOn(AppRoutes.home),
+      );
       expect(calls, isEmpty);
       expect(auth.signOuts, 0);
+
+      // Its back reads Settings and returns there.
+      final back = find.descendant(
+        of: find.byType(ManageScreen),
+        matching: find.byType(TopBarBack),
+      );
+      expect(
+        find.descendant(
+          of: back,
+          matching: find.text(strings.calendarFeedBack),
+        ),
+        findsOneWidget,
+      );
+      await tapAndSettle(tester, back);
+      expect(routerPath(tester), AppRoutes.settingsOn(AppRoutes.home));
     });
 
     testWidgets('asks, deletes the photo, then the account, then signs out', (

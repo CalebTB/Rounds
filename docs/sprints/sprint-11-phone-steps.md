@@ -35,7 +35,7 @@ Sprint 11 adds one migration, `20261203005248_finish_you.sql`, one new edge func
 3. Turn that switch off in Edit profile and repeat with the date moved by a day. Expect no push, and Taylor still not told about her own birthday.
 
 **5. An owner who taps Delete account is told to transfer the group first.**
-1. As Sam on phone 1, Settings, Delete account. Expect a sheet "Give The Usuals to someone else first" with "You own The Usuals. Transfer it in the group's settings, then you can delete your account." and Open group settings. Tap it and expect the group's settings. Nothing was deleted: back out and see your profile, group and events as before.
+1. As Sam on phone 1, Settings, Delete account. Expect a sheet "Give The Usuals to someone else first" with "You own The Usuals. Transfer it in the group's settings, then you can delete your account." and Open group settings. Tap it and expect the group's settings, its back reading Settings. Back returns to Settings. Nothing was deleted: back out and see your profile, group and events as before.
 2. As the spare account, check Delete account does **not** show this sheet (step in part 6).
 
 **6. Deleting can be started from inside the app (Apple's rule 5.1.1(v)). After Delete account, friends still read "You owe Sam $12", and Sam's old sign-in no longer works.**

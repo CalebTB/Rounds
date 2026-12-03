@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/config/app_config.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/tab_of_page.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -105,10 +106,11 @@ class SettingsAccountActions {
   }
 
   /// "Give The Usuals to someone else first", with a way to Group
-  /// settings (no board; Sprint 11).
+  /// settings over Settings, so its back returns here (no board; Sprint 11).
   Future<void> _ownerFirst(CrewGroup group) async {
     final strings = _strings;
     final router = GoRouter.of(_context);
+    final tab = tabOfPage(_context);
     final open = await showAppConfirmSheet<bool>(
       _context,
       title: strings.settingsOwnerTitle(group.name),
@@ -117,7 +119,9 @@ class SettingsAccountActions {
       cancelLabel: strings.settingsCancel,
       onConfirm: () async => true,
     );
-    if (open == true) router.go(AppRoutes.crewManage);
+    if (open == true) {
+      router.go(AppRoutes.groupSettingsOverSettingsOn(tab.path));
+    }
   }
 
   void _deleteFailed(ToastController toasts, AppLocalizations strings) {

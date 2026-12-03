@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/motion/keeps_motion_length.dart';
+import 'quiet_tab_reset.dart';
 
 /// Motion 10's push for a route: the theme's push (`appPageTransitions`),
 /// as a Material page draws it, on a route that keeps its length with the
@@ -36,4 +37,11 @@ class _PushRoute<T> extends PageRoute<T>
 
   @override
   String get debugLabel => '${super.debugLabel}(${_page.name})';
+
+  /// Dropped as its tab comes back (`QuietTabReset`), it goes at once
+  /// rather than slide away. The Material route reads this when it pops.
+  @override
+  Duration get reverseTransitionDuration => QuietTabReset.isOn(navigator)
+      ? Duration.zero
+      : super.reverseTransitionDuration;
 }
