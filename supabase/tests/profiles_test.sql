@@ -173,11 +173,11 @@ select lives_ok(
 );
 select throws_ok(
   $$ update public.profiles set birth_month = null where id = '00000000-0000-4000-8000-000000000001' $$,
-  '23502', null, 'the month is required'
+  '23514', null, 'the month is required (unless the account is deleted: profiles_birthday_unless_deleted)'
 );
 select throws_ok(
   $$ update public.profiles set birth_day = null where id = '00000000-0000-4000-8000-000000000001' $$,
-  '23502', null, 'the day is required'
+  '23514', null, 'the day is required (unless the account is deleted: profiles_birthday_unless_deleted)'
 );
 select lives_ok(
   $$ update public.profiles set birth_month = 3, birth_day = 14, birth_year = 1990

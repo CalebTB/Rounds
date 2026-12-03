@@ -106,11 +106,13 @@ select throws_ok(
 
 reset role;
 
+-- Sprint 11 decided two may: my_birth_year hands the caller their own (and
+-- nobody else's), and delete_account clears it.
 select is(
-  (select count(*)::int from pg_proc
+  (select array_agg(proname::text order by proname) from pg_proc
     where pronamespace = 'public'::regnamespace and prosrc like '%birth_year%'),
-  0,
-  'no function in public touches birth_year, so none can hand it out'
+  array['delete_account', 'my_birth_year'],
+  'no function in public touches birth_year but my_birth_year, the caller''s own, and delete_account, which clears it'
 );
 
 select * from finish();

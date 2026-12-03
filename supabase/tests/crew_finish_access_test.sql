@@ -172,10 +172,14 @@ select is(
 
 -- The birth year, every way in --------------------------------------------------------
 
+-- Sprint 11 decided two may: my_birth_year hands the caller their own, and
+-- delete_account clears it. Each is tested in you_profile_test.sql and
+-- delete_account_test.sql.
 select is(
-  (select count(*)::int from pg_proc
+  (select array_agg(proname::text order by proname) from pg_proc
     where pronamespace = 'public'::regnamespace and prosrc like '%birth_year%'),
-  0, 'no function in public touches birth_year, Sprint 8''s included');
+  array['delete_account', 'my_birth_year'],
+  'no function in public touches birth_year, Sprint 8''s included, but Sprint 11''s my_birth_year and delete_account');
 select is(
   (select count(*)::int from pg_proc
     where pronamespace = 'public'::regnamespace
@@ -219,7 +223,7 @@ set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000006", "role": "authenticated"}';
 do $$ begin perform public.leave_group(current_setting('test.usuals')::uuid); end $$;
 reset role;
-do $$ begin perform public.queue_birthday_pushes('2030-03-14 12:00 UTC'); end $$;
+do $$ begin perform public.queue_birthday_pushes('2030-03-07 12:00 UTC'); end $$;
 
 select is(
   (select count(*)::int from public.notifications
