@@ -7406,5 +7406,205 @@
   "editProfileLoadFailedMessage": "Check your connection and try again.",
   "@editProfileLoadFailedMessage": {
     "description": "Edit profile (MvpYouEdit). Sprint 11. The line under the title when the form's values can't be read."
+  },
+  "bringTitle": "Bring list",
+  "@bringTitle": {
+    "description": "Bring list (MvpBring). Sprint 12. The screen's title."
+  },
+  "bringLineEmpty": "Add what’s needed. Anyone can, and friends each claim one thing.",
+  "@bringLineEmpty": {
+    "description": "Bring list (MvpBring). Sprint 12. The line under the title while the list is empty (MvpBringEmpty)."
+  },
+  "bringLine": "{claimed} of {total} claimed. One thing each, so it all gets covered.",
+  "@bringLine": {
+    "description": "Bring list (MvpBring). Sprint 12. The line under the title for a friend who hasn't claimed anything.",
+    "placeholders": {
+      "claimed": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "bringLineMine": "{claimed} of {total} claimed. You’re bringing {label}.",
+  "@bringLineMine": {
+    "description": "Bring list (MvpBring). Sprint 12. The line under the title once you claim something; label is the thing as it was typed (MvpBringMine).",
+    "placeholders": {
+      "claimed": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "4"
+      },
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      }
+    }
+  },
+  "bringLineHost": "{claimed} of {total} claimed. You’re hosting, so you can remove anything.",
+  "@bringLineHost": {
+    "description": "Bring list (MvpBring). Sprint 12. The line under the title for the host (MvpBringHost).",
+    "placeholders": {
+      "claimed": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "bringFoot": "Anyone can add something. You can take back what you added until a friend claims it.",
+  "@bringFoot": {
+    "description": "Bring list (MvpBring). Sprint 12. The note under the tiles for a friend who hasn't claimed anything."
+  },
+  "bringFootMine": "One thing each. Undo yours if you’d rather bring something else.",
+  "@bringFootMine": {
+    "description": "Bring list (MvpBring). Sprint 12. The note under the tiles once you claim something (MvpBringMine)."
+  },
+  "bringFootHost": "Removing something a friend has claimed tells them.",
+  "@bringFootHost": {
+    "description": "Bring list (MvpBring). Sprint 12. The note under the tiles for the host (MvpBringHost)."
+  },
+  "bringEmptyTitle": "Nothing on the list yet",
+  "@bringEmptyTitle": {
+    "description": "Bring list (MvpBring). Sprint 12. The empty state's heading (MvpBringEmpty)."
+  },
+  "bringEmptyFoot": "Turkey, two sides, dessert, drinks. Or a ride, or a board game.",
+  "@bringEmptyFoot": {
+    "description": "Bring list (MvpBring). Sprint 12. The note under the empty state's heading (MvpBringEmpty)."
+  },
+  "bringAdd": "Add",
+  "@bringAdd": {
+    "description": "Bring list (MvpBring). Sprint 12. The Add tile at the end of the tiles."
+  },
+  "bringAddHint": "What’s needed?",
+  "@bringAddHint": {
+    "description": "Bring list (MvpBring). Sprint 12. The hint in the Add field tile (MvpBringEmpty)."
+  },
+  "bringAddNote": "Type it, then press return.",
+  "@bringAddNote": {
+    "description": "Bring list (MvpBring). Sprint 12. The note under the Add field tile's hint (MvpBringEmpty)."
+  },
+  "bringYou": "You",
+  "@bringYou": {
+    "description": "Bring list (MvpBring). Sprint 12. The name on a tile you claimed."
+  },
+  "bringRemoveTitle": "Remove {label}?",
+  "@bringRemoveTitle": {
+    "description": "Bring list (MvpBring). Sprint 12. The ask-first sheet's title when the host removes something a friend claimed.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Turkey"
+      }
+    }
+  },
+  "bringRemoveBody": "{name} will be told.",
+  "@bringRemoveBody": {
+    "description": "Bring list (MvpBring). Sprint 12. The ask-first sheet's line: the friend who claimed it is told.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "bringRemoveBodySomeone": "Whoever claimed it will be told.",
+  "@bringRemoveBodySomeone": {
+    "description": "Bring list (MvpBring). Sprint 12. The ask-first sheet's line when the friend who claimed it isn't in the group any more."
+  },
+  "bringRemoveConfirm": "Remove",
+  "@bringRemoveConfirm": {
+    "description": "Bring list (MvpBring). Sprint 12. The ask-first sheet's destructive button."
+  },
+  "bringRemoveKeep": "Keep it",
+  "@bringRemoveKeep": {
+    "description": "Bring list (MvpBring). Sprint 12. The ask-first sheet's button that keeps the thing."
+  },
+  "bringTakenBy": "{name} claimed it first.",
+  "@bringTakenBy": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "bringTakenBySomeone": "A friend claimed it first.",
+  "@bringTakenBySomeone": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: a friend claimed the thing before you, when their name isn't known."
+  },
+  "bringAlreadyClaimed": "You’re already bringing something. Undo it first.",
+  "@bringAlreadyClaimed": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: you tried to claim a second thing."
+  },
+  "bringOff": "The host switched the bring list off.",
+  "@bringOff": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: the bring list was switched off."
+  },
+  "bringCancelled": "This event was cancelled.",
+  "@bringCancelled": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: the event was cancelled."
+  },
+  "bringGone": "That’s no longer on the list.",
+  "@bringGone": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: the thing was removed."
+  },
+  "bringNotYours": "Only the host can remove that now.",
+  "@bringNotYours": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: a friend claimed what you added, so only the host can remove it."
+  },
+  "bringFull": "The list is full.",
+  "@bringFull": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: the list holds as many things as it can."
+  },
+  "bringBadLabel": "That’s too long for the list.",
+  "@bringBadLabel": {
+    "description": "Bring list (MvpBring). Sprint 12. Toast: the thing's name is too long."
+  },
+  "bringCouldntSave": "Couldn’t save. Check your connection and try again.",
+  "@bringCouldntSave": {
+    "description": "Bring list (MvpBring). Sprint 12. The problem toast when a change couldn't be saved; it has Retry."
+  },
+  "bringLoadFailedTitle": "Couldn’t load the bring list",
+  "@bringLoadFailedTitle": {
+    "description": "Bring list (MvpBring). Sprint 12. The error state's heading when its first load failed."
+  },
+  "bringLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@bringLoadFailedMessage": {
+    "description": "Bring list (MvpBring). Sprint 12. The error state's line when its first load failed."
+  },
+  "bringOffTitle": "The bring list is off",
+  "@bringOffTitle": {
+    "description": "Bring list (MvpBring). Sprint 12. The heading when the host has switched the bring list off for this event."
+  },
+  "bringOffMessage": "The host switched it off for this event.",
+  "@bringOffMessage": {
+    "description": "Bring list (MvpBring). Sprint 12. The line when the host has switched the bring list off for this event."
+  },
+  "bringNotFoundTitle": "Couldn’t find this bring list",
+  "@bringNotFoundTitle": {
+    "description": "Bring list (MvpBring). Sprint 12. The heading when the event isn't there or the signed-in person can't see it."
+  },
+  "bringNotFoundMessage": "It may be for a group you’re not in any more.",
+  "@bringNotFoundMessage": {
+    "description": "Bring list (MvpBring). Sprint 12. The line when the event isn't there or the signed-in person can't see it."
+  },
+  "bringCancelledTitle": "This event was cancelled",
+  "@bringCancelledTitle": {
+    "description": "Bring list (MvpBring). Sprint 12. The heading when the event was cancelled."
+  },
+  "bringCancelledMessage": "Its bring list went with it.",
+  "@bringCancelledMessage": {
+    "description": "Bring list (MvpBring). Sprint 12. The line when the event was cancelled."
   }
 }

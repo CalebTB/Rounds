@@ -4780,4 +4780,136 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get editProfileLoadFailedMessage =>
       'Check your connection and try again.';
+
+  @override
+  String get bringTitle => 'Bring list';
+
+  @override
+  String get bringLineEmpty =>
+      'Add what’s needed. Anyone can, and friends each claim one thing.';
+
+  @override
+  String bringLine(int claimed, int total) {
+    return '$claimed of $total claimed. One thing each, so it all gets covered.';
+  }
+
+  @override
+  String bringLineMine(int claimed, int total, String label) {
+    return '$claimed of $total claimed. You’re bringing $label.';
+  }
+
+  @override
+  String bringLineHost(int claimed, int total) {
+    return '$claimed of $total claimed. You’re hosting, so you can remove anything.';
+  }
+
+  @override
+  String get bringFoot =>
+      'Anyone can add something. You can take back what you added until a friend claims it.';
+
+  @override
+  String get bringFootMine =>
+      'One thing each. Undo yours if you’d rather bring something else.';
+
+  @override
+  String get bringFootHost =>
+      'Removing something a friend has claimed tells them.';
+
+  @override
+  String get bringEmptyTitle => 'Nothing on the list yet';
+
+  @override
+  String get bringEmptyFoot =>
+      'Turkey, two sides, dessert, drinks. Or a ride, or a board game.';
+
+  @override
+  String get bringAdd => 'Add';
+
+  @override
+  String get bringAddHint => 'What’s needed?';
+
+  @override
+  String get bringAddNote => 'Type it, then press return.';
+
+  @override
+  String get bringYou => 'You';
+
+  @override
+  String bringRemoveTitle(String label) {
+    return 'Remove $label?';
+  }
+
+  @override
+  String bringRemoveBody(String name) {
+    return '$name will be told.';
+  }
+
+  @override
+  String get bringRemoveBodySomeone => 'Whoever claimed it will be told.';
+
+  @override
+  String get bringRemoveConfirm => 'Remove';
+
+  @override
+  String get bringRemoveKeep => 'Keep it';
+
+  @override
+  String bringTakenBy(String name) {
+    return '$name claimed it first.';
+  }
+
+  @override
+  String get bringTakenBySomeone => 'A friend claimed it first.';
+
+  @override
+  String get bringAlreadyClaimed =>
+      'You’re already bringing something. Undo it first.';
+
+  @override
+  String get bringOff => 'The host switched the bring list off.';
+
+  @override
+  String get bringCancelled => 'This event was cancelled.';
+
+  @override
+  String get bringGone => 'That’s no longer on the list.';
+
+  @override
+  String get bringNotYours => 'Only the host can remove that now.';
+
+  @override
+  String get bringFull => 'The list is full.';
+
+  @override
+  String get bringBadLabel => 'That’s too long for the list.';
+
+  @override
+  String get bringCouldntSave =>
+      'Couldn’t save. Check your connection and try again.';
+
+  @override
+  String get bringLoadFailedTitle => 'Couldn’t load the bring list';
+
+  @override
+  String get bringLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
+  String get bringOffTitle => 'The bring list is off';
+
+  @override
+  String get bringOffMessage => 'The host switched it off for this event.';
+
+  @override
+  String get bringNotFoundTitle => 'Couldn’t find this bring list';
+
+  @override
+  String get bringNotFoundMessage =>
+      'It may be for a group you’re not in any more.';
+
+  @override
+  String get bringCancelledTitle => 'This event was cancelled';
+
+  @override
+  String get bringCancelledMessage => 'Its bring list went with it.';
 }
