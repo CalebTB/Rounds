@@ -14,7 +14,7 @@ Deno.test("everything goes out with every switch on, or with no settings row", (
   for (const kind of [
     "event_new", "event_changed", "event_cancelled", "rsvp_nudge", "santa_nudge", "santa_drawn", "reminder",
     "poll_new", "poll_nudge", "poll_picked", "birthday", "chat_message",
-    "expense_new", "balance_paid", "balance_nudge",
+    "expense_new", "balance_paid", "balance_nudge", "slot_removed",
   ]) {
     assertEquals(allowsPush(kind, ALL_ON), true, kind);
     assertEquals(allowsPush(kind, undefined), true, kind);
@@ -65,4 +65,15 @@ Deno.test("the other switches leave the money pushes alone", () => {
   assertEquals(allowsPush("balance_nudge", prefs), true);
   assertEquals(allowsPush("expense_new", prefs), true);
   assertEquals(allowsPush("balance_paid", prefs), true);
+});
+
+Deno.test("a thing taken off the bring list always goes, as a cancel does (Sprint 12)", () => {
+  const allOff = {
+    ...ALL_ON,
+    event_reminders: false,
+    rsvp_nudges: false,
+    chat_messages: false,
+    balance_reminders: false,
+  };
+  assertEquals(allowsPush("slot_removed", allOff), true);
 });

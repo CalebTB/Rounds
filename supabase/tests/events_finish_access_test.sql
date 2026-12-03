@@ -85,7 +85,7 @@ select col_not_null('public', 'events', 'time_zone', 'events.time_zone is never 
 select col_type_is('public', 'events', 'repeat_unit', 'text', 'events.repeat_unit is text');
 select col_type_is('public', 'events', 'repeat_every', 'integer', 'events.repeat_every is a whole number');
 select col_type_is('public', 'events', 'series_id', 'uuid', 'events.series_id is an id');
-select hasnt_column('public', 'events', 'bring_list_on', 'events.bring_list_on waits for Sprint 12');
+select has_column('public', 'events', 'bring_list_on', 'events.bring_list_on came with Sprint 12');
 select col_type_is('public', 'rsvps', 'plus_ones', 'integer', 'rsvps.plus_ones is a whole number');
 select col_not_null('public', 'rsvps', 'plus_ones', 'rsvps.plus_ones is never null');
 select col_default_is('public', 'rsvps', 'plus_ones', 0, 'rsvps.plus_ones starts at 0');

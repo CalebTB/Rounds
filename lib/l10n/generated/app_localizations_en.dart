@@ -4369,6 +4369,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushSlotRemovedTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushSlotRemovedBody(String name, String label) {
+    return '$name took $label off the bring list.';
+  }
+
+  @override
   String inboxExpenseNew(
     String name,
     String amount,

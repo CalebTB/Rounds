@@ -234,11 +234,11 @@ select column_privs_are('public', 'secret_santa', 'drawn_at', 'authenticated',
 
 select function_privs_are('public', 'create_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean', 'uuid',
-        'text', 'text', 'integer'],
+        'text', 'text', 'integer', 'boolean'],
   'anon', array[]::text[], 'signed out: cannot run create_event');
 select function_privs_are('public', 'update_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean',
-        'text', 'text', 'integer'],
+        'text', 'text', 'integer', 'boolean'],
   'anon', array[]::text[], 'signed out: cannot run update_event');
 select function_privs_are('public', 'set_updated_at', array[]::text[], 'anon', array[]::text[],
   'signed out: cannot run set_updated_at');
@@ -246,11 +246,11 @@ select function_privs_are('public', 'refuse_key_change', array[]::text[], 'anon'
   'signed out: cannot run refuse_key_change');
 select function_privs_are('public', 'create_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean', 'uuid',
-        'text', 'text', 'integer'],
+        'text', 'text', 'integer', 'boolean'],
   'authenticated', array['EXECUTE'], 'signed in: can run create_event');
 select function_privs_are('public', 'update_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean',
-        'text', 'text', 'integer'],
+        'text', 'text', 'integer', 'boolean'],
   'authenticated', array['EXECUTE'], 'signed in: can run update_event');
 select function_privs_are('public', 'set_updated_at', array[]::text[], 'authenticated', array[]::text[],
   'signed in: cannot run set_updated_at; it only runs as a trigger');

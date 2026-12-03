@@ -6140,6 +6140,18 @@ abstract class AppLocalizations {
   /// **'You owe {name} {amount}. Pay them back when you can.'**
   String pushBalanceNudgeBody(String name, String amount);
 
+  /// Push, the host took a thing you claimed off the bring list (slot_removed): the push's title, the event's title. Sent only to the friend whose claim it was. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 12.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushSlotRemovedTitle(String title);
+
+  /// Push, the host took a thing you claimed off the bring list: the host's first name and the thing, as it was written on the list. It always goes, as a cancel does: no notification setting gates it. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 12.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} took {label} off the bring list.'**
+  String pushSlotRemovedBody(String name, String label);
+
   /// Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.
   ///
   /// In en, this message translates to:
