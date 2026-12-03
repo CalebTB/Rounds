@@ -39,6 +39,7 @@ class InboxPicture extends StatelessWidget {
       color: member == null
           ? AvatarColor.lavender
           : AvatarColor.forJoinOrder(member.joinOrder),
+      personId: actorId,
     );
   }
 }

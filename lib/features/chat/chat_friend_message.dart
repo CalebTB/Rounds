@@ -52,7 +52,7 @@ class ChatFriendMessage extends StatelessWidget {
             maintainSize: true,
             maintainAnimation: true,
             maintainState: true,
-            child: AppAvatar(name: name, color: color),
+            child: AppAvatar(name: name, color: color, personId: row.authorId),
           ),
           Flexible(
             child: ConstrainedBox(

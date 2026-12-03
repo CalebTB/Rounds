@@ -36,6 +36,7 @@ class MemberHeader extends StatelessWidget {
       end: AppAvatar(
         name: member.firstName,
         color: AvatarColor.forJoinOrder(member.joinOrder),
+        personId: member.id,
         size: AvatarSize.lg,
       ),
       text: Column(

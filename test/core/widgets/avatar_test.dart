@@ -75,7 +75,12 @@ void main() {
           semanticLabel: '6 going',
           people: [
             for (var i = 0; i < names.length; i++)
-              (name: names[i], color: AvatarColor.forJoinOrder(i), photo: null),
+              (
+                name: names[i],
+                color: AvatarColor.forJoinOrder(i),
+                photo: null,
+                id: null,
+              ),
           ],
         ),
       ),

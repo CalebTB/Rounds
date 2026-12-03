@@ -40,6 +40,7 @@ class SantaHostPeople {
           ? AvatarColor.lavender
           : AvatarColor.forJoinOrder(member.joinOrder),
       photo: null,
+      id: member?.id,
     );
   }
 

@@ -105,6 +105,7 @@ class GuestsPage extends StatelessWidget {
                               row.member.joinOrder,
                             ),
                             photo: null,
+                            personId: row.member.id,
                           ),
                           trailing: topic == null || !unanswered || row.isYou
                               ? null

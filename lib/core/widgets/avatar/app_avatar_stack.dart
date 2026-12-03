@@ -6,8 +6,14 @@ import '../motion/pressable.dart';
 import 'app_avatar.dart';
 import 'avatar_color.dart';
 
-/// One person in a stack.
-typedef AvatarPerson = ({String name, AvatarColor color, ImageProvider? photo});
+/// One person in a stack. With their [id] and no photo, their profile
+/// photo shows once it has loaded (`AppAvatar.personId`).
+typedef AvatarPerson = ({
+  String name,
+  AvatarColor color,
+  ImageProvider? photo,
+  String? id,
+});
 
 /// Up to four avatars overlapping, each ringed in the ground behind them;
 /// anyone more is one `fill` circle with "+4" (Avatar README, Stack).
@@ -58,6 +64,7 @@ class AppAvatarStack extends StatelessWidget {
           name: person.name,
           color: person.color,
           photo: person.photo,
+          personId: person.id,
           size: size,
           ring: edge,
         ),

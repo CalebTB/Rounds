@@ -171,6 +171,7 @@ class _ComingFacesState extends State<ComingFaces>
                 name: you!.name,
                 color: you.color,
                 photo: you.photo,
+                personId: you.id,
                 ring: ring,
               ),
             ),

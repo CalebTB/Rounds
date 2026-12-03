@@ -16,6 +16,7 @@ import 'package:rounds/core/calendar/calendar_providers.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/maps/maps_providers.dart';
 import 'package:rounds/core/mail/mail_providers.dart';
+import 'package:rounds/core/photos/person_photo_providers.dart';
 import 'package:rounds/core/photos/photo_providers.dart';
 import 'package:rounds/core/pushes/push_messages.dart';
 import 'package:rounds/core/pushes/push_providers.dart';
@@ -54,6 +55,7 @@ import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
 import 'fake_online_status.dart';
+import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
@@ -137,6 +139,11 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// given, the push service ([pushMessages]; otherwise none, as before
 /// Firebase).
 ///
+/// Profile photos are [profilePhotos], person id to path (none by
+/// default; change the map and invalidate `profilePhotoPathsProvider` to
+/// read it again), stored in [profilePhotoStore], and drawn as
+/// `TestPhoto`s, so no network is touched.
+///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
 Future<void> pumpApp(
@@ -171,6 +178,8 @@ Future<void> pumpApp(
   FakeReportsRepository? reports,
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
+  Map<String, String>? profilePhotos,
+  FakeProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
@@ -213,6 +222,8 @@ Future<void> pumpApp(
       reports: reports,
       photoPicker: photoPicker,
       groupPhotos: groupPhotos,
+      profilePhotos: profilePhotos,
+      profilePhotoStore: profilePhotoStore,
       chat: chat,
       chatOutbox: chatOutbox,
       chatCopies: chatCopies,
@@ -273,6 +284,8 @@ Widget appOnFakes({
   FakeReportsRepository? reports,
   FakePhotoPicker? photoPicker,
   FakeGroupPhotoStore? groupPhotos,
+  Map<String, String>? profilePhotos,
+  FakeProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
@@ -353,6 +366,13 @@ Widget appOnFakes({
       groupPhotoStoreProvider.overrideWithValue(
         groupPhotos ?? FakeGroupPhotoStore(),
       ),
+      profilePhotoStoreProvider.overrideWithValue(
+        profilePhotoStore ?? FakeProfilePhotoStore(),
+      ),
+      profilePhotoPathsProvider.overrideWith(
+        (ref) async => {...?profilePhotos},
+      ),
+      photoImageMakerProvider.overrideWithValue(TestPhoto.new),
       chatRepositoryProvider.overrideWithValue(
         chat ??
             FakeChatRepository(
