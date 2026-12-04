@@ -28,6 +28,8 @@ import 'package:rounds/features/invite/pending_invite.dart';
 import 'package:rounds/l10n/app_locale.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
+import '../../support/fake_apple_sign_in.dart';
+
 import '../../support/app_harness.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_link_opener.dart';
@@ -184,6 +186,7 @@ Future<void> pumpInvite(
         phoneTimeZoneProvider.overrideWithValue(FakeTimeZone.central),
         linkOpenerProvider.overrideWithValue(world.links),
         inviteTermsPageProvider.overrideWithValue(world.terms),
+        appleSignInProvider.overrideWithValue(FakeAppleSignIn()),
       ],
       child: MaterialApp.router(
         theme: AppTheme.light,
