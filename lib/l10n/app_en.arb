@@ -7610,5 +7610,182 @@
   "bringCancelledMessage": "Its bring list went with it.",
   "@bringCancelledMessage": {
     "description": "Bring list (MvpBring). Sprint 12. The line when the event was cancelled."
+  },
+  "invitePreviewInvitedBy": "{name} invited you to",
+  "@invitePreviewInvitedBy": {
+    "description": "Invite link: the line over the group's name: who made the invite (MvpInvite). Sprint 13.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "invitePreviewMembers": "{count, plural, =1{1 friend is already here} other{{count} friends are already here}}",
+  "@invitePreviewMembers": {
+    "description": "Invite link: the line beside the faces: how many are in the group, the inviter included (MvpInvite). Sprint 13.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "invitePreviewUpNext": "Up next",
+  "@invitePreviewUpNext": {
+    "description": "Invite link: the label over the group's next plan, shown in capitals (MvpInvite). Sprint 13."
+  },
+  "invitePreviewWeekday": "{day}",
+  "@invitePreviewWeekday": {
+    "description": "Invite link: the plan's weekday at the start of its line: Sat · 5 PM · Jordan’s (MvpInvite). Sprint 13.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "E",
+        "example": "Sat"
+      }
+    }
+  },
+  "invitePreviewJoin": "Join {group}",
+  "@invitePreviewJoin": {
+    "description": "Invite link: the main button (MvpInvite). Sprint 13.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "invitePreviewAccountFirst": "You’ll make a quick account first. It takes about a minute.",
+  "@invitePreviewAccountFirst": {
+    "description": "Invite link: the line under Join for someone not signed in (MvpInvite). Sprint 13."
+  },
+  "invitePreviewSheetTitle": "Make your account",
+  "@invitePreviewSheetTitle": {
+    "description": "Invite link: the heading of the sheet Join opens (MvpInviteSheet). Sprint 13."
+  },
+  "invitePreviewSheetSubtitle": "Then you’re in {group}.",
+  "@invitePreviewSheetSubtitle": {
+    "description": "Invite link: the line under the sheet's heading (MvpInviteSheet). Sprint 13.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "invitePreviewSheetEmail": "Continue with email",
+  "@invitePreviewSheetEmail": {
+    "description": "Invite link: the sheet's main button (MvpInviteSheet). Sprint 13."
+  },
+  "invitePreviewSheetTerms": "By continuing you agree to the {terms}.",
+  "@invitePreviewSheetTerms": {
+    "description": "Invite link: the sheet's last line, shown only once the app has a terms page; {terms} is the link (MvpInviteSheet). Sprint 13.",
+    "placeholders": {
+      "terms": {
+        "type": "String",
+        "example": "Terms and Privacy Policy"
+      }
+    }
+  },
+  "invitePreviewSheetTermsLink": "Terms and Privacy Policy",
+  "@invitePreviewSheetTermsLink": {
+    "description": "Invite link: the link in the sheet's last line, which opens the terms page (MvpInviteSheet). Sprint 13."
+  },
+  "invitePreviewExpiredTitle": "This invite has expired",
+  "@invitePreviewExpiredTitle": {
+    "description": "Invite link: the heading when the code has run out, was replaced, or isn't an invite at all (MvpInviteExpired). Sprint 13."
+  },
+  "invitePreviewExpiredAsk": "Ask {name} for a new link. If you have a code instead, you can type it in.",
+  "@invitePreviewExpiredAsk": {
+    "description": "Invite link: the line under the heading, with who made the invite, for someone not in a group yet (MvpInviteExpired). Sprint 13.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "invitePreviewExpiredAskNoName": "Ask whoever sent it for a new link. If you have a code instead, you can type it in.",
+  "@invitePreviewExpiredAskNoName": {
+    "description": "Invite link: the line under the heading when nobody is known to have made the invite, for someone not in a group yet (MvpInviteExpired). Sprint 13."
+  },
+  "invitePreviewExpiredAskInGroup": "Ask {name} for a new link.",
+  "@invitePreviewExpiredAskInGroup": {
+    "description": "Invite link: the line under the heading for someone already in a group, who has no code to type (MvpInviteExpired). Sprint 13.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "invitePreviewExpiredAskNoNameInGroup": "Ask whoever sent it for a new link.",
+  "@invitePreviewExpiredAskNoNameInGroup": {
+    "description": "Invite link: the line under the heading for someone already in a group, when nobody is known to have made the invite (MvpInviteExpired). Sprint 13."
+  },
+  "invitePreviewEnterCode": "Enter a code",
+  "@invitePreviewEnterCode": {
+    "description": "Invite link: the button to type an invite code instead (MvpInviteExpired). Sprint 13."
+  },
+  "invitePreviewGoToApp": "Go to {app}",
+  "@invitePreviewGoToApp": {
+    "description": "Invite link: the quiet button that leaves the invite; {app} is the app's name (MvpInviteExpired). Sprint 13.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "invitePreviewMemberTitle": "You’re already in {group}",
+  "@invitePreviewMemberTitle": {
+    "description": "Invite link: the heading when the invite is for the group you are in, or you are in another (MvpInviteMember). Sprint 13.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "invitePreviewMemberMessage": "This invite is for a group you’ve joined. Nothing else to do.",
+  "@invitePreviewMemberMessage": {
+    "description": "Invite link: the line under the heading when the invite is for the group you are in (MvpInviteMember). Sprint 13."
+  },
+  "invitePreviewOtherGroupMessage": "{app} is one group at a time, so this invite can’t add you to another.",
+  "@invitePreviewOtherGroupMessage": {
+    "description": "Invite link: the line under the heading when the invite is for another group than yours (Sprint 13, decision 6); {app} is the app's name. Sprint 13.",
+    "placeholders": {
+      "app": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "invitePreviewOpenGroup": "Open {group}",
+  "@invitePreviewOpenGroup": {
+    "description": "Invite link: the button to your group's Home (MvpInviteMember). Sprint 13.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "invitePreviewLoadFailedTitle": "Couldn’t open this invite",
+  "@invitePreviewLoadFailedTitle": {
+    "description": "Invite link: the error state's heading when the invite couldn't be looked at. Sprint 13."
+  },
+  "invitePreviewLoadFailedMessage": "Check your connection and try again.",
+  "@invitePreviewLoadFailedMessage": {
+    "description": "Invite link: the error state's line when the invite couldn't be looked at. Sprint 13."
+  },
+  "invitePreviewTooManyTitle": "Too many tries",
+  "@invitePreviewTooManyTitle": {
+    "description": "Invite link: the error state's heading when this network has tried too many wrong codes lately. Sprint 13."
+  },
+  "invitePreviewTooManyMessage": "Wait a few minutes, then try again.",
+  "@invitePreviewTooManyMessage": {
+    "description": "Invite link: the error state's line when this network has tried too many wrong codes lately. Sprint 13."
   }
 }
