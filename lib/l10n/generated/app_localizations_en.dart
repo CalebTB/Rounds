@@ -1192,8 +1192,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String inviteShareMessage(String groupName, String appName, String code) {
-    return 'Join $groupName on $appName with the code $code.';
+  String inviteShareMessage(
+    String groupName,
+    String appName,
+    String link,
+    String code,
+  ) {
+    return 'Join $groupName on $appName: $link or type the code $code.';
   }
 
   @override

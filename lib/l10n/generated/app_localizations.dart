@@ -1917,11 +1917,16 @@ abstract class AppLocalizations {
   /// **'Works until {date}.'**
   String inviteWorksUntil(DateTime date);
 
-  /// Invite to group: the message the share sheet opens with (Sprint 1 note, approved wording). The app name comes from the app config.
+  /// Invite to group: the message the share sheet opens with, the link and the code (Sprint 13, decision 12). The app name comes from the app config.
   ///
   /// In en, this message translates to:
-  /// **'Join {groupName} on {appName} with the code {code}.'**
-  String inviteShareMessage(String groupName, String appName, String code);
+  /// **'Join {groupName} on {appName}: {link} or type the code {code}.'**
+  String inviteShareMessage(
+    String groupName,
+    String appName,
+    String link,
+    String code,
+  );
 
   /// Invite to group: the error state when the code can't be loaded or made.
   ///

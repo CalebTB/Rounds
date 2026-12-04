@@ -169,7 +169,12 @@ class _SendButtons extends StatelessWidget {
           Expanded(
             child: InviteShareButton(
               message: ready
-                  ? strings.inviteShareMessage(name, AppConfig.appName, value)
+                  ? strings.inviteShareMessage(
+                      name,
+                      AppConfig.appName,
+                      InviteLinks.build(value).toString(),
+                      value,
+                    )
                   : null,
             ),
           ),

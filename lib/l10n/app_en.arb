@@ -1852,9 +1852,9 @@
       }
     }
   },
-  "inviteShareMessage": "Join {groupName} on {appName} with the code {code}.",
+  "inviteShareMessage": "Join {groupName} on {appName}: {link} or type the code {code}.",
   "@inviteShareMessage": {
-    "description": "Invite to group: the message the share sheet opens with (Sprint 1 note, approved wording). The app name comes from the app config.",
+    "description": "Invite to group: the message the share sheet opens with, the link and the code (Sprint 13, decision 12). The app name comes from the app config.",
     "placeholders": {
       "groupName": {
         "type": "String",
@@ -1863,6 +1863,10 @@
       "appName": {
         "type": "String",
         "example": "the app's name"
+      },
+      "link": {
+        "type": "String",
+        "example": "https://roundsapp.net/join/K7Q2XM"
       },
       "code": {
         "type": "String",

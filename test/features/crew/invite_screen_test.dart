@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/config/app_config.dart';
+import 'package:rounds/core/links/invite_links.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
@@ -140,7 +141,8 @@ void main() {
       await tester.tap(shareButton());
       await tester.pumpAndSettle();
       expect(share.shared, [
-        'Join The Usuals on ${AppConfig.appName} with the code K7Q2XM.',
+        'Join The Usuals on ${AppConfig.appName}: '
+            '${InviteLinks.build('K7Q2XM')} or type the code K7Q2XM.',
       ]);
       expect(share.origins.single, tester.getRect(shareButton()));
     });

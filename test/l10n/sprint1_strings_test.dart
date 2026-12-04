@@ -1,11 +1,12 @@
 // The words Sprint 1's screens show: the approved wording in
 // docs/sprints/sprint-1.md word for word, the board copy that carries
-// numbers, names and dates, and the plural forms.
+// numbers, names and dates, and the plural forms. Sprint 13 changed two
+// of them, the invite note and the share message, so they are checked in
+// sprint13_strings_test.dart against that sprint's note instead.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:rounds/core/config/app_config.dart';
 
 import '../support/app_harness.dart' show strings;
 
@@ -22,15 +23,10 @@ void main() {
   test('the approved wording, word for word', () {
     final approved = <String, String>{
       'Type the code a friend sent you.': strings.joinCardNote,
-      'Anyone with the code joins The Usuals.': strings.inviteNote(
-        'The Usuals',
-      ),
       'Send them the group code.': strings.homeNewInviteNote,
       'That code has expired. Ask for a new one.': strings.joinCodeExpired,
       "Couldn't refresh. Check your connection and pull again.":
           strings.refreshFailed,
-      'Join The Usuals on ${AppConfig.appName} with the code K7Q2XM.': strings
-          .inviteShareMessage('The Usuals', AppConfig.appName, 'K7Q2XM'),
     };
     for (final entry in approved.entries) {
       expect(plain(entry.value), entry.key);
