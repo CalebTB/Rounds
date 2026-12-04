@@ -7033,6 +7033,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Its bring list went with it.'**
   String get bringCancelledMessage;
+
+  /// Invite link: the line over the group's name: who made the invite (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to'**
+  String invitePreviewInvitedBy(String name);
+
+  /// Invite link: the line beside the faces: how many are in the group, the inviter included (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend is already here} other{{count} friends are already here}}'**
+  String invitePreviewMembers(int count);
+
+  /// Invite link: the label over the group's next plan, shown in capitals (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get invitePreviewUpNext;
+
+  /// Invite link: the plan's weekday at the start of its line: Sat · 5 PM · Jordan’s (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String invitePreviewWeekday(DateTime day);
+
+  /// Invite link: the main button (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {group}'**
+  String invitePreviewJoin(String group);
+
+  /// Invite link: the line under Join for someone not signed in (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll make a quick account first. It takes about a minute.'**
+  String get invitePreviewAccountFirst;
+
+  /// Invite link: the heading of the sheet Join opens (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your account'**
+  String get invitePreviewSheetTitle;
+
+  /// Invite link: the line under the sheet's heading (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Then you’re in {group}.'**
+  String invitePreviewSheetSubtitle(String group);
+
+  /// Invite link: the sheet's main button (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with email'**
+  String get invitePreviewSheetEmail;
+
+  /// Invite link: the sheet's last line, shown only once the app has a terms page; {terms} is the link (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the {terms}.'**
+  String invitePreviewSheetTerms(String terms);
+
+  /// Invite link: the link in the sheet's last line, which opens the terms page (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Privacy Policy'**
+  String get invitePreviewSheetTermsLink;
+
+  /// Invite link: the heading when the code has run out, was replaced, or isn't an invite at all (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite has expired'**
+  String get invitePreviewExpiredTitle;
+
+  /// Invite link: the line under the heading, with who made the invite, for someone not in a group yet (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} for a new link. If you have a code instead, you can type it in.'**
+  String invitePreviewExpiredAsk(String name);
+
+  /// Invite link: the line under the heading when nobody is known to have made the invite, for someone not in a group yet (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask whoever sent it for a new link. If you have a code instead, you can type it in.'**
+  String get invitePreviewExpiredAskNoName;
+
+  /// Invite link: the line under the heading for someone already in a group, who has no code to type (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} for a new link.'**
+  String invitePreviewExpiredAskInGroup(String name);
+
+  /// Invite link: the line under the heading for someone already in a group, when nobody is known to have made the invite (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask whoever sent it for a new link.'**
+  String get invitePreviewExpiredAskNoNameInGroup;
+
+  /// Invite link: the button to type an invite code instead (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a code'**
+  String get invitePreviewEnterCode;
+
+  /// Invite link: the quiet button that leaves the invite; {app} is the app's name (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {app}'**
+  String invitePreviewGoToApp(String app);
+
+  /// Invite link: the heading when the invite is for the group you are in, or you are in another (MvpInviteMember). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re already in {group}'**
+  String invitePreviewMemberTitle(String group);
+
+  /// Invite link: the line under the heading when the invite is for the group you are in (MvpInviteMember). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite is for a group you’ve joined. Nothing else to do.'**
+  String get invitePreviewMemberMessage;
+
+  /// Invite link: the line under the heading when the invite is for another group than yours (Sprint 13, decision 6); {app} is the app's name. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} is one group at a time, so this invite can’t add you to another.'**
+  String invitePreviewOtherGroupMessage(String app);
+
+  /// Invite link: the button to your group's Home (MvpInviteMember). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {group}'**
+  String invitePreviewOpenGroup(String group);
+
+  /// Invite link: the error state's heading when the invite couldn't be looked at. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open this invite'**
+  String get invitePreviewLoadFailedTitle;
+
+  /// Invite link: the error state's line when the invite couldn't be looked at. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get invitePreviewLoadFailedMessage;
+
+  /// Invite link: the error state's heading when this network has tried too many wrong codes lately. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries'**
+  String get invitePreviewTooManyTitle;
+
+  /// Invite link: the error state's line when this network has tried too many wrong codes lately. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few minutes, then try again.'**
+  String get invitePreviewTooManyMessage;
 }
 
 class _AppLocalizationsDelegate
