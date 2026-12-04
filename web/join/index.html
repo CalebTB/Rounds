@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Rounds · You're invited</title>
+<style>
+  /* Values copied from design/tokens.json: the light set, then the dark set.
+     Change them there first, then here. */
+  :root {
+    --plum: #2A1745; --coral: #FF6B4A; --lavender: #CDBFE3;
+    --bg: #F4F1F8; --surface: #FFFFFF; --fill: #E9E2F2;
+    --outline: rgba(255, 255, 255, 0);
+    --text: #2A1745; --text-muted: #5B4A72; --on-plum: #FFFFFF;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-5: 20px; --space-6: 24px;
+    --radius-md: 16px; --radius-lg: 20px; --radius-pill: 999px;
+    --top-bar: 44px; --button-lg: 54px; --button-md: 44px; --button-sm: 32px;
+    --avatar-xs: 24px; --avatar-lg: 64px; --content-max: 560px;
+    --duration-press: 90ms; --duration-fast: 200ms;
+    --ease-settle: cubic-bezier(.2,.8,.2,1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plum: #7250D3; --lavender: #5C4792;
+      --bg: #140B22; --surface: #20143A; --fill: #34264F;
+      --outline: #45356A;
+      --text: #F4EFFA; --text-muted: #C0B3D7;
+    }
+  }
+
+  /* Type styles, from the type groups in design/tokens.json. */
+  .wordmark-sm { font: 800 20px/20px var(--font-display); letter-spacing: -0.03em; }
+  .large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; }
+  .title-1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .body { font-size: 16px; line-height: 22px; font-weight: 400; }
+  .callout { font-size: 15px; line-height: 20px; font-weight: 400; }
+  .callout-strong { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+  .overline { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .caption { font-size: 12px; line-height: 16px; font-weight: 400; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  a { color: var(--text); }
+  a:hover { color: var(--text-muted); }
+  button { font-family: inherit; }
+  [hidden] { display: none !important; }
+
+  .page {
+    min-height: 100vh; min-height: 100dvh;
+    max-width: var(--content-max); margin: 0 auto;
+    display: flex; flex-direction: column;
+    padding: calc(var(--space-5) + env(safe-area-inset-top)) calc(var(--space-6) + env(safe-area-inset-right)) calc(var(--space-6) + env(safe-area-inset-bottom)) calc(var(--space-6) + env(safe-area-inset-left));
+  }
+  .top { min-height: var(--top-bar); display: flex; align-items: center; }
+  .brand { display: flex; align-items: center; gap: calc(var(--space-1) * 1.5); }
+  .brand svg { flex-shrink: 0; width: 22px; height: 22px; }
+  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: var(--space-6) 0 var(--space-5); }
+  .hero p, .hero h1 { margin: 0; }
+  .mark {
+    min-width: var(--avatar-lg); min-height: var(--avatar-lg); border-radius: var(--radius-lg);
+    background: var(--lavender); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: var(--space-2);
+  }
+  .muted { color: var(--text-muted); }
+  .card {
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline);
+    border-radius: var(--radius-md); padding: var(--space-4);
+    display: flex; flex-direction: column; gap: var(--space-3);
+  }
+  .code-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+  .code-row > div { display: flex; flex-direction: column; }
+  .step { display: flex; align-items: flex-start; gap: var(--space-3); }
+  .step-num {
+    min-width: var(--avatar-xs); min-height: var(--avatar-xs); border-radius: var(--radius-pill);
+    background: var(--fill); color: var(--text); flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .grow { flex: 1; min-height: var(--space-6); }
+  .actions { display: flex; flex-direction: column; gap: var(--space-2); }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+    border: none; cursor: pointer; text-decoration: none; text-align: center;
+    padding: var(--space-2) var(--space-5);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { color: inherit; }
+  .btn-lg { min-height: var(--button-lg); border-radius: var(--radius-md); }
+  .btn-primary { background: var(--plum); color: var(--on-plum); }
+  .btn-primary:hover { color: var(--on-plum); }
+  .btn-secondary { background: var(--fill); color: var(--text); }
+  .btn-secondary:hover { color: var(--text); }
+  .btn-plain { min-height: var(--button-md); border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); }
+  .btn-plain:hover { color: var(--text-muted); }
+  .btn-sm {
+    min-height: var(--button-sm); border-radius: var(--radius-pill);
+    display: inline-flex; padding: 0 var(--space-4);
+    background: var(--fill); color: var(--text);
+  }
+  .btn-sm svg { flex-shrink: 0; width: 16px; height: 16px; }
+  .legal { margin: var(--space-3) 0 0; text-align: center; }
+  .legal a { color: var(--text-muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: transform var(--duration-press) var(--ease-settle), opacity var(--duration-fast) var(--ease-settle); }
+    .btn:active { transform: scale(0.95); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: opacity var(--duration-fast) linear; }
+    .btn:active { opacity: 0.7; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Rounds"><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span id="mark" class="mark title-1" aria-hidden="true" hidden></span>
+    <p id="lead" class="callout muted" hidden></p>
+    <h1 id="title" class="large-title">You're invited</h1>
+    <p id="pitch" class="body muted">Rounds is where your crew makes plans, remembers birthdays and settles who owes who.</p>
+  </div>
+
+  <section id="code-card" class="card" hidden>
+    <div class="code-row">
+      <div>
+        <span id="code-label" class="overline muted">Your invite code</span>
+        <span id="code" class="title-1"></span>
+      </div>
+      <button id="copy" type="button" class="btn btn-sm label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8 V6 A2 2 0 0 0 14 4 H6 A2 2 0 0 0 4 6 V14 A2 2 0 0 0 6 16 H8"></path></svg>
+        <span id="copy-text">Copy</span>
+      </button>
+    </div>
+    <div class="step"><span class="step-num label" aria-hidden="true">1</span><span id="step-1" class="callout">Get the Rounds app.</span></div>
+    <div class="step"><span class="step-num label" aria-hidden="true">2</span><span id="step-2" class="callout">Open it and tap this link again, or type the code.</span></div>
+  </section>
+  <p id="copied" class="sr-only" role="status" aria-live="polite"></p>
+
+  <div class="grow"></div>
+
+  <div id="actions" class="actions">
+    <a id="ios" class="btn btn-lg btn-primary headline" href="#">Get Rounds for iPhone</a>
+    <a id="android" class="btn btn-lg btn-secondary headline" href="#">Get Rounds for Android</a>
+    <a id="open-app" class="btn btn-plain callout-strong" href="#" hidden>I already have Rounds</a>
+  </div>
+
+  <p class="legal caption"><a id="legal" href="/terms">Terms · Privacy</a></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- Fill these in when hosting (see web/README.md) ----------------------
+  var SUPABASE_URL = 'SUPABASE_URL';                 // e.g. https://<ref>.supabase.co
+  var SUPABASE_PUBLISHABLE_KEY = 'SUPABASE_PUBLISHABLE_KEY'; // sb_publishable_…, not a secret
+  var APP_STORE_URL = 'APP_STORE_URL';               // https://apps.apple.com/app/id…
+  var PLAY_STORE_URL = 'PLAY_STORE_URL';             // https://play.google.com/store/apps/details?id=com.calebbyers.rounds
+  var APP_SCHEME_JOIN = 'rounds://join/';
+  // --------------------------------------------------------------------------
+
+  var CODE_ALPHABET = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/;
+  var REQUEST_TIMEOUT_MS = 8000;
+  var COPIED_SHOWN_MS = 2000;
+
+  // Words on the page. The HTML above carries the same defaults for no script.
+  var STRINGS = {
+    genericTitle: "You're invited",
+    invitedYouTo: function (name) { return name + ' invited you to'; },
+    expiredTitle: 'This invite has expired',
+    askNamed: function (name) { return 'Ask ' + name + ' for a new link.'; },
+    askNameless: 'Ask whoever sent it for a new link.',
+    copy: 'Copy',
+    copied: 'Copied'
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  // The code: /join/<CODE> on the host, or ?code=<CODE> to try the page locally.
+  // Read as the server reads it: any case, whitespace and hyphens ignored.
+  function readCode() {
+    var match = window.location.pathname.match(/\/join\/([^\/?#]+)/);
+    var raw = match ? decodeURIComponent(match[1]) : '';
+    if (!raw) raw = new URLSearchParams(window.location.search).get('code') || '';
+    var code = raw.toUpperCase().replace(/[\s-]/g, '');
+    return CODE_ALPHABET.test(code) ? code : null;
+  }
+
+  // The visitor's phone's store button goes first, and is the primary one.
+  function orderStoreButtons() {
+    var ua = navigator.userAgent || '';
+    var isAndroid = /Android/i.test(ua);
+    var ios = el('ios');
+    var android = el('android');
+    ios.href = APP_STORE_URL;
+    android.href = PLAY_STORE_URL;
+    if (isAndroid) {
+      el('actions').insertBefore(android, ios);
+      android.className = 'btn btn-lg btn-primary headline';
+      ios.className = 'btn btn-lg btn-secondary headline';
+    }
+  }
+
+  function showExpired(inviterName) {
+    el('mark').hidden = true;
+    el('lead').hidden = true;
+    el('title').textContent = STRINGS.expiredTitle;
+    el('pitch').textContent = inviterName ? STRINGS.askNamed(inviterName) : STRINGS.askNameless;
+    el('code-card').hidden = true;
+  }
+
+  function showLive(row) {
+    var group = (row.group_name || '').trim();
+    var inviter = (row.inviter_first_name || '').trim();
+    if (!group) return;
+    var letter = Array.from(group)[0].toLocaleUpperCase();
+    el('mark').textContent = letter;
+    el('mark').hidden = false;
+    el('title').textContent = group;
+    if (inviter) {
+      el('lead').textContent = STRINGS.invitedYouTo(inviter);
+      el('lead').hidden = false;
+    }
+  }
+
+  function preview(code) {
+    if (SUPABASE_URL.indexOf('https://') !== 0) return; // not filled in yet
+    var controller = 'AbortController' in window ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS) : null;
+    fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/invite_preview', {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: code }),
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      // RD046 (too many tries) or any other error: keep the page with the code.
+      if (!response.ok) return null;
+      return response.json();
+    }).then(function (rows) {
+      var row = Array.isArray(rows) ? rows[0] : null;
+      if (!row) return;
+      if (row.status === 'live') showLive(row);
+      else if (row.status === 'expired') showExpired((row.inviter_first_name || '').trim());
+      else showExpired('');
+    }).catch(function () {
+      // Offline or timed out: keep the page with the code.
+    }).then(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  function copyCode(code) {
+    var button = el('copy');
+    var label = el('copy-text');
+    var resetTimer = null;
+    button.addEventListener('click', function () {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(code).then(function () {
+        label.textContent = STRINGS.copied;
+        el('copied').textContent = STRINGS.copied;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          label.textContent = STRINGS.copy;
+          el('copied').textContent = '';
+        }, COPIED_SHOWN_MS);
+      }).catch(function () {});
+    });
+  }
+
+  orderStoreButtons();
+  var code = readCode();
+  if (!code) {
+    showExpired('');
+    return;
+  }
+  el('code').textContent = code;
+  el('code-card').hidden = false;
+  el('title').textContent = STRINGS.genericTitle;
+  var openApp = el('open-app');
+  openApp.href = APP_SCHEME_JOIN + encodeURIComponent(code);
+  openApp.hidden = false;
+  copyCode(code);
+  preview(code);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAM_ID.com.calebbyers.rounds"],
+        "components": [
+          { "/": "/join/*", "comment": "Invite links: Join for that group" },
+          { "/": "/auth", "comment": "The sign-in link in the email" },
+          { "/": "/auth", "?": "*", "comment": "The sign-in link with its query" }
+        ]
+      }
+    ]
+  }
+}
