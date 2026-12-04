@@ -14,8 +14,9 @@ import 'events_repository.dart';
 import 'rsvp_response.dart';
 import 'supabase_answer_changes.dart';
 
-/// The events in `events`, their answers in `rsvps` and the Secret Santa
-/// switch in `secret_santa`, and the server functions `create_event` and
+/// The events in `events` (the Bring list switch is its `bring_list_on`),
+/// their answers in `rsvps` and the Secret Santa switch in `secret_santa`,
+/// and the server functions `create_event` and
 /// `update_event`, which save an event and its Secret Santa row together
 /// (decision 15), and `cancel_event`. Answers are heard live through
 /// Realtime (`SupabaseAnswerChanges`).
@@ -42,7 +43,7 @@ class SupabaseEventsRepository implements EventsRepository {
   static const _eventColumns =
       'id, group_id, creator_id, title, note, starts_at, starts_on, '
       'place_name, address, created_at, status, cancelled_at, ends_at, '
-      'time_zone, repeat_unit, repeat_every, series_id, '
+      'time_zone, repeat_unit, repeat_every, series_id, bring_list_on, '
       'rsvps(user_id, response, plus_ones, updated_at), '
       'secret_santa(event_id), '
       'date_poll_options(id, starts_at, starts_on, '
@@ -195,6 +196,7 @@ class SupabaseEventsRepository implements EventsRepository {
       'event_address': draft.address,
       'event_note': draft.note,
       'secret_santa_on': draft.secretSanta,
+      'bring_list_on': draft.bringList,
       'event_time_zone': zoneName,
       'event_repeat_unit': repeat?.unit.wireName,
       'event_repeat_every': repeat?.every,
@@ -284,6 +286,7 @@ class SupabaseEventsRepository implements EventsRepository {
     placeName: row['place_name'] as String?,
     address: row['address'] as String?,
     secretSanta: _hasRow(row['secret_santa']),
+    bringListOn: row['bring_list_on'] as bool? ?? false,
     createdAt: DateTime.parse(row['created_at'] as String),
     endsAt: switch (row['ends_at']) {
       final String at => DateTime.parse(at),

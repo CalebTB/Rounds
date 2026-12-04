@@ -90,7 +90,8 @@ class EventForm extends ChangeNotifier {
        _day = from?.day,
        _time = from?.time,
        _repeat = from?.repeat,
-       _secretSanta = from?.secretSanta ?? false {
+       _secretSanta = from?.secretSanta ?? false,
+       _bringList = from?.bringList ?? false {
     title.text = from?.title ?? copyOf?.title ?? '';
     note.text = from?.note ?? copyOf?.note ?? '';
     placeName.text = from?.placeName ?? copyOf?.placeName ?? '';
@@ -144,6 +145,7 @@ class EventForm extends ChangeNotifier {
   ClockTime? _time;
   EventRepeat? _repeat;
   bool _secretSanta;
+  bool _bringList;
   bool _saving = false;
   bool _disposed = false;
 
@@ -157,6 +159,10 @@ class EventForm extends ChangeNotifier {
   /// How often it repeats, or null for Never.
   EventRepeat? get repeat => _repeat;
   bool get secretSanta => _secretSanta;
+
+  /// Whether the Bring list switch is on. Off on Edit only hides the list:
+  /// the server keeps its things (Sprint 12, decision 5).
+  bool get bringList => _bringList;
   bool get saving => _saving;
 
   /// Whether it is Create event's form, not Edit's.
@@ -183,6 +189,7 @@ class EventForm extends ChangeNotifier {
       placeName: placeName.text,
       address: address.text,
       secretSanta: _secretSanta,
+      bringList: _bringList,
     );
   }
 
@@ -208,7 +215,8 @@ class EventForm extends ChangeNotifier {
         _day != null ||
         _time != null ||
         _repeat != null ||
-        _secretSanta;
+        _secretSanta ||
+        _bringList;
   }
 
   void pickDay(CalendarDay picked) {
@@ -234,6 +242,12 @@ class EventForm extends ChangeNotifier {
   void pickRepeat(EventRepeat? picked) {
     if (picked == _repeat) return;
     _repeat = picked;
+    notifyListeners();
+  }
+
+  void switchBringList(bool on) {
+    if (on == _bringList) return;
+    _bringList = on;
     notifyListeners();
   }
 

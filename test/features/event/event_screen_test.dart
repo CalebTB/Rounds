@@ -54,8 +54,8 @@ void main() {
       expect(onEvent(find.text(strings.eventWhosComing)), findsOneWidget);
       expect(counts(0, 0, 7), findsOneWidget);
       // Sprint 5 adds Directions and See all; Bringing anyone? waits for
-      // Going. Sprint 9 adds the Chat card. The Bring list and Costs come
-      // with their sprints.
+      // Going. Sprint 9 adds the Chat card. The Bring list shows only with
+      // its switch on (Sprint 12), and Costs only once there is a cost.
       expect(onEvent(find.text(strings.eventDirections)), findsOneWidget);
       expect(onEvent(find.text(strings.eventSeeAll)), findsOneWidget);
       expect(onEvent(find.text(strings.chatCardTitle)), findsOneWidget);

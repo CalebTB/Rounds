@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'bring_limits.dart';
 import 'chat_limits.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
@@ -36,6 +37,8 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _expenseAmountKey = 'expense_amount_max_cents';
   static const _expenseNoteKey = 'expense_note_max_length';
   static const _payLinkKey = 'pay_link_max_length';
+  static const _slotLabelKey = 'slot_label_max_length';
+  static const _slotsMaxKey = 'slots_max_per_event';
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -115,6 +118,15 @@ class SupabaseLimitsRepository implements LimitsRepository {
       amountMaxCents: _count(values, _expenseAmountKey),
       noteMaxLength: _count(values, _expenseNoteKey),
       payLinkMaxLength: _count(values, _payLinkKey),
+    );
+  }
+
+  @override
+  Future<BringLimits> bringLimits() async {
+    final values = await _read(const [_slotLabelKey, _slotsMaxKey]);
+    return BringLimits(
+      labelMaxLength: _count(values, _slotLabelKey),
+      maxPerEvent: _count(values, _slotsMaxKey),
     );
   }
 

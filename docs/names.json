@@ -157,7 +157,14 @@
   "set_calendar_birthdays",
   "replace_calendar_link",
   "calendar_feed",
-  "delete_account"
+  "delete_account",
+  "check_slot_count",
+  "clear_slots_on_cancel",
+  "release_claims_on_leave",
+  "add_slot",
+  "claim_slot",
+  "unclaim_slot",
+  "remove_slot"
  ],
  "notification_kinds": [
   "event_new",
@@ -174,6 +181,7 @@
   "chat_message",
   "expense_new",
   "balance_paid",
-  "balance_nudge"
+  "balance_nudge",
+  "slot_removed"
  ]
 }

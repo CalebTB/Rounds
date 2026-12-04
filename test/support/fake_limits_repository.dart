@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:rounds/core/config/bring_limits.dart';
 import 'package:rounds/core/config/chat_limits.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/limits_repository.dart';
@@ -44,6 +45,10 @@ const fakeMoneyLimits = MoneyLimits(
   payLinkMaxLength: 100,
 );
 
+/// The bring list's limits as `app_config` has them (Sprint 12): a thing
+/// 40 characters, 30 things a list.
+const fakeBringLimits = BringLimits(labelMaxLength: 40, maxPerEvent: 30);
+
 /// The limits, as `app_config` has them: names 40 and 40,
 /// [fakeEventLimits] and [fakeSantaLimits]. With [error] set reading them
 /// fails; while [hold] is set it waits on it.
@@ -55,6 +60,7 @@ class FakeLimitsRepository implements LimitsRepository {
     this.polls = fakePollLimits,
     this.chat = fakeChatLimits,
     this.money = fakeMoneyLimits,
+    this.bring = fakeBringLimits,
   });
 
   NameLimits limits;
@@ -63,6 +69,7 @@ class FakeLimitsRepository implements LimitsRepository {
   PollLimits polls;
   ChatLimits chat;
   MoneyLimits money;
+  BringLimits bring;
   Object? error;
   Completer<void>? hold;
   int reads = 0;
@@ -124,5 +131,13 @@ class FakeLimitsRepository implements LimitsRepository {
     final failure = error;
     if (failure != null) throw failure;
     return money;
+  }
+
+  @override
+  Future<BringLimits> bringLimits() async {
+    await hold?.future;
+    final failure = error;
+    if (failure != null) throw failure;
+    return bring;
   }
 }

@@ -58,8 +58,8 @@ TextStyle? titleStyle(WidgetTester tester, String title) {
 
 void main() {
   testWidgets('More\'s Cancel event asks first: "Cancel Friendsgiving?", '
-      '"Everyone who was invited will be told. The chat goes with it. This '
-      'can\'t be undone.", a '
+      '"Everyone who was invited will be told. The chat and the bring list '
+      'go with it. This can\'t be undone.", a '
       'danger Cancel event over Keep event', (tester) async {
     final world = EventWorld(jordan);
     final id = world.friendsgiving();
@@ -69,18 +69,15 @@ void main() {
 
     expect(sheet, findsOneWidget);
     expect(inSheet('Cancel Friendsgiving?'), findsOneWidget);
-    // Pushes tell them (Sprint 6), so the board's first sentence is back,
-    // and cancelling deletes the chat (Sprint 9), so is its part of the
-    // second.
+    // Pushes tell them (Sprint 6), and cancelling deletes the chat (Sprint
+    // 9) and the bring list (Sprint 12): MvpEditCancel's words, whole.
     expect(
       inSheet(
-        'Everyone who was invited will be told. The chat goes with it. '
-        'This can’t be undone.',
+        'Everyone who was invited will be told. The chat and the bring list '
+        'go with it. This can’t be undone.',
       ),
       findsOneWidget,
     );
-    // Decision 5: the part that doesn't exist yet isn't promised.
-    expect(find.textContaining('bring list'), findsNothing);
     final buttons = tester.widgetList<AppButton>(
       find.descendant(of: sheet, matching: find.byType(AppButton)),
     );

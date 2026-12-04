@@ -3,8 +3,7 @@
 /// (`create_pushes` migration) and the `kind` in a push's data.
 ///
 /// Sprint 6's kinds, Sprint 7's date polls, Sprint 8's birthdays,
-/// Sprint 9's chat and Sprint 10's money. The bring list adds its own in
-/// its sprint.
+/// Sprint 9's chat, Sprint 10's money and Sprint 12's bring list.
 enum PushKind {
   /// A new event in your group (`event_new`).
   eventNew('event_new'),
@@ -59,7 +58,12 @@ enum PushKind {
 
   /// Someone you owe nudged you to pay them back (`balance_nudge`, Sprint
   /// 10): about no event; the actor is who nudged.
-  balanceNudge('balance_nudge');
+  balanceNudge('balance_nudge'),
+
+  /// The host took off the bring list the thing you'd claimed
+  /// (`slot_removed`, Sprint 12): about the event; the actor is the host.
+  /// Its data names the thing (`label`). It only tells.
+  slotRemoved('slot_removed');
 
   const PushKind(this.serverName);
 
@@ -86,10 +90,12 @@ enum PushKind {
       this != birthday && this != balancePaid && this != balanceNudge;
 
   /// Whether it is something that needs you, so its push rings the bell
-  /// (Motion 9). A chat message and a balance marked paid only tell, and
-  /// get the bell's dot alone (Sprint 9; MotionNav: "The bell rings only
-  /// for things that need you. Chat messages just get the dot.").
-  bool get needsYou => this != chatMessage && this != balancePaid;
+  /// (Motion 9). A chat message, a balance marked paid and a thing taken
+  /// off the bring list only tell, and get the bell's dot alone (Sprint 9;
+  /// MotionNav: "The bell rings only for things that need you. Chat
+  /// messages just get the dot.").
+  bool get needsYou =>
+      this != chatMessage && this != balancePaid && this != slotRemoved;
 }
 
 /// How far ahead of an event a reminder goes: `reminders.kind` and a

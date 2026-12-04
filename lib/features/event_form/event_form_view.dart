@@ -18,8 +18,6 @@ import 'event_when_group.dart';
 /// The page doesn't redraw it as the form changes: the Date and Time
 /// rows, Where and the switch each redraw on their own, and the text
 /// fields follow their own text.
-///
-/// The Bring list switch waits for Sprint 12.
 class EventFormView extends StatelessWidget {
   const EventFormView({
     super.key,
@@ -128,6 +126,19 @@ class EventFormView extends StatelessWidget {
           child: AppListGroup(
             label: strings.eventFormAddHeading,
             children: [
+              AppListRow(
+                kind: AppListRowKind.setting,
+                title: strings.eventFormBringList,
+                subtitle: strings.eventFormBringListNote,
+                trailing: ListenableBuilder(
+                  listenable: form,
+                  builder: (context, _) => AppSwitch(
+                    value: form.bringList,
+                    onChanged: form.switchBringList,
+                    semanticLabel: strings.eventFormBringList,
+                  ),
+                ),
+              ),
               AppListRow(
                 kind: AppListRowKind.setting,
                 title: strings.eventFormSecretSanta,

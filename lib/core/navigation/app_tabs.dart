@@ -15,6 +15,7 @@ import '../../features/expense/expense_screen.dart';
 import '../../features/member/member_screen.dart';
 import '../../features/money_tab/money_screen.dart';
 import '../../features/poll_answers/answers_screen.dart';
+import '../../features/bring/screen/bring_screen.dart';
 import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../features/settle/owed_screen.dart';
@@ -74,6 +75,7 @@ final appTabs = <AppTab>[
     routes: [
       _eventPage(),
       _santaPage(),
+      _bringPage(),
       _guestsPage(),
       _answersPage(),
       // Notifications, pushed by the bell, keeping the tab bar
@@ -96,6 +98,7 @@ final appTabs = <AppTab>[
     routes: [
       _eventPage(),
       _santaPage(),
+      _bringPage(),
       _guestsPage(),
       _answersPage(),
       _expensePage(),
@@ -266,6 +269,17 @@ List<RouteBase> _chatPage(GlobalKey<NavigatorState> root) => [
     ),
   ),
 ];
+
+/// An event's bring list, pushed inside Home or Events beside the event
+/// page it opens from, keeping the tab bar (`AppRoutes.bringOn`): a
+/// sibling of the event page, as the Secret Santa is.
+GoRoute _bringPage() => GoRoute(
+  path: AppRoutes.bringPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    BringScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+);
 
 /// An event's Secret Santa, pushed inside Home or Events beside the event
 /// page it opens from, keeping the tab bar (`AppRoutes.santaOn`), with

@@ -20,6 +20,9 @@ import 'inbox_item.dart';
 /// `amount_cents`, `share_cents` and `note`; a balance marked paid
 /// (`balance_paid`, no event) `amount_cents` and `side`; a balance nudge
 /// (`balance_nudge`, no event) `amount_cents`.
+///
+/// A thing the host took off the bring list (`slot_removed`, Sprint 12,
+/// the `create_bring_list` migration) holds its `label`.
 abstract final class InboxRowReader {
   /// The columns it reads.
   static const columns = 'id, kind, event_id, actor_id, data, created_at';
@@ -27,8 +30,8 @@ abstract final class InboxRowReader {
   /// The row as an item, or null for a kind this build doesn't know (a
   /// later sprint's), a row with no event of a kind about one
   /// (`PushKind.aboutEvent`), a row with no start of a kind
-  /// that has a day (`InboxItem.hasDay`), a money row missing what its
-  /// sentence says, or one whose fields can't be read: the list leaves it
+  /// that has a day (`InboxItem.hasDay`), a money row or a bring list row
+  /// missing what its sentence says, or one whose fields can't be read: the list leaves it
   /// out rather than fail.
   static InboxItem? read(Map<String, dynamic> row) {
     try {
@@ -54,6 +57,7 @@ abstract final class InboxRowReader {
     final share = _cents(data['share_cents']);
     final note = _text(data['note']);
     final expenseId = _text(data['expense_id']);
+    final label = _text(data['label']);
     final paidBy = switch (data['side']) {
       'debtor' => InboxPaidBy.debtor,
       'creditor' => InboxPaidBy.creditor,
@@ -64,6 +68,7 @@ abstract final class InboxRowReader {
         amount != null && share != null && note != null && expenseId != null,
       PushKind.balancePaid => amount != null && paidBy != null,
       PushKind.balanceNudge => amount != null,
+      PushKind.slotRemoved => label != null,
       _ => true,
     };
     if (!complete) return null;
@@ -101,6 +106,7 @@ abstract final class InboxRowReader {
       shareCents: kind == PushKind.expenseNew ? share : null,
       note: kind == PushKind.expenseNew ? note : null,
       paidBy: kind == PushKind.balancePaid ? paidBy : null,
+      label: kind == PushKind.slotRemoved ? label : null,
       createdAt: DateTime.parse(row['created_at'] as String).toUtc(),
     );
   }

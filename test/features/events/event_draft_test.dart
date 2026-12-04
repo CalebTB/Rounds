@@ -26,6 +26,7 @@ Event _saved(EventDraft draft, EventStart start) => Event(
   placeName: draft.placeName,
   address: draft.address,
   secretSanta: draft.secretSanta,
+  bringListOn: draft.bringList,
   createdAt: DateTime.utc(2026, 11, 28, 18),
 );
 
@@ -84,6 +85,7 @@ void main() {
         address: '12 Elm Street',
         note: 'Bring a gift',
         secretSanta: true,
+        bringList: true,
       );
       final event = _saved(made, made.startIn(FakeTimeZone.central));
 
@@ -97,6 +99,7 @@ void main() {
       expect(inEastern.address, '12 Elm Street');
       expect(inEastern.note, 'Bring a gift');
       expect(inEastern.secretSanta, isTrue);
+      expect(inEastern.bringList, isTrue);
       expect(
         inEastern.startIn(FakeTimeZone.eastern),
         StartsAt(DateTime.utc(2026, 12, 6, 2)),
@@ -140,5 +143,6 @@ void main() {
     expect(draft.placeName, 'Priya\'s');
     expect(draft.address, isNull);
     expect(draft.secretSanta, isFalse);
+    expect(draft.bringList, isFalse);
   });
 }

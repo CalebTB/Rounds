@@ -40,6 +40,8 @@
     "pushSantaDrawnBody": "Names are drawn for Secret Santa. See who you got.",
     "pushSantaDrawnTitle": "{title}",
     "pushSantaNudgeBody": "{name} nudged you about Secret Santa. Are you in?",
-    "pushSantaNudgeTitle": "{title}"
+    "pushSantaNudgeTitle": "{title}",
+    "pushSlotRemovedBody": "{name} took {label} off the bring list.",
+    "pushSlotRemovedTitle": "{title}"
   }
 }

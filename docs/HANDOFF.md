@@ -5,40 +5,49 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 10 are merged to `main`: Sprint 10 · Money in PR 16, and Sprint 9's phone fixes in PR 15. Their notes are in `docs/sprints/`.
-  - **Sprint 11 · You, finished in code** on Dec 2, on `sprint-11/you`, which is pushed and in [PR 17](https://github.com/CalebTB/Rounds/pull/17) for Caleb to merge, with Auto-fix on. Built:
-    - Your profile, from your initial in every tab's top bar or your own row on Crew, and Edit profile (photo, first name, birthday with its private year, Birthday reminders, pay links);
-    - Settings: the four switches, the reminder-time tiles, the pushes-off banner, Calendar feed, Sign out and Delete account;
-    - the Calendar feed screen and the `ics` edge function behind it;
-    - profile photos on every face.
+  - Bootstrap and Sprints 0 to 11 are merged to `main`: Sprint 11 · You in PR 17, on Dec 3. Their notes are in `docs/sprints/`.
+  - **Sprint 12 · Bring list, finished in code** on Dec 4, on `sprint-12/bring-list`, which is pushed and in [PR 18](https://github.com/CalebTB/Rounds/pull/18) for Caleb to merge, with Auto-fix on. Built:
+    - the Bring list switch on Create and Edit event;
+    - the card on the event page, with Claim and Undo on it;
+    - the Bring list screen: tiles two per row (yours, open, claimed), the Add tile that turns into the field, the × with an ask-first sheet for a friend's claim, toasts and pull down;
+    - Motion 20, with your face opening in as a circle;
+    - the `slot_removed` push and its bell row;
+    - the cancel sheet's words gaining the bring list.
 
-    Caleb tried it in the simulator on Dec 2, and three fixes came of it (4df815e): the Events tab's initial opened a missing page, Group settings now returns to where it was opened, and a tab left on Your profile comes back on its own screen with no slide.
+    Tried in the simulator on Dec 4 as Alex on the local stack: the card, the list, Undo then Claim, saved to the server. No fixes came of it.
 
-    `docs/sprints/sprint-11.md` has the details and its 38 decisions. Caleb approved 1 to 9 before the build, and set 17 and 38 in the simulator; the rest wait on him. The steps on real phones are in `docs/sprints/sprint-11-phone-steps.md`.
+    `docs/sprints/sprint-12.md` has the details and its 33 decisions. Caleb approved 1 to 8 before the build; 9 to 33 wait on him. The steps on real phones are in `docs/sprints/sprint-12-phone-steps.md`.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9). The Apple key, the Firebase project `rounds-34679` and `send-push` on live are set up; `FIREBASE_APP_ID_ANDROID` is still missing.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 11's migrations. Caleb pushed Sprint 11's (`20261203005248_finish_you.sql`) on Dec 2, deployed `ics` (version 1, no sign-in) and redeployed `send-push` (version 3). A made-up feed link answers an empty 404, the function's own answer. The live security advisor shows nothing new: the usual "signed-in users can call this function" warnings and leaked-password protection off.
-- **Current sprint:** Sprint 11, waiting on Caleb. Its last checks, Dec 2:
-  - **Database:** `supabase test db` 2,772; `db lint` and the security advisors clean; `/rls-audit` passes all six checks.
-  - **Local stack:** `you_local_stack_test.dart`, 6 passed (the feed over HTTP, delete keeping balances, a photo seen by a crewmate).
-  - **Flutter:** the whole suite but `system_tz`: 4,577 passed, 22 skipped.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 12's migrations, `ics` version 1 and `send-push` version 4. Caleb pushed Sprint 12's (`20261203052538_create_bring_list.sql`) and redeployed `send-push` with the `slot_removed` words on Dec 4.
+- **Current sprint:** Sprint 12, waiting on Caleb. Its last checks, Dec 3 and 4:
+  - **Database:** `supabase test db` after a reset, 67 files, 2,860; `db lint` clean; `/rls-audit` passes all six checks.
+  - **Local stack:** `bring_list_local_stack_test.dart`, 6 passed (two clients racing for one thing over six rounds, the second claim refused, the remove rules and the push row, a claim seen after a reload, cancel and off).
+  - **Flutter:** 4,749 passed, 22 skipped.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
-  - **Design checks:** no must-fix; two should-fixes applied.
-  - **On live (Dec 2):** the migration, `ics` and `send-push` version 3.
-  - **Not yet:** real phones, a real push, the Deno tests (34 for `ics`, and `send-push`'s).
-- **Sprints 6 to 10:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-11.md`. The one before is `docs/sprints/sprint-10.md`.
+  - **Design checks:** no must-fix; the should-fixes applied.
+  - **On live (Dec 4):** the migration and `send-push` version 4.
+  - **Not yet:** real phones, a real push, the Deno tests.
+- **Sprints 6 to 11:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-12.md`. The one before is `docs/sprints/sprint-11.md`.
 
 ## Next three tasks
 
-1. **Caleb merges [Sprint 11's pull request](https://github.com/CalebTB/Rounds/pull/17)** (`sprint-11/you`), then answers the solo-owner question below, Sprint 11's decisions 10 to 37, and the other open questions.
-2. **Sprint 11 on phones** (everything is on live since Dec 2):
-   - Sprint 11's phone steps (`docs/sprints/sprint-11-phone-steps.md`): one switch off stops one kind of push, the feed in Apple Calendar and Make a new link, Sign out and back, Delete account with a spare account, a photo seen on the other phone;
-   - the earlier sprints' steps still waiting (Sprint 10's, Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
-3. **Sprint 12 · Bring list:** `slots`, the switch on the event form, the card on the event page and the Bring list screen with Motion 20. Its first tasks are at the end of Sprint 11's note.
+1. **Caleb merges [Sprint 12's pull request](https://github.com/CalebTB/Rounds/pull/18)** (`sprint-12/bring-list`), then answers Sprint 12's decisions 9 to 33 and the other open questions.
+2. **Sprint 12 on phones** (everything is on live since Dec 4):
+   - Sprint 12's phone steps (`docs/sprints/sprint-12-phone-steps.md`): two phones claiming at once, a second claim refused, the remove rules with the push, a claim seen after a pull down, the switch, cancel, feel, small phone and Reduce Motion;
+   - the earlier sprints' steps still waiting (Sprint 11's, Sprint 10's, Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
+3. **Sprint 13 · Getting in, finished:** it needs the domain first. Then the two link files, Invite to group's link and QR, opening an invite link, the web invite page, Sign in with Apple and Motions 1 and 2. Its first tasks are at the end of Sprint 12's note.
 
    **Held for later (Caleb, Dec 2):** Android's Firebase app ID and an Android phone; the domain and Resend for sign-in email (start-by Jan 4). The domain also brings Terms and privacy, the delete-account page and the calendar link's own address. Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
 
 ## Open questions
+
+From Sprint 12 (each is in `docs/sprints/sprint-12.md`):
+
+- **Decisions 9 to 33** were made while building, each to keep or change. The ones most worth a look: 28 (your face opens in as a circle, not the board's scale, so the initial never changes size), 21 and 22 (the label as typed in "You're bringing …", and the foot saying "something else" instead of naming an open thing), 17 (the card's bottom padding `space4`, the board's `space3`), 12 (claims freed when someone leaves, the things they added kept) and 15 (the push and bell words, no board).
+- **The host board's order** (claimed first, `MvpBringHost` and `MvpEvent`) is treated as a drawing slip (decisions 1 and 16). The boards could be redrawn to match.
+- **`/prune` candidate from Sprint 12:** the ×, a copy of `AppLinkTile`'s private badge (decision 19). Make one shared badge?
+- **Deno in CI:** `send-push` gained `slot_removed`, and its tests still never run.
 
 From Sprint 11 (each is in `docs/sprints/sprint-11.md`):
 
@@ -371,9 +380,35 @@ From Sprint 11: decisions 1 to 38 in `docs/sprints/sprint-11.md`. The ones a lat
 - **No new error codes.** The next free code is still RD039.
 - **The local data:** `you_local_stack_test.dart` deletes Taylor's account, so reset after it. A reset leaves only the seven accounts, and signing in goes through setup.
 
+From Sprint 12: decisions 1 to 33 in `docs/sprints/sprint-12.md`. The ones a later sprint must know:
+
+- **Every bring list change goes through a server function:** `add_slot`, `claim_slot`, `unclaim_slot`, `remove_slot`. Nobody writes `slots` directly; members read through `is_group_member`. One claim per person per event is a partial unique index, so a race has one winner (RD041 for the other).
+- **Triggers:** `check_slot_count` (30 per event), `clear_slots_on_cancel` (a cancel deletes the list, beside the chat), `release_claims_on_leave` (on `memberships.left_at`, so leaving, removal and Delete account all free a claim).
+- **`events.bring_list_on`** goes through `create_event` and `update_event` (`bring_list_on`, default false), and `make_next_repeats` copies it. A new event argument goes through all three.
+- **The bring list in the app:** `bringListProvider` is the server's list; `BringController` lays claims, Undos, removals and adds over it while they save, and `shownBringListProvider` is what the screen and the card show. Tiles keep their places until a pull down (`BringList.sorted`); a list-changed problem reads the list again in place (`BringList.inPlaceOf`).
+- **The route** is `AppRoutes.bringOn(tabRoot, eventId)`, on the Home and Events tabs (`_bringPage()` in `app_tabs.dart`). A new tab that opens events adds it.
+- **`slot_removed`** opens the bring list from the push and the bell; its words are in `send-push/words.ts` and the strings file, checked by `check_push_words.py`.
+- **Limits** come from `app_config` (`slot_label_max_length` 40, `slots_max_per_event` 30) through `bringLimitsProvider`.
+- **Error codes:** RD039 to RD044 are the bring list's. The next free code is RD045.
+- **Parallel builders** start their worktrees at `origin/main`, not the sprint branch: each brief names the contract commit to reset to. Two builders adding the same string merge into duplicate keys without a conflict, so check the strings file after merging.
+- **The local data:** after a reset the local database has only the seven accounts. On Dec 4 it was seeded by hand for the simulator (The Usuals, Friendsgiving with six things); the database tests need a reset after the local-stack tests.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 12 (Sprint 12's note):**
+  - the eight decisions made before the build (1 to 8): one order for everyone with the host claiming like anyone, Add turning into the field in place, your own open things getting the ×, asking first only for a friend's claim, switching off keeping the things, `slot_removed` always sending, 40 characters and 30 things, anyone in the group claiming whatever their RSVP;
+  - claims freed when someone leaves, the things they added kept (12); the next repeat copying the switch but no things (14);
+  - the card before Secret Santa, and not on the past-event page (30).
+- **Spec, data model (Sprint 12):** `events.bring_list_on`; `slots` with its columns and one claim per person per event; `create_event` and `update_event` gaining `bring_list_on`; the `slot_removed` kind with `data.label`; `app_config`'s `slot_label_max_length` and `slots_max_per_event`; RD039 to RD044.
+- **Build notes, the bring list:** the toasts (20); the way-back pages for off, cancelled and not found (25); the remove sheet's words, including when the claimer left (24); the cancel sheet mentioning the bring list (32).
+- **Design system, from Sprint 12:**
+  - `MvpBringHost` and `MvpEvent` draw claimed things first, against the one order (1, 16);
+  - the face's pop scales an initial, against rule 6 (28);
+  - "You're bringing" lowercases the label, and the foot names an open thing (21, 22);
+  - the card's bottom padding, `space3` on the board (17);
+  - no board for the remove sheet (4), the push and bell words (15), or the empty state's foot placement (26).
 
 - **Sprint plan, Sprint 11 (Sprint 11's note):**
   - the nine decisions made before the build (1 to 9): the domain as one config value with the feed on the function's address until then, Caleb deploys `ics`, delete account as one server function with the profile kept scrubbed, Balance reminders covering paid-you-back, Birthday reminders meaning "tell my group" a week before, photos on every face, the development sign-out gone, the help address empty for now, Turn on asking the phone first;

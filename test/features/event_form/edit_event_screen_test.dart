@@ -35,6 +35,7 @@ void main() {
     WidgetTester tester,
     FormWorld world, {
     bool secretSanta = false,
+    bool bringListOn = false,
   }) async {
     final id = world.addSamsEvent(
       start: fivePmCentral,
@@ -42,6 +43,7 @@ void main() {
       placeName: 'Jordan’s place',
       address: '214 Maple Street, Springfield',
       secretSanta: secretSanta,
+      bringListOn: bringListOn,
     );
     await world.pump(tester, timeZone: central);
     return id;
@@ -81,6 +83,27 @@ void main() {
     expect(mainButtonEnabled(tester), isFalse);
     await tapShown(tester, santaSwitch);
     expect(mainButtonEnabled(tester), isTrue);
+  });
+
+  testWidgets('the Bring list switch opens as the event has it; switching '
+      'it off saves it off, and nothing else changes', (tester) async {
+    final world = FormWorld();
+    final id = await pumpSamsEvent(tester, world, bringListOn: true);
+    await openEdit(tester, id);
+    expect(tester.widget<AppSwitch>(bringSwitch).value, isTrue);
+    expect(tester.widget<AppSwitch>(santaSwitch).value, isFalse);
+    expect(mainButtonEnabled(tester), isFalse);
+
+    await tapShown(tester, bringSwitch);
+    expect(tester.widget<AppSwitch>(bringSwitch).value, isFalse);
+    expect(mainButtonEnabled(tester), isTrue);
+    await tapShown(tester, mainButton);
+
+    final saved = world.events.updated.single;
+    expect(saved.draft.bringList, isFalse);
+    expect(saved.draft.secretSanta, isFalse);
+    expect(saved.draft.title, 'Friendsgiving');
+    expect(world.events.eventWith(id)!.bringListOn, isFalse);
   });
 
   testWidgets('an emptied name can\'t be saved, and the line under the '

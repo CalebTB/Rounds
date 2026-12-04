@@ -46,6 +46,8 @@ export function wordsKey(row: Notification): string | null {
       return paidKey(row.data["side"]);
     case "balance_nudge":
       return "pushBalanceNudge";
+    case "slot_removed":
+      return "pushSlotRemoved";
     default:
       return null;
   }
@@ -99,6 +101,7 @@ export function wordsFor(row: Notification, timeZone: string, words: WordList = 
     name: text(row.data["actor_name"]),
     message: text(row.data["message"]),
     note: text(row.data["note"]),
+    label: text(row.data["label"]),
     amount: dollars(row.data["amount_cents"]),
     share: dollars(row.data["share_cents"]),
     when: eventWhen(row.data, zones(timeZone, row.data["time_zone"])),

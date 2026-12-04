@@ -198,3 +198,11 @@ Deno.test("fill puts each value in its place, and refuses a missing one", () => 
   assertEquals(fill(undefined, {}), null);
   assertEquals(fill("No placeholders.", {}), "No placeholders.");
 });
+
+Deno.test("a thing taken off the bring list names the host and the thing (Sprint 12)", () => {
+  assertEquals(wordsFor(row("slot_removed", { actor_name: "Jordan", label: "Turkey" }), EASTERN), {
+    title: "Holiday party",
+    body: "Jordan took Turkey off the bring list.",
+  });
+  assertEquals(wordsFor(row("slot_removed", { actor_name: "Jordan" }), EASTERN), null);
+});

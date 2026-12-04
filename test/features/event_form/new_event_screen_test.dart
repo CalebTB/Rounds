@@ -35,14 +35,21 @@ void main() {
       tester.widget<EditableText>(editableIn(nameField)).focusNode.hasFocus,
       isTrue,
     );
-    // The board's rows, Repeats reading Never, and no Bring list until
-    // Sprint 12. Create has no Cancel event.
+    // The board's rows, Repeats reading Never, and the Bring list switch
+    // above Secret Santa's, both off. Create has no Cancel event.
     expect(find.text(strings.eventFormRepeatsLabel), findsOneWidget);
     expect(find.text(strings.eventRepeatNever), findsOneWidget);
-    expect(find.text('Bring list'), findsNothing);
     expect(find.text(strings.eventCancel), findsNothing);
+    expect(find.text(strings.eventFormBringList), findsOneWidget);
+    expect(find.text(strings.eventFormBringListNote), findsOneWidget);
     expect(find.text(strings.eventFormSecretSanta), findsOneWidget);
     expect(find.text(strings.eventFormSecretSantaNote), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text(strings.eventFormBringList)).dy,
+      lessThan(tester.getTopLeft(find.text(strings.eventFormSecretSanta)).dy),
+    );
+    expect(tester.widget<AppSwitch>(bringSwitch).value, isFalse);
+    expect(tester.widget<AppSwitch>(santaSwitch).value, isFalse);
     expect(
       find.text(strings.eventFormAddHeading.toUpperCase()),
       findsOneWidget,
@@ -81,6 +88,7 @@ void main() {
     expect(sent.draft.day, const CalendarDay(2026, 11, 30));
     expect(sent.draft.time, isNull);
     expect(sent.draft.secretSanta, isFalse);
+    expect(sent.draft.bringList, isFalse);
     expect(sent.eventId, firstNewEventId);
     final made = world.events.eventWith(firstNewEventId)!;
     expect(made.start, const StartsOn(CalendarDay(2026, 11, 30)));
@@ -106,6 +114,27 @@ void main() {
     expect(made.secretSanta, isTrue);
     expect(made.groupId, world.groupId);
     expect(made.creatorId, jordan.id);
+  });
+
+  testWidgets('Done when: a host creates an event with the Bring list on', (
+    tester,
+  ) async {
+    final world = FormWorld(person: jordan);
+    await world.pump(tester);
+    await openCreate(tester);
+    await type(tester, nameField, 'Friendsgiving');
+    await pickDayOnAndroid(tester, 30);
+    await tapShown(tester, bringSwitch);
+    expect(tester.widget<AppSwitch>(bringSwitch).value, isTrue);
+    expect(tester.widget<AppSwitch>(santaSwitch).value, isFalse);
+    await tapShown(tester, mainButton);
+
+    final sent = world.events.created.single;
+    expect(sent.draft.bringList, isTrue);
+    expect(sent.draft.secretSanta, isFalse);
+    final made = world.events.eventWith(firstNewEventId)!;
+    expect(made.bringListOn, isTrue);
+    expect(made.secretSanta, isFalse);
   });
 
   for (final tab in [AppRoutes.home, AppRoutes.events]) {

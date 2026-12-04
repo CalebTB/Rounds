@@ -171,6 +171,12 @@ abstract final class AppRoutes {
   static String chatOn(String tabRoot, String eventId) =>
       '$tabRoot/$chatSegment/$eventId';
 
+  /// An event's bring list (MvpBring), pushed inside the tab its event page
+  /// is in, [home] or [events], keeping the tab bar, from the Bring list
+  /// card on the event page or a `slot_removed` push.
+  static String bringOn(String tabRoot, String eventId) =>
+      '$tabRoot/$bringSegment/$eventId';
+
   /// Your wish list after the draw, pushed over the Secret Santa from its
   /// Your wish list row (MvpSantaMatch).
   static String santaWishOn(String tabRoot, String eventId) =>
@@ -226,6 +232,12 @@ abstract final class AppRoutes {
 
   /// [answersOn]'s path under a tab, for the router.
   static const answersPattern = '$answersSegment/:$eventIdParameter';
+
+  /// The part of [bringOn] after the tab, before the event's id.
+  static const bringSegment = 'bring';
+
+  /// [bringOn]'s path under a tab, for the router.
+  static const bringPattern = '$bringSegment/:$eventIdParameter';
 
   /// The part of [chatOn] after the tab, before the event's id.
   static const chatSegment = 'chat';
