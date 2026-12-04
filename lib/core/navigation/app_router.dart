@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,8 @@ import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
 import '../../features/expense_form/expense_form_screen.dart';
+import '../../features/invite/invite_joining_screen.dart';
+import '../../features/invite/invite_link_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
@@ -22,6 +26,9 @@ import '../../features/you/edit_profile_screen.dart';
 import '../auth/auth_providers.dart';
 import '../auth/session_lapse.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
+import '../links/incoming_links.dart';
+import '../links/invite_links.dart';
+import '../links/link_providers.dart';
 import '../setup/setup_screen.dart';
 import '../setup/setup_stage.dart';
 import '../widgets/widgets.dart';
@@ -42,6 +49,7 @@ const _setupPlaces = SetupPlaces(
   join: AppRoutes.join,
   payLinks: AppRoutes.payLinksAfterProfile,
   joinAfterProfile: AppRoutes.joinAfterProfile,
+  joining: AppRoutes.inviteJoining,
   notify: AppRoutes.notify,
   home: AppRoutes.home,
 );
@@ -52,6 +60,9 @@ const _setupPlaces = SetupPlaces(
 /// outside the tabs; then Allow
 /// notifications, once per phone; then the tabs. It follows sign-in, sign-out, the lapse and the setup gate on its
 /// own, through one value (`routeGateProvider`).
+///
+/// An invite link that opens the app, at a cold start or later, goes to
+/// its invite (Sprint 13); the gate then says whether it can stay.
 ///
 /// "Sign in as" is a route only in development and profile builds
 /// (decision 11): `kReleaseMode` is a constant, so a release build keeps
@@ -95,6 +106,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         location: location,
         places: _setupPlaces,
         notify: now.notify,
+        pendingInvite: now.pendingInvite,
       );
     },
     routes: [
@@ -123,6 +135,31 @@ final routerProvider = Provider<GoRouter>((ref) {
                   pushPage(state, const SignInAsScreen()),
             ),
         ],
+      ),
+      // An invite link fades in as Welcome does; Join's sheet pushes the
+      // email over it, and Send code Check your email over that (Sprint 13).
+      GoRoute(
+        path: AppRoutes.inviteLinkPattern,
+        pageBuilder: (context, state) =>
+            fadePage(state, InviteLinkScreen(code: _inviteCode(state))),
+        routes: [
+          GoRoute(
+            path: AppRoutes.inviteEmailSegment,
+            pageBuilder: (context, state) => pushPage(
+              state,
+              EmailScreen(
+                kind: SignInKind.signIn,
+                inviteCode: _inviteCode(state),
+              ),
+            ),
+            routes: [_codeRoute()],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.inviteJoining,
+        pageBuilder: (context, state) =>
+            fadePage(state, const InviteJoiningScreen()),
       ),
       GoRoute(
         path: AppRoutes.signedOut,
@@ -245,12 +282,39 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 
+  final stopLinks = _openInviteLinks(ref.read(incomingLinksProvider), router);
   ref.onDispose(() {
+    stopLinks();
     router.dispose();
     gate.dispose();
   });
   return router;
 });
+
+/// The invite code in [state]'s path, upper case as `InviteLinks.codeIn`
+/// reads it.
+String _inviteCode(GoRouterState state) =>
+    state.pathParameters[AppRoutes.inviteCodeParameter]!.toUpperCase();
+
+/// Takes each invite link that opens the app to its invite: the one that
+/// started it, once, and each after. Any other link is left alone: the
+/// sign-in email's is `supabase_flutter`'s. Call what it returns when the
+/// router goes.
+void Function() _openInviteLinks(IncomingLinks links, GoRouter router) {
+  var open = true;
+  void follow(Uri? link) {
+    final code = link == null ? null : InviteLinks.codeIn(link);
+    if (open && code != null) router.go(AppRoutes.inviteLink(code));
+  }
+
+  // A link that can't be read is no link: the app opens where it would.
+  unawaited(links.initial().then(follow, onError: (Object _) {}));
+  final later = links.later.listen(follow, onError: (Object _) {});
+  return () {
+    open = false;
+    unawaited(later.cancel());
+  };
+}
 
 /// Check your email, under Sign in or Log in. The address and when its
 /// code went come in the query (`CodeSent.query`); without them it goes

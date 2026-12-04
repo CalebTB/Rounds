@@ -29,6 +29,8 @@
 	</array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<false/>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
 	<key>CFBundleName</key>
 	<string>rounds</string>
 	<key>CFBundlePackageType</key>

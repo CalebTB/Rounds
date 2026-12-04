@@ -7873,5 +7873,13 @@
   "invitePreviewTooManyMessage": "Wait a few minutes, then try again.",
   "@invitePreviewTooManyMessage": {
     "description": "Invite link: the error state's line when this network has tried too many wrong codes lately. Sprint 13."
+  },
+  "inviteJoiningFailedTitle": "Couldn’t join the group",
+  "@inviteJoiningFailedTitle": {
+    "description": "The joining place (no board). Sprint 13. Error state when the invite someone tapped Join on couldn't be used because the server couldn't be reached."
+  },
+  "inviteJoiningFailedMessage": "Check your connection and try again. Your invite is still here.",
+  "@inviteJoiningFailedMessage": {
+    "description": "The joining place's error state line under inviteJoiningFailedTitle."
   }
 }

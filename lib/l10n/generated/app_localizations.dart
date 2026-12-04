@@ -7276,6 +7276,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wait a few minutes, then try again.'**
   String get invitePreviewTooManyMessage;
+
+  /// The joining place (no board). Sprint 13. Error state when the invite someone tapped Join on couldn't be used because the server couldn't be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t join the group'**
+  String get inviteJoiningFailedTitle;
+
+  /// The joining place's error state line under inviteJoiningFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Your invite is still here.'**
+  String get inviteJoiningFailedMessage;
 }
 
 class _AppLocalizationsDelegate

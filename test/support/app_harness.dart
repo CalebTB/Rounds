@@ -13,6 +13,7 @@ import 'package:rounds/core/connectivity/connectivity_providers.dart';
 import 'package:rounds/core/ids/id_maker.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
 import 'package:rounds/core/calendar/calendar_providers.dart';
+import 'package:rounds/core/links/incoming_links.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/maps/maps_providers.dart';
 import 'package:rounds/core/mail/mail_providers.dart';
@@ -33,6 +34,7 @@ import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
+import 'package:rounds/features/invite/pending_invite.dart';
 import 'package:rounds/features/member/member_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/santa/state/santa_providers.dart';
@@ -212,6 +214,8 @@ Future<void> pumpApp(
   FakeHelpMail? helpMail,
   ({String helpEmail, Uri? termsPage})? settingsLinks,
   FakeYouRepository? you,
+  IncomingLinks? incomingLinks,
+  String? pendingInviteAtStart,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -264,6 +268,8 @@ Future<void> pumpApp(
       helpMail: helpMail,
       settingsLinks: settingsLinks,
       you: you,
+      incomingLinks: incomingLinks,
+      pendingInviteAtStart: pendingInviteAtStart,
       textScale: textScale,
     ),
   );
@@ -334,6 +340,8 @@ Widget appOnFakes({
   FakeHelpMail? helpMail,
   ({String helpEmail, Uri? termsPage})? settingsLinks,
   FakeYouRepository? you,
+  IncomingLinks? incomingLinks,
+  String? pendingInviteAtStart,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -450,6 +458,9 @@ Widget appOnFakes({
       youRepositoryProvider.overrideWithValue(
         you ?? FakeYouRepository(caller: () => auth.current?.id),
       ),
+      if (incomingLinks != null)
+        incomingLinksProvider.overrideWithValue(incomingLinks),
+      pendingInviteAtStartProvider.overrideWithValue(pendingInviteAtStart),
     ],
     child: Builder(
       builder: (context) => MediaQuery(

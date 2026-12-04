@@ -37,11 +37,13 @@ abstract final class AppRoutes {
   static const signedOut = '/signed-out';
 
   /// Whether [location] is one of the places before sign-in: Welcome, what
-  /// is pushed over it, and the signed-out screen.
+  /// is pushed over it, the signed-out screen, and the sign-in screens
+  /// pushed over an invite link (Sprint 13).
   static bool beforeSignIn(String location) =>
       location == welcome ||
       location.startsWith('$welcome/') ||
-      location == signedOut;
+      location == signedOut ||
+      isInviteSignIn(location);
 
   /// Where a signed-in person waits while the app finds out whether they
   /// have a profile and a group. Outside the tabs.

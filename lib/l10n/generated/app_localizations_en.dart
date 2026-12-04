@@ -5082,4 +5082,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invitePreviewTooManyMessage =>
       'Wait a few minutes, then try again.';
+
+  @override
+  String get inviteJoiningFailedTitle => 'Couldn’t join the group';
+
+  @override
+  String get inviteJoiningFailedMessage =>
+      'Check your connection and try again. Your invite is still here.';
 }

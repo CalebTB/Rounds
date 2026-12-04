@@ -77,4 +77,45 @@ void main() {
     );
     expect(go(SessionState.signedIn, at: '/home', landing: true), isNull);
   });
+
+  group('invite links (Sprint 13)', () {
+    final link = AppRoutes.inviteLink('K7M2QX');
+    final signIns = [
+      AppRoutes.inviteLinkEmail('K7M2QX'),
+      AppRoutes.inviteLinkCode('K7M2QX'),
+    ];
+
+    test('signed out, the link and its sign-in screens stay', () {
+      for (final at in [link, ...signIns]) {
+        expect(go(SessionState.signedOut, at: at), isNull, reason: at);
+      }
+    });
+
+    test('signed in, the link stays and its sign-in screens lead home', () {
+      expect(go(SessionState.signedIn, at: link), isNull);
+      for (final at in signIns) {
+        expect(go(SessionState.signedIn, at: at), '/home', reason: at);
+      }
+    });
+
+    test('signed in while the sign-in lands, its Check your email stays', () {
+      expect(
+        go(SessionState.signedIn, at: signIns.last, landing: true),
+        isNull,
+      );
+    });
+
+    test('lapsed, the link and its sign-in screens lead to signed out', () {
+      for (final at in [link, ...signIns]) {
+        expect(go(SessionState.lapsed, at: at), AppRoutes.signedOut);
+      }
+    });
+
+    test('its sign-in screens are before sign-in, the link is not', () {
+      expect(AppRoutes.beforeSignIn(link), isFalse);
+      for (final at in signIns) {
+        expect(AppRoutes.beforeSignIn(at), isTrue, reason: at);
+      }
+    });
+  });
 }
