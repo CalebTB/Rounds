@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
@@ -225,9 +226,34 @@ void main() {
         double lineOf(int offset) =>
             code.getOffsetForCaret(TextPosition(offset: offset), Rect.zero).dy;
         expect(lineOf(5), lineOf(0), reason: 'the code never breaks');
+        for (final copy in [0, 1]) {
+          await expectReachable(
+            tester,
+            onInvite(find.byType(CopyButton)).at(copy),
+            whole: true,
+          );
+        }
         await expectReachable(
           tester,
-          onInvite(find.byType(CopyButton)),
+          onInvite(find.text(strings.crewInviteLinkLabel)),
+        );
+        await expectReachable(
+          tester,
+          onInvite(find.text('…/join/K7Q2XM')),
+          whole: true,
+        );
+        await expectReachable(
+          tester,
+          onInvite(find.byType(QrImageView)),
+          whole: true,
+        );
+        await expectReachable(
+          tester,
+          onInvite(find.text(strings.crewInviteLinkQrHint)),
+        );
+        await expectReachable(
+          tester,
+          button(strings.crewInviteLinkTextIt, on: InviteScreen),
           whole: true,
         );
         await expectReachable(
@@ -248,7 +274,7 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('Make a new code? (MvpCrewInviteNew): nothing is clipped '
+      testWidgets('Make a new link? (MvpCrewInviteNew): nothing is clipped '
           '$where', (tester) async {
         await pumpApp(
           tester,

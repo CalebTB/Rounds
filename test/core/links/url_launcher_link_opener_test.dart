@@ -1,11 +1,11 @@
-// The link opener hands only web links to the phone: a wish list's tile
-// opens http and https, and refuses every other scheme before it leaves
-// the app.
+// The link opener hands only web links and messages to the phone: a wish
+// list's tile opens http and https, Text it opens sms, and every other
+// scheme is refused before it leaves the app.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/links/url_launcher_link_opener.dart';
 
 void main() {
-  test('an http or https link goes to the phone', () async {
+  test('an http or https link, or an sms message, goes to the phone', () async {
     final launched = <Uri>[];
     final opener = UrlLauncherLinkOpener(
       launch: (link) async {
@@ -13,10 +13,14 @@ void main() {
         return true;
       },
     );
-    for (final link in ['https://example.com/grill', 'HTTP://example.com']) {
+    for (final link in [
+      'https://example.com/grill',
+      'HTTP://example.com',
+      'sms:?body=Join%20us',
+    ]) {
       expect(await opener.open(Uri.parse(link)), isTrue);
     }
-    expect(launched, hasLength(2));
+    expect(launched, hasLength(3));
   });
 
   test('anything else is refused and never reaches the phone', () async {

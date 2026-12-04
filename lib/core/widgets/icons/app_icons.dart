@@ -68,6 +68,10 @@ enum AppIcons {
   /// Chat's Send (MvpChat; Sprint 9).
   send('send'),
 
+  /// Invite to group's Text it, a speech bubble (MvpCrewInvite; Sprint
+  /// 13).
+  message('message'),
+
   /// Settings' Help and contact, a question in a circle (MvpSettings;
   /// Sprint 11).
   help('help'),

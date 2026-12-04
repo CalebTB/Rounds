@@ -1171,7 +1171,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inviteNote(String groupName) {
-    return 'Anyone with the code joins $groupName.';
+    return 'Anyone with the QR, the code or the link joins $groupName.';
   }
 
   @override
@@ -1205,6 +1205,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inviteShareFailed =>
       'Couldn’t open the share sheet. Copy the code instead.';
+
+  @override
+  String get crewInviteLinkLabel => 'Link';
+
+  @override
+  String crewInviteLinkShown(String segment, String code) {
+    return '…/$segment/$code';
+  }
+
+  @override
+  String get crewInviteLinkCopyLabel => 'Copy the link';
+
+  @override
+  String crewInviteLinkQrLabel(String groupName) {
+    return 'QR code to join $groupName';
+  }
+
+  @override
+  String get crewInviteLinkQrHint => 'Scan with a phone camera';
+
+  @override
+  String get crewInviteLinkTextIt => 'Text it';
+
+  @override
+  String crewInviteLinkTextMessage(
+    String groupName,
+    String appName,
+    String link,
+  ) {
+    return 'Join $groupName on $appName: $link';
+  }
+
+  @override
+  String get crewInviteLinkTextFailed =>
+      'Couldn’t open Messages. Copy the link instead.';
 
   @override
   String get homeNewYourGroup => 'Your group';
@@ -2783,6 +2818,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t open a maps app, so the address is copied.';
 
   @override
+  String get eventMenuCopyInviteLink => 'Copy invite link';
+
+  @override
+  String get eventMenuCopyInviteLinkCopied => 'Invite link copied';
+
+  @override
+  String get eventMenuCopyInviteLinkFailed =>
+      'Couldn’t get the invite link. Check your connection and try again.';
+
+  @override
   String get eventMenuAddToCalendar => 'Add to calendar';
 
   @override
@@ -4085,24 +4130,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageLoadFailedMessage => 'Check your connection and try again.';
 
   @override
-  String get inviteNewCode => 'Make a new code';
+  String get inviteNewCode => 'Make a new link';
 
   @override
-  String get inviteNewCodeTitle => 'Make a new code?';
+  String get inviteNewCodeTitle => 'Make a new link?';
 
   @override
   String get inviteNewCodeMessage =>
-      'The old code stops working right away. Friends who already joined aren’t affected.';
+      'The old QR, code and link stop working right away. Friends who already joined aren’t affected.';
 
   @override
-  String get inviteNewCodeConfirm => 'Make a new code';
+  String get inviteNewCodeConfirm => 'Make a new link';
 
   @override
-  String get inviteNewCodeMade => 'New code made. The old one no longer works.';
+  String get inviteNewCodeMade => 'New link made. The old one no longer works.';
 
   @override
   String get inviteNewCodeFailed =>
-      'Couldn’t make a new code. Check your connection and try again.';
+      'Couldn’t make a new link. Check your connection and try again.';
 
   @override
   String pushBirthdayTitle(String name) {

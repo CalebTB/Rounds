@@ -1890,7 +1890,7 @@ abstract class AppLocalizations {
   /// Invite to group: the line under the heading (Sprint 1 note, approved wording).
   ///
   /// In en, this message translates to:
-  /// **'Anyone with the code joins {groupName}.'**
+  /// **'Anyone with the QR, the code or the link joins {groupName}.'**
   String inviteNote(String groupName);
 
   /// Invite to group: the code row's label.
@@ -1940,6 +1940,58 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t open the share sheet. Copy the code instead.'**
   String get inviteShareFailed;
+
+  /// Invite to group: the Link row's word, under the Code row (MvpCrewInvite; Sprint 13).
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get crewInviteLinkLabel;
+
+  /// Invite to group: the end of the invite link as the Link row shows it (MvpCrewInvite draws "…/join/7Q2X"). Copy copies the whole link.
+  ///
+  /// In en, this message translates to:
+  /// **'…/{segment}/{code}'**
+  String crewInviteLinkShown(String segment, String code);
+
+  /// Invite to group: what a screen reader hears for the Link row's Copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the link'**
+  String get crewInviteLinkCopyLabel;
+
+  /// Invite to group: what a screen reader hears for the QR (MvpCrewInvite's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to join {groupName}'**
+  String crewInviteLinkQrLabel(String groupName);
+
+  /// Invite to group: the line under the QR (MvpCrewInvite).
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with a phone camera'**
+  String get crewInviteLinkQrHint;
+
+  /// Invite to group: the plum button that opens the phone's Messages with the link typed (MvpCrewInvite).
+  ///
+  /// In en, this message translates to:
+  /// **'Text it'**
+  String get crewInviteLinkTextIt;
+
+  /// Invite to group: the message Text it types in Messages. The app name comes from the app config.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {groupName} on {appName}: {link}'**
+  String crewInviteLinkTextMessage(
+    String groupName,
+    String appName,
+    String link,
+  );
+
+  /// Invite to group: the problem toast when Messages won't open for Text it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open Messages. Copy the link instead.'**
+  String get crewInviteLinkTextFailed;
 
   /// Home, new group: the overline on the group card. Shown in upper case.
   ///
@@ -4154,6 +4206,24 @@ abstract class AppLocalizations {
   /// **'Couldn’t open a maps app, so the address is copied.'**
   String get eventMapsFailed;
 
+  /// The event's More menu: copies the group's invite link, as an event has none of its own (MvpEventMenu; Sprint 13).
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite link'**
+  String get eventMenuCopyInviteLink;
+
+  /// The event's More menu: the toast once Copy invite link has put the group's link on the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied'**
+  String get eventMenuCopyInviteLinkCopied;
+
+  /// The event's More menu: the problem toast when the group's invite can't be loaded; its Retry tries again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t get the invite link. Check your connection and try again.'**
+  String get eventMenuCopyInviteLinkFailed;
+
   /// The event's More menu: opens the phone's own add-event screen, filled in (MvpEventMenu; decision 10).
   ///
   /// In en, this message translates to:
@@ -5748,37 +5818,37 @@ abstract class AppLocalizations {
   /// Invite to group: the quiet button under the code (MvpCrewInviteNew: Make a new link). Says code until Sprint 13's link (Sprint 4, decision 1). Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Make a new code'**
+  /// **'Make a new link'**
   String get inviteNewCode;
 
   /// Make a new code: the sheet's title (MvpCrewInviteNew: Make a new link?). Code until Sprint 13. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Make a new code?'**
+  /// **'Make a new link?'**
   String get inviteNewCodeTitle;
 
   /// Make a new code: the sheet's words (MvpCrewInviteNew: The old QR, code and link stop working…). Code alone until Sprint 13. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'The old code stops working right away. Friends who already joined aren’t affected.'**
+  /// **'The old QR, code and link stop working right away. Friends who already joined aren’t affected.'**
   String get inviteNewCodeMessage;
 
   /// Make a new code: the sheet's button (MvpCrewInviteNew). Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Make a new code'**
+  /// **'Make a new link'**
   String get inviteNewCodeConfirm;
 
   /// The toast once a new code is made. No board draws it. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'New code made. The old one no longer works.'**
+  /// **'New link made. The old one no longer works.'**
   String get inviteNewCodeMade;
 
   /// The problem toast when a new code isn't made; the old one still works, and Retry asks again. No board words it. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t make a new code. Check your connection and try again.'**
+  /// **'Couldn’t make a new link. Check your connection and try again.'**
   String get inviteNewCodeFailed;
 
   /// Push, a friend's birthday, at 09:00 seven days before it in your phone's zone, unless they turned Birthday reminders off (Sprint 11, decision 5). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
