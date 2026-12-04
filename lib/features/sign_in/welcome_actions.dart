@@ -35,7 +35,11 @@ class WelcomeActions extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.space2,
         children: [
-          for (final method in methods) _MethodButton(method: method),
+          for (final method in methods)
+            _MethodButton(
+              method: method,
+              besideApple: methods.contains(SignInMethod.apple),
+            ),
           if (methods.contains(SignInMethod.email))
             Center(
               child: AppButton(
@@ -62,9 +66,13 @@ class WelcomeActions extends ConsumerWidget {
 
 /// One sign-in method's large button.
 class _MethodButton extends StatelessWidget {
-  const _MethodButton({required this.method});
+  const _MethodButton({required this.method, required this.besideApple});
 
   final SignInMethod method;
+
+  /// Apple's button is here too: the other buttons take its title size
+  /// (decision 15).
+  final bool besideApple;
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +82,7 @@ class _MethodButton extends StatelessWidget {
         return AppButton(
           label: strings.welcomeContinueWithEmail,
           tone: AppButtonTone.accent,
+          matchesAppleTitle: besideApple,
           onPressed: () => context.go(AppRoutes.signIn),
         );
       // Apple's own button, always its white style on Welcome (set 1's
@@ -86,6 +95,7 @@ class _MethodButton extends StatelessWidget {
         return AppButton(
           label: strings.welcomeContinueWithGoogle,
           tone: AppButtonTone.surface,
+          matchesAppleTitle: besideApple,
           disabledKeepsTone: true,
           onPressed: null,
         );

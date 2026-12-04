@@ -39,6 +39,7 @@ class AppButton extends StatelessWidget {
     this.loading = false,
     this.loadingLabel,
     this.disabledKeepsTone = false,
+    this.matchesAppleTitle = false,
   }) : assert(
          !loading || loadingLabel != null,
          'A button that loads says what it is doing: give it a loadingLabel, '
@@ -57,6 +58,11 @@ class AppButton extends StatelessWidget {
   /// while it can be pressed, so its size holds when it starts working.
   /// Every button that loads needs one.
   final String? loadingLabel;
+
+  /// A large button beside Continue with Apple: its label takes Apple's
+  /// title size (`ComponentAmounts.appleTitleSize`), so the two match
+  /// (Sprint 13, decision 15). Large buttons only.
+  final bool matchesAppleTitle;
 
   /// With a null [onPressed], keep the tone's own colours instead of the
   /// disabled look, for a button drawn in its tone that can't be tapped
@@ -144,6 +150,10 @@ class AppButton extends StatelessWidget {
   }
 
   TextStyle get _textStyle => switch (size) {
+    AppButtonSize.large when matchesAppleTitle =>
+      AppTextStyles.headline.copyWith(
+        fontSize: ComponentAmounts.appleTitleSize,
+      ),
     AppButtonSize.large => AppTextStyles.headline,
     AppButtonSize.medium => AppTextStyles.calloutStrong,
     AppButtonSize.small => AppTextStyles.label,

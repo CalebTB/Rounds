@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/auth/auth_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
@@ -37,6 +38,7 @@ class InviteSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final terms = ref.watch(inviteTermsPageProvider);
+    final apple = ref.watch(appleSignInProvider).available;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -45,6 +47,8 @@ class InviteSheet extends ConsumerWidget {
         AppButton(
           label: strings.invitePreviewSheetEmail,
           tone: AppButtonTone.accent,
+          // Beside Apple's button, its title size (decision 15).
+          matchesAppleTitle: apple,
           onPressed: () {
             // The sheet goes first, so back from the email screen is the
             // invite, not the sheet again.
