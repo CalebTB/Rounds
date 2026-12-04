@@ -10,6 +10,7 @@ import '../../core/setup/setup_gate.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../invite/pending_invite.dart';
 import 'birthday_fields.dart';
 import 'profile_form.dart';
 import 'profile_form_view.dart';
@@ -24,6 +25,11 @@ import 'profile_providers.dart';
 /// and pushes Pay links over it (Motion 10; Sprint 10). A save that fails
 /// says so in a problem toast with Retry, above Continue, and everything
 /// typed stays.
+///
+/// Reached from an invite (MvpInviteProfile, Sprint 13), while an invite
+/// is pending: the same screen with no step dots, and Continue pushes
+/// nothing. The gate moves the person on to the joining place: friends
+/// from an invite skip Pay links (decided in Sprint 10).
 class YourProfileScreen extends ConsumerStatefulWidget {
   const YourProfileScreen({super.key});
 
@@ -89,8 +95,9 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
     if (!mounted) return;
     switch (outcome) {
       case ContinueOutcome.saved:
+        final fromInvite = ref.read(pendingInviteProvider) != null;
         ref.read(setupGateProvider.notifier).profileSaved();
-        context.go(AppRoutes.payLinksAfterProfile);
+        if (!fromInvite) context.go(AppRoutes.payLinksAfterProfile);
       case ContinueOutcome.unreachable:
         _toasts?.show(
           AppToastMessage.problem(
@@ -140,9 +147,12 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
   Widget build(BuildContext context) {
     // Rebuilds once the name limit arrives, so the field stops at it.
     ref.watch(nameLimitsProvider);
+    final fromInvite = ref.watch(pendingInviteProvider) != null;
     return Scaffold(
       body: AppScreen(
-        topBar: const AppTopBar.steps(step: 1, total: 3),
+        topBar: fromInvite
+            ? const _BareTopBar()
+            : const AppTopBar.steps(step: 1, total: 3),
         // Only what reads the form listens to it, so a turn of the date
         // wheel redraws the birthday, not the whole page under the wheel.
         body: PinnedActionBody(
@@ -184,4 +194,21 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
       ),
     );
   }
+}
+
+/// MvpInviteProfile's top bar: the bar's room, on `bg`, with nothing in it.
+class _BareTopBar extends StatelessWidget {
+  const _BareTopBar();
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: context.colors.bg,
+    child: SafeArea(
+      bottom: false,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppSizes.topBar),
+        child: const SizedBox.shrink(),
+      ),
+    ),
+  );
 }

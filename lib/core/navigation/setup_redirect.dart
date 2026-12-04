@@ -1,5 +1,6 @@
 import '../setup/notify_ask.dart';
 import '../setup/setup_stage.dart';
+import 'app_routes.dart';
 
 /// The places the setup gate sends a signed-in person.
 class SetupPlaces {
@@ -9,6 +10,7 @@ class SetupPlaces {
     required this.join,
     required this.payLinks,
     required this.joinAfterProfile,
+    required this.joining,
     required this.notify,
     required this.home,
   });
@@ -25,6 +27,9 @@ class SetupPlaces {
 
   /// Join or start a group over Pay links and Your profile.
   final String joinAfterProfile;
+
+  /// Where an invite someone tapped Join on is used (Sprint 13).
+  final String joining;
 
   /// Allow notifications, once per phone after setup.
   final String notify;
@@ -44,15 +49,23 @@ class SetupPlaces {
 /// pending, and to [SetupPlaces.home] once it is settled; while that is
 /// still being found out, the person stays where they are. Nobody reaches
 /// Allow notifications any other way.
+///
+/// An invite link (Sprint 13) is left alone at every stage while no invite
+/// is [pendingInvite]: it shows its own loading and states, so a cold start
+/// from a link isn't bounced to the waiting place and on to the tabs. With
+/// a pending invite, a profile and no group, every place leads to
+/// [SetupPlaces.joining], where the invite is used.
 String? setupRedirect({
   required SetupStage stage,
   required String location,
   required SetupPlaces places,
   NotifyAsk notify = NotifyAsk.settled,
+  String? pendingInvite,
 }) {
   String? goTo(String place, {Set<String> alsoFine = const {}}) =>
       location == place || alsoFine.contains(location) ? null : place;
 
+  if (pendingInvite == null && AppRoutes.isInviteLink(location)) return null;
   switch (stage) {
     case SetupStage.signedOut:
       return null;
@@ -62,6 +75,7 @@ String? setupRedirect({
     case SetupStage.needsProfile:
       return goTo(places.profile);
     case SetupStage.needsGroup:
+      if (pendingInvite != null) return goTo(places.joining);
       return goTo(
         places.join,
         alsoFine: {places.joinAfterProfile, places.payLinks, places.profile},
@@ -79,6 +93,7 @@ String? setupRedirect({
             places.join,
             places.payLinks,
             places.joinAfterProfile,
+            places.joining,
             places.notify,
           }.contains(location);
           return inSetup ? places.home : null;
