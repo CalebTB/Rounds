@@ -91,11 +91,12 @@ class _YourProfileScreenState extends ConsumerState<YourProfileScreen> {
     final draft = _form.check();
     if (draft == null) return _showFirstProblem();
     FocusManager.instance.primaryFocus?.unfocus();
+    // Read before the save: the gate may clear the invite once it hears.
+    final fromInvite = ref.read(pendingInviteProvider) != null;
     final outcome = await _form.save(draft);
     if (!mounted) return;
     switch (outcome) {
       case ContinueOutcome.saved:
-        final fromInvite = ref.read(pendingInviteProvider) != null;
         ref.read(setupGateProvider.notifier).profileSaved();
         if (!fromInvite) context.go(AppRoutes.payLinksAfterProfile);
       case ContinueOutcome.unreachable:
