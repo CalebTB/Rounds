@@ -6,7 +6,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 - **Built so far:**
   - Bootstrap and Sprints 0 to 11 are merged to `main`: Sprint 11 · You in PR 17, on Dec 3. Their notes are in `docs/sprints/`.
-  - **Sprint 12 · Bring list, finished in code** on Dec 4, on `sprint-12/bring-list` (10 commits, not yet pushed, no pull request yet). Built:
+  - **Sprint 12 · Bring list, finished in code** on Dec 4, on `sprint-12/bring-list`, which is pushed and in [PR 18](https://github.com/CalebTB/Rounds/pull/18) for Caleb to merge, with Auto-fix on. Built:
     - the Bring list switch on Create and Edit event;
     - the card on the event page, with Claim and Undo on it;
     - the Bring list screen: tiles two per row (yours, open, claimed), the Add tile that turns into the field, the × with an ask-first sheet for a friend's claim, toasts and pull down;
@@ -18,22 +18,22 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
     `docs/sprints/sprint-12.md` has the details and its 33 decisions. Caleb approved 1 to 8 before the build; 9 to 33 wait on him. The steps on real phones are in `docs/sprints/sprint-12-phone-steps.md`.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9). The Apple key, the Firebase project `rounds-34679` and `send-push` on live are set up; `FIREBASE_APP_ID_ANDROID` is still missing.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 11's migrations, `ics` version 1 and `send-push` version 3. **Sprint 12 is not on live:** its migration `20261203052538_create_bring_list.sql` and the new `send-push` words wait on Caleb.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 12's migrations, `ics` version 1 and `send-push` version 4. Caleb pushed Sprint 12's (`20261203052538_create_bring_list.sql`) and redeployed `send-push` with the `slot_removed` words on Dec 4.
 - **Current sprint:** Sprint 12, waiting on Caleb. Its last checks, Dec 3 and 4:
   - **Database:** `supabase test db` after a reset, 67 files, 2,860; `db lint` clean; `/rls-audit` passes all six checks.
   - **Local stack:** `bring_list_local_stack_test.dart`, 6 passed (two clients racing for one thing over six rounds, the second claim refused, the remove rules and the push row, a claim seen after a reload, cancel and off).
   - **Flutter:** 4,749 passed, 22 skipped.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
   - **Design checks:** no must-fix; the should-fixes applied.
-  - **Not yet:** real phones, a real push, the Deno tests, live.
+  - **On live (Dec 4):** the migration and `send-push` version 4.
+  - **Not yet:** real phones, a real push, the Deno tests.
 - **Sprints 6 to 11:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-12.md`. The one before is `docs/sprints/sprint-11.md`.
 
 ## Next three tasks
 
-1. **Push `sprint-12/bring-list` and open its pull request** for Caleb to merge. Then Caleb answers Sprint 12's decisions 9 to 33 and the other open questions.
-2. **Sprint 12 on live and on phones** (Caleb):
-   - push the migration (`supabase db push --remote --dry-run`, read it, then `supabase db push --remote`) and redeploy `send-push`;
+1. **Caleb merges [Sprint 12's pull request](https://github.com/CalebTB/Rounds/pull/18)** (`sprint-12/bring-list`), then answers Sprint 12's decisions 9 to 33 and the other open questions.
+2. **Sprint 12 on phones** (everything is on live since Dec 4):
    - Sprint 12's phone steps (`docs/sprints/sprint-12-phone-steps.md`): two phones claiming at once, a second claim refused, the remove rules with the push, a claim seen after a pull down, the switch, cancel, feel, small phone and Reduce Motion;
    - the earlier sprints' steps still waiting (Sprint 11's, Sprint 10's, Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
 3. **Sprint 13 · Getting in, finished:** it needs the domain first. Then the two link files, Invite to group's link and QR, opening an invite link, the web invite page, Sign in with Apple and Motions 1 and 2. Its first tasks are at the end of Sprint 12's note.

@@ -1,6 +1,6 @@
 # Sprint 12 · Bring list
 
-Dates: Dec 3 to Dec 4. Status: in progress, finished in code and waiting on Caleb's phone steps. Branch `sprint-12/bring-list`, not yet pushed.
+Dates: Dec 3 to Dec 4. Status: in progress, finished in code and waiting on Caleb's phone steps. Branch `sprint-12/bring-list`, [PR 18](https://github.com/CalebTB/Rounds/pull/18).
 
 ## What was built
 
@@ -40,7 +40,7 @@ Dates: Dec 3 to Dec 4. Status: in progress, finished in code and waiting on Cale
 - **Errors:** RD039 `bring_list_off`, RD040 `slot_not_found`, RD041 `slot_taken`, RD042 `already_claimed`, RD043 `not_your_slot`, RD044 `too_many_slots`. Next free: RD045. A cancelled event is RD015, as before.
 - **Tests:** `bring_list_access_test.sql` (38) and `bring_list_flow_test.sql` (50), with the seven test people, a non-member and the signed-out caller. Four older tests follow the new signatures and names, with no assertion loosened: `crew_access_test`, `events_access_test`, `events_finish_access_test`, `update_event_test`.
 - **`send-push`:** `words.ts` gains `slot_removed`, `push_words.json` is regenerated, and `words_test.ts` and `prefs_test.ts` gain one test each.
-- **Not on live yet.** Caleb pushes the migration (`--dry-run` first) and redeploys `send-push`.
+- **On live since Dec 4:** Caleb pushed the migration and redeployed `send-push` (version 4). The live migration list ends with `20261203052538_create_bring_list`.
 
 ## Decisions made along the way
 
@@ -95,7 +95,7 @@ Made while building, each for Caleb to keep or change:
 ## Known bugs and rough edges
 
 - **The Deno tests never ran,** now including `slot_removed`'s two. Deno isn't installed here or in CI.
-- **A real push hasn't been sent:** `send-push` on live doesn't have the `slot_removed` words until it is redeployed.
+- **A real push hasn't been sent** for `slot_removed`, though `send-push` version 4 on live has its words.
 - **The remove sheet's "claimer left" words hardly ever show:** claims are freed when someone leaves (decision 12), so it needs a list that's out of date on screen.
 - **The × is a copy** of `AppLinkTile`'s private badge (decision 19). A `/prune` candidate: make one shared badge.
 - **Fixed during the sprint:**
@@ -120,6 +120,7 @@ Made while building, each for Caleb to keep or change:
 - **Checks:** `flutter analyze` and `scripts/check_all.py` clean.
 - **Design checks:** a reviewer per screen. No must-fix; the should-fixes applied (5d97393), and the rest recorded as decisions 17, 21 and 22.
 - **The simulator (Dec 4):** the card, the list, Undo and Claim as Alex, saved to the server.
+- **Live (Dec 4):** the migration applied and `send-push` version 4, checked through the Supabase connector.
 - **Not run:** real phones, a real push, the Deno tests. The steps are in `docs/sprints/sprint-12-phone-steps.md`.
 
 ## Where the next sprint picks up
