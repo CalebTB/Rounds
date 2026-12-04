@@ -34,6 +34,8 @@ import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
+import 'package:rounds/features/invite/invite_providers.dart';
+import 'package:rounds/features/invite/invite_repository.dart';
 import 'package:rounds/features/invite/pending_invite.dart';
 import 'package:rounds/features/member/member_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
@@ -216,6 +218,7 @@ Future<void> pumpApp(
   FakeYouRepository? you,
   IncomingLinks? incomingLinks,
   String? pendingInviteAtStart,
+  InviteRepository? invitePreviews,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -270,6 +273,7 @@ Future<void> pumpApp(
       you: you,
       incomingLinks: incomingLinks,
       pendingInviteAtStart: pendingInviteAtStart,
+      invitePreviews: invitePreviews,
       textScale: textScale,
     ),
   );
@@ -342,6 +346,7 @@ Widget appOnFakes({
   FakeYouRepository? you,
   IncomingLinks? incomingLinks,
   String? pendingInviteAtStart,
+  InviteRepository? invitePreviews,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -461,6 +466,8 @@ Widget appOnFakes({
       if (incomingLinks != null)
         incomingLinksProvider.overrideWithValue(incomingLinks),
       pendingInviteAtStartProvider.overrideWithValue(pendingInviteAtStart),
+      if (invitePreviews != null)
+        inviteRepositoryProvider.overrideWithValue(invitePreviews),
     ],
     child: Builder(
       builder: (context) => MediaQuery(
