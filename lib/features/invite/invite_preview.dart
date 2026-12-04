@@ -12,9 +12,7 @@ final class InviteLive extends InvitePreview {
   const InviteLive({
     required this.groupId,
     required this.groupName,
-    required this.groupPhotoPath,
     required this.inviterName,
-    required this.inviterPhotoPath,
     required this.memberCount,
     required this.faces,
     required this.nextEvent,
@@ -23,17 +21,15 @@ final class InviteLive extends InvitePreview {
   final String groupId;
   final String groupName;
 
-  /// In the `group-photos` bucket, or null for the letter tile.
-  final String? groupPhotoPath;
-
   /// The first name of whoever made this code.
   final String inviterName;
-  final String? inviterPhotoPath;
 
   /// Active members, the inviter included.
   final int memberCount;
 
-  /// Up to three, in the server's order; the rest are "+n".
+  /// Up to three, in the server's order; the rest are "+n". Photos aren't
+  /// shown before joining (their buckets are for members), so faces, the
+  /// group and the inviter show as initials, as the board draws them.
   final List<InviteFace> faces;
 
   /// The soonest plan not cancelled, or null when nothing is planned.
@@ -55,12 +51,9 @@ final class InviteUnknown extends InvitePreview {
 
 @immutable
 class InviteFace {
-  const InviteFace({required this.firstName, required this.photoPath});
+  const InviteFace({required this.firstName});
 
   final String firstName;
-
-  /// In the `profile-photos` bucket, or null for the initial.
-  final String? photoPath;
 }
 
 @immutable
@@ -68,15 +61,19 @@ class InviteNextEvent {
   const InviteNextEvent({
     required this.title,
     required this.startsAt,
-    required this.allDay,
+    required this.startsOn,
     required this.place,
   });
 
   final String title;
 
-  /// An exact moment, shown in the phone's own time zone.
-  final DateTime startsAt;
-  final bool allDay;
+  /// An exact moment, shown in the phone's own time zone; null for a plan
+  /// with a day and no time.
+  final DateTime? startsAt;
+
+  /// The day of a plan with no time, the same for everyone; null when
+  /// [startsAt] is set.
+  final DateTime? startsOn;
 
   /// Where, as the host typed it, or null.
   final String? place;
