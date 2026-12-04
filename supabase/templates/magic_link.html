@@ -1,10 +1,62 @@
-{{/* The sign-in code for an address that already has an account (Sprint 4).
-     Sprint 13 adds the link below the code, from .ConfirmationURL, which
-     signs in the phone it is tapped on and sends it to the redirect the app
-     asked for (rounds://auth). The code still works on its own. This is a
-     Go template comment, so none of it is sent. */}}
-<h2>Your Rounds code</h2>
-<p>Tap the link on this phone, or type the code.</p>
-<p style="font-size: 28px; font-weight: 600; letter-spacing: 4px;">{{ .Token }}</p>
-<p><a href="{{ .ConfirmationURL }}">Sign in to Rounds</a></p>
-<p>It works for 10 minutes. If you didn't ask for it, you can ignore this email.</p>
+{{/* The sign-in email for an address that already has an account (Sprint 4;
+     the design, Sprint 13). The button is .ConfirmationURL: it signs in the
+     phone it is tapped on (the one that asked: PKCE) and goes back to the
+     redirect the app asked for (rounds://auth, then https://roundsapp.net/auth).
+     The code still works on its own. Colours, radii and type sizes mirror
+     design/tokens.json's light values (plum, coral, bg, surface, fill,
+     text-muted, text-subtle; radius-md, radius-sm, radius-lg); an email can't
+     read the theme, so they are written here. Light only: mail apps that
+     invert colours are asked not to. Paste the same into the live project's
+     Magic Link template. This is a Go template comment, so none of it is
+     sent. */}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>Sign in to Rounds</title>
+</head>
+<body style="margin:0; padding:0; background-color:#F4F1F8; -webkit-text-size-adjust:100%;">
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">Your code is {{ .Token }}. It works for 10 minutes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F1F8;">
+  <tr>
+    <td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:440px;">
+        <tr>
+          <td style="padding:0 8px 20px; font-family:'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:22px; font-weight:800; letter-spacing:-0.03em; color:#2A1745;">
+            <span style="color:#FF6B4A;">&#9679;</span> rounds
+          </td>
+        </tr>
+        <tr>
+          <td style="background-color:#FFFFFF; border-radius:20px; padding:32px 28px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color:#2A1745;">
+            <h1 style="margin:0 0 8px; font-size:24px; line-height:30px; font-weight:700; color:#2A1745;">Sign in to Rounds</h1>
+            <p style="margin:0 0 24px; font-size:16px; line-height:23px; color:#5B4A72;">Tap the button on this phone, or type the code in the app.</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#2A1745" style="border-radius:16px;">
+                  <a href="{{ .ConfirmationURL }}" style="display:block; padding:16px 24px; font-size:17px; line-height:22px; font-weight:600; color:#FFFFFF; text-decoration:none; border-radius:16px;">Sign in to Rounds</a>
+                </td>
+              </tr>
+            </table>
+            <p style="margin:24px 0 8px; font-size:13px; line-height:18px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:#6B5F80; text-align:center;">Or type this code</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#E9E2F2" style="border-radius:12px; padding:16px 8px; font-family:'SF Mono', Menlo, Consolas, 'Courier New', monospace; font-size:32px; line-height:38px; font-weight:700; letter-spacing:10px; color:#2A1745;">{{ .Token }}</td>
+              </tr>
+            </table>
+            <p style="margin:24px 0 0; font-size:14px; line-height:20px; color:#5B4A72;">Both work for 10 minutes. Tap the button on the phone you're signing in on.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:20px 8px 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size:13px; line-height:18px; color:#6B5F80;">
+            If you didn't ask to sign in, you can ignore this email. Nobody can get in without the code or the button.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
