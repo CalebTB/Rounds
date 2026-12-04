@@ -41,6 +41,7 @@ Made while building, each for Caleb to keep or change:
 - **Dec 4, Caleb:** bought `roundsapp.net` at Cloudflare, and hosts `web/` there on Cloudflare Pages from `main`, with no build step and `web` as the output directory. `/terms/` is live; the invite page and link files arrive with this sprint's merge.
 - **Dec 4, Caleb:** in Apple Developer, Associated Domains and Sign in with Apple are on for `com.calebbyers.rounds` (Team ID `8BMWV7FR7N`). In the live Supabase project, the redirect URLs now include `rounds://auth` and `https://roundsapp.net/auth`, the Apple provider is on with client ID `com.calebbyers.rounds`, and the Magic Link and Confirm signup templates carry the link beside the code.
 - **Dec 4:** `web/join/index.html` reads the live project with its publishable key.
+- **Dec 4, Caleb:** the redesigned sign-in email (decision 14) is pasted into the live project's templates.
 - **Still to come:** the App Store link; Android's pieces (decision 13); `WEB_BASE` once the merge is deployed; Resend.
 
 ## Names added or changed
