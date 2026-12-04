@@ -17,6 +17,7 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/auth/email_code_auth.dart';
 import 'package:rounds/core/auth/sign_in_failure.dart';
 import 'package:rounds/core/auth/signed_in_person.dart';
@@ -71,8 +72,8 @@ void main() {
     return (auth, client);
   }
 
-  test('a code sent to a new address arrives, holds a 6-digit code and no '
-      'link, and signs in a new account', () async {
+  test('a code sent to a new address arrives, holds a 6-digit code and the '
+      'link back to the app, and the code signs in a new account', () async {
     final address = freshAddress();
     final (auth, client) = signInOn(FakeClock(testToday));
     expect(auth.current, isNull);
@@ -84,10 +85,20 @@ void main() {
     final email = emails.single;
     expect(email.to, [address], reason: 'sent to the tidied address');
     expect(email.sixDigitRuns, hasLength(1), reason: email.html);
+    // Sprint 13 brings the link beside the code (Sprint 4's decision 1 said
+    // the code alone until then): one link, that signs in and comes back to
+    // the app at its email redirect. The code below still signs in alone.
+    // The plain-text and HTML parts each carry it, so every tappable thing
+    // in the email is that one sign-in link.
+    expect(email.links, isNotEmpty, reason: email.html);
     expect(
       email.links,
-      isEmpty,
-      reason: 'decision 1: the code alone until Sprint 13 brings the link',
+      everyElement(
+        allOf(
+          contains('type=magiclink'),
+          contains('redirect_to=${AppConfig.emailRedirect}'),
+        ),
+      ),
     );
     final code = email.sixDigitRuns.single;
     expect(code, matches(RegExp(r'^[0-9]{6}$')));
