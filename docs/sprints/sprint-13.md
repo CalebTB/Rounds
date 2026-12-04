@@ -33,6 +33,13 @@ Made while building, each for Caleb to keep or change:
 10. **`invite_preview_misses`** is a new table, though the plan said none. The approved cap needs somewhere to count. Its row for the spec's data model: `` | `invite_preview_misses` | `id`, `address_hash`, `missed_at` | One row per invite-link lookup with an unknown code, keyed on a sha256 of the caller's network address. Nobody reads or writes it but `invite_preview`. After 10 misses from one address, or 200 from all, in an hour, every preview is refused until the oldest ages out. | ``
 11. **The domain is `roundsapp.net`** (Caleb, Dec 4). The iOS associated domain, Android's verified https link rule, and the local redirect list carry it now. `WEB_BASE` stays empty until `web/` is hosted there. Otherwise invite links and the email link would point at pages that aren't up yet; `rounds://` links keep working meanwhile.
 
+## Set up outside the repo
+
+- **Dec 4, Caleb:** bought `roundsapp.net` at Cloudflare, and hosts `web/` there on Cloudflare Pages from `main`, with no build step and `web` as the output directory. `/terms/` is live; the invite page and link files arrive with this sprint's merge.
+- **Dec 4, Caleb:** in Apple Developer, Associated Domains and Sign in with Apple are on for `com.calebbyers.rounds` (Team ID `8BMWV7FR7N`). In the live Supabase project, the redirect URLs now include `rounds://auth` and `https://roundsapp.net/auth`, the Apple provider is on with client ID `com.calebbyers.rounds`, and the Magic Link and Confirm signup templates carry the link beside the code.
+- **Dec 4:** `web/join/index.html` reads the live project with its publishable key.
+- **Still to come:** the Play app-signing SHA-256 and the store links, from the closed test; `WEB_BASE` once the merge is deployed; Resend.
+
 ## Names added or changed
 
 ## Known bugs and rough edges
