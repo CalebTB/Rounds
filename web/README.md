@@ -29,7 +29,7 @@ To try the invite page without a host, open `web/join/index.html?code=ABCDEF` in
 ### Fill in before hosting
 
 - `join/index.html`, the constants at the top of the script: `SUPABASE_URL` (`https://<ref>.supabase.co`), `SUPABASE_PUBLISHABLE_KEY` (the project's publishable key, `sb_publishable_…`; it is meant to be public, but never put the secret or service key here), `APP_STORE_URL` and `PLAY_STORE_URL`.
-- `.well-known/apple-app-site-association`: replace `TEAM_ID` with the Apple Developer Team ID.
+- `.well-known/apple-app-site-association`: filled in with the Team ID `8BMWV7FR7N` (Dec 4).
 - `.well-known/assetlinks.json`: replace `PLAY_APP_SIGNING_SHA256` with the SHA-256 of the Play app-signing key (Play Console, Test and release, App integrity, App signing). Add the upload key's SHA-256 too if builds installed outside Play should open links.
 
 ### Hosting
