@@ -25,9 +25,13 @@ import 'sign_in_kind.dart';
 /// No Continue with Apple under Log in until Apple's sign-in works
 /// (decisions 2 and 3).
 class EmailScreen extends ConsumerStatefulWidget {
-  const EmailScreen({super.key, required this.kind});
+  const EmailScreen({super.key, required this.kind, this.inviteCode});
 
   final SignInKind kind;
+
+  /// The invite this sign-in is for (Sprint 13, MvpInviteEmail), or null.
+  /// When set, Send goes on to Check your email over the invite link.
+  final String? inviteCode;
 
   @override
   ConsumerState<EmailScreen> createState() => _EmailScreenState();
@@ -62,10 +66,13 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
     final strings = AppLocalizations.of(context);
     switch (outcome) {
       case CodeOnItsWay(:final sent):
-        final code = switch (widget.kind) {
-          SignInKind.signIn => AppRoutes.signInCode,
-          SignInKind.logIn => AppRoutes.logInCode,
-        };
+        final invite = widget.inviteCode;
+        final code = invite != null
+            ? AppRoutes.inviteLinkCode(invite)
+            : switch (widget.kind) {
+                SignInKind.signIn => AppRoutes.signInCode,
+                SignInKind.logIn => AppRoutes.logInCode,
+              };
         context.go(Uri(path: code, queryParameters: sent.query).toString());
       case EmailUnreached(:final step):
         toasts?.show(
