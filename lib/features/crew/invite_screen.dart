@@ -10,8 +10,9 @@ import 'crew_providers.dart';
 import 'invite_body.dart';
 import 'invite_new_code.dart';
 
-/// Invite to group (MvpCrewInvite, MvpCrewInviteNew): the code with Copy,
-/// Share, and Make a new code, which shows the new code here. Pushed
+/// Invite to group (MvpCrewInvite, MvpCrewInviteNew): the QR, the code and
+/// the link with Copy, Text it, Share, and Make a new link, which shows the
+/// new QR, code and link here. Pushed
 /// inside the Crew tab, keeping the tab bar, with back to Crew (decision
 /// 1). Home's Invite buttons open it on the Crew tab too.
 ///

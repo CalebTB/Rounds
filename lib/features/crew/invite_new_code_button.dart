@@ -7,14 +7,14 @@ import '../../l10n/generated/app_localizations.dart';
 import 'invite_new_code.dart';
 import 'invite_new_code_sheet.dart';
 
-/// Make a new code, the quiet link under "Works until" on Invite to group
-/// (MvpCrewInviteNew): `label` in `text`, underlined as the board's link,
+/// Make a new link, the quiet link under "Works until" on Invite to group
+/// (MvpCrewInviteNew; "Make a new code" until Sprint 13): `label` in `text`, underlined as the board's link,
 /// on a `tap-min` target.
 ///
 /// It asks first (`askToMakeNewCode`), then makes the code
-/// (`inviteNewCodeProvider`): the new one shows in the Code row and a toast
+/// (`inviteNewCodeProvider`): the new QR, code and link show and a toast
 /// says the old one no longer works. When it can't be made, a problem
-/// toast says so, the old code stays, and Retry makes it without asking
+/// toast says so, the old one stays, and Retry makes it without asking
 /// again. While it is made the link can't be tapped again.
 class InviteNewCodeButton extends ConsumerWidget {
   const InviteNewCodeButton({super.key, required this.groupId});

@@ -235,8 +235,9 @@ void main() {
   });
 
   group('More', () {
-    testWidgets('a member\'s More has Add to calendar, then Add expense '
-        '(Sprint 10), under "Sat, Nov 28 · Hosted by Jordan"', (tester) async {
+    testWidgets('a member\'s More has Copy invite link (Sprint 13), Add to '
+        'calendar, then Add expense (Sprint 10), under "Sat, Nov 28 · Hosted '
+        'by Jordan"', (tester) async {
       final world = EventWorld(alex);
       final id = world.friendsgiving();
       await world.pump(tester);
@@ -258,16 +259,21 @@ void main() {
       );
       expect(
         [for (final action in actions.actions) action.label],
-        [strings.eventMenuAddToCalendar, strings.costsMenuAddExpense],
+        [
+          strings.eventMenuCopyInviteLink,
+          strings.eventMenuAddToCalendar,
+          strings.costsMenuAddExpense,
+        ],
       );
-      expect(actions.actions.first.icon, AppIcons.calendar);
+      expect(actions.actions.first.icon, AppIcons.link);
+      expect(actions.actions[1].icon, AppIcons.calendar);
       expect(actions.actions.last.icon, AppIcons.money);
       expect(actions.actions.last.destructive, isFalse);
     });
 
     testWidgets('the host sees More; its sheet has the title, "Sat, Nov 28 · '
-        'You\'re hosting", Edit event, Add to calendar, Add expense, then '
-        'Cancel event in danger', (tester) async {
+        'You\'re hosting", Edit event, Copy invite link, Add to calendar, '
+        'Add expense, then Cancel event in danger', (tester) async {
       final semantics = tester.ensureSemantics();
       final world = EventWorld(jordan);
       final id = world.friendsgiving();
@@ -299,19 +305,21 @@ void main() {
         [for (final action in actions.actions) action.label],
         [
           strings.eventMenuEdit,
+          strings.eventMenuCopyInviteLink,
           strings.eventMenuAddToCalendar,
           strings.costsMenuAddExpense,
           strings.eventCancel,
         ],
       );
-      expect(actions.actions[2].icon, AppIcons.money);
-      expect(actions.actions[2].destructive, isFalse);
+      expect(actions.actions[1].icon, AppIcons.link);
+      expect(actions.actions[3].icon, AppIcons.money);
+      expect(actions.actions[3].destructive, isFalse);
       expect(actions.actions.first.icon, AppIcons.edit);
       expect(actions.actions.first.destructive, isFalse);
       expect(actions.actions.last.icon, AppIcons.close);
       expect(actions.actions.last.destructive, isTrue);
-      // Sprint 13's.
-      expect(find.text('Copy invite link'), findsNothing);
+      // Sprint 13's, in the board's place and words.
+      expect(find.text('Copy invite link'), findsOneWidget);
       semantics.dispose();
     });
 

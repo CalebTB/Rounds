@@ -12,6 +12,7 @@ import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_invite_button.dart';
+import 'package:rounds/features/crew/invite_qr_card.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -32,8 +33,9 @@ void main() {
     for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
-      testWidgets('Invite: the Code row is as tall while the code loads as '
-          'once it lands, so Share never moves, $where', (tester) async {
+      testWidgets('Invite: the QR and the Code and Link rows are as tall '
+          'while the code loads as once it lands, so Share never moves, '
+          '$where', (tester) async {
         final auth = FakeAuth.signedInAs(sam);
         final crew = HeldCrew.usuals(caller: () => auth.current?.id);
         await pumpApp(
@@ -47,7 +49,9 @@ void main() {
         await openInvite(tester, settle: false);
         await tester.pump(LoadingTiming.quietFor);
         await tester.pump(AppDurations.durationSlow);
-        expect(onInvite(find.byType(SkeletonText)), findsOneWidget);
+        // The code's line and the link's.
+        expect(onInvite(find.byType(SkeletonText)), findsNWidgets(2));
+        final qr = tester.getRect(onInvite(find.byType(InviteQrCard)));
         final row = tester.getRect(onInvite(find.byType(AppListGroup)));
         final share = tester.getRect(
           button(strings.inviteShare, on: InviteScreen),
@@ -56,6 +60,7 @@ void main() {
         crew.inviteHold!.complete();
         await tester.pumpAndSettle();
         expect(onInvite(find.text('K7Q2XM')), findsOneWidget);
+        expect(tester.getRect(onInvite(find.byType(InviteQrCard))), qr);
         expect(tester.getRect(onInvite(find.byType(AppListGroup))), row);
         expect(
           tester.getRect(button(strings.inviteShare, on: InviteScreen)),

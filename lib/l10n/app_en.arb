@@ -1819,7 +1819,7 @@
   "@inviteTitle": {
     "description": "Invite to group: the title-1 heading."
   },
-  "inviteNote": "Anyone with the code joins {groupName}.",
+  "inviteNote": "Anyone with the QR, the code or the link joins {groupName}.",
   "@inviteNote": {
     "description": "Invite to group: the line under the heading (Sprint 1 note, approved wording).",
     "placeholders": {
@@ -1881,6 +1881,68 @@
   "inviteShareFailed": "Couldn’t open the share sheet. Copy the code instead.",
   "@inviteShareFailed": {
     "description": "Invite to group: the problem toast when the share sheet won't open."
+  },
+  "crewInviteLinkLabel": "Link",
+  "@crewInviteLinkLabel": {
+    "description": "Invite to group: the Link row's word, under the Code row (MvpCrewInvite; Sprint 13)."
+  },
+  "crewInviteLinkShown": "…/{segment}/{code}",
+  "@crewInviteLinkShown": {
+    "description": "Invite to group: the end of the invite link as the Link row shows it (MvpCrewInvite draws \"…/join/7Q2X\"). Copy copies the whole link.",
+    "placeholders": {
+      "segment": {
+        "type": "String",
+        "example": "join"
+      },
+      "code": {
+        "type": "String",
+        "example": "K7Q2XM"
+      }
+    }
+  },
+  "crewInviteLinkCopyLabel": "Copy the link",
+  "@crewInviteLinkCopyLabel": {
+    "description": "Invite to group: what a screen reader hears for the Link row's Copy."
+  },
+  "crewInviteLinkQrLabel": "QR code to join {groupName}",
+  "@crewInviteLinkQrLabel": {
+    "description": "Invite to group: what a screen reader hears for the QR (MvpCrewInvite's aria-label).",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "crewInviteLinkQrHint": "Scan with a phone camera",
+  "@crewInviteLinkQrHint": {
+    "description": "Invite to group: the line under the QR (MvpCrewInvite)."
+  },
+  "crewInviteLinkTextIt": "Text it",
+  "@crewInviteLinkTextIt": {
+    "description": "Invite to group: the plum button that opens the phone's Messages with the link typed (MvpCrewInvite)."
+  },
+  "crewInviteLinkTextMessage": "Join {groupName} on {appName}: {link}",
+  "@crewInviteLinkTextMessage": {
+    "description": "Invite to group: the message Text it types in Messages. The app name comes from the app config.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "appName": {
+        "type": "String",
+        "example": "the app's name"
+      },
+      "link": {
+        "type": "String",
+        "example": "rounds://join/K7Q2XM"
+      }
+    }
+  },
+  "crewInviteLinkTextFailed": "Couldn’t open Messages. Copy the link instead.",
+  "@crewInviteLinkTextFailed": {
+    "description": "Invite to group: the problem toast when Messages won't open for Text it."
   },
   "homeNewYourGroup": "Your group",
   "@homeNewYourGroup": {
@@ -4145,6 +4207,18 @@
   "@eventMapsFailed": {
     "description": "Event page: the toast when no maps app opened the address, as on an Android phone with none. The address is put on the clipboard instead."
   },
+  "eventMenuCopyInviteLink": "Copy invite link",
+  "@eventMenuCopyInviteLink": {
+    "description": "The event's More menu: copies the group's invite link, as an event has none of its own (MvpEventMenu; Sprint 13)."
+  },
+  "eventMenuCopyInviteLinkCopied": "Invite link copied",
+  "@eventMenuCopyInviteLinkCopied": {
+    "description": "The event's More menu: the toast once Copy invite link has put the group's link on the clipboard."
+  },
+  "eventMenuCopyInviteLinkFailed": "Couldn’t get the invite link. Check your connection and try again.",
+  "@eventMenuCopyInviteLinkFailed": {
+    "description": "The event's More menu: the problem toast when the group's invite can't be loaded; its Retry tries again."
+  },
   "eventMenuAddToCalendar": "Add to calendar",
   "@eventMenuAddToCalendar": {
     "description": "The event's More menu: opens the phone's own add-event screen, filled in (MvpEventMenu; decision 10)."
@@ -6320,27 +6394,27 @@
   "@manageLoadFailedMessage": {
     "description": "Manage group: the error state's line. No board words it. Sprint 8."
   },
-  "inviteNewCode": "Make a new code",
+  "inviteNewCode": "Make a new link",
   "@inviteNewCode": {
     "description": "Invite to group: the quiet button under the code (MvpCrewInviteNew: Make a new link). Says code until Sprint 13's link (Sprint 4, decision 1). Sprint 8."
   },
-  "inviteNewCodeTitle": "Make a new code?",
+  "inviteNewCodeTitle": "Make a new link?",
   "@inviteNewCodeTitle": {
     "description": "Make a new code: the sheet's title (MvpCrewInviteNew: Make a new link?). Code until Sprint 13. Sprint 8."
   },
-  "inviteNewCodeMessage": "The old code stops working right away. Friends who already joined aren’t affected.",
+  "inviteNewCodeMessage": "The old QR, code and link stop working right away. Friends who already joined aren’t affected.",
   "@inviteNewCodeMessage": {
     "description": "Make a new code: the sheet's words (MvpCrewInviteNew: The old QR, code and link stop working…). Code alone until Sprint 13. Sprint 8."
   },
-  "inviteNewCodeConfirm": "Make a new code",
+  "inviteNewCodeConfirm": "Make a new link",
   "@inviteNewCodeConfirm": {
     "description": "Make a new code: the sheet's button (MvpCrewInviteNew). Sprint 8."
   },
-  "inviteNewCodeMade": "New code made. The old one no longer works.",
+  "inviteNewCodeMade": "New link made. The old one no longer works.",
   "@inviteNewCodeMade": {
     "description": "The toast once a new code is made. No board draws it. Sprint 8."
   },
-  "inviteNewCodeFailed": "Couldn’t make a new code. Check your connection and try again.",
+  "inviteNewCodeFailed": "Couldn’t make a new link. Check your connection and try again.",
   "@inviteNewCodeFailed": {
     "description": "The problem toast when a new code isn't made; the old one still works, and Retry asks again. No board words it. Sprint 8."
   },

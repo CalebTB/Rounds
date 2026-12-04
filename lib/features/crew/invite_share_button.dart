@@ -5,8 +5,10 @@ import '../../core/share/share_providers.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 
-/// Invite to group's Share: full width and plum (decision 2). It opens the
-/// phone's own share sheet with [message], which carries the code.
+/// Invite to group's Share: in `fill` beside the plum Text it, as
+/// MvpCrewInvite draws it from Sprint 13 (until then it stood alone, full
+/// width and plum, decision 2). It opens the phone's own share sheet with
+/// [message], which carries the code.
 ///
 /// Disabled until there is a message. A second tap while the sheet is
 /// opening does nothing. When the sheet won't open, a problem toast says
@@ -54,6 +56,7 @@ class _InviteShareButtonState extends ConsumerState<InviteShareButton> {
     return AppButton(
       label: AppLocalizations.of(context).inviteShare,
       icon: AppIcons.share,
+      tone: AppButtonTone.secondary,
       onPressed: message == null ? null : () => _share(message),
     );
   }
