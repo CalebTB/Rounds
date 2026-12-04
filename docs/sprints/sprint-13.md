@@ -33,13 +33,14 @@ Made while building, each for Caleb to keep or change:
 10. **`invite_preview_misses`** is a new table, though the plan said none. The approved cap needs somewhere to count. Its row for the spec's data model: `` | `invite_preview_misses` | `id`, `address_hash`, `missed_at` | One row per invite-link lookup with an unknown code, keyed on a sha256 of the caller's network address. Nobody reads or writes it but `invite_preview`. After 10 misses from one address, or 200 from all, in an hour, every preview is refused until the oldest ages out. | ``
 11. **The domain is `roundsapp.net`** (Caleb, Dec 4). The iOS associated domain, Android's verified https link rule, and the local redirect list carry it now. `WEB_BASE` stays empty until `web/` is hosted there. Otherwise invite links and the email link would point at pages that aren't up yet; `rounds://` links keep working meanwhile.
 12. **Share carries the link too** (Caleb, Dec 4). Share now opens with "Join The Usuals on Rounds: <link> or type the code K7Q2XM." and Text it with "Join The Usuals on Rounds: <link>". The invite note reads "Anyone with the QR, the code or the link joins The Usuals.", as `MvpCrewInvite` draws it. Both replace Sprint 1's approved lines.
+13. **Android is on hold** (Caleb, Dec 4). The site serves only the Apple side for now. The invite page shows only "Get Rounds for iPhone" (the Android button and its script commented out). `assetlinks.json` moved out of `web/` to `android/app-links/`. The app's https link rule for `roundsapp.net` in the Android manifest is commented out. `rounds://` stays registered on Android, and none of it is served. `web/README.md` says how to bring each piece back.
 
 ## Set up outside the repo
 
 - **Dec 4, Caleb:** bought `roundsapp.net` at Cloudflare, and hosts `web/` there on Cloudflare Pages from `main`, with no build step and `web` as the output directory. `/terms/` is live; the invite page and link files arrive with this sprint's merge.
 - **Dec 4, Caleb:** in Apple Developer, Associated Domains and Sign in with Apple are on for `com.calebbyers.rounds` (Team ID `8BMWV7FR7N`). In the live Supabase project, the redirect URLs now include `rounds://auth` and `https://roundsapp.net/auth`, the Apple provider is on with client ID `com.calebbyers.rounds`, and the Magic Link and Confirm signup templates carry the link beside the code.
 - **Dec 4:** `web/join/index.html` reads the live project with its publishable key.
-- **Still to come:** the Play app-signing SHA-256 and the store links, from the closed test; `WEB_BASE` once the merge is deployed; Resend.
+- **Still to come:** the App Store link; Android's pieces (decision 13); `WEB_BASE` once the merge is deployed; Resend.
 
 ## Names added or changed
 

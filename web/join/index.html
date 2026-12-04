@@ -163,7 +163,9 @@
 
   <div id="actions" class="actions">
     <a id="ios" class="btn btn-lg btn-primary headline" href="#">Get Rounds for iPhone</a>
+    <!-- Android is on hold (Caleb, Dec 4): back with the Play listing.
     <a id="android" class="btn btn-lg btn-secondary headline" href="#">Get Rounds for Android</a>
+    -->
     <a id="open-app" class="btn btn-plain callout-strong" href="#" hidden>I already have Rounds</a>
   </div>
 
@@ -178,7 +180,8 @@
   var SUPABASE_URL = 'https://jyjgugcyfsbuqwtfzuqo.supabase.co';                 // e.g. https://<ref>.supabase.co
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KPstWzoY2OqGozL_VGugjQ_EIZhd9Pz'; // sb_publishable_…, not a secret
   var APP_STORE_URL = 'APP_STORE_URL';               // https://apps.apple.com/app/id…
-  var PLAY_STORE_URL = 'PLAY_STORE_URL';             // https://play.google.com/store/apps/details?id=com.calebbyers.rounds
+  // Android is on hold (Caleb, Dec 4): back with the Play listing.
+  // var PLAY_STORE_URL = 'PLAY_STORE_URL';          // https://play.google.com/store/apps/details?id=com.calebbyers.rounds
   var APP_SCHEME_JOIN = 'rounds://join/';
   // --------------------------------------------------------------------------
 
@@ -210,18 +213,20 @@
   }
 
   // The visitor's phone's store button goes first, and is the primary one.
+  // Android is on hold (Caleb, Dec 4), so only the iPhone button is shown;
+  // the Android half comes back with the Play listing.
   function orderStoreButtons() {
-    var ua = navigator.userAgent || '';
-    var isAndroid = /Android/i.test(ua);
     var ios = el('ios');
-    var android = el('android');
     ios.href = APP_STORE_URL;
-    android.href = PLAY_STORE_URL;
-    if (isAndroid) {
-      el('actions').insertBefore(android, ios);
-      android.className = 'btn btn-lg btn-primary headline';
-      ios.className = 'btn btn-lg btn-secondary headline';
-    }
+    // var ua = navigator.userAgent || '';
+    // var isAndroid = /Android/i.test(ua);
+    // var android = el('android');
+    // android.href = PLAY_STORE_URL;
+    // if (isAndroid) {
+    //   el('actions').insertBefore(android, ios);
+    //   android.className = 'btn btn-lg btn-primary headline';
+    //   ios.className = 'btn btn-lg btn-secondary headline';
+    // }
   }
 
   function showExpired(inviterName) {
