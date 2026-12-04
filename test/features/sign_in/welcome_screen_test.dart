@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rounds/core/auth/sign_in_method.dart';
 import 'package:rounds/core/auth/stand_in/sign_in_as_screen.dart';
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
@@ -10,6 +9,7 @@ import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/sign_in/email_screen.dart';
 import 'package:rounds/features/sign_in/welcome_screen.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/router_path.dart';
@@ -17,7 +17,7 @@ import 'sign_in_test_world.dart';
 
 void main() {
   testWidgets('signed out, the app opens on Welcome: the wordmark, the line, '
-      'Continue with email and Log in, with no Apple and no Terms', (
+      'Continue with email and Log in; on Android no Apple; no Terms', (
     tester,
   ) async {
     await SignInWorld().open(tester);
@@ -143,14 +143,19 @@ void main() {
     expect(routerPath(tester), AppRoutes.welcome);
   });
 
-  testWidgets('Apple shows only once the app config switches it on', (
+  testWidgets('on an iPhone, Welcome has three ways in, in the board\'s '
+      "order: Continue with email, Apple's own white button, Log in", (
     tester,
   ) async {
-    await SignInWorld().open(
-      tester,
-      methods: const [SignInMethod.email, SignInMethod.apple],
+    await SignInWorld().open(tester);
+    expect(button(strings.welcomeContinueWithEmail), findsOneWidget);
+    final apple = tester.widget<SignInWithAppleButton>(
+      find.byType(SignInWithAppleButton),
     );
-    expect(button(strings.welcomeContinueWithApple), findsOneWidget);
+    expect(apple.text, strings.welcomeContinueWithApple);
+    expect(apple.style, SignInWithAppleButtonStyle.white);
+    expect(apple.height, AppSizes.buttonLg);
+    expect(button(strings.welcomeLogIn), findsOneWidget);
     expect(find.text(strings.welcomeContinueWithGoogle), findsNothing);
     final order = [
       strings.welcomeContinueWithEmail,
@@ -158,7 +163,17 @@ void main() {
       strings.welcomeLogIn,
     ].map((label) => tester.getTopLeft(find.text(label)).dy).toList();
     expect(order, [...order]..sort());
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('on an Android phone, Welcome has two: no Apple (decision 2)', (
+    tester,
+  ) async {
+    await SignInWorld().open(tester);
+    expect(button(strings.welcomeContinueWithEmail), findsOneWidget);
+    expect(button(strings.welcomeLogIn), findsOneWidget);
+    expect(find.byType(SignInWithAppleButton), findsNothing);
+    expect(find.text(strings.welcomeContinueWithApple), findsNothing);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets('with email switched off, neither Continue with email nor Log '
       'in shows', (tester) async {

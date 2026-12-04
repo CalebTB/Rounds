@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/auth_providers.dart';
-import '../../core/config/app_config.dart';
+import '../../core/auth/sign_in_method.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_of_page.dart';
 import '../../core/setup/setup_gate.dart';
@@ -28,16 +28,20 @@ class SettingsAccountActions {
 
   AppLocalizations get _strings => AppLocalizations.of(_context);
 
-  /// "Sign out?", then the clean-up and the sign-out. While Sign in with
-  /// Apple is off the line leaves out "or with Apple" (Sprint 11).
+  /// "Sign out?", then the clean-up and the sign-out. Where the phone
+  /// doesn't offer Sign in with Apple (Android, decision 2) the line leaves
+  /// out "or with Apple" (Sprint 11).
   Future<void> signOut() async {
     final strings = _strings;
     final toasts = ToastHost.of(_context);
     final flow = _ref.read(signOutFlowProvider);
+    final apple = _ref
+        .read(signInMethodsProvider)
+        .contains(SignInMethod.apple);
     final yes = await showAppConfirmSheet<bool>(
       _context,
       title: strings.settingsSignOutTitle,
-      message: AppConfig.appleSignInOn
+      message: apple
           ? strings.settingsSignOutBody
           : strings.settingsSignOutBodyEmail,
       confirmLabel: strings.settingsSignOutConfirm,

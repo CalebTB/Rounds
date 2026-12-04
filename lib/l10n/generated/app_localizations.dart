@@ -3512,11 +3512,23 @@ abstract class AppLocalizations {
   /// **'Continue with email'**
   String get welcomeContinueWithEmail;
 
-  /// Welcome: Sign in with Apple's button, shown only once the app config switches Apple on (Sprint 4, decision 2). The words are MvpWelcome's; the build must use Apple's own button.
+  /// Sign in with Apple's button, on an iPhone only (decision 2): Welcome, Log in and the invite link's Make your account sheet (MvpWelcome, MvpLogin). The words are the boards'; the build uses Apple's own button.
   ///
   /// In en, this message translates to:
   /// **'Continue with Apple'**
   String get welcomeContinueWithApple;
+
+  /// Log in: the word on the rule between Send link and Continue with Apple (MvpLogin).
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get appleSignInOr;
+
+  /// Sign in with Apple: the problem toast when it didn't work, no connection included (Foundations states). Retry opens Apple's sheet again. No board draws it. Wording not yet approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign in with Apple. Check your connection and try again.'**
+  String get appleSignInFailed;
 
   /// Welcome: Google sign-in's button, shown only once the app config switches Google on (Sprint 4, decision 2). No board draws it. Wording not yet approved.
   ///
@@ -3542,10 +3554,10 @@ abstract class AppLocalizations {
   /// **'What’s your email?'**
   String get signInTitle;
 
-  /// // Sprint 13: link. Sign in: the line under the heading. MvpEmail says “We’ll send a link and a 6-digit code to sign you in. No password to remember.”; until the link comes it says code only (Sprint 4, decision 1). Wording not yet approved.
+  /// Sign in: the line under the heading (MvpEmail, MvpInviteEmail). One email carries a link and a code (decision 1).
   ///
   /// In en, this message translates to:
-  /// **'We’ll send a 6-digit code to sign you in. No password to remember.'**
+  /// **'We’ll send a link and a 6-digit code to sign you in. No password to remember.'**
   String get signInNote;
 
   /// Log in: the heading (MvpLogin).
@@ -3554,10 +3566,10 @@ abstract class AppLocalizations {
   /// **'Welcome back'**
   String get logInTitle;
 
-  /// // Sprint 13: link. Log in: the line under the heading. MvpLogin says “…and we’ll send a link and a code.”; until the link comes it says a code only (Sprint 4, decision 1). Wording not yet approved.
+  /// Log in: the line under the heading (MvpLogin).
   ///
   /// In en, this message translates to:
-  /// **'Enter the email you signed up with and we’ll send a code.'**
+  /// **'Enter the email you signed up with and we’ll send a link and a code.'**
   String get logInNote;
 
   /// Sign in and Log in: the email field's label (MvpEmail).
@@ -3566,16 +3578,16 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get signInEmailLabel;
 
-  /// // Sprint 13: link. Sign in and Log in: the main button. The boards say “Send link”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved.
+  /// Sign in and Log in: the main button (MvpEmail, MvpLogin). The email carries the link and the code.
   ///
   /// In en, this message translates to:
-  /// **'Send code'**
+  /// **'Send link'**
   String get signInSendCode;
 
-  /// // Sprint 13: link. Sign in and Log in: the main button while the code is being sent. No board draws it. Wording not yet approved.
+  /// Sign in and Log in: the main button while the email is being sent. No board draws it. Wording not yet approved.
   ///
   /// In en, this message translates to:
-  /// **'Sending code'**
+  /// **'Sending link'**
   String get signInSendingCode;
 
   /// Sign in and Log in: the error under an address that can't be one (MvpEmailError).
@@ -3584,10 +3596,10 @@ abstract class AppLocalizations {
   /// **'That email is missing its ending, like .com.'**
   String get signInInvalidEmail;
 
-  /// // Sprint 13: link. Sign in, Log in and Check your email: the line when Supabase is limiting sign-in. MvpEmailLimit ends “…then ask for a new link.”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved.
+  /// Sign in, Log in and Check your email: the line when Supabase is limiting sign-in (MvpEmailLimit).
   ///
   /// In en, this message translates to:
-  /// **'Too many tries. Wait a couple of minutes, then ask for a new code.'**
+  /// **'Too many tries. Wait a couple of minutes, then ask for a new link.'**
   String get signInTooManyTries;
 
   /// Sign in, Log in and Check your email: the main button while too many tries waits, counting down in minutes and seconds (MvpEmailLimit, “Try again in 1:54”).
@@ -3596,10 +3608,10 @@ abstract class AppLocalizations {
   /// **'Try again in {time}'**
   String signInTryAgainIn(String time);
 
-  /// // Sprint 13: link. Sign in, Log in and Check your email: the problem toast when the code couldn't be sent, no connection included (Foundations states). Retry sends it again. No board draws it. Wording not yet approved.
+  /// Sign in, Log in and Check your email: the problem toast when the email couldn't be sent, no connection included (Foundations states). Retry sends it again. No board draws it. Wording not yet approved.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t send the code. Check your connection and try again.'**
+  /// **'Couldn’t send the link. Check your connection and try again.'**
   String get signInSendFailed;
 
   /// Sign in and Log in: the password field, for Apple's reviewer's address only (Sprint 4, decision 10). No board draws it. Wording not yet approved.
@@ -3638,10 +3650,10 @@ abstract class AppLocalizations {
   /// **'Check your email'**
   String get codeTitle;
 
-  /// // Sprint 13: link. Check your email: the line under the heading, the address in body-strong. MvpCode says “We sent a link and a 6-digit code to {email}. Tap the link on this phone, or type the code.”; until the link comes it names the code only (Sprint 4, decision 1). Wording not yet approved.
+  /// Check your email: the line under the heading, the address in body-strong (MvpCode, MvpInviteCode).
   ///
   /// In en, this message translates to:
-  /// **'We sent a 6-digit code to {email}. Type it below.'**
+  /// **'We sent a link and a 6-digit code to {email}. Tap the link on this phone, or type the code.'**
   String codeNote(String email);
 
   /// Check your email: what a screen reader calls the code field (MvpCode's aria-label).
@@ -3722,10 +3734,10 @@ abstract class AppLocalizations {
   /// **'That code has expired'**
   String get codeExpiredTitle;
 
-  /// // Sprint 13: link. Check your email: the line under the expired heading, the address in body-strong. MvpCodeExpired says “Links and codes only last a short while…”; until the link comes it says codes (Sprint 4, decision 1). Wording not yet approved.
+  /// Check your email: the line under the expired heading, the address in body-strong (MvpCodeExpired).
   ///
   /// In en, this message translates to:
-  /// **'Codes only last a short while. We can send a fresh one to {email}.'**
+  /// **'Links and codes only last a short while. We can send a fresh one to {email}.'**
   String codeExpiredNote(String email);
 
   /// Signed out unexpectedly: the heading, shown when a session lapsed (MvpSysSignedOut; Sprint 4, decision 6).

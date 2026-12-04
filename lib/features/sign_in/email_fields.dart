@@ -16,7 +16,7 @@ import 'sign_in_kind.dart';
 /// wait in `danger` with the ring left as it is, since the address isn't
 /// what is wrong (MvpEmailLimit).
 ///
-/// For Apple's reviewer's address, after Send code, the password field
+/// For Apple's reviewer's address, after Send link, the password field
 /// comes under it, `space-3` below (decision 10). No board draws it; it is
 /// the design system's text field, its letters hidden.
 class EmailFields extends StatelessWidget {
@@ -52,7 +52,6 @@ class EmailFields extends StatelessWidget {
     final passwordStep = form.step == EmailStep.password;
     final String? emailError;
     if (limited) {
-      // Sprint 13: link.
       emailError = strings.signInTooManyTries;
     } else if (form.problem == EmailProblem.invalidEmail) {
       emailError = strings.signInInvalidEmail;
@@ -65,12 +64,10 @@ class EmailFields extends StatelessWidget {
         switch (kind) {
           SignInKind.signIn => SignInHeading(
             title: strings.signInTitle,
-            // Sprint 13: link.
             note: strings.signInNote,
           ),
           SignInKind.logIn => SignInHeading(
             title: strings.logInTitle,
-            // Sprint 13: link.
             note: strings.logInNote,
           ),
         },
