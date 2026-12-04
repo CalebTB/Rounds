@@ -28,10 +28,16 @@ Approved by Caleb before the build (Dec 4):
 Made while building, each for Caleb to keep or change:
 
 7. **Copy invite link in an event's More menu copies the group's invite link.** An event has no link of its own. Both the host's menu and a member's menu have it.
+8. **No photos on the invite before joining.** Profile and group photos sit in members-only buckets, so the preview shows the group, the inviter and the faces as initials, as the board draws them. `invite_preview` still returns the photo paths; the app ignores them.
+9. **The security fix to the preview's cap.** The address comes from what Supabase's gateway sets (`cf-connecting-ip`, then the last `x-forwarded-for` entry), never the caller's own first entry. A second cap counts wrong lookups from every address together (200 an hour). The cost: a script can close every preview for an hour, while typed codes keep working.
+10. **`invite_preview_misses`** is a new table, though the plan said none. The approved cap needs somewhere to count. Its row for the spec's data model: `` | `invite_preview_misses` | `id`, `address_hash`, `missed_at` | One row per invite-link lookup with an unknown code, keyed on a sha256 of the caller's network address. Nobody reads or writes it but `invite_preview`. After 10 misses from one address, or 200 from all, in an hour, every preview is refused until the oldest ages out. | ``
 
 ## Names added or changed
 
 ## Known bugs and rough edges
+
+- **`invite_preview` returns photo paths the app never uses** (`group_photo_path`, `inviter_photo_path`, `faces[].photo_path`). Each path starts with a person's or group's id, so an anon caller holding a live code learns those ids. That's harmless, because row-level security guards everything behind them, but there's no reason to return them. The audit suggests dropping them. That needs either the committed migration changed before it reaches live, or a second migration. Caleb's call.
+- **The overall cap on wrong lookups can be used up on purpose.** Someone calling from many network addresses can close every preview for an hour (decision 9). A caller with no address header shares one count with every other such caller.
 
 ## Done-when checks
 
