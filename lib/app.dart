@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/config/app_config.dart';
+import 'core/launch/launch_cover.dart';
 import 'core/navigation/app_pushes.dart';
 import 'core/navigation/app_router.dart';
 import 'core/theme/theme.dart';
@@ -11,7 +12,8 @@ import 'l10n/app_locale.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// The app root: theme, strings, the locale and the router, with pushes
-/// around every screen (`AppPushes`).
+/// around every screen (`AppPushes`) and the launch over them for the
+/// first moments of a cold start (`LaunchCover`: Motions 1 and 2).
 ///
 /// Light first: there is no darkTheme until the dark sprint.
 class App extends ConsumerWidget {
@@ -19,6 +21,7 @@ class App extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(routerProvider);
     return MaterialApp.router(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
@@ -29,14 +32,17 @@ class App extends ConsumerWidget {
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: (phone, _) => appLocaleFor(phone),
-      routerConfig: ref.watch(routerProvider),
+      routerConfig: router,
       // Dark status bar icons over every screen's light ground. A screen on
       // another ground, such as Welcome's plum, puts its own style over
       // this one while it shows. Without a style here the last one set
       // stays, so Welcome's light icons outlived it.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemBars.onBg,
-        child: AppPushes(child: child!),
+        child: LaunchCover(
+          router: router,
+          child: AppPushes(child: child!),
+        ),
       ),
     );
   }
