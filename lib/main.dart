@@ -15,6 +15,8 @@ import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
 import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
+import 'features/invite/prefs_seen_invite_store.dart';
+import 'features/invite/seen_invite.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,6 +27,7 @@ Future<void> main() async {
   );
   final pushes = await _startPushes();
   final pendingInvite = await _pendingInvite();
+  final seenInvite = await _seenInvite();
   // Motion 1 plays on the first open only: read before the first frame.
   final firstOpen = await const PrefsLaunchSeenStore().takeFirstOpen();
   runApp(
@@ -33,6 +36,7 @@ Future<void> main() async {
         if (pushes != null) pushMessagesProvider.overrideWithValue(pushes),
         incomingLinksProvider.overrideWithValue(AppLinksIncomingLinks()),
         pendingInviteAtStartProvider.overrideWithValue(pendingInvite),
+        seenInviteAtStartProvider.overrideWithValue(seenInvite),
         firstOpenProvider.overrideWithValue(firstOpen),
       ],
       child: const App(),
@@ -71,6 +75,17 @@ Future<String?> _pendingInvite() async {
     return await const PrefsPendingInviteStore().read();
   } catch (error) {
     debugPrint('No pending invite: it could not be read ($error).');
+    return null;
+  }
+}
+
+/// The last live invite link opened on this phone, for Join or start's
+/// code field (decision 16). Null when there is none or it can't be read.
+Future<String?> _seenInvite() async {
+  try {
+    return await const PrefsSeenInviteStore().read();
+  } catch (error) {
+    debugPrint('No seen invite: it could not be read ($error).');
     return null;
   }
 }

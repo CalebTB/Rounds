@@ -37,6 +37,7 @@ import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/invite/invite_providers.dart';
 import 'package:rounds/features/invite/invite_repository.dart';
 import 'package:rounds/features/invite/pending_invite.dart';
+import 'package:rounds/features/invite/seen_invite.dart';
 import 'package:rounds/features/member/member_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/santa/state/santa_providers.dart';
@@ -74,6 +75,7 @@ import 'fake_santa_repository.dart';
 import 'fake_settings.dart';
 import 'fake_share_sheet.dart';
 import 'fake_time_zone.dart';
+import 'memory_invite_store.dart';
 
 export 'fake_clock.dart' show testToday;
 
@@ -218,6 +220,7 @@ Future<void> pumpApp(
   FakeYouRepository? you,
   IncomingLinks? incomingLinks,
   String? pendingInviteAtStart,
+  String? seenInviteAtStart,
   InviteRepository? invitePreviews,
   Phone phone = everydayPhone,
   double textScale = 1,
@@ -273,6 +276,7 @@ Future<void> pumpApp(
       you: you,
       incomingLinks: incomingLinks,
       pendingInviteAtStart: pendingInviteAtStart,
+      seenInviteAtStart: seenInviteAtStart,
       invitePreviews: invitePreviews,
       textScale: textScale,
     ),
@@ -346,6 +350,7 @@ Widget appOnFakes({
   FakeYouRepository? you,
   IncomingLinks? incomingLinks,
   String? pendingInviteAtStart,
+  String? seenInviteAtStart,
   InviteRepository? invitePreviews,
   double textScale = 1,
 }) {
@@ -466,6 +471,9 @@ Widget appOnFakes({
       if (incomingLinks != null)
         incomingLinksProvider.overrideWithValue(incomingLinks),
       pendingInviteAtStartProvider.overrideWithValue(pendingInviteAtStart),
+      seenInviteAtStartProvider.overrideWithValue(seenInviteAtStart),
+      // No phone preferences in a test: the seen invite stays in memory.
+      seenInviteStoreProvider.overrideWithValue(MemoryInviteStore()),
       if (invitePreviews != null)
         inviteRepositoryProvider.overrideWithValue(invitePreviews),
     ],

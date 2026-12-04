@@ -71,6 +71,7 @@ Future<JoinWorld> openJoin(
   FakeLimitsRepository? limits,
   Phone phone = everydayPhone,
   double textScale = 1,
+  String? seenInvite,
 }) async {
   final world = JoinWorld();
   await pumpApp(
@@ -81,6 +82,7 @@ Future<JoinWorld> openJoin(
     limits: limits,
     phone: phone,
     textScale: textScale,
+    seenInviteAtStart: seenInvite,
   );
   expect(find.byType(JoinOrStartScreen), findsOneWidget);
   return world;

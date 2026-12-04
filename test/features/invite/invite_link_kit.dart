@@ -25,10 +25,12 @@ import 'package:rounds/features/invite/invite_providers.dart';
 import 'package:rounds/features/invite/invite_repository.dart';
 import 'package:rounds/features/invite/invite_sheet_terms.dart';
 import 'package:rounds/features/invite/pending_invite.dart';
+import 'package:rounds/features/invite/seen_invite.dart';
 import 'package:rounds/l10n/app_locale.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import '../../support/fake_apple_sign_in.dart';
+import '../../support/memory_invite_store.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_clock.dart';
@@ -115,6 +117,9 @@ class InviteWorld {
   final String? groupId;
   final Uri? terms;
   final pending = FakePendingInvite();
+
+  /// The last live invite opened on this phone (decision 16).
+  final seen = MemoryInviteStore();
   final links = FakeLinkOpener();
 
   /// Taylor's own group, for the member layouts.
@@ -187,6 +192,8 @@ Future<void> pumpInvite(
         linkOpenerProvider.overrideWithValue(world.links),
         inviteTermsPageProvider.overrideWithValue(world.terms),
         appleSignInProvider.overrideWithValue(FakeAppleSignIn()),
+        seenInviteStoreProvider.overrideWithValue(world.seen),
+        seenInviteAtStartProvider.overrideWithValue(world.seen.code),
       ],
       child: MaterialApp.router(
         theme: AppTheme.light,

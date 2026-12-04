@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +18,7 @@ import 'invite_providers.dart';
 import 'invite_repository.dart';
 import 'invite_sheet.dart';
 import 'pending_invite.dart';
+import 'seen_invite.dart';
 
 /// An invite link (Sprint 13): the group and Join (MvpInvite), the Make
 /// your account sheet over it (MvpInviteSheet), expired (MvpInviteExpired),
@@ -35,6 +38,19 @@ class InviteLinkScreen extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final stage = ref.watch(setupStageProvider);
     final preview = ref.watch(invitePreviewProvider(code));
+    // A live invite is remembered for Join or start's code field; an
+    // expired one is forgotten (decision 16).
+    ref.listen(invitePreviewProvider(code), (_, next) {
+      final seen = ref.read(seenInviteProvider.notifier);
+      switch (next.value) {
+        case InviteLive():
+          unawaited(seen.remember(code));
+        case InviteExpired() || InviteUnknown():
+          if (ref.read(seenInviteProvider) == code) unawaited(seen.forget());
+        case null:
+          break;
+      }
+    });
     final checking = stage == SetupStage.checking;
     final Widget body;
     if (stage == SetupStage.failed) {
