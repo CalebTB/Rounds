@@ -91,7 +91,6 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       case ResendOutcome.unreached:
         toasts?.show(
           AppToastMessage.problem(
-            // Sprint 13: link.
             AppLocalizations.of(context).signInSendFailed,
             onRetry: _sendNew,
           ),
@@ -176,14 +175,12 @@ class _CodeContent extends StatelessWidget {
         if (check.expired)
           SignInHeading(
             title: strings.codeExpiredTitle,
-            // Sprint 13: link.
             note: strings.codeExpiredNote(email),
             email: email,
           )
         else
           SignInHeading(
             title: strings.codeTitle,
-            // Sprint 13: link.
             note: strings.codeNote(email),
             email: email,
           ),
@@ -199,7 +196,6 @@ class _CodeContent extends StatelessWidget {
                     '${strings.codeResendIn(countdownWords(wait))}',
           checkingText: strings.codeChecking,
           errorText: check.tooManyTries
-              // Sprint 13: link.
               ? strings.signInTooManyTries
               : strings.codeWrong,
           acceptedText: strings.codeAccepted,

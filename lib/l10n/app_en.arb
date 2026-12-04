@@ -3584,7 +3584,15 @@
   },
   "welcomeContinueWithApple": "Continue with Apple",
   "@welcomeContinueWithApple": {
-    "description": "Welcome: Sign in with Apple's button, shown only once the app config switches Apple on (Sprint 4, decision 2). The words are MvpWelcome's; the build must use Apple's own button."
+    "description": "Sign in with Apple's button, on an iPhone only (decision 2): Welcome, Log in and the invite link's Make your account sheet (MvpWelcome, MvpLogin). The words are the boards'; the build uses Apple's own button."
+  },
+  "appleSignInOr": "or",
+  "@appleSignInOr": {
+    "description": "Log in: the word on the rule between Send link and Continue with Apple (MvpLogin)."
+  },
+  "appleSignInFailed": "Couldn’t sign in with Apple. Check your connection and try again.",
+  "@appleSignInFailed": {
+    "description": "Sign in with Apple: the problem toast when it didn't work, no connection included (Foundations states). Retry opens Apple's sheet again. No board draws it. Wording not yet approved."
   },
   "welcomeContinueWithGoogle": "Continue with Google",
   "@welcomeContinueWithGoogle": {
@@ -3602,37 +3610,37 @@
   "@signInTitle": {
     "description": "Sign in: the heading (MvpEmail)."
   },
-  "signInNote": "We’ll send a 6-digit code to sign you in. No password to remember.",
+  "signInNote": "We’ll send a link and a 6-digit code to sign you in. No password to remember.",
   "@signInNote": {
-    "description": "// Sprint 13: link. Sign in: the line under the heading. MvpEmail says “We’ll send a link and a 6-digit code to sign you in. No password to remember.”; until the link comes it says code only (Sprint 4, decision 1). Wording not yet approved."
+    "description": "Sign in: the line under the heading (MvpEmail, MvpInviteEmail). One email carries a link and a code (decision 1)."
   },
   "logInTitle": "Welcome back",
   "@logInTitle": {
     "description": "Log in: the heading (MvpLogin)."
   },
-  "logInNote": "Enter the email you signed up with and we’ll send a code.",
+  "logInNote": "Enter the email you signed up with and we’ll send a link and a code.",
   "@logInNote": {
-    "description": "// Sprint 13: link. Log in: the line under the heading. MvpLogin says “…and we’ll send a link and a code.”; until the link comes it says a code only (Sprint 4, decision 1). Wording not yet approved."
+    "description": "Log in: the line under the heading (MvpLogin)."
   },
   "signInEmailLabel": "Email",
   "@signInEmailLabel": {
     "description": "Sign in and Log in: the email field's label (MvpEmail)."
   },
-  "signInSendCode": "Send code",
+  "signInSendCode": "Send link",
   "@signInSendCode": {
-    "description": "// Sprint 13: link. Sign in and Log in: the main button. The boards say “Send link”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved."
+    "description": "Sign in and Log in: the main button (MvpEmail, MvpLogin). The email carries the link and the code."
   },
-  "signInSendingCode": "Sending code",
+  "signInSendingCode": "Sending link",
   "@signInSendingCode": {
-    "description": "// Sprint 13: link. Sign in and Log in: the main button while the code is being sent. No board draws it. Wording not yet approved."
+    "description": "Sign in and Log in: the main button while the email is being sent. No board draws it. Wording not yet approved."
   },
   "signInInvalidEmail": "That email is missing its ending, like .com.",
   "@signInInvalidEmail": {
     "description": "Sign in and Log in: the error under an address that can't be one (MvpEmailError)."
   },
-  "signInTooManyTries": "Too many tries. Wait a couple of minutes, then ask for a new code.",
+  "signInTooManyTries": "Too many tries. Wait a couple of minutes, then ask for a new link.",
   "@signInTooManyTries": {
-    "description": "// Sprint 13: link. Sign in, Log in and Check your email: the line when Supabase is limiting sign-in. MvpEmailLimit ends “…then ask for a new link.”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved."
+    "description": "Sign in, Log in and Check your email: the line when Supabase is limiting sign-in (MvpEmailLimit)."
   },
   "signInTryAgainIn": "Try again in {time}",
   "@signInTryAgainIn": {
@@ -3644,9 +3652,9 @@
       }
     }
   },
-  "signInSendFailed": "Couldn’t send the code. Check your connection and try again.",
+  "signInSendFailed": "Couldn’t send the link. Check your connection and try again.",
   "@signInSendFailed": {
-    "description": "// Sprint 13: link. Sign in, Log in and Check your email: the problem toast when the code couldn't be sent, no connection included (Foundations states). Retry sends it again. No board draws it. Wording not yet approved."
+    "description": "Sign in, Log in and Check your email: the problem toast when the email couldn't be sent, no connection included (Foundations states). Retry sends it again. No board draws it. Wording not yet approved."
   },
   "signInPasswordLabel": "Password",
   "@signInPasswordLabel": {
@@ -3672,9 +3680,9 @@
   "@codeTitle": {
     "description": "Check your email: the heading (MvpCode)."
   },
-  "codeNote": "We sent a 6-digit code to {email}. Type it below.",
+  "codeNote": "We sent a link and a 6-digit code to {email}. Tap the link on this phone, or type the code.",
   "@codeNote": {
-    "description": "// Sprint 13: link. Check your email: the line under the heading, the address in body-strong. MvpCode says “We sent a link and a 6-digit code to {email}. Tap the link on this phone, or type the code.”; until the link comes it names the code only (Sprint 4, decision 1). Wording not yet approved.",
+    "description": "Check your email: the line under the heading, the address in body-strong (MvpCode, MvpInviteCode).",
     "placeholders": {
       "email": {
         "type": "String",
@@ -3740,9 +3748,9 @@
   "@codeExpiredTitle": {
     "description": "Check your email: the heading once the code has run out (MvpCodeExpired)."
   },
-  "codeExpiredNote": "Codes only last a short while. We can send a fresh one to {email}.",
+  "codeExpiredNote": "Links and codes only last a short while. We can send a fresh one to {email}.",
   "@codeExpiredNote": {
-    "description": "// Sprint 13: link. Check your email: the line under the expired heading, the address in body-strong. MvpCodeExpired says “Links and codes only last a short while…”; until the link comes it says codes (Sprint 4, decision 1). Wording not yet approved.",
+    "description": "Check your email: the line under the expired heading, the address in body-strong (MvpCodeExpired).",
     "placeholders": {
       "email": {
         "type": "String",

@@ -60,6 +60,15 @@ abstract final class SignInErrors {
     return const SignInFailure(SignInProblem.other);
   }
 
+  /// A failed sign-in with another provider's token, Sign in with
+  /// Apple's: offline when Supabase couldn't be reached, other otherwise.
+  static SignInFailure forIdToken(Object error) {
+    if (error is AuthException && _isOffline(error)) {
+      return const SignInFailure(SignInProblem.offline);
+    }
+    return const SignInFailure(SignInProblem.other);
+  }
+
   static const _tooManyTries = SignInFailure(
     SignInProblem.tooManyTries,
     wait: SignInTiming.tooManyTriesWait,

@@ -90,7 +90,7 @@ abstract final class AppConfig {
   /// Which ways in the sign-in screens offer (Sprint 4, decision 2). A
   /// method stays off until it works, so nobody taps a dead button.
   static const emailSignInOn = true;
-  static const appleSignInOn = false;
+  static const appleSignInOn = true;
   static const googleSignInOn = false;
 
   /// The app's version as Settings' last line shows it ("Rounds 1.0"):

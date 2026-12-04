@@ -2339,6 +2339,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeContinueWithApple => 'Continue with Apple';
 
   @override
+  String get appleSignInOr => 'or';
+
+  @override
+  String get appleSignInFailed =>
+      'Couldn’t sign in with Apple. Check your connection and try again.';
+
+  @override
   String get welcomeContinueWithGoogle => 'Continue with Google';
 
   @override
@@ -2352,23 +2359,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInNote =>
-      'We’ll send a 6-digit code to sign you in. No password to remember.';
+      'We’ll send a link and a 6-digit code to sign you in. No password to remember.';
 
   @override
   String get logInTitle => 'Welcome back';
 
   @override
   String get logInNote =>
-      'Enter the email you signed up with and we’ll send a code.';
+      'Enter the email you signed up with and we’ll send a link and a code.';
 
   @override
   String get signInEmailLabel => 'Email';
 
   @override
-  String get signInSendCode => 'Send code';
+  String get signInSendCode => 'Send link';
 
   @override
-  String get signInSendingCode => 'Sending code';
+  String get signInSendingCode => 'Sending link';
 
   @override
   String get signInInvalidEmail =>
@@ -2376,7 +2383,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInTooManyTries =>
-      'Too many tries. Wait a couple of minutes, then ask for a new code.';
+      'Too many tries. Wait a couple of minutes, then ask for a new link.';
 
   @override
   String signInTryAgainIn(String time) {
@@ -2385,7 +2392,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInSendFailed =>
-      'Couldn’t send the code. Check your connection and try again.';
+      'Couldn’t send the link. Check your connection and try again.';
 
   @override
   String get signInPasswordLabel => 'Password';
@@ -2409,7 +2416,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String codeNote(String email) {
-    return 'We sent a 6-digit code to $email. Type it below.';
+    return 'We sent a link and a 6-digit code to $email. Tap the link on this phone, or type the code.';
   }
 
   @override
@@ -2458,7 +2465,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String codeExpiredNote(String email) {
-    return 'Codes only last a short while. We can send a fresh one to $email.';
+    return 'Links and codes only last a short while. We can send a fresh one to $email.';
   }
 
   @override

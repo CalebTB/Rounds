@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../clock/clock.dart';
+import '../config/app_config.dart';
 import 'code_sends.dart';
 import 'email_address.dart';
 import 'email_code_sign_in.dart';
@@ -8,9 +9,9 @@ import 'sign_in_errors.dart';
 import 'sign_in_failure.dart';
 import 'supabase_auth_base.dart';
 
-/// The real sign-in, in every build (decision 11): a 6-digit code emailed
-/// by Supabase Auth, and a password for Apple's reviewer alone (decision
-/// 10).
+/// The real sign-in, in every build (decision 11): one email from Supabase
+/// Auth with a link and a 6-digit code, either of which signs in, and a
+/// password for Apple's reviewer alone (decision 10).
 class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
   EmailCodeAuth(super.client, {required Clock clock, String reviewerEmail = ''})
     : _sends = CodeSends(clock),
@@ -32,13 +33,15 @@ class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
       throw SignInFailure(SignInProblem.resendTooSoon, wait: wait);
     }
     try {
-      // Sprint 13 (decision 1): the link in the email. Pass
-      // `emailRedirectTo:` the app's sign-in link here, and turn the link
-      // back on in the email's template. `supabase_flutter` already opens
-      // a session from a link the app is opened with (`detectSessionInUri`,
-      // its `getSessionFromUrl`, which runs `exchangeCodeForSession` with
-      // the PKCE verifier this call stores), so the code path is unchanged.
-      await client.signInWithOtp(email: address, shouldCreateUser: true);
+      // One email carries a link and the code (decision 1). The link comes
+      // back to [AppConfig.emailRedirect]; `supabase_flutter` hears it
+      // (`detectSessionInUri`) and exchanges its `code` for a session with
+      // the PKCE verifier this call stores, so it must be the same phone.
+      await client.signInWithOtp(
+        email: address,
+        shouldCreateUser: true,
+        emailRedirectTo: AppConfig.emailRedirect,
+      );
     } catch (error) {
       throw SignInErrors.forSend(error);
     }

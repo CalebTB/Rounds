@@ -44,6 +44,7 @@ import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
+import 'fake_apple_sign_in.dart';
 import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
 import 'fake_polls_repository.dart';
@@ -140,7 +141,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
 /// (`FakeYouRepository`, everyone as the default crew has them; Sprint
 /// 11). The sign-in screens send and check codes through
-/// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
+/// [emailSignIn] (`FakeEmailCodeSignIn`), sign in with Apple through
+/// [appleSignIn] (`FakeAppleSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
 /// the app config's.
@@ -168,6 +170,7 @@ Future<void> pumpApp(
   required FakeAuth auth,
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
+  FakeAppleSignIn? appleSignIn,
   FakeMailAppOpener? mail,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
@@ -219,6 +222,7 @@ Future<void> pumpApp(
       auth: auth,
       signInAs: signInAs,
       emailSignIn: emailSignIn,
+      appleSignIn: appleSignIn,
       mail: mail,
       signInAsOffered: signInAsOffered,
       signInMethods: signInMethods,
@@ -288,6 +292,7 @@ Widget appOnFakes({
   required FakeAuth auth,
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
+  FakeAppleSignIn? appleSignIn,
   FakeMailAppOpener? mail,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
@@ -354,6 +359,7 @@ Widget appOnFakes({
       emailCodeSignInProvider.overrideWithValue(
         emailSignIn ?? FakeEmailCodeSignIn(),
       ),
+      appleSignInProvider.overrideWithValue(appleSignIn ?? FakeAppleSignIn()),
       mailAppOpenerProvider.overrideWithValue(mail ?? FakeMailAppOpener()),
       if (signInMethods != null)
         signInMethodsProvider.overrideWithValue(signInMethods),

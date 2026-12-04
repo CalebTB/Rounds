@@ -1,15 +1,18 @@
-/// Signing in by an emailed 6-digit code: what the Sign in and Check your
-/// email screens call. Who is signed in, and signing out, stay with
+/// Signing in by email: what the Sign in and Check your email screens
+/// call. Who is signed in, and signing out, stay with
 /// `AuthService`; a sign-in that lands reaches the app through its
 /// `changes`, so the router moves on by itself.
 ///
 /// Every method throws a `SignInFailure` when it doesn't work.
 ///
-/// Sprint 13 adds the link in the email (decision 1): Supabase opens the
-/// app with it, and `supabase_flutter` signs in from it by itself. Nothing
-/// here changes but the email's words and the address the link goes to.
+/// The email carries a link beside the code (decision 1). Tapped on the
+/// same phone, it opens the app at `AppConfig.emailRedirect` and
+/// `supabase_flutter` signs in from it by itself; the session reaches the
+/// router through `AuthService.changes`, so Check your email moves on
+/// without a code typed.
 abstract interface class EmailCodeSignIn {
-  /// Emails a 6-digit code to [email], making the account if it's new.
+  /// Emails a link and a 6-digit code to [email], making the account if
+  /// it's new.
   ///
   /// Throws a `SignInFailure`: invalidEmail, resendTooSoon (with its wait),
   /// tooManyTries (with its wait), offline or other.
