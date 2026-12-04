@@ -3,12 +3,12 @@
      Auth then sends this one, not magic_link, the first time an address
      asks for a code. With it off, as on the local stack, every code is
      sent with magic_link (Sprint 4).
-     The code alone: the link in the email is Sprint 13's (Sprint 4 note,
-     decision 1). Sprint 13 adds the link below the code, from
-     .ConfirmationURL, and brings back the boards' words. This is a Go
-     template comment, so none of it is sent. */}}
+     Sprint 13 adds the link below the code, from .ConfirmationURL, which
+     signs in the phone it is tapped on and sends it to the redirect the app
+     asked for (rounds://auth). The code still works on its own. This is a
+     Go template comment, so none of it is sent. */}}
 <h2>Your Rounds code</h2>
-<p>Type this code in Rounds to finish signing up:</p>
+<p>Tap the link on this phone, or type the code.</p>
 <p style="font-size: 28px; font-weight: 600; letter-spacing: 4px;">{{ .Token }}</p>
-<!-- Sprint 13: the sign-in link goes here. -->
+<p><a href="{{ .ConfirmationURL }}">Finish signing up</a></p>
 <p>It works for 10 minutes. If you didn't ask for it, you can ignore this email.</p>

@@ -175,7 +175,7 @@ select results_eq(
             ('create_poll'::name), ('delete_account'::name), ('delete_expense'::name), ('delete_message'::name),
             ('draw_secret_santa'::name), ('expense_people'::name),
             ('forget_device'::name), ('group_invite'::name), ('inbox_seen_at'::name),
-            ('is_group_member'::name), ('is_group_owner'::name), ('join_group'::name),
+            ('invite_preview'::name), ('is_group_member'::name), ('is_group_owner'::name), ('join_group'::name),
             ('leave_group'::name), ('make_notification_prefs'::name), ('mark_chat_read'::name),
             ('mark_inbox_seen'::name), ('mark_paid'::name), ('money_activity'::name),
             ('money_balances'::name), ('my_birth_year'::name), ('my_calendar_feed'::name),
@@ -192,7 +192,7 @@ select results_eq(
             ('tell_names_drawn'::name), ('transfer_ownership'::name), ('unclaim_slot'::name), ('undo_mark_paid'::name),
             ('update_expense'::name), ('vote_on_poll'::name),
             ('wake_send_push'::name) $$,
-  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, Sprint 8''s two helpers and seven server functions, Sprint 9''s five chat functions and its system-line trigger, and Sprint 10''s seven money functions, four money reads and its event delete guard, Sprint 11''s nine You functions and its deleted-account guard, and Sprint 12''s four bring list functions and its two bring list triggers are security definer'
+  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, Sprint 8''s two helpers and seven server functions, Sprint 9''s five chat functions and its system-line trigger, and Sprint 10''s seven money functions, four money reads and its event delete guard, Sprint 11''s nine You functions and its deleted-account guard, Sprint 12''s four bring list functions and its two bring list triggers, and Sprint 13''s invite_preview are security definer'
 );
 select is(
   (select count(*)::int from pg_proc
