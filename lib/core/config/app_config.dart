@@ -107,6 +107,18 @@ abstract final class AppConfig {
   static Uri? get termsPage =>
       webBase.isEmpty ? null : Uri.parse('$webBase/terms');
 
+  /// The app's own link scheme (Sprint 13, decision 5): `rounds://join/<code>`
+  /// opens an invite and `rounds://auth` is the email link's way back,
+  /// until the domain is set. iOS's Info.plist and Android's manifest
+  /// register the same word.
+  static const linkScheme = 'rounds';
+
+  /// Where the sign-in email's link sends the person back to the app: the
+  /// domain's `/auth` once it is set, the app's own scheme until then. The
+  /// Supabase project lists both among its redirect addresses.
+  static String get emailRedirect =>
+      webBase.isEmpty ? '$linkScheme://auth' : '$webBase/auth';
+
   /// Where the calendar feed's links point: `<base>/<token>.ics`.
   static String get calendarFeedBase =>
       webBase.isEmpty ? '$supabaseUrl/functions/v1/ics' : '$webBase/ics';

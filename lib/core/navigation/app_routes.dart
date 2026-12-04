@@ -334,4 +334,56 @@ abstract final class AppRoutes {
 
   /// [owedOn]'s path under a tab, for the router.
   static const owedPattern = '$owedSegment/:$personIdParameter';
+
+  /// An invite link (Sprint 13, MvpInvite and its states): what
+  /// `rounds://join/<code>` and `<domain>/join/<code>` open. Open signed in
+  /// or out, and outside the tabs; the setup gate lets it be until Join is
+  /// tapped.
+  static String inviteLink(String code) => '$inviteLinkRoot/$code';
+
+  /// The part of [inviteLink] before the code, for the router and
+  /// [isInviteLink].
+  static const inviteLinkRoot = '/invite';
+
+  /// [inviteLink]'s path, for the router.
+  static const inviteLinkPattern = '$inviteLinkRoot/:$inviteCodeParameter';
+
+  /// The name of the code in [inviteLinkPattern].
+  static const inviteCodeParameter = 'code';
+
+  /// "What's your email?" (MvpInviteEmail), pushed over an invite link by
+  /// the Make your account sheet's Continue with email. A place before
+  /// sign-in.
+  static String inviteLinkEmail(String code) =>
+      '${inviteLink(code)}/$inviteEmailSegment';
+
+  /// The part of [inviteLinkEmail] after the code.
+  static const inviteEmailSegment = 'email';
+
+  /// Check your email (MvpInviteCode), pushed over [inviteLinkEmail] by
+  /// Send link, with `CodeSent.query` like [signInCode]. A place before
+  /// sign-in.
+  static String inviteLinkCode(String code) =>
+      '${inviteLinkEmail(code)}/$codeSegment';
+
+  /// Whether [location] is an invite link itself, not what is pushed over
+  /// it.
+  static bool isInviteLink(String location) {
+    final parts = Uri.parse(location).pathSegments;
+    return parts.length == 2 && '/${parts.first}' == inviteLinkRoot;
+  }
+
+  /// Whether [location] is one of the sign-in screens pushed over an invite
+  /// link.
+  static bool isInviteSignIn(String location) {
+    final parts = Uri.parse(location).pathSegments;
+    return parts.length > 2 &&
+        '/${parts.first}' == inviteLinkRoot &&
+        parts[2] == inviteEmailSegment;
+  }
+
+  /// Where someone who tapped Join on an invite waits while it is used
+  /// (Sprint 13): the setup gate sends them here once they have a profile
+  /// and no group. Outside the tabs; no board, so it looks like [setup].
+  static const inviteJoining = '/joining';
 }
