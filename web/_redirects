@@ -1,0 +1,4 @@
+# Cloudflare Pages (Sprint 13): every invite link shows the one invite page,
+# keeping /join/<CODE> in the address bar. The target is /join/, not
+# /join/index.html, because Pages redirects index.html to its folder.
+/join/*  /join/  200

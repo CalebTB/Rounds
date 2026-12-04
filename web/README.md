@@ -35,7 +35,7 @@ To try the invite page without a host, open `web/join/index.html?code=ABCDEF` in
 ### Hosting
 
 - `/.well-known/apple-app-site-association` is served as `application/json`, over https, with no redirect (not from `www.` to the bare domain or back). The same for `assetlinks.json`.
-- `/join/*` is rewritten (not redirected) to `join/index.html`, so the address bar keeps the code. On Netlify: `/join/*  /join/index.html  200` in `_redirects`. On Vercel: a rewrite from `/join/:code` to `/join/index.html`. On Cloudflare Pages: `/join/*  /join/index.html  200` in `_redirects`.
+- `/join/*` is rewritten (not redirected) to `join/index.html`, so the address bar keeps the code. On Netlify: `/join/*  /join/index.html  200` in `_redirects`. On Vercel: a rewrite from `/join/:code` to `/join/index.html`. On Cloudflare Pages, `web/_redirects` and `web/_headers` already do both (the target there is `/join/`, as Pages redirects `index.html` to its folder).
 
 ### In the app, once the domain exists
 
