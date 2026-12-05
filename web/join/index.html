@@ -217,7 +217,14 @@
   // the Android half comes back with the Play listing.
   function orderStoreButtons() {
     var ios = el('ios');
-    ios.href = APP_STORE_URL;
+    // Until the App Store link is filled in, there is nowhere to send the
+    // button: a placeholder would read as a relative address, /join/<it>,
+    // and open a "bad code" page. So it stays hidden until then.
+    if (APP_STORE_URL.indexOf('https://') === 0) {
+      ios.href = APP_STORE_URL;
+    } else {
+      ios.hidden = true;
+    }
     // var ua = navigator.userAgent || '';
     // var isAndroid = /Android/i.test(ua);
     // var android = el('android');

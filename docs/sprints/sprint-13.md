@@ -98,6 +98,7 @@ Made while building, each for Caleb to keep or change:
 - **Local-stack files trip over each other when run together:** one leaves the test people unable to sign in for the next. Each passes alone on a clean database, apart from the two above. A per-file reset in the runner, or each file cleaning up after itself, would fix it.
 - **The next `supabase start` fails** until the CLI's pinned PostgREST image (`supabase/.temp/rest-version`, v17.1) is published or the pin is moved aside.
 - **On a 320-wide phone the QR shrinks with its card.** Whether a camera still reads it there is a phone step.
+- **Found on Dec 5, fixed after the merge:** the web page's "Get Rounds for iPhone" still held the `APP_STORE_URL` placeholder. A browser read it as a relative address, so the button opened `/join/APP_STORE_URL`, a "bad code" page. The button now stays hidden until a real `https://` App Store link is filled in (`sprint-13/web-store-link`).
 - **The member screen's group mark** shows the group's photo once the crew loads, so it may pop in over the letter tile.
 
 ## Done-when checks
