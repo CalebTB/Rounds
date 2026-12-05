@@ -1,6 +1,6 @@
 # Rounds MVP screen plan and build notes
 
-> Mirror of the claude.ai doc "Rounds MVP Screen Plan" (revision 157, copied Nov 27, 2026).
+> Mirror of the claude.ai doc "Rounds MVP Screen Plan" (revision 161, copied Dec 5, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 >
 > Board names here are the canvas names. `design/INDEX.md` maps each screen to its file in this repo.
@@ -54,7 +54,7 @@ Ten screens, covering login, profiles and joining the group. The spec's bar appl
 
 | Screen | Start from | For the MVP | Status |
 | --- | --- | --- | --- |
-| Launch | Motion 1 and 2 | Nothing new to draw; the first and last frames carry over | Final |
+| Launch | Motion 1, Motion 25 and Motion 26 | Changed Dec 5: the mark spins while the app loads, then connects. Motion 25 replaces Motion 2. Motion 26 is the quick load-in on coming back | Final |
 | Welcome | Onboarding 1 | Three buttons: Continue with email, Continue with Apple, Log in | Final |
 | Sign in | Onboarding 2 | Email entry; invalid email and too-many-tries states | Final |
 | Check your email | Onboarding 2, Motion 4 | Tap the link or type the 6-digit code from the same email; waiting, wrong code, expired, resend | Final |
@@ -332,6 +332,8 @@ The Motion page is laid out in four parts: Foundations, Everywhere (movement tha
 
 Where it stands on Nov 27: every motion is approved, Drawing names (Motion 24) included. The motion pass is done and nothing is left to draw.
 
+Changed Dec 5, the launch: Motion 1 now opens with the mark spinning while the app loads, then connecting. Motion 25 · Starting up replaces Motion 2 on a cold start. Motion 26 · Quick load-in is new, for coming back after a minute or more. Motion 25 is approved, and Motion 26 is approved for now. Motion 2 stays on the canvas under "Not in the MVP, or replaced". Sprint 14 builds all three.
+
 | Where | What moves | Covered by | Status |
 | --- | --- | --- | --- |
 | Everywhere | A button, card or tile being pressed | Motion 11 · Press feedback | Covered |
@@ -348,7 +350,7 @@ Where it stands on Nov 27: every motion is approved, Drawing names (Motion 24) i
 | Everywhere | A toast arriving and leaving | Motion 12 · Hide + undo (its toast) | Covered |
 | Everywhere | Something new landing in a list or grid; something removed folding away | Motion 15 · Add to a list, Motion 12 · Hide + undo | Covered |
 | Everywhere | Date, time, photo and share screens; the keyboard; the bubble on a chat message | The phone's own movement | Phone's own |
-| Getting in | Launch to Welcome, and to Home on a cold start | Motion 1, Motion 2 | Covered |
+| Getting in | Launch to Welcome, to Home on a cold start, and back from the background | Motion 1, Motion 25, Motion 26 | Covered |
 | Getting in | Typing the sign-in code; a wrong code | Motion 4 | Covered |
 | Getting in | A photo uploading (profile, group) | Motion 15 · Photo upload | Covered |
 | Getting in | Landing on Home for the first time after joining | Motion 23 · First arrival on Home | Covered |
@@ -393,6 +395,9 @@ Each goes the same way as a screen: I show where it stands, you give the directi
 - Every motion is built from the easing and duration tokens only: press 90, fast 200, base 450, slow 700, stagger 60 ms. Where an older board quotes another number, build it with the nearest token. Decided Nov 27.
 - Text never changes size as part of a motion. Words fade or rise in at full size.
 - With Reduce Motion on, anything that moves or scales becomes a fast crossfade.
+- The launch spin (Motions 1, 25 and 26) turns once per loader duration, 900 ms, for as long as the app is loading. It never stops short of one full turn, and never runs past the 10 seconds the cover waits. The circles connect only once the app is ready. Decided Dec 5.
+- Motion 25 opens onto Home with the tab bar sliding up and the cards rising in one by one. Opened from a push or a link, it opens onto that screen. Its board is drawn over the v2 Home with the group selector and five tabs; the MVP lands on today's Home, with its wordmark and four tabs. Decided Dec 5.
+- Motion 26 plays only after a minute or more in the background, and not when a push or a link brought you back. The plum and the logo go up as the app leaves the screen, so Rounds shows as a plum logo card in the app switcher. Under a minute the plum lifts with the fast crossfade. The minute is one value in the app config. Decided Dec 5.
 
 **On the Motion page but not in the MVP**
 
@@ -404,6 +409,7 @@ These stay on the canvas and are not built.
 - Motion 12 · Long-press menu: the only menu is the bubble on a chat message, and the phone draws that.
 - Motion 13 · Happening now, Seen + typing and Swipe actions, and Motion 15 · Countdown: the MVP has no live-event state, read receipts, typing dots or swipe actions.
 - Motion 15 · Dark mode: the app follows the phone, so there is no switch to spread from.
+- Motion 2 · Launch → Home: replaced by Motion 25 on Dec 5.
 
 ## Next: sprint order
 

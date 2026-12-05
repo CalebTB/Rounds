@@ -235,8 +235,16 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 
 | Motion | Board | Note |
 | --- | --- | --- |
-| Motion 1 · Launch → Welcome (first open) | `design/motion/MotionLaunch.dc.html` |  |
-| Motion 2 · Launch → Home (cold start only) | `design/motion/MotionReturn.dc.html` |  |
+| Motion 1 · Launch → Welcome (first open) | `design/motion/MotionLaunch.dc.html` | Sprint 13 built it. Sprint 14 rebuilds the opening: the mark spins while the app loads, then connects. |
+| Motion 2 · Launch → Home (replaced by Motion 25) | `design/motion/MotionReturn.dc.html` | Replaced by Motion 25 on Dec 5 and not built any more. The board stays until the code that points at it is removed. |
+
+## Sprint 14 · Dark mode
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 1 · Launch → Welcome (first open) | `design/motion/MotionLaunch.dc.html` | Sprint 13 built it. Sprint 14 rebuilds the opening: the mark spins while the app loads, then connects. |
+| Motion 25 · Starting up (cold start) | `design/motion/MotionStart.dc.html` | Replaces Motion 2. The board is drawn over the v2 Home, with the group selector and five tabs. Build onto today's Home. |
+| Motion 26 · Quick load-in (coming back) | `design/motion/MotionResume.dc.html` | Plays after a minute or more in the background. The board is drawn over the v2 Home, with the group selector and five tabs. Build onto today's Home. |
 
 ## Sprint 15 · Release
 

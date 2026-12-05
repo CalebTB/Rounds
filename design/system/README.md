@@ -78,7 +78,7 @@ Write the way a friend texts: short, plain and specific.
 - Three curves: `ease-pop` for things that arrive or confirm, `ease-glide` for things that travel, `ease-settle` for content rising into place. Three speeds: `duration-fast`, `duration-base`, `duration-slow`; slow is for brand moments only.
 - Everything tappable presses to 0.95 scale in `duration-press`.
 - Lists rise in with a `duration-stagger` delay between items.
-- The launch animation plays on a cold start only and can't be skipped. Everything else can be interrupted.
+- The launch animation plays on a cold start and can't be skipped. Coming back after a minute or more in the background plays the quick load-in, a short version of it. Everything else can be interrupted.
 - With Reduce Motion on, replace movement with a crossfade.
 
 ## Icons

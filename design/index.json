@@ -744,16 +744,19 @@
    "title": "Launch → Welcome (first open)",
    "file": "design/motion/MotionLaunch.dc.html",
    "sprints": [
-    13
-   ]
+    13,
+    14
+   ],
+   "note": "Sprint 13 built it. Sprint 14 rebuilds the opening: the mark spins while the app loads, then connects."
   },
   {
    "number": 2,
-   "title": "Launch → Home (cold start only)",
+   "title": "Launch → Home (replaced by Motion 25)",
    "file": "design/motion/MotionReturn.dc.html",
    "sprints": [
     13
-   ]
+   ],
+   "note": "Replaced by Motion 25 on Dec 5 and not built any more. The board stays until the code that points at it is removed."
   },
   {
    "number": 3,
@@ -912,6 +915,24 @@
    "sprints": [
     3
    ]
+  },
+  {
+   "number": 25,
+   "title": "Starting up (cold start)",
+   "file": "design/motion/MotionStart.dc.html",
+   "sprints": [
+    14
+   ],
+   "note": "Replaces Motion 2. The board is drawn over the v2 Home, with the group selector and five tabs. Build onto today's Home."
+  },
+  {
+   "number": 26,
+   "title": "Quick load-in (coming back)",
+   "file": "design/motion/MotionResume.dc.html",
+   "sprints": [
+    14
+   ],
+   "note": "Plays after a minute or more in the background. The board is drawn over the v2 Home, with the group selector and five tabs. Build onto today's Home."
   }
  ],
  "dark_only": [

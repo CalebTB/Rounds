@@ -15,8 +15,12 @@ a{color:#2A1745}a:hover{color:#5B4A72}
 button{font-family:inherit}
 .sp1{--s:1}.sp2{--s:2}.sp4{--s:4}
 .fb{transform-box:fill-box;transform-origin:center}
-@keyframes lInL{from{transform:translateX(-44px) scale(.6);opacity:0}to{transform:none;opacity:1}}
-@keyframes lInR{from{transform:translateX(44px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.vb{transform-box:view-box;transform-origin:center}
+@keyframes lTurn{to{transform:rotate(360deg)}}
+@keyframes lAppL{from{transform:translateX(-24px) scale(0)}to{transform:translateX(-24px) scale(.55)}}
+@keyframes lAppR{from{transform:translateX(24px) scale(0)}to{transform:translateX(24px) scale(.55)}}
+@keyframes lJoinL{from{transform:translateX(-24px) scale(.55)}to{transform:none}}
+@keyframes lJoinR{from{transform:translateX(24px) scale(.55)}to{transform:none}}
 @keyframes lPop{0%{transform:scale(0)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes lSquash{0%{transform:scale(1)}35%{transform:scale(.92)}70%{transform:scale(1.04)}100%{transform:scale(1)}}
 @keyframes lRing{0%{transform:scale(.6);opacity:0}8%{opacity:.6}100%{transform:scale(3.4);opacity:0}}
@@ -24,16 +28,20 @@ button{font-family:inherit}
 @keyframes lLift{from{transform:translateY(151px)}to{transform:none}}
 @keyframes lRise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes lHead{from{left:0%}to{left:100%}}
-.l-cl{animation:lInL calc(550ms*var(--s)) cubic-bezier(.34,1.56,.64,1) calc(100ms*var(--s)) both}
-.l-cr{animation:lInR calc(550ms*var(--s)) cubic-bezier(.34,1.56,.64,1) calc(100ms*var(--s)) both}
-.l-lens{animation:lPop calc(350ms*var(--s)) cubic-bezier(.34,1.56,.64,1) calc(600ms*var(--s)) both}
-.l-squash{animation:lSquash calc(450ms*var(--s)) ease-in-out calc(850ms*var(--s)) both}
-.l-ring1{opacity:0;animation:lRing calc(1100ms*var(--s)) cubic-bezier(.2,.8,.2,1) calc(850ms*var(--s)) both}
-.l-ring2{opacity:0;animation:lRing calc(1100ms*var(--s)) cubic-bezier(.2,.8,.2,1) calc(1000ms*var(--s)) both}
+/* While loading: one turn per 900ms (the loader duration). In the app this repeats until loading is done; here it runs twice. */
+.l-spin{animation:lTurn calc(900ms*var(--s)) linear 0s 2 both}
+/* Loading done: one last turn that eases to a stop while the circles come together. */
+.l-rest{animation:lTurn calc(450ms*var(--s)) cubic-bezier(.2,.8,.2,1) calc(1800ms*var(--s)) both}
+.l-cl{animation:lAppL calc(200ms*var(--s)) cubic-bezier(.34,1.56,.64,1) 0s both, lJoinL calc(450ms*var(--s)) cubic-bezier(.65,0,.35,1) calc(1800ms*var(--s)) forwards}
+.l-cr{animation:lAppR calc(200ms*var(--s)) cubic-bezier(.34,1.56,.64,1) 0s both, lJoinR calc(450ms*var(--s)) cubic-bezier(.65,0,.35,1) calc(1800ms*var(--s)) forwards}
+.l-lens{animation:lPop calc(350ms*var(--s)) cubic-bezier(.34,1.56,.64,1) calc(2200ms*var(--s)) both}
+.l-squash{animation:lSquash calc(450ms*var(--s)) ease-in-out calc(2450ms*var(--s)) both}
+.l-ring1{opacity:0;animation:lRing calc(1100ms*var(--s)) cubic-bezier(.2,.8,.2,1) calc(2450ms*var(--s)) both}
+.l-ring2{opacity:0;animation:lRing calc(1100ms*var(--s)) cubic-bezier(.2,.8,.2,1) calc(2600ms*var(--s)) both}
 .l-let{display:inline-block;animation-name:lLetter;animation-duration:calc(450ms*var(--s));animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
-.l-hero{animation:lLift calc(700ms*var(--s)) cubic-bezier(.65,0,.35,1) calc(2100ms*var(--s)) both}
+.l-hero{animation:lLift calc(700ms*var(--s)) cubic-bezier(.65,0,.35,1) calc(3700ms*var(--s)) both}
 .l-up{animation-name:lRise;animation-duration:calc(500ms*var(--s));animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
-.l-head{animation:lHead calc(3300ms*var(--s)) linear 0s both}
+.l-head{animation:lHead calc(4900ms*var(--s)) linear 0s both}
 </style>
 </helmet>
 <div class="{{speedClass}}" style="width: 780px; height: 844px; display: flex; background: #F6F1FB; color: #2A1745; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif">
@@ -46,28 +54,30 @@ button{font-family:inherit}
           <span class="l-ring1" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #CDBFE3"></span>
           <span class="l-ring2" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #FF6B4A"></span>
           <svg class="l-squash" width="168" height="168" viewBox="0 0 120 120" role="img" aria-label="Rounds logo" style="position: relative; display: block; overflow: visible">
+            <g class="vb l-spin"><g class="vb l-rest">
             <g class="fb l-cl"><circle cx="46" cy="60" r="34" fill="#FFFFFF"></circle></g>
             <g class="fb l-cr"><circle cx="74" cy="60" r="34" fill="#FF6B4A"></circle></g>
+            </g></g>
             <g class="fb l-lens"><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" fill="#2A1745"></path></g>
           </svg>
         </div>
         <div aria-label="rounds" style="display: flex; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">
-          <span class="l-let" style="animation-delay: calc(1050ms * var(--s))">r</span>
-          <span class="l-let" style="animation-delay: calc(1100ms * var(--s))">o</span>
-          <span class="l-let" style="animation-delay: calc(1150ms * var(--s))">u</span>
-          <span class="l-let" style="animation-delay: calc(1200ms * var(--s))">n</span>
-          <span class="l-let" style="animation-delay: calc(1250ms * var(--s))">d</span>
-          <span class="l-let" style="animation-delay: calc(1300ms * var(--s))">s</span>
+          <span class="l-let" style="animation-delay: calc(2650ms * var(--s))">r</span>
+          <span class="l-let" style="animation-delay: calc(2700ms * var(--s))">o</span>
+          <span class="l-let" style="animation-delay: calc(2750ms * var(--s))">u</span>
+          <span class="l-let" style="animation-delay: calc(2800ms * var(--s))">n</span>
+          <span class="l-let" style="animation-delay: calc(2850ms * var(--s))">d</span>
+          <span class="l-let" style="animation-delay: calc(2900ms * var(--s))">s</span>
         </div>
       </div>
 
-      <p class="l-up" style="position: absolute; top: 410px; left: 0; right: 0; margin: 0 auto; max-width: 280px; text-align: center; font-size: 18px; line-height: 1.45; color: #CDBFE3; animation-delay: calc(2450ms * var(--s))">Plans, birthdays and who owes who, for your whole crew in one place.</p>
+      <p class="l-up" style="position: absolute; top: 410px; left: 0; right: 0; margin: 0 auto; max-width: 280px; text-align: center; font-size: 18px; line-height: 1.45; color: #CDBFE3; animation-delay: calc(4050ms * var(--s))">Plans, birthdays and who owes who, for your whole crew in one place.</p>
 
       <div style="position: absolute; left: 24px; right: 24px; bottom: 40px; display: flex; flex-direction: column; gap: 10px">
-        <a href="OnbPhone.dc.html" class="l-up" style="height: 54px; border-radius: 16px; background: #FF6B4A; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none; animation-delay: calc(2600ms * var(--s))">Get started</a>
-        <a href="OnbPhone.dc.html" class="l-up" style="height: 54px; border-radius: 16px; background: #FFFFFF; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none; animation-delay: calc(2700ms * var(--s))">Continue with Apple</a>
-        <a href="OnbPhone.dc.html" class="l-up" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none; color: #CDBFE3; animation-delay: calc(2800ms * var(--s))">I already have an account</a>
-        <p class="l-up" style="margin: 4px 0 0; text-align: center; font-size: 12px; line-height: 1.4; color: #A99EBC; animation-delay: calc(2850ms * var(--s))">By continuing you agree to the Terms and Privacy Policy.</p>
+        <a href="OnbPhone.dc.html" class="l-up" style="height: 54px; border-radius: 16px; background: #FF6B4A; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700; text-decoration: none; animation-delay: calc(4200ms * var(--s))">Get started</a>
+        <a href="OnbPhone.dc.html" class="l-up" style="height: 54px; border-radius: 16px; background: #FFFFFF; color: #2A1745; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none; animation-delay: calc(4300ms * var(--s))">Continue with Apple</a>
+        <a href="OnbPhone.dc.html" class="l-up" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none; color: #CDBFE3; animation-delay: calc(4400ms * var(--s))">I already have an account</a>
+        <p class="l-up" style="margin: 4px 0 0; text-align: center; font-size: 12px; line-height: 1.4; color: #A99EBC; animation-delay: calc(4450ms * var(--s))">By continuing you agree to the Terms and Privacy Policy.</p>
       </div>
 
     </sc-if>
@@ -76,7 +86,7 @@ button{font-family:inherit}
   <div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 54px 30px 34px; display: flex; flex-direction: column">
     <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5B4A72">Motion 1 · First launch</span>
     <h1 style="margin: 6px 0 8px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15">Launch → Welcome</h1>
-    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B4A72">Two circles meet, the overlap pops open and the name rises in. Then the logo lifts out of the way and Welcome builds in underneath it.</p>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5B4A72">Two circles spin while the app loads, then connect. The overlap pops open and the name rises in. Then the logo lifts out of the way and Welcome builds in underneath it.</p>
 
     <div style="margin-top: 20px; display: flex; align-items: center; gap: 10px">
       <button type="button" onClick="{{replay}}" style="height: 40px; padding: 0 16px; border-radius: 20px; border: none; background: #2A1745; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; cursor: pointer">
@@ -109,9 +119,10 @@ button{font-family:inherit}
       </div>
       <div style="position: relative; height: 18px; margin: 6px 0 0 126px; font-size: 11px; font-weight: 600; color: #8A7CA0">
         <span style="position: absolute; left: 0%">0s</span>
-        <span style="position: absolute; left: 30.3%; transform: translateX(-50%)">1s</span>
-        <span style="position: absolute; left: 60.6%; transform: translateX(-50%)">2s</span>
-        <span style="position: absolute; left: 90.9%; transform: translateX(-50%)">3s</span>
+        <span style="position: absolute; left: 20.41%; transform: translateX(-50%)">1s</span>
+        <span style="position: absolute; left: 40.82%; transform: translateX(-50%)">2s</span>
+        <span style="position: absolute; left: 61.22%; transform: translateX(-50%)">3s</span>
+        <span style="position: absolute; left: 81.63%; transform: translateX(-50%)">4s</span>
       </div>
     </div>
 
@@ -135,7 +146,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     var self = this;
-    var T = 3300;
+    var T = 4900;
     var sp = this.state.speed;
     function restart(next) {
       var u = { playing: false };
@@ -144,19 +155,19 @@ class Component extends DCLogic {
       setTimeout(function () { self.setState({ playing: true }); }, 60);
     }
     var segs = [
-      { label: 'Circles meet', start: 100, dur: 550, color: '#FF6B4A' },
-      { label: 'Overlap pops', start: 600, dur: 350, color: '#FF6B4A' },
-      { label: 'Squash + ripple', start: 850, dur: 1250, color: '#FFB000' },
-      { label: 'Name rises in', start: 1050, dur: 700, color: '#00B3A4' },
-      { label: 'Logo lifts', start: 2100, dur: 700, color: '#2A1745' },
-      { label: 'Tagline', start: 2450, dur: 500, color: '#5B4A72' },
-      { label: 'Buttons', start: 2600, dur: 750, color: '#5B4A72' }
+      { label: 'Spin while loading', start: 0, dur: 1800, color: '#CDBFE3' },
+      { label: 'Circles connect', start: 1800, dur: 450, color: '#FF6B4A' },
+      { label: 'Overlap pops', start: 2200, dur: 350, color: '#FF6B4A' },
+      { label: 'Squash + ripple', start: 2450, dur: 1250, color: '#FFB000' },
+      { label: 'Name rises in', start: 2650, dur: 700, color: '#00B3A4' },
+      { label: 'Logo lifts', start: 3700, dur: 700, color: '#2A1745' },
+      { label: 'Tagline + buttons', start: 4050, dur: 900, color: '#5B4A72' }
     ];
     var notes = [
       'Frame 0 is plain plum, the same as the static iOS launch screen, so the jump from the system screen into the app is invisible.',
-      'It can’t be skipped: the full sequence always plays while the app loads in. This is the only animation in the app that can’t be interrupted.',
+      'The circles spin for as long as loading takes, at least one turn, then connect. Here they spin twice as a stand-in. It can’t be skipped: this is the only animation in the app that can’t be interrupted.',
       'With Reduce Motion on, nothing moves: the logo and Welcome crossfade in over 300 ms.',
-      'Only plays on first launch. After that, cold starts use the shorter Launch → Home.'
+      'Only plays on first launch. After that, cold starts use Motion 25 · Starting up, which begins with the same spin.'
     ];
     var dots = ['#FF6B4A', '#FFB000', '#00B3A4', '#2A1745'];
     return {

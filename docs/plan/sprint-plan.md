@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 48, copied Nov 29, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 50, copied Dec 5, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -559,7 +559,7 @@ The last feature sprint, as you asked. Typed codes carry sign-in and invites unt
 
 **Tables:** no new ones.
 
-**Motions:** Motion 1 (launch to Welcome) and Motion 2 (launch to Home).
+**Motions:** Motion 1 (launch to Welcome) and Motion 2 (launch to Home). Motion 25 replaces Motion 2 in Sprint 14.
 
 **Not yet:** Sign in with Google, unless you say otherwise. It has no board.
 
@@ -574,6 +574,8 @@ The last feature sprint, as you asked. Typed codes carry sign-in and invites unt
 
 ### Sprint 14 · Dark mode · week of Jan 25
 
+Dark mode, plus the new launch motions approved on Dec 5. The launch is rebuilt first, so the dark walk checks it in its final form.
+
 **Screens:** every screen, in dark.
 
 **Builds**
@@ -583,11 +585,21 @@ The last feature sprint, as you asked. Typed codes carry sign-in and invites unt
 - Status bar and Android navigation bar icons follow the theme. The keyboard does too.
 - Each screen is walked against its dark board, set by set, and fixed where it differs.
 
+**Builds, the launch**
+
+- One spinning mark, shared by all three motions: two small circles circle the centre, one turn per loader duration, then a last eased turn while they grow and connect. The spin is the loader, so the breathing mark goes.
+- It spins until the app is ready: never less than one full turn, never more than the 10 seconds the cover waits today. The circles connect only once the app is ready.
+- Motion 1, on a first open: the spin replaces the circles sliding in. Everything after they connect stays as built.
+- Motion 25, on a cold start signed in: it replaces Motion 2. After the circles connect, the overlap opens into the screen, the tab bar slides up and Home's cards rise in one by one. The flight to the top bar's mark goes. Opened from a push or a link, it opens onto that screen.
+- Motion 26, on coming back after a minute or more in the background: the plum and the logo go up as the app leaves the screen, so Rounds shows as a plum logo card in the app switcher. On return the overlap opens onto the screen you left. Under a minute, or when a push or a link brought you back, the plum lifts with the fast crossfade and nothing else plays. The minute is one value in the app config.
+- With Reduce Motion on, all three are the fast crossfade and the mark sits still.
+- The code that only the flight used is removed through `/prune`, after your yes.
+
 **Tables:** no new ones.
 
-**Motions:** none new.
+**Motions:** Motion 1 with its new opening, Motion 25 (starting up, which replaces Motion 2) and Motion 26 (quick load-in).
 
-**Not yet:** nothing in this set waits.
+**Not yet:** the group selector and the five tabs that the Motion 25 and 26 boards are drawn over. They are v2. The motions land on today's Home, with its wordmark and four tabs.
 
 **Done when**
 
@@ -596,6 +608,13 @@ The last feature sprint, as you asked. Typed codes carry sign-in and invites unt
 - A test checks every text and icon colour against its ground, from the tokens: 4.5 to 1 for text, 3 to 1 for icons and large titles.
 - The QR code still scans with the phone in dark.
 - No widget asks whether the theme is dark, which the build check already enforces.
+- On a fresh install the mark spins, connects, and Welcome builds as it does today.
+- On a cold start signed in, the mark spins until Home is ready, then the overlap opens onto Home with the tab bar and cards rising in. On slow data the spin holds, and it never stops short of one turn.
+- After two minutes away, Rounds is the plum logo card in the app switcher and comes back with the quick load-in. After ten seconds away, no opening plays.
+- A push tapped after a minute away goes straight to its screen.
+- Control Center, a permission prompt and the share sheet don't bring up the plum.
+- With Reduce Motion on, each of the three launch motions is a fast crossfade.
+- A test proves the circles connect only once the app is ready, and nothing still looks for the top bar's mark.
 
 ### Sprint 15 · Release · Feb 1 to Feb 14
 
