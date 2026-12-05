@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
-import 'package:rounds/core/links/incoming_links.dart';
 import 'package:rounds/core/links/invite_links.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/home/home_screen.dart';
@@ -16,22 +15,7 @@ import 'package:rounds/features/sign_in/welcome_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
-
-/// Links a test sends, as the phone would.
-class FakeIncomingLinks implements IncomingLinks {
-  FakeIncomingLinks({this.first});
-
-  final Uri? first;
-  final _later = StreamController<Uri>.broadcast();
-
-  void open(Uri link) => _later.add(link);
-
-  @override
-  Future<Uri?> initial() async => first;
-
-  @override
-  Stream<Uri> get later => _later.stream;
-}
+import '../../support/fake_incoming_links.dart';
 
 String locationOf(WidgetTester tester) =>
     GoRouter.of(tester.element(find.byType(Navigator).last)).state.uri.path;

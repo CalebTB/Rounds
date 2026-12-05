@@ -3785,6 +3785,18 @@ abstract class AppLocalizations {
   /// **'Couldn’t check the code. Check your connection and try again.'**
   String get codeCheckFailed;
 
+  /// Welcome: the problem toast when the sign-in email's link opens the app but has run out or was already used (decision 28). Retry opens Log in. No board draws it. Wording not yet approved.
+  ///
+  /// In en, this message translates to:
+  /// **'That sign-in link has expired or was used. Retry to get a new one.'**
+  String get signInLinkExpired;
+
+  /// Welcome and Check your email: the problem toast when the sign-in email's link couldn't be checked, no connection included (decision 28). Retry tries the same link again. No board draws it. Wording not yet approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign in with the link. Check your connection and try again.'**
+  String get signInLinkFailed;
+
   /// Check your email: the heading once the code has run out (MvpCodeExpired).
   ///
   /// In en, this message translates to:

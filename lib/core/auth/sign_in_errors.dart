@@ -49,6 +49,20 @@ abstract final class SignInErrors {
     return const SignInFailure(SignInProblem.other);
   }
 
+  /// A failed sign-in with the email's link. Supabase calls a link past
+  /// its life, one already used and one whose code was used all
+  /// `otp_expired`: each is expiredCode, as the person needs a fresh email
+  /// whichever it was.
+  static SignInFailure forLink(Object error) {
+    if (error is! AuthException) return const SignInFailure(SignInProblem.other);
+    if (_isOffline(error)) return const SignInFailure(SignInProblem.offline);
+    if (error.code == _codeExpiredOrWrong) {
+      return const SignInFailure(SignInProblem.expiredCode);
+    }
+    if (_isLimited(error)) return _tooManyTries;
+    return const SignInFailure(SignInProblem.other);
+  }
+
   /// A failed password sign-in, the reviewer's.
   static SignInFailure forPassword(Object error) {
     if (error is! AuthException) return const SignInFailure(SignInProblem.other);

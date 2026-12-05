@@ -20,6 +20,7 @@ import '../../features/sign_in/code_screen.dart';
 import '../../features/sign_in/code_sent.dart';
 import '../../features/sign_in/email_screen.dart';
 import '../../features/sign_in/sign_in_kind.dart';
+import '../../features/sign_in/sign_in_link.dart';
 import '../../features/sign_in/signed_out_screen.dart';
 import '../../features/sign_in/welcome_screen.dart';
 import '../../features/you/edit_profile_screen.dart';
@@ -29,6 +30,7 @@ import '../auth/stand_in/sign_in_as_screen.dart';
 import '../links/incoming_links.dart';
 import '../links/invite_links.dart';
 import '../links/link_providers.dart';
+import '../links/sign_in_links.dart';
 import '../setup/setup_screen.dart';
 import '../setup/setup_stage.dart';
 import '../widgets/widgets.dart';
@@ -62,7 +64,8 @@ const _setupPlaces = SetupPlaces(
 /// own, through one value (`routeGateProvider`).
 ///
 /// An invite link that opens the app, at a cold start or later, goes to
-/// its invite (Sprint 13); the gate then says whether it can stay.
+/// its invite (Sprint 13); the gate then says whether it can stay. The
+/// sign-in email's link signs in (decision 28), and the gate moves on.
 ///
 /// "Sign in as" is a route only in development and profile builds
 /// (decision 11): `kReleaseMode` is a constant, so a release build keeps
@@ -282,7 +285,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 
-  final stopLinks = _openInviteLinks(ref.read(incomingLinksProvider), router);
+  final stopLinks = _followLinks(
+    ref.read(incomingLinksProvider),
+    router,
+    signIn: (tokenHash) =>
+        unawaited(ref.read(signInLinkProvider.notifier).follow(tokenHash)),
+  );
   ref.onDispose(() {
     stopLinks();
     router.dispose();
@@ -296,15 +304,22 @@ final routerProvider = Provider<GoRouter>((ref) {
 String _inviteCode(GoRouterState state) =>
     state.pathParameters[AppRoutes.inviteCodeParameter]!.toUpperCase();
 
-/// Takes each invite link that opens the app to its invite: the one that
-/// started it, once, and each after. Any other link is left alone: the
-/// sign-in email's is `supabase_flutter`'s. Call what it returns when the
-/// router goes.
-void Function() _openInviteLinks(IncomingLinks links, GoRouter router) {
+/// Follows each link that opens the app: the one that started it, once,
+/// and each after. An invite link goes to its invite; the sign-in email's
+/// link goes to [signIn] with its token hash. Any other is left alone. Call
+/// what it returns when the router goes.
+void Function() _followLinks(
+  IncomingLinks links,
+  GoRouter router, {
+  required void Function(String tokenHash) signIn,
+}) {
   var open = true;
   void follow(Uri? link) {
-    final code = link == null ? null : InviteLinks.codeIn(link);
-    if (open && code != null) router.go(AppRoutes.inviteLink(code));
+    if (!open || link == null) return;
+    final code = InviteLinks.codeIn(link);
+    if (code != null) return router.go(AppRoutes.inviteLink(code));
+    final tokenHash = SignInLinks.tokenHashIn(link);
+    if (tokenHash != null) signIn(tokenHash);
   }
 
   // A link that can't be read is no link: the app opens where it would.

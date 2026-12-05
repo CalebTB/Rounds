@@ -240,6 +240,54 @@ void main() {
     });
   });
 
+  group('signInWithLink', () {
+    test('checks the link\'s token hash as an email sign-in, with no '
+        'address, and signs in', () async {
+      final heard = <SignedInPerson?>[];
+      auth.changes.listen(heard.add);
+
+      await auth.signInWithLink('pkce_1a2b3c');
+
+      final request = server.seen.single;
+      expect(authPath(request), 'verify');
+      expect(request.body, containsPair('type', 'email'));
+      expect(request.body, containsPair('token_hash', 'pkce_1a2b3c'));
+      expect(request.body, isNot(contains('email')));
+      expect(request.body, isNot(contains('token')));
+      await pumpEventQueue();
+      expect(heard, [const SignedInPerson(id: riley)]);
+      expect(auth.current, const SignedInPerson(id: riley));
+    });
+
+    test('otp_expired, a link past its 10 minutes or already used, is '
+        'expiredCode', () async {
+      server.answer = (_) => authError('otp_expired', status: 403);
+      await expectLater(
+        auth.signInWithLink('pkce_1a2b3c'),
+        failsWith(SignInProblem.expiredCode),
+      );
+    });
+
+    test('over_request_rate_limit is tooManyTries, for two minutes', () async {
+      server.answer = (_) => authError('over_request_rate_limit', status: 429);
+      await expectLater(
+        auth.signInWithLink('pkce_1a2b3c'),
+        failsWith(
+          SignInProblem.tooManyTries,
+          wait: SignInTiming.tooManyTriesWait,
+        ),
+      );
+    });
+
+    test('any other error is other', () async {
+      server.answer = (_) => authError('unexpected_failure', status: 500);
+      await expectLater(
+        auth.signInWithLink('pkce_1a2b3c'),
+        failsWith(SignInProblem.other),
+      );
+    });
+  });
+
   group('the reviewer', () {
     test('uses a password, whatever the case and spaces', () {
       expect(auth.usesPassword(reviewer), isTrue);

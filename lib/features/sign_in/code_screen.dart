@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/auth/sign_in_failure.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'code_actions.dart';
@@ -9,6 +12,8 @@ import 'code_check.dart';
 import 'code_controller.dart';
 import 'code_sent.dart';
 import 'countdown.dart';
+import 'sign_in_link.dart';
+import 'sign_in_link_words.dart';
 import 'sign_in_heading.dart';
 
 /// Check your email (MvpCode, MvpCodeWrong, MvpCodeExpired; Motion 4 ·
@@ -23,8 +28,10 @@ import 'sign_in_heading.dart';
 /// (decision 7), counted down by the `Clock`.
 ///
 /// The back chevron and Use a different email both return to the email.
-/// A check or a send that can't reach the server, and a phone with no mail
-/// app, say so in a problem toast with Retry, above the buttons.
+/// A check or a send that can't reach the server says so in a problem
+/// toast with Retry, above the buttons. The email's link, tapped while this
+/// is open, signs in by itself; one that has run out shows the expired
+/// heading, and one that couldn't be checked a problem toast (decision 28).
 class CodeScreen extends ConsumerStatefulWidget {
   const CodeScreen({super.key, required this.sent});
 
@@ -97,8 +104,22 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
     }
   }
 
+  void _linkFailed(SignInProblem? problem) {
+    if (problem == null) return;
+    ref.read(signInLinkProvider.notifier).seen();
+    if (problem == SignInProblem.expiredCode) return _controller.linkExpired();
+    final link = ref.read(signInLinkProvider.notifier);
+    _toasts?.show(
+      AppToastMessage.problem(
+        signInLinkFailure(AppLocalizations.of(context), problem),
+        onRetry: () => unawaited(link.retry()),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(signInLinkProvider, (_, problem) => _linkFailed(problem));
     final check = ref.watch(codeCheckProvider(widget.sent));
     return Scaffold(
       body: AppScreen(

@@ -2501,6 +2501,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t check the code. Check your connection and try again.';
 
   @override
+  String get signInLinkExpired =>
+      'That sign-in link has expired or was used. Retry to get a new one.';
+
+  @override
+  String get signInLinkFailed =>
+      'Couldn’t sign in with the link. Check your connection and try again.';
+
+  @override
   String get codeExpiredTitle => 'That code has expired';
 
   @override

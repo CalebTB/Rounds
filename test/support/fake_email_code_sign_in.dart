@@ -5,8 +5,8 @@ import 'package:rounds/core/auth/email_code_sign_in.dart';
 import 'package:rounds/core/auth/sign_in_failure.dart';
 
 /// An [EmailCodeSignIn] the test drives. It records each call. While
-/// [hold] is set each call waits on it; with [sendError], [checkError] or
-/// [passwordError] set, that call throws it. A check of [rightCode] calls
+/// [hold] is set each call waits on it; with [sendError], [checkError],
+/// [passwordError] or [linkError] set, that call throws it. A check of [rightCode] calls
 /// [onSignedIn], as Supabase emitting the sign-in would, before it
 /// returns; any other code throws [wrongCodeFailure].
 class FakeEmailCodeSignIn implements EmailCodeSignIn {
@@ -22,11 +22,13 @@ class FakeEmailCodeSignIn implements EmailCodeSignIn {
   final sent = <String>[];
   final checked = <(String, String)>[];
   final passwords = <(String, String)>[];
+  final links = <String>[];
 
   Completer<void>? hold;
   Object? sendError;
   Object? checkError;
   Object? passwordError;
+  Object? linkError;
 
   Future<void> _wait() async {
     final waiting = hold;
@@ -53,6 +55,16 @@ class FakeEmailCodeSignIn implements EmailCodeSignIn {
 
   /// What a code that isn't [rightCode] throws when no [checkError] is set.
   Object wrongCodeFailure = const SignInFailure(SignInProblem.wrongCode);
+
+  /// Records [tokenHash]; throws [linkError] when set, or else signs in.
+  @override
+  Future<void> signInWithLink(String tokenHash) async {
+    links.add(tokenHash);
+    await _wait();
+    final failure = linkError;
+    if (failure != null) throw failure;
+    onSignedIn?.call();
+  }
 
   @override
   bool usesPassword(String email) =>

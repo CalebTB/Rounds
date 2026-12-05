@@ -1,10 +1,12 @@
 {{/* The sign-in email for an address that already has an account (Sprint 4;
      the design, Sprint 13). The header's logo is web/email/rounds-lockup-on-plum.png, served from
      roundsapp.net (an image, since mail apps won't load SVG or web fonts; its
-     alt text reads "rounds" when images are off). The button is .ConfirmationURL: it signs in the
-     phone it is tapped on (the one that asked: PKCE) and goes back to the
-     redirect the app asked for (rounds://auth, then https://roundsapp.net/auth).
-     The code still works on its own. Colours, radii and type sizes mirror
+     alt text reads "rounds" when images are off). The button links straight to the
+     app with the token hash (decision 28): rounds://auth when the app asked
+     for it, https://roundsapp.net/auth otherwise, both written out here: it opens Rounds from any mail app,
+     Gmail's too, and the app signs in with the hash on any phone. Nothing on
+     the way spends it, as .ConfirmationURL's Supabase page did. The button
+     and the code are one sign-in: either spends both. Colours, radii and type sizes mirror
      design/tokens.json's light values (plum, coral, bg, surface, fill,
      text-muted, text-subtle; radius-md, radius-sm, radius-lg); an email can't
      read the theme, so they are written here. Light only: mail apps that
@@ -30,7 +32,7 @@
           <td bgcolor="#2A1745" style="background-color:#2A1745; padding:28px 28px 30px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;">
             <img src="https://roundsapp.net/email/rounds-lockup-on-plum.png" width="156" height="44" alt="rounds" style="display:block; border:0; width:156px; height:44px; color:#FFFFFF; font-size:28px; font-weight:800;">
             <h1 style="margin:28px 0 8px; font-size:28px; line-height:34px; font-weight:700; letter-spacing:-0.01em; color:#FFFFFF;">Sign in to Rounds</h1>
-            <p style="margin:0; font-size:16px; line-height:23px; color:#CDBFE3;">Tap the button on this phone, or type the code in the app.</p>
+            <p style="margin:0; font-size:16px; line-height:23px; color:#CDBFE3;">Tap the button on your phone, or type the code in the app.</p>
           </td>
         </tr>
         <tr>
@@ -38,7 +40,11 @@
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td align="center" bgcolor="#FF6B4A" style="border-radius:16px;">
-                  <a href="{{ .ConfirmationURL }}" style="display:block; padding:17px 24px; font-size:18px; line-height:22px; font-weight:700; color:#2A1745; text-decoration:none; border-radius:16px;">Sign in to Rounds</a>
+                  {{/* The token goes only to an address written here, never to one a
+                       request names: rounds://auth when the app asked for it (the local
+                       stack), and roundsapp.net/auth otherwise. Written out, too, as Go's
+                       html/template blanks a link whose scheme comes from a value. */}}
+                  {{ if eq .RedirectTo "rounds://auth" }}<a href="rounds://auth?token_hash={{ .TokenHash }}&amp;type=email" style="display:block; padding:17px 24px; font-size:18px; line-height:22px; font-weight:700; color:#2A1745; text-decoration:none; border-radius:16px;">{{ else }}<a href="https://roundsapp.net/auth?token_hash={{ .TokenHash }}&amp;type=email" style="display:block; padding:17px 24px; font-size:18px; line-height:22px; font-weight:700; color:#2A1745; text-decoration:none; border-radius:16px;">{{ end }}Sign in to Rounds</a>
                 </td>
               </tr>
             </table>

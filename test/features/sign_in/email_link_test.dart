@@ -17,7 +17,7 @@ void main() {
     final world = SignInWorld();
     await openCode(tester, world);
 
-    // `supabase_flutter` opened the session from the link: the auth
+    // The link signed in (decision 28, `sign_in_link_test`): the auth
     // service hears it, as it does any sign-in.
     world.auth.emit(world.person);
     await tester.pumpAndSettle();

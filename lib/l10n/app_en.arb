@@ -3810,6 +3810,14 @@
   "@codeCheckFailed": {
     "description": "Check your email: the problem toast when the code couldn't be checked, no connection included (Foundations states). Retry checks the same code again. No board draws it. Wording not yet approved."
   },
+  "signInLinkExpired": "That sign-in link has expired or was used. Retry to get a new one.",
+  "@signInLinkExpired": {
+    "description": "Welcome: the problem toast when the sign-in email's link opens the app but has run out or was already used (decision 28). Retry opens Log in. No board draws it. Wording not yet approved."
+  },
+  "signInLinkFailed": "Couldn’t sign in with the link. Check your connection and try again.",
+  "@signInLinkFailed": {
+    "description": "Welcome and Check your email: the problem toast when the sign-in email's link couldn't be checked, no connection included (decision 28). Retry tries the same link again. No board draws it. Wording not yet approved."
+  },
   "codeExpiredTitle": "That code has expired",
   "@codeExpiredTitle": {
     "description": "Check your email: the heading once the code has run out (MvpCodeExpired)."
