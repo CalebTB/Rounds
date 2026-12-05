@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import '../motion/keeps_motion_length.dart';
 import '../motion/reduce_motion.dart';
+import '../sheet/themed_scrim.dart';
 import 'wheel_room.dart';
 
 /// Opens an iPhone wheel from the bottom over the dimmed screen, for the
@@ -29,7 +30,7 @@ Future<void> showWheel(
         builder: (context) =>
             WheelHeight(onHeight: room?.wheelHeight, child: builder(context)),
         reduceMotion: ReduceMotion.isOn(context),
-        barrierColor: context.colors.scrim,
+        scrim: context.colors.scrim,
         barrierLabel: MaterialLocalizations.of(
           context,
         ).modalBarrierDismissLabel,
@@ -42,19 +43,19 @@ Future<void> showWheel(
 
 /// The wheel at the bottom of the screen, rising on the sheet's tokens, or
 /// fading with Reduce Motion.
-class _WheelRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
+class _WheelRoute<T> extends PopupRoute<T>
+    with KeepsMotionLength<T>, ThemedScrim<T> {
   _WheelRoute({
     required this.builder,
     required this.reduceMotion,
-    required this.barrierColor,
+    required Color scrim,
     required this.barrierLabel,
-  });
+  }) {
+    startScrim(scrim);
+  }
 
   final WidgetBuilder builder;
   final bool reduceMotion;
-
-  @override
-  final Color barrierColor;
 
   @override
   final String barrierLabel;
@@ -78,7 +79,7 @@ class _WheelRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => Builder(builder: builder);
+  ) => watchScrim(Builder(builder: builder));
 
   @override
   Widget buildTransitions(

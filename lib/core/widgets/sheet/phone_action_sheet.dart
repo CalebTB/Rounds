@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import '../motion/keeps_motion_length.dart';
 import '../motion/reduce_motion.dart';
+import 'themed_scrim.dart';
 
 /// One choice in an iPhone action sheet: its [label] and what picking it
 /// returns.
@@ -29,7 +30,7 @@ Future<T?> showPhoneActionSheet<T>(
 }) => Navigator.of(context, rootNavigator: true).push(
   _ActionSheetRoute<T>(
     reduceMotion: ReduceMotion.isOn(context),
-    barrierColor: context.colors.scrim,
+    scrim: context.colors.scrim,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     builder: (sheet) => CupertinoActionSheet(
       title: title == null ? null : Text(title),
@@ -51,19 +52,19 @@ Future<T?> showPhoneActionSheet<T>(
 
 /// The sheet at the bottom of the screen, rising on the sheet's tokens, or
 /// fading with Reduce Motion.
-class _ActionSheetRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
+class _ActionSheetRoute<T> extends PopupRoute<T>
+    with KeepsMotionLength<T>, ThemedScrim<T> {
   _ActionSheetRoute({
     required this.builder,
     required this.reduceMotion,
-    required this.barrierColor,
+    required Color scrim,
     required this.barrierLabel,
-  });
+  }) {
+    startScrim(scrim);
+  }
 
   final WidgetBuilder builder;
   final bool reduceMotion;
-
-  @override
-  final Color barrierColor;
 
   @override
   final String barrierLabel;
@@ -87,7 +88,7 @@ class _ActionSheetRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => Builder(builder: builder);
+  ) => watchScrim(Builder(builder: builder));
 
   @override
   Widget buildTransitions(

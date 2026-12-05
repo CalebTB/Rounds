@@ -32,15 +32,17 @@ class RisePage<T> extends Page<T> {
   );
 }
 
-class _RiseRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
+class _RiseRoute<T> extends PageRoute<T>
+    with KeepsMotionLength<T>, ThemedScrim<T> {
   _RiseRoute(
     RisePage<T> page, {
     required this.reduceMotion,
-    required this.scrim,
-  }) : super(settings: page, fullscreenDialog: true);
+    required Color scrim,
+  }) : super(settings: page, fullscreenDialog: true) {
+    startScrim(scrim);
+  }
 
   final bool reduceMotion;
-  final Color scrim;
 
   RisePage<T> get _page => settings as RisePage<T>;
 
@@ -58,9 +60,6 @@ class _RiseRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
   Duration get reverseTransitionDuration => _plan.duration;
 
   @override
-  Color? get barrierColor => scrim;
-
-  @override
   Curve get barrierCurve => _plan.curve;
 
   @override
@@ -74,10 +73,8 @@ class _RiseRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-  ) => Semantics(
-    scopesRoute: true,
-    explicitChildNodes: true,
-    child: _page.child,
+  ) => watchScrim(
+    Semantics(scopesRoute: true, explicitChildNodes: true, child: _page.child),
   );
 
   @override

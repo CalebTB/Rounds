@@ -173,7 +173,11 @@ class _SwitchFace extends StatelessWidget {
           // The off track is a neutral control track, so it carries the
           // outline edge; on plum it has none.
           border: Border.all(
-            color: Color.lerp(c.outline, Colors.transparent, track)!,
+            color: Color.lerp(
+              c.outline,
+              c.outline.withValues(alpha: 0),
+              track,
+            )!,
           ),
         ),
         child: Padding(
