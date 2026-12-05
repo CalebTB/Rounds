@@ -60,8 +60,9 @@ class AppButton extends StatelessWidget {
   final String? loadingLabel;
 
   /// A large button beside Continue with Apple: its label takes Apple's
-  /// title size (`ComponentAmounts.appleTitleSize`), so the two match
-  /// (Sprint 13, decision 15). Large buttons only.
+  /// title size (`ComponentAmounts.appleTitleSize`) and regular weight
+  /// (`body`'s), so the two match (Sprint 13, decision 15). Large buttons
+  /// only.
   final bool matchesAppleTitle;
 
   /// With a null [onPressed], keep the tone's own colours instead of the
@@ -153,6 +154,7 @@ class AppButton extends StatelessWidget {
     AppButtonSize.large when matchesAppleTitle =>
       AppTextStyles.headline.copyWith(
         fontSize: ComponentAmounts.appleTitleSize,
+        fontWeight: AppTextStyles.body.fontWeight,
       ),
     AppButtonSize.large => AppTextStyles.headline,
     AppButtonSize.medium => AppTextStyles.calloutStrong,
