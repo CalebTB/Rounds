@@ -79,6 +79,7 @@ Made while building, each for Caleb to keep or change:
 - **Dec 4:** `web/join/index.html` reads the live project with its publishable key.
 - **Dec 4, Caleb:** the redesigned sign-in email (decision 14) is pasted into the live project's templates.
 - **Dec 5, Caleb:** Resend set up for `mail.roundsapp.net`, its DNS records added to Cloudflare by Resend, and the live project's custom SMTP pointed at it, sending as `Rounds <no-reply@mail.roundsapp.net>`. The built-in sender's limit of about 2 emails an hour was why sign-in emails stopped (`over_email_send_rate_limit`).
+- **Dec 5, live:** a typed 6-digit code signed in a new address on the live project (the simulator against live, through Resend), with the designed email and the subject "Your Rounds code". Caleb set the live OTP length to 6 and its expiry to 600 seconds; the project had defaulted to 8 digits, which the app's six boxes can't take.
 - **Still to come:** the App Store link; Android's pieces (decision 13); DMARC for `roundsapp.net`.
 
 ## Names added or changed
