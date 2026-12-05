@@ -142,7 +142,10 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.space2,
-      children: [main, OrAppleSignIn(toasts: () => _toasts)],
+      children: [
+        main,
+        OrAppleSignIn(toasts: () => _toasts),
+      ],
     );
   }
 }

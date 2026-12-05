@@ -209,7 +209,7 @@ void main() {
               '${strings.codeHelp} ${strings.codeResendIn('1:00')}',
             ],
             rich: [strings.codeNote(email)],
-            buttons: [strings.codeOpenMailApp, strings.codeUseDifferentEmail],
+            buttons: [strings.codeUseDifferentEmail],
           );
 
           await typeCode(tester, '417209');
@@ -236,11 +236,7 @@ void main() {
           tester,
           CodeScreen,
           lines: [strings.codeHelp],
-          buttons: [
-            strings.codeOpenMailApp,
-            strings.codeSendNew,
-            strings.codeUseDifferentEmail,
-          ],
+          buttons: [strings.codeSendNew, strings.codeUseDifferentEmail],
         );
 
         world.emailSignIn.checkError = const SignInFailure(
