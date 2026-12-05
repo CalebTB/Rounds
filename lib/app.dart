@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/appearance/theme_choice_providers.dart';
 import 'core/config/app_config.dart';
 import 'core/launch/launch_cover.dart';
 import 'core/navigation/app_pushes.dart';
@@ -15,8 +16,9 @@ import 'l10n/generated/app_localizations.dart';
 /// around every screen (`AppPushes`) and the launch over them for the
 /// first moments of a cold start (`LaunchCover`: Motions 1 and 2).
 ///
-/// Light and dark from the same tokens, following the phone's setting with
-/// no switch inside Rounds (Sprint 14). A change of setting shows at once:
+/// Light and dark from the same tokens (Sprint 14), shown as Settings'
+/// Appearance says: the phone's setting (Automatic, the default), or always
+/// light, or always dark (`themeChoiceProvider`). A change shows at once:
 /// no cross-fade between the themes, so nothing is left half-way.
 class App extends ConsumerWidget {
   const App({super.key});
@@ -24,6 +26,7 @@ class App extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    final themeChoice = ref.watch(themeChoiceProvider);
     return MaterialApp.router(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
@@ -32,7 +35,7 @@ class App extends ConsumerWidget {
       darkTheme: AppTheme.dark.copyWith(
         pageTransitionsTheme: appPageTransitions,
       ),
-      themeMode: ThemeMode.system,
+      themeMode: themeChoice.mode,
       themeAnimationDuration: Duration.zero,
       // English words, with dates in the order of the phone's region
       // (decision 22).

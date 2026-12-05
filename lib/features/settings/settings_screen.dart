@@ -10,6 +10,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
 import 'pushes_off_banner.dart';
+import 'settings_appearance_section.dart';
 import 'settings_account_actions.dart';
 import 'settings_more_rows.dart';
 import 'settings_prefs_section.dart';
@@ -20,7 +21,8 @@ import 'settings_prefs_section.dart';
 ///
 /// Under "Settings" in `title-1`: the pushes-off banner while the phone
 /// has them off; the notification choices, which save as they change;
-/// then Calendar feed, Help and Terms, Sign out, Delete account and the
+/// Appearance (Automatic, Light or Dark; kept on the phone); then Calendar
+/// feed, Help and Terms, Sign out, Delete account and the
 /// line saying who is signed in. It scrolls as one.
 ///
 /// Offline, the one-line offline banner says the choices wait for the
@@ -67,6 +69,10 @@ class SettingsScreen extends ConsumerWidget {
                             top: AppSpacing.space3,
                           ),
                           child: SettingsPrefsSection(enabled: online),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.only(top: AppSpacing.space5),
+                          child: SettingsAppearanceSection(),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(

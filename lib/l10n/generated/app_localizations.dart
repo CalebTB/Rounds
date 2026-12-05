@@ -6629,6 +6629,36 @@ abstract class AppLocalizations {
   /// **'2 hours'**
   String get settingsLeadHours;
 
+  /// Settings: the heading over the Appearance switch (Caleb, Dec 5; no board).
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceHeading;
+
+  /// Settings, Appearance: follow the phone's light or dark setting. The default.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get settingsAppearanceAutomatic;
+
+  /// Settings, Appearance: always the light theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsAppearanceLight;
+
+  /// Settings, Appearance: always the dark theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsAppearanceDark;
+
+  /// Settings, Appearance: the footnote under the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic matches your phone.'**
+  String get settingsAppearanceNote;
+
   /// Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed).
   ///
   /// In en, this message translates to:

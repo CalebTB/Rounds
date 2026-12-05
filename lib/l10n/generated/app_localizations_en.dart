@@ -4665,6 +4665,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLeadHours => '2 hours';
 
   @override
+  String get settingsAppearanceHeading => 'Appearance';
+
+  @override
+  String get settingsAppearanceAutomatic => 'Automatic';
+
+  @override
+  String get settingsAppearanceLight => 'Light';
+
+  @override
+  String get settingsAppearanceDark => 'Dark';
+
+  @override
+  String get settingsAppearanceNote => 'Automatic matches your phone.';
+
+  @override
   String get settingsCalendarFeed => 'Calendar feed';
 
   @override
