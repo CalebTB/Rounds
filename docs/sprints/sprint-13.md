@@ -69,6 +69,7 @@ Made while building, each for Caleb to keep or change:
 21. **The launch motions' timings are the nearest token sums:** Motion 1 runs about 2.9 s against the board's 3.3 s, and Reduce Motion fades over `durationFast`. The cover holds until the router leaves the setup wait, at most 10 s.
 22. **The web page while it can't tell:** while loading, after too many tries, or offline, it reads "You're invited" with the code and no group. An expired or unknown code hides the code card, so it doesn't say to type a dead code.
 23. **The publishable key in the web invite page is marked as known to the secret scanner** (Caleb, Dec 5). CI's gitleaks flagged `SUPABASE_PUBLISHABLE_KEY` in `web/join/index.html` as a generic API key. It is public by design, so `.gitleaksignore` lists that one finding's fingerprint, with the reason. The scanner stays on for everything else, and a later change to that line is flagged again.
+24. **The sign-in email, second design** (Caleb, Dec 5). It now has a plum header with the real logo (`web/email/rounds-lockup-on-plum.png`, the mark and the Bricolage wordmark drawn as an image, since mail apps load neither SVG nor web fonts; its alt text reads "rounds"), "Sign in to Rounds" in white, the coral button with plum text as Welcome's Continue with email, then the code in a tile under a divider. It sends through Resend from `no-reply@mail.roundsapp.net` (set up Dec 5).
 
 ## Set up outside the repo
 
@@ -76,7 +77,8 @@ Made while building, each for Caleb to keep or change:
 - **Dec 4, Caleb:** in Apple Developer, Associated Domains and Sign in with Apple are on for `com.calebbyers.rounds` (Team ID `8BMWV7FR7N`). In the live Supabase project, the redirect URLs now include `rounds://auth` and `https://roundsapp.net/auth`, the Apple provider is on with client ID `com.calebbyers.rounds`, and the Magic Link and Confirm signup templates carry the link beside the code.
 - **Dec 4:** `web/join/index.html` reads the live project with its publishable key.
 - **Dec 4, Caleb:** the redesigned sign-in email (decision 14) is pasted into the live project's templates.
-- **Still to come:** the App Store link; Android's pieces (decision 13); `WEB_BASE` once the merge is deployed; Resend.
+- **Dec 5, Caleb:** Resend set up for `mail.roundsapp.net`, its DNS records added to Cloudflare by Resend, and the live project's custom SMTP pointed at it, sending as `Rounds <no-reply@mail.roundsapp.net>`. The built-in sender's limit of about 2 emails an hour was why sign-in emails stopped (`over_email_send_rate_limit`).
+- **Still to come:** the App Store link; Android's pieces (decision 13); DMARC for `roundsapp.net`.
 
 ## Names added or changed
 
