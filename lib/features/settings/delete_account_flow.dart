@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../crew/crew_providers.dart';
+import '../crew/group_photo_store.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/photos/photo_providers.dart';
 import '../../core/photos/profile_photo_store.dart';
@@ -13,6 +15,12 @@ import 'settings_providers.dart';
 /// (`delete_account`). Signing out of the phone comes after, in
 /// `SignOutFlow`.
 ///
+/// For a sole owner, whose group goes with the account (Sprint 13,
+/// decision 27), the group's photo is deleted from Storage too, before the
+/// server function: once the account is gone nobody may delete it. A
+/// group photo that can't be deleted is only wasted space, so it never
+/// stops the deletion.
+///
 /// Throws a [SettingsFailure]: `ownerMustTransfer` when the server finds
 /// they own the group, `unreachable` when there was no answer. When the
 /// photo can't be deleted nothing else is tried, so nothing is removed.
@@ -20,20 +28,28 @@ class DeleteAccountFlow {
   DeleteAccountFlow({
     required Future<String?> Function() photoPath,
     required ProfilePhotoStore Function() photos,
+    required GroupPhotoStore Function() groupPhotos,
     required AccountRepository account,
   }) : _photoPath = photoPath,
        _photos = photos,
+       _groupPhotos = groupPhotos,
        _account = account;
 
   final Future<String?> Function() _photoPath;
 
   /// Read only when there is a photo to delete.
   final ProfilePhotoStore Function() _photos;
+
+  /// Read only when a sole owner's group has a photo to delete.
+  final GroupPhotoStore Function() _groupPhotos;
   final AccountRepository _account;
 
-  Future<void> run() async {
+  /// [groupPhotoPath] is the photo of the group a sole owner deletes with
+  /// their account, or null.
+  Future<void> run({String? groupPhotoPath}) async {
     final path = await _photoStep(_photoPath);
     if (path != null) await _photoStep(() => _photos().delete(path));
+    if (groupPhotoPath != null) await _groupPhotos().delete(groupPhotoPath);
     await _account.deleteAccount();
   }
 
@@ -64,6 +80,7 @@ final deleteAccountFlowProvider = Provider<DeleteAccountFlow>(
       return (await ref.read(profilePhotoPathsProvider.future))[id];
     },
     photos: () => ref.read(profilePhotoStoreProvider),
+    groupPhotos: () => ref.read(groupPhotoStoreProvider),
     account: ref.watch(accountRepositoryProvider),
   ),
 );

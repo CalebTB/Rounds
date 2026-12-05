@@ -6767,6 +6767,12 @@ abstract class AppLocalizations {
   /// **'Your profile, pay links, RSVPs and chat messages are removed and you leave {group}. Anything you owe or are owed stays on the group’s books until it’s settled. This can’t be undone.'**
   String settingsDeleteBody(String group);
 
+  /// Settings: the Delete account sheet's line for an owner who is their group's only member, so the group goes too (Sprint 13, decision 27). No board.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, pay links, RSVPs and chat messages are removed, and {group} is deleted with its plans, chat and costs, since nobody else is in it. This can’t be undone.'**
+  String settingsDeleteBodySoleOwner(String group);
+
   /// Delete account sheet (MvpSettingsDelete): the red button.
   ///
   /// In en, this message translates to:
