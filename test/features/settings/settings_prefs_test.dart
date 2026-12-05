@@ -5,6 +5,7 @@
 // Settings stays. Help and contact and Terms and privacy are hidden while
 // the app config has no address or page.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Rect;
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/pushes/push_permission.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -106,6 +107,33 @@ void main() {
     expect(
       tester.widget<ReminderTile>(tile(strings.settingsLeadDay)).picked,
       isTrue,
+    );
+  });
+
+  testWidgets('an unpicked time has its words in the middle; a picked one '
+      'centres the tick and words together', (tester) async {
+    // Caleb, Dec 5: unpicked tiles kept room for the hidden tick, so their
+    // words sat off to one side.
+    await open(tester);
+    final week = tile(strings.settingsLeadWeek);
+    Rect wordsOf(Finder of) => tester.getRect(
+      find.descendant(of: of, matching: find.text(strings.settingsLeadWeek)),
+    );
+    Rect tickOf(Finder of) => tester.getRect(
+      find.descendant(of: of, matching: find.byType(TileTick)),
+    );
+
+    // Picked: the tick and the words, together, sit in the middle.
+    final tileRect = tester.getRect(week);
+    final group = tickOf(week).expandToInclude(wordsOf(week));
+    expect(group.center.dx, moreOrLessEquals(tileRect.center.dx, epsilon: 1));
+
+    await tapAndSettle(tester, week);
+    expect(tester.widget<ReminderTile>(week).picked, isFalse);
+    expect(tickOf(week).width, 0);
+    expect(
+      wordsOf(week).center.dx,
+      moreOrLessEquals(tester.getRect(week).center.dx, epsilon: 1),
     );
   });
 

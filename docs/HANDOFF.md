@@ -12,11 +12,11 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the launch cover, Welcome and the QR tile kept light (`KeepLight`), with Motion 2's mark landing in Home's own colours;
     - every dark board walked against the code: all 119 boards, with none needing a fix. Two shared fixes came out of it: scrims follow a live switch (`ThemedScrim`), and the switch's edge fades cleanly;
     - the contrast test from the tokens and boards;
-    - after the build, at Caleb's ask: **Appearance in Settings** (Automatic, Light or Dark, kept on the phone), and Home's **Invite opening Invite to group over Home**, so the Crew tab no longer flashes on the way.
+    - after the build, at Caleb's ask: **Appearance in Settings** (Automatic, Light or Dark, kept on the phone), Home's **Invite opening Invite to group over Home**, so the Crew tab no longer flashes on the way, and **unpicked reminder times with their words in the middle**.
 
     Tried in the simulator on Dec 5 in dark: launch, Welcome (plum, white Apple button), Sign in as, Your profile setup, the birthday wheel, and live switches both ways with the keyboard up and the wheel open.
 
-    `docs/sprints/sprint-14.md` has the details and its 11 decisions. Caleb chose 9 and 10; the rest are his to keep or change. The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
+    `docs/sprints/sprint-14.md` has the details and its 12 decisions. Caleb asked for 9 to 11; the rest are his to keep or change. The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
   - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
   - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
@@ -442,6 +442,7 @@ Decisions to carry back, so the docs and the repo agree:
 
 - **Sprint plan and build notes, against "no switch inside Rounds":** Settings has Appearance (Automatic, Light, Dark), kept on the phone (Caleb, Dec 5; decision 9). A board for it is wanted.
 - **Sprint plan, Sprint 1's decision 1:** Home's Invite buttons now open Invite to group over Home, not on the Crew tab (Caleb, Dec 5; decision 10).
+- **Build notes, Sprint 11's decision 28:** an unpicked reminder time has its words in the middle, as `MvpSettings` draws it, with the tick's room opening as it pops in (Caleb, Dec 5; decision 11).
 - **Sprint plan, Sprint 14 (Sprint 14's note):** the switch at once with no cross-fade (2); the Android navigation bar see-through, its buttons following the theme (3); the contrast test's pairs taken from the boards (6); the web legal pages left light (left out).
 - **Build notes, dark mode pass:** Motion 2's mark landing in Home's own colours on a dark Home (4); photos needing nothing, since the boards' light island wraps a stand-in (5).
 - **Design system, from Sprint 14:** the text field's `plum` ring at about 3.1 to 1 in dark (open question); "Make a new link" underlined, not on the board.

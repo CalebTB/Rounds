@@ -76,7 +76,11 @@ Each is for Caleb to keep or change.
    - The words are new: "Appearance", "Automatic", "Light", "Dark", "Automatic matches your phone.".
    - Your profile's Settings row still says "Notifications, calendar feed, account".
 10. **Invite to group opens in the tab it was opened from.** This replaces Sprint 1's decision 1 for Home's buttons ("Home's Invite buttons open it on the Crew tab too, so its back button reads Crew"). The screen now reads its tab for the back label and the way back (`tabOfPage`), as Your profile does.
-11. **The new shared pieces' names:** `KeepLight`, `SystemLook` with `AppleButtonTone`, and `ThemedScrim`. None is a table, function, tab or screen, so none is in `docs/names.json`.
+11. **An unpicked reminder time has its words in the middle** (Caleb, Dec 5). This replaces Sprint 11's decision 28, which kept room for the hidden tick and set the words off to one side.
+    - `TileTick` gains `keepsRoom` and `gap`. With `keepsRoom` false, the tick and the space after it take no room while hidden, and open as the tick pops in (Motion 19's `easePop` in `durationFast`).
+    - So a picked tile centres the tick and words together, and on a pick the words slide over as the tick grows. They move but never change size. With Reduce Motion on, the room is there at once.
+    - Only Settings' reminder times use it. Repeat tiles and person tiles keep the tick's room as before.
+12. **The new shared pieces' names:** `KeepLight`, `SystemLook` with `AppleButtonTone`, and `ThemedScrim`. None is a table, function, tab or screen, so none is in `docs/names.json`.
 
 ## Names added or changed
 
@@ -120,10 +124,11 @@ From `docs/plan/sprint-plan.md`. Tests ran on Dec 5. The simulator check was on 
 
 ## After the build, Dec 5
 
-- **Flutter after both changes:** 4,992 passed, 25 skipped (the local-stack tests). Analyze and `check_all.py` clean.
+- **Flutter after the three changes:** 4,993 passed, 25 skipped (the local-stack tests). Analyze and `check_all.py` clean.
 - **Appearance (decision 9).** `theme_choice_test.dart` covers the store, the start value and a pick. `settings_appearance_test.dart` checks that Dark turns the app dark at once and is saved, and that Light holds with the phone in dark while Automatic follows it. The Settings size tests pass at the largest text.
 
   In the simulator: Dark picked with the phone in light turned everything dark at once, and a relaunch opened in dark.
+- **Reminder times (decision 11).** A new test in `settings_prefs_test.dart` checks the centring: the picked tick and words together, and the unpicked words alone, with the tick taking no room. It fails on the old spacing. Seen in the simulator with all three unticked.
 - **Invite from Home (decision 10).** `home_screen_test.dart`'s Invite test checks that Crew is never built on the way (it fails on the old route), that the path is `/home/invite`, and that back reads Home and returns there.
 
   In the simulator: with a new group of one, Invite opened Invite to group over Home, with the Home tab still picked.
