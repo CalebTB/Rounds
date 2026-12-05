@@ -20,7 +20,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
     Tried in the simulator on Dec 4 on the local stack: a link signed out through the email link to Home, an opened link remembered on Join or start, Motion 1 on a fresh install.
 
-    `docs/sprints/sprint-13.md` has the details and its 22 decisions. Caleb approved 1 to 6 before the build and asked for 11 to 16; the rest wait on him. The steps on a real iPhone are in `docs/sprints/sprint-13-phone-steps.md`.
+    `docs/sprints/sprint-13.md` has the details and its 23 decisions. Caleb approved 1 to 6 before the build, and asked for or chose 11 to 16 and 23; the rest wait on him. The steps on a real iPhone are in `docs/sprints/sprint-13-phone-steps.md`.
   - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory; `/terms/` is live. The invite page and `.well-known/apple-app-site-association` arrive with Sprint 13's merge.
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
@@ -412,12 +412,13 @@ From Sprint 12: decisions 1 to 33 in `docs/sprints/sprint-12.md`. The ones a lat
 - **Parallel builders** start their worktrees at `origin/main`, not the sprint branch: each brief names the contract commit to reset to. Two builders adding the same string merge into duplicate keys without a conflict, so check the strings file after merging.
 - **The local data:** after a reset the local database has only the seven accounts. On Dec 4 it was seeded by hand for the simulator (The Usuals, Friendsgiving with six things); the database tests need a reset after the local-stack tests.
 
-From Sprint 13: decisions 1 to 22 in `docs/sprints/sprint-13.md`. The ones a later sprint must know:
+From Sprint 13: decisions 1 to 23 in `docs/sprints/sprint-13.md`. The ones a later sprint must know:
 
 - **Links:** `InviteLinks` builds and reads every invite link; `WEB_BASE` switches them, the email link (`AppConfig.emailRedirect`) and Terms to `roundsapp.net` together. `rounds://` stays registered as the fallback, and Flutter's own deep linking is off (`app_links` hears links; `supabase_flutter` takes `rounds://auth` itself).
 - **Getting in from an invite:** the pending invite (`PendingInvite`, kept on the phone, read in `main()`) sends someone with a profile and no group to the joining place (`AppRoutes.inviteJoining`). With it, Your profile shows no step dots and skips Pay links. It is forgotten once in a group, or on sign-out. The seen invite (`SeenInvite`) only fills in Join or start's code field.
 - **Apple:** iPhone only. Its button keeps Apple's proportions (title 43% of the height). A large button beside it takes the same size and regular weight (`AppButton.matchesAppleTitle`).
 - **Android is on hold:** to bring it back, see `web/README.md`'s "Android, on hold".
+- **The secret scanner:** `.gitleaksignore` lists only the publishable key's one finding in `web/join/index.html` (decision 23). Editing that line makes CI flag it again, for a fresh look.
 - **The launch cover** (`lib/core/launch/`) reads the first open in `main()` (`firstOpenProvider`). The native launch screens are plain plum, and iOS's status bar is light over them.
 
 ## For the source docs on claude.ai

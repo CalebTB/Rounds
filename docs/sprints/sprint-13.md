@@ -68,6 +68,7 @@ Made while building, each for Caleb to keep or change:
 20. **Log in has Apple too,** under Send link, as `MvpLogin` draws it. Apple's button keeps its own type size at every text size, as Apple's native button does. Every refusal from Supabase during Apple sign-in reads as "other". Settings' sign-out line mentions Apple only on a phone that offers it.
 21. **The launch motions' timings are the nearest token sums:** Motion 1 runs about 2.9 s against the board's 3.3 s, and Reduce Motion fades over `durationFast`. The cover holds until the router leaves the setup wait, at most 10 s.
 22. **The web page while it can't tell:** while loading, after too many tries, or offline, it reads "You're invited" with the code and no group. An expired or unknown code hides the code card, so it doesn't say to type a dead code.
+23. **The publishable key in the web invite page is marked as known to the secret scanner** (Caleb, Dec 5). CI's gitleaks flagged `SUPABASE_PUBLISHABLE_KEY` in `web/join/index.html` as a generic API key. It is public by design, so `.gitleaksignore` lists that one finding's fingerprint, with the reason. The scanner stays on for everything else, and a later change to that line is flagged again.
 
 ## Set up outside the repo
 
