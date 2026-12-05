@@ -67,7 +67,8 @@ void main() {
     expect(field.autofillHints, [AutofillHints.oneTimeCode]);
     expect(field.focusNode!.hasFocus, isTrue);
     expect(find.text(helperWith('1:00')), findsOneWidget);
-    expect(button(strings.codeOpenMailApp), findsOneWidget);
+    // No Open mail app (decision 26).
+    expect(button(strings.codeOpenMailApp), findsNothing);
     expect(button(strings.codeUseDifferentEmail), findsOneWidget);
     expect(find.text(strings.codeSendNew), findsNothing);
 
@@ -134,7 +135,8 @@ void main() {
     expect(statusOf(tester), CodeEntryStatus.entering);
     expect(typedCode(tester), '4');
     expect(find.text(strings.codeWrong), findsNothing);
-    expect(button(strings.codeOpenMailApp), findsOneWidget);
+    // No Open mail app (decision 26).
+    expect(button(strings.codeOpenMailApp), findsNothing);
   });
 
   testWidgets('a wrong code inside the resend minute counts down on Send a '
@@ -202,7 +204,8 @@ void main() {
     expect(find.text(strings.codeHelp), findsOneWidget);
     final sendNew = buttonWidget(tester, strings.codeSendNew);
     expect(sendNew.size, AppButtonSize.medium);
-    expect(button(strings.codeOpenMailApp), findsOneWidget);
+    // No Open mail app (decision 26).
+    expect(button(strings.codeOpenMailApp), findsNothing);
 
     world.emailSignIn.hold = Completer<void>();
     await tester.tap(button(strings.codeSendNew));
@@ -302,28 +305,6 @@ void main() {
     expect(find.byType(EmailScreen), findsOneWidget);
     expect(routerPath(tester), AppRoutes.signIn);
     expect(tester.widget<TextField>(emailField).controller!.text, samsEmail);
-  });
-
-  testWidgets('Open mail app opens the phone mail app; when it has none, a '
-      'toast says so and Retry tries again', (tester) async {
-    final world = SignInWorld();
-    await openCode(tester, world);
-
-    await tester.tap(button(strings.codeOpenMailApp));
-    await tester.pumpAndSettle();
-    expect(world.mail.opened, 1);
-    expect(find.text(strings.codeOpenMailAppFailed), findsNothing);
-
-    world.mail.opens = false;
-    await tester.tap(button(strings.codeOpenMailApp));
-    await tester.pumpAndSettle();
-    expect(world.mail.opened, 2);
-    expect(find.text(strings.codeOpenMailAppFailed), findsOneWidget);
-
-    world.mail.opens = true;
-    await tester.tap(find.text(strings.toastRetry));
-    await tester.pumpAndSettle();
-    expect(world.mail.opened, 3);
   });
 
   testWidgets('from Log in it is pushed over Log in, and goes back to it', (
