@@ -29,6 +29,16 @@ class AppShadows extends ThemeExtension<AppShadows> {
     ],
   );
 
+  /// The dark theme.
+  static const dark = AppShadows(
+    shadowControl: [
+      BoxShadow(color: Color(0x66000000), offset: Offset(0, 1), blurRadius: 3),
+    ],
+    shadowFloat: [
+      BoxShadow(color: Color(0x80000000), offset: Offset(0, 10), blurRadius: 30),
+    ],
+  );
+
   @override
   AppShadows copyWith({
     List<BoxShadow>? shadowControl,

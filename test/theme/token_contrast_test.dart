@@ -1,0 +1,160 @@
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/theme/theme.dart';
+
+/// Sprint 14's contrast check (Done when 3): every text and icon colour
+/// against its ground, from the tokens, in both themes. Text needs 4.5 to
+/// 1; icons and large titles 3 to 1 (WCAG 2.1, 1.4.3 and 1.4.11).
+///
+/// The pairs are the ones the boards draw: every piece of text and every
+/// icon on the 118 dark boards, against the ground behind it (Dec 5).
+/// Each pair is checked at its strictest use: a pair drawn as text
+/// anywhere is held to 4.5 to 1 everywhere.
+enum _Kind { text, icon, large }
+
+typedef _Pair = (String ink, String ground, _Kind kind);
+
+const List<_Pair> _pairs = [
+  ('coralInk', 'bg', _Kind.text),
+  ('coralInk', 'coralTint', _Kind.text),
+  ('danger', 'bg', _Kind.text),
+  ('danger', 'surface', _Kind.text),
+  ('mintInk', 'mintTint', _Kind.text),
+  ('mintInk', 'surface', _Kind.text),
+  ('onCoral', 'coral', _Kind.text),
+  ('onDanger', 'danger', _Kind.text),
+  ('onMint', 'mint', _Kind.text),
+  ('onPlum', 'plum', _Kind.text),
+  ('onPlumMuted', 'plum', _Kind.text),
+  ('onSunny', 'sunny', _Kind.text),
+  ('sunnyInk', 'sunnyTint', _Kind.text),
+  ('surface', 'text', _Kind.text),
+  ('text', 'bg', _Kind.text),
+  ('text', 'coralTint', _Kind.large),
+  ('text', 'fill', _Kind.text),
+  ('text', 'lavender', _Kind.text),
+  ('text', 'mintTint', _Kind.text),
+  ('text', 'raised', _Kind.text),
+  ('text', 'sunnyTint', _Kind.text),
+  ('text', 'surface', _Kind.text),
+  ('textMuted', 'bg', _Kind.text),
+  ('textMuted', 'fill', _Kind.text),
+  ('textMuted', 'mintTint', _Kind.text),
+  ('textMuted', 'raised', _Kind.icon),
+  ('textMuted', 'sunnyTint', _Kind.text),
+  ('textMuted', 'surface', _Kind.text),
+  ('textSubtle', 'bg', _Kind.text),
+  ('textSubtle', 'fill', _Kind.text),
+  ('textSubtle', 'surface', _Kind.text),
+];
+
+Color _token(AppColors c, String name) => switch (name) {
+  'plum' => c.plum,
+  'coral' => c.coral,
+  'sunny' => c.sunny,
+  'mint' => c.mint,
+  'lavender' => c.lavender,
+  'bg' => c.bg,
+  'surface' => c.surface,
+  'fill' => c.fill,
+  'raised' => c.raised,
+  'text' => c.text,
+  'textMuted' => c.textMuted,
+  'textSubtle' => c.textSubtle,
+  'onPlum' => c.onPlum,
+  'onPlumMuted' => c.onPlumMuted,
+  'onCoral' => c.onCoral,
+  'onSunny' => c.onSunny,
+  'onMint' => c.onMint,
+  'onDanger' => c.onDanger,
+  'mintTint' => c.mintTint,
+  'mintInk' => c.mintInk,
+  'coralTint' => c.coralTint,
+  'coralInk' => c.coralInk,
+  'sunnyTint' => c.sunnyTint,
+  'sunnyInk' => c.sunnyInk,
+  'danger' => c.danger,
+  _ => throw ArgumentError('No colour token named "$name"'),
+};
+
+/// WCAG's relative luminance of an opaque colour.
+double _luminance(Color c) {
+  double channel(double v) => v <= 0.03928
+      ? v / 12.92
+      : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
+}
+
+double _ratio(Color a, Color b) {
+  final la = _luminance(a);
+  final lb = _luminance(b);
+  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+}
+
+double _floor(_Kind kind) => kind == _Kind.text ? 4.5 : 3;
+
+/// `deep-ink` becomes `deepInk`, as the generator names tokens.
+String _camel(String token) {
+  final parts = token.split('-');
+  return parts.first +
+      parts.skip(1).map((p) => p[0].toUpperCase() + p.substring(1)).join();
+}
+
+void main() {
+  const themes = {'light': AppColors.light, 'dark': AppColors.dark};
+
+  for (final MapEntry(key: theme, value: colours) in themes.entries) {
+    group('in $theme', () {
+      for (final (ink, ground, kind) in _pairs) {
+        test('$ink on $ground reads (${kind.name})', () {
+          final fg = _token(colours, ink);
+          final bg = _token(colours, ground);
+          expect(fg.a, 1, reason: '$ink must be opaque to be checked');
+          expect(bg.a, 1, reason: '$ground must be opaque to be checked');
+          final ratio = _ratio(fg, bg);
+          expect(
+            ratio,
+            greaterThanOrEqualTo(_floor(kind)),
+            reason:
+                '$ink on $ground is ${ratio.toStringAsFixed(2)} to 1 in '
+                '$theme, under ${_floor(kind)} to 1',
+          );
+        });
+      }
+    });
+  }
+
+  test('every colour a board sets on its own ground is in the list', () {
+    // An element that names both its colour and its background (a button,
+    // a chip, a badge) is a pair this test must hold. Text on a card's or
+    // screen's ground is inherited and listed by hand above.
+    final listed = {for (final (ink, ground, _) in _pairs) '$ink on $ground'};
+    final style = RegExp(r'style="([^"]*)"');
+    final colour = RegExp(r'(?:^|;)\s*color:\s*var\(--([\w-]+)\)');
+    final ground = RegExp(
+      r'(?:^|;)\s*background(?:-color)?:\s*var\(--([\w-]+)\)',
+    );
+    final missing = <String>{};
+    final boards = Directory('design/screens/dark')
+        .listSync()
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dc.html'))
+        .where((f) => !f.path.endsWith('DarkPalette.dc.html'));
+    for (final board in boards) {
+      for (final m in style.allMatches(board.readAsStringSync())) {
+        final s = m.group(1)!;
+        final ink = colour.allMatches(s).lastOrNull?.group(1);
+        final back = ground.allMatches(s).lastOrNull?.group(1);
+        if (ink == null || back == null || ink == back) continue;
+        // Decoration only: a coloured dot or bar carries no ink.
+        if (const {'outline', 'border', 'scrim'}.contains(back)) continue;
+        final pair = '${_camel(ink)} on ${_camel(back)}';
+        if (!listed.contains(pair)) missing.add(pair);
+      }
+    }
+    expect(missing, isEmpty, reason: 'Add these pairs to the list: $missing');
+  });
+}

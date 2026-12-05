@@ -13,7 +13,9 @@ import '../../l10n/generated/app_localizations.dart';
 /// under it in `footnote` and `text-muted`.
 ///
 /// The modules are `plum` on `surface`, as the board draws them: dark on
-/// the light ground, so a camera reads them. The QR is square and as wide
+/// the light ground, so a camera reads them. The tile keeps the light
+/// theme in both (`KeepLight`, the board's `data-theme="light"`), so in
+/// dark it is still deep plum on white. The QR is square and as wide
 /// as the card lets it be, up to the board's size; on a small phone it
 /// shrinks with the card and never overflows it.
 ///
@@ -36,59 +38,66 @@ class InviteQrCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
-    final value = code;
     return AppCard(
       kind: AppCardKind.hero,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space1,
         children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(AppRadii.radiusMd),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.space3),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _boardSide),
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: value == null
-                      ? QuietStart(
-                          child: LayoutBuilder(
-                            builder: (context, box) =>
-                                SkeletonBlock(height: box.maxHeight),
-                          ),
-                        )
-                      : QrImageView(
-                          // Keyed by its link, so a new link draws anew.
-                          key: ValueKey(_link(value)),
-                          data: _link(value),
-                          padding: EdgeInsets.zero,
-                          backgroundColor: c.surface,
-                          eyeStyle: QrEyeStyle(
-                            eyeShape: QrEyeShape.square,
-                            color: c.plum,
-                          ),
-                          dataModuleStyle: QrDataModuleStyle(
-                            dataModuleShape: QrDataModuleShape.square,
-                            color: c.plum,
-                          ),
-                          semanticsLabel: groupName == null
-                              ? strings.crewInviteLinkQrHint
-                              : strings.crewInviteLinkQrLabel(groupName!),
-                        ),
-                ),
-              ),
-            ),
-          ),
+          KeepLight(child: Builder(builder: _tile)),
           Text(
             strings.crewInviteLinkQrHint,
             textAlign: TextAlign.center,
             style: AppTextStyles.footnote.copyWith(color: c.textMuted),
           ),
         ],
+      ),
+    );
+  }
+
+  /// The QR on its own tile, in the light theme's colours.
+  Widget _tile(BuildContext context) {
+    final c = context.colors;
+    final strings = AppLocalizations.of(context);
+    final value = code;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(AppRadii.radiusMd),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.space3),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _boardSide),
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: value == null
+                ? QuietStart(
+                    child: LayoutBuilder(
+                      builder: (context, box) =>
+                          SkeletonBlock(height: box.maxHeight),
+                    ),
+                  )
+                : QrImageView(
+                    // Keyed by its link, so a new link draws anew.
+                    key: ValueKey(_link(value)),
+                    data: _link(value),
+                    padding: EdgeInsets.zero,
+                    backgroundColor: c.surface,
+                    eyeStyle: QrEyeStyle(
+                      eyeShape: QrEyeShape.square,
+                      color: c.plum,
+                    ),
+                    dataModuleStyle: QrDataModuleStyle(
+                      dataModuleShape: QrDataModuleShape.square,
+                      color: c.plum,
+                    ),
+                    semanticsLabel: groupName == null
+                        ? strings.crewInviteLinkQrHint
+                        : strings.crewInviteLinkQrLabel(groupName!),
+                  ),
+          ),
+        ),
       ),
     );
   }

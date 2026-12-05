@@ -15,7 +15,9 @@ import 'l10n/generated/app_localizations.dart';
 /// around every screen (`AppPushes`) and the launch over them for the
 /// first moments of a cold start (`LaunchCover`: Motions 1 and 2).
 ///
-/// Light first: there is no darkTheme until the dark sprint.
+/// Light and dark from the same tokens, following the phone's setting with
+/// no switch inside Rounds (Sprint 14). A change of setting shows at once:
+/// no cross-fade between the themes, so nothing is left half-way.
 class App extends ConsumerWidget {
   const App({super.key});
 
@@ -27,18 +29,24 @@ class App extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       // Motion 10's push for every screen the router opens.
       theme: AppTheme.light.copyWith(pageTransitionsTheme: appPageTransitions),
+      darkTheme: AppTheme.dark.copyWith(
+        pageTransitionsTheme: appPageTransitions,
+      ),
+      themeMode: ThemeMode.system,
+      themeAnimationDuration: Duration.zero,
       // English words, with dates in the order of the phone's region
       // (decision 22).
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: (phone, _) => appLocaleFor(phone),
       routerConfig: router,
-      // Dark status bar icons over every screen's light ground. A screen on
-      // another ground, such as Welcome's plum, puts its own style over
-      // this one while it shows. Without a style here the last one set
-      // stays, so Welcome's light icons outlived it.
+      // The theme's status and navigation bar icons over every screen's
+      // ground: dark in light, light in dark. A screen on another ground,
+      // such as Welcome's plum, puts its own style over this one while it
+      // shows. Without a style here the last one set stays, so Welcome's
+      // light icons outlived it.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemBars.onBg,
+        value: context.systemLook.bars,
         child: LaunchCover(
           router: router,
           child: AppPushes(child: child!),

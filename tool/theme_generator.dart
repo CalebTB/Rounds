@@ -10,8 +10,8 @@ part 'theme_generator/colours.dart';
 part 'theme_generator/numbers.dart';
 part 'theme_generator/text_styles.dart';
 
-/// The themes the app ships. Light only until the dark sprint adds 'dark'.
-const shippedThemes = ['light'];
+/// The themes the app ships, both from the same token names.
+const shippedThemes = ['light', 'dark'];
 
 const outputDir = 'lib/core/theme/generated';
 

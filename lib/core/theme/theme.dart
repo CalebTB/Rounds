@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'generated/app_colors.dart';
 import 'generated/app_shadows.dart';
+import 'system_bars.dart';
 
 export 'app_theme.dart';
 // Hand-written: amounts the boards draw that no token names.
@@ -24,8 +25,10 @@ export 'generated/app_sizes.dart';
 export 'generated/app_spacing.dart';
 export 'generated/app_text_styles.dart';
 
-/// `context.colors.plum`, `context.shadows.shadowFloat`.
+/// `context.colors.plum`, `context.shadows.shadowFloat`,
+/// `context.systemLook.bars`.
 extension ThemeTokens on BuildContext {
   AppColors get colors => Theme.of(this).extension<AppColors>()!;
   AppShadows get shadows => Theme.of(this).extension<AppShadows>()!;
+  SystemLook get systemLook => Theme.of(this).extension<SystemLook>()!;
 }
