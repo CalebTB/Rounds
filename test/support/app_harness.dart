@@ -13,6 +13,7 @@ import 'package:rounds/core/connectivity/connectivity_providers.dart';
 import 'package:rounds/core/ids/id_maker.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
 import 'package:rounds/core/calendar/calendar_providers.dart';
+import 'package:rounds/core/links/incoming_links.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/maps/maps_providers.dart';
 import 'package:rounds/core/mail/mail_providers.dart';
@@ -33,6 +34,10 @@ import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
+import 'package:rounds/features/invite/invite_providers.dart';
+import 'package:rounds/features/invite/invite_repository.dart';
+import 'package:rounds/features/invite/pending_invite.dart';
+import 'package:rounds/features/invite/seen_invite.dart';
 import 'package:rounds/features/member/member_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 import 'package:rounds/features/santa/state/santa_providers.dart';
@@ -44,6 +49,7 @@ import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
+import 'fake_apple_sign_in.dart';
 import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
 import 'fake_polls_repository.dart';
@@ -69,6 +75,7 @@ import 'fake_santa_repository.dart';
 import 'fake_settings.dart';
 import 'fake_share_sheet.dart';
 import 'fake_time_zone.dart';
+import 'memory_invite_store.dart';
 
 export 'fake_clock.dart' show testToday;
 
@@ -140,7 +147,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
 /// (`FakeYouRepository`, everyone as the default crew has them; Sprint
 /// 11). The sign-in screens send and check codes through
-/// [emailSignIn] (`FakeEmailCodeSignIn`), and open the mail app through
+/// [emailSignIn] (`FakeEmailCodeSignIn`), sign in with Apple through
+/// [appleSignIn] (`FakeAppleSignIn`), and open the mail app through
 /// [mail]. With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
 /// the app config's.
@@ -168,6 +176,7 @@ Future<void> pumpApp(
   required FakeAuth auth,
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
+  FakeAppleSignIn? appleSignIn,
   FakeMailAppOpener? mail,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
@@ -209,6 +218,10 @@ Future<void> pumpApp(
   FakeHelpMail? helpMail,
   ({String helpEmail, Uri? termsPage})? settingsLinks,
   FakeYouRepository? you,
+  IncomingLinks? incomingLinks,
+  String? pendingInviteAtStart,
+  String? seenInviteAtStart,
+  InviteRepository? invitePreviews,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -219,6 +232,7 @@ Future<void> pumpApp(
       auth: auth,
       signInAs: signInAs,
       emailSignIn: emailSignIn,
+      appleSignIn: appleSignIn,
       mail: mail,
       signInAsOffered: signInAsOffered,
       signInMethods: signInMethods,
@@ -260,6 +274,10 @@ Future<void> pumpApp(
       helpMail: helpMail,
       settingsLinks: settingsLinks,
       you: you,
+      incomingLinks: incomingLinks,
+      pendingInviteAtStart: pendingInviteAtStart,
+      seenInviteAtStart: seenInviteAtStart,
+      invitePreviews: invitePreviews,
       textScale: textScale,
     ),
   );
@@ -288,6 +306,7 @@ Widget appOnFakes({
   required FakeAuth auth,
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
+  FakeAppleSignIn? appleSignIn,
   FakeMailAppOpener? mail,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
@@ -329,6 +348,10 @@ Widget appOnFakes({
   FakeHelpMail? helpMail,
   ({String helpEmail, Uri? termsPage})? settingsLinks,
   FakeYouRepository? you,
+  IncomingLinks? incomingLinks,
+  String? pendingInviteAtStart,
+  String? seenInviteAtStart,
+  InviteRepository? invitePreviews,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -354,6 +377,7 @@ Widget appOnFakes({
       emailCodeSignInProvider.overrideWithValue(
         emailSignIn ?? FakeEmailCodeSignIn(),
       ),
+      appleSignInProvider.overrideWithValue(appleSignIn ?? FakeAppleSignIn()),
       mailAppOpenerProvider.overrideWithValue(mail ?? FakeMailAppOpener()),
       if (signInMethods != null)
         signInMethodsProvider.overrideWithValue(signInMethods),
@@ -444,6 +468,14 @@ Widget appOnFakes({
       youRepositoryProvider.overrideWithValue(
         you ?? FakeYouRepository(caller: () => auth.current?.id),
       ),
+      if (incomingLinks != null)
+        incomingLinksProvider.overrideWithValue(incomingLinks),
+      pendingInviteAtStartProvider.overrideWithValue(pendingInviteAtStart),
+      seenInviteAtStartProvider.overrideWithValue(seenInviteAtStart),
+      // No phone preferences in a test: the seen invite stays in memory.
+      seenInviteStoreProvider.overrideWithValue(MemoryInviteStore()),
+      if (invitePreviews != null)
+        inviteRepositoryProvider.overrideWithValue(invitePreviews),
     ],
     child: Builder(
       builder: (context) => MediaQuery(

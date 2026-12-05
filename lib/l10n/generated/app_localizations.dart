@@ -1890,7 +1890,7 @@ abstract class AppLocalizations {
   /// Invite to group: the line under the heading (Sprint 1 note, approved wording).
   ///
   /// In en, this message translates to:
-  /// **'Anyone with the code joins {groupName}.'**
+  /// **'Anyone with the QR, the code or the link joins {groupName}.'**
   String inviteNote(String groupName);
 
   /// Invite to group: the code row's label.
@@ -1917,11 +1917,16 @@ abstract class AppLocalizations {
   /// **'Works until {date}.'**
   String inviteWorksUntil(DateTime date);
 
-  /// Invite to group: the message the share sheet opens with (Sprint 1 note, approved wording). The app name comes from the app config.
+  /// Invite to group: the message the share sheet opens with, the link and the code (Sprint 13, decision 12). The app name comes from the app config.
   ///
   /// In en, this message translates to:
-  /// **'Join {groupName} on {appName} with the code {code}.'**
-  String inviteShareMessage(String groupName, String appName, String code);
+  /// **'Join {groupName} on {appName}: {link} or type the code {code}.'**
+  String inviteShareMessage(
+    String groupName,
+    String appName,
+    String link,
+    String code,
+  );
 
   /// Invite to group: the error state when the code can't be loaded or made.
   ///
@@ -1940,6 +1945,58 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t open the share sheet. Copy the code instead.'**
   String get inviteShareFailed;
+
+  /// Invite to group: the Link row's word, under the Code row (MvpCrewInvite; Sprint 13).
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get crewInviteLinkLabel;
+
+  /// Invite to group: the end of the invite link as the Link row shows it (MvpCrewInvite draws "…/join/7Q2X"). Copy copies the whole link.
+  ///
+  /// In en, this message translates to:
+  /// **'…/{segment}/{code}'**
+  String crewInviteLinkShown(String segment, String code);
+
+  /// Invite to group: what a screen reader hears for the Link row's Copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the link'**
+  String get crewInviteLinkCopyLabel;
+
+  /// Invite to group: what a screen reader hears for the QR (MvpCrewInvite's aria-label).
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to join {groupName}'**
+  String crewInviteLinkQrLabel(String groupName);
+
+  /// Invite to group: the line under the QR (MvpCrewInvite).
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with a phone camera'**
+  String get crewInviteLinkQrHint;
+
+  /// Invite to group: the plum button that opens the phone's Messages with the link typed (MvpCrewInvite).
+  ///
+  /// In en, this message translates to:
+  /// **'Text it'**
+  String get crewInviteLinkTextIt;
+
+  /// Invite to group: the message Text it types in Messages. The app name comes from the app config.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {groupName} on {appName}: {link}'**
+  String crewInviteLinkTextMessage(
+    String groupName,
+    String appName,
+    String link,
+  );
+
+  /// Invite to group: the problem toast when Messages won't open for Text it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open Messages. Copy the link instead.'**
+  String get crewInviteLinkTextFailed;
 
   /// Home, new group: the overline on the group card. Shown in upper case.
   ///
@@ -3512,11 +3569,23 @@ abstract class AppLocalizations {
   /// **'Continue with email'**
   String get welcomeContinueWithEmail;
 
-  /// Welcome: Sign in with Apple's button, shown only once the app config switches Apple on (Sprint 4, decision 2). The words are MvpWelcome's; the build must use Apple's own button.
+  /// Sign in with Apple's button, on an iPhone only (decision 2): Welcome, Log in and the invite link's Make your account sheet (MvpWelcome, MvpLogin). The words are the boards'; the build uses Apple's own button.
   ///
   /// In en, this message translates to:
   /// **'Continue with Apple'**
   String get welcomeContinueWithApple;
+
+  /// Log in: the word on the rule between Send link and Continue with Apple (MvpLogin).
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get appleSignInOr;
+
+  /// Sign in with Apple: the problem toast when it didn't work, no connection included (Foundations states). Retry opens Apple's sheet again. No board draws it. Wording not yet approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t sign in with Apple. Check your connection and try again.'**
+  String get appleSignInFailed;
 
   /// Welcome: Google sign-in's button, shown only once the app config switches Google on (Sprint 4, decision 2). No board draws it. Wording not yet approved.
   ///
@@ -3542,10 +3611,10 @@ abstract class AppLocalizations {
   /// **'What’s your email?'**
   String get signInTitle;
 
-  /// // Sprint 13: link. Sign in: the line under the heading. MvpEmail says “We’ll send a link and a 6-digit code to sign you in. No password to remember.”; until the link comes it says code only (Sprint 4, decision 1). Wording not yet approved.
+  /// Sign in: the line under the heading (MvpEmail, MvpInviteEmail). One email carries a link and a code (decision 1).
   ///
   /// In en, this message translates to:
-  /// **'We’ll send a 6-digit code to sign you in. No password to remember.'**
+  /// **'We’ll send a link and a 6-digit code to sign you in. No password to remember.'**
   String get signInNote;
 
   /// Log in: the heading (MvpLogin).
@@ -3554,10 +3623,10 @@ abstract class AppLocalizations {
   /// **'Welcome back'**
   String get logInTitle;
 
-  /// // Sprint 13: link. Log in: the line under the heading. MvpLogin says “…and we’ll send a link and a code.”; until the link comes it says a code only (Sprint 4, decision 1). Wording not yet approved.
+  /// Log in: the line under the heading (MvpLogin).
   ///
   /// In en, this message translates to:
-  /// **'Enter the email you signed up with and we’ll send a code.'**
+  /// **'Enter the email you signed up with and we’ll send a link and a code.'**
   String get logInNote;
 
   /// Sign in and Log in: the email field's label (MvpEmail).
@@ -3566,16 +3635,16 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get signInEmailLabel;
 
-  /// // Sprint 13: link. Sign in and Log in: the main button. The boards say “Send link”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved.
+  /// Sign in and Log in: the main button (MvpEmail, MvpLogin). The email carries the link and the code.
   ///
   /// In en, this message translates to:
-  /// **'Send code'**
+  /// **'Send link'**
   String get signInSendCode;
 
-  /// // Sprint 13: link. Sign in and Log in: the main button while the code is being sent. No board draws it. Wording not yet approved.
+  /// Sign in and Log in: the main button while the email is being sent. No board draws it. Wording not yet approved.
   ///
   /// In en, this message translates to:
-  /// **'Sending code'**
+  /// **'Sending link'**
   String get signInSendingCode;
 
   /// Sign in and Log in: the error under an address that can't be one (MvpEmailError).
@@ -3584,10 +3653,10 @@ abstract class AppLocalizations {
   /// **'That email is missing its ending, like .com.'**
   String get signInInvalidEmail;
 
-  /// // Sprint 13: link. Sign in, Log in and Check your email: the line when Supabase is limiting sign-in. MvpEmailLimit ends “…then ask for a new link.”; until the link comes it says code (Sprint 4, decision 1). Wording not yet approved.
+  /// Sign in, Log in and Check your email: the line when Supabase is limiting sign-in (MvpEmailLimit).
   ///
   /// In en, this message translates to:
-  /// **'Too many tries. Wait a couple of minutes, then ask for a new code.'**
+  /// **'Too many tries. Wait a couple of minutes, then ask for a new link.'**
   String get signInTooManyTries;
 
   /// Sign in, Log in and Check your email: the main button while too many tries waits, counting down in minutes and seconds (MvpEmailLimit, “Try again in 1:54”).
@@ -3596,10 +3665,10 @@ abstract class AppLocalizations {
   /// **'Try again in {time}'**
   String signInTryAgainIn(String time);
 
-  /// // Sprint 13: link. Sign in, Log in and Check your email: the problem toast when the code couldn't be sent, no connection included (Foundations states). Retry sends it again. No board draws it. Wording not yet approved.
+  /// Sign in, Log in and Check your email: the problem toast when the email couldn't be sent, no connection included (Foundations states). Retry sends it again. No board draws it. Wording not yet approved.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t send the code. Check your connection and try again.'**
+  /// **'Couldn’t send the link. Check your connection and try again.'**
   String get signInSendFailed;
 
   /// Sign in and Log in: the password field, for Apple's reviewer's address only (Sprint 4, decision 10). No board draws it. Wording not yet approved.
@@ -3638,10 +3707,10 @@ abstract class AppLocalizations {
   /// **'Check your email'**
   String get codeTitle;
 
-  /// // Sprint 13: link. Check your email: the line under the heading, the address in body-strong. MvpCode says “We sent a link and a 6-digit code to {email}. Tap the link on this phone, or type the code.”; until the link comes it names the code only (Sprint 4, decision 1). Wording not yet approved.
+  /// Check your email: the line under the heading, the address in body-strong (MvpCode, MvpInviteCode).
   ///
   /// In en, this message translates to:
-  /// **'We sent a 6-digit code to {email}. Type it below.'**
+  /// **'We sent a link and a 6-digit code to {email}. Tap the link on this phone, or type the code.'**
   String codeNote(String email);
 
   /// Check your email: what a screen reader calls the code field (MvpCode's aria-label).
@@ -3722,10 +3791,10 @@ abstract class AppLocalizations {
   /// **'That code has expired'**
   String get codeExpiredTitle;
 
-  /// // Sprint 13: link. Check your email: the line under the expired heading, the address in body-strong. MvpCodeExpired says “Links and codes only last a short while…”; until the link comes it says codes (Sprint 4, decision 1). Wording not yet approved.
+  /// Check your email: the line under the expired heading, the address in body-strong (MvpCodeExpired).
   ///
   /// In en, this message translates to:
-  /// **'Codes only last a short while. We can send a fresh one to {email}.'**
+  /// **'Links and codes only last a short while. We can send a fresh one to {email}.'**
   String codeExpiredNote(String email);
 
   /// Signed out unexpectedly: the heading, shown when a session lapsed (MvpSysSignedOut; Sprint 4, decision 6).
@@ -4153,6 +4222,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t open a maps app, so the address is copied.'**
   String get eventMapsFailed;
+
+  /// The event's More menu: copies the group's invite link, as an event has none of its own (MvpEventMenu; Sprint 13).
+  ///
+  /// In en, this message translates to:
+  /// **'Copy invite link'**
+  String get eventMenuCopyInviteLink;
+
+  /// The event's More menu: the toast once Copy invite link has put the group's link on the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied'**
+  String get eventMenuCopyInviteLinkCopied;
+
+  /// The event's More menu: the problem toast when the group's invite can't be loaded; its Retry tries again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t get the invite link. Check your connection and try again.'**
+  String get eventMenuCopyInviteLinkFailed;
 
   /// The event's More menu: opens the phone's own add-event screen, filled in (MvpEventMenu; decision 10).
   ///
@@ -5748,37 +5835,37 @@ abstract class AppLocalizations {
   /// Invite to group: the quiet button under the code (MvpCrewInviteNew: Make a new link). Says code until Sprint 13's link (Sprint 4, decision 1). Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Make a new code'**
+  /// **'Make a new link'**
   String get inviteNewCode;
 
   /// Make a new code: the sheet's title (MvpCrewInviteNew: Make a new link?). Code until Sprint 13. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Make a new code?'**
+  /// **'Make a new link?'**
   String get inviteNewCodeTitle;
 
   /// Make a new code: the sheet's words (MvpCrewInviteNew: The old QR, code and link stop working…). Code alone until Sprint 13. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'The old code stops working right away. Friends who already joined aren’t affected.'**
+  /// **'The old QR, code and link stop working right away. Friends who already joined aren’t affected.'**
   String get inviteNewCodeMessage;
 
   /// Make a new code: the sheet's button (MvpCrewInviteNew). Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Make a new code'**
+  /// **'Make a new link'**
   String get inviteNewCodeConfirm;
 
   /// The toast once a new code is made. No board draws it. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'New code made. The old one no longer works.'**
+  /// **'New link made. The old one no longer works.'**
   String get inviteNewCodeMade;
 
   /// The problem toast when a new code isn't made; the old one still works, and Retry asks again. No board words it. Sprint 8.
   ///
   /// In en, this message translates to:
-  /// **'Couldn’t make a new code. Check your connection and try again.'**
+  /// **'Couldn’t make a new link. Check your connection and try again.'**
   String get inviteNewCodeFailed;
 
   /// Push, a friend's birthday, at 09:00 seven days before it in your phone's zone, unless they turned Birthday reminders off (Sprint 11, decision 5). The push's title. Never an age or a year. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
@@ -7033,6 +7120,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Its bring list went with it.'**
   String get bringCancelledMessage;
+
+  /// Invite link: the line over the group's name: who made the invite (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to'**
+  String invitePreviewInvitedBy(String name);
+
+  /// Invite link: the line beside the faces: how many are in the group, the inviter included (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend is already here} other{{count} friends are already here}}'**
+  String invitePreviewMembers(int count);
+
+  /// Invite link: the label over the group's next plan, shown in capitals (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get invitePreviewUpNext;
+
+  /// Invite link: the plan's weekday at the start of its line: Sat · 5 PM · Jordan’s (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String invitePreviewWeekday(DateTime day);
+
+  /// Invite link: the main button (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {group}'**
+  String invitePreviewJoin(String group);
+
+  /// Invite link: the line under Join for someone not signed in (MvpInvite). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll make a quick account first. It takes about a minute.'**
+  String get invitePreviewAccountFirst;
+
+  /// Invite link: the heading of the sheet Join opens (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your account'**
+  String get invitePreviewSheetTitle;
+
+  /// Invite link: the line under the sheet's heading (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Then you’re in {group}.'**
+  String invitePreviewSheetSubtitle(String group);
+
+  /// Invite link: the sheet's main button (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with email'**
+  String get invitePreviewSheetEmail;
+
+  /// Invite link: the sheet's last line, shown only once the app has a terms page; {terms} is the link (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the {terms}.'**
+  String invitePreviewSheetTerms(String terms);
+
+  /// Invite link: the link in the sheet's last line, which opens the terms page (MvpInviteSheet). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Privacy Policy'**
+  String get invitePreviewSheetTermsLink;
+
+  /// Invite link: the heading when the code has run out, was replaced, or isn't an invite at all (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite has expired'**
+  String get invitePreviewExpiredTitle;
+
+  /// Invite link: the line under the heading, with who made the invite, for someone not in a group yet (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} for a new link. If you have a code instead, you can type it in.'**
+  String invitePreviewExpiredAsk(String name);
+
+  /// Invite link: the line under the heading when nobody is known to have made the invite, for someone not in a group yet (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask whoever sent it for a new link. If you have a code instead, you can type it in.'**
+  String get invitePreviewExpiredAskNoName;
+
+  /// Invite link: the line under the heading for someone already in a group, who has no code to type (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} for a new link.'**
+  String invitePreviewExpiredAskInGroup(String name);
+
+  /// Invite link: the line under the heading for someone already in a group, when nobody is known to have made the invite (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask whoever sent it for a new link.'**
+  String get invitePreviewExpiredAskNoNameInGroup;
+
+  /// Invite link: the button to type an invite code instead (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a code'**
+  String get invitePreviewEnterCode;
+
+  /// Invite link: the quiet button that leaves the invite; {app} is the app's name (MvpInviteExpired). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {app}'**
+  String invitePreviewGoToApp(String app);
+
+  /// Invite link: the heading when the invite is for the group you are in, or you are in another (MvpInviteMember). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re already in {group}'**
+  String invitePreviewMemberTitle(String group);
+
+  /// Invite link: the line under the heading when the invite is for the group you are in (MvpInviteMember). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite is for a group you’ve joined. Nothing else to do.'**
+  String get invitePreviewMemberMessage;
+
+  /// Invite link: the line under the heading when the invite is for another group than yours (Sprint 13, decision 6); {app} is the app's name. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} is one group at a time, so this invite can’t add you to another.'**
+  String invitePreviewOtherGroupMessage(String app);
+
+  /// Invite link: the button to your group's Home (MvpInviteMember). Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {group}'**
+  String invitePreviewOpenGroup(String group);
+
+  /// Invite link: the error state's heading when the invite couldn't be looked at. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open this invite'**
+  String get invitePreviewLoadFailedTitle;
+
+  /// Invite link: the error state's line when the invite couldn't be looked at. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get invitePreviewLoadFailedMessage;
+
+  /// Invite link: the error state's heading when this network has tried too many wrong codes lately. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries'**
+  String get invitePreviewTooManyTitle;
+
+  /// Invite link: the error state's line when this network has tried too many wrong codes lately. Sprint 13.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few minutes, then try again.'**
+  String get invitePreviewTooManyMessage;
+
+  /// The joining place (no board). Sprint 13. Error state when the invite someone tapped Join on couldn't be used because the server couldn't be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t join the group'**
+  String get inviteJoiningFailedTitle;
+
+  /// The joining place's error state line under inviteJoiningFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Your invite is still here.'**
+  String get inviteJoiningFailedMessage;
 }
 
 class _AppLocalizationsDelegate

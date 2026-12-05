@@ -1,0 +1,8 @@
+# Findings gitleaks may skip, one fingerprint a line. Each is a value that is
+# public by design, never a secret; anything else stays a failure.
+#
+# Supabase's publishable key (sb_publishable_…) in the web invite page
+# (Sprint 13, decision 23, Caleb, Dec 5). It is meant for browsers and apps;
+# row-level security decides what it reads. A later commit that changes that
+# line gets a new fingerprint, so it is flagged again and looked at again.
+a24614afd332b42196c9fb4c7b9467110610bd1b:web/join/index.html:generic-api-key:172

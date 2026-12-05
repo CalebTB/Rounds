@@ -10,6 +10,7 @@ import '../../core/theme/theme.dart';
 import '../crew/crew_failure.dart';
 import '../crew/crew_providers.dart';
 import '../crew/crew_repository.dart';
+import '../invite/seen_invite.dart';
 import 'join_or_start_form.dart';
 import 'join_try.dart';
 
@@ -21,7 +22,13 @@ import 'join_try.dart';
 /// screen has gone, the button keeps showing that it is working.
 class JoinOrStartController extends Notifier<JoinOrStartForm> {
   @override
-  JoinOrStartForm build() => const JoinOrStartForm();
+  JoinOrStartForm build() {
+    // An invite link opened on this phone fills the code in (decision 16).
+    final seen = ref.read(seenInviteProvider);
+    return seen == null
+        ? const JoinOrStartForm()
+        : const JoinOrStartForm().withCode(seen);
+  }
 
   void codeChanged(String code) => state = state.withCode(code);
 

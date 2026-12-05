@@ -38,6 +38,7 @@
   "memberships",
   "group_invites",
   "invite_code_attempts",
+  "invite_preview_misses",
   "blocks",
   "reports",
   "events",
@@ -164,7 +165,8 @@
   "add_slot",
   "claim_slot",
   "unclaim_slot",
-  "remove_slot"
+  "remove_slot",
+  "invite_preview"
  ],
  "notification_kinds": [
   "event_new",

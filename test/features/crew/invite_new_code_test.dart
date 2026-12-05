@@ -1,6 +1,8 @@
 // Make a new code on Invite to group (MvpCrewInviteNew; Sprint 8: "Make a
 // new code on Invite asks first, then the old code stops working"; Done
-// when: "After Make a new code, the old code is refused").
+// when: "After Make a new code, the old code is refused"). From Sprint 13
+// it reads "Make a new link"; the new QR and link are in
+// invite_link_test.dart.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -60,14 +62,15 @@ Future<void> tapNewCode(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('Make a new code sits under the day the code stops working, '
-      'and says "code", not "link"', (tester) async {
+  testWidgets('Make a new link sits under the day the code stops working, '
+      'and says "link" now the link is here (Sprint 13)', (tester) async {
     await pumpApp(tester, auth: FakeAuth.signedInAs(sam));
     await openInvite(tester);
 
     final link = onInvite(find.text(strings.inviteNewCode));
     expect(link, findsOneWidget);
-    expect(strings.inviteNewCode, 'Make a new code');
+    expect(strings.inviteNewCode, 'Make a new link');
+    expect(strings.inviteNewCodeTitle, 'Make a new link?');
     expect(
       tester.getTopLeft(link).dy,
       greaterThan(

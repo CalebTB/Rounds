@@ -9,6 +9,7 @@ const places = SetupPlaces(
   join: '/join',
   payLinks: '/profile/pay-links',
   joinAfterProfile: '/profile/pay-links/join',
+  joining: '/joining',
   notify: '/notify',
   home: '/home',
 );
@@ -22,6 +23,7 @@ const everywhere = [
   '/join',
   '/profile/pay-links',
   '/profile/pay-links/join',
+  '/joining',
   '/notify',
   '/home',
   '/events',
@@ -34,7 +36,14 @@ String? go(
   SetupStage stage,
   String at, {
   NotifyAsk notify = NotifyAsk.settled,
-}) => setupRedirect(stage: stage, location: at, places: places, notify: notify);
+  String? pending,
+}) => setupRedirect(
+  stage: stage,
+  location: at,
+  places: places,
+  notify: notify,
+  pendingInvite: pending,
+);
 
 void main() {
   test('signed out is left to authRedirect', () {
@@ -98,6 +107,7 @@ void main() {
         '/join',
         '/profile/pay-links',
         '/profile/pay-links/join',
+        '/joining',
         '/notify',
       }.contains(at);
       expect(go(SetupStage.ready, at), inSetup ? '/home' : isNull, reason: at);
@@ -124,5 +134,79 @@ void main() {
         reason: at,
       );
     }
+  });
+
+  group('invites (Sprint 13)', () {
+    const link = '/invite/K7M2QX';
+    const signedInStages = [
+      SetupStage.checking,
+      SetupStage.failed,
+      SetupStage.needsProfile,
+      SetupStage.needsGroup,
+      SetupStage.ready,
+    ];
+
+    test('with no pending invite, an invite link is left alone at every '
+        'stage', () {
+      for (final stage in SetupStage.values) {
+        for (final notify in NotifyAsk.values) {
+          expect(
+            go(stage, link, notify: notify),
+            isNull,
+            reason: '${stage.name}, ${notify.name}',
+          );
+        }
+      }
+    });
+
+    test('with a pending invite, no profile still leads to Your profile', () {
+      for (final at in [...everywhere, link]) {
+        expect(
+          go(SetupStage.needsProfile, at, pending: 'K7M2QX'),
+          at == '/profile' ? isNull : '/profile',
+          reason: at,
+        );
+      }
+    });
+
+    test('with a pending invite and no group, everywhere leads to the '
+        'joining place, Your profile and Pay links too', () {
+      for (final notify in NotifyAsk.values) {
+        for (final at in [...everywhere, link]) {
+          expect(
+            go(SetupStage.needsGroup, at, notify: notify, pending: 'K7M2QX'),
+            at == '/joining' ? isNull : '/joining',
+            reason: '$at, ${notify.name}',
+          );
+        }
+      }
+    });
+
+    test('with no pending invite and no group, the joining place leads to '
+        'Join or start', () {
+      expect(go(SetupStage.needsGroup, '/joining'), '/join');
+    });
+
+    test('with a pending invite, an invite link waits as other places do', () {
+      expect(go(SetupStage.checking, link, pending: 'K7M2QX'), '/setup');
+      expect(go(SetupStage.failed, link, pending: 'K7M2QX'), '/setup');
+    });
+
+    test('in a group, the joining place goes on as the other setup places', () {
+      expect(go(SetupStage.ready, '/joining'), '/home');
+      expect(
+        go(SetupStage.ready, '/joining', notify: NotifyAsk.pending),
+        '/notify',
+      );
+      expect(go(SetupStage.ready, '/joining', notify: NotifyAsk.unknown), null);
+    });
+
+    test('signed out is left to authRedirect; signed in with no pending '
+        'invite, nobody stays at the joining place', () {
+      expect(go(SetupStage.signedOut, '/joining', pending: 'K7M2QX'), isNull);
+      for (final stage in signedInStages) {
+        expect(go(stage, '/joining'), isNotNull, reason: stage.name);
+      }
+    });
   });
 }

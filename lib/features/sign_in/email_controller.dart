@@ -15,7 +15,7 @@ import 'sign_in_kind.dart';
 /// The Sign in and Log in screen's state, and what its main button does
 /// through `EmailCodeSignIn`.
 ///
-/// Send code checks the address's shape first, as Supabase takes some that
+/// Send link checks the address's shape first, as Supabase takes some that
 /// can't be one, then sends a code and hands the screen the [CodeSent] for
 /// Check your email. For Apple's reviewer's address it moves to the
 /// password step instead (decision 10), and then Sign in signs in; the

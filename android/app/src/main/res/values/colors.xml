@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch screen's ground. Mirrors the `plum` colour token
+         (design/tokens.json, lib/core/theme/generated/app_colors.dart),
+         written out because the phone draws it before Flutter starts.
+         Motions 1 and 2 start on the same plain plum, so the hand-off from
+         this screen into the app can't be seen. Plum in both themes. -->
+    <color name="launch_plum">#2A1745</color>
+</resources>

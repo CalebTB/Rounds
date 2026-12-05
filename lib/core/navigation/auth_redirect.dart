@@ -7,10 +7,12 @@ import 'app_routes.dart';
 /// - Lapsed: every place leads to "You've been signed out" (decision 6).
 /// - Signed out: Welcome and what is pushed over it stay, and the rest
 ///   lead to Welcome. "Sign in as" leads to Welcome too when
-///   [signInAsOffered] is false, as in a release build (decision 11).
+///   [signInAsOffered] is false, as in a release build (decision 11). An
+///   invite link and the sign-in screens over it stay too (Sprint 13).
 /// - Signed in: the places before sign-in lead to [homePath], from where
 ///   the setup gate takes over, unless the sign-in is still [landing]:
 ///   Check your email showing its right code (Motion 4) before it goes.
+///   An invite link itself stays: it shows the invite to someone signed in.
 String? authRedirect({
   required SessionState session,
   required String location,
@@ -27,7 +29,9 @@ String? authRedirect({
           before &&
           location != AppRoutes.signedOut &&
           (signInAsOffered || location != AppRoutes.signInAs);
-      return welcomes ? null : AppRoutes.welcome;
+      return welcomes || AppRoutes.isInviteLink(location)
+          ? null
+          : AppRoutes.welcome;
     case SessionState.signedIn:
       return before && !landing ? homePath : null;
   }

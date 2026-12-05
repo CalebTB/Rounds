@@ -4,6 +4,7 @@
 // code and status alone.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/email_code_auth.dart';
+import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/auth/signed_in_person.dart';
 import 'package:rounds/core/auth/sign_in_failure.dart';
 import 'package:rounds/core/theme/timing.dart';
@@ -45,8 +46,8 @@ void main() {
   });
 
   group('sendCode', () {
-    test('asks Supabase to email a code to the tidied address, making the '
-        'account if it is new', () async {
+    test('asks Supabase to email a link and a code to the tidied address, '
+        'making the account if it is new', () async {
       await auth.sendCode('  Riley@Example.COM ');
 
       final request = server.seen.single;
@@ -55,10 +56,10 @@ void main() {
       final body = request.body! as Map<String, Object?>;
       expect(body['email'], 'riley@example.com');
       expect(body['create_user'], isTrue);
-      // The PKCE challenge Sprint 13's link will be exchanged with.
+      // The PKCE challenge the link's code is exchanged with.
       expect(body['code_challenge'], isA<String>());
-      // No link yet (decision 1).
-      expect(request.query.containsKey('redirect_to'), isFalse);
+      // The link comes back to the app (decision 1).
+      expect(request.query['redirect_to'], AppConfig.emailRedirect);
     });
 
     for (final typed in ['', 'riley', 'riley@', '@example.com', 'ri ley@x.io']) {

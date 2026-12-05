@@ -5,42 +5,61 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 11 are merged to `main`: Sprint 11 · You in PR 17, on Dec 3. Their notes are in `docs/sprints/`.
-  - **Sprint 12 · Bring list, finished in code** on Dec 4, on `sprint-12/bring-list`, which is pushed and in [PR 18](https://github.com/CalebTB/Rounds/pull/18) for Caleb to merge, with Auto-fix on. Built:
-    - the Bring list switch on Create and Edit event;
-    - the card on the event page, with Claim and Undo on it;
-    - the Bring list screen: tiles two per row (yours, open, claimed), the Add tile that turns into the field, the × with an ask-first sheet for a friend's claim, toasts and pull down;
-    - Motion 20, with your face opening in as a circle;
-    - the `slot_removed` push and its bell row;
-    - the cancel sheet's words gaining the bring list.
+  - Bootstrap and Sprints 0 to 12 are merged to `main`: Sprint 12 · Bring list in PR 18, on Dec 4. Their notes are in `docs/sprints/`.
+  - **Sprint 13 · Getting in, finished in code** on Dec 4, on `sprint-13/getting-in`, in a pull request for Caleb to merge. Built:
+    - invite links (`rounds://join/<code>` now, `https://roundsapp.net/join/<code>` once `WEB_BASE` is set), opened by the app;
+    - the invite screen with its expired, already-a-member and other-group states, and the Make your account sheet;
+    - getting in from an invite: email or Apple, Your profile with no step dots, no Pay links, the joining place;
+    - Join or start filling in an opened invite's code;
+    - Invite to group's QR, link, Copy, Text it and Share, and Make a new link;
+    - Copy invite link in an event's More menus;
+    - Sign in with Apple on iPhone (Welcome, Log in, the invite's sheet);
+    - the email's link beside the code, and the email redesigned;
+    - Motions 1 and 2;
+    - the web invite page and Apple's link file.
 
-    Tried in the simulator on Dec 4 as Alex on the local stack: the card, the list, Undo then Claim, saved to the server. No fixes came of it.
+    Tried in the simulator on Dec 4 on the local stack: a link signed out through the email link to Home, an opened link remembered on Join or start, Motion 1 on a fresh install.
 
-    `docs/sprints/sprint-12.md` has the details and its 33 decisions. Caleb approved 1 to 8 before the build; 9 to 33 wait on him. The steps on real phones are in `docs/sprints/sprint-12-phone-steps.md`.
-  - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9). The Apple key, the Firebase project `rounds-34679` and `send-push` on live are set up; `FIREBASE_APP_ID_ANDROID` is still missing.
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 12's migrations, `ics` version 1 and `send-push` version 4. Caleb pushed Sprint 12's (`20261203052538_create_bring_list.sql`) and redeployed `send-push` with the `slot_removed` words on Dec 4.
-- **Current sprint:** Sprint 12, waiting on Caleb. Its last checks, Dec 3 and 4:
-  - **Database:** `supabase test db` after a reset, 67 files, 2,860; `db lint` clean; `/rls-audit` passes all six checks.
-  - **Local stack:** `bring_list_local_stack_test.dart`, 6 passed (two clients racing for one thing over six rounds, the second claim refused, the remove rules and the push row, a claim seen after a reload, cancel and off).
-  - **Flutter:** 4,749 passed, 22 skipped.
+    `docs/sprints/sprint-13.md` has the details and its 23 decisions. Caleb approved 1 to 6 before the build, and asked for or chose 11 to 16 and 23; the rest wait on him. The steps on a real iPhone are in `docs/sprints/sprint-13-phone-steps.md`.
+  - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory; `/terms/` is live. The invite page and `.well-known/apple-app-site-association` arrive with Sprint 13's merge.
+  - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
+  - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 12's migrations, `ics` version 1 and `send-push` version 4. For Sprint 13 Caleb set (Dec 4): the redirect URLs `rounds://auth` and `https://roundsapp.net/auth`, the Apple provider with client id `com.calebbyers.rounds`, and the redesigned email in the Magic Link and Confirm signup templates. Apple Developer has Associated Domains and Sign in with Apple on for the App ID (Team ID `8BMWV7FR7N`). Sprint 13's migration (`20261204215400_finish_getting_in.sql`) is not on live yet.
+- **Current sprint:** Sprint 13, waiting on Caleb. Its last checks, Dec 4:
+  - **Database:** `supabase test db` after a reset, 69 files, 2,930; `db lint` clean; the access audit passes with no must-fix.
+  - **Local stack:** each file alone on a clean database passes, apart from two older failures (`cold_start`, `live_answers`; Sprint 13's note says why).
+  - **Flutter:** 4,895 passed, 24 skipped.
   - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
-  - **Design checks:** no must-fix; the should-fixes applied.
-  - **On live (Dec 4):** the migration and `send-push` version 4.
-  - **Not yet:** real phones, a real push, the Deno tests.
-- **Sprints 6 to 11:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-12.md`. The one before is `docs/sprints/sprint-11.md`.
+  - **Design checks:** no must-fix in the app; the fixes they led to are in.
+  - **Not yet:** a real iPhone, a real Apple ID, the hosted invite page, the migration on live.
+- **Sprints 6 to 12:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-13.md`. The one before is `docs/sprints/sprint-12.md`.
 
 ## Next three tasks
 
-1. **Caleb merges [Sprint 12's pull request](https://github.com/CalebTB/Rounds/pull/18)** (`sprint-12/bring-list`), then answers Sprint 12's decisions 9 to 33 and the other open questions.
-2. **Sprint 12 on phones** (everything is on live since Dec 4):
-   - Sprint 12's phone steps (`docs/sprints/sprint-12-phone-steps.md`): two phones claiming at once, a second claim refused, the remove rules with the push, a claim seen after a pull down, the switch, cancel, feel, small phone and Reduce Motion;
-   - the earlier sprints' steps still waiting (Sprint 11's, Sprint 10's, Sprint 9's 1 to 4 and 6, Sprint 8's, Sprint 7's, Sprint 6's Part A).
-3. **Sprint 13 · Getting in, finished:** it needs the domain first. Then the two link files, Invite to group's link and QR, opening an invite link, the web invite page, Sign in with Apple and Motions 1 and 2. Its first tasks are at the end of Sprint 12's note.
+1. **Caleb merges Sprint 13's pull request** (`sprint-13/getting-in`), then:
+   - pushes its migration to live (`supabase db push --remote --dry-run`, then without);
+   - checks that Pages deployed `roundsapp.net/join/ABCDEF` and `/.well-known/apple-app-site-association` (served as JSON, no redirect);
+   - adds `"WEB_BASE": "https://roundsapp.net"` to `.env.live.json`;
+   - answers Sprint 13's decisions 7 to 10 and 17 to 22, and the open questions.
+2. **Sprint 13 on an iPhone** (`docs/sprints/sprint-13-phone-steps.md`): a link from Messages, the web page without the app, expired and already-a-member, the email link and the code, Sign in with Apple twice, the QR from another phone, Text it and Share, Motions 1 and 2, Reduce Motion and the largest text. Plus the earlier sprints' steps still waiting (12, 11, 10, 9's 1 to 4 and 6, 8, 7, 6's Part A).
+3. **Sprint 14 · Dark mode:** the dark theme from the same tokens, following the phone. The launch and Welcome screens, the QR tile and photos stay light. Then each screen against its dark board, and the contrast test. Its first tasks are at the end of Sprint 13's note.
 
-   **Held for later (Caleb, Dec 2):** Android's Firebase app ID and an Android phone; the domain and Resend for sign-in email (start-by Jan 4). The domain also brings Terms and privacy, the delete-account page and the calendar link's own address. Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
+   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in decision 13, the Play listing), and Resend for sign-in email, now that the domain exists. Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
 
 ## Open questions
+
+From Sprint 13 (each is in `docs/sprints/sprint-13.md`):
+
+- **Decisions 7 to 10 and 17 to 22** were made while building, each to keep or change. The ones most worth a look:
+  - 7: Copy invite link in an event menu copies the group's link;
+  - 9: the overall cap of 200 wrong lookups an hour can close every preview;
+  - 18: Enter a code hidden for someone already in a group;
+  - 21: Motion 1 at about 2.9 s against the board's 3.3 s.
+- **`invite_preview`'s unused photo paths:** drop them? That means changing the committed migration before it goes to live, or adding a second one.
+- **Renames for `/change-name`:** the "new code" names behind Make a new link, `signInSendCode` holding "Send link", and `PendingInviteStore` serving the seen invite too.
+- **Two older local-stack failures** (`cold_start` since Sprint 6, `live_answers`), and local-stack files breaking each other when run together. Fix in the next sprint?
+- **Home's half of Motion 2 and Welcome's buttons rising one by one** aren't built. Add them in Sprint 14, or leave them?
 
 From Sprint 12 (each is in `docs/sprints/sprint-12.md`):
 
@@ -393,9 +412,35 @@ From Sprint 12: decisions 1 to 33 in `docs/sprints/sprint-12.md`. The ones a lat
 - **Parallel builders** start their worktrees at `origin/main`, not the sprint branch: each brief names the contract commit to reset to. Two builders adding the same string merge into duplicate keys without a conflict, so check the strings file after merging.
 - **The local data:** after a reset the local database has only the seven accounts. On Dec 4 it was seeded by hand for the simulator (The Usuals, Friendsgiving with six things); the database tests need a reset after the local-stack tests.
 
+From Sprint 13: decisions 1 to 23 in `docs/sprints/sprint-13.md`. The ones a later sprint must know:
+
+- **Links:** `InviteLinks` builds and reads every invite link; `WEB_BASE` switches them, the email link (`AppConfig.emailRedirect`) and Terms to `roundsapp.net` together. `rounds://` stays registered as the fallback, and Flutter's own deep linking is off (`app_links` hears links; `supabase_flutter` takes `rounds://auth` itself).
+- **Getting in from an invite:** the pending invite (`PendingInvite`, kept on the phone, read in `main()`) sends someone with a profile and no group to the joining place (`AppRoutes.inviteJoining`). With it, Your profile shows no step dots and skips Pay links. It is forgotten once in a group, or on sign-out. The seen invite (`SeenInvite`) only fills in Join or start's code field.
+- **Apple:** iPhone only. Its button keeps Apple's proportions (title 43% of the height). A large button beside it takes the same size and regular weight (`AppButton.matchesAppleTitle`).
+- **Android is on hold:** to bring it back, see `web/README.md`'s "Android, on hold".
+- **The secret scanner:** `.gitleaksignore` lists only the publishable key's one finding in `web/join/index.html` (decision 23). Editing that line makes CI flag it again, for a fresh look.
+- **The launch cover** (`lib/core/launch/`) reads the first open in `main()` (`firstOpenProvider`). The native launch screens are plain plum, and iOS's status bar is light over them.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 13 (Sprint 13's note):**
+  - the six decisions before the build: build now with the domain as one setting, Apple on iPhone only, the preview as drawn with a cap, expired showing only who to ask, `rounds://`, the other-group screen;
+  - the domain `roundsapp.net` and Cloudflare Pages (11);
+  - Android on hold (13);
+  - Join or start filling in an opened invite's code (16);
+  - the Start early item "the domain" is done (Dec 4).
+- **Spec, data model (Sprint 13):** `invite_preview` and its columns; RD046; `app_config`'s three `invite_preview_misses_*` values. (`invite_preview_misses` is already in, Caleb, Dec 4.) Deep links: `rounds://` beside the domain's links.
+- **Build notes, set 1:**
+  - Share carries the link and the code, and Text it the link (12);
+  - the sign-in email's design (14);
+  - Continue with email matching Apple's title size (15);
+  - the expired, other-group and too-many-tries words (18).
+- **Design system, from Sprint 13:**
+  - Apple's button title is 43% of its height, bigger than the boards' text stand-in (15);
+  - the QR's sizing (19);
+  - no board for the joining place, the other-group state or the email.
 
 - **Sprint plan, Sprint 12 (Sprint 12's note):**
   - the eight decisions made before the build (1 to 8): one order for everyone with the host claiming like anyone, Add turning into the field in place, your own open things getting the ×, asking first only for a friend's claim, switching off keeping the things, `slot_removed` always sending, 40 characters and 30 things, anyone in the group claiming whatever their RSVP;

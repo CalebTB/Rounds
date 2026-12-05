@@ -8,6 +8,7 @@ import 'package:rounds/features/sign_in/code_screen.dart';
 import 'package:rounds/features/sign_in/email_screen.dart';
 
 import '../../support/app_harness.dart';
+import '../../support/fake_apple_sign_in.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
@@ -23,9 +24,9 @@ const reviewersEmail = 'review@example.com';
 
 final sam = testPeople[0];
 
-/// A signed-out phone with the sign-in's fakes. A code that matches signs
-/// in [person]; by default Sam, who has a profile and a group, so the app
-/// goes on to Home. With [brandNew] they have neither, and the setup gate
+/// A signed-out phone with the sign-in's fakes. A code that matches, or
+/// Sign in with Apple, signs in [person]; by default Sam, who has a
+/// profile and a group, so the app goes on to Home. With [brandNew] they have neither, and the setup gate
 /// starts at Your profile.
 class SignInWorld {
   SignInWorld({bool brandNew = false, TestPerson? person})
@@ -34,6 +35,7 @@ class SignInWorld {
       reviewerEmail: reviewersEmail,
       onSignedIn: () => auth.emit(this.person),
     );
+    apple = FakeAppleSignIn(onSignedIn: () => auth.emit(this.person));
     profiles = brandNew
         ? FakeProfileRepository()
         : FakeProfileRepository.everyone();
@@ -50,6 +52,7 @@ class SignInWorld {
   final clock = FakeClock(testToday);
   final mail = FakeMailAppOpener();
   late final FakeEmailCodeSignIn emailSignIn;
+  late final FakeAppleSignIn apple;
   late final FakeProfileRepository profiles;
   late final FakeCrewRepository crew;
 
@@ -64,6 +67,7 @@ class SignInWorld {
     tester,
     auth: auth,
     emailSignIn: emailSignIn,
+    appleSignIn: apple,
     mail: mail,
     profiles: profiles,
     crew: crew,

@@ -1171,7 +1171,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inviteNote(String groupName) {
-    return 'Anyone with the code joins $groupName.';
+    return 'Anyone with the QR, the code or the link joins $groupName.';
   }
 
   @override
@@ -1192,8 +1192,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String inviteShareMessage(String groupName, String appName, String code) {
-    return 'Join $groupName on $appName with the code $code.';
+  String inviteShareMessage(
+    String groupName,
+    String appName,
+    String link,
+    String code,
+  ) {
+    return 'Join $groupName on $appName: $link or type the code $code.';
   }
 
   @override
@@ -1205,6 +1210,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inviteShareFailed =>
       'Couldn’t open the share sheet. Copy the code instead.';
+
+  @override
+  String get crewInviteLinkLabel => 'Link';
+
+  @override
+  String crewInviteLinkShown(String segment, String code) {
+    return '…/$segment/$code';
+  }
+
+  @override
+  String get crewInviteLinkCopyLabel => 'Copy the link';
+
+  @override
+  String crewInviteLinkQrLabel(String groupName) {
+    return 'QR code to join $groupName';
+  }
+
+  @override
+  String get crewInviteLinkQrHint => 'Scan with a phone camera';
+
+  @override
+  String get crewInviteLinkTextIt => 'Text it';
+
+  @override
+  String crewInviteLinkTextMessage(
+    String groupName,
+    String appName,
+    String link,
+  ) {
+    return 'Join $groupName on $appName: $link';
+  }
+
+  @override
+  String get crewInviteLinkTextFailed =>
+      'Couldn’t open Messages. Copy the link instead.';
 
   @override
   String get homeNewYourGroup => 'Your group';
@@ -2339,6 +2379,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeContinueWithApple => 'Continue with Apple';
 
   @override
+  String get appleSignInOr => 'or';
+
+  @override
+  String get appleSignInFailed =>
+      'Couldn’t sign in with Apple. Check your connection and try again.';
+
+  @override
   String get welcomeContinueWithGoogle => 'Continue with Google';
 
   @override
@@ -2352,23 +2399,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInNote =>
-      'We’ll send a 6-digit code to sign you in. No password to remember.';
+      'We’ll send a link and a 6-digit code to sign you in. No password to remember.';
 
   @override
   String get logInTitle => 'Welcome back';
 
   @override
   String get logInNote =>
-      'Enter the email you signed up with and we’ll send a code.';
+      'Enter the email you signed up with and we’ll send a link and a code.';
 
   @override
   String get signInEmailLabel => 'Email';
 
   @override
-  String get signInSendCode => 'Send code';
+  String get signInSendCode => 'Send link';
 
   @override
-  String get signInSendingCode => 'Sending code';
+  String get signInSendingCode => 'Sending link';
 
   @override
   String get signInInvalidEmail =>
@@ -2376,7 +2423,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInTooManyTries =>
-      'Too many tries. Wait a couple of minutes, then ask for a new code.';
+      'Too many tries. Wait a couple of minutes, then ask for a new link.';
 
   @override
   String signInTryAgainIn(String time) {
@@ -2385,7 +2432,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInSendFailed =>
-      'Couldn’t send the code. Check your connection and try again.';
+      'Couldn’t send the link. Check your connection and try again.';
 
   @override
   String get signInPasswordLabel => 'Password';
@@ -2409,7 +2456,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String codeNote(String email) {
-    return 'We sent a 6-digit code to $email. Type it below.';
+    return 'We sent a link and a 6-digit code to $email. Tap the link on this phone, or type the code.';
   }
 
   @override
@@ -2458,7 +2505,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String codeExpiredNote(String email) {
-    return 'Codes only last a short while. We can send a fresh one to $email.';
+    return 'Links and codes only last a short while. We can send a fresh one to $email.';
   }
 
   @override
@@ -2781,6 +2828,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get eventMapsFailed =>
       'Couldn’t open a maps app, so the address is copied.';
+
+  @override
+  String get eventMenuCopyInviteLink => 'Copy invite link';
+
+  @override
+  String get eventMenuCopyInviteLinkCopied => 'Invite link copied';
+
+  @override
+  String get eventMenuCopyInviteLinkFailed =>
+      'Couldn’t get the invite link. Check your connection and try again.';
 
   @override
   String get eventMenuAddToCalendar => 'Add to calendar';
@@ -4085,24 +4142,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageLoadFailedMessage => 'Check your connection and try again.';
 
   @override
-  String get inviteNewCode => 'Make a new code';
+  String get inviteNewCode => 'Make a new link';
 
   @override
-  String get inviteNewCodeTitle => 'Make a new code?';
+  String get inviteNewCodeTitle => 'Make a new link?';
 
   @override
   String get inviteNewCodeMessage =>
-      'The old code stops working right away. Friends who already joined aren’t affected.';
+      'The old QR, code and link stop working right away. Friends who already joined aren’t affected.';
 
   @override
-  String get inviteNewCodeConfirm => 'Make a new code';
+  String get inviteNewCodeConfirm => 'Make a new link';
 
   @override
-  String get inviteNewCodeMade => 'New code made. The old one no longer works.';
+  String get inviteNewCodeMade => 'New link made. The old one no longer works.';
 
   @override
   String get inviteNewCodeFailed =>
-      'Couldn’t make a new code. Check your connection and try again.';
+      'Couldn’t make a new link. Check your connection and try again.';
 
   @override
   String pushBirthdayTitle(String name) {
@@ -4908,4 +4965,128 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bringCancelledMessage => 'Its bring list went with it.';
+
+  @override
+  String invitePreviewInvitedBy(String name) {
+    return '$name invited you to';
+  }
+
+  @override
+  String invitePreviewMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends are already here',
+      one: '1 friend is already here',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invitePreviewUpNext => 'Up next';
+
+  @override
+  String invitePreviewWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String invitePreviewJoin(String group) {
+    return 'Join $group';
+  }
+
+  @override
+  String get invitePreviewAccountFirst =>
+      'You’ll make a quick account first. It takes about a minute.';
+
+  @override
+  String get invitePreviewSheetTitle => 'Make your account';
+
+  @override
+  String invitePreviewSheetSubtitle(String group) {
+    return 'Then you’re in $group.';
+  }
+
+  @override
+  String get invitePreviewSheetEmail => 'Continue with email';
+
+  @override
+  String invitePreviewSheetTerms(String terms) {
+    return 'By continuing you agree to the $terms.';
+  }
+
+  @override
+  String get invitePreviewSheetTermsLink => 'Terms and Privacy Policy';
+
+  @override
+  String get invitePreviewExpiredTitle => 'This invite has expired';
+
+  @override
+  String invitePreviewExpiredAsk(String name) {
+    return 'Ask $name for a new link. If you have a code instead, you can type it in.';
+  }
+
+  @override
+  String get invitePreviewExpiredAskNoName =>
+      'Ask whoever sent it for a new link. If you have a code instead, you can type it in.';
+
+  @override
+  String invitePreviewExpiredAskInGroup(String name) {
+    return 'Ask $name for a new link.';
+  }
+
+  @override
+  String get invitePreviewExpiredAskNoNameInGroup =>
+      'Ask whoever sent it for a new link.';
+
+  @override
+  String get invitePreviewEnterCode => 'Enter a code';
+
+  @override
+  String invitePreviewGoToApp(String app) {
+    return 'Go to $app';
+  }
+
+  @override
+  String invitePreviewMemberTitle(String group) {
+    return 'You’re already in $group';
+  }
+
+  @override
+  String get invitePreviewMemberMessage =>
+      'This invite is for a group you’ve joined. Nothing else to do.';
+
+  @override
+  String invitePreviewOtherGroupMessage(String app) {
+    return '$app is one group at a time, so this invite can’t add you to another.';
+  }
+
+  @override
+  String invitePreviewOpenGroup(String group) {
+    return 'Open $group';
+  }
+
+  @override
+  String get invitePreviewLoadFailedTitle => 'Couldn’t open this invite';
+
+  @override
+  String get invitePreviewLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get invitePreviewTooManyTitle => 'Too many tries';
+
+  @override
+  String get invitePreviewTooManyMessage =>
+      'Wait a few minutes, then try again.';
+
+  @override
+  String get inviteJoiningFailedTitle => 'Couldn’t join the group';
+
+  @override
+  String get inviteJoiningFailedMessage =>
+      'Check your connection and try again. Your invite is still here.';
 }

@@ -104,6 +104,15 @@ abstract final class ComponentAmounts {
   /// up, a button that tall would leave the fields no room.
   static const double pinnedActionMaxShare = 0.75;
 
+  /// Apple's button title is this share of its button's height: Sign in
+  /// with Apple's guidelines keep the system's proportions for any custom
+  /// button (Sprint 13).
+  static const double appleTitleShare = 0.43;
+
+  /// A large sign-in button beside Apple's takes Apple's title size, so the
+  /// two read alike (Sprint 13, decision 15): 43% of `button-lg`.
+  static const double appleTitleSize = AppSizes.buttonLg * appleTitleShare;
+
   /// A choice's segment, such as Going, is at least this tall inside its
   /// track (MvpEvent and Motion 5, `min-height: calc(var(--button-md) -
   /// var(--space-1))`): past the SegmentedControl README's 34, and with
