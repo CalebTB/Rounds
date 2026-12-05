@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Rounds · Sign in</title>
+<!-- Where the sign-in email's button lands when it can't open the app
+     (Sprint 13): on a computer, or a phone without Rounds. On an iPhone with
+     Rounds, /auth opens the app instead (.well-known/apple-app-site-association).
+     The email's button and its code are one sign-in: the button used here
+     also spends the code. Served at /auth (Pages serves auth.html there).
+     Styles copied from join/index.html, which copies design/tokens.json. -->
+<style>
+  /* The wordmark's face, the same file the app bundles (design/system/fonts). */
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/fonts/BricolageGrotesque-Variable.ttf") format("truetype");
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  /* Values copied from design/tokens.json: the light set, then the dark set.
+     Change them there first, then here. */
+  :root {
+    --plum: #2A1745; --coral: #FF6B4A; --lavender: #CDBFE3;
+    --bg: #F4F1F8; --surface: #FFFFFF; --fill: #E9E2F2;
+    --outline: rgba(255, 255, 255, 0);
+    --text: #2A1745; --text-muted: #5B4A72; --on-plum: #FFFFFF;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-5: 20px; --space-6: 24px;
+    --radius-md: 16px; --radius-lg: 20px; --radius-pill: 999px;
+    --top-bar: 44px; --button-lg: 54px; --button-md: 44px; --button-sm: 32px;
+    --avatar-xs: 24px; --avatar-lg: 64px; --content-max: 560px;
+    --duration-press: 90ms; --duration-fast: 200ms;
+    --ease-settle: cubic-bezier(.2,.8,.2,1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plum: #7250D3; --lavender: #5C4792;
+      --bg: #140B22; --surface: #20143A; --fill: #34264F;
+      --outline: #45356A;
+      --text: #F4EFFA; --text-muted: #C0B3D7;
+    }
+  }
+
+  /* Type styles, from the type groups in design/tokens.json. */
+  .wordmark-sm { font: 800 20px/20px var(--font-display); letter-spacing: -0.03em; }
+  .large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; }
+  .title-1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .body { font-size: 16px; line-height: 22px; font-weight: 400; }
+  .callout { font-size: 15px; line-height: 20px; font-weight: 400; }
+  .callout-strong { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+  .overline { font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .caption { font-size: 12px; line-height: 16px; font-weight: 400; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  a { color: var(--text); }
+  a:hover { color: var(--text-muted); }
+  button { font-family: inherit; }
+  [hidden] { display: none !important; }
+
+  .page {
+    min-height: 100vh; min-height: 100dvh;
+    max-width: var(--content-max); margin: 0 auto;
+    display: flex; flex-direction: column;
+    padding: calc(var(--space-5) + env(safe-area-inset-top)) calc(var(--space-6) + env(safe-area-inset-right)) calc(var(--space-6) + env(safe-area-inset-bottom)) calc(var(--space-6) + env(safe-area-inset-left));
+  }
+  .top { min-height: var(--top-bar); display: flex; align-items: center; }
+  .brand { display: flex; align-items: center; gap: calc(var(--space-1) * 1.5); }
+  .brand svg { flex-shrink: 0; width: 22px; height: 22px; }
+  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: var(--space-6) 0 var(--space-5); }
+  .hero p, .hero h1 { margin: 0; }
+  .mark {
+    min-width: var(--avatar-lg); min-height: var(--avatar-lg); border-radius: var(--radius-lg);
+    background: var(--lavender); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-bottom: var(--space-2);
+  }
+  .muted { color: var(--text-muted); }
+  .card {
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline);
+    border-radius: var(--radius-md); padding: var(--space-4);
+    display: flex; flex-direction: column; gap: var(--space-3);
+  }
+  .code-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+  .code-row > div { display: flex; flex-direction: column; }
+  .step { display: flex; align-items: flex-start; gap: var(--space-3); }
+  .step-num {
+    min-width: var(--avatar-xs); min-height: var(--avatar-xs); border-radius: var(--radius-pill);
+    background: var(--fill); color: var(--text); flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .grow { flex: 1; min-height: var(--space-6); }
+  .actions { display: flex; flex-direction: column; gap: var(--space-2); }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+    border: none; cursor: pointer; text-decoration: none; text-align: center;
+    padding: var(--space-2) var(--space-5);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { color: inherit; }
+  .btn-lg { min-height: var(--button-lg); border-radius: var(--radius-md); }
+  .btn-primary { background: var(--plum); color: var(--on-plum); }
+  .btn-primary:hover { color: var(--on-plum); }
+  .btn-secondary { background: var(--fill); color: var(--text); }
+  .btn-secondary:hover { color: var(--text); }
+  .btn-plain { min-height: var(--button-md); border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); }
+  .btn-plain:hover { color: var(--text-muted); }
+  .btn-sm {
+    min-height: var(--button-sm); border-radius: var(--radius-pill);
+    display: inline-flex; padding: 0 var(--space-4);
+    background: var(--fill); color: var(--text);
+  }
+  .btn-sm svg { flex-shrink: 0; width: 16px; height: 16px; }
+  .legal { margin: var(--space-3) 0 0; text-align: center; }
+  .legal a { color: var(--text-muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: transform var(--duration-press) var(--ease-settle), opacity var(--duration-fast) var(--ease-settle); }
+    .btn:active { transform: scale(0.95); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: opacity var(--duration-fast) linear; }
+    .btn:active { opacity: 0.7; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Rounds"><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </div>
+  </div>
+
+  <section class="hero" aria-live="polite">
+    <h1 id="title" class="title-1">Open this on your phone</h1>
+    <p id="line" class="body muted">The button in the email signs in the phone that asked for it. Open the email on that phone, or type the 6-digit code into Rounds.</p>
+  </section>
+
+  <div class="card">
+    <div class="step"><span class="step-num label" aria-hidden="true">1</span><span id="step-1" class="callout">Open Rounds on your phone.</span></div>
+    <div class="step"><span class="step-num label" aria-hidden="true">2</span><span id="step-2" class="callout">Ask for a new code if the one in the email doesn&rsquo;t work, then type it in.</span></div>
+  </div>
+
+  <div class="grow"></div>
+
+  <p class="legal caption"><a href="/terms">Terms · Privacy</a></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  // Supabase sends its answer in the query (PKCE) or the fragment.
+  var params = new URLSearchParams(window.location.search);
+  new URLSearchParams(window.location.hash.replace(/^#/, '')).forEach(function (v, k) { params.set(k, v); });
+  var title = document.getElementById('title');
+  var line = document.getElementById('line');
+  if (params.get('error') || params.get('error_code')) {
+    // A link already used (its code too), or past its 10 minutes.
+    title.textContent = 'That link has expired';
+    line.textContent = 'Each email\u2019s button and code work once, for 10 minutes. Ask for a new code in Rounds.';
+  } else if (params.get('code')) {
+    // The button worked here, away from the phone: the email is confirmed,
+    // but this browser can't sign the app in, and the email's code is spent.
+    title.textContent = 'Your email is confirmed';
+    line.textContent = 'To sign in, open Rounds on your phone and ask for a new code. The button only signs in the phone that asked for it.';
+  }
+})();
+</script>
+</body>
+</html>
