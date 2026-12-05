@@ -31,6 +31,7 @@ export 'layout/app_large_title.dart';
 export 'layout/app_screen.dart';
 export 'layout/app_section_heading.dart';
 export 'layout/content_margins.dart';
+export 'layout/keep_light.dart';
 export 'layout/measured_height.dart';
 export 'layout/one_line_text.dart';
 export 'layout/one_word_fits.dart';
@@ -67,6 +68,7 @@ export 'refresh/app_refresh.dart';
 export 'sheet/app_confirm_sheet.dart';
 export 'sheet/app_sheet_actions.dart';
 export 'sheet/app_sheet_route.dart' show showAppSheet;
+export 'sheet/themed_scrim.dart';
 export 'sheet/phone_action_sheet.dart'
     show PhoneSheetChoice, showPhoneActionSheet;
 export 'skeleton/held_place.dart';

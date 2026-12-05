@@ -7253,6 +7253,26 @@
   "@settingsLeadHours": {
     "description": "Settings (MvpSettings): the reminder time tile for two hours before an event."
   },
+  "settingsAppearanceHeading": "Appearance",
+  "@settingsAppearanceHeading": {
+    "description": "Settings: the heading over the Appearance switch (Caleb, Dec 5; no board)."
+  },
+  "settingsAppearanceAutomatic": "Automatic",
+  "@settingsAppearanceAutomatic": {
+    "description": "Settings, Appearance: follow the phone's light or dark setting. The default."
+  },
+  "settingsAppearanceLight": "Light",
+  "@settingsAppearanceLight": {
+    "description": "Settings, Appearance: always the light theme."
+  },
+  "settingsAppearanceDark": "Dark",
+  "@settingsAppearanceDark": {
+    "description": "Settings, Appearance: always the dark theme."
+  },
+  "settingsAppearanceNote": "Automatic matches your phone.",
+  "@settingsAppearanceNote": {
+    "description": "Settings, Appearance: the footnote under the switch."
+  },
   "settingsCalendarFeed": "Calendar feed",
   "@settingsCalendarFeed": {
     "description": "Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed)."

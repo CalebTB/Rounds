@@ -5,49 +5,53 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 12 are merged to `main`: Sprint 12 · Bring list in PR 18, on Dec 4. Their notes are in `docs/sprints/`.
-  - **Sprint 13 · Getting in, finished in code** on Dec 4, on `sprint-13/getting-in`, in a pull request for Caleb to merge. Built:
-    - invite links (`rounds://join/<code>` now, `https://roundsapp.net/join/<code>` once `WEB_BASE` is set), opened by the app;
-    - the invite screen with its expired, already-a-member and other-group states, and the Make your account sheet;
-    - getting in from an invite: email or Apple, Your profile with no step dots, no Pay links, the joining place;
-    - Join or start filling in an opened invite's code;
-    - Invite to group's QR, link, Copy, Text it and Share, and Make a new link;
-    - Copy invite link in an event's More menus;
-    - Sign in with Apple on iPhone (Welcome, Log in, the invite's sheet);
-    - the email's link beside the code, and the email redesigned;
-    - Motions 1 and 2;
-    - the web invite page and Apple's link file.
+  - Bootstrap and Sprints 0 to 13 are merged to `main`: Sprint 13 · Getting in in PRs 19 to 25, on Dec 4 and 5. Their notes are in `docs/sprints/`.
+  - **Sprint 14 · Dark mode, finished in code** on Dec 5, on `sprint-14/dark-mode`, for Caleb to open a PR and merge. Built:
+    - the dark theme, generated from the same tokens, following the phone with no switch inside Rounds, and changing on the next frame;
+    - the status bar, the Android navigation bar, the keyboard and Apple's button following the theme (`SystemLook`), with no widget asking which theme is showing;
+    - the launch cover, Welcome and the QR tile kept light (`KeepLight`), with Motion 2's mark landing in Home's own colours;
+    - every dark board walked against the code: all 119 boards, with none needing a fix. Two shared fixes came out of it: scrims follow a live switch (`ThemedScrim`), and the switch's edge fades cleanly;
+    - the contrast test from the tokens and boards;
+    - after the build, at Caleb's ask: **Appearance in Settings** (Automatic, Light or Dark, kept on the phone), Home's **Invite opening Invite to group over Home**, so the Crew tab no longer flashes on the way, and **unpicked reminder times with their words in the middle**.
 
-    Tried in the simulator on Dec 4 on the local stack: a link signed out through the email link to Home, an opened link remembered on Join or start, Motion 1 on a fresh install.
+    Tried in the simulator on Dec 5 in dark: launch, Welcome (plum, white Apple button), Sign in as, Your profile setup, the birthday wheel, and live switches both ways with the keyboard up and the wheel open.
 
-    `docs/sprints/sprint-13.md` has the details and its 23 decisions. Caleb approved 1 to 6 before the build, and asked for or chose 11 to 16 and 23; the rest wait on him. The steps on a real iPhone are in `docs/sprints/sprint-13-phone-steps.md`.
-  - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory; `/terms/` is live. The invite page and `.well-known/apple-app-site-association` arrive with Sprint 13's merge.
+    `docs/sprints/sprint-14.md` has the details and its 12 decisions. Caleb asked for 9 to 11; the rest are his to keep or change. The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
+  - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
+  - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 12's migrations, `ics` version 1 and `send-push` version 4. For Sprint 13 Caleb set (Dec 4): the redirect URLs `rounds://auth` and `https://roundsapp.net/auth`, the Apple provider with client id `com.calebbyers.rounds`, and the redesigned email in the Magic Link and Confirm signup templates. Apple Developer has Associated Domains and Sign in with Apple on for the App ID (Team ID `8BMWV7FR7N`). Sprint 13's migration (`20261204215400_finish_getting_in.sql`) is not on live yet.
-- **Current sprint:** Sprint 13, waiting on Caleb. Its last checks, Dec 4:
-  - **Database:** `supabase test db` after a reset, 69 files, 2,930; `db lint` clean; the access audit passes with no must-fix.
-  - **Local stack:** each file alone on a clean database passes, apart from two older failures (`cold_start`, `live_answers`; Sprint 13's note says why).
-  - **Flutter:** 4,895 passed, 24 skipped.
-  - **Checks:** analyze, names, references, Dart rules, release guards and push words clean.
-  - **Design checks:** no must-fix in the app; the fixes they led to are in.
-  - **Not yet:** a real iPhone, a real Apple ID, the hosted invite page, the migration on live.
-- **Sprints 6 to 12:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-13.md`. The one before is `docs/sprints/sprint-12.md`.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 13 (`20261204215400_finish_getting_in.sql` and `20261205180701_sole_owner_delete_account.sql`, confirmed with `supabase migration list --remote` on Dec 5), `ics` version 1 and `send-push` version 4. Sprint 14 adds none.
+- **Current sprint:** Sprint 14, waiting on Caleb. Its last checks, Dec 5:
+  - **Flutter:** 4,983 passed, 25 skipped (the local-stack ones).
+  - **Checks:** `check_all.py` (names, references, Dart rules, release guards, push words), `flutter analyze` and `selftest.py` (85 of 85) clean.
+  - **Database:** no change this sprint; not run.
+  - **Design checks:** six reviews covered every board and the shared components, with no must-fix. Both should-fixes are made.
+  - **Not yet:** a real iPhone, an Android phone, the QR scanned by another phone in dark.
+- **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-14.md`. The one before is `docs/sprints/sprint-13.md`.
 
 ## Next three tasks
 
-1. **Caleb merges Sprint 13's pull request** (`sprint-13/getting-in`), then:
-   - pushes its migration to live (`supabase db push --remote --dry-run`, then without);
-   - checks that Pages deployed `roundsapp.net/join/ABCDEF` and `/.well-known/apple-app-site-association` (served as JSON, no redirect);
-   - adds `"WEB_BASE": "https://roundsapp.net"` to `.env.live.json`;
-   - answers Sprint 13's decisions 7 to 10 and 17 to 22, and the open questions.
-2. **Sprint 13 on an iPhone** (`docs/sprints/sprint-13-phone-steps.md`): a link from Messages, the web page without the app, expired and already-a-member, the email link and the code, Sign in with Apple twice, the QR from another phone, Text it and Share, Motions 1 and 2, Reduce Motion and the largest text. Plus the earlier sprints' steps still waiting (12, 11, 10, 9's 1 to 4 and 6, 8, 7, 6's Part A).
-3. **Sprint 14 · Dark mode:** the dark theme from the same tokens, following the phone. The launch and Welcome screens, the QR tile and photos stay light. Then each screen against its dark board, and the contrast test. Its first tasks are at the end of Sprint 13's note.
+1. **Caleb opens and merges Sprint 14's pull request** (`sprint-14/dark-mode`), and answers its decisions 1 to 8. Decision 7 is a name replaced without asking first: `SystemBars.onBg` became `onLight` and `onDark`.
+2. **Sprint 14 on an iPhone** (`docs/sprints/sprint-14-phone-steps.md`): every set in dark, live switches with a sheet open and the keyboard up, the status bar, the QR scanned from another phone with both in dark, Apple's black and white button, Welcome and the launch staying plum. Android once it is back. Plus the earlier sprints' steps still waiting (13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, 6's Part A).
+3. **Sprint 15 · Release:** No connection and Update required at launch (connection, then version, then sign-in, with the oldest supported version in `app_config`), store listings with screenshots in light and dark, privacy answers and Data safety, and the hardening pass. Its first tasks are at the end of Sprint 14's note.
 
-   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in decision 13, the Play listing), and Resend for sign-in email, now that the domain exists. Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
+   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing). Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
 
 ## Open questions
+
+From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
+
+- **Decisions 1 to 8** were made while building, each to keep or change. The ones most worth a look:
+  - 2: the switch shows at once, with no cross-fade;
+  - 3: the Android navigation bar see-through, its buttons following the theme;
+  - 7: `SystemBars.onBg` replaced by `onLight` and `onDark` without asking first.
+- **Your profile's Settings row** still says "Notifications, calendar feed, account". Add "appearance"?
+- **The text field's cursor and focus ring** are `plum`, as the board draws them. In dark that is about 3.1 to 1 on `surface`, the faintest edge in the app. Keep it, or ask for a brighter ring in dark?
+- **`web/terms/` and `web/delete-account/`** have no dark styles. The plan names only the invite page. Add them?
+- **"Make a new link" is underlined** where `MvpCrewInvite` draws no underline (from Sprint 13). Keep it?
+- **Home's half of Motion 2 and Welcome's buttons rising one by one** stayed out, since Sprint 14 adds no motions. Put them in Sprint 15, or leave them?
 
 From Sprint 13 (each is in `docs/sprints/sprint-13.md`):
 
@@ -59,7 +63,7 @@ From Sprint 13 (each is in `docs/sprints/sprint-13.md`):
 - **`invite_preview`'s unused photo paths:** drop them? That means changing the committed migration before it goes to live, or adding a second one.
 - **Renames for `/change-name`:** the "new code" names behind Make a new link, `signInSendCode` holding "Send link", and `PendingInviteStore` serving the seen invite too.
 - **Two older local-stack failures** (`cold_start` since Sprint 6, `live_answers`), and local-stack files breaking each other when run together. Fix in the next sprint?
-- **Home's half of Motion 2 and Welcome's buttons rising one by one** aren't built. Add them in Sprint 14, or leave them?
+- **Home's half of Motion 2 and Welcome's buttons rising one by one:** moved to Sprint 14's questions.
 
 From Sprint 12 (each is in `docs/sprints/sprint-12.md`):
 
@@ -421,9 +425,27 @@ From Sprint 13: decisions 1 to 23 in `docs/sprints/sprint-13.md`. The ones a lat
 - **The secret scanner:** `.gitleaksignore` lists only the publishable key's one finding in `web/join/index.html` (decision 23). Editing that line makes CI flag it again, for a fresh look.
 - **The launch cover** (`lib/core/launch/`) reads the first open in `main()` (`firstOpenProvider`). The native launch screens are plain plum, and iOS's status bar is light over them.
 
+From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a later sprint must know:
+
+- **Two themes from one set of names.** `AppColors.light` and `.dark` are generated together. A widget reads `context.colors` and never asks which theme is showing (`check_dart.py`). A new colour token needs both values in `tokens.json`.
+- **Light-only pieces** go in `KeepLight`: the launch cover, Welcome and the QR tile. Anything else stays themed.
+- **The phone's own pieces** read `context.systemLook`: the bar icons over `bg`, and Apple's button style. A screen on another ground still puts its own `AnnotatedRegion` (`SystemBars.onPlum`).
+- **A route with a scrim** uses the `ThemedScrim` mixin (`startScrim` in its constructor, `watchScrim` around its page), so the scrim follows a live switch.
+- **The contrast test** lists the boards' text and icon pairs. A board that sets a new colour on its own ground fails it until the pair is listed and passes.
+- **Appearance** is kept on the phone (`lib/core/appearance/`) and read in `main()`. The app root's `themeMode` comes from `themeChoiceProvider`, so anything that needs the theme reads `context.colors`, never the phone's brightness.
+- **Invite to group** lives in Home and Crew (`AppRoutes.inviteOn`) and reads its tab with `tabOfPage`.
+- **Dark boards are the light markup** with `data-theme="dark"`, apart from `DarkWelcome`, which is light. A new board check can compare against either.
+
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan and build notes, against "no switch inside Rounds":** Settings has Appearance (Automatic, Light, Dark), kept on the phone (Caleb, Dec 5; decision 9). A board for it is wanted.
+- **Sprint plan, Sprint 1's decision 1:** Home's Invite buttons now open Invite to group over Home, not on the Crew tab (Caleb, Dec 5; decision 10).
+- **Build notes, Sprint 11's decision 28:** an unpicked reminder time has its words in the middle, as `MvpSettings` draws it, with the tick's room opening as it pops in (Caleb, Dec 5; decision 11).
+- **Sprint plan, Sprint 14 (Sprint 14's note):** the switch at once with no cross-fade (2); the Android navigation bar see-through, its buttons following the theme (3); the contrast test's pairs taken from the boards (6); the web legal pages left light (left out).
+- **Build notes, dark mode pass:** Motion 2's mark landing in Home's own colours on a dark Home (4); photos needing nothing, since the boards' light island wraps a stand-in (5).
+- **Design system, from Sprint 14:** the text field's `plum` ring at about 3.1 to 1 in dark (open question); "Make a new link" underlined, not on the board.
 
 - **Sprint plan, Sprint 13 (Sprint 13's note):**
   - the six decisions before the build: build now with the domain as one setting, Apple on iPhone only, the preview as drawn with a cap, expired showing only who to ask, `rounds://`, the other-group screen;

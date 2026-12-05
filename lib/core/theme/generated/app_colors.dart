@@ -195,6 +195,38 @@ class AppColors extends ThemeExtension<AppColors> {
     scrim: Color(0x592A1745),
   );
 
+  /// The dark theme.
+  static const dark = AppColors(
+    plum: Color(0xFF7250D3),
+    coral: Color(0xFFFF6B4A),
+    sunny: Color(0xFFFFB000),
+    mint: Color(0xFF00B3A4),
+    lavender: Color(0xFF5C4792),
+    bg: Color(0xFF140B22),
+    surface: Color(0xFF20143A),
+    fill: Color(0xFF34264F),
+    border: Color(0xFF45356A),
+    outline: Color(0xFF45356A),
+    raised: Color(0xFF4A3A70),
+    text: Color(0xFFF4EFFA),
+    textMuted: Color(0xFFC0B3D7),
+    textSubtle: Color(0xFFA99CC3),
+    onPlum: Color(0xFFFFFFFF),
+    onPlumMuted: Color(0xFFF0E9FC),
+    onCoral: Color(0xFF140B22),
+    onSunny: Color(0xFF140B22),
+    onMint: Color(0xFF140B22),
+    mintTint: Color(0xFF0D3A36),
+    mintInk: Color(0xFF7DE0D5),
+    coralTint: Color(0xFF4C2017),
+    coralInk: Color(0xFFFFB5A4),
+    sunnyTint: Color(0xFF483600),
+    sunnyInk: Color(0xFFFFD261),
+    danger: Color(0xFFFF8A78),
+    onDanger: Color(0xFF140B22),
+    scrim: Color(0x8C000000),
+  );
+
   @override
   AppColors copyWith({
     Color? plum,

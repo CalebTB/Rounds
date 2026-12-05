@@ -13,8 +13,10 @@ import '../../l10n/generated/app_localizations.dart';
 /// doesn't offer it (an iPhone only, decision 2). Welcome, Log in and the
 /// invite link's Make your account sheet use it.
 ///
-/// Apple allows only its own colours (set 1's build notes): [style] is
-/// black by default, for a light screen; Welcome takes the white one.
+/// Apple allows only its own colours (set 1's build notes): its black
+/// style in light and its white style in dark, from the theme
+/// (`SystemLook.appleButton`), unless [style] says otherwise: Welcome
+/// always takes the white one, over its plum.
 /// Apple's button is `button-lg` tall with `radius-md` corners, as the
 /// boards' large buttons are, and keeps its own type size at every text
 /// size, as Apple's native button does, so it never outgrows its height.
@@ -25,13 +27,10 @@ import '../../l10n/generated/app_localizations.dart';
 /// given, for a button pinned outside its screen's, or else in the nearest
 /// `ToastHost`.
 class AppleSignInButton extends ConsumerStatefulWidget {
-  const AppleSignInButton({
-    super.key,
-    this.style = SignInWithAppleButtonStyle.black,
-    this.toasts,
-  });
+  const AppleSignInButton({super.key, this.style, this.toasts});
 
-  final SignInWithAppleButtonStyle style;
+  /// Apple's style, when not the theme's.
+  final SignInWithAppleButtonStyle? style;
 
   /// Where the failure toast shows, when not the nearest `ToastHost`.
   final ToastController? Function()? toasts;
@@ -71,7 +70,7 @@ class _AppleSignInButtonState extends ConsumerState<AppleSignInButton> {
       child: SignInWithAppleButton(
         text: AppLocalizations.of(context).welcomeContinueWithApple,
         height: AppSizes.buttonLg,
-        style: widget.style,
+        style: widget.style ?? _themed(context.systemLook.appleButton),
         borderRadius: const BorderRadius.all(
           Radius.circular(AppRadii.radiusMd),
         ),
@@ -79,4 +78,10 @@ class _AppleSignInButtonState extends ConsumerState<AppleSignInButton> {
       ),
     );
   }
+
+  static SignInWithAppleButtonStyle _themed(AppleButtonTone tone) =>
+      switch (tone) {
+        AppleButtonTone.black => SignInWithAppleButtonStyle.black,
+        AppleButtonTone.white => SignInWithAppleButtonStyle.white,
+      };
 }

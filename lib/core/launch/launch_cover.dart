@@ -9,6 +9,8 @@ import 'package:material_ui/material_ui.dart';
 import '../auth/auth_providers.dart';
 import '../navigation/app_routes.dart';
 import '../theme/theme.dart';
+import '../widgets/brand/mark_colors.dart';
+import '../widgets/layout/keep_light.dart';
 import '../widgets/motion/reduce_motion.dart';
 import 'home_mark_finder.dart';
 import 'launch_providers.dart';
@@ -220,9 +222,8 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
               child: ExcludeSemantics(
                 child: AnnotatedRegion<SystemUiOverlayStyle>(
                   value: SystemBars.onPlum,
-                  child: AnimatedBuilder(
-                    animation: Listenable.merge([_gather, _breath, _leave]),
-                    builder: (context, _) => _frame(),
+                  child: _cover(
+                    MarkColors.on(context.colors, context.colors.bg),
                   ),
                 ),
               ),
@@ -232,7 +233,16 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
     );
   }
 
-  Widget _frame() {
+  /// The cover in the light theme in both (Sprint 14), landing on [home],
+  /// the mark in the app's own theme.
+  Widget _cover(MarkColors home) => KeepLight(
+    child: AnimatedBuilder(
+      animation: Listenable.merge([_gather, _breath, _leave]),
+      builder: (context, _) => _frame(home),
+    ),
+  );
+
+  Widget _frame(MarkColors home) {
     final leaving = _phase == _Phase.leaving;
     final flying = leaving && _landing != null;
     final fading = leaving && !flying;
@@ -245,6 +255,7 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
       lens: _still ? 1 : _lens.value,
       breath: AppEasing.easeGlide.transform(_breath.value),
       flight: flying ? _flight.value : 0,
+      home: home,
       landing: _landing,
     );
   }

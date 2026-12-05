@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/appearance/theme_choice_providers.dart';
 import 'core/config/app_config.dart';
 import 'core/launch/launch_cover.dart';
 import 'core/navigation/app_pushes.dart';
@@ -15,30 +16,40 @@ import 'l10n/generated/app_localizations.dart';
 /// around every screen (`AppPushes`) and the launch over them for the
 /// first moments of a cold start (`LaunchCover`: Motions 1 and 2).
 ///
-/// Light first: there is no darkTheme until the dark sprint.
+/// Light and dark from the same tokens (Sprint 14), shown as Settings'
+/// Appearance says: the phone's setting (Automatic, the default), or always
+/// light, or always dark (`themeChoiceProvider`). A change shows at once:
+/// no cross-fade between the themes, so nothing is left half-way.
 class App extends ConsumerWidget {
   const App({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    final themeChoice = ref.watch(themeChoiceProvider);
     return MaterialApp.router(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
       // Motion 10's push for every screen the router opens.
       theme: AppTheme.light.copyWith(pageTransitionsTheme: appPageTransitions),
+      darkTheme: AppTheme.dark.copyWith(
+        pageTransitionsTheme: appPageTransitions,
+      ),
+      themeMode: themeChoice.mode,
+      themeAnimationDuration: Duration.zero,
       // English words, with dates in the order of the phone's region
       // (decision 22).
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: (phone, _) => appLocaleFor(phone),
       routerConfig: router,
-      // Dark status bar icons over every screen's light ground. A screen on
-      // another ground, such as Welcome's plum, puts its own style over
-      // this one while it shows. Without a style here the last one set
-      // stays, so Welcome's light icons outlived it.
+      // The theme's status and navigation bar icons over every screen's
+      // ground: dark in light, light in dark. A screen on another ground,
+      // such as Welcome's plum, puts its own style over this one while it
+      // shows. Without a style here the last one set stays, so Welcome's
+      // light icons outlived it.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemBars.onBg,
+        value: context.systemLook.bars,
         child: LaunchCover(
           router: router,
           child: AppPushes(child: child!),

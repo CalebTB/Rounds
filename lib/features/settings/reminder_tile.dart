@@ -9,6 +9,10 @@ import '../../core/widgets/widgets.dart';
 /// picked, then `on-plum` on `plum` with the tick before the words, `space-1`
 /// apart (Motion 19 · Tile pick: more than one can be picked, so each fills
 /// and ticks on its own and nothing empties).
+///
+/// Unpicked, the tick takes no room, so the words sit in the middle as the
+/// board draws them; picked, the tick and words are centred together, the
+/// words sliding over as the tick pops in (Caleb, Dec 5).
 class ReminderTile extends StatelessWidget {
   const ReminderTile({
     super.key,
@@ -35,9 +39,13 @@ class ReminderTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space2),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            spacing: AppSpacing.space1,
             children: [
-              TileTick(picked: picked, color: ink.ink),
+              TileTick(
+                picked: picked,
+                color: ink.ink,
+                keepsRoom: false,
+                gap: AppSpacing.space1,
+              ),
               Flexible(
                 child: Text(
                   label,

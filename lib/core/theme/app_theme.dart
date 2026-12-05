@@ -3,19 +3,33 @@ import 'package:material_ui/material_ui.dart';
 import 'generated/app_colors.dart';
 import 'generated/app_shadows.dart';
 import 'generated/app_text_styles.dart';
+import 'system_bars.dart';
 
 /// Builds the app's ThemeData from the generated tokens.
 ///
-/// Light only until the dark sprint, which adds `dark` here from the same
-/// token names. The page transition (Motion 10) lives with the motion
+/// Two themes from the same token names, light and dark (Sprint 14). The
+/// app follows the phone's setting; the launch and Welcome screens, the QR
+/// tile and photos keep [light] in both (`KeepLight`). The page transition (Motion 10) lives with the motion
 /// widgets; the app applies it with
 /// `copyWith(pageTransitionsTheme: appPageTransitions)`, so the theme
 /// imports nothing from the widgets.
 abstract final class AppTheme {
-  static ThemeData get light =>
-      _build(AppColors.light, AppShadows.light, Brightness.light);
+  static ThemeData get light => _build(
+    AppColors.light,
+    AppShadows.light,
+    SystemLook.light,
+    Brightness.light,
+  );
 
-  static ThemeData _build(AppColors c, AppShadows s, Brightness brightness) {
+  static ThemeData get dark =>
+      _build(AppColors.dark, AppShadows.dark, SystemLook.dark, Brightness.dark);
+
+  static ThemeData _build(
+    AppColors c,
+    AppShadows s,
+    SystemLook look,
+    Brightness brightness,
+  ) {
     final scheme = ColorScheme(
       brightness: brightness,
       primary: c.plum,
@@ -41,7 +55,7 @@ abstract final class AppTheme {
       dividerColor: c.border,
       splashFactory: NoSplash.splashFactory,
       textTheme: _textTheme(c),
-      extensions: [c, s],
+      extensions: [c, s, look],
     );
   }
 

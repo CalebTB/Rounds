@@ -4,6 +4,7 @@ import '../../theme/theme.dart';
 import '../motion/keeps_motion_length.dart';
 import '../motion/reduce_motion.dart';
 import 'app_sheet_panel.dart';
+import 'themed_scrim.dart';
 
 /// Shows a Rounds sheet over a dimmed screen and returns what it pops
 /// with (Sheet README).
@@ -36,30 +37,29 @@ Future<T?> showAppSheet<T>({
 }
 
 /// The route behind [showAppSheet].
-class AppSheetRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
+class AppSheetRoute<T> extends PopupRoute<T>
+    with KeepsMotionLength<T>, ThemedScrim<T> {
   AppSheetRoute({
     required this.title,
     required this.subtitle,
     required this.builder,
     required this.reduceMotion,
-    required this.scrim,
+    required Color scrim,
     required this.dismissLabel,
     this.themes,
-  });
+  }) {
+    startScrim(scrim);
+  }
 
   final String title;
   final String? subtitle;
   final WidgetBuilder builder;
   final bool reduceMotion;
-  final Color scrim;
   final String dismissLabel;
   final CapturedThemes? themes;
 
   /// True while a finger moves the sheet, so it follows the finger.
   final ValueNotifier<bool> _dragging = ValueNotifier(false);
-
-  @override
-  Color get barrierColor => scrim;
 
   @override
   bool get barrierDismissible => true;
@@ -160,7 +160,7 @@ class AppSheetRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
         ),
       ),
     );
-    return themes?.wrap(page) ?? page;
+    return watchScrim(themes?.wrap(page) ?? page);
   }
 
   @override

@@ -32,8 +32,12 @@ class Landing {
 /// [plum] is the ground's opacity, 1 until it fades out over Home. The
 /// mark gathers ([circles], [lens]), breathes as the loader ([breath])
 /// and, with a [landing], flies onto the top bar's mark as [flight] goes
-/// 0 to 1, taking Home's colours on the way. [markOpacity] fades it
-/// instead, for the crossfade.
+/// 0 to 1, taking Home's colours ([home]) on the way. [markOpacity]
+/// fades it instead, for the crossfade.
+///
+/// The cover keeps the light theme in both (`KeepLight`), so its plum and
+/// on-plum are the light ones; [home] is the mark on Home's `bg` in the
+/// app's own theme, so the mark lands in dark's colours on a dark Home.
 class ReturnCover extends StatelessWidget {
   const ReturnCover({
     super.key,
@@ -43,6 +47,7 @@ class ReturnCover extends StatelessWidget {
     required this.lens,
     required this.breath,
     required this.flight,
+    required this.home,
     this.landing,
   });
 
@@ -52,6 +57,7 @@ class ReturnCover extends StatelessWidget {
   final double lens;
   final double breath;
   final double flight;
+  final MarkColors home;
   final Landing? landing;
 
   @override
@@ -60,7 +66,7 @@ class ReturnCover extends StatelessWidget {
     final landing = this.landing;
     final t = landing == null ? 0.0 : flight;
     final from = MarkColors.onPlum(c);
-    final to = MarkColors.on(c, c.bg);
+    final to = home;
     Widget mark = GatheringMark(
       colors: MarkColors(
         left: Color.lerp(from.left, to.left, t)!,

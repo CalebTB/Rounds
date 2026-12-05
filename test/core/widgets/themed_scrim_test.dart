@@ -1,0 +1,52 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/l10n/app_locale.dart';
+
+/// Sprint 14: switching the phone between light and dark under an open
+/// sheet changes the dimmed screen with everything else (`ThemedScrim`).
+void main() {
+  Widget app() => MaterialApp(
+    theme: AppTheme.light,
+    darkTheme: AppTheme.dark,
+    themeAnimationDuration: Duration.zero,
+    localizationsDelegates: appLocalizationsDelegates,
+    home: Scaffold(
+      body: Builder(
+        builder: (context) => AppButton(
+          label: 'More',
+          onPressed: () => showAppSheet<void>(
+            context: context,
+            title: 'Friendsgiving',
+            builder: (_) => const SizedBox.shrink(),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Color? scrim(WidgetTester tester) =>
+      tester.widget<ModalBarrier>(find.byType(ModalBarrier).last).color;
+
+  testWidgets('an open sheet\'s scrim follows a switch to dark and back', (
+    tester,
+  ) async {
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await tester.pumpWidget(app());
+    await tester.tap(find.byType(AppButton));
+    await tester.pumpAndSettle();
+    expect(scrim(tester), AppColors.light.scrim);
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await tester.pump();
+    await tester.pump();
+    expect(scrim(tester), AppColors.dark.scrim);
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await tester.pump();
+    await tester.pump();
+    expect(scrim(tester), AppColors.light.scrim);
+  });
+}

@@ -56,7 +56,7 @@ class GetStartedSection extends StatelessWidget {
                     : strings.homeNewInvite,
                 size: AppButtonSize.small,
                 tone: invited ? AppButtonTone.secondary : AppButtonTone.accent,
-                onPressed: () => context.go(AppRoutes.crewInvite),
+                onPressed: () => context.go(AppRoutes.inviteOn(AppRoutes.home)),
               ),
             ),
             StepRow(

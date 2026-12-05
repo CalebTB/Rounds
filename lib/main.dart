@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'core/appearance/prefs_theme_choice_store.dart';
+import 'core/appearance/theme_choice_providers.dart';
 import 'core/config/app_config.dart';
 import 'core/launch/launch_providers.dart';
 import 'core/launch/prefs_launch_seen_store.dart';
@@ -30,6 +32,9 @@ Future<void> main() async {
   final seenInvite = await _seenInvite();
   // Motion 1 plays on the first open only: read before the first frame.
   final firstOpen = await const PrefsLaunchSeenStore().takeFirstOpen();
+  // Settings' Appearance choice: read before the first frame, so the app
+  // opens in it.
+  final themeChoice = await const PrefsThemeChoiceStore().read();
   runApp(
     ProviderScope(
       overrides: [
@@ -38,6 +43,7 @@ Future<void> main() async {
         pendingInviteAtStartProvider.overrideWithValue(pendingInvite),
         seenInviteAtStartProvider.overrideWithValue(seenInvite),
         firstOpenProvider.overrideWithValue(firstOpen),
+        themeChoiceAtStartProvider.overrideWithValue(themeChoice),
       ],
       child: const App(),
     ),

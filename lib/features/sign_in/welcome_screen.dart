@@ -20,11 +20,11 @@ import 'welcome_actions.dart';
 /// ways in at the bottom (`WelcomeActions`).
 ///
 /// No Terms and Privacy line until those pages exist (Sprint 4, decision
-/// 4). It is light in both themes (design system README); the app is light
-/// only until the dark sprint.
+/// 4). It is light in both themes (design system README, `DarkWelcome`):
+/// the whole screen sits in `KeepLight` (Sprint 14).
 ///
 /// The status bar's clock and icons are light over the plum while it shows
-/// (`SystemBars.onPlum`); every other screen has the app root's dark ones.
+/// (`SystemBars.onPlum`); every other screen has its theme's.
 ///
 /// When the text is large or the phone small it scrolls, the buttons
 /// still under the rest.
@@ -83,7 +83,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      KeepLight(child: Builder(builder: _welcome));
+
+  Widget _welcome(BuildContext context) {
     final c = context.colors;
     final intro = _intro;
     final moving = intro != null && !intro.crossfade ? intro : null;
