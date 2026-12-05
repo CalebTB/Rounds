@@ -33,9 +33,11 @@
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td align="center" bgcolor="#FF6B4A" style="border-radius:16px;">
-                  {{/* Go's html/template blanks a link whose scheme comes from a value
-                       unless it is http or https, so the app's own scheme is written out. */}}
-                  {{ if eq .RedirectTo "rounds://auth" }}<a href="rounds://auth?token_hash={{ .TokenHash }}&amp;type=email" style="display:block; padding:17px 24px; font-size:18px; line-height:22px; font-weight:700; color:#2A1745; text-decoration:none; border-radius:16px;">{{ else }}<a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email" style="display:block; padding:17px 24px; font-size:18px; line-height:22px; font-weight:700; color:#2A1745; text-decoration:none; border-radius:16px;">{{ end }}Sign in to Rounds</a>
+                  {{/* The token goes only to an address written here, never to one a
+                       request names: rounds://auth when the app asked for it (the local
+                       stack), and roundsapp.net/auth otherwise. Written out, too, as Go's
+                       html/template blanks a link whose scheme comes from a value. */}}
+                  {{ if eq .RedirectTo "rounds://auth" }}<a href="rounds://auth?token_hash={{ .TokenHash }}&amp;type=email" style="display:block; padding:17px 24px; font-size:18px; line-height:22px; font-weight:700; color:#2A1745; text-decoration:none; border-radius:16px;">{{ else }}<a href="https://roundsapp.net/auth?token_hash={{ .TokenHash }}&amp;type=email" style="display:block; padding:17px 24px; font-size:18px; line-height:22px; font-weight:700; color:#2A1745; text-decoration:none; border-radius:16px;">{{ end }}Sign in to Rounds</a>
                 </td>
               </tr>
             </table>
