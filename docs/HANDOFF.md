@@ -20,7 +20,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has Sprints 1 to 12's migrations, `ics` version 1 and `send-push` version 4. Check whether Sprint 13's migration (`20261204215400_finish_getting_in.sql`) has been pushed; Sprint 14 adds none.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 13 (`20261204215400_finish_getting_in.sql` and `20261205180701_sole_owner_delete_account.sql`, confirmed with `supabase migration list --remote` on Dec 5), `ics` version 1 and `send-push` version 4. Sprint 14 adds none.
 - **Current sprint:** Sprint 14, waiting on Caleb. Its last checks, Dec 5:
   - **Flutter:** 4,983 passed, 25 skipped (the local-stack ones).
   - **Checks:** `check_all.py` (names, references, Dart rules, release guards, push words), `flutter analyze` and `selftest.py` (85 of 85) clean.
