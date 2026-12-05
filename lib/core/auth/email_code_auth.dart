@@ -33,10 +33,9 @@ class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
       throw SignInFailure(SignInProblem.resendTooSoon, wait: wait);
     }
     try {
-      // One email carries a link and the code (decision 1). The link comes
-      // back to [AppConfig.emailRedirect]; `supabase_flutter` hears it
-      // (`detectSessionInUri`) and exchanges its `code` for a session with
-      // the PKCE verifier this call stores, so it must be the same phone.
+      // One email carries a link and the code (decision 1). The template
+      // links straight to [AppConfig.emailRedirect] with the token hash
+      // (decision 28); the app reads it and calls [signInWithLink].
       await client.signInWithOtp(
         email: address,
         shouldCreateUser: true,
@@ -59,6 +58,15 @@ class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
       );
     } catch (error) {
       throw SignInErrors.forCheck(error, expired: _sends.expired(address));
+    }
+  }
+
+  @override
+  Future<void> signInWithLink(String tokenHash) async {
+    try {
+      await client.verifyOTP(type: OtpType.email, tokenHash: tokenHash);
+    } catch (error) {
+      throw SignInErrors.forLink(error);
     }
   }
 

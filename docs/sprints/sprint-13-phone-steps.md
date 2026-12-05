@@ -30,9 +30,10 @@ Sprint 13 adds one migration, `20261204215400_finish_getting_in.sql` (`invite_pr
 
 **4. The link in the email signs in on the same phone, and the code still works.**
 1. On a signed-out iPhone, tap Continue with email, enter an address, tap Send link. Expect Check your email.
-2. Open the email on the same phone and tap the link. Expect the app to open and Check your email to move on by itself, with no code typed.
+2. Open the email on the same phone, in Gmail, and tap Sign in to Rounds. Expect the app to open and Check your email to move on by itself, with no code typed (decision 28). If Gmail opens the link in its browser instead, expect "Sign in to Rounds" with an Open Rounds button; tap it and expect the same.
 3. Sign out. Send again, this time type the 6-digit code from the same email. Expect it to sign in as before.
-4. Repeat 2 from an invite (steps 1 and 2 above, then Join, Continue with email). Expect Your profile with no step dots and no Pay links, then the joining place, then Home in The Usuals.
+4. Tap the button in an email whose code or link was already used. Expect Check your email's "That code has expired", or on Welcome a toast saying the link has expired or was used.
+5. Repeat 2 from an invite (steps 1 and 2 above, then Join, Continue with email). Expect Your profile with no step dots and no Pay links, then the joining place, then Home in The Usuals.
 
 **5. Sign in with Apple makes an account, and signing in again returns to the same one.**
 1. On a signed-out iPhone, tap Sign in with Apple on Welcome, using a real Apple ID. Expect Apple's own sheet, then Your profile.

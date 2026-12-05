@@ -7,10 +7,14 @@
 <meta name="robots" content="noindex">
 <title>Rounds · Sign in</title>
 <!-- Where the sign-in email's button lands when it can't open the app
-     (Sprint 13): on a computer, or a phone without Rounds. On an iPhone with
-     Rounds, /auth opens the app instead (.well-known/apple-app-site-association).
-     The email's button and its code are one sign-in: the button used here
-     also spends the code. Served at /auth (Pages serves auth.html there).
+     (Sprint 13): on a computer, a phone without Rounds, or a mail app that
+     opened it in a browser. On an iPhone with Rounds, /auth opens the app
+     instead (.well-known/apple-app-site-association). The button links here
+     with the email's token hash (decision 28); this page never uses it, so
+     the code and the link stay good. On a phone, Open Rounds hands the same
+     link to the app's own scheme. Links from emails sent before decision 28
+     came through Supabase, which spent them: those land with code or error.
+     Served at /auth (Pages serves auth.html there).
      Styles copied from join/index.html, which copies design/tokens.json. -->
 <style>
   /* The wordmark's face, the same file the app bundles (design/system/fonts). */
@@ -144,15 +148,19 @@
 
   <section class="hero" aria-live="polite">
     <h1 id="title" class="title-1">Open this on your phone</h1>
-    <p id="line" class="body muted">The button in the email signs in the phone that asked for it. Open the email on that phone, or type the 6-digit code into Rounds.</p>
+    <p id="line" class="body muted">The button in the email opens Rounds and signs you in. Open the email on a phone that has Rounds, or type its 6-digit code into the app.</p>
   </section>
 
-  <div class="card">
-    <div class="step"><span class="step-num label" aria-hidden="true">1</span><span id="step-1" class="callout">Open Rounds on your phone.</span></div>
-    <div class="step"><span class="step-num label" aria-hidden="true">2</span><span id="step-2" class="callout">Ask for a new code if the one in the email doesn&rsquo;t work, then type it in.</span></div>
+  <div id="steps" class="card">
+    <div class="step"><span class="step-num label" aria-hidden="true">1</span><span id="step-1" class="callout">Open the email on your phone and tap Sign in to Rounds.</span></div>
+    <div class="step"><span class="step-num label" aria-hidden="true">2</span><span id="step-2" class="callout">Or type the 6-digit code from the email into Rounds.</span></div>
   </div>
 
   <div class="grow"></div>
+
+  <div class="actions" id="actions" hidden>
+    <a id="open-app" class="btn btn-lg btn-primary headline" href="#">Open Rounds</a>
+  </div>
 
   <p class="legal caption"><a href="/terms">Terms · Privacy</a></p>
 </main>
@@ -164,7 +172,21 @@
   new URLSearchParams(window.location.hash.replace(/^#/, '')).forEach(function (v, k) { params.set(k, v); });
   var title = document.getElementById('title');
   var line = document.getElementById('line');
-  if (params.get('error') || params.get('error_code')) {
+  var tokenHash = params.get('token_hash');
+  if (tokenHash) {
+    // The button's link (decision 28). On a computer the page stays as it
+    // is: the link only signs in on a phone with Rounds. On a phone whose
+    // mail app opened it in a browser, the app's own scheme takes the same
+    // link. Nothing here spends it.
+    if (/iPhone|iPad|iPod|Android/.test(navigator.userAgent)) {
+      title.textContent = 'Sign in to Rounds';
+      line.textContent = 'Tap Open Rounds to sign in. If it doesn\u2019t open, type the 6-digit code from the email into Rounds.';
+      document.getElementById('open-app').href =
+        'rounds://auth?token_hash=' + encodeURIComponent(tokenHash) + '&type=email';
+      document.getElementById('actions').hidden = false;
+      document.getElementById('steps').hidden = true;
+    }
+  } else if (params.get('error') || params.get('error_code')) {
     // A link already used (its code too), or past its 10 minutes.
     title.textContent = 'That link has expired';
     line.textContent = 'Each email\u2019s button and code work once, for 10 minutes. Ask for a new code in Rounds.';

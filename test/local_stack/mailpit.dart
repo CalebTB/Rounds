@@ -39,9 +39,10 @@ class MailpitEmail {
   };
 
   /// Anything in the email that could be tapped as a link: an anchor, an
-  /// href, or an address with a scheme or a `www.`.
+  /// href, or an address with a scheme or a `www.`. An image's address
+  /// can't be tapped, so images are left out.
   List<String> get links => [
-    for (final part in [text, html])
+    for (final part in [text, html.replaceAll(_image, '')])
       for (final match in RegExp(
         r'<a\b[^>]*>|href\s*=|[a-z][a-z0-9+.-]*://\S+|www\.\S+',
         caseSensitive: false,
@@ -49,6 +50,8 @@ class MailpitEmail {
         match.group(0)!,
   ];
 }
+
+final _image = RegExp(r'<img\b[^>]*>', caseSensitive: false);
 
 class Mailpit {
   Mailpit(this.url) {

@@ -8,7 +8,7 @@
 // Each test signs up an address of its own, new on every run
 // (`new-<random>@example.test`), so nothing here depends on an earlier run.
 // Supabase Auth sends at most 30 emails an hour on the local stack
-// (`email_sent`), and this file sends three a run.
+// (`email_sent`), and this file sends four a run.
 //
 // Run it with the local stack up (supabase start):
 //   flutter test --tags local_stack --run-skipped test/local_stack/email_code_local_stack_test.dart
@@ -86,17 +86,18 @@ void main() {
     expect(email.to, [address], reason: 'sent to the tidied address');
     expect(email.sixDigitRuns, hasLength(1), reason: email.html);
     // Sprint 13 brings the link beside the code (Sprint 4's decision 1 said
-    // the code alone until then): one link, that signs in and comes back to
-    // the app at its email redirect. The code below still signs in alone.
-    // The plain-text and HTML parts each carry it, so every tappable thing
-    // in the email is that one sign-in link.
+    // the code alone until then): one link, straight to the app's email
+    // redirect with the token hash (decision 28), that the app signs in
+    // with. The code below still signs in alone. The plain-text and HTML
+    // parts each carry it, so every tappable thing in the email is that one
+    // sign-in link.
     expect(email.links, isNotEmpty, reason: email.html);
     expect(
       email.links,
       everyElement(
         allOf(
-          contains('type=magiclink'),
-          contains('redirect_to=${AppConfig.emailRedirect}'),
+          contains('${AppConfig.emailRedirect}?token_hash='),
+          contains('type=email'),
         ),
       ),
     );
@@ -120,6 +121,37 @@ void main() {
       testPeople.map((p) => p.id),
       isNot(contains(session.user.id)),
       reason: 'a new account, not a test person',
+    );
+  });
+
+  test('the email\'s link signs in on another phone, and spends the code; '
+      'used again it is expiredCode', () async {
+    final address = freshAddress();
+    final (asker, askerClient) = signInOn(FakeClock(testToday));
+    await asker.sendCode(address);
+    final email = (await mailpit.waitForEmails(address)).single;
+    final hash = RegExp(
+      r'token_hash=([^&"\s]+)',
+    ).firstMatch(email.html)?.group(1);
+    expect(hash, isNotNull, reason: email.html);
+
+    // Not the phone that asked: the link needs no PKCE verifier.
+    final (other, otherClient) = signInOn(FakeClock(testToday));
+    await other.signInWithLink(hash!);
+    final session = otherClient.auth.currentSession;
+    expect(session, isNotNull);
+    expect(session!.user.email, address);
+    expect(askerClient.auth.currentSession, isNull);
+
+    await expectLater(
+      asker.verifyCode(address, email.sixDigitRuns.single),
+      failsWith(SignInProblem.wrongCode),
+      reason: 'the link and the code are one sign-in',
+    );
+    final (third, _) = signInOn(FakeClock(testToday));
+    await expectLater(
+      third.signInWithLink(hash),
+      failsWith(SignInProblem.expiredCode),
     );
   });
 

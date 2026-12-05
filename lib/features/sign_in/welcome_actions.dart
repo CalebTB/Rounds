@@ -11,6 +11,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'apple_sign_in_button.dart';
+import 'sign_in_link_toasts.dart';
 
 /// Welcome's ways in, `space-2` apart (MvpWelcome): a large button for each
 /// sign-in method this phone offers (decision 2), Continue with email first
@@ -29,36 +30,39 @@ class WelcomeActions extends ConsumerWidget {
     final methods = ref.watch(signInMethodsProvider);
     final testPeople = !kReleaseMode && ref.watch(signInAsOfferedProvider);
     // Sign in with Apple's problem toast shows here, over the bottom of
-    // the ways in, where a host around the whole screen would put it.
+    // the ways in, where a host around the whole screen would put it; so
+    // does the email link's (decision 28).
     return ToastHost(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.space2,
-        children: [
-          for (final method in methods)
-            _MethodButton(
-              method: method,
-              besideApple: methods.contains(SignInMethod.apple),
-            ),
-          if (methods.contains(SignInMethod.email))
-            Center(
-              child: AppButton(
-                label: strings.welcomeLogIn,
-                size: AppButtonSize.medium,
-                tone: AppButtonTone.onPlum,
-                onPressed: () => context.go(AppRoutes.logIn),
+      child: SignInLinkToasts(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.space2,
+          children: [
+            for (final method in methods)
+              _MethodButton(
+                method: method,
+                besideApple: methods.contains(SignInMethod.apple),
               ),
-            ),
-          if (testPeople)
-            Center(
-              child: AppButton(
-                label: strings.welcomeSignInAsTestPerson,
-                size: AppButtonSize.small,
-                tone: AppButtonTone.onPlum,
-                onPressed: () => context.go(AppRoutes.signInAs),
+            if (methods.contains(SignInMethod.email))
+              Center(
+                child: AppButton(
+                  label: strings.welcomeLogIn,
+                  size: AppButtonSize.medium,
+                  tone: AppButtonTone.onPlum,
+                  onPressed: () => context.go(AppRoutes.logIn),
+                ),
               ),
-            ),
-        ],
+            if (testPeople)
+              Center(
+                child: AppButton(
+                  label: strings.welcomeSignInAsTestPerson,
+                  size: AppButtonSize.small,
+                  tone: AppButtonTone.onPlum,
+                  onPressed: () => context.go(AppRoutes.signInAs),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

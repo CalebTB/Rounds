@@ -79,6 +79,13 @@ class CodeController extends Notifier<CodeCheck> {
     return false;
   }
 
+  /// The email's link opened the app but had run out or been used
+  /// (decision 28): its code is spent too, so the screen says it has
+  /// expired and offers a new one.
+  void linkExpired() {
+    if (state.status != CodeEntryStatus.accepted) state = state.expiredCode();
+  }
+
   /// Sends a new code to the same address.
   Future<ResendOutcome> resend() async {
     if (state.sending || _now.isBefore(state.resendAt)) {

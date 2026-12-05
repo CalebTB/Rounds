@@ -32,8 +32,7 @@ import 'package:rounds/features/sign_in/welcome_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
-import '../core/navigation/incoming_invite_link_test.dart'
-    show FakeIncomingLinks;
+import '../support/fake_incoming_links.dart';
 import '../features/crew/crew_test_kit.dart' show PhoneClipboard, openInvite;
 import '../features/invite/invite_joining_test.dart' show typeShown;
 import '../features/profile/profile_screen_support.dart' as profile;
