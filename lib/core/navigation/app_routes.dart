@@ -64,9 +64,13 @@ abstract final class AppRoutes {
   static const joinAfterProfile = '$payLinksAfterProfile/$joinSegment';
 
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
-  /// (decision 1). Home's Invite buttons open it on the Crew tab too, so
-  /// its back button reads Crew.
+  /// (decision 1), with back to Crew.
   static const crewInvite = '$crew/$inviteSegment';
+
+  /// Invite to group pushed inside the tab it was opened from, keeping the
+  /// tab bar: Home's Invite buttons push it over Home, with back to Home,
+  /// so the Crew tab never shows on the way (Caleb, Dec 5).
+  static String inviteOn(String tabRoot) => '$tabRoot/$inviteSegment';
 
   /// Group settings (MvpManage, MvpManageMember), pushed inside the Crew
   /// tab from the group card, keeping the tab bar. Its back button reads

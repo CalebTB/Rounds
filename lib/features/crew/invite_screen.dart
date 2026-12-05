@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/tab_of_page.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -12,9 +12,9 @@ import 'invite_new_code.dart';
 
 /// Invite to group (MvpCrewInvite, MvpCrewInviteNew): the QR, the code and
 /// the link with Copy, Text it, Share, and Make a new link, which shows the
-/// new QR, code and link here. Pushed
-/// inside the Crew tab, keeping the tab bar, with back to Crew (decision
-/// 1). Home's Invite buttons open it on the Crew tab too.
+/// new QR, code and link here. Pushed inside the tab it was opened from,
+/// keeping the tab bar, with back to that tab: Crew's Invite in Crew
+/// (decision 1), Home's Invite buttons in Home (Caleb, Dec 5).
 ///
 /// The code is asked for each time the screen opens, so one that ran out
 /// while it was closed is replaced. While it comes, the Code row shows its
@@ -26,25 +26,16 @@ class InviteScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final groupId = ref.watch(currentGroupIdProvider);
+    final tab = tabOfPage(context);
     return AppScreen(
       topBar: AppTopBar.pushed(
-        parentTitle: strings.tabCrew,
-        onBack: () => _back(context),
+        parentTitle: tab.label(strings),
+        onBack: () => context.canPop() ? context.pop() : context.go(tab.path),
       ),
       body: groupId == null
           ? const InviteBody(groupName: null, invite: null)
           : _InviteLoad(key: ValueKey(groupId), groupId: groupId),
     );
-  }
-
-  /// Back to Crew: the screen under this one, or the Crew tab when nothing
-  /// is under it.
-  static void _back(BuildContext context) {
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(AppRoutes.crew);
-    }
   }
 }
 

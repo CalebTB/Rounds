@@ -86,6 +86,7 @@ final appTabs = <AppTab>[
       ),
       ..._moneyPages(),
       _youPage(),
+      _invitePage(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -115,10 +116,7 @@ final appTabs = <AppTab>[
     currentIcon: AppIcons.tabCrewCurrent,
     root: (_) => const CrewScreen(),
     routes: [
-      GoRoute(
-        path: AppRoutes.inviteSegment,
-        pageBuilder: (context, state) => pushPage(state, const InviteScreen()),
-      ),
+      _invitePage(),
       GoRoute(
         path: AppRoutes.manageSegment,
         pageBuilder: (context, state) => pushPage(state, const ManageScreen()),
@@ -159,6 +157,13 @@ List<RouteBase> _moneyPages() => [_expensePage(), _settlePage(), _owedPage()];
 /// tab it was opened from (`AppRoutes.youOn`, Sprint 11). Every tab's top
 /// bar has your initial, so every tab has these. Group settings opens over
 /// Your profile or Settings in the same tab, so its back returns there.
+/// Invite to group, in the Crew tab and, from Home's Invite buttons, in
+/// Home (`AppRoutes.inviteOn`).
+GoRoute _invitePage() => GoRoute(
+  path: AppRoutes.inviteSegment,
+  pageBuilder: (context, state) => pushPage(state, const InviteScreen()),
+);
+
 GoRoute _youPage() => GoRoute(
   path: AppRoutes.youSegment,
   pageBuilder: (context, state) => pushPage(state, const YouScreen()),

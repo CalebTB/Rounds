@@ -11,11 +11,12 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the status bar, the Android navigation bar, the keyboard and Apple's button following the theme (`SystemLook`), with no widget asking which theme is showing;
     - the launch cover, Welcome and the QR tile kept light (`KeepLight`), with Motion 2's mark landing in Home's own colours;
     - every dark board walked against the code: all 119 boards, with none needing a fix. Two shared fixes came out of it: scrims follow a live switch (`ThemedScrim`), and the switch's edge fades cleanly;
-    - the contrast test from the tokens and boards.
+    - the contrast test from the tokens and boards;
+    - after the build, at Caleb's ask: **Appearance in Settings** (Automatic, Light or Dark, kept on the phone), and Home's **Invite opening Invite to group over Home**, so the Crew tab no longer flashes on the way.
 
     Tried in the simulator on Dec 5 in dark: launch, Welcome (plum, white Apple button), Sign in as, Your profile setup, the birthday wheel, and live switches both ways with the keyboard up and the wheel open.
 
-    `docs/sprints/sprint-14.md` has the details and its 8 decisions, all for Caleb to keep or change. The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
+    `docs/sprints/sprint-14.md` has the details and its 11 decisions. Caleb chose 9 and 10; the rest are his to keep or change. The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
   - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
   - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
@@ -46,6 +47,7 @@ From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
   - 2: the switch shows at once, with no cross-fade;
   - 3: the Android navigation bar see-through, its buttons following the theme;
   - 7: `SystemBars.onBg` replaced by `onLight` and `onDark` without asking first.
+- **Your profile's Settings row** still says "Notifications, calendar feed, account". Add "appearance"?
 - **The text field's cursor and focus ring** are `plum`, as the board draws them. In dark that is about 3.1 to 1 on `surface`, the faintest edge in the app. Keep it, or ask for a brighter ring in dark?
 - **`web/terms/` and `web/delete-account/`** have no dark styles. The plan names only the invite page. Add them?
 - **"Make a new link" is underlined** where `MvpCrewInvite` draws no underline (from Sprint 13). Keep it?
@@ -430,12 +432,16 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 - **The phone's own pieces** read `context.systemLook`: the bar icons over `bg`, and Apple's button style. A screen on another ground still puts its own `AnnotatedRegion` (`SystemBars.onPlum`).
 - **A route with a scrim** uses the `ThemedScrim` mixin (`startScrim` in its constructor, `watchScrim` around its page), so the scrim follows a live switch.
 - **The contrast test** lists the boards' text and icon pairs. A board that sets a new colour on its own ground fails it until the pair is listed and passes.
+- **Appearance** is kept on the phone (`lib/core/appearance/`) and read in `main()`. The app root's `themeMode` comes from `themeChoiceProvider`, so anything that needs the theme reads `context.colors`, never the phone's brightness.
+- **Invite to group** lives in Home and Crew (`AppRoutes.inviteOn`) and reads its tab with `tabOfPage`.
 - **Dark boards are the light markup** with `data-theme="dark"`, apart from `DarkWelcome`, which is light. A new board check can compare against either.
 
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
 
+- **Sprint plan and build notes, against "no switch inside Rounds":** Settings has Appearance (Automatic, Light, Dark), kept on the phone (Caleb, Dec 5; decision 9). A board for it is wanted.
+- **Sprint plan, Sprint 1's decision 1:** Home's Invite buttons now open Invite to group over Home, not on the Crew tab (Caleb, Dec 5; decision 10).
 - **Sprint plan, Sprint 14 (Sprint 14's note):** the switch at once with no cross-fade (2); the Android navigation bar see-through, its buttons following the theme (3); the contrast test's pairs taken from the boards (6); the web legal pages left light (left out).
 - **Build notes, dark mode pass:** Motion 2's mark landing in Home's own colours on a dark Home (4); photos needing nothing, since the boards' light island wraps a stand-in (5).
 - **Design system, from Sprint 14:** the text field's `plum` ring at about 3.1 to 1 in dark (open question); "Make a new link" underlined, not on the board.

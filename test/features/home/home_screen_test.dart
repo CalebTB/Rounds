@@ -12,6 +12,7 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
+import 'package:rounds/features/crew/crew_screen.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/home/home_skeleton.dart';
@@ -185,15 +186,35 @@ void main() {
     expect(onHome(strings.avatarStackMore(2)), findsOneWidget);
   });
 
-  testWidgets('Invite opens Invite to group on the Crew tab', (tester) async {
+  testWidgets('Invite pushes Invite to group over Home, never showing Crew', (
+    tester,
+  ) async {
+    // Caleb, Dec 5: going by way of the Crew tab showed Crew for a moment
+    // before Invite to group pushed over it.
     final auth = FakeAuth.signedInAs(sam);
     final world = groupOf(auth, [sam]);
     await pumpApp(tester, auth: auth, crew: world.crew);
 
     await tester.tap(buttonNamed(strings.homeNewInvite));
+    for (var frame = 0; frame < 30; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(find.byType(CrewScreen, skipOffstage: false), findsNothing);
+    }
     await tester.pumpAndSettle();
     expect(find.byType(InviteScreen), findsOneWidget);
     expect(find.byType(HomeScreen).hitTestable(), findsNothing);
+    expect(routerPath(tester), AppRoutes.inviteOn(AppRoutes.home));
+
+    // Its back button reads Home and goes back to it.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AppTopBar),
+        matching: find.text(strings.tabHome),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen).hitTestable(), findsOneWidget);
+    expect(find.byType(InviteScreen), findsNothing);
   });
 
   testWidgets('Invite more opens it too', (tester) async {
