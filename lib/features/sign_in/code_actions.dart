@@ -9,10 +9,12 @@ import 'countdown.dart';
 /// The buttons pinned under Check your email, `space-2` apart, with Use a
 /// different email last, quiet, in every state:
 ///
-/// - waiting for the code (MvpCode): Open mail app, and once the resend
-///   wait is over, Send a new code, quiet, above Use a different email;
-/// - a wrong code (MvpCodeWrong): Send a new code in Open mail app's
-///   place, fading in as it does on Motion 4;
+/// - waiting for the code (MvpCode): once the resend wait is over, Send a
+///   new code, quiet, above Use a different email. MvpCode's Open mail app
+///   is left out (Sprint 13, decision 26): it could only open Apple's Mail,
+///   and the phone fills the code in from Mail by itself;
+/// - a wrong code (MvpCodeWrong): Send a new code, large, fading in as it
+///   does on Motion 4;
 /// - expired (MvpCodeExpired): Send a new code in primary.
 ///
 /// While a new code can't be sent yet, Send a new code is disabled and
@@ -22,7 +24,6 @@ class CodeActions extends StatelessWidget {
     super.key,
     required this.check,
     required this.left,
-    required this.onOpenMail,
     required this.onSendNew,
     required this.onDifferentEmail,
   });
@@ -31,7 +32,6 @@ class CodeActions extends StatelessWidget {
 
   /// What is left of the resend wait, or null once a new code can go.
   final Duration? left;
-  final VoidCallback onOpenMail;
   final VoidCallback onSendNew;
   final VoidCallback onDifferentEmail;
 
@@ -45,13 +45,7 @@ class CodeActions extends StatelessWidget {
     } else if (wrong) {
       main = _sendNew(strings, AppButtonTone.secondary);
     } else {
-      main = AppButton(
-        key: const ValueKey('mail'),
-        label: strings.codeOpenMailApp,
-        icon: AppIcons.mail,
-        tone: AppButtonTone.secondary,
-        onPressed: onOpenMail,
-      );
+      main = const SizedBox.shrink(key: ValueKey('waiting'));
     }
     final quietResend =
         !check.expired && !wrong && (left == null || check.sending);

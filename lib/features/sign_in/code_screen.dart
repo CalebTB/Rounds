@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/mail/mail_providers.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'code_actions.dart';
@@ -98,18 +97,6 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
     }
   }
 
-  Future<void> _openMail() async {
-    final toasts = _toasts?..hide();
-    final opened = await ref.read(mailAppOpenerProvider).open();
-    if (opened || !mounted) return;
-    toasts?.show(
-      AppToastMessage.problem(
-        AppLocalizations.of(context).codeOpenMailAppFailed,
-        onRetry: _openMail,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final check = ref.watch(codeCheckProvider(widget.sent));
@@ -132,7 +119,6 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
             action: CodeActions(
               check: check,
               left: left,
-              onOpenMail: _openMail,
               onSendNew: _sendNew,
               onDifferentEmail: () => context.pop(),
             ),
