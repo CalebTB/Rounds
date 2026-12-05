@@ -1,7 +1,7 @@
 // Settings' Sign out and Delete account. Sign out asks first, then forgets
 // this phone's token, the person's waiting messages, saved chats and the
 // pay links ask, and signs out. Delete account sends the group's owner to
-// transfer it first; anyone else is asked, then their photo is deleted,
+// transfer it first, unless nobody else is in it (decision 27); anyone else is asked, then their photo is deleted,
 // then the account, then they are signed out. The server finding them the
 // owner opens the owner's sheet; no answer leaves them signed in, with a
 // problem toast.
@@ -22,7 +22,9 @@ import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_chat_outbox.dart';
 import '../../support/fake_chat_thread_copies.dart';
+import '../../support/fake_crew_repository.dart';
 import '../../support/fake_online_status.dart';
+import '../../support/fake_photos.dart';
 import '../../support/fake_pushes.dart';
 import '../../support/fake_settings.dart';
 import '../../support/router_path.dart';
@@ -191,6 +193,45 @@ void main() {
       );
       await tapAndSettle(tester, back);
       expect(routerPath(tester), AppRoutes.settingsOn(AppRoutes.home));
+    });
+
+    testWidgets('an owner alone in the group is asked, the group\'s photo '
+        'goes, then the account with the group, then they are signed out '
+        '(decision 27)', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      auth = FakeAuth.signedInAs(sam);
+      calls = [];
+      account = FakeAccountRepository(calls: calls);
+      devices = FakeDeviceRepository();
+      final crew = FakeCrewRepository(caller: () => auth.current?.id);
+      final solo = crew.addGroup(name: 'Just Sam', members: [sam.id]);
+      crew.setPhotoElsewhere(solo, '$solo/photo-1.jpg');
+      final groupPhotos = FakeGroupPhotoStore();
+      await pumpApp(
+        tester,
+        auth: auth,
+        account: account,
+        devices: devices,
+        crew: crew,
+        groupPhotos: groupPhotos,
+        profilePhotoStore: FakePhotoStore(calls),
+        pushMessages: FakePushMessages(),
+        pushPermission: FakePushPermission(state: PushPermissionState.allowed),
+      );
+      await openSettings(tester);
+
+      await tapAndSettle(tester, actionRow(strings.settingsDeleteAccount));
+      expect(find.text(strings.settingsOwnerTitle('Just Sam')), findsNothing);
+      expect(find.text(strings.settingsDeleteTitle), findsOneWidget);
+      expect(
+        find.text(strings.settingsDeleteBodySoleOwner('Just Sam')),
+        findsOneWidget,
+      );
+
+      await tapAndSettle(tester, sheetButton(strings.settingsDeleteConfirm));
+      expect(groupPhotos.deleted, ['$solo/photo-1.jpg']);
+      expect(calls, ['delete_account']);
+      expect(auth.signOuts, 1);
     });
 
     testWidgets('asks, deletes the photo, then the account, then signs out', (

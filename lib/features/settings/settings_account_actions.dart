@@ -35,9 +35,7 @@ class SettingsAccountActions {
     final strings = _strings;
     final toasts = ToastHost.of(_context);
     final flow = _ref.read(signOutFlowProvider);
-    final apple = _ref
-        .read(signInMethodsProvider)
-        .contains(SignInMethod.apple);
+    final apple = _ref.read(signInMethodsProvider).contains(SignInMethod.apple);
     final yes = await showAppConfirmSheet<bool>(
       _context,
       title: strings.settingsSignOutTitle,
@@ -51,8 +49,10 @@ class SettingsAccountActions {
     if (yes == true) await _runSignOut(flow, toasts, strings);
   }
 
-  /// The owner's sheet when they own the group; otherwise "Delete your
-  /// account?", whose red button deletes it, then signs out. The server
+  /// The owner's sheet when they own the group and someone else is in it;
+  /// otherwise "Delete your account?", whose red button deletes it, then
+  /// signs out. A sole owner's sheet says the group goes too, and its photo
+  /// is deleted with the account (Sprint 13, decision 27). The server
   /// finding them the owner after all opens the owner's sheet; no answer,
   /// a problem toast whose Retry asks again, with nothing removed.
   Future<void> deleteAccount() async {
@@ -62,20 +62,26 @@ class SettingsAccountActions {
     if (!_context.mounted) return;
     if (group == null) return _deleteFailed(toasts, strings);
     final me = _ref.read(currentPersonProvider)?.id;
-    if (group.ownerId == me) return _ownerFirst(group);
+    final owner = group.ownerId == me;
+    final soleOwner = owner && group.members.every((m) => m.id == me);
+    if (owner && !soleOwner) return _ownerFirst(group);
     final deleting = _ref.read(deleteAccountFlowProvider);
     final signOut = _ref.read(signOutFlowProvider);
     final outcome = await showAppConfirmSheet<_Deleted>(
       _context,
       title: strings.settingsDeleteTitle,
-      message: strings.settingsDeleteBody(group.name),
+      message: soleOwner
+          ? strings.settingsDeleteBodySoleOwner(group.name)
+          : strings.settingsDeleteBody(group.name),
       confirmLabel: strings.settingsDeleteConfirm,
       cancelLabel: strings.settingsCancel,
       confirmTone: AppButtonTone.danger,
       workingLabel: strings.settingsDeleting,
       onConfirm: () async {
         try {
-          await deleting.run();
+          await deleting.run(
+            groupPhotoPath: soleOwner ? group.photoPath : null,
+          );
           return _Deleted.done;
         } on SettingsFailure catch (failure) {
           return failure.kind == SettingsFailureKind.ownerMustTransfer

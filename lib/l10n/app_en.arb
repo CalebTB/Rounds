@@ -7387,6 +7387,16 @@
       }
     }
   },
+  "settingsDeleteBodySoleOwner": "Your profile, pay links, RSVPs and chat messages are removed, and {group} is deleted with its plans, chat and costs, since nobody else is in it. This can’t be undone.",
+  "@settingsDeleteBodySoleOwner": {
+    "description": "Settings: the Delete account sheet's line for an owner who is their group's only member, so the group goes too (Sprint 13, decision 27). No board.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
   "settingsDeleteConfirm": "Delete account",
   "@settingsDeleteConfirm": {
     "description": "Delete account sheet (MvpSettingsDelete): the red button."

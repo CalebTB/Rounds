@@ -4748,6 +4748,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String settingsDeleteBodySoleOwner(String group) {
+    return 'Your profile, pay links, RSVPs and chat messages are removed, and $group is deleted with its plans, chat and costs, since nobody else is in it. This can’t be undone.';
+  }
+
+  @override
   String get settingsDeleteConfirm => 'Delete account';
 
   @override
