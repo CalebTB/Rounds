@@ -36,7 +36,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **Not yet:**
     - the dashboard steps;
     - an update from the Sprint 14 build on a real iPhone;
-    - CAPTCHA on live;
+    - the rest of the phone steps. CAPTCHA has been on live since Dec 6, and live refuses a sign-in with no token. Nothing breaks, since no friend has a build yet (Caleb);
     - `deno test` for `ics`, which ran under Node here.
 - **Sprint 14:** merged, waiting on its phone steps. **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-14.5.md`. The one before is `docs/sprints/sprint-14.md`.
