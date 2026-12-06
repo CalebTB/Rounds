@@ -4,7 +4,7 @@
 // See README.md for the contract. Logs only the outcome kind: never the
 // code, the tokens, the key or the client secret.
 
-import { AppleClient, AppleRefused } from "./apple_client.ts";
+import { AppleClient } from "./apple_client.ts";
 import { clientSecret, importSigningKey } from "./client_secret.ts";
 import { lookupCaller } from "./user_lookup.ts";
 
@@ -110,18 +110,19 @@ async function revoke(code: string, config: Config, deps: HandlerDeps): Promise<
     // A key that isn't a P-256 PKCS#8 .p8 is a setup problem, like a missing one.
     return "not_configured";
   }
-  const secret = await clientSecret(
-    { teamId: config.teamId, keyId: config.keyId, clientId: config.clientId, now: deps.now() },
-    key,
-  );
   const apple = new AppleClient(deps.fetch, config.clientId);
   try {
+    const secret = await clientSecret(
+      { teamId: config.teamId, keyId: config.keyId, clientId: config.clientId, now: deps.now() },
+      key,
+    );
     const token = await apple.exchange(code, secret);
     await apple.revoke(token, secret);
     return "revoked";
-  } catch (error) {
-    if (error instanceof AppleRefused) return "apple_refused";
-    throw error;
+  } catch {
+    // Apple's answer was no, or it couldn't be reached, or signing failed:
+    // all one outcome to the app, which deletes the account either way.
+    return "apple_refused";
   }
 }
 
