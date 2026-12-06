@@ -255,6 +255,7 @@ Each sprint ends with a build to friends, so every feature gets real use before 
 | Sprint 12 · Bring list | Friends claim what they're bringing | Not started |
 | Sprint 13 · Getting in, finished | A friend taps an invite link and lands in the group; Sign in with Apple | Not started |
 | Sprint 14 · Dark mode | Every screen right in dark, following the phone | Not started |
+| Sprint 14.5 · Hardening | Limits on how often things can be done, a CAPTCHA at sign-in, and chat that loads in pages | Not started |
 | Sprint 15 · Release | Rounds is public on both stores | Not started |
 
 ### Start early
@@ -615,6 +616,51 @@ Dark mode, plus the new launch motions approved on Dec 5. The launch is rebuilt 
 - Control Center, a permission prompt and the share sheet don't bring up the plum.
 - With Reduce Motion on, each of the three launch motions is a fast crossfade.
 - A test proves the circles connect only once the app is ready, and nothing still looks for the top bar's mark.
+
+### Sprint 14.5 · Hardening · after Sprint 14, before Release
+
+The must-fix and should-fix items from the security and performance review of Dec 5, pulled forward from Sprint 15's hardening pass. They matter for the December build too: the project URL and publishable key are already public in the web invite page, so anyone can call the API today.
+
+**Screens:** none new. Chat loads differently; nothing on screen changes.
+
+**Builds, the database** (one migration through `/migration`, with its tests)
+
+- One private rate check over a counter table, its limits in `app_config`. `send_message`, `create_event` (with a trigger for direct inserts), `add_expense`, `register_device` and the report insert call it. The storage insert policies cap the files in each person's folder.
+- `join_group` gets a miss limit per address, like the one `invite_preview` has.
+- `clear_old_chats` looks only at events that ended in the last few days, with an index on `events (ends_at)`. The birthday job uses an index on birth month and day.
+- A daily job deletes cron log rows older than a week.
+- An index on `group_invites.created_by`, and at most one open report per reporter and person.
+
+**Builds, the server and the app**
+
+- The calendar feed answers 404 to anything that isn't 48 hex characters, before it touches the database.
+- Chat loads the newest 100 messages, pages older ones as you scroll up, and builds the list lazily.
+- The session moves to the Keychain and Keystore, behind the auth interface. The first launch after the update carries the old session over, so nobody is signed out. A first-run flag clears it after a reinstall, since the Keychain outlives deleting the app.
+- Chat copies on the phone are dropped at start-up once their chat is past its clear day.
+- The email step sends a Turnstile token. The build that sends it ships first; CAPTCHA is switched on in the dashboard only after, or every build friends already have stops signing in.
+
+**Your dashboard steps**
+
+- The Site URL set to `https://roundsapp.net`. Can be done today.
+- Leaked-password protection on, and the minimum password length 8 or more.
+- Once the token build is out: Turnstile on, then the sign-in rate limit lowered.
+- The calendar feed function deployed after its fix is merged.
+
+**Tables:** a private rate counter table. `app_config` holds the limits.
+
+**Motions:** none.
+
+**Not yet:** deleting the seven test accounts (Release); the longer invite code, which waits for the Join board to be redrawn; Turnstile for the invite preview's overall cap; moving chat copies out of preferences into a file; device attestation and alerts on spikes; the review's Low items.
+
+**Done when**
+
+- Database tests prove each kind of write is refused past its limit, a sixth photo in one folder is refused, and wrong codes from one address are refused across several accounts.
+- A test proves the calendar feed answers 404 to a malformed token without asking the database.
+- A thread of 1,500 messages opens on the newest, scrolling up loads the rest, and none is dropped.
+- After updating from Sprint 14's build, a signed-in person stays signed in, and no session is left in the app's preferences.
+- With CAPTCHA on, an email sign-in without a token is refused, and the app still signs in.
+- The live Site URL, leaked-password protection and minimum length are set.
+- The access audit, the database tests, the Flutter tests and the build checks are clean.
 
 ### Sprint 15 · Release · Feb 1 to Feb 14
 
