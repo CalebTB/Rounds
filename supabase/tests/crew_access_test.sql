@@ -171,7 +171,7 @@ select results_eq(
       order by proname $$,
   $$ values ('add_expense'::name), ('add_slot'::name), ('add_ss_exclusion'::name), ('balance_items'::name),
             ('birthday_reminders_on'::name), ('calendar_feed'::name), ('cancel_event'::name),
-            ('chat_follows_event'::name), ('claim_slot'::name), ('clear_slots_on_cancel'::name),
+            ('chat_follows_event'::name), ('check_rate'::name), ('check_rate_on_insert'::name), ('claim_slot'::name), ('clear_slots_on_cancel'::name),
             ('create_poll'::name), ('delete_account'::name), ('delete_expense'::name), ('delete_message'::name),
             ('draw_secret_santa'::name), ('expense_people'::name),
             ('forget_device'::name), ('group_invite'::name), ('inbox_seen_at'::name),
@@ -179,7 +179,8 @@ select results_eq(
             ('leave_group'::name), ('make_notification_prefs'::name), ('mark_chat_read'::name),
             ('mark_inbox_seen'::name), ('mark_paid'::name), ('money_activity'::name),
             ('money_balances'::name), ('my_birth_year'::name), ('my_calendar_feed'::name),
-            ('my_notification_prefs'::name), ('notify_people'::name), ('pick_poll_day'::name),
+            ('my_notification_prefs'::name), ('notify_people'::name), ('photo_folder_has_room'::name),
+            ('pick_poll_day'::name),
             ('refuse_delete_while_owed'::name), ('refuse_deleted_account'::name), ('register_device'::name), ('release_claims_on_leave'::name),
             ('reminders_follow_event'::name), ('reminders_follow_person'::name),
             ('reminders_follow_rsvp'::name), ('remove_member'::name), ('remove_slot'::name), ('remove_ss_exclusion'::name),
@@ -192,7 +193,7 @@ select results_eq(
             ('tell_names_drawn'::name), ('transfer_ownership'::name), ('unclaim_slot'::name), ('undo_mark_paid'::name),
             ('update_expense'::name), ('vote_on_poll'::name),
             ('wake_send_push'::name) $$,
-  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, Sprint 8''s two helpers and seven server functions, Sprint 9''s five chat functions and its system-line trigger, and Sprint 10''s seven money functions, four money reads and its event delete guard, Sprint 11''s nine You functions and its deleted-account guard, Sprint 12''s four bring list functions and its two bring list triggers, and Sprint 13''s invite_preview are security definer'
+  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, Sprint 8''s two helpers and seven server functions, Sprint 9''s five chat functions and its system-line trigger, and Sprint 10''s seven money functions, four money reads and its event delete guard, Sprint 11''s nine You functions and its deleted-account guard, Sprint 12''s four bring list functions and its two bring list triggers, Sprint 13''s invite_preview, and Sprint 14.5''s check_rate, its insert trigger and the photo folder check are security definer'
 );
 select is(
   (select count(*)::int from pg_proc

@@ -265,9 +265,10 @@ reset role;
 -- resolve_report -----------------------------------------------------------------
 
 -- Reports to resolve, written as the database's owner as the dashboard would see them.
+-- Jordan's second report of Alex (...0b) is written once his first is
+-- dismissed, below: one open report per reporter and person (Sprint 14.5).
 insert into public.reports (id, reporter_id, reported_user_id) values
   ('00000000-0000-4000-8000-00000000000a', '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000001'),
-  ('00000000-0000-4000-8000-00000000000b', '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000003'),
   ('00000000-0000-4000-8000-00000000000c', '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000004');
 select set_config('test.dismiss',
   (select id::text from public.reports
@@ -310,6 +311,9 @@ select results_eq(
 select throws_ok(
   $$ select public.resolve_report(current_setting('test.dismiss')::uuid, 'remove_member') $$,
   'RD026', 'report_resolved', 'resolve: a resolved report can''t be resolved again');
+
+insert into public.reports (id, reporter_id, reported_user_id) values
+  ('00000000-0000-4000-8000-00000000000b', '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000003');
 
 select throws_ok(
   $$ select public.resolve_report('00000000-0000-4000-8000-00000000000a', 'remove_member') $$,
