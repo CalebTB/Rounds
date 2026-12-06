@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""PreToolUse hook for Bash: nothing reaches `main` from here.
+"""PreToolUse hook for Bash: nothing reaches `main` or `dev` from here.
 
-Work goes on its own branch, is pushed there, and reaches `main` through a
+`main` is the release branch: every merge into it is a new build for users.
+Work goes on its own branch, is pushed there, and reaches `dev` through a
 pull request that Caleb merges. Before a command runs, this blocks:
 
-- a `git push` that would update `main`: named in a refspec, pushed from
-  `main` or from a branch that tracks it, or swept up by `--all` or `--mirror`;
-- a `git commit` while on `main`, so the work starts on its own branch;
-- `gh pr create` from `main`, and merging a pull request.
+- a `git push` that would update `main` or `dev`: named in a refspec, pushed
+  from one of them or from a branch that tracks one, or swept up by `--all`
+  or `--mirror`;
+- a `git commit` while on `main` or `dev`, so the work starts on its own branch;
+- a pull request with no base named, one from `main`, and one into `main`
+  unless it comes from `dev` (a release) or a `hotfix/` branch;
+- merging a pull request.
 
 It reads compound commands (`&&`, `;`, `|`, new lines), follows `cd` and
 `git -C`, and looks inside `bash -c`, `eval` and git aliases.
@@ -19,16 +23,35 @@ import shlex
 import subprocess
 import sys
 
-PROTECTED = "main"
+RELEASE = "main"  # every merge here is a new build for users
+WORK = "dev"      # sprint work merges here
+PROTECTED = (RELEASE, WORK)
+HOTFIX = "hotfix/"
 NEW_BRANCH = "git switch -c sprint-<n>/<topic>"
 
-PUSH = (f"Blocked: this push would update `{PROTECTED}`. Nothing is pushed to `{PROTECTED}` from here. "
-        f"Push the work to its own branch and open a pull request; Caleb merges it. "
-        f"If the work is on `{PROTECTED}`, move it to a branch first with `{NEW_BRANCH}`.")
-COMMIT = (f"Blocked: you're on `{PROTECTED}`. Start a branch with `{NEW_BRANCH}`, commit there, "
-          f"push it and open a pull request.")
-PR_FROM_PROTECTED = (f"Blocked: a pull request comes from its own branch, not `{PROTECTED}`. "
-                     f"Create one with `{NEW_BRANCH}`, push it, and open the pull request from it.")
+
+def push_blocked(branch):
+    return (f"Blocked: this push would update `{branch}`. Nothing is pushed to `{RELEASE}` or `{WORK}` from here. "
+            f"Push the work to its own branch and open a pull request into `{WORK}`; Caleb merges it. "
+            f"If the work is on `{branch}`, move it to a branch first with `{NEW_BRANCH}`.")
+
+
+def commit_blocked(branch):
+    return (f"Blocked: you're on `{branch}`. Start a branch with `{NEW_BRANCH}`, commit there, "
+            f"push it and open a pull request into `{WORK}`.")
+
+
+PR_FROM_RELEASE = (f"Blocked: a pull request comes from its own branch, not `{RELEASE}`. "
+                   f"Create one with `{NEW_BRANCH}`, push it, and open the pull request from it.")
+PR_NO_BASE = (f"Blocked: name the branch this pull request merges into. Sprint work goes to `{WORK}`: "
+              f"add `--base {WORK}`. Without it the pull request could aim at `{RELEASE}`.")
+PR_INTO_RELEASE = (f"Blocked: a merge into `{RELEASE}` is a new build for users. Sprint work goes to `{WORK}`: "
+                   f"use `--base {WORK}`. Only `{WORK}` (a release) or a `{HOTFIX}<topic>` branch opens a "
+                   f"pull request into `{RELEASE}`, and only when Caleb asks for one.")
+PR_FROM_WORK = (f"Blocked: `{WORK}` opens a pull request only into `{RELEASE}`, for a release. "
+                f"Other work comes from its own branch: `{NEW_BRANCH}`.")
+PR_UNREADABLE = ("Blocked: this pull request's branches can't be read from the command. "
+                 "Pass them as fields (`-f head=<branch> -f base=<branch>`), not in a file.")
 MERGE = "Blocked: pull requests are merged by Caleb, not from here."
 
 SEPARATOR_CHARS = set("();|&")
@@ -62,8 +85,10 @@ def current_branch(cwd):
     return git(cwd, "symbolic-ref", "--quiet", "--short", "HEAD")
 
 
-def tracks_protected(cwd, branch):
-    return short(git(cwd, "config", "--get", f"branch.{branch}.merge")) == PROTECTED
+def tracked_protected(cwd, branch):
+    """The protected branch this branch tracks, or None."""
+    tracked = short(git(cwd, "config", "--get", f"branch.{branch}.merge"))
+    return tracked if tracked in PROTECTED else None
 
 
 def strip_heredocs(command):
@@ -174,14 +199,17 @@ def check_git(args, cwd, depth):
         if alias:
             words = alias.split()
             sub, rest = words[0], words[1:] + rest
-    if sub == "push" and push_reaches_protected(rest, cwd):
-        return PUSH
-    if sub == "commit" and current_branch(cwd) == PROTECTED:
-        return COMMIT
+    if sub == "push":
+        reached = push_reaches_protected(rest, cwd)
+        if reached:
+            return push_blocked(reached)
+    if sub == "commit" and current_branch(cwd) in PROTECTED:
+        return commit_blocked(current_branch(cwd))
     return None
 
 
 def push_reaches_protected(args, cwd):
+    """The protected branch this push would update, or None."""
     positional, sweep, repo_option, only_positional = [], False, False, False
     i = 0
     while i < len(args):
@@ -199,17 +227,19 @@ def push_reaches_protected(args, cwd):
         elif a.startswith("--repo="):
             repo_option = True
     if sweep:
-        return True
+        return RELEASE
     # With --repo, a lone word could be the repository or a refspec: check it as a refspec.
     specs = positional if repo_option else positional[1:]
     if not specs:
         branch = current_branch(cwd)
         if not branch:
-            return False
-        if branch == PROTECTED or git(cwd, "config", "--get", "push.default") == "matching":
-            return True
-        return tracks_protected(cwd, branch)
-    return any(destination(spec, cwd) == PROTECTED for spec in specs)
+            return None
+        if branch in PROTECTED:
+            return branch
+        if git(cwd, "config", "--get", "push.default") == "matching":
+            return RELEASE
+        return tracked_protected(cwd, branch)
+    return next((d for d in (destination(spec, cwd) for spec in specs) if d in PROTECTED), None)
 
 
 def destination(spec, cwd):
@@ -231,18 +261,60 @@ def option_value(args, names):
     return None
 
 
+API_FIELD_OPTS = {"-f", "-F", "--field", "--raw-field"}
+API_WRITE_METHODS = {"POST", "PUT", "PATCH"}
+
+
+def api_fields(args):
+    """The `key=value` fields of a `gh api` call."""
+    fields = {}
+    for i, a in enumerate(args):
+        pair = None
+        if a in API_FIELD_OPTS and i + 1 < len(args):
+            pair = args[i + 1]
+        elif a.startswith(("--field=", "--raw-field=")):
+            pair = a.split("=", 1)[1]
+        elif len(a) > 2 and a[:2] in ("-f", "-F") and "=" in a:
+            pair = a[2:]
+        if pair and "=" in pair:
+            key, _, value = pair.partition("=")
+            fields[key] = value
+    return fields
+
+
+def pull_request_blocked(head, base):
+    """Why a pull request from `head` into `base` is blocked, or None."""
+    head = (head or "").split(":")[-1]
+    if head == RELEASE:
+        return PR_FROM_RELEASE
+    if not base:
+        return PR_NO_BASE
+    if base == RELEASE and not (head == WORK or head.startswith(HOTFIX)):
+        return PR_INTO_RELEASE
+    if head == WORK and base != RELEASE:
+        return PR_FROM_WORK
+    return None
+
+
 def check_gh(args, cwd):
     if len(args) >= 2 and args[0] == "pr":
         if args[1] == "merge":
             return MERGE
         if args[1] == "create":
-            head = option_value(args[2:], ("--head", "-H"))
-            if head is None:
-                head = current_branch(cwd)
-            if head.split(":")[-1] == PROTECTED:
-                return PR_FROM_PROTECTED
-    if args and args[0] == "api" and any(re.search(r"pulls/\d+/merge\b|/merges\b", a) for a in args[1:]):
-        return MERGE
+            head = option_value(args[2:], ("--head", "-H")) or current_branch(cwd)
+            return pull_request_blocked(head, option_value(args[2:], ("--base", "-B")))
+    if args and args[0] == "api":
+        rest = args[1:]
+        if any(re.search(r"pulls/\d+/merge\b|/merges\b", a) for a in rest):
+            return MERGE
+        if any(re.search(r"/pulls/?$", a) for a in rest):
+            fields = api_fields(rest)
+            method = (option_value(rest, ("--method", "-X")) or "").upper()
+            in_file = option_value(rest, ("--input",)) is not None
+            if in_file:
+                return PR_UNREADABLE
+            if fields or method in API_WRITE_METHODS:
+                return pull_request_blocked(fields.get("head") or current_branch(cwd), fields.get("base"))
     return None
 
 

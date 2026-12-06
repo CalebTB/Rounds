@@ -109,14 +109,37 @@ ON_BRANCH = [
     ("a push of every branch", "git push --all origin", 2),
     ("deleting main", "git push origin --delete main", 2),
     ("a push to main inside bash -c", "bash -c 'git push origin main'", 2),
-    ("a pull request with main as its head", "gh pr create --head main", 2),
+    ("a pull request with main as its head", "gh pr create --head main --base dev", 2),
     ("merging a pull request", "gh pr merge 2 --squash", 2),
     ("a push to the branch", "git push -u origin sprint-1/crew", 0),
     ("a bare push from the branch", "git push", 0),
     ("a commit on the branch", "git commit -m 'Keep main safe'", 0),
     ("a heredoc commit message that mentions a push to main", HEREDOC_COMMIT, 0),
-    ("a pull request from the branch", "gh pr create --fill --base main", 0),
+    ("a pull request from the branch into dev", "gh pr create --fill --base dev", 0),
+    ("a pull request from the branch into main", "gh pr create --fill --base main", 2),
+    ("a pull request with no base named", "gh pr create --fill", 2),
+    ("a release pull request, dev into main", "gh pr create --head dev --base main", 0),
+    ("a hotfix pull request into main", "gh pr create --head hotfix/crash --base main", 0),
+    ("a pull request from dev into another branch", "gh pr create --head dev --base sprint-1/crew", 2),
+    ("a pull request into main through gh api",
+     "gh api repos/o/r/pulls -f title=x -f head=sprint-1/crew -f base=main", 2),
+    ("a pull request with no base through gh api", "gh api repos/o/r/pulls -f title=x -f head=sprint-1/crew", 2),
+    ("a pull request from a file through gh api", "gh api repos/o/r/pulls --input body.json", 2),
+    ("a pull request into dev through gh api",
+     "gh api repos/o/r/pulls -f title=x -f head=sprint-1/crew -f base=dev", 0),
+    ("listing pull requests through gh api", "gh api repos/o/r/pulls", 0),
+    ("a push naming dev", "git push origin dev", 2),
+    ("a push to HEAD:dev", "git push origin HEAD:dev", 2),
+    ("deleting dev", "git push origin --delete dev", 2),
     ("a comment that mentions a push to main", "git status # git push origin main", 0),
+]
+
+
+ON_DEV = [
+    ("a bare push from dev", "git push", 2),
+    ("a commit on dev", "git commit -m 'A change'", 2),
+    ("a pull request from dev into another branch, unnamed", "gh pr create --fill --base sprint-1/crew", 2),
+    ("reading the repo on dev", "git status && git log --oneline -3", 0),
 ]
 
 
@@ -272,7 +295,7 @@ def main():
         expect("the before-edit hook allows ordinary files", hook(tmp, "pre_edit.py", payload)[0], 0)
         expect("the end-of-turn hook passes on a clean repo", hook(tmp, "stop_check.py", {"cwd": str(tmp)})[0], 0)
 
-        print("Nothing reaches main")
+        print("Nothing reaches main or dev")
         repo = tmp / "repo"
         repo.mkdir()
         git_in(repo, "init", "-q", "-b", "main")
@@ -290,6 +313,12 @@ def main():
         git_in(repo, "config", "branch.sprint-1/crew.merge", "refs/heads/main")
         expect("the before-command hook: a bare push from a branch that tracks main",
                bash_hook(tmp, "git push", repo), 2)
+        git_in(repo, "config", "branch.sprint-1/crew.merge", "refs/heads/dev")
+        expect("the before-command hook: a bare push from a branch that tracks dev",
+               bash_hook(tmp, "git push", repo), 2)
+        git_in(repo, "switch", "-q", "-c", "dev")
+        for label, command, want in ON_DEV:
+            expect(f"the before-command hook: {label}", bash_hook(tmp, command, repo), want)
         shutil.rmtree(repo)
 
         print("Names")
