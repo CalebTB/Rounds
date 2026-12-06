@@ -30,3 +30,19 @@ final startUpArrivalProvider = Provider<StartUpArrival>((ref) {
   ref.onDispose(arrival.dispose);
   return arrival;
 });
+
+/// Whether the phone had a connection at start, read before the first
+/// frame in `main.dart` (Sprint 15). True until told, so every test starts
+/// online.
+final onlineAtStartProvider = Provider<bool>((ref) => true);
+
+/// Whether Home's plans are saved on this phone for the person signed in
+/// at start, read before the first frame in `main.dart` (Sprint 15).
+/// Offline with saved plans, Home opens with the offline banner instead of
+/// No connection. False until told.
+final savedPlansAtStartProvider = Provider<bool>((ref) => false);
+
+/// Whether the launch's connection and version checks run: told by
+/// `main.dart`. False until told, so an app started without it, as every
+/// test is, is never stopped by them.
+final launchCheckOnProvider = Provider<bool>((ref) => false);

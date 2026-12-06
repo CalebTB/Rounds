@@ -5,69 +5,73 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 14 are merged to `main`, including Sprint 14's launch (PR 28) and plan revision 52 (PR 29).
-  - **Sprint 14.5 · Hardening** on Dec 6, merged in PR 30 and on live. Built from plan revision 52:
-    - **one migration, `20261206060533_hardening.sql`:**
-      - rate limits on messages, events, expenses, devices and reports, through the private `rate_counts` and `check_rate`, refusing with RD047;
-      - 5 photos per folder;
-      - wrong join codes limited per address;
-      - `clear_old_chats` looking back 3 days, with its indexes, and the birthday job's index;
-      - a daily cron log clean-out;
-      - an index on `group_invites.created_by`;
-      - one open report per person;
-    - **the calendar feed** answering 404 to a malformed token before asking the database;
-    - **chat** loading in pages of 100, built lazily, with old copies on the phone dropped at start-up;
-    - **the session** in the Keychain and Keystore, carried over on update and cleared on reinstall;
-    - **a Turnstile token** on every email send, resend and password sign-in. Apple's sign-in isn't checked.
+  - Bootstrap and Sprints 0 to 14.5 are merged to `main`, including PR 32 (the feed redirect, decision 22 of Sprint 14.5).
+  - **Sprint 15 · Release**, built Dec 6 on `sprint-15/release`. It isn't pushed and has no pull request yet. Built from the plan's entry, with two decisions from Caleb (Home's plans saved this sprint, `APP_STORE_ID` at build time):
+    - **No connection and Update required**, in `lib/features/system/`, with a launch gate that checks the connection, then the version (`app_config`'s `min_app_version_ios`/`_android`), then sign-in. Any failure of the version check lets the app through;
+    - **Home's saved plans**, in `lib/features/home/saved/`. Offline, Home shows the last plans it loaded under the offline banner, and the setup gate lets the person in on the saved group. The copy is dropped at sign-out, Delete account and leaving the group;
+    - **release drafts** in `docs/release/`: the store listing, privacy answers and Data safety, how reports are handled, and every step to App Review;
+    - **Delete account revokes Apple's token** through the new edge function `apple-revoke`, and **Welcome shows the terms line** (decisions 17 to 19, added after the release review);
+    - **local demo plans** for the screenshots, `scripts/store_screenshots/demo_plans.sql`, for the local stack only.
 
-    It was seen in the simulator against the local stack with CAPTCHA on: the app's token was accepted, the code signed in, no session was left in preferences, and a cold restart stayed signed in.
-
-    `docs/sprints/sprint-14.5.md` has decisions 1 to 21; Caleb approved 1 to 4 before the build. The steps on real phones are in `docs/sprints/sprint-14.5-phone-steps.md`.
-- **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
+    No migration. `docs/sprints/sprint-15.md` has decisions 1 to 16. The steps on real phones are in `docs/sprints/sprint-15-phone-steps.md`.
+- **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory. `/ics/*` redirects to the `ics` function (PR 32, merged).
   - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 14.5, including `20261206060533_hardening.sql` (confirmed with `supabase migration list --remote` on Dec 6). It also has `ics` version 2, which carries the token-shape 404 and was deployed after PR 30 merged, and `send-push` version 4. CAPTCHA (Turnstile) has been on since Dec 6.
-- **Current sprint:** Sprint 14.5, merged (PR 30, Dec 6) and on live, waiting on its phone steps. Its checks, Dec 6:
-  - **Flutter:** 5,035 passed, 10 skipped (the local-stack ones). `flutter analyze` is clean.
-  - **Database:** 74 files, 3,080 tests, pass, including straight after a reset.
-  - **Checks:** `check_all.py` is clean, now that the `rate_counts` row is in the spec copy (Caleb, Dec 6). `selftest.py` is 85 of 85.
-  - **Reviews:** the access audit found no must-fix, and two `service_role` nits were left. The chat design check had one must-fix and two should-fixes, all fixed, and the re-check was clean.
-  - **On live, Dec 6:**
-    - Caleb merged PR 30, pushed the migration and deployed `ics`;
-    - Caleb made the Turnstile widget and switched CAPTCHA on. No friend has a build yet, so nothing broke (Caleb);
-    - live refuses an email send and a password sign-in with no token (`captcha_failed`);
-    - the Sprint 14.5 build, with the real site key, was installed in place over Sprint 14 on Caleb's iPhone, and it signed in. Whether it opened still signed in is to be confirmed;
-    - a reinstall asked to sign in again (phone step 2, passed).
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 14.5, `ics` version 2 and `send-push` version 4. CAPTCHA (Turnstile) has been on since Dec 6. Sprint 15 adds nothing to push.
+- **Current sprint:** Sprint 15 · Release, built and checked, waiting on the store screenshots, Caleb's store and dashboard steps, and the phone steps. Its checks, Dec 6:
+  - **Flutter:** 5,121 passed, 25 skipped (the local-stack ones), 0 failed. The new Done-when file passes too. `flutter analyze` is clean;
+  - **Database:** 74 files, 3,080 tests, pass;
+  - **Checks:** `check_all.py` is clean and `selftest.py` is 85 of 85;
+  - **Dependencies:** none of the 194 locked pub packages has an advisory in OSV;
+  - **Reviews:**
+    - the full access audit found no must-fix;
+    - No connection and Update required had no must-fix;
+    - Home offline had two must-fixes: the group leak is fixed, and the banner's 2-second wait is decision 11.
   - **Not yet:**
-    - the Auth settings: the Site URL, the minimum password length of 8, and leaked-password protection if the plan has it. Not checked from here;
-    - the rest of the phone steps;
-    - **the calendar feed through the domain**, broken since Sprint 13 and fixed in **PR 32**, which is open. The app hands out `https://roundsapp.net/ics/<token>.ics` when `WEB_BASE` is set, but `web/_redirects` forwarded only `/join/*`, so Pages answered its own 404. PR 32 redirects `/ics/*` to the function with a 302 (decision 22). On that PR's Pages preview, the feed address redirected, the function answered, and invite links were unchanged. Existing links work once it's merged; subscribing again on the phone waits for that;
-    - `deno test` for `ics`, which ran under Node here.
-- **Sprint 14:** merged, waiting on its phone steps. **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-14.5.md`. The one before is `docs/sprints/sprint-14.md`.
+    - the store screenshots (the simulator access prompt went unanswered; the build and the demo plans are ready);
+    - the push, the pull request and Caleb's merge;
+    - App Review.
+- **Sprints 6 to 14.5:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-15.md`. The one before is `docs/sprints/sprint-14.5.md`.
 
 ## Next three tasks
 
-1. **Caleb merges PR 32 (the feed redirect) and finishes the dashboard:**
-   - in Supabase Auth: the Site URL `https://roundsapp.net`, a minimum password length of 8, and leaked-password protection if the plan has it;
-   - lowering the sign-in rate limit;
-   - answering decisions 5 to 22.
+1. **Finish Sprint 15's branch:**
+   - grant the simulator access, so the screenshots can be taken (six, light and dark, 6.9 inch, from the local demo plans);
+   - push `sprint-15/release` and open its pull request, for Caleb to merge.
+2. **Caleb's steps to App Review**, in order, from `docs/release/app-store-submission.md`:
+   - the App Store Connect record, whose Apple ID goes in `.env.live.json` as `APP_STORE_ID`;
+   - the iPad question;
+   - `HELP_EMAIL` and the date on `web/terms/` and `web/delete-account/`, plus the providers the terms page leaves out;
+   - a Sign in with Apple key, the four `apple-revoke` secrets and its deploy, so Delete account revokes Apple's token (Sprint 15, decision 17);
+   - the live Auth settings (Site URL, minimum length 8, leaked-password protection);
+   - the test people's password on live, or their accounts deleted;
+   - the release build, TestFlight, the store page and the reviewer's notes;
+   - the submission.
+3. **Phone steps on an iPhone:**
+   - Sprint 15's (`docs/sprints/sprint-15-phone-steps.md`): Update required from a raised minimum, No connection on a fresh install, offline Home with saved plans, and a stranger's account start to deletion;
+   - Sprint 14.5's still to run;
+   - the earlier sprints' still waiting.
 
-   The migration, `ics`, the Turnstile widget and CAPTCHA are already done (Dec 6). Every build given to friends from now on needs `TURNSTILE_SITE_KEY`.
-2. **Phone steps on an iPhone:**
-   - Sprint 14.5's still to run: confirm the update kept you signed in, a long chat, an old copy gone, email, Apple and reviewer sign-in with CAPTCHA on, normal use under the limits, and subscribing to the calendar feed after PR 32;
-   - Sprint 14's: the launch and every set in dark;
-   - the earlier sprints' still waiting: 13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, and 6's Part A.
-3. **Sprint 15 · Release:**
-   - No connection and Update required at launch, checked in the order connection, version, sign-in, with the oldest supported version in `app_config`;
-   - store listings, with screenshots in light and dark;
-   - privacy answers and Data safety. The session now sits in the Keychain, and Turnstile talks to Cloudflare;
-   - the dependency check and the full access audit.
-
-   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing). Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows. Deleting the seven test accounts is Release's.
+   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing, Data safety, a closed test of 14 days and the production application).
 
 ## Open questions
+
+From Sprint 15 (each is in `docs/sprints/sprint-15.md`):
+
+- **Decisions 4 to 16** were made while building, each to keep or change. The ones most worth a look:
+  - 11: no 2-second wait before the offline banner, matching every other screen, where the README asks for one;
+  - 13: the banner's saved time drops under "You're offline" when the two don't fit, a change to the shared banner;
+  - 5: a store page that won't open shows a toast with Retry;
+  - 8: the banner shows over live plans too while offline.
+- **iPhone only, or iPad too?** The project targets both today, which means iPad screenshots and an iPad check of every screen.
+- **Reports:** who reads them and how fast (`docs/release/reports.md` proposes Caleb, within 24 hours, with a daily look). Build an email nudge for a new report in a later sprint?
+- **The terms page's first line,** "a small, private app for one group of friends", may read to App Review as an app for one closed group (Guideline 3.2). Soften it?
+- **`NSContactsUsageDescription`** is still in `Info.plist` with no feature behind it (Sprint 5's question). Remove it before review?
+- **`ITSAppUsesNonExemptEncryption` = `NO`** in `Info.plist`, so App Store Connect stops asking on every upload. Add it?
+- **The board and the OfflineBanner README disagree** on the banner's padding (`space-2` against `space-3`, decision 12). Which wins?
+- **Secret Santa from year to year** (asked Dec 6): pairs belong to one event and last year's match isn't remembered. Add pairs that copy over from last year, or a one-way "not the same as last year" rule, in a later sprint?
 
 From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
 
@@ -223,6 +227,13 @@ Carried from Sprint 0:
 - **`/prune` candidates:** settled in Sprint 14. The `.gitkeep` files and the placeholder lines are removed. Every icon is used except the mail icon, which went too. `AppButton.disabledKeepsTone` is used again.
 
 ## Decisions not yet in the plan
+
+From Sprint 15:
+
+- **The launch gate:** connection, then version, then sign-in; any failure of the version check counts as clear (Caleb, Dec 6). The minimum is read once per start.
+- **`APP_STORE_ID`** is a build-time setting (Caleb, Dec 6). Every release build needs it, or Update required's button can't open the App Store on iPhone.
+- **Home's saved plans** were built in Sprint 15 for Done-when line 3 (Caleb, Dec 6). Sprint 1's decision 12 ("nothing is saved on the phone") no longer holds.
+- **Packages:** `package_info_plus`, to read the installed version.
 
 Carried from bootstrap:
 
@@ -483,6 +494,15 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Build notes, final pass (Sprint 15):**
+  - the version check lets the app through when the server can't say;
+  - Try again stays on No connection while it checks;
+  - Home's offline banner shows over live plans too;
+  - "Back online" lasts 2 seconds.
+- **Spec (Sprint 15):** Home's last load is kept on the phone per person, dropped at sign-out, Delete account and leaving the group.
+- **Sprint plan, Sprint 15:** the entry's "Done when" line 3 needed Home's saved plans, which the entry didn't list; add them to the entry's Builds.
+- **Design, OfflineBanner:** the README's `space-3` against `MvpHomeOffline`'s `space-2`; and the one-line saved time dropping under the title when it doesn't fit.
 
 - **Spec, data model (Sprint 14.5):**
   - RD047 `too_many_writes`;

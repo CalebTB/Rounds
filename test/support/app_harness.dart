@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/app.dart';
@@ -34,6 +35,7 @@ import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
+import 'package:rounds/features/home/saved/saved_plans_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/invite/invite_providers.dart';
 import 'package:rounds/features/invite/invite_repository.dart';
@@ -50,6 +52,7 @@ import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
+import 'fake_apple_revoke.dart';
 import 'fake_apple_sign_in.dart';
 import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
@@ -72,6 +75,7 @@ import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
+import 'fake_saved_plans_store.dart';
 import 'fake_settings.dart';
 import 'fake_share_sheet.dart';
 import 'fake_time_zone.dart';
@@ -148,7 +152,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeYouRepository`, everyone as the default crew has them; Sprint
 /// 11). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`) and sign in with Apple through
-/// [appleSignIn] (`FakeAppleSignIn`), each send and password sign-in
+/// [appleSignIn] (`FakeAppleSignIn`); Delete account revokes Apple's
+/// token through [appleRevoke] (`FakeAppleRevoke`, an email account by
+/// default). Each send and password sign-in
 /// with a token from [captchaTokens] (when not given, the app config's
 /// empty site key gives `NoCaptchaTokens`, so none). With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
@@ -168,7 +174,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// Settings goes through fakes too (Sprint 11): the notification choices
 /// ([settings], everything on), the account ([account]), the mail app
 /// ([helpMail]) and, when given, Help's address and the terms page
-/// ([settingsLinks]; otherwise the app config's, both empty).
+/// ([settingsLinks]; otherwise the app config's: the help address, and no
+/// terms page while `WEB_BASE` is unset).
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.
@@ -179,6 +186,7 @@ Future<void> pumpApp(
   FakeEmailCodeSignIn? emailSignIn,
   CaptchaTokens? captchaTokens,
   FakeAppleSignIn? appleSignIn,
+  FakeAppleRevoke? appleRevoke,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
@@ -223,9 +231,11 @@ Future<void> pumpApp(
   String? pendingInviteAtStart,
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
+  FakeSavedPlansStore? savedPlans,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
+  List<Override> overrides = const [],
 }) async {
   usePhone(tester, phone);
   await tester.pumpWidget(
@@ -235,6 +245,7 @@ Future<void> pumpApp(
       emailSignIn: emailSignIn,
       captchaTokens: captchaTokens,
       appleSignIn: appleSignIn,
+      appleRevoke: appleRevoke,
       signInAsOffered: signInAsOffered,
       signInMethods: signInMethods,
       profiles: profiles,
@@ -279,7 +290,9 @@ Future<void> pumpApp(
       pendingInviteAtStart: pendingInviteAtStart,
       seenInviteAtStart: seenInviteAtStart,
       invitePreviews: invitePreviews,
+      savedPlans: savedPlans,
       textScale: textScale,
+      overrides: overrides,
     ),
   );
   if (settle) {
@@ -309,6 +322,7 @@ Widget appOnFakes({
   FakeEmailCodeSignIn? emailSignIn,
   CaptchaTokens? captchaTokens,
   FakeAppleSignIn? appleSignIn,
+  FakeAppleRevoke? appleRevoke,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
@@ -353,7 +367,9 @@ Widget appOnFakes({
   String? pendingInviteAtStart,
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
+  FakeSavedPlansStore? savedPlans,
   double textScale = 1,
+  List<Override> overrides = const [],
 }) {
   final now = clock ?? FakeClock(testToday);
   final theCrew =
@@ -381,6 +397,7 @@ Widget appOnFakes({
       if (captchaTokens != null)
         captchaTokensProvider.overrideWithValue(captchaTokens),
       appleSignInProvider.overrideWithValue(appleSignIn ?? FakeAppleSignIn()),
+      appleRevokeProvider.overrideWithValue(appleRevoke ?? FakeAppleRevoke()),
       if (signInMethods != null)
         signInMethodsProvider.overrideWithValue(signInMethods),
       profileRepositoryProvider.overrideWithValue(
@@ -448,6 +465,10 @@ Widget appOnFakes({
       chatThreadCopiesProvider.overrideWithValue(
         chatCopies ?? FakeChatThreadCopies(),
       ),
+      // No phone preferences in a test: Home's saved plans stay in memory.
+      savedPlansStoreProvider.overrideWithValue(
+        savedPlans ?? FakeSavedPlansStore(),
+      ),
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
       moneyRepositoryProvider.overrideWithValue(
         money ?? FakeMoneyRepository(me: () => auth.current?.id, now: now.now),
@@ -478,6 +499,8 @@ Widget appOnFakes({
       seenInviteStoreProvider.overrideWithValue(MemoryInviteStore()),
       if (invitePreviews != null)
         inviteRepositoryProvider.overrideWithValue(invitePreviews),
+      // Anything else a test tells, as the launch's checks (Sprint 15).
+      ...overrides,
     ],
     child: Builder(
       builder: (context) => MediaQuery(

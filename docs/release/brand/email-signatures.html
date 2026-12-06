@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rounds email signatures</title>
+<style>
+  body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #2A1745; background: #F6F4F9; margin: 0; padding: 32px; }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 36px 0 8px; }
+  h3 { font-size: 15px; margin: 24px 0 6px; }
+  ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .card { background: #FFFFFF; border: 1px solid #E4DEEC; border-radius: 12px; padding: 20px 24px; }
+  .note { color: #6B5F7A; font-size: 13px; }
+  code { background: #EEE9F4; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rounds email signatures</h1>
+  <p class="note">Gmail's signature box drops tables, rounded corners and some pasted images. Way A always works. Way B is quicker if the paste behaves.</p>
+
+  <h2>Way A: build it in Gmail (always works)</h2>
+  <ol>
+    <li>Upload <code>signature-logo-156x44.png</code> (in this folder) to Google Drive.</li>
+    <li>In Gmail: the gear, <strong>See all settings</strong>, <strong>General</strong>, <strong>Signature</strong>, <strong>Create new</strong>, and name it.</li>
+    <li>In the signature box, click the <strong>Insert image</strong> icon, choose <strong>My Drive</strong>, pick the logo, then click the image and choose <strong>Original size</strong>.</li>
+    <li>Press Return, then type the lines from "The words" below. Make the name <strong>bold</strong>. Turn the website into a link with the link icon: text <code>roundsapp.net</code>, address <code>https://roundsapp.net</code>.</li>
+    <li>Under <strong>Signature defaults</strong>, pick it for new emails and replies, then <strong>Save Changes</strong> at the bottom.</li>
+  </ol>
+  <p class="note">Once roundsapp.net serves <code>/email/signature-logo-156x44.png</code> (it does after the next merge to main), you can use <strong>Web Address (URL)</strong> in step 3 instead of Drive.</p>
+
+  <h3>The words</h3>
+  <div class="card">
+<pre style="margin:0; font: 13px/1.6 ui-monospace, Menlo, monospace; color:#2A1745;">Caleb Byers
+Maker of Rounds
+roundsapp.net</pre>
+  </div>
+  <p></p>
+  <div class="card">
+<pre style="margin:0; font: 13px/1.6 ui-monospace, Menlo, monospace; color:#2A1745;">Rounds Help
+Plans, birthdays and who owes whom, for your friend group.
+help@roundsapp.net · roundsapp.net</pre>
+  </div>
+
+  <h2>Way B: copy and paste (no tables)</h2>
+  <ol>
+    <li>Open this page in <strong>Safari</strong> (its copies paste into Gmail more cleanly than Chrome's).</li>
+    <li>Drag from the logo to the last line inside a card below, copy (⌘C), and paste (⌘V) into Gmail's signature box.</li>
+    <li>If the logo comes through broken, delete it and add it as in Way A, step 3.</li>
+  </ol>
+
+  <h3>Caleb</h3>
+  <div class="card">
+    <div style="font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:19px; color:#2A1745;">
+      <img src="signature-logo-156x44.png" width="117" height="33" alt="rounds" style="width:117px; height:33px; border:0;"><br>
+      <br>
+      <b style="font-size:14px;">Caleb Byers</b><br>
+      <span style="color:#6B5F7A;">Maker of Rounds</span><br>
+      <a href="https://roundsapp.net" style="color:#FF6B4A; text-decoration:none;"><b>roundsapp.net</b></a>
+    </div>
+  </div>
+
+  <h3>Rounds Help</h3>
+  <div class="card">
+    <div style="font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:19px; color:#2A1745;">
+      <img src="signature-logo-156x44.png" width="117" height="33" alt="rounds" style="width:117px; height:33px; border:0;"><br>
+      <br>
+      <b style="font-size:14px;">Rounds Help</b><br>
+      <span style="color:#6B5F7A;">Plans, birthdays and who owes whom, for your friend group.</span><br>
+      <a href="mailto:help@roundsapp.net" style="color:#FF6B4A; text-decoration:none;"><b>help@roundsapp.net</b></a> · <a href="https://roundsapp.net" style="color:#FF6B4A; text-decoration:none;"><b>roundsapp.net</b></a>
+    </div>
+  </div>
+
+  <h2>The help address's own signature</h2>
+  <p>To send from <code>help@roundsapp.net</code>: Gmail Settings, <strong>Accounts</strong>, <strong>Send mail as</strong>, <strong>Add another email address</strong>, with the name "Rounds Help" and "Treat as an alias" ticked. Then in <strong>General</strong>, <strong>Signature defaults</strong>, choose <code>help@roundsapp.net</code> in the list and give it the Rounds Help signature.</p>
+  <p class="note">Once Rounds is on the App Store, add a line with its link under the website.</p>
+</main>
+</body>
+</html>

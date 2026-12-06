@@ -206,10 +206,17 @@ void main() {
   testWidgets('Help and Terms are hidden while the config has neither', (
     tester,
   ) async {
-    await open(tester);
+    await open(tester, settingsLinks: (helpEmail: '', termsPage: null));
     expect(find.text(strings.settingsHelp), findsNothing);
     expect(find.text(strings.settingsTerms), findsNothing);
     expect(find.text(strings.settingsCalendarFeed), findsOneWidget);
+  });
+
+  testWidgets('the app config gives Help its address (Sprint 15)', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(find.text(strings.settingsHelp), findsOneWidget);
   });
 
   testWidgets('Help writes an email, Terms opens the page', (tester) async {

@@ -4,29 +4,42 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/auth_providers.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/connectivity/connectivity_providers.dart';
 import 'package:rounds/core/setup/first_arrival.dart';
 import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/setup/setup_stage.dart';
 import 'package:rounds/core/setup/setup_status.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
+import 'package:rounds/features/home/saved/saved_plans_providers.dart';
 import 'package:rounds/features/profile/profile_providers.dart';
 
 import '../../support/fake_auth.dart';
 import '../../support/fake_crew_repository.dart';
+import '../../support/fake_online_status.dart';
 import '../../support/fake_profile_repository.dart';
+import '../../support/fake_saved_plans_store.dart';
+import '../../support/saved_plans_kit.dart';
 
 final sam = testPeople[0];
 final taylor = testPeople[6];
 
 /// A container with the gate on fakes, and the stages it went through.
 class Gate {
-  Gate({required this.auth, required this.profiles, required this.crew}) {
+  Gate({
+    required this.auth,
+    required this.profiles,
+    required this.crew,
+    required this.savedPlans,
+    required this.online,
+  }) {
     container = ProviderContainer(
       overrides: [
         authServiceProvider.overrideWithValue(auth),
         profileRepositoryProvider.overrideWithValue(profiles),
         crewRepositoryProvider.overrideWithValue(crew),
+        savedPlansStoreProvider.overrideWithValue(savedPlans),
+        onlineStatusProvider.overrideWithValue(online),
       ],
     );
     container.listen(
@@ -39,6 +52,8 @@ class Gate {
   final FakeAuth auth;
   final FakeProfileRepository profiles;
   final FakeCrewRepository crew;
+  final FakeSavedPlansStore savedPlans;
+  final FakeOnlineStatus online;
   late final ProviderContainer container;
   final stages = <SetupStage>[];
 
@@ -53,10 +68,14 @@ Gate gateFor(
   FakeAuth auth, {
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
+  FakeSavedPlansStore? savedPlans,
+  FakeOnlineStatus? online,
 }) {
   final known = profiles ?? FakeProfileRepository();
   final gate = Gate(
     auth: auth,
+    savedPlans: savedPlans ?? FakeSavedPlansStore(),
+    online: online ?? FakeOnlineStatus(),
     profiles: known,
     crew:
         crew ??
@@ -203,5 +222,115 @@ void main() {
       reason: 'a fresh signal for each person',
     );
     expect(g.container.read(firstArrivalProvider).pending, isFalse);
+  });
+
+  test('a failed look-up with plans saved lets the person in on the saved '
+      'group, and looks again once online (Sprint 15)', () async {
+    final auth = FakeAuth.signedInAs(sam);
+    final profiles = FakeProfileRepository.everyone()
+      ..lookUpError = Exception('offline');
+    final crew = FakeCrewRepository(caller: () => auth.current?.id);
+    final sams = crew.addGroup(name: 'The Usuals', members: [sam.id]);
+    final saved = FakeSavedPlansStore();
+    saved.plans[sam.id] = savedPlans(personId: sam.id, groupId: 'saved-g');
+    final online = FakeOnlineStatus(online: false);
+    final g = gateFor(
+      auth,
+      profiles: profiles,
+      crew: crew,
+      savedPlans: saved,
+      online: online,
+    );
+
+    final status = await g.settled;
+    expect(status?.groupId, 'saved-g');
+    expect(g.stage, SetupStage.ready);
+    expect(g.container.read(currentGroupIdProvider), 'saved-g');
+
+    // Still offline: nothing changes. Then online, it looks again, and the
+    // look-up that lands wins.
+    await Future<void>.delayed(Duration.zero);
+    profiles.lookUpError = null;
+    online.online = true;
+    await Future<void>.delayed(Duration.zero);
+    expect(g.stage, SetupStage.ready, reason: 'the saved group stays');
+    await g.settled;
+    expect(g.container.read(currentGroupIdProvider), sams);
+  });
+
+  test(
+    'a failed look-up with only someone else\'s plans saved fails',
+    () async {
+      final profiles = FakeProfileRepository(withProfile: [taylor.id])
+        ..lookUpError = Exception('offline');
+      final saved = FakeSavedPlansStore();
+      saved.plans[sam.id] = savedPlans(personId: sam.id);
+      final g = gateFor(
+        FakeAuth.signedInAs(taylor),
+        profiles: profiles,
+        savedPlans: saved,
+        online: FakeOnlineStatus(online: false),
+      );
+      await expectLater(g.settled, throwsException);
+      expect(g.stage, SetupStage.failed);
+    },
+  );
+
+  test('saved plans that can\'t be read count as none', () async {
+    final profiles = FakeProfileRepository(withProfile: [taylor.id])
+      ..lookUpError = Exception('offline');
+    final saved = FakeSavedPlansStore()..failure = Exception('no disk');
+    final g = gateFor(
+      FakeAuth.signedInAs(taylor),
+      profiles: profiles,
+      savedPlans: saved,
+    );
+    await expectLater(g.settled, throwsException);
+    expect(g.stage, SetupStage.failed);
+  });
+
+  test('a look-up that lands on another group drops the saved plans, and '
+      'the same group keeps them (Sprint 15)', () async {
+    final auth = FakeAuth.signedInAs(sam);
+    final crew = FakeCrewRepository(caller: () => auth.current?.id);
+    final sams = crew.addGroup(name: 'The Usuals', members: [sam.id]);
+    final saved = FakeSavedPlansStore();
+    saved.plans[sam.id] = savedPlans(personId: sam.id, groupId: 'left-g');
+    final g = gateFor(
+      auth,
+      profiles: FakeProfileRepository.everyone(),
+      crew: crew,
+      savedPlans: saved,
+    );
+    await g.settled;
+    await Future<void>.delayed(Duration.zero);
+    expect(saved.plans, isNot(contains(sam.id)));
+    expect(saved.cleared, [sam.id]);
+
+    saved.plans[sam.id] = savedPlans(personId: sam.id, groupId: sams);
+    saved.cleared.clear();
+    await g.gate.retry();
+    await Future<void>.delayed(Duration.zero);
+    expect(saved.plans[sam.id]?.groupId, sams);
+    expect(saved.cleared, isEmpty);
+  });
+
+  test('leaving the group drops the saved plans, so it never opens again '
+      'offline (Sprint 15)', () async {
+    final auth = FakeAuth.signedInAs(sam);
+    final saved = FakeSavedPlansStore();
+    final g = gateFor(
+      auth,
+      profiles: FakeProfileRepository.everyone(),
+      crew: FakeCrewRepository.allInOneGroup(caller: () => auth.current?.id),
+      savedPlans: saved,
+    );
+    await g.settled;
+    saved.plans[sam.id] = savedPlans(personId: sam.id, groupId: 'group-1');
+
+    g.gate.groupLeft();
+    await Future<void>.delayed(Duration.zero);
+    expect(saved.plans, isNot(contains(sam.id)));
+    expect(g.stage, SetupStage.needsGroup);
   });
 }

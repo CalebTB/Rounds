@@ -53,6 +53,17 @@ abstract final class AppConfig {
   /// do.
   static const turnstileSiteKey = String.fromEnvironment('TURNSTILE_SITE_KEY');
 
+  /// The app's number on the App Store, the digits of
+  /// `apps.apple.com/app/id<number>`, which Update required opens on an
+  /// iPhone (Sprint 15). Read at build time from APP_STORE_ID (Caleb,
+  /// Dec 6): it exists only once the app is listed. It isn't a secret.
+  static const appStoreId = String.fromEnvironment('APP_STORE_ID');
+
+  /// The Android app's id, as `android/app/build.gradle.kts` sets
+  /// `applicationId`: Google Play's page for the app is named by it, which
+  /// Update required opens on Android (Sprint 15). Change both together.
+  static const androidApplicationId = 'com.calebbyers.rounds';
+
   /// The Firebase project that carries pushes (Sprint 6, decision 6), read
   /// at build time like Supabase's settings, from the same .env.json:
   /// FIREBASE_API_KEY, FIREBASE_PROJECT_ID, FIREBASE_MESSAGING_SENDER_ID,
@@ -136,9 +147,10 @@ abstract final class AppConfig {
   static String get calendarFeedBase =>
       webBase.isEmpty ? '$supabaseUrl/functions/v1/ics' : '$webBase/ics';
 
-  /// The address Help and contact writes to. Empty until Caleb gives one
-  /// (Sprint 11, decision 8), and Settings hides the row until then.
-  static const helpEmail = '';
+  /// The address Help and contact writes to (Sprint 11, decision 8):
+  /// Rounds' Google Workspace inbox, set up on Dec 6 (Sprint 15). Settings
+  /// hides the row if this is ever empty.
+  static const helpEmail = 'help@roundsapp.net';
 
   /// Stops the app early, with the fix, when the Supabase settings are missing.
   static void checkSupabaseSettings() {

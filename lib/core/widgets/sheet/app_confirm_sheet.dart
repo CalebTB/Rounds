@@ -19,6 +19,11 @@ import 'app_sheet_route.dart';
 /// other way out, and throws what [onConfirm] threw, after the sheet
 /// closed. Once [onConfirm] has started its answer is what completes, even
 /// if the sheet was dragged away meanwhile.
+///
+/// When [stayOpen] says so of [onConfirm]'s answer the sheet doesn't close:
+/// the button is ready again, as if it hadn't been pressed, and closing the
+/// sheet then completes with null. Delete account keeps its sheet when
+/// Apple's own sheet over it was closed (Sprint 15).
 Future<T?> showAppConfirmSheet<T>(
   BuildContext context, {
   required String title,
@@ -28,6 +33,7 @@ Future<T?> showAppConfirmSheet<T>(
   required Future<T> Function() onConfirm,
   AppButtonTone confirmTone = AppButtonTone.primary,
   String? workingLabel,
+  bool Function(T answer)? stayOpen,
 }) async {
   final started = _Started<T>();
   await showAppSheet<void>(
@@ -40,6 +46,13 @@ Future<T?> showAppConfirmSheet<T>(
       confirmTone: confirmTone,
       workingLabel: workingLabel,
       onConfirm: () => started.work = onConfirm(),
+      stayOpen: stayOpen == null
+          ? null
+          : (answer) {
+              final stays = stayOpen(answer);
+              if (stays) started.work = null;
+              return stays;
+            },
     ),
   );
   final work = started.work;
@@ -58,6 +71,7 @@ class _ConfirmBody<T> extends StatefulWidget {
     required this.confirmTone,
     required this.workingLabel,
     required this.onConfirm,
+    required this.stayOpen,
   });
 
   final String message;
@@ -66,6 +80,7 @@ class _ConfirmBody<T> extends StatefulWidget {
   final AppButtonTone confirmTone;
   final String? workingLabel;
   final Future<T> Function() onConfirm;
+  final bool Function(T answer)? stayOpen;
 
   @override
   State<_ConfirmBody<T>> createState() => _ConfirmBodyState<T>();
@@ -78,7 +93,11 @@ class _ConfirmBodyState<T> extends State<_ConfirmBody<T>> {
     final work = widget.onConfirm();
     if (widget.workingLabel != null) setState(() => _working = true);
     try {
-      await work;
+      final answer = await work;
+      if (mounted && (widget.stayOpen?.call(answer) ?? false)) {
+        setState(() => _working = false);
+        return;
+      }
     } catch (_) {
       // The caller hears it from showAppConfirmSheet.
     }

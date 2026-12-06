@@ -5,13 +5,14 @@ when the domain is bought. Nothing here is hosted yet.
 
 | Page | Served at | What it is |
 | --- | --- | --- |
+| `index.html` | `<domain>/` | The home page (Sprint 15): what Rounds is, the App Store button once `APP_STORE_URL` is filled in (until then "Coming soon"), and links to the terms, help and account deletion |
 | `terms/index.html` | `<domain>/terms` | Terms and privacy, one page. Settings' "Terms and privacy" row opens it once `WEB_BASE` is set |
 | `delete-account/index.html` | `<domain>/delete-account` | How to have your account deleted without the app |
 
 Before hosting, Caleb:
 
 - reads both pages and changes what he wants (they are drafts, not legal advice);
-- replaces `HELP_EMAIL` in both with the Help and contact address, the same one that goes in `AppConfig.helpEmail`;
+- checks the Help and contact address. Both pages say `help@roundsapp.net` since Sprint 15, the same address as `AppConfig.helpEmail`;
 - sets the date at the top of the terms.
 
 The calendar feed is `<domain>/ics/<token>.ics` once `WEB_BASE` is set. `web/_redirects` sends `/ics/*` to the `ics` function at the Supabase project's address with a 302, since Pages can't proxy to another domain (Sprint 14.5). If the project ever moves, change that line.

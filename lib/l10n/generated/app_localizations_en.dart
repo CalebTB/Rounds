@@ -2356,6 +2356,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeLogIn => 'Log in';
 
   @override
+  String welcomeTerms(String terms) {
+    return 'By continuing you agree to the $terms.';
+  }
+
+  @override
+  String get welcomeTermsLink => 'Terms and Privacy Policy';
+
+  @override
   String get welcomeSignInAsTestPerson => 'Sign in as a test person';
 
   @override
@@ -2483,6 +2491,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signedOutSignInAgain => 'Sign in again';
+
+  @override
+  String get noConnectionTitle => 'No connection';
+
+  @override
+  String noConnectionMessage(String appName) {
+    return '$appName can’t load your plans without the internet. Check your Wi-Fi or mobile data, then try again.';
+  }
+
+  @override
+  String updateRequiredTitle(String appName) {
+    return '$appName needs an update';
+  }
+
+  @override
+  String get updateRequiredMessage =>
+      'This version is too old to work with your group’s plans. Update to keep going. Nothing was lost.';
+
+  @override
+  String updateRequiredButton(String appName) {
+    return 'Update $appName';
+  }
+
+  @override
+  String get updateRequiredOpenFailed => 'Couldn’t open the store. Try again.';
 
   @override
   String get eventFormRepeatsLabel => 'Repeats';

@@ -48,4 +48,18 @@ class FakeAppleIdentity implements AppleIdentity {
     if (failure != null) throw failure;
     return token;
   }
+
+  /// What [authorizationCode] answers: null as a closed sheet does.
+  String? code = 'apple-authorization-code';
+
+  /// How many times Apple's sheet was shown for a code.
+  int codeAsks = 0;
+
+  @override
+  Future<String?> authorizationCode() async {
+    codeAsks++;
+    final failure = error;
+    if (failure != null) throw failure;
+    return code;
+  }
 }

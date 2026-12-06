@@ -14,6 +14,8 @@ import '../../core/widgets/widgets.dart';
 /// With [centered], [child] sits in the middle of the space left under the
 /// title, as the error state does (MvpHomeError); otherwise it starts right
 /// under the title, with `space-6` to spare at the bottom.
+///
+/// A [banner], the offline banner (MvpHomeOffline), sits above the title.
 class HomeScrollBody extends StatelessWidget {
   const HomeScrollBody({
     super.key,
@@ -21,18 +23,22 @@ class HomeScrollBody extends StatelessWidget {
     required this.child,
     this.centered = false,
     this.controller,
+    this.banner,
   });
 
   final Widget title;
   final Widget child;
   final bool centered;
   final ScrollController? controller;
+  final Widget? banner;
 
   @override
   Widget build(BuildContext context) {
     return CustomScrollView(
       controller: controller,
       slivers: [
+        if (banner case final banner?)
+          SliverToBoxAdapter(child: ContentMargins(child: banner)),
         SliverToBoxAdapter(child: ContentMargins(child: title)),
         if (centered)
           SliverFillRemaining(

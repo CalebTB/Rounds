@@ -91,6 +91,7 @@ export 'steps/step_dots.dart';
 export 'switch/app_switch.dart';
 export 'tab_bar/app_tab_bar.dart';
 export 'tab_bar/app_tab_item.dart';
+export 'terms_line.dart';
 export 'text_field/app_field_group.dart';
 export 'text_field/app_month_field.dart';
 export 'text_field/app_picker_field.dart';

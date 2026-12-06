@@ -23,6 +23,8 @@ import '../../features/sign_in/sign_in_kind.dart';
 import '../../features/sign_in/sign_in_link.dart';
 import '../../features/sign_in/signed_out_screen.dart';
 import '../../features/sign_in/welcome_screen.dart';
+import '../../features/system/no_connection_screen.dart';
+import '../../features/system/update_required_screen.dart';
 import '../../features/you/edit_profile_screen.dart';
 import '../auth/auth_providers.dart';
 import '../auth/session_lapse.dart';
@@ -40,6 +42,7 @@ import 'app_shell.dart';
 import 'app_tabs.dart';
 import 'auth_redirect.dart';
 import 'fade_page.dart';
+import 'launch_redirect.dart';
 import 'push_page.dart';
 import 'rise_page.dart';
 import 'route_gate.dart';
@@ -57,7 +60,9 @@ const _setupPlaces = SetupPlaces(
   home: AppRoutes.home,
 );
 
-/// The app's routes: Welcome and the sign-in screens while signed out,
+/// The app's routes: first, No connection or Update required when the
+/// launch's checks stop the start (Sprint 15); then Welcome and the
+/// sign-in screens while signed out,
 /// "You've been signed out" after a lapse; then Your profile, Pay links and
 /// Join or start a group until the person has a profile and a group,
 /// outside the tabs; then Allow
@@ -96,6 +101,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final location = state.matchedLocation;
       final now = gate.value;
+      // The connection and the version come before sign-in (Sprint 15).
+      final launch = launchRedirect(launch: now.launch, location: location);
+      if (launch != null || isLaunchStop(location)) return launch;
       final auth = authRedirect(
         session: now.session,
         location: location,
@@ -169,6 +177,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.signedOut,
         pageBuilder: (context, state) =>
             fadePage(state, const SignedOutScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.noConnection,
+        pageBuilder: (context, state) =>
+            fadePage(state, const NoConnectionScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.updateRequired,
+        pageBuilder: (context, state) =>
+            fadePage(state, const UpdateRequiredScreen()),
       ),
       GoRoute(
         path: AppRoutes.setup,

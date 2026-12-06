@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rounds · Plans for your friend group</title>
+<meta name="description" content="Rounds keeps your friend group's plans in one place: events and RSVPs, birthdays, event chat, a bring list, Secret Santa and who owes whom.">
+<meta name="theme-color" content="#F4F1F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140B22" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Rounds">
+<meta property="og:description" content="Plans for your friend group: events, birthdays, chat, a bring list, Secret Santa and who owes whom.">
+<meta property="og:url" content="https://roundsapp.net/">
+<meta property="og:type" content="website">
+<!-- The home page (Sprint 15): what Rounds is, where to get it, and the
+     terms, help and account-deletion links. Its styles are the invite page's
+     (web/join/index.html), from the same tokens; change design/tokens.json
+     first, then both. -->
+<style>
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/fonts/BricolageGrotesque-Variable.ttf") format("truetype");
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  :root {
+    --plum: #2A1745; --coral: #FF6B4A; --lavender: #CDBFE3;
+    --bg: #F4F1F8; --surface: #FFFFFF; --fill: #E9E2F2;
+    --outline: rgba(255, 255, 255, 0);
+    --text: #2A1745; --text-muted: #5B4A72; --on-plum: #FFFFFF;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-5: 20px; --space-6: 24px; --space-8: 32px;
+    --radius-md: 16px; --radius-lg: 20px; --radius-pill: 999px;
+    --top-bar: 44px; --button-lg: 54px; --button-md: 44px;
+    --avatar-xs: 24px; --avatar-lg: 64px; --content-max: 560px;
+    --duration-press: 90ms; --duration-fast: 200ms;
+    --ease-settle: cubic-bezier(.2,.8,.2,1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plum: #7250D3; --lavender: #5C4792;
+      --bg: #140B22; --surface: #20143A; --fill: #34264F;
+      --outline: #45356A;
+      --text: #F4EFFA; --text-muted: #C0B3D7;
+    }
+  }
+
+  .wordmark-sm { font: 800 20px/20px var(--font-display); letter-spacing: -0.03em; }
+  .large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .body { font-size: 16px; line-height: 22px; font-weight: 400; }
+  .callout { font-size: 15px; line-height: 20px; font-weight: 400; }
+  .caption { font-size: 12px; line-height: 16px; font-weight: 400; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  a { color: var(--text); }
+  a:hover { color: var(--text-muted); }
+  [hidden] { display: none !important; }
+
+  .page {
+    min-height: 100vh; min-height: 100dvh;
+    max-width: var(--content-max); margin: 0 auto;
+    display: flex; flex-direction: column;
+    padding: calc(var(--space-5) + env(safe-area-inset-top)) calc(var(--space-6) + env(safe-area-inset-right)) calc(var(--space-6) + env(safe-area-inset-bottom)) calc(var(--space-6) + env(safe-area-inset-left));
+  }
+  .top { min-height: var(--top-bar); display: flex; align-items: center; }
+  .brand { display: flex; align-items: center; gap: calc(var(--space-1) * 1.5); }
+  .brand svg { flex-shrink: 0; width: 22px; height: 22px; }
+  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: var(--space-8) 0 var(--space-6); }
+  .hero p, .hero h1 { margin: 0; }
+  .muted { color: var(--text-muted); }
+  .card {
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline);
+    border-radius: var(--radius-md); padding: var(--space-4);
+    display: flex; flex-direction: column; gap: var(--space-3);
+    margin: 0; list-style: none;
+  }
+  .feature { display: flex; align-items: flex-start; gap: var(--space-3); }
+  .dot {
+    min-width: var(--avatar-xs); min-height: var(--avatar-xs); border-radius: var(--radius-pill);
+    background: var(--fill); flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .dot::after { content: ""; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--coral); }
+  .grow { flex: 1; min-height: var(--space-6); }
+  .actions { display: flex; flex-direction: column; gap: var(--space-2); }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+    text-decoration: none; text-align: center;
+    padding: var(--space-2) var(--space-5);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-lg { min-height: var(--button-lg); border-radius: var(--radius-md); }
+  .btn-primary { background: var(--plum); color: var(--on-plum); }
+  .btn-primary:hover { color: var(--on-plum); }
+  .soon { min-height: var(--button-md); display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; }
+  .legal { margin: var(--space-4) 0 0; text-align: center; }
+  .legal a { color: var(--text-muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: transform var(--duration-press) var(--ease-settle); }
+    .btn:active { transform: scale(0.95); }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg>
+      <span class="wordmark-sm">rounds</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1 class="large-title">Plans for your friend group, in one place.</h1>
+    <p class="body muted">Start a group, invite your friends with a link, and keep everything you do together in one app.</p>
+  </div>
+
+  <ul class="card" aria-label="What Rounds does">
+    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Events and RSVPs, or a vote on the day first</span></li>
+    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Birthdays, with a reminder ahead of time</span></li>
+    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">A chat for each event, and a bring list</span></li>
+    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Secret Santa, with names drawn for you</span></li>
+    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Who owes whom, paid back in Venmo, Cash App, Zelle or cash</span></li>
+  </ul>
+
+  <div class="grow"></div>
+
+  <div class="actions">
+    <a id="ios" class="btn btn-lg btn-primary headline" href="#" hidden>Get Rounds for iPhone</a>
+    <p id="soon" class="soon callout muted">Coming soon to the App Store.</p>
+  </div>
+
+  <p class="legal caption">
+    <a href="/terms">Terms · Privacy</a> · <a href="mailto:help@roundsapp.net">Help</a> · <a href="/delete-account">Delete your account</a>
+  </p>
+</main>
+<script>
+  // Fill in once Rounds is on the App Store, the same link as the invite
+  // page's APP_STORE_URL. Until then the page says "Coming soon".
+  var APP_STORE_URL = 'APP_STORE_URL';               // https://apps.apple.com/app/id…
+  if (APP_STORE_URL.indexOf('https://') === 0) {
+    var ios = document.getElementById('ios');
+    ios.href = APP_STORE_URL;
+    ios.hidden = false;
+    document.getElementById('soon').hidden = true;
+  }
+</script>
+</body>
+</html>

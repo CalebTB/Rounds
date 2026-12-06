@@ -80,3 +80,10 @@ abstract final class ChatTiming {
 abstract final class NudgeTiming {
   static const Duration onceIn = Duration(hours: 24);
 }
+
+/// How long the offline banner says "Back online" while the screen loads
+/// again, before it leaves (OfflineBanner README, "It shows for 2 seconds
+/// while the screen refreshes, then leaves").
+abstract final class OfflineBannerTiming {
+  static const Duration backOnlineFor = Duration(seconds: 2);
+}

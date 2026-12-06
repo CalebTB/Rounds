@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/invite/pending_invite.dart';
 import '../auth/session_lapse.dart';
+import '../launch/launch_check.dart';
+import '../launch/launch_check_notifier.dart';
 import '../setup/notify_ask.dart';
 import '../setup/setup_gate.dart';
 import '../setup/setup_stage.dart';
@@ -13,7 +15,8 @@ import 'sign_in_landing.dart';
 /// comment says why), where the signed-in person stands in setup, whether
 /// a sign-in is still landing, whether Allow notifications is still to
 /// be shown on this phone, and the invite someone tapped Join on and
-/// hasn't got into yet (Sprint 13).
+/// hasn't got into yet (Sprint 13), and where the launch's connection and
+/// version checks stand (Sprint 15).
 ///
 /// Read as one, the three can't be a change apart: each is rebuilt from
 /// the same person before this is.
@@ -25,6 +28,7 @@ class RouteGate {
     this.landing = false,
     this.notify = NotifyAsk.settled,
     this.pendingInvite,
+    this.launch = LaunchCheck.clear,
   });
 
   final SessionState session;
@@ -34,6 +38,9 @@ class RouteGate {
 
   /// The code of the pending invite, or null.
   final String? pendingInvite;
+
+  /// Where the launch's checks stand: read before sign-in.
+  final LaunchCheck launch;
 
   /// Whether the person is past every setup place, Allow notifications
   /// included, so the tabs and what opens in them can be reached: where a
@@ -50,16 +57,18 @@ class RouteGate {
       other.stage == stage &&
       other.landing == landing &&
       other.notify == notify &&
-      other.pendingInvite == pendingInvite;
+      other.pendingInvite == pendingInvite &&
+      other.launch == launch;
 
   @override
   int get hashCode =>
-      Object.hash(session, stage, landing, notify, pendingInvite);
+      Object.hash(session, stage, landing, notify, pendingInvite, launch);
 
   @override
   String toString() =>
       'RouteGate(${session.name}, ${stage.name}, landing: $landing, '
-      'notify: ${notify.name}, pendingInvite: $pendingInvite)';
+      'notify: ${notify.name}, pendingInvite: $pendingInvite, '
+      'launch: ${launch.name})';
 }
 
 /// Allow notifications is looked up as soon as someone is signed in, so it
@@ -74,5 +83,6 @@ final routeGateProvider = Provider<RouteGate>((ref) {
         ? NotifyAsk.unknown
         : ref.watch(notifyAskProvider),
     pendingInvite: ref.watch(pendingInviteProvider),
+    launch: ref.watch(launchCheckProvider),
   );
 });

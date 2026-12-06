@@ -1,0 +1,78 @@
+# Submitting to the App Store
+
+The steps from here to App Review, in order. Drafted in Sprint 15. A step marked **Caleb** is a dashboard, account or store step that only Caleb can do.
+
+## 1. Before the build
+
+1. **Caleb: make the app record.** In App Store Connect › Apps › +, choose New App:
+   - platform iOS;
+   - name (see `store-listing.md`);
+   - language English (U.S.);
+   - bundle ID `com.calebbyers.rounds`;
+   - a SKU such as `rounds-ios`.
+
+   The record's **Apple ID** (a number, under App Information) is `APP_STORE_ID`. Put it in `.env.live.json`. Also put `https://apps.apple.com/app/id<that number>` in the `APP_STORE_URL` constant in `web/join/index.html`.
+2. **Caleb: iPhone only, or iPad too.** The project targets both today (`TARGETED_DEVICE_FAMILY = "1,2"`). iPad means 13-inch screenshots and a check of every screen on an iPad. iPhone only means changing it to `1`.
+3. **Caleb: the web pages.** In `web/terms/index.html` and `web/delete-account/index.html`, fill in `HELP_EMAIL` and the date, and add the missing providers (`privacy-answers.md`). Put the same address in `AppConfig.helpEmail`, so Help and contact shows. Merge, so Pages serves them.
+4. **Caleb: live Supabase.**
+   - Change the seven test people's password, or delete their accounts. The handoff gives that to Release.
+   - Check the reviewer's account signs in on live with CAPTCHA on.
+   - Auth settings: Site URL `https://roundsapp.net`, minimum password length 8, and leaked-password protection, if the plan has it.
+   - Push this sprint's work if it adds a migration. Sprint 15 adds none, so `app_config` already has `min_app_version_ios` at `1.0.0`.
+5. **Caleb: the Apple key for Delete account.** In the Apple Developer portal, under Keys, make a key with Sign in with Apple enabled for `com.calebbyers.rounds`. Set the four secrets and deploy `apple-revoke`, as `supabase/functions/apple-revoke/README.md` says. Without it, deleting an Apple account doesn't revoke Apple's token (Guideline 5.1.1(v)).
+6. **Version.** `pubspec.yaml` says `1.0.0+1`. Every upload needs a higher build number (the part after `+`). The first App Store version is `1.0.0`.
+7. **Export compliance.** Rounds uses only the phone's standard encryption (HTTPS and the Keychain), which is exempt. Adding `ITSAppUsesNonExemptEncryption` = `NO` to `ios/Runner/Info.plist` answers the question on every upload. Otherwise App Store Connect asks each time.
+
+## 2. Build and upload
+
+1. Build the release archive against live, with every build-time setting. `.env.live.json` must hold:
+   - `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `WEB_BASE`;
+   - `TURNSTILE_SITE_KEY`, `REVIEWER_EMAIL`, `APP_STORE_ID`;
+   - the Firebase keys.
+
+   ```bash
+   flutter build ipa --release --dart-define-from-file=.env.live.json
+   ```
+
+2. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open the archive in Xcode's Organizer and choose Distribute App › App Store Connect. In the Organizer, Generate Privacy Report first (`privacy-answers.md`).
+3. **TestFlight, internal.** Once the build finishes processing, install it from TestFlight on Caleb's iPhone. This is the real release build, so "Sign in as" is gone. Check:
+   - email sign-in;
+   - Apple sign-in;
+   - the reviewer's sign-in;
+   - starting a group;
+   - deleting an Apple account: Apple's sheet shows, then the account is gone, and Settings › Apple ID › Sign in with Apple no longer lists Rounds;
+   - No connection, in airplane mode on a fresh install.
+
+## 3. The App Store Connect page
+
+1. **App Information:** subtitle, categories, content rights (no third-party content), and the age rating questionnaire. Answer it honestly for a social app with chat between friends: user-generated content and messaging are yes, and the rest are no.
+2. **Pricing and Availability:** free, in the countries Caleb wants.
+3. **App Privacy:** the privacy policy URL and the answers in `privacy-answers.md`.
+4. **The version page (1.0.0):** screenshots, promotional text, description, keywords, support URL, copyright, and the build from TestFlight.
+5. **App Review Information:**
+   - sign-in required: yes, with the reviewer's email and password. That account must already be in a group with a few events, so the reviewer sees a real Home;
+   - contact: Caleb's name, phone and email;
+   - notes, drafted below.
+6. **Version Release:** manual release, so Caleb picks the moment after approval.
+
+### Notes for the reviewer (draft)
+
+> Rounds is for planning with a group of friends. The demo account is already in a group with sample events.
+>
+> - Anyone can start their own group: sign up, then choose Start a group.
+> - Report and Block: open Crew, tap a person, then the More menu. A chat message can be reported from its menu (long-press). Reports are read within 24 hours.
+> - Delete account: tap your photo, then Settings › Delete account.
+> - Sign-in uses an emailed link or code, Sign in with Apple, or the password on the demo account.
+> - Rounds never moves money. It only records who owes whom; people pay each other in other apps.
+
+## 4. Submit and wait
+
+1. Choose Add for Review, then Submit to App Review. Most reviews finish within a day or two.
+2. A question or rejection arrives in App Store Connect's App Review messages. Answer there. A fix needs a new build with a higher build number.
+3. Once approved, choose Release This Version.
+
+## 5. After release
+
+- Check `https://roundsapp.net/join/<code>` shows the App Store button with the real link.
+- From now on, raising the minimum version in `app_config` sends older builds to Update required. Raise it only once the newer build is live in the store.
+- Google Play, once Android is back: the Data safety answers in `privacy-answers.md`, a closed test with at least 12 testers for 14 days, then the application for production access.

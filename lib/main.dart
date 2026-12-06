@@ -10,7 +10,11 @@ import 'core/appearance/theme_choice_providers.dart';
 import 'core/auth/keychain_secure_values.dart';
 import 'core/auth/secure_session_storage.dart';
 import 'core/config/app_config.dart';
+import 'core/config/supabase_minimum_version_repository.dart';
+import 'core/connectivity/connectivity_plus_online_status.dart';
 import 'core/launch/launch_providers.dart';
+import 'core/launch/package_info_installed_version.dart';
+import 'core/launch/version_providers.dart';
 import 'core/launch/prefs_launch_seen_store.dart';
 import 'core/links/app_links_incoming_links.dart';
 import 'core/links/link_providers.dart';
@@ -18,6 +22,8 @@ import 'core/pushes/firebase_push_messages.dart';
 import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
 import 'features/chat/shared_preferences_chat_thread_copies.dart';
+import 'features/home/saved/shared_preferences_saved_plans_store.dart';
+import 'features/home/saved/saved_plans_providers.dart';
 import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
@@ -46,9 +52,15 @@ Future<void> main() async {
   // Settings' Appearance choice: read before the first frame, so the app
   // opens in it.
   final themeChoice = await const PrefsThemeChoiceStore().read();
+  // The launch's connection check (Sprint 15): read before the first
+  // frame, and a phone that can't say counts as online.
+  final onlineAtStart = await ConnectivityPlusOnlineStatus()
+      .isOnline()
+      .catchError((Object _) => true);
   await const SharedPreferencesChatThreadCopies()
       .dropCleared(DateTime.now().toUtc())
       .catchError((Object _) {});
+  final savedPlans = await _savedPlansAtStart();
   runApp(
     ProviderScope(
       overrides: [
@@ -60,6 +72,20 @@ Future<void> main() async {
         // A real start plays Motion 25 when someone is signed in.
         startUpMotionProvider.overrideWithValue(true),
         themeChoiceAtStartProvider.overrideWithValue(themeChoice),
+        // The connection, then the version, before sign-in (Sprint 15).
+        onlineAtStartProvider.overrideWithValue(onlineAtStart),
+        launchCheckOnProvider.overrideWithValue(true),
+        installedVersionProvider.overrideWithValue(
+          const PackageInfoInstalledVersion(),
+        ),
+        minimumVersionRepositoryProvider.overrideWithValue(
+          SupabaseMinimumVersionRepository(Supabase.instance.client),
+        ),
+        savedPlansAtStartProvider.overrideWithValue(savedPlans),
+        // Home's saved plans live in the phone's storage (Sprint 15).
+        savedPlansStoreProvider.overrideWithValue(
+          const SharedPreferencesSavedPlansStore(),
+        ),
       ],
       child: const App(),
     ),
@@ -109,5 +135,20 @@ Future<String?> _seenInvite() async {
   } catch (error) {
     debugPrint('No seen invite: it could not be read ($error).');
     return null;
+  }
+}
+
+/// Whether Home's plans are saved on this phone for the person signed in
+/// (Sprint 15): offline at start, Home opens on them rather than No
+/// connection. False when nobody is signed in or they can't be read.
+Future<bool> _savedPlansAtStart() async {
+  final personId = Supabase.instance.client.auth.currentUser?.id;
+  if (personId == null) return false;
+  try {
+    return await const SharedPreferencesSavedPlansStore().read(personId) !=
+        null;
+  } catch (error) {
+    debugPrint('No saved plans: they could not be read ($error).');
+    return false;
   }
 }
