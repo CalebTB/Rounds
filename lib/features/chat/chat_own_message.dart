@@ -40,37 +40,42 @@ class ChatOwnMessage extends StatelessWidget {
       duration: AppDurations.durationFast,
       curve: AppEasing.easeSettle,
     );
+    // The thread's margins centre a row that is narrower than the content
+    // width, so the column is pinned to the end edge: yours sit on the right.
     return LayoutBuilder(
-      builder: (context, constraints) => Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        mainAxisSize: MainAxisSize.min,
-        spacing: AppSpacing.space1 / 2,
-        children: [
-          ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth:
-                  constraints.maxWidth * ComponentAmounts.chatBubbleMaxShare,
+      builder: (context, constraints) => Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.space1 / 2,
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth:
+                    constraints.maxWidth * ComponentAmounts.chatBubbleMaxShare,
+              ),
+              child: row.waits ? bubble : wrap(bubble),
             ),
-            child: row.waits ? bubble : wrap(bubble),
-          ),
-          KeptSwitcher(
-            duration: fade.duration,
-            switchInCurve: fade.curve,
-            switchOutCurve: fade.curve,
-            layoutBuilder: (current, previous) => Stack(
-              alignment: AlignmentDirectional.topEnd,
-              children: [...previous, ?current],
+            KeptSwitcher(
+              duration: fade.duration,
+              switchInCurve: fade.curve,
+              switchOutCurve: fade.curve,
+              layoutBuilder: (current, previous) => Stack(
+                alignment: AlignmentDirectional.topEnd,
+                children: [...previous, ?current],
+              ),
+              child: showsLine
+                  ? ChatOwnStatusLine(
+                      key: ValueKey((row.status, time)),
+                      status: row.status,
+                      time: time,
+                      onRetry: onRetry,
+                    )
+                  : null,
             ),
-            child: showsLine
-                ? ChatOwnStatusLine(
-                    key: ValueKey((row.status, time)),
-                    status: row.status,
-                    time: time,
-                    onRetry: onRetry,
-                  )
-                : null,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
