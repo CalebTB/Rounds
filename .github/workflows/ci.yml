@@ -84,7 +84,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # the secret scan reads the commits, not just the files
+      # Python's macOS installer puts it in /Users/runner unless told
+      # otherwise, and that folder exists only on GitHub's machines. This
+      # points it at the runner's own tool cache, which is the same place
+      # on GitHub's machines.
       - uses: actions/setup-python@v7
+        env:
+          AGENT_TOOLSDIRECTORY: ${{ runner.tool_cache }}
         with:
           python-version: "3.12"
       - run: python3 scripts/selftest.py
