@@ -110,7 +110,7 @@ No table or server function. New Dart names:
 - **The minimum version is read once per start.** A build kept open across a raised minimum carries on until it's next opened.
 - **`apple-revoke` has run only under Node**, not Deno, and never against Apple or a real Auth endpoint. It needs a real Apple account deleted once on TestFlight, with the secrets set.
 - **The terms page needs providers added.** It leaves out Resend, Cloudflare Turnstile and Sign in with Apple, and still has `HELP_EMAIL` and `DATE` placeholders (`docs/release/privacy-answers.md`).
-- **iPhone only** (Caleb, Dec 6): `TARGETED_DEVICE_FAMILY` is now `1` in all three build configurations, so no iPad screenshots or iPad review. iPad owners can still install the app, which runs phone-sized. An iPad layout would need boards first.
+- **iPhone only** (Caleb, Dec 6): `TARGETED_DEVICE_FAMILY` is now `1` in all three build configurations, so no iPad screenshots or iPad review. iPad owners can still install the app, which runs phone-sized. An iPad layout would need boards first. **Portrait only** too (Caleb, Dec 6): `UISupportedInterfaceOrientations` holds just portrait, since every board is drawn upright; the unused iPad orientations are gone. Android, when it's back, needs the same in its manifest.
 - **The access audit's nit stands:** `service_role` keeps full table rights on `rate_counts`. It's cosmetic.
 
 ## Done-when checks
