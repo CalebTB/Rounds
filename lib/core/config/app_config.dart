@@ -45,6 +45,14 @@ abstract final class AppConfig {
   /// gives it to Apple in the review notes.
   static const reviewerEmail = String.fromEnvironment('REVIEWER_EMAIL');
 
+  /// The Cloudflare Turnstile site key the sign-in fetches its CAPTCHA
+  /// tokens with (Sprint 14.5), read at build time from
+  /// TURNSTILE_SITE_KEY. A site key is public; its secret goes in Supabase
+  /// Auth's settings, never here. Empty when it isn't set: then sign-in
+  /// sends no token (`NoCaptchaTokens`), as development and local builds
+  /// do.
+  static const turnstileSiteKey = String.fromEnvironment('TURNSTILE_SITE_KEY');
+
   /// The Firebase project that carries pushes (Sprint 6, decision 6), read
   /// at build time like Supabase's settings, from the same .env.json:
   /// FIREBASE_API_KEY, FIREBASE_PROJECT_ID, FIREBASE_MESSAGING_SENDER_ID,

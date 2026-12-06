@@ -8,31 +8,41 @@ import '../../core/widgets/widgets.dart';
 /// from clear on Settle in `durationFast`, while, with [grows], its room
 /// opens from nothing on Settle in `durationBase`, so the thread slides up
 /// to make room. Without [grows], as when you are reading further up, it
-/// takes its room at once and the thread keeps its place
-/// (`ChatScrollController.keepPlace`).
+/// takes its room at once below the view, which keeps its place
+/// (`ChatThreadView`).
 ///
 /// With Reduce Motion on nothing moves or grows: it takes its room at once
 /// and fades in over `durationFast`. Text never changes size; it moves and
 /// is clipped whole. A row that was there when the thread opened, or
-/// [arrives] false, shows as it is.
+/// [arrives] false, shows as it is. While it rises it is kept even when
+/// the thread scrolls it out of view; once it has risen it says so
+/// ([onArrived]), so the thread shows it as it is from then on and it
+/// never rises in twice.
 class ChatArrival extends StatefulWidget {
   const ChatArrival({
     super.key,
     required this.arrives,
     required this.grows,
     required this.child,
+    this.onArrived,
   });
 
   final bool arrives;
   final bool grows;
   final Widget child;
 
+  /// Its arrival has finished.
+  final VoidCallback? onArrived;
+
   @override
   State<ChatArrival> createState() => _ChatArrivalState();
 }
 
 class _ChatArrivalState extends State<ChatArrival>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => widget.arrives && !_run.isCompleted;
+
   late final AnimationController _run = AnimationController(
     vsync: this,
     duration: AppDurations.durationBase,
@@ -65,10 +75,17 @@ class _ChatArrivalState extends State<ChatArrival>
     _started = true;
     _still = ReduceMotion.isOn(context);
     if (widget.arrives) {
-      _run.forward();
+      _run.forward().whenComplete(_arrived);
     } else {
       _run.value = 1;
     }
+  }
+
+  /// Risen: no longer kept out of view, and the thread is told.
+  void _arrived() {
+    if (!mounted) return;
+    updateKeepAlive();
+    widget.onArrived?.call();
   }
 
   @override
@@ -78,7 +95,14 @@ class _ChatArrivalState extends State<ChatArrival>
   }
 
   @override
+  void didUpdateWidget(ChatArrival oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.arrives != widget.arrives) updateKeepAlive();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     // The same widgets whatever runs, so what is inside keeps its state.
     final grows = widget.arrives && widget.grows && !_still;
     return AnimatedBuilder(

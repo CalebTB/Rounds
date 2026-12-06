@@ -122,6 +122,7 @@ Updated Nov 26, 2026 to match the approved screens. Nine tables are new: `group_
 | `ss_assignments` | `event_id`, `giver`, `receiver` | Written only by the draw, a `SECURITY DEFINER` function. RLS: a giver reads their own row and nobody else can, the host included. |
 | `ss_wishes` | `event_id`, `user_id`, `note?`, `links` (each a URL and an optional name) | Readable by its owner and, after the draw, by their Santa only. |
 | `app_config` | `key`, `value` | Shared values: the oldest supported app version per platform, and `poll_max_days`. Readable without signing in, so the update screen works. |
+| `rate_counts` | `id`, `kind`, `user_id`, `address_hash`, `counted_at` | One row per counted write (messages, events, expenses, devices, reports) by person, and per wrong join_group code by a sha256 of the network address. Nobody reads or writes it but check_rate and join_group. |
 
 Profile and group photos live in Supabase Storage; the row holds the URL.
 

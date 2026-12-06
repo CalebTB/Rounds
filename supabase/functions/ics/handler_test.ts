@@ -16,16 +16,29 @@ function deps(feeds: Record<string, Feed>, fail = false) {
   return { asked, deps: { store, now: () => new Date("2026-12-02T10:00:00Z") } };
 }
 
+// Tokens shaped as the database makes them: 48 lowercase hex characters.
+const GOOD = "0123456789abcdef0123456789abcdef0123456789abcdef";
+const NOPE = "fedcba9876543210fedcba9876543210fedcba9876543210";
+
 function request(path: string, method = "GET") {
   return new Request(`http://localhost${path}`, { method });
 }
 
 Deno.test("the token is the last path segment, without .ics", () => {
-  assertEquals(tokenFrom("/functions/v1/ics/abc_DEF-123.ics"), "abc_DEF-123");
-  assertEquals(tokenFrom("/ics/abc123.ics"), "abc123");
-  assertEquals(tokenFrom("/abc123.ics"), "abc123");
-  assertEquals(tokenFrom("/ics/abc123.ICS"), "abc123");
-  assertEquals(tokenFrom("/ics/abc123.ics/"), "abc123");
+  assertEquals(tokenFrom(`/functions/v1/ics/${GOOD}.ics`), GOOD);
+  assertEquals(tokenFrom(`/ics/${GOOD}.ics`), GOOD);
+  assertEquals(tokenFrom(`/${GOOD}.ics`), GOOD);
+  assertEquals(tokenFrom(`/ics/${GOOD}.ICS`), GOOD);
+  assertEquals(tokenFrom(`/ics/${GOOD}.ics/`), GOOD);
+});
+
+Deno.test("a token that isn't 48 lowercase hex characters has no token", () => {
+  assertEquals(tokenFrom("/ics/abc123.ics"), null);
+  assertEquals(tokenFrom(`/ics/${GOOD.slice(1)}.ics`), null);
+  assertEquals(tokenFrom(`/ics/${GOOD}0.ics`), null);
+  assertEquals(tokenFrom(`/ics/${GOOD.toUpperCase()}.ics`), null);
+  assertEquals(tokenFrom(`/ics/${GOOD.slice(1)}g.ics`), null);
+  assertEquals(tokenFrom(`/ics/${GOOD.slice(1)}_.ics`), null);
 });
 
 Deno.test("a malformed path has no token", () => {
@@ -40,10 +53,20 @@ Deno.test("a malformed path has no token", () => {
 
 Deno.test("an unknown token answers 404 with an empty body", async () => {
   const { asked, deps: d } = deps({});
-  const response = await handle(request("/ics/nope.ics"), d);
+  const response = await handle(request(`/ics/${NOPE}.ics`), d);
   assertEquals(response.status, 404);
   assertEquals(await response.text(), "");
-  assertEquals(asked, ["nope"]);
+  assertEquals(asked, [NOPE]);
+});
+
+Deno.test("a malformed token answers 404 without asking the store", async () => {
+  const { asked, deps: d } = deps({ [GOOD]: FEED });
+  for (const path of ["/ics/good.ics", "/ics/abc_DEF-123.ics", `/ics/${GOOD.slice(2)}.ics`]) {
+    const response = await handle(request(path), d);
+    assertEquals(response.status, 404);
+    assertEquals(await response.text(), "");
+  }
+  assertEquals(asked, []);
 });
 
 Deno.test("a malformed path answers 404 without asking the store", async () => {
@@ -55,8 +78,8 @@ Deno.test("a malformed path answers 404 without asking the store", async () => {
 });
 
 Deno.test("a POST answers 405 without asking the store", async () => {
-  const { asked, deps: d } = deps({ good: FEED });
-  const response = await handle(request("/ics/good.ics", "POST"), d);
+  const { asked, deps: d } = deps({ [GOOD]: FEED });
+  const response = await handle(request(`/ics/${GOOD}.ics`, "POST"), d);
   assertEquals(response.status, 405);
   assertEquals(response.headers.get("Allow"), "GET, HEAD");
   await response.body?.cancel();
@@ -64,8 +87,8 @@ Deno.test("a POST answers 405 without asking the store", async () => {
 });
 
 Deno.test("a known token answers 200 with the calendar and its headers", async () => {
-  const { deps: d } = deps({ good: FEED });
-  const response = await handle(request("/functions/v1/ics/good.ics"), d);
+  const { deps: d } = deps({ [GOOD]: FEED });
+  const response = await handle(request(`/functions/v1/ics/${GOOD}.ics`), d);
   assertEquals(response.status, 200);
   assertEquals(response.headers.get("Content-Type"), "text/calendar; charset=utf-8");
   assertEquals(response.headers.get("Cache-Control"), "private, max-age=900");
@@ -75,8 +98,8 @@ Deno.test("a known token answers 200 with the calendar and its headers", async (
 });
 
 Deno.test("HEAD answers the headers with no body", async () => {
-  const { deps: d } = deps({ good: FEED });
-  const response = await handle(request("/ics/good.ics", "HEAD"), d);
+  const { deps: d } = deps({ [GOOD]: FEED });
+  const response = await handle(request(`/ics/${GOOD}.ics`, "HEAD"), d);
   assertEquals(response.status, 200);
   assertEquals(response.headers.get("Content-Type"), "text/calendar; charset=utf-8");
   assertEquals(await response.text(), "");
@@ -84,7 +107,7 @@ Deno.test("HEAD answers the headers with no body", async () => {
 
 Deno.test("a store failure answers 500 with an empty body", async () => {
   const { deps: d } = deps({}, true);
-  const response = await handle(request("/ics/good.ics"), d);
+  const response = await handle(request(`/ics/${GOOD}.ics`), d);
   assertEquals(response.status, 500);
   assertEquals(await response.text(), "");
 });

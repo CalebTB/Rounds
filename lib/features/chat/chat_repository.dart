@@ -3,6 +3,12 @@ import 'chat_summary.dart';
 
 export 'chat_failure.dart';
 
+/// How many messages the chat reads at a time (Sprint 14.5): the thread
+/// opens on the newest this many, and each scroll towards the top reads
+/// this many older. Plenty to fill a screen; few enough that a thread of
+/// thousands opens as fast as a short one.
+const chatPageSize = 100;
+
 /// Events' chats: the messages, the signed-in person's reports, mute and
 /// read state, and the messages as they come. Only this knows
 /// `event_messages`, `reports` and the chat's server functions (Sprint 9).
@@ -15,11 +21,17 @@ export 'chat_failure.dart';
 /// Every method throws a `ChatFailure` when it doesn't work, told apart by
 /// the server's SQLSTATE alone; no answer at all is `offline`.
 abstract interface class ChatRepository {
-  /// Every message of the event's chat the caller can see, oldest first.
+  /// The newest [limit] messages of the event's chat the caller can see that
+  /// were sent before [before] (by sentAt, then id), oldest first. With no
+  /// [before], the newest [limit]. Fewer than [limit] means there are no older.
   ///
   /// Throws a `ChatFailure`: offline, notMember or refused. An event the
   /// caller can't see reads as no messages.
-  Future<List<ChatMessage>> messages(String eventId);
+  Future<List<ChatMessage>> messages(
+    String eventId, {
+    ChatMessage? before,
+    int limit = chatPageSize,
+  });
 
   /// The ids of every message the caller has reported and that still
   /// exists, in any chat.

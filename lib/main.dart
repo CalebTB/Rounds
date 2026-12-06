@@ -7,6 +7,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/appearance/prefs_theme_choice_store.dart';
 import 'core/appearance/theme_choice_providers.dart';
+import 'core/auth/keychain_secure_values.dart';
+import 'core/auth/secure_session_storage.dart';
 import 'core/config/app_config.dart';
 import 'core/launch/launch_providers.dart';
 import 'core/launch/prefs_launch_seen_store.dart';
@@ -15,6 +17,7 @@ import 'core/links/link_providers.dart';
 import 'core/pushes/firebase_push_messages.dart';
 import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
+import 'features/chat/shared_preferences_chat_thread_copies.dart';
 import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
@@ -26,6 +29,14 @@ Future<void> main() async {
   await Supabase.initialize(
     url: AppConfig.supabaseUrl,
     publishableKey: AppConfig.supabasePublishableKey,
+    // The session sits in the Keychain or Keystore, carried over from the
+    // preferences on the first start after the update (Sprint 14.5).
+    authOptions: FlutterAuthClientOptions(
+      localStorage: SecureSessionStorage(
+        supabaseUrl: AppConfig.supabaseUrl,
+        values: const KeychainSecureValues(),
+      ),
+    ),
   );
   final pushes = await _startPushes();
   final pendingInvite = await _pendingInvite();
@@ -35,6 +46,9 @@ Future<void> main() async {
   // Settings' Appearance choice: read before the first frame, so the app
   // opens in it.
   final themeChoice = await const PrefsThemeChoiceStore().read();
+  await const SharedPreferencesChatThreadCopies()
+      .dropCleared(DateTime.now().toUtc())
+      .catchError((Object _) {});
   runApp(
     ProviderScope(
       overrides: [

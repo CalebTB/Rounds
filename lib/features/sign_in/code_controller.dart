@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/auth/captcha_tokens_provider.dart';
 import '../../core/auth/sign_in_failure.dart';
 import '../../core/clock/clock_provider.dart';
 import '../../core/navigation/sign_in_landing.dart';
@@ -93,8 +94,13 @@ class CodeController extends Notifier<CodeCheck> {
     }
     final signIn = ref.read(emailCodeSignInProvider);
     state = state.sendingNew();
+    // A fresh token for each resend: the last send spent its own.
+    final token = await ref.read(captchaTokensProvider).next();
+    if (!ref.mounted) return ResendOutcome.waiting;
     try {
-      await signIn.sendCode(sent.email).timeout(LoadingTiming.giveUpAfter);
+      await signIn
+          .sendCode(sent.email, captchaToken: token)
+          .timeout(LoadingTiming.giveUpAfter);
     } on SignInFailure catch (failure) {
       if (!ref.mounted) return ResendOutcome.waiting;
       switch (failure.problem) {

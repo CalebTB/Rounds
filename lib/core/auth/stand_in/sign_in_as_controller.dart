@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../auth_providers.dart';
+import '../captcha_tokens_provider.dart';
 import 'test_people.dart';
 
 /// The "Sign in as" list's state: the id of the person being signed in,
@@ -15,7 +16,9 @@ class SignInAsController extends Notifier<String?> {
     if (state != null) return null;
     state = person.id;
     try {
-      await ref.read(signInAsProvider).signInAs(person);
+      final token = await ref.read(captchaTokensProvider).next();
+      if (!ref.mounted) return null;
+      await ref.read(signInAsProvider).signInAs(person, captchaToken: token);
       return null;
     } catch (error) {
       return error;

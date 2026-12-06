@@ -258,6 +258,8 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
         );
       },
       onRetry: _retry,
+      onNearOldest: () =>
+          ref.read(chatThreadProvider(_eventId).notifier).loadOlder(),
     );
   }
 

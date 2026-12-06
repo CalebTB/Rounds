@@ -14,6 +14,7 @@ until Rounds has its own domain. The token in the link is the key, so the functi
 
 - `GET` (or `HEAD`) with a known token: 200, `text/calendar; charset=utf-8`, `Cache-Control: private, max-age=900`. The calendar asks to be refreshed hourly.
 - An unknown or replaced token, a deleted person, or a path whose last segment isn't `<token>.ics`: 404 with an empty body.
+- A token that isn't 48 lowercase hex characters, the only shape the database makes: 404 with an empty body, before the database is asked (Sprint 14.5).
 - Any other method: 405.
 
 The token is the path's last segment with `.ics` taken off, so `/ics/<token>.ics` and `/<token>.ics` both work. It is never logged.

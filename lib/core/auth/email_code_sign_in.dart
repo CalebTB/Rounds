@@ -15,9 +15,12 @@ abstract interface class EmailCodeSignIn {
   /// Emails a link and a 6-digit code to [email], making the account if
   /// it's new.
   ///
+  /// [captchaToken] is a fresh one from `CaptchaTokens`, or null when there
+  /// is none; Auth asks for it only once CAPTCHA is switched on.
+  ///
   /// Throws a `SignInFailure`: invalidEmail, resendTooSoon (with its wait),
   /// tooManyTries (with its wait), offline or other.
-  Future<void> sendCode(String email);
+  Future<void> sendCode(String email, {String? captchaToken});
 
   /// Signs in with the [code] last sent to [email].
   ///
@@ -42,8 +45,13 @@ abstract interface class EmailCodeSignIn {
 
   /// Signs in the reviewer's [email] with [password]. Only for an address
   /// [usesPassword] is true for; any other is an error in the app.
+  /// [captchaToken] is as [sendCode]'s.
   ///
   /// Throws a `SignInFailure`: wrongPassword, tooManyTries (with its wait),
   /// offline or other.
-  Future<void> signInWithPassword(String email, String password);
+  Future<void> signInWithPassword(
+    String email,
+    String password, {
+    String? captchaToken,
+  });
 }

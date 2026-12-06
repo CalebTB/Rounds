@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/auth/captcha_tokens_provider.dart';
 import '../../core/auth/email_address.dart';
 import '../../core/auth/email_code_sign_in.dart';
 import '../../core/auth/sign_in_failure.dart';
@@ -78,8 +79,13 @@ class EmailController extends Notifier<EmailForm> {
   Future<EmailOutcome?> _send(String address) async {
     final signIn = _signIn;
     state = state.startedWork();
+    // A fresh token for each send: one is spent by the send it goes with.
+    final token = await ref.read(captchaTokensProvider).next();
+    if (!ref.mounted) return null;
     try {
-      await signIn.sendCode(address).timeout(LoadingTiming.giveUpAfter);
+      await signIn
+          .sendCode(address, captchaToken: token)
+          .timeout(LoadingTiming.giveUpAfter);
     } on SignInFailure catch (failure) {
       if (!ref.mounted) return null;
       switch (failure.problem) {
@@ -118,9 +124,11 @@ class EmailController extends Notifier<EmailForm> {
   Future<EmailOutcome?> _signInWithPassword(String address) async {
     final signIn = _signIn;
     state = state.startedWork();
+    final token = await ref.read(captchaTokensProvider).next();
+    if (!ref.mounted) return null;
     try {
       await signIn
-          .signInWithPassword(address, state.password)
+          .signInWithPassword(address, state.password, captchaToken: token)
           .timeout(LoadingTiming.giveUpAfter);
     } on SignInFailure catch (failure) {
       if (!ref.mounted) return null;

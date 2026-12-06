@@ -20,8 +20,15 @@ class FakeEmailCodeSignIn implements EmailCodeSignIn {
   String rightCode = '482913';
 
   final sent = <String>[];
+
+  /// The CAPTCHA token each send came with, in step with [sent].
+  final sendTokens = <String?>[];
   final checked = <(String, String)>[];
   final passwords = <(String, String)>[];
+
+  /// The CAPTCHA token each password sign-in came with, in step with
+  /// [passwords].
+  final passwordTokens = <String?>[];
   final links = <String>[];
 
   Completer<void>? hold;
@@ -36,8 +43,9 @@ class FakeEmailCodeSignIn implements EmailCodeSignIn {
   }
 
   @override
-  Future<void> sendCode(String email) async {
+  Future<void> sendCode(String email, {String? captchaToken}) async {
     sent.add(email);
+    sendTokens.add(captchaToken);
     await _wait();
     final failure = sendError;
     if (failure != null) throw failure;
@@ -72,8 +80,13 @@ class FakeEmailCodeSignIn implements EmailCodeSignIn {
       EmailAddress.tidy(email) == EmailAddress.tidy(reviewerEmail);
 
   @override
-  Future<void> signInWithPassword(String email, String password) async {
+  Future<void> signInWithPassword(
+    String email,
+    String password, {
+    String? captchaToken,
+  }) async {
     passwords.add((email, password));
+    passwordTokens.add(captchaToken);
     await _wait();
     final failure = passwordError;
     if (failure != null) throw failure;

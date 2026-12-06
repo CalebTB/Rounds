@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'chat_message.dart';
@@ -28,16 +29,35 @@ class SupabaseChatRepository implements ChatRepository {
   static const _messageColumns =
       'id, event_id, user_id, kind, body, client_id, data, created_at';
 
+  /// Newest first from `event_messages_event_id_created_at_idx`, cut at
+  /// [before] by its moment and then its id, so messages sharing a moment
+  /// never fall between two pages; turned round to oldest first.
   @override
-  Future<List<ChatMessage>> messages(String eventId) => _call(() async {
-    final rows = await _client
+  Future<List<ChatMessage>> messages(
+    String eventId, {
+    ChatMessage? before,
+    int limit = chatPageSize,
+  }) => _call(() async {
+    var query = _client
         .from(_messages)
         .select(_messageColumns)
-        .eq('event_id', eventId)
-        .order('created_at', ascending: true)
-        .order('id', ascending: true);
-    return [for (final row in rows) ChatMessage.fromRow(row)];
+        .eq('event_id', eventId);
+    if (before != null) query = query.or(olderThan(before));
+    final rows = await query
+        .order('created_at', ascending: false)
+        .order('id', ascending: false)
+        .limit(limit);
+    return [for (final row in rows.reversed) ChatMessage.fromRow(row)];
   });
+
+  /// The PostgREST filter for messages sent before [message]: an earlier
+  /// moment, or the same moment and a smaller id.
+  @visibleForTesting
+  static String olderThan(ChatMessage message) {
+    final at = message.sentAt.toUtc().toIso8601String();
+    final id = message.id;
+    return 'created_at.lt."$at",and(created_at.eq."$at",id.lt."$id")';
+  }
 
   @override
   Future<Set<String>> reportedMessageIds() => _call(() async {

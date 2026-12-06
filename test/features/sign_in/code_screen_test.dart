@@ -219,6 +219,9 @@ void main() {
     world.emailSignIn.hold!.complete();
     await tester.pumpAndSettle();
     expect(world.emailSignIn.sent, [samsEmail, samsEmail]);
+    // Each send asked for a fresh CAPTCHA token: the first one is spent.
+    expect(world.emailSignIn.sendTokens, ['token-1', 'token-2']);
+    expect(world.captcha!.asked, 2);
     expect(find.text(strings.codeSendNew), findsNothing);
     expect(find.text(helperWith('1:00')), findsOneWidget);
   });

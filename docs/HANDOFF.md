@@ -5,40 +5,78 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 13 are merged to `main`. So is Sprint 14's dark work: PR 26 (dark theme, Appearance, Invite from Home, reminder tiles), and PR 27 (the launch motion boards and plan revision 50).
-  - **Sprint 14 · The launch, finished in code** on Dec 5, on `sprint-14/launch-motions`, in a pull request for Caleb to merge. Built from "Builds, the launch":
-    - one spinning mark for all three launch motions;
-    - Motion 1 opening with the spin;
-    - Motion 25 · Starting up replacing Motion 2: the spin holds until Home is ready, then the overlap opens onto Home as its cards rise and the tab bar slides up;
-    - Motion 26 · Quick load-in: a plum logo card in the app switcher, and on coming back after a minute or more the overlap opens onto the screen you left. Under a minute, or after a push or a link, it's the fast crossfade;
-    - Reduce Motion's crossfade for all three.
+  - Bootstrap and Sprints 0 to 14 are merged to `main`, including Sprint 14's launch (PR 28) and plan revision 52 (PR 29).
+  - **Sprint 14.5 · Hardening, finished in code** on Dec 6, on `sprint-14.5/hardening`, in PR 30 for Caleb to merge. Built from plan revision 52:
+    - **one migration, `20261206060533_hardening.sql`:**
+      - rate limits on messages, events, expenses, devices and reports, through the private `rate_counts` and `check_rate`, refusing with RD047;
+      - 5 photos per folder;
+      - wrong join codes limited per address;
+      - `clear_old_chats` looking back 3 days, with its indexes, and the birthday job's index;
+      - a daily cron log clean-out;
+      - an index on `group_invites.created_by`;
+      - one open report per person;
+    - **the calendar feed** answering 404 to a malformed token before asking the database;
+    - **chat** loading in pages of 100, built lazily, with old copies on the phone dropped at start-up;
+    - **the session** in the Keychain and Keystore, carried over on update and cleared on reinstall;
+    - **a Turnstile token** on every email send, resend and password sign-in. Apple's sign-in isn't checked.
 
-    Seen in the simulator, in dark, on Dec 5. `/prune` then removed, with Caleb's yes, the old Motion 2 code, the mail-app opener left from Sprint 13, ten unread strings, two `.gitkeep` files and two unused options on the amount field.
+    It was seen in the simulator against the local stack with CAPTCHA on: the app's token was accepted, the code signed in, no session was left in preferences, and a cold restart stayed signed in.
 
-    `docs/sprints/sprint-14.md` has both parts: dark (decisions 1 to 12) and the launch (13 to 21; Caleb approved 13 to 16 before the build). The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
+    `docs/sprints/sprint-14.5.md` has decisions 1 to 21; Caleb approved 1 to 4 before the build. The steps on real phones are in `docs/sprints/sprint-14.5-phone-steps.md`.
 - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
   - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 13 (`20261204215400_finish_getting_in.sql` and `20261205180701_sole_owner_delete_account.sql`, confirmed with `supabase migration list --remote` on Dec 5), `ics` version 1 and `send-push` version 4. Sprint 14 adds none.
-- **Current sprint:** Sprint 14, waiting on Caleb. Its last checks, Dec 5:
-  - **Flutter:** 5,000 passed, 25 skipped (the local-stack ones), with the launch and `/prune`.
-  - **Checks:** `check_all.py` (names, references, Dart rules, release guards, push words), `flutter analyze` and `selftest.py` (85 of 85) clean.
-  - **Database:** no change this sprint; not run.
-  - **Design checks:** six reviews covered every board and the shared components for dark, and one checked the launch against its three boards; no must-fix, and the should-fixes are made.
-  - **Not yet:** a real iPhone, an Android phone, the QR scanned by another phone in dark, and the launch on a phone in profile mode.
-- **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-14.md`. The one before is `docs/sprints/sprint-13.md`.
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 13, `ics` version 1 and `send-push` version 4. Sprint 14.5's migration and the new `ics` are **not on live yet**: they go after PR 30 is merged, by Caleb.
+- **Current sprint:** Sprint 14.5, waiting on Caleb. Its checks, Dec 6:
+  - **Flutter:** 5,035 passed, 10 skipped (the local-stack ones). `flutter analyze` is clean.
+  - **Database:** 74 files, 3,080 tests, pass, including straight after a reset.
+  - **Checks:** `check_all.py` is clean, now that the `rate_counts` row is in the spec copy (Caleb, Dec 6). `selftest.py` is 85 of 85.
+  - **Reviews:** the access audit found no must-fix, and two `service_role` nits were left. The chat design check had one must-fix and two should-fixes, all fixed, and the re-check was clean.
+  - **Not yet:**
+    - the dashboard steps;
+    - an update from the Sprint 14 build on a real iPhone;
+    - CAPTCHA on live;
+    - `deno test` for `ics`, which ran under Node here.
+- **Sprint 14:** merged, waiting on its phone steps. **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
+- **Last sprint note:** `docs/sprints/sprint-14.5.md`. The one before is `docs/sprints/sprint-14.md`.
 
 ## Next three tasks
 
-1. **Caleb merges the launch's pull request** (`sprint-14/launch-motions`), and answers decisions 17 to 21 and the dark decisions still open (7 is a name replaced without asking first: `SystemBars.onBg` became `onLight` and `onDark`).
-2. **Sprint 14 on an iPhone** (`docs/sprints/sprint-14-phone-steps.md`): the launch section (fresh install, cold start, slow data, the app switcher card, back after two minutes and after ten seconds, a push after a minute, Control Center and the share sheet, Reduce Motion), then every set in dark, live switches with a sheet open and the keyboard up, the status bar, the QR scanned from another phone with both in dark, Apple's black and white button, Welcome and the launch staying plum. Android once it is back. Plus the earlier sprints' steps still waiting (13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, 6's Part A).
-3. **Sprint 15 · Release:** No connection and Update required at launch (connection, then version, then sign-in, with the oldest supported version in `app_config`), store listings with screenshots in light and dark, privacy answers and Data safety, and the hardening pass. Its first tasks are at the end of Sprint 14's note.
+1. **Caleb merges PR 30 and does the dashboard steps** in `docs/sprints/sprint-14.5.md`, in order:
+   1. The Site URL `https://roundsapp.net`, leaked-password protection, and a minimum length of 8.
+   2. `supabase db push --remote`, after a `--dry-run`, then deploy `ics`.
+   3. A Turnstile widget for `roundsapp.net`: its site key in builds as `TURNSTILE_SITE_KEY`, its secret in Supabase.
+   4. Ship that build to friends.
+   5. Only then switch CAPTCHA on and lower the sign-in rate limit.
 
-   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing). Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
+   Answer decisions 5 to 21 as well.
+2. **Phone steps on an iPhone:**
+   - Sprint 14.5's: an update over Sprint 14 stays signed in, a reinstall signs out, a long chat, an old copy gone, sign-in before and after CAPTCHA, normal use under the limits;
+   - Sprint 14's: the launch and every set in dark;
+   - the earlier sprints' still waiting: 13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, and 6's Part A.
+3. **Sprint 15 · Release:**
+   - No connection and Update required at launch, checked in the order connection, version, sign-in, with the oldest supported version in `app_config`;
+   - store listings, with screenshots in light and dark;
+   - privacy answers and Data safety. The session now sits in the Keychain, and Turnstile talks to Cloudflare;
+   - the dependency check and the full access audit.
+
+   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing). Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows. Deleting the seven test accounts is Release's.
 
 ## Open questions
+
+From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
+
+- **Decisions 5 to 21** were made while building, each to keep or change. The ones most worth a look:
+  - 5: one open report covers reports of a person only, not of messages;
+  - 6 and 7: what isn't counted (a device re-registering, polls, the repeats job, retries);
+  - 8: `join_group` with no address header skips the count per address;
+  - 12: the Turnstile page at `WEB_BASE`, so the widget lists `roundsapp.net` and not `localhost`;
+  - 15: with more than 100 unread, the New line sits at the top of the first page;
+  - 19: Android's `allowBackup` is off, which also stops backing up the theme choice;
+  - 21: the plan test now checks that an index is used, not which one.
+- **The access audit's two nits:** revoke `service_role`'s rights on `rate_counts`, and its execute on `check_rate_on_insert` and `photo_folder_has_room`, in a later migration, or leave them?
+- **A delete inside an older chat page** already loaded shows only after the chat is reopened. Fine for now?
 
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
@@ -192,9 +230,10 @@ Carried from bootstrap:
   - from Sprint 0, `flutter_svg` for the icons;
   - from Sprint 1, `share_plus` for the phone's share sheet;
   - from Sprint 3, `url_launcher` for opening a wish list's link in the phone's browser.
+  - from Sprint 14.5, `flutter_secure_storage` (^11.2.0) for the session, and `cloudflare_turnstile` (^3.8.0, invisible) for the sign-in token. The second brings in `flutter_inappwebview` 6.1.5, whose iOS part comes through CocoaPods (Caleb, Dec 5).
 - **The bundle ID** is `com.calebbyers.rounds` on iPhone and Android (Caleb, Dec 2), registered with Apple as an explicit App ID with Push Notifications. It replaced the placeholder `com.example.rounds`; Android's `MainActivity` moved to the new package. Firebase's two apps use it, and so does `FIREBASE_IOS_BUNDLE_ID`. It never changes once the app is in a store.
 - **The test people** are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
-- **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. Three files exist: `.env.json` (the local stack), `.env.android.json` (the local stack from the Android emulator, at `10.0.2.2`) and `.env.live.json` (live). The simulator build is `flutter build ios --simulator --debug --dart-define-from-file=.env.json`.
+- **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. From Sprint 14.5, `TURNSTILE_SITE_KEY` too: the Turnstile widget's site key, which is public. With none set, no token is sent, so a build without it can't sign in once CAPTCHA is on. Cloudflare's always-pass test key `1x00000000000000000000AA` works for dev. Three files exist: `.env.json` (the local stack), `.env.android.json` (the local stack from the Android emulator, at `10.0.2.2`) and `.env.live.json` (live). The simulator build is `flutter build ios --simulator --debug --dart-define-from-file=.env.json`.
 - **The theme generator** is `tool/generate_theme.dart`. A test fails when the generated files are older than `tokens.json`. Never run `dart format` on `lib/core/theme/generated/`: it changes the files, and that test fails.
 - **The local stack** runs only what the December build uses: the database, auth, the REST API, its gateway and Studio. Each one turned off in `supabase/config.toml` comes back when it's needed:
   - `local_smtp` (local email): back on since Sprint 4. Sign-in emails land in Mailpit at `http://127.0.0.1:54324`.
@@ -438,6 +477,21 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Spec, data model (Sprint 14.5):**
+  - RD047 `too_many_writes`;
+  - the `app_config` keys `rate_*_max_count`, `rate_window_minutes`, `invite_code_address_misses_*`, `photo_folder_max_count`, `chat_clear_lookback_days` and `cron_runs_keep_days`;
+  - one open report of a person per reporter;
+  - the session in the Keychain and Keystore;
+  - the Turnstile token on email and password sign-in, and not on Apple's.
+
+  (`rate_counts` is already in, Caleb, Dec 6.)
+- **Sprint plan, Sprint 14.5 (Sprint 14.5's note):**
+  - decision 4 came out the other way: Apple sends no token, and the password sign-ins do;
+  - "the email step sends a Turnstile token" also covers resend, the reviewer's password and Sign in as;
+  - the limits' values (1);
+  - not counting device re-registers, polls, the repeats job and retries (6, 7).
+- **Build notes, set 5 (chat):** pages of 100, older loading before the top, and the New line within the first page (14, 15). Copies without a clear day are dropped at start-up (16).
 
 - **Build notes, the launch (Sprint 14's decisions 13 to 21):** what "ready" means; the iPhone card being native; the bell dot and New chip not built; one circle opening for both; Home's cascade order; `AppConfig.loadInAfter`.
 - **Sprint plan and build notes, against "no switch inside Rounds":** Settings has Appearance (Automatic, Light, Dark), kept on the phone (Caleb, Dec 5; decision 9). A board for it is wanted.
