@@ -10,14 +10,17 @@ import '../../money/money_providers.dart';
 import 'saved_plans.dart';
 import 'saved_plans_saver.dart';
 import 'saved_plans_store.dart';
-import 'shared_preferences_saved_plans_store.dart';
+import 'no_saved_plans_store.dart';
 
 /// One person's plans for one group.
 typedef SavedPlansKey = ({String personId, String groupId});
 
-/// Home's last load, kept on the phone for opening offline (Sprint 15).
+/// Home's last load, kept on the phone for opening offline (Sprint 15):
+/// the phone's storage, told by `main.dart`. Until told it keeps nothing,
+/// so an app started without it, as every test is, never waits on the
+/// phone's storage.
 final savedPlansStoreProvider = Provider<SavedPlansStore>(
-  (ref) => const SharedPreferencesSavedPlansStore(),
+  (ref) => const NoSavedPlansStore(),
 );
 
 /// The person's saved plans for their group, or null when there are none,

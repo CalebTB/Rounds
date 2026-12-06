@@ -21,8 +21,8 @@ import '../pay_links/pay_links_providers.dart';
 /// one signed in here gets none of their pushes (`DeviceRegistration
 /// .forget`, which gives up after the loading wait); their messages
 /// waiting to send, their saved chats, Home's saved plans (Sprint 15) and
-/// whether the pay links sheet asked them are forgotten. A step that fails is let go: it never stops
-/// the sign-out.
+/// whether the pay links sheet asked them are forgotten. A step that
+/// fails is let go: it never stops the sign-out.
 class SignOutFlow {
   SignOutFlow({
     required AuthService auth,

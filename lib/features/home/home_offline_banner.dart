@@ -48,8 +48,10 @@ class _HomeOfflineBannerState extends State<HomeOfflineBanner> {
   Widget build(BuildContext context) {
     return Unfold(
       open: !widget.online || _backOnline != null,
+      // The board's `space-1` above; below, its margin meets the large
+      // title's own `space-1` and the two make one, as CSS margins do.
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.space1),
+        padding: const EdgeInsets.only(top: AppSpacing.space1),
         child: widget.online
             ? const OfflineBanner.backOnline()
             : OfflineBanner.offline(savedAt: widget.savedAt, oneLine: true),

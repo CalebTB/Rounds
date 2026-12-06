@@ -23,6 +23,7 @@ import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
 import 'features/chat/shared_preferences_chat_thread_copies.dart';
 import 'features/home/saved/shared_preferences_saved_plans_store.dart';
+import 'features/home/saved/saved_plans_providers.dart';
 import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
@@ -81,6 +82,10 @@ Future<void> main() async {
           SupabaseMinimumVersionRepository(Supabase.instance.client),
         ),
         savedPlansAtStartProvider.overrideWithValue(savedPlans),
+        // Home's saved plans live in the phone's storage (Sprint 15).
+        savedPlansStoreProvider.overrideWithValue(
+          const SharedPreferencesSavedPlansStore(),
+        ),
       ],
       child: const App(),
     ),

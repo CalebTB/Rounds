@@ -20,8 +20,8 @@ class OfflineBanner extends StatelessWidget {
   /// when you're back."). On a tab root, [oneLine] puts "Saved at 4:12 PM"
   /// at the right end instead; on a screen that sends later, as chat does
   /// (MvpChatOffline: "You're offline · Messages send later"), it puts
-  /// [waiting] there, under the title once a word of it wouldn't fit
-  /// beside it (`TextAndEnd`).
+  /// [waiting] there. Either goes under the title once a word of it
+  /// wouldn't fit beside it (`TextAndEnd`).
   const OfflineBanner.offline({
     super.key,
     this.savedAt,
@@ -59,25 +59,17 @@ class OfflineBanner extends StatelessWidget {
 
     final Widget body;
     final waitingLine = waiting;
-    if (oneLine && time == null && waitingLine != null) {
+    // On one line the end text goes under the title once a word of either
+    // wouldn't fit beside the other, so neither breaks inside a word at the
+    // largest text.
+    final endLine = oneLine
+        ? (time != null ? words.offlineBannerSavedAtShort(time) : waitingLine)
+        : null;
+    if (endLine != null) {
       body = TextAndEnd(
         text: title,
-        end: Text(waitingLine, style: detailStyle),
+        end: Text(endLine, style: detailStyle),
         endMaxShare: null,
-      );
-    } else if (oneLine && time != null) {
-      body = Row(
-        spacing: AppSpacing.space3,
-        children: [
-          Expanded(child: title),
-          Flexible(
-            child: Text(
-              words.offlineBannerSavedAtShort(time),
-              textAlign: TextAlign.end,
-              style: detailStyle,
-            ),
-          ),
-        ],
       );
     } else {
       body = Column(

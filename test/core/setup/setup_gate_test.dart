@@ -288,4 +288,49 @@ void main() {
     await expectLater(g.settled, throwsException);
     expect(g.stage, SetupStage.failed);
   });
+
+  test('a look-up that lands on another group drops the saved plans, and '
+      'the same group keeps them (Sprint 15)', () async {
+    final auth = FakeAuth.signedInAs(sam);
+    final crew = FakeCrewRepository(caller: () => auth.current?.id);
+    final sams = crew.addGroup(name: 'The Usuals', members: [sam.id]);
+    final saved = FakeSavedPlansStore();
+    saved.plans[sam.id] = savedPlans(personId: sam.id, groupId: 'left-g');
+    final g = gateFor(
+      auth,
+      profiles: FakeProfileRepository.everyone(),
+      crew: crew,
+      savedPlans: saved,
+    );
+    await g.settled;
+    await Future<void>.delayed(Duration.zero);
+    expect(saved.plans, isNot(contains(sam.id)));
+    expect(saved.cleared, [sam.id]);
+
+    saved.plans[sam.id] = savedPlans(personId: sam.id, groupId: sams);
+    saved.cleared.clear();
+    await g.gate.retry();
+    await Future<void>.delayed(Duration.zero);
+    expect(saved.plans[sam.id]?.groupId, sams);
+    expect(saved.cleared, isEmpty);
+  });
+
+  test('leaving the group drops the saved plans, so it never opens again '
+      'offline (Sprint 15)', () async {
+    final auth = FakeAuth.signedInAs(sam);
+    final saved = FakeSavedPlansStore();
+    final g = gateFor(
+      auth,
+      profiles: FakeProfileRepository.everyone(),
+      crew: FakeCrewRepository.allInOneGroup(caller: () => auth.current?.id),
+      savedPlans: saved,
+    );
+    await g.settled;
+    saved.plans[sam.id] = savedPlans(personId: sam.id, groupId: 'group-1');
+
+    g.gate.groupLeft();
+    await Future<void>.delayed(Duration.zero);
+    expect(saved.plans, isNot(contains(sam.id)));
+    expect(g.stage, SetupStage.needsGroup);
+  });
 }

@@ -33,11 +33,13 @@ class SetupGate extends AsyncNotifier<SetupStatus?> {
     if (person == null) return null;
     final saved = ref.watch(savedPlansStoreProvider);
     try {
-      return await _lookUp(
+      final found = await _lookUp(
         person.id,
         ref.watch(profileRepositoryProvider),
         ref.watch(crewRepositoryProvider),
       ).timeout(LoadingTiming.giveUpAfter);
+      unawaited(_forgetSavedUnless(saved, person.id, found.groupId));
+      return found;
     } catch (error, stack) {
       final groupId = await _savedGroupOf(saved, person.id);
       if (groupId == null || !ref.mounted) {
@@ -65,6 +67,25 @@ class SetupGate extends AsyncNotifier<SetupStatus?> {
       return plans?.groupId;
     } catch (_) {
       return null;
+    }
+  }
+
+  /// Drops [personId]'s saved plans unless they are of [groupId], the
+  /// group the person is in now, so a group they left or were removed
+  /// from never lets them in again offline. A store that can't say is let
+  /// go: the next look-up tries again.
+  static Future<void> _forgetSavedUnless(
+    SavedPlansStore store,
+    String personId,
+    String? groupId,
+  ) async {
+    try {
+      final plans = await store.read(personId);
+      if (plans != null && plans.groupId != groupId) {
+        await store.clear(personId);
+      }
+    } catch (_) {
+      // Let go.
     }
   }
 
@@ -108,12 +129,27 @@ class SetupGate extends AsyncNotifier<SetupStatus?> {
   /// plays Motion 23.
   void groupEntered(String groupId) {
     _update((status) => status.withGroup(groupId));
+    _forgetSavedOf(groupId);
     ref.read(firstArrivalProvider).arm();
   }
 
   /// Out of the group, having left it or been removed from it: Join or
   /// start a group is next, and Home, Crew and Invite stop reading it.
-  void groupLeft() => _update((status) => status.withoutGroup());
+  /// Their saved plans go too, so the group can't open again offline.
+  void groupLeft() {
+    _update((status) => status.withoutGroup());
+    _forgetSavedOf(null);
+  }
+
+  /// Drops the signed-in person's saved plans unless they are of
+  /// [groupId].
+  void _forgetSavedOf(String? groupId) {
+    final person = ref.read(currentPersonProvider);
+    if (person == null) return;
+    unawaited(
+      _forgetSavedUnless(ref.read(savedPlansStoreProvider), person.id, groupId),
+    );
+  }
 
   void _update(SetupStatus Function(SetupStatus status) change) {
     final person = ref.read(currentPersonProvider);
