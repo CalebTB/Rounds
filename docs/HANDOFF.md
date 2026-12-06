@@ -42,7 +42,6 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
    - push `sprint-15/release` and open its pull request, for Caleb to merge.
 2. **Caleb's steps to App Review**, in order, from `docs/release/app-store-submission.md`:
    - the App Store Connect record, whose Apple ID goes in `.env.live.json` as `APP_STORE_ID`;
-   - the iPad question;
    - `HELP_EMAIL` and the date on `web/terms/` and `web/delete-account/`, plus the providers the terms page leaves out;
    - a Sign in with Apple key, the four `apple-revoke` secrets and its deploy, so Delete account revokes Apple's token (Sprint 15, decision 17);
    - the live Auth settings (Site URL, minimum length 8, leaked-password protection);
@@ -65,7 +64,6 @@ From Sprint 15 (each is in `docs/sprints/sprint-15.md`):
   - 13: the banner's saved time drops under "You're offline" when the two don't fit, a change to the shared banner;
   - 5: a store page that won't open shows a toast with Retry;
   - 8: the banner shows over live plans too while offline.
-- **iPhone only, or iPad too?** The project targets both today, which means iPad screenshots and an iPad check of every screen.
 - **Reports:** who reads them and how fast (`docs/release/reports.md` proposes Caleb, within 24 hours, with a daily look). Build an email nudge for a new report in a later sprint?
 - **`NSContactsUsageDescription`** is still in `Info.plist` with no feature behind it (Sprint 5's question). Remove it before review?
 - **`ITSAppUsesNonExemptEncryption` = `NO`** in `Info.plist`, so App Store Connect stops asking on every upload. Add it?

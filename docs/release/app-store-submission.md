@@ -12,7 +12,7 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - a SKU such as `rounds-ios`.
 
    The record's **Apple ID** (a number, under App Information) is `APP_STORE_ID`. Put it in `.env.live.json`. Also put `https://apps.apple.com/app/id<that number>` in the `APP_STORE_URL` constant in `web/join/index.html`.
-2. **Caleb: iPhone only, or iPad too.** The project targets both today (`TARGETED_DEVICE_FAMILY = "1,2"`). iPad means 13-inch screenshots and a check of every screen on an iPad. iPhone only means changing it to `1`.
+2. **iPhone only** (Caleb, Dec 6). The project targets iPhone alone (`TARGETED_DEVICE_FAMILY = 1`), so App Store Connect asks for no iPad screenshots. iPad owners can still install it; it runs phone-sized on their screen.
 3. **The web pages.** Done in Sprint 15: `help@roundsapp.net` in both pages and `AppConfig.helpEmail`, the terms dated December 6, 2026, and the wording for Guidelines 1.2 and 3.2 (`privacy-answers.md`).
 4. **Caleb: live Supabase.**
    - Change the seven test people's password, or delete their accounts. The handoff gives that to Release.
