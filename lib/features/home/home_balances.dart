@@ -41,12 +41,17 @@ List<(Balance, BalanceSide)> homeBalanceRowsOf(MoneyOverview overview) => [
 /// money read
 /// that fails leaves it out rather than failing Home, and a pull down or a
 /// change heard live reads it again. A later read that fails keeps what
-/// shows.
+/// shows. Offline with Home's saved plans, it shows their saved overview
+/// while the read has nothing.
 class HomeBalances extends ConsumerWidget {
-  const HomeBalances({super.key, required this.crew});
+  const HomeBalances({super.key, required this.crew, this.saved});
 
   /// The group, for the faces' colours.
   final CrewGroup crew;
+
+  /// The money overview saved with Home's plans, shown while the money
+  /// read has nothing: offline, from the saved plans (MvpHomeOffline).
+  final MoneyOverview? saved;
 
   /// Whether [overview], as read so far, gives Home a Balances section.
   static bool shows(MoneyOverview? overview) =>
@@ -55,7 +60,7 @@ class HomeBalances extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
-    final overview = ref.watch(moneyOverviewProvider).value;
+    final overview = ref.watch(moneyOverviewProvider).value ?? saved;
     final open = shows(overview);
     // Folding away once the last balance clears, it keeps its last look,
     // as the Money tab's sections do (`HeldUnfold`).

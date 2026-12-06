@@ -34,6 +34,7 @@ import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
+import 'package:rounds/features/home/saved/saved_plans_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/invite/invite_providers.dart';
 import 'package:rounds/features/invite/invite_repository.dart';
@@ -72,6 +73,7 @@ import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
+import 'fake_saved_plans_store.dart';
 import 'fake_settings.dart';
 import 'fake_share_sheet.dart';
 import 'fake_time_zone.dart';
@@ -223,6 +225,7 @@ Future<void> pumpApp(
   String? pendingInviteAtStart,
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
+  FakeSavedPlansStore? savedPlans,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -279,6 +282,7 @@ Future<void> pumpApp(
       pendingInviteAtStart: pendingInviteAtStart,
       seenInviteAtStart: seenInviteAtStart,
       invitePreviews: invitePreviews,
+      savedPlans: savedPlans,
       textScale: textScale,
     ),
   );
@@ -353,6 +357,7 @@ Widget appOnFakes({
   String? pendingInviteAtStart,
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
+  FakeSavedPlansStore? savedPlans,
   double textScale = 1,
 }) {
   final now = clock ?? FakeClock(testToday);
@@ -447,6 +452,10 @@ Widget appOnFakes({
       chatOutboxProvider.overrideWithValue(chatOutbox ?? FakeChatOutbox()),
       chatThreadCopiesProvider.overrideWithValue(
         chatCopies ?? FakeChatThreadCopies(),
+      ),
+      // No phone preferences in a test: Home's saved plans stay in memory.
+      savedPlansStoreProvider.overrideWithValue(
+        savedPlans ?? FakeSavedPlansStore(),
       ),
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
       moneyRepositoryProvider.overrideWithValue(
