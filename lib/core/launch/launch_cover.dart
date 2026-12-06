@@ -13,6 +13,8 @@ import '../theme/theme.dart';
 import '../widgets/brand/mark_colors.dart';
 import '../widgets/layout/keep_light.dart';
 import '../widgets/motion/reduce_motion.dart';
+import 'launch_check.dart';
+import 'launch_check_notifier.dart';
 import 'launch_providers.dart';
 import 'launch_schedule.dart';
 import 'opening_cover.dart';
@@ -111,6 +113,7 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
   bool _signedIn = false;
   bool _cued = false;
   Timer? _cap;
+  ProviderSubscription<LaunchCheck>? _check;
 
   Animation<double> _part(LaunchPart part) =>
       part.on(_finish, StartUpSchedule.finish);
@@ -124,11 +127,16 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
     return landed.isEmpty ? '' : landed.last.matchedLocation;
   }
 
-  /// The start has landed past the setup check and, on Home, Home's first
-  /// read is in; or the spin has run as long as it may.
+  /// The start has landed past the setup check and the launch's own
+  /// checks and, on Home, Home's first read is in; or it has landed on No
+  /// connection or Update required; or the spin has run as long as it may.
   bool get _ready {
     if (_capped) return true;
     final path = _path;
+    if (path == AppRoutes.noConnection || path == AppRoutes.updateRequired) {
+      return true;
+    }
+    if (ref.read(launchCheckProvider) == LaunchCheck.checking) return false;
     if (path.isEmpty || path == AppRoutes.setup) return false;
     return path != AppRoutes.home || _arrival.home.value;
   }
@@ -166,6 +174,7 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
     });
     _routes.addListener(_readyChanged);
     _arrival.home.addListener(_readyChanged);
+    _check = ref.listenManual(launchCheckProvider, (_, _) => _readyChanged());
     if (_still) {
       // Nothing spins; it may be ready already.
       SchedulerBinding.instance.addPostFrameCallback((_) => _readyChanged());
@@ -217,6 +226,7 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
     _cap?.cancel();
     _routes.removeListener(_readyChanged);
     _arrival.home.removeListener(_readyChanged);
+    _check?.close();
   }
 
   void _finishNow() {

@@ -36,6 +36,14 @@ abstract final class AppRoutes {
   /// (decision 6). Outside Welcome: nothing is under it.
   static const signedOut = '/signed-out';
 
+  /// No connection (MvpSysOffline), when the app starts offline with no
+  /// plans saved on the phone (Sprint 15). Outside the tabs and Welcome.
+  static const noConnection = '/no-connection';
+
+  /// Update required (MvpSysUpdate), when this build is below the server's
+  /// minimum (Sprint 15). Outside the tabs and Welcome; it can't be closed.
+  static const updateRequired = '/update-required';
+
   /// Whether [location] is one of the places before sign-in: Welcome, what
   /// is pushed over it, the signed-out screen, and the sign-in screens
   /// pushed over an invite link (Sprint 13).

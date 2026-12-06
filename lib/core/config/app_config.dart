@@ -53,6 +53,17 @@ abstract final class AppConfig {
   /// do.
   static const turnstileSiteKey = String.fromEnvironment('TURNSTILE_SITE_KEY');
 
+  /// The app's number on the App Store, the digits of
+  /// `apps.apple.com/app/id<number>`, which Update required opens on an
+  /// iPhone (Sprint 15). Read at build time from APP_STORE_ID (Caleb,
+  /// Dec 6): it exists only once the app is listed. It isn't a secret.
+  static const appStoreId = String.fromEnvironment('APP_STORE_ID');
+
+  /// The Android app's id, as `android/app/build.gradle.kts` sets
+  /// `applicationId`: Google Play's page for the app is named by it, which
+  /// Update required opens on Android (Sprint 15). Change both together.
+  static const androidApplicationId = 'com.calebbyers.rounds';
+
   /// The Firebase project that carries pushes (Sprint 6, decision 6), read
   /// at build time like Supabase's settings, from the same .env.json:
   /// FIREBASE_API_KEY, FIREBASE_PROJECT_ID, FIREBASE_MESSAGING_SENDER_ID,

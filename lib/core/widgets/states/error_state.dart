@@ -28,6 +28,7 @@ class ErrorState extends StatelessWidget {
     this.retrying = false,
   }) : backLabel = null,
        onBack = null,
+       picture = null,
        _leads = false;
 
   /// When trying again can't help, as for an event that isn't there or
@@ -43,17 +44,21 @@ class ErrorState extends StatelessWidget {
     required VoidCallback this.onBack,
   }) : onRetry = null,
        retrying = false,
+       picture = null,
        _leads = false;
 
   /// When the way on is one main step rather than trying again, as Sign in
   /// again on "You've been signed out" (MvpSysSignedOut): the button is
-  /// medium primary, [actionLabel], with no icon.
+  /// medium primary, [actionLabel], with no icon. [picture] takes the
+  /// circles' place where the board shows another, as the mark on Update
+  /// required (MvpSysUpdate).
   const ErrorState.action({
     super.key,
     required this.title,
     required this.message,
     required String actionLabel,
     required VoidCallback onAction,
+    this.picture,
   }) : backLabel = actionLabel,
        onBack = onAction,
        onRetry = null,
@@ -72,6 +77,9 @@ class ErrorState extends StatelessWidget {
   final String? backLabel;
   final VoidCallback? onBack;
 
+  /// Decoration in place of the two circles pulled apart, or null for them.
+  final Widget? picture;
+
   /// Whether [backLabel] is the way on, in primary, not a way back.
   final bool _leads;
 
@@ -89,9 +97,11 @@ class ErrorState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space2,
         children: [
-          const Padding(
-            padding: EdgeInsets.only(bottom: AppSpacing.space2),
-            child: CirclesApart(height: AppSizes.avatarLg),
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.space2),
+            child: ExcludeSemantics(
+              child: picture ?? const CirclesApart(height: AppSizes.avatarLg),
+            ),
           ),
           Semantics(
             header: true,

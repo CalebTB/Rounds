@@ -28,6 +28,8 @@ environment:
 # which shared_preferences keeps on the phone (Sprint 9, approved Dec 2).
 # flutter_secure_storage keeps the session in the Keychain and Keystore,
 # behind lib/core/auth/ (Sprint 14.5, approved Dec 5).
+# package_info_plus reads the installed version for the launch's version
+# check, behind lib/core/launch/ (Sprint 15, approved Dec 6).
 # Ask before adding anything else.
 dependencies:
   add_2_calendar: ^3.1.1
@@ -52,6 +54,7 @@ dependencies:
   intl: ^0.20.2
   json_annotation: ^4.12.0
   material_ui: ^1.11.1
+  package_info_plus: ^10.2.2
   permission_handler: ^13.0.2
   qr_flutter: ^4.1.0
   share_plus: ^13.3.1
