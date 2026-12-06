@@ -1,6 +1,10 @@
 // The request: GET <...>/<token>.ics. The token in the link is the key, so
 // there is no JWT. An unknown token and a malformed path both answer 404
 // with an empty body, so a guess learns nothing. Never logs the token.
+//
+// A token is always encode(gen_random_bytes(24), 'hex'): 48 lowercase hex
+// characters. Anything else answers 404 before the database is asked
+// (Sprint 14.5), so junk requests cost no query.
 
 import type { FeedStore } from "./feed_store.ts";
 import { buildCalendar } from "./ics_text.ts";
@@ -15,10 +19,13 @@ const CALENDAR_HEADERS = {
   "Cache-Control": "private, max-age=900",
 };
 
+/** The shape of every token the database makes: 48 lowercase hex characters. */
+const TOKEN_SHAPE = /^[0-9a-f]{48}$/;
+
 /**
  * The token from the path's last segment, which must end in .ics:
  * /functions/v1/ics/<token>.ics, /ics/<token>.ics and /<token>.ics all work.
- * Null for anything else.
+ * Null for anything else, including a token of the wrong shape.
  */
 export function tokenFrom(pathname: string): string | null {
   const last = pathname.split("/").filter((segment) => segment !== "").pop();
@@ -29,7 +36,7 @@ export function tokenFrom(pathname: string): string | null {
   } catch {
     return null;
   }
-  return /^[A-Za-z0-9_-]{1,256}$/.test(token) ? token : null;
+  return TOKEN_SHAPE.test(token) ? token : null;
 }
 
 export async function handle(request: Request, deps: HandlerDeps): Promise<Response> {
