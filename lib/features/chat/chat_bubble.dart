@@ -67,6 +67,9 @@ class ChatBubble extends StatelessWidget {
             ? _reported(context, c)
             : Text(
                 text,
+                // A wrapped message hugs its longest line, so a two-line
+                // bubble ends as close to its words as a one-line one does.
+                textWidthBasis: TextWidthBasis.longestLine,
                 style: AppTextStyles.body.copyWith(
                   color: own && !tapped ? c.onPlum : c.text,
                 ),

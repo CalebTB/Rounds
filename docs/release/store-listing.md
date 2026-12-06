@@ -44,15 +44,17 @@ The description says plainly that anyone can start a group. App Review can push 
 
 - **iPhone, 6.9 inch display (1320 × 2868 or 1290 × 2796).** Required. Smaller iPhone sizes are scaled from these.
 - **No iPad screenshots.** Rounds is iPhone only (Caleb, Dec 6; `TARGETED_DEVICE_FAMILY = 1`).
-- **Light and dark**, as the plan asks. One set per size, so some shots are light and some dark.
+- **All light** (Caleb, Dec 6).
 
-The proposed six:
+**Taken Dec 6**, in `docs/release/screenshots/` at 1320 × 2868 on the iPhone 17 Pro Max simulator, status bar at 9:41:
 
-1. Home with Up next and Coming up (light)
-2. An event with its RSVPs and chat (light)
-3. A date poll's votes (light)
-4. Money: who owes whom, Settle up (dark)
-5. Secret Santa after the draw (dark)
-6. The bring list (light)
+1. `1-home.png`: Home with Up next, Coming up and Balances
+2. `2-event.png`: Friendsgiving with who's coming, the bring list and chat
+3. `3-chat.png`: Friendsgiving's chat
+4. `4-poll.png`: the Cabin weekend date poll
+5. `5-money.png`: Money, with who owes whom and the activity
+6. `6-santa.png`: Secret Santa after the draw, with Riley's wish list
 
-Taken from the simulator against the local stack, with the test people's seeded plans, so no friend's real data appears.
+`extra-events.png` (the Events list) is a spare.
+
+They were taken against the local stack, with `scripts/store_screenshots/demo_plans.sql` loaded, so no friend's real data appears. The demo chat has no emoji. The iOS 26.3 simulator draws them as boxes, though they show on a real phone.

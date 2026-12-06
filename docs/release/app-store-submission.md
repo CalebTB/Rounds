@@ -12,6 +12,8 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - a SKU such as `rounds-ios`.
 
    The record's **Apple ID** (a number, under App Information) is `APP_STORE_ID`. Put it in `.env.live.json`. Also put `https://apps.apple.com/app/id<that number>` in the `APP_STORE_URL` constant in `web/join/index.html`.
+
+   **Done Dec 6.** "Rounds" was taken, so the store name is **Rounds: Plans with Friends**. The Apple ID is `6843744265`, and the store link is `https://apps.apple.com/app/id6843744265`. `APP_STORE_ID=6843744265` goes in `.env.live.json` before the release build. `APP_STORE_URL` in `web/index.html` and `web/join/index.html` waits until Release This Version (section 4). Until then the link leads nowhere, and both pages keep saying "Coming soon".
 2. **iPhone only** (Caleb, Dec 6). The project targets iPhone alone (`TARGETED_DEVICE_FAMILY = 1`), so App Store Connect asks for no iPad screenshots. iPad owners can still install it; it runs phone-sized on their screen.
 3. **The web pages.** Done in Sprint 15: `help@roundsapp.net` in both pages and `AppConfig.helpEmail`, the terms dated December 6, 2026, and the wording for Guidelines 1.2 and 3.2 (`privacy-answers.md`).
 4. **Caleb: live Supabase.**
@@ -21,7 +23,7 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - Push this sprint's work if it adds a migration. Sprint 15 adds none, so `app_config` already has `min_app_version_ios` at `1.0.0`.
 5. **Caleb: the Apple key for Delete account.** In the Apple Developer portal, under Keys, make a key with Sign in with Apple enabled for `com.calebbyers.rounds`. Set the four secrets and deploy `apple-revoke`, as `supabase/functions/apple-revoke/README.md` says. Without it, deleting an Apple account doesn't revoke Apple's token (Guideline 5.1.1(v)).
 6. **Version.** `pubspec.yaml` says `1.0.0+1`. Every upload needs a higher build number (the part after `+`). The first App Store version is `1.0.0`.
-7. **Export compliance.** Rounds uses only the phone's standard encryption (HTTPS and the Keychain), which is exempt. Adding `ITSAppUsesNonExemptEncryption` = `NO` to `ios/Runner/Info.plist` answers the question on every upload. Otherwise App Store Connect asks each time.
+7. **Export compliance.** Rounds uses only the phone's standard encryption (HTTPS and the Keychain), which is exempt. `ios/Runner/Info.plist` has `ITSAppUsesNonExemptEncryption` = `NO` (Dec 6), which answers the question on every upload.
 
 ## 2. Build and upload
 
@@ -46,9 +48,24 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
 ## 3. The App Store Connect page
 
 1. **App Information:** subtitle, categories, content rights (no third-party content), and the age rating questionnaire. Answer it honestly for a social app with chat between friends: user-generated content and messaging are yes, and the rest are no.
+
+   **Done Dec 6.** Subtitle "Plans, RSVPs, who owes whom", Social Networking then Lifestyle, no third-party content. Apple calculated **4+**, and Caleb kept it with no override.
 2. **Pricing and Availability:** free, in the countries Caleb wants.
+
+   **Done Dec 6.** Free, in the **United States and Canada** only (Caleb). The pay links are US services and the app is English only, and the EU would need a public trader-status declaration first. Countries can be added later without a new review. Apple silicon Mac and Vision Pro availability are **off**, since the app is iPhone only and untested on either.
 3. **App Privacy:** the privacy policy URL and the answers in `privacy-answers.md`.
+
+   **Done and published Dec 6.**
 4. **The version page (1.0.0):** screenshots, promotional text, description, keywords, support URL, copyright, and the build from TestFlight.
+
+   **Text done Dec 6.**
+   - The promotional text, description and keywords come from `store-listing.md`.
+   - Support and marketing URLs are both `https://roundsapp.net`. The home page now has the Help, Terms and Delete-account links, so it replaces the terms page as the support link.
+   - The version is changed from Apple's default "1.0" to **1.0.0**, to match `pubspec.yaml`.
+   - The copyright is "2026 Caleb Byers".
+   - The reviewer notes below are entered, and the release is set to **manual**.
+
+   Still to do: the screenshots, the build, the demo account's sign-in, and the contact details.
 5. **App Review Information:**
    - sign-in required: yes, with the reviewer's email and password. That account must already be in a group with a few events, so the reviewer sees a real Home;
    - contact: Caleb's name, phone and email;

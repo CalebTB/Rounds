@@ -35,6 +35,12 @@ declare
   holiday         constant uuid := 'de300000-0000-4000-8000-000000000013';
   cabin_poll      constant uuid := 'de300000-0000-4000-8000-000000000014';
   game_night      constant uuid := 'de300000-0000-4000-8000-000000000015';
+  brunch          constant uuid := 'de300000-0000-4000-8000-000000000016';
+  trivia          constant uuid := 'de300000-0000-4000-8000-000000000017';
+  new_years       constant uuid := 'de300000-0000-4000-8000-000000000018';
+  movie_night     constant uuid := 'de300000-0000-4000-8000-000000000019';
+  movie_tickets   constant uuid := 'de300000-0000-4000-8000-000000000023';
+  movie_snacks    constant uuid := 'de300000-0000-4000-8000-000000000024';
   cabin_deposit   constant uuid := 'de300000-0000-4000-8000-000000000021';
   pizza_night     constant uuid := 'de300000-0000-4000-8000-000000000022';
   option_1        constant uuid := 'de300000-0000-4000-8000-000000000031';
@@ -129,7 +135,20 @@ begin
      'Morgan''s', zone, false, now() - interval '5 days'),
     (game_night, demo_group, sam, 'Game night', null,
      ((today - 6) + time '19:00') at time zone zone,
-     'Sam''s', zone, false, now() - interval '12 days');
+     'Sam''s', zone, false, now() - interval '12 days'),
+    (brunch, demo_group, riley, 'Brunch', null,
+     ((today + 2) + time '11:00') at time zone zone,
+     'Lou''s Diner', zone, false, now() - interval '2 days'),
+    (trivia, demo_group, taylor, 'Trivia night', 'Team name ideas welcome',
+     ((today + 11) + time '19:30') at time zone zone,
+     'The Tap Room', zone, false, now() - interval '4 days'),
+    (new_years, demo_group, riley, 'New Year''s Eve', null,
+     ((date_trunc('year', today)::date + interval '1 year' - interval '1 day')::date
+        + time '21:00') at time zone zone,
+     'Riley''s', zone, false, now() - interval '6 days'),
+    (movie_night, demo_group, casey, 'Movie night', null,
+     ((today - 20) + time '20:00') at time zone zone,
+     'Casey''s', zone, false, now() - interval '25 days');
 
   -- A date poll is an event with status polling and no day yet.
   insert into public.events
@@ -150,7 +169,16 @@ begin
     (pizza, morgan, 'going'), (pizza, taylor, 'going'),
     (holiday, sam, 'going'), (holiday, morgan, 'going'),
     (holiday, jordan, 'going'), (holiday, riley, 'going'),
-    (holiday, alex, 'going'), (holiday, casey, 'maybe');
+    (holiday, alex, 'going'), (holiday, casey, 'maybe'),
+    (brunch, riley, 'going'), (brunch, sam, 'going'), (brunch, alex, 'going'),
+    (brunch, taylor, 'maybe'),
+    (trivia, taylor, 'going'), (trivia, sam, 'going'), (trivia, jordan, 'going'),
+    (trivia, morgan, 'going'), (trivia, casey, 'going'), (trivia, alex, 'maybe'),
+    (new_years, riley, 'going'), (new_years, sam, 'going'), (new_years, jordan, 'going'),
+    (new_years, alex, 'going'), (new_years, casey, 'going'), (new_years, morgan, 'going'),
+    (new_years, taylor, 'going'),
+    (movie_night, casey, 'going'), (movie_night, sam, 'going'), (movie_night, riley, 'going'),
+    (movie_night, morgan, 'going');
 
   insert into public.rsvps (event_id, user_id, response)
   select game_night, person, 'going' from unnest(everyone) as person;
@@ -167,14 +195,29 @@ begin
 
   -- Friendsgiving's chat ----------------------------------------------------
 
+  -- Daytime hours, yesterday and early today, so the shot never shows a
+  -- 3 AM message. No emoji: the iOS 26.3 simulator draws them as boxes
+  -- (they show on a real phone), and the shots come from the simulator.
   insert into public.event_messages (event_id, user_id, kind, body, created_at)
   values
-    (friendsgiving, jordan, 'text', 'Turkey''s in the oven Saturday at noon 🦃', now() - interval '22 hours'),
-    (friendsgiving, alex, 'text', 'Yes!! Can''t wait', now() - interval '20 hours'),
-    (friendsgiving, riley, 'text', 'I''ll bring two pies', now() - interval '9 hours'),
-    (friendsgiving, sam, 'text', 'Can someone grab ice?', now() - interval '5 hours'),
-    (friendsgiving, morgan, 'text', 'On it 🧊', now() - interval '4 hours'),
-    (friendsgiving, casey, 'text', 'Might be late, coming from work', now() - interval '1 hour');
+    (friendsgiving, jordan, 'text', 'Friendsgiving is on! My place, Saturday at 5', ((today - 1) + time '11:05') at time zone zone),
+    (friendsgiving, taylor, 'text', 'Wouldn''t miss it', ((today - 1) + time '11:12') at time zone zone),
+    (friendsgiving, jordan, 'text', 'Turkey goes in at noon, so come hungry', ((today - 1) + time '13:40') at time zone zone),
+    (friendsgiving, alex, 'text', 'Yes!! Can''t wait', ((today - 1) + time '13:52') at time zone zone),
+    (friendsgiving, riley, 'text', 'I''ll bring two pies. Pumpkin and apple?', ((today - 1) + time '17:20') at time zone zone),
+    (friendsgiving, morgan, 'text', 'Apple, always apple', ((today - 1) + time '17:24') at time zone zone),
+    (friendsgiving, sam, 'text', 'Can someone grab ice?', ((today - 1) + time '19:05') at time zone zone),
+    (friendsgiving, morgan, 'text', 'On it, two bags', ((today - 1) + time '19:09') at time zone zone),
+    (friendsgiving, casey, 'text', 'Might be late, coming from work', (today + time '08:15') at time zone zone),
+    (cabin_poll, alex, 'text', 'Vote for a weekend! The cabin sleeps eight', ((today - 1) + time '10:30') at time zone zone),
+    (cabin_poll, riley, 'text', 'Does it have a hot tub?', ((today - 1) + time '10:41') at time zone zone),
+    (cabin_poll, alex, 'text', 'It does. And a dock', (today + time '07:50') at time zone zone),
+    (holiday, morgan, 'text', 'Ugly sweaters encouraged, not required', ((today - 1) + time '12:10') at time zone zone),
+    (holiday, jordan, 'text', 'Required', ((today - 1) + time '12:14') at time zone zone);
+
+  -- Sam has read Friendsgiving's chat, so the shot shows no "New" line.
+  insert into public.event_chat_state (event_id, user_id, last_read_at)
+  values (friendsgiving, sam, now());
 
   -- Holiday party's Secret Santa --------------------------------------------
 
@@ -195,7 +238,10 @@ begin
     (holiday, sam, 'Cozy socks, a good mystery novel, or anything coffee',
      '[{"url": "https://www.example.com/wool-socks", "name": "Wool hiking socks"},
        {"url": "https://www.example.com/pour-over", "name": "Pour-over coffee kit"}]'::jsonb),
-    (holiday, riley, 'Board games or hot sauce', '[]'::jsonb);
+    (holiday, riley, 'Board games, hot sauce, or anything for my new plants',
+     '[{"url": "https://www.example.com/wingspan", "name": "Wingspan board game"},
+       {"url": "https://www.example.com/hot-sauce-trio", "name": "Hot sauce sampler"},
+       {"url": "https://www.example.com/plant-mister", "name": "Brass plant mister"}]'::jsonb);
 
   -- Drawn last: the participants lock once drawn_at is set.
   update public.secret_santa set drawn_at = now() - interval '1 day' where event_id = holiday;
@@ -234,6 +280,23 @@ begin
     (pizza_night, taylor, 1200, null, null),
     (pizza_night, morgan, 1200, null, null),
     (pizza_night, casey, 1200, null, null);
+
+  -- Movie night's costs: tickets all paid back, snacks with one share open.
+  insert into public.expenses (id, event_id, payer_id, amount_cents, note, created_at)
+  values
+    (movie_tickets, movie_night, riley, 6400, 'Movie tickets', now() - interval '20 days'),
+    (movie_snacks, movie_night, sam, 2800, 'Popcorn + snacks', now() - interval '20 days');
+
+  insert into public.expense_shares (expense_id, user_id, amount_cents, paid_at, marked_by)
+  values
+    (movie_tickets, riley, 1600, now() - interval '20 days', riley),
+    (movie_tickets, sam, 1600, now() - interval '18 days', riley),
+    (movie_tickets, casey, 1600, now() - interval '17 days', riley),
+    (movie_tickets, morgan, 1600, now() - interval '15 days', riley),
+    (movie_snacks, sam, 700, now() - interval '20 days', sam),
+    (movie_snacks, casey, 700, now() - interval '19 days', sam),
+    (movie_snacks, riley, 700, now() - interval '18 days', sam),
+    (movie_snacks, morgan, 700, null, null);
 end;
 $$;
 
