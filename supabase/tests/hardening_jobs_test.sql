@@ -104,6 +104,11 @@ select is(
 
 -- The plan for clear_old_chats' lookup uses the index (sequential scans off,
 -- since a test database is too small for the planner to prefer an index).
+-- Statistics are gathered first: on a freshly reset database the planner has
+-- none yet and may answer `ends_at is null` from events_ends_at_idx, so the
+-- plan would depend on whether autovacuum had run.
+analyze public.events;
+analyze public.profiles;
 set local enable_seqscan to off;
 do $$
 declare
@@ -122,8 +127,13 @@ begin
 end $$;
 select matches(current_setting('test.chat_plan'), 'events_ends_at_idx',
   'the lookup by end uses events_ends_at_idx');
-select matches(current_setting('test.chat_plan'), 'events_cancelled_at_no_end_idx',
-  'and the lookup by cancel uses events_cancelled_at_no_end_idx');
+-- Events with no end (cancelled polls) are found through an index too, never
+-- a scan of every event. Which index the planner picks depends on the
+-- statistics: events_ends_at_idx also holds the nulls, and on a small table
+-- it is cheaper than events_cancelled_at_no_end_idx.
+select matches(current_setting('test.chat_plan'),
+  'events_cancelled_at_no_end_idx|Index Cond: \(ends_at IS NULL\)',
+  'and the events with no end are found through an index');
 
 
 -- The birthday job's index -------------------------------------------------------------------
