@@ -12,6 +12,7 @@ CaptchaTokens captchaTokensFor(String siteKey) => siteKey.isEmpty
     : TurnstileCaptchaTokens(
         siteKey: siteKey,
         giveUpAfter: LoadingTiming.giveUpAfter,
+        pageAddress: AppConfig.webBase,
       );
 
 /// What the sign-in screens' state asks for a token before each send.

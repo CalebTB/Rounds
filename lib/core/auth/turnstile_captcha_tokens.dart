@@ -25,8 +25,9 @@ class TurnstileCaptchaTokens implements CaptchaTokens {
   TurnstileCaptchaTokens({
     required this.siteKey,
     required this.giveUpAfter,
+    String pageAddress = '',
     OpenTurnstile? open,
-  }) : _open = open ?? _invisible;
+  }) : _open = open ?? _invisible(pageAddress);
 
   /// From `AppConfig.turnstileSiteKey`. Public: the secret stays with
   /// Supabase Auth.
@@ -36,16 +37,20 @@ class TurnstileCaptchaTokens implements CaptchaTokens {
 
   final OpenTurnstile _open;
 
-  static TurnstileChallenge _invisible(
-    String siteKey,
-    void Function() onTimeout,
-  ) {
-    final turnstile = CloudflareTurnstile.invisible(
-      siteKey: siteKey,
-      onTimeout: onTimeout,
-    );
+  /// Opens challenges on a page at [pageAddress], `AppConfig.webBase`, so
+  /// the Turnstile widget's hostname list names Rounds' own domain and not
+  /// `localhost`, which any app could load. Empty (a dev build with no
+  /// domain) keeps the package's `http://localhost`.
+  static OpenTurnstile _invisible(String pageAddress) => (siteKey, onTimeout) {
+    final turnstile = pageAddress.isEmpty
+        ? CloudflareTurnstile.invisible(siteKey: siteKey, onTimeout: onTimeout)
+        : CloudflareTurnstile.invisible(
+            siteKey: siteKey,
+            baseUrl: pageAddress,
+            onTimeout: onTimeout,
+          );
     return (token: turnstile.getToken, close: turnstile.dispose);
-  }
+  };
 
   @override
   Future<String?> next() async {
