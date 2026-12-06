@@ -44,8 +44,8 @@ class _Update extends ConsumerWidget {
       actionLabel: strings.updateRequiredButton(AppConfig.appName),
       onAction: () => _openStore(context, ref),
       // The board's mark is 96 across; until a picture-size token exists it
-      // takes `avatar-lg`, as the error and empty states' pictures do
-      // (Sprint 0).
+      // takes `avatar-lg` on purpose: Sprint 0's picture-size decision, the
+      // one the error and empty states' pictures follow.
       picture: CirclesMark(
         colors: MarkColors.on(c, c.bg),
         size: AppSizes.avatarLg,
