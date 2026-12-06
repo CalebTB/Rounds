@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
@@ -69,8 +71,10 @@ class ChatThreadView extends StatefulWidget {
   final void Function(ChatTextRow row) onRetry;
 
   /// The reader is about a screen from the oldest row: read the page
-  /// before it, if there is one. Called as often as that holds.
-  final VoidCallback onNearOldest;
+  /// before it, if there is one. Called as often as that holds; false when
+  /// the read failed, and then not again until the reader starts another
+  /// scroll.
+  final Future<bool> Function() onNearOldest;
 
   @override
   State<ChatThreadView> createState() => _ChatThreadViewState();
@@ -87,6 +91,9 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   final _below = <String>{};
   final _anchor = UniqueKey();
 
+  /// Whether an older page failed to read during this scroll.
+  bool _olderHeld = false;
+
   @override
   void initState() {
     super.initState();
@@ -97,7 +104,9 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   void didUpdateWidget(ChatThreadView oldWidget) {
     super.didUpdateWidget(oldWidget);
     final rows = widget.rows;
-    // Rows above the first message already seen are an older page.
+    // Rows above the first message already seen are an older page, shown
+    // as they are; a day or the New line doesn't count as seen, since it
+    // moves up above the page that comes in.
     final firstSeen = rows.indexWhere(
       (row) =>
           row is! ChatDayRow && row is! ChatNewRow && _seen.contains(row.key),
@@ -118,8 +127,10 @@ class _ChatThreadViewState extends State<ChatThreadView> {
     }
     if (fresh.isEmpty) return;
     final atNewest = widget.scroll.atNewest;
-    // Resting at the newest, the two lists become one again.
+    // Resting at the newest, the two lists become one again. The rows that
+    // change lists are built anew, and show as they are: none rises twice.
     if (widget.scroll.restsAtNewest) {
+      _below.forEach(_arrived.remove);
       _below.clear();
     } else {
       _below.addAll(fresh);
@@ -140,9 +151,18 @@ class _ChatThreadViewState extends State<ChatThreadView> {
     }
     final at = {for (var i = 0; i < rows.length; i++) rows[i].key: i};
     int? indexOf(Key key) => key is ValueKey<String> ? at[key.value] : null;
-    return NotificationListener<ScrollMetricsNotification>(
-      onNotification: (note) => _nearOldest(note.metrics, note.depth),
-      child: NotificationListener<ScrollUpdateNotification>(
+    return NotificationListener<ScrollNotification>(
+      onNotification: (note) {
+        // A new scroll may try a failed older page again.
+        if (note is ScrollStartNotification && note.depth == 0) {
+          _olderHeld = false;
+        }
+        if (note is ScrollUpdateNotification) {
+          _nearOldest(note.metrics, note.depth);
+        }
+        return false;
+      },
+      child: NotificationListener<ScrollMetricsNotification>(
         onNotification: (note) => _nearOldest(note.metrics, note.depth),
         child: CustomScrollView(
           controller: widget.scroll,
@@ -190,10 +210,17 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   }
 
   /// Asks for the older page when the reader is within a screen of the
-  /// oldest row.
+  /// oldest row, unless one failed during this scroll: offline, it tries
+  /// once a scroll, not on every frame of it.
   bool _nearOldest(ScrollMetrics metrics, int depth) {
-    if (depth == 0 && metrics.extentAfter < metrics.viewportDimension) {
-      widget.onNearOldest();
+    if (depth == 0 &&
+        !_olderHeld &&
+        metrics.extentAfter < metrics.viewportDimension) {
+      unawaited(
+        widget.onNearOldest().then((read) {
+          if (!read) _olderHeld = true;
+        }),
+      );
     }
     return false;
   }
@@ -206,6 +233,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       key: ValueKey(row.key),
       arrives: _arrived.containsKey(row.key),
       grows: _arrived[row.key] ?? false,
+      onArrived: () => _arrived.remove(row.key),
       child: ContentMargins(
         child: Padding(
           padding: EdgeInsets.only(

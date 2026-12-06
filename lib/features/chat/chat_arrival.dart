@@ -14,19 +14,25 @@ import '../../core/widgets/widgets.dart';
 /// With Reduce Motion on nothing moves or grows: it takes its room at once
 /// and fades in over `durationFast`. Text never changes size; it moves and
 /// is clipped whole. A row that was there when the thread opened, or
-/// [arrives] false, shows as it is. A row that arrived is kept while the
-/// thread scrolls it out of view, so it never rises in twice.
+/// [arrives] false, shows as it is. While it rises it is kept even when
+/// the thread scrolls it out of view; once it has risen it says so
+/// ([onArrived]), so the thread shows it as it is from then on and it
+/// never rises in twice.
 class ChatArrival extends StatefulWidget {
   const ChatArrival({
     super.key,
     required this.arrives,
     required this.grows,
     required this.child,
+    this.onArrived,
   });
 
   final bool arrives;
   final bool grows;
   final Widget child;
+
+  /// Its arrival has finished.
+  final VoidCallback? onArrived;
 
   @override
   State<ChatArrival> createState() => _ChatArrivalState();
@@ -35,7 +41,7 @@ class ChatArrival extends StatefulWidget {
 class _ChatArrivalState extends State<ChatArrival>
     with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   @override
-  bool get wantKeepAlive => widget.arrives;
+  bool get wantKeepAlive => widget.arrives && !_run.isCompleted;
 
   late final AnimationController _run = AnimationController(
     vsync: this,
@@ -69,10 +75,17 @@ class _ChatArrivalState extends State<ChatArrival>
     _started = true;
     _still = ReduceMotion.isOn(context);
     if (widget.arrives) {
-      _run.forward();
+      _run.forward().whenComplete(_arrived);
     } else {
       _run.value = 1;
     }
+  }
+
+  /// Risen: no longer kept out of view, and the thread is told.
+  void _arrived() {
+    if (!mounted) return;
+    updateKeepAlive();
+    widget.onArrived?.call();
   }
 
   @override
