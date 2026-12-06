@@ -150,6 +150,7 @@ Caleb approved 1 to 4 on Dec 5, before the build. Each of the rest is for Caleb 
 19. **`allowBackup="false"` on Android**, as the package asks: a restored backup can't be decrypted. It also stops backing up the other preferences, such as the theme choice.
 20. **Reporting a person twice** while the first report is open is treated as done (23505), not a failure.
 21. **The `clear_old_chats` plan test** now gathers statistics first. It checks that undated events are found through an index, not which index. Asserting `events_cancelled_at_no_end_idx` failed on every fresh database once statistics were gathered, and passed only after autovacuum had run. With real statistics the planner reads `ends_at is null` from the full index, which also holds the nulls.
+22. **The calendar feed on the domain is a redirect** (Caleb, Dec 6). `web/_redirects` sends `/ics/*` to the `ics` function at the Supabase project's address with a 302. Pages can't proxy to another domain. Calendar apps follow the redirect, and the link people subscribe to stays on `roundsapp.net`. A Pages Function that fetches the feed itself would keep one address throughout, but it's more code and may need a change to the Pages project's settings. PR 32.
 
 ## Names added or changed
 
@@ -173,6 +174,7 @@ Caleb approved 1 to 4 on Dec 5, before the build. Each of the rest is for Caleb 
 - **The Turnstile page's hostname.** The widget's allowed hostnames must include `roundsapp.net`, or every token fails and sends go without one, which Auth refuses once CAPTCHA is on.
 - **Android's release manifest has no INTERNET permission of its own.** Plugins add it, and Supabase already works in release, but it's worth confirming once Android is back.
 - **The cold-start local-stack test** still has its two older failures, from the gate's `notify` field added in Sprint 6. The session checks inside it pass.
+- **The calendar feed through the domain was broken from Sprint 13 until PR 32.** With `WEB_BASE` set, Settings hands out `https://roundsapp.net/ics/<token>.ics`. `web/_redirects` forwarded only `/join/*`, so Pages answered its own 404 and iOS Calendar reported the subscription as failed. Caleb found it on his iPhone on Dec 6. The function was fine at its Supabase address, and all 10 live tokens have the 48-hex shape, so the 404 change didn't cause it. PR 32 adds the redirect (decision 22), and it was checked on that PR's Pages preview. Subscribing again on the phone waits for the merge.
 - **`ics` runs on Node here.** Deno isn't installed, so its tests ran under Node with type stripping. CI or a machine with Deno should run `deno test` in `supabase/functions/ics`.
 
 ## Done-when checks
@@ -182,11 +184,11 @@ From the Sprint 14.5 entry in `docs/plan/sprint-plan.md`. Tests ran on Dec 6. Th
 | Done when | Tests | Simulator / local stack | Real phone / live |
 | --- | --- | --- | --- |
 | Database tests prove each kind of write is refused past its limit, a sixth photo in one folder is refused, and wrong codes from one address are refused across several accounts | Passed: `rate_limits_test.sql`, `photo_folder_cap_test.sql`, `join_group_address_limit_test.sql` | n/a | n/a |
-| A test proves the calendar feed answers 404 to a malformed token without asking the database | Passed: `handler_test.ts` "a malformed token answers 404 without asking the store", 10 of 10, run under Node | n/a | Not run (the function isn't deployed) |
+| A test proves the calendar feed answers 404 to a malformed token without asking the database | Passed: `handler_test.ts` "a malformed token answers 404 without asking the store", 10 of 10, run under Node | n/a | Partly, Dec 6: `ics` version 2 was deployed after PR 30 merged, and live answers 404 to a malformed token. The old code also answered 404 to an unknown token, so the deploy date is the evidence. Through `roundsapp.net` the feed waits for PR 32 |
 | A thread of 1,500 messages opens on the newest, scrolling up loads the rest, and none is dropped | Passed: `chat_paging_test.dart` (shared timestamps across every page seam) and `chat_thread_scroll_test.dart` | Not run | Not run |
-| After updating from Sprint 14's build, a signed-in person stays signed in, and no session is left in the app's preferences | Passed: `secure_session_storage_test.dart` (the carry-over, reinstall, a normal launch, a failed copy) | Partly: after sign-in, the preferences held only `session_store_ready` and the PKCE verifier, and a cold restart stayed signed in. A reinstall opened signed out. An update over a signed-in Sprint 14 build was not run | Not run |
+| After updating from Sprint 14's build, a signed-in person stays signed in, and no session is left in the app's preferences | Passed: `secure_session_storage_test.dart` (the carry-over, reinstall, a normal launch, a failed copy) | Partly: after sign-in, the preferences held only `session_store_ready` and the PKCE verifier, and a cold restart stayed signed in. A reinstall opened signed out. An update over a signed-in Sprint 14 build was not run | Partly, Dec 6, Caleb's iPhone: the Sprint 14.5 build was installed in place over the Sprint 14 build (`devicectl`), and Caleb reported it signed in fine. Whether it opened still signed in or was signed in again is to be confirmed. A reinstall asked to sign in again (phone step 2, passed) |
 | With CAPTCHA on, an email sign-in without a token is refused, and the app still signs in | Passed: `email_code_auth_test.dart` and the sign-in screen tests (the token passed through, fresh on each send) | Passed on the local stack with CAPTCHA on (Cloudflare's test secret and site key): a send without a token was refused, and the app's send, then its code, signed in | Partly, Dec 6: Caleb switched CAPTCHA on live (Turnstile), and a send and a password sign-in with no token were both refused with `captcha_failed`. On Caleb's iPhone the Sprint 14.5 build (profile, live settings, the real site key) signed in fine; which sign-in path that was is still to be confirmed. |
-| The live Site URL, leaked-password protection and minimum length are set | n/a | n/a | Not done: Caleb's dashboard steps |
+| The live Site URL, leaked-password protection and minimum length are set | n/a | n/a | Not confirmed: Caleb's Auth settings. They can't be read from here |
 | The access audit, the database tests, the Flutter tests and the build checks are clean | See Checks | | |
 
 ## Checks, Dec 6
@@ -205,25 +207,32 @@ From the Sprint 14.5 entry in `docs/plan/sprint-plan.md`. Tests ran on Dec 6. Th
 
   All four are fixed (`fa4d2fd`), with a test for the replay and one for the retry. The re-check was clean.
 
-## Dashboard steps, in order (Caleb's)
+## Dashboard steps (Caleb's)
 
-1. Merge PR 30.
-2. In Supabase Auth:
-   - set the Site URL to `https://roundsapp.net`;
-   - turn on leaked-password protection;
-   - set the minimum password length to 8.
-3. Push the migration: `supabase db push --remote --dry-run`, then without `--dry-run`. Then deploy `ics`.
-4. Make a Turnstile widget in Cloudflare for `roundsapp.net`, invisible:
-   - its site key goes into builds as `TURNSTILE_SITE_KEY`;
-   - its secret goes into Supabase's CAPTCHA setting, with CAPTCHA left off.
-5. Ship that build to friends, and wait until they've updated.
-6. Only then switch CAPTCHA on (Turnstile), and lower the sign-in rate limit.
+| Step | State, Dec 6 |
+| --- | --- |
+| Merge PR 30 | Done, 07:03 UTC |
+| Push the migration | Done: `20261206060533_hardening` is on live (`supabase migration list --remote`) |
+| Deploy `ics` | Done: version 2 |
+| A Turnstile widget for `roundsapp.net`, invisible | Done. The site key is in `.env.live.json` as `TURNSTILE_SITE_KEY`, and builds made with it pass the challenge |
+| CAPTCHA on, with the widget's secret | Done, ahead of shipping a build. No friend has a build yet, so nothing broke (Caleb). Live refuses a sign-in with no token |
+| Supabase Auth: Site URL `https://roundsapp.net`, a minimum password length of 8, leaked-password protection if the plan has it | Not confirmed |
+| Lower the sign-in rate limit | Not confirmed |
+| Merge PR 32, the feed redirect | Open |
+
+From now on, every build given to friends needs `TURNSTILE_SITE_KEY`, or it can't sign in.
 
 ## Where the next sprint picks up
 
 Sprint 15 · Release.
 
-1. **Sprint 14.5 on an iPhone,** with the dashboard steps above: an update over the Sprint 14 build, a long chat, sign-in before and after CAPTCHA (`docs/sprints/sprint-14.5-phone-steps.md`). Plus Sprint 14's phone steps.
+1. **The rest of Sprint 14.5 on an iPhone** (`docs/sprints/sprint-14.5-phone-steps.md`):
+   - confirm the update kept you signed in (step 1);
+   - a long chat (3) and an old copy gone (4);
+   - email, Apple and reviewer sign-in with CAPTCHA on (6);
+   - normal use under the limits (7), including subscribing to the calendar feed once PR 32 is merged.
+
+   Plus Sprint 14's phone steps.
 2. **The two launch screens,** No connection and Update required (`MvpSysOffline`, `MvpSysUpdate`). They check, in this order, connection, then version (`app_config`'s oldest supported version), then sign-in.
 3. **Store listings and the rest of the hardening pass:**
    - screenshots in light and dark;
