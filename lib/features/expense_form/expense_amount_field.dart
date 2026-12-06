@@ -28,23 +28,17 @@ class ExpenseAmountField extends StatefulWidget {
     super.key,
     required this.controller,
     required this.maxCents,
-    this.focusNode,
-    this.enabled = true,
   });
 
   final TextEditingController controller;
   final int? Function() maxCents;
-  final FocusNode? focusNode;
-  final bool enabled;
 
   @override
   State<ExpenseAmountField> createState() => _ExpenseAmountFieldState();
 }
 
 class _ExpenseAmountFieldState extends State<ExpenseAmountField> {
-  FocusNode? _ownFocus;
-
-  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode());
+  final FocusNode _focus = FocusNode();
 
   late final _formatter = ExpenseAmount.formatter(maxCents: widget.maxCents);
 
@@ -59,7 +53,7 @@ class _ExpenseAmountFieldState extends State<ExpenseAmountField> {
   void dispose() {
     widget.controller.removeListener(_changed);
     _focus.removeListener(_changed);
-    _ownFocus?.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -115,7 +109,6 @@ class _ExpenseAmountFieldState extends State<ExpenseAmountField> {
           child: TextField(
             controller: widget.controller,
             focusNode: _focus,
-            enabled: widget.enabled,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: TextInputAction.done,
             autocorrect: false,

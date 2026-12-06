@@ -13,7 +13,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - Motion 26 · Quick load-in: a plum logo card in the app switcher, and on coming back after a minute or more the overlap opens onto the screen you left. Under a minute, or after a push or a link, it's the fast crossfade;
     - Reduce Motion's crossfade for all three.
 
-    Seen in the simulator, in dark, on Dec 5. The old Motion 2 code was removed through `/prune` after Caleb's yes.
+    Seen in the simulator, in dark, on Dec 5. `/prune` then removed, with Caleb's yes, the old Motion 2 code, the mail-app opener left from Sprint 13, ten unread strings, two `.gitkeep` files and two unused options on the amount field.
 
     `docs/sprints/sprint-14.md` has both parts: dark (decisions 1 to 12) and the launch (13 to 21; Caleb approved 13 to 16 before the build). The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
 - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
@@ -22,7 +22,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
   - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 13 (`20261204215400_finish_getting_in.sql` and `20261205180701_sole_owner_delete_account.sql`, confirmed with `supabase migration list --remote` on Dec 5), `ics` version 1 and `send-push` version 4. Sprint 14 adds none.
 - **Current sprint:** Sprint 14, waiting on Caleb. Its last checks, Dec 5:
-  - **Flutter:** 5,007 passed, 25 skipped (the local-stack ones), with the launch.
+  - **Flutter:** 5,000 passed, 25 skipped (the local-stack ones), with the launch and `/prune`.
   - **Checks:** `check_all.py` (names, references, Dart rules, release guards, push words), `flutter analyze` and `selftest.py` (85 of 85) clean.
   - **Database:** no change this sprint; not run.
   - **Design checks:** six reviews covered every board and the shared components for dark, and one checked the launch against its three boards; no must-fix, and the should-fixes are made.
@@ -80,7 +80,7 @@ From Sprint 11 (each is in `docs/sprints/sprint-11.md`):
 - **Decisions 10 to 37** were made while building, each to keep or change. The ones most worth a look: 25 (Delete account stops before anything is removed if the photo can't be deleted), 33 ("Make a new link" inline, its tap area the words alone), 24 (the owner's sheet words, no board), 11 (what the feed holds: no open polls, the last 90 days, a timed event two hours long).
 - **The `web/` drafts** need Caleb's read, the help address and a date before they're hosted.
 - **The other ask-first sheets** (member, manage, chat, cancel) could move onto `showAppConfirmSheet` (decision 29), which settles Sprint 9's "one shared ask-first sheet?" for the new ones only.
-- **`/prune` candidates from Sprint 11:** the strings `accountSheetTitle`, `accountSheetNote`, `accountSignOut`, `accountCancel` and `accountSignOutFailed`.
+- **`/prune` candidates from Sprint 11:** removed in Sprint 14.
 - **Deno in CI:** `ics` adds 34 tests that never run here or in CI.
 
 Settled by Sprint 11: Sprint 10's "no way to add pay links after Not now" (Edit profile has them), Sprint 6's "Not now is final until Settings" (Turn on asks the phone if it was never asked, decision 9), and Sprint 4's "real accounts can't sign out" (Settings has Sign out).
@@ -96,7 +96,7 @@ From Sprint 10 (each is in `docs/sprints/sprint-10.md`):
 - **The Events tab's Past list money line** (`MvpEventsPast`: "You owe $18", "all settled") isn't in the entry, so it isn't built. Add it?
 - **The host's More menu scrolls** at the largest text on the smallest phone, with four tiles. Fine?
 - **Shared names:** the offline banner's cap reuses `chatNoticesMaxShare`, and someone who left reads `santaSomeoneWhoLeft`. Rename them to general names (`/change-name`)?
-- **`/prune` candidates from Sprint 10:** `ExpenseAmountField`'s `focusNode` and `enabled`, and the string `moneyTabNudgeSettled`.
+- **`/prune` candidates from Sprint 10:** removed in Sprint 14.
 - **Deno in CI** matters more again: `send-push` changed twice this sprint and has never run.
 
 From Sprint 9 (each is in `docs/sprints/sprint-9.md`):
@@ -176,11 +176,7 @@ Carried from Sprint 0:
 
 - **Picture-size tokens** for the empty-state picture (96) and the error picture (120×80). Until they reach `tokens.json`, both use `avatarLg` (64).
 - **The sheet's grabber is 36×4** (the boards draw 36×5, which isn't a token), and its 44 pt close button makes the header 44 tall where the boards draw 36.
-- **`/prune` candidates:**
-  - icons no screen uses yet: bell, more, and Money's pair (Sprint 1 used plus and share);
-  - the two `.gitkeep` files in `lib/core/`;
-  - `AppButton.disabledKeepsTone`, unused now that Home's Start can be tapped (Sprint 2);
-  - Sprint 0's placeholder lines `homeEmptyTitle`, `homeEmptyMessage`, `crewEmptyTitle` and `crewEmptyMessage`, now unused.
+- **`/prune` candidates:** settled in Sprint 14. The `.gitkeep` files and the placeholder lines are removed. Every icon is used except the mail icon, which went too. `AppButton.disabledKeepsTone` is used again.
 
 ## Decisions not yet in the plan
 

@@ -322,12 +322,6 @@ abstract class AppLocalizations {
   /// **'{name} owes you {amount}'**
   String moneyTabRowOwesYou(String name, String amount);
 
-  /// The toast when the server refused a balance nudge because the person owes you nothing any more (RD017): the list is read again. No board words it.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} doesn’t owe you anything now'**
-  String moneyTabNudgeSettled(String name);
-
   /// Money tab: an Activity row's second line, the cost's event and its whole amount (MvpMoney: “Friendsgiving · $96”).
   ///
   /// In en, this message translates to:
@@ -1353,18 +1347,6 @@ abstract class AppLocalizations {
   /// **'Not now'**
   String get payLinksSheetNotNow;
 
-  /// Home's empty state until Sprint 1 fills it.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get homeEmptyTitle;
-
-  /// Home's empty state, under the title.
-  ///
-  /// In en, this message translates to:
-  /// **'Your group and its next event will show up here.'**
-  String get homeEmptyMessage;
-
   /// The Events tab with no upcoming event: the empty state's heading (MvpEventsEmpty). Home shows the same once every event is over (Sprint 2, decision 9).
   ///
   /// In en, this message translates to:
@@ -1376,18 +1358,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start something and everyone in {groupName} gets the invite.'**
   String eventsEmptyMessage(String groupName);
-
-  /// The Crew tab's empty state until Sprint 1.
-  ///
-  /// In en, this message translates to:
-  /// **'No crew yet'**
-  String get crewEmptyTitle;
-
-  /// The Crew tab's empty state, under the title.
-  ///
-  /// In en, this message translates to:
-  /// **'Your group and everyone in it will show up here.'**
-  String get crewEmptyMessage;
 
   /// Development builds only: the large title of the test-person list.
   ///
@@ -1407,41 +1377,11 @@ abstract class AppLocalizations {
   /// **'Couldn’t sign in as {name}. Check that Supabase is running.'**
   String signInAsFailed(String name);
 
-  /// Development builds only: the sheet from the avatar in the top bar, as on the Settings sign-out board.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign out?'**
-  String get accountSheetTitle;
-
-  /// Development builds only: the line under the sheet's title.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing is deleted. You’ll go back to the Sign in as list.'**
-  String get accountSheetNote;
-
-  /// The button that signs out.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign out'**
-  String get accountSignOut;
-
   /// What tapping your avatar in a tab's top bar does, for screen readers (Sprint 11: opens Your profile).
   ///
   /// In en, this message translates to:
   /// **'Opens your profile'**
   String get accountButtonHint;
-
-  /// The button that closes the sign-out sheet without signing out.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get accountCancel;
-
-  /// The toast when signing out fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t sign out. You’re still signed in.'**
-  String get accountSignOutFailed;
 
   /// Screen reader label of the bare back chevron on a setup step, when the screen it returns to has no name.
   ///
@@ -3748,18 +3688,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That code didn’t match. Check the email and try again.'**
   String get codeWrong;
-
-  /// Check your email: the button that opens the phone's mail app (MvpCode).
-  ///
-  /// In en, this message translates to:
-  /// **'Open mail app'**
-  String get codeOpenMailApp;
-
-  /// Check your email: the problem toast when the phone has no mail app Open mail app can open. Retry tries again. No board draws it. Wording not yet approved.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t open a mail app. Open your email from the home screen.'**
-  String get codeOpenMailAppFailed;
 
   /// Check your email: the quiet button that goes back to the email (MvpCode).
   ///

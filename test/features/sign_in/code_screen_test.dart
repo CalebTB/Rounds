@@ -40,6 +40,11 @@ String noteText(WidgetTester tester) => tester
 String typedCode(WidgetTester tester) =>
     tester.widget<TextField>(codeField).controller!.text;
 
+/// The words of Check your email's old Open mail app button, removed in
+/// Sprint 13 (decision 26) and its string pruned in Sprint 14: the screen
+/// must never show it.
+const _openMailApp = 'Open mail app';
+
 void main() {
   testWidgets('it names the address in body-strong, takes the code with the '
       'keyboard up, and counts down to a new one (MvpCode)', (tester) async {
@@ -68,7 +73,7 @@ void main() {
     expect(field.focusNode!.hasFocus, isTrue);
     expect(find.text(helperWith('1:00')), findsOneWidget);
     // No Open mail app (decision 26).
-    expect(button(strings.codeOpenMailApp), findsNothing);
+    expect(button(_openMailApp), findsNothing);
     expect(button(strings.codeUseDifferentEmail), findsOneWidget);
     expect(find.text(strings.codeSendNew), findsNothing);
 
@@ -124,7 +129,7 @@ void main() {
     expect(statusOf(tester), CodeEntryStatus.wrong);
     expect(find.text(strings.codeWrong), findsOneWidget);
     expect(find.byType(CodeScreen), findsOneWidget);
-    expect(button(strings.codeOpenMailApp), findsNothing);
+    expect(button(_openMailApp), findsNothing);
     final sendNew = buttonWidget(tester, strings.codeSendNew);
     expect(sendNew.tone, AppButtonTone.secondary);
     expect(sendNew.size, AppButtonSize.large);
@@ -136,7 +141,7 @@ void main() {
     expect(typedCode(tester), '4');
     expect(find.text(strings.codeWrong), findsNothing);
     // No Open mail app (decision 26).
-    expect(button(strings.codeOpenMailApp), findsNothing);
+    expect(button(_openMailApp), findsNothing);
   });
 
   testWidgets('a wrong code inside the resend minute counts down on Send a '
@@ -183,7 +188,7 @@ void main() {
     expect(tester.widget<TextField>(codeField).enabled, isFalse);
     final sendNew = buttonWidget(tester, strings.codeSendNew);
     expect(sendNew.tone, AppButtonTone.primary);
-    expect(button(strings.codeOpenMailApp), findsNothing);
+    expect(button(_openMailApp), findsNothing);
 
     await tester.tap(button(strings.codeSendNew));
     await tester.pumpAndSettle();
@@ -205,7 +210,7 @@ void main() {
     final sendNew = buttonWidget(tester, strings.codeSendNew);
     expect(sendNew.size, AppButtonSize.medium);
     // No Open mail app (decision 26).
-    expect(button(strings.codeOpenMailApp), findsNothing);
+    expect(button(_openMailApp), findsNothing);
 
     world.emailSignIn.hold = Completer<void>();
     await tester.tap(button(strings.codeSendNew));

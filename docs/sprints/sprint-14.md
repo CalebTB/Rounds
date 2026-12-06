@@ -73,6 +73,20 @@ Built from "Builds, the launch" in the revised Sprint 14 entry (plan revision 50
   - `LaunchAmounts.circlesApart`, `circlesFrom` and `returnMark`.
 
   The board `design/motion/MotionReturn.dc.html` and its index row are for Caleb to retire on the canvas; `design/` is read-only here. Flutter after the removal: 5,007 passed, 25 skipped.
+- **The rest of `/prune`, Dec 5:** a scan of the whole app found four more groups nothing used, and Caleb said to remove all four.
+  - **The mail-app opener**, left from Check your email's Open mail app button, which Sprint 13 removed (decision 26 there):
+    - `lib/core/mail/` (`MailAppOpener`, `PhoneMailAppOpener`, `mailAppOpenerProvider`);
+    - Android's `rounds/mail_app` handler in `MainActivity.kt`;
+    - the test fake, the test and the harness's `mail` option;
+    - the strings `codeOpenMailApp` and `codeOpenMailAppFailed`;
+    - the `mail` icon and `assets/icons/mail.svg`.
+
+    Check your email's test still proves the button never shows, by its old words.
+  - **Ten strings no code read:** `homeEmptyTitle`, `homeEmptyMessage`, `crewEmptyTitle` and `crewEmptyMessage` (Sprint 0); `accountSheetTitle`, `accountSheetNote`, `accountSignOut`, `accountCancel` and `accountSignOutFailed` (Sprint 11); `moneyTabNudgeSettled` (Sprint 10).
+  - **The `.gitkeep` files** in `lib/core/auth/` and `lib/core/widgets/`.
+  - **`ExpenseAmountField`'s `focusNode` and `enabled`**, which nothing passed.
+
+  After both removals: 5,000 passed, 25 skipped (the seven mail-opener tests went with it). Analyze, `check_all.py` and `selftest.py` clean.
 - **Android's app switcher card** waits with Android.
 - **Android's own date and time pickers** weren't checked by eye. Android is on hold. They take their colours from the Material theme, which now has the dark values.
 

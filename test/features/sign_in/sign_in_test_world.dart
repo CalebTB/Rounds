@@ -14,7 +14,6 @@ import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_email_code_sign_in.dart';
 import '../../support/fake_incoming_links.dart';
-import '../../support/fake_mail_app_opener.dart';
 import '../../support/fake_profile_repository.dart';
 
 /// Sam's address, as a friend would type it.
@@ -52,7 +51,6 @@ class SignInWorld {
   final TestPerson person;
   final auth = FakeAuth.signedOut();
   final clock = FakeClock(testToday);
-  final mail = FakeMailAppOpener();
 
   /// The links that open the app: [firstLink] started it, if given.
   final FakeIncomingLinks links;
@@ -73,7 +71,6 @@ class SignInWorld {
     auth: auth,
     emailSignIn: emailSignIn,
     appleSignIn: apple,
-    mail: mail,
     profiles: profiles,
     crew: crew,
     clock: clock,

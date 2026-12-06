@@ -16,7 +16,6 @@ import 'package:rounds/core/calendar/calendar_providers.dart';
 import 'package:rounds/core/links/incoming_links.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/maps/maps_providers.dart';
-import 'package:rounds/core/mail/mail_providers.dart';
 import 'package:rounds/core/photos/person_photo_providers.dart';
 import 'package:rounds/core/photos/photo_providers.dart';
 import 'package:rounds/core/photos/profile_photo_store.dart';
@@ -61,7 +60,6 @@ import 'fake_calendar_feed_repository.dart';
 import 'fake_calendar_subscriber.dart';
 import 'fake_link_opener.dart';
 import 'fake_maps_opener.dart';
-import 'fake_mail_app_opener.dart';
 import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
@@ -147,9 +145,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
 /// (`FakeYouRepository`, everyone as the default crew has them; Sprint
 /// 11). The sign-in screens send and check codes through
-/// [emailSignIn] (`FakeEmailCodeSignIn`), sign in with Apple through
-/// [appleSignIn] (`FakeAppleSignIn`), and open the mail app through
-/// [mail]. With [signInAsOffered] false the app is as a release build
+/// [emailSignIn] (`FakeEmailCodeSignIn`) and sign in with Apple through
+/// [appleSignIn] (`FakeAppleSignIn`). With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
 /// the app config's.
 ///
@@ -177,7 +174,6 @@ Future<void> pumpApp(
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
   FakeAppleSignIn? appleSignIn,
-  FakeMailAppOpener? mail,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
@@ -233,7 +229,6 @@ Future<void> pumpApp(
       signInAs: signInAs,
       emailSignIn: emailSignIn,
       appleSignIn: appleSignIn,
-      mail: mail,
       signInAsOffered: signInAsOffered,
       signInMethods: signInMethods,
       profiles: profiles,
@@ -307,7 +302,6 @@ Widget appOnFakes({
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
   FakeAppleSignIn? appleSignIn,
-  FakeMailAppOpener? mail,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
@@ -378,7 +372,6 @@ Widget appOnFakes({
         emailSignIn ?? FakeEmailCodeSignIn(),
       ),
       appleSignInProvider.overrideWithValue(appleSignIn ?? FakeAppleSignIn()),
-      mailAppOpenerProvider.overrideWithValue(mail ?? FakeMailAppOpener()),
       if (signInMethods != null)
         signInMethodsProvider.overrideWithValue(signInMethods),
       profileRepositoryProvider.overrideWithValue(
