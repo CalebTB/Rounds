@@ -91,9 +91,9 @@ Added on Dec 6, after the release review (Caleb: "Yes, build them"):
     - The link is `on-plum`, underlined, because the board's `text` colour would vanish on plum.
     - It arrives with Motion 1's buttons.
     - The invite sheet now uses the same shared `TermsLine`.
+19. **Retrying a deletion after a failed photo delete** shows Apple's sheet a second time, since the token is already revoked by then. It's harmless; the review noted it as a should-fix and it was left.
 20. **The help address is `help@roundsapp.net`** (Caleb, Dec 6), a Google Workspace inbox. It's in `AppConfig.helpEmail`, so Settings shows Help and contact, and on both web pages. The terms page's date and its wording changes still wait on Caleb.
 21. **The iPhone app icon** was still Flutter's default. It's now drawn from the Logos README's geometry: a plum square, a white and a coral circle, a plum lens, and the mark at five sevenths of the width, with no transparency. Every size in the asset catalog is drawn the same way. The design files' `rounds-app-icon.svg` isn't in the repo; only the README is. Android's icons are still the default, held with Android.
-19. **Retrying a deletion after a failed photo delete** shows Apple's sheet a second time, since the token is already revoked by then. It's harmless; the review noted it as a should-fix and it was left.
 
 ## Names added or changed
 
