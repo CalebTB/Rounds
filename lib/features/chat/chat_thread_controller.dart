@@ -116,11 +116,12 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   Future<void> refresh() => _show();
 
   /// Reads the page before the oldest message showing, when there may be
-  /// one, and puts it in front; one read at a time. When it fails, what
-  /// shows stays, and the next scroll up tries again.
-  Future<void> loadOlder() async {
+  /// one, and puts it in front; one read at a time. False when the read
+  /// failed: what shows stays, and the thread tries again on the reader's
+  /// next scroll. True otherwise, as when there was nothing to read.
+  Future<bool> loadOlder() async {
     final oldest = state.thread?.messages.firstOrNull;
-    if (!_opened || !_hasOlder || _loadingOlder || oldest == null) return;
+    if (!_opened || !_hasOlder || _loadingOlder || oldest == null) return true;
     _loadingOlder = true;
     try {
       final older = await ref
@@ -129,7 +130,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       final thread = state.thread;
       // A read of the newest page since may have started the thread over.
       if (!ref.mounted || thread?.messages.firstOrNull?.id != oldest.id) {
-        return;
+        return true;
       }
       if (older.length < chatPageSize) _hasOlder = false;
       state = ChatThreadState(
@@ -137,8 +138,9 @@ class ChatThreadController extends Notifier<ChatThreadState> {
           messages: prependOlderPage(older, thread.messages),
         ),
       );
+      return true;
     } on ChatFailure {
-      return;
+      return false;
     } finally {
       _loadingOlder = false;
     }
