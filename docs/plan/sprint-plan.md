@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 50, copied Dec 5, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 53, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -698,6 +698,35 @@ Each has my default built into the plan above, so tell me which to change.
 - [ ] The 12 Android testers for Google's closed test. Default: friends first, then anyone you know with an Android phone, signed up by Jan 11.
 - [ ] The week of Dec 21. Default: one sprint, like every other week. Say so if you'd rather skip it and slide the rest a week.
 - [ ] Sprints 0 to 4 still read Not started in the tracker further up. Say the word and I'll mark them Done.
+
+## v2 · After version 1 is out
+
+**Where version 1 stands on Dec 6, 2026:** Sprints 0 to 15 are built and merged, and the build is on its way to App Review, for iPhone only. Sprints 6 to 14.5 still wait on their phone steps. Marking each sprint done is yours.
+
+v2 is one release. Its order was set on Dec 6: first what lets more people in, then what makes it Rounds, then what makes it nicer to use. The reasons are in the Vision & Roadmap.
+
+**How v2 is built**
+
+- Sprint branches are cut from `dev` and merge into `dev`. `main` is the release branch: a merge into it is a new build for users.
+- v2 reaches `main` in one pull request from `dev`, once every sprint below has passed its phone steps.
+- A fix for the live app doesn't wait for v2. It goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`.
+- A sprint's full entry (screens, builds, tables, motions, Not yet, Done when) is written when its screens are Final in the V2 Screen Plan.
+
+| Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
+| --- | --- | --- | --- |
+| 16 | Android. Runs alongside 17 and 18 | None new | Yes. It needs the Firebase Android app ID, an Android phone and Google's closed test |
+| 17 | Multiple groups | Set 1 | Yes. The screens are approved |
+| 18 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages are not yet |
+| 19 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
+| 20 | Traditions | Set 3 | Drawn, waiting on approval |
+| 21 | Rotation and fairness | Set 4 | Not drawn |
+| 22 | Money in the event | Set 5 | Not drawn |
+| 23 | Nudges | Set 6 | Not drawn |
+| 24 | Birthday autopilot | Set 7 | Not drawn |
+| 25 | Supporting tools: carpools and circles | Set 8 | Not drawn |
+| 26 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 25 |
+
+**Carried over from version 1,** to fit in along the way: the longer invite code (8 characters, once the Join board is redrawn) and an email to you when someone files a report. Anything friends ask for after the App Store release is added here.
 
 ## How every sprint runs
 
