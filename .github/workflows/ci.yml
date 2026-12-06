@@ -11,6 +11,13 @@ on:
 # runs only the docs tests. No concurrency group either, since one would
 # still drop a run left waiting behind a newer one.
 
+# Where the two heavy jobs run (trial from Dec 6). With the repository
+# variable TEST_RUNNER set to self-hosted they run on the Mac mini, which
+# uses no GitHub minutes. Delete the variable and they run on GitHub's
+# machines again, with no change to this file. The two small jobs always
+# run on GitHub's machines, so every push gets an answer even when the mini
+# is off.
+
 # Jobs can read the repository and nothing else, unless a job asks for more.
 permissions:
   contents: read
@@ -92,56 +99,60 @@ jobs:
           GITLEAKS_ENABLE_COMMENTS: "false"
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
 
-  # The Flutter tests are split eight ways, one runner each, so a run takes
-  # about an eighth of the time (Caleb, Nov 29: the full suite had grown to
-  # half an hour on one machine; Dec 1: four parts had grown to 12 minutes
-  # each, of which under a minute is setting up). The parts are balanced by
-  # each file's time in scripts/test_times.json, not by file count
-  # (scripts/test_shards.py), and each part uploads its files' times as
-  # "test times part N", to refresh that file with. Analyze and the
-  # docs-only tests run once, on the first part. A part that fails doesn't
-  # stop the others.
+  # The Flutter tests are split eight ways on GitHub's machines, one runner
+  # each, so a run takes about an eighth of the time (Caleb, Nov 29: the
+  # full suite had grown to half an hour on one machine; Dec 1: four parts
+  # had grown to 12 minutes each, of which under a minute is setting up).
+  # On the mini they run as one part: it has one runner, so eight parts
+  # would only queue and repeat the setup, and `flutter test` already uses
+  # all its cores. The parts are balanced by each file's time in
+  # scripts/test_times.json, not by file count (scripts/test_shards.py), and
+  # each part uploads its files' times as "test times part N", to refresh
+  # that file with. Analyze and the docs-only tests run once, on the first
+  # part. A part that fails doesn't stop the others.
   flutter:
-    name: Analyze and test (part ${{ matrix.part }} of 8)
+    name: Analyze and test (part ${{ matrix.part }} of ${{ strategy.job-total }})
     needs: changes
-    runs-on: ubuntu-latest
-    # A part takes a few minutes. A test that hangs in native code can't be
-    # stopped by dart_test.yaml's 2-minute limit, so the job stops itself.
-    timeout-minutes: 15
+    runs-on: ${{ vars.TEST_RUNNER || 'ubuntu-latest' }}
+    # A part takes a few minutes; the single part on the mini, about as
+    # long. A test that hangs in native code can't be stopped by
+    # dart_test.yaml's 2-minute limit, so the job stops itself.
+    timeout-minutes: ${{ vars.TEST_RUNNER == 'self-hosted' && 30 || 15 }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { part: 1, shard: 0 }
-          - { part: 2, shard: 1 }
-          - { part: 3, shard: 2 }
-          - { part: 4, shard: 3 }
-          - { part: 5, shard: 4 }
-          - { part: 6, shard: 5 }
-          - { part: 7, shard: 6 }
-          - { part: 8, shard: 7 }
+        part: ${{ fromJSON(vars.TEST_RUNNER == 'self-hosted' && '[1]' || '[1, 2, 3, 4, 5, 6, 7, 8]') }}
     steps:
       - uses: actions/checkout@v7
       - id: has
         run: echo "app=$([ -f pubspec.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       # On a docs-only push only the first part has tests to run, so the
-      # other seven skip the Flutter install.
+      # other seven skip the Flutter install. On the mini, Flutter stays on
+      # disk between runs, so nothing is cached there. This step needs `jq`,
+      # which macOS has.
       - if: steps.has.outputs.app == 'true' && (needs.changes.outputs.code == 'true' || matrix.part == 1)
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
+          cache: ${{ runner.environment == 'github-hosted' }}
       - if: steps.has.outputs.app == 'true' && (needs.changes.outputs.code == 'true' || matrix.part == 1)
         run: flutter pub get
       - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' && matrix.part == 1
         run: flutter analyze
-      # The 8 here and the matrix's eight parts must agree.
+      # The number of parts comes from the matrix. A loop, not mapfile, since
+      # the mini's bash is 3.2.
       - name: Test this part's files, timing each
-        if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
+        if: ${{ !cancelled() && steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' }}
         shell: bash
+        env:
+          PARTS: ${{ strategy.job-total }}
+          PART: ${{ strategy.job-index }}
         run: |
           mkdir -p build
-          mapfile -t files < <(python3 scripts/test_shards.py pick --parts 8 --part ${{ matrix.shard }})
+          files=()
+          while IFS= read -r file; do
+            files+=("$file")
+          done < <(python3 scripts/test_shards.py pick --parts "$PARTS" --part "$PART")
           flutter test --file-reporter json:build/test-times.json "${files[@]}"
       - name: Upload this part's test times
         if: ${{ !cancelled() && steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' }}
@@ -189,7 +200,7 @@ jobs:
     name: Migrations and access tests
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.TEST_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -199,6 +210,31 @@ jobs:
         uses: supabase/setup-cli@v3
         with:
           version: latest
+      # The mini may also run Supabase for day-to-day work. Unlike one of
+      # GitHub's machines it isn't thrown away after the job, so this run
+      # gets its own project name ("-ci" on the end) and its own ports
+      # (553xx in place of 543xx). Without that it would reset, and then
+      # stop, the copy being developed against. Only this run's checkout is
+      # edited; the next checkout puts the file back.
+      - name: Keep this run's Supabase apart from any other on the machine
+        if: steps.has.outputs.db == 'true'
+        run: |
+          perl -pi -e '
+            if (!$named && !m{^\s*\#} && s/^(\s*project_id\s*=\s*")([^"]+)"/$1$2-ci"/) { $named = 1 }
+            s/^(\s*(?:\#\s*)?\w*port\s*=\s*)543(\d\d)\b/${1}553$2/;
+            s/^(\s*inspector_port\s*=\s*)8083\b/${1}9083/;
+          ' supabase/config.toml
+          grep -nE 'project_id|port *= *[0-9]' supabase/config.toml
+      - name: Docker is running
+        if: steps.has.outputs.db == 'true'
+        run: |
+          if ! docker info > /dev/null 2>&1; then
+            echo "::error title=Docker is not running::Open Docker Desktop on this machine, then re-run this job."
+            exit 1
+          fi
+      - name: Clear out anything an interrupted run left behind
+        if: steps.has.outputs.db == 'true'
+        run: supabase stop --no-backup || true
       - if: steps.has.outputs.db == 'true'
         # The database tests don't need the Edge runtime that send-push runs
         # on (Sprint 6), so its image isn't pulled here.
@@ -219,3 +255,6 @@ jobs:
       - name: Security advisors
         if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
         run: supabase db advisors --type security --fail-on error
+      - name: Stop this run's Supabase and delete its data
+        if: ${{ always() && steps.has.outputs.db == 'true' }}
+        run: supabase stop --no-backup || true
