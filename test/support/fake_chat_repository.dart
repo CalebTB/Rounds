@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/features/chat/chat_message.dart';
+import 'package:rounds/features/chat/chat_pages.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
 import 'package:rounds/features/chat/chat_summary.dart';
 
@@ -157,12 +158,29 @@ class FakeChatRepository implements ChatRepository {
   /// Fires [changes] for every listener, as Realtime does for a delete.
   void announceDelete() => _announced.add(null);
 
+  /// Each page asked for, in order: the message it reads before (null for
+  /// the newest), and how many.
+  final pages = <({ChatMessage? before, int limit})>[];
+
+  /// The newest [limit] stored before [before], by moment and then id, as
+  /// the server's keyset reads them.
   @override
-  Future<List<ChatMessage>> messages(String eventId) async {
+  Future<List<ChatMessage>> messages(
+    String eventId, {
+    ChatMessage? before,
+    int limit = chatPageSize,
+  }) async {
     messageReads++;
+    pages.add((before: before, limit: limit));
     await messagesHold?.future;
     await _check(messagesFailure);
-    return messagesIn(eventId);
+    final all = [
+      for (final message in messagesIn(eventId))
+        if (before == null || compareChatOrder(message, before) < 0) message,
+    ];
+    return List.unmodifiable(
+      all.length > limit ? all.sublist(all.length - limit) : all,
+    );
   }
 
   @override

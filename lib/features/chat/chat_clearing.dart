@@ -40,7 +40,8 @@ class ChatClearing {
     );
     final ends = event.endsAt;
     final cleared =
-        ends != null && !now.isBefore(ends.add(Duration(days: keepDays)));
+        ends != null &&
+        !now.isBefore(momentOf(endsAt: ends, keepDays: keepDays));
     final left = ends == null
         ? today.day.daysUntil(day)
         : daysLeftOf(endsAt: ends, keepDays: keepDays, now: now, zone: zone);
@@ -51,6 +52,12 @@ class ChatClearing {
       cleared: cleared,
     );
   }
+
+  /// The moment the server clears the chat of an event that ends at
+  /// [endsAt]: [keepDays] days of 24 hours later (`clear_old_chats`), in
+  /// UTC.
+  static DateTime momentOf({required DateTime endsAt, required int keepDays}) =>
+      endsAt.toUtc().add(Duration(days: keepDays));
 
   /// Whole days on this phone's calendar from [now] to the last day the
   /// chat can still be read: the server clears it [keepDays] days of 24
@@ -64,7 +71,7 @@ class ChatClearing {
     required DateTime now,
     required PhoneTimeZone zone,
   }) {
-    final clears = endsAt.add(Duration(days: keepDays));
+    final clears = momentOf(endsAt: endsAt, keepDays: keepDays);
     final clearsAtMidnight = zone
         .momentAt(zone.dayOf(clears))
         .isAtSameMomentAs(clears);

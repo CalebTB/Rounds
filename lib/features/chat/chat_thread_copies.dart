@@ -27,4 +27,11 @@ abstract interface class ChatThreadCopies {
   /// Removes every copy [personId] has on this phone, when they sign out
   /// or delete their account (Settings, Sprint 11).
   Future<void> clear(String personId);
+
+  /// Removes every copy, anyone's, whose chat the server has cleared by
+  /// [now] (`ChatThreadCopy.clearsAt` at or before it), and every copy
+  /// that doesn't say when (the next read online writes it again). Run
+  /// once at start-up, so a cleared chat's messages don't stay on the
+  /// phone.
+  Future<void> dropCleared(DateTime now);
 }

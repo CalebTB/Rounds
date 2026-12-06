@@ -25,6 +25,7 @@ import '../../support/app_harness.dart';
 import '../../support/real_font.dart';
 import '../../support/reachable.dart';
 import 'chat_test_kit.dart';
+import 'chat_thread_kit.dart';
 
 /// Everything a thread can show at once, after the event, muted, offline.
 String busyChat(ChatWorld world) {
@@ -86,13 +87,11 @@ String busyChat(ChatWorld world) {
 /// alignments swap ends: words taller than the thread are checked here,
 /// their top line scrolled to the top and their last to the bottom.
 Future<void> expectReadable(WidgetTester tester, Finder words) async {
-  final thread = find.ancestor(
-    of: words,
-    matching: find.byType(SingleChildScrollView),
-  );
+  await buildInThread(tester, words);
+  final thread = find.ancestor(of: words, matching: find.byType(Scrollable));
   final reversed =
       thread.evaluate().isNotEmpty &&
-      tester.widget<SingleChildScrollView>(thread.first).reverse;
+      tester.widget<Scrollable>(thread.first).axisDirection == AxisDirection.up;
   final area = reversed ? tester.getRect(thread.first) : null;
   if (area == null || tester.getSize(words).height <= area.height) {
     await expectReachable(tester, words, tappable: false);

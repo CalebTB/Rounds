@@ -33,13 +33,19 @@ void main() {
   });
   tearDown(() => server.stop());
 
-  test('messages reads the event\'s chat oldest first, naming its '
-      'columns', () async {
-    server.answer = (_) => (status: 200, body: [messageRow]);
+  test('messages reads the newest page of the event\'s chat, naming its '
+      'columns, and gives it oldest first', () async {
+    final newer = {
+      ...messageRow,
+      'id': 'm2',
+      'created_at': '2026-11-28T17:59:00+00:00',
+    };
+    server.answer = (_) => (status: 200, body: [newer, messageRow]);
     final messages = await chat.messages('e1');
 
-    expect(messages.single.body, 'I can. Pick you up at 4:30.');
-    expect(messages.single.kind, ChatMessageKind.text);
+    expect([for (final message in messages) message.id], ['m1', 'm2']);
+    expect(messages.first.body, 'I can. Pick you up at 4:30.');
+    expect(messages.first.kind, ChatMessageKind.text);
     final request = server.seen.single;
     expect(request.target, 'event_messages');
     expect(
@@ -47,7 +53,36 @@ void main() {
       'id,event_id,user_id,kind,body,client_id,data,created_at',
     );
     expect(request.query['event_id'], 'eq.e1');
-    expect(request.query['order'], 'created_at.asc.nullslast,id.asc.nullslast');
+    expect(
+      request.query['order'],
+      'created_at.desc.nullslast,id.desc.nullslast',
+    );
+    expect(request.query['limit'], '$chatPageSize');
+    expect(request.query.containsKey('or'), isFalse);
+  });
+
+  test('messages before one reads the page sent before it, one sent at '
+      'the same moment by its id', () async {
+    server.answer = (_) => (status: 200, body: [messageRow]);
+    final before = ChatMessage.fromRow({
+      ...messageRow,
+      'id': 'm9',
+      'created_at': '2026-11-28T17:58:00.123456+00:00',
+    });
+    await chat.messages('e1', before: before, limit: 30);
+
+    final request = server.seen.single;
+    expect(request.query['event_id'], 'eq.e1');
+    expect(
+      request.query['or'],
+      '(created_at.lt."2026-11-28T17:58:00.123456Z",'
+      'and(created_at.eq."2026-11-28T17:58:00.123456Z",id.lt."m9"))',
+    );
+    expect(
+      request.query['order'],
+      'created_at.desc.nullslast,id.desc.nullslast',
+    );
+    expect(request.query['limit'], '30');
   });
 
   test('reportedMessageIds reads the caller\'s reports that still name a '

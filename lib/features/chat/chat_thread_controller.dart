@@ -4,8 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../events/events_providers.dart';
+import 'chat_clearing.dart';
 import 'chat_message.dart';
 import 'chat_outbox_controller.dart';
+import 'chat_pages.dart';
 import 'chat_providers.dart';
 import 'chat_repository.dart';
 import 'chat_thread.dart';
@@ -33,16 +36,21 @@ final chatThreadProvider = NotifierProvider.autoDispose
     );
 
 /// Opens the chat: marks it read, which says where the New line goes
-/// (the last read before this one), and reads the messages, the ones the
-/// signed-in person reported, and whether they muted it.
+/// (the last read before this one), and reads the newest page of messages
+/// (`chatPageSize`), the ones the signed-in person reported, and whether
+/// they muted it. Scrolling up reads the pages before it ([loadOlder]).
 ///
 /// Afterwards it reads again quietly, keeping what shows: for each change
 /// heard live ([heard], which marks it read again too), after a Delete or
 /// a Report, and when one of this phone's messages lands. Only the latest
 /// read is kept, so one that started before a message landed never takes
-/// it away again. The New line stays where it opened.
+/// it away again. Each read again is of the newest page, which replaces
+/// what shows over its stretch of time, the older pages read staying
+/// (`mergeNewestPage`). The New line stays where it opened.
 ///
-/// Each read that lands is kept on the phone (`ChatThreadCopies`). A read
+/// Each read that lands is kept on the phone (`ChatThreadCopies`), with
+/// when the server clears the chat, once the event and the limits are
+/// known. A read
 /// that fails never takes away a thread that shows: offline, the thread
 /// and its box stay, and sends wait. With nothing showing yet, the chat
 /// opens from the phone's copy, with no New line, and fails only with no
@@ -57,6 +65,11 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
   int _reads = 0;
   bool _opened = false;
+
+  /// Whether there may be messages before the oldest showing, and whether
+  /// a read of them runs.
+  bool _hasOlder = false;
+  bool _loadingOlder = false;
 
   /// The one opening mark, started by the first read: when the chat was
   /// read before this visit, and whether that is known. Every read until
@@ -101,6 +114,35 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// Reads the chat again, keeping what shows; when that fails, what
   /// shows stays.
   Future<void> refresh() => _show();
+
+  /// Reads the page before the oldest message showing, when there may be
+  /// one, and puts it in front; one read at a time. When it fails, what
+  /// shows stays, and the next scroll up tries again.
+  Future<void> loadOlder() async {
+    final oldest = state.thread?.messages.firstOrNull;
+    if (!_opened || !_hasOlder || _loadingOlder || oldest == null) return;
+    _loadingOlder = true;
+    try {
+      final older = await ref
+          .read(chatRepositoryProvider)
+          .messages(eventId, before: oldest);
+      final thread = state.thread;
+      // A read of the newest page since may have started the thread over.
+      if (!ref.mounted || thread?.messages.firstOrNull?.id != oldest.id) {
+        return;
+      }
+      if (older.length < chatPageSize) _hasOlder = false;
+      state = ChatThreadState(
+        thread: thread!.copyWith(
+          messages: prependOlderPage(older, thread.messages),
+        ),
+      );
+    } on ChatFailure {
+      return;
+    } finally {
+      _loadingOlder = false;
+    }
+  }
 
   /// A change heard live: reads again, and marks the chat read, since the
   /// person is looking at it.
@@ -192,11 +234,20 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       await copies.keep(
         personId: personId,
         eventId: eventId,
-        copy: ChatThreadCopy.of(thread),
+        copy: ChatThreadCopy.of(thread, clearsAt: _clearsAt()),
       );
     } on Exception {
       return;
     }
+  }
+
+  /// When the server clears this chat, from the event and the chat's
+  /// limits as the screen has them already, or null while either isn't.
+  DateTime? _clearsAt() {
+    final ends = ref.read(eventDetailProvider(eventId)).value?.event.endsAt;
+    final keepDays = ref.read(chatLimitsProvider).value?.keepDays;
+    if (ends == null || keepDays == null) return null;
+    return ChatClearing.momentOf(endsAt: ends, keepDays: keepDays);
   }
 
   /// One of this phone's messages landed: it shows in its waiting
@@ -205,21 +256,21 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     final thread = state.thread;
     if (message.eventId != eventId || thread == null || !ref.mounted) return;
     if (!thread.messages.any((shown) => shown.id == message.id)) {
-      final messages = [...thread.messages, message]
-        ..sort((a, b) => a.sentAt.compareTo(b.sentAt));
+      final messages = [...thread.messages, message]..sort(compareChatOrder);
       state = ChatThreadState(thread: thread.copyWith(messages: messages));
     }
     unawaited(refresh());
   }
 
-  /// The chat as the server has it now, or null when a later read has
-  /// started since, whose answer wins.
+  /// The chat as the server has it now, its newest page over the older
+  /// pages showing, or null when a later read has started since, whose
+  /// answer wins.
   Future<ChatThread?> _read() async {
     final read = ++_reads;
     final repository = ref.read(chatRepositoryProvider);
     // Until the first read lands; read before the state is set, in build.
     final opening = !_opened;
-    final (messages, reported, muted, readBefore) = await (
+    final (page, reported, muted, readBefore) = await (
       repository.messages(eventId),
       repository.reportedMessageIds(),
       opening
@@ -228,6 +279,19 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       _opening ??= _markOpening(repository),
     ).wait;
     if (read != _reads || !ref.mounted) return null;
+    // Before the first read lands, what shows is the phone's copy, if
+    // anything: the server's page replaces it whole.
+    final shown = _opened ? state.thread?.messages : null;
+    final messages = mergeNewestPage(
+      shown ?? const [],
+      page,
+      limit: chatPageSize,
+    );
+    if (page.length < chatPageSize) {
+      _hasOlder = false;
+    } else if (messages.length == page.length) {
+      _hasOlder = true;
+    }
     // The first read to land says whether it's muted; after it, the bell
     // as it shows, which a mute changes at once.
     final shownMuted = _opened ? state.thread?.muted : null;
