@@ -26,6 +26,8 @@ environment:
 # connectivity_plus tells whether the phone has a connection, behind
 # lib/core/connectivity/, for chat's offline banner and its waiting messages,
 # which shared_preferences keeps on the phone (Sprint 9, approved Dec 2).
+# flutter_secure_storage keeps the session in the Keychain and Keystore,
+# behind lib/core/auth/ (Sprint 14.5, approved Dec 5).
 # Ask before adding anything else.
 dependencies:
   add_2_calendar: ^3.1.1
@@ -40,6 +42,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
   flutter_svg: ^2.5.1
   flutter_timezone: ^5.1.1
   freezed_annotation: ^3.1.0

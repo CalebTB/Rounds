@@ -4,11 +4,13 @@
 // and the publishable key, against the LOCAL stack, and the app's own
 // providers read from it with nothing replaced.
 //
-// The phone's preferences, where `supabase_flutter` keeps the session
-// between runs, are a stand-in that answers the plugin's own channel, so
-// what is kept is exactly what the plugin writes. What can't run here: the
-// app really being killed and started by the phone, and the phone's
-// keychain or storage itself. Those are the phone steps.
+// The session is kept between runs in the phone's Keychain or Keystore
+// (`SecureSessionStorage`, Sprint 14.5), here an in-memory stand-in. The
+// phone's preferences are a stand-in that answers the plugin's own channel,
+// so what is kept there is exactly what the plugin writes, and no session
+// ever is. What can't run here: the app really being killed and started by
+// the phone, and the phone's keychain or storage itself. Those are the
+// phone steps.
 //
 // Each test signs up an address of its own by its emailed code (two
 // emails a run), and leaves nothing kept on the stand-in phone.
@@ -26,6 +28,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/auth_providers.dart';
 import 'package:rounds/core/auth/email_code_auth.dart';
+import 'package:rounds/core/auth/secure_session_storage.dart';
 import 'package:rounds/core/auth/session_lapse.dart';
 import 'package:rounds/core/auth/signed_in_person.dart';
 import 'package:rounds/core/ids/random_uuid.dart';
@@ -36,12 +39,16 @@ import 'package:rounds/features/profile/supabase_profile_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../support/fake_clock.dart';
+import '../support/memory_secure_values.dart';
 import 'local_stack.dart';
 import 'mailpit.dart';
 
 /// The phone's preferences, as the shared_preferences plugin's own channel
-/// answers: what `supabase_flutter` keeps between runs.
+/// answers, and its Keychain, where the session is kept between runs.
 class PhonePreferences {
+  /// The phone's Keychain or Keystore.
+  final keychain = MemorySecureValues();
+
   static const _channel = MethodChannel(
     'plugins.flutter.io/shared_preferences',
   );
@@ -76,11 +83,13 @@ class PhonePreferences {
         });
   }
 
-  /// The session `supabase_flutter` keeps for the stack at [url], as the
-  /// plugin stores it, or null.
-  String? sessionFor(String url) =>
-      kept['flutter.sb-${Uri.parse(url).host.split('.').first}-auth-token']
-          as String?;
+  /// The session kept for the stack at [url], or null. Never in the
+  /// preferences, under the key `supabase_flutter` used to keep it at.
+  String? sessionFor(String url) {
+    final key = SecureSessionStorage.sessionKeyFor(url);
+    expect(kept['flutter.$key'], isNull, reason: 'no session in preferences');
+    return keychain.kept[key];
+  }
 }
 
 void main() {
@@ -113,6 +122,12 @@ void main() {
     await Supabase.initialize(
       url: stack.url,
       publishableKey: stack.publishableKey,
+      authOptions: FlutterAuthClientOptions(
+        localStorage: SecureSessionStorage(
+          supabaseUrl: stack.url,
+          values: phone.keychain,
+        ),
+      ),
     );
     await pumpEventQueue();
   }

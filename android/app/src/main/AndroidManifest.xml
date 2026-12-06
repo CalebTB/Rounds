@@ -2,10 +2,15 @@
     <!-- Android 13 and later ask before showing pushes: Allow
          notifications shows the phone's own prompt for it (Sprint 6). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- No auto backup (Sprint 14.5): the session is kept encrypted with a
+         Keystore key that a restore can't bring back, so a restored copy
+         can't be opened, and a restored first-run flag would keep a
+         reinstall signed in. flutter_secure_storage asks for this. -->
     <application
         android:label="Rounds"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"
