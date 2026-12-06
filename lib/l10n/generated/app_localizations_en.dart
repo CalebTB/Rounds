@@ -2356,6 +2356,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeLogIn => 'Log in';
 
   @override
+  String welcomeTerms(String terms) {
+    return 'By continuing you agree to the $terms.';
+  }
+
+  @override
+  String get welcomeTermsLink => 'Terms and Privacy Policy';
+
+  @override
   String get welcomeSignInAsTestPerson => 'Sign in as a test person';
 
   @override

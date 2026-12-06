@@ -3539,6 +3539,18 @@ abstract class AppLocalizations {
   /// **'Log in'**
   String get welcomeLogIn;
 
+  /// Welcome: the line under Log in, shown only once the app has a terms page; {terms} is the link (MvpWelcome). Sprint 15.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the {terms}.'**
+  String welcomeTerms(String terms);
+
+  /// Welcome: the link in the line under Log in, which opens the terms page, the terms and privacy together (MvpWelcome). Sprint 15.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and Privacy Policy'**
+  String get welcomeTermsLink;
+
   /// Development and profile builds only: the quiet link under Welcome's buttons that opens the Sign in as list (Sprint 4, decision 11). Friends never see it. No board draws it. Wording not yet approved.
   ///
   /// In en, this message translates to:

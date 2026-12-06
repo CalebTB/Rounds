@@ -6,12 +6,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../clock/clock_provider.dart';
 import '../config/app_config.dart';
+import 'apple_revoke.dart';
 import 'apple_sign_in.dart';
 import 'auth_service.dart';
 import 'email_code_auth.dart';
 import 'email_code_sign_in.dart';
 import 'sign_in_method.dart';
 import 'signed_in_person.dart';
+import 'supabase_apple_revoke.dart';
 import 'supabase_apple_sign_in.dart';
 import 'stand_in/sign_in_as.dart';
 import 'stand_in/stand_in_auth.dart';
@@ -42,6 +44,15 @@ final emailCodeSignInProvider = Provider<EmailCodeSignIn>(
 /// its session reaches the app through [authServiceProvider]'s changes.
 final appleSignInProvider = Provider<AppleSignIn>(
   (ref) => SupabaseAppleSignIn(Supabase.instance.client.auth),
+);
+
+/// Revokes an Apple account's token before Delete account (Sprint 15),
+/// through the `apple-revoke` function with the signed-in person's session.
+final appleRevokeProvider = Provider<AppleRevoke>(
+  (ref) => SupabaseAppleRevoke(
+    currentUser: () => Supabase.instance.client.auth.currentUser,
+    functions: Supabase.instance.client.functions,
+  ),
 );
 
 /// The ways in the sign-in screens show a button for: those the app config

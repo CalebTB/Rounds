@@ -15,8 +15,9 @@ import 'delete_account_flow.dart';
 import 'settings_failure.dart';
 import 'sign_out_flow.dart';
 
-/// How the Delete account sheet's red button ended.
-enum _Deleted { done, owner, failed }
+/// How the Delete account sheet's red button ended: [appleClosed] when
+/// Apple's sheet over it was closed, which keeps the sheet open.
+enum _Deleted { done, owner, failed, appleClosed }
 
 /// Settings' Sign out and Delete account rows: each asks first in its
 /// sheet (MvpSettingsSignOut, MvpSettingsDelete), then does it.
@@ -54,7 +55,9 @@ class SettingsAccountActions {
   /// signs out. A sole owner's sheet says the group goes too, and its photo
   /// is deleted with the account (Sprint 13, decision 27). The server
   /// finding them the owner after all opens the owner's sheet; no answer,
-  /// a problem toast whose Retry asks again, with nothing removed.
+  /// a problem toast whose Retry asks again, with nothing removed. Closing
+  /// Apple's sheet, which an Apple account sees first (Sprint 15), is no
+  /// error: the sheet stays, with no toast.
   Future<void> deleteAccount() async {
     final strings = _strings;
     final toasts = ToastHost.of(_context);
@@ -77,6 +80,7 @@ class SettingsAccountActions {
       cancelLabel: strings.settingsCancel,
       confirmTone: AppButtonTone.danger,
       workingLabel: strings.settingsDeleting,
+      stayOpen: (deleted) => deleted == _Deleted.appleClosed,
       onConfirm: () async {
         try {
           await deleting.run(
@@ -84,14 +88,17 @@ class SettingsAccountActions {
           );
           return _Deleted.done;
         } on SettingsFailure catch (failure) {
-          return failure.kind == SettingsFailureKind.ownerMustTransfer
-              ? _Deleted.owner
-              : _Deleted.failed;
+          return switch (failure.kind) {
+            SettingsFailureKind.ownerMustTransfer => _Deleted.owner,
+            SettingsFailureKind.appleCancelled => _Deleted.appleClosed,
+            _ => _Deleted.failed,
+          };
         }
       },
     );
     switch (outcome) {
-      case null:
+      // The sheet was closed, after Apple's was too, perhaps.
+      case null || _Deleted.appleClosed:
         return;
       case _Deleted.done:
         // The server took this phone's token with the account.

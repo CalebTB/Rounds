@@ -12,11 +12,14 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'apple_sign_in_button.dart';
 import 'sign_in_link_toasts.dart';
+import 'welcome_terms.dart';
 
 /// Welcome's ways in, `space-2` apart (MvpWelcome): a large button for each
 /// sign-in method this phone offers (decision 2), Continue with email first
 /// in coral, then Continue with Apple on an iPhone, Apple's own white
-/// button; then Log in, quiet on the plum.
+/// button; then Log in, quiet on the plum. Under them, once the terms page
+/// exists, "By continuing you agree to the Terms and Privacy Policy."
+/// (`WelcomeTerms`, Sprint 15), arriving with the buttons in Motion 1.
 ///
 /// In development and profile builds only, a quieter link under them opens
 /// "Sign in as" a test person (decision 11). `kReleaseMode` is a constant,
@@ -29,6 +32,7 @@ class WelcomeActions extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final methods = ref.watch(signInMethodsProvider);
     final testPeople = !kReleaseMode && ref.watch(signInAsOfferedProvider);
+    final terms = ref.watch(welcomeTermsPageProvider);
     // Sign in with Apple's problem toast shows here, over the bottom of
     // the ways in, where a host around the whole screen would put it; so
     // does the email link's (decision 28).
@@ -52,6 +56,7 @@ class WelcomeActions extends ConsumerWidget {
                   onPressed: () => context.go(AppRoutes.logIn),
                 ),
               ),
+            if (terms != null) WelcomeTerms(page: terms),
             if (testPeople)
               Center(
                 child: AppButton(

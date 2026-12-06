@@ -6,6 +6,7 @@ import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/sign_in/code_screen.dart';
 import 'package:rounds/features/sign_in/email_screen.dart';
+import 'package:rounds/features/sign_in/welcome_terms.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_apple_sign_in.dart';
@@ -15,6 +16,7 @@ import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_email_code_sign_in.dart';
 import '../../support/fake_incoming_links.dart';
+import '../../support/fake_link_opener.dart';
 import '../../support/fake_profile_repository.dart';
 
 /// Sam's address, as a friend would type it.
@@ -71,13 +73,18 @@ class SignInWorld {
   late final FakeProfileRepository profiles;
   late final FakeCrewRepository crew;
 
-  /// Pumps the app on this world, signed out, on Welcome.
+  /// The phone's browser, where Welcome's terms link opens.
+  final opener = FakeLinkOpener();
+
+  /// Pumps the app on this world, signed out, on Welcome, whose terms line
+  /// links [termsPage], or has no line without one.
   Future<void> open(
     WidgetTester tester, {
     Phone phone = everydayPhone,
     double textScale = 1,
     bool signInAsOffered = true,
     List<SignInMethod>? methods,
+    Uri? termsPage,
   }) => pumpApp(
     tester,
     auth: auth,
@@ -92,6 +99,8 @@ class SignInWorld {
     textScale: textScale,
     signInAsOffered: signInAsOffered,
     signInMethods: methods,
+    links: opener,
+    overrides: [welcomeTermsPageProvider.overrideWithValue(termsPage)],
   );
 
   /// Moves the clock on [by], and the screen with it.
