@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/app.dart';
@@ -226,6 +227,7 @@ Future<void> pumpApp(
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
+  List<Override> overrides = const [],
 }) async {
   usePhone(tester, phone);
   await tester.pumpWidget(
@@ -280,6 +282,7 @@ Future<void> pumpApp(
       seenInviteAtStart: seenInviteAtStart,
       invitePreviews: invitePreviews,
       textScale: textScale,
+      overrides: overrides,
     ),
   );
   if (settle) {
@@ -354,6 +357,7 @@ Widget appOnFakes({
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
   double textScale = 1,
+  List<Override> overrides = const [],
 }) {
   final now = clock ?? FakeClock(testToday);
   final theCrew =
@@ -478,6 +482,8 @@ Widget appOnFakes({
       seenInviteStoreProvider.overrideWithValue(MemoryInviteStore()),
       if (invitePreviews != null)
         inviteRepositoryProvider.overrideWithValue(invitePreviews),
+      // Anything else a test tells, as the launch's checks (Sprint 15).
+      ...overrides,
     ],
     child: Builder(
       builder: (context) => MediaQuery(

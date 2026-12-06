@@ -3755,6 +3755,42 @@ abstract class AppLocalizations {
   /// **'Sign in again'**
   String get signedOutSignInAgain;
 
+  /// No connection: the heading, when the app starts offline with no plans saved on the phone (MvpSysOffline; Sprint 15).
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get noConnectionTitle;
+
+  /// No connection: the line under the heading; Try again is under it (MvpSysOffline).
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} can’t load your plans without the internet. Check your Wi-Fi or mobile data, then try again.'**
+  String noConnectionMessage(String appName);
+
+  /// Update required: the heading, when this version is older than the minimum the server asks for (MvpSysUpdate; Sprint 15).
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} needs an update'**
+  String updateRequiredTitle(String appName);
+
+  /// Update required: the line under the heading (MvpSysUpdate).
+  ///
+  /// In en, this message translates to:
+  /// **'This version is too old to work with your group’s plans. Update to keep going. Nothing was lost.'**
+  String get updateRequiredMessage;
+
+  /// Update required: the button; it opens the app's page in the App Store or Google Play (MvpSysUpdate).
+  ///
+  /// In en, this message translates to:
+  /// **'Update {appName}'**
+  String updateRequiredButton(String appName);
+
+  /// Update required: the problem toast when the phone couldn't open the app's store page (Sprint 15). The board has no toast; it is the button's failure state.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the store. Try again.'**
+  String get updateRequiredOpenFailed;
+
   /// Create and Edit event: the Repeats row's label, under Time (MvpCreateRepeats). It opens the Repeats sheet.
   ///
   /// In en, this message translates to:
