@@ -74,12 +74,16 @@ class FakeAuth implements AuthService {
 /// sign-in waits on it; with [error] set each sign-in fails with it.
 class FakeSignInAs implements SignInAs {
   final picked = <TestPerson>[];
+
+  /// The CAPTCHA token each sign-in came with, in step with [picked].
+  final tokens = <String?>[];
   Completer<void>? hold;
   Object? error;
 
   @override
-  Future<void> signInAs(TestPerson person) async {
+  Future<void> signInAs(TestPerson person, {String? captchaToken}) async {
     picked.add(person);
+    tokens.add(captchaToken);
     final waiting = hold;
     if (waiting != null) await waiting.future;
     final failure = error;

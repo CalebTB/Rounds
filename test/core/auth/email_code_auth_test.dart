@@ -62,6 +62,20 @@ void main() {
       expect(request.query['redirect_to'], AppConfig.emailRedirect);
     });
 
+    test('passes the CAPTCHA token through to Supabase Auth', () async {
+      await auth.sendCode('riley@example.com', captchaToken: 'turnstile-1');
+
+      final body = server.seen.single.body! as Map<String, Object?>;
+      expect(body['gotrue_meta_security'], {'captcha_token': 'turnstile-1'});
+    });
+
+    test('sends no CAPTCHA token when it has none', () async {
+      await auth.sendCode('riley@example.com');
+
+      final body = server.seen.single.body! as Map<String, Object?>;
+      expect(body['gotrue_meta_security'], {'captcha_token': null});
+    });
+
     for (final typed in ['', 'riley', 'riley@', '@example.com', 'ri ley@x.io']) {
       test('"$typed" is invalidEmail, and nothing is sent', () async {
         await expectLater(
@@ -311,6 +325,19 @@ void main() {
       expect(request.body, containsPair('email', reviewer));
       expect(request.body, containsPair('password', 'from the review notes'));
       expect(auth.current, const SignedInPerson(id: riley));
+    });
+
+    test('passes the CAPTCHA token through with the password', () async {
+      await auth.signInWithPassword(
+        reviewer,
+        'from the review notes',
+        captchaToken: 'turnstile-2',
+      );
+
+      expect(
+        server.seen.single.body,
+        containsPair('gotrue_meta_security', {'captcha_token': 'turnstile-2'}),
+      );
     });
 
     test('a wrong password is wrongPassword', () async {

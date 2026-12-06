@@ -69,6 +69,8 @@ void main() {
     await tester.tap(nameOf(jordan));
     await tester.pumpAndSettle();
     expect(signInAs.picked, [jordan]);
+    // No Turnstile site key in tests, so no CAPTCHA token.
+    expect(signInAs.tokens, [null]);
 
     auth.emit(jordan);
     await tester.pumpAndSettle();

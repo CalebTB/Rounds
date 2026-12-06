@@ -69,6 +69,8 @@ void main() {
     expect(buttonWidget(tester, strings.signInSendCode).loading, isTrue);
     expect(find.text(strings.signInSendingCode), findsOneWidget);
     expect(world.emailSignIn.sent, [samsEmail]);
+    // With a fresh CAPTCHA token of its own.
+    expect(world.emailSignIn.sendTokens, ['token-1']);
 
     world.emailSignIn.hold!.complete();
     await settleMove(tester);
@@ -214,6 +216,7 @@ void main() {
       expect(world.emailSignIn.passwords, [
         (reviewersEmail, 'the-review-password'),
       ]);
+      expect(world.emailSignIn.passwordTokens, ['token-1']);
       expect(find.byType(HomeScreen), findsOneWidget);
       expect(find.byType(EmailScreen), findsNothing);
     });
@@ -275,5 +278,17 @@ void main() {
       expect(world.emailSignIn.passwords, hasLength(2));
       expect(find.byType(HomeScreen), findsOneWidget);
     });
+  });
+
+  testWidgets('with no Turnstile site key the code goes with no CAPTCHA '
+      'token, and the sign-in carries on as before', (tester) async {
+    final world = SignInWorld(siteKey: false);
+    await openEmail(tester, world);
+
+    await tester.tap(button(strings.signInSendCode));
+    await settleMove(tester);
+    expect(world.emailSignIn.sent, [samsEmail]);
+    expect(world.emailSignIn.sendTokens, [null]);
+    expect(find.byType(CodeScreen), findsOneWidget);
   });
 }

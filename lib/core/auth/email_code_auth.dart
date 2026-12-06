@@ -23,7 +23,7 @@ class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
   final String _reviewer;
 
   @override
-  Future<void> sendCode(String email) async {
+  Future<void> sendCode(String email, {String? captchaToken}) async {
     final address = EmailAddress.tidy(email);
     if (!EmailAddress.couldBe(address)) {
       throw const SignInFailure(SignInProblem.invalidEmail);
@@ -40,6 +40,7 @@ class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
         email: address,
         shouldCreateUser: true,
         emailRedirectTo: AppConfig.emailRedirect,
+        captchaToken: captchaToken,
       );
     } catch (error) {
       throw SignInErrors.forSend(error);
@@ -75,7 +76,11 @@ class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
       _reviewer.isNotEmpty && EmailAddress.tidy(email) == _reviewer;
 
   @override
-  Future<void> signInWithPassword(String email, String password) async {
+  Future<void> signInWithPassword(
+    String email,
+    String password, {
+    String? captchaToken,
+  }) async {
     if (!usesPassword(email)) {
       throw ArgumentError.value(
         email,
@@ -87,6 +92,7 @@ class EmailCodeAuth extends SupabaseAuthBase implements EmailCodeSignIn {
       await client.signInWithPassword(
         email: EmailAddress.tidy(email),
         password: password,
+        captchaToken: captchaToken,
       );
     } catch (error) {
       throw SignInErrors.forPassword(error);
