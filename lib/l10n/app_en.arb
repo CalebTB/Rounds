@@ -3622,6 +3622,20 @@
   "@welcomeLogIn": {
     "description": "Welcome: the quiet button under the others; it opens Log in (MvpWelcome)."
   },
+  "welcomeTerms": "By continuing you agree to the {terms}.",
+  "@welcomeTerms": {
+    "description": "Welcome: the line under Log in, shown only once the app has a terms page; {terms} is the link (MvpWelcome). Sprint 15.",
+    "placeholders": {
+      "terms": {
+        "type": "String",
+        "example": "Terms and Privacy Policy"
+      }
+    }
+  },
+  "welcomeTermsLink": "Terms and Privacy Policy",
+  "@welcomeTermsLink": {
+    "description": "Welcome: the link in the line under Log in, which opens the terms page, the terms and privacy together (MvpWelcome). Sprint 15."
+  },
   "welcomeSignInAsTestPerson": "Sign in as a test person",
   "@welcomeSignInAsTestPerson": {
     "description": "Development and profile builds only: the quiet link under Welcome's buttons that opens the Sign in as list (Sprint 4, decision 11). Friends never see it. No board draws it. Wording not yet approved."

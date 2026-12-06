@@ -85,8 +85,13 @@ void main() {
     for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
-      testWidgets('Welcome holds $where', (tester) async {
-        await SignInWorld().open(tester, phone: phone, textScale: scale);
+      testWidgets('Welcome, with its terms line, holds $where', (tester) async {
+        await SignInWorld().open(
+          tester,
+          phone: phone,
+          textScale: scale,
+          termsPage: Uri.parse('https://roundsapp.test/terms'),
+        );
         expectTextScale(tester, WelcomeScreen, scale);
         await expectReachable(
           tester,
@@ -97,6 +102,7 @@ void main() {
           tester,
           WelcomeScreen,
           lines: [strings.welcomeLine],
+          rich: [strings.welcomeTerms(strings.welcomeTermsLink)],
           buttons: [
             strings.welcomeContinueWithEmail,
             strings.welcomeLogIn,
