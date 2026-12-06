@@ -19,6 +19,7 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
 4. **Caleb: live Supabase.**
    - Change the seven test people's password, or delete their accounts. The handoff gives that to Release.
    - Check the reviewer's account signs in on live with CAPTCHA on.
+   - Give the reviewer a real-looking Home. Run `scripts/review/reviewer_demo.sql` in the live project's SQL editor, after typing the reviewer's email at its top. It makes "The Usuals" with six demo friends who are profiles only (they can never sign in), and the same week of plans as the store screenshots. It refuses any other account and can be run again. Run it again shortly before submitting, so the dates are fresh (Caleb, Dec 6: demo friends rather than the test people, who get deleted).
    - Auth settings: Site URL `https://roundsapp.net`, minimum password length 8, and leaked-password protection, if the plan has it.
    - Push this sprint's work if it adds a migration. Sprint 15 adds none, so `app_config` already has `min_app_version_ios` at `1.0.0`.
 5. **Caleb: the Apple key for Delete account.** In the Apple Developer portal, under Keys, make a key with Sign in with Apple enabled for `com.calebbyers.rounds`. Set the four secrets and deploy `apple-revoke`, as `supabase/functions/apple-revoke/README.md` says. Without it, deleting an Apple account doesn't revoke Apple's token (Guideline 5.1.1(v)).
