@@ -35,10 +35,46 @@ Branch `sprint-14/dark-mode`, two commits on `main` at `28cebc8`.
   - Files: `lib/core/appearance/`, `lib/features/settings/settings_appearance_section.dart`.
 - **Invite from Home no longer flashes Crew** (Caleb, Dec 5; decision 10). Home's Invite and Invite more went by way of the Crew tab (`/crew/invite`), so Crew showed for a moment before Invite to group pushed over it. They now push it over Home (`AppRoutes.inviteOn(home)`), and back reads Home. Crew's own Invite is unchanged.
 
+### The launch (Dec 5, on `sprint-14/launch-motions`)
+
+Built from "Builds, the launch" in the revised Sprint 14 entry (plan revision 50) and the boards `design/motion/MotionLaunch.dc.html`, `MotionStart.dc.html` and `MotionResume.dc.html`. Caleb approved four defaults before the build (decisions 13 to 16).
+
+- **One spinning mark** (`lib/core/launch/spinning_mark.dart`).
+  - Two small circles, ±24 apart in the mark's 120 box at .55 scale, pop in, then turn around the middle, one turn per `durationLoader`.
+  - When the app is ready they grow and join (`durationBase`, `easeGlide`) on a last eased turn (`easeSettle`), and the lens pops.
+  - `CirclesMark` gained `turn`; only the circles turn, never the lens. The breathing loader is gone from the launch.
+- **Motion 1 (first open):** the spin replaces the circles sliding in (`WelcomeIntroSchedule.appear`, `spin`, `join`, `rest`). A first open is ready at once, so it spins exactly one turn. Everything after the join is as built.
+- **Motion 25 · Starting up (cold start signed in)** replaces Motion 2 (`launch_cover.dart`, `StartUpSchedule`).
+  - It spins until ready (decision 13), finishing only as a turn ends, so it always runs at least one turn. No turn starts after the 10 s cap.
+  - Then the overlap opens into the screen as a circle cut out of the plum (`OpeningCover`, decision 17), as the logo fades.
+  - As it opens, Home's arrival plays (`StartUpArrival`, `ArrivalCue`): the top bar and title fade in, the cards rise `space-6` over `durationBase` a stagger apart, and the tab bar slides up. These are Motion 23's pieces, held on the cue.
+  - Landing elsewhere, as from a push or a link, it opens onto that screen. The flight to the top bar's mark is gone.
+- **Motion 26 · Quick load-in (coming back)** (`load_in_cover.dart`, `LoadInSchedule`).
+  - When the app is hidden, the plum and the joined logo go up. On iPhone the app switcher's card is the phone's own view (decision 14), put up on the scene's `didEnterBackground` (`ios/Runner/AppDelegate.swift`). It comes down once the app's plum is drawn, over the method channel `rounds/app_switcher_card` (`AppSwitcherCard`).
+  - Coming back, the logo holds `durationPress`. Then, after `AppConfig.loadInAfter` (1 minute) or more away, the overlap opens onto the screen you left as the logo fades.
+  - Under a minute, after a push tap or a link (`BroughtBack`, marked by the push-tap and link handlers), or with Reduce Motion, the plum just lifts with the fast crossfade. A tap that lands while it opens turns it into the crossfade too.
+  - Control Center, permission prompts and the share sheet don't hide the app, so nothing goes up.
+- **Reduce Motion:** all three are the fast crossfade, with the joined logo still.
+- **Seen in the iPhone 17 simulator, in dark** (screen recordings, Dec 5):
+  - Motion 25's spin, join, opening and Home cascade;
+  - the plum logo card in the app switcher;
+  - coming back under a minute as the crossfade;
+  - coming back after 66 seconds as the load-in onto the screen left.
+
 ## What was left out, and why
 
 - **Home's half of Motion 2, and Welcome's buttons rising one by one** (Sprint 13's open question). The entry says "Motions: none new", so neither was built.
 - **Dark styles for `web/terms/` and `web/delete-account/`.** The plan names only the invite page as following the browser. `web/join/` and `web/auth.html` already do, with the dark token values.
+- **The group selector and the five tabs** the Motion 25 and 26 boards are drawn over: v2, per the entry's "Not yet". The motions land on today's Home.
+- **Motion 26's bell dot popping and "New" chip fading in** (decision 15): what changed while away arrives as it does today.
+- **Removing the Motion 2 code** waits for Caleb's yes and `/prune` (decision 16). Nothing uses any of it any more:
+  - the files `lib/core/launch/home_mark_finder.dart`, `lib/core/launch/return_cover.dart` (`ReturnCover`, `Landing`) and `lib/core/launch/gathering_mark.dart`;
+  - `ReturnSchedule` in `launch_schedule.dart`;
+  - `LaunchAmounts.circlesApart`, `circlesFrom` and `returnMark`;
+  - the board `design/motion/MotionReturn.dc.html` stays until this code is gone, per the index.
+
+  One test guards that nothing looks for the top bar's mark; it skips `home_mark_finder.dart` until it is removed.
+- **Android's app switcher card** waits with Android.
 - **Android's own date and time pickers** weren't checked by eye. Android is on hold. They take their colours from the Material theme, which now has the dark values.
 
 ## Schema changes
@@ -80,7 +116,22 @@ Each is for Caleb to keep or change.
     - `TileTick` gains `keepsRoom` and `gap`. With `keepsRoom` false, the tick and the space after it take no room while hidden, and open as the tick pops in (Motion 19's `easePop` in `durationFast`).
     - So a picked tile centres the tick and words together, and on a pick the words slide over as the tick grows. They move but never change size. With Reduce Motion on, the room is there at once.
     - Only Settings' reminder times use it. Repeat tiles and person tiles keep the tick's room as before.
-12. **The new shared pieces' names:** `KeepLight`, `SystemLook` with `AppleButtonTone`, and `ThemedScrim`. None is a table, function, tab or screen, so none is in `docs/names.json`.
+12. **Decisions 13 to 16, approved by Caleb before the launch build (Dec 5):**
+    - 13: "ready" for Motion 25 means the start has landed past the setup check and, landing on Home, Home's first read has landed (or failed), capped at 10 s.
+    - 14: the app switcher card on iPhone is the phone's own view.
+    - 15: Motion 26's bell dot and "New" chip aren't built.
+    - 16: the Motion 2 code waits for `/prune`.
+17. **Both openings are a circle cut out of the plum, showing the real screen.**
+    - Motion 25's board grows a `bg` disc with the screen drawn above the plum; Motion 26's board clips the screen with a growing circle. In the app, one `OpeningCover` does both, with Home's own arrival playing under it.
+    - Motion 25 starts the circle at its disc's size (0.225 `avatar-lg`), Motion 26 at 0.2.
+18. **Home's arrival in Motion 25 keeps Motion 23's order** (top bar and title, then blocks a stagger apart, the tab bar from the third block), started by the cue.
+    - The board puts the tab bar two staggers earlier and the header one stagger later.
+    - The cards rise as the board draws them (`space-6` over `durationBase`), and there's no "You're in" toast.
+19. **The steady spin uses the controller's own progress.** The boards spin on `linear`, which has no token; the code already uses this for plain progress (`Interval(0, 1)`).
+20. **Logo fades use `easeSettle`,** the nearest token to the boards' `ease-out`.
+21. **"The minute" is `AppConfig.loadInAfter`.** Time away is counted on the app clock, from hiding to showing.
+22. **Motion 25 plays only when `main.dart` says so** (`startUpMotionProvider`, as `firstOpenProvider` does for Motion 1). An app started without it, as every test is, opens straight onto its screen; the launch's own tests turn it on. Without this, the many tests that hold Home's first read would wait under the spin.
+23. **The new shared pieces' names:** `KeepLight`, `SystemLook` with `AppleButtonTone`, and `ThemedScrim`. None is a table, function, tab or screen, so none is in `docs/names.json`.
 
 ## Names added or changed
 
@@ -94,7 +145,8 @@ Each is for Caleb to keep or change.
   - `context.systemLook`;
   - `ThemeChoice`, `ThemeChoiceStore`, `PrefsThemeChoiceStore`, `themeChoiceProvider` and `themeChoiceAtStartProvider`, with the phone key `theme_choice`;
   - `SettingsAppearanceSection` and the strings `settingsAppearance*`;
-  - `AppRoutes.inviteOn`.
+  - `AppRoutes.inviteOn`;
+  - for the launch: `SpinningMark`, `OpeningCover`, `StartUpSchedule`, `LoadInSchedule`, `StartUpArrival` (`startUpArrivalProvider`), `ArrivalCue`, `LoadInCover`, `BroughtBack` (`broughtBackProvider`), `AppSwitcherCard` (`appSwitcherCardProvider`, channel `rounds/app_switcher_card`), `AppConfig.loadInAfter`, `CirclesMark.turn`, `RiseIn.cue`, `TabBarArrival.cue`, and the `LaunchAmounts` values `spinApart`, `spinScale`, `coverMarkPerAvatar`, `openingFromPerAvatar` and `startUpOpeningFromPerAvatar`.
 
 ## Known bugs and rough edges
 
@@ -132,6 +184,32 @@ From `docs/plan/sprint-plan.md`. Tests ran on Dec 5. The simulator check was on 
 - **Invite from Home (decision 10).** `home_screen_test.dart`'s Invite test checks that Crew is never built on the way (it fails on the old route), that the path is `/home/invite`, and that back reads Home and returns there.
 
   In the simulator: with a new group of one, Invite opened Invite to group over Home, with the Home tab still picked.
+
+## The launch's checks, Dec 5
+
+- **Flutter:** 5,007 passed, 25 skipped (the local-stack tests).
+- **Checks:** analyze, `check_all.py` and `selftest.py` (85 of 85) clean.
+- **Design check:** one fresh-eyes review against the three boards found no must-fix. Its should-fixes are made:
+  - the card lifts a frame later;
+  - a late push tap turns the load-in into the crossfade;
+  - Motion 25's opening starts at its own size;
+  - the imports are in order.
+
+  Home's cascade timing is decision 18.
+
+## The launch's Done-when checks
+
+From the revised Sprint 14 entry. Tests ran on Dec 5; the simulator was an iPhone 17 against the local stack.
+
+| Done when | Tests | Simulator | Real phone |
+| --- | --- | --- | --- |
+| Fresh install: the mark spins, connects, and Welcome builds as today | Passed: `sprint14_done_when_test.dart` "the launch", `launch_motions_test.dart` Motion 1 | Seen earlier in the sprint, before the spin; not run since | Not run |
+| Cold start signed in: spins until Home is ready, then opens onto Home with the tab bar and cards rising; on slow data the spin holds; never short of one turn | Passed (held Home read, three turns with no join; ready at once still one turn) | Passed: screen recording | Not run |
+| After two minutes away, the plum logo card in the switcher and the quick load-in; after ten seconds, no opening | Passed (fake clock: 2 minutes load-in, 10 seconds crossfade only) | Passed: the card in the switcher, the crossfade under a minute, the load-in after 66 seconds | Not run |
+| A push tapped after a minute away goes straight to its screen | Passed (fake pushes' tap after 2 minutes: event, no load-in) | Not run | Not run |
+| Control Center, a permission prompt and the share sheet don't bring up the plum | Passed for `inactive` only, which is what they cause | Not run | Not run |
+| With Reduce Motion, each launch motion is a fast crossfade | Passed for all three | Not run | Not run |
+| The circles connect only once the app is ready, and nothing looks for the top bar's mark | Passed | n/a | n/a |
 
 ## Where the next sprint picks up
 

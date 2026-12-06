@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/chat/chat_outbox_sending.dart';
 import '../../features/crew/live_membership.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../launch/launch_providers.dart';
 import '../setup/first_arrival.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
@@ -36,11 +38,16 @@ class AppShell extends ConsumerStatefulWidget {
 class _AppShellState extends ConsumerState<AppShell> {
   late final bool _arriving;
 
+  /// Motion 25's cue, on a cold start: the tab bar slides up as the
+  /// launch cover's overlap opens.
+  late final ValueListenable<bool>? _startUp;
+
   @override
   void initState() {
     super.initState();
     // Read now, before Home's initState takes the signal.
     _arriving = ref.read(firstArrivalProvider).pending;
+    _startUp = ref.read(startUpArrivalProvider).cue;
   }
 
   @override
@@ -63,7 +70,8 @@ class _AppShellState extends ConsumerState<AppShell> {
         ),
       ),
       bottomNavigationBar: TabBarArrival(
-        arriving: _arriving,
+        arriving: _arriving || _startUp != null,
+        cue: _startUp,
         child: AppTabBar(
           items: [
             for (final tab in appTabs)

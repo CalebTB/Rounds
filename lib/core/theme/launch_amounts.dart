@@ -48,6 +48,28 @@ abstract final class LaunchAmounts {
   /// `translateY(24px)`).
   static const double riseDrop = 24;
 
+  /// While the launch mark spins, each circle sits this far out, in the
+  /// mark's 120-unit box (Motions 1, 25 and 26, `translateX(±24px)`, the
+  /// board's `space-6`)…
+  static const double spinApart = 24;
+
+  /// …at this size, around its own centre (`scale(.55)`).
+  static const double spinScale = 0.55;
+
+  /// The logo on the launch cover is this many `avatar-lg`s across
+  /// (Motions 25 and 26, `calc(var(--avatar-lg) * 2)`).
+  static const double coverMarkPerAvatar = 2;
+
+  /// The opening starts as a circle this many `avatar-lg`s in radius,
+  /// about the lens (Motion 26 `qOpen`, `circle(calc(var(--avatar-lg) *
+  /// .2))`).
+  static const double openingFromPerAvatar = 0.2;
+
+  /// Motion 25's opening starts a little wider, the size of its disc as
+  /// it appears (`kOpen`: an `avatar-lg` disc at `scale(.45)`, a radius of
+  /// 0.225 `avatar-lg`).
+  static const double startUpOpeningFromPerAvatar = 0.225;
+
   /// The mark that flies up to Home's top bar starts this big, in the
   /// middle of the screen (Motion 2, the 120px `.r-fly` box).
   static const double returnMark = 120;

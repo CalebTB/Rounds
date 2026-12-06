@@ -5,13 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/launch_amounts.dart';
 import '../theme/theme.dart';
 import '../widgets/brand/mark_colors.dart';
-import 'gathering_mark.dart';
 import 'keyframes.dart';
 import 'launch_schedule.dart';
+import 'spinning_mark.dart';
 import 'welcome_intro.dart';
 
-/// Welcome's mark through Motion 1: the circles meet and the lens pops,
-/// then the whole mark squashes and springs back while two rings, first
+/// Welcome's mark through Motion 1: the two small circles spin, then
+/// grow and join on a last turn and the lens pops (`SpinningMark`), then
+/// the whole mark squashes and springs back while two rings, first
 /// `on-plum-muted` then coral, spread out from behind it and fade.
 ///
 /// The mark only; the name under it never scales (`RisingLetters`).
@@ -40,10 +41,12 @@ class IntroMark extends StatelessWidget {
               (at: LaunchAmounts.squashHighAt, value: LaunchAmounts.squashHigh),
               (at: 1, value: 1),
             ], WelcomeIntroSchedule.squash.curve),
-            child: GatheringMark(
+            child: SpinningMark(
               colors: MarkColors.onPlum(c),
               size: size,
-              circles: intro.circles.value,
+              appear: intro.appear.value,
+              turn: intro.turn.value,
+              join: intro.join.value,
               lens: intro.lens.value,
             ),
           ),

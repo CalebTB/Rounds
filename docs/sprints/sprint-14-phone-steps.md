@@ -52,3 +52,19 @@ For each set, open every screen below and expect: text readable, no light patch 
 **B. Reduce Motion and text size**
 1. Turn on Reduce Motion, then switch light and dark with the app open. Expect the same instant change, and the fast crossfade on screen changes.
 2. At the largest text size, in dark, look at Home, Event detail, Event chat, Settings and Invite to group. Expect nothing cut off and every button reachable by scrolling.
+
+### The launch (Motions 1, 25 and 26)
+
+Build from `sprint-14/launch-motions` in **profile** mode (debug starts slowly and makes the spin run long).
+
+1. **Fresh install.** Delete Rounds, install, open. Expect plain plum, then two small circles pop in apart and spin one turn, grow and join on a last turn, the lens pops, and Welcome builds as before (the name rises, the logo lifts, the buttons rise).
+2. **Cold start signed in.** Swipe Rounds away in the app switcher, open it. Expect plain plum, the circles spinning until Home is ready (at least one full turn), then they join, the logo fades as a circle opens from its middle onto Home, the tab bar slides up and Home's cards rise in one by one. Nothing flies to the top bar.
+3. **Slow data.** Turn on a slow network (iPhone: Settings, Developer, Network Link Conditioner, "Very Bad Network"), cold start. Expect the spin to keep turning until Home loads, and never more than about ten seconds.
+4. **Opened from a push.** With Rounds closed, tap a push. Expect the spin, then the circle opens onto that push's screen.
+5. **The app switcher card.** With Rounds open, go to the home screen, then open the app switcher. Expect Rounds as a plum card with the logo, not the screen.
+6. **Back after two minutes.** Leave Rounds for two minutes, come back. Expect the plum card's logo to hold a beat, then a circle opens onto exactly the screen you left, same scroll position, nothing rising in.
+7. **Back after ten seconds.** Leave for ten seconds, come back. Expect the plum to fade away fast, no opening.
+8. **A push after a minute away.** Leave for over a minute, tap a push. Expect its screen straight away, no load-in.
+9. **Things that must not bring up the plum.** Pull down Control Center and close it; get a permission prompt (Turn on notifications in Settings when the phone hasn't been asked); open the share sheet from Invite to group. Expect no plum each time.
+10. **Reduce Motion** (Settings, Accessibility, Motion). Repeat 1, 2 and 6. Expect a still logo and a fast crossfade each time.
+11. **Dark.** With the phone in dark, repeat 2 and 6. Expect the same plum (the light one) and the circle opening onto the dark screen.

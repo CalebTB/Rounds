@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/appearance/theme_choice_providers.dart';
 import 'core/config/app_config.dart';
 import 'core/launch/launch_cover.dart';
+import 'core/launch/load_in_cover.dart';
 import 'core/navigation/app_pushes.dart';
 import 'core/navigation/app_router.dart';
 import 'core/theme/theme.dart';
@@ -13,8 +14,10 @@ import 'l10n/app_locale.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// The app root: theme, strings, the locale and the router, with pushes
-/// around every screen (`AppPushes`) and the launch over them for the
-/// first moments of a cold start (`LaunchCover`: Motions 1 and 2).
+/// around every screen (`AppPushes`), the launch over them for the first
+/// moments of a cold start (`LaunchCover`: Motions 1 and 25), and the
+/// quick load-in over everything on coming back (`LoadInCover`: Motion
+/// 26).
 ///
 /// Light and dark from the same tokens (Sprint 14), shown as Settings'
 /// Appearance says: the phone's setting (Automatic, the default), or always
@@ -50,9 +53,11 @@ class App extends ConsumerWidget {
       // light icons outlived it.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: context.systemLook.bars,
-        child: LaunchCover(
-          router: router,
-          child: AppPushes(child: child!),
+        child: LoadInCover(
+          child: LaunchCover(
+            router: router,
+            child: AppPushes(child: child!),
+          ),
         ),
       ),
     );

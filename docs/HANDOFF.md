@@ -5,36 +5,35 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **Built so far:**
-  - Bootstrap and Sprints 0 to 13 are merged to `main`: Sprint 13 · Getting in in PRs 19 to 25, on Dec 4 and 5. Their notes are in `docs/sprints/`.
-  - **Sprint 14 · Dark mode, finished in code** on Dec 5, on `sprint-14/dark-mode`, for Caleb to open a PR and merge. Built:
-    - the dark theme, generated from the same tokens, following the phone with no switch inside Rounds, and changing on the next frame;
-    - the status bar, the Android navigation bar, the keyboard and Apple's button following the theme (`SystemLook`), with no widget asking which theme is showing;
-    - the launch cover, Welcome and the QR tile kept light (`KeepLight`), with Motion 2's mark landing in Home's own colours;
-    - every dark board walked against the code: all 119 boards, with none needing a fix. Two shared fixes came out of it: scrims follow a live switch (`ThemedScrim`), and the switch's edge fades cleanly;
-    - the contrast test from the tokens and boards;
-    - after the build, at Caleb's ask: **Appearance in Settings** (Automatic, Light or Dark, kept on the phone), Home's **Invite opening Invite to group over Home**, so the Crew tab no longer flashes on the way, and **unpicked reminder times with their words in the middle**.
+  - Bootstrap and Sprints 0 to 13 are merged to `main`. So is Sprint 14's dark work: PR 26 (dark theme, Appearance, Invite from Home, reminder tiles), and PR 27 (the launch motion boards and plan revision 50).
+  - **Sprint 14 · The launch, finished in code** on Dec 5, on `sprint-14/launch-motions`, in a pull request for Caleb to merge. Built from "Builds, the launch":
+    - one spinning mark for all three launch motions;
+    - Motion 1 opening with the spin;
+    - Motion 25 · Starting up replacing Motion 2: the spin holds until Home is ready, then the overlap opens onto Home as its cards rise and the tab bar slides up;
+    - Motion 26 · Quick load-in: a plum logo card in the app switcher, and on coming back after a minute or more the overlap opens onto the screen you left. Under a minute, or after a push or a link, it's the fast crossfade;
+    - Reduce Motion's crossfade for all three.
 
-    Tried in the simulator on Dec 5 in dark: launch, Welcome (plum, white Apple button), Sign in as, Your profile setup, the birthday wheel, and live switches both ways with the keyboard up and the wheel open.
+    Seen in the simulator, in dark, on Dec 5. The old Motion 2 code is unused and waits for `/prune` (the list is in the note).
 
-    `docs/sprints/sprint-14.md` has the details and its 12 decisions. Caleb asked for 9 to 11; the rest are his to keep or change. The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
-  - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
+    `docs/sprints/sprint-14.md` has both parts: dark (decisions 1 to 12) and the launch (13 to 21; Caleb approved 13 to 16 before the build). The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
+- **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
   - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
   - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 13 (`20261204215400_finish_getting_in.sql` and `20261205180701_sole_owner_delete_account.sql`, confirmed with `supabase migration list --remote` on Dec 5), `ics` version 1 and `send-push` version 4. Sprint 14 adds none.
 - **Current sprint:** Sprint 14, waiting on Caleb. Its last checks, Dec 5:
-  - **Flutter:** 4,983 passed, 25 skipped (the local-stack ones).
+  - **Flutter:** 5,007 passed, 25 skipped (the local-stack ones), with the launch.
   - **Checks:** `check_all.py` (names, references, Dart rules, release guards, push words), `flutter analyze` and `selftest.py` (85 of 85) clean.
   - **Database:** no change this sprint; not run.
-  - **Design checks:** six reviews covered every board and the shared components, with no must-fix. Both should-fixes are made.
-  - **Not yet:** a real iPhone, an Android phone, the QR scanned by another phone in dark.
+  - **Design checks:** six reviews covered every board and the shared components for dark, and one checked the launch against its three boards; no must-fix, and the should-fixes are made.
+  - **Not yet:** a real iPhone, an Android phone, the QR scanned by another phone in dark, and the launch on a phone in profile mode.
 - **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-14.md`. The one before is `docs/sprints/sprint-13.md`.
 
 ## Next three tasks
 
-1. **Caleb opens and merges Sprint 14's pull request** (`sprint-14/dark-mode`), and answers its decisions 1 to 8. Decision 7 is a name replaced without asking first: `SystemBars.onBg` became `onLight` and `onDark`.
-2. **Sprint 14 on an iPhone** (`docs/sprints/sprint-14-phone-steps.md`): every set in dark, live switches with a sheet open and the keyboard up, the status bar, the QR scanned from another phone with both in dark, Apple's black and white button, Welcome and the launch staying plum. Android once it is back. Plus the earlier sprints' steps still waiting (13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, 6's Part A).
+1. **Caleb merges the launch's pull request** (`sprint-14/launch-motions`), says yes or no to `/prune` for the Motion 2 code listed in the note, and answers decisions 17 to 21 and the dark decisions still open (7 is a name replaced without asking first: `SystemBars.onBg` became `onLight` and `onDark`).
+2. **Sprint 14 on an iPhone** (`docs/sprints/sprint-14-phone-steps.md`): the launch section (fresh install, cold start, slow data, the app switcher card, back after two minutes and after ten seconds, a push after a minute, Control Center and the share sheet, Reduce Motion), then every set in dark, live switches with a sheet open and the keyboard up, the status bar, the QR scanned from another phone with both in dark, Apple's black and white button, Welcome and the launch staying plum. Android once it is back. Plus the earlier sprints' steps still waiting (13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, 6's Part A).
 3. **Sprint 15 · Release:** No connection and Update required at launch (connection, then version, then sign-in, with the oldest supported version in `app_config`), store listings with screenshots in light and dark, privacy answers and Data safety, and the hardening pass. Its first tasks are at the end of Sprint 14's note.
 
    **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing). Before friends use the live build, change the test people's password on live, and fill in the help address so Help and contact shows.
@@ -42,6 +41,9 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Open questions
 
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
+
+- **The launch's decisions 17 to 21:** one circle opening for both motions; Home's cascade keeping Motion 23's order (the board's tab bar comes two staggers earlier); the steady spin with no curve token; `easeSettle` for the boards' ease-out; the minute on the app clock.
+- **`/prune` for the Motion 2 code:** `home_mark_finder.dart`, `return_cover.dart`, `gathering_mark.dart`, `ReturnSchedule`, and three `LaunchAmounts` values. Then the index can drop `MotionReturn.dc.html`.
 
 - **Decisions 1 to 8** were made while building, each to keep or change. The ones most worth a look:
   - 2: the switch shows at once, with no cross-fade;
@@ -432,6 +434,7 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 - **The phone's own pieces** read `context.systemLook`: the bar icons over `bg`, and Apple's button style. A screen on another ground still puts its own `AnnotatedRegion` (`SystemBars.onPlum`).
 - **A route with a scrim** uses the `ThemedScrim` mixin (`startScrim` in its constructor, `watchScrim` around its page), so the scrim follows a live switch.
 - **The contrast test** lists the boards' text and icon pairs. A board that sets a new colour on its own ground fails it until the pair is listed and passes.
+- **The launch:** `LaunchCover` (Motions 1 and 25) and `LoadInCover` (Motion 26) wrap the app in `lib/app.dart`. Anything that should wait for the cold start's opening reads `startUpArrivalProvider`'s cue (Home and the tab bar do, through `ArrivalCue` and `TabBarArrival.cue`). Home must call `homeReady()` once its first read lands, or the spin waits for the 10-second cap. A new way in from outside (like a push or a link) should call `broughtBackProvider.mark()`, so coming back doesn't play the load-in.
 - **Appearance** is kept on the phone (`lib/core/appearance/`) and read in `main()`. The app root's `themeMode` comes from `themeChoiceProvider`, so anything that needs the theme reads `context.colors`, never the phone's brightness.
 - **Invite to group** lives in Home and Crew (`AppRoutes.inviteOn`) and reads its tab with `tabOfPage`.
 - **Dark boards are the light markup** with `data-theme="dark"`, apart from `DarkWelcome`, which is light. A new board check can compare against either.
@@ -440,6 +443,7 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 
 Decisions to carry back, so the docs and the repo agree:
 
+- **Build notes, the launch (Sprint 14's decisions 13 to 21):** what "ready" means; the iPhone card being native; the bell dot and New chip not built; one circle opening for both; Home's cascade order; `AppConfig.loadInAfter`.
 - **Sprint plan and build notes, against "no switch inside Rounds":** Settings has Appearance (Automatic, Light, Dark), kept on the phone (Caleb, Dec 5; decision 9). A board for it is wanted.
 - **Sprint plan, Sprint 1's decision 1:** Home's Invite buttons now open Invite to group over Home, not on the Crew tab (Caleb, Dec 5; decision 10).
 - **Build notes, Sprint 11's decision 28:** an unpicked reminder time has its words in the middle, as `MvpSettings` draws it, with the tick's room opening as it pops in (Caleb, Dec 5; decision 11).

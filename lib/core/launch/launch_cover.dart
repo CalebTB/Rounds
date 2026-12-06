@@ -8,36 +8,46 @@ import 'package:material_ui/material_ui.dart';
 
 import '../auth/auth_providers.dart';
 import '../navigation/app_routes.dart';
+import '../theme/launch_amounts.dart';
 import '../theme/theme.dart';
 import '../widgets/brand/mark_colors.dart';
 import '../widgets/layout/keep_light.dart';
 import '../widgets/motion/reduce_motion.dart';
-import 'home_mark_finder.dart';
 import 'launch_providers.dart';
 import 'launch_schedule.dart';
-import 'return_cover.dart';
+import 'opening_cover.dart';
+import 'spinning_mark.dart';
+import 'start_up_arrival.dart';
 
 /// The launch, over the whole app for the first moments of a cold start.
 ///
 /// Its first frame is plain plum, as the phone's own launch screen, so the
 /// hand-off from it is invisible. Then, once per start of the app:
 ///
-/// - Signed in: Motion 2 · Launch → Home. The circles meet and the overlap
-///   pops; while the setup gate is still looking the person up the mark
-///   breathes as the loader, at most `ReturnSchedule.holdAtMost`; then it
-///   flies onto Home's top bar mark as the plum fades out over Home. When
-///   the start lands somewhere else (a setup place, or a push or link's
-///   deeper place) the plum just fades out over it.
+/// - Signed in: Motion 25 · Starting up (Dec 5; it replaces Motion 2). The
+///   two small circles spin, one turn per `durationLoader`, until the app
+///   is ready: the start has landed past the setup check and, landing on
+///   Home, Home's first read is in (`StartUpArrival.home`). Never less
+///   than one turn, and no turn starts after `StartUpSchedule.holdAtMost`.
+///   Then, as the last turn ends, the circles join on one more eased turn,
+///   the lens pops, and the overlap opens onto the screen as the logo
+///   fades. As it opens, Home's arrival plays under it
+///   (`StartUpArrival.go`). Landing elsewhere, as from a push or a link,
+///   it opens onto that screen.
 /// - Signed out, on the phone's first open (`firstOpenProvider`), landing
 ///   on Welcome: the cover steps aside after the first frame and Welcome
-///   plays Motion 1 (`WelcomeIntroSignal`). Landing anywhere else, the
-///   plum fades out over it.
+///   plays Motion 1, which opens with the same spin (`WelcomeIntroSignal`).
+///   Landing anywhere else, the plum fades out over it.
 /// - Signed out on any later open: no cover; Welcome, on the same plum as
 ///   the launch screen, shows at once.
 ///
-/// It lives as long as the app does, so coming back from the background,
-/// signing in or signing out never plays it again. It takes no taps and
-/// says nothing to a screen reader; the screen under it does.
+/// With Reduce Motion on nothing spins: the joined logo sits still until
+/// the app is ready, then the plum crossfades away.
+///
+/// It lives as long as the app does, so signing in or out never plays it
+/// again; coming back from the background is Motion 26's (`LoadInCover`).
+/// It takes no taps and says nothing to a screen reader; the screen under
+/// it does.
 class LaunchCover extends ConsumerStatefulWidget {
   const LaunchCover({super.key, required this.router, required this.child});
 
@@ -49,55 +59,61 @@ class LaunchCover extends ConsumerStatefulWidget {
   ConsumerState<LaunchCover> createState() => _LaunchCoverState();
 }
 
-enum _Phase { deciding, gathering, leaving, gone }
+enum _Phase { deciding, spinning, finishing, fading, gone }
 
 class _LaunchCoverState extends ConsumerState<LaunchCover>
     with TickerProviderStateMixin {
-  late final _gather = AnimationController(
+  late final _appear = AnimationController(
     vsync: this,
     animationBehavior: ReduceMotion.behavior,
-    duration: ReturnSchedule.gather,
+    duration: StartUpSchedule.appear.length,
   );
-  late final _breath = AnimationController(
+  late final _spin = AnimationController(
     vsync: this,
     animationBehavior: ReduceMotion.behavior,
-    duration: AppDurations.durationLoader ~/ 2,
+    duration: StartUpSchedule.turn,
   );
-  late final _leave = AnimationController(
+  late final _finish = AnimationController(
     vsync: this,
     animationBehavior: ReduceMotion.behavior,
+    duration: StartUpSchedule.finish,
+  );
+  late final _fade = AnimationController(
+    vsync: this,
+    animationBehavior: ReduceMotion.behavior,
+    duration: MotionPlan.fade.duration,
   );
 
-  late final _circles = ReturnSchedule.circles.on(
-    _gather,
-    ReturnSchedule.gather,
+  late final Animation<double> _popIn = CurvedAnimation(
+    parent: _appear,
+    curve: StartUpSchedule.appear.curve,
   );
+  late final _join = _part(StartUpSchedule.join);
+  late final _rest = _part(StartUpSchedule.rest);
   late final _lens = LaunchPart(
-    ReturnSchedule.lens.start,
-    ReturnSchedule.lens.length,
+    StartUpSchedule.lens.start,
+    StartUpSchedule.lens.length,
     const Interval(0, 1),
-  ).on(_gather, ReturnSchedule.gather);
-  late final _flight = ReturnSchedule.flight.on(
-    _leave,
-    ReturnSchedule.flight.length,
-  );
-  late final _veil = ReturnSchedule.veil.on(
-    _leave,
-    ReturnSchedule.flight.length,
-  );
-  late final _fade = CurvedAnimation(
-    parent: _leave,
+  ).on(_finish, StartUpSchedule.finish);
+  late final _open = _part(StartUpSchedule.open);
+  late final _logoOut = _part(StartUpSchedule.logoOut);
+  late final Animation<double> _fadeOut = CurvedAnimation(
+    parent: _fade,
     curve: MotionPlan.fade.curve,
   );
 
+  late final StartUpArrival _arrival;
+
   _Phase _phase = _Phase.deciding;
   bool _started = false;
-  bool _returning = false;
   bool _still = false;
-  bool _ready = false;
-  bool _departing = false;
-  Landing? _landing;
+  bool _capped = false;
+  bool _signedIn = false;
+  bool _cued = false;
   Timer? _cap;
+
+  Animation<double> _part(LaunchPart part) =>
+      part.on(_finish, StartUpSchedule.finish);
 
   GoRouterDelegate get _routes => widget.router.routerDelegate;
 
@@ -106,6 +122,21 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
   String get _path {
     final landed = _routes.currentConfiguration;
     return landed.isEmpty ? '' : landed.last.matchedLocation;
+  }
+
+  /// The start has landed past the setup check and, on Home, Home's first
+  /// read is in; or the spin has run as long as it may.
+  bool get _ready {
+    if (_capped) return true;
+    final path = _path;
+    if (path.isEmpty || path == AppRoutes.setup) return false;
+    return path != AppRoutes.home || _arrival.home.value;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _arrival = ref.read(startUpArrivalProvider);
   }
 
   @override
@@ -122,13 +153,26 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
       _startSignedOut();
       return;
     }
-    _returning = true;
-    _phase = _Phase.gathering;
-    _cap = Timer(ReturnSchedule.holdAtMost, _leaveNow);
-    if (_still) _gather.duration = MotionPlan.fade.duration;
-    _gather.forward().then((_) => _maybeLeave());
-    _routes.addListener(_routeChanged);
-    _routeChanged();
+    if (!ref.read(startUpMotionProvider)) {
+      _phase = _Phase.gone;
+      return;
+    }
+    _signedIn = true;
+    _arrival.arm();
+    _phase = _Phase.spinning;
+    _cap = Timer(StartUpSchedule.holdAtMost - StartUpSchedule.turn, () {
+      _capped = true;
+      _readyChanged();
+    });
+    _routes.addListener(_readyChanged);
+    _arrival.home.addListener(_readyChanged);
+    if (_still) {
+      // Nothing spins; it may be ready already.
+      SchedulerBinding.instance.addPostFrameCallback((_) => _readyChanged());
+      return;
+    }
+    _appear.forward();
+    _spin.forward().then(_turned);
   }
 
   /// Signed out: only the phone's first open plays anything. Its first
@@ -143,7 +187,7 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (_path != AppRoutes.welcome) {
-        _leaveNow();
+        _fadeAway();
         return;
       }
       ref.read(welcomeIntroSignalProvider).arm();
@@ -151,62 +195,71 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
     });
   }
 
-  void _routeChanged() {
-    final path = _path;
-    if (path.isEmpty || path == AppRoutes.setup) return;
-    _ready = true;
-    _maybeLeave();
+  /// With Reduce Motion on, ready means go. Spinning, the turn under way
+  /// finishes first ([_turned]).
+  void _readyChanged() {
+    if (!mounted || _phase != _Phase.spinning || !_still) return;
+    if (_ready) _fadeAway();
   }
 
-  /// Once the mark has gathered and the start has landed, it leaves on
-  /// the next frame, when the screen under it has laid out.
-  void _maybeLeave() {
-    if (!mounted || _departing || _phase != _Phase.gathering) return;
-    if (!_gather.isCompleted) return;
-    if (!_ready) {
-      if (!_still && !_breath.isAnimating) _breath.repeat(reverse: true);
-      return;
+  /// A loading turn has ended: once ready, the finish plays from here, so
+  /// it always follows at least one whole turn; until then, another turn.
+  void _turned(void _) {
+    if (!mounted || _phase != _Phase.spinning) return;
+    if (_ready) {
+      _finishNow();
+    } else {
+      _spin.forward(from: 0).then(_turned);
     }
-    _departing = true;
-    SchedulerBinding.instance.endOfFrame.then((_) => _leaveNow());
   }
 
-  void _leaveNow() {
-    if (!mounted || _phase == _Phase.leaving || _phase == _Phase.gone) {
-      return;
-    }
+  void _stopListening() {
     _cap?.cancel();
-    _routes.removeListener(_routeChanged);
-    _breath.stop();
-    final landing = _returning && !_still && _path == AppRoutes.home
-        ? _findLanding()
-        : null;
-    _leave.duration = landing == null
-        ? MotionPlan.fade.duration
-        : ReturnSchedule.flight.length;
-    setState(() {
-      _phase = _Phase.leaving;
-      _landing = landing;
-    });
-    _leave.forward().then((_) {
-      if (mounted) setState(() => _phase = _Phase.gone);
-    });
+    _routes.removeListener(_readyChanged);
+    _arrival.home.removeListener(_readyChanged);
   }
 
-  Landing? _findLanding() {
-    final box = context.findRenderObject();
-    if (box is! RenderBox || !box.hasSize) return null;
-    final mark = findHomeMark(context, box);
-    return mark == null ? null : Landing.on(mark, box.size);
+  void _finishNow() {
+    _stopListening();
+    _finish.addListener(_cueAtOpening);
+    setState(() => _phase = _Phase.finishing);
+    _finish.forward().then((_) => _gone());
+  }
+
+  /// Home's arrival starts as the overlap starts to open.
+  void _cueAtOpening() {
+    if (_open.value > 0) _cue();
+  }
+
+  void _cue() {
+    if (_cued || !_signedIn) return;
+    _cued = true;
+    _arrival.go();
+  }
+
+  /// The fast crossfade: Reduce Motion's whole launch, and a signed-out
+  /// first open that lands off Welcome.
+  void _fadeAway() {
+    if (!mounted || _phase == _Phase.fading || _phase == _Phase.gone) return;
+    _stopListening();
+    _cue();
+    setState(() => _phase = _Phase.fading);
+    _fade.forward().then((_) => _gone());
+  }
+
+  void _gone() {
+    _cue();
+    if (mounted) setState(() => _phase = _Phase.gone);
   }
 
   @override
   void dispose() {
-    _cap?.cancel();
-    _routes.removeListener(_routeChanged);
-    _gather.dispose();
-    _breath.dispose();
-    _leave.dispose();
+    _stopListening();
+    _finish.removeListener(_cueAtOpening);
+    _appear.dispose();
+    _spin.dispose();
+    _finish.dispose();
+    _fade.dispose();
     super.dispose();
   }
 
@@ -222,8 +275,16 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
               child: ExcludeSemantics(
                 child: AnnotatedRegion<SystemUiOverlayStyle>(
                   value: SystemBars.onPlum,
-                  child: _cover(
-                    MarkColors.on(context.colors, context.colors.bg),
+                  child: KeepLight(
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge([
+                        _appear,
+                        _spin,
+                        _finish,
+                        _fade,
+                      ]),
+                      builder: (context, _) => _frame(context),
+                    ),
                   ),
                 ),
               ),
@@ -233,30 +294,46 @@ class _LaunchCoverState extends ConsumerState<LaunchCover>
     );
   }
 
-  /// The cover in the light theme in both (Sprint 14), landing on [home],
-  /// the mark in the app's own theme.
-  Widget _cover(MarkColors home) => KeepLight(
-    child: AnimatedBuilder(
-      animation: Listenable.merge([_gather, _breath, _leave]),
-      builder: (context, _) => _frame(home),
-    ),
-  );
-
-  Widget _frame(MarkColors home) {
-    final leaving = _phase == _Phase.leaving;
-    final flying = leaving && _landing != null;
-    final fading = leaving && !flying;
-    final fade = fading ? _fade.value : 0.0;
-    final shown = !_returning ? 0.0 : (_still ? _gather.value : 1.0);
-    return ReturnCover(
-      plum: flying ? 1 - _veil.value : 1 - fade,
-      markOpacity: shown * (1 - fade),
-      circles: _still ? 1 : _circles.value,
-      lens: _still ? 1 : _lens.value,
-      breath: AppEasing.easeGlide.transform(_breath.value),
-      flight: flying ? _flight.value : 0,
-      home: home,
-      landing: _landing,
-    );
+  /// One frame of the cover, in the light theme.
+  Widget _frame(BuildContext context) {
+    final colors = MarkColors.onPlum(context.colors);
+    const size = OpeningCover.markSize;
+    switch (_phase) {
+      case _Phase.deciding:
+        return const OpeningCover(mark: SizedBox.shrink());
+      case _Phase.spinning:
+        return OpeningCover(
+          mark: _still
+              ? SpinningMark.joined(colors: colors, size: size)
+              : SpinningMark(
+                  colors: colors,
+                  size: size,
+                  appear: _popIn.value,
+                  turn: _spin.value,
+                ),
+        );
+      case _Phase.finishing:
+        return OpeningCover(
+          open: _open.value,
+          openFrom: LaunchAmounts.startUpOpeningFromPerAvatar,
+          markOpacity: 1 - _logoOut.value,
+          mark: SpinningMark(
+            colors: colors,
+            size: size,
+            turn: _rest.value,
+            join: _join.value,
+            lens: _lens.value,
+          ),
+        );
+      case _Phase.fading:
+        return OpeningCover(
+          plum: 1 - _fadeOut.value,
+          mark: _signedIn
+              ? SpinningMark.joined(colors: colors, size: size)
+              : const SizedBox.shrink(),
+        );
+      case _Phase.gone:
+        return const SizedBox.shrink();
+    }
   }
 }

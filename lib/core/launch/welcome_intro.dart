@@ -39,8 +39,18 @@ class WelcomeIntro {
     curve: MotionPlan.fade.curve,
   );
 
-  /// The circles meeting, on their curve.
-  late final Animation<double> circles = _on(WelcomeIntroSchedule.circles);
+  /// The two small circles popping in, on their curve.
+  late final Animation<double> appear = _on(WelcomeIntroSchedule.appear);
+
+  /// The steady loading turn, then the last eased one, as one count of
+  /// turns: 0 to 2.
+  late final Animation<double> turn = _Sum(
+    _on(WelcomeIntroSchedule.spin),
+    _on(WelcomeIntroSchedule.rest),
+  );
+
+  /// The circles growing and joining, on their curve.
+  late final Animation<double> join = _on(WelcomeIntroSchedule.join);
 
   /// The lens's pop, plain: the pop keyframes its own curve.
   late final Animation<double> lens = _plain(WelcomeIntroSchedule.lens);
@@ -66,4 +76,13 @@ class WelcomeIntro {
 
   /// Welcome's buttons rising in.
   late final Animation<double> actions = _on(WelcomeIntroSchedule.actions);
+}
+
+/// Two animations' values added: the spin's turn then the last turn.
+class _Sum extends CompoundAnimation<double> {
+  _Sum(Animation<double> first, Animation<double> next)
+    : super(first: first, next: next);
+
+  @override
+  double get value => first.value + next.value;
 }
