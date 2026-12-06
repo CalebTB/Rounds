@@ -11,12 +11,13 @@ on:
 # runs only the docs tests. No concurrency group either, since one would
 # still drop a run left waiting behind a newer one.
 
-# Where the two heavy jobs run (trial from Dec 6). With the repository
-# variable TEST_RUNNER set to self-hosted they run on the Mac mini, which
-# uses no GitHub minutes. Delete the variable and they run on GitHub's
-# machines again, with no change to this file. The two small jobs always
-# run on GitHub's machines, so every push gets an answer even when the mini
-# is off.
+# Where the jobs run (trial from Dec 6). With the repository variable
+# TEST_RUNNER set to self-hosted, all four run on the Mac mini, which uses
+# no GitHub minutes; while it is off, no push gets an answer. Delete the
+# variable and they run on GitHub's machines again, with no change to this
+# file. (The two small jobs were meant to stay on GitHub, but GitHub's
+# machines weren't starting any jobs for this account on Dec 6, and the
+# heavy jobs wait for "What this push changes".)
 
 # Jobs can read the repository and nothing else, unless a job asks for more.
 permissions:
@@ -35,7 +36,7 @@ jobs:
   # a green one that tested none of its code.
   changes:
     name: What this push changes
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.TEST_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     permissions:
       contents: read
@@ -74,7 +75,7 @@ jobs:
 
   guards:
     name: Names, references and Dart rules
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.TEST_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read
