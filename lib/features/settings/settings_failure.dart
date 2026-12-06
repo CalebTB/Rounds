@@ -13,6 +13,10 @@ enum SettingsFailureKind {
 
   /// Any other refusal, or an answer that can't be read.
   refused,
+
+  /// They closed Apple's sheet before Delete account (Sprint 15): nothing
+  /// was removed, and it is no error to tell them about.
+  appleCancelled,
 }
 
 class SettingsFailure implements Exception {

@@ -52,6 +52,7 @@ import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
+import 'fake_apple_revoke.dart';
 import 'fake_apple_sign_in.dart';
 import 'fake_email_code_sign_in.dart';
 import 'fake_events_repository.dart';
@@ -151,7 +152,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeYouRepository`, everyone as the default crew has them; Sprint
 /// 11). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`) and sign in with Apple through
-/// [appleSignIn] (`FakeAppleSignIn`), each send and password sign-in
+/// [appleSignIn] (`FakeAppleSignIn`); Delete account revokes Apple's
+/// token through [appleRevoke] (`FakeAppleRevoke`, an email account by
+/// default). Each send and password sign-in
 /// with a token from [captchaTokens] (when not given, the app config's
 /// empty site key gives `NoCaptchaTokens`, so none). With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
@@ -182,6 +185,7 @@ Future<void> pumpApp(
   FakeEmailCodeSignIn? emailSignIn,
   CaptchaTokens? captchaTokens,
   FakeAppleSignIn? appleSignIn,
+  FakeAppleRevoke? appleRevoke,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
@@ -240,6 +244,7 @@ Future<void> pumpApp(
       emailSignIn: emailSignIn,
       captchaTokens: captchaTokens,
       appleSignIn: appleSignIn,
+      appleRevoke: appleRevoke,
       signInAsOffered: signInAsOffered,
       signInMethods: signInMethods,
       profiles: profiles,
@@ -316,6 +321,7 @@ Widget appOnFakes({
   FakeEmailCodeSignIn? emailSignIn,
   CaptchaTokens? captchaTokens,
   FakeAppleSignIn? appleSignIn,
+  FakeAppleRevoke? appleRevoke,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
   FakeProfileRepository? profiles,
@@ -390,6 +396,7 @@ Widget appOnFakes({
       if (captchaTokens != null)
         captchaTokensProvider.overrideWithValue(captchaTokens),
       appleSignInProvider.overrideWithValue(appleSignIn ?? FakeAppleSignIn()),
+      appleRevokeProvider.overrideWithValue(appleRevoke ?? FakeAppleRevoke()),
       if (signInMethods != null)
         signInMethodsProvider.overrideWithValue(signInMethods),
       profileRepositoryProvider.overrideWithValue(
