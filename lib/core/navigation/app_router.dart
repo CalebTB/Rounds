@@ -27,6 +27,7 @@ import '../../features/you/edit_profile_screen.dart';
 import '../auth/auth_providers.dart';
 import '../auth/session_lapse.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
+import '../launch/brought_back.dart';
 import '../links/incoming_links.dart';
 import '../links/invite_links.dart';
 import '../links/link_providers.dart';
@@ -288,6 +289,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final stopLinks = _followLinks(
     ref.read(incomingLinksProvider),
     router,
+    broughtBack: () => ref.read(broughtBackProvider).mark(),
     signIn: (tokenHash) =>
         unawaited(ref.read(signInLinkProvider.notifier).follow(tokenHash)),
   );
@@ -312,6 +314,7 @@ void Function() _followLinks(
   IncomingLinks links,
   GoRouter router, {
   required void Function(String tokenHash) signIn,
+  required void Function() broughtBack,
 }) {
   var open = true;
   void follow(Uri? link) {
@@ -324,7 +327,11 @@ void Function() _followLinks(
 
   // A link that can't be read is no link: the app opens where it would.
   unawaited(links.initial().then(follow, onError: (Object _) {}));
-  final later = links.later.listen(follow, onError: (Object _) {});
+  final later = links.later.listen((link) {
+    // A link from outside brings the app back with no load-in.
+    broughtBack();
+    follow(link);
+  }, onError: (Object _) {});
   return () {
     open = false;
     unawaited(later.cancel());

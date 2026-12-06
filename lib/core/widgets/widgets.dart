@@ -46,6 +46,7 @@ export 'list_row/balance_row.dart';
 export 'list_row/row_hairline.dart';
 export 'list_row/row_parts.dart';
 export 'max_characters.dart';
+export 'motion/arrival_cue.dart';
 export 'motion/card_opener.dart';
 export 'motion/dim.dart';
 export 'motion/held_unfold.dart';

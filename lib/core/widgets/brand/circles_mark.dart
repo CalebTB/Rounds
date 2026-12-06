@@ -19,6 +19,7 @@ class CirclesMark extends StatelessWidget {
     this.spread = 0,
     this.circleScale = 1,
     this.lensScale = 1,
+    this.turn = 0,
   });
 
   final MarkColors colors;
@@ -42,6 +43,11 @@ class CirclesMark extends StatelessWidget {
   /// The lens's size, around the middle: 1 at rest, 0 before it pops in.
   final double lensScale;
 
+  /// How far the two circles have turned around the middle, in turns: 0
+  /// at rest. The launch spin (Motions 1, 25 and 26) turns them; the lens
+  /// never turns.
+  final double turn;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -55,6 +61,7 @@ class CirclesMark extends StatelessWidget {
           spread,
           circleScale,
           lensScale,
+          turn,
         ),
       ),
     );
@@ -69,6 +76,7 @@ class _MarkPainter extends CustomPainter {
     this.spread,
     this.circleScale,
     this.lensScale,
+    this.turn,
   );
 
   final MarkColors colors;
@@ -77,6 +85,7 @@ class _MarkPainter extends CustomPainter {
   final double spread;
   final double circleScale;
   final double lensScale;
+  final double turn;
 
   // The Logos README geometry: in a 120 box, two circles of radius 34
   // centred at (46, 60) and (74, 60).
@@ -105,6 +114,13 @@ class _MarkPainter extends CustomPainter {
       ..save()
       ..scale(size.width / _box, size.height / _box);
     final shift = MotionAmounts.loaderDrift * breath + spread;
+    canvas.save();
+    if (turn != 0) {
+      canvas
+        ..translate(_middle, _middle)
+        ..rotate(turn * 2 * math.pi)
+        ..translate(-_middle, -_middle);
+    }
     canvas
       ..drawCircle(
         Offset(_leftX - shift, _middle),
@@ -115,7 +131,8 @@ class _MarkPainter extends CustomPainter {
         Offset(_rightX + shift, _middle),
         _radius * circleScale,
         Paint()..color = colors.right,
-      );
+      )
+      ..restore();
     if (lensScale > 0) {
       canvas
         ..translate(_middle, _middle)
@@ -142,5 +159,6 @@ class _MarkPainter extends CustomPainter {
       old.lensOpacity != lensOpacity ||
       old.spread != spread ||
       old.circleScale != circleScale ||
-      old.lensScale != lensScale;
+      old.lensScale != lensScale ||
+      old.turn != turn;
 }

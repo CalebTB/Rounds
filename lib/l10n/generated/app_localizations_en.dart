@@ -163,11 +163,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String moneyTabNudgeSettled(String name) {
-    return '$name doesn’t owe you anything now';
-  }
-
-  @override
   String moneyTabActivityDetail(String event, String amount) {
     return '$event · $amount';
   }
@@ -845,26 +840,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payLinksSheetNotNow => 'Not now';
 
   @override
-  String get homeEmptyTitle => 'Nothing here yet';
-
-  @override
-  String get homeEmptyMessage =>
-      'Your group and its next event will show up here.';
-
-  @override
   String get eventsEmptyTitle => 'No plans yet';
 
   @override
   String eventsEmptyMessage(String groupName) {
     return 'Start something and everyone in $groupName gets the invite.';
   }
-
-  @override
-  String get crewEmptyTitle => 'No crew yet';
-
-  @override
-  String get crewEmptyMessage =>
-      'Your group and everyone in it will show up here.';
 
   @override
   String get signInAsTitle => 'Sign in as';
@@ -879,24 +860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get accountSheetTitle => 'Sign out?';
-
-  @override
-  String get accountSheetNote =>
-      'Nothing is deleted. You’ll go back to the Sign in as list.';
-
-  @override
-  String get accountSignOut => 'Sign out';
-
-  @override
   String get accountButtonHint => 'Opens your profile';
-
-  @override
-  String get accountCancel => 'Cancel';
-
-  @override
-  String get accountSignOutFailed =>
-      'Couldn’t sign out. You’re still signed in.';
 
   @override
   String get topBarBackAlone => 'Back';
@@ -2479,13 +2443,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get codeWrong =>
       'That code didn’t match. Check the email and try again.';
-
-  @override
-  String get codeOpenMailApp => 'Open mail app';
-
-  @override
-  String get codeOpenMailAppFailed =>
-      'Couldn’t open a mail app. Open your email from the home screen.';
 
   @override
   String get codeUseDifferentEmail => 'Use a different email';

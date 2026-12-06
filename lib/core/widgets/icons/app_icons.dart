@@ -31,7 +31,6 @@ enum AppIcons {
   person('person'),
   edit('edit'),
   link('link'),
-  mail('mail'),
   plane('plane'),
   repeat('repeat'),
   gift('gift'),

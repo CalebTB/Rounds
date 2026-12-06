@@ -43,6 +43,8 @@ Future<void> main() async {
         pendingInviteAtStartProvider.overrideWithValue(pendingInvite),
         seenInviteAtStartProvider.overrideWithValue(seenInvite),
         firstOpenProvider.overrideWithValue(firstOpen),
+        // A real start plays Motion 25 when someone is signed in.
+        startUpMotionProvider.overrideWithValue(true),
         themeChoiceAtStartProvider.overrideWithValue(themeChoice),
       ],
       child: const App(),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../auth/session_lapse.dart';
+import '../launch/brought_back.dart';
 import '../pushes/push_providers.dart';
 import '../pushes/push_target.dart';
 import 'app_router.dart';
@@ -73,9 +74,11 @@ final pushTapsProvider = Provider<PushTapOpener>((ref) {
     if (alive) step();
   });
   ref.listen(routeGateProvider, (_, _) => later(opener.gateChanged));
-  final taps = messages.taps.listen(
-    (target) => later(() => opener.open(target)),
-  );
+  final taps = messages.taps.listen((target) {
+    // A push tapped from outside brings the app back with no load-in.
+    ref.read(broughtBackProvider).mark();
+    later(() => opener.open(target));
+  });
   ref.onDispose(() {
     alive = false;
     unawaited(taps.cancel());

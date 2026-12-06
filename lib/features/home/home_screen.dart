@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/freshness.dart';
+import '../../core/launch/launch_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/first_arrival.dart';
@@ -23,8 +26,8 @@ import '../money/money_providers.dart';
 import '../money_tab/live_money_overview.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
-import 'home_balances.dart';
 import 'coming_up_skeleton.dart';
+import 'home_balances.dart';
 import 'home_load.dart';
 import 'home_plans.dart';
 import 'home_scroll_body.dart';
@@ -78,6 +81,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   /// Taken once, so only this Home plays the arrival.
   late final bool _arriving;
 
+  /// Motion 23's "You're in" lands only on the first Home after starting
+  /// or joining a group; Motion 25's arrival has no toast.
+  late final bool _welcomed;
+
+  /// Motion 25's cue, on a cold start: Home holds its arrival under the
+  /// launch cover until the overlap opens.
+  late final ValueListenable<bool>? _startUp;
+
+  bool _toldReady = false;
+
   /// On the first arrival, how far Motion 23 has run since this Home
   /// opened, on the frame clock the motions run on.
   late final AnimationController _sinceOpened = AnimationController(
@@ -92,12 +105,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   void initState() {
     super.initState();
-    _arriving = ref.read(firstArrivalProvider).take();
-    if (_arriving) _sinceOpened.forward();
+    _welcomed = ref.read(firstArrivalProvider).take();
+    _startUp = ref.read(startUpArrivalProvider).cue;
+    _arriving = _welcomed || _startUp != null;
+    final cue = _startUp;
+    if (!_arriving) return;
+    if (cue == null || cue.value) {
+      _sinceOpened.forward();
+    } else {
+      cue.addListener(_cued);
+    }
+  }
+
+  void _cued() {
+    if (!(_startUp?.value ?? true)) return;
+    _startUp?.removeListener(_cued);
+    if (mounted) _sinceOpened.forward();
+  }
+
+  /// Once the first read has landed, with content or not, the launch
+  /// cover may finish (Motion 25 waits for it).
+  void _tellReady(HomeLoad? load) {
+    if (_toldReady || load == null || !(load.hasContent || load.failed)) {
+      return;
+    }
+    _toldReady = true;
+    final arrival = ref.read(startUpArrivalProvider);
+    SchedulerBinding.instance.addPostFrameCallback((_) => arrival.homeReady());
   }
 
   @override
   void dispose() {
+    _startUp?.removeListener(_cued);
     _sinceOpened.dispose();
     super.dispose();
   }
@@ -115,6 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             hasAnyEvent: ref.watch(hasAnyEventProvider(groupId)),
             upcoming: ref.watch(upcomingEventsProvider(groupId)),
           );
+    _tellReady(load);
     final controller = ref.watch(tabScrollProvider(AppRoutes.home));
     if (groupId != null) checkGroupLeftOnRefusal(ref, groupId);
     // Back at the front, or past midnight: load the plans again quietly,
@@ -140,7 +180,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       child: child,
     );
 
-    return AppScreen(
+    final cue = _startUp;
+    final screen = AppScreen(
       topBar: RiseIn(
         order: 1,
         after: AppDurations.durationFast,
@@ -170,7 +211,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             return scrolling(
               centered: shape == HomeShape.allOver && !owing,
               ArrivalWelcome(
-                play: _arriving,
+                play: _welcomed,
                 groupName: group.name,
                 toastWait: schedule.toastWait,
                 child: HomePlans(
@@ -205,6 +246,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ),
       ),
     );
+    return cue == null
+        ? screen
+        : ArrivalCue(
+            cue: cue,
+            distance: AppSpacing.space6,
+            length: AppDurations.durationBase,
+            child: screen,
+          );
   }
 
   /// While Home shows, answers to the group's events are heard live, so

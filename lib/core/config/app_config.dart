@@ -17,6 +17,11 @@ abstract final class AppConfig {
   /// The wordmark, always lowercase.
   static const wordmark = 'rounds';
 
+  /// How long the app must have been in the background for coming back to
+  /// play Motion 26 · Quick load-in. Under it the plum lifts with the fast
+  /// crossfade (Dec 5).
+  static const loadInAfter = Duration(minutes: 1);
+
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 
   static const supabasePublishableKey = String.fromEnvironment(

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'start_up_arrival.dart';
 import 'welcome_intro_signal.dart';
 
 /// Whether this start of the app is the phone's first open, read before
@@ -8,10 +9,24 @@ import 'welcome_intro_signal.dart';
 /// without it, as every test is, never plays Motion 1.
 final firstOpenProvider = Provider<bool>((ref) => false);
 
+/// Whether a signed-in start plays Motion 25 · Starting up: told by
+/// `main.dart`. False until told, so an app started without it, as every
+/// test is, opens straight onto its screen; the launch's own tests turn it
+/// on, as `main.dart` does.
+final startUpMotionProvider = Provider<bool>((ref) => false);
+
 /// The one signal from the launch cover to Welcome, for the life of the
 /// app: Motion 1 plays once, on the first open.
 final welcomeIntroSignalProvider = Provider<WelcomeIntroSignal>((ref) {
   final signal = WelcomeIntroSignal();
   ref.onDispose(signal.dispose);
   return signal;
+});
+
+/// The one signal from the launch cover to Home for Motion 25, for the
+/// life of the app: one cold start, one arrival.
+final startUpArrivalProvider = Provider<StartUpArrival>((ref) {
+  final arrival = StartUpArrival();
+  ref.onDispose(arrival.dispose);
+  return arrival;
 });

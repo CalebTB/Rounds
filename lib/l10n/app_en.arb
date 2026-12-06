@@ -246,16 +246,6 @@
       }
     }
   },
-  "moneyTabNudgeSettled": "{name} doesn’t owe you anything now",
-  "@moneyTabNudgeSettled": {
-    "description": "The toast when the server refused a balance nudge because the person owes you nothing any more (RD017): the list is read again. No board words it.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Sam"
-      }
-    }
-  },
   "moneyTabActivityDetail": "{event} · {amount}",
   "@moneyTabActivityDetail": {
     "description": "Money tab: an Activity row's second line, the cost's event and its whole amount (MvpMoney: “Friendsgiving · $96”).",
@@ -1366,14 +1356,6 @@
   "@payLinksSheetNotNow": {
     "description": "Add expense's pay links sheet: the ghost button (MvpExpensePayLinks). Adds the cost without saving links; the sheet isn't shown again on this phone, Sprint 10."
   },
-  "homeEmptyTitle": "Nothing here yet",
-  "@homeEmptyTitle": {
-    "description": "Home's empty state until Sprint 1 fills it."
-  },
-  "homeEmptyMessage": "Your group and its next event will show up here.",
-  "@homeEmptyMessage": {
-    "description": "Home's empty state, under the title."
-  },
   "eventsEmptyTitle": "No plans yet",
   "@eventsEmptyTitle": {
     "description": "The Events tab with no upcoming event: the empty state's heading (MvpEventsEmpty). Home shows the same once every event is over (Sprint 2, decision 9)."
@@ -1387,14 +1369,6 @@
         "example": "The Usuals"
       }
     }
-  },
-  "crewEmptyTitle": "No crew yet",
-  "@crewEmptyTitle": {
-    "description": "The Crew tab's empty state until Sprint 1."
-  },
-  "crewEmptyMessage": "Your group and everyone in it will show up here.",
-  "@crewEmptyMessage": {
-    "description": "The Crew tab's empty state, under the title."
   },
   "signInAsTitle": "Sign in as",
   "@signInAsTitle": {
@@ -1414,29 +1388,9 @@
       }
     }
   },
-  "accountSheetTitle": "Sign out?",
-  "@accountSheetTitle": {
-    "description": "Development builds only: the sheet from the avatar in the top bar, as on the Settings sign-out board."
-  },
-  "accountSheetNote": "Nothing is deleted. You’ll go back to the Sign in as list.",
-  "@accountSheetNote": {
-    "description": "Development builds only: the line under the sheet's title."
-  },
-  "accountSignOut": "Sign out",
-  "@accountSignOut": {
-    "description": "The button that signs out."
-  },
   "accountButtonHint": "Opens your profile",
   "@accountButtonHint": {
     "description": "What tapping your avatar in a tab's top bar does, for screen readers (Sprint 11: opens Your profile)."
-  },
-  "accountCancel": "Cancel",
-  "@accountCancel": {
-    "description": "The button that closes the sign-out sheet without signing out."
-  },
-  "accountSignOutFailed": "Couldn’t sign out. You’re still signed in.",
-  "@accountSignOutFailed": {
-    "description": "The toast when signing out fails."
   },
   "topBarBackAlone": "Back",
   "@topBarBackAlone": {
@@ -3785,14 +3739,6 @@
   "codeWrong": "That code didn’t match. Check the email and try again.",
   "@codeWrong": {
     "description": "Check your email: the error under a code that didn't match (MvpCodeWrong)."
-  },
-  "codeOpenMailApp": "Open mail app",
-  "@codeOpenMailApp": {
-    "description": "Check your email: the button that opens the phone's mail app (MvpCode)."
-  },
-  "codeOpenMailAppFailed": "Couldn’t open a mail app. Open your email from the home screen.",
-  "@codeOpenMailAppFailed": {
-    "description": "Check your email: the problem toast when the phone has no mail app Open mail app can open. Retry tries again. No board draws it. Wording not yet approved."
   },
   "codeUseDifferentEmail": "Use a different email",
   "@codeUseDifferentEmail": {

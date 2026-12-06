@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../theme/theme.dart';
+import 'arrival_cue.dart';
 import 'reduce_motion.dart';
 
 /// A block rising into place as a screen lands: up [distance] (`space-2`)
@@ -13,6 +15,11 @@ import 'reduce_motion.dart';
 /// With [rises] false it only fades in, as Motion 23's top bar does. With
 /// Reduce Motion on, or [play] false, it is in place from the start: the
 /// screen comes in as one piece. Text never changes size; it moves whole.
+///
+/// With a [cue], or under an `ArrivalCue`, it holds, unseen, until the
+/// cue turns true, then plays: Motion 25's Home waits under the launch
+/// cover until the overlap opens, and its blocks rise as the
+/// `ArrivalCue` says.
 class RiseIn extends StatefulWidget {
   const RiseIn({
     super.key,
@@ -23,6 +30,7 @@ class RiseIn extends StatefulWidget {
     this.play = true,
     this.distance = AppSpacing.space2,
     this.length = AppDurations.durationFast,
+    this.cue,
   });
 
   final Widget child;
@@ -46,6 +54,9 @@ class RiseIn extends StatefulWidget {
   /// How long the rise itself takes, after the wait, a duration token.
   final Duration length;
 
+  /// What it waits on before it starts, when it waits.
+  final ValueListenable<bool>? cue;
+
   @override
   State<RiseIn> createState() => _RiseInState();
 }
@@ -54,11 +65,22 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin {
   late final Duration _wait =
       widget.after + AppDurations.durationStagger * widget.order;
 
+  /// Motion 25's, when Home is under one.
+  late final ArrivalCue? _arrival = ArrivalCue.of(context);
+
+  late final double _distance = widget.rises && _arrival != null
+      ? _arrival.distance
+      : widget.distance;
+
   late final AnimationController _rise = AnimationController(
     vsync: this,
     animationBehavior: ReduceMotion.behavior,
-    duration: _wait + widget.length,
+    duration:
+        _wait +
+        (widget.rises && _arrival != null ? _arrival.length : widget.length),
   );
+
+  late final ValueListenable<bool>? _cue = widget.cue ?? _arrival?.cue;
 
   late final Animation<double> _in = _rise.drive(
     CurveTween(
@@ -77,15 +99,25 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (widget.play && !ReduceMotion.isOn(context)) {
+    final cue = _cue;
+    if (!widget.play || ReduceMotion.isOn(context)) {
+      _rise.value = 1;
+    } else if (cue == null || cue.value) {
       _rise.forward();
     } else {
-      _rise.value = 1;
+      cue.addListener(_cued);
     }
+  }
+
+  void _cued() {
+    if (!(_cue?.value ?? true)) return;
+    _cue?.removeListener(_cued);
+    if (mounted) _rise.forward();
   }
 
   @override
   void dispose() {
+    if (_started) _cue?.removeListener(_cued);
     _rise.dispose();
     super.dispose();
   }
@@ -99,7 +131,7 @@ class _RiseInState extends State<RiseIn> with SingleTickerProviderStateMixin {
         return Opacity(
           opacity: t,
           child: Transform.translate(
-            offset: Offset(0, widget.rises ? widget.distance * (1 - t) : 0),
+            offset: Offset(0, widget.rises ? _distance * (1 - t) : 0),
             child: child,
           ),
         );
