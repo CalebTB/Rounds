@@ -6,7 +6,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 - **Built so far:**
   - Bootstrap and Sprints 0 to 14 are merged to `main`, including Sprint 14's launch (PR 28) and plan revision 52 (PR 29).
-  - **Sprint 14.5 · Hardening, finished in code** on Dec 6, on `sprint-14.5/hardening`, in PR 30 for Caleb to merge. Built from plan revision 52:
+  - **Sprint 14.5 · Hardening** on Dec 6, merged in PR 30 and on live. Built from plan revision 52:
     - **one migration, `20261206060533_hardening.sql`:**
       - rate limits on messages, events, expenses, devices and reports, through the private `rate_counts` and `check_rate`, refusing with RD047;
       - 5 photos per folder;
@@ -27,30 +27,33 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
   - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
   - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 13, `ics` version 1 and `send-push` version 4. Sprint 14.5's migration and the new `ics` are **not on live yet**: they go after PR 30 is merged, by Caleb.
-- **Current sprint:** Sprint 14.5, waiting on Caleb. Its checks, Dec 6:
+  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 14.5, including `20261206060533_hardening.sql` (confirmed with `supabase migration list --remote` on Dec 6). It also has `ics` version 2, which carries the token-shape 404 and was deployed after PR 30 merged, and `send-push` version 4. CAPTCHA (Turnstile) has been on since Dec 6.
+- **Current sprint:** Sprint 14.5, merged (PR 30, Dec 6) and on live, waiting on its phone steps. Its checks, Dec 6:
   - **Flutter:** 5,035 passed, 10 skipped (the local-stack ones). `flutter analyze` is clean.
   - **Database:** 74 files, 3,080 tests, pass, including straight after a reset.
   - **Checks:** `check_all.py` is clean, now that the `rate_counts` row is in the spec copy (Caleb, Dec 6). `selftest.py` is 85 of 85.
   - **Reviews:** the access audit found no must-fix, and two `service_role` nits were left. The chat design check had one must-fix and two should-fixes, all fixed, and the re-check was clean.
+  - **On live, Dec 6:**
+    - Caleb merged PR 30, pushed the migration and deployed `ics`;
+    - Caleb made the Turnstile widget and switched CAPTCHA on. No friend has a build yet, so nothing broke (Caleb);
+    - live refuses an email send and a password sign-in with no token (`captcha_failed`);
+    - the Sprint 14.5 build, with the real site key, is on Caleb's iPhone and signed in.
   - **Not yet:**
-    - the dashboard steps;
-    - an update from the Sprint 14 build on a real iPhone;
-    - CAPTCHA on live;
+    - the Auth settings: the Site URL, the minimum password length of 8, and leaked-password protection if the plan has it. Not checked from here;
+    - the rest of the phone steps. Step 2 passed on Dec 6: a reinstall asked to sign in again;
+    - **the calendar feed through the domain is broken.** The app hands out `https://roundsapp.net/ics/<token>.ics` when `WEB_BASE` is set, but `web/_redirects` forwards only `/join/*`, so Cloudflare Pages answers its own 404, and iOS Calendar says the subscription failed. The function itself works at its Supabase address, and every live token has the 48-hex shape. A fix is open with Caleb;
     - `deno test` for `ics`, which ran under Node here.
 - **Sprint 14:** merged, waiting on its phone steps. **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-14.5.md`. The one before is `docs/sprints/sprint-14.md`.
 
 ## Next three tasks
 
-1. **Caleb merges PR 30 and does the dashboard steps** in `docs/sprints/sprint-14.5.md`, in order:
-   1. The Site URL `https://roundsapp.net`, leaked-password protection, and a minimum length of 8.
-   2. `supabase db push --remote`, after a `--dry-run`, then deploy `ics`.
-   3. A Turnstile widget for `roundsapp.net`: its site key in builds as `TURNSTILE_SITE_KEY`, its secret in Supabase.
-   4. Ship that build to friends.
-   5. Only then switch CAPTCHA on and lower the sign-in rate limit.
+1. **Caleb finishes the dashboard:**
+   - in Supabase Auth: the Site URL `https://roundsapp.net`, a minimum password length of 8, and leaked-password protection if the plan has it;
+   - lowering the sign-in rate limit;
+   - answering decisions 5 to 21.
 
-   Answer decisions 5 to 21 as well.
+   The migration, `ics`, the Turnstile widget and CAPTCHA are already done (Dec 6). Every build given to friends from now on needs `TURNSTILE_SITE_KEY`.
 2. **Phone steps on an iPhone:**
    - Sprint 14.5's: an update over Sprint 14 stays signed in, a reinstall signs out, a long chat, an old copy gone, sign-in before and after CAPTCHA, normal use under the limits;
    - Sprint 14's: the launch and every set in dark;
