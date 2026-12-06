@@ -2,3 +2,9 @@
 # keeping /join/<CODE> in the address bar. The target is /join/, not
 # /join/index.html, because Pages redirects index.html to its folder.
 /join/*  /join/  200
+
+# The calendar feed (Sprint 14.5): the app hands out <domain>/ics/<token>.ics
+# once WEB_BASE is set, and the feed is the Supabase function `ics`. Pages can't
+# proxy to another domain, so this redirects; calendar apps follow it, and the
+# link people subscribe to stays on the domain.
+/ics/*  https://jyjgugcyfsbuqwtfzuqo.supabase.co/functions/v1/ics/:splat  302

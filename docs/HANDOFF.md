@@ -37,25 +37,26 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - Caleb merged PR 30, pushed the migration and deployed `ics`;
     - Caleb made the Turnstile widget and switched CAPTCHA on. No friend has a build yet, so nothing broke (Caleb);
     - live refuses an email send and a password sign-in with no token (`captcha_failed`);
-    - the Sprint 14.5 build, with the real site key, is on Caleb's iPhone and signed in.
+    - the Sprint 14.5 build, with the real site key, was installed in place over Sprint 14 on Caleb's iPhone, and it signed in. Whether it opened still signed in is to be confirmed;
+    - a reinstall asked to sign in again (phone step 2, passed).
   - **Not yet:**
     - the Auth settings: the Site URL, the minimum password length of 8, and leaked-password protection if the plan has it. Not checked from here;
-    - the rest of the phone steps. Step 2 passed on Dec 6: a reinstall asked to sign in again;
-    - **the calendar feed through the domain is broken.** The app hands out `https://roundsapp.net/ics/<token>.ics` when `WEB_BASE` is set, but `web/_redirects` forwards only `/join/*`, so Cloudflare Pages answers its own 404, and iOS Calendar says the subscription failed. The function itself works at its Supabase address, and every live token has the 48-hex shape. A fix is open with Caleb;
+    - the rest of the phone steps;
+    - **the calendar feed through the domain**, broken since Sprint 13 and fixed in **PR 32**, which is open. The app hands out `https://roundsapp.net/ics/<token>.ics` when `WEB_BASE` is set, but `web/_redirects` forwarded only `/join/*`, so Pages answered its own 404. PR 32 redirects `/ics/*` to the function with a 302 (decision 22). On that PR's Pages preview, the feed address redirected, the function answered, and invite links were unchanged. Existing links work once it's merged; subscribing again on the phone waits for that;
     - `deno test` for `ics`, which ran under Node here.
 - **Sprint 14:** merged, waiting on its phone steps. **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-14.5.md`. The one before is `docs/sprints/sprint-14.md`.
 
 ## Next three tasks
 
-1. **Caleb finishes the dashboard:**
+1. **Caleb merges PR 32 (the feed redirect) and finishes the dashboard:**
    - in Supabase Auth: the Site URL `https://roundsapp.net`, a minimum password length of 8, and leaked-password protection if the plan has it;
    - lowering the sign-in rate limit;
-   - answering decisions 5 to 21.
+   - answering decisions 5 to 22.
 
    The migration, `ics`, the Turnstile widget and CAPTCHA are already done (Dec 6). Every build given to friends from now on needs `TURNSTILE_SITE_KEY`.
 2. **Phone steps on an iPhone:**
-   - Sprint 14.5's: an update over Sprint 14 stays signed in, a reinstall signs out, a long chat, an old copy gone, sign-in before and after CAPTCHA, normal use under the limits;
+   - Sprint 14.5's still to run: confirm the update kept you signed in, a long chat, an old copy gone, email, Apple and reviewer sign-in with CAPTCHA on, normal use under the limits, and subscribing to the calendar feed after PR 32;
    - Sprint 14's: the launch and every set in dark;
    - the earlier sprints' still waiting: 13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, and 6's Part A.
 3. **Sprint 15 · Release:**
@@ -70,7 +71,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
 
-- **Decisions 5 to 21** were made while building, each to keep or change. The ones most worth a look:
+- **Decisions 5 to 21** were made while building, each to keep or change. Caleb said yes to 22, the feed redirect, on Dec 6. The ones most worth a look:
   - 5: one open report covers reports of a person only, not of messages;
   - 6 and 7: what isn't counted (a device re-registering, polls, the repeats job, retries);
   - 8: `join_group` with no address header skips the count per address;
@@ -80,6 +81,8 @@ From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
   - 21: the plan test now checks that an index is used, not which one.
 - **The access audit's two nits:** revoke `service_role`'s rights on `rate_counts`, and its execute on `check_rate_on_insert` and `photo_folder_has_room`, in a later migration, or leave them?
 - **A delete inside an older chat page** already loaded shows only after the chat is reopened. Fine for now?
+- **The longer invite code.** The review asked for 8 characters instead of 6. It waits for the Join board to be redrawn with 8 boxes; Invite to group and the invite page show the code too. Since this sprint, wrong codes are limited per address as well as per account (10 an hour each), so it's less urgent. Redraw the boards, then build it in Sprint 15 or later?
+- **Passwords:** only Apple's reviewer account and the seven test people have one. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. The test people's password on live still needs changing before friends use it.
 
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
@@ -489,6 +492,7 @@ Decisions to carry back, so the docs and the repo agree:
   - the Turnstile token on email and password sign-in, and not on Apple's.
 
   (`rate_counts` is already in, Caleb, Dec 6.)
+- **Build notes and spec, the calendar feed (Sprint 14.5, decision 22):** on the domain, `/ics/*` is a 302 redirect to the `ics` function, since Pages can't proxy to another domain. The link stays `<domain>/ics/<token>.ics`.
 - **Sprint plan, Sprint 14.5 (Sprint 14.5's note):**
   - decision 4 came out the other way: Apple sends no token, and the password sign-ins do;
   - "the email step sends a Turnstile token" also covers resend, the reviewer's password and Sign in as;
