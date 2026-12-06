@@ -31,6 +31,7 @@ Every type below is **linked to the user**, **not used for tracking**, and its o
 | --- | --- | --- |
 | Contact Info | Name | First name |
 | Contact Info | Email Address | Sign-in |
+| Contact Info | Phone Number | The Zelle field takes a phone or an email (Caleb, Dec 6) |
 | User Content | Photos or Videos | Profile and group photos |
 | User Content | Emails or Text Messages | Event chat. Apple's type covers in-app messages |
 | User Content | Other User Content | Events, RSVPs, votes, wish lists, bring list, reports |
@@ -41,9 +42,13 @@ Every type below is **linked to the user**, **not used for tracking**, and its o
 
 **Not declared:** location (only the time zone, which isn't location to Apple), contacts, browsing history, usage data, diagnostics, purchases, health and sensitive info.
 
-**For Caleb to check:**
-- **Turnstile.** Cloudflare handles device and network signals only to answer the challenge in real time. If that holds for the plan Rounds is on, Apple's definition of "collect" doesn't apply. If Cloudflare keeps it, add Identifiers or Diagnostics.
-- **Zelle details** may be a phone number. If so, consider Contact Info › Phone Number as well.
+**Entered in App Store Connect on Dec 6.** All ten types above are set to App Functionality only, linked to the user, and not used for tracking. The privacy policy URL is `https://roundsapp.net/terms`.
+
+**Decided by Caleb, Dec 6:**
+- **Turnstile:** nothing extra is declared. Cloudflare uses device and network signals only to answer the challenge in real time, so Apple's definition of "collect" doesn't apply, and Device ID is already declared for push.
+- **Zelle details:** Contact Info › Phone Number is declared, because the field is labelled "Zelle phone or email".
+
+**Still for Caleb to check:**
 - **`NSContactsUsageDescription`** is in `ios/Runner/Info.plist`, but the app never reads contacts (Sprint 5, decision 30). Reviewers sometimes ask about a permission string with no feature behind it.
 - **The privacy manifest.** The app target has no PrivacyInfo.xcprivacy file of its own. The plugins ship theirs, and the app's own code calls no required-reason API directly beyond what the plugins cover. Xcode's privacy report (Organizer, Generate Privacy Report on the archive) confirms it before upload.
 
