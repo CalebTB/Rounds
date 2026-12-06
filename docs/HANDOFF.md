@@ -10,6 +10,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - **No connection and Update required**, in `lib/features/system/`, with a launch gate that checks the connection, then the version (`app_config`'s `min_app_version_ios`/`_android`), then sign-in. Any failure of the version check lets the app through;
     - **Home's saved plans**, in `lib/features/home/saved/`. Offline, Home shows the last plans it loaded under the offline banner, and the setup gate lets the person in on the saved group. The copy is dropped at sign-out, Delete account and leaving the group;
     - **release drafts** in `docs/release/`: the store listing, privacy answers and Data safety, how reports are handled, and every step to App Review;
+    - **Delete account revokes Apple's token** through the new edge function `apple-revoke`, and **Welcome shows the terms line** (decisions 17 to 19, added after the release review);
     - **local demo plans** for the screenshots, `scripts/store_screenshots/demo_plans.sql`, for the local stack only.
 
     No migration. `docs/sprints/sprint-15.md` has decisions 1 to 16. The steps on real phones are in `docs/sprints/sprint-15-phone-steps.md`.
@@ -43,6 +44,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
    - the App Store Connect record, whose Apple ID goes in `.env.live.json` as `APP_STORE_ID`;
    - the iPad question;
    - `HELP_EMAIL` and the date on `web/terms/` and `web/delete-account/`, plus the providers the terms page leaves out;
+   - a Sign in with Apple key, the four `apple-revoke` secrets and its deploy, so Delete account revokes Apple's token (Sprint 15, decision 17);
    - the live Auth settings (Site URL, minimum length 8, leaked-password protection);
    - the test people's password on live, or their accounts deleted;
    - the release build, TestFlight, the store page and the reviewer's notes;

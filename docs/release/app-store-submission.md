@@ -19,8 +19,9 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - Check the reviewer's account signs in on live with CAPTCHA on.
    - Auth settings: Site URL `https://roundsapp.net`, minimum password length 8, and leaked-password protection, if the plan has it.
    - Push this sprint's work if it adds a migration. Sprint 15 adds none, so `app_config` already has `min_app_version_ios` at `1.0.0`.
-5. **Version.** `pubspec.yaml` says `1.0.0+1`. Every upload needs a higher build number (the part after `+`). The first App Store version is `1.0.0`.
-6. **Export compliance.** Rounds uses only the phone's standard encryption (HTTPS and the Keychain), which is exempt. Adding `ITSAppUsesNonExemptEncryption` = `NO` to `ios/Runner/Info.plist` answers the question on every upload. Otherwise App Store Connect asks each time.
+5. **Caleb: the Apple key for Delete account.** In the Apple Developer portal, under Keys, make a key with Sign in with Apple enabled for `com.calebbyers.rounds`. Set the four secrets and deploy `apple-revoke`, as `supabase/functions/apple-revoke/README.md` says. Without it, deleting an Apple account doesn't revoke Apple's token (Guideline 5.1.1(v)).
+6. **Version.** `pubspec.yaml` says `1.0.0+1`. Every upload needs a higher build number (the part after `+`). The first App Store version is `1.0.0`.
+7. **Export compliance.** Rounds uses only the phone's standard encryption (HTTPS and the Keychain), which is exempt. Adding `ITSAppUsesNonExemptEncryption` = `NO` to `ios/Runner/Info.plist` answers the question on every upload. Otherwise App Store Connect asks each time.
 
 ## 2. Build and upload
 
@@ -39,7 +40,7 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - Apple sign-in;
    - the reviewer's sign-in;
    - starting a group;
-   - deleting an account;
+   - deleting an Apple account: Apple's sheet shows, then the account is gone, and Settings › Apple ID › Sign in with Apple no longer lists Rounds;
    - No connection, in airplane mode on a fresh install.
 
 ## 3. The App Store Connect page

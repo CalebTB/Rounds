@@ -79,6 +79,20 @@ Each is Caleb's to keep or change.
 15. The two direct packages a patch or minor version behind, `go_router` 18.1.5 and `material_ui` 1.12.0, weren't upgraded. No advisory is filed against them or anything else.
 16. The demo plans put their costs on a past "Game night", because costs can't sit on a poll.
 
+Added on Dec 6, after the release review (Caleb: "Yes, build them"):
+
+17. **Delete account revokes Apple's token** (App Review 5.1.1(v)). The new edge function `apple-revoke` exchanges a fresh authorization code from Apple's own sheet for the token, then revokes it. It's `verify_jwt` on, and logs only the outcome. In the app, `AppleRevoke` runs first in `DeleteAccountFlow`:
+    - closing Apple's sheet stops the deletion with nothing removed, and the confirm sheet stays open (a new optional `stayOpen` on `showAppConfirmSheet`);
+    - revoked, not an Apple account, or any failure all go on, so a failure never traps someone in an account they want gone. An error from Apple's sheet other than a cancel counts as a failure;
+    - any failure inside the function after the key is read answers 502;
+    - it does nothing until Caleb makes a Sign in with Apple key and sets four secrets (`supabase/functions/apple-revoke/README.md`). Until then every Apple deletion goes on unrevoked.
+18. **Welcome's terms line** (`MvpWelcome`: "By continuing you agree to the Terms and Privacy Policy."), now that `roundsapp.net/terms` exists. This closes Sprint 4's decision 4.
+    - It shows only when `WEB_BASE` is set.
+    - The link is `on-plum`, underlined, because the board's `text` colour would vanish on plum.
+    - It arrives with Motion 1's buttons.
+    - The invite sheet now uses the same shared `TermsLine`.
+19. **Retrying a deletion after a failed photo delete** shows Apple's sheet a second time, since the token is already revoked by then. It's harmless; the review noted it as a should-fix and it was left.
+
 ## Names added or changed
 
 No table or server function. New Dart names:
@@ -92,6 +106,7 @@ No table or server function. New Dart names:
 
 - **The system screens are narrower than the boards.** `ErrorState` pads its own content, and the frame adds `space-2`, so the text column is narrower than the boards draw. The 30-character cap makes it show only on the smallest phone at the largest text. "You've been signed out" has the same layout. Not checked at 320 wide yet.
 - **The minimum version is read once per start.** A build kept open across a raised minimum carries on until it's next opened.
+- **`apple-revoke` has run only under Node**, not Deno, and never against Apple or a real Auth endpoint. It needs a real Apple account deleted once on TestFlight, with the secrets set.
 - **The terms page needs providers added.** It leaves out Resend, Cloudflare Turnstile and Sign in with Apple, and still has `HELP_EMAIL` and `DATE` placeholders (`docs/release/privacy-answers.md`).
 - **The iPad question.** The Xcode project targets iPad too (`TARGETED_DEVICE_FAMILY = "1,2"`), so App Store Connect will want iPad screenshots unless it's made iPhone only.
 - **The access audit's nit stands:** `service_role` keeps full table rights on `rate_counts`. It's cosmetic.
