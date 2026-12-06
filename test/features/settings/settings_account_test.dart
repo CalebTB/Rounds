@@ -26,8 +26,10 @@ import '../../support/fake_crew_repository.dart';
 import '../../support/fake_online_status.dart';
 import '../../support/fake_photos.dart';
 import '../../support/fake_pushes.dart';
+import '../../support/fake_saved_plans_store.dart';
 import '../../support/fake_settings.dart';
 import '../../support/router_path.dart';
+import '../../support/saved_plans_kit.dart' as kit;
 import 'settings_test_kit.dart';
 
 void main() {
@@ -44,6 +46,7 @@ void main() {
     late FakeDeviceRepository devices;
     late FakeChatOutbox outbox;
     late FakeChatThreadCopies copies;
+    late FakeSavedPlansStore savedPlans;
 
     Future<void> open(WidgetTester tester) async {
       SharedPreferences.setMockInitialValues({
@@ -62,12 +65,16 @@ void main() {
         reported: {},
         muted: false,
       );
+      // Home's saved plans, Jordan's and Sam's (Sprint 15).
+      savedPlans = FakeSavedPlansStore();
+      savedPlans.plans[sam.id] = kit.savedPlans(personId: sam.id);
       await pumpApp(
         tester,
         auth: auth,
         devices: devices,
         chatOutbox: outbox,
         chatCopies: copies,
+        savedPlans: savedPlans,
         // Offline, so the chat doesn't send the waiting message itself,
         // and Sign out works with no connection.
         online: FakeOnlineStatus(online: false),
@@ -102,6 +109,9 @@ void main() {
       expect(outbox.entries.map((e) => e.clientId), ['c2']);
       expect(copies.cleared, [jordan.id]);
       expect(copies.of(jordan.id, 'e1'), isNull);
+      expect(savedPlans.cleared, [jordan.id]);
+      expect(savedPlans.plans[jordan.id], isNull);
+      expect(savedPlans.plans[sam.id], isNotNull);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool(PrefsPayLinksAskStore.keyFor(jordan.id)), isNull);
       expect(prefs.getBool(PrefsPayLinksAskStore.keyFor(sam.id)), isTrue);

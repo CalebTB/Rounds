@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/freshness.dart';
+import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/launch/launch_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/tab_scroll.dart';
@@ -29,9 +30,12 @@ import 'arrival_welcome.dart';
 import 'coming_up_skeleton.dart';
 import 'home_balances.dart';
 import 'home_load.dart';
+import 'home_offline_banner.dart';
 import 'home_plans.dart';
 import 'home_scroll_body.dart';
 import 'home_skeleton.dart';
+import 'saved/saved_plans_fallback.dart';
+import 'saved/saved_plans_providers.dart';
 import 'up_next_skeleton.dart';
 
 /// The Home tab: the top bar with the wordmark, the bell, the "+" for a
@@ -43,8 +47,14 @@ import 'up_next_skeleton.dart';
 /// answerable in its card, then Balances while anything is owed either way
 /// (`HomeBalances`), or "No plans yet" once every event is over. The
 /// bell carries its dot while something is new (`BellButton`, Sprint 6).
-/// MvpHomeOffline's banner waits: nothing is saved on the phone yet
-/// (Sprint 1, decision 12). Offline, Balances' Pay and Nudge are off.
+/// Each time Home's reads land they are saved on the phone, with
+/// Balances' money overview (`savingPlansProvider`, Sprint 15). Offline,
+/// while the reads are loading or have failed, the saved plans show as
+/// Home, Balances from the saved overview (`SavedPlansFallback`), and the
+/// offline banner sits above the title with when they were saved
+/// (MvpHomeOffline, `HomeOfflineBanner`); it shows over Home's own plans
+/// too while offline. Back online the reads load again, the banner says
+/// "Back online" and goes. Offline, Balances' Pay and Nudge are off.
 ///
 /// It reads the group, whether the group has any event at all, and its
 /// upcoming events (`HomeLoad`). The first load shows the skeleton after
@@ -90,6 +100,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   late final ValueListenable<bool>? _startUp;
 
   bool _toldReady = false;
+
+  /// Whether Home shows its own reads or the saved plans.
+  final _fallback = SavedPlansFallback();
 
   /// On the first arrival, how far Motion 23 has run since this Home
   /// opened, on the frame clock the motions run on.
@@ -147,14 +160,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     // The gate only opens the tabs once there is a group.
     final groupId = ref.watch(currentGroupIdProvider);
     final personId = ref.watch(currentPersonProvider)?.id;
-    final load = groupId == null
+    final online = ref.watch(isOnlineProvider).value ?? true;
+    final SavedPlansKey? savedKey = groupId == null || personId == null
+        ? null
+        : (personId: personId, groupId: groupId);
+    // Saved again each time the reads land, while Home shows.
+    if (savedKey != null) ref.watch(savingPlansProvider(savedKey));
+    final savedRead = savedKey == null
+        ? null
+        : ref.watch(savedPlansProvider(savedKey));
+    final saved = savedRead?.value;
+    final live = groupId == null
         ? null
         : HomeLoad(
             group: ref.watch(crewGroupProvider(groupId)),
             hasAnyEvent: ref.watch(hasAnyEventProvider(groupId)),
             upcoming: ref.watch(upcomingEventsProvider(groupId)),
           );
-    _tellReady(load);
+    final load = _fallback.shown(load: live, saved: saved, online: online);
+    final savedMoney = _fallback.showing ? saved?.money : null;
+    // A failed read waits for the saved plans to be looked for, so the
+    // launch cover opens onto them rather than the error state.
+    if (!(savedRead?.isLoading ?? false) || (load?.hasContent ?? false)) {
+      _tellReady(load);
+    }
     final controller = ref.watch(tabScrollProvider(AppRoutes.home));
     if (groupId != null) checkGroupLeftOnRefusal(ref, groupId);
     // Back at the front, or past midnight: load the plans again quietly,
@@ -165,20 +194,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       ref.invalidate(upcomingEventsProvider(groupId));
       ref.invalidate(moneyOverviewProvider);
     });
+    // Back online: load everything again, quietly where it shows.
+    ref.listen(isOnlineProvider, (previous, next) {
+      if (previous?.value != false || next.value != true) return;
+      ref.invalidate(moneyOverviewProvider);
+      if (groupId == null) return;
+      ref.invalidate(crewGroupProvider(groupId));
+      ref.invalidate(hasAnyEventProvider(groupId));
+      ref.invalidate(upcomingEventsProvider(groupId));
+    });
 
     // One scroll body for every state, so the tab's scroll position and
     // the pull down stay with it as the error state gives way to Home.
-    Widget scrolling(Widget child, {bool centered = false}) => HomeScrollBody(
-      controller: controller,
-      centered: centered,
-      title: RiseIn(
-        order: 1,
-        after: AppDurations.durationFast,
-        play: _arriving,
-        child: AppLargeTitle(strings.tabHome),
-      ),
-      child: child,
-    );
+    Widget scrolling(Widget child, {bool centered = false, Widget? banner}) =>
+        HomeScrollBody(
+          controller: controller,
+          centered: centered,
+          banner: banner,
+          title: RiseIn(
+            order: 1,
+            after: AppDurations.durationFast,
+            play: _arriving,
+            child: AppLargeTitle(strings.tabHome),
+          ),
+          child: child,
+        );
 
     final cue = _startUp;
     final screen = AppScreen(
@@ -197,7 +237,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           hasContent: (load?.hasContent ?? false) && personId != null,
           failed: load?.failed ?? false,
           working: load?.working ?? false,
-          onRetry: () => _retry(groupId, load),
+          onRetry: () => _retry(groupId, live),
           onRefresh: () => _refresh(groupId),
           content: (context) {
             final schedule = _schedule ??= ArrivalSchedule.after(
@@ -206,10 +246,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             final group = load!.group.requireValue;
             final shape = load.shape;
             final owing = HomeBalances.shows(
-              ref.watch(moneyOverviewProvider).value,
+              ref.watch(moneyOverviewProvider).value ?? savedMoney,
             );
             return scrolling(
               centered: shape == HomeShape.allOver && !owing,
+              banner: HomeOfflineBanner(
+                online: online,
+                savedAt: saved?.savedAt,
+              ),
               ArrivalWelcome(
                 play: _welcomed,
                 groupName: group.name,
@@ -221,6 +265,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   upcoming: load.upcoming.requireValue,
                   arriving: _arriving,
                   wait: schedule.blocksWait,
+                  savedMoney: savedMoney,
                 ),
               ),
             );

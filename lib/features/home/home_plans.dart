@@ -15,6 +15,7 @@ import '../events/event_order.dart';
 import '../events/event_summary.dart';
 import '../events/going_members.dart';
 import '../events/no_plans_state.dart';
+import '../money/balance.dart';
 import 'coming_up.dart';
 import 'coming_up_section.dart';
 import 'home_balances.dart';
@@ -51,6 +52,7 @@ class HomePlans extends ConsumerWidget {
     required this.upcoming,
     required this.arriving,
     this.wait = Duration.zero,
+    this.savedMoney,
   });
 
   final HomeShape shape;
@@ -61,6 +63,10 @@ class HomePlans extends ConsumerWidget {
   final List<EventSummary> upcoming;
   final bool arriving;
   final Duration wait;
+
+  /// The money overview saved with Home's plans, for Balances while its
+  /// own read has nothing (Sprint 15, MvpHomeOffline).
+  final MoneyOverview? savedMoney;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -119,7 +125,7 @@ class HomePlans extends ConsumerWidget {
               order: soonest == null ? 1 : 2,
               after: wait,
               play: arriving,
-              child: HomeBalances(crew: group),
+              child: HomeBalances(crew: group, saved: savedMoney),
             ),
           ],
         );
@@ -134,7 +140,7 @@ class HomePlans extends ConsumerWidget {
                 groupName: group.name,
                 onStart: () => openNewEvent(context),
               ),
-              HomeBalances(crew: group),
+              HomeBalances(crew: group, saved: savedMoney),
             ],
           ),
         );

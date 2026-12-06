@@ -4,9 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/crew/crew_providers.dart';
 import '../../features/crew/crew_repository.dart';
+import '../../features/home/saved/saved_plans_providers.dart';
+import '../../features/home/saved/saved_plans_store.dart';
 import '../../features/profile/profile_providers.dart';
 import '../../features/profile/profile_repository.dart';
 import '../auth/auth_providers.dart';
+import '../connectivity/connectivity_providers.dart';
 import '../state/no_retry.dart';
 import '../theme/theme.dart';
 import 'first_arrival.dart';
@@ -17,17 +20,60 @@ import 'setup_status.dart';
 /// signs in, and hears when that changes: Your profile saved, a group
 /// started or joined. The router reads the stage from it.
 ///
+/// When the look-up fails, as it does with no connection, and Home's plans
+/// are saved on the phone for this person, the person is let in with the
+/// saved plans' group, and the gate looks again as soon as the phone is
+/// online (Sprint 15). A look-up that lands always wins over the saved one.
+///
 /// Null while nobody is signed in.
 class SetupGate extends AsyncNotifier<SetupStatus?> {
   @override
-  Future<SetupStatus?> build() {
+  Future<SetupStatus?> build() async {
     final person = ref.watch(currentPersonProvider);
-    if (person == null) return Future.value();
-    return _lookUp(
-      person.id,
-      ref.watch(profileRepositoryProvider),
-      ref.watch(crewRepositoryProvider),
-    ).timeout(LoadingTiming.giveUpAfter);
+    if (person == null) return null;
+    final saved = ref.watch(savedPlansStoreProvider);
+    try {
+      return await _lookUp(
+        person.id,
+        ref.watch(profileRepositoryProvider),
+        ref.watch(crewRepositoryProvider),
+      ).timeout(LoadingTiming.giveUpAfter);
+    } catch (error, stack) {
+      final groupId = await _savedGroupOf(saved, person.id);
+      if (groupId == null || !ref.mounted) {
+        Error.throwWithStackTrace(error, stack);
+      }
+      _lookAgainOnline();
+      return SetupStatus(
+        personId: person.id,
+        hasProfile: true,
+        groupId: groupId,
+      );
+    }
+  }
+
+  /// The group of [personId]'s saved plans, or null when there are none or
+  /// they can't be read in the loading wait.
+  static Future<String?> _savedGroupOf(
+    SavedPlansStore store,
+    String personId,
+  ) async {
+    try {
+      final plans = await store
+          .read(personId)
+          .timeout(LoadingTiming.giveUpAfter);
+      return plans?.groupId;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Let in on the saved group: looks up again when the phone next says
+  /// it is online, keeping the saved status on screen meanwhile.
+  void _lookAgainOnline() {
+    ref.listen(isOnlineProvider, (previous, next) {
+      if (next.value == true && previous?.value != true) ref.invalidateSelf();
+    });
   }
 
   static Future<SetupStatus> _lookUp(

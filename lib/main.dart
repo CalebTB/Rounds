@@ -22,6 +22,7 @@ import 'core/pushes/firebase_push_messages.dart';
 import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
 import 'features/chat/shared_preferences_chat_thread_copies.dart';
+import 'features/home/saved/shared_preferences_saved_plans_store.dart';
 import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
@@ -58,6 +59,7 @@ Future<void> main() async {
   await const SharedPreferencesChatThreadCopies()
       .dropCleared(DateTime.now().toUtc())
       .catchError((Object _) {});
+  final savedPlans = await _savedPlansAtStart();
   runApp(
     ProviderScope(
       overrides: [
@@ -78,6 +80,7 @@ Future<void> main() async {
         minimumVersionRepositoryProvider.overrideWithValue(
           SupabaseMinimumVersionRepository(Supabase.instance.client),
         ),
+        savedPlansAtStartProvider.overrideWithValue(savedPlans),
       ],
       child: const App(),
     ),
@@ -127,5 +130,20 @@ Future<String?> _seenInvite() async {
   } catch (error) {
     debugPrint('No seen invite: it could not be read ($error).');
     return null;
+  }
+}
+
+/// Whether Home's plans are saved on this phone for the person signed in
+/// (Sprint 15): offline at start, Home opens on them rather than No
+/// connection. False when nobody is signed in or they can't be read.
+Future<bool> _savedPlansAtStart() async {
+  final personId = Supabase.instance.client.auth.currentUser?.id;
+  if (personId == null) return false;
+  try {
+    return await const SharedPreferencesSavedPlansStore().read(personId) !=
+        null;
+  } catch (error) {
+    debugPrint('No saved plans: they could not be read ($error).');
+    return false;
   }
 }

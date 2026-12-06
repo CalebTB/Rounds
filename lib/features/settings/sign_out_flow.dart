@@ -7,6 +7,8 @@ import '../../core/theme/timing.dart';
 import '../chat/chat_outbox.dart';
 import '../chat/chat_providers.dart';
 import '../chat/chat_thread_copies.dart';
+import '../home/saved/saved_plans_providers.dart';
+import '../home/saved/saved_plans_store.dart';
 import '../pay_links/pay_links_ask_store.dart';
 import '../pay_links/pay_links_providers.dart';
 
@@ -18,8 +20,8 @@ import '../pay_links/pay_links_providers.dart';
 /// The clean-up: this phone's push token comes off the person, so the next
 /// one signed in here gets none of their pushes (`DeviceRegistration
 /// .forget`, which gives up after the loading wait); their messages
-/// waiting to send, their saved chats and whether the pay links sheet
-/// asked them are forgotten. A step that fails is let go: it never stops
+/// waiting to send, their saved chats, Home's saved plans (Sprint 15) and
+/// whether the pay links sheet asked them are forgotten. A step that fails is let go: it never stops
 /// the sign-out.
 class SignOutFlow {
   SignOutFlow({
@@ -27,17 +29,20 @@ class SignOutFlow {
     required DeviceRegistration devices,
     required ChatOutbox outbox,
     required ChatThreadCopies chatCopies,
+    required SavedPlansStore savedPlans,
     required PayLinksAskStore payLinksAsk,
   }) : _auth = auth,
        _devices = devices,
        _outbox = outbox,
        _chatCopies = chatCopies,
+       _savedPlans = savedPlans,
        _payLinksAsk = payLinksAsk;
 
   final AuthService _auth;
   final DeviceRegistration _devices;
   final ChatOutbox _outbox;
   final ChatThreadCopies _chatCopies;
+  final SavedPlansStore _savedPlans;
   final PayLinksAskStore _payLinksAsk;
 
   /// Cleans up, then signs out. With [forgetDevice] false the token is
@@ -50,6 +55,7 @@ class SignOutFlow {
     if (personId != null) {
       await _letGo(() => _clearOutbox(personId));
       await _letGo(() => _chatCopies.clear(personId));
+      await _letGo(() => _savedPlans.clear(personId));
       await _letGo(() => _payLinksAsk.forget(personId));
     }
     await _auth.signOut();
@@ -81,6 +87,7 @@ final signOutFlowProvider = Provider<SignOutFlow>(
     devices: ref.watch(deviceRegistrationProvider),
     outbox: ref.watch(chatOutboxProvider),
     chatCopies: ref.watch(chatThreadCopiesProvider),
+    savedPlans: ref.watch(savedPlansStoreProvider),
     payLinksAsk: ref.watch(payLinksAskStoreProvider),
   ),
 );
