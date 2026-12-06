@@ -10,6 +10,10 @@ class SupabaseReportsRepository implements ReportsRepository {
 
   final SupabaseClient _client;
 
+  /// Postgres' unique_violation: the reporter already has an open report
+  /// of this person.
+  static const _alreadyReported = '23505';
+
   @override
   Future<void> reportMember({
     required String reporterId,
@@ -20,6 +24,11 @@ class SupabaseReportsRepository implements ReportsRepository {
         'reporter_id': reporterId,
         'reported_user_id': personId,
       });
+    } on PostgrestException catch (error) {
+      // One open report per reporter and person (Sprint 14.5): a second
+      // while the first is open is a unique violation, and changes nothing.
+      if (error.code == _alreadyReported) return;
+      throw const MemberActionFailure();
     } on Exception {
       throw const MemberActionFailure();
     }

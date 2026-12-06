@@ -3,7 +3,8 @@
 /// own, and nobody else can.
 abstract interface class ReportsRepository {
   /// [reporterId] reports [personId], someone in their group. The person
-  /// isn't told.
+  /// isn't told. Reporting them again while the first report is open
+  /// changes nothing.
   ///
   /// Throws a `MemberActionFailure` when it can't be sent.
   Future<void> reportMember({
