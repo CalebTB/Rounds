@@ -13,7 +13,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - Motion 26 · Quick load-in: a plum logo card in the app switcher, and on coming back after a minute or more the overlap opens onto the screen you left. Under a minute, or after a push or a link, it's the fast crossfade;
     - Reduce Motion's crossfade for all three.
 
-    Seen in the simulator, in dark, on Dec 5. The old Motion 2 code is unused and waits for `/prune` (the list is in the note).
+    Seen in the simulator, in dark, on Dec 5. The old Motion 2 code was removed through `/prune` after Caleb's yes.
 
     `docs/sprints/sprint-14.md` has both parts: dark (decisions 1 to 12) and the launch (13 to 21; Caleb approved 13 to 16 before the build). The steps on real phones are in `docs/sprints/sprint-14-phone-steps.md`.
 - **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory.
@@ -32,7 +32,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Next three tasks
 
-1. **Caleb merges the launch's pull request** (`sprint-14/launch-motions`), says yes or no to `/prune` for the Motion 2 code listed in the note, and answers decisions 17 to 21 and the dark decisions still open (7 is a name replaced without asking first: `SystemBars.onBg` became `onLight` and `onDark`).
+1. **Caleb merges the launch's pull request** (`sprint-14/launch-motions`), and answers decisions 17 to 21 and the dark decisions still open (7 is a name replaced without asking first: `SystemBars.onBg` became `onLight` and `onDark`).
 2. **Sprint 14 on an iPhone** (`docs/sprints/sprint-14-phone-steps.md`): the launch section (fresh install, cold start, slow data, the app switcher card, back after two minutes and after ten seconds, a push after a minute, Control Center and the share sheet, Reduce Motion), then every set in dark, live switches with a sheet open and the keyboard up, the status bar, the QR scanned from another phone with both in dark, Apple's black and white button, Welcome and the launch staying plum. Android once it is back. Plus the earlier sprints' steps still waiting (13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, 6's Part A).
 3. **Sprint 15 · Release:** No connection and Update required at launch (connection, then version, then sign-in, with the oldest supported version in `app_config`), store listings with screenshots in light and dark, privacy answers and Data safety, and the hardening pass. Its first tasks are at the end of Sprint 14's note.
 
@@ -43,7 +43,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
 - **The launch's decisions 17 to 21:** one circle opening for both motions; Home's cascade keeping Motion 23's order (the board's tab bar comes two staggers earlier); the steady spin with no curve token; `easeSettle` for the boards' ease-out; the minute on the app clock.
-- **`/prune` for the Motion 2 code:** `home_mark_finder.dart`, `return_cover.dart`, `gathering_mark.dart`, `ReturnSchedule`, and three `LaunchAmounts` values. Then the index can drop `MotionReturn.dc.html`.
+- **`MotionReturn.dc.html`:** the Motion 2 code is gone, so the board and its row in `design/INDEX.md` can be retired on the canvas.
 
 - **Decisions 1 to 8** were made while building, each to keep or change. The ones most worth a look:
   - 2: the switch shows at once, with no cross-fade;

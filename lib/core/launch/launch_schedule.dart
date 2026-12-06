@@ -133,50 +133,6 @@ abstract final class WelcomeIntroSchedule {
   static final Duration total = actions.end;
 }
 
-/// When each part of Motion 2 · Launch → Home plays, in tokens
-/// (design/motion/MotionReturn.dc.html).
-///
-/// The circles meet and the overlap pops; then, once Home is ready, the
-/// mark flies up onto the top bar's mark while the plum fades out over
-/// Home. Until Home is ready, the mark breathes as the loader.
-abstract final class ReturnSchedule {
-  static const Duration _stagger = AppDurations.durationStagger;
-  static const Duration _fast = AppDurations.durationFast;
-  static const Duration _base = AppDurations.durationBase;
-
-  /// The circles meet (board: 50ms, for 500ms).
-  static const circles = LaunchPart(Duration.zero, _base, AppEasing.easePop);
-
-  /// The overlap pops (board: 400ms, for 300ms).
-  static final lens = LaunchPart(
-    circles.end - _stagger,
-    _fast + _stagger * 2,
-    AppEasing.easePop,
-  );
-
-  /// The gathering: the circles meet and the overlap pops, a beat before
-  /// the flight may start (board: the flight at 800ms).
-  static final Duration gather = lens.end + _stagger;
-
-  /// The mark flies to the top bar and takes Home's colours (board: 600ms,
-  /// on the launch mark's curve; the tokens give the launch
-  /// `durationSlow`).
-  static const flight = LaunchPart(
-    Duration.zero,
-    AppDurations.durationSlow,
-    AppEasing.easeGlide,
-  );
-
-  /// The plum fades out over Home as the flight starts (board: 500ms,
-  /// ease-out).
-  static const veil = LaunchPart(Duration.zero, _base, AppEasing.easeSettle);
-
-  /// The longest the launch frame holds while the setup gate looks the
-  /// person up: then whatever is there shows, with its own loading or
-  /// error state (Loading README's 10 seconds).
-  static const Duration holdAtMost = LoadingTiming.giveUpAfter;
-}
-
 /// When each part of Motion 25 · Starting up plays, in tokens
 /// (design/motion/MotionStart.dc.html; replaces Motion 2, Dec 5).
 ///

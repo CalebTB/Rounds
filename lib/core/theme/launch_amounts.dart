@@ -1,18 +1,11 @@
-/// How far things move, scale and fade in the two launch motions.
+/// How far things move, scale and fade in the launch motions (1, 25 and
+/// 26).
 ///
 /// Hand-written, like `MotionAmounts`: the tokens name every curve and
 /// duration, but not these amounts, which are part of each board's
 /// drawing. Each is named once here with the board it comes from.
 abstract final class LaunchAmounts {
-  /// Each circle starts this far out, in the mark's 120-unit box (Motion 1
-  /// `lInL`/`lInR` and Motion 2 `rInL`/`rInR`, `translateX(±44px)` on the
-  /// 120 viewBox)…
-  static const double circlesApart = 44;
-
-  /// …at this size, around its own centre (`scale(.6)`).
-  static const double circlesFrom = 0.6;
-
-  /// The lens pops past its size to this (`lPop`/`rPop`, `scale(1.18)`)…
+  /// The lens pops past its size to this (`lPop`/`kPop`, `scale(1.18)`)…
   static const double lensPeak = 1.18;
 
   /// …at this point of the pop (60%).
@@ -69,8 +62,4 @@ abstract final class LaunchAmounts {
   /// it appears (`kOpen`: an `avatar-lg` disc at `scale(.45)`, a radius of
   /// 0.225 `avatar-lg`).
   static const double startUpOpeningFromPerAvatar = 0.225;
-
-  /// The mark that flies up to Home's top bar starts this big, in the
-  /// middle of the screen (Motion 2, the 120px `.r-fly` box).
-  static const double returnMark = 120;
 }

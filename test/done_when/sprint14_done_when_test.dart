@@ -530,7 +530,6 @@ void main() {
       final users = <String>[];
       for (final f in Directory('lib').listSync(recursive: true)) {
         if (f is! File || !f.path.endsWith('.dart')) continue;
-        if (f.path == 'lib/core/launch/home_mark_finder.dart') continue;
         if (f.readAsStringSync().contains('findHomeMark')) users.add(f.path);
       }
       expect(users, isEmpty);

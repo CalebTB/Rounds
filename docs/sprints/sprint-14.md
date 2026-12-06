@@ -67,13 +67,12 @@ Built from "Builds, the launch" in the revised Sprint 14 entry (plan revision 50
 - **Dark styles for `web/terms/` and `web/delete-account/`.** The plan names only the invite page as following the browser. `web/join/` and `web/auth.html` already do, with the dark token values.
 - **The group selector and the five tabs** the Motion 25 and 26 boards are drawn over: v2, per the entry's "Not yet". The motions land on today's Home.
 - **Motion 26's bell dot popping and "New" chip fading in** (decision 15): what changed while away arrives as it does today.
-- **Removing the Motion 2 code** waits for Caleb's yes and `/prune` (decision 16). Nothing uses any of it any more:
-  - the files `lib/core/launch/home_mark_finder.dart`, `lib/core/launch/return_cover.dart` (`ReturnCover`, `Landing`) and `lib/core/launch/gathering_mark.dart`;
-  - `ReturnSchedule` in `launch_schedule.dart`;
-  - `LaunchAmounts.circlesApart`, `circlesFrom` and `returnMark`;
-  - the board `design/motion/MotionReturn.dc.html` stays until this code is gone, per the index.
+- **The Motion 2 code was removed** through `/prune` on Dec 5, after Caleb's yes (decision 16):
+  - the files `lib/core/launch/home_mark_finder.dart`, `return_cover.dart` and `gathering_mark.dart`;
+  - `ReturnSchedule`;
+  - `LaunchAmounts.circlesApart`, `circlesFrom` and `returnMark`.
 
-  One test guards that nothing looks for the top bar's mark; it skips `home_mark_finder.dart` until it is removed.
+  The board `design/motion/MotionReturn.dc.html` and its index row are for Caleb to retire on the canvas; `design/` is read-only here. Flutter after the removal: 5,007 passed, 25 skipped.
 - **Android's app switcher card** waits with Android.
 - **Android's own date and time pickers** weren't checked by eye. Android is on hold. They take their colours from the Material theme, which now has the dark values.
 
