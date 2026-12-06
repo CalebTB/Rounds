@@ -14,7 +14,7 @@ Before hosting, Caleb:
 - replaces `HELP_EMAIL` in both with the Help and contact address, the same one that goes in `AppConfig.helpEmail`;
 - sets the date at the top of the terms.
 
-The calendar feed moves to `<domain>/ics/<token>.ics` when the domain points at the `ics` function.
+The calendar feed is `<domain>/ics/<token>.ics` once `WEB_BASE` is set. `web/_redirects` sends `/ics/*` to the `ics` function at the Supabase project's address with a 302, since Pages can't proxy to another domain (Sprint 14.5). If the project ever moves, change that line.
 
 ## Sprint 13: invite links
 
