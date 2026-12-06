@@ -110,7 +110,7 @@ No table or server function. New Dart names:
 - **The minimum version is read once per start.** A build kept open across a raised minimum carries on until it's next opened.
 - **`apple-revoke` has run only under Node**, not Deno, and never against Apple or a real Auth endpoint. It needs a real Apple account deleted once on TestFlight, with the secrets set.
 - **The terms page needs providers added.** It leaves out Resend, Cloudflare Turnstile and Sign in with Apple, and still has `HELP_EMAIL` and `DATE` placeholders (`docs/release/privacy-answers.md`).
-- **The iPad question.** The Xcode project targets iPad too (`TARGETED_DEVICE_FAMILY = "1,2"`), so App Store Connect will want iPad screenshots unless it's made iPhone only.
+- **iPhone only** (Caleb, Dec 6): `TARGETED_DEVICE_FAMILY` is now `1` in all three build configurations, so no iPad screenshots or iPad review. iPad owners can still install the app, which runs phone-sized. An iPad layout would need boards first.
 - **The access audit's nit stands:** `service_role` keeps full table rights on `rate_counts`. It's cosmetic.
 
 ## Done-when checks
@@ -141,6 +141,6 @@ From the Sprint 15 entry in `docs/plan/sprint-plan.md`. Tests ran on Dec 6. The 
 
 ## Where the next sprint picks up
 
-1. **Caleb:** grant simulator access so the screenshots can be taken. Answer the iPad question. Fill in the help address and date on the web pages. Then follow `docs/release/app-store-submission.md` to App Review.
+1. **Caleb:** grant simulator access so the screenshots can be taken. Fill in the help address and date on the web pages. Then follow `docs/release/app-store-submission.md` to App Review.
 2. **The phone steps** in `docs/sprints/sprint-15-phone-steps.md`, plus the earlier sprints' still waiting.
 3. **After approval:** deleting the test accounts on live, the join page's `APP_STORE_URL`, and Android when it's back.

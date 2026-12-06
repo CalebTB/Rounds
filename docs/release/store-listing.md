@@ -43,7 +43,7 @@ The description says plainly that anyone can start a group. App Review can push 
 ## Screenshots
 
 - **iPhone, 6.9 inch display (1320 × 2868 or 1290 × 2796).** Required. Smaller iPhone sizes are scaled from these.
-- **iPad, 13 inch.** Required **only if the app runs on iPad**. Today the Xcode project targets iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`). Caleb's call: make it iPhone only (`1`), or add iPad screenshots and check every screen on an iPad.
+- **No iPad screenshots.** Rounds is iPhone only (Caleb, Dec 6; `TARGETED_DEVICE_FAMILY = 1`).
 - **Light and dark**, as the plan asks. One set per size, so some shots are light and some dark.
 
 The proposed six:
