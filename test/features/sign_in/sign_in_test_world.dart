@@ -10,6 +10,7 @@ import 'package:rounds/features/sign_in/email_screen.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_apple_sign_in.dart';
 import '../../support/fake_auth.dart';
+import '../../support/fake_captcha_tokens.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_email_code_sign_in.dart';
@@ -27,11 +28,18 @@ final sam = testPeople[0];
 /// A signed-out phone with the sign-in's fakes. A code that matches, or
 /// Sign in with Apple, signs in [person]; by default Sam, who has a
 /// profile and a group, so the app goes on to Home. With [brandNew] they have neither, and the setup gate
-/// starts at Your profile. Links reach the app through [links].
+/// starts at Your profile. Links reach the app through [links]. Each send
+/// and password sign-in takes a token from [captcha]; with [siteKey] false
+/// there is none, and the app config's empty site key gives no token.
 class SignInWorld {
-  SignInWorld({bool brandNew = false, TestPerson? person, Uri? firstLink})
-    : person = person ?? sam,
-      links = FakeIncomingLinks(first: firstLink) {
+  SignInWorld({
+    bool brandNew = false,
+    TestPerson? person,
+    Uri? firstLink,
+    bool siteKey = true,
+  }) : person = person ?? sam,
+       links = FakeIncomingLinks(first: firstLink),
+       captcha = siteKey ? FakeCaptchaTokens() : null {
     emailSignIn = FakeEmailCodeSignIn(
       reviewerEmail: reviewersEmail,
       onSignedIn: () => auth.emit(this.person),
@@ -55,6 +63,10 @@ class SignInWorld {
   /// The links that open the app: [firstLink] started it, if given.
   final FakeIncomingLinks links;
   late final FakeEmailCodeSignIn emailSignIn;
+
+  /// Where each send and password sign-in gets its CAPTCHA token, or null
+  /// for the app's own (none, with no site key).
+  final FakeCaptchaTokens? captcha;
   late final FakeAppleSignIn apple;
   late final FakeProfileRepository profiles;
   late final FakeCrewRepository crew;
@@ -70,6 +82,7 @@ class SignInWorld {
     tester,
     auth: auth,
     emailSignIn: emailSignIn,
+    captchaTokens: captcha,
     appleSignIn: apple,
     profiles: profiles,
     crew: crew,

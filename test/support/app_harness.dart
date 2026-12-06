@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/app.dart';
 import 'package:rounds/core/auth/auth_providers.dart';
+import 'package:rounds/core/auth/captcha_tokens.dart';
+import 'package:rounds/core/auth/captcha_tokens_provider.dart';
 import 'package:rounds/core/auth/sign_in_method.dart';
 import 'package:rounds/core/clock/clock.dart';
 import 'package:rounds/core/clock/clock_provider.dart';
@@ -146,7 +148,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeYouRepository`, everyone as the default crew has them; Sprint
 /// 11). The sign-in screens send and check codes through
 /// [emailSignIn] (`FakeEmailCodeSignIn`) and sign in with Apple through
-/// [appleSignIn] (`FakeAppleSignIn`). With [signInAsOffered] false the app is as a release build
+/// [appleSignIn] (`FakeAppleSignIn`), each send and password sign-in
+/// with a token from [captchaTokens] (when not given, the app config's
+/// empty site key gives `NoCaptchaTokens`, so none). With [signInAsOffered] false the app is as a release build
 /// shows it: no "Sign in as". Welcome offers [signInMethods] in place of
 /// the app config's.
 ///
@@ -173,6 +177,7 @@ Future<void> pumpApp(
   required FakeAuth auth,
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
+  CaptchaTokens? captchaTokens,
   FakeAppleSignIn? appleSignIn,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
@@ -228,6 +233,7 @@ Future<void> pumpApp(
       auth: auth,
       signInAs: signInAs,
       emailSignIn: emailSignIn,
+      captchaTokens: captchaTokens,
       appleSignIn: appleSignIn,
       signInAsOffered: signInAsOffered,
       signInMethods: signInMethods,
@@ -301,6 +307,7 @@ Widget appOnFakes({
   required FakeAuth auth,
   FakeSignInAs? signInAs,
   FakeEmailCodeSignIn? emailSignIn,
+  CaptchaTokens? captchaTokens,
   FakeAppleSignIn? appleSignIn,
   bool signInAsOffered = true,
   List<SignInMethod>? signInMethods,
@@ -371,6 +378,8 @@ Widget appOnFakes({
       emailCodeSignInProvider.overrideWithValue(
         emailSignIn ?? FakeEmailCodeSignIn(),
       ),
+      if (captchaTokens != null)
+        captchaTokensProvider.overrideWithValue(captchaTokens),
       appleSignInProvider.overrideWithValue(appleSignIn ?? FakeAppleSignIn()),
       if (signInMethods != null)
         signInMethodsProvider.overrideWithValue(signInMethods),

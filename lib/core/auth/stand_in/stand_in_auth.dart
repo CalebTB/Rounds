@@ -16,13 +16,17 @@ class StandInAuth implements SignInAs {
   final String password;
 
   @override
-  Future<void> signInAs(TestPerson person) async {
+  Future<void> signInAs(TestPerson person, {String? captchaToken}) async {
     if (password.isEmpty) {
       throw StateError(
         'TEST_PEOPLE_PASSWORD is not set. Add it to .env.json; '
         'supabase/seed.sql names the local one.',
       );
     }
-    await client.signInWithPassword(email: person.email, password: password);
+    await client.signInWithPassword(
+      email: person.email,
+      password: password,
+      captchaToken: captchaToken,
+    );
   }
 }
