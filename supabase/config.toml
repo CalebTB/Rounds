@@ -434,6 +434,12 @@ verify_jwt = false
 [functions.ics]
 verify_jwt = false
 
+# apple-revoke is called by the signed-in person deleting their account, so the gateway
+# checks their JWT (the default). It revokes their Sign in with Apple token with Apple
+# (App Review 5.1.1(v); see supabase/functions/apple-revoke/README.md).
+[functions.apple-revoke]
+verify_jwt = true
+
 [analytics]
 # Off: the logs explorer isn't needed to build Rounds. Turn on to debug with logs.
 enabled = false
