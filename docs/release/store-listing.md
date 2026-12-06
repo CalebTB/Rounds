@@ -38,7 +38,7 @@ The app's own name stays `AppConfig.appName` ("Rounds"). The store name can be l
 >
 > Rounds is free, has no ads, and never sells your information. You can delete your account from inside the app at any time.
 
-The description says plainly that anyone can start a group. App Review can push back on apps that look built for one closed group, which Guideline 3.2 sends to private distribution. The terms page's first line ("a small, private app for one group of friends") reads that way. Worth softening before submission; see `privacy-answers.md`.
+The description says plainly that anyone can start a group. App Review can push back on apps that look built for one closed group, which Guideline 3.2 sends to private distribution. The terms page's first line used to read that way, and now says "an app for friend groups" and that anyone can start a group (Sprint 15).
 
 ## Screenshots
 
