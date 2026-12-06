@@ -174,7 +174,8 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// Settings goes through fakes too (Sprint 11): the notification choices
 /// ([settings], everything on), the account ([account]), the mail app
 /// ([helpMail]) and, when given, Help's address and the terms page
-/// ([settingsLinks]; otherwise the app config's, both empty).
+/// ([settingsLinks]; otherwise the app config's: the help address, and no
+/// terms page while `WEB_BASE` is unset).
 ///
 /// It waits for everything to settle, unless [settle] is false: a screen
 /// still loading shows the breathing loader, which never settles.

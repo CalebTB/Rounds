@@ -147,9 +147,10 @@ abstract final class AppConfig {
   static String get calendarFeedBase =>
       webBase.isEmpty ? '$supabaseUrl/functions/v1/ics' : '$webBase/ics';
 
-  /// The address Help and contact writes to. Empty until Caleb gives one
-  /// (Sprint 11, decision 8), and Settings hides the row until then.
-  static const helpEmail = '';
+  /// The address Help and contact writes to (Sprint 11, decision 8):
+  /// Rounds' Google Workspace inbox, set up on Dec 6 (Sprint 15). Settings
+  /// hides the row if this is ever empty.
+  static const helpEmail = 'help@roundsapp.net';
 
   /// Stops the app early, with the fix, when the Supabase settings are missing.
   static void checkSupabaseSettings() {
