@@ -9,11 +9,7 @@ when the domain is bought. Nothing here is hosted yet.
 | `terms/index.html` | `<domain>/terms` | Terms and privacy, one page. Settings' "Terms and privacy" row opens it once `WEB_BASE` is set |
 | `delete-account/index.html` | `<domain>/delete-account` | How to have your account deleted without the app |
 
-Before hosting, Caleb:
-
-- reads both pages and changes what he wants (they are drafts, not legal advice);
-- checks the Help and contact address. Both pages say `help@roundsapp.net` since Sprint 15, the same address as `AppConfig.helpEmail`;
-- sets the date at the top of the terms.
+Both pages are hosted (Sprint 15). They aren't legal advice. When the terms change, update the date at the top. Both say `help@roundsapp.net`, the same address as `AppConfig.helpEmail`.
 
 The calendar feed is `<domain>/ics/<token>.ics` once `WEB_BASE` is set. `web/_redirects` sends `/ics/*` to the `ics` function at the Supabase project's address with a 302, since Pages can't proxy to another domain (Sprint 14.5). If the project ever moves, change that line.
 

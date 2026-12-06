@@ -67,7 +67,6 @@ From Sprint 15 (each is in `docs/sprints/sprint-15.md`):
   - 8: the banner shows over live plans too while offline.
 - **iPhone only, or iPad too?** The project targets both today, which means iPad screenshots and an iPad check of every screen.
 - **Reports:** who reads them and how fast (`docs/release/reports.md` proposes Caleb, within 24 hours, with a daily look). Build an email nudge for a new report in a later sprint?
-- **The terms page's first line,** "a small, private app for one group of friends", may read to App Review as an app for one closed group (Guideline 3.2). Soften it?
 - **`NSContactsUsageDescription`** is still in `Info.plist` with no feature behind it (Sprint 5's question). Remove it before review?
 - **`ITSAppUsesNonExemptEncryption` = `NO`** in `Info.plist`, so App Store Connect stops asking on every upload. Add it?
 - **The board and the OfflineBanner README disagree** on the banner's padding (`space-2` against `space-3`, decision 12). Which wins?

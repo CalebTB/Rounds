@@ -59,10 +59,8 @@ Waits for Android. Drafted so it's ready.
 
 ## The terms page
 
-`web/terms/index.html` is the privacy policy that both stores link to. Before submission:
-- Fill in `HELP_EMAIL` and the date. These are the README's own steps.
-- **Add the providers it leaves out.** "Who sees it" names Supabase, Firebase and Apple's push service, but not:
-  - Resend, which sends the sign-in email;
-  - Cloudflare Turnstile, which runs the sign-in check;
-  - Sign in with Apple.
-- **Consider changing the first line**, "a small, private app for one group of friends", to "for your group of friends", for the reason in `store-listing.md`.
+`web/terms/index.html` is the privacy policy that both stores link to. Done in Sprint 15 (Caleb, Dec 6):
+- the help address and the date, December 6, 2026;
+- the providers it left out: Resend, Cloudflare Turnstile and Sign in with Apple;
+- the first line, now "an app for friend groups", and anyone can start a group (Guideline 3.2, see `store-listing.md`);
+- a zero-tolerance line for objectionable content, with Report, Block and reports read within 24 hours (Guideline 1.2, see `reports.md`).
