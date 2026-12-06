@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 54, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 58, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -710,7 +710,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 - Sprint branches are cut from `dev` and merge into `dev`. `main` is the release branch: a merge into it is a new build for users.
 - v2 reaches `main` in one pull request from `dev`, once every sprint below has passed its phone steps.
 - A fix for the live app doesn't wait for v2. It goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`.
-- A sprint's full entry (screens, builds, tables, motions, Not yet, Done when) is written when its screens are Final in the V2 Screen Plan.
+- Each sprint's entry is below, written on Dec 6 ahead of its screens. Sets 4 to 8 aren't drawn yet, so their Screens lines are the planned ones, and each entry is checked again when its set is Final in the V2 Screen Plan.
 
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
@@ -727,6 +727,330 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
 **Carried over from version 1,** to fit in along the way: the longer invite code (8 characters, once the Join board is redrawn) and an email to you when someone files a report. Anything friends ask for after the App Store release is added here.
+
+Two things hold for every entry below. The tables are proposals: the migration decides the columns, every new table gets its access rules and tests in that migration, and the spec is updated with what is built. And a line under "Yours to decide" is a call I assumed an answer to, so the build can be planned; change any of them.
+
+### Sprint 16 · Multiple groups
+
+One person in several groups, moved between with the group selector. Every later v2 sprint stands on this one.
+
+**Needs first:** Motion 18 · Group switcher redrawn on the approved selector.
+
+**Screens:** set 1, all Final. Home with the group selector, and its loading, offline and couldn't-load states; the selector open; the Events, Crew and Money tabs with the selector; the Settings tab; Your profile; Your groups; Notifications across groups; Start or join another group; an invite link opened while already in a group.
+
+**Builds**
+
+- The server's one-group-per-person rule goes. Starting or joining adds a group and keeps the others.
+- The group selector takes the wordmark's place in the top bar on every tab. Someone in one group keeps the wordmark.
+- Picking a group changes every tab to that group, and nothing from another group shows. The app opens in the group you were last in, which is kept on the phone.
+- Each row in the selector shows what's next in that group, and a number when something is waiting on you.
+- A fifth tab, Settings, in every group: this group first (its details, Mute, Leave), then You (profile and pay links, Your groups, notifications and account). It is the only Settings in the app, so the profile circle leaves the top bars.
+- Mute a group: its pushes stop for you. The bell's list still fills.
+- One bell for everything. Each row names its group, and tapping a row switches you there. A push does the same.
+- Start or join another group opens only from the bottom of the selector, and you land in the new group.
+- An invite link opened by someone signed in adds the group and keeps the others.
+- Home's saved plans are kept per group, so the selector opens offline with what was last saved.
+- The calendar feed stays one link and carries every group's events.
+
+**Tables:** no new ones. `memberships` gains a muted switch, and `notifications` gains its group.
+
+**Motions:** Motion 18 · Group switcher.
+
+**Not yet:** one-offs in the selector (Sprint 17), and the Events tab's Traditions choice (Sprint 19).
+
+**Done when**
+
+- Someone in two groups switches between them, and every tab shows only that group.
+- Closing and reopening the app comes back to the group they were last in.
+- Someone in one group sees the wordmark and no selector.
+- Muting one group stops its pushes and no other group's.
+- A push for another group, tapped, opens the app in that group.
+- An invite link for a second group adds it, and the first is still there.
+- Leaving one group leaves the others untouched.
+- The access tests prove a member of one group reads nothing from a group they aren't in.
+
+### Sprint 17 · One-off events and guests
+
+Host an event for people outside the group. Guests answer on the web with a name, with no account and no download.
+
+**Needs first:** the guest's two web pages approved (they are Drawn today), and the confirm for removing a guest drawn.
+
+**Screens:** set 2. New event with "Who's it for" and its sheet; a one-off picked; inside a one-off, with its Event, Guests, Money and Settings tabs; the host's Guests tab; a group event with guests, and its guest list; the guest RSVP page and the guest event page on the web, at phone and computer width; "You're in" for a guest who gets the app; a one-off that's over; Make it a round.
+
+**Builds**
+
+- "Who's it for" is the first field on New event: this group, this group plus guests, or just a guest list. Just a guest list makes a one-off with no group, and its button reads "Create and share the link". Repeats, Bring list and Secret Santa stay on the form for all three.
+- Access to an event moves to one event-level check: a member of its group, or one of its guests. The bring list, chat, costs and Secret Santa all use that check.
+- One invite link per event, shared through the phone's own share sheet. Anyone with the link can answer. The host can remove a guest and make a new link, which ends the old one.
+- The guest RSVP page on roundsapp.net: the event, a name, and Going, Maybe or Can't. A guest sees a count before answering and who's coming after.
+- The guest event page: the details, who's coming, the bring list and the guest's share of the cost. Chat stays in the app, and the page says so. Nothing else from the group shows.
+- A one-off is listed by name in the selector, under the groups. Picking it switches into it, with four tabs. See all under Who's coming switches to Guests, and the Costs row switches to Money. There is no + inside a one-off.
+- A group event with guests says "The Usuals + guests" under the host, and its guest list keeps members and guests apart.
+- A guest who gets the app lands on "You're in", with the answer they gave on the web already saved, then inside the one-off.
+- A one-off that's over stays in the selector, marked Over, until you leave it from its Settings tab. Mute is there too.
+- Make it a round, for the host of a finished one-off: a new group with the people who came. Friends who have the app are added, and the others get the group's invite link.
+- The web pages get the same bot defence as sign-in: Turnstile, and limits per network address.
+
+**Tables:** two new ones, named when they are built. One holds a guest on one event: name, answer, plus-ones, and their account once they have one. The other holds an event's invite link: its code, who made it, and when it was ended. `events` no longer needs a group.
+
+**Motions:** none new.
+
+**Not yet:** making an event from the website (Sprint 18); the tradition half of Make it a round (Sprint 19); pay links on the guest's page (Sprint 21).
+
+**Done when**
+
+- A one-off made from "Just a guest list" opens the share sheet with its link.
+- On a phone without the app, the link opens the RSVP page. A name and Going saves, and the host sees the guest at once.
+- A guest sees a count before answering and names after.
+- The access tests prove a guest reads that event and nothing else: no other event, birthday, balance or member list.
+- After the host removes a guest and makes a new link, the old link stops working.
+- A guest who installs the app lands on "You're in" with the same answer.
+- A finished one-off shows as Over, and Leave takes it out of the selector.
+- Make it a round creates a group with the people who came.
+- A script guessing invite links is refused once it passes the limit.
+
+**Yours to decide**
+
+- A guest's name isn't checked, so two guests can type the same one. I assumed that's fine, and the host can remove a wrong one.
+
+### Sprint 18 · The website: make an event from roundsapp.net
+
+Make an event and invite friends without the app. It makes the same one-off as Sprint 17 and shares its link and guest pages.
+
+**Needs first:** its screens. None are drawn.
+
+**Screens:** to draw: Make an event on the web; signing in on the web; the host's page, with the link and the answers. Sprint 17's guest pages are reused as they are.
+
+**Builds**
+
+- A page on roundsapp.net to make an event: name, day, time, place and note. It makes a one-off.
+- The host signs in on the web with the same email link and code, or with Apple. The event belongs to their account, so it is in the selector when they open the app.
+- The host's page on the web: the link to share, who has answered, and removing a guest.
+- The home page's button leads to the create page.
+- Turnstile on the create page, and limits on how many events one account and one network address can make.
+
+**Tables:** no new ones.
+
+**Motions:** none.
+
+**Not yet:** everything else stays in the app: group events, chat, changing the bring list, and money.
+
+**Done when**
+
+- Someone with no app makes an event on a laptop, signs in, and gets a link to share.
+- A friend opens that link on a phone and answers on Sprint 17's RSVP page.
+- The host sees the answer on the web page, and in the app after signing in there with the same account.
+- A script making events is refused once it passes the limit.
+
+**Yours to decide**
+
+- I assumed a host on the web needs an account. Without one, the event would have no owner to open it in the app later.
+
+### Sprint 19 · Traditions
+
+An event that comes back every year carries last year with it. This is the "it remembers" sprint.
+
+**Needs first:** set 3 approved, with the four things its boards assume.
+
+**Screens:** set 3, Drawn. A past event with Make it a tradition, and its sheet; the tradition page; this year's draft; the Events tab's Traditions choice; Home when a tradition is due; Secret Santa host setup with no repeats.
+
+**Builds**
+
+- Any past event can be made a tradition, and an event set to repeat every year becomes one. A tradition is yearly.
+- The tradition page shows every year of it: who hosted, who came and what was brought.
+- The Events switch gains a third choice, Traditions, beside Upcoming and Past.
+- Four weeks before a tradition is due, a card shows on Home for the next host. It opens the create form filled in from last year: the name, place, note and bring list. The host confirms or changes it.
+- Secret Santa, no repeats: a switch in host setup. With it on, last year's pairs can't draw each other again. The host sees it as a rule and never as names, and only the draw on the server reads last year's pairs.
+- The tradition half of Make it a round, from Sprint 17, opens the same sheet.
+
+**Tables:** one new one for a tradition, named when it is built: its group, its name and when in the year it falls. Each year's event points at it through the series it already has on `events`. `secret_santa` gains the no-repeats switch.
+
+**Motions:** none new.
+
+**Not yet:** choosing the next host by rotation, which is Sprint 20. Until then the card goes to last year's host.
+
+**Done when**
+
+- A past Friendsgiving made a tradition shows each of its years, with host, guests and bring list.
+- Four weeks ahead, the card shows on the next host's Home and on nobody else's.
+- Confirming the draft makes this year's event with last year's bring list, unclaimed.
+- With no repeats on, a test runs the draw many times and never pairs last year's giver with last year's receiver.
+- When no draw can satisfy the rule, the host is told, and nothing is drawn.
+- The access tests prove nobody, the host included, can read last year's pairs.
+
+**Yours to decide**
+
+- I assumed the card goes to last year's host until rotation exists. The boards leave "no clear next host" undrawn.
+
+### Sprint 20 · Rotation and fairness
+
+"Whose round is it?" for hosting, driving and paying.
+
+**Needs first:** set 4 drawn and approved.
+
+**Screens:** set 4, not drawn: Whose round is it, on Home and on New event; Set up a rotation; Rotation history; Roles on an event.
+
+**Builds**
+
+- A group can set up a rotation for hosting, for driving and for paying: who's in it and the order.
+- Roles on an event: the host, the driver and the payer are set on the event, so the rotation counts them. Today an event only knows who made it.
+- "Whose round is it" shows on Home, and New event suggests that person as the host.
+- Rotation history: who has taken each turn. Skip passes a turn without counting it. Swap trades two people's turns.
+- A tradition's draft card, from Sprint 19, goes to the rotation's next host.
+
+**Tables:** three new ones, named when they are built: a group's rotation, the people in it with their order, and the roles on an event.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** a rotation inside a one-off, and one rotation shared by several groups.
+
+**Done when**
+
+- A group sets up a hosting rotation, and Home names whose round it is.
+- After that person hosts an event, Home names the next one.
+- Skip moves to the next person and leaves the history showing the skip.
+- Swap trades two turns, and both show in the history.
+- Someone who leaves the group drops out of the rotation, and the order closes up.
+
+**Yours to decide**
+
+- I assumed anyone in the group can set up and change a rotation, as anyone can create an event. The other choice is the owner only.
+
+### Sprint 21 · Money in the event
+
+Version 1 has the Money tab. v2 moves money into the event itself. Rounds still never moves the money.
+
+**Needs first:** set 5 drawn and approved.
+
+**Screens:** set 5, not drawn: Cost per head, on New event and on the event page; Split it after; Pay from the event; A guest's share, on the guest's web page.
+
+**Builds**
+
+- The host can put an estimated cost per head on the form. Everyone sees it on the event before they answer.
+- When the event ends, the host is offered a split among the people who came.
+- Your share shows on the event page, with the pay links one tap away.
+- A guest's share shows on the guest's web page, with the host's pay links. A guest can be part of a split.
+- Marking paid, undo and the balances work as they do today.
+
+**Tables:** no new ones. `events` gains the estimate, and `expense_shares` can point at a guest.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** uneven splits, netting across events and partial payments.
+
+**Done when**
+
+- An estimate set on the form shows on the event page and on the guest's web page before an answer is given.
+- After the event ends, the host's split offer lists exactly the people who came.
+- A member's share opens Venmo or Cash App with the amount filled in, and Zelle copies the handle.
+- A guest with no app sees their share and the host's pay links on the web page.
+- The amounts in a split add up to the total, to the cent.
+
+**Yours to decide**
+
+- I assumed only the host can mark a guest's share paid, since a guest on the web has no account to mark it with.
+
+### Sprint 22 · Nudges
+
+The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed things on the bring list. Version 1 already nudges for RSVPs and lets you nudge one person about money.
+
+**Needs first:** set 6 drawn and approved.
+
+**Screens:** set 6, not drawn: Who hasn't; What a nudge says; Automatic nudges; Turning nudges down.
+
+**Builds**
+
+- One host view per event of who hasn't answered, paid or claimed, with one Nudge for all of them.
+- Automatic nudges: the host chooses what Rounds asks about by itself for an event, and how often at most.
+- The words of each push: polite, and never an amount on the lock screen.
+- The person on the receiving end can turn nudges down for a group, in its Settings tab. A muted group sends none.
+- Today's limit stays: one nudge of a kind, for the same two people and event, every 24 hours at most.
+
+**Tables:** no new ones. `nudges` gains a kind for the bring list and a mark for automatic ones, `events` gains its automatic-nudge choices, and `memberships` gains the switch that turns nudges down.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** nudges by text or email. A guest with no app can't be nudged, because there is nowhere to send it.
+
+**Done when**
+
+- The host's view lists exactly the people who haven't answered, haven't paid and haven't claimed.
+- One tap nudges all of them, and each gets one push.
+- A second tap inside 24 hours sends nothing and says why.
+- With automatic nudges on, a push goes out by itself, and never more often than the host's limit.
+- Someone who turned nudges down for the group gets none from it, and still gets event reminders.
+- No push shows an amount on the lock screen.
+
+**Yours to decide**
+
+- I assumed automatic nudges are off until the host turns them on for an event.
+
+### Sprint 23 · Birthday autopilot
+
+Everything here is hidden from the birthday person until the day.
+
+**Needs first:** set 7 drawn and approved.
+
+**Screens:** set 7, not drawn: Birthday heads-up; Wishlist; Gift chip-in; Group card; Birthday plan.
+
+**Builds**
+
+- A heads-up card and push for everyone but the birthday person, about two weeks ahead.
+- A wishlist on your profile, as link tiles. Friends claim one, and you never see who claimed what.
+- A gift chip-in: one gift, a target and who's in. It is paid through the organiser's pay links, so Rounds still never moves the money.
+- A group card that everyone signs. The birthday person opens it on the day.
+- A birthday plan: one page per birthday that holds the chip-in, the card and the claims.
+- The hiding is done by the access rules on the server, not by the app leaving things out.
+
+**Tables:** about five new ones, named when they are built: wishlist items, their claims, the birthday plan, the chip-in with who's in, and the card's messages.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** affiliate links on wishlist items, which the roadmap lists under making money.
+
+**Done when**
+
+- Two weeks ahead, everyone in the group but the birthday person gets the heads-up.
+- The access tests prove the birthday person can't read the plan, the claims, the chip-in or the card before the day.
+- A claimed wishlist item shows as taken to friends, and unchanged to its owner.
+- On the day, the birthday person opens the card with every message in it.
+- A chip-in shows who's in and what's left, and opens the organiser's pay links.
+
+**Yours to decide**
+
+- I assumed one birthday plan per person per group. Someone in two groups would get a plan, a card and a chip-in from each.
+
+### Sprint 24 · Supporting tools: carpools and circles
+
+Two small tools. The roadmap's other two, polls and the bring list, shipped in version 1.
+
+**Needs first:** set 8 drawn and approved.
+
+**Screens:** set 8, not drawn: Carpools; Circles.
+
+**Builds**
+
+- Carpools on an event: offer a ride with a number of seats, take a seat, and see who's riding with whom. It works the way the bring list does.
+- The driver counts as the driver for Sprint 20's rotation.
+- Circles: a smaller set of people inside a group. "Who's it for" on New event gains the group's circles, so an event can invite just them.
+- Leaving the group takes you out of its circles and gives up your seat or your ride.
+
+**Tables:** four new ones, named when they are built: a ride, its seats, a circle and the people in it. `events` gains the circle it is for.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** maps and routes for a ride, and a circle that spans groups.
+
+**Done when**
+
+- A ride with three seats takes three riders, and a fourth is refused.
+- A driver who can't go any more frees every seat, and each rider gets a push.
+- An event made for a circle reaches the people in it and nobody else.
+- The access tests prove someone outside the circle can't read that event.
+
+**Yours to decide**
+
+- I assumed an event for a circle is hidden from the rest of the group. The other choice is that everyone sees it and only the circle is invited.
 
 ## How every sprint runs
 
