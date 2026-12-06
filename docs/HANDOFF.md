@@ -37,12 +37,12 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - Caleb merged PR 30, pushed the migration and deployed `ics`;
     - Caleb made the Turnstile widget and switched CAPTCHA on. No friend has a build yet, so nothing broke (Caleb);
     - live refuses an email send and a password sign-in with no token (`captcha_failed`);
-    - the Sprint 14.5 build, with the real site key, was installed in place over Sprint 14 on Caleb's iPhone, and it signed in. Whether it opened still signed in is to be confirmed;
+    - the Sprint 14.5 build, with the real site key, was installed in place over Sprint 14 on Caleb's iPhone, and it opened still signed in (phone step 1, passed);
     - a reinstall asked to sign in again (phone step 2, passed).
   - **Not yet:**
     - the Auth settings: the Site URL, the minimum password length of 8, and leaked-password protection if the plan has it. Not checked from here;
     - the rest of the phone steps;
-    - **the calendar feed through the domain**, broken since Sprint 13 and fixed in **PR 32**, which is open. The app hands out `https://roundsapp.net/ics/<token>.ics` when `WEB_BASE` is set, but `web/_redirects` forwarded only `/join/*`, so Pages answered its own 404. PR 32 redirects `/ics/*` to the function with a 302 (decision 22). On that PR's Pages preview, the feed address redirected, the function answered, and invite links were unchanged. Existing links work once it's merged; subscribing again on the phone waits for that;
+    - **the calendar feed through the domain**, broken since Sprint 13 and fixed in **PR 32**, which is open. The app hands out `https://roundsapp.net/ics/<token>.ics` when `WEB_BASE` is set, but `web/_redirects` forwarded only `/join/*`, so Pages answered its own 404. PR 32 redirects `/ics/*` to the function with a 302 (decision 22). On that PR's Pages preview, the feed address redirected, the function answered, and invite links were unchanged. In the simulator, iOS Calendar subscribed through the preview, previewing a test person's events. Existing links work once it's merged;
     - `deno test` for `ics`, which ran under Node here.
 - **Sprint 14:** merged, waiting on its phone steps. **Sprints 6 to 13:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
 - **Last sprint note:** `docs/sprints/sprint-14.5.md`. The one before is `docs/sprints/sprint-14.md`.
@@ -56,7 +56,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
    The migration, `ics`, the Turnstile widget and CAPTCHA are already done (Dec 6). Every build given to friends from now on needs `TURNSTILE_SITE_KEY`.
 2. **Phone steps on an iPhone:**
-   - Sprint 14.5's still to run: confirm the update kept you signed in, a long chat, an old copy gone, email, Apple and reviewer sign-in with CAPTCHA on, normal use under the limits, and subscribing to the calendar feed after PR 32;
+   - Sprint 14.5's still to run: a long chat, an old copy gone, email, Apple and reviewer sign-in with CAPTCHA on, normal use under the limits, and subscribing to the calendar feed after PR 32;
    - Sprint 14's: the launch and every set in dark;
    - the earlier sprints' still waiting: 13, 12, 11, 10, 9's 1 to 4 and 6, 8, 7, and 6's Part A.
 3. **Sprint 15 · Release:**
