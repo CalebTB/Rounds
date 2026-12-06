@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 53, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 54, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -714,17 +714,17 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
-| 16 | Android. Runs alongside 17 and 18 | None new | Yes. It needs the Firebase Android app ID, an Android phone and Google's closed test |
-| 17 | Multiple groups | Set 1 | Yes. The screens are approved |
-| 18 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages are not yet |
-| 19 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
-| 20 | Traditions | Set 3 | Drawn, waiting on approval |
-| 21 | Rotation and fairness | Set 4 | Not drawn |
-| 22 | Money in the event | Set 5 | Not drawn |
-| 23 | Nudges | Set 6 | Not drawn |
-| 24 | Birthday autopilot | Set 7 | Not drawn |
-| 25 | Supporting tools: carpools and circles | Set 8 | Not drawn |
-| 26 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 25 |
+| 16 | Multiple groups | Set 1 | Yes. The screens are approved |
+| 17 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages are not yet |
+| 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
+| 19 | Traditions | Set 3 | Drawn, waiting on approval |
+| 20 | Rotation and fairness | Set 4 | Not drawn |
+| 21 | Money in the event | Set 5 | Not drawn |
+| 22 | Nudges | Set 6 | Not drawn |
+| 23 | Birthday autopilot | Set 7 | Not drawn |
+| 24 | Supporting tools: carpools and circles | Set 8 | Not drawn |
+| 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
+| After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
 **Carried over from version 1,** to fit in along the way: the longer invite code (8 characters, once the Join board is redrawn) and an email to you when someone files a report. Anything friends ask for after the App Store release is added here.
 
