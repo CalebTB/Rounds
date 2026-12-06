@@ -39,6 +39,7 @@
   "group_invites",
   "invite_code_attempts",
   "invite_preview_misses",
+  "rate_counts",
   "blocks",
   "reports",
   "events",
@@ -166,7 +167,11 @@
   "claim_slot",
   "unclaim_slot",
   "remove_slot",
-  "invite_preview"
+  "invite_preview",
+  "check_rate",
+  "check_rate_on_insert",
+  "photo_folder_has_room",
+  "clear_old_cron_runs"
  ],
  "notification_kinds": [
   "event_new",
