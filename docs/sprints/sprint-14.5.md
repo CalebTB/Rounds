@@ -1,6 +1,6 @@
 # Sprint 14.5 · Hardening
 
-Dates: Dec 5 to Dec 6, 2026. Status: in progress. Built on `sprint-14.5/hardening`, in PR 30 for Caleb to merge. It is done when Caleb confirms it, after the phone steps in `docs/sprints/sprint-14.5-phone-steps.md` and the dashboard steps below.
+Dates: Dec 5 to Dec 6, 2026. Status: in progress. Built on `sprint-14.5/hardening` and merged in PR 30 on Dec 6. The migration and `ics` version 2 are on live. It is done when Caleb confirms it, after the phone steps in `docs/sprints/sprint-14.5-phone-steps.md` and the dashboard steps below.
 
 From plan revision 52: the must-fix and should-fix items from the security and performance review of Dec 5, pulled forward from Sprint 15's hardening pass. No screen, board or motion is new. Chat loads differently, and nothing on screen changes.
 
