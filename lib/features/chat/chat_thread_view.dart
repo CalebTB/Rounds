@@ -24,10 +24,18 @@ typedef ChatSender = ({String name, AvatarColor color});
 /// opens on the newest at the bottom, a short thread sitting at the
 /// bottom too.
 ///
+/// Rows are built only as they come into view, so a long thread opens as
+/// fast as a short one. About a screen before the oldest row shows, it
+/// asks for the page before it ([onNearOldest]); those rows come in above,
+/// where the reader isn't, and nothing that shows moves.
+///
 /// A row that wasn't there when it opened rises in (Motion 21,
 /// `ChatArrival`): growing its room while the newest is in view, so the
-/// thread slides up; otherwise taking its room at once while the view
-/// keeps its place.
+/// thread slides up; otherwise taking its room at once below the view,
+/// which keeps its place. The thread is two lists back to back for that:
+/// the rows above the anchor, and under it the ones that came while the
+/// reader was further up (`ChatScrollController`). Back at the newest, the
+/// next row in makes them one list again.
 class ChatThreadView extends StatefulWidget {
   const ChatThreadView({
     super.key,
@@ -40,6 +48,7 @@ class ChatThreadView extends StatefulWidget {
     required this.empty,
     required this.wrap,
     required this.onRetry,
+    required this.onNearOldest,
   });
 
   final List<ChatRow> rows;
@@ -59,6 +68,10 @@ class ChatThreadView extends StatefulWidget {
   /// Sends a failed message again.
   final void Function(ChatTextRow row) onRetry;
 
+  /// The reader is about a screen from the oldest row: read the page
+  /// before it, if there is one. Called as often as that holds.
+  final VoidCallback onNearOldest;
+
   @override
   State<ChatThreadView> createState() => _ChatThreadViewState();
 }
@@ -69,6 +82,11 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   final _seen = <String>{};
   final _arrived = <String, bool>{};
 
+  /// The rows that came in while the reader was further up: the list
+  /// under the anchor.
+  final _below = <String>{};
+  final _anchor = UniqueKey();
+
   @override
   void initState() {
     super.initState();
@@ -78,13 +96,34 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   @override
   void didUpdateWidget(ChatThreadView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final fresh = [
-      for (final row in widget.rows)
-        if (!_seen.contains(row.key)) row.key,
-    ];
+    final rows = widget.rows;
+    // Rows above the first message already seen are an older page.
+    final firstSeen = rows.indexWhere(
+      (row) =>
+          row is! ChatDayRow && row is! ChatNewRow && _seen.contains(row.key),
+    );
+    if (firstSeen < 0 && _seen.isNotEmpty) {
+      _seen.addAll([for (final row in rows) row.key]);
+      return;
+    }
+    final fresh = <String>[];
+    for (var i = 0; i < rows.length; i++) {
+      final key = rows[i].key;
+      if (_seen.contains(key)) continue;
+      if (i < firstSeen) {
+        _seen.add(key);
+      } else {
+        fresh.add(key);
+      }
+    }
     if (fresh.isEmpty) return;
     final atNewest = widget.scroll.atNewest;
-    if (!atNewest) widget.scroll.keepPlace();
+    // Resting at the newest, the two lists become one again.
+    if (widget.scroll.restsAtNewest) {
+      _below.clear();
+    } else {
+      _below.addAll(fresh);
+    }
     for (final key in fresh) {
       _arrived[key] = atNewest;
     }
@@ -95,28 +134,84 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   Widget build(BuildContext context) {
     final rows = widget.rows;
     if (rows.isEmpty) return widget.empty;
-    return SingleChildScrollView(
-      controller: widget.scroll,
-      reverse: true,
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.space2),
-      child: ContentMargins(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var i = 0; i < rows.length; i++)
-              ChatArrival(
-                key: ValueKey(rows[i].key),
-                arrives: _arrived.containsKey(rows[i].key),
-                grows: _arrived[rows[i].key] ?? false,
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    top: i == 0 ? 0 : _gapAbove(rows[i - 1], rows[i]),
-                  ),
-                  child: _row(context, rows[i]),
+    var split = rows.length;
+    while (split > 0 && _below.contains(rows[split - 1].key)) {
+      split--;
+    }
+    final at = {for (var i = 0; i < rows.length; i++) rows[i].key: i};
+    int? indexOf(Key key) => key is ValueKey<String> ? at[key.value] : null;
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: (note) => _nearOldest(note.metrics, note.depth),
+      child: NotificationListener<ScrollUpdateNotification>(
+        onNotification: (note) => _nearOldest(note.metrics, note.depth),
+        child: CustomScrollView(
+          controller: widget.scroll,
+          reverse: true,
+          center: _anchor,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            // Under the anchor, top to bottom.
+            SliverPadding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.space2),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, j) => _item(context, split + j),
+                  childCount: rows.length - split,
+                  findChildIndexCallback: (key) {
+                    final index = indexOf(key);
+                    return index == null || index < split
+                        ? null
+                        : index - split;
+                  },
                 ),
               ),
+            ),
+            // Above it, bottom to top.
+            SliverPadding(
+              key: _anchor,
+              padding: const EdgeInsets.only(top: AppSpacing.space2),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, i) => _item(context, split - 1 - i),
+                  childCount: split,
+                  findChildIndexCallback: (key) {
+                    final index = indexOf(key);
+                    return index == null || index >= split
+                        ? null
+                        : split - 1 - index;
+                  },
+                ),
+              ),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// Asks for the older page when the reader is within a screen of the
+  /// oldest row.
+  bool _nearOldest(ScrollMetrics metrics, int depth) {
+    if (depth == 0 && metrics.extentAfter < metrics.viewportDimension) {
+      widget.onNearOldest();
+    }
+    return false;
+  }
+
+  /// The row at [index], oldest first, in its margins and gap.
+  Widget _item(BuildContext context, int index) {
+    final rows = widget.rows;
+    final row = rows[index];
+    return ChatArrival(
+      key: ValueKey(row.key),
+      arrives: _arrived.containsKey(row.key),
+      grows: _arrived[row.key] ?? false,
+      child: ContentMargins(
+        child: Padding(
+          padding: EdgeInsets.only(
+            top: index == 0 ? 0 : _gapAbove(rows[index - 1], row),
+          ),
+          child: _row(context, row),
         ),
       ),
     );

@@ -17,6 +17,7 @@ import 'core/links/link_providers.dart';
 import 'core/pushes/firebase_push_messages.dart';
 import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
+import 'features/chat/shared_preferences_chat_thread_copies.dart';
 import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
@@ -45,6 +46,9 @@ Future<void> main() async {
   // Settings' Appearance choice: read before the first frame, so the app
   // opens in it.
   final themeChoice = await const PrefsThemeChoiceStore().read();
+  await const SharedPreferencesChatThreadCopies()
+      .dropCleared(DateTime.now().toUtc())
+      .catchError((Object _) {});
   runApp(
     ProviderScope(
       overrides: [

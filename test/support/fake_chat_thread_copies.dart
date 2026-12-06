@@ -50,6 +50,15 @@ class FakeChatThreadCopies implements ChatThreadCopies {
     copies.removeWhere((key, _) => key.startsWith('$personId:'));
   }
 
+  @override
+  Future<void> dropCleared(DateTime now) async {
+    await _check();
+    copies.removeWhere((_, copy) {
+      final clearsAt = copy.clearsAt;
+      return clearsAt == null || !clearsAt.isAfter(now);
+    });
+  }
+
   Future<void> _check() async {
     await hold?.future;
     final refused = failure;

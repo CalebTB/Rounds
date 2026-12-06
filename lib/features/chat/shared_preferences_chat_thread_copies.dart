@@ -13,7 +13,9 @@ class SharedPreferencesChatThreadCopies implements ChatThreadCopies {
 
   /// The key of [personId]'s copy of the event's chat.
   static String keyFor({required String personId, required String eventId}) =>
-      'chat_copy:$personId:$eventId';
+      '$_prefix$personId:$eventId';
+
+  static const _prefix = 'chat_copy:';
 
   @override
   Future<ChatThreadCopy?> read({
@@ -46,9 +48,33 @@ class SharedPreferencesChatThreadCopies implements ChatThreadCopies {
   }
 
   @override
+  Future<void> dropCleared(DateTime now) async {
+    final prefs = await SharedPreferences.getInstance();
+    for (final key in prefs.getKeys().where((k) => k.startsWith(_prefix))) {
+      final clearsAt = _clearsAt(prefs.getString(key));
+      if (clearsAt == null || !clearsAt.isAfter(now)) await prefs.remove(key);
+    }
+  }
+
+  /// When the copy written as [text] clears, or null when it doesn't say
+  /// or can't be read.
+  static DateTime? _clearsAt(String? text) {
+    if (text == null) return null;
+    try {
+      return ChatThreadCopy.fromJson(
+        jsonDecode(text) as Map<String, dynamic>,
+      ).clearsAt;
+    } on FormatException {
+      return null;
+    } on TypeError {
+      return null;
+    }
+  }
+
+  @override
   Future<void> clear(String personId) async {
     final prefs = await SharedPreferences.getInstance();
-    final prefix = 'chat_copy:$personId:';
+    final prefix = '$_prefix$personId:';
     for (final key in prefs.getKeys().where((k) => k.startsWith(prefix))) {
       await prefs.remove(key);
     }

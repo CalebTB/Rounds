@@ -8,13 +8,14 @@ import '../../core/widgets/widgets.dart';
 /// from clear on Settle in `durationFast`, while, with [grows], its room
 /// opens from nothing on Settle in `durationBase`, so the thread slides up
 /// to make room. Without [grows], as when you are reading further up, it
-/// takes its room at once and the thread keeps its place
-/// (`ChatScrollController.keepPlace`).
+/// takes its room at once below the view, which keeps its place
+/// (`ChatThreadView`).
 ///
 /// With Reduce Motion on nothing moves or grows: it takes its room at once
 /// and fades in over `durationFast`. Text never changes size; it moves and
 /// is clipped whole. A row that was there when the thread opened, or
-/// [arrives] false, shows as it is.
+/// [arrives] false, shows as it is. A row that arrived is kept while the
+/// thread scrolls it out of view, so it never rises in twice.
 class ChatArrival extends StatefulWidget {
   const ChatArrival({
     super.key,
@@ -32,7 +33,10 @@ class ChatArrival extends StatefulWidget {
 }
 
 class _ChatArrivalState extends State<ChatArrival>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => widget.arrives;
+
   late final AnimationController _run = AnimationController(
     vsync: this,
     duration: AppDurations.durationBase,
@@ -78,7 +82,14 @@ class _ChatArrivalState extends State<ChatArrival>
   }
 
   @override
+  void didUpdateWidget(ChatArrival oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.arrives != widget.arrives) updateKeepAlive();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     // The same widgets whatever runs, so what is inside keeps its state.
     final grows = widget.arrives && widget.grows && !_still;
     return AnimatedBuilder(

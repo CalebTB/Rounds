@@ -16,6 +16,7 @@ import 'package:rounds/features/events/event_start.dart';
 
 import '../../support/app_harness.dart';
 import 'chat_test_kit.dart';
+import 'chat_thread_kit.dart';
 
 /// MvpChat's thread for Friendsgiving: Jordan's grey line and message
 /// yesterday; today Alex asks, Sam (on this phone) answers, the chat is
@@ -57,8 +58,9 @@ String mvpChat(ChatWorld world) {
   return id;
 }
 
-double topOf(WidgetTester tester, String text) =>
-    tester.getTopLeft(inChat(find.text(text, findRichText: true))).dy;
+/// Where [text] sits on the thread: larger is further down.
+Future<double> topOf(WidgetTester tester, String text) =>
+    threadTopOf(tester, inChat(find.text(text, findRichText: true)));
 
 void main() {
   testWidgets('the thread reads oldest first, with its days, the grey line, '
@@ -84,9 +86,10 @@ void main() {
       'Always.',
     ];
     for (var i = 1; i < order.length; i++) {
+      final above = await topOf(tester, order[i - 1]);
       expect(
-        topOf(tester, order[i]),
-        greaterThan(topOf(tester, order[i - 1])),
+        await topOf(tester, order[i]),
+        greaterThan(above),
         reason: '"${order[i]}" comes under "${order[i - 1]}"',
       );
     }
@@ -170,18 +173,25 @@ void main() {
     expect(inChat(find.text('9:40 AM')), findsNothing);
     expect(inChat(find.text('9:41 AM')), findsOneWidget);
     // Jordan's face beside "Second" and "Later", the last of each run.
-    final faces = tester
-        .widgetList<Visibility>(
-          inChat(
-            find.ancestor(
-              of: find.byType(AppAvatar),
-              matching: find.byType(Visibility),
-            ),
-          ),
-        )
-        .map((shown) => shown.visible)
-        .toList();
-    expect(faces, [false, true, true]);
+    // Top to bottom: the thread builds its rows newest first.
+    double top(Element element) =>
+        (element.renderObject! as RenderBox).localToGlobal(Offset.zero).dy;
+    final faces =
+        tester
+            .elementList(
+              inChat(
+                find.ancestor(
+                  of: find.byType(AppAvatar),
+                  matching: find.byType(Visibility),
+                ),
+              ),
+            )
+            .toList()
+          ..sort((a, b) => top(a).compareTo(top(b)));
+    final shown = [
+      for (final face in faces) (face.widget as Visibility).visible,
+    ];
+    expect(shown, [false, true, true]);
   });
 
   testWidgets('a message you reported reads "You reported this message" in '

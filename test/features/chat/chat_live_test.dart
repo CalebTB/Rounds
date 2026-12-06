@@ -19,13 +19,12 @@ import 'chat_test_kit.dart';
 /// The thread's scroll view: the one that scrolls in reverse.
 final thread = inChat(
   find.byWidgetPredicate(
-    (widget) => widget is SingleChildScrollView && widget.reverse,
+    (widget) => widget is CustomScrollView && widget.reverse,
   ),
 );
 
 ChatScrollController threadScroll(WidgetTester tester) =>
-    tester.widget<SingleChildScrollView>(thread).controller!
-        as ChatScrollController;
+    tester.widget<CustomScrollView>(thread).controller! as ChatScrollController;
 
 void main() {
   testWidgets('a friend\'s message arrives live, with no pull down, and the '

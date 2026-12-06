@@ -9,17 +9,21 @@ import 'chat_thread.dart';
 /// are kept, with which of them the person reported, and whether they
 /// muted the chat. The New line isn't kept: offline, the chat can't be
 /// marked read, so it shows none (decision 18).
+///
+/// It knows when the server clears the chat ([clearsAt]), so the app drops
+/// it at start-up once that has passed (`ChatThreadCopies.dropCleared`).
 @immutable
 class ChatThreadCopy {
   const ChatThreadCopy({
     required this.messages,
     required this.reported,
     required this.muted,
+    this.clearsAt,
   });
 
   /// The copy of [thread]: its newest [keptMessages] messages, and the
-  /// reports among them.
-  factory ChatThreadCopy.of(ChatThread thread) {
+  /// reports among them, with when the server clears it, if known.
+  factory ChatThreadCopy.of(ChatThread thread, {DateTime? clearsAt}) {
     final all = thread.messages;
     final kept = all.length > keptMessages
         ? all.sublist(all.length - keptMessages)
@@ -29,6 +33,7 @@ class ChatThreadCopy {
       messages: List.unmodifiable(kept),
       reported: {...thread.reported.where(ids.contains)},
       muted: thread.muted,
+      clearsAt: clearsAt?.toUtc(),
     );
   }
 
@@ -43,6 +48,10 @@ class ChatThreadCopy {
       for (final id in json['reported'] as List<dynamic>) id as String,
     },
     muted: json['muted'] as bool,
+    clearsAt: switch (json['clears_at']) {
+      final String at => DateTime.parse(at).toUtc(),
+      _ => null,
+    },
   );
 
   /// The most messages kept for one chat: a long evening's worth, and
@@ -54,6 +63,11 @@ class ChatThreadCopy {
   final Set<String> reported;
   final bool muted;
 
+  /// When the server clears this chat (`ChatClearing.momentOf`), in UTC,
+  /// or null when it wasn't known as the copy was written, or the copy was
+  /// written before copies knew it.
+  final DateTime? clearsAt;
+
   /// The thread to show from it, with no New line.
   ChatThread get thread =>
       ChatThread(messages: messages, reported: reported, muted: muted);
@@ -63,5 +77,6 @@ class ChatThreadCopy {
     'messages': [for (final message in messages) message.toRow()],
     'reported': [...reported],
     'muted': muted,
+    'clears_at': clearsAt?.toIso8601String(),
   };
 }
