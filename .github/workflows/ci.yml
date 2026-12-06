@@ -101,47 +101,58 @@ jobs:
   # "test times part N", to refresh that file with. Analyze and the
   # docs-only tests run once, on the first part. A part that fails doesn't
   # stop the others.
+  #
+  # On the Mac mini (Caleb, Dec 6): with the repository variable TEST_RUNNER
+  # set to self-hosted, this job and the database job run on the mini, which
+  # uses no GitHub minutes. There the tests are one part, since the mini
+  # takes one job at a time and splitting would only repeat the setup;
+  # `flutter test` still runs several files at once across its cores.
+  # Delete the variable and both jobs go back to GitHub's machines, split
+  # eight ways, with no change to this file. The two small jobs above always
+  # run on GitHub, so every push gets an answer even when the mini is off.
   flutter:
-    name: Analyze and test (part ${{ matrix.part }} of 8)
+    name: Analyze and test (part ${{ matrix.part }} of ${{ strategy.job-total }})
     needs: changes
-    runs-on: ubuntu-latest
-    # A part takes a few minutes. A test that hangs in native code can't be
-    # stopped by dart_test.yaml's 2-minute limit, so the job stops itself.
-    timeout-minutes: 15
+    runs-on: ${{ vars.TEST_RUNNER || 'ubuntu-latest' }}
+    # A part takes a few minutes; the mini's single part, all the tests,
+    # longer. A test that hangs in native code can't be stopped by
+    # dart_test.yaml's 2-minute limit, so the job stops itself.
+    timeout-minutes: ${{ vars.TEST_RUNNER && 45 || 15 }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { part: 1, shard: 0 }
-          - { part: 2, shard: 1 }
-          - { part: 3, shard: 2 }
-          - { part: 4, shard: 3 }
-          - { part: 5, shard: 4 }
-          - { part: 6, shard: 5 }
-          - { part: 7, shard: 6 }
-          - { part: 8, shard: 7 }
+        part: ${{ fromJSON(vars.TEST_RUNNER && '[1]' || '[1, 2, 3, 4, 5, 6, 7, 8]') }}
     steps:
       - uses: actions/checkout@v7
       - id: has
         run: echo "app=$([ -f pubspec.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       # On a docs-only push only the first part has tests to run, so the
-      # other seven skip the Flutter install.
+      # other seven skip the Flutter install. On the mini, Flutter stays on
+      # disk between runs, so it isn't cached there. The mini needs `jq` for
+      # this step.
       - if: steps.has.outputs.app == 'true' && (needs.changes.outputs.code == 'true' || matrix.part == 1)
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          cache: true
+          cache: ${{ runner.environment == 'github-hosted' }}
       - if: steps.has.outputs.app == 'true' && (needs.changes.outputs.code == 'true' || matrix.part == 1)
         run: flutter pub get
       - if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' && matrix.part == 1
         run: flutter analyze
-      # The 8 here and the matrix's eight parts must agree.
+      # The number of parts comes from the matrix, so the two always agree.
+      # A plain read loop, not mapfile: the Mac's own bash is too old for it.
       - name: Test this part's files, timing each
         if: steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true'
         shell: bash
+        env:
+          PARTS: ${{ strategy.job-total }}
+          PART: ${{ strategy.job-index }}
         run: |
           mkdir -p build
-          mapfile -t files < <(python3 scripts/test_shards.py pick --parts 8 --part ${{ matrix.shard }})
+          files=()
+          while IFS= read -r file; do
+            files+=("$file")
+          done < <(python3 scripts/test_shards.py pick --parts "$PARTS" --part "$PART")
           flutter test --file-reporter json:build/test-times.json "${files[@]}"
       - name: Upload this part's test times
         if: ${{ !cancelled() && steps.has.outputs.app == 'true' && needs.changes.outputs.code == 'true' }}
@@ -189,7 +200,7 @@ jobs:
     name: Migrations and access tests
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.TEST_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -199,6 +210,31 @@ jobs:
         uses: supabase/setup-cli@v3
         with:
           version: latest
+      # The rest of this block is for the mini only. It may also run Supabase
+      # for day-to-day work, and unlike one of GitHub's machines it isn't
+      # thrown away after the job. So this run gets its own project name
+      # ("-ci" on the end) and its own ports (553xx for 543xx), or it would
+      # reset, then stop, the copy being developed against. Only this run's
+      # checkout is edited; the next checkout puts the file back.
+      - name: Keep this run's Supabase apart from any other on the machine
+        if: steps.has.outputs.db == 'true' && runner.environment == 'self-hosted'
+        run: |
+          perl -pi -e '
+            if (!$named && !m{^\s*\#} && s/^(\s*project_id\s*=\s*")([^"]+)"/$1$2-ci"/) { $named = 1 }
+            s/^(\s*(?:\#\s*)?\w*port\s*=\s*)543(\d\d)\b/${1}553$2/;
+            s/^(\s*inspector_port\s*=\s*)8083\b/${1}9083/;
+          ' supabase/config.toml
+          grep -nE '^project_id|port *= *[0-9]' supabase/config.toml
+      - name: Docker is running
+        if: steps.has.outputs.db == 'true' && runner.environment == 'self-hosted'
+        run: |
+          if ! docker info > /dev/null 2>&1; then
+            echo "::error title=Docker is not running::Open Docker Desktop on the Mac mini, then re-run this job."
+            exit 1
+          fi
+      - name: Clear out anything an interrupted run left behind
+        if: steps.has.outputs.db == 'true' && runner.environment == 'self-hosted'
+        run: supabase stop --no-backup || true
       - if: steps.has.outputs.db == 'true'
         # The database tests don't need the Edge runtime that send-push runs
         # on (Sprint 6), so its image isn't pulled here.
@@ -219,3 +255,6 @@ jobs:
       - name: Security advisors
         if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
         run: supabase db advisors --type security --fail-on error
+      - name: Stop this run's Supabase and delete its data
+        if: ${{ always() && steps.has.outputs.db == 'true' && runner.environment == 'self-hosted' }}
+        run: supabase stop --no-backup || true
