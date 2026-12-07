@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 178, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 179, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -726,12 +726,17 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
-**Motions for v2, as of Dec 6.** Version 1's motions already cover sheets, pushes, tile picks, claiming, mark as paid, switches and toasts. Nine moments are new to v2, and they are on the canvas's Motion page under "v2 moments":
+**Motions for v2, as of Dec 6.** Version 1's motions already cover sheets, pushes, tile picks, claiming, mark as paid, switches and toasts. Nine moments are new to v2, all approved by Caleb on Dec 6, and they are on the canvas's Motion page under "v2 moments":
 
-- Approved: Motion 18 · Group switcher (Sprint 16) and Motion 27 · The birthday card opens (Sprint 23).
-- Drawn, waiting on approval: Motion 28 · Make it a round (Sprint 17), 29 · Make it a tradition (Sprint 19), 30 · The round passes (Sprint 20), 31 · Splitting the cost (Sprint 21), 32 · Nudge all (Sprint 22), and 33 · The chip-in fills and 34 · Signing the card (Sprint 23).
+- Sprint 16: Motion 18 · Group switcher.
+- Sprint 17: Motion 28 · Make it a round.
+- Sprint 19: Motion 29 · Make it a tradition.
+- Sprint 20: Motion 30 · The round passes.
+- Sprint 21: Motion 31 · Splitting the cost.
+- Sprint 22: Motion 32 · Nudge all.
+- Sprint 23: Motion 27 · The birthday card opens, Motion 33 · The chip-in fills and Motion 34 · Signing the card.
 
-Each sprint's Motions line below is brought up to date when its motion is approved.
+Each sprint's Motions line below names its motion. Sprints 18 and 24 have none new: version 1's motions cover them.
 
 **Carried over from version 1,** to fit in along the way: the longer invite code (8 characters, once the Join board is redrawn) and an email to you when someone files a report. Anything friends ask for after the App Store release is added here.
 
@@ -800,7 +805,7 @@ Host an event for people outside the group. Guests answer on the web with a name
 
 **Tables:** two new ones, named when they are built. One holds a guest on one event: name, answer, plus-ones, and their account once they have one. The other holds an event's invite link: its code, who made it, and when it was ended. `events` no longer needs a group.
 
-**Motions:** none new.
+**Motions:** Motion 28 · Make it a round.
 
 **Not yet:** making an event from the website (Sprint 18); the tradition half of Make it a round (Sprint 19); pay links on the guest's page (Sprint 21).
 
@@ -878,7 +883,7 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Tables:** one new one for a tradition, named when it is built: its group, its name and when in the year it falls. Each year's event points at it through the series it already has on `events`. `secret_santa` gains the no-repeats switch.
 
-**Motions:** none new.
+**Motions:** Motion 29 · Make it a tradition.
 
 **Not yet:** choosing the next host by rotation, which is Sprint 20. Until then the card goes to last year's host.
 
@@ -915,7 +920,7 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Tables:** one new one, named when it is built: the order of hosts for a repeating event, with who sits out. `events` already records who made each one, which is its host.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 30 · The round passes.
 
 **Not yet:** rotations for driving or paying. They were in the first draft and are dropped. A rotation inside a one-off also waits.
 
@@ -952,7 +957,7 @@ Version 1 has the Money tab. v2 moves money into the event itself. Rounds still 
 
 **Tables:** no new ones. `events` gains the estimate, and `expense_shares` can point at a guest.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 31 · Splitting the cost. An amount fades to its new value and never counts up.
 
 **Not yet:** uneven splits, netting across events and partial payments.
 
@@ -986,7 +991,7 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 
 **Tables:** no new ones. `nudges` gains a kind for the bring list and a mark for automatic ones, `events` gains its automatic-nudge choices, and `memberships` gains the switch that turns nudges down.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 32 · Nudge all.
 
 **Not yet:** nudges by text or email. A guest with no app can't be nudged, because there is nowhere to send it.
 
@@ -1022,7 +1027,7 @@ Everything here is hidden from the birthday person until the day.
 
 **Tables:** about five new ones, named when they are built: wishlist items, their claims, the birthday plan, the chip-in with who's in, and the card's messages.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 27 · The birthday card opens, Motion 33 · The chip-in fills and Motion 34 · Signing the card.
 
 **Not yet:** affiliate links on wishlist items, which the roadmap lists under making money.
 
@@ -1054,7 +1059,7 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 
 **Tables:** four new ones, named when they are built: a ride, its seats, a circle and the people in it. `events` gains the circle it is for.
 
-**Motions:** none until the set is drawn.
+**Motions:** none new. Version 1's motions cover the sheets, the tile picks and claiming a seat.
 
 **Not yet:** maps and routes for a ride, and a circle that spans groups.
 
