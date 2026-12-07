@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 165, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 170, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -715,9 +715,9 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
 | 16 | Multiple groups | Set 1 | Yes. The screens are approved |
-| 17 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages are not yet |
+| 17 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages and the confirm for removing a guest are drawn, waiting on approval |
 | 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
-| 19 | Traditions | Set 3 | Drawn, waiting on approval |
+| 19 | Traditions | Set 3 | Yes. The screens are approved |
 | 20 | Rotation and fairness | Set 4 | Yes. The screens are approved |
 | 21 | Money in the event | Set 5 | Yes. The screens are approved |
 | 22 | Nudges | Set 6 | Yes. The screens are approved |
@@ -773,7 +773,7 @@ One person in several groups, moved between with the group selector. Every later
 
 Host an event for people outside the group. Guests answer on the web with a name, with no account and no download.
 
-**Needs first:** your approval of the guest invite page in the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview. Since Dec 6 it is the basis for the guest's web pages, in place of the two boards drawn on Dec 2. The confirm for removing a guest also needs drawing.
+**Needs first:** your approval of the guest invite page in the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview. Since Dec 6 it is the basis for the guest's web pages, in place of the two boards drawn on Dec 2. On Dec 6 those pages were redrawn from the preview as set 2's own boards, and the confirm for removing a guest was drawn. Both wait on your approval.
 
 **Screens:** set 2. New event with "Who's it for" and its sheet; a one-off picked; inside a one-off, with its Event, Guests, Money and Settings tabs; the host's Guests tab; a group event with guests, and its guest list; the guest RSVP page and the guest event page on the web, at phone and computer width; "You're in" for a guest who gets the app; a one-off that's over; Make it a round.
 
@@ -856,9 +856,9 @@ Make an event and invite friends without the app. It makes the same one-off as S
 
 An event that comes back every year carries last year with it. This is the "it remembers" sprint.
 
-**Needs first:** set 3 approved, with the four things its boards assume.
+**Needs first:** nothing. Set 3 was approved on Dec 6.
 
-**Screens:** set 3, Drawn. A past event with Make it a tradition, and its sheet; the tradition page; this year's draft; the Events tab's Traditions choice; Home when a tradition is due; Secret Santa host setup with no repeats.
+**Screens:** set 3, Final. A past event with Make it a tradition, and its sheet; the tradition page; this year's draft; the Events tab's Traditions choice; Home when a tradition is due; Secret Santa host setup with no repeats.
 
 **Builds**
 
