@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 159, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 165, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -722,7 +722,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | 21 | Money in the event | Set 5 | Yes. The screens are approved |
 | 22 | Nudges | Set 6 | Yes. The screens are approved |
 | 23 | Birthday autopilot | Set 7 | Yes. The screens are approved |
-| 24 | Supporting tools: carpools and circles | Set 8 | Drawn, waiting on approval |
+| 24 | Supporting tools: carpools and circles | Set 8 | Yes. The screens are approved |
 | 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
@@ -1035,14 +1035,14 @@ Everything here is hidden from the birthday person until the day.
 
 Two small tools. The roadmap's other two, polls and the bring list, shipped in version 1.
 
-**Needs first:** set 8 approved. It was drawn on Dec 6 as first drafts.
+**Needs first:** nothing. Set 8 was approved on Dec 6.
 
-**Screens:** set 8, Drawn. The Rides row on the event, who's riding with whom, and offering a ride; circles on the Crew tab, one circle, making one, Who's it for with the group's circles, and New event for a circle.
+**Screens:** set 8, Final. The Rides row on the event, who's riding with whom, and offering a ride; circles on the Crew tab, one circle, making one, Who's it for with the group's circles, and New event for a circle.
 
 **Builds**
 
-- Carpools on an event: offer a ride with a number of seats, take a seat, and see who's riding with whom. It works the way the bring list does.
-- Circles: a smaller set of people inside a group. "Who's it for" on New event gains the group's circles, so an event can invite just them.
+- Carpools on an event: offer a ride with a number of seats, take a seat, and see who's riding with whom. It works the way the bring list does. Every event has a Rides row, with no switch for it on New event, and a ride is its seats and one note.
+- Circles: a smaller set of people inside a group. Anyone in the group can make one, only the people in it can see it, and whoever started it edits it. "Who's it for" on New event gains the group's circles, so an event can invite just them.
 - Leaving the group takes you out of its circles and gives up your seat or your ride.
 
 **Tables:** four new ones, named when they are built: a ride, its seats, a circle and the people in it. `events` gains the circle it is for.
@@ -1060,7 +1060,7 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 
 **Yours to decide**
 
-- I assumed an event for a circle is hidden from the rest of the group. The other choice is that everyone sees it and only the circle is invited.
+- Decided Dec 6: circles stay in v2, and an event for a circle is hidden from the rest of the group.
 
 ## How every sprint runs
 
