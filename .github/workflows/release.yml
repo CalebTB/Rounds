@@ -1,0 +1,137 @@
+name: Release
+
+# How releases work, start to finish: docs/RELEASES.md.
+#
+# - A pull request into `main` runs "Release check": if it changes the app,
+#   it needs a new version in pubspec.yaml, a higher build number and its
+#   notes in docs/releases/v<version>.md. A pull request that only changes
+#   the website, docs, design, tests or tooling passes without them.
+# - A merge into `main` that changes the app tags the commit v<version> and
+#   publishes a GitHub Release with the notes and the pull requests in it.
+# - After a hotfix, it opens a pull request that brings `main` back into
+#   `dev`, so the fix isn't lost at the next release.
+# - "Run workflow" on `main` does the same as a merge, for a release whose
+#   tag didn't get made.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Releases run one at a time, and none is cancelled part way.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Release check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      release: ${{ steps.check.outputs.release }}
+      tag: ${{ steps.check.outputs.tag }}
+      version: ${{ steps.check.outputs.version }}
+      build: ${{ steps.check.outputs.build }}
+      previous: ${{ steps.check.outputs.previous }}
+      notes: ${{ steps.check.outputs.notes }}
+    steps:
+      - name: Only from main
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error title=Wrong branch::Run this workflow on main. Releases are made only from main."
+          exit 1
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # the tags, and the history to compare with the last one
+      - id: check
+        run: python3 scripts/release.py check
+
+  publish:
+    name: Tag and publish
+    needs: check
+    if: github.event_name != 'pull_request' && needs.check.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write        # to push the tag and publish the release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tag ${{ needs.check.outputs.tag }}
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+          VERSION: ${{ needs.check.outputs.version }}
+          BUILD: ${{ needs.check.outputs.build }}
+        run: |
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "$TAG already exists; publishing the release for it."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$TAG" -m "Rounds $VERSION (build $BUILD)"
+            git push origin "refs/tags/$TAG"
+          fi
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+          VERSION: ${{ needs.check.outputs.version }}
+          BUILD: ${{ needs.check.outputs.build }}
+          PREVIOUS: ${{ needs.check.outputs.previous }}
+          NOTES: ${{ needs.check.outputs.notes }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "The release for $TAG is already published."
+            exit 0
+          fi
+          {
+            cat "$NOTES"
+            printf '\n\n---\nBuild %s. Notes file: %s.\n' "$BUILD" "\`$NOTES\`"
+          } > release-notes.md
+          args=(--title "Rounds $VERSION" --notes-file release-notes.md --generate-notes --verify-tag)
+          if [ -n "$PREVIOUS" ]; then
+            args+=(--notes-start-tag "$PREVIOUS")
+          fi
+          gh release create "$TAG" "${args[@]}"
+          echo "Published [Rounds $VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG) (build $BUILD)." >> "$GITHUB_STEP_SUMMARY"
+
+  back-to-dev:
+    name: Bring main back into dev
+    needs: [check, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write   # to open the pull request into dev
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # A release from dev leaves dev with nothing to take back. A hotfix
+      # does: a trial merge of main into dev shows whether dev would change.
+      - name: Open a pull request if dev is missing anything from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          dev_tree="$(git rev-parse 'origin/dev^{tree}')"
+          merged_tree="$(git merge-tree --write-tree origin/dev HEAD | head -1 || true)"
+          if [ "$merged_tree" = "$dev_tree" ]; then
+            echo "dev already has everything in $TAG."
+            exit 0
+          fi
+          if [ -n "$(gh pr list --base dev --head main --state open --json number --jq '.[].number')" ]; then
+            echo "A pull request from main into dev is already open."
+            exit 0
+          fi
+          body="$TAG changed \`main\` with something \`dev\` doesn't have yet, most likely a hotfix. Merge this so the next release from \`dev\` keeps it. If it conflicts, resolve it on a branch cut from \`dev\`. See docs/RELEASES.md."
+          if ! gh pr create --base dev --head main --title "Bring $TAG back into dev" --body "$body"; then
+            echo "::warning title=Pull request not opened::Open a pull request from main into dev by hand. To let this workflow do it, turn on Settings → Actions → General → Allow GitHub Actions to create and approve pull requests."
+          fi

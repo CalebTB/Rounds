@@ -1,0 +1,129 @@
+# Sprints, releases and tags
+
+How work moves from a sprint branch to people's phones, and how each step is marked in git. Set up Dec 6, 2026. Everything here runs on GitHub: two workflows make the tags, and one check stops a release that isn't ready.
+
+## The short version
+
+```
+sprint-16/<topic> ──PR──▶ dev ──(sprint done)──▶ tag sprint-16      (you run "Tag a sprint")
+sprint-17/<topic> ──PR──▶ dev ──(sprint done)──▶ tag sprint-17
+                             │
+                             └──PR "Release v2.0.0"──▶ main ──▶ tag v2.0.0 + GitHub Release   (automatic)
+                                                        ▲
+hotfix/<topic> (cut from main) ──PR──▶ main ──▶ tag v2.0.1 ──▶ PR "Bring v2.0.1 back into dev"   (automatic)
+```
+
+- **`dev`** is where sprint work lands. A merge into `dev` changes nothing for users.
+- **`main`** is the release branch. A merge into `main` that changes the app is a release.
+- **Two kinds of tag**, both made by GitHub, never by hand: `sprint-<n>` on `dev` when you mark a sprint done, and `v<X.Y.Z>` on `main` for every release.
+
+## Tags
+
+| Tag | Example | Goes on | Made by | When |
+| --- | --- | --- | --- | --- |
+| `sprint-<n>` | `sprint-16`, `sprint-15.5` | The sprint's last commit on `dev` | You, with the "Tag a sprint" workflow | After you mark the sprint done, once its "Done when" list passed on real phones |
+| `v<X.Y.Z>` | `v2.0.0` | The merge commit on `main` | The "Release" workflow, by itself | When a merge into `main` changes the app |
+
+- A tag is made once and never moved. If one is wrong, say so in the next sprint note or release notes, don't move the tag.
+- Each `v` tag also gets a page under the repo's Releases, with its notes and the pull requests in it.
+- Claude never creates, moves, deletes or pushes a tag. Tags come only from the two workflows.
+
+## Version numbers
+
+The version lives in one place, `pubspec.yaml`: `version: X.Y.Z+N`.
+
+| Part | Means | Goes up when | Example |
+| --- | --- | --- | --- |
+| `X` major | The roadmap version | A roadmap version ships | v2's one big release: `2.0.0` |
+| `Y` minor | A release inside it | A release adds something people can use | v3's smaller releases: `3.0.0`, `3.1.0`, `3.2.0` |
+| `Z` patch | Fixes only | A release only fixes things, including a hotfix | `2.0.1` |
+| `N` build | The upload number | Every release, by 1. Never reused, never lowered | `2.0.0+14` |
+
+- The version shown in the App Store is `X.Y.Z`; App Store Connect needs `N` higher on every upload.
+- **App Review rejects a build:** fix it, raise the patch and the build (`1.0.0+1` to `1.0.1+2`) and release again. One tag is always one build.
+- Raising `min_app_version_ios` in `app_config` (live) makes older versions show "Update required". Raise it only when a release must replace the old one, such as a database change old versions can't handle. It's a live step, noted under "Before submitting" in the release notes.
+
+## What counts as a release
+
+A merge into `main` is a release when it changes anything the app ships: `lib/`, `ios/`, `android/`, `assets/`, `supabase/`, `pubspec.yaml` and the like.
+
+It is **not** a release when it only changes the website (`web/`, which publishes from `main` by itself), `docs/`, `design/`, tests, `scripts/`, `.github/`, `.claude/` or top-level Markdown files. Those merge into `main` with no version change and no tag. The list is in `scripts/release.py`.
+
+## A sprint, step by step
+
+1. Claude cuts `sprint-<n>/<topic>` from `dev`, builds, pushes, and opens a pull request into `dev` (`--base dev`). A sprint can have several.
+2. You merge them. CI must be green.
+3. The sprint ends with `/handoff`: `docs/sprints/` gets the sprint's note and `docs/HANDOFF.md` is rewritten. Merged into `dev` like the rest.
+4. You run the sprint's "Done when" list on real phones and mark it done.
+5. **You tag it:** Actions → "Tag a sprint" → Run workflow → enter the sprint number (`16`, or `15.5`) → Run. Leave "Commit" empty to tag the newest commit on `dev`, or give a commit if later work has already landed.
+   - It refuses if the tag exists, the commit isn't on `dev`, or the sprint's note isn't in that commit.
+   - The tag's message is the note's title, such as "Sprint 16 · Multiple groups".
+
+## A release, step by step
+
+1. **Prepare it on a branch into `dev`.** Ask Claude for "release prep for vX.Y.Z". On `sprint-<n>/release-<X.Y.Z>` it:
+   - raises the version and build in `pubspec.yaml`;
+   - copies `docs/releases/TEMPLATE.md` to `docs/releases/v<X.Y.Z>.md` and fills it in: "What's new" in plain words for the store, plus fixes and live steps;
+   - opens the pull request into `dev`. You merge it.
+2. **Open the release pull request**, from `dev` into `main`, titled "Release vX.Y.Z". Claude opens it only when you ask.
+3. **"Release check" runs on it.** It fails, and says why, if the app changed and:
+   - the version isn't higher than the last release, or the build number isn't;
+   - the version is already tagged;
+   - `docs/releases/v<X.Y.Z>.md` is missing, has no "What's new", or "What's new" is over the App Store's 4,000 characters.
+4. **Merge it with "Create a merge commit"**, not squash, so `dev` and `main` share their history.
+5. **GitHub tags it.** The "Release" workflow tags the merge commit `vX.Y.Z` and publishes the release page with your notes and the list of pull requests since the last release.
+6. **Supabase deploys it.** The same merge applies the release's migrations and functions to production. Check that Supabase's check on the merge commit is green before building.
+7. **Build and submit from the tag.** Check out `vX.Y.Z`, build, upload to TestFlight, test, paste "What's new" into App Store Connect and submit. The steps are in `docs/release/app-store-submission.md`; the release notes' "Before submitting" list is the checklist.
+
+## A hotfix, step by step
+
+For a fix the live app can't wait for.
+
+1. Claude cuts `hotfix/<topic>` from `main`, fixes it, raises the **patch** and the build, writes `docs/releases/v<X.Y.Z>.md`, and opens a pull request into `main` when you ask.
+2. "Release check" runs as for any release. You merge.
+3. GitHub tags and publishes it, then opens "Bring vX.Y.Z back into dev": a pull request from `main` into `dev`. Merge it, so the next release from `dev` keeps the fix. If it conflicts, Claude resolves it on a branch cut from `dev`.
+
+## The database: staging and production
+
+Supabase branching follows the same two git branches (Caleb, Dec 7). Nobody pushes to the live database by hand: it changes when a pull request merges, like the app.
+
+| Supabase | Follows | Changes when | Data |
+| --- | --- | --- | --- |
+| **staging-dev**, a persistent branch of the Rounds project | `dev` | A pull request merges into `dev` | The seven test people from `supabase/seed.sql`, with a private password set on staging |
+| **Production**, the Rounds project itself | `main` | A release or hotfix merges into `main` | Real people |
+
+- **What a merge deploys:** the migrations in `supabase/migrations/` that the database doesn't have yet, and the edge functions declared in `supabase/config.toml`. On staging, also the settings and seed under `[remotes.staging-dev]`.
+- **Production's settings are never changed by a merge.** Auth, email, Sign in with Apple and CAPTCHA are set in the dashboard. `supabase/config.toml` has no entry for production on purpose.
+- **A migration reaches staging first.** It merges into `dev` and runs on `staging-dev`; it reaches production only with the release that carries it. A hotfix with a migration goes straight to production, and the pull request back into `dev` brings it to staging.
+- **If a deploy fails,** the commit shows Supabase's check in red and the dashboard's Branches page says why. Fix it with a new migration, never by editing a committed one.
+- **No preview database per pull request** (Caleb, Dec 7). CI already runs every migration and access test on a local database.
+- **Secrets are per branch.** `send-push` and `apple-revoke` need their secrets set on `staging-dev` too, or they fail there (only there).
+- **Testing the app against staging:** build with `--dart-define-from-file=.env.staging.json`, a git-ignored file with staging's URL and publishable key, set up like `.env.live.json`.
+
+## The pieces
+
+| File | What it does |
+| --- | --- |
+| `.github/workflows/release.yml` | "Release check" on every pull request into `main`; on a merge into `main`, the tag, the release page, and the pull request back into `dev` after a hotfix |
+| `.github/workflows/sprint-tag.yml` | "Tag a sprint", run by hand from the Actions tab |
+| `scripts/release.py` | Decides whether a change is a release and checks it is ready. Run it locally with `python3 scripts/release.py check` |
+| `docs/releases/` | One notes file per release, from `docs/releases/TEMPLATE.md` |
+
+## One-time settings on GitHub
+
+Both in the repo's Settings. Nothing here works worse without them, but both are worth doing.
+
+1. **Let the workflow open the pull request back into `dev`:** Actions → General → Workflow permissions → tick "Allow GitHub Actions to create and approve pull requests". Without it, the workflow leaves a warning and you open that pull request yourself.
+2. **Keep tags from being moved or deleted:** Rules → Rulesets → New tag ruleset. Target tags matching `v*` and `sprint-*`, turn on "Restrict updates" and "Restrict deletions", and leave "Restrict creations" off so the workflows can still make them.
+
+## One-time settings on Supabase
+
+1. **Make staging-dev follow `dev`:** Rounds → Branches → staging-dev → make it persistent, with `dev` as its git branch.
+2. **The GitHub integration** (Project Settings → Integrations → GitHub, already linked to this repo): production from `main`, working directory `.`, "Deploy to production" on, "Automatic branching" off.
+3. **Staging's test people:** once staging is seeded, set their password on staging to a private one, the way it was done on live. The seed's password is public with the repo.
+
+## The first release
+
+No tags exist before this system. The first merge into `main` that brings it, the merge of `dev` into `main`, is tagged `v1.0.0` from `pubspec.yaml`'s `1.0.0+1`, with the notes in `docs/releases/v1.0.0.md`. Make that merge the one that carries the build you send to App Review. If 1.0.0 has to change after that, it goes out as 1.0.1.
+
+Sprints 0 to 15 have no sprint tags. They can be added later with "Tag a sprint" and a commit, one at a time, if you want them.
