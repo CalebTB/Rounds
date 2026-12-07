@@ -21,6 +21,9 @@ import '../crew/group_left_check.dart';
 import '../events/events_providers.dart';
 import '../events/live_answers.dart';
 import '../events/new_event_button.dart';
+import '../groups/selector/group_selector.dart';
+import '../groups/selector/group_switch_motion.dart';
+import '../groups/selector/switch_fade_in.dart';
 import '../inbox/bell_button.dart';
 import '../inbox/inbox_providers.dart';
 import '../money/money_providers.dart';
@@ -37,9 +40,6 @@ import 'home_skeleton.dart';
 import 'saved/saved_plans_fallback.dart';
 import 'saved/saved_plans_providers.dart';
 import 'up_next_skeleton.dart';
-import '../groups/selector/group_selector.dart';
-import '../groups/selector/group_switch_motion.dart';
-import '../groups/selector/switch_fade_in.dart';
 
 /// The Home tab: the top bar with the wordmark, the bell, the "+" for a
 /// new event and your avatar, the large title, and under it what the

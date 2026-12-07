@@ -16,11 +16,11 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../groups/selector/group_selector.dart';
 import '../money/money_providers.dart';
 import 'live_money_overview.dart';
 import 'money_skeleton.dart';
 import 'money_view.dart';
-import '../groups/selector/group_selector.dart';
 
 /// The Money tab (MvpMoney, MvpMoneyEmpty, MvpMoneySquare): "Money" pinned
 /// in the top bar with the "+" that opens Add expense and your avatar,
