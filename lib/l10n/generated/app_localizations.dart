@@ -7319,6 +7319,66 @@ abstract class AppLocalizations {
   /// **'Check your connection and try again. Your invite is still here.'**
   String get inviteJoiningFailedMessage;
 
+  /// Group selector pill in the top bar: its screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. Switch group'**
+  String groupSelectorLabel(String name);
+
+  /// Group selector menu: its screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch group'**
+  String get groupSelectorMenuLabel;
+
+  /// Group selector menu: the screen reader label of the scrim that closes it. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get groupSelectorClose;
+
+  /// Group selector menu: the heading over the groups. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get groupSelectorYourGroups;
+
+  /// Group selector menu row: the group's next event and its day. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title} · {day}'**
+  String groupSelectorNext(String title, String day);
+
+  /// Group selector menu row: the group's next event when it has no day yet. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String groupSelectorNextNoDay(String title);
+
+  /// Group selector menu row: the group has no upcoming event. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get groupSelectorNothingPlanned;
+
+  /// Group selector menu row: the badge's screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} waiting on you}}'**
+  String groupSelectorWaiting(int count);
+
+  /// Group selector menu row: the current group's tick, for the screen reader. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get groupSelectorYouAreHere;
+
+  /// Group selector menu: the button at the bottom. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or join a group'**
+  String get groupSelectorStartOrJoin;
+
   /// Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.
   ///
   /// In en, this message translates to:

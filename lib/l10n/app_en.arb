@@ -7987,7 +7987,8 @@
   },
   "groupSelectorStartOrJoin": "Start or join a group",
   "@groupSelectorStartOrJoin": {
-    "description": "Group selector menu: the button at the bottom. Sprint 16.",
+    "description": "Group selector menu: the button at the bottom. Sprint 16."
+  },
   "inboxGroupAndWhen": "{group} · {when}",
   "@inboxGroupAndWhen": {
     "description": "Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.",

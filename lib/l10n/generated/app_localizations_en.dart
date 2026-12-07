@@ -5112,6 +5112,49 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your connection and try again. Your invite is still here.';
 
   @override
+  String groupSelectorLabel(String name) {
+    return '$name. Switch group';
+  }
+
+  @override
+  String get groupSelectorMenuLabel => 'Switch group';
+
+  @override
+  String get groupSelectorClose => 'Close';
+
+  @override
+  String get groupSelectorYourGroups => 'Your groups';
+
+  @override
+  String groupSelectorNext(String title, String day) {
+    return 'Next: $title · $day';
+  }
+
+  @override
+  String groupSelectorNextNoDay(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get groupSelectorNothingPlanned => 'Nothing planned';
+
+  @override
+  String groupSelectorWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count waiting on you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupSelectorYouAreHere => 'You are here';
+
+  @override
+  String get groupSelectorStartOrJoin => 'Start or join a group';
+
+  @override
   String inboxGroupAndWhen(String group, String when) {
     return '$group · $when';
   }
