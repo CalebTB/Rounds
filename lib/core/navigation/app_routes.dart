@@ -10,9 +10,6 @@ abstract final class AppRoutes {
   /// The Money tab (MvpMoney, Sprint 10).
   static const money = '/money';
 
-  /// The Settings tab, the fifth (Sprint 16).
-  static const settingsTab = '/settings';
-
   /// Welcome (MvpWelcome): where a signed-out person lands. Every place
   /// before sign-in is under it, so the back arrow and the back swipe
   /// return to it.
@@ -150,6 +147,14 @@ abstract final class AppRoutes {
   /// in the same tab, so its back returns to Your profile.
   static String groupSettingsOn(String tabRoot) =>
       '${youOn(tabRoot)}/$manageSegment';
+
+  /// Your groups (V2YouGroups) pushed over Your profile by its Your groups
+  /// row, in the same tab, so its back returns to Your profile (Sprint 16).
+  static String youGroupsOn(String tabRoot) =>
+      '${youOn(tabRoot)}/$youGroupsSegment';
+
+  /// The part of [youGroupsOn] after Your profile.
+  static const youGroupsSegment = 'groups';
 
   /// Group settings pushed over Settings by the owner's "Open group
   /// settings" (Delete account), so its back returns to Settings.

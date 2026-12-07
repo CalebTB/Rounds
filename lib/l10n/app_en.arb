@@ -96,10 +96,6 @@
   "@tabMoney": {
     "description": "The fourth tab's label (MvpMoney's tab bar; Sprint 10)."
   },
-  "tabSettings": "Settings",
-  "@tabSettings": {
-    "description": "The fifth tab's label, and the Settings tab's large title (Sprint 16)."
-  },
   "moneyAmountWhole": "{amount}",
   "@moneyAmountWhole": {
     "description": "An amount of whole dollars, with no cents: \"$18\" (MvpMoney's rows and totals). Read through MoneyWords.amount, never on its own.",
@@ -7925,5 +7921,81 @@
   "inviteJoiningFailedMessage": "Check your connection and try again. Your invite is still here.",
   "@inviteJoiningFailedMessage": {
     "description": "The joining place's error state line under inviteJoiningFailedTitle."
+  },
+  "manageMuteTitle": "Mute this group",
+  "@manageMuteTitle": {
+    "description": "Group settings (V2ManageMute). Sprint 16. The switch row above Leave group."
+  },
+  "manageMuteDetail": "No pushes from {groupName}. It still shows in the bell.",
+  "@manageMuteDetail": {
+    "description": "Group settings (V2ManageMute). Sprint 16. Under Mute this group.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageMuteFailed": "Couldn’t change that. Check your connection and try again.",
+  "@manageMuteFailed": {
+    "description": "Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it."
+  },
+  "yourGroupsTitle": "Your groups",
+  "@yourGroupsTitle": {
+    "description": "Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it."
+  },
+  "yourGroupsIntro": "One profile and one set of pay links for all of them. Open a group to mute it or leave it.",
+  "@yourGroupsIntro": {
+    "description": "Your groups (V2YouGroups). Sprint 16. Under the title."
+  },
+  "yourGroupsMuted": "Muted",
+  "@yourGroupsMuted": {
+    "description": "Your groups (V2YouGroups). Sprint 16. At the end of a muted group's row."
+  },
+  "yourGroupsIn": "In {count} groups",
+  "@yourGroupsIn": {
+    "description": "Your profile (V2You). Sprint 16. Under your name when you are in more than one group.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "yourGroupsNamesLast": "{start} and {last}",
+  "@yourGroupsNamesLast": {
+    "description": "Your profile (V2You). Sprint 16. The Your groups row's subtitle: the last group's name joined on (The Usuals, Work Friends and Roommates).",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "The Usuals, Work Friends"
+      },
+      "last": {
+        "type": "String",
+        "example": "Roommates"
+      }
+    }
+  },
+  "yourGroupsNamesNext": "{start}, {next}",
+  "@yourGroupsNamesNext": {
+    "description": "Your profile (V2You). Sprint 16. The Your groups row's subtitle: a group's name joined on before the last (The Usuals, Work Friends).",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "next": {
+        "type": "String",
+        "example": "Work Friends"
+      }
+    }
+  },
+  "yourGroupsLoadFailedTitle": "Couldn’t load your groups",
+  "@yourGroupsLoadFailedTitle": {
+    "description": "Your groups. Sprint 16. Its error state title."
+  },
+  "yourGroupsLoadFailedMessage": "Check your connection and try again.",
+  "@yourGroupsLoadFailedMessage": {
+    "description": "Your groups. Sprint 16. Its error state line."
   }
 }

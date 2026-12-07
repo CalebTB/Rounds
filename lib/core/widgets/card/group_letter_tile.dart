@@ -3,37 +3,76 @@ import 'package:material_ui/material_ui.dart';
 import '../../theme/theme.dart';
 import 'group_initial.dart';
 
+/// How big a group's letter tile is: [lg] on a group's card (MvpCrew,
+/// MvpHomeNew), [md] on a row of Your groups (V2YouGroups).
+enum GroupTileSize { md, lg }
+
+/// The ground a group's letter tile sits on. Your groups (V2YouGroups)
+/// takes them in turn, so groups side by side tell apart.
+enum GroupTileTint {
+  lavender,
+  sunny,
+  mint;
+
+  /// The tint for the group at [index] in a list, in turn.
+  static GroupTileTint forIndex(int index) => values[index % values.length];
+}
+
 /// The group's letter tile, standing in for its photo until there is one:
-/// an `avatar-lg` rounded square in `radius-lg` on `lavender`, with the
-/// name's first letter in `title-1` (MvpCrew, MvpHomeNew), skipping a
+/// a rounded square on [tint] with the name's first letter, skipping a
 /// leading "The", "A" or "An" (`groupInitial`, decision 20). Decoration:
 /// the card says the name.
 ///
-/// At very large text sizes the letter shrinks to fit rather than spill.
+/// At [GroupTileSize.lg] it is `avatar-lg` in `radius-lg` with the letter
+/// in `title-1`; at [GroupTileSize.md] `avatar-md` in `radius-sm` with the
+/// letter in `headline`. On `lavender` the letter is `text`; on a tint, its
+/// ink. At very large text sizes the letter shrinks to fit rather than
+/// spill.
 class GroupLetterTile extends StatelessWidget {
-  const GroupLetterTile({super.key, required this.name});
+  const GroupLetterTile({
+    super.key,
+    required this.name,
+    this.size = GroupTileSize.lg,
+    this.tint = GroupTileTint.lavender,
+  });
 
   final String name;
+  final GroupTileSize size;
+  final GroupTileTint tint;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final initial = groupInitial(name);
+    final (ground, ink) = switch (tint) {
+      GroupTileTint.lavender => (c.lavender, c.text),
+      GroupTileTint.sunny => (c.sunnyTint, c.sunnyInk),
+      GroupTileTint.mint => (c.mintTint, c.mintInk),
+    };
+    final (side, radius, style) = switch (size) {
+      GroupTileSize.lg => (
+        AppSizes.avatarLg,
+        AppRadii.radiusLg,
+        AppTextStyles.title1,
+      ),
+      GroupTileSize.md => (
+        AppSizes.avatarMd,
+        AppRadii.radiusSm,
+        AppTextStyles.headline,
+      ),
+    };
     return ExcludeSemantics(
       child: SizedBox.fromSize(
-        size: const Size.square(AppSizes.avatarLg),
+        size: Size.square(side),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: c.lavender,
-            borderRadius: BorderRadius.circular(AppRadii.radiusLg),
+            color: ground,
+            borderRadius: BorderRadius.circular(radius),
           ),
           child: Center(
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: Text(
-                initial,
-                style: AppTextStyles.title1.copyWith(color: c.text),
-              ),
+              child: Text(initial, style: style.copyWith(color: ink)),
             ),
           ),
         ),

@@ -71,9 +71,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMoney => 'Money';
 
   @override
-  String get tabSettings => 'Settings';
-
-  @override
   String moneyAmountWhole(double amount) {
     final intl.NumberFormat amountNumberFormat = intl.NumberFormat.currency(
       locale: localeName,
@@ -5110,4 +5107,48 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inviteJoiningFailedMessage =>
       'Check your connection and try again. Your invite is still here.';
+
+  @override
+  String get manageMuteTitle => 'Mute this group';
+
+  @override
+  String manageMuteDetail(String groupName) {
+    return 'No pushes from $groupName. It still shows in the bell.';
+  }
+
+  @override
+  String get manageMuteFailed =>
+      'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get yourGroupsTitle => 'Your groups';
+
+  @override
+  String get yourGroupsIntro =>
+      'One profile and one set of pay links for all of them. Open a group to mute it or leave it.';
+
+  @override
+  String get yourGroupsMuted => 'Muted';
+
+  @override
+  String yourGroupsIn(int count) {
+    return 'In $count groups';
+  }
+
+  @override
+  String yourGroupsNamesLast(String start, String last) {
+    return '$start and $last';
+  }
+
+  @override
+  String yourGroupsNamesNext(String start, String next) {
+    return '$start, $next';
+  }
+
+  @override
+  String get yourGroupsLoadFailedTitle => 'Couldn’t load your groups';
+
+  @override
+  String get yourGroupsLoadFailedMessage =>
+      'Check your connection and try again.';
 }
