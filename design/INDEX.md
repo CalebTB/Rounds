@@ -304,7 +304,7 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | --- | --- | --- |
 | Motion 28 · Make it a round | `design/motion/MotionRound.dc.html` |  |
 
-## Sprint 18 · The website
+## Sprint 18 · The website: make an event from roundsapp.net
 
 | Screen | Board | Note |
 | --- | --- | --- |
@@ -402,7 +402,7 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
 | Motion 34 · Signing the card | `design/motion/MotionSign.dc.html` | Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23. |
 
-## Sprint 24 · Supporting tools
+## Sprint 24 · Supporting tools: carpools and circles
 
 | Screen | Board | Note |
 | --- | --- | --- |
