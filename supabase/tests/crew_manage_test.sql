@@ -171,8 +171,8 @@ end $$;
 
 select isnt(current_setting('test.second_code'), current_setting('test.first_code'),
   'new code: a member who isn''t the owner makes a new code, and it is a different one');
-select ok(current_setting('test.second_code') ~ '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$',
-  'new code: six characters from the invite alphabet');
+select ok(current_setting('test.second_code') ~ '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$',
+  'new code: eight characters from the invite alphabet');
 select results_eq(
   $$ select r.expires_at = now() + interval '7 days'
        from public.replace_group_invite(current_setting('test.usuals')::uuid) r $$,

@@ -150,7 +150,7 @@ select ok(current_setting('test.usuals') ~ '^[0-9a-f-]{36}$',
 select is(current_setting('test.in_start_group'), '',
   'start_group and the length trigger inside it ran none of the caller''s code as another role');
 
-select matches(current_setting('test.code'), '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$',
+select matches(current_setting('test.code'), '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$',
   'with the trap set, group_invite drew a code');
 select is(current_setting('test.in_group_invite'), '',
   'group_invite and new_invite_code ran none of the caller''s code as another role');
