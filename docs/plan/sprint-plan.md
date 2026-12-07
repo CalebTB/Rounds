@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 170, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 174, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -1061,6 +1061,417 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 **Yours to decide**
 
 - Decided Dec 6: circles stay in v2, and an event for a circle is hidden from the rest of the group.
+
+## v3 · After v2 and Android
+
+v3's job in the roadmap is "it plans for you": Rounds uses a group's history, shows up outside the app and pays for itself. This part was written on Dec 6, 2026, before any v3 screen is drawn, so every entry is a first pass and is checked again when its screens are approved.
+
+**Decided Dec 6 (Caleb)**
+
+- Memories come first: photos, the timeline and Wrapped.
+- Rounds+ is a yearly group pass. One person pays and the whole group unlocks it.
+- v3 ships as several smaller releases, 3.1 to 3.5, not one big one.
+- Drift nudges are decided later. They have no sprint.
+
+**How v3 is built**
+
+- It starts after the v2 release and after Android is out.
+- Sprint work goes on `dev`, as in v2. Each release is a pull request from `dev` into `main`, opened when you ask for it, after the ship check.
+- No screens exist yet. Each feature's screens are drawn and approved first, one set at a time, in a V3 Screen Plan like v2's.
+- Because the releases are small, each set is drawn in light, dark and motion before its sprint, and the sprint builds all three. There is no separate dark and motion sprint at the end.
+- Photos are the first cost that grows with use. The roadmap moves Supabase to the Pro plan at public launch, which covers them at this size.
+- Release 3.4 is the first code outside Flutter. Widgets, Live Activities and the share extension are written in Swift. That needs a rule file for Swift, the design tokens generated for Swift too, and a Mac build in CI.
+
+| Sprint | Feature | Release | What it needs first |
+| --- | --- | --- | --- |
+| 26 | Photo album per event | 3.1 · Memories | Its screens. Supabase on Pro before friends upload |
+| 27 | Group timeline | 3.1 · Memories | Sprint 26 |
+| 28 | Rounds Wrapped | 3.1 · Memories | Its screens, and a group with most of a year behind it |
+| 29 | Rounds+ group pass | 3.2 · Rounds+ | Apple's Paid Apps agreement, and your calls on price and what it unlocks |
+| 30 | Themes | 3.2 · Rounds+ | Sprint 29 |
+| 31 | Calendar-aware polls | 3.3 · It plans for you | Its screens |
+| 32 | Who's free tonight | 3.3 · It plans for you | Its screens |
+| 33 | Home-screen widgets | 3.4 · Lives where you are | The Swift setup |
+| 34 | Live Activities on event day | 3.4 · Lives where you are | Sprint 33, and carpools from Sprint 24 |
+| 35 | Share into Rounds | 3.4 · Lives where you are | Sprint 33 |
+| 36 | Trips: the plan | 3.5 · Trip mode | Its screens |
+| 37 | Trips: the money | 3.5 · Trip mode | Sprint 36 |
+
+**Already built in v2:** the roadmap's smart suggestions ("Friendsgiving is in 4 weeks, it's Jordan's turn, here's a draft"). Traditions draft this year's event four weeks ahead in Sprint 19, and the rotation says whose turn it is in Sprint 20.
+
+**On the list, with no sprint yet**
+
+- Drift nudges ("You haven't seen the frisbee crew in 6 weeks"). Decide later (Caleb, Dec 6).
+- Affiliate links on wishlist items. They need an affiliate account and a clear disclosure.
+- A tip jar, one-time theme packs and the printed yearbook.
+- An iMessage app, beyond the share extension in Sprint 35.
+- Widgets and live updates on Android.
+
+### Sprint 26 · Photo album per event
+
+One shared album per event. The chat is deleted when the event ends; the photos stay.
+
+**Needs first:** the album's screens drawn and approved. Supabase on the Pro plan before friends upload.
+
+**Screens:** not drawn. A Photos row on the event; the album; one photo, full screen; adding photos.
+
+**Builds**
+
+- Anyone on the event can add photos from the phone's own photo picker or camera, during the event and after.
+- Photos are made smaller on the phone before upload, with a small copy for the grid.
+- You can remove your own photo. The host can remove any. A photo can be reported, the way a message can.
+- The files sit in a private bucket. A photo is readable only by someone who can open its event, and that is checked on the server for the file as well as the row.
+- A cap on photos per event, kept as a setting. Rounds+ lifts it in Sprint 29.
+
+**Tables:** one new one, named when it is built: a photo, with its event, who added it and its file. One new storage bucket.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** video, comments or reactions on a photo, tagging people, and guests adding photos from the web.
+
+**Done when**
+
+- A photo added by one person shows for everyone on the event, and for nobody else.
+- The access tests prove someone outside the event can't read the row or the file.
+- Removing a photo deletes its file.
+- When the event ends the chat is gone and the album is still there.
+- A report on a photo reaches you the way a report on a message does.
+
+**Yours to decide**
+
+- The free cap. I'd start at 30 photos per event, with nothing ever deleted.
+- Whether a guest on the web can see the album. I assumed yes, after they answer.
+
+### Sprint 27 · Group timeline
+
+Every night the group has had, year after year, in one place.
+
+**Needs first:** Sprint 26, so the timeline has photos to show.
+
+**Screens:** not drawn. The Events tab's Past choice becomes the timeline: a year heading, then each event with its host, who came and a strip of photos.
+
+**Builds**
+
+- Past events grouped by year, newest first, loaded a page at a time.
+- Each event shows its host, how many came and up to three photos. Tapping it opens the past event.
+- A tradition's events link to its tradition page from Sprint 19.
+- It shows only what you could already open. An event for a circle you're not in stays hidden, and one-offs are not in a group's timeline.
+
+**Tables:** none new.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** search, a map, and one timeline across all your groups.
+
+**Done when**
+
+- The timeline lists every past event of the group that the person can open, and no others.
+- A group with two hundred past events scrolls without a stall on an older phone.
+- An event that runs past midnight on New Year's Eve sits under the year it started in.
+
+### Sprint 28 · Rounds Wrapped
+
+An end-of-year recap for each group: top host, longest streak, best-attended night.
+
+**Needs first:** the recap's screens drawn and approved. A group needs enough of a year to recap. I assumed at least five events.
+
+**Screens:** not drawn. The card on Home that opens it; the recap, one stat to a screen; sharing one screen.
+
+**Builds**
+
+- The stats are worked out on the server for one group and one year: who hosted most, the longest run of a repeating event, the best-attended night, the most-brought thing and how many photos were added.
+- It opens from a card on Home in December and stays through January.
+- Any screen can be shared as a picture through the phone's own share sheet.
+- Only kind stats. Nothing ranks who came least, and no money appears.
+- The free recap is the first three stats. Rounds+ shows all of them, from Sprint 29.
+
+**Tables:** one new one, named when it is built: a group's recap for a year, so it is worked out once.
+
+**Motions:** none until the set is drawn. Text never changes size, so a number fades in and does not grow.
+
+**Not yet:** a recap across all your groups, and music.
+
+**Done when**
+
+- Each stat matches a count done by hand on a test group.
+- A group with fewer than five events that year gets no card.
+- The shared picture is the screen as shown, with the group's name and the year.
+- With Reduce Motion on, each screen crossfades.
+
+**Yours to decide**
+
+- The dates. I assumed it opens on Dec 15, counts the year so far, and is worked out again on Jan 1.
+
+### Sprint 29 · Rounds+ group pass
+
+The paid tier. One person pays for a year and the whole group is unlocked. Planning stays free.
+
+**Needs first:** the Paid Apps agreement, banking and tax forms in App Store Connect; enrolment in Apple's Small Business Program; and terms of use on the website beside the privacy policy. Where Android is out, the same in Google Play.
+
+**Screens:** not drawn. What Rounds+ adds, with the price and Buy; the group's Settings tab showing who holds the pass and until when; the locked state on photos and on Wrapped.
+
+**Builds**
+
+- A yearly subscription sold through Apple's in-app purchase, and Google Play's where Android is out. One person buys it for one group, and everyone in that group is unlocked.
+- The store tells the server about a purchase, a renewal, a refund or a lapse. Only the server writes the group's pass. The app can read it and never write it.
+- Restore purchases, which App Review asks for.
+- What it unlocks: no cap on photos per event, the full Wrapped, and themes from Sprint 30.
+- A lapse deletes nothing. The group goes back to the free limits, and what is over them is kept and locked.
+
+**Tables:** two new ones, named when they are built: a group's pass, and the store's messages about it.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** a monthly price, a pass that covers all of one person's groups, gifting a pass, and promo codes.
+
+**Done when**
+
+- A test purchase unlocks every member of the group within a minute.
+- A refund or a lapse locks it again, and no photo is deleted.
+- Restore works on a second phone signed in as the buyer.
+- The access tests prove a member can't write the pass.
+- The purchase screen shows the price, the renewal terms, and links to the terms and the privacy policy.
+
+**Yours to decide**
+
+- The price. The roadmap's placeholder is $19.99 a year.
+- One pass per group. Someone in three groups would pay for each one they want unlocked, unless another member already has.
+- A free trial. I assumed none.
+
+### Sprint 30 · Themes
+
+A group picks its own colours. It is the first Rounds+ extra that isn't a limit lifted.
+
+**Needs first:** Sprint 29. The themes drawn in the design system, each in light and dark.
+
+**Screens:** not drawn. The theme picker in the group's Settings tab.
+
+**Builds**
+
+- A small set of themes. Each is a full set of colour tokens in light and dark, generated from the design system like the default.
+- The group's owner picks one, and everyone sees it inside that group.
+- Every theme passes the same contrast checks as the default.
+
+**Tables:** none new. The group gains its theme.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** custom colours, and a theme per person.
+
+**Done when**
+
+- Switching theme changes every screen inside the group and nothing outside it.
+- Each theme passes the contrast check in light and in dark.
+- A group whose pass lapses goes back to the default theme.
+
+**Yours to decide**
+
+- Whether themes are worth a sprint. They are in the roadmap's Rounds+ list, and this is the one I'd drop first.
+- Who picks. I assumed the group's owner.
+
+### Sprint 31 · Calendar-aware polls
+
+A poll to find a date shows who is free, without anyone typing it in.
+
+**Needs first:** its screens drawn and approved.
+
+**Screens:** not drawn. The poll with how many are free under each date; the switch in Settings that lets Rounds use your calendar; the phone's own permission prompt.
+
+**Builds**
+
+- With your permission, the phone reads its own calendars for the poll's dates and marks you free or busy on each one. It works with any calendar the iPhone already shows, Google's included.
+- Only free or busy leaves the phone. Event names and details never do.
+- Your mark is a suggestion. Your own vote still wins when you tap.
+- It is off until you turn it on, and off again in one tap.
+
+**Tables:** none new. A poll answer gains whether the calendar said free or busy.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** signing in to Google to read a calendar that isn't on the phone, suggesting dates before a poll exists, and writing events back to a calendar beyond today's calendar feed.
+
+**Done when**
+
+- With the switch on, a new poll shows you as busy on a date where your calendar has an event.
+- What is sent holds a date and free or busy, and nothing else.
+- With the switch off, or permission refused, a poll works as it does today.
+- The permission prompt is the phone's own, and it appears only when the switch is turned on.
+
+### Sprint 32 · Who's free tonight
+
+A switch for spontaneous nights, with no event to make first.
+
+**Needs first:** its screens drawn and approved.
+
+**Screens:** not drawn. The switch on Home; Home when others are free; the push.
+
+**Builds**
+
+- "I'm free tonight" on a group's Home. It shows to that group and clears itself at 3 AM.
+- When three or more are free, the group gets one push that night.
+- "Make it a plan" starts New event for tonight, with those people already Going.
+- A muted group sends nothing, and the push follows the nudge limits from Sprint 22.
+
+**Tables:** one new one, named when it is built: who is free, in which group, on which night.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** tomorrow or this weekend, and where anyone is.
+
+**Done when**
+
+- A mark set at 6 PM is gone the next morning.
+- The third person turning it on sends one push, and the fourth sends none.
+- Someone who muted the group gets no push.
+- Make it a plan creates tonight's event with the free people as Going.
+
+**Yours to decide**
+
+- How many free people send the push. I assumed three.
+
+### Sprint 33 · Home-screen widgets
+
+The next event or birthday on the home screen, without opening the app.
+
+**Needs first:** the Swift setup: a rule file for Swift, the design tokens generated for Swift, and a Mac build in CI. The widgets drawn at the phone's own sizes, in light and dark.
+
+**Screens:** not drawn. Next event, small and medium; next birthday, small.
+
+**Builds**
+
+- Two widgets written in Swift, since Flutter can't draw them. The app hands them a small snapshot each time it syncs.
+- Tapping a widget opens that event or that person.
+- A birthday widget never shows a plan, a chip-in or a card.
+- Signed out, a widget shows the logo and nothing about anyone.
+
+**Tables:** none new.
+
+**Motions:** none. Widgets don't animate.
+
+**Not yet:** lock-screen widgets, widgets on Android, and a widget that updates while the app is closed.
+
+**Done when**
+
+- The widget shows the same next event as Home, once the app has been opened.
+- An event cancelled in the app is gone from the widget the next time the app syncs.
+- Tapping it opens the right event from a cold start.
+- Every colour and size in the widget comes from the generated tokens.
+
+### Sprint 34 · Live Activities on event day
+
+On the day, the lock screen shows who's on the way and who's driving whom.
+
+**Needs first:** Sprint 33's Swift setup, and carpools from Sprint 24.
+
+**Screens:** not drawn. The lock-screen banner; the Dynamic Island's small and expanded shapes; "On my way" on the event.
+
+**Builds**
+
+- From two hours before an event you're Going to, until it starts: its name, time and place, how many are on the way, and your ride if you have one.
+- "On my way" on the event page. Tapping it updates everyone else's banner.
+- Updates come by push from the server, so the banner changes while the app is closed.
+- It ends by itself when the event starts, and it can be turned off in Settings.
+
+**Tables:** two new ones, named when they are built: who is on the way, and each phone's address for banner updates.
+
+**Motions:** the phone's own.
+
+**Not yet:** anyone's location, a map or an arrival time, and the same on Android.
+
+**Done when**
+
+- The banner appears two hours ahead for someone who is Going, and not for someone who isn't.
+- "On my way" on one phone changes the count on another within a minute.
+- No location is asked for, sent or stored.
+- With the setting off, no banner appears.
+
+### Sprint 35 · Share into Rounds
+
+A plan that starts in a chat lands in Rounds.
+
+**Needs first:** Sprint 33's Swift setup.
+
+**Screens:** not drawn. Rounds in the phone's share sheet; the small sheet it opens; New event, filled in.
+
+**Builds**
+
+- A share extension written in Swift. Sharing a message, a link or a place to Rounds starts New event with it as the name, the note or the place.
+- You pick the group, or a one-off, and finish in the app.
+- Nothing is saved until you send the event.
+
+**Tables:** none new.
+
+**Motions:** the phone's own.
+
+**Not yet:** an iMessage app with its own bubbles, and reading a date out of a message.
+
+**Done when**
+
+- Sharing a link from Safari opens New event with the link in the note.
+- Sharing a place from Maps fills in Where.
+- Cancelling leaves nothing behind.
+- Signed out, the extension says to open Rounds first.
+
+### Sprint 36 · Trips: the plan
+
+An event that lasts for days: where you're staying, what happens each day, and what to pack.
+
+**Needs first:** its screens drawn and approved.
+
+**Screens:** not drawn. New event with an end date; the trip's page with Days, Stay and Packing; one day; adding to a day.
+
+**Builds**
+
+- An event can run over several days. That makes it a trip.
+- Stay: where you're sleeping, its address, check-in and check-out, and a link.
+- Days: each day's list of things, with a time, a name and a note. Anyone on the trip can add to it.
+- Packing: shared things work like the bring list, claimed by one person. Your own list is private.
+- RSVP, chat, rides and photos work as on any event.
+
+**Tables:** about three new ones, named when they are built: the stay, a thing on a day, and a packing item.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** booking anything, flights, maps and routes, and a trip that spans groups.
+
+**Done when**
+
+- A three-day trip shows three days, in the trip's own time zone.
+- A shared packing item can be claimed once, like a bring-list item.
+- Your own packing list can't be read by anyone else.
+- Someone who isn't on the trip can't read its days or its stay.
+
+### Sprint 37 · Trips: the money
+
+Many costs over several days, and one number each at the end.
+
+**Needs first:** Sprint 36.
+
+**Screens:** not drawn. The trip's Costs with a running total; adding a cost and who it was for; settling up at the end.
+
+**Builds**
+
+- Any number of costs on one trip, each with who paid and who it was for.
+- One balance per person for the whole trip: what you owe or are owed across every cost on it.
+- Settling up at the end suggests the fewest payments, each through the other person's pay links.
+- Rounds still never moves the money.
+
+**Tables:** none new. This is the first place balances are netted, and only within one trip.
+
+**Motions:** none until the set is drawn.
+
+**Not yet:** other currencies, uneven shares by amount, and netting across events that aren't trips.
+
+**Done when**
+
+- The balances on a trip add up to zero, to the cent.
+- A person left out of one dinner isn't charged for it.
+- Settling up never suggests more payments than the number of people, less one.
+- Marking a payment paid updates both people's balances.
+
+**Yours to decide**
+
+- Whether trips come last. They are the biggest part of v3, so I put them after the releases that are quicker to ship.
 
 ## How every sprint runs
 
