@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest RSVP page (web)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site/tokens.css">
+<link rel="stylesheet" href="./site/base.css">
+<link rel="stylesheet" href="./site/landing.css">
+<link rel="stylesheet" href="./site/event.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: var(--font-sans); color: var(--text); background: var(--bg)">
+<header class="site-top">
+  <div class="wrap site-top-in">
+    <a class="lockup" href="#" aria-label="Rounds home">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 120 120">
+    <circle class="mark-left" cx="46" cy="60" r="34"></circle>
+    <circle class="mark-right" cx="74" cy="60" r="34"></circle>
+    <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
+  </svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-link nav-optional" href="#">What’s inside</a>
+      <a class="nav-link nav-optional" href="#">One-offs</a>
+      <a class="nav-link" href="#" id="nav-your-events">Your events</a>
+      <a class="btn" href="#" id="nav-create">Create an event</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+
+
+
+
+
+
+<div id="view-invite" class="view view-page"><div class="wrap" id="invite-root"><div class="event-layout"><div class="event-main"><section class="event-hero"><div class="event-hero-top"><span class="date-tile date-tile-xl date-tile-coral" aria-hidden="true"><span>Dec</span><b>12</b></span><p class="callout muted">Maya invited you to</p></div><h1 class="event-title" tabindex="-1">Maya’s housewarming</h1><p class="event-note">“Come see the place. Shoes off.”</p></section><div class="card facts"><div class="fact"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><div class="row-text"><span class="body-strong">Saturday, Dec 12</span><span class="callout muted">7 PM</span></div></div><div class="fact"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg><div class="row-text"><span class="body-strong">Maya’s new place</span><span class="callout muted">31 Orchard Lane, Springfield</span></div></div></div><div class="card locked"><div class="avatar-stack" aria-hidden="true"><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span></div><div><p class="body-strong">11 going so far</p><p class="callout muted">You’ll see who once you’ve answered.</p></div></div></div><aside class="event-side" aria-label="Your answer"><form class="card answer" novalidate=""><h2 class="title-2">Are you coming?</h2><div class="stack gap-1"><label class="field" for="guest-name"><span>Your name</span><input id="guest-name" type="text" maxlength="40" autocomplete="given-name" aria-describedby="guest-name-error"></label><p class="footnote error" id="guest-name-error" role="alert" hidden="">Add your name so Maya knows who answered.</p></div><fieldset class="seg" aria-label="Your answer"><input type="radio" name="answer" id="answer-going" value="going" checked=""><label for="answer-going">Going</label><input type="radio" name="answer" id="answer-maybe" value="maybe"><label for="answer-maybe">Maybe</label><input type="radio" name="answer" id="answer-no" value="no"><label for="answer-no">Can’t go</label></fieldset><div class="stepper"><span class="row-text"><span class="body">Bringing anyone?</span><span class="footnote muted">Just you for now.</span></span><div class="stepper-controls"><button type="button" class="icon-btn" aria-label="One fewer guest"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button><span class="stepper-value" aria-live="polite">0</span><button type="button" class="icon-btn" aria-label="One more guest"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button></div></div><button type="submit" class="btn btn-lg btn-block">Send my answer</button><p class="footnote muted">No account and no app needed. Maya sees your name and your answer.</p></form></aside></div></div></div>
+
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <span>© 2026 Rounds</span>
+    
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1236}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

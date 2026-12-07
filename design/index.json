@@ -15,7 +15,17 @@
   "12": "Bring list",
   "13": "Getting in, finished",
   "14": "Dark mode",
-  "15": "Release"
+  "15": "Release",
+  "16": "Multiple groups",
+  "17": "One-off events and guests",
+  "18": "The website",
+  "19": "Traditions",
+  "20": "Rotation and fairness",
+  "21": "Money in the event",
+  "22": "Nudges",
+  "23": "Birthday autopilot",
+  "24": "Supporting tools",
+  "25": "The v2 release"
  },
  "screens": [
   {
@@ -736,6 +746,459 @@
    "file": "design/screens/light/MvpYouEdit.dc.html",
    "sprint": 11,
    "dark": "design/screens/dark/DarkYouEdit.dc.html"
+  },
+  {
+   "title": "Home",
+   "file": "design/screens/light/V2SelectorHome.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Group selector, open",
+   "file": "design/screens/light/V2SelectorOpen.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Home, loading",
+   "file": "design/screens/light/V2HomeLoading.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Home, offline",
+   "file": "design/screens/light/V2HomeOffline.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Home, couldn’t load",
+   "file": "design/screens/light/V2HomeError.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Start or join another group",
+   "file": "design/screens/light/V2GroupAdd.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Invite link, already in a group",
+   "file": "design/screens/light/V2InviteJoin.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Notifications",
+   "file": "design/screens/light/V2Inbox.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Settings tab",
+   "file": "design/screens/light/V2ManageMute.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Your profile",
+   "file": "design/screens/light/V2You.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Your groups",
+   "file": "design/screens/light/V2YouGroups.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Events tab",
+   "file": "design/screens/light/V2TabEvents.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Crew tab",
+   "file": "design/screens/light/V2TabCrew.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "Money tab",
+   "file": "design/screens/light/V2TabMoney.dc.html",
+   "sprint": 16
+  },
+  {
+   "title": "New event, who it’s for",
+   "file": "design/screens/light/V2CreateWho.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "Who’s it for, the choices",
+   "file": "design/screens/light/V2CreateWhoSheet.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "New event, a one-off picked",
+   "file": "design/screens/light/V2CreateOneOff.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "One-off, Event tab",
+   "file": "design/screens/light/V2OneOffInside.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "One-off, Guests tab",
+   "file": "design/screens/light/V2OneOffGuests.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "One-off, Money tab",
+   "file": "design/screens/light/V2OneOffMoney.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "One-off, Settings tab",
+   "file": "design/screens/light/V2OneOffSettings.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "One-off, Guests tab, host",
+   "file": "design/screens/light/V2OneOffHostGuests.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "A guest gets the app",
+   "file": "design/screens/light/V2GuestApp.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "Group event with guests",
+   "file": "design/screens/light/V2EventGuests.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "Guest list, members and guests",
+   "file": "design/screens/light/V2GuestList.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "One-off that’s over, host",
+   "file": "design/screens/light/V2OneOffOver.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "Make it a round",
+   "file": "design/screens/light/V2RoundSheet.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "Make it a round, new group",
+   "file": "design/screens/light/V2RoundGroup.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "Guest RSVP page (web)",
+   "file": "design/screens/light/V2GuestWebRsvp.dc.html",
+   "sprint": 17,
+   "note": "A web page, not an app screen. Built once, for Sprints 17 and 18."
+  },
+  {
+   "title": "Guest event page (web), after answering",
+   "file": "design/screens/light/V2GuestWebEvent.dc.html",
+   "sprint": 17,
+   "note": "A web page, not an app screen. Built once, for Sprints 17 and 18."
+  },
+  {
+   "title": "Guest RSVP page, on a computer",
+   "file": "design/screens/light/V2GuestWebRsvpWide.dc.html",
+   "sprint": 17,
+   "note": "A web page, not an app screen. Built once, for Sprints 17 and 18."
+  },
+  {
+   "title": "Guest event page, on a computer",
+   "file": "design/screens/light/V2GuestWebEventWide.dc.html",
+   "sprint": 17,
+   "note": "A web page, not an app screen. Built once, for Sprints 17 and 18."
+  },
+  {
+   "title": "One-off, removing a guest",
+   "file": "design/screens/light/V2GuestRemove.dc.html",
+   "sprint": 17
+  },
+  {
+   "title": "Website · Home",
+   "file": "design/screens/light/SiteHome.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Create an event",
+   "file": "design/screens/light/SiteCreate.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Host’s page",
+   "file": "design/screens/light/SiteHost.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Guest invite",
+   "file": "design/screens/light/SiteInvite.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Guest invite, answered",
+   "file": "design/screens/light/SiteInviteAnswered.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Your events",
+   "file": "design/screens/light/SiteYourEvents.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Home, phone",
+   "file": "design/screens/light/SiteHomePhone.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Create an event, phone",
+   "file": "design/screens/light/SiteCreatePhone.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Host’s page, phone",
+   "file": "design/screens/light/SiteHostPhone.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Guest invite, phone",
+   "file": "design/screens/light/SiteInvitePhone.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Website · Guest invite, answered, phone",
+   "file": "design/screens/light/SiteInviteAnsweredPhone.dc.html",
+   "sprint": 18,
+   "note": "A capture of the Rounds Website preview. The preview is the source."
+  },
+  {
+   "title": "Past event, with Make it a tradition",
+   "file": "design/screens/light/V2TraditionPast.dc.html",
+   "sprint": 19
+  },
+  {
+   "title": "Make it a tradition",
+   "file": "design/screens/light/V2TraditionSheet.dc.html",
+   "sprint": 19
+  },
+  {
+   "title": "Tradition page",
+   "file": "design/screens/light/V2Tradition.dc.html",
+   "sprint": 19
+  },
+  {
+   "title": "Events tab, Traditions",
+   "file": "design/screens/light/V2TraditionsTab.dc.html",
+   "sprint": 19
+  },
+  {
+   "title": "Home, a tradition is due",
+   "file": "design/screens/light/V2TraditionDue.dc.html",
+   "sprint": 19
+  },
+  {
+   "title": "This year’s draft",
+   "file": "design/screens/light/V2TraditionDraft.dc.html",
+   "sprint": 19
+  },
+  {
+   "title": "Secret Santa, no repeats",
+   "file": "design/screens/light/V2SantaNoRepeats.dc.html",
+   "sprint": 19
+  },
+  {
+   "title": "Home, whose round is it",
+   "file": "design/screens/light/V2RoundHome.dc.html",
+   "sprint": 20
+  },
+  {
+   "title": "This round’s draft",
+   "file": "design/screens/light/V2RoundCreate.dc.html",
+   "sprint": 20
+  },
+  {
+   "title": "Hosts take turns, as the owner",
+   "file": "design/screens/light/V2RotationSetup.dc.html",
+   "sprint": 20
+  },
+  {
+   "title": "The repeating event, as the owner",
+   "file": "design/screens/light/V2RotationHistory.dc.html",
+   "sprint": 20
+  },
+  {
+   "title": "Home, your round to host",
+   "file": "design/screens/light/V2RoundYours.dc.html",
+   "sprint": 20
+  },
+  {
+   "title": "The repeating event, as anyone else",
+   "file": "design/screens/light/V2RotationHistoryMember.dc.html",
+   "sprint": 20
+  },
+  {
+   "title": "New event, cost per person",
+   "file": "design/screens/light/V2CostCreate.dc.html",
+   "sprint": 21
+  },
+  {
+   "title": "Event page, the cost before you answer",
+   "file": "design/screens/light/V2CostEvent.dc.html",
+   "sprint": 21
+  },
+  {
+   "title": "Home, the host is offered a split",
+   "file": "design/screens/light/V2CostOffer.dc.html",
+   "sprint": 21
+  },
+  {
+   "title": "Split it after",
+   "file": "design/screens/light/V2CostSplit.dc.html",
+   "sprint": 21
+  },
+  {
+   "title": "Pay from the event",
+   "file": "design/screens/light/V2CostPay.dc.html",
+   "sprint": 21
+  },
+  {
+   "title": "A guest’s share, on the web",
+   "file": "design/screens/light/V2CostGuestWeb.dc.html",
+   "sprint": 21,
+   "note": "A web page, not an app screen."
+  },
+  {
+   "title": "Event page, as the host",
+   "file": "design/screens/light/V2NudgeEvent.dc.html",
+   "sprint": 22
+  },
+  {
+   "title": "Who hasn’t",
+   "file": "design/screens/light/V2NudgeWho.dc.html",
+   "sprint": 22
+  },
+  {
+   "title": "Who hasn’t, nudged today",
+   "file": "design/screens/light/V2NudgeSent.dc.html",
+   "sprint": 22
+  },
+  {
+   "title": "Automatic nudges, turned on",
+   "file": "design/screens/light/V2NudgeAuto.dc.html",
+   "sprint": 22
+  },
+  {
+   "title": "What a nudge says",
+   "file": "design/screens/light/V2NudgePush.dc.html",
+   "sprint": 22
+  },
+  {
+   "title": "Group Settings, nudges turned down",
+   "file": "design/screens/light/V2NudgeDown.dc.html",
+   "sprint": 22
+  },
+  {
+   "title": "Home, a birthday two weeks out",
+   "file": "design/screens/light/V2BdayHome.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "What the birthday pushes say",
+   "file": "design/screens/light/V2BdayPush.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "Birthday plan",
+   "file": "design/screens/light/V2BdayPlan.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "A friend’s wishlist",
+   "file": "design/screens/light/V2BdayWish.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "Your profile, with a wishlist",
+   "file": "design/screens/light/V2BdayWishMine.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "Start a chip-in",
+   "file": "design/screens/light/V2BdayChipInNew.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "Gift chip-in",
+   "file": "design/screens/light/V2BdayChipIn.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "Chip in",
+   "file": "design/screens/light/V2BdayChipInPay.dc.html",
+   "sprint": 23
+  },
+  {
+   "title": "Sign the group card",
+   "file": "design/screens/light/V2BdayCard.dc.html",
+   "sprint": 23,
+   "note": "Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23."
+  },
+  {
+   "title": "The card, opened on the day",
+   "file": "design/screens/light/V2BdayCardOpen.dc.html",
+   "sprint": 23,
+   "note": "Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23."
+  },
+  {
+   "title": "Event page, with rides",
+   "file": "design/screens/light/V2RideEvent.dc.html",
+   "sprint": 24
+  },
+  {
+   "title": "Rides",
+   "file": "design/screens/light/V2Rides.dc.html",
+   "sprint": 24
+  },
+  {
+   "title": "Offer a ride",
+   "file": "design/screens/light/V2RideOffer.dc.html",
+   "sprint": 24
+  },
+  {
+   "title": "Crew tab, with circles",
+   "file": "design/screens/light/V2CircleCrew.dc.html",
+   "sprint": 24
+  },
+  {
+   "title": "A circle",
+   "file": "design/screens/light/V2Circle.dc.html",
+   "sprint": 24
+  },
+  {
+   "title": "New circle",
+   "file": "design/screens/light/V2CircleNew.dc.html",
+   "sprint": 24
+  },
+  {
+   "title": "Who’s it for, with circles",
+   "file": "design/screens/light/V2CircleWho.dc.html",
+   "sprint": 24
+  },
+  {
+   "title": "New event, for a circle",
+   "file": "design/screens/light/V2CircleCreate.dc.html",
+   "sprint": 24
   }
  ],
  "motion": [
@@ -933,6 +1396,81 @@
     14
    ],
    "note": "Plays after a minute or more in the background. The board is drawn over the v2 Home, with the group selector and five tabs. Build onto today's Home."
+  },
+  {
+   "number": 18,
+   "title": "Group switcher",
+   "file": "design/motion/MotionGroupsV2.dc.html",
+   "sprints": [
+    16
+   ],
+   "note": "Redrawn on the approved group selector. It replaces the parked Motion 18, which is not built."
+  },
+  {
+   "number": 27,
+   "title": "The birthday card opens",
+   "file": "design/motion/V2BdayCardMotion.dc.html",
+   "sprints": [
+    23
+   ],
+   "note": "Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23."
+  },
+  {
+   "number": 28,
+   "title": "Make it a round",
+   "file": "design/motion/MotionRound.dc.html",
+   "sprints": [
+    17
+   ]
+  },
+  {
+   "number": 29,
+   "title": "Make it a tradition",
+   "file": "design/motion/MotionTradition.dc.html",
+   "sprints": [
+    19
+   ]
+  },
+  {
+   "number": 30,
+   "title": "The round passes",
+   "file": "design/motion/MotionPass.dc.html",
+   "sprints": [
+    20
+   ]
+  },
+  {
+   "number": 31,
+   "title": "Splitting the cost",
+   "file": "design/motion/MotionSplit.dc.html",
+   "sprints": [
+    21
+   ]
+  },
+  {
+   "number": 32,
+   "title": "Nudge all",
+   "file": "design/motion/MotionNudge.dc.html",
+   "sprints": [
+    22
+   ]
+  },
+  {
+   "number": 33,
+   "title": "The chip-in fills",
+   "file": "design/motion/MotionChip.dc.html",
+   "sprints": [
+    23
+   ]
+  },
+  {
+   "number": 34,
+   "title": "Signing the card",
+   "file": "design/motion/MotionSign.dc.html",
+   "sprints": [
+    23
+   ],
+   "note": "Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23."
   }
  ],
  "dark_only": [

@@ -15,6 +15,7 @@ Rounds is a private app for one friend group: events and RSVPs, birthdays, remin
 | `docs/HANDOFF.md` | Where the work stands. Rewritten at the end of every sprint |
 | `docs/plan/sprint-plan.md` | What each sprint builds, its tables, motions, "Not yet" and "Done when" |
 | `docs/plan/screen-build-notes.md` | How each screen behaves, set by set |
+| `docs/plan/v2-screen-build-notes.md` | The same for the v2 screens, Sprint 16 on |
 | `docs/spec/v1-feature-spec.md` | The data model and the stack |
 | `docs/sprints/` | One note per sprint |
 | `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
