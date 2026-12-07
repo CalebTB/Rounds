@@ -5110,4 +5110,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inviteJoiningFailedMessage =>
       'Check your connection and try again. Your invite is still here.';
+
+  @override
+  String inboxGroupAndWhen(String group, String when) {
+    return '$group · $when';
+  }
+
+  @override
+  String get groupAddTitle => 'Add a group';
+
+  @override
+  String get groupAddHeading => 'Join or start another group';
+
+  @override
+  String get groupAddNote =>
+      'Join the group a friend already made, or start your own. You stay in the groups you’re already in.';
+
+  @override
+  String inviteJoinTitle(String group) {
+    return 'Join $group?';
+  }
+
+  @override
+  String inviteJoinMessage(String inviter, int count, String current) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$inviter invited you. $_temp0. You’ll stay in $current too.';
+  }
+
+  @override
+  String inviteJoinFailed(String group) {
+    return 'Couldn’t join $group. Check your connection and try again.';
+  }
+
+  @override
+  String get inviteJoinNotNow => 'Not now';
 }

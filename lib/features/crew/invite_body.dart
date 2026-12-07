@@ -11,6 +11,7 @@ import 'group_invite.dart';
 import 'invite_code_row.dart';
 import 'invite_link_row.dart';
 import 'invite_new_code_button.dart';
+import 'invite_code_text.dart';
 import 'invite_qr_card.dart';
 import 'invite_share_button.dart';
 import 'invite_text_button.dart';
@@ -173,7 +174,7 @@ class _SendButtons extends StatelessWidget {
                       name,
                       AppConfig.appName,
                       InviteLinks.build(value).toString(),
-                      value,
+                      InviteCodeText.shown(value),
                     )
                   : null,
             ),

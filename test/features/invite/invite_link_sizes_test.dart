@@ -55,7 +55,9 @@ void main() {
         );
       });
 
-      testWidgets('already in another group, $at', (tester) async {
+      // Since Sprint 16 another group's invite offers to join it too
+      // (V2InviteJoin), where Sprint 13 said one group at a time.
+      testWidgets('already in another group: Join it too, $at', (tester) async {
         await pumpInvite(
           tester,
           InviteWorld(
@@ -69,9 +71,14 @@ void main() {
         expect(tester.takeException(), isNull);
         await expectReachable(
           tester,
-          find.text(strings.invitePreviewOtherGroupMessage(AppConfig.appName)),
+          find.text(strings.inviteJoinMessage('Jordan', 8, 'Book Club')),
         );
-        await expectReachable(tester, button('Open Book Club'), whole: true);
+        await expectReachable(tester, button('Join The Usuals'), whole: true);
+        await expectReachable(
+          tester,
+          button(strings.inviteJoinNotNow),
+          whole: true,
+        );
       });
     }
   }

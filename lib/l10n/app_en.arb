@@ -7925,5 +7925,73 @@
   "inviteJoiningFailedMessage": "Check your connection and try again. Your invite is still here.",
   "@inviteJoiningFailedMessage": {
     "description": "The joining place's error state line under inviteJoiningFailedTitle."
+  },
+  "inboxGroupAndWhen": "{group} · {when}",
+  "@inboxGroupAndWhen": {
+    "description": "Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "when": {
+        "type": "String",
+        "example": "2 hours ago"
+      }
+    }
+  },
+  "groupAddTitle": "Add a group",
+  "@groupAddTitle": {
+    "description": "Start or join another group: the top bar's title, beside Cancel (V2GroupAdd), Sprint 16."
+  },
+  "groupAddHeading": "Join or start another group",
+  "@groupAddHeading": {
+    "description": "Start or join another group: the heading (V2GroupAdd), Sprint 16."
+  },
+  "groupAddNote": "Join the group a friend already made, or start your own. You stay in the groups you’re already in.",
+  "@groupAddNote": {
+    "description": "Start or join another group: the line under the heading (V2GroupAdd), Sprint 16."
+  },
+  "inviteJoinTitle": "Join {group}?",
+  "@inviteJoinTitle": {
+    "description": "Invite link opened by someone already in a group: the title (V2InviteJoin: “Join Work Friends?”), Sprint 16.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Work Friends"
+      }
+    }
+  },
+  "inviteJoinMessage": "{inviter} invited you. {count, plural, =1{1 member} other{{count} members}}. You’ll stay in {current} too.",
+  "@inviteJoinMessage": {
+    "description": "Invite link opened by someone already in a group: who invited them, how many are in it, and the group they stay in (V2InviteJoin), Sprint 16.",
+    "placeholders": {
+      "inviter": {
+        "type": "String",
+        "example": "Dana"
+      },
+      "count": {
+        "type": "int",
+        "example": "6"
+      },
+      "current": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "inviteJoinFailed": "Couldn’t join {group}. Check your connection and try again.",
+  "@inviteJoinFailed": {
+    "description": "Invite link opened by someone already in a group: in place of the message when Join couldn't reach the server, Sprint 16.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Work Friends"
+      }
+    }
+  },
+  "inviteJoinNotNow": "Not now",
+  "@inviteJoinNotNow": {
+    "description": "Invite link opened by someone already in a group: the quiet button that goes back to their group without joining (V2InviteJoin), Sprint 16."
   }
 }

@@ -84,11 +84,14 @@ class InboxPage extends StatelessWidget {
           zone,
           twentyFourHour: twentyFourHour,
         ),
-        when: strings.inboxWhenCame(
-          item.createdAt,
-          now: now,
-          zone: zone,
-          twentyFourHour: twentyFourHour,
+        when: strings.inboxMeta(
+          item.groupName,
+          strings.inboxWhenCame(
+            item.createdAt,
+            now: now,
+            zone: zone,
+            twentyFourHour: twentyFourHour,
+          ),
         ),
         action: !waits
             ? null

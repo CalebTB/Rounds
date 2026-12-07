@@ -52,6 +52,8 @@ class InboxItem {
     this.note,
     this.paidBy,
     this.label,
+    this.groupId,
+    this.groupName,
   });
 
   final String id;
@@ -111,6 +113,14 @@ class InboxItem {
   /// was written ("Cranberry sauce").
   final String? label;
 
+  /// The group the row is about (Sprint 16): tapping a row about another
+  /// group switches to it first. Null on a row from before it was set.
+  final String? groupId;
+
+  /// That group's name, which starts the row's meta line: "The Usuals ·
+  /// 2 hours ago".
+  final String? groupName;
+
   /// When it was written, in UTC: after the time you last opened the list
   /// is New.
   final DateTime createdAt;
@@ -122,6 +132,7 @@ class InboxItem {
     eventId: eventId,
     expenseId: kind == PushKind.expenseNew ? expenseId : null,
     personId: kind == PushKind.balanceNudge ? actorId : null,
+    groupId: groupId,
   );
 
   /// What it asks of you until you answer: a new event or a nudge to reply
@@ -179,6 +190,8 @@ class InboxItem {
       other.note == note &&
       other.paidBy == paidBy &&
       other.label == label &&
+      other.groupId == groupId &&
+      other.groupName == groupName &&
       other.createdAt == createdAt;
 
   @override
@@ -200,6 +213,8 @@ class InboxItem {
     note,
     paidBy,
     label,
+    groupId,
+    groupName,
     createdAt,
   );
 

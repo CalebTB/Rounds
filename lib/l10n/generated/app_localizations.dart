@@ -7318,6 +7318,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again. Your invite is still here.'**
   String get inviteJoiningFailedMessage;
+
+  /// Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {when}'**
+  String inboxGroupAndWhen(String group, String when);
+
+  /// Start or join another group: the top bar's title, beside Cancel (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group'**
+  String get groupAddTitle;
+
+  /// Start or join another group: the heading (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or start another group'**
+  String get groupAddHeading;
+
+  /// Start or join another group: the line under the heading (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the group a friend already made, or start your own. You stay in the groups you’re already in.'**
+  String get groupAddNote;
+
+  /// Invite link opened by someone already in a group: the title (V2InviteJoin: “Join Work Friends?”), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {group}?'**
+  String inviteJoinTitle(String group);
+
+  /// Invite link opened by someone already in a group: who invited them, how many are in it, and the group they stay in (V2InviteJoin), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{inviter} invited you. {count, plural, =1{1 member} other{{count} members}}. You’ll stay in {current} too.'**
+  String inviteJoinMessage(String inviter, int count, String current);
+
+  /// Invite link opened by someone already in a group: in place of the message when Join couldn't reach the server, Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t join {group}. Check your connection and try again.'**
+  String inviteJoinFailed(String group);
+
+  /// Invite link opened by someone already in a group: the quiet button that goes back to their group without joining (V2InviteJoin), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get inviteJoinNotNow;
 }
 
 class _AppLocalizationsDelegate
