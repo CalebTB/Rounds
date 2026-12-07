@@ -31,15 +31,15 @@ void main() {
         AvatarColor.mint,
         AvatarColor.coral,
         AvatarColor.lavender,
-        AvatarColor.plum,
-        AvatarColor.sunny,
-        AvatarColor.mint,
-        AvatarColor.coral,
+        AvatarColor.sky,
+        AvatarColor.rose,
+        AvatarColor.lime,
+        AvatarColor.peach,
       ],
     );
   });
 
-  test('ids spread over all five colours', () {
+  test('ids reach every one of the fifteen colours', () {
     final seen = {
       for (var n = 0; n < 200; n++)
         AvatarColor.forPerson('person-$n-${n * 7919}'),

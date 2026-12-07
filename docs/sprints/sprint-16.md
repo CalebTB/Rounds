@@ -62,6 +62,7 @@ Loaded by `scripts/seed_cases.sh` after `supabase db reset --local`, from `supab
    - **Mute this group** goes in Manage group beside Leave, reached as today from Crew's settings button and from your profile;
    - **Your groups** is a row in your profile. It opens a list, and tapping a group switches to it and opens its Manage group.
 6. **One avatar colour in every group** (Caleb, Dec 7). Until now an avatar's colour came from the person's place in their group's join order, so it changed from group to group. Now `AvatarColor.forPerson` picks it once from the account id, so the colour is the same everywhere. Two people in one group can now share a colour, since there are five. A profile photo was already the same in every group. Invite previews still give their unnamed faces colours in rotation.
+   - **Fifteen colours** (Caleb, Dec 7, design commit cd7963c): sky, rose, lime, peach, berry, ocean, pine, cocoa, slate and butter joined the five. The theme was regenerated from `design/tokens.json`, `AvatarColor` has all fifteen, the contrast test checks the ten new pairs, and a test shows an id can reach each of the fifteen. Invite previews still rotate through the first five.
 7. **Money is per group.** The Money tab and Home's balances show the selected group only, and settling up settles that group's costs, as the board and "every tab shows only that group" say.
 
 ## Names added or changed
