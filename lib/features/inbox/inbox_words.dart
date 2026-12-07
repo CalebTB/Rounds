@@ -136,6 +136,11 @@ extension InboxWords on AppLocalizations {
   /// draws its New rows.
   static const hoursAgoUnder = 4;
 
+  /// A row's meta line (V2Inbox): its group's name, then [when]: "The
+  /// Usuals · 2 hours ago". [when] alone for a row with no group's name.
+  String inboxMeta(String? groupName, String when) =>
+      groupName == null ? when : inboxGroupAndWhen(groupName, when);
+
   /// When a row came, as MvpInbox writes it: "Just now", "20 minutes ago",
   /// "2 hours ago", the time earlier today ("12:40 PM"), "Yesterday", the
   /// weekday within the week ("Monday"), "Last week", then the date ("Nov

@@ -5112,45 +5112,41 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check your connection and try again. Your invite is still here.';
 
   @override
-  String groupSelectorLabel(String name) {
-    return '$name. Switch group';
+  String inboxGroupAndWhen(String group, String when) {
+    return '$group · $when';
   }
 
   @override
-  String get groupSelectorMenuLabel => 'Switch group';
+  String get groupAddTitle => 'Add a group';
 
   @override
-  String get groupSelectorClose => 'Close';
+  String get groupAddHeading => 'Join or start another group';
 
   @override
-  String get groupSelectorYourGroups => 'Your groups';
+  String get groupAddNote =>
+      'Join the group a friend already made, or start your own. You stay in the groups you’re already in.';
 
   @override
-  String groupSelectorNext(String title, String day) {
-    return 'Next: $title · $day';
+  String inviteJoinTitle(String group) {
+    return 'Join $group?';
   }
 
   @override
-  String groupSelectorNextNoDay(String title) {
-    return 'Next: $title';
-  }
-
-  @override
-  String get groupSelectorNothingPlanned => 'Nothing planned';
-
-  @override
-  String groupSelectorWaiting(int count) {
+  String inviteJoinMessage(String inviter, int count, String current) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count waiting on you',
+      other: '$count members',
+      one: '1 member',
     );
-    return '$_temp0';
+    return '$inviter invited you. $_temp0. You’ll stay in $current too.';
   }
 
   @override
-  String get groupSelectorYouAreHere => 'You are here';
+  String inviteJoinFailed(String group) {
+    return 'Couldn’t join $group. Check your connection and try again.';
+  }
 
   @override
-  String get groupSelectorStartOrJoin => 'Start or join a group';
+  String get inviteJoinNotNow => 'Not now';
 }

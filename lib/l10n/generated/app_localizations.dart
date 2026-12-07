@@ -7319,65 +7319,53 @@ abstract class AppLocalizations {
   /// **'Check your connection and try again. Your invite is still here.'**
   String get inviteJoiningFailedMessage;
 
-  /// Group selector pill in the top bar: its screen reader label. Sprint 16.
+  /// Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'{name}. Switch group'**
-  String groupSelectorLabel(String name);
+  /// **'{group} · {when}'**
+  String inboxGroupAndWhen(String group, String when);
 
-  /// Group selector menu: its screen reader label. Sprint 16.
+  /// Start or join another group: the top bar's title, beside Cancel (V2GroupAdd), Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'Switch group'**
-  String get groupSelectorMenuLabel;
+  /// **'Add a group'**
+  String get groupAddTitle;
 
-  /// Group selector menu: the screen reader label of the scrim that closes it. Sprint 16.
+  /// Start or join another group: the heading (V2GroupAdd), Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'Close'**
-  String get groupSelectorClose;
+  /// **'Join or start another group'**
+  String get groupAddHeading;
 
-  /// Group selector menu: the heading over the groups. Sprint 16.
+  /// Start or join another group: the line under the heading (V2GroupAdd), Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'Your groups'**
-  String get groupSelectorYourGroups;
+  /// **'Join the group a friend already made, or start your own. You stay in the groups you’re already in.'**
+  String get groupAddNote;
 
-  /// Group selector menu row: the group's next event and its day. Sprint 16.
+  /// Invite link opened by someone already in a group: the title (V2InviteJoin: “Join Work Friends?”), Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'Next: {title} · {day}'**
-  String groupSelectorNext(String title, String day);
+  /// **'Join {group}?'**
+  String inviteJoinTitle(String group);
 
-  /// Group selector menu row: the group's next event when it has no day yet. Sprint 16.
+  /// Invite link opened by someone already in a group: who invited them, how many are in it, and the group they stay in (V2InviteJoin), Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'Next: {title}'**
-  String groupSelectorNextNoDay(String title);
+  /// **'{inviter} invited you. {count, plural, =1{1 member} other{{count} members}}. You’ll stay in {current} too.'**
+  String inviteJoinMessage(String inviter, int count, String current);
 
-  /// Group selector menu row: the group has no upcoming event. Sprint 16.
+  /// Invite link opened by someone already in a group: in place of the message when Join couldn't reach the server, Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'Nothing planned'**
-  String get groupSelectorNothingPlanned;
+  /// **'Couldn’t join {group}. Check your connection and try again.'**
+  String inviteJoinFailed(String group);
 
-  /// Group selector menu row: the badge's screen reader label. Sprint 16.
+  /// Invite link opened by someone already in a group: the quiet button that goes back to their group without joining (V2InviteJoin), Sprint 16.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, other{{count} waiting on you}}'**
-  String groupSelectorWaiting(int count);
-
-  /// Group selector menu row: the current group's tick, for the screen reader. Sprint 16.
-  ///
-  /// In en, this message translates to:
-  /// **'You are here'**
-  String get groupSelectorYouAreHere;
-
-  /// Group selector menu: the button at the bottom. Sprint 16.
-  ///
-  /// In en, this message translates to:
-  /// **'Start or join a group'**
-  String get groupSelectorStartOrJoin;
+  /// **'Not now'**
+  String get inviteJoinNotNow;
 }
 
 class _AppLocalizationsDelegate

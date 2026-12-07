@@ -93,6 +93,8 @@ InboxItem inboxRow({
   Duration ago = const Duration(hours: 2),
   Set<InboxChange> changed = const {},
   ReminderLead? lead,
+  String? groupId,
+  String? groupName,
 }) {
   final who = noActor ? null : (actor ?? jordan);
   return InboxItem(
@@ -106,6 +108,8 @@ InboxItem inboxRow({
     timeZone: 'America/Chicago',
     changed: changed,
     lead: lead,
+    groupId: groupId,
+    groupName: groupName,
     createdAt: fivePmInCentral.subtract(ago),
   );
 }

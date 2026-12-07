@@ -14,6 +14,7 @@ import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/clock/time_zone_provider.dart';
 import 'package:rounds/core/links/link_providers.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/setup/joined_group_ids.dart';
 import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/setup/setup_stage.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -108,13 +109,18 @@ class InviteWorld {
     this.person,
     this.stage = SetupStage.signedOut,
     this.groupId,
+    List<String>? groupIds,
     this.terms,
-  }) : invites = FakeInviteRepository(() => preview ?? usualsInvite());
+  }) : groupIds = groupIds ?? [?groupId],
+       invites = FakeInviteRepository(() => preview ?? usualsInvite());
 
   final FakeInviteRepository invites;
   final SignedInPerson? person;
   final SetupStage stage;
   final String? groupId;
+
+  /// Every group they are in, the selected one included (Sprint 16).
+  final List<String> groupIds;
   final Uri? terms;
   final pending = FakePendingInvite();
 
@@ -186,6 +192,7 @@ Future<void> pumpInvite(
         currentPersonProvider.overrideWithValue(world.person),
         setupStageProvider.overrideWithValue(world.stage),
         currentGroupIdProvider.overrideWithValue(world.groupId),
+        joinedGroupIdsProvider.overrideWithValue(world.groupIds),
         crewGroupProvider.overrideWith((ref, id) async => world.crewOf(id)),
         clockProvider.overrideWithValue(FakeClock(testToday)),
         phoneTimeZoneProvider.overrideWithValue(FakeTimeZone.central),

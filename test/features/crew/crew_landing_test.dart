@@ -38,6 +38,13 @@ void main() {
           '$where', (tester) async {
         final auth = FakeAuth.signedInAs(sam);
         final crew = HeldCrew.usuals(caller: () => auth.current?.id);
+        // An eight-character code, as the server makes since Sprint 16: the
+        // skeleton is held as wide as one.
+        crew.addInvite(
+          crew.groupOf(sam.id)!,
+          'K7Q2XMAB',
+          expiresAt: DateTime(2027),
+        );
         await pumpApp(
           tester,
           auth: auth,
@@ -59,7 +66,7 @@ void main() {
 
         crew.inviteHold!.complete();
         await tester.pumpAndSettle();
-        expect(onInvite(find.text('K7Q2XM')), findsOneWidget);
+        expect(onInvite(find.text('K7Q2 XMAB')), findsOneWidget);
         expect(tester.getRect(onInvite(find.byType(InviteQrCard))), qr);
         expect(tester.getRect(onInvite(find.byType(AppListGroup))), row);
         expect(
