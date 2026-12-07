@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 138, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 149, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -710,7 +710,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 - Sprint branches are cut from `dev` and merge into `dev`. `main` is the release branch: a merge into it is a new build for users.
 - v2 reaches `main` in one pull request from `dev`, once every sprint below has passed its phone steps.
 - A fix for the live app doesn't wait for v2. It goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`.
-- Each sprint's entry is below, written on Dec 6 ahead of its screens. Sets 7 and 8 aren't drawn yet, so their Screens lines are the planned ones, and each entry is checked again when its set is Final in the V2 Screen Plan.
+- Each sprint's entry is below, written on Dec 6 ahead of its screens. Set 8 isn't drawn yet, so its Screens line is the planned one, and each entry is checked again when its set is Final in the V2 Screen Plan.
 
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
@@ -720,8 +720,8 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | 19 | Traditions | Set 3 | Drawn, waiting on approval |
 | 20 | Rotation and fairness | Set 4 | Yes. The screens are approved |
 | 21 | Money in the event | Set 5 | Yes. The screens are approved |
-| 22 | Nudges | Set 6 | Drawn, waiting on approval |
-| 23 | Birthday autopilot | Set 7 | Not drawn |
+| 22 | Nudges | Set 6 | Yes. The screens are approved |
+| 23 | Birthday autopilot | Set 7 | Drawn, waiting on approval |
 | 24 | Supporting tools: carpools and circles | Set 8 | Not drawn |
 | 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
@@ -965,16 +965,16 @@ Version 1 has the Money tab. v2 moves money into the event itself. Rounds still 
 
 The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed things on the bring list. Version 1 already nudges for RSVPs and lets you nudge one person about money.
 
-**Needs first:** set 6 approved. It was drawn on Dec 6 as first drafts.
+**Needs first:** nothing. Set 6 was approved on Dec 6.
 
-**Screens:** set 6, Drawn. The way in on the host's event page; the one view of who hasn't, and the same view after a nudge; the host's choices for automatic nudges; what each push says; the switch in the group's Settings tab.
+**Screens:** set 6, Final. The way in on the host's event page; the one view of who hasn't, and the same view after a nudge; the host's choices for automatic nudges; what each push says; the switch in the group's Settings tab.
 
 **Builds**
 
-- One host view per event of who hasn't answered, paid or claimed, with one Nudge for all of them.
-- Automatic nudges: the host chooses what Rounds asks about by itself for an event, and how often at most.
+- One host view per event of who hasn't answered, paid or claimed, with one Nudge for all of them. It opens from the host's event page, and someone on two lists gets one push.
+- Automatic nudges: the host chooses what Rounds asks about by itself for an event, and how often at most: once a day, every 2 days or once a week. It is set from the same view. Rounds asks three times at most for each thing, and answers and the bring list stop when the event starts (Caleb, Dec 6).
 - The words of each push: polite, and never an amount on the lock screen.
-- The person on the receiving end can turn nudges down for a group, in its Settings tab. A muted group sends none.
+- The person on the receiving end can turn nudges down for a group, in its Settings tab. A muted group sends none. The host is not told who turned them down.
 - Today's limit stays: one nudge of a kind, for the same two people and event, every 24 hours at most.
 
 **Tables:** no new ones. `nudges` gains a kind for the bring list and a mark for automatic ones, `events` gains its automatic-nudge choices, and `memberships` gains the switch that turns nudges down.
@@ -988,7 +988,7 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 - The host's view lists exactly the people who haven't answered, haven't paid and haven't claimed.
 - One tap nudges all of them, and each gets one push.
 - A second tap inside 24 hours sends nothing and says why.
-- With automatic nudges on, a push goes out by itself, and never more often than the host's limit.
+- With automatic nudges on, a push goes out by itself, and never more often than the host's limit, or more than three times for one thing.
 - Someone who turned nudges down for the group gets none from it, and still gets event reminders.
 - No push shows an amount on the lock screen.
 
@@ -1000,9 +1000,9 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 
 Everything here is hidden from the birthday person until the day.
 
-**Needs first:** set 7 drawn and approved.
+**Needs first:** set 7 approved. It was drawn on Dec 6 as first drafts.
 
-**Screens:** set 7, not drawn: Birthday heads-up; Wishlist; Gift chip-in; Group card; Birthday plan.
+**Screens:** set 7, Drawn. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page.
 
 **Builds**
 
