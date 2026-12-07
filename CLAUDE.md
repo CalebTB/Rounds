@@ -102,7 +102,7 @@ Created by `/bootstrap`. Until then only the folders above exist.
 - Edit anything under `design/`, `docs/plan/` or `docs/spec/`.
 - Push to `main` or `dev`, commit on either, or merge a pull request. `main` is the release branch: every merge into it is a new build for users. Work goes on its own branch (`sprint-<n>/<topic>`), cut from `dev`, is pushed there, and reaches `dev` through a pull request that Caleb merges. Open it with the base named: `--base dev`.
 - Open a pull request into `main` unless Caleb asks for one. A release is a pull request from `dev` into `main`. A fix for the live app goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`. A hook blocks the rest.
-- Edit a committed migration, or deploy to or reset the live Supabase project. A committed migration goes to live only with `supabase db push --remote`, after a `--dry-run`.
+- Edit a committed migration, or deploy to or reset the live Supabase project. A committed migration goes to staging (`staging-dev`) when it merges into `dev`, and to live only with a release merged into `main` (`docs/RELEASES.md`). Never `supabase db push` to either.
 - Put a secret, or a key that bypasses row-level security, in the app or the repo.
 - Weaken a test or a check to make it pass.
 - Mark a sprint done.

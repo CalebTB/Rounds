@@ -21,5 +21,5 @@ anything the next release needs to know. -->
 
 - [ ] Build N uploaded from this tag and tested on TestFlight
 - [ ] "What's new" pasted into App Store Connect
-- [ ] Live database migrations pushed, if this release has any
+- [ ] Supabase's deploy to production green on the merge commit, if this release changes `supabase/`
 - [ ] `min_app_version_ios` raised in `app_config`, only if older versions must update
