@@ -10,7 +10,7 @@ import '../group_summary.dart';
 import '../my_groups.dart';
 import 'group_selector_route.dart';
 import 'group_selector_tile.dart';
-import 'group_switch_motion.dart';
+import '../../../core/navigation/group_switch_motion.dart';
 
 /// The group selector in the top bar (V2SelectorHome): a `fill` pill, at
 /// least `icon-button` tall, with the current group's tile, its name in

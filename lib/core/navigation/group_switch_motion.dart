@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The one-shot signal for Motion 18's second half: a group picked in the
-/// selector. Every tab is built afresh for the new group
+/// The one-shot signal for Motion 18's second half: another group picked,
+/// from the selector, Your groups, the bell or a push (`selectGroup`). Every tab is built afresh for the new group
 /// (`GroupSwitchReset`), so the new pill and the new Home learn here that
 /// they arrive from a switch.
 ///
@@ -17,7 +17,7 @@ class GroupSwitchMotion {
   /// played its crossfade.
   String? get from => _from;
 
-  /// Set by the selector as it switches away from [fromGroupId].
+  /// Set by `selectGroup` as it switches away from [fromGroupId].
   void picked(String fromGroupId) {
     _from = fromGroupId;
     _homeRises = true;

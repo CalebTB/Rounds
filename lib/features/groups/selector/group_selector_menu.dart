@@ -10,7 +10,6 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../my_groups.dart';
 import 'group_selector_row.dart';
-import 'group_switch_motion.dart';
 
 /// The group selector's menu card (V2SelectorOpen): `surface`, `radius-xl`,
 /// `shadow-float`, `space-4` in. "Your groups" over a row for each of the
@@ -92,7 +91,6 @@ class GroupSelectorMenu extends ConsumerWidget {
     final from = ref.read(currentGroupIdProvider);
     Navigator.of(context).pop();
     if (from == null || from == groupId) return;
-    ref.read(groupSwitchMotionProvider).picked(from);
     selectGroup(ref.read, groupId);
   }
 }

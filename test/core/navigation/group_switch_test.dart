@@ -4,12 +4,14 @@
 // about.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show ModalRoute;
 import 'package:go_router/go_router.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/navigation/app_shell.dart';
 import 'package:rounds/core/navigation/app_tabs.dart';
 import 'package:rounds/core/navigation/group_landing.dart';
+import 'package:rounds/core/navigation/group_switch_motion.dart';
 import 'package:rounds/core/pushes/push_kind.dart';
 import 'package:rounds/core/pushes/push_target.dart';
 import 'package:rounds/core/setup/setup_gate.dart';
@@ -108,6 +110,49 @@ void main() {
     expect(routerPath(tester), AppRoutes.crew);
     await tester.pump();
     expect(world.lastGroup.groups[sam.id], world.climbers);
+  });
+
+  testWidgets('every switch, not only the selector, plays the arrival '
+      '(Motion 18)', (tester) async {
+    final world = TwoGroups();
+    await world.pump(tester);
+    final container = containerOf(tester);
+    final motion = container.read(groupSwitchMotionProvider);
+
+    selectGroup(container.read, world.climbers);
+    expect(motion.from, world.usuals);
+    await tester.pumpAndSettle();
+    // Home took its rise as it came back for The Climbers.
+    expect(motion.takeHomeRise(), isFalse);
+  });
+
+  testWidgets('a switch that lands on a page shows the tab first, then '
+      'slides the page in', (tester) async {
+    final world = TwoGroups();
+    await world.pump(tester);
+    final container = containerOf(tester);
+    final landing = AppRoutes.eventOn(AppRoutes.home, world.crag);
+
+    selectGroup(container.read, world.climbers, landOn: landing);
+    final paths = <String>[];
+    double? firstShown;
+    for (var frame = 0; frame < 10 && firstShown == null; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      paths.add(routerPath(tester));
+      final page = find.byType(EventScreen);
+      if (page.evaluate().isNotEmpty) {
+        firstShown = ModalRoute.of(tester.element(page))!.animation!.value;
+      }
+    }
+    // The tab's root came first, for the new group…
+    expect(paths, contains(AppRoutes.home));
+    expect(paths.indexOf(AppRoutes.home), lessThan(paths.indexOf(landing)));
+    // …then the page arrived on its own transition, not already in place.
+    expect(firstShown, isNotNull);
+    expect(firstShown, lessThan(1));
+
+    await tester.pumpAndSettle();
+    expect(find.byType(EventScreen), findsOneWidget);
   });
 
   testWidgets('selecting the group already selected changes nothing', (

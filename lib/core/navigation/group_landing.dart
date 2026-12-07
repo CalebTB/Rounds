@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 
 import '../setup/setup_gate.dart';
+import 'group_switch_motion.dart';
 
 /// Where the tabs land after the next switch of group, when it isn't the
 /// current tab's root: a tapped push about another group lands on what it
@@ -36,7 +37,10 @@ bool selectGroup(
   String groupId, {
   String? landOn,
 }) {
-  if (read(currentGroupIdProvider) == groupId) return false;
+  final from = read(currentGroupIdProvider);
+  if (from == groupId) return false;
+  // Every switch plays Motion 18's arrival, wherever it was picked.
+  if (from != null) read(groupSwitchMotionProvider).picked(from);
   if (landOn != null) read(groupLandingProvider).set(landOn);
   read(setupGateProvider.notifier).groupSelected(groupId);
   return true;
