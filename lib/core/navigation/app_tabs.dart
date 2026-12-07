@@ -20,9 +20,9 @@ import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../features/settle/owed_screen.dart';
 import '../../features/settings/settings_screen.dart';
-import '../../features/settings_tab/settings_tab_screen.dart';
 import '../../features/settle/settle_screen.dart';
 import '../../features/you/you_screen.dart';
+import '../../features/your_groups/your_groups_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
@@ -144,15 +144,6 @@ final appTabs = <AppTab>[
     root: (_) => const MoneyScreen(),
     routes: [..._moneyPages(), _youPage()],
   ),
-  // The design system has no Settings tab icons of its own, so both are
-  // the settings icon; the label's weight and colour mark the current tab.
-  AppTab(
-    path: AppRoutes.settingsTab,
-    label: (s) => s.tabSettings,
-    icon: AppIcons.settings,
-    currentIcon: AppIcons.settings,
-    root: (_) => const SettingsTabScreen(),
-  ),
 ];
 
 /// Money's pages, pushed inside the tab they were opened from, keeping the
@@ -163,9 +154,10 @@ final appTabs = <AppTab>[
 /// profile.
 List<RouteBase> _moneyPages() => [_expensePage(), _settlePage(), _owedPage()];
 
-/// Your profile, with Settings and Calendar feed pushed over it, inside the
-/// tab it was opened from (`AppRoutes.youOn`, Sprint 11). Every tab's top
-/// bar has your initial, so every tab has these. Group settings opens over
+/// Your profile, with Your groups, Settings and Calendar feed pushed over
+/// it, inside the tab it was opened from (`AppRoutes.youOn`, Sprint 11).
+/// Every tab's top bar has your initial, so every tab has these. Group
+/// settings opens over
 /// Your profile or Settings in the same tab, so its back returns there.
 /// Invite to group, in the Crew tab and, from Home's Invite buttons, in
 /// Home (`AppRoutes.inviteOn`).
@@ -179,6 +171,11 @@ GoRoute _youPage() => GoRoute(
   pageBuilder: (context, state) => pushPage(state, const YouScreen()),
   routes: [
     _groupSettingsPage(back: (s) => s.settingsBack),
+    GoRoute(
+      path: AppRoutes.youGroupsSegment,
+      pageBuilder: (context, state) =>
+          pushPage(state, const YourGroupsScreen()),
+    ),
     GoRoute(
       path: AppRoutes.settingsSegment,
       pageBuilder: (context, state) => pushPage(state, const SettingsScreen()),

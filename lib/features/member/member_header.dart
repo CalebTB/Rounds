@@ -20,6 +20,7 @@ class MemberHeader extends StatelessWidget {
     required this.member,
     required this.groupName,
     this.avatar,
+    this.line,
   });
 
   final CrewMember member;
@@ -28,6 +29,10 @@ class MemberHeader extends StatelessWidget {
   /// In place of the circle, as Your profile's with your photo
   /// (`YouAvatar`); the same `avatar-lg` size.
   final Widget? avatar;
+
+  /// In place of "In The Usuals" under the name, as Your profile's "In 3
+  /// groups" (V2You, Sprint 16).
+  final String? line;
 
   @override
   Widget build(BuildContext context) {
@@ -58,9 +63,10 @@ class MemberHeader extends StatelessWidget {
             ),
           ),
           Text(
-            member.isOwner
-                ? strings.memberOwnerOf(groupName)
-                : strings.memberIn(groupName),
+            line ??
+                (member.isOwner
+                    ? strings.memberOwnerOf(groupName)
+                    : strings.memberIn(groupName)),
             style: AppTextStyles.callout.copyWith(color: c.textMuted),
           ),
         ],

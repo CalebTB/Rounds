@@ -15,6 +15,8 @@ import '../../core/widgets/top_bar/top_bar_text_button.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../groups/group_summary.dart';
+import '../groups/my_groups.dart';
 import '../member/member_skeleton.dart';
 import '../money/money_providers.dart';
 import 'you_page.dart';
@@ -23,6 +25,8 @@ import 'you_providers.dart';
 /// Your profile (MvpYou), pushed inside the tab it was opened from, keeping
 /// the tab bar: your initial in a tab's top bar, or your own row on Crew.
 /// Its back names that tab; Edit, on the right, raises Edit profile.
+///
+/// Its Your groups row opens Your groups over it (Sprint 16).
 ///
 /// It reads your profile, your group and your pay links; until all three
 /// are in it shows its skeleton, and if one fails, the error state with
@@ -41,6 +45,9 @@ class YouScreen extends ConsumerWidget {
         ? null
         : ref.watch(crewGroupProvider(groupId));
     final links = me == null ? null : ref.watch(payLinksProvider(me));
+    // Your groups' names, for its row and the line under your name. The
+    // page doesn't wait for them: without them it reads as one group.
+    final groups = ref.watch(myGroupsProvider);
     final reads = [profile, ?group, ?links];
     final member = me == null ? null : group?.value?.member(me);
     final hasContent =
@@ -74,7 +81,12 @@ class YouScreen extends ConsumerWidget {
           ).day,
           onEdit: edit,
           onOpenGroup: () => context.go(AppRoutes.groupSettingsOn(tab.path)),
+          onOpenGroups: () => context.go(AppRoutes.youGroupsOn(tab.path)),
           onOpenSettings: () => context.go(AppRoutes.settingsOn(tab.path)),
+          groupNames: [
+            for (final summary in groups.value ?? const <GroupSummary>[])
+              summary.name,
+          ],
         ),
         loading: (context) => const MemberSkeleton(money: true),
         failure: (context, {required onRetry, required retrying}) =>
