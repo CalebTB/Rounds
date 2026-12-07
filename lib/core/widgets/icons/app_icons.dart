@@ -12,6 +12,9 @@ enum AppIcons {
   tabMoneyCurrent('tab_money_filled', hasGround: true),
   back('back'),
   chevronForward('chevron_forward'),
+
+  /// The group selector's chevron (V2SelectorHome).
+  chevronDown('chevron_down'),
   bell('bell'),
   plus('plus'),
   minus('minus'),

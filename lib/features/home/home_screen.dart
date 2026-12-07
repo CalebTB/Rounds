@@ -37,6 +37,9 @@ import 'home_skeleton.dart';
 import 'saved/saved_plans_fallback.dart';
 import 'saved/saved_plans_providers.dart';
 import 'up_next_skeleton.dart';
+import '../groups/selector/group_selector.dart';
+import '../groups/selector/group_switch_motion.dart';
+import '../groups/selector/switch_fade_in.dart';
 
 /// The Home tab: the top bar with the wordmark, the bell, the "+" for a
 /// new event and your avatar, the large title, and under it what the
@@ -95,6 +98,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   /// or joining a group; Motion 25's arrival has no toast.
   late final bool _welcomed;
 
+  /// Motion 18: this Home arrives from a switch of group in the selector.
+  /// Its blocks rise `space-3` over `durationBase` once the menu has gone;
+  /// the top bar stays put.
+  late final bool _switched;
+
+  /// Always open: a switch's blocks rise as soon as Home is built.
+  final _switchCue = ValueNotifier<bool>(true);
+
   /// Motion 25's cue, on a cold start: Home holds its arrival under the
   /// launch cover until the overlap opens.
   late final ValueListenable<bool>? _startUp;
@@ -120,7 +131,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     super.initState();
     _welcomed = ref.read(firstArrivalProvider).take();
     _startUp = ref.read(startUpArrivalProvider).cue;
-    _arriving = _welcomed || _startUp != null;
+    _switched = ref.read(groupSwitchMotionProvider).takeHomeRise();
+    _arriving = _welcomed || _startUp != null || _switched;
     final cue = _startUp;
     if (!_arriving) return;
     if (cue == null || cue.value) {
@@ -151,6 +163,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   void dispose() {
     _startUp?.removeListener(_cued);
     _sinceOpened.dispose();
+    _switchCue.dispose();
     super.dispose();
   }
 
@@ -226,9 +239,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         order: 1,
         after: AppDurations.durationFast,
         rises: false,
-        play: _arriving,
+        play: _arriving && !_switched,
         child: AppTopBar.home(
           actions: const [BellButton(), NewEventButton(), AccountButton()],
+          selector: groupSelectorOf(ref),
         ),
       ),
       body: _live(
@@ -291,6 +305,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         ),
       ),
     );
+    if (cue == null && _switched) {
+      // With Reduce Motion on the blocks stay in place; Home crossfades.
+      return SwitchFadeIn(
+        play: ReduceMotion.isOn(context),
+        child: ArrivalCue(
+          cue: _switchCue,
+          distance: AppSpacing.space3,
+          length: AppDurations.durationBase,
+          child: screen,
+        ),
+      );
+    }
     return cue == null
         ? screen
         : ArrivalCue(
