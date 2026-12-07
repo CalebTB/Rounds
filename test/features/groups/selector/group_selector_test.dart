@@ -55,6 +55,20 @@ void main() {
     }
   });
 
+  testWidgets('the menu text sits under a Material, so it never takes the '
+      'debug underline', (tester) async {
+    final world = SelectorWorld();
+    await world.pump(tester);
+    await openMenu(tester);
+    final label = find.text(strings.groupSelectorYourGroups.toUpperCase());
+    expect(
+      find.ancestor(of: label, matching: find.byType(Material)),
+      findsWidgets,
+    );
+    final style = DefaultTextStyle.of(tester.element(label)).style;
+    expect(style.decoration, isNot(TextDecoration.underline));
+  });
+
   testWidgets('the menu lists the groups, their next event, the count and '
       'the current one', (tester) async {
     final world = SelectorWorld();

@@ -36,48 +36,53 @@ class GroupSelectorMenu extends ConsumerWidget {
         borderRadius: BorderRadius.circular(AppRadii.radiusXl),
         boxShadow: context.shadows.shadowFloat,
       ),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.space4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          spacing: AppSpacing.space3,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.space1,
-              ),
-              child: Semantics(
-                header: true,
-                child: Text(
-                  strings.groupSelectorYourGroups.toUpperCase(),
-                  style: AppTextStyles.overline.copyWith(color: c.textMuted),
+      // A route of its own has no Material above it, so the text would
+      // fall back to the debug style; the sheets do the same.
+      child: Material(
+        type: MaterialType.transparency,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppSpacing.space4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.space3,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.space1,
+                ),
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    strings.groupSelectorYourGroups.toUpperCase(),
+                    style: AppTextStyles.overline.copyWith(color: c.textMuted),
+                  ),
                 ),
               ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.space1,
-              children: [
-                for (final (place, group) in groups.indexed)
-                  GroupSelectorRow(
-                    group: group,
-                    place: place,
-                    count: groups.length,
-                    current: group.groupId == current,
-                    onPick: () => _pick(context, ref, group.groupId),
-                  ),
-              ],
-            ),
-            _StartOrJoin(
-              label: strings.groupSelectorStartOrJoin,
-              onTap: () {
-                final router = GoRouter.of(context);
-                Navigator.of(context).pop();
-                router.push(AppRoutes.groupAdd);
-              },
-            ),
-          ],
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.space1,
+                children: [
+                  for (final (place, group) in groups.indexed)
+                    GroupSelectorRow(
+                      group: group,
+                      place: place,
+                      count: groups.length,
+                      current: group.groupId == current,
+                      onPick: () => _pick(context, ref, group.groupId),
+                    ),
+                ],
+              ),
+              _StartOrJoin(
+                label: strings.groupSelectorStartOrJoin,
+                onTap: () {
+                  final router = GoRouter.of(context);
+                  Navigator.of(context).pop();
+                  router.push(AppRoutes.groupAdd);
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
