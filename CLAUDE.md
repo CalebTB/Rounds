@@ -91,13 +91,14 @@ Created by `/bootstrap`. Until then only the folders above exist.
 
 - `python3 scripts/check_all.py` runs the name, reference and Dart checks. CI runs it on every pull request.
 - A hook runs the Dart check on every Dart file as it is written, and the name and reference checks before a turn ends.
-- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main`, a commit on `main`, a pull request from `main` and merging a pull request, before the command runs.
+- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, and merging a pull request, before the command runs.
 - `python3 scripts/selftest.py` proves each check fails when its rule is broken.
 
 ## Never
 
 - Edit anything under `design/`, `docs/plan/` or `docs/spec/`.
-- Push to `main`, commit on it, or merge a pull request. Work goes on its own branch (`sprint-<n>/<topic>`), is pushed there, and reaches `main` through a pull request that Caleb merges. A hook blocks the rest.
+- Push to `main` or `dev`, commit on either, or merge a pull request. `main` is the release branch: every merge into it is a new build for users. Work goes on its own branch (`sprint-<n>/<topic>`), cut from `dev`, is pushed there, and reaches `dev` through a pull request that Caleb merges. Open it with the base named: `--base dev`.
+- Open a pull request into `main` unless Caleb asks for one. A release is a pull request from `dev` into `main`. A fix for the live app goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`. A hook blocks the rest.
 - Edit a committed migration, or deploy to or reset the live Supabase project. A committed migration goes to live only with `supabase db push --remote`, after a `--dry-run`.
 - Put a secret, or a key that bypasses row-level security, in the app or the repo.
 - Weaken a test or a check to make it pass.

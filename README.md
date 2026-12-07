@@ -31,7 +31,7 @@ The Claude Code setup, the plans and the design hand-off for Rounds. Drop the co
 | When | What it does |
 | --- | --- |
 | Before an edit | Blocks edits to `design/`, the plan and spec copies, env files and committed migrations |
-| Before a command | Blocks a push to `main`, a commit on `main`, a pull request from `main` and merging a pull request, so work goes through a branch and a pull request |
+| Before a command | Blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a sprint branch's pull request into `main`, and merging a pull request. `main` is the release branch, so work goes through a branch and a pull request into `dev` |
 | After an edit | Runs the Dart check on the file just written and sends any problem straight back to be fixed |
 | Before a turn ends | Runs the name and reference checks, so a rename can't be left half done |
 

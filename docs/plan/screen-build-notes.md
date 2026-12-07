@@ -1,6 +1,6 @@
 # Rounds MVP screen plan and build notes
 
-> Mirror of the claude.ai doc "Rounds MVP Screen Plan" (revision 161, copied Dec 5, 2026).
+> Mirror of the claude.ai doc "Rounds MVP Screen Plan" (revision 162, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 >
 > Board names here are the canvas names. `design/INDEX.md` maps each screen to its file in this repo.
@@ -410,6 +410,82 @@ These stay on the canvas and are not built.
 - Motion 13 · Happening now, Seen + typing and Swipe actions, and Motion 15 · Countdown: the MVP has no live-event state, read receipts, typing dots or swipe actions.
 - Motion 15 · Dark mode: the app follows the phone, so there is no switch to spread from.
 - Motion 2 · Launch → Home: replaced by Motion 25 on Dec 5.
+
+## 12. Built: what changed from this plan
+
+Version 1 is built through Sprint 15. This is what the built app does differently from the sets above, taken from the sprint notes in the repo on Dec 6, 2026. Lines marked (Caleb) are calls you made while it was being built. The rest were made while building and are yours to keep or change. Each sprint's note in `docs/sprints/` has the full list and the reason for each.
+
+**0. Foundations**
+
+- Every sheet has a close button, with only the scrim behind it.
+- A toast stays 3 seconds, or 5 with Undo. How long something stays is behaviour, so these are not duration tokens.
+- Where a component's README and a motion board disagree, the build follows the motion board.
+- At the largest text sizes, what doesn't fit gives way: a one-word title shrinks to fit rather than break, and a pinned button scrolls with the content.
+
+**1. Getting in**
+
+- Invite codes are 6 characters, from letters and digits that can't be misread (no 0, O, 1, I or L). The boards drew 4.
+- One group per person: the server refuses a second start or join.
+- On iPhone the birthday is picked on one wheel, with a "No year" row.
+- Share sends the link and the code together (Caleb, Dec 4).
+- Join or start remembers the code of an invite link you opened (Caleb, Dec 4).
+- The sign-in email has a plum header with the logo, and its button opens the app directly (Caleb, Dec 5). Opened away from the phone, the button lands on a page at roundsapp.net/auth.
+- Check your email has no "Open mail app" (Caleb, Dec 5).
+- The domain is roundsapp.net, and Android is on hold, so the invite page shows only "Get Rounds for iPhone" (Caleb, Dec 4).
+- At launch, a version check that fails for any reason lets the app through.
+
+**2. Home**
+
+- Up next shows your answer as a chip, or Reply when you haven't answered. Tapping it opens the event.
+- Up next shows at most three faces, with the count beside them.
+- Home and Events reload when the app comes back to the front, and at midnight.
+- Offline, Home shows the last plans it loaded, under the offline banner (Caleb, Dec 6).
+
+**3. Events and RSVP**
+
+- An event has a start time only, not a time range.
+- Anyone in the group can create an event.
+- After Send, the new event's page opens.
+- Cancel asks before throwing away what was typed, on Create and on Edit.
+- Note to guests takes several lines (Caleb, Nov 29).
+- A set time can be cleared, so an event can go back to a day only. An event's day can be up to five years ahead.
+- The event page has no date tile at the top.
+
+**4. Find a date**
+
+- The host starts as Can on every day they offer, and can change any of them until the pick (Caleb).
+
+**6. Crew and birthdays**
+
+- While someone is blocked, their More menu shows Report only. Unblock is in the banner.
+- Group settings shows a change's progress on its own row (Caleb, Dec 1).
+- A sole owner can delete their account, and the group goes with it (Caleb, Dec 5).
+
+**8. You**
+
+- The group card opens Group settings over Your profile, in the same tab (Caleb).
+- A tab left on Your profile comes back on its root screen (Caleb, Dec 2).
+- Appearance has three choices, Automatic, Light and Dark, kept on the phone (Caleb, Dec 5). No board draws it.
+- An unpicked reminder time has its words in the middle (Caleb, Dec 5).
+- The calendar feed's link is on roundsapp.net (Caleb, Dec 6).
+- Help in Settings goes to help@roundsapp.net (Caleb, Dec 6).
+
+**9. Stretch: Secret Santa**
+
+- The gift limit is optional, in whole dollars.
+- Anyone in the group can say "I'm in", whatever their RSVP. Anyone who hasn't answered by the draw is left out.
+- Only the host draws. The host answers "Are you in?" below setup (Caleb, Nov 29).
+- Switching Secret Santa off before the draw deletes everyone's answers, pairs and wish lists. After the draw it is refused.
+- Someone who leaves after the draw keeps their pair. There is no redraw.
+- A wish list link opens in the phone's browser (Caleb, Nov 29).
+
+**5, 7 and the Bring list**
+
+For Event chat, Money and the Bring list, the sprint notes record no call of yours that changes a screen. Their build decisions are in `sprint-9.md`, `sprint-10.md` and `sprint-12.md`.
+
+**Still open**
+
+The decisions waiting on your keep-or-change, and the open questions, are in `docs/HANDOFF.md` under Open questions. Two would change a screen: the invite code growing from 6 characters to 8, which needs the Join board redrawn with 8 boxes, and Secret Santa remembering last year's pairs, which v2's Traditions covers.
 
 ## Next: sprint order
 
