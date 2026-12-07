@@ -18,6 +18,8 @@ Rounds is a private app for one friend group: events and RSVPs, birthdays, remin
 | `docs/plan/v2-screen-build-notes.md` | The same for the v2 screens, Sprint 16 on |
 | `docs/spec/v1-feature-spec.md` | The data model and the stack |
 | `docs/sprints/` | One note per sprint |
+| `docs/RELEASES.md` | How sprints, releases, hotfixes, version numbers and tags work |
+| `docs/releases/` | One notes file per release |
 | `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
 | `docs/SOURCES.md` | Where the copies come from, and which doc wins |
 | `design/` | Tokens, the design system, every screen and motion board. Read-only |
@@ -104,3 +106,4 @@ Created by `/bootstrap`. Until then only the folders above exist.
 - Put a secret, or a key that bypasses row-level security, in the app or the repo.
 - Weaken a test or a check to make it pass.
 - Mark a sprint done.
+- Create, move, delete or push a tag. `sprint-<n>` and `v<X.Y.Z>` tags are made only by the GitHub workflows in `docs/RELEASES.md`.
