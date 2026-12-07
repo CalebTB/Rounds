@@ -30,7 +30,8 @@
   "Home",
   "Events",
   "Crew",
-  "Money"
+  "Money",
+  "Settings"
  ],
  "tables": [
   "profiles",

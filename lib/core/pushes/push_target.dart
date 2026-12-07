@@ -12,6 +12,7 @@ class PushTarget {
     this.eventId,
     this.expenseId,
     this.personId,
+    this.groupId,
   }) : assert(
          eventId != null ||
              kind == PushKind.birthday ||
@@ -36,9 +37,15 @@ class PushTarget {
   /// opens the Money tab instead.
   final String? personId;
 
-  /// The target in a push's data: `kind` and `event_id`, and a new cost's
-  /// `expense_id` or a balance nudge's `actor_id`, as `send-push` writes
-  /// them. Null when the kind is unknown, or the event is missing for a
+  /// The group it is about (Sprint 16), from a push's `group_id`: tapping
+  /// it selects that group first when it is another of the person's
+  /// groups. Null when the push didn't carry one, and it opens in the
+  /// selected group, as before.
+  final String? groupId;
+
+  /// The target in a push's data: `kind` and `event_id`, a new cost's
+  /// `expense_id` or a balance nudge's `actor_id`, and `group_id`, as
+  /// `send-push` writes them. Null when the kind is unknown, or the event is missing for a
   /// kind about an event.
   static PushTarget? fromData(Map<String, Object?> data) {
     final kind = PushKind.fromServer(data[kindKey] as String?);
@@ -49,10 +56,18 @@ class PushTarget {
     };
     final expenseId = kind == PushKind.expenseNew ? id(expenseIdKey) : null;
     final personId = kind == PushKind.balanceNudge ? id(actorIdKey) : null;
-    if (!kind.aboutEvent) return PushTarget(kind: kind, personId: personId);
+    final groupId = id(groupIdKey);
+    if (!kind.aboutEvent) {
+      return PushTarget(kind: kind, personId: personId, groupId: groupId);
+    }
     final eventId = id(eventIdKey);
     if (eventId == null) return null;
-    return PushTarget(kind: kind, eventId: eventId, expenseId: expenseId);
+    return PushTarget(
+      kind: kind,
+      eventId: eventId,
+      expenseId: expenseId,
+      groupId: groupId,
+    );
   }
 
   /// The names of the push data's fields, shared with `send-push`.
@@ -61,6 +76,7 @@ class PushTarget {
   static const notificationIdKey = 'notification_id';
   static const expenseIdKey = 'expense_id';
   static const actorIdKey = 'actor_id';
+  static const groupIdKey = 'group_id';
 
   /// Where it opens: a birthday, the Crew tab, where the birthdays are
   /// (Sprint 8); a chat message, the event's chat over the Home tab, with
@@ -116,14 +132,16 @@ class PushTarget {
       other.kind == kind &&
       other.eventId == eventId &&
       other.expenseId == expenseId &&
-      other.personId == personId;
+      other.personId == personId &&
+      other.groupId == groupId;
 
   @override
-  int get hashCode => Object.hash(kind, eventId, expenseId, personId);
+  int get hashCode => Object.hash(kind, eventId, expenseId, personId, groupId);
 
   @override
   String toString() =>
-      'PushTarget(${kind.serverName}, $eventId, $expenseId, $personId)';
+      'PushTarget(${kind.serverName}, $eventId, $expenseId, $personId, '
+      '$groupId)';
 }
 
 /// A push that came in while the app is open: what it is about, and the

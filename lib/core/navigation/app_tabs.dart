@@ -20,6 +20,7 @@ import '../../features/santa/screen/santa_screen.dart';
 import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../features/settle/owed_screen.dart';
 import '../../features/settings/settings_screen.dart';
+import '../../features/settings_tab/settings_tab_screen.dart';
 import '../../features/settle/settle_screen.dart';
 import '../../features/you/you_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -142,6 +143,15 @@ final appTabs = <AppTab>[
     currentIcon: AppIcons.tabMoneyCurrent,
     root: (_) => const MoneyScreen(),
     routes: [..._moneyPages(), _youPage()],
+  ),
+  // The design system has no Settings tab icons of its own, so both are
+  // the settings icon; the label's weight and colour mark the current tab.
+  AppTab(
+    path: AppRoutes.settingsTab,
+    label: (s) => s.tabSettings,
+    icon: AppIcons.settings,
+    currentIcon: AppIcons.settings,
+    root: (_) => const SettingsTabScreen(),
   ),
 ];
 

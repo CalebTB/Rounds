@@ -88,7 +88,7 @@ void main() {
     final store = FakeSavedPlansStore();
     await pumpApp(tester, auth: auth, crew: world.crew, savedPlans: store);
 
-    final saved = store.plans[sam.id]!;
+    final saved = store.of(sam.id, world.groupId)!;
     expect(saved.groupId, world.groupId);
     expect(saved.group.name, usuals);
     expect(saved.hasAnyEvent, isFalse);
@@ -102,7 +102,7 @@ void main() {
   ) async {
     final world = offlineSam();
     final store = FakeSavedPlansStore();
-    store.plans[sam.id] = samsPlans(world.groupId);
+    store.put(samsPlans(world.groupId));
     await pumpApp(
       tester,
       auth: world.auth,
@@ -140,7 +140,7 @@ void main() {
     // Home's own plans now: the group has no event yet.
     expect(onHome('Friendsgiving'), findsNothing);
     expect(onHome(strings.homeNewGetStarted), findsOneWidget);
-    expect(store.plans[sam.id]!.hasAnyEvent, isFalse);
+    expect(store.of(sam.id, world.groupId)!.hasAnyEvent, isFalse);
 
     await tester.pump(OfflineBannerTiming.backOnlineFor);
     await tester.pumpAndSettle();
@@ -168,7 +168,7 @@ void main() {
   ) async {
     final world = offlineSam();
     final store = FakeSavedPlansStore();
-    store.plans[sam.id] = samsPlans('another-group');
+    store.put(samsPlans('another-group'));
     await pumpApp(
       tester,
       auth: world.auth,
@@ -188,9 +188,11 @@ void main() {
       ) async {
         final world = offlineSam();
         final store = FakeSavedPlansStore();
-        store.plans[sam.id] = samsPlans(
-          world.groupId,
-          title: 'Friendsgiving at the lake house, bring a dish',
+        store.put(
+          samsPlans(
+            world.groupId,
+            title: 'Friendsgiving at the lake house, bring a dish',
+          ),
         );
         await pumpApp(
           tester,

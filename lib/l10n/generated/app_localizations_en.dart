@@ -71,6 +71,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMoney => 'Money';
 
   @override
+  String get tabSettings => 'Settings';
+
+  @override
   String moneyAmountWhole(double amount) {
     final intl.NumberFormat amountNumberFormat = intl.NumberFormat.currency(
       locale: localeName,

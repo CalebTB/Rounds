@@ -106,7 +106,7 @@ class FakePollsRepository implements PollsRepository {
     final me = _me();
     final event = events.eventWith(eventId);
     if (event == null ||
-        events.groupOf(me) != event.groupId ||
+        !events.isMember(me, event.groupId) ||
         event.creatorId != me) {
       throw const EventsFailure(EventsProblem.notFound);
     }
@@ -132,7 +132,7 @@ class FakePollsRepository implements PollsRepository {
   String _eventOf(String optionId, String me) {
     for (final eventId in events.eventIds) {
       final event = events.eventWith(eventId)!;
-      if (events.groupOf(me) != event.groupId) continue;
+      if (!events.isMember(me, event.groupId)) continue;
       if (events.optionsOf(eventId).any((each) => each.id == optionId)) {
         return eventId;
       }

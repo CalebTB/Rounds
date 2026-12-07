@@ -96,6 +96,10 @@
   "@tabMoney": {
     "description": "The fourth tab's label (MvpMoney's tab bar; Sprint 10)."
   },
+  "tabSettings": "Settings",
+  "@tabSettings": {
+    "description": "The fifth tab's label, and the Settings tab's large title (Sprint 16)."
+  },
   "moneyAmountWhole": "{amount}",
   "@moneyAmountWhole": {
     "description": "An amount of whole dollars, with no cents: \"$18\" (MvpMoney's rows and totals). Read through MoneyWords.amount, never on its own.",

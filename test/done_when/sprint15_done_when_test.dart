@@ -117,7 +117,7 @@ void main() {
       final money = FakeMoneyRepository(me: () => auth.current?.id)
         ..failure = MoneyFailureKind.offline;
       final store = FakeSavedPlansStore()
-        ..plans[sam.id] = samsPlans(world.groupId);
+        ..put(samsPlans(world.groupId));
       await pumpApp(
         tester,
         auth: auth,

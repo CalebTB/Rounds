@@ -107,7 +107,7 @@ class ManageController extends Notifier<ManageWork?> {
       rereadsWhenDone: false,
     );
     if (outcome == ManageOutcome.done) {
-      ref.read(setupGateProvider.notifier).groupLeft();
+      ref.read(setupGateProvider.notifier).groupLeft(groupId);
     }
     return outcome;
   }
@@ -152,7 +152,7 @@ class ManageController extends Notifier<ManageWork?> {
     } finally {
       state = null;
     }
-    if (outcome == ManageOutcome.notAMember) gate.groupLeft();
+    if (outcome == ManageOutcome.notAMember) gate.groupLeft(groupId);
     if (outcome.rereads && (outcome != ManageOutcome.done || rereadsWhenDone)) {
       await reread(groupId);
     }

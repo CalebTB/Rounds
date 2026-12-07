@@ -31,7 +31,7 @@ final savedPlansProvider = FutureProvider.autoDispose
       final store = ref.watch(savedPlansStoreProvider);
       try {
         final saved = await store
-            .read(key.personId)
+            .read(key.personId, key.groupId)
             .timeout(LoadingTiming.giveUpAfter);
         return saved?.groupId == key.groupId ? saved : null;
       } catch (_) {

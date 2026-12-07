@@ -202,6 +202,12 @@ abstract class AppLocalizations {
   /// **'Money'**
   String get tabMoney;
 
+  /// The fifth tab's label, and the Settings tab's large title (Sprint 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tabSettings;
+
   /// An amount of whole dollars, with no cents: "$18" (MvpMoney's rows and totals). Read through MoneyWords.amount, never on its own.
   ///
   /// In en, this message translates to:
