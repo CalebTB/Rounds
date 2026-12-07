@@ -10,3 +10,4 @@ analyzer:
     # delegates Flutter moved into material_ui and cupertino_ui. The app
     # lists the new ones itself in lib/app.dart.
     - lib/l10n/generated/**
+    - web/**
