@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 186, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 187, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -1155,6 +1155,7 @@ v3's job in the roadmap is "it plans for you": Rounds uses a group's history, sh
 | 30 | Themes | 3.2 · Rounds+ | Sprint 29 |
 | 31 | Calendar-aware polls | 3.3 · It plans for you | Its screens |
 | 32 | Who's free tonight | 3.3 · It plans for you | Its screens |
+| 38 | Event templates (added Dec 6) | 3.3 · It plans for you | Its screens. The parked Motion 17 is the starting point |
 | 33 | Home-screen widgets | 3.4 · Lives where you are | The Swift setup |
 | 34 | Live Activities on event day | 3.4 · Lives where you are | Sprint 33, and carpools from Sprint 24 |
 | 35 | Share into Rounds | 3.4 · Lives where you are | Sprint 33 |
@@ -1536,6 +1537,39 @@ Many costs over several days, and one number each at the end.
 **Yours to decide**
 
 - Whether trips come last. They are the biggest part of v3, so I put them after the releases that are quicker to ship.
+
+### Sprint 38 · Event templates
+
+Start an event from a template, so a game night or a dinner comes with its usual details. Caleb moved it into v3 on Dec 6, from the parked Motion 17. It is numbered after the others because it was added later, and it is built with release 3.3.
+
+**Needs first:** its screens drawn and approved. Motion 17 · Template picker is the starting point, redrawn on v2's New event.
+
+**Screens:** not drawn. "What are we planning?" as the first step of New event, and the details step with the template carried in.
+
+**Builds**
+
+- New event opens on "What are we planning?": a short list of templates, and Start from scratch.
+- A template fills in the event's name and what it comes with, such as a bring list or a cost per person. Everything it fills in can be changed.
+- The templates are Rounds' own, a short fixed list that ships in the app.
+- "Who's it for" and the rest of the form stay as v2 built them.
+
+**Tables:** no new ones.
+
+**Motions:** Motion 17 · Template picker, redrawn with its set.
+
+**Not yet:** saving your own event as a template, and templates shared between groups. A tradition already repeats a past event (Sprint 19).
+
+**Done when**
+
+- Picking a template and tapping Continue opens the details with its name and extras filled in.
+- Start from scratch opens the form as it is today.
+- A filled-in detail that is changed stays changed, and the event is made with it.
+- With Reduce Motion on, the step changes with the fast crossfade.
+
+**Yours to decide**
+
+- Which templates ship. I assumed a short list such as dinner, game night, movie night and a birthday.
+- Whether the picker is a step before the form or a row on it. I assumed a step, as Motion 17 draws it.
 
 ## How every sprint runs
 

@@ -96,7 +96,7 @@ From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
 - **The launch's decisions 17 to 21:** one circle opening for both motions; Home's cascade keeping Motion 23's order (the board's tab bar comes two staggers earlier); the steady spin with no curve token; `easeSettle` for the boards' ease-out; the minute on the app clock.
-- **`MotionReturn.dc.html`:** the Motion 2 code is gone, so the board and its row in `design/INDEX.md` can be retired on the canvas.
+- **Motion 2's board is retired** (Caleb, Dec 6): it is off the canvas, and its file and its rows in `design/INDEX.md` are gone.
 
 - **Decisions 1 to 8** were made while building, each to keep or change. The ones most worth a look:
   - 2: the switch shows at once, with no cross-fade;

@@ -1284,15 +1284,6 @@
    "note": "Sprint 13 built it. Sprint 14 rebuilds the opening: the mark spins while the app loads, then connects."
   },
   {
-   "number": 2,
-   "title": "Launch → Home (replaced by Motion 25)",
-   "file": "design/motion/MotionReturn.dc.html",
-   "sprints": [
-    13
-   ],
-   "note": "Replaced by Motion 25 on Dec 5 and not built any more. The board stays until the code that points at it is removed."
-  },
-  {
    "number": 3,
    "title": "Curves, timing + loader",
    "file": "design/motion/MotionSystem.dc.html",
