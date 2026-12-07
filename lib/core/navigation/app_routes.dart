@@ -74,6 +74,11 @@ abstract final class AppRoutes {
   /// back arrow returns to Pay links.
   static const joinAfterProfile = '$payLinksAfterProfile/$joinSegment';
 
+  /// Start or join another group (Sprint 16), risen over the tabs from the
+  /// bottom of the group selector, with a way back. You land in the new
+  /// group.
+  static const groupAdd = '/group-add';
+
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1), with back to Crew.
   static const crewInvite = '$crew/$inviteSegment';
