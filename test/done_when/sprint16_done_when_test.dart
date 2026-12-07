@@ -35,7 +35,6 @@ import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/invite_code_text.dart';
 import 'package:rounds/features/event/event_screen.dart';
-import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/groups/selector/group_selector_menu.dart';
 import 'package:rounds/features/groups/selector/group_selector_pill.dart';
 import 'package:rounds/features/groups/selector/group_selector_row.dart';
