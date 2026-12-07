@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 179, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 184, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -716,14 +716,14 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | --- | --- | --- | --- |
 | 16 | Multiple groups | Set 1 | Yes. The screens are approved |
 | 17 | One-off events and guests | Set 2 | Yes. The screens are approved |
-| 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
+| 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Yes. The website preview is the basis, and its decisions were made on Dec 6 |
 | 19 | Traditions | Set 3 | Yes. The screens are approved |
 | 20 | Rotation and fairness | Set 4 | Yes. The screens are approved |
 | 21 | Money in the event | Set 5 | Yes. The screens are approved |
 | 22 | Nudges | Set 6 | Yes. The screens are approved |
 | 23 | Birthday autopilot | Set 7 | Yes. The screens are approved |
 | 24 | Supporting tools: carpools and circles | Set 8 | Yes. The screens are approved |
-| 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
+| 25 | The v2 release | The dark pass for every v2 screen, the report email and the release | After 16 to 24 |
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
 **Motions for v2, as of Dec 6.** Version 1's motions already cover sheets, pushes, tile picks, claiming, mark as paid, switches and toasts. Nine moments are new to v2, all approved by Caleb on Dec 6, and they are on the canvas's Motion page under "v2 moments":
@@ -738,7 +738,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 
 Each sprint's Motions line below names its motion. Sprints 18 and 24 have none new: version 1's motions cover them.
 
-**Carried over from version 1,** to fit in along the way: the longer invite code (8 characters, once the Join board is redrawn) and an email to you when someone files a report. Anything friends ask for after the App Store release is added here.
+**Carried over from version 1,** placed on Dec 6: the longer invite code (8 characters) is in Sprint 16, and the email to you when someone files a report is in Sprint 25. Anything friends ask for after the App Store release is added here.
 
 Two things hold for every entry below. The tables are proposals: the migration decides the columns, every new table gets its access rules and tests in that migration, and the spec is updated with what is built. And a line under "Yours to decide" is a call I assumed an answer to, so the build can be planned; change any of them.
 
@@ -763,6 +763,7 @@ One person in several groups, moved between with the group selector. Every later
 - An invite link opened by someone signed in adds the group and keeps the others.
 - Home's saved plans are kept per group, so the selector opens offline with what was last saved.
 - The calendar feed stays one link and carries every group's events.
+- New invite codes are 8 characters, up from 6, and show as two groups of four. A code sent before the change works until it expires. The Join field is one text field, so no board is redrawn.
 
 **Tables:** no new ones. `memberships` gains a muted switch, and `notifications` gains its group.
 
@@ -780,6 +781,7 @@ One person in several groups, moved between with the group selector. Every later
 - An invite link for a second group adds it, and the first is still there.
 - Leaving one group leaves the others untouched.
 - The access tests prove a member of one group reads nothing from a group they aren't in.
+- A new invite code is 8 characters, and a 6-character code sent earlier still joins until it expires.
 
 ### Sprint 17 · One-off events and guests
 
@@ -824,12 +826,13 @@ Host an event for people outside the group. Guests answer on the web with a name
 **Yours to decide**
 
 - Decided Dec 6: a guest's name isn't checked. Two guests can type the same one, and the host can remove a wrong one.
+- Decided Dec 6: an event's link code is 8 characters, the same length as the new invite code.
 
 ### Sprint 18 · The website: make an event from roundsapp.net
 
 Make an event and invite friends without the app. It makes the same one-off as Sprint 17 and shares its link and guest pages.
 
-**Needs first:** Sprint 17's tables for one-offs and guests, and your review of the website preview and the open decisions below.
+**Needs first:** Sprint 17's tables for one-offs and guests. The decisions below were made on Dec 6, apart from the motion, which is assumed.
 
 **Screens:** the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview, made on Dec 6 and chosen that day as the basis. It has the home page, Create an event, the host's page, the guest invite and Your events, in light and dark, from phone to computer width. Its hand-off is in the project as `website/rounds-website-handoff-2026-12-06.md`.
 
@@ -842,6 +845,7 @@ Make an event and invite friends without the app. It makes the same one-off as S
 - The guest invite page is the same page Sprint 17 builds, so it is built once.
 - The home page's button leads to Create an event, and its App Store button goes live.
 - Turnstile on creating and on a guest's answer, and limits on how many events one account and one network address can make.
+- Three changes from the preview: the headlines use the app's type, the end time comes off the form, and the event's code is 8 characters.
 
 **Tables:** no new ones.
 
@@ -859,10 +863,10 @@ Make an event and invite friends without the app. It makes the same one-off as S
 **Yours to decide**
 
 - Decided Dec 6: a host on the web needs an account, so the event has an owner to open it in the app later.
-- The preview's home page sets its headlines in Bricolage Grotesque. The design system keeps that face for the wordmark only. Keep it on the website, or use the app's type?
-- The web form has a start and an end time. An event in the app has a start time only. Drop the end time on the web, or add one to the app?
-- Codes on the web are 10 characters. The app's invite codes are 6, with 8 planned. I assumed the event link keeps 10, since nobody types it.
-- Motion: the hero replays each time you come back to the home page, and confetti shows in three places. Keep both?
+- Decided Dec 6: the website uses the app's type. Bricolage Grotesque stays for the wordmark only.
+- Decided Dec 6: an event has a start time only, on the web as in the app.
+- Decided Dec 6: the event's code is 8 characters, the same as the new invite code, not the preview's 10.
+- Motion, still open: in the preview the hero replays each time you come back to the home page, and confetti shows in three places. I assumed the hero plays once a visit and confetti shows once, when the link is made.
 
 ### Sprint 19 · Traditions
 
@@ -937,7 +941,10 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Yours to decide**
 
-- Decided Dec 6: only the group's owner and the person whose turn it is can skip or swap a turn, and only the owner can change the order. I assumed anyone making a repeating event can turn Hosts take turns on, that the order starts as everyone in the group, and that the card for the next host shows as soon as the last night is over.
+- Decided Dec 6: only the group's owner and the person whose turn it is can skip or swap a turn, and only the owner can change the order.
+- Decided Dec 6: anyone making a repeating event can turn Hosts take turns on, and the order starts as everyone in the group.
+- Decided Dec 6: whoever's round it is names the night and sets the place, from a card on Home that shows as soon as the last night is over.
+- Decided Dec 6: after hosting, a person goes to the bottom of the order, and someone can sit out of the order without leaving the group.
 
 ### Sprint 21 · Money in the event
 
@@ -1012,7 +1019,7 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 
 Everything here is hidden from the birthday person until the day.
 
-**Needs first:** nothing. Set 7 was approved on Dec 6.
+**Needs first:** nothing. Set 7 was approved on Dec 6. The card's tilt, its confetti and the display text style were added to the design system that day, and the app's theme picks them up in this sprint.
 
 **Screens:** set 7, Final. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page. Motion 27, the birthday person opening the card, was approved on Dec 6.
 
@@ -1047,7 +1054,7 @@ Everything here is hidden from the birthday person until the day.
 
 Two small tools. The roadmap's other two, polls and the bring list, shipped in version 1.
 
-**Needs first:** nothing. Set 8 was approved on Dec 6.
+**Needs first:** nothing. Set 8 was approved on Dec 6, and the round circle mark was added to the design system that day.
 
 **Screens:** set 8, Final. The Rides row on the event, who's riding with whom, and offering a ride; circles on the Crew tab, one circle, making one, Who's it for with the group's circles, and New event for a circle.
 
@@ -1073,6 +1080,46 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 **Yours to decide**
 
 - Decided Dec 6: circles stay in v2, and an event for a circle is hidden from the rest of the group.
+
+### Sprint 25 · The v2 release
+
+Every v2 screen checked in dark, the last piece carried over from version 1, and v2 sent to the App Store as one release.
+
+**Needs first:** Sprints 16 to 24 merged into `dev` with their phone steps passed, and your approval of the dark boards on the canvas's V2 · Dark page.
+
+**Screens:** every v2 app screen, in dark: 71 boards on the canvas's V2 · Dark page, made on Dec 6 from the approved light boards.
+
+**Builds**
+
+- Each v2 screen is walked against its dark board, set by set, and fixed where it differs. The dark theme itself was built in Sprint 14, so this is a check and not new theme work.
+- The new tints get the same contrast test as the rest: the birthday card's notes and confetti, the cost and share amounts, and the group selector.
+- The guest's web pages follow the browser's light or dark setting, as the website does.
+- An email to you when someone files a report, sent by the server through the same mail service as sign-in.
+- Each migration from Sprints 16 to 24 is checked against the version 1 app before it goes live. Where one would break version 1, the minimum version is raised so those phones show Update required.
+- The store listing for v2: new screenshots, the What's New text, and the privacy answers checked again for guests and the website.
+- The release itself: `/ship-check` and `/rls-audit`, then one pull request from `dev` into `main`. You ask for it and you merge it. The migrations go to the live project with a dry run first, and that step is yours.
+
+**Tables:** no new ones.
+
+**Motions:** none new. Every v2 motion is watched once with Reduce Motion on.
+
+**Not yet:** Android, which comes after v2, and everything in v3.
+
+**Done when**
+
+- Every v2 screen in the design index has been walked in dark on an iPhone.
+- Switching the phone between light and dark on a v2 screen changes it at once, with nothing left behind.
+- The contrast test covers the new tints and passes.
+- Every v2 motion has been watched in light, in dark and with Reduce Motion on.
+- A report filed from a test account reaches your inbox.
+- A phone still on version 1 either works against the new database or shows Update required.
+- `/ship-check` is clean and the full access audit finds no must-fix.
+- The pull request from `dev` into `main` is merged by you, and the build is with App Review.
+
+**Yours to decide**
+
+- I assumed the report email goes to your contact address and says what kind of thing was reported and in which group, without quoting it.
+- I assumed v2 goes out as version 2.0.
 
 ## v3 · After v2 and Android
 
