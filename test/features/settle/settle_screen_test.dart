@@ -14,6 +14,7 @@ import 'package:rounds/features/money/money_repository.dart';
 import 'package:rounds/features/money/pay_links.dart';
 import 'package:rounds/features/settle/settle_skeleton.dart';
 
+import '../../support/fake_money_repository.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_link_opener.dart';
@@ -273,7 +274,7 @@ void main() {
   ) async {
     final money = await openSettle(tester);
     // Jordan marks it on their phone; the change is heard live.
-    await money.markPaid(jordan.id, BalanceSide.youOwe);
+    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
     money.emitChange();
     await tester.pumpAndSettle();
 

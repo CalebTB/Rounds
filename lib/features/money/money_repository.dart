@@ -10,19 +10,21 @@ export 'money_failure.dart';
 /// knows `expenses`, `expense_shares`, the pay-link columns and the money
 /// server functions.
 ///
-/// The access rules do the hiding: a person reads only their group's
-/// costs, and loses them when they leave.
+/// The access rules do the hiding: a person reads only their groups'
+/// costs, and loses them when they leave. Balances, settling up and nudges
+/// are per group (Sprint 16): each takes the selected group's id, and a
+/// group the caller isn't in throws notMember.
 ///
 /// Every method throws a `MoneyFailure` when it doesn't work, told apart by
 /// the server's SQLSTATE alone; no answer at all is `offline`.
 abstract interface class MoneyRepository {
-  /// The Money tab and Home's Balances: every balance and the costs the
-  /// signed-in person is in.
-  Future<MoneyOverview> overview();
+  /// The Money tab and Home's Balances: every balance in [groupId] and the
+  /// group's costs the signed-in person is in.
+  Future<MoneyOverview> overview(String groupId);
 
   /// The unpaid shares between the signed-in person and [personId], both
-  /// ways, newest cost first: Settle up and Owed to you.
-  Future<List<BalanceItem>> balanceItems(String personId);
+  /// ways, in [groupId], newest cost first: Settle up and Owed to you.
+  Future<List<BalanceItem>> balanceItems(String personId, String groupId);
 
   /// One cost, with everyone's share.
   ///
@@ -63,22 +65,24 @@ abstract interface class MoneyRepository {
   Future<void> deleteExpense(String expenseId);
 
   /// Marks paid every unpaid share on [side] between the signed-in person
-  /// and [personId], across every event. The other person is told.
+  /// and [personId], across every event in [groupId]. The other person is
+  /// told.
   ///
   /// Throws nothingToMark when nothing is unpaid on that side.
-  Future<PaidMark> markPaid(String personId, BalanceSide side);
+  Future<PaidMark> markPaid(String personId, BalanceSide side, String groupId);
 
   /// Puts back exactly the shares [mark] marked, and takes back its bell
-  /// row. Nothing more is sent.
+  /// row, in the group it was marked in. Nothing more is sent.
   ///
   /// Throws nothingToMark when they changed since.
   Future<void> undoPaid(PaidMark mark);
 
-  /// Nudges [personId] about what they owe the signed-in person: one push,
-  /// once in 24 hours (`Balance.nudgedAt` says when the last went).
+  /// Nudges [personId] about what they owe the signed-in person in
+  /// [groupId]: one push, once in 24 hours (`Balance.nudgedAt` says when
+  /// the last went).
   ///
   /// Throws nudgeTooSoon or nothingToNudge.
-  Future<void> nudge(String personId);
+  Future<void> nudge(String personId, String groupId);
 
   /// [personId]'s pay links: the signed-in person's own, or a group-mate's.
   Future<PayLinks> payLinks(String personId);
@@ -91,7 +95,9 @@ abstract interface class MoneyRepository {
   Future<PayLinks> setPayLinks(PayLinks links);
 
   /// Fires when a cost or a share the caller can see may have changed, and
-  /// each time it joins. A change carries nothing: read again. It never
+  /// each time it joins. A change carries nothing: read again. Costs carry
+  /// no group column, so it hears every group the caller is in; another
+  /// group's change only reads this one again. It never
   /// fails. Listen inside `WhileShown`.
   Stream<void> changes();
 }

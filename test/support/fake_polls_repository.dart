@@ -31,23 +31,31 @@ class FakePollsRepository implements PollsRepository {
   Completer<void>? voteHold;
 
   /// What was asked, in order.
-  final created = <({PollDraft draft, String zoneName, String eventId})>[];
+  final created =
+      <({PollDraft draft, String groupId, String zoneName, String eventId})>[];
   final voted = <({String optionId, bool available})>[];
   final picked = <({String eventId, String optionId})>[];
 
   @override
   Future<String> createPoll(
     PollDraft draft, {
+    required String groupId,
     required String zoneName,
     required String eventId,
   }) async {
-    created.add((draft: draft, zoneName: zoneName, eventId: eventId));
+    created.add((
+      draft: draft,
+      groupId: groupId,
+      zoneName: zoneName,
+      eventId: eventId,
+    ));
     await hold?.future;
     final failure = createFailure;
     if (failure != null) throw failure;
     final me = _me();
-    final groupId = events.groupOf(me);
-    if (groupId == null) throw const EventsFailure(EventsProblem.notAMember);
+    if (!events.isMember(me, groupId)) {
+      throw const EventsFailure(EventsProblem.notAMember);
+    }
     final made = events.eventWith(eventId);
     if (made != null) {
       if (made.creatorId == me && made.groupId == groupId) return eventId;

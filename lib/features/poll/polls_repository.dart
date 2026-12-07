@@ -8,7 +8,7 @@ import 'poll_draft.dart';
 ///
 /// Signed out, every method throws notFound (`EventsFailure`).
 abstract interface class PollsRepository {
-  /// Makes the poll in the caller's group, an event with the caller as its
+  /// Makes the poll in [groupId], the selected group, an event with the caller as its
   /// host and no day yet, offering [draft]'s days. The server joins each day with
   /// the draft's time in [zoneName] (the phone's IANA zone)
   /// to store an exact moment, and marks the host Can on every day
@@ -18,12 +18,13 @@ abstract interface class PollsRepository {
   /// takes it: sent again after a send that seemed to fail, it names the
   /// same poll.
   ///
-  /// Throws an [EventsFailure]: notAMember (no group), refused (a name
+  /// Throws an [EventsFailure]: notAMember (not in [groupId]), refused (a name
   /// empty or too long, too few or too many days, a day twice, no zone, a
   /// text too long), dayPassed (a day already over in [zoneName]),
   /// idTaken, notFound (signed out) or unreachable.
   Future<String> createPoll(
     PollDraft draft, {
+    required String groupId,
     required String zoneName,
     required String eventId,
   });

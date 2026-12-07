@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
+import '../../core/setup/setup_gate.dart';
 import '../money/money_providers.dart';
 import 'inbox_item.dart';
 import 'inbox_providers.dart';
@@ -111,9 +112,12 @@ class InboxController extends Notifier<InboxState> {
       for (final item in items)
         if (item.asks == InboxAsk.pay) ?item.actorId,
     };
-    if (payees.isEmpty) return const {};
+    final groupId = ref.read(currentGroupIdProvider);
+    if (payees.isEmpty || groupId == null) return const {};
     try {
-      final overview = await ref.read(moneyRepositoryProvider).overview();
+      final overview = await ref
+          .read(moneyRepositoryProvider)
+          .overview(groupId);
       return {
         for (final balance in overview.balances)
           if (balance.youOweCents > 0 && payees.contains(balance.personId))

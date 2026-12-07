@@ -10,6 +10,7 @@ import 'package:rounds/features/poll/supabase_polls_repository.dart';
 
 import '../../support/fake_postgrest.dart';
 
+const usuals = '5c1d3b9f-7e2a-4f9b-8d0c-3e8f6a0b2c5d';
 const poll = '4b0c2a8e-6f1d-4e8a-9c3b-2d7e5f9a1b6c';
 const saturday = '7e3f1c2d-8a9b-4c5d-a6e7-f8091a2b3c4d';
 
@@ -35,11 +36,12 @@ void main() {
   );
 
   group('createPoll', () {
-    test('calls create_poll with the days in order, the time, the zone and '
-        'the id the phone picked', () async {
+    test('calls create_poll with the group, the days in order, the time, the '
+        'zone and the id the phone picked: all nine keys', () async {
       server.answer = (_) => (status: 200, body: poll);
       final id = await polls.createPoll(
         draft,
+        groupId: usuals,
         zoneName: 'America/Chicago',
         eventId: poll,
       );
@@ -49,6 +51,7 @@ void main() {
       expect(request.method, 'POST');
       expect(request.target, 'rpc/create_poll');
       expect(request.body, {
+        'target_group_id': usuals,
         'poll_event_id': poll,
         'poll_title': 'Game night',
         'poll_days': ['2026-12-04', '2026-12-11'],
@@ -64,12 +67,28 @@ void main() {
       server.answer = (_) => (status: 200, body: poll);
       await polls.createPoll(
         PollDraft(title: 'Brunch', days: draft.days),
+        groupId: usuals,
         zoneName: 'UTC',
         eventId: poll,
       );
       expect(
         (server.seen.single.body! as Map<String, Object?>)['poll_time'],
         isNull,
+      );
+      expect(
+        (server.seen.single.body! as Map<String, Object?>).keys,
+        unorderedEquals([
+          'target_group_id',
+          'poll_event_id',
+          'poll_title',
+          'poll_days',
+          'poll_time',
+          'poll_time_zone',
+          'poll_place_name',
+          'poll_address',
+          'poll_note',
+        ]),
+        reason: 'every key, nulls too, or the call is ambiguous with v1',
       );
     });
 
@@ -84,7 +103,12 @@ void main() {
       test('$code is ${problem.name}', () async {
         server.answer = (_) => postgrestError(code, message: 'poll_max_days');
         await expectLater(
-          polls.createPoll(draft, zoneName: 'UTC', eventId: poll),
+          polls.createPoll(
+            draft,
+            groupId: usuals,
+            zoneName: 'UTC',
+            eventId: poll,
+          ),
           failsWith(problem),
         );
       });
@@ -93,7 +117,12 @@ void main() {
     test('no connection is the server not reached', () async {
       await server.goOffline();
       await expectLater(
-        polls.createPoll(draft, zoneName: 'UTC', eventId: poll),
+        polls.createPoll(
+          draft,
+          groupId: usuals,
+          zoneName: 'UTC',
+          eventId: poll,
+        ),
         failsWith(EventsProblem.unreachable),
       );
     });
