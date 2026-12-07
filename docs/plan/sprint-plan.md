@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 174, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 175, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -1275,7 +1275,7 @@ A poll to find a date shows who is free, without anyone typing it in.
 
 **Needs first:** its screens drawn and approved.
 
-**Screens:** not drawn. The poll with how many are free under each date; the switch in Settings that lets Rounds use your calendar; the phone's own permission prompt.
+**Screens:** a first look was drawn on Dec 6 on the canvas's V3 page, to see what it could look like. It is not approved. The poll with how many are free under each date; the switch in Settings that lets Rounds use your calendar; the phone's own permission prompt. The first look adds two things for you to judge: an offer card on the first poll you open, and a calendar's answer standing in for someone who hasn't answered yet.
 
 **Builds**
 
