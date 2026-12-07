@@ -17,7 +17,9 @@ import 'supabase_money_changes.dart';
 /// `update_expense`, `delete_expense`, `mark_paid`, `undo_mark_paid`,
 /// `send_balance_nudge`, `set_pay_links`, and the reads `money_balances`,
 /// `balance_items`, `money_activity` and `expense_people`, which name people
-/// who have since left). Changes are heard through Realtime
+/// who have since left). The balance and settle-up functions are Sprint
+/// 16's per-group overloads, always sent `target_group_id`; the group-less
+/// ones are never called. Changes are heard through Realtime
 /// (`SupabaseMoneyChanges`).
 ///
 /// Every error is read by its SQLSTATE alone (`moneyFailureKindForCode`);
@@ -36,10 +38,11 @@ class SupabaseMoneyRepository implements MoneyRepository {
   static const _shareColumns = 'user_id, amount_cents, paid_at, marked_by';
 
   @override
-  Future<MoneyOverview> overview() => _call(() async {
+  Future<MoneyOverview> overview(String groupId) => _call(() async {
+    final group = {'target_group_id': groupId};
     final (balances, activity) = await _both(
-      _client.rpc<List<dynamic>>('money_balances'),
-      _client.rpc<List<dynamic>>('money_activity'),
+      _client.rpc<List<dynamic>>('money_balances', params: group),
+      _client.rpc<List<dynamic>>('money_activity', params: group),
     );
     final items = [for (final row in activity) activityFromRow(_map(row))]
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
@@ -50,14 +53,15 @@ class SupabaseMoneyRepository implements MoneyRepository {
   });
 
   @override
-  Future<List<BalanceItem>> balanceItems(String personId) => _call(() async {
-    final rows = await _client.rpc<List<dynamic>>(
-      'balance_items',
-      params: {'person_id': personId},
-    );
-    return [for (final row in rows) balanceItemFromRow(_map(row))]
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-  });
+  Future<List<BalanceItem>> balanceItems(String personId, String groupId) =>
+      _call(() async {
+        final rows = await _client.rpc<List<dynamic>>(
+          'balance_items',
+          params: {'person_id': personId, 'target_group_id': groupId},
+        );
+        return [for (final row in rows) balanceItemFromRow(_map(row))]
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      });
 
   @override
   Future<Expense> expense(String expenseId) => _call(() async {
@@ -148,14 +152,21 @@ class SupabaseMoneyRepository implements MoneyRepository {
   );
 
   @override
-  Future<PaidMark> markPaid(String personId, BalanceSide side) =>
-      _call(() async {
-        final answer = await _client.rpc<Map<String, dynamic>>(
-          'mark_paid',
-          params: {'person_id': personId, 'direction': side.wire},
-        );
-        return PaidMark.fromJson(answer);
-      });
+  Future<PaidMark> markPaid(
+    String personId,
+    BalanceSide side,
+    String groupId,
+  ) => _call(() async {
+    final answer = await _client.rpc<Map<String, dynamic>>(
+      'mark_paid',
+      params: {
+        'person_id': personId,
+        'direction': side.wire,
+        'target_group_id': groupId,
+      },
+    );
+    return PaidMark.fromJson(answer, groupId);
+  });
 
   @override
   Future<void> undoPaid(PaidMark mark) => _call(
@@ -165,15 +176,16 @@ class SupabaseMoneyRepository implements MoneyRepository {
         'person_id': mark.personId,
         'direction': mark.side.wire,
         'paid_at': mark.paidAt.toIso8601String(),
+        'target_group_id': mark.groupId,
       },
     ),
   );
 
   @override
-  Future<void> nudge(String personId) => _call(
+  Future<void> nudge(String personId, String groupId) => _call(
     () => _client.rpc<void>(
       'send_balance_nudge',
-      params: {'person_id': personId},
+      params: {'person_id': personId, 'target_group_id': groupId},
     ),
   );
 

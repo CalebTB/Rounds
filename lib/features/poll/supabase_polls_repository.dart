@@ -17,6 +17,7 @@ class SupabasePollsRepository implements PollsRepository {
   @override
   Future<String> createPoll(
     PollDraft draft, {
+    required String groupId,
     required String zoneName,
     required String eventId,
   }) {
@@ -24,7 +25,10 @@ class SupabasePollsRepository implements PollsRepository {
     return _call(
       () => _client.rpc<String>(
         'create_poll',
+        // All nine keys, nulls too: with fewer, Sprint 16's overload and
+        // v1's group-less one can't be told apart.
         params: {
+          'target_group_id': groupId,
           'poll_event_id': eventId,
           'poll_title': draft.title,
           'poll_days': [for (final day in draft.days) day.isoDate],

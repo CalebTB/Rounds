@@ -11,6 +11,7 @@ import 'package:rounds/features/expense/expense_screen.dart';
 import 'package:rounds/features/money/balance_side.dart';
 import 'package:rounds/features/money/money_failure.dart';
 
+import '../../support/fake_money_repository.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_online_status.dart';
@@ -312,7 +313,7 @@ void main() {
         'pizza',
         seed: (money) => seedPizza(money, anyPaid: false),
       );
-      await money.markPaid(alex.id, BalanceSide.owedToYou);
+      await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
       money.emitChange();
       await tester.pumpAndSettle();
       expect(

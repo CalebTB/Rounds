@@ -26,9 +26,9 @@ class HeldMoney extends FakeMoneyRepository {
   Completer<void>? readHold;
 
   @override
-  Future<MoneyOverview> overview() async {
+  Future<MoneyOverview> overview(String groupId) async {
     await readHold?.future;
-    return super.overview();
+    return super.overview(groupId);
   }
 
   @override

@@ -24,9 +24,11 @@ import '../poll/polls_repository.dart';
 class PollForm extends ChangeNotifier {
   PollForm({
     required PollsRepository polls,
+    required String? Function() groupId,
     required Future<String?> Function() zoneName,
     required IdMaker ids,
   }) : _polls = polls,
+       _groupId = groupId,
        _zoneName = zoneName,
        _ids = ids,
        _newEventId = ids.newId() {
@@ -36,6 +38,9 @@ class PollForm extends ChangeNotifier {
   }
 
   final PollsRepository _polls;
+
+  /// The selected group's id when the poll is sent: the poll goes to it.
+  final String? Function() _groupId;
 
   /// The phone's zone's name when the poll is sent: the server joins each
   /// day and the time in it, so every phone reads the same moment.
@@ -151,12 +156,18 @@ class PollForm extends ChangeNotifier {
   Future<String> _send(PollDraft sending) async {
     // A poll can't be sent without its zone (the server refuses one with
     // none): a phone that can't name it can't get the poll through.
+    final groupId = _groupId();
+    if (groupId == null) throw const EventsFailure(EventsProblem.notAMember);
     final zoneName = await _zoneName();
     if (zoneName == null) {
       throw const EventsFailure(EventsProblem.unreachable);
     }
-    Future<String> create() =>
-        _polls.createPoll(sending, zoneName: zoneName, eventId: _newEventId);
+    Future<String> create() => _polls.createPoll(
+      sending,
+      groupId: groupId,
+      zoneName: zoneName,
+      eventId: _newEventId,
+    );
     try {
       return await create();
     } on EventsFailure catch (failure) {

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/setup/setup_gate.dart';
 import '../../core/state/no_retry.dart';
 import 'balance.dart';
 import 'expense.dart';
@@ -13,21 +14,37 @@ final moneyRepositoryProvider = Provider<MoneyRepository>(
   (ref) => SupabaseMoneyRepository(Supabase.instance.client),
 );
 
+/// The selected group's id for a money call (`currentGroupIdProvider`),
+/// read with [ref.watch] so a switch reads again. Throws notMember while
+/// the signed-in person is in no group.
+String moneyGroupId(Ref ref) =>
+    ref.watch(currentGroupIdProvider) ??
+    (throw const MoneyFailure(MoneyFailureKind.notMember));
+
+/// The selected group's id at this moment, for a write: a Mark as paid or
+/// a nudge goes to the group showing when it was tapped. Throws notMember
+/// while the signed-in person is in no group.
+String moneyGroupIdNow(Ref ref) =>
+    ref.read(currentGroupIdProvider) ??
+    (throw const MoneyFailure(MoneyFailureKind.notMember));
+
 /// The Money tab and Home's Balances, and a member's balance with you
-/// (`MoneyOverview.balanceWith`). Read again by invalidating it: after a
-/// cost is added, changed or deleted, a share is marked paid or put back,
-/// or a change is heard.
+/// (`MoneyOverview.balanceWith`), in the selected group. Read again by
+/// invalidating it: after a cost is added, changed or deleted, a share is
+/// marked paid or put back, or a change is heard; and when another group
+/// is selected.
 final moneyOverviewProvider = FutureProvider.autoDispose<MoneyOverview>(
-  (ref) => ref.watch(moneyRepositoryProvider).overview(),
+  (ref) => ref.watch(moneyRepositoryProvider).overview(moneyGroupId(ref)),
   retry: noAutomaticRetry,
 );
 
 /// The unpaid shares between the signed-in person and one other, by their
-/// id: Settle up and Owed to you.
+/// id, in the selected group: Settle up and Owed to you.
 final balanceItemsProvider = FutureProvider.autoDispose
     .family<List<BalanceItem>, String>(
-      (ref, personId) =>
-          ref.watch(moneyRepositoryProvider).balanceItems(personId),
+      (ref, personId) => ref
+          .watch(moneyRepositoryProvider)
+          .balanceItems(personId, moneyGroupId(ref)),
       retry: noAutomaticRetry,
     );
 
