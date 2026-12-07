@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 149, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 159, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -710,7 +710,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 - Sprint branches are cut from `dev` and merge into `dev`. `main` is the release branch: a merge into it is a new build for users.
 - v2 reaches `main` in one pull request from `dev`, once every sprint below has passed its phone steps.
 - A fix for the live app doesn't wait for v2. It goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`.
-- Each sprint's entry is below, written on Dec 6 ahead of its screens. Set 8 isn't drawn yet, so its Screens line is the planned one, and each entry is checked again when its set is Final in the V2 Screen Plan.
+- Each sprint's entry is below, written on Dec 6 ahead of its screens. Every set is drawn now. Each entry is checked again when its set is Final in the V2 Screen Plan.
 
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
@@ -721,8 +721,8 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | 20 | Rotation and fairness | Set 4 | Yes. The screens are approved |
 | 21 | Money in the event | Set 5 | Yes. The screens are approved |
 | 22 | Nudges | Set 6 | Yes. The screens are approved |
-| 23 | Birthday autopilot | Set 7 | Drawn, waiting on approval |
-| 24 | Supporting tools: carpools and circles | Set 8 | Not drawn |
+| 23 | Birthday autopilot | Set 7 | Yes. The screens are approved |
+| 24 | Supporting tools: carpools and circles | Set 8 | Drawn, waiting on approval |
 | 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
@@ -1000,9 +1000,9 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 
 Everything here is hidden from the birthday person until the day.
 
-**Needs first:** set 7 approved. It was drawn on Dec 6 as first drafts.
+**Needs first:** nothing. Set 7 was approved on Dec 6.
 
-**Screens:** set 7, Drawn. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page.
+**Screens:** set 7, Final. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page. Motion 27, the birthday person opening the card, is drawn as a draft for the v2 motion pass.
 
 **Builds**
 
@@ -1010,7 +1010,7 @@ Everything here is hidden from the birthday person until the day.
 - A wishlist on your profile, as link tiles. Friends claim one, and you never see who claimed what.
 - A gift chip-in: one gift, a target and who's in. It is paid through the organiser's pay links, so Rounds still never moves the money.
 - A group card that everyone signs. The birthday person opens it on the day.
-- A birthday plan: one page per birthday that holds the chip-in, the card and the claims.
+- A birthday plan: one page per birthday that holds the chip-in, the card and the claims. Rounds opens it by itself two weeks ahead. The birthday person never sees it: on the day they get the card and nothing else.
 - The hiding is done by the access rules on the server, not by the app leaving things out.
 
 **Tables:** about five new ones, named when they are built: wishlist items, their claims, the birthday plan, the chip-in with who's in, and the card's messages.
@@ -1029,15 +1029,15 @@ Everything here is hidden from the birthday person until the day.
 
 **Yours to decide**
 
-- I assumed one birthday plan per person per group. Someone in two groups would get a plan, a card and a chip-in from each.
+- Decided Dec 6, with set 7: one birthday plan per person per group. Someone in two groups would get a plan, a card and a chip-in from each.
 
 ### Sprint 24 · Supporting tools: carpools and circles
 
 Two small tools. The roadmap's other two, polls and the bring list, shipped in version 1.
 
-**Needs first:** set 8 drawn and approved.
+**Needs first:** set 8 approved. It was drawn on Dec 6 as first drafts.
 
-**Screens:** set 8, not drawn: Carpools; Circles.
+**Screens:** set 8, Drawn. The Rides row on the event, who's riding with whom, and offering a ride; circles on the Crew tab, one circle, making one, Who's it for with the group's circles, and New event for a circle.
 
 **Builds**
 
