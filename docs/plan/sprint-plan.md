@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 127, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 129, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -898,7 +898,7 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Builds**
 
-- A repeating event gains one switch, Hosts take turns, with the order of hosts and who sits out.
+- A repeating event gains one switch, Hosts take turns, with the order of hosts and who sits out. Only the group's owner can change the order (Caleb, Dec 6).
 - Home shows whose round it is for the next one. When it's yours, the card offers Plan it and Skip my turn.
 - Plan it opens this round's draft: the New event form with last time's day and time. The host names the night and sets the place, then sends it to the group.
 - After someone hosts, they go to the bottom of the order.
@@ -919,13 +919,13 @@ An event that comes back every year carries last year with it. This is the "it r
 - After that night is over, Home names the next person in the order.
 - Skip my turn moves to the next person, and the event's page shows the skip.
 - The owner can skip or swap anyone's turn. The person whose turn it is can skip or swap their own.
-- Someone who is neither sees no Skip or Swap, and the access tests prove the server refuses it from them.
+- Someone who is neither sees no Skip or Swap, and the access tests prove the server refuses it from them. The same tests prove only the owner can change the order.
 - Someone who leaves the group drops out of the order, and it closes up.
 - The event's page lists each past night with its own name and who hosted.
 
 **Yours to decide**
 
-- Decided Dec 6: only the group's owner and the person whose turn it is can skip or swap a turn. Still yours to decide: who can turn Hosts take turns on and change the order. I had assumed anyone in the group, but changing the order is a way around the skip and swap rule, so it may need to be the owner only. I also assumed the card for the next host shows as soon as the last night is over.
+- Decided Dec 6: only the group's owner and the person whose turn it is can skip or swap a turn, and only the owner can change the order. I assumed anyone making a repeating event can turn Hosts take turns on, that the order starts as everyone in the group, and that the card for the next host shows as soon as the last night is over.
 
 ### Sprint 21 · Money in the event
 
