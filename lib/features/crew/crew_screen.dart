@@ -17,6 +17,7 @@ import 'crew_list.dart';
 import 'crew_providers.dart';
 import 'crew_skeleton.dart';
 import 'group_left_check.dart';
+import '../groups/selector/group_selector.dart';
 
 /// The Crew tab (MvpCrew, MvpCrewSolo): "Crew" pinned in the top bar with
 /// the Group settings button and your avatar, then the group, the next
@@ -50,6 +51,7 @@ class CrewScreen extends ConsumerWidget {
             ),
           const AccountButton(),
         ],
+        selector: groupSelectorOf(ref),
       ),
       body: groupId == null
           ? const CrewSkeleton()

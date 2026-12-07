@@ -7925,5 +7925,68 @@
   "inviteJoiningFailedMessage": "Check your connection and try again. Your invite is still here.",
   "@inviteJoiningFailedMessage": {
     "description": "The joining place's error state line under inviteJoiningFailedTitle."
+  },
+  "groupSelectorLabel": "{name}. Switch group",
+  "@groupSelectorLabel": {
+    "description": "Group selector pill in the top bar: its screen reader label. Sprint 16.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSelectorMenuLabel": "Switch group",
+  "@groupSelectorMenuLabel": {
+    "description": "Group selector menu: its screen reader label. Sprint 16."
+  },
+  "groupSelectorClose": "Close",
+  "@groupSelectorClose": {
+    "description": "Group selector menu: the screen reader label of the scrim that closes it. Sprint 16."
+  },
+  "groupSelectorYourGroups": "Your groups",
+  "@groupSelectorYourGroups": {
+    "description": "Group selector menu: the heading over the groups. Sprint 16."
+  },
+  "groupSelectorNext": "Next: {title} · {day}",
+  "@groupSelectorNext": {
+    "description": "Group selector menu row: the group's next event and its day. Sprint 16.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSelectorNextNoDay": "Next: {title}",
+  "@groupSelectorNextNoDay": {
+    "description": "Group selector menu row: the group's next event when it has no day yet. Sprint 16.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSelectorNothingPlanned": "Nothing planned",
+  "@groupSelectorNothingPlanned": {
+    "description": "Group selector menu row: the group has no upcoming event. Sprint 16."
+  },
+  "groupSelectorWaiting": "{count, plural, other{{count} waiting on you}}",
+  "@groupSelectorWaiting": {
+    "description": "Group selector menu row: the badge's screen reader label. Sprint 16.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupSelectorYouAreHere": "You are here",
+  "@groupSelectorYouAreHere": {
+    "description": "Group selector menu row: the current group's tick, for the screen reader. Sprint 16."
+  },
+  "groupSelectorStartOrJoin": "Start or join a group",
+  "@groupSelectorStartOrJoin": {
+    "description": "Group selector menu: the button at the bottom. Sprint 16."
   }
 }
