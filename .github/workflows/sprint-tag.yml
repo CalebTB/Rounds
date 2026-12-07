@@ -1,0 +1,63 @@
+name: Tag a sprint
+
+# Caleb runs this from the Actions tab once he has marked a sprint done,
+# after its "Done when" list passed on real phones. It tags the sprint's
+# last commit on `dev` as sprint-<n>. How tags work: docs/RELEASES.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sprint:
+        description: "Sprint number, as the plan writes it: 16, or 15.5"
+        required: true
+        type: string
+      commit:
+        description: "Commit on dev to tag. Leave empty for the newest commit on dev."
+        required: false
+        type: string
+
+permissions:
+  contents: write   # to push the tag
+
+concurrency:
+  group: sprint-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag sprint ${{ inputs.sprint }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Check and tag
+        env:
+          SPRINT: ${{ inputs.sprint }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          fail() { echo "::error title=Sprint not tagged::$1"; exit 1; }
+
+          [[ "$SPRINT" =~ ^[0-9]+(\.[0-9]+)?$ ]] || fail "\"$SPRINT\" isn't a sprint number. Use the plan's number, such as 16 or 15.5."
+          tag="sprint-$SPRINT"
+          git rev-parse -q --verify "refs/tags/$tag" >/dev/null && fail "$tag already exists, on $(git rev-list -n 1 "$tag" | cut -c1-7). A sprint is tagged once."
+
+          sha="$(git rev-parse --verify -q "${COMMIT:-origin/dev}^{commit}")" || fail "Can't find the commit \"$COMMIT\"."
+          git merge-base --is-ancestor "$sha" origin/dev || fail "$(echo "$sha" | cut -c1-7) isn't on dev. Sprint tags go on dev's history."
+
+          note="docs/sprints/sprint-$SPRINT.md"
+          git cat-file -e "$sha:$note" 2>/dev/null || fail "$note isn't in that commit. A sprint ends with its hand-off note (/handoff); merge it into dev first."
+
+          title="$(git show "$sha:$note" | sed -n 's/^# *//p' | head -1)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" "$sha" -m "${title:-Sprint $SPRINT}" -m "Marked done by $GITHUB_ACTOR. Notes: $note"
+          git push origin "refs/tags/$tag"
+
+          {
+            echo "Tagged **$tag** on \`$(echo "$sha" | cut -c1-7)\` (dev)."
+            echo
+            echo "${title:-Sprint $SPRINT}. Notes: \`$note\`"
+          } >> "$GITHUB_STEP_SUMMARY"
