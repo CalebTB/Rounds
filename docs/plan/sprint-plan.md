@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 58, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 125, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -773,7 +773,7 @@ One person in several groups, moved between with the group selector. Every later
 
 Host an event for people outside the group. Guests answer on the web with a name, with no account and no download.
 
-**Needs first:** the guest's two web pages approved (they are Drawn today), and the confirm for removing a guest drawn.
+**Needs first:** your approval of the guest invite page in the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview. Since Dec 6 it is the basis for the guest's web pages, in place of the two boards drawn on Dec 2. The confirm for removing a guest also needs drawing.
 
 **Screens:** set 2. New event with "Who's it for" and its sheet; a one-off picked; inside a one-off, with its Event, Guests, Money and Settings tabs; the host's Guests tab; a group event with guests, and its guest list; the guest RSVP page and the guest event page on the web, at phone and computer width; "You're in" for a guest who gets the app; a one-off that's over; Make it a round.
 
@@ -811,29 +811,31 @@ Host an event for people outside the group. Guests answer on the web with a name
 
 **Yours to decide**
 
-- A guest's name isn't checked, so two guests can type the same one. I assumed that's fine, and the host can remove a wrong one.
+- Decided Dec 6: a guest's name isn't checked. Two guests can type the same one, and the host can remove a wrong one.
 
 ### Sprint 18 · The website: make an event from roundsapp.net
 
 Make an event and invite friends without the app. It makes the same one-off as Sprint 17 and shares its link and guest pages.
 
-**Needs first:** its screens. None are drawn.
+**Needs first:** Sprint 17's tables for one-offs and guests, and your review of the website preview and the open decisions below.
 
-**Screens:** to draw: Make an event on the web; signing in on the web; the host's page, with the link and the answers. Sprint 17's guest pages are reused as they are.
+**Screens:** the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview, made on Dec 6 and chosen that day as the basis. It has the home page, Create an event, the host's page, the guest invite and Your events, in light and dark, from phone to computer width. Its hand-off is in the project as `website/rounds-website-handoff-2026-12-06.md`.
 
 **Builds**
 
-- A page on roundsapp.net to make an event: name, day, time, place and note. It makes a one-off.
-- The host signs in on the web with the same email link and code, or with Apple. The event belongs to their account, so it is in the selector when they open the app.
-- The host's page on the web: the link to share, who has answered, and removing a guest.
-- The home page's button leads to the create page.
-- Turnstile on the create page, and limits on how many events one account and one network address can make.
+- The preview's files move into `web/` on a branch. It has no build step and no libraries.
+- Its one data file changes from the browser's own storage to Supabase: making a one-off, reading it, a guest's answer, and the bring list. Until then an invite opens only in the browser that made the event.
+- The host signs in at "Create and share the link", with the same email link and code, or with Apple. The event belongs to their account, so it is in the selector when they open the app.
+- The invite link is roundsapp.net/e/ and the event's code. It opens the app when the app is installed, and the guest invite page when it isn't.
+- The guest invite page is the same page Sprint 17 builds, so it is built once.
+- The home page's button leads to Create an event, and its App Store button goes live.
+- Turnstile on creating and on a guest's answer, and limits on how many events one account and one network address can make.
 
 **Tables:** no new ones.
 
 **Motions:** none.
 
-**Not yet:** everything else stays in the app: group events, chat, changing the bring list, and money.
+**Not yet:** everything else stays in the app: group events, chat and Secret Santa, which needs accounts for the draw. A guest's share of the cost comes with Sprint 21.
 
 **Done when**
 
@@ -844,7 +846,11 @@ Make an event and invite friends without the app. It makes the same one-off as S
 
 **Yours to decide**
 
-- I assumed a host on the web needs an account. Without one, the event would have no owner to open it in the app later.
+- Decided Dec 6: a host on the web needs an account, so the event has an owner to open it in the app later.
+- The preview's home page sets its headlines in Bricolage Grotesque. The design system keeps that face for the wordmark only. Keep it on the website, or use the app's type?
+- The web form has a start and an end time. An event in the app has a start time only. Drop the end time on the web, or add one to the app?
+- Codes on the web are 10 characters. The app's invite codes are 6, with 8 planned. I assumed the event link keeps 10, since nobody types it.
+- Motion: the hero replays each time you come back to the home page, and confetti shows in three places. Keep both?
 
 ### Sprint 19 · Traditions
 
@@ -880,7 +886,7 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Yours to decide**
 
-- I assumed the card goes to last year's host until rotation exists. The boards leave "no clear next host" undrawn.
+- Decided Dec 6: the card goes to last year's host until rotation exists.
 
 ### Sprint 20 · Rotation and fairness
 
@@ -914,7 +920,7 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Yours to decide**
 
-- I assumed anyone in the group can set up and change a rotation, as anyone can create an event. The other choice is the owner only.
+- Decided Dec 6: anyone in the group can set up and change a rotation, as anyone can create an event.
 
 ### Sprint 21 · Money in the event
 
@@ -948,7 +954,7 @@ Version 1 has the Money tab. v2 moves money into the event itself. Rounds still 
 
 **Yours to decide**
 
-- I assumed only the host can mark a guest's share paid, since a guest on the web has no account to mark it with.
+- Decided Dec 6: only the host can mark a guest's share paid, since a guest on the web has no account to mark it with.
 
 ### Sprint 22 · Nudges
 
@@ -983,7 +989,7 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 
 **Yours to decide**
 
-- I assumed automatic nudges are off until the host turns them on for an event.
+- Decided Dec 6: automatic nudges are off until the host turns them on for an event.
 
 ### Sprint 23 · Birthday autopilot
 
