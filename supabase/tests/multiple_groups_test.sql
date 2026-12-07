@@ -10,7 +10,7 @@
 -- Dates are counted from today, so every "upcoming" stays upcoming.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(33);
+select plan(38);
 
 insert into public.profiles (id, display_name, birth_month, birth_day) values
   ('00000000-0000-4000-8000-000000000001', 'Sam', 3, 14),
@@ -134,12 +134,45 @@ select lives_ok(
   $$ select public.set_group_muted(current_setting('test.usuals')::uuid, false) $$,
   'Alex unmutes The Usuals'
 );
-select is(
-  (select muted from public.memberships
-    where group_id = current_setting('test.usuals')::uuid and user_id = auth.uid()),
-  false,
-  'and reads his membership unmuted'
+select results_eq(
+  $$ select name, muted from public.my_groups() order by name $$,
+  $$ values ('Roommates'::text, false), ('The Usuals', false) $$,
+  'and my_groups shows him his own memberships unmuted'
 );
+select throws_ok(
+  $$ select muted from public.memberships where user_id = auth.uid() $$,
+  '42501', null,
+  'muted is private: not even its owner reads it from the table, only through my_groups'
+);
+
+-- A fellow member can't read anyone's muted.
+select lives_ok(
+  $$ select public.set_group_muted(current_setting('test.usuals')::uuid, true) $$,
+  'Alex mutes The Usuals again'
+);
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+select throws_ok(
+  $$ select muted from public.memberships
+      where group_id = current_setting('test.usuals')::uuid
+        and user_id = '00000000-0000-4000-8000-000000000003' $$,
+  '42501', null,
+  'Sam, in The Usuals with Alex, can''t read Alex''s muted'
+);
+select is(
+  (select count(*)::int from public.memberships
+    where group_id = current_setting('test.usuals')::uuid),
+  3,
+  'though he still reads the three memberships themselves'
+);
+select results_eq(
+  $$ select name, muted from public.my_groups() order by name $$,
+  $$ values ('The Usuals'::text, false), ('Work Friends', false) $$,
+  'and his my_groups shows his own muted, not Alex''s'
+);
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000003", "role": "authenticated"}';
+do $$ begin perform public.set_group_muted(current_setting('test.usuals')::uuid, false); end $$;
 
 -- my_groups ---------------------------------------------------------------------------------
 
@@ -198,8 +231,8 @@ set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
 select results_eq(
   $$ select name, role, waiting_count from public.my_groups() $$,
-  $$ values ('The Usuals'::text, 'owner'::text, 2), ('Work Friends', 'owner', 0) $$,
-  'Sam, the host, answered no event and voted Can in both polls: two waiting'
+  $$ values ('The Usuals'::text, 'owner'::text, 0), ('Work Friends', 'owner', 0) $$,
+  'Sam hosts every event and poll in The Usuals, so nothing waits on him, though he answered none'
 );
 
 -- Leaving one group leaves the others -------------------------------------------------------

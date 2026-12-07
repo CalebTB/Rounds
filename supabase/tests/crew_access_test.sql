@@ -9,7 +9,7 @@
 -- from the four tables."
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(95);
+select plan(96);
 
 -- Setup -----------------------------------------------------------------------
 
@@ -120,8 +120,16 @@ select table_privs_are('public', 'profiles', 'authenticated', array[]::text[],
   'signed in: no table-wide privilege on profiles, only column grants');
 select table_privs_are('public', 'groups', 'authenticated', array['SELECT'],
   'signed in: groups is read only');
-select table_privs_are('public', 'memberships', 'authenticated', array['SELECT'],
-  'signed in: memberships is read only');
+select table_privs_are('public', 'memberships', 'authenticated', array[]::text[],
+  'signed in: no table-wide privilege on memberships, only column grants (Sprint 16: muted is private)');
+select results_eq(
+  $$ select column_name::text collate "default", privilege_type::text collate "default"
+       from information_schema.column_privileges
+      where table_schema = 'public' and table_name = 'memberships' and grantee = 'authenticated'
+      order by 1, 2 $$,
+  $$ values ('group_id'::text, 'SELECT'::text), ('joined_at', 'SELECT'), ('left_at', 'SELECT'),
+            ('role', 'SELECT'), ('user_id', 'SELECT') $$,
+  'signed in: memberships is read only, every column but muted');
 select table_privs_are('public', 'group_invites', 'authenticated', array['SELECT'],
   'signed in: group_invites is read only');
 

@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(14);
+select plan(18);
 
 \ir cases.sql
 
@@ -39,13 +39,14 @@ select is(
     where group_id = current_setting('cases.book_club')::uuid and left_at is null),
   1, 'with nobody else in it');
 
-select is(pg_temp.groups_of(2), 'Roommates:owner', 'Jordan is in one group, Roommates');
+select is(pg_temp.groups_of(2), 'The Usuals:member', 'Jordan is in one group, The Usuals');
 select ok(
-  (select count(*) from public.events where group_id = current_setting('cases.roommates')::uuid)
-    between 2 and 5,
-  'with a few events');
+  (select count(*) from public.events
+    where group_id = current_setting('cases.usuals')::uuid
+      and creator_id = '00000000-0000-4000-8000-000000000002') between 2 and 5,
+  'where he has hosted a few events');
 
-select is(pg_temp.groups_of(3), 'The Usuals:member, Work Friends:owner', 'Alex is in two groups');
+select is(pg_temp.groups_of(3), 'The Usuals:member, Work Friends:owner', 'Alex is in exactly two groups');
 
 select is(pg_temp.groups_of(6), '', 'Morgan is in no group');
 select ok(
@@ -57,16 +58,44 @@ select ok(
 
 select is(pg_temp.groups_of(1), 'Roommates:member, The Usuals:owner, Work Friends:member',
   'Sam is in three groups and owns one, The Usuals');
+select is(
+  (select count(*)::int from public.memberships
+    where group_id = current_setting('cases.usuals')::uuid and left_at is null),
+  8, 'The Usuals is a full crew of eight');
+select results_eq(
+  $$ select g.name, count(*)::int from public.memberships m join public.groups g on g.id = m.group_id
+      where m.left_at is null and g.id in (current_setting('cases.work')::uuid,
+                                           current_setting('cases.roommates')::uuid)
+      group by g.name order by g.name $$,
+  $$ values ('Roommates'::text, 3), ('Work Friends', 4) $$,
+  'Sam''s other two groups have a few members each');
 select ok(
   (select count(*) from public.events e
     where e.group_id = current_setting('cases.usuals')::uuid and e.ends_at < now()) >= 30
   and (select count(*) from public.rsvps r join public.events e on e.id = r.event_id
-        where e.group_id = current_setting('cases.usuals')::uuid) >= 60,
-  'The Usuals has a long history: thirty-odd past nights with their RSVPs');
+        where e.group_id = current_setting('cases.usuals')::uuid and e.ends_at < now()) >= 150,
+  'The Usuals has a long history: thirty-odd past nights, answered by the crew of the day');
 select ok(
   (select count(*) from public.expenses x join public.events e on e.id = x.event_id
-    where e.group_id = current_setting('cases.usuals')::uuid) >= 2,
-  'and costs');
+    where e.group_id = current_setting('cases.usuals')::uuid) >= 3
+  and exists (select 1 from public.expense_shares s join public.expenses x on x.id = s.expense_id
+                join public.events e on e.id = x.event_id
+               where e.group_id = current_setting('cases.usuals')::uuid
+                 and s.paid_at is not null and s.user_id <> x.payer_id),
+  'and costs, one of them settled');
+
+-- The crew: five fillers, nobody can sign in as them.
+select is(
+  (select count(*)::int from auth.users u
+    where u.id::text like '00000000-0000-4000-8000-0000000002__'
+      and u.encrypted_password is null
+      and not exists (select 1 from auth.identities i where i.user_id = u.id)
+      and exists (select 1 from public.profiles p where p.id = u.id)),
+  5, 'five crew people with profiles, no password and no sign-in identity');
+select is(
+  (select count(*)::int from auth.users
+    where id::text like '00000000-0000-4000-8000-00000000000_'),
+  7, 'and the seven test people are still the only accounts with those ids');
 
 select * from finish();
 rollback;
