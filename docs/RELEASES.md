@@ -72,7 +72,8 @@ It is **not** a release when it only changes the website (`web/`, which publishe
    - `docs/releases/v<X.Y.Z>.md` is missing, has no "What's new", or "What's new" is over the App Store's 4,000 characters.
 4. **Merge it with "Create a merge commit"**, not squash, so `dev` and `main` share their history.
 5. **GitHub tags it.** The "Release" workflow tags the merge commit `vX.Y.Z` and publishes the release page with your notes and the list of pull requests since the last release.
-6. **Build and submit from the tag.** Check out `vX.Y.Z`, build, upload to TestFlight, test, paste "What's new" into App Store Connect and submit. The steps are in `docs/release/app-store-submission.md`; the release notes' "Before submitting" list is the checklist.
+6. **Supabase deploys it.** The same merge applies the release's migrations and functions to production. Check that Supabase's check on the merge commit is green before building.
+7. **Build and submit from the tag.** Check out `vX.Y.Z`, build, upload to TestFlight, test, paste "What's new" into App Store Connect and submit. The steps are in `docs/release/app-store-submission.md`; the release notes' "Before submitting" list is the checklist.
 
 ## A hotfix, step by step
 
@@ -81,6 +82,23 @@ For a fix the live app can't wait for.
 1. Claude cuts `hotfix/<topic>` from `main`, fixes it, raises the **patch** and the build, writes `docs/releases/v<X.Y.Z>.md`, and opens a pull request into `main` when you ask.
 2. "Release check" runs as for any release. You merge.
 3. GitHub tags and publishes it, then opens "Bring vX.Y.Z back into dev": a pull request from `main` into `dev`. Merge it, so the next release from `dev` keeps the fix. If it conflicts, Claude resolves it on a branch cut from `dev`.
+
+## The database: staging and production
+
+Supabase branching follows the same two git branches (Caleb, Dec 7). Nobody pushes to the live database by hand: it changes when a pull request merges, like the app.
+
+| Supabase | Follows | Changes when | Data |
+| --- | --- | --- | --- |
+| **staging-dev**, a persistent branch of the Rounds project | `dev` | A pull request merges into `dev` | The seven test people from `supabase/seed.sql`, with a private password set on staging |
+| **Production**, the Rounds project itself | `main` | A release or hotfix merges into `main` | Real people |
+
+- **What a merge deploys:** the migrations in `supabase/migrations/` that the database doesn't have yet, and the edge functions declared in `supabase/config.toml`. On staging, also the settings and seed under `[remotes.staging-dev]`.
+- **Production's settings are never changed by a merge.** Auth, email, Sign in with Apple and CAPTCHA are set in the dashboard. `supabase/config.toml` has no entry for production on purpose.
+- **A migration reaches staging first.** It merges into `dev` and runs on `staging-dev`; it reaches production only with the release that carries it. A hotfix with a migration goes straight to production, and the pull request back into `dev` brings it to staging.
+- **If a deploy fails,** the commit shows Supabase's check in red and the dashboard's Branches page says why. Fix it with a new migration, never by editing a committed one.
+- **No preview database per pull request** (Caleb, Dec 7). CI already runs every migration and access test on a local database.
+- **Secrets are per branch.** `send-push` and `apple-revoke` need their secrets set on `staging-dev` too, or they fail there (only there).
+- **Testing the app against staging:** build with `--dart-define-from-file=.env.staging.json`, a git-ignored file with staging's URL and publishable key, set up like `.env.live.json`.
 
 ## The pieces
 
@@ -97,6 +115,12 @@ Both in the repo's Settings. Nothing here works worse without them, but both are
 
 1. **Let the workflow open the pull request back into `dev`:** Actions → General → Workflow permissions → tick "Allow GitHub Actions to create and approve pull requests". Without it, the workflow leaves a warning and you open that pull request yourself.
 2. **Keep tags from being moved or deleted:** Rules → Rulesets → New tag ruleset. Target tags matching `v*` and `sprint-*`, turn on "Restrict updates" and "Restrict deletions", and leave "Restrict creations" off so the workflows can still make them.
+
+## One-time settings on Supabase
+
+1. **Make staging-dev follow `dev`:** Rounds → Branches → staging-dev → make it persistent, with `dev` as its git branch.
+2. **The GitHub integration** (Project Settings → Integrations → GitHub, already linked to this repo): production from `main`, working directory `.`, "Deploy to production" on, "Automatic branching" off.
+3. **Staging's test people:** once staging is seeded, set their password on staging to a private one, the way it was done on live. The seed's password is public with the repo.
 
 ## The first release
 
