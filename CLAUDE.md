@@ -35,8 +35,8 @@ Which doc wins when two disagree: the sprint plan for what is built when, the bu
 5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts, the keyboard and the chat message menu.
 6. **Motion from tokens only.** Text never changes size in a motion. Reduce Motion gets the fast crossfade.
 7. **Modern, simple, iOS-like.** Follow the board. If a board looks wrong, stop and say so.
-8. **Light first.** The app shows the light theme until the dark sprint.
-9. **Sign-in is built last.** Until Sprint 4 the app opens on a "Sign in as" list of seven test people, each a real Supabase account. Features reach sign-in only through the auth interface.
+8. **Light first.** A screen is built against its light board. The dark sprint walks it against its dark board: Sprint 14 for version 1, Sprint 25 for v2.
+9. **Test people for building.** Sign-in is built. Debug builds keep the "Sign in as" list of seven test people, each seeded on the local stack as a different case, from empty to full. A release build can't reach it. Features reach sign-in only through the auth interface.
 10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
 11. **Ask before removing or renaming.** Unused code goes through `/prune`. A name changes through `/change-name`.
 12. **Every sprint ends with a hand-off note.** Caleb marks a sprint done, after running its "Done when" list on real phones.

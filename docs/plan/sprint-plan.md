@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 184, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 186, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -711,6 +711,8 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 - v2 reaches `main` in one pull request from `dev`, once every sprint below has passed its phone steps.
 - A fix for the live app doesn't wait for v2. It goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`.
 - Each sprint's entry is below, written on Dec 6 ahead of its screens. Every set is drawn now. Each entry is checked again when its set is Final in the V2 Screen Plan.
+- Light first (Caleb, Dec 6): a v2 screen is built against its light board, and Sprint 25 walks every one against its dark board.
+- The test people stay for building v2 (Caleb, Dec 6). "Sign in as" shows in debug builds only, and each of the seven is seeded as a different case, from empty to full. Sprint 16 sets the cases up, and each later sprint adds its own data to them.
 
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
@@ -764,6 +766,8 @@ One person in several groups, moved between with the group selector. Every later
 - Home's saved plans are kept per group, so the selector opens offline with what was last saved.
 - The calendar feed stays one link and carries every group's events.
 - New invite codes are 8 characters, up from 6, and show as two groups of four. A code sent before the change works until it expires. The Join field is one text field, so no board is redrawn.
+- Built first, the test people's cases, in the local seed and nowhere else. Casey is brand new, with no profile. Riley has a profile and no group. Taylor is alone in a group. Jordan is in one group with a few events. Alex is in two groups. Morgan holds an invite link not yet used. Sam is in three groups, owns one, and has a full crew and a long history of events.
+- The cases are added beside today's seed, so the tests that rely on it keep passing. Nothing is seeded on the live project, and the release guard still keeps "Sign in as" out of a release build.
 
 **Tables:** no new ones. `memberships` gains a muted switch, and `notifications` gains its group.
 
@@ -782,6 +786,7 @@ One person in several groups, moved between with the group selector. Every later
 - Leaving one group leaves the others untouched.
 - The access tests prove a member of one group reads nothing from a group they aren't in.
 - A new invite code is 8 characters, and a 6-character code sent earlier still joins until it expires.
+- Signing in as each of the seven test people on the local stack shows that person's case: no profile, no group, alone in a group, one group, two groups, an unused invite, and three busy groups.
 
 ### Sprint 17 · One-off events and guests
 
@@ -1085,7 +1090,7 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 
 Every v2 screen checked in dark, the last piece carried over from version 1, and v2 sent to the App Store as one release.
 
-**Needs first:** Sprints 16 to 24 merged into `dev` with their phone steps passed, and your approval of the dark boards on the canvas's V2 · Dark page.
+**Needs first:** Sprints 16 to 24 merged into `dev` with their phone steps passed. The dark boards on the canvas's V2 · Dark page were approved on Dec 6.
 
 **Screens:** every v2 app screen, in dark: 71 boards on the canvas's V2 · Dark page, made on Dec 6 from the approved light boards.
 

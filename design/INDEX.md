@@ -418,6 +418,6 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.
-Sprint 14 checks each one. The v2 boards (Sprint 16 on) have no dark twin here yet: theirs are copied in once approved, for Sprint 25. Boards that exist only in dark:
+Sprint 14 checks each one. A v2 app screen (Sprint 16 on) has its twin under a `DarkV2` name, approved on Dec 6, and Sprint 25 checks those. The website and the guest web pages have none: they follow the browser. Boards that exist only in dark:
 
 - `design/screens/dark/DarkPalette.dc.html`

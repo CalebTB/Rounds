@@ -1,6 +1,6 @@
 # Rounds V2 screen plan and build notes
 
-> Mirror of the claude.ai doc "Rounds V2 Screen Plan" (revision 156, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds V2 Screen Plan" (revision 157, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 >
 > Board names here are the canvas names. `design/INDEX.md` maps each screen to its file in this repo.
@@ -338,7 +338,7 @@ What the boards show, approved Dec 6:
 
 The same three passes as the MVP, once the light screens are Final.
 
-1. **Dark.** Every v2 screen checked in the approved dark colors. The 71 dark boards were made on Dec 6, on the canvas's V2 · Dark page, and wait on your approval.
+1. **Dark.** Every v2 screen checked in the approved dark colors. The 71 dark boards were made on Dec 6, on the canvas's V2 · Dark page, and approved that day.
 2. **Motion.** Done. Motion 18 and Motions 27 to 34 were approved on Dec 6.
 3. **Build notes and sprints.** Short build notes per set, the v2 tables added to the spec, then a v2 sprint plan.
 

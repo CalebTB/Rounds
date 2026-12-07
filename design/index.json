@@ -750,142 +750,170 @@
   {
    "title": "Home",
    "file": "design/screens/light/V2SelectorHome.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2SelectorHome.dc.html"
   },
   {
    "title": "Group selector, open",
    "file": "design/screens/light/V2SelectorOpen.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2SelectorOpen.dc.html"
   },
   {
    "title": "Home, loading",
    "file": "design/screens/light/V2HomeLoading.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2HomeLoading.dc.html"
   },
   {
    "title": "Home, offline",
    "file": "design/screens/light/V2HomeOffline.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2HomeOffline.dc.html"
   },
   {
    "title": "Home, couldn’t load",
    "file": "design/screens/light/V2HomeError.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2HomeError.dc.html"
   },
   {
    "title": "Start or join another group",
    "file": "design/screens/light/V2GroupAdd.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2GroupAdd.dc.html"
   },
   {
    "title": "Invite link, already in a group",
    "file": "design/screens/light/V2InviteJoin.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2InviteJoin.dc.html"
   },
   {
    "title": "Notifications",
    "file": "design/screens/light/V2Inbox.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2Inbox.dc.html"
   },
   {
    "title": "Settings tab",
    "file": "design/screens/light/V2ManageMute.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2ManageMute.dc.html"
   },
   {
    "title": "Your profile",
    "file": "design/screens/light/V2You.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2You.dc.html"
   },
   {
    "title": "Your groups",
    "file": "design/screens/light/V2YouGroups.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2YouGroups.dc.html"
   },
   {
    "title": "Events tab",
    "file": "design/screens/light/V2TabEvents.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2TabEvents.dc.html"
   },
   {
    "title": "Crew tab",
    "file": "design/screens/light/V2TabCrew.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2TabCrew.dc.html"
   },
   {
    "title": "Money tab",
    "file": "design/screens/light/V2TabMoney.dc.html",
-   "sprint": 16
+   "sprint": 16,
+   "dark": "design/screens/dark/DarkV2TabMoney.dc.html"
   },
   {
    "title": "New event, who it’s for",
    "file": "design/screens/light/V2CreateWho.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2CreateWho.dc.html"
   },
   {
    "title": "Who’s it for, the choices",
    "file": "design/screens/light/V2CreateWhoSheet.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2CreateWhoSheet.dc.html"
   },
   {
    "title": "New event, a one-off picked",
    "file": "design/screens/light/V2CreateOneOff.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2CreateOneOff.dc.html"
   },
   {
    "title": "One-off, Event tab",
    "file": "design/screens/light/V2OneOffInside.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2OneOffInside.dc.html"
   },
   {
    "title": "One-off, Guests tab",
    "file": "design/screens/light/V2OneOffGuests.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2OneOffGuests.dc.html"
   },
   {
    "title": "One-off, Money tab",
    "file": "design/screens/light/V2OneOffMoney.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2OneOffMoney.dc.html"
   },
   {
    "title": "One-off, Settings tab",
    "file": "design/screens/light/V2OneOffSettings.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2OneOffSettings.dc.html"
   },
   {
    "title": "One-off, Guests tab, host",
    "file": "design/screens/light/V2OneOffHostGuests.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2OneOffHostGuests.dc.html"
   },
   {
    "title": "A guest gets the app",
    "file": "design/screens/light/V2GuestApp.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2GuestApp.dc.html"
   },
   {
    "title": "Group event with guests",
    "file": "design/screens/light/V2EventGuests.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2EventGuests.dc.html"
   },
   {
    "title": "Guest list, members and guests",
    "file": "design/screens/light/V2GuestList.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2GuestList.dc.html"
   },
   {
    "title": "One-off that’s over, host",
    "file": "design/screens/light/V2OneOffOver.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2OneOffOver.dc.html"
   },
   {
    "title": "Make it a round",
    "file": "design/screens/light/V2RoundSheet.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2RoundSheet.dc.html"
   },
   {
    "title": "Make it a round, new group",
    "file": "design/screens/light/V2RoundGroup.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2RoundGroup.dc.html"
   },
   {
    "title": "Guest RSVP page (web)",
@@ -914,7 +942,8 @@
   {
    "title": "One-off, removing a guest",
    "file": "design/screens/light/V2GuestRemove.dc.html",
-   "sprint": 17
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkV2GuestRemove.dc.html"
   },
   {
    "title": "Website · Home",
@@ -985,92 +1014,110 @@
   {
    "title": "Past event, with Make it a tradition",
    "file": "design/screens/light/V2TraditionPast.dc.html",
-   "sprint": 19
+   "sprint": 19,
+   "dark": "design/screens/dark/DarkV2TraditionPast.dc.html"
   },
   {
    "title": "Make it a tradition",
    "file": "design/screens/light/V2TraditionSheet.dc.html",
-   "sprint": 19
+   "sprint": 19,
+   "dark": "design/screens/dark/DarkV2TraditionSheet.dc.html"
   },
   {
    "title": "Tradition page",
    "file": "design/screens/light/V2Tradition.dc.html",
-   "sprint": 19
+   "sprint": 19,
+   "dark": "design/screens/dark/DarkV2Tradition.dc.html"
   },
   {
    "title": "Events tab, Traditions",
    "file": "design/screens/light/V2TraditionsTab.dc.html",
-   "sprint": 19
+   "sprint": 19,
+   "dark": "design/screens/dark/DarkV2TraditionsTab.dc.html"
   },
   {
    "title": "Home, a tradition is due",
    "file": "design/screens/light/V2TraditionDue.dc.html",
-   "sprint": 19
+   "sprint": 19,
+   "dark": "design/screens/dark/DarkV2TraditionDue.dc.html"
   },
   {
    "title": "This year’s draft",
    "file": "design/screens/light/V2TraditionDraft.dc.html",
-   "sprint": 19
+   "sprint": 19,
+   "dark": "design/screens/dark/DarkV2TraditionDraft.dc.html"
   },
   {
    "title": "Secret Santa, no repeats",
    "file": "design/screens/light/V2SantaNoRepeats.dc.html",
-   "sprint": 19
+   "sprint": 19,
+   "dark": "design/screens/dark/DarkV2SantaNoRepeats.dc.html"
   },
   {
    "title": "Home, whose round is it",
    "file": "design/screens/light/V2RoundHome.dc.html",
-   "sprint": 20
+   "sprint": 20,
+   "dark": "design/screens/dark/DarkV2RoundHome.dc.html"
   },
   {
    "title": "This round’s draft",
    "file": "design/screens/light/V2RoundCreate.dc.html",
-   "sprint": 20
+   "sprint": 20,
+   "dark": "design/screens/dark/DarkV2RoundCreate.dc.html"
   },
   {
    "title": "Hosts take turns, as the owner",
    "file": "design/screens/light/V2RotationSetup.dc.html",
-   "sprint": 20
+   "sprint": 20,
+   "dark": "design/screens/dark/DarkV2RotationSetup.dc.html"
   },
   {
    "title": "The repeating event, as the owner",
    "file": "design/screens/light/V2RotationHistory.dc.html",
-   "sprint": 20
+   "sprint": 20,
+   "dark": "design/screens/dark/DarkV2RotationHistory.dc.html"
   },
   {
    "title": "Home, your round to host",
    "file": "design/screens/light/V2RoundYours.dc.html",
-   "sprint": 20
+   "sprint": 20,
+   "dark": "design/screens/dark/DarkV2RoundYours.dc.html"
   },
   {
    "title": "The repeating event, as anyone else",
    "file": "design/screens/light/V2RotationHistoryMember.dc.html",
-   "sprint": 20
+   "sprint": 20,
+   "dark": "design/screens/dark/DarkV2RotationHistoryMember.dc.html"
   },
   {
    "title": "New event, cost per person",
    "file": "design/screens/light/V2CostCreate.dc.html",
-   "sprint": 21
+   "sprint": 21,
+   "dark": "design/screens/dark/DarkV2CostCreate.dc.html"
   },
   {
    "title": "Event page, the cost before you answer",
    "file": "design/screens/light/V2CostEvent.dc.html",
-   "sprint": 21
+   "sprint": 21,
+   "dark": "design/screens/dark/DarkV2CostEvent.dc.html"
   },
   {
    "title": "Home, the host is offered a split",
    "file": "design/screens/light/V2CostOffer.dc.html",
-   "sprint": 21
+   "sprint": 21,
+   "dark": "design/screens/dark/DarkV2CostOffer.dc.html"
   },
   {
    "title": "Split it after",
    "file": "design/screens/light/V2CostSplit.dc.html",
-   "sprint": 21
+   "sprint": 21,
+   "dark": "design/screens/dark/DarkV2CostSplit.dc.html"
   },
   {
    "title": "Pay from the event",
    "file": "design/screens/light/V2CostPay.dc.html",
-   "sprint": 21
+   "sprint": 21,
+   "dark": "design/screens/dark/DarkV2CostPay.dc.html"
   },
   {
    "title": "A guest’s share, on the web",
@@ -1081,124 +1128,148 @@
   {
    "title": "Event page, as the host",
    "file": "design/screens/light/V2NudgeEvent.dc.html",
-   "sprint": 22
+   "sprint": 22,
+   "dark": "design/screens/dark/DarkV2NudgeEvent.dc.html"
   },
   {
    "title": "Who hasn’t",
    "file": "design/screens/light/V2NudgeWho.dc.html",
-   "sprint": 22
+   "sprint": 22,
+   "dark": "design/screens/dark/DarkV2NudgeWho.dc.html"
   },
   {
    "title": "Who hasn’t, nudged today",
    "file": "design/screens/light/V2NudgeSent.dc.html",
-   "sprint": 22
+   "sprint": 22,
+   "dark": "design/screens/dark/DarkV2NudgeSent.dc.html"
   },
   {
    "title": "Automatic nudges, turned on",
    "file": "design/screens/light/V2NudgeAuto.dc.html",
-   "sprint": 22
+   "sprint": 22,
+   "dark": "design/screens/dark/DarkV2NudgeAuto.dc.html"
   },
   {
    "title": "What a nudge says",
    "file": "design/screens/light/V2NudgePush.dc.html",
-   "sprint": 22
+   "sprint": 22,
+   "dark": "design/screens/dark/DarkV2NudgePush.dc.html"
   },
   {
    "title": "Group Settings, nudges turned down",
    "file": "design/screens/light/V2NudgeDown.dc.html",
-   "sprint": 22
+   "sprint": 22,
+   "dark": "design/screens/dark/DarkV2NudgeDown.dc.html"
   },
   {
    "title": "Home, a birthday two weeks out",
    "file": "design/screens/light/V2BdayHome.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayHome.dc.html"
   },
   {
    "title": "What the birthday pushes say",
    "file": "design/screens/light/V2BdayPush.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayPush.dc.html"
   },
   {
    "title": "Birthday plan",
    "file": "design/screens/light/V2BdayPlan.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayPlan.dc.html"
   },
   {
    "title": "A friend’s wishlist",
    "file": "design/screens/light/V2BdayWish.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayWish.dc.html"
   },
   {
    "title": "Your profile, with a wishlist",
    "file": "design/screens/light/V2BdayWishMine.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayWishMine.dc.html"
   },
   {
    "title": "Start a chip-in",
    "file": "design/screens/light/V2BdayChipInNew.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayChipInNew.dc.html"
   },
   {
    "title": "Gift chip-in",
    "file": "design/screens/light/V2BdayChipIn.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayChipIn.dc.html"
   },
   {
    "title": "Chip in",
    "file": "design/screens/light/V2BdayChipInPay.dc.html",
-   "sprint": 23
+   "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayChipInPay.dc.html"
   },
   {
    "title": "Sign the group card",
    "file": "design/screens/light/V2BdayCard.dc.html",
    "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayCard.dc.html",
    "note": "Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23."
   },
   {
    "title": "The card, opened on the day",
    "file": "design/screens/light/V2BdayCardOpen.dc.html",
    "sprint": 23,
+   "dark": "design/screens/dark/DarkV2BdayCardOpen.dc.html",
    "note": "Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23."
   },
   {
    "title": "Event page, with rides",
    "file": "design/screens/light/V2RideEvent.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2RideEvent.dc.html"
   },
   {
    "title": "Rides",
    "file": "design/screens/light/V2Rides.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2Rides.dc.html"
   },
   {
    "title": "Offer a ride",
    "file": "design/screens/light/V2RideOffer.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2RideOffer.dc.html"
   },
   {
    "title": "Crew tab, with circles",
    "file": "design/screens/light/V2CircleCrew.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2CircleCrew.dc.html"
   },
   {
    "title": "A circle",
    "file": "design/screens/light/V2Circle.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2Circle.dc.html"
   },
   {
    "title": "New circle",
    "file": "design/screens/light/V2CircleNew.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2CircleNew.dc.html"
   },
   {
    "title": "Who’s it for, with circles",
    "file": "design/screens/light/V2CircleWho.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2CircleWho.dc.html"
   },
   {
    "title": "New event, for a circle",
    "file": "design/screens/light/V2CircleCreate.dc.html",
-   "sprint": 24
+   "sprint": 24,
+   "dark": "design/screens/dark/DarkV2CircleCreate.dc.html"
   }
  ],
  "motion": [
