@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 125, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 126, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -890,37 +890,40 @@ An event that comes back every year carries last year with it. This is the "it r
 
 ### Sprint 20 · Rotation and fairness
 
-"Whose round is it?" for hosting, driving and paying.
+"Whose round is it?" for a repeating event. One month can be game night and the next bonfire night. Only the host rotates, and whoever hosts picks what that night is (Caleb, Dec 6).
 
-**Needs first:** set 4 drawn and approved.
+**Needs first:** set 4 approved. It was redrawn on Dec 6 from your direction.
 
-**Screens:** set 4, not drawn: Whose round is it, on Home and on New event; Set up a rotation; Rotation history; Roles on an event.
+**Screens:** set 4, Drawn. Home with whose round it is; Home when it's your round to host; this round's draft; Hosts take turns, with the order; the repeating event's page, with who is next and each past night.
 
 **Builds**
 
-- A group can set up a rotation for hosting, for driving and for paying: who's in it and the order.
-- Roles on an event: the host, the driver and the payer are set on the event, so the rotation counts them. Today an event only knows who made it.
-- "Whose round is it" shows on Home, and New event suggests that person as the host.
-- Rotation history: who has taken each turn. Skip passes a turn without counting it. Swap trades two people's turns.
-- A tradition's draft card, from Sprint 19, goes to the rotation's next host.
+- A repeating event gains one switch, Hosts take turns, with the order of hosts and who sits out. Anyone in the group can set it up and change it.
+- Home shows whose round it is for the next one. When it's yours, the card offers Plan it and Skip my turn.
+- Plan it opens this round's draft: the New event form with last time's day and time. The host names the night and sets the place, then sends it to the group.
+- After someone hosts, they go to the bottom of the order.
+- The repeating event's page shows who hosts next, then each past night with its name and who hosted. Skip passes a turn to the next person. Swap trades two people's turns.
+- A yearly tradition can have hosts take turns the same way, so Sprint 19's draft card goes to the next host in the order.
 
-**Tables:** three new ones, named when they are built: a group's rotation, the people in it with their order, and the roles on an event.
+**Tables:** one new one, named when it is built: the order of hosts for a repeating event, with who sits out. `events` already records who made each one, which is its host.
 
 **Motions:** none until the set is drawn.
 
-**Not yet:** a rotation inside a one-off, and one rotation shared by several groups.
+**Not yet:** rotations for driving or paying. They were in the first draft and are dropped. A rotation inside a one-off also waits.
 
 **Done when**
 
-- A group sets up a hosting rotation, and Home names whose round it is.
-- After that person hosts an event, Home names the next one.
-- Skip moves to the next person and leaves the history showing the skip.
-- Swap trades two turns, and both show in the history.
-- Someone who leaves the group drops out of the rotation, and the order closes up.
+- Turning on Hosts take turns for a monthly event, with five people in order, shows the first person's round on everyone's Home.
+- That person sees Plan it, names the night, and the event goes out under that name.
+- After that night is over, Home names the next person in the order.
+- Skip my turn moves to the next person, and the event's page shows the skip.
+- Swap trades two turns, and the order shows it.
+- Someone who leaves the group drops out of the order, and it closes up.
+- The event's page lists each past night with its own name and who hosted.
 
 **Yours to decide**
 
-- Decided Dec 6: anyone in the group can set up and change a rotation, as anyone can create an event.
+- Decided Dec 6: anyone in the group can set up and change who hosts, as anyone can create an event. I assumed the card for the next host shows as soon as the last night is over.
 
 ### Sprint 21 · Money in the event
 
@@ -1037,7 +1040,6 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 **Builds**
 
 - Carpools on an event: offer a ride with a number of seats, take a seat, and see who's riding with whom. It works the way the bring list does.
-- The driver counts as the driver for Sprint 20's rotation.
 - Circles: a smaller set of people inside a group. "Who's it for" on New event gains the group's circles, so an event can invite just them.
 - Leaving the group takes you out of its circles and gives up your seat or your ride.
 
