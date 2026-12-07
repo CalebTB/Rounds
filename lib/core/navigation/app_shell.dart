@@ -11,6 +11,7 @@ import '../setup/first_arrival.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
 import 'app_tabs.dart';
+import 'group_switch_reset.dart';
 import 'quiet_tab_reset.dart';
 import 'tab_bar_arrival.dart';
 import 'tab_scroll.dart';
@@ -65,7 +66,13 @@ class _AppShellState extends ConsumerState<AppShell> {
       body: LiveMembership(
         child: ChatOutboxSending(
           child: ToastHost(
-            child: TabSwitch(select: _select, child: shell),
+            child: TabSwitch(
+              select: _select,
+              child: GroupSwitchReset(
+                currentRoot: () => appTabs[widget.shell.currentIndex].path,
+                child: shell,
+              ),
+            ),
           ),
         ),
       ),

@@ -8,11 +8,11 @@ class NoSavedPlansStore implements SavedPlansStore {
   const NoSavedPlansStore();
 
   @override
-  Future<SavedPlans?> read(String personId) async => null;
+  Future<SavedPlans?> read(String personId, String groupId) async => null;
 
   @override
   Future<void> write(SavedPlans plans) async {}
 
   @override
-  Future<void> clear(String personId) async {}
+  Future<void> clear(String personId, {String? groupId}) async {}
 }

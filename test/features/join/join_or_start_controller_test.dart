@@ -165,8 +165,10 @@ void main() {
     test('already in a group, when the second look can\'t be made, says so '
         'under the code field', () async {
       final world = await worldFor();
+      // A server before Sprint 16 still refuses a second group (RD003).
       world.crew
         ..addGroup(name: 'Book club', members: [taylor.id])
+        ..joinFailure = const CrewFailure(CrewProblem.alreadyInGroup)
         ..lookUpError = Exception('offline');
       world.form.codeChanged('K7Q2XM');
 
@@ -183,6 +185,8 @@ void main() {
         name: 'Book club',
         members: [taylor.id],
       );
+      // A server before Sprint 16 still refuses a second group (RD003).
+      world.crew.joinFailure = const CrewFailure(CrewProblem.alreadyInGroup);
       world.form.codeChanged('K7Q2XM');
 
       expect(await world.form.submit(), isNull);
@@ -315,6 +319,8 @@ void main() {
         name: 'Book club',
         members: [taylor.id],
       );
+      // A server before Sprint 16 still refuses a second group (RD003).
+      world.crew.startFailure = const CrewFailure(CrewProblem.alreadyInGroup);
       world.form.groupNameChanged('The Usuals');
 
       expect(await world.form.submit(), isNull);

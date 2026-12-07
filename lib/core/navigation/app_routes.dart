@@ -10,6 +10,9 @@ abstract final class AppRoutes {
   /// The Money tab (MvpMoney, Sprint 10).
   static const money = '/money';
 
+  /// The Settings tab, the fifth (Sprint 16).
+  static const settingsTab = '/settings';
+
   /// Welcome (MvpWelcome): where a signed-out person lands. Every place
   /// before sign-in is under it, so the back arrow and the back swipe
   /// return to it.

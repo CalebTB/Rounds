@@ -8,6 +8,8 @@ import '../chat/chat_outbox.dart';
 import '../chat/chat_providers.dart';
 import '../chat/chat_thread_copies.dart';
 import '../home/saved/saved_plans_providers.dart';
+import '../groups/groups_providers.dart';
+import '../groups/saved_groups_store.dart';
 import '../home/saved/saved_plans_store.dart';
 import '../pay_links/pay_links_ask_store.dart';
 import '../pay_links/pay_links_providers.dart';
@@ -30,12 +32,14 @@ class SignOutFlow {
     required ChatOutbox outbox,
     required ChatThreadCopies chatCopies,
     required SavedPlansStore savedPlans,
+    required SavedGroupsStore savedGroups,
     required PayLinksAskStore payLinksAsk,
   }) : _auth = auth,
        _devices = devices,
        _outbox = outbox,
        _chatCopies = chatCopies,
        _savedPlans = savedPlans,
+       _savedGroups = savedGroups,
        _payLinksAsk = payLinksAsk;
 
   final AuthService _auth;
@@ -43,6 +47,7 @@ class SignOutFlow {
   final ChatOutbox _outbox;
   final ChatThreadCopies _chatCopies;
   final SavedPlansStore _savedPlans;
+  final SavedGroupsStore _savedGroups;
   final PayLinksAskStore _payLinksAsk;
 
   /// Cleans up, then signs out. With [forgetDevice] false the token is
@@ -56,6 +61,7 @@ class SignOutFlow {
       await _letGo(() => _clearOutbox(personId));
       await _letGo(() => _chatCopies.clear(personId));
       await _letGo(() => _savedPlans.clear(personId));
+      await _letGo(() => _savedGroups.clear(personId));
       await _letGo(() => _payLinksAsk.forget(personId));
     }
     await _auth.signOut();
@@ -88,6 +94,7 @@ final signOutFlowProvider = Provider<SignOutFlow>(
     outbox: ref.watch(chatOutboxProvider),
     chatCopies: ref.watch(chatThreadCopiesProvider),
     savedPlans: ref.watch(savedPlansStoreProvider),
+    savedGroups: ref.watch(savedGroupsStoreProvider),
     payLinksAsk: ref.watch(payLinksAskStoreProvider),
   ),
 );
