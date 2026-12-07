@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 129, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 132, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -718,8 +718,8 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | 17 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages are not yet |
 | 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
 | 19 | Traditions | Set 3 | Drawn, waiting on approval |
-| 20 | Rotation and fairness | Set 4 | Not drawn |
-| 21 | Money in the event | Set 5 | Not drawn |
+| 20 | Rotation and fairness | Set 4 | Yes. The screens are approved |
+| 21 | Money in the event | Set 5 | Drawn, waiting on approval |
 | 22 | Nudges | Set 6 | Not drawn |
 | 23 | Birthday autopilot | Set 7 | Not drawn |
 | 24 | Supporting tools: carpools and circles | Set 8 | Not drawn |
@@ -892,9 +892,9 @@ An event that comes back every year carries last year with it. This is the "it r
 
 "Whose round is it?" for a repeating event. One month can be game night and the next bonfire night. Only the host rotates, and whoever hosts picks what that night is (Caleb, Dec 6).
 
-**Needs first:** set 4 approved. It was redrawn on Dec 6 from your direction.
+**Needs first:** nothing. Set 4 was approved on Dec 6.
 
-**Screens:** set 4, Drawn. Home with whose round it is; Home when it's your round to host; this round's draft; Hosts take turns, with the order; the repeating event's page, with who is next and each past night.
+**Screens:** set 4, Final. Home with whose round it is; Home when it's your round to host; this round's draft; Hosts take turns, with the order; the repeating event's page, with who is next and each past night.
 
 **Builds**
 
@@ -931,9 +931,9 @@ An event that comes back every year carries last year with it. This is the "it r
 
 Version 1 has the Money tab. v2 moves money into the event itself. Rounds still never moves the money.
 
-**Needs first:** set 5 drawn and approved.
+**Needs first:** set 5 approved. It was drawn on Dec 6 as first drafts.
 
-**Screens:** set 5, not drawn: Cost per head, on New event and on the event page; Split it after; Pay from the event; A guest's share, on the guest's web page.
+**Screens:** set 5, Drawn. The cost per person on New event, and on the event page before you answer; the split offered on the host's Home, and the split itself; your share on the event, with the pay links; a guest's share on the website's guest invite page.
 
 **Builds**
 
