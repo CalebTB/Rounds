@@ -8,11 +8,15 @@ A person, as a circle with their first initial or their photo. The colour is the
 
 ## Colours
 
-Each member is given one of five grounds when they join, in rotation, and keeps it: `plum` with `on-plum`, `sunny` with `on-sunny`, `mint` with `on-mint`, `coral` with `on-coral`, `lavender` with `text`. A photo, when there is one, replaces the ground and the initial.
+Each person has one of fifteen grounds, picked from their account id, so it is the same in every group they are in: `plum` with `on-plum`, `sunny` with `on-sunny`, `mint` with `on-mint`, `coral` with `on-coral`, `lavender` with `text`, then `sky`, `rose`, `lime`, `peach`, `berry`, `ocean`, `pine`, `cocoa`, `slate` and `butter`, each with its own `on-` colour. The last ten were added on Dec 7 and are member colours only. A photo, when there is one, replaces the ground and the initial.
 
 ## Stack
 
 Up to four avatars overlap by `space-2`, each with a 2px ring in the colour of the ground behind them (normally `surface`). Any more become one `fill` circle with "+4" in `caption-strong`.
+
+## Group and circle marks
+
+A group's mark is the same letter on a rounded square (`radius-xs`). A circle inside a group uses a round mark (`radius-pill`) at the same sizes, so a circle reads as round and a group as square.
 
 ## Rules
 
