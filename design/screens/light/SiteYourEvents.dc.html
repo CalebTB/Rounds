@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website · Your events</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site/tokens.css">
+<link rel="stylesheet" href="./site/base.css">
+<link rel="stylesheet" href="./site/landing.css">
+<link rel="stylesheet" href="./site/event.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: var(--font-sans); color: var(--text); background: var(--bg)">
+<header class="site-top">
+  <div class="wrap site-top-in">
+    <a class="lockup" href="SiteHome.dc.html" aria-label="Rounds home">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 120 120">
+    <circle class="mark-left" cx="46" cy="60" r="34"></circle>
+    <circle class="mark-right" cx="74" cy="60" r="34"></circle>
+    <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
+  </svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-link nav-optional" href="#">What’s inside</a>
+      <a class="nav-link nav-optional" href="#">One-offs</a>
+      <a class="nav-link" href="SiteYourEvents.dc.html" id="nav-your-events">Your events</a>
+      <a class="btn" href="SiteCreate.dc.html" id="nav-create">Create an event</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+
+
+
+
+
+
+
+<div id="view-your-events" class="view view-page"><div class="wrap" id="list-root"><div class="page-head"><h1 class="title-1" tabindex="-1">Your events</h1><p class="callout muted">The events you’ve made in this browser.</p></div><div class="card rows event-list"><a class="row" href="SiteHost.dc.html"><span class="date-tile" aria-hidden="true"><span>Dec</span><b>19</b></span><span class="row-text"><span class="body-strong">Sam’s 30th</span><span class="footnote muted">Sat, Dec 19 · 7:30 – 11 PM · 8 going</span></span><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a></div></div></div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <span>© 2026 Rounds</span>
+    <span>Preview build. Events you make here are saved in this browser only.</span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

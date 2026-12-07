@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 175, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 187, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -711,22 +711,36 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 - v2 reaches `main` in one pull request from `dev`, once every sprint below has passed its phone steps.
 - A fix for the live app doesn't wait for v2. It goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`.
 - Each sprint's entry is below, written on Dec 6 ahead of its screens. Every set is drawn now. Each entry is checked again when its set is Final in the V2 Screen Plan.
+- Light first (Caleb, Dec 6): a v2 screen is built against its light board, and Sprint 25 walks every one against its dark board.
+- The test people stay for building v2 (Caleb, Dec 6). "Sign in as" shows in debug builds only, and each of the seven is seeded as a different case, from empty to full. Sprint 16 sets the cases up, and each later sprint adds its own data to them.
 
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
 | 16 | Multiple groups | Set 1 | Yes. The screens are approved |
-| 17 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages and the confirm for removing a guest are drawn, waiting on approval |
-| 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
+| 17 | One-off events and guests | Set 2 | Yes. The screens are approved |
+| 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Yes. The website preview is the basis, and its decisions were made on Dec 6 |
 | 19 | Traditions | Set 3 | Yes. The screens are approved |
 | 20 | Rotation and fairness | Set 4 | Yes. The screens are approved |
 | 21 | Money in the event | Set 5 | Yes. The screens are approved |
 | 22 | Nudges | Set 6 | Yes. The screens are approved |
 | 23 | Birthday autopilot | Set 7 | Yes. The screens are approved |
 | 24 | Supporting tools: carpools and circles | Set 8 | Yes. The screens are approved |
-| 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
+| 25 | The v2 release | The dark pass for every v2 screen, the report email and the release | After 16 to 24 |
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
-**Carried over from version 1,** to fit in along the way: the longer invite code (8 characters, once the Join board is redrawn) and an email to you when someone files a report. Anything friends ask for after the App Store release is added here.
+**Motions for v2, as of Dec 6.** Version 1's motions already cover sheets, pushes, tile picks, claiming, mark as paid, switches and toasts. Nine moments are new to v2, all approved by Caleb on Dec 6, and they are on the canvas's Motion page under "v2 moments":
+
+- Sprint 16: Motion 18 · Group switcher.
+- Sprint 17: Motion 28 · Make it a round.
+- Sprint 19: Motion 29 · Make it a tradition.
+- Sprint 20: Motion 30 · The round passes.
+- Sprint 21: Motion 31 · Splitting the cost.
+- Sprint 22: Motion 32 · Nudge all.
+- Sprint 23: Motion 27 · The birthday card opens, Motion 33 · The chip-in fills and Motion 34 · Signing the card.
+
+Each sprint's Motions line below names its motion. Sprints 18 and 24 have none new: version 1's motions cover them.
+
+**Carried over from version 1,** placed on Dec 6: the longer invite code (8 characters) is in Sprint 16, and the email to you when someone files a report is in Sprint 25. Anything friends ask for after the App Store release is added here.
 
 Two things hold for every entry below. The tables are proposals: the migration decides the columns, every new table gets its access rules and tests in that migration, and the spec is updated with what is built. And a line under "Yours to decide" is a call I assumed an answer to, so the build can be planned; change any of them.
 
@@ -734,7 +748,7 @@ Two things hold for every entry below. The tables are proposals: the migration d
 
 One person in several groups, moved between with the group selector. Every later v2 sprint stands on this one.
 
-**Needs first:** Motion 18 · Group switcher redrawn on the approved selector.
+**Needs first:** nothing. Motion 18 · Group switcher was redrawn on the approved selector and approved on Dec 6.
 
 **Screens:** set 1, all Final. Home with the group selector, and its loading, offline and couldn't-load states; the selector open; the Events, Crew and Money tabs with the selector; the Settings tab; Your profile; Your groups; Notifications across groups; Start or join another group; an invite link opened while already in a group.
 
@@ -751,6 +765,9 @@ One person in several groups, moved between with the group selector. Every later
 - An invite link opened by someone signed in adds the group and keeps the others.
 - Home's saved plans are kept per group, so the selector opens offline with what was last saved.
 - The calendar feed stays one link and carries every group's events.
+- New invite codes are 8 characters, up from 6, and show as two groups of four. A code sent before the change works until it expires. The Join field is one text field, so no board is redrawn.
+- Built first, the test people's cases, in the local seed and nowhere else. Casey is brand new, with no profile. Riley has a profile and no group. Taylor is alone in a group. Jordan is in one group with a few events. Alex is in two groups. Morgan holds an invite link not yet used. Sam is in three groups, owns one, and has a full crew and a long history of events.
+- The cases are added beside today's seed, so the tests that rely on it keep passing. Nothing is seeded on the live project, and the release guard still keeps "Sign in as" out of a release build.
 
 **Tables:** no new ones. `memberships` gains a muted switch, and `notifications` gains its group.
 
@@ -768,12 +785,14 @@ One person in several groups, moved between with the group selector. Every later
 - An invite link for a second group adds it, and the first is still there.
 - Leaving one group leaves the others untouched.
 - The access tests prove a member of one group reads nothing from a group they aren't in.
+- A new invite code is 8 characters, and a 6-character code sent earlier still joins until it expires.
+- Signing in as each of the seven test people on the local stack shows that person's case: no profile, no group, alone in a group, one group, two groups, an unused invite, and three busy groups.
 
 ### Sprint 17 · One-off events and guests
 
 Host an event for people outside the group. Guests answer on the web with a name, with no account and no download.
 
-**Needs first:** your approval of the guest invite page in the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview. Since Dec 6 it is the basis for the guest's web pages, in place of the two boards drawn on Dec 2. On Dec 6 those pages were redrawn from the preview as set 2's own boards, and the confirm for removing a guest was drawn. Both wait on your approval.
+**Needs first:** nothing. All of set 2 is approved. The guest's web pages and the confirm for removing a guest were approved on Dec 6. The web pages are the guest invite from the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview, as a real guest gets it: no sample banner, no preview footer, and Get Rounds for iPhone.
 
 **Screens:** set 2. New event with "Who's it for" and its sheet; a one-off picked; inside a one-off, with its Event, Guests, Money and Settings tabs; the host's Guests tab; a group event with guests, and its guest list; the guest RSVP page and the guest event page on the web, at phone and computer width; "You're in" for a guest who gets the app; a one-off that's over; Make it a round.
 
@@ -793,7 +812,7 @@ Host an event for people outside the group. Guests answer on the web with a name
 
 **Tables:** two new ones, named when they are built. One holds a guest on one event: name, answer, plus-ones, and their account once they have one. The other holds an event's invite link: its code, who made it, and when it was ended. `events` no longer needs a group.
 
-**Motions:** none new.
+**Motions:** Motion 28 · Make it a round.
 
 **Not yet:** making an event from the website (Sprint 18); the tradition half of Make it a round (Sprint 19); pay links on the guest's page (Sprint 21).
 
@@ -812,12 +831,13 @@ Host an event for people outside the group. Guests answer on the web with a name
 **Yours to decide**
 
 - Decided Dec 6: a guest's name isn't checked. Two guests can type the same one, and the host can remove a wrong one.
+- Decided Dec 6: an event's link code is 8 characters, the same length as the new invite code.
 
 ### Sprint 18 · The website: make an event from roundsapp.net
 
 Make an event and invite friends without the app. It makes the same one-off as Sprint 17 and shares its link and guest pages.
 
-**Needs first:** Sprint 17's tables for one-offs and guests, and your review of the website preview and the open decisions below.
+**Needs first:** Sprint 17's tables for one-offs and guests. The decisions below were made on Dec 6, apart from the motion, which is assumed.
 
 **Screens:** the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview, made on Dec 6 and chosen that day as the basis. It has the home page, Create an event, the host's page, the guest invite and Your events, in light and dark, from phone to computer width. Its hand-off is in the project as `website/rounds-website-handoff-2026-12-06.md`.
 
@@ -830,6 +850,7 @@ Make an event and invite friends without the app. It makes the same one-off as S
 - The guest invite page is the same page Sprint 17 builds, so it is built once.
 - The home page's button leads to Create an event, and its App Store button goes live.
 - Turnstile on creating and on a guest's answer, and limits on how many events one account and one network address can make.
+- Three changes from the preview: the headlines use the app's type, the end time comes off the form, and the event's code is 8 characters.
 
 **Tables:** no new ones.
 
@@ -847,10 +868,10 @@ Make an event and invite friends without the app. It makes the same one-off as S
 **Yours to decide**
 
 - Decided Dec 6: a host on the web needs an account, so the event has an owner to open it in the app later.
-- The preview's home page sets its headlines in Bricolage Grotesque. The design system keeps that face for the wordmark only. Keep it on the website, or use the app's type?
-- The web form has a start and an end time. An event in the app has a start time only. Drop the end time on the web, or add one to the app?
-- Codes on the web are 10 characters. The app's invite codes are 6, with 8 planned. I assumed the event link keeps 10, since nobody types it.
-- Motion: the hero replays each time you come back to the home page, and confetti shows in three places. Keep both?
+- Decided Dec 6: the website uses the app's type. Bricolage Grotesque stays for the wordmark only.
+- Decided Dec 6: an event has a start time only, on the web as in the app.
+- Decided Dec 6: the event's code is 8 characters, the same as the new invite code, not the preview's 10.
+- Motion, still open: in the preview the hero replays each time you come back to the home page, and confetti shows in three places. I assumed the hero plays once a visit and confetti shows once, when the link is made.
 
 ### Sprint 19 · Traditions
 
@@ -871,7 +892,7 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Tables:** one new one for a tradition, named when it is built: its group, its name and when in the year it falls. Each year's event points at it through the series it already has on `events`. `secret_santa` gains the no-repeats switch.
 
-**Motions:** none new.
+**Motions:** Motion 29 · Make it a tradition.
 
 **Not yet:** choosing the next host by rotation, which is Sprint 20. Until then the card goes to last year's host.
 
@@ -908,7 +929,7 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Tables:** one new one, named when it is built: the order of hosts for a repeating event, with who sits out. `events` already records who made each one, which is its host.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 30 · The round passes.
 
 **Not yet:** rotations for driving or paying. They were in the first draft and are dropped. A rotation inside a one-off also waits.
 
@@ -925,7 +946,10 @@ An event that comes back every year carries last year with it. This is the "it r
 
 **Yours to decide**
 
-- Decided Dec 6: only the group's owner and the person whose turn it is can skip or swap a turn, and only the owner can change the order. I assumed anyone making a repeating event can turn Hosts take turns on, that the order starts as everyone in the group, and that the card for the next host shows as soon as the last night is over.
+- Decided Dec 6: only the group's owner and the person whose turn it is can skip or swap a turn, and only the owner can change the order.
+- Decided Dec 6: anyone making a repeating event can turn Hosts take turns on, and the order starts as everyone in the group.
+- Decided Dec 6: whoever's round it is names the night and sets the place, from a card on Home that shows as soon as the last night is over.
+- Decided Dec 6: after hosting, a person goes to the bottom of the order, and someone can sit out of the order without leaving the group.
 
 ### Sprint 21 · Money in the event
 
@@ -945,7 +969,7 @@ Version 1 has the Money tab. v2 moves money into the event itself. Rounds still 
 
 **Tables:** no new ones. `events` gains the estimate, and `expense_shares` can point at a guest.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 31 · Splitting the cost. An amount fades to its new value and never counts up.
 
 **Not yet:** uneven splits, netting across events and partial payments.
 
@@ -979,7 +1003,7 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 
 **Tables:** no new ones. `nudges` gains a kind for the bring list and a mark for automatic ones, `events` gains its automatic-nudge choices, and `memberships` gains the switch that turns nudges down.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 32 · Nudge all.
 
 **Not yet:** nudges by text or email. A guest with no app can't be nudged, because there is nowhere to send it.
 
@@ -1000,9 +1024,9 @@ The app does the awkward asking: unpaid balances, missing RSVPs and unclaimed th
 
 Everything here is hidden from the birthday person until the day.
 
-**Needs first:** nothing. Set 7 was approved on Dec 6.
+**Needs first:** nothing. Set 7 was approved on Dec 6. The card's tilt, its confetti and the display text style were added to the design system that day, and the app's theme picks them up in this sprint.
 
-**Screens:** set 7, Final. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page. Motion 27, the birthday person opening the card, is drawn as a draft for the v2 motion pass.
+**Screens:** set 7, Final. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page. Motion 27, the birthday person opening the card, was approved on Dec 6.
 
 **Builds**
 
@@ -1015,7 +1039,7 @@ Everything here is hidden from the birthday person until the day.
 
 **Tables:** about five new ones, named when they are built: wishlist items, their claims, the birthday plan, the chip-in with who's in, and the card's messages.
 
-**Motions:** none until the set is drawn.
+**Motions:** Motion 27 · The birthday card opens, Motion 33 · The chip-in fills and Motion 34 · Signing the card.
 
 **Not yet:** affiliate links on wishlist items, which the roadmap lists under making money.
 
@@ -1035,7 +1059,7 @@ Everything here is hidden from the birthday person until the day.
 
 Two small tools. The roadmap's other two, polls and the bring list, shipped in version 1.
 
-**Needs first:** nothing. Set 8 was approved on Dec 6.
+**Needs first:** nothing. Set 8 was approved on Dec 6, and the round circle mark was added to the design system that day.
 
 **Screens:** set 8, Final. The Rides row on the event, who's riding with whom, and offering a ride; circles on the Crew tab, one circle, making one, Who's it for with the group's circles, and New event for a circle.
 
@@ -1047,7 +1071,7 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 
 **Tables:** four new ones, named when they are built: a ride, its seats, a circle and the people in it. `events` gains the circle it is for.
 
-**Motions:** none until the set is drawn.
+**Motions:** none new. Version 1's motions cover the sheets, the tile picks and claiming a seat.
 
 **Not yet:** maps and routes for a ride, and a circle that spans groups.
 
@@ -1061,6 +1085,46 @@ Two small tools. The roadmap's other two, polls and the bring list, shipped in v
 **Yours to decide**
 
 - Decided Dec 6: circles stay in v2, and an event for a circle is hidden from the rest of the group.
+
+### Sprint 25 · The v2 release
+
+Every v2 screen checked in dark, the last piece carried over from version 1, and v2 sent to the App Store as one release.
+
+**Needs first:** Sprints 16 to 24 merged into `dev` with their phone steps passed. The dark boards on the canvas's V2 · Dark page were approved on Dec 6.
+
+**Screens:** every v2 app screen, in dark: 71 boards on the canvas's V2 · Dark page, made on Dec 6 from the approved light boards.
+
+**Builds**
+
+- Each v2 screen is walked against its dark board, set by set, and fixed where it differs. The dark theme itself was built in Sprint 14, so this is a check and not new theme work.
+- The new tints get the same contrast test as the rest: the birthday card's notes and confetti, the cost and share amounts, and the group selector.
+- The guest's web pages follow the browser's light or dark setting, as the website does.
+- An email to you when someone files a report, sent by the server through the same mail service as sign-in.
+- Each migration from Sprints 16 to 24 is checked against the version 1 app before it goes live. Where one would break version 1, the minimum version is raised so those phones show Update required.
+- The store listing for v2: new screenshots, the What's New text, and the privacy answers checked again for guests and the website.
+- The release itself: `/ship-check` and `/rls-audit`, then one pull request from `dev` into `main`. You ask for it and you merge it. The migrations go to the live project with a dry run first, and that step is yours.
+
+**Tables:** no new ones.
+
+**Motions:** none new. Every v2 motion is watched once with Reduce Motion on.
+
+**Not yet:** Android, which comes after v2, and everything in v3.
+
+**Done when**
+
+- Every v2 screen in the design index has been walked in dark on an iPhone.
+- Switching the phone between light and dark on a v2 screen changes it at once, with nothing left behind.
+- The contrast test covers the new tints and passes.
+- Every v2 motion has been watched in light, in dark and with Reduce Motion on.
+- A report filed from a test account reaches your inbox.
+- A phone still on version 1 either works against the new database or shows Update required.
+- `/ship-check` is clean and the full access audit finds no must-fix.
+- The pull request from `dev` into `main` is merged by you, and the build is with App Review.
+
+**Yours to decide**
+
+- I assumed the report email goes to your contact address and says what kind of thing was reported and in which group, without quoting it.
+- I assumed v2 goes out as version 2.0.
 
 ## v3 · After v2 and Android
 
@@ -1091,6 +1155,7 @@ v3's job in the roadmap is "it plans for you": Rounds uses a group's history, sh
 | 30 | Themes | 3.2 · Rounds+ | Sprint 29 |
 | 31 | Calendar-aware polls | 3.3 · It plans for you | Its screens |
 | 32 | Who's free tonight | 3.3 · It plans for you | Its screens |
+| 38 | Event templates (added Dec 6) | 3.3 · It plans for you | Its screens. The parked Motion 17 is the starting point |
 | 33 | Home-screen widgets | 3.4 · Lives where you are | The Swift setup |
 | 34 | Live Activities on event day | 3.4 · Lives where you are | Sprint 33, and carpools from Sprint 24 |
 | 35 | Share into Rounds | 3.4 · Lives where you are | Sprint 33 |
@@ -1472,6 +1537,39 @@ Many costs over several days, and one number each at the end.
 **Yours to decide**
 
 - Whether trips come last. They are the biggest part of v3, so I put them after the releases that are quicker to ship.
+
+### Sprint 38 · Event templates
+
+Start an event from a template, so a game night or a dinner comes with its usual details. Caleb moved it into v3 on Dec 6, from the parked Motion 17. It is numbered after the others because it was added later, and it is built with release 3.3.
+
+**Needs first:** its screens drawn and approved. Motion 17 · Template picker is the starting point, redrawn on v2's New event.
+
+**Screens:** not drawn. "What are we planning?" as the first step of New event, and the details step with the template carried in.
+
+**Builds**
+
+- New event opens on "What are we planning?": a short list of templates, and Start from scratch.
+- A template fills in the event's name and what it comes with, such as a bring list or a cost per person. Everything it fills in can be changed.
+- The templates are Rounds' own, a short fixed list that ships in the app.
+- "Who's it for" and the rest of the form stay as v2 built them.
+
+**Tables:** no new ones.
+
+**Motions:** Motion 17 · Template picker, redrawn with its set.
+
+**Not yet:** saving your own event as a template, and templates shared between groups. A tradition already repeats a past event (Sprint 19).
+
+**Done when**
+
+- Picking a template and tapping Continue opens the details with its name and extras filled in.
+- Start from scratch opens the form as it is today.
+- A filled-in detail that is changed stays changed, and the event is made with it.
+- With Reduce Motion on, the step changes with the fast crossfade.
+
+**Yours to decide**
+
+- Which templates ship. I assumed a short list such as dinner, game night, movie night and a birthday.
+- Whether the picker is a step before the form or a row on it. I assumed a step, as Motion 17 draws it.
 
 ## How every sprint runs
 

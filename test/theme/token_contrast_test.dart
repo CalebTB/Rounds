@@ -30,6 +30,8 @@ const List<_Pair> _pairs = [
   ('onPlum', 'plum', _Kind.text),
   ('onPlumMuted', 'plum', _Kind.text),
   ('onSunny', 'sunny', _Kind.text),
+  // The Close button on the opened birthday card (V2BdayCardOpen).
+  ('plum', 'onPlum', _Kind.icon),
   ('sunnyInk', 'sunnyTint', _Kind.text),
   ('surface', 'text', _Kind.text),
   ('text', 'bg', _Kind.text),

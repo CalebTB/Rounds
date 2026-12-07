@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website · Create an event</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./site/tokens.css">
+<link rel="stylesheet" href="./site/base.css">
+<link rel="stylesheet" href="./site/landing.css">
+<link rel="stylesheet" href="./site/event.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: var(--font-sans); color: var(--text); background: var(--bg)">
+<header class="site-top is-scrolled">
+  <div class="wrap site-top-in">
+    <a class="lockup" href="SiteHome.dc.html" aria-label="Rounds home">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 120 120">
+    <circle class="mark-left" cx="46" cy="60" r="34"></circle>
+    <circle class="mark-right" cx="74" cy="60" r="34"></circle>
+    <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
+  </svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-link nav-optional" href="#">What’s inside</a>
+      <a class="nav-link nav-optional" href="#">One-offs</a>
+      <a class="nav-link" href="SiteYourEvents.dc.html" id="nav-your-events" hidden="">Your events</a>
+      <a class="btn" href="SiteCreate.dc.html" id="nav-create" hidden="">Create an event</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+
+
+<div id="view-create" class="view view-page">
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="title-1" id="create-title" tabindex="-1">New event</h1>
+      <p class="callout muted">Make the event, then share one link. Guests answer without an account or the app.</p>
+    </div>
+
+    <div class="event-layout">
+      <form class="create-form" id="create-form" novalidate="">
+        <div class="form-group">
+          <label class="field" for="ev-title"><span>Event name</span><input id="ev-title" type="text" maxlength="60" placeholder="Sam’s 30th" autocomplete="off" aria-describedby="ev-title-error" value="Sam’s 30th"></label>
+          <p class="footnote error" id="ev-title-error" role="alert" hidden=""></p>
+        </div>
+
+        <div class="form-group">
+          <h2 class="overline">When</h2>
+          <div class="field-row">
+            <label class="field" for="ev-date"><span>Date</span><input id="ev-date" type="date" aria-describedby="ev-date-error" min="2026-12-06" value="2026-12-19"></label>
+            <label class="field" for="ev-start"><span>Starts</span><input id="ev-start" type="time" value="19:30"></label>
+            <label class="field" for="ev-end"><span>Ends (optional)</span><input id="ev-end" type="time" value="23:00"></label>
+          </div>
+          <p class="footnote error" id="ev-date-error" role="alert" hidden=""></p>
+          <p class="footnote muted">Leave the times empty for an all-day event. Guests see the time in their own time zone.</p>
+        </div>
+
+        <div class="form-group">
+          <h2 class="overline">Where</h2>
+          <label class="field" for="ev-place"><span>Place (optional)</span><input id="ev-place" type="text" maxlength="60" placeholder="The Alibi" autocomplete="off" value="The Alibi"></label>
+          <label class="field" for="ev-address"><span>Address (optional)</span><input id="ev-address" type="text" maxlength="200" placeholder="88 Canal Street, Springfield" autocomplete="off" value="88 Canal Street"></label>
+        </div>
+
+        <div class="form-group">
+          <label class="field" for="ev-note"><span>Note to guests (optional)</span><textarea id="ev-note" rows="3" maxlength="500" placeholder="It’s a surprise. Don’t tell Sam.">It’s a surprise. Be there by 7:15.</textarea></label>
+        </div>
+
+        <div class="form-group">
+          <h2 class="overline">Add to this event</h2>
+          <div class="card rows">
+            <div class="row">
+              <span class="row-text"><span class="body" id="ev-bring-label">Bring list</span><span class="footnote muted">Friends claim what they’re bringing.</span></span>
+              <button type="button" class="switch" id="ev-bring" role="switch" aria-checked="true" aria-labelledby="ev-bring-label"></button>
+            </div>
+            <div class="bring-box" id="ev-bring-box">
+              <div class="add-line">
+                <label class="field" for="ev-slot"><span>Something to bring</span><input id="ev-slot" type="text" maxlength="60" placeholder="A bag of ice" autocomplete="off"></label>
+                <button type="button" class="btn btn-quiet" id="ev-slot-add">Add</button>
+              </div>
+              <ul class="slot-list" id="ev-slots"><li class="slot"><span class="body">A bottle of something</span><button type="button" class="icon-btn" aria-label="Remove A bottle of something"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></li><li class="slot is-new"><span class="body">Candles</span><button type="button" class="icon-btn" aria-label="Remove Candles"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <h2 class="overline">Hosted by</h2>
+          <label class="field" for="ev-host"><span>Your first name</span><input id="ev-host" type="text" maxlength="40" autocomplete="given-name" aria-describedby="ev-host-error" value="Caleb"></label>
+          <p class="footnote error" id="ev-host-error" role="alert" hidden=""></p>
+        </div>
+
+        <div class="form-foot">
+          <button type="submit" class="btn btn-lg" id="create-submit">Create and share the link</button>
+          <button type="button" class="linklike" id="create-cancel" hidden="">Cancel</button>
+        </div>
+      </form>
+
+      <aside class="event-side" aria-label="What guests see">
+        <h2 class="overline">What guests see</h2>
+        <div id="create-preview"><div class="card invite-card"><div class="invite-top"><span class="date-tile date-tile-lg date-tile-coral" aria-hidden="true"><span>Dec</span><b>19</b></span><p class="callout muted">Caleb invited you to</p></div><h3 class="title-1 invite-title">Sam’s 30th</h3><p class="callout muted">“It’s a surprise. Be there by 7:15.”</p><div class="invite-facts"><div class="invite-fact"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span class="row-text"><span class="callout">Saturday, Dec 19 · 7:30 – 11 PM</span></span></div><div class="invite-fact"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg><span class="row-text"><span class="callout">The Alibi</span><span class="footnote muted">88 Canal Street</span></span></div><div class="invite-fact"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"></path></svg><span class="row-text"><span class="callout">Bring list · 2 things</span></span></div></div><div class="seg" aria-hidden="true"><span class="is-on">Going</span><span>Maybe</span><span>Can’t go</span></div></div></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <span>© 2026 Rounds</span>
+    <span>Preview build. Events you make here are saved in this browser only.</span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1362}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

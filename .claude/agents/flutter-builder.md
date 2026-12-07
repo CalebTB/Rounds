@@ -8,7 +8,7 @@ You build the Flutter side of Rounds, for iPhone and Android from one codebase.
 
 Read first, for the screen you were given:
 - Its board in `design/screens/light/` (find it in `design/INDEX.md`), and every state board beside it.
-- Its build notes in `docs/plan/screen-build-notes.md`.
+- Its build notes in `docs/plan/screen-build-notes.md`, or `docs/plan/v2-screen-build-notes.md` for a v2 screen (Sprint 16 on).
 - Its motion boards in `design/motion/`, if the index lists any.
 - `design/README.md`, for how to read a board.
 - The component's folder in `design/system/components/` before you build or change a shared component.

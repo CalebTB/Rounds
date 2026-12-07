@@ -4,6 +4,12 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Where things stand
 
+- **Next to build: Sprint 16 · Multiple groups.** v2 starts here (Caleb, Dec 6). Nothing of v2 is built yet.
+  - Its entry is in `docs/plan/sprint-plan.md`, its boards are under Sprint 16 in `design/INDEX.md`, and its build notes are set 1 of `docs/plan/v2-screen-build-notes.md`.
+  - Its branch is cut from `dev`. Sprint 15's open steps, below, don't hold it up.
+  - It starts with the test people's cases in the local seed, from brand new to three busy groups, then the feature.
+  - Copied in on Dec 6 for all of v2: the plan for Sprints 16 to 25, 87 light boards, 71 dark boards and 9 motions, all approved by Caleb.
+  - The design system gained four things on Dec 6 (the tilt and confetti-turn angles, the display text style, Confetti). They are not in `design/tokens.json` yet: they are copied in with the regenerated theme at the start of Sprint 23.
 - **Built so far:**
   - Bootstrap and Sprints 0 to 14.5 are merged to `main`, including PR 32 (the feed redirect, decision 22 of Sprint 14.5).
   - **Sprint 15 · Release**, built Dec 6 on `sprint-15/release`. It isn't pushed and has no pull request yet. Built from the plan's entry, with two decisions from Caleb (Home's plans saved this sprint, `APP_STORE_ID` at build time):
@@ -37,17 +43,19 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Next three tasks
 
-1. **Finish Sprint 15's branch:**
-   - grant the simulator access, so the screenshots can be taken (six, light and dark, 6.9 inch, from the local demo plans);
-   - push `sprint-15/release` and open its pull request, for Caleb to merge.
-2. **Caleb's steps to App Review**, in order, from `docs/release/app-store-submission.md`:
-   - the App Store Connect record, whose Apple ID goes in `.env.live.json` as `APP_STORE_ID`;
-   - `HELP_EMAIL` and the date on `web/terms/` and `web/delete-account/`, plus the providers the terms page leaves out;
-   - a Sign in with Apple key, the four `apple-revoke` secrets and its deploy, so Delete account revokes Apple's token (Sprint 15, decision 17);
-   - the live Auth settings (Site URL, minimum length 8, leaked-password protection);
-   - the test people's password on live, or their accounts deleted;
-   - the release build, TestFlight, the store page and the reviewer's notes;
-   - the submission.
+1. **Start Sprint 16 · Multiple groups** with `/sprint`, on a branch cut from `dev`. The test people's cases come first.
+2. **Sprint 15, still open:**
+   - **Finish Sprint 15's branch:**
+      - grant the simulator access, so the screenshots can be taken (six, light and dark, 6.9 inch, from the local demo plans);
+      - push `sprint-15/release` and open its pull request, for Caleb to merge.
+   - **Caleb's steps to App Review**, in order, from `docs/release/app-store-submission.md`:
+      - the App Store Connect record, whose Apple ID goes in `.env.live.json` as `APP_STORE_ID`;
+      - `HELP_EMAIL` and the date on `web/terms/` and `web/delete-account/`, plus the providers the terms page leaves out;
+      - a Sign in with Apple key, the four `apple-revoke` secrets and its deploy, so Delete account revokes Apple's token (Sprint 15, decision 17);
+      - the live Auth settings (Site URL, minimum length 8, leaked-password protection);
+      - the test people's password on live, or their accounts deleted;
+      - the release build, TestFlight, the store page and the reviewer's notes;
+      - the submission.
 3. **Phone steps on an iPhone:**
    - Sprint 15's (`docs/sprints/sprint-15-phone-steps.md`): Update required from a raised minimum, No connection on a fresh install, offline Home with saved plans, and a stranger's account start to deletion;
    - Sprint 14.5's still to run;
@@ -88,7 +96,7 @@ From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
 - **The launch's decisions 17 to 21:** one circle opening for both motions; Home's cascade keeping Motion 23's order (the board's tab bar comes two staggers earlier); the steady spin with no curve token; `easeSettle` for the boards' ease-out; the minute on the app clock.
-- **`MotionReturn.dc.html`:** the Motion 2 code is gone, so the board and its row in `design/INDEX.md` can be retired on the canvas.
+- **Motion 2's board is retired** (Caleb, Dec 6): it is off the canvas, and its file and its rows in `design/INDEX.md` are gone.
 
 - **Decisions 1 to 8** were made while building, each to keep or change. The ones most worth a look:
   - 2: the switch shows at once, with no cross-fade;
