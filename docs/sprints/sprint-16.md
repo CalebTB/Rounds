@@ -58,7 +58,10 @@ Loaded by `scripts/seed_cases.sh` after `supabase db reset --local`, from `supab
 2. **v1 keeps working on live.** The group-scoped functions are new overloads, and the v1 ones are kept, so pushing the migration to live doesn't break the App Store build.
 3. **The test people's cases load from their own script.** `supabase test db` needs the plain seed, so `seed.sql` stays as it is.
 4. **Nothing goes to the live Supabase project** (Caleb, Dec 6). No migration, edge function or secret goes to the live project until there is a dev Supabase project for v2. The live project is for App Store users only. Until then, this sprint's migration and the `send-push` change run on the local stack only.
-5. **Money is per group.** The Money tab and Home's balances show the selected group only, and settling up settles that group's costs, as the board and "every tab shows only that group" say.
+5. **No Settings tab** (Caleb, Dec 7). The app keeps its four tabs and the profile circle, and settings stay in the profile. The set 1 boards still draw a fifth Settings tab with no profile circle; the plan wasn't updated, and the boards are wrong on this. So:
+   - **Mute this group** goes in Manage group beside Leave, reached as today from Crew's settings button and from your profile;
+   - **Your groups** is a row in your profile. It opens a list, and tapping a group switches to it and opens its Manage group.
+6. **Money is per group.** The Money tab and Home's balances show the selected group only, and settling up settles that group's costs, as the board and "every tab shows only that group" say.
 
 ## Names added or changed
 
