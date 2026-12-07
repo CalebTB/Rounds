@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 176, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 178, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -726,6 +726,13 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | 25 | The v2 release | The dark and motion passes for every v2 screen | After 16 to 24 |
 | After v2 | Android (Caleb, Dec 6) | None new | It needs the Firebase Android app ID, an Android phone and Google's closed test |
 
+**Motions for v2, as of Dec 6.** Version 1's motions already cover sheets, pushes, tile picks, claiming, mark as paid, switches and toasts. Nine moments are new to v2, and they are on the canvas's Motion page under "v2 moments":
+
+- Approved: Motion 18 · Group switcher (Sprint 16) and Motion 27 · The birthday card opens (Sprint 23).
+- Drawn, waiting on approval: Motion 28 · Make it a round (Sprint 17), 29 · Make it a tradition (Sprint 19), 30 · The round passes (Sprint 20), 31 · Splitting the cost (Sprint 21), 32 · Nudge all (Sprint 22), and 33 · The chip-in fills and 34 · Signing the card (Sprint 23).
+
+Each sprint's Motions line below is brought up to date when its motion is approved.
+
 **Carried over from version 1,** to fit in along the way: the longer invite code (8 characters, once the Join board is redrawn) and an email to you when someone files a report. Anything friends ask for after the App Store release is added here.
 
 Two things hold for every entry below. The tables are proposals: the migration decides the columns, every new table gets its access rules and tests in that migration, and the spec is updated with what is built. And a line under "Yours to decide" is a call I assumed an answer to, so the build can be planned; change any of them.
@@ -734,7 +741,7 @@ Two things hold for every entry below. The tables are proposals: the migration d
 
 One person in several groups, moved between with the group selector. Every later v2 sprint stands on this one.
 
-**Needs first:** Motion 18 · Group switcher redrawn on the approved selector.
+**Needs first:** nothing. Motion 18 · Group switcher was redrawn on the approved selector and approved on Dec 6.
 
 **Screens:** set 1, all Final. Home with the group selector, and its loading, offline and couldn't-load states; the selector open; the Events, Crew and Money tabs with the selector; the Settings tab; Your profile; Your groups; Notifications across groups; Start or join another group; an invite link opened while already in a group.
 
@@ -1002,7 +1009,7 @@ Everything here is hidden from the birthday person until the day.
 
 **Needs first:** nothing. Set 7 was approved on Dec 6.
 
-**Screens:** set 7, Final. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page. Motion 27, the birthday person opening the card, is drawn as a draft for the v2 motion pass.
+**Screens:** set 7, Final. The heads-up card on Home and the two pushes; the wishlist on your own profile and as friends see it; starting a chip-in, the chip-in and chipping in; signing the group card, and the card opened on the day; the birthday plan page. Motion 27, the birthday person opening the card, was approved on Dec 6.
 
 **Builds**
 
