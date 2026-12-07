@@ -45,7 +45,7 @@ class UpNextGoingLine extends StatelessWidget {
           for (final person in going.take(ComponentAmounts.upNextFaces))
             (
               name: person.firstName,
-              color: AvatarColor.forJoinOrder(person.joinOrder),
+              color: AvatarColor.forPerson(person.id),
               photo: null,
               id: person.id,
             ),

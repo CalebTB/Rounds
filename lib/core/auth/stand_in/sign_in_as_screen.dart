@@ -58,11 +58,7 @@ class _People extends ConsumerWidget {
                   AppListGroup(
                     children: [
                       for (var i = 0; i < testPeople.length; i++)
-                        _PersonRow(
-                          person: testPeople[i],
-                          order: i,
-                          signingIn: signingIn,
-                        ),
+                        _PersonRow(person: testPeople[i], signingIn: signingIn),
                     ],
                   ),
                 ],
@@ -76,14 +72,9 @@ class _People extends ConsumerWidget {
 }
 
 class _PersonRow extends ConsumerWidget {
-  const _PersonRow({
-    required this.person,
-    required this.order,
-    required this.signingIn,
-  });
+  const _PersonRow({required this.person, required this.signingIn});
 
   final TestPerson person;
-  final int order;
   final String? signingIn;
 
   @override
@@ -96,7 +87,7 @@ class _PersonRow extends ConsumerWidget {
       title: person.firstName,
       leading: AppAvatar(
         name: person.firstName,
-        color: AvatarColor.forJoinOrder(order),
+        color: AvatarColor.forPerson(person.id),
       ),
       // The row draws its own chevron while it can be tapped.
       trailing: busy

@@ -93,7 +93,7 @@ class YouPage extends StatelessWidget {
                   avatar: YouAvatar(
                     personId: me.id,
                     name: profile.firstName,
-                    color: AvatarColor.forJoinOrder(me.joinOrder),
+                    color: AvatarColor.forPerson(me.id),
                   ),
                 ),
               ),

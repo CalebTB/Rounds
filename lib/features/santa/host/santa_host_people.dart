@@ -38,7 +38,7 @@ class SantaHostPeople {
       name: member?.firstName ?? strings.santaHostSomeone,
       color: member == null
           ? AvatarColor.lavender
-          : AvatarColor.forJoinOrder(member.joinOrder),
+          : AvatarColor.forPerson(member.id),
       photo: null,
       id: member?.id,
     );

@@ -142,7 +142,7 @@ class _BalanceScreenState extends ConsumerState<BalanceScreen> {
                 name: shown,
                 color: member == null
                     ? AvatarColor.lavender
-                    : AvatarColor.forJoinOrder(member.joinOrder),
+                    : AvatarColor.forPerson(member.id),
                 items: [
                   for (final item in items.requireValue)
                     if (item.side == widget.side) item,

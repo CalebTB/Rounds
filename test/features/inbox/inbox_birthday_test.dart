@@ -129,7 +129,7 @@ void main() {
         find.descendant(of: row, matching: find.byType(AppAvatar)),
       );
       expect(avatar.name, 'Jordan');
-      expect(avatar.color, AvatarColor.forJoinOrder(1));
+      expect(avatar.color, AvatarColor.forPerson(jordan.id));
       final sentence = tester.widget<RichText>(
         find.descendant(
           of: row,

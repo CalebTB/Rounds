@@ -131,7 +131,7 @@ void main() {
       expect(tester.widget<AppChip>(chip).tone, AppChipTone.neutral);
     });
 
-    testWidgets('each member keeps the colour of their place in joining', (
+    testWidgets('each member has their own colour, the same in every group', (
       tester,
     ) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
@@ -145,9 +145,9 @@ void main() {
             ),
           )
           .color;
-      expect(colourOf('Sam'), AvatarColor.forJoinOrder(0));
-      expect(colourOf(strings.crewYou), AvatarColor.forJoinOrder(1));
-      expect(colourOf('Taylor'), AvatarColor.forJoinOrder(6));
+      expect(colourOf('Sam'), AvatarColor.forPerson(sam.id));
+      expect(colourOf(strings.crewYou), AvatarColor.forPerson(jordan.id));
+      expect(colourOf('Taylor'), AvatarColor.forPerson(testPeople[6].id));
     });
 
     testWidgets('a friend\'s row ends in the chevron and opens their '

@@ -61,7 +61,8 @@ Loaded by `scripts/seed_cases.sh` after `supabase db reset --local`, from `supab
 5. **No Settings tab** (Caleb, Dec 7). The app keeps its four tabs and the profile circle, and settings stay in the profile. The set 1 boards still draw a fifth Settings tab with no profile circle; the plan wasn't updated, and the boards are wrong on this. So:
    - **Mute this group** goes in Manage group beside Leave, reached as today from Crew's settings button and from your profile;
    - **Your groups** is a row in your profile. It opens a list, and tapping a group switches to it and opens its Manage group.
-6. **Money is per group.** The Money tab and Home's balances show the selected group only, and settling up settles that group's costs, as the board and "every tab shows only that group" say.
+6. **One avatar colour in every group** (Caleb, Dec 7). Until now an avatar's colour came from the person's place in their group's join order, so it changed from group to group. Now `AvatarColor.forPerson` picks it once from the account id, so the colour is the same everywhere. Two people in one group can now share a colour, since there are five. A profile photo was already the same in every group. Invite previews still give their unnamed faces colours in rotation.
+7. **Money is per group.** The Money tab and Home's balances show the selected group only, and settling up settles that group's costs, as the board and "every tab shows only that group" say.
 
 ## Names added or changed
 

@@ -16,6 +16,19 @@ enum AvatarColor {
   static AvatarColor forJoinOrder(int joinOrder) =>
       values[joinOrder % values.length];
 
+  /// The colour that is [personId]'s in every group they are in (Caleb,
+  /// Sprint 16): picked once from their account id, so it never changes
+  /// with the group, unlike a place in a join order.
+  static AvatarColor forPerson(String personId) {
+    // FNV-1a over the id: the same answer on every phone and every run,
+    // which `String.hashCode` doesn't promise.
+    var hash = 0x811c9dc5;
+    for (final unit in personId.codeUnits) {
+      hash = ((hash ^ unit) * 0x01000193) & 0xffffffff;
+    }
+    return values[hash % values.length];
+  }
+
   Color ground(AppColors c) => switch (this) {
     AvatarColor.plum => c.plum,
     AvatarColor.sunny => c.sunny,

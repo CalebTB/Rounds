@@ -18,6 +18,35 @@ void main() {
     ]);
   });
 
+  test('a person keeps one colour, the same on every call (Sprint 16)', () {
+    const sam = '00000000-0000-4000-8000-000000000001';
+    expect(AvatarColor.forPerson(sam), AvatarColor.forPerson(sam));
+    // Pinned, so the colour can't change between phones or releases.
+    expect(
+      [
+        for (var n = 1; n <= 7; n++)
+          AvatarColor.forPerson('00000000-0000-4000-8000-00000000000$n'),
+      ],
+      [
+        AvatarColor.mint,
+        AvatarColor.coral,
+        AvatarColor.lavender,
+        AvatarColor.plum,
+        AvatarColor.sunny,
+        AvatarColor.mint,
+        AvatarColor.coral,
+      ],
+    );
+  });
+
+  test('ids spread over all five colours', () {
+    final seen = {
+      for (var n = 0; n < 200; n++)
+        AvatarColor.forPerson('person-$n-${n * 7919}'),
+    };
+    expect(seen, AvatarColor.values.toSet());
+  });
+
   test('each colour pairs with its on-colour', () {
     const c = AppColors.light;
     expect(AvatarColor.plum.ink(c), c.onPlum);

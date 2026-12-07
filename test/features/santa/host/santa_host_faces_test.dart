@@ -9,7 +9,7 @@ import 'package:rounds/features/santa/models/santa_pair.dart';
 import 'host_kit.dart';
 
 /// Sam's face, as the group gives it.
-const AvatarColor _samColor = AvatarColor.plum;
+final AvatarColor _samColor = AvatarColor.forPerson(sam.id);
 
 Finder _avatarsIn(Finder of) =>
     find.descendant(of: of, matching: find.byType(AppAvatar));

@@ -116,7 +116,7 @@ class _OwnerValue extends StatelessWidget {
       children: [
         AppAvatar(
           name: owner.firstName,
-          color: AvatarColor.forJoinOrder(owner.joinOrder),
+          color: AvatarColor.forPerson(owner.id),
           personId: owner.id,
           size: AvatarSize.xs,
         ),

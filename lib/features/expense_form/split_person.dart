@@ -19,7 +19,7 @@ class SplitPerson {
   factory SplitPerson.ofMember(CrewMember member) => SplitPerson(
     id: member.id,
     name: member.firstName,
-    color: AvatarColor.forJoinOrder(member.joinOrder),
+    color: AvatarColor.forPerson(member.id),
   );
 
   final String id;
@@ -39,7 +39,7 @@ class SplitPerson {
         SplitPerson(
           id: share.personId,
           name: share.name ?? '',
-          color: AvatarColor.forJoinOrder(crew.members.length),
+          color: AvatarColor.forPerson(share.personId),
         ),
   ];
 
