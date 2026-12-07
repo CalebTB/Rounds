@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 175, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 176, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -715,7 +715,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 | Sprint | Feature | Screens in the V2 Screen Plan | Ready to plan? |
 | --- | --- | --- | --- |
 | 16 | Multiple groups | Set 1 | Yes. The screens are approved |
-| 17 | One-off events and guests | Set 2 | The app screens are approved. The guest web pages and the confirm for removing a guest are drawn, waiting on approval |
+| 17 | One-off events and guests | Set 2 | Yes. The screens are approved |
 | 18 | The website: make an event and invite friends from roundsapp.net | Set 2's web pages, plus new ones | Not drawn |
 | 19 | Traditions | Set 3 | Yes. The screens are approved |
 | 20 | Rotation and fairness | Set 4 | Yes. The screens are approved |
@@ -773,7 +773,7 @@ One person in several groups, moved between with the group selector. Every later
 
 Host an event for people outside the group. Guests answer on the web with a name, with no account and no download.
 
-**Needs first:** your approval of the guest invite page in the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview. Since Dec 6 it is the basis for the guest's web pages, in place of the two boards drawn on Dec 2. On Dec 6 those pages were redrawn from the preview as set 2's own boards, and the confirm for removing a guest was drawn. Both wait on your approval.
+**Needs first:** nothing. All of set 2 is approved. The guest's web pages and the confirm for removing a guest were approved on Dec 6. The web pages are the guest invite from the [Rounds Website](https://claude.ai/artifact/1vjE7B96xCRtT2puZsZQU4) preview, as a real guest gets it: no sample banner, no preview footer, and Get Rounds for iPhone.
 
 **Screens:** set 2. New event with "Who's it for" and its sheet; a one-off picked; inside a one-off, with its Event, Guests, Money and Settings tabs; the host's Guests tab; a group event with guests, and its guest list; the guest RSVP page and the guest event page on the web, at phone and computer width; "You're in" for a guest who gets the app; a one-off that's over; Make it a round.
 
