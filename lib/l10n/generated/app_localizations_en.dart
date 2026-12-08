@@ -1971,6 +1971,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventSantaQuestionTitle => 'Join Secret Santa too?';
+
+  @override
+  String eventSantaQuestionLine(int limit, int count) {
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return 'Going doesn’t add you. \$$limitString limit · $count in';
+  }
+
+  @override
+  String eventSantaQuestionLineNoLimit(int count) {
+    return 'Going doesn’t add you. $count in';
+  }
+
+  @override
+  String get eventSantaQuestionIn => 'I’m in';
+
+  @override
+  String get eventSantaQuestionOut => 'Not this year';
+
+  @override
   String get santaTitle => 'Secret Santa';
 
   @override

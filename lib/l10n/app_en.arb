@@ -3114,6 +3114,43 @@
       }
     }
   },
+  "eventSantaQuestionTitle": "Join Secret Santa too?",
+  "@eventSantaQuestionTitle": {
+    "description": "Event page: the question that opens inside the RSVP card when you tap Going on an event with Secret Santa you haven't answered (MvpSantaEventAsk)."
+  },
+  "eventSantaQuestionLine": "Going doesn’t add you. ${limit} limit · {count} in",
+  "@eventSantaQuestionLine": {
+    "description": "Event page: the line under the Secret Santa question, with the gift limit in whole dollars (MvpSantaEventAsk). Always US dollars, whatever the phone's region. Count is everyone who said I'm in.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "30"
+      },
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaQuestionLineNoLimit": "Going doesn’t add you. {count} in",
+  "@eventSantaQuestionLineNoLimit": {
+    "description": "Event page: the line under the Secret Santa question, with no gift limit set. Count is everyone who said I'm in.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaQuestionIn": "I’m in",
+  "@eventSantaQuestionIn": {
+    "description": "Event page: the coral button under the Secret Santa question that joins you (MvpSantaEventAsk)."
+  },
+  "eventSantaQuestionOut": "Not this year",
+  "@eventSantaQuestionOut": {
+    "description": "Event page: the grey button under the Secret Santa question that says you're sitting this one out (MvpSantaEventAsk)."
+  },
   "santaTitle": "Secret Santa",
   "@santaTitle": {
     "description": "Secret Santa screen: its large title (MvpSanta)."

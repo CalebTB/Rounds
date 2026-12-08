@@ -2999,6 +2999,36 @@ abstract class AppLocalizations {
   /// **'\${limit} limit · {count} in · names are drawn'**
   String eventSantaSummaryDrawnWithLimit(int limit, int count);
 
+  /// Event page: the question that opens inside the RSVP card when you tap Going on an event with Secret Santa you haven't answered (MvpSantaEventAsk).
+  ///
+  /// In en, this message translates to:
+  /// **'Join Secret Santa too?'**
+  String get eventSantaQuestionTitle;
+
+  /// Event page: the line under the Secret Santa question, with the gift limit in whole dollars (MvpSantaEventAsk). Always US dollars, whatever the phone's region. Count is everyone who said I'm in.
+  ///
+  /// In en, this message translates to:
+  /// **'Going doesn’t add you. \${limit} limit · {count} in'**
+  String eventSantaQuestionLine(int limit, int count);
+
+  /// Event page: the line under the Secret Santa question, with no gift limit set. Count is everyone who said I'm in.
+  ///
+  /// In en, this message translates to:
+  /// **'Going doesn’t add you. {count} in'**
+  String eventSantaQuestionLineNoLimit(int count);
+
+  /// Event page: the coral button under the Secret Santa question that joins you (MvpSantaEventAsk).
+  ///
+  /// In en, this message translates to:
+  /// **'I’m in'**
+  String get eventSantaQuestionIn;
+
+  /// Event page: the grey button under the Secret Santa question that says you're sitting this one out (MvpSantaEventAsk).
+  ///
+  /// In en, this message translates to:
+  /// **'Not this year'**
+  String get eventSantaQuestionOut;
+
   /// Secret Santa screen: its large title (MvpSanta).
   ///
   /// In en, this message translates to:

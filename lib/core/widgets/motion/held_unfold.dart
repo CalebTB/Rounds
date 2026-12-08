@@ -7,11 +7,21 @@ import 'unfold.dart';
 /// (Motion 6, "the paid row folds away"), folds with that row still in it
 /// rather than empty. Opened again, it shows [child] as it is then.
 ///
+/// [openAfter] and [foldAfter] wait first, as `Unfold`'s do.
+///
 /// With Reduce Motion on it is `Unfold`'s fast crossfade.
 class HeldUnfold extends StatefulWidget {
-  const HeldUnfold({super.key, required this.open, required this.child});
+  const HeldUnfold({
+    super.key,
+    required this.open,
+    required this.child,
+    this.openAfter = Duration.zero,
+    this.foldAfter = Duration.zero,
+  });
 
   final bool open;
+  final Duration openAfter;
+  final Duration foldAfter;
 
   /// What it shows while open; while it folds, the last one it showed.
   final Widget child;
@@ -30,6 +40,10 @@ class _HeldUnfoldState extends State<HeldUnfold> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      Unfold(open: widget.open, child: _shown);
+  Widget build(BuildContext context) => Unfold(
+    open: widget.open,
+    openAfter: widget.openAfter,
+    foldAfter: widget.foldAfter,
+    child: _shown,
+  );
 }

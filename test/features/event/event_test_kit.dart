@@ -25,6 +25,7 @@ import '../../support/fake_limits_repository.dart';
 import '../../support/fake_maps_opener.dart';
 import '../../support/fake_money_repository.dart';
 import '../../support/fake_nudge_repository.dart';
+import '../../support/fake_santa_repository.dart';
 import '../../support/fake_time_zone.dart';
 
 final sam = testPeople[0];
@@ -120,6 +121,7 @@ class EventWorld {
     DateTime? createdAt,
     bool cancelled = false,
     bool bringListOn = false,
+    bool secretSanta = false,
   }) => events.addEvent(
     groupId: groupId,
     creatorId: (host ?? jordan).id,
@@ -138,6 +140,7 @@ class EventWorld {
     createdAt: createdAt,
     cancelled: cancelled,
     bringListOn: bringListOn,
+    secretSanta: secretSanta,
   );
 
   /// [people]'s answers, given on their own phones, in this order.
@@ -147,9 +150,11 @@ class EventWorld {
     }
   }
 
-  /// Pumps the app on [phone] at [textScale], the phone in [timeZone].
+  /// Pumps the app on [phone] at [textScale], the phone in [timeZone],
+  /// Secret Santa reading [santa] when given.
   Future<void> pump(
     WidgetTester tester, {
+    FakeSantaRepository? santa,
     Phone phone = everydayPhone,
     double textScale = 1,
     FakeTimeZone timeZone = zone,
@@ -164,6 +169,7 @@ class EventWorld {
     chat: chat,
     money: money,
     limits: limits,
+    santa: santa,
     clock: clock,
     timeZone: timeZone,
     phone: phone,

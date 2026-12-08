@@ -22,6 +22,12 @@ abstract final class AppConfig {
   /// crossfade (Dec 5).
   static const loadInAfter = Duration(minutes: 1);
 
+  /// How long the app must have been in the background to open on Home
+  /// in the same group, with any open sheet closed, rather than on the
+  /// screen that was left (Caleb, Dec 7; `LongAway`). Under it the app
+  /// comes back exactly where it was.
+  static const homeAfter = Duration(minutes: 30);
+
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 
   static const supabasePublishableKey = String.fromEnvironment(

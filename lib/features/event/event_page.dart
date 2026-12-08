@@ -14,6 +14,7 @@ import 'event_details.dart';
 import 'event_rsvp.dart';
 import 'event_view.dart';
 import 'santa_event_card.dart';
+import 'santa_question_fold.dart';
 import 'whos_coming_card.dart';
 
 /// The event page's one scroll (MvpEvent): the title in `title-1`, the
@@ -24,6 +25,9 @@ import 'whos_coming_card.dart';
 /// on, its card (MvpSantaEvent), then the Chat card (`EventChatCard`),
 /// then, while the event has a cost, the Costs card (`EventCostsCard`,
 /// Sprint 10). MvpEvent's order: the RSVP, the Bring list, the Chat.
+/// While the RSVP asks "Join Secret Santa too?" (MvpSantaEventAsk),
+/// "Bringing anyone?" and the Secret Santa card fold away, and come back
+/// once it is answered or closed (`SantaQuestionFold`, Motions 35 to 37).
 ///
 /// A cancelled event (MvpEventCancelled) has its title struck through in
 /// `text-muted`, the banner saying who cancelled it under the details,
@@ -214,10 +218,12 @@ class EventPage extends StatelessWidget {
                   child: EventRsvp(
                     eventId: view.event.id,
                     answer: view.myAnswer,
+                    secretSanta: view.event.secretSanta,
                   ),
                 ),
-                Unfold(
-                  open: view.youreGoing,
+                SantaQuestionFold(
+                  eventId: view.event.id,
+                  shown: view.youreGoing,
                   child: Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.space2),
                     child: BringingAnyone(
@@ -235,9 +241,12 @@ class EventPage extends StatelessWidget {
             child: BringEventCard(eventId: view.event.id),
           ),
         if (view.event.secretSanta && !cancelled)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.space3),
-            child: SantaEventCard(eventId: view.event.id),
+          SantaQuestionFold(
+            eventId: view.event.id,
+            child: Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.space3),
+              child: SantaEventCard(eventId: view.event.id),
+            ),
           ),
       ],
     );

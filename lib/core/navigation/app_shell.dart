@@ -71,6 +71,7 @@ class _AppShellState extends ConsumerState<AppShell> {
               child: GroupSwitchReset(
                 currentRoot: () => appTabs[widget.shell.currentIndex].path,
                 tabRoots: [for (final tab in appTabs) tab.path],
+                homeRoot: AppRoutes.home,
                 child: shell,
               ),
             ),

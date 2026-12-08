@@ -40,6 +40,7 @@ class AppButton extends StatelessWidget {
     this.loadingLabel,
     this.disabledKeepsTone = false,
     this.matchesAppleTitle = false,
+    this.fillsWidth = false,
   }) : assert(
          !loading || loadingLabel != null,
          'A button that loads says what it is doing: give it a loadingLabel, '
@@ -70,6 +71,11 @@ class AppButton extends StatelessWidget {
   /// yet: Home's Start until Sprint 2 (decision 19). It still ignores taps,
   /// and screen readers still hear it as disabled.
   final bool disabledKeepsTone;
+
+  /// A small or medium button that fills the width it is given rather than
+  /// hugging its label, as the two answers to the Secret Santa question
+  /// sit in two equal columns (MvpSantaEventAsk). A large one always fills.
+  final bool fillsWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +139,7 @@ class AppButton extends StatelessWidget {
         ),
       ),
     );
-    if (size == AppButtonSize.large) {
+    if (size == AppButtonSize.large || fillsWidth) {
       body = SizedBox(width: double.infinity, child: body);
     }
     if (size == AppButtonSize.small) {

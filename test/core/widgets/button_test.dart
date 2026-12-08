@@ -94,6 +94,34 @@ void main() {
     );
   });
 
+  testWidgets('a small button that fills its width is as wide as its '
+      'column, and still button-sm tall', (tester) async {
+    await pumpComponent(
+      tester,
+      Row(
+        children: [
+          Expanded(
+            child: AppButton(
+              label: 'I’m in',
+              size: AppButtonSize.small,
+              tone: AppButtonTone.accent,
+              fillsWidth: true,
+              onPressed: () {},
+            ),
+          ),
+        ],
+      ),
+    );
+    final pill = find
+        .ancestor(of: find.text('I’m in'), matching: find.byType(DecoratedBox))
+        .first;
+    expect(
+      tester.getSize(pill).width,
+      tester.getSize(find.byType(Expanded)).width,
+    );
+    expect(tester.getSize(pill).height, AppSizes.buttonSm);
+  });
+
   testWidgets('a disabled button is fill with text-subtle', (tester) async {
     await pumpComponent(
       tester,

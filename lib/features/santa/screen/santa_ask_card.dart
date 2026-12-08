@@ -4,10 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../data/santa_failure.dart';
 import '../models/santa_answer.dart';
 import '../models/santa_detail.dart';
-import '../state/santa_answer_controller.dart';
+import 'santa_answer_save.dart';
 import 'santa_people.dart';
 
 /// "Are you in?" (MvpSanta): a section card with the heading in
@@ -72,40 +71,17 @@ class SantaAskCard extends ConsumerWidget {
                 label: strings.santaAnswerOut,
               ),
             ],
-            onPicked: (answer) => _answer(
+            onPicked: (answer) => saveSantaAnswer(
               // The app's own container, which outlives this screen, so a
               // Retry in a toast still left showing works after it has gone.
-              ProviderScope.containerOf(context, listen: false),
-              ToastHost.maybeOf(context),
-              strings,
-              answer,
+              container: ProviderScope.containerOf(context, listen: false),
+              toasts: ToastHost.maybeOf(context),
+              strings: strings,
+              eventId: detail.eventId,
+              answer: answer,
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Future<void> _answer(
-    ProviderContainer container,
-    ToastController? toasts,
-    AppLocalizations strings,
-    SantaAnswer answer,
-  ) async {
-    final problem = await container
-        .read(santaAnswerProvider(detail.eventId).notifier)
-        .pick(answer);
-    if (problem == null) return;
-    // Too late, not broken: the screen is moving on to the draw, and
-    // sending it again can't help.
-    if (problem == SantaProblem.alreadyDrawn) {
-      toasts?.show(AppToastMessage.confirm(strings.santaAnswerJustDrawn));
-      return;
-    }
-    toasts?.show(
-      AppToastMessage.problem(
-        strings.santaAnswerFailed,
-        onRetry: () => _answer(container, toasts, strings, answer),
       ),
     );
   }
