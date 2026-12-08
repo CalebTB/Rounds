@@ -304,6 +304,8 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | --- | --- | --- |
 | Motion 28 · Make it a round | `design/motion/MotionRound.dc.html` |  |
 | Motion 35 · The Secret Santa question | `design/motion/MotionSantaAsk.dc.html` | Drawn Dec 7. It goes with "Event detail · Going, asked about Secret Santa". |
+| Motion 36 · I’m in | `design/motion/MotionSantaIn.dc.html` | Drawn Dec 7. The question folds away and the Secret Santa card comes back saying You’re in. |
+| Motion 37 · Not this year | `design/motion/MotionSantaNo.dc.html` | Drawn Dec 7. The question folds away and the Secret Santa card comes back as it was. |
 
 ## Sprint 18 · The website: make an event from roundsapp.net
 

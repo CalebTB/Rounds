@@ -1549,6 +1549,24 @@
     17
    ],
    "note": "Drawn Dec 7. It goes with \"Event detail · Going, asked about Secret Santa\"."
+  },
+  {
+   "number": 36,
+   "title": "I’m in",
+   "file": "design/motion/MotionSantaIn.dc.html",
+   "sprints": [
+    17
+   ],
+   "note": "Drawn Dec 7. The question folds away and the Secret Santa card comes back saying You’re in."
+  },
+  {
+   "number": 37,
+   "title": "Not this year",
+   "file": "design/motion/MotionSantaNo.dc.html",
+   "sprints": [
+    17
+   ],
+   "note": "Drawn Dec 7. The question folds away and the Secret Santa card comes back as it was."
   }
  ],
  "dark_only": [
