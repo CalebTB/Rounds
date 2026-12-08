@@ -946,6 +946,13 @@
    "dark": "design/screens/dark/DarkV2GuestRemove.dc.html"
   },
   {
+   "title": "Event detail · Going, asked about Secret Santa",
+   "file": "design/screens/light/MvpSantaEventAsk.dc.html",
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkSantaEventAsk.dc.html",
+   "note": "Changes a version 1 screen: tapping Going on a Secret Santa event asks this inside the RSVP card (Caleb, Dec 7)."
+  },
+  {
    "title": "Website · Home",
    "file": "design/screens/light/SiteHome.dc.html",
    "sprint": 18,
@@ -1393,6 +1400,15 @@
    ]
   },
   {
+   "number": 18,
+   "title": "Group switcher",
+   "file": "design/motion/MotionGroupsV2.dc.html",
+   "sprints": [
+    16
+   ],
+   "note": "Redrawn on the approved group selector. It replaces the parked Motion 18, which is not built."
+  },
+  {
    "number": 19,
    "title": "Tile pick",
    "file": "design/motion/MotionTile.dc.html",
@@ -1460,15 +1476,6 @@
    "note": "Plays after a minute or more in the background. The board is drawn over the v2 Home, with the group selector and five tabs. Build onto today's Home."
   },
   {
-   "number": 18,
-   "title": "Group switcher",
-   "file": "design/motion/MotionGroupsV2.dc.html",
-   "sprints": [
-    16
-   ],
-   "note": "Redrawn on the approved group selector. It replaces the parked Motion 18, which is not built."
-  },
-  {
    "number": 27,
    "title": "The birthday card opens",
    "file": "design/motion/V2BdayCardMotion.dc.html",
@@ -1533,6 +1540,33 @@
     23
    ],
    "note": "Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23."
+  },
+  {
+   "number": 35,
+   "title": "The Secret Santa question",
+   "file": "design/motion/MotionSantaAsk.dc.html",
+   "sprints": [
+    17
+   ],
+   "note": "Approved Dec 7. It goes with \"Event detail · Going, asked about Secret Santa\"."
+  },
+  {
+   "number": 36,
+   "title": "I’m in",
+   "file": "design/motion/MotionSantaIn.dc.html",
+   "sprints": [
+    17
+   ],
+   "note": "Approved Dec 7. The question folds away and the Secret Santa card comes back saying You’re in."
+  },
+  {
+   "number": 37,
+   "title": "Not this year",
+   "file": "design/motion/MotionSantaNo.dc.html",
+   "sprints": [
+    17
+   ],
+   "note": "Approved Dec 7. The question folds away and the Secret Santa card comes back as it was."
   }
  ],
  "dark_only": [
