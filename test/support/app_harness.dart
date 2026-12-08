@@ -30,6 +30,7 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
+import 'package:rounds/features/circles/circles_providers.dart';
 import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
@@ -53,6 +54,7 @@ import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
 import 'fake_crew_repository.dart';
+import 'fake_circles_repository.dart';
 import 'fake_groups_repository.dart';
 import 'fake_last_group_store.dart';
 import 'fake_apple_revoke.dart';
@@ -237,6 +239,7 @@ Future<void> pumpApp(
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
   FakeGroupsRepository? groups,
+  FakeCirclesRepository? circles,
   FakeLastGroupStore? lastGroup,
   FakeSavedGroupsStore? savedGroups,
   Phone phone = everydayPhone,
@@ -299,6 +302,7 @@ Future<void> pumpApp(
       invitePreviews: invitePreviews,
       savedPlans: savedPlans,
       groups: groups,
+      circles: circles,
       lastGroup: lastGroup,
       savedGroups: savedGroups,
       textScale: textScale,
@@ -379,6 +383,7 @@ Widget appOnFakes({
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
   FakeGroupsRepository? groups,
+  FakeCirclesRepository? circles,
   FakeLastGroupStore? lastGroup,
   FakeSavedGroupsStore? savedGroups,
   double textScale = 1,
@@ -481,6 +486,9 @@ Widget appOnFakes({
       // No phone preferences in a test: Home's saved plans stay in memory.
       savedPlansStoreProvider.overrideWithValue(
         savedPlans ?? FakeSavedPlansStore(),
+      ),
+      circlesRepositoryProvider.overrideWithValue(
+        circles ?? FakeCirclesRepository(caller: () => auth.current?.id),
       ),
       groupsRepositoryProvider.overrideWithValue(
         groups ?? FakeGroupsRepository(theCrew, caller: () => auth.current?.id),

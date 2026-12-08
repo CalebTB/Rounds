@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_screen.dart';
+import '../../features/circles/circle_screen.dart';
 import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
 import '../../features/event/event_screen.dart';
@@ -131,10 +132,28 @@ final appTabs = <AppTab>[
           ),
         ),
       ),
+      // A circle, from its tile, and its events' pages, from its Coming up
+      // (Sprint 16.5).
+      GoRoute(
+        path: AppRoutes.circlePattern,
+        pageBuilder: (context, state) => pushPage(
+          state,
+          CircleScreen(
+            circleId: state.pathParameters[AppRoutes.circleIdParameter]!,
+          ),
+        ),
+      ),
+      _eventPage(),
+      _santaPage(),
+      _bringPage(),
+      _guestsPage(),
+      _answersPage(),
+      _expensePage(),
       _settlePage(),
       _owedPage(),
       _youPage(),
     ],
+    coveringRoutes: _chatPage,
   ),
   AppTab(
     path: AppRoutes.money,

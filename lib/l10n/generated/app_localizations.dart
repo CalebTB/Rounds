@@ -7486,6 +7486,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get yourGroupsLoadFailedMessage;
+
+  /// Crew tab: the heading of the circles you're in, above Members. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Circles'**
+  String get circlesHeading;
+
+  /// Crew tab: the line under a circle's name on its tile. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String circlePeopleCount(int count);
+
+  /// Crew tab: the tile after your circles that starts a new one. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'New circle'**
+  String get circleNew;
+
+  /// A circle: the line under its name. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A circle in {group}. Only the 1 person in it can see it.} other{A circle in {group}. Only the {count} people in it can see it.}}'**
+  String circleIntro(int count, String group);
+
+  /// A circle: the heading over the people in it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'In this circle · {count}'**
+  String circleMembersHeading(int count);
+
+  /// A circle: what a screen reader calls the people in it, as one group. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'People in this circle'**
+  String get circleMembersLabel;
+
+  /// A circle: the line under whoever started it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Started it'**
+  String get circleStartedIt;
+
+  /// A circle: the heading over its upcoming events. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get circleComingUp;
+
+  /// A circle: under Coming up when none of its events are coming up. Not drawn. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned for this circle yet.'**
+  String get circleNothingComingUp;
+
+  /// A circle: the button that starts an event for it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'New event for {name}'**
+  String circleNewEventFor(String name);
+
+  /// A circle: the top bar word that opens Edit circle, for whoever started it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get circleEdit;
+
+  /// A circle: the error state's title. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this circle'**
+  String get circleLoadFailedTitle;
+
+  /// A circle: the error state's line. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get circleLoadFailedMessage;
+
+  /// A circle: the state when it was deleted or you're no longer in it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this circle'**
+  String get circleGoneTitle;
+
+  /// A circle: the gone state's line. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or you’re no longer in it.'**
+  String get circleGoneMessage;
+
+  /// A circle: the gone state's button, back to the Crew tab. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {screen}'**
+  String circleGoneBack(String screen);
+
+  /// New circle: the title in the top bar. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'New circle'**
+  String get circleFormNewTitle;
+
+  /// Edit circle: the title in the top bar. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit circle'**
+  String get circleFormEditTitle;
+
+  /// New and Edit circle: the top bar's Cancel. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get circleFormCancel;
+
+  /// New and Edit circle: the name field's label. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle name'**
+  String get circleFormName;
+
+  /// New and Edit circle: the heading over the people to pick. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in · {count} picked'**
+  String circleFormWho(int count);
+
+  /// New and Edit circle: what a screen reader calls the people to pick, as one group. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in'**
+  String get circleFormWhoLabel;
+
+  /// New and Edit circle: the line under the people. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in it too. Only the people in a circle can see it, and the rest of {group} aren’t told.'**
+  String circleFormNote(String group);
+
+  /// New circle: the main button. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Create circle'**
+  String get circleFormCreate;
+
+  /// New circle: the main button while it saves, for a screen reader. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating circle'**
+  String get circleFormCreating;
+
+  /// Edit circle: the main button. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get circleFormSave;
+
+  /// Edit circle: the main button while it saves, for a screen reader. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get circleFormSaving;
+
+  /// Edit circle: the error state's title. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this circle'**
+  String get circleFormLoadFailedTitle;
+
+  /// Edit circle: the error state's line. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get circleFormLoadFailedMessage;
+
+  /// Edit circle: the destructive row at the bottom. Not drawn. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete circle'**
+  String get circleFormDelete;
+
+  /// Edit circle: the sheet that asks before deleting it. Not drawn. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this circle?'**
+  String get circleDeleteTitle;
+
+  /// Edit circle: what deleting means, in the ask-first sheet. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Its events stay, seen only by the people in it.'**
+  String get circleDeleteNote;
+
+  /// Edit circle: the ask-first sheet's danger button. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get circleDeleteConfirm;
+
+  /// Edit circle: the ask-first sheet's way out. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get circleDeleteKeep;
+
+  /// Crew tab: the toast once a circle is deleted. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle deleted'**
+  String get circleDeleted;
+
+  /// New and Edit circle: a problem toast when you've left or been removed. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re no longer in this group.'**
+  String get circleProblemNotAMember;
+
+  /// Edit circle: a problem toast when the circle no longer exists. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'This circle is gone. It may have been deleted.'**
+  String get circleProblemNotFound;
+
+  /// New and Edit circle: a problem toast when nobody else is picked. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one person for the circle.'**
+  String get circleProblemNeedsPeople;
+
+  /// Edit circle: a problem toast for someone who didn't start it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who started this circle can change it.'**
+  String get circleProblemNotCreator;
+
+  /// New and Edit circle: a problem toast when a picked person is no longer in the group. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone you picked has left the group. Check who’s in and try again.'**
+  String get circleProblemMemberGone;
+
+  /// New and Edit circle: a problem toast when the server refuses the name. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'That name can’t be used. Try a shorter one, on one line.'**
+  String get circleProblemNameRefused;
+
+  /// New and Edit circle: a problem toast when saving didn't reach the server. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the circle. Check your connection and try again.'**
+  String get circleProblemUnreachable;
+
+  /// Edit circle: a problem toast when deleting didn't reach the server. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete the circle. Check your connection and try again.'**
+  String get circleProblemDeleteUnreachable;
 }
 
 class _AppLocalizationsDelegate
