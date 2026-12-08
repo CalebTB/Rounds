@@ -28,7 +28,9 @@ if command -v psql >/dev/null 2>&1; then
   psql "$db_url" --no-psqlrc --quiet --single-transaction -v ON_ERROR_STOP=1 -f "$cases"
 else
   # No psql on this machine: use the one in the local database's container.
-  project="$(sed -n 's/^project_id = "\(.*\)"$/\1/p' "$root/supabase/config.toml")"
+  # The first project_id is the local stack's; the [remotes.*] tables
+  # below it (staging, since Dec 7) carry their own.
+  project="$(sed -n 's/^project_id = "\(.*\)"$/\1/p' "$root/supabase/config.toml" | head -n 1)"
   docker exec -i "supabase_db_${project}" \
     psql -U postgres --no-psqlrc --quiet --single-transaction -v ON_ERROR_STOP=1 -f - < "$cases"
 fi
