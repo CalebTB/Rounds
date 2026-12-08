@@ -61,7 +61,9 @@
   "ss_exclusions",
   "ss_assignments",
   "ss_wishes",
-  "app_config"
+  "app_config",
+  "circles",
+  "circle_members"
  ],
  "server_functions": [
   "is_group_member",
@@ -173,7 +175,17 @@
   "photo_folder_has_room",
   "clear_old_cron_runs",
   "set_group_muted",
-  "my_groups"
+  "my_groups",
+  "is_circle_member",
+  "can_see_event",
+  "event_audience",
+  "check_event_circle",
+  "create_circle",
+  "update_circle",
+  "delete_circle",
+  "group_circles",
+  "follow_circle_members",
+  "leave_circles"
  ],
  "notification_kinds": [
   "event_new",

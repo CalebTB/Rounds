@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(18);
+select plan(22);
 
 \ir cases.sql
 
@@ -83,6 +83,34 @@ select ok(
                where e.group_id = current_setting('cases.usuals')::uuid
                  and s.paid_at is not null and s.user_id <> x.payer_id),
   'and costs, one of them settled');
+
+-- Circles: Sam's Climbers, with Alex and Priya; Jordan in none.
+select results_eq(
+  $$ select c.name, c.creator_id, array_agg(cm.user_id order by cm.added_at)
+       from public.circles c join public.circle_members cm on cm.circle_id = c.id
+      where c.group_id = current_setting('cases.usuals')::uuid and c.deleted_at is null
+      group by c.id $$,
+  $$ values ('Climbers'::text, '00000000-0000-4000-8000-000000000001'::uuid,
+             array['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003',
+                   '00000000-0000-4000-8000-000000000201']::uuid[]) $$,
+  'Sam started one circle, Climbers, with Alex and Priya: three people');
+select is(
+  (select count(*)::int from public.circle_members where user_id = '00000000-0000-4000-8000-000000000002'),
+  0, 'Jordan is in no circle');
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000003", "role": "authenticated"}';
+select is(
+  (select count(*)::int from public.events
+    where circle_id = current_setting('cases.climbers')::uuid and title = 'Climbing gym'
+      and ends_at > now()),
+  1, 'Alex sees Climbing gym, coming up for Climbers');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select is(
+  (select count(*)::int from public.events where title = 'Climbing gym'), 0,
+  'Jordan, in The Usuals, doesn''t');
+reset role;
 
 -- The crew: five fillers, nobody can sign in as them.
 select is(
