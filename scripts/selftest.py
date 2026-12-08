@@ -58,7 +58,11 @@ def make_copy(tmp):
         dst = tmp / item
         dst.parent.mkdir(parents=True, exist_ok=True)
         if src.is_dir():
-            shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+            # Builders' worktrees are whole checkouts with their own builds:
+            # gigabytes the checks never read.
+            shutil.copytree(
+                src, dst, ignore=shutil.ignore_patterns("__pycache__", "worktrees")
+            )
         else:
             shutil.copy(src, dst)
     # the design index lists boards; give the copy empty stand-ins

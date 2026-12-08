@@ -19,9 +19,11 @@ enum _Form { home, tabRoot, pushed, form, steps, back, brand }
 /// Each button's tap target already spaces the circles `space-2` apart.
 /// The bar doesn't scroll away; put it above the screen's scroll view.
 class AppTopBar extends StatelessWidget {
-  /// Home: the mark and the wordmark on the left; notifications, new event
-  /// and your avatar on the right. The large title goes under the bar.
-  const AppTopBar.home({super.key, this.actions = const []})
+  /// Home: the mark and the wordmark on the left, or the [selector] in
+  /// their place when the person has more than one group (V2SelectorHome);
+  /// notifications, new event and your avatar on the right. The large
+  /// title goes under the bar.
+  const AppTopBar.home({super.key, this.actions = const [], this.selector})
     : assert(actions.length <= 3),
       _form = _Form.home,
       title = null,
@@ -33,11 +35,13 @@ class AppTopBar extends StatelessWidget {
       total = null;
 
   /// Events, Crew and Money: the large title on the left and one or two
-  /// icon buttons on the right.
+  /// icon buttons on the right. With a [selector], it sits in a row of its
+  /// own above the title (V2TabEvents, V2TabCrew, V2TabMoney).
   const AppTopBar.tabRoot({
     super.key,
     required String this.title,
     this.actions = const [],
+    this.selector,
   }) : assert(actions.length <= 2),
        _form = _Form.tabRoot,
        onBack = null,
@@ -58,6 +62,7 @@ class AppTopBar extends StatelessWidget {
        title = parentTitle,
        _form = _Form.pushed,
        onCancel = null,
+       selector = null,
        actionLabel = null,
        onAction = null,
        step = null,
@@ -77,6 +82,7 @@ class AppTopBar extends StatelessWidget {
     this.onAction,
   }) : _form = _Form.form,
        actions = const [],
+       selector = null,
        onBack = null,
        step = null,
        total = null;
@@ -96,6 +102,7 @@ class AppTopBar extends StatelessWidget {
     VoidCallback? onSkip,
   }) : _form = _Form.steps,
        title = backTo,
+       selector = null,
        actions = const [],
        onCancel = null,
        actionLabel = skipLabel,
@@ -110,6 +117,7 @@ class AppTopBar extends StatelessWidget {
     String? backTo,
   }) : _form = _Form.back,
        title = backTo,
+       selector = null,
        actions = const [],
        onCancel = null,
        actionLabel = null,
@@ -122,6 +130,7 @@ class AppTopBar extends StatelessWidget {
   const AppTopBar.brand({super.key})
     : _form = _Form.brand,
       title = null,
+      selector = null,
       actions = const [],
       onBack = null,
       onCancel = null,
@@ -132,6 +141,11 @@ class AppTopBar extends StatelessWidget {
 
   final _Form _form;
   final String? title;
+
+  /// The group selector, given by the screen when the person has more than
+  /// one group; null shows the wordmark on Home and nothing above a tab's
+  /// title.
+  final Widget? selector;
   final List<Widget> actions;
   final VoidCallback? onBack;
   final VoidCallback? onCancel;
@@ -175,12 +189,13 @@ class AppTopBar extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: AppSpacing.space1),
             child: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: BrandLockup(ground: c.bg),
+              child: selector ?? BrandLockup(ground: c.bg),
             ),
           ),
         );
       case _Form.tabRoot:
-        return _withActions(
+        final above = selector;
+        final titleRow = _withActions(
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space1),
             child: Semantics(
@@ -200,6 +215,31 @@ class AppTopBar extends StatelessWidget {
               ),
             ),
           ),
+        );
+        if (above == null) return titleRow;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppSizes.topBar),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.space1,
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: above,
+                ),
+              ),
+            ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppSizes.topBar),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: titleRow,
+              ),
+            ),
+          ],
         );
       case _Form.pushed:
         return _withActions(

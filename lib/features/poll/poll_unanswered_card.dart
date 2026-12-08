@@ -95,7 +95,7 @@ class _UnansweredRow extends StatelessWidget {
             children: [
               AppAvatar(
                 name: member.firstName,
-                color: AvatarColor.forJoinOrder(member.joinOrder),
+                color: AvatarColor.forPerson(member.id),
                 photo: null,
                 personId: member.id,
               ),

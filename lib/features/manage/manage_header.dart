@@ -36,7 +36,11 @@ class ManageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final mark = GroupMark(name: group.name, photoPath: group.photoPath);
+    final mark = GroupMark(
+      name: group.name,
+      photoPath: group.photoPath,
+      groupId: group.id,
+    );
     final tap = onPhoto;
     return Padding(
       padding: const EdgeInsets.fromLTRB(

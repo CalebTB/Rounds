@@ -243,14 +243,16 @@ void main() {
       expect(under(codeField, strings.joinCodeExpired), findsOneWidget);
     });
 
-    testWidgets('already in a group, with no group on a second look, gets its '
-        'own line', (tester) async {
+    testWidgets('already in a group (RD003, gone since Sprint 16), with no '
+        'group on a second look, gets no line of its own: the toast says the '
+        'join didn\'t go through', (tester) async {
       final world = await openJoin(tester);
       world.crew.joinFailure = const CrewFailure(CrewProblem.alreadyInGroup);
       await typeInto(tester, codeField, liveCode);
       await tapMain(tester);
 
-      expect(under(codeField, strings.joinAlreadyInGroup), findsOneWidget);
+      expect(find.text(strings.joinAlreadyInGroup), findsNothing);
+      expect(find.text(strings.joinJoinFailed), findsOneWidget);
       expect(find.byType(JoinOrStartScreen), findsOneWidget);
     });
 
@@ -416,8 +418,8 @@ void main() {
       expect(world.crew.started, isEmpty);
     });
 
+    // Already in a group (RD003) is gone since Sprint 16: no line of its own.
     final refusals = {
-      CrewProblem.alreadyInGroup: strings.joinStartAlreadyInGroup,
       CrewProblem.noProfile: strings.joinNoProfile,
       CrewProblem.nameRefused: strings.joinGroupNameRefused,
     };

@@ -19,6 +19,7 @@ import 'package:rounds/features/money/balance_side.dart';
 import 'package:rounds/features/money/money_failure.dart';
 import 'package:rounds/features/money_tab/money_screen.dart';
 
+import '../../support/fake_money_repository.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_online_status.dart';
 import '../../support/router_path.dart';
@@ -235,8 +236,8 @@ void main() {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
-    await money.markPaid(jordan.id, BalanceSide.youOwe);
-    await money.markPaid(alex.id, BalanceSide.owedToYou);
+    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
+    await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
     await pumpHome(tester, world, money);
 
     expect(find.byType(UpNextCard), findsOneWidget);
@@ -326,14 +327,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(rowTitles(tester), ['You owe Jordan', 'Alex owes you']);
 
-    await money.markPaid(jordan.id, BalanceSide.youOwe);
+    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
     money.emitChange();
     await tester.pumpAndSettle();
     expect(rowTitles(tester), ['Alex owes you']);
 
     // The last balance cleared: Balances folds away with its last row
     // still in it, not empty.
-    await money.markPaid(alex.id, BalanceSide.owedToYou);
+    await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
     money.emitChange();
     await tester.pump();
     await tester.pump();

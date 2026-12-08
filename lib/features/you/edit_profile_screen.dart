@@ -135,11 +135,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     final start = ref.watch(editProfileStartProvider);
     final form = _formFrom(start);
     final me = ref.watch(currentPersonProvider)?.id;
-    final groupId = ref.watch(currentGroupIdProvider);
-    final group = groupId == null
-        ? null
-        : ref.watch(crewGroupProvider(groupId)).value;
-    final order = me == null ? null : group?.member(me)?.joinOrder;
     return Scaffold(
       body: ListenableBuilder(
         listenable: form ?? const AlwaysStoppedAnimation(0),
@@ -169,9 +164,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               ),
               child: EditProfileView(
                 form: form,
-                color: order == null
+                color: me == null
                     ? AvatarColor.plum
-                    : AvatarColor.forJoinOrder(order),
+                    : AvatarColor.forPerson(me),
                 nameFocus: _nameFocus,
                 dayFocus: _dayFocus,
                 yearFocus: _yearFocus,

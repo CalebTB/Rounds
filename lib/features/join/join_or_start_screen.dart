@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/group_landing.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -29,12 +30,22 @@ import 'start_group_card.dart';
 /// works tells the setup gate, which fades the tabs in over this screen
 /// (Motion 23). One that can't reach the server says so in a problem toast
 /// with Retry, above the button, keeping what was typed.
+///
+/// [JoinOrStartScreen.another] is Start or join another group (V2GroupAdd,
+/// Sprint 16), risen over the tabs from the group selector: Cancel and
+/// "Add a group" in place of the steps, its own heading, and a start or
+/// join that works lands on the new group's Home, keeping the others.
 class JoinOrStartScreen extends StatelessWidget {
-  const JoinOrStartScreen({super.key});
+  const JoinOrStartScreen({super.key}) : another = false;
+
+  const JoinOrStartScreen.another({super.key}) : another = true;
+
+  /// Whether it adds another group, over the tabs.
+  final bool another;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: _Steps());
+    return Scaffold(body: _Steps(another: another));
   }
 }
 
@@ -44,7 +55,9 @@ class JoinOrStartScreen extends StatelessWidget {
 /// try it names again, and editing either field sends it away, since it
 /// was about what was typed before.
 class _Steps extends ConsumerStatefulWidget {
-  const _Steps();
+  const _Steps({required this.another});
+
+  final bool another;
 
   @override
   ConsumerState<_Steps> createState() => _StepsState();
@@ -64,9 +77,17 @@ class _StepsState extends ConsumerState<_Steps> {
   Future<void> _submit({JoinField? from, JoinTry? again}) async {
     final toasts = _toasts?..hide();
     final form = ref.read(joinOrStartProvider.notifier);
+    final landing = widget.another ? ref.read(groupLandingProvider) : null;
+    final router = GoRouter.of(context);
+    // The tabs under it switch to the group it enters, landing on Home.
+    landing?.set(AppRoutes.home);
     final unreached = await (again == null
         ? form.submit(from: from)
         : form.send(again));
+    // Unused when nothing was entered, or the group entered was the one
+    // selected already: then nothing switched, and Home opens from here.
+    final unswitched = landing?.take() != null;
+    if (unswitched && form.entered != null) router.go(AppRoutes.home);
     if (unreached == null || !mounted) return;
     final strings = AppLocalizations.of(context);
     final name = unreached.groupName;
@@ -90,16 +111,21 @@ class _StepsState extends ConsumerState<_Steps> {
     // is already at Home while this screen fades out (Motion 23).
     final overProfile =
         GoRouterState.of(context).matchedLocation == AppRoutes.joinAfterProfile;
+    void cancel() => router.canPop() ? router.pop() : router.go(AppRoutes.home);
     return AppScreen(
-      topBar: AppTopBar.steps(
-        step: 3,
-        total: 3,
-        onBack: overProfile ? router.pop : null,
-        backTo: overProfile ? strings.payLinksName : null,
-      ),
+      topBar: widget.another
+          ? AppTopBar.form(title: strings.groupAddTitle, onCancel: cancel)
+          : AppTopBar.steps(
+              step: 3,
+              total: 3,
+              onBack: overProfile ? router.pop : null,
+              backTo: overProfile ? strings.payLinksName : null,
+            ),
       body: PinnedActionBody(
         content: _Choices(
           key: _toastArea,
+          title: widget.another ? strings.groupAddHeading : strings.joinTitle,
+          note: widget.another ? strings.groupAddNote : strings.joinNote,
           onSubmitCode: () => _submit(from: JoinField.code),
           onSubmitName: () => _submit(from: JoinField.groupName),
         ),
@@ -115,17 +141,20 @@ class _StepsState extends ConsumerState<_Steps> {
 class _Choices extends StatelessWidget {
   const _Choices({
     super.key,
+    required this.title,
+    required this.note,
     required this.onSubmitCode,
     required this.onSubmitName,
   });
 
+  final String title;
+  final String note;
   final VoidCallback onSubmitCode;
   final VoidCallback onSubmitName;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final strings = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.space3,
@@ -138,13 +167,17 @@ class _Choices extends StatelessWidget {
             children: [
               Semantics(
                 header: true,
-                child: Text(
-                  strings.joinTitle,
-                  style: AppTextStyles.title1.copyWith(color: c.text),
+                // "another" is wider than a small phone at the largest
+                // text: it shrinks rather than break.
+                child: WidestWordFits(
+                  child: Text(
+                    title,
+                    style: AppTextStyles.title1.copyWith(color: c.text),
+                  ),
                 ),
               ),
               Text(
-                strings.joinNote,
+                note,
                 style: AppTextStyles.body.copyWith(color: c.textMuted),
               ),
             ],

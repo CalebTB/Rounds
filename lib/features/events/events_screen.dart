@@ -13,6 +13,7 @@ import 'live_answers.dart';
 import 'new_event_button.dart';
 import 'past_events_view.dart';
 import 'upcoming_events_view.dart';
+import '../groups/selector/group_selector.dart';
 
 /// The Events tab (MvpEvents, MvpEventsEmpty, MvpEventsPast): "Events"
 /// pinned in the top bar with the "+" for a new event and your avatar,
@@ -93,6 +94,7 @@ class EventsScreen extends ConsumerWidget {
       topBar: AppTopBar.tabRoot(
         title: strings.tabEvents,
         actions: const [NewEventButton(), AccountButton()],
+        selector: groupSelectorOf(ref),
       ),
       body: groupId == null
           ? body

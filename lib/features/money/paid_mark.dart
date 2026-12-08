@@ -9,6 +9,7 @@ import 'balance_side.dart';
 @immutable
 class PaidMark {
   const PaidMark({
+    required this.groupId,
     required this.personId,
     required this.side,
     required this.paidAt,
@@ -16,6 +17,9 @@ class PaidMark {
     required this.shareCount,
     required this.eventTitles,
   });
+
+  /// The group the shares were marked in: Undo goes back to it.
+  final String groupId;
 
   /// The other person.
   final String personId;
@@ -35,24 +39,27 @@ class PaidMark {
   final List<String> eventTitles;
 
   /// Reads `mark_paid`'s answer: `person_id`, `direction`, `paid_at`,
-  /// `amount_cents`, `share_count` and `event_titles`.
+  /// `amount_cents`, `share_count` and `event_titles`, in [groupId].
   ///
   /// Throws a [FormatException] or a [TypeError] for one it can't read.
-  factory PaidMark.fromJson(Map<String, dynamic> json) => PaidMark(
-    personId: json['person_id'] as String,
-    side: BalanceSide.fromWire(json['direction'] as String),
-    paidAt: DateTime.parse(json['paid_at'] as String).toUtc(),
-    amountCents: (json['amount_cents'] as num).toInt(),
-    shareCount: (json['share_count'] as num).toInt(),
-    eventTitles: [
-      for (final title in (json['event_titles'] as List? ?? const []))
-        title as String,
-    ],
-  );
+  factory PaidMark.fromJson(Map<String, dynamic> json, String groupId) =>
+      PaidMark(
+        groupId: groupId,
+        personId: json['person_id'] as String,
+        side: BalanceSide.fromWire(json['direction'] as String),
+        paidAt: DateTime.parse(json['paid_at'] as String).toUtc(),
+        amountCents: (json['amount_cents'] as num).toInt(),
+        shareCount: (json['share_count'] as num).toInt(),
+        eventTitles: [
+          for (final title in (json['event_titles'] as List? ?? const []))
+            title as String,
+        ],
+      );
 
   @override
   bool operator ==(Object other) =>
       other is PaidMark &&
+      other.groupId == groupId &&
       other.personId == personId &&
       other.side == side &&
       other.paidAt == paidAt &&
@@ -62,6 +69,7 @@ class PaidMark {
 
   @override
   int get hashCode => Object.hash(
+    groupId,
     personId,
     side,
     paidAt,

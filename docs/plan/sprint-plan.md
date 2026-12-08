@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 187, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 204, copied Dec 7, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -731,7 +731,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 **Motions for v2, as of Dec 6.** Version 1's motions already cover sheets, pushes, tile picks, claiming, mark as paid, switches and toasts. Nine moments are new to v2, all approved by Caleb on Dec 6, and they are on the canvas's Motion page under "v2 moments":
 
 - Sprint 16: Motion 18 · Group switcher.
-- Sprint 17: Motion 28 · Make it a round.
+- Sprint 17: Motion 28 · Make it a round, and Motions 35 to 37 for the Secret Santa question, approved on Dec 7.
 - Sprint 19: Motion 29 · Make it a tradition.
 - Sprint 20: Motion 30 · The round passes.
 - Sprint 21: Motion 31 · Splitting the cost.
@@ -750,7 +750,7 @@ One person in several groups, moved between with the group selector. Every later
 
 **Needs first:** nothing. Motion 18 · Group switcher was redrawn on the approved selector and approved on Dec 6.
 
-**Screens:** set 1, all Final. Home with the group selector, and its loading, offline and couldn't-load states; the selector open; the Events, Crew and Money tabs with the selector; the Settings tab; Your profile; Your groups; Notifications across groups; Start or join another group; an invite link opened while already in a group.
+**Screens:** set 1, all Final. Home with the group selector, and its loading, offline and couldn't-load states; the selector open; the Events, Crew and Money tabs with the selector; Manage group with Mute; Your profile; Your groups; Notifications across groups; Start or join another group; an invite link opened while already in a group.
 
 **Builds**
 
@@ -758,7 +758,7 @@ One person in several groups, moved between with the group selector. Every later
 - The group selector takes the wordmark's place in the top bar on every tab. Someone in one group keeps the wordmark.
 - Picking a group changes every tab to that group, and nothing from another group shows. The app opens in the group you were last in, which is kept on the phone.
 - Each row in the selector shows what's next in that group, and a number when something is waiting on you.
-- A fifth tab, Settings, in every group: this group first (its details, Mute, Leave), then You (profile and pay links, Your groups, notifications and account). It is the only Settings in the app, so the profile circle leaves the top bars.
+- No Settings tab (Caleb, Dec 7): the app keeps its four tabs and the profile circle. Mute this group sits in Manage group above Leave, reached from Crew's settings button and from your profile. Your profile gains a Your groups row; its list opens a group's Manage group over it, without switching groups.
 - Mute a group: its pushes stop for you. The bell's list still fills.
 - One bell for everything. Each row names its group, and tapping a row switches you there. A push does the same.
 - Start or join another group opens only from the bottom of the selector, and you land in the new group.
@@ -768,6 +768,7 @@ One person in several groups, moved between with the group selector. Every later
 - New invite codes are 8 characters, up from 6, and show as two groups of four. A code sent before the change works until it expires. The Join field is one text field, so no board is redrawn.
 - Built first, the test people's cases, in the local seed and nowhere else. Casey is brand new, with no profile. Riley has a profile and no group. Taylor is alone in a group. Jordan is in one group with a few events. Alex is in two groups. Morgan holds an invite link not yet used. Sam is in three groups, owns one, and has a full crew and a long history of events.
 - The cases are added beside today's seed, so the tests that rely on it keep passing. Nothing is seeded on the live project, and the release guard still keeps "Sign in as" out of a release build.
+- Ten more member colours (Caleb, Dec 7): sky, rose, lime, peach, berry, ocean, pine, cocoa, slate and butter join the five there are, so a person gets one of fifteen, picked from their account id and the same in every group. They were added to the design system that day. Their tokens are copied into the repo with the regenerated theme at the start of this sprint, and the contrast test gains the ten new pairs. A colour is worked out and not stored, so most people's colour changes once, when the list grows from five to fifteen.
 
 **Tables:** no new ones. `memberships` gains a muted switch, and `notifications` gains its group.
 
@@ -787,6 +788,7 @@ One person in several groups, moved between with the group selector. Every later
 - The access tests prove a member of one group reads nothing from a group they aren't in.
 - A new invite code is 8 characters, and a 6-character code sent earlier still joins until it expires.
 - Signing in as each of the seven test people on the local stack shows that person's case: no profile, no group, alone in a group, one group, two groups, an unused invite, and three busy groups.
+- A person has the same colour in every group they are in, and each of the fifteen colours can be reached from an account id.
 
 ### Sprint 17 · One-off events and guests
 
@@ -809,10 +811,11 @@ Host an event for people outside the group. Guests answer on the web with a name
 - A one-off that's over stays in the selector, marked Over, until you leave it from its Settings tab. Mute is there too.
 - Make it a round, for the host of a finished one-off: a new group with the people who came. Friends who have the app are added, and the others get the group's invite link.
 - The web pages get the same bot defence as sign-in: Turnstile, and limits per network address.
+- Secret Santa on the event page (Caleb, Dec 7): tapping Going on an event with Secret Santa opens one question inside the same card, "Join Secret Santa too?", with I'm in and Not this year. I'm in joins: the question folds away and the Secret Santa card comes back saying You're in, and tapping it opens the wish list. Not this year folds it away and brings the card back as it is today, so joining later is one tap. Maybe and Can't go never ask. Someone already in is never asked, and someone who said Not this year isn't asked again on that event. The board is "Event detail · Going, asked about Secret Santa", with its dark twin.
 
 **Tables:** two new ones, named when they are built. One holds a guest on one event: name, answer, plus-ones, and their account once they have one. The other holds an event's invite link: its code, who made it, and when it was ended. `events` no longer needs a group.
 
-**Motions:** Motion 28 · Make it a round.
+**Motions:** Motion 28 · Make it a round, and three for the Secret Santa question, approved on Dec 7: Motion 35 · The question, Motion 36 · I'm in and Motion 37 · Not this year.
 
 **Not yet:** making an event from the website (Sprint 18); the tradition half of Make it a round (Sprint 19); pay links on the guest's page (Sprint 21).
 
@@ -827,6 +830,7 @@ Host an event for people outside the group. Guests answer on the web with a name
 - A finished one-off shows as Over, and Leave takes it out of the selector.
 - Make it a round creates a group with the people who came.
 - A script guessing invite links is refused once it passes the limit.
+- Tapping Going on a Secret Santa event shows the question, and its headline stays on one line on the smallest phone. I'm in adds you to the swap, Not this year doesn't, and someone already in isn't asked.
 
 **Yours to decide**
 

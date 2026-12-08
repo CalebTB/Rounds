@@ -71,7 +71,7 @@ void main() {
         expect(request.method, 'GET');
         expect(
           request.query['select'],
-          'id,kind,event_id,actor_id,data,created_at',
+          'id,kind,event_id,actor_id,data,created_at,group_id,groups(name)',
         );
         expect(
           request.query['order'],
@@ -81,6 +81,26 @@ void main() {
         expect(InboxRepository.listLimit, 50);
       },
     );
+
+    test('names each row\'s group (Sprint 16)', () async {
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          {
+            ...row(),
+            'group_id': 'g-usuals',
+            'groups': {'name': 'The Usuals'},
+          },
+          {...row(id: 'n2'), 'group_id': null, 'groups': null},
+        ],
+      );
+      final items = await inbox.recent();
+      expect(items.first.groupId, 'g-usuals');
+      expect(items.first.groupName, 'The Usuals');
+      expect(items.first.target.groupId, 'g-usuals');
+      expect(items.last.groupId, isNull);
+      expect(items.last.groupName, isNull);
+    });
 
     test('reads each row\'s snapshots', () async {
       server.answer = (_) => (

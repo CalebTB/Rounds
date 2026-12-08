@@ -132,8 +132,8 @@ select is(
     where pronamespace = 'public'::regnamespace
       and proname in ('create_poll', 'vote_on_poll', 'pick_poll_day')
       and has_function_privilege('authenticated', oid, 'execute')),
-  3,
-  'signed in: can run the three poll functions, which check the caller themselves'
+  4,
+  'signed in: can run the three poll functions and Sprint 16''s create_poll(target_group_id, ...), which check the caller themselves'
 );
 select is(
   (select count(*)::int from pg_proc

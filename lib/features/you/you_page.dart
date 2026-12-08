@@ -9,6 +9,7 @@ import '../crew/next_birthday.dart';
 import '../member/member_birthday_card.dart';
 import '../member/member_header.dart';
 import '../money/pay_links.dart';
+import '../your_groups/group_names.dart';
 import 'you_avatar.dart';
 import 'you_pay_links.dart';
 import 'you_profile.dart';
@@ -17,8 +18,10 @@ import 'you_profile.dart';
 /// your header, `space-3` under the top bar and `space-1` in from the
 /// screen's margins, your photo or initial beside your name and your group;
 /// your birthday card `space-4` under it; "How friends pay you"
-/// (`YouPayLinks`), then your group and Settings in one list group, each
-/// `space-5` under what is above it.
+/// (`YouPayLinks`), then your group, Your groups and Settings in one list
+/// group, each `space-5` under what is above it. In several groups, the
+/// line under your name counts them ("In 3 groups", V2You): one profile
+/// and one set of pay links cover them all.
 class YouPage extends StatelessWidget {
   const YouPage({
     super.key,
@@ -29,7 +32,9 @@ class YouPage extends StatelessWidget {
     required this.today,
     required this.onEdit,
     required this.onOpenGroup,
+    required this.onOpenGroups,
     required this.onOpenSettings,
+    this.groupNames = const [],
   });
 
   final YouProfile profile;
@@ -43,7 +48,12 @@ class YouPage extends StatelessWidget {
   final CalendarDay today;
   final VoidCallback onEdit;
   final VoidCallback onOpenGroup;
+  final VoidCallback onOpenGroups;
   final VoidCallback onOpenSettings;
+
+  /// The names of every group you are in, oldest joined first (Sprint 16).
+  /// With more than one, the line under your name counts them.
+  final List<String> groupNames;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +69,7 @@ class YouPage extends StatelessWidget {
     );
     final owner = group.owner;
     final count = group.members.length;
+    final names = groupNamesLine(strings, groupNames);
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
@@ -76,10 +87,13 @@ class YouPage extends StatelessWidget {
                 child: MemberHeader(
                   member: shown,
                   groupName: group.name,
+                  line: groupNames.length > 1
+                      ? strings.yourGroupsIn(groupNames.length)
+                      : null,
                   avatar: YouAvatar(
                     personId: me.id,
                     name: profile.firstName,
-                    color: AvatarColor.forJoinOrder(me.joinOrder),
+                    color: AvatarColor.forPerson(me.id),
                   ),
                 ),
               ),
@@ -112,6 +126,13 @@ class YouPage extends StatelessWidget {
                           ? strings.youGroupLineYours(count)
                           : strings.youGroupLine(count, owner.firstName),
                       onTap: onOpenGroup,
+                    ),
+                    AppListRow(
+                      kind: AppListRowKind.setting,
+                      leading: const AppRowIcon(AppIcons.tabCrew),
+                      title: strings.yourGroupsTitle,
+                      subtitle: names.isEmpty ? null : names,
+                      onTap: onOpenGroups,
                     ),
                     AppListRow(
                       kind: AppListRowKind.setting,

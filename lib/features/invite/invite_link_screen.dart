@@ -4,11 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/setup/joined_group_ids.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/setup/setup_stage.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'invite_link_expired.dart';
+import 'invite_link_add.dart';
 import 'invite_link_frame.dart';
 import 'invite_link_live.dart';
 import 'invite_link_member.dart';
@@ -22,8 +24,8 @@ import 'seen_invite.dart';
 
 /// An invite link (Sprint 13): the group and Join (MvpInvite), the Make
 /// your account sheet over it (MvpInviteSheet), expired (MvpInviteExpired),
-/// already a member (MvpInviteMember) and already in another group
-/// (decision 6). At `AppRoutes.inviteLink(code)`, signed in or out.
+/// already a member (MvpInviteMember) and, for someone in another group,
+/// Join it too (V2InviteJoin, Sprint 16), which keeps their groups. At `AppRoutes.inviteLink(code)`, signed in or out.
 ///
 /// It waits quietly while the invite, or who is signed in, is looked up,
 /// and shows the error state with Try again when the invite can't be.
@@ -113,15 +115,14 @@ class _Shown extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final groupId = ref.watch(currentGroupIdProvider);
+    final groupIds = ref.watch(joinedGroupIdsProvider);
     return switch (preview) {
       final InviteLive live when stage == SetupStage.ready =>
         groupId == null
             ? const InviteLinkWaiting()
-            : InviteLinkMember(
-                groupId: groupId,
-                inviteGroupId: live.groupId,
-                inviteGroupName: live.groupName,
-              ),
+            : groupIds.contains(live.groupId)
+            ? InviteLinkMember(groupId: live.groupId, groupName: live.groupName)
+            : InviteLinkAdd(code: code, invite: live, groupId: groupId),
       final InviteLive live => InviteLinkLive(
         invite: live,
         accountFirst: stage == SetupStage.signedOut,

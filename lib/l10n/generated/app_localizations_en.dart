@@ -5107,4 +5107,130 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inviteJoiningFailedMessage =>
       'Check your connection and try again. Your invite is still here.';
+
+  @override
+  String groupSelectorLabel(String name) {
+    return '$name. Switch group';
+  }
+
+  @override
+  String get groupSelectorMenuLabel => 'Switch group';
+
+  @override
+  String get groupSelectorClose => 'Close';
+
+  @override
+  String get groupSelectorYourGroups => 'Your groups';
+
+  @override
+  String groupSelectorNext(String title, String day) {
+    return 'Next: $title · $day';
+  }
+
+  @override
+  String groupSelectorNextNoDay(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get groupSelectorNothingPlanned => 'Nothing planned';
+
+  @override
+  String groupSelectorWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count waiting on you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupSelectorYouAreHere => 'You are here';
+
+  @override
+  String get groupSelectorStartOrJoin => 'Start or join a group';
+
+  @override
+  String inboxGroupAndWhen(String group, String when) {
+    return '$group · $when';
+  }
+
+  @override
+  String get groupAddTitle => 'Add a group';
+
+  @override
+  String get groupAddHeading => 'Join or start another group';
+
+  @override
+  String get groupAddNote =>
+      'Join the group a friend already made, or start your own. You stay in the groups you’re already in.';
+
+  @override
+  String inviteJoinTitle(String group) {
+    return 'Join $group?';
+  }
+
+  @override
+  String inviteJoinMessage(String inviter, int count, String current) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$inviter invited you. $_temp0. You’ll stay in $current too.';
+  }
+
+  @override
+  String inviteJoinFailed(String group) {
+    return 'Couldn’t join $group. Check your connection and try again.';
+  }
+
+  @override
+  String get inviteJoinNotNow => 'Not now';
+
+  @override
+  String get manageMuteTitle => 'Mute this group';
+
+  @override
+  String manageMuteDetail(String groupName) {
+    return 'No pushes from $groupName. It still shows in the bell.';
+  }
+
+  @override
+  String get manageMuteFailed =>
+      'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get yourGroupsTitle => 'Your groups';
+
+  @override
+  String get yourGroupsIntro =>
+      'One profile and one set of pay links for all of them. Open a group to mute it or leave it.';
+
+  @override
+  String get yourGroupsMuted => 'Muted';
+
+  @override
+  String yourGroupsIn(int count) {
+    return 'In $count groups';
+  }
+
+  @override
+  String yourGroupsNamesLast(String start, String last) {
+    return '$start and $last';
+  }
+
+  @override
+  String yourGroupsNamesNext(String start, String next) {
+    return '$start, $next';
+  }
+
+  @override
+  String get yourGroupsLoadFailedTitle => 'Couldn’t load your groups';
+
+  @override
+  String get yourGroupsLoadFailedMessage =>
+      'Check your connection and try again.';
 }

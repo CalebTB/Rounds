@@ -37,7 +37,7 @@ class AccountButton extends ConsumerWidget {
       hint: AppLocalizations.of(context).accountButtonHint,
       child: AppAvatar(
         name: member?.firstName ?? '',
-        color: AvatarColor.forJoinOrder(member?.joinOrder ?? 0),
+        color: AvatarColor.forPerson(id),
         personId: id,
         size: AvatarSize.topBar,
         onTap: () => context.go(AppRoutes.youOn(tabOfPage(context).path)),

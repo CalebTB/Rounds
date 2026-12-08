@@ -21,6 +21,10 @@ import 'join_try.dart';
 /// on to Home (a fade, Motion 23) and arms the first arrival. Until the
 /// screen has gone, the button keeps showing that it is working.
 class JoinOrStartController extends Notifier<JoinOrStartForm> {
+  /// The group the last try entered, or null when it entered none.
+  String? get entered => _entered;
+  String? _entered;
+
   @override
   JoinOrStartForm build() {
     // An invite link opened on this phone fills the code in (decision 16).
@@ -70,6 +74,7 @@ class JoinOrStartController extends Notifier<JoinOrStartForm> {
     final crew = ref.read(crewRepositoryProvider);
     final personId = ref.read(currentPersonProvider)?.id;
     state = state.workingOn(attempt);
+    _entered = null;
     final String groupId;
     try {
       final name = attempt.groupName;
@@ -96,6 +101,7 @@ class JoinOrStartController extends Notifier<JoinOrStartForm> {
       if (ref.mounted) state = state.idle();
       rethrow;
     }
+    _entered = groupId;
     gate.groupEntered(groupId);
     return null;
   }
@@ -111,10 +117,12 @@ class JoinOrStartController extends Notifier<JoinOrStartForm> {
   ) async {
     if (personId == null) return false;
     try {
-      final groupId = await crew
-          .myGroupId(personId)
+      final groupIds = await crew
+          .myGroupIds(personId)
           .timeout(LoadingTiming.giveUpAfter);
-      if (groupId == null) return false;
+      if (groupIds.isEmpty) return false;
+      // The one joined last is the one this try got into.
+      final groupId = groupIds.last;
       gate.groupEntered(groupId);
       return true;
     } on Exception {
@@ -135,11 +143,13 @@ class JoinOrStartController extends Notifier<JoinOrStartForm> {
   /// What the server refused, under the field the try came from. Once that
   /// field has been edited the answer is about what was typed before, so
   /// it isn't shown.
+  ///
+  /// Already in a group (RD003) is no longer refused (Sprint 16): if an
+  /// older server says so, the toast says the try didn't go through.
   JoinTry? _refused(JoinTry attempt, CrewProblem problem) {
     if (!ref.mounted) return null;
     if (attempt.starts) {
       final why = switch (problem) {
-        CrewProblem.alreadyInGroup => GroupNameProblem.alreadyInGroup,
         CrewProblem.noProfile => GroupNameProblem.noProfile,
         CrewProblem.nameRefused =>
           _tooLong(attempt.groupName!)
@@ -156,7 +166,6 @@ class JoinOrStartController extends Notifier<JoinOrStartForm> {
     final why = switch (problem) {
       CrewProblem.codeNotFound => CodeProblem.notFound,
       CrewProblem.codeExpired => CodeProblem.expired,
-      CrewProblem.alreadyInGroup => CodeProblem.alreadyInGroup,
       CrewProblem.noProfile => CodeProblem.noProfile,
       CrewProblem.tooManyCodeTries => CodeProblem.tooManyTries,
       _ => null,

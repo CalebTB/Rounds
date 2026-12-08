@@ -43,7 +43,7 @@ class HomeFriendsLine extends StatelessWidget {
           for (final friend in friends)
             (
               name: friend.firstName,
-              color: AvatarColor.forJoinOrder(friend.joinOrder),
+              color: AvatarColor.forPerson(friend.id),
               photo: null,
               id: friend.id,
             ),

@@ -16,6 +16,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../groups/selector/group_selector.dart';
 import '../money/money_providers.dart';
 import 'live_money_overview.dart';
 import 'money_skeleton.dart';
@@ -56,6 +57,7 @@ class MoneyScreen extends ConsumerWidget {
           ),
           const AccountButton(),
         ],
+        selector: groupSelectorOf(ref),
       ),
       body: groupId == null
           ? const MoneySkeleton()

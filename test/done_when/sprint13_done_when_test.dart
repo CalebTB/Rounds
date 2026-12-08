@@ -9,14 +9,15 @@
 //   4. the email link signs in, the code too -> group 4 (more: email_link_test)
 //   5. Apple makes an account, then returns  -> group 5 (real Apple ID: phone)
 //   6. the QR opens the same place as a link -> group 6 (a camera: phone)
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
-import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/links/invite_links.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/invite_link_row.dart';
 import 'package:rounds/features/crew/invite_new_code_button.dart';
@@ -264,8 +265,10 @@ void main() {
       expect(world.crew.groupOf(taylor.id), world.usuals);
     });
 
-    testWidgets('another group\'s link says one group at a time and joins '
-        'nothing', (tester) async {
+    // Since Sprint 16 (V2InviteJoin) another group's link adds it and keeps
+    // theirs, where Sprint 13 said one group at a time.
+    testWidgets('another group\'s link: Join adds it, keeping theirs, and '
+        'lands in it', (tester) async {
       final world = World(signedIn: true);
       final other = world.crew.addGroup(
         name: 'Book Club',
@@ -273,15 +276,29 @@ void main() {
       );
       await world.pump(tester, first: InviteLinks.build(code));
 
-      expect(find.text('Join The Usuals'), findsNothing);
-      expect(
-        find.text(strings.invitePreviewOtherGroupMessage(AppConfig.appName)),
-        findsOneWidget,
+      expect(find.text(strings.inviteJoinTitle('The Usuals')), findsOneWidget);
+      await tapText(tester, 'Join The Usuals');
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(world.crew.joinedWith, [code]);
+      expect(world.crew.groupsOf(taylor.id), [other, world.usuals]);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(HomeScreen)),
       );
-      await tapText(tester, strings.invitePreviewOpenGroup('Book Club'));
+      expect(container.read(currentGroupIdProvider), world.usuals);
+    });
+
+    testWidgets('another group\'s link: Not now joins nothing', (tester) async {
+      final world = World(signedIn: true);
+      final other = world.crew.addGroup(
+        name: 'Book Club',
+        members: [taylor.id],
+      );
+      await world.pump(tester, first: InviteLinks.build(code));
+
+      await tapText(tester, strings.inviteJoinNotNow);
       expect(find.byType(HomeScreen), findsOneWidget);
       expect(world.crew.joinedWith, isEmpty);
-      expect(world.crew.groupOf(taylor.id), other);
+      expect(world.crew.groupsOf(taylor.id), [other]);
     });
   });
 

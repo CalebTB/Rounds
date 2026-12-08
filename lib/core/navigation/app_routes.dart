@@ -71,6 +71,11 @@ abstract final class AppRoutes {
   /// back arrow returns to Pay links.
   static const joinAfterProfile = '$payLinksAfterProfile/$joinSegment';
 
+  /// Start or join another group (Sprint 16), risen over the tabs from the
+  /// bottom of the group selector, with a way back. You land in the new
+  /// group.
+  static const groupAdd = '/group-add';
+
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1), with back to Crew.
   static const crewInvite = '$crew/$inviteSegment';
@@ -142,6 +147,23 @@ abstract final class AppRoutes {
   /// in the same tab, so its back returns to Your profile.
   static String groupSettingsOn(String tabRoot) =>
       '${youOn(tabRoot)}/$manageSegment';
+
+  /// Your groups (V2YouGroups) pushed over Your profile by its Your groups
+  /// row, in the same tab, so its back returns to Your profile (Sprint 16).
+  static String youGroupsOn(String tabRoot) =>
+      '${youOn(tabRoot)}/$youGroupsSegment';
+
+  /// The part of [youGroupsOn] after Your profile.
+  static const youGroupsSegment = 'groups';
+
+  /// One group's settings pushed over Your groups by its card, for any of
+  /// the person's groups, without switching to it (Caleb, Sprint 16), so
+  /// its back returns to Your groups.
+  static String youGroupManageOn(String tabRoot, String groupId) =>
+      '${youGroupsOn(tabRoot)}/$groupId';
+
+  /// The part of [youGroupManageOn] after Your groups.
+  static const youGroupManagePattern = ':groupId';
 
   /// Group settings pushed over Settings by the owner's "Open group
   /// settings" (Delete account), so its back returns to Settings.

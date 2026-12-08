@@ -53,7 +53,7 @@ class InboxSkeleton extends StatelessWidget {
                 holds: InboxRow(
                   picture: AppAvatar(
                     name: strings.inboxSomeone,
-                    color: AvatarColor.forJoinOrder(0),
+                    color: AvatarColor.plum,
                   ),
                   sentence: (
                     before: strings.inboxEmptyMessage,

@@ -298,10 +298,14 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | Guest RSVP page, on a computer | `design/screens/light/V2GuestWebRsvpWide.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
 | Guest event page, on a computer | `design/screens/light/V2GuestWebEventWide.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
 | One-off, removing a guest | `design/screens/light/V2GuestRemove.dc.html` |  |
+| Event detail · Going, asked about Secret Santa | `design/screens/light/MvpSantaEventAsk.dc.html` | Changes a version 1 screen: tapping Going on a Secret Santa event asks this inside the RSVP card (Caleb, Dec 7). Dark: `design/screens/dark/DarkSantaEventAsk.dc.html` |
 
 | Motion | Board | Note |
 | --- | --- | --- |
 | Motion 28 · Make it a round | `design/motion/MotionRound.dc.html` |  |
+| Motion 35 · The Secret Santa question | `design/motion/MotionSantaAsk.dc.html` | Approved Dec 7. It goes with "Event detail · Going, asked about Secret Santa". |
+| Motion 36 · I’m in | `design/motion/MotionSantaIn.dc.html` | Approved Dec 7. The question folds away and the Secret Santa card comes back saying You’re in. |
+| Motion 37 · Not this year | `design/motion/MotionSantaNo.dc.html` | Approved Dec 7. The question folds away and the Secret Santa card comes back as it was. |
 
 ## Sprint 18 · The website: make an event from roundsapp.net
 

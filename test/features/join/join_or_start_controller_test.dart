@@ -149,30 +149,35 @@ void main() {
       expect(world.stage, SetupStage.needsGroup);
     });
 
-    test('already in a group, with no group on a second look, says so under '
-        'the code field', () async {
+    test('already in a group (RD003, gone since Sprint 16), with no group on '
+        'a second look, is a try that didn\'t go through, not a field '
+        'line', () async {
       final world = await worldFor();
       world.crew.joinFailure = const CrewFailure(CrewProblem.alreadyInGroup);
       world.form.codeChanged('K7Q2XM');
 
-      await world.form.submit();
+      final unreached = await world.form.submit();
 
-      expect(world.state.codeProblem, CodeProblem.alreadyInGroup);
+      expect(unreached, const JoinTry.join('K7Q2XM'));
+      expect(world.state.codeProblem, isNull);
       expect(world.state.working, isNull);
       expect(world.stage, SetupStage.needsGroup);
     });
 
-    test('already in a group, when the second look can\'t be made, says so '
-        'under the code field', () async {
+    test('already in a group, when the second look can\'t be made, is a try '
+        'that didn\'t go through', () async {
       final world = await worldFor();
+      // A server before Sprint 16 still refuses a second group (RD003).
       world.crew
         ..addGroup(name: 'Book club', members: [taylor.id])
+        ..joinFailure = const CrewFailure(CrewProblem.alreadyInGroup)
         ..lookUpError = Exception('offline');
       world.form.codeChanged('K7Q2XM');
 
-      await world.form.submit();
+      final unreached = await world.form.submit();
 
-      expect(world.state.codeProblem, CodeProblem.alreadyInGroup);
+      expect(unreached, const JoinTry.join('K7Q2XM'));
+      expect(world.state.codeProblem, isNull);
       expect(world.stage, SetupStage.needsGroup);
     });
 
@@ -183,6 +188,8 @@ void main() {
         name: 'Book club',
         members: [taylor.id],
       );
+      // A server before Sprint 16 still refuses a second group (RD003).
+      world.crew.joinFailure = const CrewFailure(CrewProblem.alreadyInGroup);
       world.form.codeChanged('K7Q2XM');
 
       expect(await world.form.submit(), isNull);
@@ -294,13 +301,15 @@ void main() {
       expect(world.state.groupNameProblem, GroupNameProblem.refused);
     });
 
-    test('already in a group and no profile say so under the name, when a '
-        'second look doesn\'t explain them', () async {
+    test('no profile says so under the name, when a second look doesn\'t '
+        'explain it; already in a group (RD003, gone since Sprint 16) is a '
+        'try that didn\'t go through', () async {
       final inOne = await worldFor();
       inOne.crew.startFailure = const CrewFailure(CrewProblem.alreadyInGroup);
       inOne.form.groupNameChanged('The Usuals');
-      await inOne.form.submit();
-      expect(inOne.state.groupNameProblem, GroupNameProblem.alreadyInGroup);
+      final unreached = await inOne.form.submit();
+      expect(unreached, const JoinTry.start('The Usuals'));
+      expect(inOne.state.groupNameProblem, isNull);
 
       final noProfile = await worldFor();
       noProfile.crew.startFailure = const CrewFailure(CrewProblem.noProfile);
@@ -315,6 +324,8 @@ void main() {
         name: 'Book club',
         members: [taylor.id],
       );
+      // A server before Sprint 16 still refuses a second group (RD003).
+      world.crew.startFailure = const CrewFailure(CrewProblem.alreadyInGroup);
       world.form.groupNameChanged('The Usuals');
 
       expect(await world.form.submit(), isNull);

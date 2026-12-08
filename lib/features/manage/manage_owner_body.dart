@@ -8,13 +8,15 @@ import '../crew/crew_roster.dart';
 import 'manage_controller.dart';
 import 'manage_header.dart';
 import 'manage_member_row.dart';
+import 'manage_mute_row.dart';
 import 'manage_off_row.dart';
 import 'manage_working.dart';
 
 /// Group settings for its owner (MvpManage, MvpManagePhoto): the header,
 /// whose mark opens the photo's action sheet; Group name, which opens the
 /// rename sheet; Group photo with Add, or Change once there is one;
-/// Transfer ownership; and Leave group turned off with "Transfer ownership
+/// Transfer ownership; Mute this group (`ManageMuteRow`, V2ManageMute);
+/// and Leave group turned off with "Transfer ownership
 /// first.". Then "Members", `space-5` under them: you first with the Owner
 /// tag, then everyone by name, each with Remove.
 ///
@@ -106,6 +108,7 @@ class ManageOwnerBody extends StatelessWidget {
                           onTap: onTransfer,
                           inPlaceOfChevron: working(ManageJob.transfer),
                         ),
+                      ManageMuteRow(groupId: group.id, groupName: group.name),
                       ManageOffRow(
                         title: strings.manageLeave,
                         detail: strings.manageLeaveOwnerDetail,

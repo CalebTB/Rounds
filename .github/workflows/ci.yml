@@ -200,9 +200,13 @@ jobs:
         with:
           version: latest
       - if: steps.has.outputs.db == 'true'
-        # The database tests don't need the Edge runtime that send-push runs
-        # on (Sprint 6), so its image isn't pulled here.
-        run: supabase start -x edge-runtime
+        # Only what the database tests, the lint and the advisors use is
+        # started: the Edge runtime (send-push, Sprint 6), Studio, the image
+        # proxy, the mail catcher, the pooler and the logs stack aren't, so
+        # their images aren't pulled. Pulling all of them hit the image
+        # registry's rate limit (Sprint 16), and the retry then found its
+        # own half-started database still holding port 54322.
+        run: supabase start -x edge-runtime,studio,imgproxy,mailpit,supavisor,logflare,vector
       - if: steps.has.outputs.db == 'true'
         run: supabase db reset
       - if: steps.has.outputs.db == 'true'

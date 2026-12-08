@@ -7312,6 +7312,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again. Your invite is still here.'**
   String get inviteJoiningFailedMessage;
+
+  /// Group selector pill in the top bar: its screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. Switch group'**
+  String groupSelectorLabel(String name);
+
+  /// Group selector menu: its screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch group'**
+  String get groupSelectorMenuLabel;
+
+  /// Group selector menu: the screen reader label of the scrim that closes it. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get groupSelectorClose;
+
+  /// Group selector menu: the heading over the groups. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get groupSelectorYourGroups;
+
+  /// Group selector menu row: the group's next event and its day. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title} · {day}'**
+  String groupSelectorNext(String title, String day);
+
+  /// Group selector menu row: the group's next event when it has no day yet. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String groupSelectorNextNoDay(String title);
+
+  /// Group selector menu row: the group has no upcoming event. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get groupSelectorNothingPlanned;
+
+  /// Group selector menu row: the badge's screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} waiting on you}}'**
+  String groupSelectorWaiting(int count);
+
+  /// Group selector menu row: the current group's tick, for the screen reader. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get groupSelectorYouAreHere;
+
+  /// Group selector menu: the button at the bottom. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or join a group'**
+  String get groupSelectorStartOrJoin;
+
+  /// Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {when}'**
+  String inboxGroupAndWhen(String group, String when);
+
+  /// Start or join another group: the top bar's title, beside Cancel (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group'**
+  String get groupAddTitle;
+
+  /// Start or join another group: the heading (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or start another group'**
+  String get groupAddHeading;
+
+  /// Start or join another group: the line under the heading (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the group a friend already made, or start your own. You stay in the groups you’re already in.'**
+  String get groupAddNote;
+
+  /// Invite link opened by someone already in a group: the title (V2InviteJoin: “Join Work Friends?”), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {group}?'**
+  String inviteJoinTitle(String group);
+
+  /// Invite link opened by someone already in a group: who invited them, how many are in it, and the group they stay in (V2InviteJoin), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{inviter} invited you. {count, plural, =1{1 member} other{{count} members}}. You’ll stay in {current} too.'**
+  String inviteJoinMessage(String inviter, int count, String current);
+
+  /// Invite link opened by someone already in a group: in place of the message when Join couldn't reach the server, Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t join {group}. Check your connection and try again.'**
+  String inviteJoinFailed(String group);
+
+  /// Invite link opened by someone already in a group: the quiet button that goes back to their group without joining (V2InviteJoin), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get inviteJoinNotNow;
+
+  /// Group settings (V2ManageMute). Sprint 16. The switch row above Leave group.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute this group'**
+  String get manageMuteTitle;
+
+  /// Group settings (V2ManageMute). Sprint 16. Under Mute this group.
+  ///
+  /// In en, this message translates to:
+  /// **'No pushes from {groupName}. It still shows in the bell.'**
+  String manageMuteDetail(String groupName);
+
+  /// Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change that. Check your connection and try again.'**
+  String get manageMuteFailed;
+
+  /// Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get yourGroupsTitle;
+
+  /// Your groups (V2YouGroups). Sprint 16. Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'One profile and one set of pay links for all of them. Open a group to mute it or leave it.'**
+  String get yourGroupsIntro;
+
+  /// Your groups (V2YouGroups). Sprint 16. At the end of a muted group's row.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get yourGroupsMuted;
+
+  /// Your profile (V2You). Sprint 16. Under your name when you are in more than one group.
+  ///
+  /// In en, this message translates to:
+  /// **'In {count} groups'**
+  String yourGroupsIn(int count);
+
+  /// Your profile (V2You). Sprint 16. The Your groups row's subtitle: the last group's name joined on (The Usuals, Work Friends and Roommates).
+  ///
+  /// In en, this message translates to:
+  /// **'{start} and {last}'**
+  String yourGroupsNamesLast(String start, String last);
+
+  /// Your profile (V2You). Sprint 16. The Your groups row's subtitle: a group's name joined on before the last (The Usuals, Work Friends).
+  ///
+  /// In en, this message translates to:
+  /// **'{start}, {next}'**
+  String yourGroupsNamesNext(String start, String next);
+
+  /// Your groups. Sprint 16. Its error state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your groups'**
+  String get yourGroupsLoadFailedTitle;
+
+  /// Your groups. Sprint 16. Its error state line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get yourGroupsLoadFailedMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -317,7 +317,7 @@ select throws_ok($$ select public.join_group('K7Q2XM') $$, 'P0001',
 reset role;
 insert into public.app_config (key, value) values ('invite_code_misses_max_count', '10');
 
--- In a group, nothing is counted: Riley, who owns Book Club --------------------------------
+-- In a group, misses count too (Sprint 16): Riley, who owns Book Club ------------------------
 
 set local role authenticated;
 set local request.jwt.claims to
@@ -337,14 +337,14 @@ begin
   perform set_config('test.riley_tries',
     array_to_string(array(select distinct o from unnest(outcomes) o), ', '), true);
 end $$;
-select is(current_setting('test.riley_tries'), 'RD003 already_in_a_group',
-  'in a group, 12 made-up codes are each "already in a group", never too many tries');
+select is(current_setting('test.riley_tries'), 'answered, RD014 too_many_code_tries',
+  'in a group, 12 made-up codes: the first are answered as misses, then too many tries, as for anyone (Sprint 16)');
 reset role;
 select is(
   (select count(*)::int from public.invite_code_attempts
     where user_id = '00000000-0000-4000-8000-000000000004'),
-  0,
-  'and none was counted: someone in a group learns nothing from a code'
+  10,
+  'and the 10 misses were counted: wrong codes count against everyone (Sprint 16)'
 );
 
 -- At the limit, then starting a group: Morgan ------------------------------------------------
@@ -373,8 +373,8 @@ select is(
   current_setting('test.morgans')::uuid,
   'in their own group, Morgan''s own code gets the group back, as before the limit'
 );
-select throws_ok($$ select public.join_group('K7Q2XM') $$, 'RD003', 'already_in_a_group',
-  'and another code is "already in a group", as before the limit');
+select throws_ok($$ select public.join_group('K7Q2XM') $$, 'RD014', 'too_many_code_tries',
+  'but another group''s code is still too many tries: the limit holds in a group too (Sprint 16)');
 
 -- No profile: Taylor --------------------------------------------------------------------------
 
