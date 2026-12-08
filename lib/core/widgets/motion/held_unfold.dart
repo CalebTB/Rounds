@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../theme/theme.dart';
+
 import 'unfold.dart';
 
 /// `Unfold`, keeping what it showed while it folds away: a section whose
@@ -17,11 +19,15 @@ class HeldUnfold extends StatefulWidget {
     required this.child,
     this.openAfter = Duration.zero,
     this.foldAfter = Duration.zero,
+    this.heightCurve = AppEasing.easeSettle,
   });
 
   final bool open;
   final Duration openAfter;
   final Duration foldAfter;
+
+  /// The curve the height moves on, as `Unfold`'s.
+  final Curve heightCurve;
 
   /// What it shows while open; while it folds, the last one it showed.
   final Widget child;
@@ -44,6 +50,7 @@ class _HeldUnfoldState extends State<HeldUnfold> {
     open: widget.open,
     openAfter: widget.openAfter,
     foldAfter: widget.foldAfter,
+    heightCurve: widget.heightCurve,
     child: _shown,
   );
 }

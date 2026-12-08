@@ -20,6 +20,11 @@ import 'reduce_motion.dart';
 /// [open] changes; a change back before it plays calls it off. Both are
 /// none unless given.
 ///
+/// [heightCurve] is the curve the height moves on: `easeSettle` unless
+/// given, as Motion 19 draws it; the Secret Santa question and the card it
+/// folds glide (`easeGlide`, Motions 35 to 37). The fade keeps
+/// `easeSettle`.
+///
 /// With Reduce Motion on nothing grows and nothing waits: it takes its
 /// room at once and fades in over `durationFast`, the fast crossfade, and
 /// folds the same way back. Text never changes size; it is clipped, never
@@ -33,12 +38,14 @@ class Unfold extends StatefulWidget {
     required this.child,
     this.openAfter = Duration.zero,
     this.foldAfter = Duration.zero,
+    this.heightCurve = AppEasing.easeSettle,
   });
 
   final bool open;
   final Widget child;
   final Duration openAfter;
   final Duration foldAfter;
+  final Curve heightCurve;
 
   @override
   State<Unfold> createState() => _UnfoldState();
@@ -88,7 +95,7 @@ class _UnfoldState extends State<Unfold> {
       builder: (context, opacity, _) => KeptTween<double>(
         tween: Tween(end: shown),
         duration: AppDurations.durationBase,
-        curve: AppEasing.easeSettle,
+        curve: widget.heightCurve,
         builder: (context, height, _) {
           // With Reduce Motion on the room follows the fade: there at once
           // to open, gone once it has faded out.

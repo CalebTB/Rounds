@@ -83,11 +83,13 @@ class EventRsvp extends ConsumerWidget {
     );
   }
 
-  /// The question, opening `durationFast` after the tap and folding at
-  /// once, with the words it showed while it folds.
+  /// The question, opening `durationPress` and `durationFast` after the
+  /// tap, as Going fills, and folding at once, its height on `easeGlide`
+  /// (Motions 35 to 37), with the words it showed while it folds.
   Widget _question(bool asking, SantaDetail? santa) => HeldUnfold(
     open: asking && santa != null,
-    openAfter: AppDurations.durationFast,
+    openAfter: AppDurations.durationPress + AppDurations.durationFast,
+    heightCurve: AppEasing.easeGlide,
     child: santa == null
         ? const SizedBox.shrink()
         : SantaQuestion(detail: santa),

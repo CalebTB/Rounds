@@ -49,8 +49,12 @@ class _SantaWorld {
   late final String id;
   late final FakeSantaRepository santa;
 
-  Future<void> open(WidgetTester tester, {Phone phone = everydayPhone}) async {
-    await world.pump(tester, santa: santa, phone: phone);
+  Future<void> open(
+    WidgetTester tester, {
+    Phone phone = everydayPhone,
+    double textScale = 1,
+  }) async {
+    await world.pump(tester, santa: santa, phone: phone, textScale: textScale);
     await openEvent(tester, id);
   }
 }
@@ -274,6 +278,41 @@ void main() {
       addTearDown(painter.dispose);
       expect(painter.computeLineMetrics(), hasLength(1));
       expect(paragraph.maxLines, isNull, reason: 'it wraps at large sizes');
+    });
+
+    testWidgets('on the smallest phone at the largest text the question '
+        'holds: no overflow, and every word of it shows', (tester) async {
+      final santa = _SantaWorld();
+      await santa.open(
+        tester,
+        phone: smallestPhone,
+        textScale: largestTextScale,
+      );
+      // At this size the RSVP and the question sit below the first screen.
+      final going = find.descendant(
+        of: onEvent(find.byType(AppChoice<RsvpResponse>)),
+        matching: find.text(strings.eventRsvpGoing),
+      );
+      await tester.ensureVisible(going);
+      await tester.pumpAndSettle();
+      await answer(tester, strings.eventRsvpGoing);
+      await tester.ensureVisible(question);
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      for (final words in [
+        strings.eventSantaQuestionTitle,
+        strings.eventSantaQuestionIn,
+        strings.eventSantaQuestionOut,
+      ]) {
+        expect(
+          find.descendant(of: question, matching: find.text(words)),
+          findsOneWidget,
+        );
+      }
+      // Folding it brings back the Secret Santa card, whose "Not this
+      // year" chip overflows at this size: a Sprint 3 bug in the shared
+      // chip, in the Sprint 16.6 note's known bugs, not this question's.
     });
   });
 
