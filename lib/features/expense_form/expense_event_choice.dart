@@ -20,6 +20,7 @@ class ExpenseEventChoice {
     required this.goingIds,
     this.day,
     this.past = false,
+    this.circleId,
   });
 
   /// [event] with [goingIds] as [crew]'s active members going, its day as
@@ -35,6 +36,7 @@ class ExpenseEventChoice {
     title: event.title,
     day: event.start?.dayIn(zone),
     past: past,
+    circleId: event.circleId,
     goingIds: [
       for (final id in goingIds)
         if (crew.member(id) != null) id,
@@ -82,6 +84,10 @@ class ExpenseEventChoice {
   /// The active members going, who start picked.
   final List<String> goingIds;
 
+  /// The circle the event is for, or null for the whole group: its cost
+  /// is split only between the circle's people (Sprint 16.5).
+  final String? circleId;
+
   /// Whether a cost can go on [event] (Caleb, Dec 1): it has a day, so it
   /// isn't an open poll, and it isn't cancelled. Past ones can.
   static bool takesCosts(Event event) =>
@@ -94,11 +100,12 @@ class ExpenseEventChoice {
       other.title == title &&
       other.day == day &&
       other.past == past &&
+      other.circleId == circleId &&
       listEquals(other.goingIds, goingIds);
 
   @override
   int get hashCode =>
-      Object.hash(id, title, day, past, Object.hashAll(goingIds));
+      Object.hash(id, title, day, past, circleId, Object.hashAll(goingIds));
 
   @override
   String toString() => 'ExpenseEventChoice($title, ${goingIds.length} going)';

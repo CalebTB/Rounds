@@ -31,6 +31,7 @@ import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
 import 'package:rounds/features/settings/settings_providers.dart';
+import 'package:rounds/features/circles/circles_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
@@ -52,6 +53,7 @@ import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
+import 'fake_circles_repository.dart';
 import 'fake_crew_repository.dart';
 import 'fake_groups_repository.dart';
 import 'fake_last_group_store.dart';
@@ -196,6 +198,7 @@ Future<void> pumpApp(
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
+  FakeCirclesRepository? circles,
   FakePollsRepository? polls,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
@@ -258,6 +261,7 @@ Future<void> pumpApp(
       profiles: profiles,
       crew: crew,
       events: events,
+      circles: circles,
       polls: polls,
       limits: limits,
       share: share,
@@ -338,6 +342,7 @@ Widget appOnFakes({
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
+  FakeCirclesRepository? circles,
   FakePollsRepository? polls,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
@@ -418,6 +423,9 @@ Widget appOnFakes({
       ),
       crewRepositoryProvider.overrideWithValue(theCrew),
       eventsRepositoryProvider.overrideWithValue(theEvents),
+      circlesRepositoryProvider.overrideWithValue(
+        circles ?? FakeCirclesRepository(),
+      ),
       pollsRepositoryProvider.overrideWithValue(
         polls ?? FakePollsRepository(theEvents),
       ),

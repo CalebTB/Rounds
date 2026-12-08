@@ -1763,6 +1763,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get whosItForLabel => 'Who’s it for';
+
+  @override
+  String get whosItForGroupLine => 'Everyone in the group is invited.';
+
+  @override
+  String whosItForCircleLine(String groupName, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A circle in $groupName. Just its $count people are invited.',
+      one: 'A circle in $groupName. Just its 1 person is invited.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whosItForPicked => 'Picked';
+
+  @override
+  String whosItForSendTo(String circleName) {
+    return 'Send to $circleName';
+  }
+
+  @override
+  String get whosItForCircleGone =>
+      'That circle isn’t there any more, so this is back to the whole group. Check who it’s for, then send.';
+
+  @override
   String get eventFormSend => 'Send';
 
   @override

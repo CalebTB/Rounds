@@ -110,6 +110,10 @@ abstract final class AppRoutes {
   /// and Edit hide the tab bar").
   static const newEvent = '/new-event';
 
+  /// New event for a circle: Create event with that circle picked in Who's
+  /// it for (V2CircleCreate, Sprint 16.5).
+  static String newEventFor(String circleId) => '$newEvent?circle=$circleId';
+
   /// Start a poll (MvpPollNew), from the New event sheet's Poll the group:
   /// full screen, outside the tabs, with no tab bar ("The poll form hides
   /// the tab bar"), as Create event is.

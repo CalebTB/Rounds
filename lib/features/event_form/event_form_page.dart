@@ -24,6 +24,9 @@ import 'event_form_view.dart';
 import 'event_form_words.dart';
 import 'repeats_sheet.dart';
 import 'where_sheet.dart';
+import 'whos_it_for.dart';
+import 'whos_it_for_field.dart';
+import 'whos_it_for_sheet.dart';
 
 /// The form under Create event's and Edit event's top bar: the fields
 /// scroll, at MvpCreate's `space-4` margins, and the main button is pinned
@@ -43,6 +46,11 @@ import 'where_sheet.dart';
 /// meanwhile calls [onCancelledMeanwhile]. Edit's Cancel event row calls
 /// [onCancelEvent].
 ///
+/// Create shows Who's it for first when [whosItFor] offers a choice
+/// (Sprint 16.5), opening on [circleId]; with a circle picked the button
+/// reads "Send to" the circle. A circle gone by the time it sends puts it
+/// back on the group, says so, and calls [onCircleGone].
+///
 /// Cancel ([EventFormPageState.cancel], reached with a `GlobalKey`) and
 /// Android's back close it, to [closeTo] when nothing is under it. Once
 /// something is typed or changed they ask first (decision 22). While it
@@ -60,6 +68,9 @@ class EventFormPage extends ConsumerStatefulWidget {
     this.onNotYours,
     this.onCancelledMeanwhile,
     this.onCancelEvent,
+    this.whosItFor,
+    this.circleId,
+    this.onCircleGone,
     this.closeTo = AppRoutes.home,
   });
 
@@ -91,6 +102,17 @@ class EventFormPage extends ConsumerStatefulWidget {
 
   /// Edit only: the Cancel event row at the bottom of the form.
   final VoidCallback? onCancelEvent;
+
+  /// Create only: the group and the person's circles in it, or null while
+  /// they load or couldn't be read.
+  final WhosItFor? whosItFor;
+
+  /// Create only: the circle it opens on, or null for the group. Read
+  /// once.
+  final String? circleId;
+
+  /// Create only: the circle picked was gone when it sent.
+  final VoidCallback? onCircleGone;
 
   /// Where Cancel goes when the form was opened straight, with nothing
   /// under it.
@@ -129,7 +151,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       ids: ref.read(idMakerProvider),
       from: widget.from,
       copyOf: widget.copyOf,
+      circleId: widget.circleId,
     );
+    _forgetGoneCircle();
   }
 
   /// Create may open before the group is known; once it is, Send sends
@@ -138,6 +162,20 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
   void didUpdateWidget(EventFormPage oldWidget) {
     super.didUpdateWidget(oldWidget);
     _form.target = widget.target;
+    if (widget.whosItFor != oldWidget.whosItFor) _forgetGoneCircle();
+  }
+
+  /// Once the person's circles are read, a circle the form opened on that
+  /// isn't among them is gone: it is for the group, as the row then shows.
+  void _forgetGoneCircle() {
+    final choices = widget.whosItFor;
+    if (choices == null || choices.circle(_form.circleId) != null) return;
+    // Not while the page is being built: the form redraws parts of it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.whosItFor?.circle(_form.circleId) == null) {
+        _form.dropCircle();
+      }
+    });
   }
 
   @override
@@ -154,6 +192,30 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
   ToastController? get _toasts {
     final area = _toastArea.currentContext;
     return area == null ? null : ToastHost.maybeOf(area);
+  }
+
+  /// The Who's it for sheet.
+  Future<void> _openWho() async {
+    final choices = widget.whosItFor;
+    if (choices == null) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    final picked = await pickWhosItFor(
+      context,
+      choices: choices,
+      pickedCircleId: _form.circleId,
+    );
+    if (picked != null && mounted) _form.pickCircle(picked.circleId);
+  }
+
+  /// The main button's label: "Send to" the circle picked; a plain Send
+  /// while the circle's name isn't known yet; else the screen's own.
+  String _label(AppLocalizations strings) {
+    final circleId = _form.circleId;
+    if (circleId == null) return widget.label;
+    final circle = widget.whosItFor?.circle(circleId);
+    return circle == null
+        ? strings.eventFormSend
+        : strings.whosItForSendTo(circle.name);
   }
 
   /// The day, on the phone's own picker. ‹ goes back to the name and ›
@@ -240,6 +302,18 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       case EventNotSaved(problem: EventsProblem.notFound)
           when widget.onNotYours != null:
         widget.onNotYours!();
+      case EventNotSaved(problem: EventsProblem.notFound)
+          when _form.isNew && _form.circleId != null:
+        _form.dropCircle();
+        widget.onCircleGone?.call();
+        // Retry opens Who's it for again rather than sending: the event
+        // now goes to the whole group, which the person should choose.
+        _toasts?.show(
+          AppToastMessage.problem(
+            AppLocalizations.of(context).whosItForCircleGone,
+            onRetry: _openWho,
+          ),
+        );
       case EventNotSaved(problem: EventsProblem.cancelled)
           when widget.onCancelledMeanwhile != null:
         widget.onCancelledMeanwhile!();
@@ -303,13 +377,25 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
               onOpenWhere: _openWhere,
               onOpenRepeats: _openRepeats,
               onCancelEvent: widget.onCancelEvent,
+              who: switch (widget.whosItFor) {
+                final choices? when _form.isNew && choices.offersChoice =>
+                  ListenableBuilder(
+                    listenable: _form,
+                    builder: (context, _) => WhosItForField(
+                      choices: choices,
+                      circleId: _form.circleId,
+                      onTap: _openWho,
+                    ),
+                  ),
+                _ => null,
+              },
             ),
           ),
         ),
         action: ListenableBuilder(
           listenable: _form,
           builder: (context, _) => EventFormAction(
-            label: widget.label,
+            label: _label(AppLocalizations.of(context)),
             workingLabel: widget.workingLabel,
             working: _form.saving,
             onPressed: _form.ready ? _save : null,

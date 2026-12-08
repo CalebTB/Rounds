@@ -2669,6 +2669,42 @@ abstract class AppLocalizations {
   /// **'Send to {groupName}'**
   String eventFormSendTo(String groupName);
 
+  /// New event: the label of the first field, and the title of the sheet it opens, where the group or one of your circles in it is picked (V2CircleCreate, V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s it for'**
+  String get whosItForLabel;
+
+  /// Who's it for sheet: the line under the group's name (V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group is invited.'**
+  String get whosItForGroupLine;
+
+  /// Who's it for sheet: the line under a circle's name, with the group it's in and how many people are in it (V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A circle in {groupName}. Just its 1 person is invited.} other{A circle in {groupName}. Just its {count} people are invited.}}'**
+  String whosItForCircleLine(String groupName, int count);
+
+  /// Who's it for sheet: what a screen reader hears on the row picked now (V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get whosItForPicked;
+
+  /// New event with a circle picked: the main button, pinned at the bottom. It sends the event to just that circle's people (V2CircleCreate).
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {circleName}'**
+  String whosItForSendTo(String circleName);
+
+  /// New event: the problem toast when the circle picked was deleted, or you were taken out of it, before the event was sent. Who's it for is back on the group.
+  ///
+  /// In en, this message translates to:
+  /// **'That circle isn’t there any more, so this is back to the whole group. Check who it’s for, then send.'**
+  String get whosItForCircleGone;
+
   /// Create event: the main button while the group's name hasn't loaded, or couldn't be. Not on a board: approved by Caleb (decision 28).
   ///
   /// In en, this message translates to:

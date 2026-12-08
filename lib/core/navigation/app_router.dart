@@ -232,7 +232,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Create and Edit rise over the tab they were opened from, with no
       // tab bar (set 3's build notes), as a form opened with Cancel does.
-      // Do it again passes the past event's copy along (Sprint 5).
+      // Do it again passes the past event's copy along (Sprint 5); New
+      // event for a circle names it in `?circle=` (Sprint 16.5).
       GoRoute(
         path: AppRoutes.newEvent,
         pageBuilder: (context, state) => risePage(
@@ -242,6 +243,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               final EventCopy copy => copy,
               _ => null,
             },
+            circleId: state.uri.queryParameters['circle'],
           ),
         ),
       ),
