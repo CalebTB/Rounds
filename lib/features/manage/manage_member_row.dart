@@ -42,7 +42,7 @@ class ManageMemberRow extends StatelessWidget {
       subtitle: strings.crewBirthday(birthday),
       leading: AppAvatar(
         name: member.firstName,
-        color: AvatarColor.forJoinOrder(member.joinOrder),
+        color: AvatarColor.forPerson(member.id),
         personId: member.id,
       ),
       trailing: member.isOwner

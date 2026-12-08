@@ -34,7 +34,8 @@ import 'fake_limits_repository.dart';
 ///
 /// [caller] says who is signed in, as `auth.uid()` does on the server, and
 /// [groupOf] which group a person is in, as `memberships` does: pass
-/// `crew.groupOf`, or use [FakeEventsRepository.forCrew].
+/// `crew.groupOf`, or use [FakeEventsRepository.forCrew], whose
+/// [isMember] knows every group a person is in (Sprint 16).
 ///
 /// Each `…Failure` makes that write fail with it, and each `…Error` that
 /// read; [createFailureFor] makes a send with one id fail. While [hold] is set every call waits on it first; while
@@ -50,10 +51,12 @@ class FakeEventsRepository implements EventsRepository {
   FakeEventsRepository({
     required this.caller,
     required this.groupOf,
+    bool Function(String personId, String groupId)? isMember,
     Clock? clock,
     this.limits = fakeEventLimits,
     this.zone = const SystemTimeZone(),
-  }) : clock = clock ?? FakeClock(testToday);
+  }) : clock = clock ?? FakeClock(testToday),
+       _isMember = isMember;
 
   /// The events of [crew]'s groups, with membership as [crew] has it.
   factory FakeEventsRepository.forCrew(
@@ -64,12 +67,19 @@ class FakeEventsRepository implements EventsRepository {
   }) => FakeEventsRepository(
     caller: caller,
     groupOf: crew.groupOf,
+    isMember: (personId, groupId) => crew.groupsOf(personId).contains(groupId),
     clock: clock ?? crew.clock,
     zone: zone,
   );
 
   final String? Function() caller;
   final String? Function(String personId) groupOf;
+
+  /// Whether a person is an active member of a group: by default, whether
+  /// it is their [groupOf].
+  late final bool Function(String personId, String groupId) isMember =
+      _isMember ?? (personId, groupId) => groupOf(personId) == groupId;
+  final bool Function(String personId, String groupId)? _isMember;
   final Clock clock;
   EventLimits limits;
 
@@ -424,7 +434,7 @@ class FakeEventsRepository implements EventsRepository {
       for (final vote in can.entries)
         if (vote.value) vote.key,
     }) {
-      if (groupOf(person) == was.groupId) {
+      if (isMember(person, was.groupId)) {
         putAnswer(eventId, person, RsvpResponse.going);
       }
     }
@@ -455,7 +465,7 @@ class FakeEventsRepository implements EventsRepository {
     await hold?.future;
     final failure = upcomingError;
     if (failure != null) throw failure;
-    if (groupOf(_me()) != groupId) return [];
+    if (!isMember(_me(), groupId)) return [];
     return [
       for (final stored in _events.values)
         if (stored.event.groupId == groupId && _isUpcoming(stored.event, now))
@@ -481,7 +491,7 @@ class FakeEventsRepository implements EventsRepository {
     await hold?.future;
     final failure = pastError;
     if (failure != null) throw failure;
-    if (groupOf(_me()) != groupId) return [];
+    if (!isMember(_me(), groupId)) return [];
     final over = [
       for (final stored in _events.values)
         if (stored.event.groupId == groupId && stored.event.isPastAt(now))
@@ -496,7 +506,7 @@ class FakeEventsRepository implements EventsRepository {
     await hold?.future;
     final failure = hasAnyError;
     if (failure != null) throw failure;
-    if (groupOf(_me()) != groupId) return false;
+    if (!isMember(_me(), groupId)) return false;
     return _events.values.any((stored) => stored.event.groupId == groupId);
   }
 
@@ -527,7 +537,7 @@ class FakeEventsRepository implements EventsRepository {
     final failure = createFailure ?? createFailureFor?.call(eventId);
     if (failure != null) throw failure;
     final me = _me();
-    if (groupOf(me) != groupId) {
+    if (!isMember(me, groupId)) {
       throw const EventsFailure(EventsProblem.notAMember);
     }
     // The same id again, the caller's event in that group: that event,
@@ -667,7 +677,7 @@ class FakeEventsRepository implements EventsRepository {
   /// can't see it at all.
   _FakeEvent _visible(String eventId, String me) {
     final stored = _events[eventId];
-    if (stored == null || groupOf(me) != stored.event.groupId) {
+    if (stored == null || !isMember(me, stored.event.groupId)) {
       throw const EventsFailure(EventsProblem.notFound);
     }
     return stored;

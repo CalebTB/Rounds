@@ -23,9 +23,13 @@ import 'inbox_item.dart';
 ///
 /// A thing the host took off the bring list (`slot_removed`, Sprint 12,
 /// the `create_bring_list` migration) holds its `label`.
+///
+/// Each row names its group (Sprint 16): `group_id`, and the group's name
+/// through the embedded `groups(name)`.
 abstract final class InboxRowReader {
-  /// The columns it reads.
-  static const columns = 'id, kind, event_id, actor_id, data, created_at';
+  /// The columns it reads, with the name of the row's group (Sprint 16).
+  static const columns =
+      'id, kind, event_id, actor_id, data, created_at, group_id, groups(name)';
 
   /// The row as an item, or null for a kind this build doesn't know (a
   /// later sprint's), a row with no event of a kind about one
@@ -107,6 +111,11 @@ abstract final class InboxRowReader {
       note: kind == PushKind.expenseNew ? note : null,
       paidBy: kind == PushKind.balancePaid ? paidBy : null,
       label: kind == PushKind.slotRemoved ? label : null,
+      groupId: row['group_id'] as String?,
+      groupName: switch (row['groups']) {
+        {'name': final Object? name} => _text(name),
+        _ => null,
+      },
       createdAt: DateTime.parse(row['created_at'] as String).toUtc(),
     );
   }

@@ -56,7 +56,9 @@ class MoneyNudgeController extends Notifier<MoneyNudges> {
     );
     MoneyFailureKind? problem;
     try {
-      await ref.read(moneyRepositoryProvider).nudge(personId);
+      await ref
+          .read(moneyRepositoryProvider)
+          .nudge(personId, moneyGroupIdNow(ref));
     } on MoneyFailure catch (failure) {
       problem = failure.kind;
     }

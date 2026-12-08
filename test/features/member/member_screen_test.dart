@@ -72,8 +72,8 @@ void main() {
       final avatar = tester.widget<AppAvatar>(onMember(find.byType(AppAvatar)));
       expect(avatar.name, 'Jordan');
       expect(avatar.size, AvatarSize.lg);
-      // Jordan joined second: sunny.
-      expect(avatar.color, AvatarColor.sunny);
+      // Jordan's own colour, the same in every group.
+      expect(avatar.color, AvatarColor.forPerson(jordan.id));
       expect(onMember(find.text('Jordan')), findsOneWidget);
       expect(onMember(find.text('In The Usuals')), findsOneWidget);
       expect(onMember(find.text(strings.memberBirthdayLabel)), findsOneWidget);
@@ -87,7 +87,7 @@ void main() {
       expect(onMember(find.byType(AppCard)), findsOneWidget);
     });
 
-    testWidgets('the owner reads "Owner of The Usuals", in plum', (
+    testWidgets('the owner reads "Owner of The Usuals", in their own colour', (
       tester,
     ) async {
       await pumpAs(tester, auth: FakeAuth.signedInAs(alex));
@@ -99,7 +99,7 @@ void main() {
         findsOneWidget,
       );
       final avatar = tester.widget<AppAvatar>(onMember(find.byType(AppAvatar)));
-      expect(avatar.color, AvatarColor.plum);
+      expect(avatar.color, AvatarColor.forPerson(sam.id));
     });
 
     testWidgets('a birthday today reads "today", and tomorrow "tomorrow"', (

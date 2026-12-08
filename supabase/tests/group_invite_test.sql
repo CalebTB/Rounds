@@ -69,8 +69,8 @@ select lives_ok(
 );
 select matches(
   current_setting('test.first'),
-  '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$',
-  'the code is 6 characters from the alphabet'
+  '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$',
+  'the code is 8 characters from the alphabet'
 );
 select is(
   (select i.expires_at from public.group_invite(current_setting('test.usuals')::uuid) i),
@@ -126,8 +126,8 @@ select isnt(current_setting('test.second'), current_setting('test.first'),
   'and gets a fresh code');
 select matches(
   current_setting('test.second'),
-  '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$',
-  'the fresh code is 6 characters from the alphabet'
+  '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$',
+  'the fresh code is 8 characters from the alphabet'
 );
 
 reset role;
@@ -208,9 +208,9 @@ select throws_ok(
 
 select is(
   (select count(*)::int from generate_series(1, 2000)
-    where public.new_invite_code() !~ '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$'),
+    where public.new_invite_code() !~ '^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$'),
   0,
-  '2000 fresh codes are all 6 characters from the alphabet'
+  '2000 fresh codes are all 8 characters from the alphabet'
 );
 -- 12,000 characters from 31: the chance any one never shows is about 10^-169.
 select is(

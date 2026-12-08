@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 187, copied Dec 6, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 194, copied Dec 7, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -768,6 +768,7 @@ One person in several groups, moved between with the group selector. Every later
 - New invite codes are 8 characters, up from 6, and show as two groups of four. A code sent before the change works until it expires. The Join field is one text field, so no board is redrawn.
 - Built first, the test people's cases, in the local seed and nowhere else. Casey is brand new, with no profile. Riley has a profile and no group. Taylor is alone in a group. Jordan is in one group with a few events. Alex is in two groups. Morgan holds an invite link not yet used. Sam is in three groups, owns one, and has a full crew and a long history of events.
 - The cases are added beside today's seed, so the tests that rely on it keep passing. Nothing is seeded on the live project, and the release guard still keeps "Sign in as" out of a release build.
+- Ten more member colours (Caleb, Dec 7): sky, rose, lime, peach, berry, ocean, pine, cocoa, slate and butter join the five there are, so a person gets one of fifteen, picked from their account id and the same in every group. They were added to the design system that day. Their tokens are copied into the repo with the regenerated theme at the start of this sprint, and the contrast test gains the ten new pairs. A colour is worked out and not stored, so most people's colour changes once, when the list grows from five to fifteen.
 
 **Tables:** no new ones. `memberships` gains a muted switch, and `notifications` gains its group.
 
@@ -787,6 +788,7 @@ One person in several groups, moved between with the group selector. Every later
 - The access tests prove a member of one group reads nothing from a group they aren't in.
 - A new invite code is 8 characters, and a 6-character code sent earlier still joins until it expires.
 - Signing in as each of the seven test people on the local stack shows that person's case: no profile, no group, alone in a group, one group, two groups, an unused invite, and three busy groups.
+- A person has the same colour in every group they are in, and each of the fifteen colours can be reached from an account id.
 
 ### Sprint 17 · One-off events and guests
 

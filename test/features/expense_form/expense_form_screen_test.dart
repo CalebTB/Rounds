@@ -11,6 +11,7 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/expense_form/expense_event_row.dart';
 import 'package:rounds/features/money/money_failure.dart';
 
+import '../../support/fake_money_repository.dart';
 import '../../support/app_harness.dart';
 import 'expense_form_kit.dart';
 
@@ -52,7 +53,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(formScreen, findsNothing);
       expect(find.byType(AppTabBar), findsOneWidget);
-      expect((await world.money.overview()).activity, isEmpty);
+      expect((await world.money.overview(seedGroup)).activity, isEmpty);
     });
   });
 

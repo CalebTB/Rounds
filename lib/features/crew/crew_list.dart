@@ -79,6 +79,7 @@ class CrewList extends StatelessWidget {
                     mark: GroupMark(
                       name: group.name,
                       photoPath: group.photoPath,
+                      groupId: group.id,
                     ),
                   ),
                   if (!justYou)

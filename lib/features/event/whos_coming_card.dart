@@ -28,7 +28,7 @@ class WhosComingCard extends StatelessWidget {
 
   static AvatarPerson _person(CrewMember member) => (
     name: member.firstName,
-    color: AvatarColor.forJoinOrder(member.joinOrder),
+    color: AvatarColor.forPerson(member.id),
     photo: null,
     id: member.id,
   );

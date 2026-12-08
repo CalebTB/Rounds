@@ -44,8 +44,15 @@ class World {
   late final FakeEventsRepository events;
   late final FakePollsRepository polls;
 
-  PollForm form() =>
-      PollForm(polls: polls, zoneName: () async => _zoneName, ids: ids);
+  /// The selected group: Sam's.
+  String? groupId() => crew.groupOf(testPeople[0].id);
+
+  PollForm form({String? Function()? group}) => PollForm(
+    polls: polls,
+    groupId: group ?? groupId,
+    zoneName: () async => _zoneName,
+    ids: ids,
+  );
 }
 
 void main() {
@@ -132,6 +139,7 @@ void main() {
       expect(sent.draft.address, isNull);
       expect(sent.draft.note, 'Bring a game.');
       expect(sent.zoneName, 'America/Chicago');
+      expect(sent.groupId, world.groupId());
       expect(sent.eventId, 'poll-1');
     },
   );
@@ -188,6 +196,34 @@ void main() {
       expect(world.polls.created, isEmpty);
     },
   );
+
+  test('with no group selected the poll is not sent', () async {
+    final world = World();
+    final form = world.form(group: () => null)
+      ..title.text = 'Game night'
+      ..addDay(nov30, limits)
+      ..addDay(dec4, limits);
+    addTearDown(form.dispose);
+    final outcome = await form.send(limits);
+    expect((outcome as EventNotSaved).problem, EventsProblem.notAMember);
+    expect(world.polls.created, isEmpty);
+  });
+
+  test('the poll goes to the selected group, one of two', () async {
+    final world = World();
+    final other = world.crew.addGroup(
+      name: 'Climbers',
+      members: [testPeople[0].id, testPeople[1].id],
+    );
+    final form = world.form(group: () => other)
+      ..title.text = 'Crag day'
+      ..addDay(nov30, limits)
+      ..addDay(dec4, limits);
+    addTearDown(form.dispose);
+    expect(await form.send(limits), isA<EventSaved>());
+    expect(world.polls.created.single.groupId, other);
+    expect(world.events.eventWith('poll-1')!.groupId, other);
+  });
 
   testWidgets('a second send while one runs sends nothing; a send that '
       'never answers gives up as unreachable', (tester) async {

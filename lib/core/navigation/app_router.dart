@@ -11,6 +11,7 @@ import '../../features/events/event_copy.dart';
 import '../../features/expense_form/expense_form_screen.dart';
 import '../../features/invite/invite_joining_screen.dart';
 import '../../features/invite/invite_link_screen.dart';
+import '../../features/join/group_add_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
@@ -217,6 +218,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.join,
         pageBuilder: (context, state) =>
             fadePage(state, const JoinOrStartScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.groupAdd,
+        pageBuilder: (context, state) =>
+            risePage(state, const GroupAddScreen()),
       ),
       // Allow notifications fades in after the last setup step, and the
       // tabs fade in over it once it is answered (Motion 23 plays then).

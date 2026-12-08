@@ -22,7 +22,7 @@ class BringFaces {
     if (member == null) return null;
     return (
       name: member.firstName,
-      color: AvatarColor.forJoinOrder(member.joinOrder),
+      color: AvatarColor.forPerson(member.id),
       photo: null,
       id: member.id,
     );

@@ -4,7 +4,7 @@ The planning docs live on claude.ai. The files here are copies, so Claude Code c
 
 | File | Source doc | Revision | Copied |
 | --- | --- | --- | --- |
-| `docs/plan/sprint-plan.md` | Rounds Sprint Plan | 187 | Dec 6, 2026 |
+| `docs/plan/sprint-plan.md` | Rounds Sprint Plan | 194 | Dec 7, 2026 |
 | `docs/plan/screen-build-notes.md` | Rounds MVP Screen Plan | 162 | Dec 6, 2026 |
 | `docs/plan/v2-screen-build-notes.md` | Rounds V2 Screen Plan | 157 | Dec 6, 2026 |
 | `docs/spec/v1-feature-spec.md` | Friends App — v1 Feature Spec | 46 | Dec 6, 2026 |

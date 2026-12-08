@@ -166,9 +166,11 @@ void main() {
         );
       });
 
+      // Not found is the longest code error since already in a group (RD003)
+      // went in Sprint 16.
       testWidgets('MvpGroupBadCode, and the longest code error: nothing is '
           'clipped $where', (tester) async {
-        final world = await openJoin(tester, phone: phone, textScale: scale);
+        await openJoin(tester, phone: phone, textScale: scale);
         await typeInto(tester, codeField, '7Q2X');
         await tester.tap(mainButton);
         await tester.pumpAndSettle();
@@ -178,14 +180,6 @@ void main() {
           tappable: false,
         );
 
-        world.crew.joinFailure = const CrewFailure(CrewProblem.alreadyInGroup);
-        await tester.tap(mainButton);
-        await tester.pumpAndSettle();
-        await expectReachable(
-          tester,
-          under(codeField, strings.joinAlreadyInGroup),
-          tappable: false,
-        );
         await expectReachable(tester, mainButton, whole: true);
         expectNoBrokenWords(tester);
         expect(tester.takeException(), isNull);

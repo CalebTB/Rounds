@@ -155,15 +155,16 @@ select is(
       and address_hash = sha256(convert_to('198.51.100.7', 'UTF8'))),
   1, 'and the old misses were pruned as the new one was written');
 
--- Someone already in a group is never counted or refused by address.
+-- Since Sprint 16 someone already in a group is refused by address like
+-- anyone; only their own group's code skips the limit.
 update public.app_config set value = '1' where key = 'invite_code_address_misses_max_count';
 set local role authenticated;
 set local request.headers to '{"x-forwarded-for": "198.51.100.7"}';
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
 select throws_ok($$ select public.join_group('ZZZZS1') $$,
-  'RD003', 'already_in_a_group',
-  'Sam, in a group, gets already_in_a_group from a full address, as before');
+  'RD014', 'too_many_code_tries',
+  'Sam, in a group, is refused by a full address, as anyone is (Sprint 16)');
 select is(public.join_group('K7Q2XM'), current_setting('test.usuals')::uuid,
   'and his own group''s code still returns it');
 reset role;

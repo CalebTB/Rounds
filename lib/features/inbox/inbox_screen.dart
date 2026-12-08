@@ -8,6 +8,7 @@ import '../../core/clock/clock_provider.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/group_landing.dart';
 import '../../core/pushes/push_providers.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
@@ -30,6 +31,10 @@ import 'inbox_skeleton.dart';
 /// inside the Home tab, and so does a row's Pay, which is off offline; a
 /// balance marked paid opens the Money tab (Sprint 10). The list fills
 /// from the server's rows, so it fills with pushes off.
+///
+/// One list for every group (V2Inbox, Sprint 16): each row's meta line
+/// starts with its group's name, and a row about another group switches
+/// to it, landing on what the row is about.
 ///
 /// It reads the list (`inboxProvider`) and the group, for each person's
 /// colour (`crewGroupProvider`). Its first load shows the skeleton after
@@ -74,6 +79,13 @@ class InboxScreen extends ConsumerWidget {
     // the list.
     void open(InboxItem item) {
       final target = item.target;
+      // A row about another group switches to it, landing on what the row
+      // is about (V2Inbox).
+      final rowGroup = target.groupId;
+      if (rowGroup != null &&
+          selectGroup(ref.read, rowGroup, landOn: target.location)) {
+        return;
+      }
       if (target.opensTab) {
         final router = GoRouter.of(context)..go(AppRoutes.home);
         WidgetsBinding.instance.addPostFrameCallback(

@@ -61,6 +61,7 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
           working: load.isLoading,
           content: (context) => PollFormPage(
             key: _page,
+            groupId: groupId,
             limits: limits!,
             label: groupName == null
                 ? strings.pollFormSend

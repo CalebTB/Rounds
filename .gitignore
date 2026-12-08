@@ -53,3 +53,7 @@ supabase/.temp/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Claude Code, this machine only
+.claude/launch.json
+.claude/worktrees/

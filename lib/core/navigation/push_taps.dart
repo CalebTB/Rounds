@@ -6,7 +6,9 @@ import '../auth/session_lapse.dart';
 import '../launch/brought_back.dart';
 import '../pushes/push_providers.dart';
 import '../pushes/push_target.dart';
+import '../setup/setup_gate.dart';
 import 'app_router.dart';
+import 'group_landing.dart';
 import 'route_gate.dart';
 
 /// "Tapping a push opens what it is about": the push that opened the app
@@ -21,15 +23,27 @@ import 'route_gate.dart';
 /// (`RouteGate.tabsOpen`): set up, and past Allow notifications. Until
 /// then the tap waits, the latest one winning. A tap while nobody is
 /// signed in is let go, and so is one waiting when they sign out.
+///
+/// A push about another of the person's groups (`PushTarget.groupId`)
+/// selects that group first, and the tabs land on what it is about as they
+/// reset for it ([switchGroup], Sprint 16).
 class PushTapOpener {
   PushTapOpener({
     required RouteGate Function() gate,
     required void Function(String location) go,
+    bool Function(String groupId, String location)? switchGroup,
   }) : _gate = gate,
-       _go = go;
+       _go = go,
+       _switchGroup = switchGroup ?? _noSwitch;
 
   final RouteGate Function() _gate;
   final void Function(String location) _go;
+
+  /// Selects the group, landing on the location, and says whether it did;
+  /// false when it is selected already or isn't one of the person's.
+  final bool Function(String groupId, String location) _switchGroup;
+
+  static bool _noSwitch(String groupId, String location) => false;
   PushTarget? _waiting;
 
   /// The push about [target] was tapped.
@@ -53,6 +67,8 @@ class PushTapOpener {
     final target = _waiting;
     if (target == null || !_gate().tabsOpen) return;
     _waiting = null;
+    final groupId = target.groupId;
+    if (groupId != null && _switchGroup(groupId, target.location)) return;
     _go(target.location);
   }
 }
@@ -69,6 +85,11 @@ final pushTapsProvider = Provider<PushTapOpener>((ref) {
   final opener = PushTapOpener(
     gate: () => ref.read(routeGateProvider),
     go: (location) => ref.read(routerProvider).go(location),
+    switchGroup: (groupId, location) {
+      final mine = ref.read(setupGateProvider).value?.groupIds ?? const [];
+      return mine.contains(groupId) &&
+          selectGroup(ref.read, groupId, landOn: location);
+    },
   );
   void later(void Function() step) => scheduleMicrotask(() {
     if (alive) step();

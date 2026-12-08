@@ -3,7 +3,7 @@
 -- Sam and Alex have profiles and no group. Taylor has no profile.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(29);
+select plan(30);
 
 insert into public.profiles (id, display_name, birth_month, birth_day) values
   ('00000000-0000-4000-8000-000000000001', 'Sam', 3, 14),
@@ -32,10 +32,17 @@ select results_eq(
   $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 'owner', true) $$,
   'the caller is the group''s one member, as owner'
 );
-select throws_ok(
+select lives_ok(
   $$ select public.start_group('Another Group') $$,
-  'RD003', 'already_in_a_group',
-  'a second start is refused while in a group'
+  'a second start while in a group makes a second group (Sprint 16)'
+);
+select results_eq(
+  $$ select g.name, m.role, m.left_at is null from public.memberships m
+       join public.groups g on g.id = m.group_id
+      where m.user_id = '00000000-0000-4000-8000-000000000001'
+      order by g.name $$,
+  $$ values ('Another Group'::text, 'owner'::text, true), ('The Usuals', 'owner', true) $$,
+  'the caller owns both groups, and the first is kept'
 );
 
 -- No profile: Taylor ----------------------------------------------------------------
@@ -182,15 +189,16 @@ select results_eq(
       order by g.owner_id $$,
   $$ values
        ('00000000-0000-4000-8000-000000000001'::uuid, '00000000-0000-4000-8000-000000000001'::uuid, 'owner'),
+       ('00000000-0000-4000-8000-000000000001'::uuid, '00000000-0000-4000-8000-000000000001'::uuid, 'owner'),
        ('00000000-0000-4000-8000-000000000003'::uuid, '00000000-0000-4000-8000-000000000003'::uuid, 'owner') $$,
-  'two groups, each with its owner''s membership'
+  'three groups, Sam''s two and Alex''s, each with its owner''s membership'
 );
 select is(
-  (select count(*)::int from public.groups), 2,
+  (select count(*)::int from public.groups), 3,
   'the refused starts left no group behind'
 );
 select is(
-  (select count(*)::int from public.memberships), 2,
+  (select count(*)::int from public.memberships), 3,
   'the refused starts left no membership behind'
 );
 
@@ -224,33 +232,36 @@ select throws_ok(
 );
 update public.app_config set value = '40' where key = 'group_name_max_length';
 
--- One group per person, held by the database itself (decision 9) -------------------------
--- start_group and join_group refuse a second group first; this is what holds
--- if a later function forgets to, or two calls race.
+-- Several groups per person (Sprint 16) ----------------------------------------------------
+-- The one-active-group index is gone: a person may be an active member of
+-- several groups, and leaving one leaves the others as they are.
 
-select throws_ok(
-  $$ insert into public.memberships (group_id, user_id, role)
-     select g.id, '00000000-0000-4000-8000-000000000001', 'member'
-       from public.groups g where g.owner_id = '00000000-0000-4000-8000-000000000003' $$,
-  '23505', 'duplicate key value violates unique constraint "memberships_one_active_group_per_person"',
-  'the database refuses a second active membership for one person'
-);
-update public.memberships set left_at = now()
- where user_id = '00000000-0000-4000-8000-000000000001';
 select lives_ok(
   $$ insert into public.memberships (group_id, user_id, role)
      select g.id, '00000000-0000-4000-8000-000000000001', 'member'
        from public.groups g where g.owner_id = '00000000-0000-4000-8000-000000000003' $$,
-  'once the first membership has ended, a new one is allowed'
+  'the database allows a further active membership for one person'
+);
+update public.memberships m set left_at = now()
+  from public.groups g
+ where g.id = m.group_id
+   and m.user_id = '00000000-0000-4000-8000-000000000001'
+   and g.owner_id = '00000000-0000-4000-8000-000000000003';
+select is(
+  (select count(*)::int from public.memberships
+    where user_id = '00000000-0000-4000-8000-000000000001' and left_at is null),
+  2,
+  'once that membership has ended, Sam''s own two groups are still active'
 );
 select results_eq(
   $$ select g.owner_id, m.left_at is null from public.memberships m
        join public.groups g on g.id = m.group_id
       where m.user_id = '00000000-0000-4000-8000-000000000001'
-      order by m.left_at nulls first $$,
-  $$ values ('00000000-0000-4000-8000-000000000003'::uuid, true),
-            ('00000000-0000-4000-8000-000000000001'::uuid, false) $$,
-  'Sam has one active membership and one past one'
+      order by m.left_at nulls first, g.owner_id $$,
+  $$ values ('00000000-0000-4000-8000-000000000001'::uuid, true),
+            ('00000000-0000-4000-8000-000000000001'::uuid, true),
+            ('00000000-0000-4000-8000-000000000003'::uuid, false) $$,
+  'Sam has two active memberships and one past one'
 );
 
 select * from finish();

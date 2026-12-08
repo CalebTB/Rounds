@@ -275,7 +275,7 @@ void main() {
     expect(routerPath(tester), AppRoutes.santaOn(AppRoutes.home, 'swap'));
   });
 
-  testWidgets('faces by the order people joined; someone who left on '
+  testWidgets('faces in each person\'s own colour; someone who left on '
       'lavender with their name; a reminder has the calendar', (tester) async {
     final gone = InboxItem(
       id: 'gone',
@@ -303,8 +303,8 @@ void main() {
         avatar.name: avatar.color,
     };
     expect(faces, {
-      'Sam': AvatarColor.forJoinOrder(0),
-      'Jordan': AvatarColor.forJoinOrder(1),
+      'Sam': AvatarColor.forPerson(sam.id),
+      'Jordan': AvatarColor.forPerson(jordan.id),
       'Quinn': AvatarColor.lavender,
     });
     expect(onInbox(find.byType(AppRowIcon)), findsOneWidget);

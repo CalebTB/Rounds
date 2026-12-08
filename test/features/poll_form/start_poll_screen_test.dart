@@ -240,6 +240,7 @@ void main() {
     expect(sent.draft.address, '88 Orchard Lane');
     expect(sent.draft.note, 'Bring a game.');
     expect(sent.zoneName, 'America/Chicago');
+    expect(sent.groupId, world.form.crew.groupOf(world.form.auth.current!.id));
     expect(sent.eventId, firstNewEventId);
     await failHeldSend(tester, world, hold);
   });

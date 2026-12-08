@@ -9,6 +9,8 @@ export type Notification = {
   event_id: string | null;
   /** Who did it, or null: a balance nudge's push names them (Sprint 10). */
   actor_id?: string | null;
+  /** The group it belongs to (Sprint 16); null on a row from before. */
+  group_id?: string | null;
   data: Record<string, unknown>;
 };
 
@@ -41,7 +43,15 @@ export type PushMessage = {
   /**
    * The push data's keys, the same as the app's PushTarget reads: a new
    * cost adds its expense_id, a balance nudge who nudged (actor_id), so a
-   * tap opens the cost, or Settle up with them (Sprint 10).
+   * tap opens the cost, or Settle up with them (Sprint 10). Every row's
+   * group_id, so the tap opens that group (Sprint 16).
    */
-  data: { kind: string; event_id?: string; notification_id: string; expense_id?: string; actor_id?: string };
+  data: {
+    kind: string;
+    event_id?: string;
+    notification_id: string;
+    expense_id?: string;
+    actor_id?: string;
+    group_id?: string;
+  };
 };

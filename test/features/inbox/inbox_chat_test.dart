@@ -63,7 +63,7 @@ void main() {
       find.descendant(of: row, matching: find.byType(AppAvatar)),
     );
     expect(avatar.name, 'Riley');
-    expect(avatar.color, AvatarColor.forJoinOrder(3));
+    expect(avatar.color, AvatarColor.forPerson(riley.id));
     final sentence = sentenceOf(tester);
     expect(
       sentence.text.toPlainText(),

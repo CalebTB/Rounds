@@ -3,7 +3,8 @@
 //
 // A claimed row counts as handled whatever happens next: its pushed_at is
 // set before it is sent, so a push goes out at most once. A row is claimed
-// and not sent when its person has left the event's group, has the push
+// and not sent when its person has left the row's group, has muted it (a
+// birthday: every group shared with the birthday person), has the push
 // switched off, has no phone, or the row can't be written.
 //
 // A chat_message row is one bell row per chat, and sends one push per
@@ -11,7 +12,7 @@
 // has nothing to send, and none for a message deleted since.
 
 import { chatPushes, sendingIds } from "./chat.ts";
-import { stillMember } from "./membership.ts";
+import { mutedFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
 import type { PushStore } from "./store.ts";
@@ -47,13 +48,18 @@ export async function sendPending(
 async function sendBatch(rows: Notification[], store: PushStore, sender: PushSender, summary: Summary) {
   if (rows.length === 0) return;
   const people = unique(rows.map((row) => row.user_id));
+  // A birthday's mute is read across the groups shared with the birthday
+  // person, so their memberships are read too.
+  const birthdayPeople = unique(
+    rows.flatMap((row) => (row.kind === "birthday" && row.actor_id ? [row.actor_id] : [])),
+  );
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
   const messages = unique(rows.flatMap((row) => (row.kind === "chat_message" ? sendingIds(row) : [])));
   const [devices, prefs, eventGroups, memberships, bodies] = await Promise.all([
     store.devices(people),
     store.prefs(people),
     store.eventGroups(events),
-    store.memberships(people),
+    store.memberships(unique([...people, ...birthdayPeople])),
     store.messageBodies(messages),
   ]);
   const phones = byUser(devices);
@@ -61,7 +67,11 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   const dead = new Set<string>();
 
   for (const row of rows) {
-    if (!stillMember(row, eventGroups, memberships) || !allowsPush(row.kind, settings.get(row.user_id))) {
+    if (
+      !stillMember(row, eventGroups, memberships) ||
+      mutedFor(row, eventGroups, memberships) ||
+      !allowsPush(row.kind, settings.get(row.user_id))
+    ) {
       summary.skipped++;
       continue;
     }
@@ -105,11 +115,13 @@ async function sendToPhones(
 /**
  * The push's data, what the app's PushTarget opens: the kind, the row and
  * its event; a new cost's expense_id, and a balance nudge's actor_id, so
- * the tap opens the cost, or Settle up with whoever nudged (Sprint 10).
+ * the tap opens the cost, or Settle up with whoever nudged (Sprint 10);
+ * and the row's group_id, so it opens in that group (Sprint 16).
  */
 function pushData(row: Notification): PushMessage["data"] {
   const data: PushMessage["data"] = { kind: row.kind, notification_id: row.id };
   if (row.event_id) data.event_id = row.event_id;
+  if (row.group_id) data.group_id = row.group_id;
   const expense = row.data.expense_id;
   if (row.kind === "expense_new" && typeof expense === "string") data.expense_id = expense;
   if (row.kind === "balance_nudge" && row.actor_id) data.actor_id = row.actor_id;

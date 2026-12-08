@@ -27,8 +27,9 @@ class CrewMember {
   final CrewRole role;
   final DateTime joinedAt;
 
-  /// Their place in the order the active members joined, from 0: what
-  /// `AvatarColor.forJoinOrder` gives their colour from.
+  /// Their place in the order the active members joined, from 0. Their
+  /// avatar colour no longer comes from it: `AvatarColor.forPerson` gives
+  /// one colour for every group (Sprint 16).
   final int joinOrder;
 
   bool get isOwner => role == CrewRole.owner;

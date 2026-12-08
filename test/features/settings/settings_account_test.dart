@@ -67,7 +67,7 @@ void main() {
       );
       // Home's saved plans, Jordan's and Sam's (Sprint 15).
       savedPlans = FakeSavedPlansStore();
-      savedPlans.plans[sam.id] = kit.savedPlans(personId: sam.id);
+      savedPlans.put(kit.savedPlans(personId: sam.id));
       await pumpApp(
         tester,
         auth: auth,

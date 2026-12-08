@@ -39,7 +39,7 @@ export class PostgrestStore implements PushStore {
     if (ids.length === 0) return Promise.resolve([]);
     return this.request<Notification[]>(
       "PATCH",
-      `notifications?select=id,user_id,kind,event_id,actor_id,data&id=in.(${list(ids)})&pushed_at=is.null`,
+      `notifications?select=id,user_id,kind,event_id,actor_id,group_id,data&id=in.(${list(ids)})&pushed_at=is.null`,
       { pushed_at: this.now().toISOString() },
     );
   }
@@ -62,7 +62,7 @@ export class PostgrestStore implements PushStore {
   }
 
   memberships(userIds: string[]): Promise<Membership[]> {
-    return this.inList<Membership>("memberships?select=user_id,group_id&left_at=is.null", "user_id", userIds);
+    return this.inList<Membership>("memberships?select=user_id,group_id,muted&left_at=is.null", "user_id", userIds);
   }
 
   async messageBodies(messageIds: string[]): Promise<Map<string, string>> {

@@ -225,10 +225,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       final member = crew.member(authorId);
       return member == null
           ? (name: words.santaSomeoneWhoLeft, color: AvatarColor.lavender)
-          : (
-              name: member.firstName,
-              color: AvatarColor.forJoinOrder(member.joinOrder),
-            );
+          : (name: member.firstName, color: AvatarColor.forPerson(member.id));
     }
 
     return ChatThreadView(

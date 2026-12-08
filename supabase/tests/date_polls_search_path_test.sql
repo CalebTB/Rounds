@@ -234,8 +234,8 @@ select is(
                       'refuse_answer_after_cancel', 'tell_about_event', 'update_event',
                       'lock_secret_santa', 'send_nudge')
       and proconfig = array['search_path=pg_catalog, pg_temp']),
-  11,
-  'the eleven new and replaced functions pin search_path to pg_catalog, with pg_temp searched last'
+  12,
+  'the eleven new and replaced functions, and Sprint 16''s create_poll overload, pin search_path to pg_catalog, with pg_temp searched last'
 );
 select is(
   (select count(*)::int from pg_proc
@@ -254,8 +254,8 @@ select is(
       and proname in ('create_poll', 'vote_on_poll', 'pick_poll_day', 'enforce_poll_max_days',
                       'refuse_change_while_polling', 'refuse_santa_while_polling')
       and prosecdef),
-  array['create_poll', 'pick_poll_day', 'vote_on_poll'],
-  'of Sprint 7''s new functions, only the three the phone calls run as their owner, and they check the caller themselves'
+  array['create_poll', 'create_poll', 'pick_poll_day', 'vote_on_poll'],
+  'of Sprint 7''s new functions, only the three the phone calls run as their owner (create_poll with Sprint 16''s overload), and they check the caller themselves'
 );
 
 select * from finish();
