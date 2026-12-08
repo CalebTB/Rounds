@@ -298,6 +298,7 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | Guest RSVP page, on a computer | `design/screens/light/V2GuestWebRsvpWide.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
 | Guest event page, on a computer | `design/screens/light/V2GuestWebEventWide.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
 | One-off, removing a guest | `design/screens/light/V2GuestRemove.dc.html` |  |
+| Event detail · Going, asked about Secret Santa | `design/screens/light/MvpSantaEventAsk.dc.html` | Changes a version 1 screen: tapping Going on a Secret Santa event asks this inside the RSVP card (Caleb, Dec 7). Dark: `design/screens/dark/DarkSantaEventAsk.dc.html` |
 
 | Motion | Board | Note |
 | --- | --- | --- |

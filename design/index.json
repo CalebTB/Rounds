@@ -946,6 +946,13 @@
    "dark": "design/screens/dark/DarkV2GuestRemove.dc.html"
   },
   {
+   "title": "Event detail · Going, asked about Secret Santa",
+   "file": "design/screens/light/MvpSantaEventAsk.dc.html",
+   "sprint": 17,
+   "dark": "design/screens/dark/DarkSantaEventAsk.dc.html",
+   "note": "Changes a version 1 screen: tapping Going on a Secret Santa event asks this inside the RSVP card (Caleb, Dec 7)."
+  },
+  {
    "title": "Website · Home",
    "file": "design/screens/light/SiteHome.dc.html",
    "sprint": 18,
