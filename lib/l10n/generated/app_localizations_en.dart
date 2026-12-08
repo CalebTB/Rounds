@@ -5262,4 +5262,169 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get yourGroupsLoadFailedMessage =>
       'Check your connection and try again.';
+
+  @override
+  String get circlesHeading => 'Circles';
+
+  @override
+  String circlePeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get circleNew => 'New circle';
+
+  @override
+  String circleIntro(int count, String group) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A circle in $group. Only the $count people in it can see it.',
+      one: 'A circle in $group. Only the 1 person in it can see it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String circleMembersHeading(int count) {
+    return 'In this circle · $count';
+  }
+
+  @override
+  String get circleMembersLabel => 'People in this circle';
+
+  @override
+  String get circleStartedIt => 'Started it';
+
+  @override
+  String get circleComingUp => 'Coming up';
+
+  @override
+  String get circleNothingComingUp => 'Nothing planned for this circle yet.';
+
+  @override
+  String circleNewEventFor(String name) {
+    return 'New event for $name';
+  }
+
+  @override
+  String get circleEdit => 'Edit';
+
+  @override
+  String get circleLoadFailedTitle => 'Couldn’t load this circle';
+
+  @override
+  String get circleLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get circleGoneTitle => 'Couldn’t find this circle';
+
+  @override
+  String get circleGoneMessage =>
+      'It may have been deleted, or you’re no longer in it.';
+
+  @override
+  String circleGoneBack(String screen) {
+    return 'Back to $screen';
+  }
+
+  @override
+  String get circleFormNewTitle => 'New circle';
+
+  @override
+  String get circleFormEditTitle => 'Edit circle';
+
+  @override
+  String get circleFormCancel => 'Cancel';
+
+  @override
+  String get circleFormName => 'Circle name';
+
+  @override
+  String circleFormWho(int count) {
+    return 'Who’s in · $count picked';
+  }
+
+  @override
+  String get circleFormWhoLabel => 'Who’s in';
+
+  @override
+  String circleFormNote(String group) {
+    return 'You’re in it too. Only the people in a circle can see it, and the rest of $group aren’t told.';
+  }
+
+  @override
+  String get circleFormCreate => 'Create circle';
+
+  @override
+  String get circleFormCreating => 'Creating circle';
+
+  @override
+  String get circleFormSave => 'Save';
+
+  @override
+  String get circleFormSaving => 'Saving';
+
+  @override
+  String get circleFormLoadFailedTitle => 'Couldn’t load this circle';
+
+  @override
+  String get circleFormLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get circleFormDelete => 'Delete circle';
+
+  @override
+  String get circleDeleteTitle => 'Delete this circle?';
+
+  @override
+  String get circleDeleteNote =>
+      'Its events stay, seen only by the people in it.';
+
+  @override
+  String get circleDeleteConfirm => 'Delete';
+
+  @override
+  String get circleDeleteKeep => 'Keep it';
+
+  @override
+  String get circleDeleted => 'Circle deleted';
+
+  @override
+  String get circleProblemNotAMember => 'You’re no longer in this group.';
+
+  @override
+  String get circleProblemNotFound =>
+      'This circle is gone. It may have been deleted.';
+
+  @override
+  String get circleProblemNeedsPeople =>
+      'Pick at least one person for the circle.';
+
+  @override
+  String get circleProblemNotCreator =>
+      'Only the person who started this circle can change it.';
+
+  @override
+  String get circleProblemMemberGone =>
+      'Someone you picked has left the group. Check who’s in and try again.';
+
+  @override
+  String get circleProblemNameRefused =>
+      'That name can’t be used. Try a shorter one, on one line.';
+
+  @override
+  String get circleProblemUnreachable =>
+      'Couldn’t save the circle. Check your connection and try again.';
+
+  @override
+  String get circleProblemDeleteUnreachable =>
+      'Couldn’t delete the circle. Check your connection and try again.';
 }

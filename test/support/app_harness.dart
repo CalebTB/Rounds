@@ -30,8 +30,8 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
-import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/circles/circles_providers.dart';
+import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
@@ -423,9 +423,6 @@ Widget appOnFakes({
       ),
       crewRepositoryProvider.overrideWithValue(theCrew),
       eventsRepositoryProvider.overrideWithValue(theEvents),
-      circlesRepositoryProvider.overrideWithValue(
-        circles ?? FakeCirclesRepository(),
-      ),
       pollsRepositoryProvider.overrideWithValue(
         polls ?? FakePollsRepository(theEvents),
       ),
@@ -489,6 +486,9 @@ Widget appOnFakes({
       // No phone preferences in a test: Home's saved plans stay in memory.
       savedPlansStoreProvider.overrideWithValue(
         savedPlans ?? FakeSavedPlansStore(),
+      ),
+      circlesRepositoryProvider.overrideWithValue(
+        circles ?? FakeCirclesRepository(caller: () => auth.current?.id),
       ),
       groupsRepositoryProvider.overrideWithValue(
         groups ?? FakeGroupsRepository(theCrew, caller: () => auth.current?.id),

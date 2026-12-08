@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../circles/crew_circles_skeleton.dart';
 import 'crew_birthdays_skeleton.dart';
 import 'crew_invite_button.dart';
 import 'crew_group.dart';
@@ -10,10 +11,11 @@ import 'crew_member_row.dart';
 
 /// The Crew tab while its first load runs (Loading README, Skeleton): the
 /// group card's shape, the Birthdays strip's (`CrewBirthdaysSkeleton`),
-/// the "Members" heading as a block, as MvpHomeLoading draws its headings,
+/// the Circles section's (`CrewCirclesSkeleton`, Sprint 16.5), the
+/// "Members" heading as a block, as MvpHomeLoading draws its headings,
 /// and skeleton rows, shown only once the wait passes the quiet start.
 /// Screen readers hear "Loading" once. A group of just you lands without
-/// the strip, shorter than its skeleton: the skeleton holds the taller
+/// the strip and the circles, shorter than its skeleton: the skeleton holds the taller
 /// shape.
 ///
 /// Each row holds the size of a row (`CrewMemberRow`), with the chevron
@@ -73,6 +75,7 @@ class CrewSkeleton extends StatelessWidget {
                 children: [
                   const QuietStart(child: ExcludeSemantics(child: _Card())),
                   const CrewBirthdaysSkeleton(),
+                  const CrewCirclesSkeleton(),
                   QuietStart(
                     child: ExcludeSemantics(
                       child: AppSectionHeading.skeleton(

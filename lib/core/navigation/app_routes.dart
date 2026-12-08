@@ -94,6 +94,31 @@ abstract final class AppRoutes {
   /// row, keeping the tab bar. Its back button reads Crew.
   static String crewMember(String personId) => '$crew/$memberSegment/$personId';
 
+  /// A circle (V2Circle), pushed inside the Crew tab from its tile,
+  /// keeping the tab bar. Its back button reads Crew (Sprint 16.5).
+  static String crewCircle(String circleId) => '$crew/$circleSegment/$circleId';
+
+  /// The part of [crewCircle] before the circle's id.
+  static const circleSegment = 'circle';
+
+  /// The name of the circle's id in [circlePattern] and
+  /// [editCirclePattern].
+  static const circleIdParameter = 'circleId';
+
+  /// [crewCircle] for the router, inside the Crew tab.
+  static const circlePattern = '$circleSegment/:$circleIdParameter';
+
+  /// New circle (V2CircleNew): full screen, outside the tabs, with no tab
+  /// bar, rising over Crew with Cancel, as Create event does.
+  static const newCircle = '/new-circle';
+
+  /// Edit circle: New circle's form, filled in, for whoever started it.
+  /// Full screen, outside the tabs, with no tab bar.
+  static String editCircle(String circleId) => '/edit-circle/$circleId';
+
+  /// [editCircle]'s path, for the router.
+  static const editCirclePattern = '/edit-circle/:$circleIdParameter';
+
   /// Allow notifications (MvpNotify): once per phone, after Join or start a
   /// group, or at the next open for someone set up before Sprint 6.
   /// Outside the tabs, with no tab bar. Both its buttons lead to Home.
@@ -110,8 +135,9 @@ abstract final class AppRoutes {
   /// and Edit hide the tab bar").
   static const newEvent = '/new-event';
 
-  /// New event for a circle: Create event with that circle picked in Who's
-  /// it for (V2CircleCreate, Sprint 16.5).
+  /// Create event for a circle (V2CircleCreate), from a circle's "New
+  /// event for …": [newEvent] with the circle in the query, its Who's it
+  /// for set to that circle.
   static String newEventFor(String circleId) => '$newEvent?circle=$circleId';
 
   /// Start a poll (MvpPollNew), from the New event sheet's Poll the group:

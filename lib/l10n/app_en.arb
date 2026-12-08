@@ -8168,5 +8168,223 @@
   "yourGroupsLoadFailedMessage": "Check your connection and try again.",
   "@yourGroupsLoadFailedMessage": {
     "description": "Your groups. Sprint 16. Its error state line."
+  },
+  "circlesHeading": "Circles",
+  "@circlesHeading": {
+    "description": "Crew tab: the heading of the circles you're in, above Members. Sprint 16.5."
+  },
+  "circlePeopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@circlePeopleCount": {
+    "description": "Crew tab: the line under a circle's name on its tile. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "circleNew": "New circle",
+  "@circleNew": {
+    "description": "Crew tab: the tile after your circles that starts a new one. Sprint 16.5."
+  },
+  "circleIntro": "{count, plural, =1{A circle in {group}. Only the 1 person in it can see it.} other{A circle in {group}. Only the {count} people in it can see it.}}",
+  "@circleIntro": {
+    "description": "A circle: the line under its name. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "circleMembersHeading": "In this circle · {count}",
+  "@circleMembersHeading": {
+    "description": "A circle: the heading over the people in it. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "circleMembersLabel": "People in this circle",
+  "@circleMembersLabel": {
+    "description": "A circle: what a screen reader calls the people in it, as one group. Sprint 16.5."
+  },
+  "circleStartedIt": "Started it",
+  "@circleStartedIt": {
+    "description": "A circle: the line under whoever started it. Sprint 16.5."
+  },
+  "circleComingUp": "Coming up",
+  "@circleComingUp": {
+    "description": "A circle: the heading over its upcoming events. Sprint 16.5."
+  },
+  "circleNothingComingUp": "Nothing planned for this circle yet.",
+  "@circleNothingComingUp": {
+    "description": "A circle: under Coming up when none of its events are coming up. Not drawn. Sprint 16.5."
+  },
+  "circleNewEventFor": "New event for {name}",
+  "@circleNewEventFor": {
+    "description": "A circle: the button that starts an event for it. Sprint 16.5.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Climbers"
+      }
+    }
+  },
+  "circleEdit": "Edit",
+  "@circleEdit": {
+    "description": "A circle: the top bar word that opens Edit circle, for whoever started it. Sprint 16.5."
+  },
+  "circleLoadFailedTitle": "Couldn’t load this circle",
+  "@circleLoadFailedTitle": {
+    "description": "A circle: the error state's title. Sprint 16.5."
+  },
+  "circleLoadFailedMessage": "Check your connection and try again.",
+  "@circleLoadFailedMessage": {
+    "description": "A circle: the error state's line. Sprint 16.5."
+  },
+  "circleGoneTitle": "Couldn’t find this circle",
+  "@circleGoneTitle": {
+    "description": "A circle: the state when it was deleted or you're no longer in it. Sprint 16.5."
+  },
+  "circleGoneMessage": "It may have been deleted, or you’re no longer in it.",
+  "@circleGoneMessage": {
+    "description": "A circle: the gone state's line. Sprint 16.5."
+  },
+  "circleGoneBack": "Back to {screen}",
+  "@circleGoneBack": {
+    "description": "A circle: the gone state's button, back to the Crew tab. Sprint 16.5.",
+    "placeholders": {
+      "screen": {
+        "type": "String",
+        "example": "Crew"
+      }
+    }
+  },
+  "circleFormNewTitle": "New circle",
+  "@circleFormNewTitle": {
+    "description": "New circle: the title in the top bar. Sprint 16.5."
+  },
+  "circleFormEditTitle": "Edit circle",
+  "@circleFormEditTitle": {
+    "description": "Edit circle: the title in the top bar. Sprint 16.5."
+  },
+  "circleFormCancel": "Cancel",
+  "@circleFormCancel": {
+    "description": "New and Edit circle: the top bar's Cancel. Sprint 16.5."
+  },
+  "circleFormName": "Circle name",
+  "@circleFormName": {
+    "description": "New and Edit circle: the name field's label. Sprint 16.5."
+  },
+  "circleFormWho": "Who’s in · {count} picked",
+  "@circleFormWho": {
+    "description": "New and Edit circle: the heading over the people to pick. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "circleFormWhoLabel": "Who’s in",
+  "@circleFormWhoLabel": {
+    "description": "New and Edit circle: what a screen reader calls the people to pick, as one group. Sprint 16.5."
+  },
+  "circleFormNote": "You’re in it too. Only the people in a circle can see it, and the rest of {group} aren’t told.",
+  "@circleFormNote": {
+    "description": "New and Edit circle: the line under the people. Sprint 16.5.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "circleFormCreate": "Create circle",
+  "@circleFormCreate": {
+    "description": "New circle: the main button. Sprint 16.5."
+  },
+  "circleFormCreating": "Creating circle",
+  "@circleFormCreating": {
+    "description": "New circle: the main button while it saves, for a screen reader. Sprint 16.5."
+  },
+  "circleFormSave": "Save",
+  "@circleFormSave": {
+    "description": "Edit circle: the main button. Sprint 16.5."
+  },
+  "circleFormSaving": "Saving",
+  "@circleFormSaving": {
+    "description": "Edit circle: the main button while it saves, for a screen reader. Sprint 16.5."
+  },
+  "circleFormLoadFailedTitle": "Couldn’t load this circle",
+  "@circleFormLoadFailedTitle": {
+    "description": "Edit circle: the error state's title. Sprint 16.5."
+  },
+  "circleFormLoadFailedMessage": "Check your connection and try again.",
+  "@circleFormLoadFailedMessage": {
+    "description": "Edit circle: the error state's line. Sprint 16.5."
+  },
+  "circleFormDelete": "Delete circle",
+  "@circleFormDelete": {
+    "description": "Edit circle: the destructive row at the bottom. Not drawn. Sprint 16.5."
+  },
+  "circleDeleteTitle": "Delete this circle?",
+  "@circleDeleteTitle": {
+    "description": "Edit circle: the sheet that asks before deleting it. Not drawn. Sprint 16.5."
+  },
+  "circleDeleteNote": "Its events stay, seen only by the people in it.",
+  "@circleDeleteNote": {
+    "description": "Edit circle: what deleting means, in the ask-first sheet. Sprint 16.5."
+  },
+  "circleDeleteConfirm": "Delete",
+  "@circleDeleteConfirm": {
+    "description": "Edit circle: the ask-first sheet's danger button. Sprint 16.5."
+  },
+  "circleDeleteKeep": "Keep it",
+  "@circleDeleteKeep": {
+    "description": "Edit circle: the ask-first sheet's way out. Sprint 16.5."
+  },
+  "circleDeleted": "Circle deleted",
+  "@circleDeleted": {
+    "description": "Crew tab: the toast once a circle is deleted. Sprint 16.5."
+  },
+  "circleProblemNotAMember": "You’re no longer in this group.",
+  "@circleProblemNotAMember": {
+    "description": "New and Edit circle: a problem toast when you've left or been removed. Sprint 16.5."
+  },
+  "circleProblemNotFound": "This circle is gone. It may have been deleted.",
+  "@circleProblemNotFound": {
+    "description": "Edit circle: a problem toast when the circle no longer exists. Sprint 16.5."
+  },
+  "circleProblemNeedsPeople": "Pick at least one person for the circle.",
+  "@circleProblemNeedsPeople": {
+    "description": "New and Edit circle: a problem toast when nobody else is picked. Sprint 16.5."
+  },
+  "circleProblemNotCreator": "Only the person who started this circle can change it.",
+  "@circleProblemNotCreator": {
+    "description": "Edit circle: a problem toast for someone who didn't start it. Sprint 16.5."
+  },
+  "circleProblemMemberGone": "Someone you picked has left the group. Check who’s in and try again.",
+  "@circleProblemMemberGone": {
+    "description": "New and Edit circle: a problem toast when a picked person is no longer in the group. Sprint 16.5."
+  },
+  "circleProblemNameRefused": "That name can’t be used. Try a shorter one, on one line.",
+  "@circleProblemNameRefused": {
+    "description": "New and Edit circle: a problem toast when the server refuses the name. Sprint 16.5."
+  },
+  "circleProblemUnreachable": "Couldn’t save the circle. Check your connection and try again.",
+  "@circleProblemUnreachable": {
+    "description": "New and Edit circle: a problem toast when saving didn't reach the server. Sprint 16.5."
+  },
+  "circleProblemDeleteUnreachable": "Couldn’t delete the circle. Check your connection and try again.",
+  "@circleProblemDeleteUnreachable": {
+    "description": "Edit circle: a problem toast when deleting didn't reach the server. Sprint 16.5."
   }
 }
