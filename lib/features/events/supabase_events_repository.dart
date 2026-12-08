@@ -41,7 +41,7 @@ class SupabaseEventsRepository implements EventsRepository {
   static const _rsvps = 'rsvps';
 
   static const _eventColumns =
-      'id, group_id, creator_id, title, note, starts_at, starts_on, '
+      'id, group_id, circle_id, creator_id, title, note, starts_at, starts_on, '
       'place_name, address, created_at, status, cancelled_at, ends_at, '
       'time_zone, repeat_unit, repeat_every, series_id, bring_list_on, '
       'rsvps(user_id, response, plus_ones, updated_at), '
@@ -116,6 +116,7 @@ class SupabaseEventsRepository implements EventsRepository {
     required PhoneTimeZone zone,
     String? zoneName,
     required String eventId,
+    String? circleId,
   }) => _call(
     () => _client.rpc<String>(
       'create_event',
@@ -123,6 +124,7 @@ class SupabaseEventsRepository implements EventsRepository {
         'event_group_id': groupId,
         ..._fields(draft, zone, zoneName),
         'new_event_id': eventId,
+        'event_circle_id': circleId,
       },
     ),
   );
@@ -279,6 +281,7 @@ class SupabaseEventsRepository implements EventsRepository {
   static Event _event(Map<String, dynamic> row) => Event(
     id: row['id'] as String,
     groupId: row['group_id'] as String,
+    circleId: row['circle_id'] as String?,
     creatorId: row['creator_id'] as String,
     title: row['title'] as String,
     note: row['note'] as String?,

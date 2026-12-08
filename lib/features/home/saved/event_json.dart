@@ -55,6 +55,7 @@ abstract final class EventJson {
   static Map<String, Object?> _eventToJson(Event event) => {
     'id': event.id,
     'group_id': event.groupId,
+    'circle_id': event.circleId,
     'creator_id': event.creatorId,
     'title': event.title,
     'note': event.note,
@@ -79,6 +80,7 @@ abstract final class EventJson {
   static Event _eventFromJson(Map<String, dynamic> json) => Event(
     id: json['id'] as String,
     groupId: json['group_id'] as String,
+    circleId: json['circle_id'] as String?,
     creatorId: json['creator_id'] as String,
     title: json['title'] as String,
     note: json['note'] as String?,

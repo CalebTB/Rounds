@@ -50,10 +50,16 @@ class Event {
     this.repeat,
     this.timeZone,
     this.seriesId,
+    this.circleId,
   });
 
   final String id;
   final String groupId;
+
+  /// The circle it was made for, or null for the whole group (Sprint 16.5).
+  /// Only the circle's people can read an event made for one, and it never
+  /// changes after the event is made.
+  final String? circleId;
 
   /// Who made it: the host. Only they can change it, and only they see the
   /// More button (decision 11).
@@ -150,7 +156,8 @@ class Event {
       other.cancelledAt == cancelledAt &&
       other.repeat == repeat &&
       other.timeZone == timeZone &&
-      other.seriesId == seriesId;
+      other.seriesId == seriesId &&
+      other.circleId == circleId;
 
   @override
   int get hashCode => Object.hash(
@@ -171,6 +178,7 @@ class Event {
     repeat,
     timeZone,
     seriesId,
+    circleId,
   );
 
   @override

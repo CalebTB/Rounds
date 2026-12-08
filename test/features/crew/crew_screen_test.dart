@@ -235,9 +235,8 @@ void main() {
       expect(routerPath(tester), AppRoutes.crewManage);
     });
 
-    testWidgets('the sections in order: the card, Birthdays, then Members', (
-      tester,
-    ) async {
+    testWidgets('the sections in order: the card, Birthdays, Circles, then '
+        'Members (V2CircleCrew)', (tester) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
       await openCrew(tester);
 
@@ -247,7 +246,11 @@ void main() {
           for (final heading in tester.widgetList<AppSectionHeading>(headings))
             heading.text,
         ],
-        [strings.birthdaysHeading, strings.crewMembersHeading],
+        [
+          strings.birthdaysHeading,
+          strings.circlesHeading,
+          strings.crewMembersHeading,
+        ],
       );
       expect(
         tester.getTopLeft(headings.first).dy,

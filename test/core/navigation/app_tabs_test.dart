@@ -12,11 +12,12 @@ import '../../support/fake_auth.dart';
 import '../../support/reachable.dart';
 
 /// A line only each tab shows, in tab order: Home's Get started heading,
-/// Events' empty state title, and Crew's Members heading.
+/// Events' empty state title, and Crew's Circles heading (Sprint 16.5),
+/// which now sits where Members did, above the fold.
 final tabLines = [
   strings.homeNewGetStarted,
   strings.eventsEmptyTitle,
-  strings.crewMembersHeading,
+  strings.circlesHeading,
 ];
 
 /// Checks the tab at [current] is the one shown and the one the tab bar

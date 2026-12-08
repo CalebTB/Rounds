@@ -5,8 +5,10 @@ import 'package:flutter/widgets.dart' show TextEditingController;
 
 import '../../core/ids/id_maker.dart';
 import '../../core/theme/theme.dart';
+import '../circles/circle.dart';
 import '../money/expense.dart';
 import '../money/money_repository.dart';
+import 'circle_split.dart';
 import 'expense_amount.dart';
 import 'expense_event_choice.dart';
 import 'split_person.dart';
@@ -44,13 +46,20 @@ class ExpenseSendSkipped extends ExpenseSendOutcome {
 /// out or in after that. Add needs an amount, what it was for and an
 /// event ([complete]), and someone in besides the payer ([ready]), whom
 /// the server needs too.
+///
+/// A cost on a circle's event is split only between the circle's people
+/// ([circles], `circleSplitIds`); on a group's event, anyone in the group.
 class ExpenseForm extends ChangeNotifier {
   /// An empty form, or one filled in with [event] when opened from it.
   ExpenseForm({
     required this.payerId,
     required List<SplitPerson> people,
+    List<Circle> circles = const [],
     ExpenseEventChoice? event,
-  }) : _people = people,
+  }) : _everyone = people,
+       _people = people,
+       _circles = circles,
+       _kept = const {},
        expenseId = null {
     _listen();
     if (event != null) pickEvent(event);
@@ -60,12 +69,17 @@ class ExpenseForm extends ChangeNotifier {
   ExpenseForm.changing(
     Expense expense, {
     required List<SplitPerson> people,
+    List<Circle> circles = const [],
     required ExpenseEventChoice event,
   }) : payerId = expense.payerId,
+       _everyone = people,
        _people = people,
+       _circles = circles,
+       _kept = {for (final share in expense.shares) share.personId},
        expenseId = expense.id,
        _event = event,
        _picked = {for (final share in expense.shares) share.personId} {
+    _cut();
     amount.text = ExpenseAmount.typedOf(expense.amountCents);
     note.text = expense.note;
     _listen();
@@ -79,7 +93,16 @@ class ExpenseForm extends ChangeNotifier {
   final amount = TextEditingController();
   final note = TextEditingController();
 
+  /// Everyone in the group who can be in, and of them those the event
+  /// allows ([people]).
+  List<SplitPerson> _everyone;
   List<SplitPerson> _people;
+
+  /// The person's circles in the group, for a circle's event.
+  List<Circle> _circles;
+
+  /// Changing a cost: who was in it, who can always be left in or out.
+  final Set<String> _kept;
   ExpenseEventChoice? _event;
   Set<String> _picked = {};
   bool _saving = false;
@@ -102,13 +125,53 @@ class ExpenseForm extends ChangeNotifier {
   /// Who can be in changed, as the group's members do while it is open.
   /// Anyone who is gone is no longer picked.
   set people(List<SplitPerson> value) {
-    if (listEquals(value, _people)) return;
-    _people = value;
+    if (listEquals(value, _everyone)) return;
+    _everyone = value;
+    _cut();
+    notifyListeners();
+  }
+
+  /// The person's circles changed, or were read: a circle's event offers
+  /// just its people.
+  set circles(List<Circle> value) {
+    if (listEquals(value, _circles)) return;
+    _circles = value;
+    _cut();
+    notifyListeners();
+  }
+
+  /// Changing a cost, once its event is read: that event is for the
+  /// circle [circleId], so the cost is split only between its people.
+  void eventIsForCircle(String eventId, String circleId) {
+    final event = _event;
+    if (event == null || event.id != eventId || event.circleId == circleId) {
+      return;
+    }
+    _event = ExpenseEventChoice(
+      id: event.id,
+      title: event.title,
+      goingIds: event.goingIds,
+      day: event.day,
+      past: event.past,
+      circleId: circleId,
+    );
+    _cut();
+    notifyListeners();
+  }
+
+  /// [people] as the event allows, and only they still picked.
+  void _cut() {
+    final only = circleSplitIds(_event, _circles, payerId: payerId);
+    _people = only == null
+        ? _everyone
+        : [
+            for (final person in _everyone)
+              if (only.contains(person.id) || _kept.contains(person.id)) person,
+          ];
     _picked = {
       for (final id in _picked)
-        if (value.any((person) => person.id == id)) id,
+        if (_people.any((person) => person.id == id)) id,
     };
-    notifyListeners();
   }
 
   ExpenseEventChoice? get event => _event;
@@ -137,8 +200,9 @@ class ExpenseForm extends ChangeNotifier {
 
   /// Puts the cost on [choice], with its members going and the payer in.
   void pickEvent(ExpenseEventChoice choice) {
-    final known = {for (final person in _people) person.id};
     _event = choice;
+    _cut();
+    final known = {for (final person in _people) person.id};
     _picked = {
       if (known.contains(payerId)) payerId,
       for (final id in choice.goingIds)

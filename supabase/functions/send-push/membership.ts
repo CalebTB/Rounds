@@ -6,11 +6,16 @@
 // decided before it: an active membership of the event's group, or of any
 // group for a row with no event.
 //
+// inEventCircle: a row about an event made for a circle goes only to the
+// people still in that circle (Sprint 16.5). Someone taken out of it between
+// the bell row and its push gets nothing. A row with no event, or about a
+// group event, passes.
+//
 // mutedFor: a row of a group the person muted sends no push; the bell still
 // has it. A birthday row is held back only when the person has muted every
 // group they share with the birthday person (actor_id) (Caleb, Dec 6).
 
-import type { Membership } from "./store.ts";
+import type { CircleMember, Membership } from "./store.ts";
 import type { Notification } from "./types.ts";
 
 export function stillMember(
@@ -23,6 +28,17 @@ export function stillMember(
   if (row.event_id === null) return mine.length > 0;
   const group = eventGroups.get(row.event_id);
   return group !== undefined && mine.some((m) => m.group_id === group);
+}
+
+export function inEventCircle(
+  row: Notification,
+  eventCircles: Map<string, string>,
+  circleMembers: CircleMember[],
+): boolean {
+  if (row.event_id === null) return true;
+  const circle = eventCircles.get(row.event_id);
+  if (circle === undefined) return true;
+  return circleMembers.some((m) => m.circle_id === circle && m.user_id === row.user_id);
 }
 
 export function mutedFor(

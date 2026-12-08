@@ -15,6 +15,10 @@
 --           events, RSVPs, costs and a date poll), and is in Work Friends
 --           and Roommates
 --
+-- Circles (Sprint 16.5): Sam started Climbers in The Usuals with Alex and
+-- Priya, and made Climbing gym, coming up, just for them. Jordan, also in
+-- The Usuals, is in no circle and doesn't see Climbing gym.
+--
 -- The crew: five more people who exist only to fill groups: Priya, Marcus,
 -- Dana, Leo and Nina, ids 00000000-0000-4000-8000-000000000201 to ...205.
 -- Each is an auth user with a profile, but no password and no sign-in
@@ -213,6 +217,7 @@ declare
   work constant uuid := current_setting('cases.work')::uuid;
   roommates constant uuid := current_setting('cases.roommates')::uuid;
   next_trivia uuid;
+  climbers uuid;
   cleaning uuid;
   n integer;
   past uuid[];
@@ -244,6 +249,15 @@ begin
     insert into public.rsvps (event_id, user_id, response)
     values (next_trivia, auth.uid(), case when n = 202 then 'maybe' else 'going' end);
   end loop;
+
+  -- Sam's circle, Climbers, with Alex and Priya, and its one event coming up.
+  perform pg_temp.act_as(1);
+  climbers := public.create_circle(usuals, 'Climbers', array[pg_temp.person(3), pg_temp.person(201)]);
+  perform public.create_event(usuals, 'Climbing gym',
+    event_starts_at => ((current_date + 4)::timestamp + time '18:00') at time zone 'America/Chicago',
+    event_place_name => 'Granite Arch', event_time_zone => 'America/Chicago',
+    bring_list_on => false, event_circle_id => climbers);
+  perform set_config('cases.climbers', climbers::text, true);
 
   -- Costs in The Usuals on the latest nights: some owed, one settled.
   perform pg_temp.act_as(1);

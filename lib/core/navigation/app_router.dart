@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/circles/circle_form_screen.dart';
 import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
@@ -232,7 +233,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Create and Edit rise over the tab they were opened from, with no
       // tab bar (set 3's build notes), as a form opened with Cancel does.
-      // Do it again passes the past event's copy along (Sprint 5).
+      // Do it again passes the past event's copy along (Sprint 5); New
+      // event for a circle names it in `?circle=` (Sprint 16.5).
       GoRoute(
         path: AppRoutes.newEvent,
         pageBuilder: (context, state) => risePage(
@@ -242,6 +244,23 @@ final routerProvider = Provider<GoRouter>((ref) {
               final EventCopy copy => copy,
               _ => null,
             },
+            circleId: state.uri.queryParameters['circle'],
+          ),
+        ),
+      ),
+      // New circle and Edit circle rise over Crew with no tab bar, as
+      // Create does (Sprint 16.5).
+      GoRoute(
+        path: AppRoutes.newCircle,
+        pageBuilder: (context, state) =>
+            risePage(state, const CircleFormScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.editCirclePattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          CircleFormScreen(
+            circleId: state.pathParameters[AppRoutes.circleIdParameter],
           ),
         ),
       ),

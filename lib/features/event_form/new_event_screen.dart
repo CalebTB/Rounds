@@ -7,12 +7,15 @@ import '../../core/navigation/under_the_form.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../circles/circles_providers.dart';
 import '../crew/crew_providers.dart';
 import '../events/event_copy.dart';
 import '../events/events_providers.dart';
+import '../groups/my_groups.dart';
 import 'close_event_form.dart';
 import 'event_form.dart';
 import 'event_form_page.dart';
+import 'whos_it_for.dart';
 
 /// Create event (MvpCreate): Cancel and "New event" in the top bar, the
 /// one form, and "Send to The Usuals" pinned at the bottom. It rises over
@@ -29,10 +32,18 @@ import 'event_form_page.dart';
 /// place, address and note, with the day and time to pick (Sprint 5,
 /// decision 11). Then the keyboard waits, and Cancel asks first only once
 /// something has changed.
+///
+/// Who's it for comes first once the person's circles in the group are
+/// read and there is at least one (Sprint 16.5): the group, or one of
+/// them. New event for a circle ([circleId], `?circle=`) opens on that
+/// circle.
 class NewEventScreen extends ConsumerStatefulWidget {
-  const NewEventScreen({super.key, this.copyOf});
+  const NewEventScreen({super.key, this.copyOf, this.circleId});
 
   final EventCopy? copyOf;
+
+  /// The circle it opens on, or null for the group.
+  final String? circleId;
 
   @override
   ConsumerState<NewEventScreen> createState() => _NewEventScreenState();
@@ -54,6 +65,11 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
     final groupName = groupId == null
         ? null
         : ref.watch(crewGroupProvider(groupId)).value?.name;
+    final circles = groupId == null
+        ? null
+        : ref.watch(groupCirclesProvider(groupId)).value;
+    final groups = ref.watch(myGroupsProvider).value ?? const [];
+    final place = groups.indexWhere((group) => group.groupId == groupId);
     return Scaffold(
       body: AppScreen(
         topBar: AppTopBar.form(
@@ -64,6 +80,17 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
           key: _page,
           target: NewEventIn(groupId),
           copyOf: widget.copyOf,
+          circleId: widget.circleId,
+          whosItFor: groupName == null || circles == null
+              ? null
+              : WhosItFor(
+                  groupName: groupName,
+                  groupPlace: place < 0 ? 0 : place,
+                  circles: circles,
+                ),
+          onCircleGone: () {
+            if (groupId != null) ref.invalidate(groupCirclesProvider(groupId));
+          },
           label: groupName == null
               ? strings.eventFormSend
               : strings.eventFormSendTo(groupName),

@@ -9,6 +9,9 @@ import type { Device, Notification, Prefs } from "./types.ts";
  */
 export type Membership = { user_id: string; group_id: string; muted?: boolean };
 
+/** One person in one circle: a circle_members row (Sprint 16.5). */
+export type CircleMember = { circle_id: string; user_id: string };
+
 export interface PushStore {
   /** The ids of up to [limit] rows with no pushed_at, oldest first. */
   unpushedIds(limit: number): Promise<string[]>;
@@ -25,6 +28,12 @@ export interface PushStore {
 
   /** Each event's group: event id to group id. */
   eventGroups(eventIds: string[]): Promise<Map<string, string>>;
+
+  /** Each of [eventIds] made for a circle: event id to circle id. Group events aren't in it. */
+  eventCircles(eventIds: string[]): Promise<Map<string, string>>;
+
+  /** The people in [circleIds]. */
+  circleMembers(circleIds: string[]): Promise<CircleMember[]>;
 
   /** The active memberships of [userIds], with muted. */
   memberships(userIds: string[]): Promise<Membership[]>;

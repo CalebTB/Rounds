@@ -12,7 +12,7 @@
 // has nothing to send, and none for a message deleted since.
 
 import { chatPushes, sendingIds } from "./chat.ts";
-import { mutedFor, stillMember } from "./membership.ts";
+import { inEventCircle, mutedFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
 import type { PushStore } from "./store.ts";
@@ -55,13 +55,15 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   );
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
   const messages = unique(rows.flatMap((row) => (row.kind === "chat_message" ? sendingIds(row) : [])));
-  const [devices, prefs, eventGroups, memberships, bodies] = await Promise.all([
+  const [devices, prefs, eventGroups, eventCircles, memberships, bodies] = await Promise.all([
     store.devices(people),
     store.prefs(people),
     store.eventGroups(events),
+    store.eventCircles(events),
     store.memberships(unique([...people, ...birthdayPeople])),
     store.messageBodies(messages),
   ]);
+  const circleMembers = await store.circleMembers(unique([...eventCircles.values()]));
   const phones = byUser(devices);
   const settings = new Map<string, Prefs>(prefs.map((p) => [p.user_id, p]));
   const dead = new Set<string>();
@@ -69,6 +71,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   for (const row of rows) {
     if (
       !stillMember(row, eventGroups, memberships) ||
+      !inEventCircle(row, eventCircles, circleMembers) ||
       mutedFor(row, eventGroups, memberships) ||
       !allowsPush(row.kind, settings.get(row.user_id))
     ) {

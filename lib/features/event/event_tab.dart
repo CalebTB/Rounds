@@ -5,11 +5,13 @@ import '../../core/navigation/app_routes.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 /// The tab an event page sits in: it opens inside the tab it was opened
-/// from, Home or Events, keeping the tab bar, and its back button names
-/// that tab and goes back to it (MvpEvent, "‹ Events").
+/// from, Home, Events or, from a circle's Coming up, Crew (Sprint 16.5),
+/// keeping the tab bar, and its back button names that tab and goes back
+/// to it (MvpEvent, "‹ Events").
 enum EventTab {
   home(AppRoutes.home),
-  events(AppRoutes.events);
+  events(AppRoutes.events),
+  crew(AppRoutes.crew);
 
   const EventTab(this.root);
 
@@ -20,10 +22,11 @@ enum EventTab {
   String title(AppLocalizations strings) => switch (this) {
     EventTab.home => strings.tabHome,
     EventTab.events => strings.tabEvents,
+    EventTab.crew => strings.tabCrew,
   };
 
   /// The tab the page at [context] is in: the tab whose navigator holds
-  /// it, Home's or else Events'. It holds both for the page the router
+  /// it, Home's, Crew's or else Events'. It holds both for the page the router
   /// pushes (`AppRoutes.eventOn`) and for one an event card opens over its
   /// tab, as Motion 14's container transform does, and for a page kept
   /// under another tab while that one shows.
@@ -33,9 +36,11 @@ enum EventTab {
     for (final branch
         in shell?.route.branches ?? const <StatefulShellBranch>[]) {
       if (branch.navigatorKey.currentState == navigator) {
-        return branch.defaultRoute?.path == AppRoutes.home
-            ? EventTab.home
-            : EventTab.events;
+        final root = branch.defaultRoute?.path;
+        return EventTab.values.firstWhere(
+          (tab) => tab.root == root,
+          orElse: () => EventTab.events,
+        );
       }
     }
     return EventTab.events;

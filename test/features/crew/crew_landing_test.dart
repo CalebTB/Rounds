@@ -118,14 +118,15 @@ void main() {
           await tester.pump(AppDurations.durationSlow);
           expect(onCrew(find.byType(SkeletonRow)), findsWidgets);
           final card = tester.getRect(onCrew(find.byType(AppCard)).first);
-          // Birthdays, then Members.
+          // Birthdays, Circles (with none yet, just New circle), then
+          // Members.
           final headings = [
             for (final heading in onCrew(
               find.byType(AppSectionHeading),
             ).evaluate())
               tester.getRect(find.byElementPredicate((e) => e == heading)),
           ];
-          expect(headings, hasLength(2));
+          expect(headings, hasLength(3));
           final firstRow = tester.getRect(
             onCrew(find.byType(SkeletonRow)).first,
           );

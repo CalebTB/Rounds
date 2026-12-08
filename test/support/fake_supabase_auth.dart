@@ -19,10 +19,8 @@ String authPath(SeenRequest request) =>
     request.uri.path.replaceFirst('/auth/v1/', '');
 
 /// An answer with Supabase Auth's error shape (API version 2024-01-01).
-Answer authError(String code, {required int status}) => (
-  status: status,
-  body: {'code': code, 'message': ''},
-);
+Answer authError(String code, {required int status}) =>
+    (status: status, body: {'code': code, 'message': ''});
 
 /// The session Supabase Auth answers a sign-in or refresh with, for the
 /// account [userId]. An [expired] one's access token ran out long ago.

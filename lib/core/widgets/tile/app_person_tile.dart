@@ -24,6 +24,10 @@ import 'tile_tick.dart';
 /// the plum tile. It moves as every pick tile does (`AppPickTile`, Motion
 /// 19); [onTap] and [exclusive] are its.
 ///
+/// With [card] it is New circle's white card (V2CircleNew): `surface`
+/// with the `outline` edge, a `plum` edge and the tick once picked, and no
+/// ring on the face (`AppPickTile.card`).
+///
 /// The face's initial is from [faceName], the person's own name, when the
 /// tile says something else: "You" on the host's tile is still "C" in the
 /// face for Caleb (MvpSantaPair). Without one it is [name]'s.
@@ -38,6 +42,7 @@ class AppPersonTile extends StatelessWidget {
     this.personId,
     this.exclusive = false,
     this.faceName,
+    this.card = false,
   });
 
   final String name;
@@ -50,6 +55,7 @@ class AppPersonTile extends StatelessWidget {
   final bool picked;
   final VoidCallback? onTap;
   final bool exclusive;
+  final bool card;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +64,7 @@ class AppPersonTile extends StatelessWidget {
       picked: picked,
       onTap: onTap,
       exclusive: exclusive,
+      card: card,
       builder: (context, ink) => ConstrainedBox(
         constraints: const BoxConstraints(minHeight: AppSizes.rowMin),
         child: Padding(
@@ -73,7 +80,7 @@ class AppPersonTile extends StatelessWidget {
                 color: color,
                 photo: photo,
                 personId: personId,
-                ring: c.onPlum.withValues(alpha: ink.picked),
+                ring: card ? null : c.onPlum.withValues(alpha: ink.picked),
               ),
               Expanded(
                 child: TileNameRoom(

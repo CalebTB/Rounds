@@ -282,7 +282,7 @@ select is(
   1, 'check_slot_count runs as its caller (only ever add_slot''s owner), with the same path');
 select ok(
   has_function_privilege('authenticated',
-    'public.create_event(uuid, text, timestamptz, date, text, text, text, boolean, uuid, text, text, integer, boolean)',
+    'public.create_event(uuid, text, timestamptz, date, text, text, text, boolean, uuid, text, text, integer, boolean, uuid)',
     'execute')
   and has_function_privilege('authenticated',
     'public.update_event(uuid, text, timestamptz, date, text, text, text, boolean, text, text, integer, boolean)',
@@ -290,7 +290,7 @@ select ok(
   'signed in can run create_event and update_event with bring_list_on');
 select ok(
   not has_function_privilege('anon',
-    'public.create_event(uuid, text, timestamptz, date, text, text, text, boolean, uuid, text, text, integer, boolean)',
+    'public.create_event(uuid, text, timestamptz, date, text, text, text, boolean, uuid, text, text, integer, boolean, uuid)',
     'execute')
   and not has_function_privilege('anon',
     'public.update_event(uuid, text, timestamptz, date, text, text, text, boolean, text, text, integer, boolean)',

@@ -81,6 +81,38 @@ void main() {
     expect(face.ring, colors.onPlum);
   });
 
+  testWidgets('a card tile at rest is surface with the outline edge', (
+    tester,
+  ) async {
+    await pumpComponent(tester, const PeopleHost(card: true));
+    final ground = groundOf(tester, 'Dana');
+    expect(ground.color, colors.surface);
+    final edge = (ground.border! as Border).top;
+    expect(edge.color, colors.outline);
+    expect(edge.width, const BorderSide().width);
+    expect(inkOf(tester, 'Dana'), colors.text);
+    expect(tickOf(tester, 'Dana').opacity, 0);
+  });
+
+  testWidgets('a picked card tile stays surface with a plum ring-wide edge, '
+      'text words, the tick and no ring on the face', (tester) async {
+    await pumpComponent(
+      tester,
+      const PeopleHost(card: true, start: {'Jordan'}),
+    );
+    final ground = groundOf(tester, 'Jordan');
+    expect(ground.color, colors.surface);
+    final edge = (ground.border! as Border).top;
+    expect(edge.color, colors.plum);
+    expect(edge.width, Hairlines.ring);
+    expect(inkOf(tester, 'Jordan'), colors.text);
+    expect(tickOf(tester, 'Jordan'), (opacity: 1.0, scale: 1.0));
+    final face = tester.widget<AppAvatar>(
+      find.descendant(of: tileOf('Jordan'), matching: find.byType(AppAvatar)),
+    );
+    expect(face.ring, isNull);
+  });
+
   testWidgets('a plum face on the picked plum tile keeps its on-plum ring, '
       'so it still shows', (tester) async {
     await pumpComponent(tester, const PeopleHost(start: {'You'}));

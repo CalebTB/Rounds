@@ -15,6 +15,9 @@ import 'field_box.dart';
 /// shows an address with no place name. With neither, the label rests in
 /// the middle, as an empty field's does (MvpCreateEmpty). A screen reader
 /// hears a button with the label and what is set.
+///
+/// [leading], such as Who's it for's group or circle mark (V2CircleCreate),
+/// sits at the start, `space-3` before the words, as the field box puts it.
 class AppSummaryField extends StatelessWidget {
   const AppSummaryField({
     super.key,
@@ -22,6 +25,7 @@ class AppSummaryField extends StatelessWidget {
     required this.title,
     required this.detail,
     required this.onTap,
+    this.leading,
   });
 
   /// A noun ("Where").
@@ -33,6 +37,9 @@ class AppSummaryField extends StatelessWidget {
   /// The line under it, such as the address, or null for none.
   final String? detail;
   final VoidCallback onTap;
+
+  /// Decoration at the start: the words say what it is.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +80,7 @@ class AppSummaryField extends StatelessWidget {
           hasError: false,
           enabled: true,
           trailing: const AppRowChevron(),
+          leading: leading,
         ),
       ),
     );

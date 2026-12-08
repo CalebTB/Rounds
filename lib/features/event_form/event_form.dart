@@ -69,6 +69,10 @@ final class EventSaveSkipped extends EventSaveOutcome {
 /// the event's values ([from]) and can be saved once one of them has
 /// [changed]. Do it again opens Create on a past event's name, place,
 /// address and note ([copyOf]), with no day or time yet.
+///
+/// Create also says who the event is for (Sprint 16.5): the group, or one
+/// of the person's circles in it ([circleId]), which New event for a
+/// circle opens on.
 class EventForm extends ChangeNotifier {
   EventForm({
     required EventFormTarget target,
@@ -78,7 +82,9 @@ class EventForm extends ChangeNotifier {
     required IdMaker ids,
     EventDraft? from,
     EventCopy? copyOf,
+    String? circleId,
   }) : assert(from == null || copyOf == null, 'Edit or Do it again'),
+       assert(circleId == null || from == null, 'Edit keeps its audience'),
        _target = target,
        _events = events,
        _zone = zone,
@@ -86,6 +92,8 @@ class EventForm extends ChangeNotifier {
        _ids = ids,
        _from = from,
        _copyOf = copyOf,
+       _circleId = circleId,
+       _openedCircleId = circleId,
        _newEventId = target is NewEventIn ? ids.newId() : null,
        _day = from?.day,
        _time = from?.time,
@@ -143,11 +151,20 @@ class EventForm extends ChangeNotifier {
 
   CalendarDay? _day;
   ClockTime? _time;
+
+  /// The circle it is for, or null for the whole group; and the one the
+  /// form opened on, which Cancel doesn't ask about.
+  String? _circleId;
+  String? _openedCircleId;
   EventRepeat? _repeat;
   bool _secretSanta;
   bool _bringList;
   bool _saving = false;
   bool _disposed = false;
+
+  /// The circle the new event is for, or null for the whole group. Edit
+  /// can't change who an event is for.
+  String? get circleId => _circleId;
 
   /// The day, as the phone's calendar reads it, or null until one is
   /// picked.
@@ -216,7 +233,26 @@ class EventForm extends ChangeNotifier {
         _time != null ||
         _repeat != null ||
         _secretSanta ||
-        _bringList;
+        _bringList ||
+        _circleId != _openedCircleId;
+  }
+
+  /// Makes the new event for the circle with [id], or for the whole group
+  /// when it is null.
+  void pickCircle(String? id) {
+    if (id == _circleId) return;
+    _circleId = id;
+    notifyListeners();
+  }
+
+  /// The circle picked is gone (deleted, or the person taken out of it):
+  /// the event is for the whole group again, and nothing is left to ask
+  /// about on Cancel for it.
+  void dropCircle() {
+    if (_circleId == null) return;
+    _circleId = null;
+    _openedCircleId = null;
+    notifyListeners();
   }
 
   void pickDay(CalendarDay picked) {
@@ -295,6 +331,7 @@ class EventForm extends ChangeNotifier {
           zone: zone,
           zoneName: zoneName,
           eventId: _newEventId!,
+          circleId: _circleId,
         );
         try {
           return await create();
