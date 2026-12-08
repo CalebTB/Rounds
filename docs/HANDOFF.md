@@ -4,51 +4,75 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Where things stand
 
-- **Next to build: Sprint 17 · One-off events and guests.**
-  - Its entry is in `docs/plan/sprint-plan.md`, its boards are under Sprint 17 in `design/INDEX.md`, and its build notes are set 2 of `docs/plan/v2-screen-build-notes.md`.
-  - Its branch is `sprint-17/<topic>`, cut from `dev`.
-  - Decide first: **where a one-off's settings go.** The set 2 boards draw a fourth Settings tab inside a one-off, but there is no Settings tab in the app (Caleb, Dec 7; Sprint 16, decision 5). Ask Caleb before building it.
-- **Sprint 16 · Multiple groups**, built Dec 6 to 7, merged into `dev` (PR 46, Dec 8; all 12 CI checks passed). Waiting on Caleb's phone steps, then his "done" and the `sprint-16` tag.
+- **The plan changed on Dec 7 (Caleb): version 1.5.0 is the first build friends get.**
+  - **What it carries:** version 1, Sprint 16's groups, circles (pulled forward from Sprint 24, without carpools), and a clearer Secret Santa answer.
+  - **The sprints that make it:** 16.5 · Circles and 16.6 · Ready for 1.5. After that, v2 carries on from Sprint 17 in its old order, and Sprint 24 keeps only carpools.
+  - **Where the entries are:** both are written in `docs/sprints/v1.5-entries-draft.md`, which also covers the release steps. They aren't in the Sprint Plan on claude.ai yet (see "For the source docs").
+- **Sprint 16.5 · Circles is built** (Dec 7 to 8) on `sprint-16.5/circles`, cut from `dev`. It has not been pushed and has no pull request yet.
   - **What it built:**
-    - several groups per person, with the selector and Motion 18 on every switch;
-    - the bell across groups;
-    - Start or join another group, and invite links that add a group;
-    - 8-character codes;
-    - Mute in Manage group, and Your groups in the profile;
-    - Money and polls per group;
-    - one avatar colour per person out of fifteen, and one tint per group tile;
-    - the test people's cases.
-  - **The note:** `docs/sprints/sprint-16.md` has decisions 1 to 12. The phone steps are in `docs/sprints/sprint-16-phone-steps.md`.
-  - **Migrations:** `20261207053516_multiple_groups` and `20261207060311_private_group_mute`. They are on staging, applied by the merge, and not on live.
+    - circles on the Crew tab, a circle's own screen, and New, Edit and Delete circle;
+    - Who's it for on New event, and New event for a circle;
+    - an event for a circle reaches only its people everywhere: lists, chat, bring list, costs, Secret Santa, the bell, pushes and the calendar feed;
+    - costs on a circle event split only within it;
+    - the test people's circle cases.
+  - **The note:** `docs/sprints/sprint-16.5.md`, with decisions 1 to 9. The phone steps are in `docs/sprints/sprint-16.5-phone-steps.md`.
+  - **Migration:** `20261208055636_circles`. It isn't on staging or live. Merging into `dev` takes it to staging.
+  - **Checks:**
+    - every check passed: `check_all`, `flutter analyze`, 5,351 Flutter tests, 3,280 database tests and 103 `send-push` tests;
+    - `/rls-audit` was clean, and `/design-check` found nothing that must be fixed;
+    - seen on the simulator as Sam (Dec 8). Not yet run on a phone.
+- **Sprint 16 · Multiple groups** was merged into `dev` (PR 46, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16-phone-steps.md`), then his "done" and the `sprint-16` tag. Its note is `docs/sprints/sprint-16.md`.
+- **PR 49** (merged Dec 7) brought the Secret Santa question's board and Motions 35 to 37, which Sprint 16.6 builds.
 - **Environments** (PR 45, Dec 7; `docs/RELEASES.md`):
   - **Staging:** `staging-dev` (`mzmephyzwvhkipmqjeql`) follows `dev`. A merge into `dev` applies its migrations and functions there.
   - **Live:** production (`jyjgugcyfsbuqwtfzuqo`) changes only with a release merged into `main`. Never `supabase db push` to either.
   - **Tags:** made by GitHub workflows only.
-- **Version 1 (Sprints 0 to 15)** is on `main` (PRs 33 to 38). It is release 1.0.0 (`docs/releases/v1.0.0.md`), on its way to App Review for iPhone. Sprints 6 to 15 still wait on their phone steps. Marking each done is Caleb's.
+- **Version 1 (Sprints 0 to 15)** is on `main` (PRs 33 to 38). It never ships alone: it goes out inside 1.5.0 (Caleb, Dec 7). Sprints 6 to 15 still wait on their phone steps. Marking each done is Caleb's.
 - **The domain is `roundsapp.net`** (Cloudflare). Cloudflare Pages serves `web/` from `main`.
   - **Sign-in email** goes through Resend on `mail.roundsapp.net`.
   - **Android is on hold** until after v2 (Caleb, Dec 6).
   - **Pushes work** on Caleb's iPhone.
   - **CAPTCHA** (Turnstile) has been on live since Dec 6.
 - **CI** (GitHub Actions) is running again. Subagents run only the tests for what they touch, and the full suite runs on the pull request.
-- **Last sprint note:** `docs/sprints/sprint-16.md`. The one before is `docs/sprints/sprint-15.md`.
+- **Last sprint note:** `docs/sprints/sprint-16.5.md`. The one before is `docs/sprints/sprint-16.md`.
 
 ## Next three tasks
 
-1. **Sprint 16's phone steps** on an iPhone against the local stack (`docs/sprints/sprint-16-phone-steps.md`).
-   - Start with `supabase db reset --local && scripts/seed_cases.sh`.
-   - Mute and pushes need a second phone or a friend.
-   - Then mark Sprint 16 done and run Actions → "Tag a sprint" → `16`.
-2. **Start Sprint 17 · One-off events and guests** with `/sprint 17`. First settle where a one-off's settings go. Then the migration: the guest table, the event-link table, `events` without a group, and one event-level access check, with its access tests and the test people's cases extended.
-3. **Version 1 to App Review** (`docs/release/app-store-submission.md`, `docs/releases/v1.0.0.md`):
-   - Build 1 from the tag on TestFlight;
-   - the store page and the reviewer's notes;
-   - the submission;
-   - then the earlier sprints' phone steps.
+1. **Sprint 16.5's pull request and phone steps.**
+   - Push `sprint-16.5/circles` and open its pull request with `--base dev`.
+   - Caleb runs `docs/sprints/sprint-16.5-phone-steps.md` against the local stack. Start with `supabase db reset --local && scripts/seed_cases.sh`. Steps 2, 4 and 5 need a second phone.
+   - Before merging, say yes or no to the three undrawn states (note decision 7) and to circle chat reports going to the owner (decision 9).
+2. **Sprint 16.6 · Ready for 1.5**, from `dev` once 16.5 is merged, from its entry in `docs/sprints/v1.5-entries-draft.md`:
+   - the Secret Santa question after Going (`MvpSantaEventAsk`, Motions 35 to 37);
+   - coming back to the app: under 30 minutes, the same screen; longer, Home in the same group;
+   - the dark pass for set 1, set 8 and the question;
+   - the push icon check on a fresh install;
+   - release prep for `1.5.0+1`.
+3. **Release 1.5.0** (the draft's "Release 1.5.0, after 16.6"):
+   - set staging up for phone steps: `send-push`'s secrets on `staging-dev`, a private test-people password, and `.env.staging.json`;
+   - run the 16, 16.5 and 16.6 phone steps and tag each sprint;
+   - `/ship-check` and `/rls-audit`;
+   - then "Release v1.5.0" from `dev` into `main`, opened when Caleb asks.
 
-   **Held for later:** Android (its Firebase app ID, a phone, the Play listing, Data safety and a 14-day closed test).
+   **Held for later:** Sprint 17 (one-off events and guests), and Android.
 
 ## Open questions
+
+From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
+
+- **Three states no board draws** (decision 7). Keep them as built, or draw them?
+  - the Delete circle row and its confirm sheet;
+  - "Nothing planned for this circle yet.";
+  - the circle-gone screen with Back to Crew.
+- **A report of a message in a circle's chat** goes to the group's owner, even if the owner isn't in the circle (decision 9). Keep, as recommended?
+- **The rough edges:**
+  - a new migration to clear the 4 lint warnings;
+  - the 40-character cap on the circle name field;
+  - "Do it again" keeping the circle.
+
+  Fix them in 16.6, or later?
+- **Sprint 16.6's build number:** assumed to be 1, because build 1 of 1.0.0 was never uploaded. If anything has gone to App Store Connect, it's 2.
+- **The Sprint Plan on claude.ai** needs the 16.5 and 16.6 entries before `/sprint 16.6` can read them from `docs/plan/`. Until then, 16.6 is built from the draft, as 16.5 was.
 
 From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
 
@@ -226,6 +250,19 @@ Carried from Sprint 0:
 - **`/prune` candidates:** settled in Sprint 14. The `.gitkeep` files and the placeholder lines are removed. Every icon is used except the mail icon, which went too. `AppButton.disabledKeepsTone` is used again.
 
 ## Decisions not yet in the plan
+
+From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
+
+- **1.5.0 is the first release.** 1.0.0 is folded into it, and Sprints 16.5 and 16.6 come before Sprint 17.
+- **Circles were pulled forward from Sprint 24,** without carpools.
+- **The Secret Santa question moves from Sprint 17 to 16.6.**
+- **Circle rules:**
+  - Costs on a circle event stay inside the circle.
+  - When the creator leaves, the person in the circle longest takes over.
+  - The creator can delete a circle, and its events stay with its people.
+- **Coming back to the app:** under 30 minutes away, it returns to the same screen. Longer, it opens on Home in the same group with any sheet closed. The 30 minutes lives in the app config.
+- **New circle's people are white cards** with a plum edge once picked (Dec 8).
+- **The Crew tile has no round mark,** as `V2CircleCrew` draws it.
 
 From Sprint 16:
 
@@ -503,6 +540,22 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan (the V1.5 re-plan):**
+  - paste the 16.5 and 16.6 entries and the v2 table rows from `docs/sprints/v1.5-entries-draft.md`;
+  - take the Secret Santa question (its build line, Motions 35 to 37 and its "Done when" line) out of Sprint 17;
+  - take circles out of Sprint 24, which keeps carpools;
+  - say the first release is 1.5.0;
+  - then refresh `docs/plan/sprint-plan.md`, and delete the draft.
+- **Sprint plan, 16.5's Builds:** "two-per-row tiles with the round mark" should read "with their faces", as `V2CircleCrew` draws it.
+- **Spec, data model (Sprint 16.5):**
+  - the `circles` and `circle_members` rows and `events.circle_id` are in (Caleb, Dec 8); fix the missing space before `creator_id` in the copy;
+  - still to add: RD048 to RD051, `circle_name_max_length` in `app_config`, `can_see_event` as the one event access check, and `event_audience` for who an event reaches.
+- **V2 build notes, set 8:**
+  - Who's it for hides when you're in no circle, and on Edit;
+  - circle marks rotate mint, sunny, coral and lavender;
+  - a circle's events open inside the Crew tab.
+- **Design, set 8:** the three undrawn states (Delete circle, a circle with nothing planned, a circle that's gone) want boards, if Caleb keeps them.
 
 - **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. Every v2 board draws five tabs and no profile circle; set 2's one-off Settings tab needs a new home.
 - **V2 build notes, set 1:** Your groups opens a group's settings over the list, without switching; and every switch, wherever it starts, plays Motion 18.

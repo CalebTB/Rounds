@@ -21,7 +21,7 @@ The steps below prove what only a phone can.
 **1. Someone makes a circle of three, and only those three see it on the Crew tab.**
 1. "Sign in as" Sam. Open Crew. Expect the Circles section above Members, with Climbers, and a New circle tile.
 2. Tap New circle. Give it a name, pick two people from the group, tap Create. Expect the circle to open with three people, Sam first and "Started it" under him.
-3. Back on Crew, expect the new circle's tile beside Climbers, round mark and "3 people".
+3. Back on Crew, expect the new circle's tile beside Climbers, with "3 people" and their faces.
 4. Sign out. "Sign in as" each person you picked: expect the tile. Then someone you didn't pick, such as Jordan: expect no tile, and no sign of the circle anywhere.
 
 **2. An event for a circle reaches only the people in it.** (second phone)
