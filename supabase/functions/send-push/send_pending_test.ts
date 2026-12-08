@@ -42,6 +42,14 @@ class FakeStore implements PushStore {
   eventGroups(eventIds: string[]) {
     return Promise.resolve(new Map([...this.groups].filter(([id]) => eventIds.includes(id))));
   }
+  circles = new Map<string, string>();
+  circlePeople: { circle_id: string; user_id: string }[] = [];
+  eventCircles(eventIds: string[]) {
+    return Promise.resolve(new Map([...this.circles].filter(([id]) => eventIds.includes(id))));
+  }
+  circleMembers(circleIds: string[]) {
+    return Promise.resolve(this.circlePeople.filter((m) => circleIds.includes(m.circle_id)));
+  }
   memberships(userIds: string[]) {
     return Promise.resolve(this.members.filter((m) => userIds.includes(m.user_id)));
   }
@@ -98,6 +106,20 @@ Deno.test("Done when: someone who has left the group gets nothing, and the row i
     [ANA_EASTERN, BEN],
   );
   store.members = [{ user_id: "ben", group_id: "g1" }, { user_id: "ana", group_id: "other" }];
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.token), ["token-ben"]);
+  assertEquals(summary.skipped, 1);
+  assertEquals(store.pushed.has("n1"), true);
+});
+
+Deno.test("a circle event reaches only the people still in the circle (Sprint 16.5)", async () => {
+  const store = new FakeStore(
+    [row("n1", "ana", "event_new"), row("n2", "ben", "event_new")],
+    [ANA_EASTERN, BEN],
+  );
+  store.circles = new Map([["e1", "c1"]]);
+  store.circlePeople = [{ circle_id: "c1", user_id: "ben" }];
   const sender = new FakeSender();
   const summary = await sendPending(store, sender);
   assertEquals(sender.sent.map((m) => m.token), ["token-ben"]);

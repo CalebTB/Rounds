@@ -1,5 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { mutedFor, stillMember } from "./membership.ts";
+import { inEventCircle, mutedFor, stillMember } from "./membership.ts";
 import type { Notification } from "./types.ts";
 
 const groups = new Map([["e1", "g1"]]);
@@ -68,4 +68,22 @@ Deno.test("a birthday with no shared group left falls back to its own group", ()
   const birthday = inGroup("birthday", "g1", "ben");
   assertEquals(mutedFor(birthday, groups, [{ user_id: "ana", group_id: "g1", muted: true }]), true);
   assertEquals(mutedFor(birthday, groups, [{ user_id: "ana", group_id: "g1", muted: false }]), false);
+});
+
+// Sprint 16.5: an event made for a circle reaches only the people in it.
+const circles = new Map([["e1", "c1"]]);
+const climbers = [{ circle_id: "c1", user_id: "ana" }];
+
+Deno.test("someone in the event's circle is told", () => {
+  assertEquals(inEventCircle(row("e1"), circles, climbers), true);
+});
+
+Deno.test("someone taken out of the event's circle is not", () => {
+  assertEquals(inEventCircle(row("e1"), circles, []), false);
+  assertEquals(inEventCircle(row("e1"), circles, [{ circle_id: "c2", user_id: "ana" }]), false);
+});
+
+Deno.test("a group event and a row with no event pass the circle check", () => {
+  assertEquals(inEventCircle(row("e2"), circles, []), true);
+  assertEquals(inEventCircle(row(null), circles, []), true);
 });
