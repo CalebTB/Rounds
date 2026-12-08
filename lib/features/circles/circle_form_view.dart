@@ -9,8 +9,8 @@ import 'circle_form.dart';
 import 'circle_overline.dart';
 
 /// New circle's and Edit circle's fields (V2CircleNew): the Circle name
-/// field, "Who's in · 3 picked" over the group's other members as person
-/// tiles, two per row, to pick, and the line that says you're in it too
+/// field, "Who's in · 3 picked" over the group's other members as white
+/// person cards, two per row, to pick, and the line that says you're in it too
 /// and the rest of the group isn't told. Edit ends with the Delete circle
 /// row ([onDelete]), which no board draws.
 ///
@@ -72,6 +72,7 @@ class CircleFormView extends StatelessWidget {
                       personId: member.id,
                       picked: form.isPicked(member.id),
                       onTap: () => form.toggle(member.id),
+                      card: true,
                     ),
                 ],
               ),

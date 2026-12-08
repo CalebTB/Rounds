@@ -7,10 +7,18 @@ const tilePeople = ['You', 'Dana', 'Jordan', 'Marcus', 'Priya'];
 
 /// A screen that owns which people are picked, as Add a pair does.
 class PeopleHost extends StatefulWidget {
-  const PeopleHost({super.key, this.start = const {}, this.exclusive = false});
+  const PeopleHost({
+    super.key,
+    this.start = const {},
+    this.exclusive = false,
+    this.card = false,
+  });
 
   final Set<String> start;
   final bool exclusive;
+
+  /// New circle's white cards (V2CircleNew).
+  final bool card;
 
   @override
   State<PeopleHost> createState() => PeopleHostState();
@@ -30,6 +38,7 @@ class PeopleHostState extends State<PeopleHost> {
           color: AvatarColor.forJoinOrder(i),
           picked: picked.contains(name),
           exclusive: widget.exclusive,
+          card: widget.card,
           onTap: () => setState(() {
             if (widget.exclusive) picked.clear();
             if (!picked.remove(name)) picked.add(name);

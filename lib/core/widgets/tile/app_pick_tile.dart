@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,6 +44,17 @@ class TileInk {
     picked: t,
   );
 
+  /// A card tile on a screen's `bg` (V2CircleNew's "Who's in"): `surface`
+  /// throughout, `text` words; resting has the `outline` edge, picked a
+  /// `plum` edge `Hairlines.ring` wide, and the tick says it is picked.
+  factory TileInk.card(AppColors c, double t) => TileInk(
+    ground: c.surface,
+    edge: Color.lerp(c.outline, c.plum, t)!,
+    ink: c.text,
+    muted: c.textMuted,
+    picked: t,
+  );
+
   final Color ground;
   final Color edge;
   final Color ink;
@@ -65,6 +77,10 @@ class TileInk {
 /// Settings' reminder times (MvpSettings): `radius-pill`, `surface` with a
 /// `fill` ring until picked (`TileInk.pill`).
 ///
+/// With [card] it is the card a screen's own list of people uses, as New
+/// circle draws it (V2CircleNew): `surface` with the `outline` edge, and a
+/// `plum` edge once picked, the words staying `text` (`TileInk.card`).
+///
 /// The caller owns the pick: a tap calls [onTap], and the tile shows what
 /// it is passed back as [picked]. A null [onTap] can't be tapped. A screen
 /// reader hears it as a checkbox, ticked or not; with [exclusive], as one
@@ -77,6 +93,7 @@ class AppPickTile extends StatelessWidget {
     required this.builder,
     this.exclusive = false,
     this.pill = false,
+    this.card = false,
   });
 
   final bool picked;
@@ -84,6 +101,7 @@ class AppPickTile extends StatelessWidget {
   final Widget Function(BuildContext context, TileInk ink) builder;
   final bool exclusive;
   final bool pill;
+  final bool card;
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +130,11 @@ class AppPickTile extends StatelessWidget {
         duration: plan.duration,
         curve: plan.curve,
         builder: (context, t, _) {
-          final ink = pill ? TileInk.pill(c, t) : TileInk.at(c, t);
+          final ink = pill
+              ? TileInk.pill(c, t)
+              : card
+              ? TileInk.card(c, t)
+              : TileInk.at(c, t);
           return DecoratedBox(
             decoration: BoxDecoration(
               color: ink.ground,
@@ -121,6 +143,15 @@ class AppPickTile extends StatelessWidget {
               ),
               border: pill
                   ? Border.all(color: ink.edge, width: Hairlines.ring)
+                  : card
+                  ? Border.all(
+                      color: ink.edge,
+                      width: lerpDouble(
+                        const BorderSide().width,
+                        Hairlines.ring,
+                        t,
+                      )!,
+                    )
                   : Border.all(color: ink.edge),
             ),
             child: builder(context, ink),
