@@ -4,66 +4,60 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Where things stand
 
-- **Next to build: Sprint 16 · Multiple groups.** v2 starts here (Caleb, Dec 6). Nothing of v2 is built yet.
-  - Its entry is in `docs/plan/sprint-plan.md`, its boards are under Sprint 16 in `design/INDEX.md`, and its build notes are set 1 of `docs/plan/v2-screen-build-notes.md`.
-  - Its branch is cut from `dev`. Sprint 15's open steps, below, don't hold it up.
-  - It starts with the test people's cases in the local seed, from brand new to three busy groups, then the feature.
-  - Copied in on Dec 6 for all of v2: the plan for Sprints 16 to 25, 87 light boards, 71 dark boards and 9 motions, all approved by Caleb.
-  - The design system gained four things on Dec 6 (the tilt and confetti-turn angles, the display text style, Confetti). They are not in `design/tokens.json` yet: they are copied in with the regenerated theme at the start of Sprint 23.
-- **Built so far:**
-  - Bootstrap and Sprints 0 to 14.5 are merged to `main`, including PR 32 (the feed redirect, decision 22 of Sprint 14.5).
-  - **Sprint 15 · Release**, built Dec 6 on `sprint-15/release`. It isn't pushed and has no pull request yet. Built from the plan's entry, with two decisions from Caleb (Home's plans saved this sprint, `APP_STORE_ID` at build time):
-    - **No connection and Update required**, in `lib/features/system/`, with a launch gate that checks the connection, then the version (`app_config`'s `min_app_version_ios`/`_android`), then sign-in. Any failure of the version check lets the app through;
-    - **Home's saved plans**, in `lib/features/home/saved/`. Offline, Home shows the last plans it loaded under the offline banner, and the setup gate lets the person in on the saved group. The copy is dropped at sign-out, Delete account and leaving the group;
-    - **release drafts** in `docs/release/`: the store listing, privacy answers and Data safety, how reports are handled, and every step to App Review;
-    - **Delete account revokes Apple's token** through the new edge function `apple-revoke`, and **Welcome shows the terms line** (decisions 17 to 19, added after the release review);
-    - **local demo plans** for the screenshots, `scripts/store_screenshots/demo_plans.sql`, for the local stack only.
-
-    No migration. `docs/sprints/sprint-15.md` has decisions 1 to 16. The steps on real phones are in `docs/sprints/sprint-15-phone-steps.md`.
-- **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory. `/ics/*` redirects to the `ics` function (PR 32, merged).
-  - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
-  - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
-  - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 14.5, `ics` version 2 and `send-push` version 4. CAPTCHA (Turnstile) has been on since Dec 6. Sprint 15 adds nothing to push.
-- **Current sprint:** Sprint 15 · Release, built and checked, waiting on the store screenshots, Caleb's store and dashboard steps, and the phone steps. Its checks, Dec 6:
-  - **Flutter:** 5,121 passed, 25 skipped (the local-stack ones), 0 failed. The new Done-when file passes too. `flutter analyze` is clean;
-  - **Database:** 74 files, 3,080 tests, pass;
-  - **Checks:** `check_all.py` is clean and `selftest.py` is 85 of 85;
-  - **Dependencies:** none of the 194 locked pub packages has an advisory in OSV;
-  - **Reviews:**
-    - the full access audit found no must-fix;
-    - No connection and Update required had no must-fix;
-    - Home offline had two must-fixes: the group leak is fixed, and the banner's 2-second wait is decision 11.
-  - **Not yet:**
-    - the store screenshots (the simulator access prompt went unanswered; the build and the demo plans are ready);
-    - the push, the pull request and Caleb's merge;
-    - App Review.
-- **Sprints 6 to 14.5:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-15.md`. The one before is `docs/sprints/sprint-14.5.md`.
+- **Next to build: Sprint 17 · One-off events and guests.**
+  - Its entry is in `docs/plan/sprint-plan.md`, its boards are under Sprint 17 in `design/INDEX.md`, and its build notes are set 2 of `docs/plan/v2-screen-build-notes.md`.
+  - Its branch is `sprint-17/<topic>`, cut from `dev`.
+  - Decide first: **where a one-off's settings go.** The set 2 boards draw a fourth Settings tab inside a one-off, but there is no Settings tab in the app (Caleb, Dec 7; Sprint 16, decision 5). Ask Caleb before building it.
+- **Sprint 16 · Multiple groups**, built Dec 6 to 7, merged into `dev` (PR 46, Dec 8; all 12 CI checks passed). Waiting on Caleb's phone steps, then his "done" and the `sprint-16` tag.
+  - **What it built:**
+    - several groups per person, with the selector and Motion 18 on every switch;
+    - the bell across groups;
+    - Start or join another group, and invite links that add a group;
+    - 8-character codes;
+    - Mute in Manage group, and Your groups in the profile;
+    - Money and polls per group;
+    - one avatar colour per person out of fifteen, and one tint per group tile;
+    - the test people's cases.
+  - **The note:** `docs/sprints/sprint-16.md` has decisions 1 to 12. The phone steps are in `docs/sprints/sprint-16-phone-steps.md`.
+  - **Migrations:** `20261207053516_multiple_groups` and `20261207060311_private_group_mute`. They are on staging, applied by the merge, and not on live.
+- **Environments** (PR 45, Dec 7; `docs/RELEASES.md`):
+  - **Staging:** `staging-dev` (`mzmephyzwvhkipmqjeql`) follows `dev`. A merge into `dev` applies its migrations and functions there.
+  - **Live:** production (`jyjgugcyfsbuqwtfzuqo`) changes only with a release merged into `main`. Never `supabase db push` to either.
+  - **Tags:** made by GitHub workflows only.
+- **Version 1 (Sprints 0 to 15)** is on `main` (PRs 33 to 38). It is release 1.0.0 (`docs/releases/v1.0.0.md`), on its way to App Review for iPhone. Sprints 6 to 15 still wait on their phone steps. Marking each done is Caleb's.
+- **The domain is `roundsapp.net`** (Cloudflare). Cloudflare Pages serves `web/` from `main`.
+  - **Sign-in email** goes through Resend on `mail.roundsapp.net`.
+  - **Android is on hold** until after v2 (Caleb, Dec 6).
+  - **Pushes work** on Caleb's iPhone.
+  - **CAPTCHA** (Turnstile) has been on live since Dec 6.
+- **CI** (GitHub Actions) is running again. Subagents run only the tests for what they touch, and the full suite runs on the pull request.
+- **Last sprint note:** `docs/sprints/sprint-16.md`. The one before is `docs/sprints/sprint-15.md`.
 
 ## Next three tasks
 
-1. **Start Sprint 16 · Multiple groups** with `/sprint`, on a branch cut from `dev`. The test people's cases come first.
-2. **Sprint 15, still open:**
-   - **Finish Sprint 15's branch:**
-      - grant the simulator access, so the screenshots can be taken (six, light and dark, 6.9 inch, from the local demo plans);
-      - push `sprint-15/release` and open its pull request, for Caleb to merge.
-   - **Caleb's steps to App Review**, in order, from `docs/release/app-store-submission.md`:
-      - the App Store Connect record, whose Apple ID goes in `.env.live.json` as `APP_STORE_ID`;
-      - `HELP_EMAIL` and the date on `web/terms/` and `web/delete-account/`, plus the providers the terms page leaves out;
-      - a Sign in with Apple key, the four `apple-revoke` secrets and its deploy, so Delete account revokes Apple's token (Sprint 15, decision 17);
-      - the live Auth settings (Site URL, minimum length 8, leaked-password protection);
-      - the test people's password on live, or their accounts deleted;
-      - the release build, TestFlight, the store page and the reviewer's notes;
-      - the submission.
-3. **Phone steps on an iPhone:**
-   - Sprint 15's (`docs/sprints/sprint-15-phone-steps.md`): Update required from a raised minimum, No connection on a fresh install, offline Home with saved plans, and a stranger's account start to deletion;
-   - Sprint 14.5's still to run;
-   - the earlier sprints' still waiting.
+1. **Sprint 16's phone steps** on an iPhone against the local stack (`docs/sprints/sprint-16-phone-steps.md`).
+   - Start with `supabase db reset --local && scripts/seed_cases.sh`.
+   - Mute and pushes need a second phone or a friend.
+   - Then mark Sprint 16 done and run Actions → "Tag a sprint" → `16`.
+2. **Start Sprint 17 · One-off events and guests** with `/sprint 17`. First settle where a one-off's settings go. Then the migration: the guest table, the event-link table, `events` without a group, and one event-level access check, with its access tests and the test people's cases extended.
+3. **Version 1 to App Review** (`docs/release/app-store-submission.md`, `docs/releases/v1.0.0.md`):
+   - Build 1 from the tag on TestFlight;
+   - the store page and the reviewer's notes;
+   - the submission;
+   - then the earlier sprints' phone steps.
 
-   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing, Data safety, a closed test of 14 days and the production application).
+   **Held for later:** Android (its Firebase app ID, a phone, the Play listing, Data safety and a 14-day closed test).
 
 ## Open questions
+
+From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
+
+- **A one-off's settings** (Mute, Leave) for Sprint 17, now that there is no Settings tab. Manage-group style, from the one-off's own screen?
+- **Two people sharing an avatar colour** within a group is possible with fifteen colours picked from the account id. Is that fine, or should a group nudge clashes apart?
+- **The selected group's profile row and Your groups** share the crew icon. Keep, or give Your groups its own?
+- **`cases_test.sql` in CI:** add a step that resets, loads the cases and runs it?
+- **`/prune`:** the RD003 paths, `CrewRepository.myGroupId`, and the v1 money and poll functions once only v2 calls them.
+- **The phone steps say "local stack only".** Staging now has the migrations but not the cases. Seed the cases on staging too?
 
 From Sprint 15 (each is in `docs/sprints/sprint-15.md`):
 
@@ -232,6 +226,16 @@ Carried from Sprint 0:
 - **`/prune` candidates:** settled in Sprint 14. The `.gitkeep` files and the placeholder lines are removed. Every icon is used except the mail icon, which went too. `AppButton.disabledKeepsTone` is used again.
 
 ## Decisions not yet in the plan
+
+From Sprint 16:
+
+- **No Settings tab** (Caleb, Dec 7). Four tabs and the profile circle stay. Mute is in Manage group, and Your groups is a profile row whose groups open over it without switching. Every v2 board with a Settings tab is out of date on this.
+- **Birthday notifications** name the oldest group shared with the birthday person, and the push stops only when every shared group is muted (Caleb, Dec 6).
+- **One avatar colour per person** in every group, from the account id, out of fifteen (Caleb, Dec 7).
+- **Group tiles** are tinted by the group's place among your groups (lavender, sunny, mint, coral) everywhere.
+- **Every switch plays Motion 18,** and a switch that lands on a page slides it in after the tab.
+- **The v1 functions stay** beside the group-scoped overloads, so the App Store build keeps working when v2's migrations reach live.
+- **The test people's cases** load with `scripts/seed_cases.sh`, outside `seed.sql`.
 
 From Sprint 15:
 
@@ -499,6 +503,12 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. Every v2 board draws five tabs and no profile circle; set 2's one-off Settings tab needs a new home.
+- **V2 build notes, set 1:** Your groups opens a group's settings over the list, without switching; and every switch, wherever it starts, plays Motion 18.
+- **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab.
+- **Spec, data model:** `memberships.muted` (private to its owner), `notifications.group_id` (a birthday takes the oldest shared group), `my_groups()`, `set_group_muted`, and the per-group money and poll overloads.
+- **Design, Avatar README:** colours are picked from the account id, out of fifteen (already in the README since Dec 7). Group tiles rotate lavender, sunny-tint, mint-tint and coral-tint by place.
 
 - **Build notes, final pass (Sprint 15):**
   - the version check lets the app through when the server can't say;
