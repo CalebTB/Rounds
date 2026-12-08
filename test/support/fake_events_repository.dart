@@ -113,6 +113,9 @@ class FakeEventsRepository implements EventsRepository {
       <
         ({String groupId, EventDraft draft, String eventId, String? zoneName})
       >[];
+
+  /// The circle each create in [created] was for, in the same order.
+  final createdCircleIds = <String?>[];
   final updated = <({String eventId, EventDraft draft, String? zoneName})>[];
   final cancelled = <String>[];
   final answered =
@@ -147,6 +150,7 @@ class FakeEventsRepository implements EventsRepository {
     bool cancelled = false,
     String? timeZone,
     PhoneTimeZone? dayZone,
+    String? circleId,
   }) {
     id ??= 'event-${++_made}';
     final madeIn = dayZone ?? zone;
@@ -155,6 +159,7 @@ class FakeEventsRepository implements EventsRepository {
       Event(
         id: id,
         groupId: groupId,
+        circleId: circleId,
         creatorId: creatorId,
         title: title,
         note: note,
@@ -416,6 +421,7 @@ class FakeEventsRepository implements EventsRepository {
     stored.event = Event(
       id: was.id,
       groupId: was.groupId,
+      circleId: was.circleId,
       creatorId: was.creatorId,
       title: was.title,
       note: was.note,
@@ -526,7 +532,9 @@ class FakeEventsRepository implements EventsRepository {
     required PhoneTimeZone zone,
     String? zoneName,
     required String eventId,
+    String? circleId,
   }) async {
+    createdCircleIds.add(circleId);
     created.add((
       groupId: groupId,
       draft: draft,
@@ -563,6 +571,7 @@ class FakeEventsRepository implements EventsRepository {
       repeat: draft.repeat,
       timeZone: zoneName ?? 'UTC',
       dayZone: zone,
+      circleId: circleId,
     );
   }
 
@@ -591,6 +600,7 @@ class FakeEventsRepository implements EventsRepository {
     stored.event = Event(
       id: was.id,
       groupId: was.groupId,
+      circleId: was.circleId,
       creatorId: was.creatorId,
       title: draft.title,
       note: draft.note,
@@ -626,6 +636,7 @@ class FakeEventsRepository implements EventsRepository {
     stored.event = Event(
       id: was.id,
       groupId: was.groupId,
+      circleId: was.circleId,
       creatorId: was.creatorId,
       title: was.title,
       note: was.note,

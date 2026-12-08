@@ -36,6 +36,17 @@ Set before the builders start, so the schema, the app and the tests use the same
 - **Costs**: on a circle event, everyone in a split must be in the circle (`add_expense`, `update_expense`, `share_expense`). The money read functions stay as they are: they work on the caller's own shares, so someone taken out of a circle still sees and settles what they owe.
 - **Leaving or being removed from a group**, and deleting an account, take the person out of that group's circles. When the creator goes, the person in the circle longest (earliest `added_at`) becomes its creator. A circle left with nobody is marked deleted.
 
+### App
+
+- **`lib/features/circles/`** (written first, shared by both builders): `Circle` (`id`, `name`, `creatorId`, `memberIds` oldest first, `memberCount`, `isCreator`), `CircleFailure` / `CircleProblem`, `CirclesRepository` (`groupCircles`, `create`, `update`, `delete`), `SupabaseCirclesRepository`, and `circlesRepositoryProvider` and `groupCirclesProvider(groupId)` in `circles_providers.dart`.
+- **`Event.circleId`**: null for the whole group. Read from `events.circle_id`, kept in saved plans. `EventsRepository.create` takes `circleId`. A circle that's gone reads as `EventsProblem.notFound`.
+- **Routes:**
+  - `AppRoutes.crewCircle(circleId)`: a circle, pushed inside the Crew tab, back reads Crew.
+  - `AppRoutes.newCircle` and `AppRoutes.editCircle(circleId)`: full screen, outside the tabs, Cancel and the action, as Create event is.
+  - `AppRoutes.newEventFor(circleId)`: New event with the circle already picked, as `newEvent` with `?circle=`.
+- **Strings:** the crew side's keys start `circle`, the form side's `whosItFor`.
+- **Who builds what:** the Crew side (Circles on the Crew tab, a circle, New and Edit circle, deleting one) and the event side (Who's it for on New event, New event for a circle, the cost split cut to the circle) are built in parallel from this commit, then merged.
+
 ### Decisions (Caleb, Dec 7)
 
 1. When whoever started a circle leaves the group, the person in it the longest takes over editing it.
