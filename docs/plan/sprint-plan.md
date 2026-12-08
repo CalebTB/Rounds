@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 197, copied Dec 7, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 199, copied Dec 7, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -731,7 +731,7 @@ v2 is one release. Its order was set on Dec 6: first what lets more people in, t
 **Motions for v2, as of Dec 6.** Version 1's motions already cover sheets, pushes, tile picks, claiming, mark as paid, switches and toasts. Nine moments are new to v2, all approved by Caleb on Dec 6, and they are on the canvas's Motion page under "v2 moments":
 
 - Sprint 16: Motion 18 · Group switcher.
-- Sprint 17: Motion 28 · Make it a round.
+- Sprint 17: Motion 28 · Make it a round, and Motion 35 · The Secret Santa question, drawn Dec 7 and waiting on approval.
 - Sprint 19: Motion 29 · Make it a tradition.
 - Sprint 20: Motion 30 · The round passes.
 - Sprint 21: Motion 31 · Splitting the cost.
@@ -815,7 +815,7 @@ Host an event for people outside the group. Guests answer on the web with a name
 
 **Tables:** two new ones, named when they are built. One holds a guest on one event: name, answer, plus-ones, and their account once they have one. The other holds an event's invite link: its code, who made it, and when it was ended. `events` no longer needs a group.
 
-**Motions:** Motion 28 · Make it a round.
+**Motions:** Motion 28 · Make it a round, and Motion 35 · The Secret Santa question (drawn Dec 7).
 
 **Not yet:** making an event from the website (Sprint 18); the tradition half of Make it a round (Sprint 19); pay links on the guest's page (Sprint 21).
 

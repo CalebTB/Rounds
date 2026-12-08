@@ -1400,6 +1400,15 @@
    ]
   },
   {
+   "number": 18,
+   "title": "Group switcher",
+   "file": "design/motion/MotionGroupsV2.dc.html",
+   "sprints": [
+    16
+   ],
+   "note": "Redrawn on the approved group selector. It replaces the parked Motion 18, which is not built."
+  },
+  {
    "number": 19,
    "title": "Tile pick",
    "file": "design/motion/MotionTile.dc.html",
@@ -1467,15 +1476,6 @@
    "note": "Plays after a minute or more in the background. The board is drawn over the v2 Home, with the group selector and five tabs. Build onto today's Home."
   },
   {
-   "number": 18,
-   "title": "Group switcher",
-   "file": "design/motion/MotionGroupsV2.dc.html",
-   "sprints": [
-    16
-   ],
-   "note": "Redrawn on the approved group selector. It replaces the parked Motion 18, which is not built."
-  },
-  {
    "number": 27,
    "title": "The birthday card opens",
    "file": "design/motion/V2BdayCardMotion.dc.html",
@@ -1540,6 +1540,15 @@
     23
    ],
    "note": "Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23."
+  },
+  {
+   "number": 35,
+   "title": "The Secret Santa question",
+   "file": "design/motion/MotionSantaAsk.dc.html",
+   "sprints": [
+    17
+   ],
+   "note": "Drawn Dec 7. It goes with \"Event detail · Going, asked about Secret Santa\"."
   }
  ],
  "dark_only": [
