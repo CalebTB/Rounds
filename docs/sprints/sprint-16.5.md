@@ -44,6 +44,11 @@ Set before the builders start, so the schema, the app and the tests use the same
 
 ## Decisions made along the way
 
+1. **The spec's Data model gains two rows, and `events` gains `circle_id?`** (Caleb, Dec 8). Caleb added them to the copy in `docs/spec/` and to the source spec doc. The rows:
+
+   | `circles` | `id`, `group_id`, `name`, `creator_id`, `created_at`, `deleted_at?` | A smaller set of people inside one group (Sprint 16.5). Read only by the people in it. Its creator edits or deletes it; deleting sets `deleted_at` and keeps its events, still seen only by its people. When the creator leaves the group, the person in it longest becomes creator. |
+   | `circle_members` | `circle_id`, `user_id`, `added_at` | Who's in a circle; the creator always is. An event with `events.circle_id` set is seen only by these people, and its costs can only be split among them. Leaving the group removes the rows. |
+
 ## Names added or changed
 
 ## Known bugs and rough edges
