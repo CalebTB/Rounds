@@ -156,6 +156,15 @@ abstract final class AppRoutes {
   /// The part of [youGroupsOn] after Your profile.
   static const youGroupsSegment = 'groups';
 
+  /// One group's settings pushed over Your groups by its card, for any of
+  /// the person's groups, without switching to it (Caleb, Sprint 16), so
+  /// its back returns to Your groups.
+  static String youGroupManageOn(String tabRoot, String groupId) =>
+      '${youGroupsOn(tabRoot)}/$groupId';
+
+  /// The part of [youGroupManageOn] after Your groups.
+  static const youGroupManagePattern = ':groupId';
+
   /// Group settings pushed over Settings by the owner's "Open group
   /// settings" (Delete account), so its back returns to Settings.
   static String groupSettingsOverSettingsOn(String tabRoot) =>

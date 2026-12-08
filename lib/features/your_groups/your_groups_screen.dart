@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/navigation/app_routes.dart';
-import '../../core/navigation/group_landing.dart';
 import '../../core/navigation/tab_of_page.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
@@ -64,19 +63,14 @@ class YourGroupsScreen extends ConsumerWidget {
     );
   }
 
-  /// Selects [group], landing on its Group settings in [tabRoot]; when it
-  /// is selected already, opens its Group settings.
+  /// Opens [group]'s Group settings over this page, in [tabRoot], without
+  /// switching to it (Caleb, Sprint 16).
   static void _open(
     BuildContext context,
     WidgetRef ref,
     GroupSummary group,
     String tabRoot,
-  ) {
-    final settings = AppRoutes.groupSettingsOn(tabRoot);
-    if (!selectGroup(ref.read, group.groupId, landOn: settings)) {
-      context.go(settings);
-    }
-  }
+  ) => context.push(AppRoutes.youGroupManageOn(tabRoot, group.groupId));
 }
 
 class _YourGroupsList extends StatelessWidget {

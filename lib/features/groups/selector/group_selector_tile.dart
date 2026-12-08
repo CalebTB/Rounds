@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/card/group_initial.dart';
+import '../../../core/widgets/card/group_letter_tile.dart';
 
 /// A group's letter in the group selector: the pill's `chip-md` circle in
 /// `caption-strong` ([GroupSelectorTile.pill]) or a menu row's `avatar-sm`
@@ -41,11 +42,11 @@ class GroupSelectorTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final (ground, ink) = switch (place % 4) {
-      0 => (c.lavender, c.text),
-      1 => (c.sunnyTint, c.sunnyInk),
-      2 => (c.mintTint, c.mintInk),
-      _ => (c.coralTint, c.coralInk),
+    final (ground, ink) = switch (GroupTileTint.forIndex(place)) {
+      GroupTileTint.lavender => (c.lavender, c.text),
+      GroupTileTint.sunny => (c.sunnyTint, c.sunnyInk),
+      GroupTileTint.mint => (c.mintTint, c.mintInk),
+      GroupTileTint.coral => (c.coralTint, c.coralInk),
     };
     return ExcludeSemantics(
       child: SizedBox.fromSize(

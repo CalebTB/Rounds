@@ -36,7 +36,11 @@ class InviteLinkMember extends ConsumerWidget {
     final name = group?.name ?? groupName;
     return InviteLinkFrame(
       middle: InviteLinkOutcome(
-        picture: GroupMark(name: name, photoPath: group?.photoPath),
+        picture: GroupMark(
+          name: name,
+          photoPath: group?.photoPath,
+          groupId: groupId,
+        ),
         title: strings.invitePreviewMemberTitle(name),
         message: strings.invitePreviewMemberMessage,
         actions: [

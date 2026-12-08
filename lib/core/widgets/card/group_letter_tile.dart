@@ -7,12 +7,14 @@ import 'group_initial.dart';
 /// MvpHomeNew), [md] on a row of Your groups (V2YouGroups).
 enum GroupTileSize { md, lg }
 
-/// The ground a group's letter tile sits on. Your groups (V2YouGroups)
-/// takes them in turn, so groups side by side tell apart.
+/// The ground a group's letter tile sits on, taken in turn by the group's
+/// place among the person's groups (V2SelectorOpen, V2YouGroups), so
+/// groups side by side tell apart and a group looks the same everywhere.
 enum GroupTileTint {
   lavender,
   sunny,
-  mint;
+  mint,
+  coral;
 
   /// The tint for the group at [index] in a list, in turn.
   static GroupTileTint forIndex(int index) => values[index % values.length];
@@ -48,6 +50,7 @@ class GroupLetterTile extends StatelessWidget {
       GroupTileTint.lavender => (c.lavender, c.text),
       GroupTileTint.sunny => (c.sunnyTint, c.sunnyInk),
       GroupTileTint.mint => (c.mintTint, c.mintInk),
+      GroupTileTint.coral => (c.coralTint, c.coralInk),
     };
     final (side, radius, style) = switch (size) {
       GroupTileSize.lg => (

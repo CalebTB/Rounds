@@ -175,6 +175,18 @@ GoRoute _youPage() => GoRoute(
       path: AppRoutes.youGroupsSegment,
       pageBuilder: (context, state) =>
           pushPage(state, const YourGroupsScreen()),
+      routes: [
+        GoRoute(
+          path: AppRoutes.youGroupManagePattern,
+          pageBuilder: (context, state) => pushPage(
+            state,
+            ManageScreen(
+              back: (s) => s.yourGroupsTitle,
+              groupId: state.pathParameters['groupId'],
+            ),
+          ),
+        ),
+      ],
     ),
     GoRoute(
       path: AppRoutes.settingsSegment,

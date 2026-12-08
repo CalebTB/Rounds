@@ -123,8 +123,8 @@ void main() {
       );
     });
 
-    testWidgets('tapping another group switches to it and lands on its '
-        'Group settings', (tester) async {
+    testWidgets('tapping another group opens its Group settings over Your '
+        'groups, without switching to it (Caleb, Sprint 16)', (tester) async {
       final world = TwoGroups();
       await world.pump(tester);
       await goTo(tester, yourGroupsOnHome);
@@ -132,14 +132,22 @@ void main() {
       await tapAndSettle(tester, card('Climbers'));
 
       final container = containerOf(tester);
-      expect(container.read(currentGroupIdProvider), world.climbers);
-      expect(routerPath(tester), AppRoutes.groupSettingsOn(AppRoutes.home));
+      expect(container.read(currentGroupIdProvider), world.usuals);
+      expect(
+        routerPath(tester),
+        AppRoutes.youGroupManageOn(AppRoutes.home, world.climbers),
+      );
       expect(onManage(find.text('Climbers')), findsWidgets);
+
+      // Back returns to Your groups, still in The Usuals.
+      routerOf(tester).pop();
+      await tester.pumpAndSettle();
+      expect(routerPath(tester), yourGroupsOnHome);
+      expect(container.read(currentGroupIdProvider), world.usuals);
     });
 
-    testWidgets('tapping the selected group opens its Group settings', (
-      tester,
-    ) async {
+    testWidgets('tapping the selected group opens its Group settings the '
+        'same way', (tester) async {
       final world = TwoGroups();
       await world.pump(tester);
       await goTo(tester, yourGroupsOnHome);
@@ -147,7 +155,10 @@ void main() {
       await tapAndSettle(tester, card('The Usuals'));
 
       expect(containerOf(tester).read(currentGroupIdProvider), world.usuals);
-      expect(routerPath(tester), AppRoutes.groupSettingsOn(AppRoutes.home));
+      expect(
+        routerPath(tester),
+        AppRoutes.youGroupManageOn(AppRoutes.home, world.usuals),
+      );
     });
 
     testWidgets('opens over Your profile in every tab', (tester) async {
@@ -238,6 +249,25 @@ void main() {
 
     expect(container.read(currentGroupIdProvider), world.usuals);
     expect(routerPath(tester), AppRoutes.home);
+    expect(world.crew.groupsOf(sam.id), [world.usuals]);
+  });
+
+  testWidgets('leaving another group from Your groups goes back to the list '
+      'and keeps the group you are in', (tester) async {
+    final world = TwoGroups();
+    await world.pump(tester);
+    final container = containerOf(tester);
+    await goTo(tester, yourGroupsOnHome);
+    await tapAndSettle(tester, card('Climbers'));
+
+    await tapAndSettle(tester, onManage(find.byType(ManageLeaveRow)));
+    await tapAndSettle(
+      tester,
+      find.widgetWithText(AppButton, strings.manageLeave).first,
+    );
+
+    expect(container.read(currentGroupIdProvider), world.usuals);
+    expect(routerPath(tester), yourGroupsOnHome);
     expect(world.crew.groupsOf(sam.id), [world.usuals]);
   });
 }

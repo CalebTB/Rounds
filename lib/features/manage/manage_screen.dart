@@ -27,17 +27,34 @@ import 'manage_skeleton.dart';
 /// (Motion 13). After a change it is read again, so a transfer turns the
 /// owner's rows into a member's.
 class ManageScreen extends ConsumerWidget {
-  const ManageScreen({super.key, this.back = _crew});
+  const ManageScreen({super.key, this.back = _crew, this.groupId});
 
   /// What the back button reads: the page under this one.
   final String Function(AppLocalizations strings) back;
+
+  /// The group to show: one of the person's groups, opened from Your
+  /// groups without switching to it. Null for the selected group.
+  final String? groupId;
 
   static String _crew(AppLocalizations strings) => strings.tabCrew;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
-    final groupId = ref.watch(currentGroupIdProvider);
+    final shown = this.groupId;
+    final groupId = shown ?? ref.watch(currentGroupIdProvider);
+    if (shown != null) {
+      // Left from here, or removed: back to the page under, as nothing
+      // switches away from a group that isn't the selected one.
+      ref.listen(setupGateProvider.select((s) => s.value?.groupIds), (
+        before,
+        now,
+      ) {
+        if (now != null && !now.contains(shown) && context.canPop()) {
+          context.pop();
+        }
+      });
+    }
     return AppScreen(
       topBar: AppTopBar.pushed(
         parentTitle: back(strings),
