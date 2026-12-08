@@ -4,11 +4,11 @@ The planning docs live on claude.ai. The files here are copies, so Claude Code c
 
 | File | Source doc | Revision | Copied |
 | --- | --- | --- | --- |
-| `docs/plan/sprint-plan.md` | Rounds Sprint Plan | 202 | Dec 7, 2026 |
+| `docs/plan/sprint-plan.md` | Rounds Sprint Plan | 204 | Dec 7, 2026 |
 | `docs/plan/screen-build-notes.md` | Rounds MVP Screen Plan | 162 | Dec 6, 2026 |
 | `docs/plan/v2-screen-build-notes.md` | Rounds V2 Screen Plan | 157 | Dec 6, 2026 |
 | `docs/spec/v1-feature-spec.md` | Friends App — v1 Feature Spec | 46 | Dec 6, 2026 |
-| `design/` | Rounds design system and the design canvas (pages MVP, MVP · Dark, Motion, V2 and V2 · Dark) | canvas version 1796707780-6fe8 | Dec 7, 2026 |
+| `design/` | Rounds design system and the design canvas (pages MVP, MVP · Dark, Motion, V2 and V2 · Dark) | canvas version 1796708089-a645 | Dec 7, 2026 |
 
 ## When they disagree
 
