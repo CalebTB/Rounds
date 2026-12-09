@@ -25,7 +25,7 @@ class BringList {
   /// The list as read from the server, put in the tiles' order.
   factory BringList.sorted({
     required String eventId,
-    required String groupId,
+    required String? groupId,
     required String hostId,
     required String personId,
     required Iterable<Slot> slots,
@@ -53,8 +53,9 @@ class BringList {
 
   final String eventId;
 
-  /// The event's group: whose faces the tiles show (`crewGroupProvider`).
-  final String groupId;
+  /// The event's group: whose faces the tiles show (`crewGroupProvider`);
+  /// null for a one-off, whose people show (`eventCrewOf`, Sprint 17).
+  final String? groupId;
 
   /// The event's host, who can remove anything.
   final String hostId;

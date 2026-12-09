@@ -7048,6 +7048,66 @@
       }
     }
   },
+  "pushGuestGoingTitle": "{title}",
+  "@pushGuestGoingTitle": {
+    "description": "Push, a web guest answered going on the host's event (guest_answered, answer going): the push's title, the event's title. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night at mine"
+      }
+    }
+  },
+  "pushGuestGoingBody": "{name} is going.",
+  "@pushGuestGoingBody": {
+    "description": "Push, a web guest answered going (guest_answered): the name the guest typed on the web page, as they typed it. A new answer or a change both send it. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pat"
+      }
+    }
+  },
+  "pushGuestMaybeTitle": "{title}",
+  "@pushGuestMaybeTitle": {
+    "description": "Push, a web guest answered maybe on the host's event (guest_answered, answer maybe): the push's title, the event's title. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night at mine"
+      }
+    }
+  },
+  "pushGuestMaybeBody": "{name} might come.",
+  "@pushGuestMaybeBody": {
+    "description": "Push, a web guest answered maybe (guest_answered): the name the guest typed on the web page, as they typed it. A new answer or a change both send it. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pat"
+      }
+    }
+  },
+  "pushGuestCantGoTitle": "{title}",
+  "@pushGuestCantGoTitle": {
+    "description": "Push, a web guest answered no on the host's event (guest_answered, answer no): the push's title, the event's title. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night at mine"
+      }
+    }
+  },
+  "pushGuestCantGoBody": "{name} can't make it.",
+  "@pushGuestCantGoBody": {
+    "description": "Push, a web guest answered no (guest_answered): the name the guest typed on the web page, as they typed it. A new answer or a change both send it. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pat"
+      }
+    }
+  },
   "pushSlotRemovedTitle": "{title}",
   "@pushSlotRemovedTitle": {
     "description": "Push, the host took a thing you claimed off the bring list (slot_removed): the push's title, the event's title. Sent only to the friend whose claim it was. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 12.",
@@ -8413,5 +8473,211 @@
   "circleProblemDeleteUnreachable": "Couldn’t delete the circle. Check your connection and try again.",
   "@circleProblemDeleteUnreachable": {
     "description": "Edit circle: a problem toast when deleting didn't reach the server. Sprint 16.5."
+  },
+  "whosItForGroupAndGuests": "{groupName} + guests",
+  "@whosItForGroupAndGuests": {
+    "description": "Who's it for: the group plus guests, named (V2CreateWhoSheet), on the sheet's row, New event's field and the event page's host line (V2EventGuests). Sprint 17.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "whosItForGroupAndGuestsLine": "The group, plus anyone you send the link to. Guests see this event and nothing else.",
+  "@whosItForGroupAndGuestsLine": {
+    "description": "Who's it for sheet: the line under the group plus guests (V2CreateWhoSheet). Sprint 17."
+  },
+  "whosItForGuestList": "Just a guest list",
+  "@whosItForGuestList": {
+    "description": "Who's it for: a one-off with no group (V2CreateWhoSheet, V2CreateOneOff). Sprint 17."
+  },
+  "whosItForGuestListLine": "A one-off with no group. Only people with the link are invited.",
+  "@whosItForGuestListLine": {
+    "description": "Who's it for sheet: the line under Just a guest list (V2CreateWhoSheet). Sprint 17."
+  },
+  "eventFormCreateAndShare": "Create and share the link",
+  "@eventFormCreateAndShare": {
+    "description": "New event with Just a guest list: the main button (V2CreateOneOff). Sprint 17."
+  },
+  "oneOffShareMessage": "You’re invited to {title}. Answer here: {link}",
+  "@oneOffShareMessage": {
+    "description": "The text the share sheet opens with after a one-off is made. No board words it. Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Sam’s 30th"
+      },
+      "link": {
+        "type": "String",
+        "example": "https://roundsapp.net/e/ABCD2345"
+      }
+    }
+  },
+  "eventHostLineWithGuests": "{hosting} · {guests}",
+  "@eventHostLineWithGuests": {
+    "description": "Event page: the host line of a group event with guests, \"Hosted by Jordan · The Usuals + guests\" (V2EventGuests). Sprint 17.",
+    "placeholders": {
+      "hosting": {
+        "type": "String",
+        "example": "Hosted by Jordan"
+      },
+      "guests": {
+        "type": "String",
+        "example": "The Usuals + guests"
+      }
+    }
+  },
+  "groupSelectorOneOffs": "One-offs",
+  "@groupSelectorOneOffs": {
+    "description": "Group selector menu: the heading over the one-offs (V2SelectorOpen). Sprint 17."
+  },
+  "groupSelectorOneOffHosting": "{day} · You’re hosting",
+  "@groupSelectorOneOffHosting": {
+    "description": "Group selector menu: a one-off's line when you host it (V2SelectorOpen). Sprint 17.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Sat, Dec 19"
+      }
+    }
+  },
+  "groupSelectorOneOffHostingNoDay": "You’re hosting",
+  "@groupSelectorOneOffHostingNoDay": {
+    "description": "Group selector menu: a one-off's line when you host it and it has no day yet. Sprint 17."
+  },
+  "groupSelectorOneOffOver": "Over · {day}",
+  "@groupSelectorOneOffOver": {
+    "description": "Group selector menu: the line of a one-off that's over (V2SelectorOpen). Sprint 17.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Sat, Nov 14"
+      }
+    }
+  },
+  "groupSelectorOneOffOverNoDay": "Over",
+  "@groupSelectorOneOffOverNoDay": {
+    "description": "Group selector menu: the line of a one-off that's over with no day. Sprint 17."
+  },
+  "groupSelectorOneOffNoDay": "Day not set yet",
+  "@groupSelectorOneOffNoDay": {
+    "description": "Group selector menu: a one-off's line with no day yet. Sprint 17."
+  },
+  "oneOffTabEvent": "Event",
+  "@oneOffTabEvent": {
+    "description": "A one-off's tab bar: the Event tab (V2OneOffInside). Sprint 17."
+  },
+  "oneOffTabGuests": "Guests",
+  "@oneOffTabGuests": {
+    "description": "A one-off's tab bar: the Guests tab (V2OneOffInside). Sprint 17."
+  },
+  "oneOffTabSettings": "Settings",
+  "@oneOffTabSettings": {
+    "description": "A one-off's tab bar: the Settings tab (V2OneOffInside). Sprint 17."
+  },
+  "oneOffGuestsTitle": "Guests",
+  "@oneOffGuestsTitle": {
+    "description": "A one-off's Guests tab: its title (V2OneOffGuests). Sprint 17."
+  },
+  "oneOffGuestsLoadFailedTitle": "Couldn’t load the guests",
+  "@oneOffGuestsLoadFailedTitle": {
+    "description": "A one-off's Guests tab: the error state's title. Sprint 17."
+  },
+  "oneOffGuestsLoadFailedMessage": "Check your connection and try again.",
+  "@oneOffGuestsLoadFailedMessage": {
+    "description": "A one-off's Guests tab: the error state's line. Sprint 17."
+  },
+  "oneOffCostsNone": "Nothing to split yet",
+  "@oneOffCostsNone": {
+    "description": "A one-off's Event tab: the Costs card's line with no cost yet (V2OneOffInside). Sprint 17."
+  },
+  "oneOffMoneyTitle": "Money",
+  "@oneOffMoneyTitle": {
+    "description": "A one-off's Money tab: its title while the tab is still to come. Sprint 17."
+  },
+  "oneOffSettingsTitle": "Settings",
+  "@oneOffSettingsTitle": {
+    "description": "A one-off's Settings tab: its title (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffSettingsThis": "This one-off",
+  "@oneOffSettingsThis": {
+    "description": "A one-off's Settings tab: the heading over the one-off's rows (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffSettingsLine": "{hosting} · {day}",
+  "@oneOffSettingsLine": {
+    "description": "A one-off's Settings tab: the line under its name, \"Hosted by Maya · Sat, Dec 5\" (V2OneOffSettings). Sprint 17.",
+    "placeholders": {
+      "hosting": {
+        "type": "String",
+        "example": "Hosted by Maya"
+      },
+      "day": {
+        "type": "String",
+        "example": "Sat, Dec 5"
+      }
+    }
+  },
+  "oneOffMuteTitle": "Mute this one-off",
+  "@oneOffMuteTitle": {
+    "description": "A one-off's Settings tab: the mute switch (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffMuteDetail": "No pushes about it. It still shows in the bell.",
+  "@oneOffMuteDetail": {
+    "description": "A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffMuteFailed": "Couldn’t change Mute. Check your connection and try again.",
+  "@oneOffMuteFailed": {
+    "description": "A one-off's Settings tab: the problem toast when Mute didn't save; the switch has gone back. Sprint 17."
+  },
+  "oneOffLeave": "Leave this one-off",
+  "@oneOffLeave": {
+    "description": "A one-off's Settings tab: the leave row (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffLeaveAskTitle": "Leave {title}?",
+  "@oneOffLeaveAskTitle": {
+    "description": "Leave this one-off's confirm sheet: its title. Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Maya’s housewarming"
+      }
+    }
+  },
+  "oneOffLeaveAskGuest": "It leaves your list, and you won’t hear about it again.",
+  "@oneOffLeaveAskGuest": {
+    "description": "Leave this one-off's confirm sheet, for a guest. No board words it. Sprint 17."
+  },
+  "oneOffLeaveAskHost": "It’s over, so it leaves your list for good.",
+  "@oneOffLeaveAskHost": {
+    "description": "Leave this one-off's confirm sheet, for its host once it's over. No board words it. Sprint 17."
+  },
+  "oneOffLeaveConfirm": "Leave",
+  "@oneOffLeaveConfirm": {
+    "description": "Leave this one-off's confirm sheet: the danger button. Sprint 17."
+  },
+  "oneOffLeaveFailed": "Couldn’t leave. Check your connection and try again.",
+  "@oneOffLeaveFailed": {
+    "description": "A one-off's Settings tab: the problem toast when leaving didn't go through. Sprint 17."
+  },
+  "oneOffSettingsYou": "You",
+  "@oneOffSettingsYou": {
+    "description": "A one-off's Settings tab: the heading over your rows (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffSettingsProfile": "Profile and pay links",
+  "@oneOffSettingsProfile": {
+    "description": "A one-off's Settings tab: the row to Your profile (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffSettingsGroups": "Your groups",
+  "@oneOffSettingsGroups": {
+    "description": "A one-off's Settings tab: the row to Your groups (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffSettingsAccount": "Notifications and account",
+  "@oneOffSettingsAccount": {
+    "description": "A one-off's Settings tab: the row to Settings (V2OneOffSettings). Sprint 17."
+  },
+  "oneOffSettingsAccountDetail": "Reminders, calendar feed, sign out",
+  "@oneOffSettingsAccountDetail": {
+    "description": "A one-off's Settings tab: the line under Notifications and account (V2OneOffSettings). Sprint 17."
   }
 }

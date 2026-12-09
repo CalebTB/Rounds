@@ -6,7 +6,6 @@ import '../../../core/config/limits_providers.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../crew/crew_providers.dart';
 import '../../event/event_tab.dart';
 import '../../events/events_providers.dart';
 import '../data/bring_failure.dart';
@@ -16,6 +15,8 @@ import '../widgets/bring_faces.dart';
 import 'bring_actions.dart';
 import 'bring_page.dart';
 import 'bring_skeleton.dart';
+import '../../one_offs/event_crew.dart';
+import '../../../core/setup/setup_gate.dart';
 
 /// An event's bring list, pushed inside the tab its event page is in,
 /// keeping the tab bar; back names the event (MvpBring). What it shows is
@@ -39,7 +40,11 @@ class BringScreen extends ConsumerWidget {
     final list = ref.watch(shownBringListProvider(eventId));
     final title = ref.watch(eventDetailProvider(eventId)).value?.event.title;
     final groupId = list.value?.groupId;
-    final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    final oneOffId = ref.watch(currentOneOffIdProvider);
+    final crewOf = list.value == null
+        ? null
+        : eventCrewOf(eventId: eventId, groupId: groupId, oneOffId: oneOffId);
+    final crew = crewOf == null ? null : ref.watch(crewOf);
     final limits = ref.watch(bringLimitsProvider).value;
 
     final listFailed = list.hasError && !list.hasValue;
@@ -92,8 +97,13 @@ class BringScreen extends ConsumerWidget {
         // Whatever isn't here yet: what failed, or what ran too long.
         onRetry: () {
           if (!list.hasValue) ref.invalidate(bringListProvider(eventId));
-          if (groupId != null && !(crew?.hasValue ?? false)) {
-            ref.invalidate(crewGroupProvider(groupId));
+          if (crewOf != null && !(crew?.hasValue ?? false)) {
+            retryEventCrew(
+              ref,
+              eventId: eventId,
+              groupId: groupId,
+              oneOffId: oneOffId,
+            );
           }
         },
       ),

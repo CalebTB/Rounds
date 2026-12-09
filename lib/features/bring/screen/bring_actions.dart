@@ -5,11 +5,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../crew/crew_providers.dart';
 import '../data/bring_failure.dart';
 import '../state/bring_controller.dart';
 import '../widgets/bring_faces.dart';
 import 'bring_problem_toast.dart';
+import '../../one_offs/event_crew.dart';
+import '../../../core/setup/setup_gate.dart';
 
 /// What the bring list's taps do: each change goes through the list's
 /// controller, which shows it at once, and when it didn't happen a toast
@@ -79,7 +80,12 @@ class BringActions {
         .where((slot) => slot.id == slotId)
         .firstOrNull
         ?.claimedBy;
-    final crew = _container.read(crewGroupProvider(list.groupId)).value;
+    final crewOf = eventCrewOf(
+      eventId: eventId,
+      groupId: list.groupId,
+      oneOffId: _container.read(currentOneOffIdProvider),
+    );
+    final crew = crewOf == null ? null : _container.read(crewOf).value;
     if (claimer == null || crew == null) return null;
     return BringFaces(crew).nameOf(claimer);
   }

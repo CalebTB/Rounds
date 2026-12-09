@@ -6341,6 +6341,42 @@ abstract class AppLocalizations {
   /// **'You owe {name} {amount}. Pay them back when you can.'**
   String pushBalanceNudgeBody(String name, String amount);
 
+  /// Push, a web guest answered going on the host's event (guest_answered, answer going): the push's title, the event's title. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushGuestGoingTitle(String title);
+
+  /// Push, a web guest answered going (guest_answered): the name the guest typed on the web page, as they typed it. A new answer or a change both send it. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is going.'**
+  String pushGuestGoingBody(String name);
+
+  /// Push, a web guest answered maybe on the host's event (guest_answered, answer maybe): the push's title, the event's title. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushGuestMaybeTitle(String title);
+
+  /// Push, a web guest answered maybe (guest_answered): the name the guest typed on the web page, as they typed it. A new answer or a change both send it. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} might come.'**
+  String pushGuestMaybeBody(String name);
+
+  /// Push, a web guest answered no on the host's event (guest_answered, answer no): the push's title, the event's title. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushGuestCantGoTitle(String title);
+
+  /// Push, a web guest answered no (guest_answered): the name the guest typed on the web page, as they typed it. A new answer or a change both send it. Sent only to the host. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can\'t make it.'**
+  String pushGuestCantGoBody(String name);
+
   /// Push, the host took a thing you claimed off the bring list (slot_removed): the push's title, the event's title. Sent only to the friend whose claim it was. No board draws it. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Sprint 12.
   ///
   /// In en, this message translates to:
@@ -7786,6 +7822,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t delete the circle. Check your connection and try again.'**
   String get circleProblemDeleteUnreachable;
+
+  /// Who's it for: the group plus guests, named (V2CreateWhoSheet), on the sheet's row, New event's field and the event page's host line (V2EventGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{groupName} + guests'**
+  String whosItForGroupAndGuests(String groupName);
+
+  /// Who's it for sheet: the line under the group plus guests (V2CreateWhoSheet). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'The group, plus anyone you send the link to. Guests see this event and nothing else.'**
+  String get whosItForGroupAndGuestsLine;
+
+  /// Who's it for: a one-off with no group (V2CreateWhoSheet, V2CreateOneOff). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Just a guest list'**
+  String get whosItForGuestList;
+
+  /// Who's it for sheet: the line under Just a guest list (V2CreateWhoSheet). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-off with no group. Only people with the link are invited.'**
+  String get whosItForGuestListLine;
+
+  /// New event with Just a guest list: the main button (V2CreateOneOff). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Create and share the link'**
+  String get eventFormCreateAndShare;
+
+  /// The text the share sheet opens with after a one-off is made. No board words it. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re invited to {title}. Answer here: {link}'**
+  String oneOffShareMessage(String title, String link);
+
+  /// Event page: the host line of a group event with guests, "Hosted by Jordan · The Usuals + guests" (V2EventGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosting} · {guests}'**
+  String eventHostLineWithGuests(String hosting, String guests);
+
+  /// Group selector menu: the heading over the one-offs (V2SelectorOpen). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'One-offs'**
+  String get groupSelectorOneOffs;
+
+  /// Group selector menu: a one-off's line when you host it (V2SelectorOpen). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · You’re hosting'**
+  String groupSelectorOneOffHosting(String day);
+
+  /// Group selector menu: a one-off's line when you host it and it has no day yet. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re hosting'**
+  String get groupSelectorOneOffHostingNoDay;
+
+  /// Group selector menu: the line of a one-off that's over (V2SelectorOpen). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Over · {day}'**
+  String groupSelectorOneOffOver(String day);
+
+  /// Group selector menu: the line of a one-off that's over with no day. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Over'**
+  String get groupSelectorOneOffOverNoDay;
+
+  /// Group selector menu: a one-off's line with no day yet. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Day not set yet'**
+  String get groupSelectorOneOffNoDay;
+
+  /// A one-off's tab bar: the Event tab (V2OneOffInside). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get oneOffTabEvent;
+
+  /// A one-off's tab bar: the Guests tab (V2OneOffInside). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get oneOffTabGuests;
+
+  /// A one-off's tab bar: the Settings tab (V2OneOffInside). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get oneOffTabSettings;
+
+  /// A one-off's Guests tab: its title (V2OneOffGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get oneOffGuestsTitle;
+
+  /// A one-off's Guests tab: the error state's title. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the guests'**
+  String get oneOffGuestsLoadFailedTitle;
+
+  /// A one-off's Guests tab: the error state's line. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get oneOffGuestsLoadFailedMessage;
+
+  /// A one-off's Event tab: the Costs card's line with no cost yet (V2OneOffInside). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to split yet'**
+  String get oneOffCostsNone;
+
+  /// A one-off's Money tab: its title while the tab is still to come. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get oneOffMoneyTitle;
+
+  /// A one-off's Settings tab: its title (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get oneOffSettingsTitle;
+
+  /// A one-off's Settings tab: the heading over the one-off's rows (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'This one-off'**
+  String get oneOffSettingsThis;
+
+  /// A one-off's Settings tab: the line under its name, "Hosted by Maya · Sat, Dec 5" (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosting} · {day}'**
+  String oneOffSettingsLine(String hosting, String day);
+
+  /// A one-off's Settings tab: the mute switch (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute this one-off'**
+  String get oneOffMuteTitle;
+
+  /// A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'No pushes about it. It still shows in the bell.'**
+  String get oneOffMuteDetail;
+
+  /// A one-off's Settings tab: the problem toast when Mute didn't save; the switch has gone back. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change Mute. Check your connection and try again.'**
+  String get oneOffMuteFailed;
+
+  /// A one-off's Settings tab: the leave row (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this one-off'**
+  String get oneOffLeave;
+
+  /// Leave this one-off's confirm sheet: its title. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {title}?'**
+  String oneOffLeaveAskTitle(String title);
+
+  /// Leave this one-off's confirm sheet, for a guest. No board words it. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'It leaves your list, and you won’t hear about it again.'**
+  String get oneOffLeaveAskGuest;
+
+  /// Leave this one-off's confirm sheet, for its host once it's over. No board words it. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s over, so it leaves your list for good.'**
+  String get oneOffLeaveAskHost;
+
+  /// Leave this one-off's confirm sheet: the danger button. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get oneOffLeaveConfirm;
+
+  /// A one-off's Settings tab: the problem toast when leaving didn't go through. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t leave. Check your connection and try again.'**
+  String get oneOffLeaveFailed;
+
+  /// A one-off's Settings tab: the heading over your rows (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get oneOffSettingsYou;
+
+  /// A one-off's Settings tab: the row to Your profile (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile and pay links'**
+  String get oneOffSettingsProfile;
+
+  /// A one-off's Settings tab: the row to Your groups (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get oneOffSettingsGroups;
+
+  /// A one-off's Settings tab: the row to Settings (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications and account'**
+  String get oneOffSettingsAccount;
+
+  /// A one-off's Settings tab: the line under Notifications and account (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders, calendar feed, sign out'**
+  String get oneOffSettingsAccountDetail;
 }
 
 class _AppLocalizationsDelegate

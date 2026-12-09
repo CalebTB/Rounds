@@ -15,9 +15,18 @@ import 'manage_working.dart';
 /// lays out a row with an icon tile. While the leave is on its way, the
 /// loader sits at its end and a tap does nothing (Caleb, Dec 1).
 class ManageLeaveRow extends StatelessWidget {
-  const ManageLeaveRow({super.key, required this.onTap, this.leaving = false});
+  const ManageLeaveRow({
+    super.key,
+    required this.onTap,
+    this.leaving = false,
+    this.label,
+  });
 
   final VoidCallback onTap;
+
+  /// Its words in place of "Leave group": a one-off's "Leave this one-off"
+  /// (V2OneOffSettings, Sprint 17).
+  final String? label;
 
   /// Whether the leave is on its way.
   final bool leaving;
@@ -42,7 +51,7 @@ class ManageLeaveRow extends StatelessWidget {
                 ManageRowIcon(AppIcons.leave, ink: c.danger),
                 Expanded(
                   child: Text(
-                    AppLocalizations.of(context).manageLeave,
+                    label ?? AppLocalizations.of(context).manageLeave,
                     style: AppTextStyles.body.copyWith(color: c.danger),
                   ),
                 ),

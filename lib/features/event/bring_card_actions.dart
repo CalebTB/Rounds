@@ -5,7 +5,9 @@ import '../../l10n/generated/app_localizations.dart';
 import '../bring/data/bring_failure.dart';
 import '../bring/state/bring_controller.dart';
 import '../bring/widgets/bring_faces.dart';
-import '../crew/crew_providers.dart';
+import '../../core/setup/setup_gate.dart';
+import '../crew/crew_group.dart';
+import '../one_offs/event_crew.dart';
 
 /// Claim and Undo from the event page's Bring list card, in place: the
 /// tile changes at once and saves behind (`BringController`). When it
@@ -55,9 +57,7 @@ class BringCardActions {
   /// Who claimed [slotId] first, from the list as read again.
   String _takenBy(String slotId) {
     final list = container.read(shownBringListProvider(eventId)).value;
-    final crew = list == null
-        ? null
-        : container.read(crewGroupProvider(list.groupId)).value;
+    final crew = list == null ? null : _crewOf(list.groupId);
     final claimer = list?.slots
         .where((slot) => slot.id == slotId)
         .firstOrNull
@@ -68,5 +68,15 @@ class BringCardActions {
     return name == null
         ? strings.bringTakenBySomeone
         : strings.bringTakenBy(name);
+  }
+
+  /// The crew whose names the list's claimers are read from.
+  CrewGroup? _crewOf(String? groupId) {
+    final crewOf = eventCrewOf(
+      eventId: eventId,
+      groupId: groupId,
+      oneOffId: container.read(currentOneOffIdProvider),
+    );
+    return crewOf == null ? null : container.read(crewOf).value;
   }
 }

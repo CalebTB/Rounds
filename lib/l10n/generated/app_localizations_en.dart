@@ -4518,6 +4518,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushGuestGoingTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushGuestGoingBody(String name) {
+    return '$name is going.';
+  }
+
+  @override
+  String pushGuestMaybeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushGuestMaybeBody(String name) {
+    return '$name might come.';
+  }
+
+  @override
+  String pushGuestCantGoTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushGuestCantGoBody(String name) {
+    return '$name can\'t make it.';
+  }
+
+  @override
   String pushSlotRemovedTitle(String title) {
     return '$title';
   }
@@ -5441,4 +5471,141 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get circleProblemDeleteUnreachable =>
       'Couldn’t delete the circle. Check your connection and try again.';
+
+  @override
+  String whosItForGroupAndGuests(String groupName) {
+    return '$groupName + guests';
+  }
+
+  @override
+  String get whosItForGroupAndGuestsLine =>
+      'The group, plus anyone you send the link to. Guests see this event and nothing else.';
+
+  @override
+  String get whosItForGuestList => 'Just a guest list';
+
+  @override
+  String get whosItForGuestListLine =>
+      'A one-off with no group. Only people with the link are invited.';
+
+  @override
+  String get eventFormCreateAndShare => 'Create and share the link';
+
+  @override
+  String oneOffShareMessage(String title, String link) {
+    return 'You’re invited to $title. Answer here: $link';
+  }
+
+  @override
+  String eventHostLineWithGuests(String hosting, String guests) {
+    return '$hosting · $guests';
+  }
+
+  @override
+  String get groupSelectorOneOffs => 'One-offs';
+
+  @override
+  String groupSelectorOneOffHosting(String day) {
+    return '$day · You’re hosting';
+  }
+
+  @override
+  String get groupSelectorOneOffHostingNoDay => 'You’re hosting';
+
+  @override
+  String groupSelectorOneOffOver(String day) {
+    return 'Over · $day';
+  }
+
+  @override
+  String get groupSelectorOneOffOverNoDay => 'Over';
+
+  @override
+  String get groupSelectorOneOffNoDay => 'Day not set yet';
+
+  @override
+  String get oneOffTabEvent => 'Event';
+
+  @override
+  String get oneOffTabGuests => 'Guests';
+
+  @override
+  String get oneOffTabSettings => 'Settings';
+
+  @override
+  String get oneOffGuestsTitle => 'Guests';
+
+  @override
+  String get oneOffGuestsLoadFailedTitle => 'Couldn’t load the guests';
+
+  @override
+  String get oneOffGuestsLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get oneOffCostsNone => 'Nothing to split yet';
+
+  @override
+  String get oneOffMoneyTitle => 'Money';
+
+  @override
+  String get oneOffSettingsTitle => 'Settings';
+
+  @override
+  String get oneOffSettingsThis => 'This one-off';
+
+  @override
+  String oneOffSettingsLine(String hosting, String day) {
+    return '$hosting · $day';
+  }
+
+  @override
+  String get oneOffMuteTitle => 'Mute this one-off';
+
+  @override
+  String get oneOffMuteDetail =>
+      'No pushes about it. It still shows in the bell.';
+
+  @override
+  String get oneOffMuteFailed =>
+      'Couldn’t change Mute. Check your connection and try again.';
+
+  @override
+  String get oneOffLeave => 'Leave this one-off';
+
+  @override
+  String oneOffLeaveAskTitle(String title) {
+    return 'Leave $title?';
+  }
+
+  @override
+  String get oneOffLeaveAskGuest =>
+      'It leaves your list, and you won’t hear about it again.';
+
+  @override
+  String get oneOffLeaveAskHost =>
+      'It’s over, so it leaves your list for good.';
+
+  @override
+  String get oneOffLeaveConfirm => 'Leave';
+
+  @override
+  String get oneOffLeaveFailed =>
+      'Couldn’t leave. Check your connection and try again.';
+
+  @override
+  String get oneOffSettingsYou => 'You';
+
+  @override
+  String get oneOffSettingsProfile => 'Profile and pay links';
+
+  @override
+  String get oneOffSettingsGroups => 'Your groups';
+
+  @override
+  String get oneOffSettingsAccount => 'Notifications and account';
+
+  @override
+  String get oneOffSettingsAccountDetail =>
+      'Reminders, calendar feed, sign out';
 }

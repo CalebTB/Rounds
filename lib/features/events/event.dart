@@ -51,10 +51,17 @@ class Event {
     this.timeZone,
     this.seriesId,
     this.circleId,
+    this.guestsOn = false,
   });
 
   final String id;
-  final String groupId;
+
+  /// Its group, or null for a one-off (Sprint 17), which has none.
+  final String? groupId;
+
+  /// Whether it takes guests from its link (`events.guests_on`, Sprint 17):
+  /// the group plus guests, and always a one-off.
+  final bool guestsOn;
 
   /// The circle it was made for, or null for the whole group (Sprint 16.5).
   /// Only the circle's people can read an event made for one, and it never
@@ -157,7 +164,8 @@ class Event {
       other.repeat == repeat &&
       other.timeZone == timeZone &&
       other.seriesId == seriesId &&
-      other.circleId == circleId;
+      other.circleId == circleId &&
+      other.guestsOn == guestsOn;
 
   @override
   int get hashCode => Object.hash(
@@ -179,6 +187,7 @@ class Event {
     timeZone,
     seriesId,
     circleId,
+    guestsOn,
   );
 
   @override

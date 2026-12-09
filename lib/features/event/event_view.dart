@@ -27,6 +27,7 @@ class EventView {
     required this.noReplyCount,
     this.myGuests = 0,
     this.othersGuests = 0,
+    this.withGuestsOf,
   });
 
   /// [detail] as [personId] sees it, among [crew]'s active members, with
@@ -68,6 +69,9 @@ class EventView {
               .length +
           (me != null && myAnswer == RsvpResponse.maybe ? 1 : 0),
       noReplyCount: crew.members.length - answered,
+      withGuestsOf: event.guestsOn && event.groupId == crew.id
+          ? crew.name
+          : null,
     );
   }
 
@@ -100,6 +104,11 @@ class EventView {
   /// The members who haven't answered.
   final int noReplyCount;
 
+  /// For the group plus guests (Sprint 17), the group's name, which the
+  /// host line names: "Hosted by Jordan · The Usuals + guests"
+  /// (V2EventGuests). Null for any other event, and on a one-off.
+  final String? withGuestsOf;
+
   /// Whether the signed-in person is going: their face leads Who's coming.
   bool get youreGoing => me != null && myAnswer == RsvpResponse.going;
 
@@ -121,7 +130,8 @@ class EventView {
       other.maybeCount == maybeCount &&
       other.noReplyCount == noReplyCount &&
       other.myGuests == myGuests &&
-      other.othersGuests == othersGuests;
+      other.othersGuests == othersGuests &&
+      other.withGuestsOf == withGuestsOf;
 
   @override
   int get hashCode => Object.hash(
@@ -135,5 +145,6 @@ class EventView {
     noReplyCount,
     myGuests,
     othersGuests,
+    withGuestsOf,
   );
 }

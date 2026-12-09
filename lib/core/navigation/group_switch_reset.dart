@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../setup/setup_gate.dart';
 import 'group_landing.dart';
 import 'long_away.dart';
 
@@ -31,8 +31,13 @@ class GroupSwitchReset extends ConsumerStatefulWidget {
     required this.currentRoot,
     required this.tabRoots,
     required this.homeRoot,
+    required this.selected,
     required this.child,
   });
+
+  /// What is picked: the selected group (`currentGroupIdProvider`), or,
+  /// for a one-off's tabs, the one-off (Sprint 17).
+  final ProviderListenable<String?> selected;
 
   /// The current tab's root path, where a switch lands by default.
   final String Function() currentRoot;
@@ -96,7 +101,7 @@ class _GroupSwitchResetState extends ConsumerState<GroupSwitchReset> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<String?>(currentGroupIdProvider, _switched);
+    ref.listen<String?>(widget.selected, _switched);
     return LongAway(
       onLongAway: _longAway,
       child: _resetting ? const SizedBox.shrink() : widget.child,

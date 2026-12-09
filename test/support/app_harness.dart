@@ -37,6 +37,7 @@ import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
 import 'package:rounds/features/groups/groups_providers.dart';
+import 'package:rounds/features/one_offs/one_offs_providers.dart';
 import 'package:rounds/features/home/saved/saved_plans_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/invite/invite_providers.dart';
@@ -56,6 +57,7 @@ import 'fake_clock.dart';
 import 'fake_circles_repository.dart';
 import 'fake_crew_repository.dart';
 import 'fake_groups_repository.dart';
+import 'fake_one_offs_repository.dart';
 import 'fake_last_group_store.dart';
 import 'fake_apple_revoke.dart';
 import 'fake_apple_sign_in.dart';
@@ -240,6 +242,7 @@ Future<void> pumpApp(
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
   FakeGroupsRepository? groups,
+  FakeOneOffsRepository? oneOffs,
   FakeLastGroupStore? lastGroup,
   FakeSavedGroupsStore? savedGroups,
   Phone phone = everydayPhone,
@@ -303,6 +306,7 @@ Future<void> pumpApp(
       invitePreviews: invitePreviews,
       savedPlans: savedPlans,
       groups: groups,
+      oneOffs: oneOffs,
       lastGroup: lastGroup,
       savedGroups: savedGroups,
       textScale: textScale,
@@ -384,6 +388,7 @@ Widget appOnFakes({
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
   FakeGroupsRepository? groups,
+  FakeOneOffsRepository? oneOffs,
   FakeLastGroupStore? lastGroup,
   FakeSavedGroupsStore? savedGroups,
   double textScale = 1,
@@ -489,6 +494,9 @@ Widget appOnFakes({
       ),
       circlesRepositoryProvider.overrideWithValue(
         circles ?? FakeCirclesRepository(caller: () => auth.current?.id),
+      ),
+      oneOffsRepositoryProvider.overrideWithValue(
+        oneOffs ?? FakeOneOffsRepository(caller: () => auth.current?.id),
       ),
       groupsRepositoryProvider.overrideWithValue(
         groups ?? FakeGroupsRepository(theCrew, caller: () => auth.current?.id),

@@ -28,9 +28,14 @@ class GuestsPage extends StatelessWidget {
     required this.list,
     this.nudges,
     required this.onStale,
+    this.title,
   });
 
   final GuestList list;
+
+  /// The title in place of "Who's coming": a one-off's Guests tab reads
+  /// "Guests" (V2OneOffGuests, Sprint 17).
+  final String? title;
 
   /// What a Nudge here is about, or null when nobody may be nudged: a
   /// member's list, or a cancelled or past event's.
@@ -69,7 +74,9 @@ class GuestsPage extends StatelessWidget {
                 child: Semantics(
                   header: true,
                   child: OneWordFits(
-                    cancelled ? strings.eventWhoWasComing : strings.guestsTitle,
+                    cancelled
+                        ? strings.eventWhoWasComing
+                        : title ?? strings.guestsTitle,
                     style: AppTextStyles.title1.copyWith(color: c.text),
                   ),
                 ),

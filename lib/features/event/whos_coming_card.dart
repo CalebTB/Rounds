@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/tab_switch.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -50,11 +52,14 @@ class WhosComingCard extends StatelessWidget {
           ? strings.eventWhoWasComing
           : strings.eventWhosComing,
       linkLabel: strings.eventSeeAll,
-      onTap: () => openGuests(
-        context,
-        tabRoot: EventTab.of(context).root,
-        eventId: view.event.id,
-      ),
+      // Inside a one-off, its Guests tab (Sprint 17).
+      onTap: EventTab.of(context) == EventTab.oneOff
+          ? () => TabSwitch.of(context).open(AppRoutes.oneOffGuests)
+          : () => openGuests(
+              context,
+              tabRoot: EventTab.of(context).root,
+              eventId: view.event.id,
+            ),
       child: Wrap(
         // The counts sit at the end beside faces, and at the start with
         // nobody going. They move as they tick, so the move doesn't show.

@@ -29,6 +29,7 @@ class RouteGate {
     this.notify = NotifyAsk.settled,
     this.pendingInvite,
     this.launch = LaunchCheck.clear,
+    this.oneOffId,
   });
 
   final SessionState session;
@@ -41,6 +42,10 @@ class RouteGate {
 
   /// Where the launch's checks stand: read before sign-in.
   final LaunchCheck launch;
+
+  /// The one-off the person is inside, or null in a group (Sprint 17):
+  /// which tabs show.
+  final String? oneOffId;
 
   /// Whether the person is past every setup place, Allow notifications
   /// included, so the tabs and what opens in them can be reached: where a
@@ -58,17 +63,25 @@ class RouteGate {
       other.landing == landing &&
       other.notify == notify &&
       other.pendingInvite == pendingInvite &&
-      other.launch == launch;
+      other.launch == launch &&
+      other.oneOffId == oneOffId;
 
   @override
-  int get hashCode =>
-      Object.hash(session, stage, landing, notify, pendingInvite, launch);
+  int get hashCode => Object.hash(
+    session,
+    stage,
+    landing,
+    notify,
+    pendingInvite,
+    launch,
+    oneOffId,
+  );
 
   @override
   String toString() =>
       'RouteGate(${session.name}, ${stage.name}, landing: $landing, '
       'notify: ${notify.name}, pendingInvite: $pendingInvite, '
-      'launch: ${launch.name})';
+      'launch: ${launch.name}, oneOff: $oneOffId)';
 }
 
 /// Allow notifications is looked up as soon as someone is signed in, so it
@@ -84,5 +97,6 @@ final routeGateProvider = Provider<RouteGate>((ref) {
         : ref.watch(notifyAskProvider),
     pendingInvite: ref.watch(pendingInviteProvider),
     launch: ref.watch(launchCheckProvider),
+    oneOffId: ref.watch(currentOneOffIdProvider),
   );
 });

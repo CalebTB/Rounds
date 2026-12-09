@@ -45,6 +45,8 @@ import 'app_tabs.dart';
 import 'auth_redirect.dart';
 import 'fade_page.dart';
 import 'launch_redirect.dart';
+import 'one_off_redirect.dart';
+import 'one_off_tabs.dart';
 import 'push_page.dart';
 import 'rise_page.dart';
 import 'route_gate.dart';
@@ -115,13 +117,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       );
       // Before sign-in, or while a sign-in lands, the setup gate waits.
       if (auth != null || AppRoutes.beforeSignIn(location)) return auth;
-      return setupRedirect(
+      final setup = setupRedirect(
         stage: now.stage,
         location: location,
         places: _setupPlaces,
         notify: now.notify,
         pendingInvite: now.pendingInvite,
       );
+      if (now.stage != SetupStage.ready) return setup;
+      // A group's tabs or a one-off's, whichever is picked (Sprint 17).
+      return oneOffRedirect(
+            inOneOff: now.oneOffId != null,
+            location: setup ?? location,
+          ) ??
+          setup;
     },
     routes: [
       GoRoute(
@@ -308,24 +317,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
-      StatefulShellRoute(
-        pageBuilder: (context, state, shell) =>
-            fadePage(state, AppShell(shell: shell)),
-        navigatorContainerBuilder: (context, shell, children) =>
-            TabCrossfade(index: shell.currentIndex, children: children),
-        branches: [
-          for (final tab in appTabs)
-            StatefulShellBranch(
-              routes: [
-                GoRoute(
-                  path: tab.path,
-                  builder: (context, state) => tab.root(context),
-                  routes: [...tab.routes, ...tab.coveringRoutes(root)],
-                ),
-              ],
-            ),
-        ],
-      ),
+      _tabsShell(appTabs, root),
+      // Inside a one-off: its own tabs (Sprint 17).
+      _tabsShell(oneOffTabs, root, oneOff: true),
     ],
   );
 
@@ -343,6 +337,31 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
+
+/// The tabs' shell for [tabs]: a group's, or, with [oneOff], a one-off's,
+/// whose tabs go back to their roots when another one-off is picked.
+StatefulShellRoute _tabsShell(
+  List<AppTab> tabs,
+  GlobalKey<NavigatorState> root, {
+  bool oneOff = false,
+}) => StatefulShellRoute(
+  pageBuilder: (context, state, shell) =>
+      fadePage(state, AppShell(shell: shell, tabs: tabs, oneOff: oneOff)),
+  navigatorContainerBuilder: (context, shell, children) =>
+      TabCrossfade(index: shell.currentIndex, children: children),
+  branches: [
+    for (final tab in tabs)
+      StatefulShellBranch(
+        routes: [
+          GoRoute(
+            path: tab.path,
+            builder: (context, state) => tab.root(context),
+            routes: [...tab.routes, ...tab.coveringRoutes(root)],
+          ),
+        ],
+      ),
+  ],
+);
 
 /// The invite code in [state]'s path, upper case as `InviteLinks.codeIn`
 /// reads it.
