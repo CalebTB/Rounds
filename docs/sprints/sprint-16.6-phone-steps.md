@@ -4,7 +4,8 @@ Sprint 16.6 is Ready for 1.5:
 - the Secret Santa question under the RSVP, the Secret Santa card above Who's coming, and a shorter Who's coming (Caleb's Dec 8 change);
 - coming back to the app after a long time away;
 - the dark pass for groups, circles and the question;
-- the push icon.
+- the push icon;
+- the bring list as rows, with Add pinned above the tabs (Caleb's Dec 8 changes, decisions 12 to 16).
 
 Every step is for the iPhone against the local stack, except step 5, which needs pushes. Nothing in 16.6 changes the database.
 
@@ -13,6 +14,7 @@ The tests already prove what a fake phone can, with no phone:
 - **The Secret Santa screen without "Are you in?",** and a Secret Santa nudge opening the event page: `test/features/santa/` and `test/core/navigation/push_taps_test.dart`.
 - **Coming back:** after 3 seconds, 10 minutes, 29:59, 30 minutes and 2 hours, an open sheet, and a push tap while away, all on the app clock. They are in `test/core/navigation/long_away_test.dart`.
 - **Contrast:** every new tint and member colour in both themes, in `test/theme/token_contrast_test.dart`.
+- **The bring list:** rows and their looks, the small Claim and Undo, a claim's rise and pop with no jump, the event card's four and "N more", Add at the bottom of an empty list and above the tabs, a new thing growing in under the rest, the list following it at its end, Add giving way and scrolling into view at the largest text on the smallest phone, and Reduce Motion. They are in `test/features/bring/` and `test/core/widgets/pinned_action_body_test.dart`.
 
 The steps below prove what only a phone can.
 
@@ -70,3 +72,13 @@ The steps below prove what only a phone can.
    - New event for a circle.
 3. **The question,** with step 1 in dark.
 4. **What to expect:** each looks like its board. No text is hard to read, and no white or light-grey ground shows where the board is dark.
+
+**7. The bring list.** As Jordan, the host, in light.
+1. Make a new event, then open its bring list. Expect the empty state and its line, and Add at the very bottom, right above the tabs.
+2. Tap Add. Expect the field to open in place, above the keyboard, with nothing jumping up. Add "Chips". Expect Chips to grow in under the title with a mint flash, the empty state to fold away, and the field to stay where it is.
+3. Add six or seven more, until the list runs under the field. Expect each new one to land in sight, just above the field. Scroll up and add one more. Expect the list to stay where you scrolled it.
+4. Tap away. Expect the field to crossfade back to Add, with no jump.
+5. Tap Claim on one thing. Expect Claim to sink away and your face, "You" and Undo to rise in, with no blur and the row the same height. Tap Undo. Expect the reverse. Expect Claim and Undo to look small next to the thing's name.
+6. Go back to the event page. Expect the Bring list card to show the first four, then how many more. Tap Claim there too.
+7. Settings › Accessibility › Display & Text Size › Larger Text, at the largest size, on the smallest phone you have. Open the bring list and tap Add. Expect the field in sight, under the list, and nothing cut off. Put the size back.
+8. Reduce Motion on. Add one more. Expect it to fade in quickly, with no flash and no sliding. Turn Reduce Motion off.

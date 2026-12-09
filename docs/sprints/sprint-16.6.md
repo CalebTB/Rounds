@@ -29,6 +29,13 @@ It was built from the 16.6 entry in `docs/sprints/v1.5-entries-draft.md`, becaus
 
 **What the Dec 8 change replaced** (`03b1ad6`, `bf87349`, `7908cf2`): the first build opened "Join Secret Santa too?" only on a Going tap, as `MvpSantaEventAsk` draws it, with coral and lavender pill buttons. It folded away once answered, and the Secret Santa card and "Bringing anyone?" folded while it asked (Motions 35 to 37, `SantaQuestionFold`, `santaQuestionProvider`). The walk-through also found that "Not this year" wrapped into a ball at the largest text; the stacking fix for that went with the buttons. The event title also gained its own screen-reader node, so the title is heard as the heading apart from the details.
 
+**The bring list**, at Caleb's asks while walking 16.6 on the simulator (Dec 8; decisions 12 to 16). Not in the entry; built against set 9's bring boards (`MvpBring`, `MvpBringEmpty`, `MvpEvent`'s Bring list card) and Motions 15 and 20, with the changes the decisions give.
+- **Rows, not tiles:** each thing is its own rounded card with Claim, "Still open", a friend's face, or your face and Undo at its end (`BringRow`, `BringRowEnd`). The event page card shows the first four, then how many more (`BringEventCard.shown`).
+- **Claim and Undo are the small buttons,** and a claim rises and pops with nothing on the list jumping.
+- **Add is pinned at the bottom, right above the tabs,** from an empty list on, and new things grow in under the rest (`BringLandingRows`). The page sits on `PinnedActionBody`, which gained `contentTop` and scrolls a bar you're typing in back into view when it gives way.
+- **Removed through `/prune`:** the old tiles and `AppButton.fillsWidth` (see Removed).
+- Commits `67fe3f8` to `9806fab`.
+
 **Coming back to the app** (`03b1ad6`)
 - **The rule:** away for less than 30 minutes, the app comes back exactly where you left it, as before. Away for 30 minutes or more, it opens on Home in the same group, with every tab back at its root and any open sheet closed.
 - **The 30 minutes** is `AppConfig.homeAfter`, beside `loadInAfter`.
@@ -44,6 +51,7 @@ It was built from the 16.6 entry in `docs/sprints/v1.5-entries-draft.md`, becaus
 - Every icon in the repo, and the icon in the Release build, is the Rounds mark.
 - **The likely cause:** a second app is still on Caleb's iPhone. It was installed before the bundle id changed on Dec 1 and carries Sprint 0's `com.example.rounds` id, Flutter's icon and maybe its own push token. Pushes first arrived on Nov 30.
 - **The fix is phone step 5:** delete that app, then send a chat push and an RSVP push.
+- Checked again Dec 8: the icon packed into the simulator build (`Runner.app/AppIcon60x60@2x.png`) is the Rounds mark too.
 
 **Release prep for 1.5.0** (`sprint-16.6/release-1.5.0`, `584e544`)
 - `pubspec.yaml` is `1.5.0+1`, and `AppConfig.versionName` is `1.5`.
@@ -124,6 +132,7 @@ Through `/prune`, at Caleb's yes (Dec 8), once decision 15 left them unused:
 - **The Events list shows the open poll "Cabin weekend"** (no day, "JAN ?") under This week. Seen in passing on the simulator. That is Sprint 7's rule, open polls first and at the head of This week, so it is as built. It reads oddly for a poll whose days are all in January: worth a look later.
 - **The 16.5 phone steps run the seed check after loading the cases,** which fails ("people already exist"). The check loads the cases itself, so run it on a fresh reset before `seed_cases.sh`. The 16.6 steps have the working order.
 - **The 30-minute case** is proven by tests only: a simulator can't be left for 30 minutes. It is phone step 4.
+- **The open Add field riding above the keyboard** isn't seen yet: the simulator types from the Mac keyboard and won't show the on-screen one. The tab shell resizes for the keyboard, so it should hold; phone step 7.
 
 ## Done-when checks
 
@@ -144,10 +153,15 @@ Through `/prune`, at Caleb's yes (Dec 8), once decision 15 left them unused:
 - [ ] **A chat push and an RSVP push both show the Rounds icon on a phone with a fresh install.**
   - Phone only: step 5, after deleting the old app.
 - [x] **`python3 scripts/release.py check` passes for 1.5.0 on the release prep branch.** Run Dec 8: "Ready to release v1.5.0 (build 1)."
+- [ ] **Not in the entry: the bring list** (decisions 12 to 16).
+  - Tests: `test/features/bring/` and `test/core/widgets/pinned_action_body_test.dart`, including the follow at the list's end and the scroll into view, each seen failing without its fix.
+  - Simulator, Dec 8, as Jordan on Jordan's game night: rows, the small Claim and Undo through a claim and an Undo, Add above the tabs, and eleven things added with the list following each.
+  - The phone, the keyboard and the largest text on a real small phone: step 7, not run.
 
 **Checks, Dec 8:**
 - `check_all` clean, and `flutter analyze` clean.
 - Flutter tests: 5,394 passed and 10 skipped, on the full suite, before the Dec 8 change. After it: 5,401 passed and 25 skipped. The skips are the local-stack, web-address and time-zone tests, which need their own setup; no skip was added.
+- After the bring list changes (Dec 8): the bring, event and shared widget tests, 1,229, and the forms that use `PinnedActionBody`, 848, passed; after the small buttons, the bring and event tests, 570. The full suite runs in CI on PR 51.
 - Database tests: 3,280 passed in 80 files.
 - `scripts/seed_cases.sh --check` passes on a fresh reset.
 - Design check: two must-fixes, the glide and the press + fast wait, both fixed and checked again.

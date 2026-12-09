@@ -13,15 +13,18 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the Secret Santa question under the RSVP after any answer, the Secret Santa card above Who's coming once you're in, and the Secret Santa screen without "Are you in?" (Caleb's Dec 8 change, decisions 8 to 11);
     - a shorter Who's coming, whose whole card opens the guest list;
     - Home after 30 minutes away (`AppConfig.homeAfter`, `LongAway`);
-    - the sprint note and phone steps.
+    - picked, I'm in green and Not this year red;
+    - the bring list as rows with a small Claim and Undo, a claim that rises and pops, and Add pinned at the bottom above the tabs with new things growing in under the rest (Caleb's asks while walking it, decisions 12 to 16);
+    - the sprint note and phone steps. This branch is PR 51.
   - **`sprint-16.6/release-1.5.0`:** the release prep. It has `1.5.0+1`, the 1.5.0 release notes, 1.0.0 folded in, and `docs/RELEASES.md`'s first release. `scripts/release.py check` says "Ready to release v1.5.0 (build 1)."
   - **Done in the sprint:** the dark pass against the boards found no differences, and the contrast test already covers the new tints. The push icon has a likely cause: an old `com.example.rounds` app still on the iPhone.
-  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 15. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`.
+  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 16. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`; step 7 is the bring list.
   - **No migration.**
   - **Checks:**
-    - every check passed: `check_all`, `flutter analyze`, 5,394 Flutter tests and 3,280 database tests;
+    - every check passed: `check_all`, `flutter analyze`, 5,401 Flutter tests and 3,280 database tests, before the bring list changes;
+    - after them: the bring, event and shared widget tests (1,229) and the forms on `PinnedActionBody` (848); the full suite runs in CI on PR 51;
     - `/design-check`'s two must-fixes were fixed;
-    - seen on the simulator as Sam, in light and dark (Dec 8), and the Dec 8 change as Jordan in light. Not yet run on a phone.
+    - seen on the simulator as Sam, in light and dark (Dec 8), and the Dec 8 changes as Jordan in light. Not yet run on a phone.
 - **Sprint 16.5 · Circles** was merged into `dev` (PR 50, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16.5-phone-steps.md`), then his "done" and the tag. Its decisions 7 and 9 stay as built, and its rough edges wait (Caleb, Dec 8).
 - **Sprint 16 · Multiple groups** was merged into `dev` (PR 46, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16-phone-steps.md`), then his "done" and the `sprint-16` tag. Its note is `docs/sprints/sprint-16.md`.
 - **Environments** (PR 45, Dec 7; `docs/RELEASES.md`):
@@ -41,7 +44,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 1. **Sprint 16.6's answers, pull requests and phone steps.**
    - Caleb merges both 16.6 pull requests into `dev`. He took the defaults on the 16.6 questions (Dec 8); the ones left are below.
-   - Caleb runs `docs/sprints/sprint-16.6-phone-steps.md`. Steps 1 to 4 and 6 use the local stack. Step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
+   - Caleb runs `docs/sprints/sprint-16.6-phone-steps.md`. Steps 1 to 4, 6 and 7 use the local stack. Step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
 2. **Release 1.5.0** (the draft's "Release 1.5.0, after 16.6"):
    - set staging up for phone steps: `send-push`'s secrets on `staging-dev`, a private test-people password, and `.env.staging.json`;
    - run the 16, 16.5 and 16.6 phone steps and tag each sprint;
@@ -58,7 +61,7 @@ From Sprint 16.6 (each is in `docs/sprints/sprint-16.6.md`):
 Caleb took the defaults on decisions 1 to 7 (Dec 8). Still open:
 
 - **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone. It shows on the Secret Santa card's "Not this year" chip, which only a host who said Not this year now sees. Fix the shared chip, which touches every chip, in a later sprint?
-- **The push icon:** is there a second "Rounds" app with Flutter's logo on your iPhone? Phone step 5 deletes it.
+- **The push icon:** is there a second "Rounds" app with Flutter's logo on your iPhone? Phone step 5 deletes it. Every icon in the repo and in the built app is the Rounds mark (checked again Dec 8), so the cause is on the phone.
 - **What's new in the 1.5.0 release notes** (on `sprint-16.6/release-1.5.0`): your words before it goes into App Store Connect?
 - **The open poll "Cabin weekend"** shows under This week on Events, with no day ("JAN ?"), as Sprint 7 built it. Worth changing later?
 
@@ -563,6 +566,8 @@ Decisions to carry back, so the docs and the repo agree:
 - **Sprint plan, 16.6's Builds and "Done when":** the question shows under the RSVP after any answer and stays until the draw; the Secret Santa card sits above Who's coming, once you're in or to the host; and every tab goes back to its root after 30 minutes away (Sprint 16.6's decisions 5 and 8 to 10). Motions 35 to 37 no longer apply as drawn.
 - **Build notes, the event page:** the question shows on the event page only, not on Home's RSVP; the Secret Santa card's place and who sees it (decision 9); the whole Who's coming card opens the guest list (decision 11).
 - **Build notes, the Secret Santa screen:** no "Are you in?"; a Secret Santa nudge opens the event page (decision 10).
+- **Build notes and boards, set 9 (the bring list, Sprint 16.6's decisions 12 to 16):** rows, each its own card, against set 9's "Don't use rows or tags for them"; the small Claim and Undo; a claim that rises and pops (Motion 20 draws one crossfade); the event page card's four, then "N more"; Add pinned at the bottom above the tabs from an empty list on, against `MvpBringEmpty`'s open field; new things growing in under the rest (Motion 15). `MvpBring`, `MvpBringEmpty` and `MvpEvent`'s Bring list card draw the old tiles.
+- **Build notes, the event page:** once picked, I'm in is `mint` and Not this year `danger`, while the RSVP's pick stays plum (decision 12).
 - **Boards:** `MvpSantaEventAsk`, `MvpSantaEvent`, `MvpSanta` and `MvpSantaIn` draw the old flow. `design/` is read-only here; a redraw is Caleb's call.
 - **Sprint plan, 16.5's Builds:** "two-per-row tiles with the round mark" should read "with their faces", as `V2CircleCrew` draws it.
 - **Spec, data model (Sprint 16.5):**
