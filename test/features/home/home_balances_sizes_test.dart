@@ -165,11 +165,13 @@ void main() {
         row,
         find.byWidgetPredicate((w) => w is AppButton || w is NudgeButton),
       ).first;
-      final words = tester.getRect(
-        find.descendant(of: row, matching: find.text(title)),
-      ).expandToInclude(
-        tester.getRect(find.descendant(of: row, matching: find.text(event))),
-      );
+      final words = tester
+          .getRect(find.descendant(of: row, matching: find.text(title)))
+          .expandToInclude(
+            tester.getRect(
+              find.descendant(of: row, matching: find.text(event)),
+            ),
+          );
       for (final part in [
         find.descendant(of: row, matching: find.text(amount)),
         button,

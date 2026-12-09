@@ -66,7 +66,7 @@ void main() {
       await pressReturn(tester);
       await tester.pumpAndSettle();
       expect(world.bring.adds, ['Pie']);
-      expect(tileLabels(tester), ['Pie']);
+      expect(rowLabels(tester), ['Pie']);
       expect(onBring(find.text(strings.bringLine(0, 1))), findsOneWidget);
       expect(onBring(find.byType(BringEmpty)), findsNothing);
       // Still open, empty, for the next thing.
@@ -76,7 +76,7 @@ void main() {
       await tester.enterText(field(), 'Ice');
       await pressReturn(tester);
       await tester.pumpAndSettle();
-      expect(tileLabels(tester), ['Pie', 'Ice']);
+      expect(rowLabels(tester), ['Pie', 'Ice']);
 
       await pressReturn(tester);
       await tester.pumpAndSettle();
@@ -122,7 +122,7 @@ void main() {
 
     world.bring.holdAdds!.complete();
     await tester.pumpAndSettle();
-    expect(tileLabels(tester), ['Rolls', 'Pie']);
+    expect(rowLabels(tester), ['Rolls', 'Pie']);
     expect(tester.widget<EditableText>(field()).controller.text, isEmpty);
   });
 
@@ -138,7 +138,7 @@ void main() {
     await showToast(tester);
     expect(find.text(strings.bringBadLabel), findsOneWidget);
     expect(tester.widget<EditableText>(field()).controller.text, 'Pie');
-    expect(tileLabels(tester), ['Rolls']);
+    expect(rowLabels(tester), ['Rolls']);
   });
 
   testWidgets('an add that could not be saved sends again on Retry', (
@@ -158,7 +158,7 @@ void main() {
     await tester.tap(find.text(strings.toastRetry));
     await tester.pumpAndSettle();
     expect(world.bring.adds, ['Pie', 'Pie']);
-    expect(tileLabels(tester), ['Rolls', 'Pie']);
+    expect(rowLabels(tester), ['Rolls', 'Pie']);
     expect(tester.widget<EditableText>(field()).controller.text, isEmpty);
   });
 
@@ -195,7 +195,7 @@ void main() {
     await tester.enterText(field(), 'Pie');
     await pressReturn(tester);
     await tester.pumpAndSettle();
-    expect(tileLabels(tester), ['Rolls', 'Pie']);
+    expect(rowLabels(tester), ['Rolls', 'Pie']);
     expect(field(), findsNothing);
     expect(addTile(), findsNothing);
   });

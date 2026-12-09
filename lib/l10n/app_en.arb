@@ -2990,6 +2990,15 @@
   "@eventBringNothingYet": {
     "description": "Sprint 12. Event page: the Bring list card's line on the right of its heading while nothing is on the list."
   },
+  "eventBringMore": "{count} more",
+  "@eventBringMore": {
+    "description": "Under the Bring list card's first rows on the event page, when the list has more things than the card shows: how many more there are. The whole card opens the list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bringClaim": "Claim",
   "@bringClaim": {
     "description": "Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent)."

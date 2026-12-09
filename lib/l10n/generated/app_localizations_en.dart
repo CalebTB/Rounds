@@ -1897,6 +1897,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventBringNothingYet => 'Nothing yet';
 
   @override
+  String eventBringMore(int count) {
+    return '$count more';
+  }
+
+  @override
   String get bringClaim => 'Claim';
 
   @override

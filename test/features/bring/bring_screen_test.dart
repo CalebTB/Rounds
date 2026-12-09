@@ -38,9 +38,9 @@ void main() {
       expect(onBring(find.text(strings.bringFoot)), findsOneWidget);
       expect(tabBarLabel(strings.tabEvents), findsOneWidget);
       // Open things first, then what friends claim.
-      expect(tileLabels(tester), ['Rolls', 'Drinks', 'Turkey']);
-      expect(tileFor(tester, 'Rolls').look, BringTileLook.claimable);
-      final turkey = tileFor(tester, 'Turkey');
+      expect(rowLabels(tester), ['Rolls', 'Drinks', 'Turkey']);
+      expect(rowFor(tester, 'Rolls').look, BringTileLook.claimable);
+      final turkey = rowFor(tester, 'Turkey');
       expect(turkey.look, BringTileLook.friends);
       expect(turkey.name, jordan.firstName);
       expect(turkey.face?.name, jordan.firstName);
@@ -55,13 +55,13 @@ void main() {
       await world.pump(tester);
       await world.open(tester);
 
-      expect(tileFor(tester, 'Drinks').onRemove, isNotNull);
-      expect(tileFor(tester, 'Rolls').onRemove, isNull);
-      expect(tileFor(tester, 'Turkey').onRemove, isNull);
+      expect(rowFor(tester, 'Drinks').onRemove, isNotNull);
+      expect(rowFor(tester, 'Rolls').onRemove, isNull);
+      expect(rowFor(tester, 'Turkey').onRemove, isNull);
 
-      tileFor(tester, 'Drinks').onRemove!();
+      rowFor(tester, 'Drinks').onRemove!();
       await tester.pumpAndSettle();
-      expect(tileLabels(tester), ['Rolls', 'Turkey']);
+      expect(rowLabels(tester), ['Rolls', 'Turkey']);
       expect(world.bring.slots.map((s) => s.label), ['Turkey', 'Rolls']);
       expect(onBring(find.text(strings.bringLine(1, 2))), findsOneWidget);
     });
@@ -73,7 +73,7 @@ void main() {
       await world.pump(tester);
       await world.open(tester);
 
-      tileFor(tester, 'Rolls').onClaim!();
+      rowFor(tester, 'Rolls').onClaim!();
       await tester.pumpAndSettle();
 
       expect(world.bring.slot('Rolls').claimedBy, alex.id);
@@ -82,21 +82,21 @@ void main() {
         findsOneWidget,
       );
       expect(onBring(find.text(strings.bringFootMine)), findsOneWidget);
-      final rolls = tileFor(tester, 'Rolls');
+      final rolls = rowFor(tester, 'Rolls');
       expect(rolls.look, BringTileLook.yours);
       expect(rolls.name, strings.bringYou);
       expect(rolls.face?.name, alex.firstName);
       expect(rolls.onUndo, isNotNull);
-      // Tiles keep their places when you claim.
-      expect(tileLabels(tester), ['Rolls', 'Drinks', 'Turkey']);
-      expect(tileFor(tester, 'Drinks').look, BringTileLook.stillOpen);
-      expect(tileFor(tester, 'Drinks').onClaim, isNull);
+      // Rows keep their places when you claim.
+      expect(rowLabels(tester), ['Rolls', 'Drinks', 'Turkey']);
+      expect(rowFor(tester, 'Drinks').look, BringTileLook.stillOpen);
+      expect(rowFor(tester, 'Drinks').onClaim, isNull);
 
-      tileFor(tester, 'Rolls').onUndo!();
+      rowFor(tester, 'Rolls').onUndo!();
       await tester.pumpAndSettle();
       expect(world.bring.slot('Rolls').claimedBy, isNull);
       expect(onBring(find.text(strings.bringLine(1, 3))), findsOneWidget);
-      expect(tileFor(tester, 'Drinks').look, BringTileLook.claimable);
+      expect(rowFor(tester, 'Drinks').look, BringTileLook.claimable);
     });
 
     testWidgets('is told who claimed it first', (tester) async {
@@ -105,11 +105,11 @@ void main() {
       await world.open(tester);
       world.bring.claimAs('Rolls', riley);
 
-      tileFor(tester, 'Rolls').onClaim!();
+      rowFor(tester, 'Rolls').onClaim!();
       await showToast(tester);
 
       expect(find.text(strings.bringTakenBy(riley.firstName)), findsOneWidget);
-      final rolls = tileFor(tester, 'Rolls');
+      final rolls = rowFor(tester, 'Rolls');
       expect(rolls.look, BringTileLook.friends);
       expect(rolls.name, riley.firstName);
       expect(find.text(strings.toastRetry), findsNothing);
@@ -123,16 +123,16 @@ void main() {
       await world.open(tester);
       world.bring.failNext = const BringFailure(BringProblem.unreachable);
 
-      tileFor(tester, 'Rolls').onClaim!();
+      rowFor(tester, 'Rolls').onClaim!();
       await tester.pumpAndSettle();
 
       expect(find.text(strings.bringCouldntSave), findsOneWidget);
-      expect(tileFor(tester, 'Rolls').look, BringTileLook.claimable);
+      expect(rowFor(tester, 'Rolls').look, BringTileLook.claimable);
 
       await tester.tap(find.text(strings.toastRetry));
       await tester.pumpAndSettle();
       expect(world.bring.slot('Rolls').claimedBy, alex.id);
-      expect(tileFor(tester, 'Rolls').look, BringTileLook.yours);
+      expect(rowFor(tester, 'Rolls').look, BringTileLook.yours);
     });
 
     testWidgets('each problem has its words', (tester) async {
@@ -149,7 +149,7 @@ void main() {
       await world.open(tester);
       for (final entry in said.entries) {
         world.bring.failNext = BringFailure(entry.key);
-        tileFor(tester, 'Drinks').onRemove!();
+        rowFor(tester, 'Drinks').onRemove!();
         await showToast(tester);
         expect(find.text(entry.value), findsOneWidget, reason: '${entry.key}');
         // Lets the toast go before the next.
@@ -168,12 +168,12 @@ void main() {
       expect(onBring(find.text(strings.bringLineHost(1, 3))), findsOneWidget);
       expect(onBring(find.text(strings.bringFootHost)), findsOneWidget);
       for (final label in ['Turkey', 'Rolls', 'Drinks']) {
-        expect(tileFor(tester, label).onRemove, isNotNull, reason: label);
+        expect(rowFor(tester, label).onRemove, isNotNull, reason: label);
       }
 
-      tileFor(tester, 'Rolls').onRemove!();
+      rowFor(tester, 'Rolls').onRemove!();
       await tester.pumpAndSettle();
-      expect(tileLabels(tester), ['Drinks', 'Turkey']);
+      expect(rowLabels(tester), ['Drinks', 'Turkey']);
       expect(find.text(strings.bringRemoveTitle('Rolls')), findsNothing);
     });
 
@@ -184,7 +184,7 @@ void main() {
       await world.pump(tester);
       await world.open(tester);
 
-      tileFor(tester, 'Turkey').onRemove!();
+      rowFor(tester, 'Turkey').onRemove!();
       await tester.pumpAndSettle();
       expect(find.text(strings.bringRemoveTitle('Turkey')), findsOneWidget);
       expect(
@@ -194,14 +194,14 @@ void main() {
 
       await tester.tap(find.text(strings.bringRemoveKeep));
       await tester.pumpAndSettle();
-      expect(tileLabels(tester), contains('Turkey'));
+      expect(rowLabels(tester), contains('Turkey'));
       expect(world.bring.slots.length, 3);
 
-      tileFor(tester, 'Turkey').onRemove!();
+      rowFor(tester, 'Turkey').onRemove!();
       await tester.pumpAndSettle();
       await tester.tap(find.text(strings.bringRemoveConfirm));
       await tester.pumpAndSettle();
-      expect(tileLabels(tester), isNot(contains('Turkey')));
+      expect(rowLabels(tester), isNot(contains('Turkey')));
       expect(world.bring.slots.map((s) => s.label), ['Rolls', 'Drinks']);
     });
 
@@ -261,7 +261,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text(strings.refreshFailed), findsOneWidget);
-      expect(tileLabels(tester), ['Rolls', 'Drinks', 'Turkey']);
+      expect(rowLabels(tester), ['Rolls', 'Drinks', 'Turkey']);
     });
 
     testWidgets('a pull down shows what friends changed', (tester) async {

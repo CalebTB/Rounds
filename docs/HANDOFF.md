@@ -16,7 +16,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the sprint note and phone steps.
   - **`sprint-16.6/release-1.5.0`:** the release prep. It has `1.5.0+1`, the 1.5.0 release notes, 1.0.0 folded in, and `docs/RELEASES.md`'s first release. `scripts/release.py check` says "Ready to release v1.5.0 (build 1)."
   - **Done in the sprint:** the dark pass against the boards found no differences, and the contrast test already covers the new tints. The push icon has a likely cause: an old `com.example.rounds` app still on the iPhone.
-  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 14. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`.
+  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 15. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`.
   - **No migration.**
   - **Checks:**
     - every check passed: `check_all`, `flutter analyze`, 5,394 Flutter tests and 3,280 database tests;
@@ -274,6 +274,7 @@ From Sprint 16.6 (Caleb, Dec 8):
 - **The whole Who's coming card** opens the guest list.
 - **Picked, I'm in is green (`mint`) and Not this year red (`danger`).**
 - **A bring list claim rises and pops,** and nothing on the list jumps on a claim (Motion 20; decisions 13 and 14).
+- **The bring list is rows,** each its own rounded card with Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). `BringTile` and `BringTileLine` are unused and wait for `/prune`.
 - **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `AppButton.fillsWidth`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
 
 From Sprint 16:

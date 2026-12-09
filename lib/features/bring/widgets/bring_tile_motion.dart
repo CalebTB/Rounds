@@ -49,9 +49,17 @@ const Interval _lineIn = Interval(
 /// bottom, so the tile keeps its size and place while they swap. With
 /// Reduce Motion on nothing moves: the lines only fade.
 class BringLineFade extends StatelessWidget {
-  const BringLineFade({super.key, required this.child});
+  const BringLineFade({
+    super.key,
+    required this.child,
+    this.alignment = AlignmentDirectional.bottomStart,
+  });
 
   final Widget child;
+
+  /// Where the lines sit while they swap: a tile's bottom start, or a
+  /// row's end (`BringRow`).
+  final AlignmentDirectional alignment;
 
   @override
   Widget build(BuildContext context) => KeptSwitcher(
@@ -67,7 +75,7 @@ class BringLineFade extends StatelessWidget {
     layoutBuilder: (current, previous) => Stack(
       // Each line takes the tile's width, so Undo can sit at its end.
       fit: StackFit.passthrough,
-      alignment: AlignmentDirectional.bottomStart,
+      alignment: alignment,
       children: [...previous, ?current],
     ),
     child: child,

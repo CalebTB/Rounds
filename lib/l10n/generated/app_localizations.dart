@@ -2897,6 +2897,12 @@ abstract class AppLocalizations {
   /// **'Nothing yet'**
   String get eventBringNothingYet;
 
+  /// Under the Bring list card's first rows on the event page, when the list has more things than the card shows: how many more there are. The whole card opens the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String eventBringMore(int count);
+
   /// Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent).
   ///
   /// In en, this message translates to:

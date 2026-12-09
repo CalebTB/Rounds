@@ -8,7 +8,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../models/bring_list.dart';
 import '../models/slot.dart';
 import '../widgets/bring_faces.dart';
-import '../widgets/bring_tile.dart';
+import '../widgets/bring_row.dart';
 import '../widgets/bring_tile_look.dart';
 import 'bring_actions.dart';
 import 'bring_add_tile.dart';
@@ -18,8 +18,10 @@ import 'bring_remove_flow.dart';
 import 'bring_words.dart';
 
 /// The bring list, loaded (MvpBring, MvpBringEmpty, MvpBringHost,
-/// MvpBringMine): the title and its line, the things as tiles two to a
-/// row in the list's order, then the Add tile, and the note under them.
+/// MvpBringMine): the title and its line, the things as rows one
+/// after another, `space-2` apart, in the list's order (Caleb, Dec 8: rows
+/// rather than the boards' tiles, so a long list stays compact), then the
+/// Add tile under them, `space-3` below, and the note.
 ///
 /// An empty list has the Add field open from the start in place of the
 /// Add tile, and the empty state under it. A full list ([maxPerEvent])
@@ -58,9 +60,19 @@ class BringPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BringHeader(title: strings.bringTitle, line: words.line),
-              AppTileGrid(
-                tiles: [
-                  for (final slot in list.slots) _tile(context, strings, slot),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppSpacing.space3,
+                children: [
+                  if (!list.isEmpty)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppSpacing.space2,
+                      children: [
+                        for (final slot in list.slots)
+                          _row(context, strings, slot),
+                      ],
+                    ),
                   if (!full)
                     BringAddTile(
                       key: const ValueKey(BringAddTile),
@@ -97,11 +109,11 @@ class BringPage extends StatelessWidget {
     );
   }
 
-  Widget _tile(BuildContext context, AppLocalizations strings, Slot slot) {
+  Widget _row(BuildContext context, AppLocalizations strings, Slot slot) {
     final look = BringTileLook.of(list, slot);
     final claimer = slot.claimedBy;
     final yours = look == BringTileLook.yours;
-    return BringTile(
+    return BringRow(
       key: ValueKey(slot.id),
       label: slot.label,
       look: look,

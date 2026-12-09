@@ -86,6 +86,7 @@ Caleb, Dec 8: the defaults stand. Decisions 1 and 4 went with the first question
 12. **Picked, I'm in is green and Not this year red** (Caleb, Dec 8): `mint` with `on-mint`, and `danger` with `on-danger`, each at 6:1 or better in both themes. Unpicked, both are plain, and the RSVP's pick stays plum. `AppChoiceOption` gained `pickedFill` and `pickedInk`, and the pill blends between them as it slides.
 13. **A bring list claim rises and pops** (Caleb, Dec 8, picked from three): the old bottom line sinks `space-1` as it fades, gone in the first 35% of `durationFast`; the new one rises `space-1` into place after it, with your face's pop. Claim and your face never sit over each other, which on the simulator had read as a blur. Reduce Motion: the lines only fade. Motion 20 draws one crossfade.
 14. **Nothing on the bring list jumps on a claim** (Motion 20: "Tiles keep their places"). Every tile's bottom line is at least `tap-min` tall whichever look it has, so a row keeps its height when Claim turns to "Still open"; and the count line keeps the tallest height it has had, so "You're bringing Water." after a two-line line leaves the tiles where they were. Found with twelve things on Holiday swap on the simulator.
+15. **The bring list is rows, not tiles** (Caleb, Dec 8, against set 9's "Don't use rows or tags for them"): twelve tiles two to a row ran past a screen. Each thing is its own rounded card, `space-2` apart, so no two run together: the thing in `body-strong`, and at the end the medium Claim, "Still open", a friend's face and name, or your face, "You" and the medium Undo. Rows are at least `row-min` tall; on the screen they sit on `surface` with the `outline` ring, `radius-md`; yours fills `mint-tint`. The event page card shows the first four on `bg`, `radius-sm`, then "8 more". Motion 20 plays at the row's end as decision 13 has it, and a row keeps its size through a claim. The Add tile stays full width under the rows; the loading skeleton draws rows.
 
 ## Names added or changed
 
@@ -94,16 +95,19 @@ No tables, server functions, screens or tabs. New Dart names:
 - `AppConfig.homeAfter`;
 - `SantaQuestion` and `SantaEventSlot`;
 - `saveSantaAnswer`;
-- `AppSectionCard.onTap`.
+- `AppSectionCard.onTap`;
+- `BringRow` and `BringRowEnd`, with `BringLineFade.alignment` and `BringRemoveBadge.centred`;
+- `BringEventCard.shown`.
 
 Gone, at Caleb's Dec 8 change: `SantaAskCard`; and, from earlier the same day, `SantaQuestionFold` and `santaQuestionProvider`.
 
-New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`. Removed with "Are you in?" on the screen: `santaAskTitle`, `santaAskExplainer`, `santaAskExplainerYou`, `santaAskExplainerNoHost`, `santaAnswerIn` and `santaAnswerOut`.
+New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`. Removed with "Are you in?" on the screen: `santaAskTitle`, `santaAskExplainer`, `santaAskExplainerYou`, `santaAskExplainerNoHost`, `santaAnswerIn` and `santaAnswerOut`. With decision 15: `eventBringMore`.
 
 ## Known bugs and rough edges
 
 - **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone when its words are wider than the row. Seen on the Secret Santa card's "Not this year" chip, which only the host who said Not this year now sees.
   - Its text is one line with no wrap (`app_chip.dart`, from Sprint 3). Fixing it changes every chip, so it isn't fixed here.
+- **`BringTile` and `BringTileLine` are unused** since decision 15, and so are their tests (`bring_tile_test.dart`). They stay until Caleb says, through `/prune`.
 - **`AppButton.fillsWidth` is unused** since the question moved to `AppChoice`. It is small and shared, so it stays until `/prune` says otherwise.
 - **The Done-when lines below were written for the first question.** Their checks were rerun against decisions 8 to 11; where a line no longer holds as written, it says so.
 - **The Events list shows the open poll "Cabin weekend"** (no day, "JAN ?") under This week. Seen in passing on the simulator. That is Sprint 7's rule, open polls first and at the head of This week, so it is as built. It reads oddly for a poll whose days are all in January: worth a look later.

@@ -8,13 +8,22 @@ import '../../../core/widgets/widgets.dart';
 /// inside a `tap-min` target the corner holds. The circle stays its size;
 /// only the target grows. A screen reader hears [label] ("Remove Turkey").
 ///
+/// On a row ([centred]) the circle sits in the middle of its target
+/// instead, beside the row's end.
+///
 /// The same badge as a wish list link tile's (`AppLinkTile`), which keeps
 /// its own private.
 class BringRemoveBadge extends StatelessWidget {
-  const BringRemoveBadge({super.key, required this.label, required this.onTap});
+  const BringRemoveBadge({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.centred = false,
+  });
 
   final String label;
   final VoidCallback onTap;
+  final bool centred;
 
   @override
   Widget build(BuildContext context) {
@@ -28,14 +37,18 @@ class BringRemoveBadge extends StatelessWidget {
           minHeight: AppSizes.tapMin,
         ),
         child: Align(
-          alignment: AlignmentDirectional.topEnd,
+          alignment: centred
+              ? AlignmentDirectional.center
+              : AlignmentDirectional.topEnd,
           widthFactor: 1,
           heightFactor: 1,
           child: Padding(
-            padding: const EdgeInsetsDirectional.only(
-              top: AppSpacing.space2,
-              end: AppSpacing.space2,
-            ),
+            padding: centred
+                ? EdgeInsets.zero
+                : const EdgeInsetsDirectional.only(
+                    top: AppSpacing.space2,
+                    end: AppSpacing.space2,
+                  ),
             child: SizedBox(
               width: AppSizes.avatarXs,
               height: AppSizes.avatarXs,
