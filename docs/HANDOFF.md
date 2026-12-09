@@ -38,6 +38,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **Pushes work** on Caleb's iPhone.
   - **CAPTCHA** (Turnstile) has been on live since Dec 6.
 - **CI** (GitHub Actions) is running again. Subagents run only the tests for what they touch, and the full suite runs on the pull request.
+- **The boards moved to four tabs** (PR 53, merged into `dev` Dec 8, and into this branch): every v2 board, its dark twin and the motions with a tab bar show Home, Events, Crew and Money, with the profile circle in the top bar. The Crew tab's birthdays are now compact tiles in version 1 and v2; the app doesn't draw them that way yet, and no sprint lists it.
 - **Last sprint note:** `docs/sprints/sprint-16.6.md`. The one before is `docs/sprints/sprint-16.5.md`.
 
 ## Next three tasks
@@ -77,6 +78,7 @@ From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
 
 From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
 
+- **The Crew tab's compact birthday tiles** (PR 53's boards): build them in 1.5, or with a later sprint?
 - **A one-off's settings** (Mute, Leave) for Sprint 17, now that there is no Settings tab. Manage-group style, from the one-off's own screen?
 - **Two people sharing an avatar colour** within a group is possible with fifteen colours picked from the account id. Is that fine, or should a group nudge clashes apart?
 - **The selected group's profile row and Your groups** share the crew icon. Keep, or give Your groups its own?
@@ -282,7 +284,7 @@ From Sprint 16.6 (Caleb, Dec 8):
 
 From Sprint 16:
 
-- **No Settings tab** (Caleb, Dec 7). Four tabs and the profile circle stay. Mute is in Manage group, and Your groups is a profile row whose groups open over it without switching. Every v2 board with a Settings tab is out of date on this.
+- **No Settings tab** (Caleb, Dec 7). Four tabs and the profile circle stay. Mute is in Manage group, and Your groups is a profile row whose groups open over it without switching. The boards were redrawn on four tabs on Dec 8 (PR 53): the Settings tab board is now Manage group with Mute, and the profile gains Your groups and Settings rows.
 - **Birthday notifications** name the oldest group shared with the birthday person, and the push stops only when every shared group is muted (Caleb, Dec 6).
 - **One avatar colour per person** in every group, from the account id, out of fifteen (Caleb, Dec 7).
 - **Group tiles** are tinted by the group's place among your groups (lavender, sunny, mint, coral) everywhere.
@@ -579,7 +581,7 @@ Decisions to carry back, so the docs and the repo agree:
   - a circle's events open inside the Crew tab.
 - **Design, set 8:** the three undrawn states (Delete circle, a circle with nothing planned, a circle that's gone) want boards, if Caleb keeps them.
 
-- **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. Every v2 board draws five tabs and no profile circle; set 2's one-off Settings tab needs a new home.
+- **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. The boards were redrawn on four tabs with the profile circle on Dec 8 (PR 53, canvas `1796785455-df43`); the V2 Screen Plan's words, and set 2's one-off Settings tab, still need a new home.
 - **V2 build notes, set 1:** Your groups opens a group's settings over the list, without switching; and every switch, wherever it starts, plays Motion 18.
 - **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab.
 - **Spec, data model:** `memberships.muted` (private to its owner), `notifications.group_id` (a birthday takes the oldest shared group), `my_groups()`, `set_group_muted`, and the per-group money and poll overloads.
