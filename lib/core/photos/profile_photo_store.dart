@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'photo_link_renewal.dart';
 
 /// Profile photos in Storage's private `profile-photos` bucket. Only this
 /// knows the bucket. A photo's path is `<person id>/<file>`; only its
@@ -35,9 +36,9 @@ class ProfilePhotoFailure implements Exception {
   String toString() => 'ProfilePhotoFailure(${problem.name})';
 }
 
-/// How long a photo's link works. Longer than a phone keeps the app open,
-/// so a link never runs out on screen.
-const profilePhotoLinkLife = Duration(days: 7);
+/// How long a profile photo's link works: [photoLinkLife]. The links are
+/// made again when the app comes back (`photoLinkRenewalProvider`).
+const profilePhotoLinkLife = photoLinkLife;
 
 /// The longest side of an uploaded profile photo, in pixels: three times
 /// the largest avatar it fills (`avatar-lg`), so it stays sharp on a 3x

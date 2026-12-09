@@ -34,8 +34,11 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - the Firebase keys.
 
    ```bash
-   flutter build ipa --release --dart-define-from-file=.env.live.json
+   flutter build ipa --release --dart-define-from-file=.env.live.json \
+     --obfuscate --split-debug-info=symbols/<version>+<build>
    ```
+
+   `--obfuscate` hides the app's own names in the build (review S-07, Sprint 16.7). The names go to `symbols/<version>+<build>/` instead, for example `symbols/1.5.0+2/`, which is git-ignored and stays on the Mac that built it. Keep that folder for as long as the build is out: a crash's stack from an obfuscated build reads only through it, with `flutter symbolize -i <stack file> -d symbols/<version>+<build>/app.ios-arm64.symbols`.
 
 2. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open the archive in Xcode's Organizer and choose Distribute App › App Store Connect. In the Organizer, Generate Privacy Report first (`privacy-answers.md`).
 3. **TestFlight, internal.** Once the build finishes processing, install it from TestFlight on Caleb's iPhone. This is the real release build, so "Sign in as" is gone. Check:

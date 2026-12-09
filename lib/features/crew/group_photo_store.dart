@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import '../../core/photos/photo_link_renewal.dart';
 
 /// The group photos in Storage's private `group-photos` bucket. Only this
 /// knows the bucket. A photo's path is `<group id>/<file>`; only the
@@ -22,9 +23,9 @@ abstract interface class GroupPhotoStore {
   Future<Uri> link(String path);
 }
 
-/// How long a photo's link works. Longer than a phone keeps the app open,
-/// so a link never runs out on screen.
-const groupPhotoLinkLife = Duration(days: 7);
+/// How long a group photo's link works: [photoLinkLife]. The links are
+/// made again when the app comes back (`photoLinkRenewalProvider`).
+const groupPhotoLinkLife = photoLinkLife;
 
 /// The longest side of an uploaded group photo, in pixels: three times the
 /// largest tile it fills, so it stays sharp on a 3x phone.

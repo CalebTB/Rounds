@@ -9,6 +9,7 @@ import 'generated/app_shadows.dart';
 import 'system_bars.dart';
 
 export 'app_theme.dart';
+export 'bold_text.dart';
 // Hand-written: amounts the boards draw that no token names.
 export 'component_amounts.dart';
 export 'gesture_amounts.dart';

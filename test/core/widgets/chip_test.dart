@@ -251,4 +251,42 @@ void main() {
     );
     expect(paintedIn(colors.sunnyTint), findsOneWidget);
   });
+
+  for (final (scale, bold) in [(1.0, false), (3.1, false), (2.0, true)]) {
+    for (final (compact, check) in [(true, false), (false, true)]) {
+      testWidgets('widthOf is the width the chip lays out at, at ${scale}x '
+          'text${bold ? ' with Bold Text' : ''}, '
+          '${compact ? 'compact' : 'standard with a check'} (16.7)', (
+        tester,
+      ) async {
+        double? said;
+        await pumpComponent(
+          tester,
+          Builder(
+            builder: (context) {
+              said = AppChip.widthOf(
+                context,
+                'Not this year',
+                compact: compact,
+                showCheck: check,
+              );
+              return Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: AppChip(
+                  label: 'Not this year',
+                  compact: compact,
+                  showCheck: check,
+                ),
+              );
+            },
+          ),
+          // Wide enough that no chip here is held to the screen.
+          width: 2000,
+          textScale: scale,
+          boldText: bold,
+        );
+        expect(said, closeTo(tester.getSize(find.byType(AppChip)).width, 0.01));
+      });
+    }
+  }
 }

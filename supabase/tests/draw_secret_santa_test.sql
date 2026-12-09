@@ -29,7 +29,9 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(33);
 
--- The draw shuffles with random(); a fixed seed makes this run repeatable.
+-- From Sprint 16.7 the draw shuffles with gen_random_uuid(), which no seed
+-- reaches, so every check here reads the pairs the draw made rather than
+-- expecting some. The seed is left for anything else that uses random().
 select setseed(0.5);
 
 -- Setup -----------------------------------------------------------------------
