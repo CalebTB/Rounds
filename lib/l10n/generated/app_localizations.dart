@@ -8050,6 +8050,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminders, calendar feed, sign out'**
   String get oneOffSettingsAccountDetail;
+
+  /// A group event with guests' list: the members going, headed with the group's name (V2GuestList). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Going from {group} · {count}'**
+  String guestsGoingFromSection(String group, int count);
+
+  /// A group event with guests' list: the guests from its link who are going (V2GuestList). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests · {count}'**
+  String guestsLinkSection(int count);
+
+  /// A guest list row: a guest who answered through the event's link (V2GuestList). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered by link'**
+  String get guestsAnsweredByLink;
+
+  /// A group event with guests' list: the line under it (V2GuestList). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests see this event and nothing else from {group}.'**
+  String guestsOnlyThisEvent(String group);
+
+  /// A group event with guests: the counts under Who's coming, leaving out what nobody said (V2EventGuests, V2GuestList). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} going, {guests, plural, =1{1 of them a guest} other{{guests} of them guests}}{maybe, plural, =0{} other{ · {maybe} maybe}}{noReply, plural, =0{} other{ · {noReply} no reply}}'**
+  String guestsOnCounts(int going, int guests, int maybe, int noReply);
+
+  /// The host's invite link card: the label over the link (V2OneOffHostGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get guestLinkLabel;
+
+  /// The host's invite link card: copies the link (V2OneOffHostGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get guestLinkCopy;
+
+  /// Toast after the host copies their event's invite link. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get guestLinkCopied;
+
+  /// The host's invite link card: opens the phone's share sheet (V2OneOffHostGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the link'**
+  String get guestLinkShare;
+
+  /// The host's invite link card: reads the link again after it couldn't load. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get guestLinkRetry;
+
+  /// The host's invite link card: in the link's place when it couldn't be read. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the link'**
+  String get guestLinkLoadFailed;
+
+  /// The host's invite link card: the words in the hint that make a new link. Must appear exactly in guestLinkHint (V2OneOffHostGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'make a new link'**
+  String get guestLinkNewLink;
+
+  /// The host's invite link card: the line under Share (V2OneOffHostGuests). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with the link can answer. Tap a guest to remove them, or {newLink}.'**
+  String guestLinkHint(String newLink);
+
+  /// Make a new link's confirm sheet: the title. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link?'**
+  String get guestLinkNewTitle;
+
+  /// Make a new link's confirm sheet: what happens. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working. Anyone who already answered stays on the list. Share the new one to invite more people.'**
+  String get guestLinkNewMessage;
+
+  /// Make a new link's confirm sheet: the button. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link'**
+  String get guestLinkNewConfirm;
+
+  /// Make a new link's confirm sheet: keeps the old link. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get guestLinkNewCancel;
+
+  /// Make a new link's confirm sheet: the button while it works. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Making a new link'**
+  String get guestLinkNewWorking;
+
+  /// Toast once a new invite link is made. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'New link made. The old one no longer works'**
+  String get guestLinkNewMade;
+
+  /// Problem toast when a new invite link couldn't be made. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t make a new link. Check your connection and try again.'**
+  String get guestLinkNewFailed;
+
+  /// Remove a guest's confirm sheet: the title (V2GuestRemove). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String guestRemoveTitle(String name);
+
+  /// Remove a guest's confirm sheet: what happens (V2GuestRemove). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} comes off the guest list and can’t see {event} any more. The invite link still works, so {name} could answer again. Make a new link to end the old one.'**
+  String guestRemoveMessage(String name, String event);
+
+  /// Remove a guest's confirm sheet: the danger button (V2GuestRemove). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String guestRemoveConfirm(String name);
+
+  /// Problem toast when a guest couldn't be removed. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t remove {name}. Check your connection and try again.'**
+  String guestRemoveFailed(String name);
+
+  /// Toast once a guest is removed. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is off the guest list'**
+  String guestRemoved(String name);
+
+  /// The host's guest list offline: the end of the offline banner. Sharing, a new link and removing a guest are off. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes wait until you’re back'**
+  String get guestsOfflineDetail;
+
+  /// A one-off's Money tab, no costs yet: the empty state's line (V2OneOffMoney). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for something for this event? Add it and {appName} splits it evenly between everyone going.'**
+  String oneOffMoneyEmptyMessage(String appName);
+
+  /// A finished one-off's page, for its host: in place of Do it again, opens Make it a round (V2OneOffOver). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a round'**
+  String get pastEventMakeRound;
+
+  /// Make it a round's sheet: the title (V2RoundSheet). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a round'**
+  String get roundSheetTitle;
+
+  /// Make it a round's sheet: under the title (V2RoundSheet). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {count} came'**
+  String roundSheetSubtitle(String title, int count);
+
+  /// Make it a round's sheet: the group choice (V2RoundSheet). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a group with these {count}'**
+  String roundSheetGroup(int count);
+
+  /// Make it a round's sheet: under the group choice (V2RoundSheet). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who came is invited. This night becomes the group’s first past event.'**
+  String get roundSheetGroupLine;
+
+  /// Make it a round's New group: the top bar title (V2RoundGroup). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get roundGroupTitle;
+
+  /// Make it a round's New group: the heading over who came (V2RoundGroup). Shown in capitals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in · {count}'**
+  String roundGroupWhosIn(int count);
+
+  /// Make it a round's New group once the group is made: the heading (Motion 28). Shown in capitals. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Members · {count}'**
+  String roundGroupMembers(int count);
+
+  /// Make it a round's New group: under your row, as the group's owner (V2RoundGroup). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roundGroupOwner;
+
+  /// Make it a round's New group: someone with an account, added to the group (V2RoundGroup). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Has Rounds'**
+  String get roundGroupHasRounds;
+
+  /// Make it a round's New group: a guest from the web, sent the group's invite link (V2RoundGroup). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Gets the link'**
+  String get roundGroupGetsLink;
+
+  /// Make it a round's New group once made: someone added (Motion 28). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get roundGroupMember;
+
+  /// Make it a round's New group once made: a web guest sent the invite link (Motion 28). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite sent'**
+  String get roundGroupInviteSent;
+
+  /// Make it a round's New group: the line under who's in (V2RoundGroup). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends with the app are added. The others get the group’s invite link. {title} moves into the group’s past events.'**
+  String roundGroupNote(String title);
+
+  /// Make it a round's New group once made: who was sent the invite link (Motion 28). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} {count, plural, =1{doesn’t have Rounds yet. They got the group’s invite link.} other{don’t have Rounds yet. They got the group’s invite link.}}'**
+  String roundGroupLinkSent(String names, int count);
+
+  /// Make it a round's New group once made, when everyone had the app. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone who came is in the group.'**
+  String get roundGroupAllAdded;
+
+  /// Make it a round's New group: the main button (V2RoundGroup). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the group'**
+  String get roundGroupStart;
+
+  /// Make it a round's New group: the main button while it works. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the group'**
+  String get roundGroupStarting;
+
+  /// Make it a round's New group once made: the button that goes into the group (Motion 28). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}'**
+  String roundGroupOpen(String name);
+
+  /// Make it a round's New group: error state title. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load who came'**
+  String get roundGroupLoadFailedTitle;
+
+  /// Make it a round's New group: error state line. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get roundGroupLoadFailedMessage;
+
+  /// Make it a round's New group: problem toast when the group couldn't be made. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t start the group. Check your connection and try again.'**
+  String get roundStartFailed;
+
+  /// Make it a round's New group: problem toast when the invite link couldn't be shared. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open sharing for the invite link.'**
+  String get roundShareFailed;
+
+  /// Joins the next item onto a list: 'Kai, Robin', 'Venmo, Cash App'. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{start}, {next}'**
+  String listNext(String start, String next);
+
+  /// Joins the last name in a list: 'Kai and Robin'. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} and {last}'**
+  String listLast(String start, String last);
+
+  /// A one-off's Settings tab: the line under Profile and pay links, your name and the pay links you have (V2OneOffSettings). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {links}'**
+  String oneOffSettingsProfileDetail(String name, String links);
+
+  /// Group selector menu: a one-off's line when you're a guest on it (V2SelectorOpen). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {host} invited you'**
+  String groupSelectorOneOffInvited(String day, String host);
+
+  /// Group selector menu: a one-off's line when you're a guest on it and it has no day yet. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} invited you'**
+  String groupSelectorOneOffInvitedNoDay(String host);
+
+  /// A guest gets the app: the title once their web answer is theirs (V2GuestApp). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in, {name}'**
+  String guestClaimTitle(String name);
+
+  /// A guest gets the app: their web answer came with them (V2GuestApp). {answer} is guestClaimGoing, guestClaimMaybe or guestClaimCantGo. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {answer} for {title} came with you from the web page.'**
+  String guestClaimAnswer(String answer, String title);
+
+  /// A guest gets the app: the Going answer, inside guestClaimAnswer. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get guestClaimGoing;
+
+  /// A guest gets the app: the Maybe answer, inside guestClaimAnswer. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get guestClaimMaybe;
+
+  /// A guest gets the app: the Can't go answer, inside guestClaimAnswer. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t go'**
+  String get guestClaimCantGo;
+
+  /// A guest gets the app, with no answer to bring along. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re on the guest list for {title}.'**
+  String guestClaimNoAnswer(String title);
+
+  /// A guest gets the app: the button into the event (V2GuestApp). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the event'**
+  String get guestClaimOpen;
+
+  /// A guest gets the app: error state title when the claim couldn't reach the server. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the event'**
+  String get guestClaimFailedTitle;
+
+  /// A guest gets the app: error state line. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get guestClaimFailedMessage;
+
+  /// Toast when a guest link's code or token isn't good any more (RD055). Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'That link didn’t work. Ask the host to send it again.'**
+  String get guestClaimBadLink;
+
+  /// Toast when a guest link without a token can't be opened in the app or on the web. Sprint 17.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open that event.'**
+  String get eventLinkCantOpen;
 }
 
 class _AppLocalizationsDelegate

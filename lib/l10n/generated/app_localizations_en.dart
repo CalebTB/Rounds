@@ -5608,4 +5608,284 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get oneOffSettingsAccountDetail =>
       'Reminders, calendar feed, sign out';
+
+  @override
+  String guestsGoingFromSection(String group, int count) {
+    return 'Going from $group · $count';
+  }
+
+  @override
+  String guestsLinkSection(int count) {
+    return 'Guests · $count';
+  }
+
+  @override
+  String get guestsAnsweredByLink => 'Answered by link';
+
+  @override
+  String guestsOnlyThisEvent(String group) {
+    return 'Guests see this event and nothing else from $group.';
+  }
+
+  @override
+  String guestsOnCounts(int going, int guests, int maybe, int noReply) {
+    String _temp0 = intl.Intl.pluralLogic(
+      guests,
+      locale: localeName,
+      other: '$guests of them guests',
+      one: '1 of them a guest',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      maybe,
+      locale: localeName,
+      other: ' · $maybe maybe',
+      zero: '',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      noReply,
+      locale: localeName,
+      other: ' · $noReply no reply',
+      zero: '',
+    );
+    return '$going going, $_temp0$_temp1$_temp2';
+  }
+
+  @override
+  String get guestLinkLabel => 'Invite link';
+
+  @override
+  String get guestLinkCopy => 'Copy';
+
+  @override
+  String get guestLinkCopied => 'Link copied';
+
+  @override
+  String get guestLinkShare => 'Share the link';
+
+  @override
+  String get guestLinkRetry => 'Try again';
+
+  @override
+  String get guestLinkLoadFailed => 'Couldn’t load the link';
+
+  @override
+  String get guestLinkNewLink => 'make a new link';
+
+  @override
+  String guestLinkHint(String newLink) {
+    return 'Anyone with the link can answer. Tap a guest to remove them, or $newLink.';
+  }
+
+  @override
+  String get guestLinkNewTitle => 'Make a new link?';
+
+  @override
+  String get guestLinkNewMessage =>
+      'The old link stops working. Anyone who already answered stays on the list. Share the new one to invite more people.';
+
+  @override
+  String get guestLinkNewConfirm => 'Make a new link';
+
+  @override
+  String get guestLinkNewCancel => 'Cancel';
+
+  @override
+  String get guestLinkNewWorking => 'Making a new link';
+
+  @override
+  String get guestLinkNewMade => 'New link made. The old one no longer works';
+
+  @override
+  String get guestLinkNewFailed =>
+      'Couldn’t make a new link. Check your connection and try again.';
+
+  @override
+  String guestRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String guestRemoveMessage(String name, String event) {
+    return '$name comes off the guest list and can’t see $event any more. The invite link still works, so $name could answer again. Make a new link to end the old one.';
+  }
+
+  @override
+  String guestRemoveConfirm(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String guestRemoveFailed(String name) {
+    return 'Couldn’t remove $name. Check your connection and try again.';
+  }
+
+  @override
+  String guestRemoved(String name) {
+    return '$name is off the guest list';
+  }
+
+  @override
+  String get guestsOfflineDetail => 'Changes wait until you’re back';
+
+  @override
+  String oneOffMoneyEmptyMessage(String appName) {
+    return 'Paid for something for this event? Add it and $appName splits it evenly between everyone going.';
+  }
+
+  @override
+  String get pastEventMakeRound => 'Make it a round';
+
+  @override
+  String get roundSheetTitle => 'Make it a round';
+
+  @override
+  String roundSheetSubtitle(String title, int count) {
+    return '$title · $count came';
+  }
+
+  @override
+  String roundSheetGroup(int count) {
+    return 'Start a group with these $count';
+  }
+
+  @override
+  String get roundSheetGroupLine =>
+      'Everyone who came is invited. This night becomes the group’s first past event.';
+
+  @override
+  String get roundGroupTitle => 'New group';
+
+  @override
+  String roundGroupWhosIn(int count) {
+    return 'Who’s in · $count';
+  }
+
+  @override
+  String roundGroupMembers(int count) {
+    return 'Members · $count';
+  }
+
+  @override
+  String get roundGroupOwner => 'Owner';
+
+  @override
+  String get roundGroupHasRounds => 'Has Rounds';
+
+  @override
+  String get roundGroupGetsLink => 'Gets the link';
+
+  @override
+  String get roundGroupMember => 'Member';
+
+  @override
+  String get roundGroupInviteSent => 'Invite sent';
+
+  @override
+  String roundGroupNote(String title) {
+    return 'Friends with the app are added. The others get the group’s invite link. $title moves into the group’s past events.';
+  }
+
+  @override
+  String roundGroupLinkSent(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'don’t have Rounds yet. They got the group’s invite link.',
+      one: 'doesn’t have Rounds yet. They got the group’s invite link.',
+    );
+    return '$names $_temp0';
+  }
+
+  @override
+  String get roundGroupAllAdded => 'Everyone who came is in the group.';
+
+  @override
+  String get roundGroupStart => 'Start the group';
+
+  @override
+  String get roundGroupStarting => 'Starting the group';
+
+  @override
+  String roundGroupOpen(String name) {
+    return 'Open $name';
+  }
+
+  @override
+  String get roundGroupLoadFailedTitle => 'Couldn’t load who came';
+
+  @override
+  String get roundGroupLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get roundStartFailed =>
+      'Couldn’t start the group. Check your connection and try again.';
+
+  @override
+  String get roundShareFailed => 'Couldn’t open sharing for the invite link.';
+
+  @override
+  String listNext(String start, String next) {
+    return '$start, $next';
+  }
+
+  @override
+  String listLast(String start, String last) {
+    return '$start and $last';
+  }
+
+  @override
+  String oneOffSettingsProfileDetail(String name, String links) {
+    return '$name · $links';
+  }
+
+  @override
+  String groupSelectorOneOffInvited(String day, String host) {
+    return '$day · $host invited you';
+  }
+
+  @override
+  String groupSelectorOneOffInvitedNoDay(String host) {
+    return '$host invited you';
+  }
+
+  @override
+  String guestClaimTitle(String name) {
+    return 'You’re in, $name';
+  }
+
+  @override
+  String guestClaimAnswer(String answer, String title) {
+    return 'Your $answer for $title came with you from the web page.';
+  }
+
+  @override
+  String get guestClaimGoing => 'Going';
+
+  @override
+  String get guestClaimMaybe => 'Maybe';
+
+  @override
+  String get guestClaimCantGo => 'Can’t go';
+
+  @override
+  String guestClaimNoAnswer(String title) {
+    return 'You’re on the guest list for $title.';
+  }
+
+  @override
+  String get guestClaimOpen => 'Open the event';
+
+  @override
+  String get guestClaimFailedTitle => 'Couldn’t open the event';
+
+  @override
+  String get guestClaimFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get guestClaimBadLink =>
+      'That link didn’t work. Ask the host to send it again.';
+
+  @override
+  String get eventLinkCantOpen => 'Couldn’t open that event.';
 }

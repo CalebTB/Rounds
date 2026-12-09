@@ -23,6 +23,7 @@ class EventPerson {
     this.venmo,
     this.cashapp,
     this.zelle,
+    this.invitedAt,
   });
 
   final EventPersonKind kind;
@@ -54,6 +55,14 @@ class EventPerson {
   final String? cashapp;
   final String? zelle;
 
+  /// When a guest first answered through the link (their row's
+  /// `created_at`), or null for a member, or when the server doesn't say.
+  final DateTime? invitedAt;
+
+  /// Whether they have an account: the host, a member, or a guest who
+  /// claimed their row. A web guest has none.
+  bool get hasAccount => userId != null;
+
   /// Who they are across reads: their account, else their guest row.
   String get key => userId ?? guestId ?? displayName;
 
@@ -71,7 +80,8 @@ class EventPerson {
       other.isHost == isHost &&
       other.venmo == venmo &&
       other.cashapp == cashapp &&
-      other.zelle == zelle;
+      other.zelle == zelle &&
+      other.invitedAt == invitedAt;
 
   @override
   int get hashCode => Object.hash(
@@ -87,6 +97,7 @@ class EventPerson {
     venmo,
     cashapp,
     zelle,
+    invitedAt,
   );
 
   @override

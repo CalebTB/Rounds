@@ -111,6 +111,23 @@ abstract final class AppRoutes {
   /// group.
   static const groupAdd = '/group-add';
 
+  /// Make it a round's New group (V2RoundGroup, Sprint 17), risen over a
+  /// finished one-off's tabs from its sheet, for the one-off with
+  /// [eventId]. Start the group lands in the new group.
+  static String makeRound(String eventId) => '$makeRoundRoot/$eventId';
+
+  /// The part of [makeRound] before the event's id.
+  static const makeRoundRoot = '/round';
+
+  /// [makeRound]'s path, for the router.
+  static const makeRoundPattern = '$makeRoundRoot/:$eventIdParameter';
+
+  /// Where a guest link opened in the app with its guest token is used
+  /// (Sprint 17): the claim, then "You're in" (V2GuestApp). The setup gate
+  /// sends a signed-in person here while a claim waits
+  /// (`PendingGuestClaim`).
+  static const guestClaiming = '/guest-claiming';
+
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1), with back to Crew.
   static const crewInvite = '$crew/$inviteSegment';

@@ -8679,5 +8679,473 @@
   "oneOffSettingsAccountDetail": "Reminders, calendar feed, sign out",
   "@oneOffSettingsAccountDetail": {
     "description": "A one-off's Settings tab: the line under Notifications and account (V2OneOffSettings). Sprint 17."
+  },
+  "guestsGoingFromSection": "Going from {group} · {count}",
+  "@guestsGoingFromSection": {
+    "description": "A group event with guests' list: the members going, headed with the group's name (V2GuestList). Sprint 17.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "guestsLinkSection": "Guests · {count}",
+  "@guestsLinkSection": {
+    "description": "A group event with guests' list: the guests from its link who are going (V2GuestList). Sprint 17.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "guestsAnsweredByLink": "Answered by link",
+  "@guestsAnsweredByLink": {
+    "description": "A guest list row: a guest who answered through the event's link (V2GuestList). Sprint 17."
+  },
+  "guestsOnlyThisEvent": "Guests see this event and nothing else from {group}.",
+  "@guestsOnlyThisEvent": {
+    "description": "A group event with guests' list: the line under it (V2GuestList). Sprint 17.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "guestsOnCounts": "{going} going, {guests, plural, =1{1 of them a guest} other{{guests} of them guests}}{maybe, plural, =0{} other{ · {maybe} maybe}}{noReply, plural, =0{} other{ · {noReply} no reply}}",
+  "@guestsOnCounts": {
+    "description": "A group event with guests: the counts under Who's coming, leaving out what nobody said (V2EventGuests, V2GuestList). Sprint 17.",
+    "placeholders": {
+      "going": {
+        "type": "int",
+        "example": "6"
+      },
+      "guests": {
+        "type": "int",
+        "example": "2"
+      },
+      "maybe": {
+        "type": "int",
+        "example": "0"
+      },
+      "noReply": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "guestLinkLabel": "Invite link",
+  "@guestLinkLabel": {
+    "description": "The host's invite link card: the label over the link (V2OneOffHostGuests). Sprint 17."
+  },
+  "guestLinkCopy": "Copy",
+  "@guestLinkCopy": {
+    "description": "The host's invite link card: copies the link (V2OneOffHostGuests). Sprint 17."
+  },
+  "guestLinkCopied": "Link copied",
+  "@guestLinkCopied": {
+    "description": "Toast after the host copies their event's invite link. Sprint 17."
+  },
+  "guestLinkShare": "Share the link",
+  "@guestLinkShare": {
+    "description": "The host's invite link card: opens the phone's share sheet (V2OneOffHostGuests). Sprint 17."
+  },
+  "guestLinkRetry": "Try again",
+  "@guestLinkRetry": {
+    "description": "The host's invite link card: reads the link again after it couldn't load. Sprint 17."
+  },
+  "guestLinkLoadFailed": "Couldn’t load the link",
+  "@guestLinkLoadFailed": {
+    "description": "The host's invite link card: in the link's place when it couldn't be read. Sprint 17."
+  },
+  "guestLinkNewLink": "make a new link",
+  "@guestLinkNewLink": {
+    "description": "The host's invite link card: the words in the hint that make a new link. Must appear exactly in guestLinkHint (V2OneOffHostGuests). Sprint 17."
+  },
+  "guestLinkHint": "Anyone with the link can answer. Tap a guest to remove them, or {newLink}.",
+  "@guestLinkHint": {
+    "description": "The host's invite link card: the line under Share (V2OneOffHostGuests). Sprint 17.",
+    "placeholders": {
+      "newLink": {
+        "type": "String",
+        "example": "make a new link"
+      }
+    }
+  },
+  "guestLinkNewTitle": "Make a new link?",
+  "@guestLinkNewTitle": {
+    "description": "Make a new link's confirm sheet: the title. Sprint 17."
+  },
+  "guestLinkNewMessage": "The old link stops working. Anyone who already answered stays on the list. Share the new one to invite more people.",
+  "@guestLinkNewMessage": {
+    "description": "Make a new link's confirm sheet: what happens. Sprint 17."
+  },
+  "guestLinkNewConfirm": "Make a new link",
+  "@guestLinkNewConfirm": {
+    "description": "Make a new link's confirm sheet: the button. Sprint 17."
+  },
+  "guestLinkNewCancel": "Cancel",
+  "@guestLinkNewCancel": {
+    "description": "Make a new link's confirm sheet: keeps the old link. Sprint 17."
+  },
+  "guestLinkNewWorking": "Making a new link",
+  "@guestLinkNewWorking": {
+    "description": "Make a new link's confirm sheet: the button while it works. Sprint 17."
+  },
+  "guestLinkNewMade": "New link made. The old one no longer works",
+  "@guestLinkNewMade": {
+    "description": "Toast once a new invite link is made. Sprint 17."
+  },
+  "guestLinkNewFailed": "Couldn’t make a new link. Check your connection and try again.",
+  "@guestLinkNewFailed": {
+    "description": "Problem toast when a new invite link couldn't be made. Sprint 17."
+  },
+  "guestRemoveTitle": "Remove {name}?",
+  "@guestRemoveTitle": {
+    "description": "Remove a guest's confirm sheet: the title (V2GuestRemove). Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "guestRemoveMessage": "{name} comes off the guest list and can’t see {event} any more. The invite link still works, so {name} could answer again. Make a new link to end the old one.",
+  "@guestRemoveMessage": {
+    "description": "Remove a guest's confirm sheet: what happens (V2GuestRemove). Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      },
+      "event": {
+        "type": "String",
+        "example": "Sam’s 30th"
+      }
+    }
+  },
+  "guestRemoveConfirm": "Remove {name}",
+  "@guestRemoveConfirm": {
+    "description": "Remove a guest's confirm sheet: the danger button (V2GuestRemove). Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "guestRemoveFailed": "Couldn’t remove {name}. Check your connection and try again.",
+  "@guestRemoveFailed": {
+    "description": "Problem toast when a guest couldn't be removed. Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "guestRemoved": "{name} is off the guest list",
+  "@guestRemoved": {
+    "description": "Toast once a guest is removed. Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "guestsOfflineDetail": "Changes wait until you’re back",
+  "@guestsOfflineDetail": {
+    "description": "The host's guest list offline: the end of the offline banner. Sharing, a new link and removing a guest are off. Sprint 17."
+  },
+  "oneOffMoneyEmptyMessage": "Paid for something for this event? Add it and {appName} splits it evenly between everyone going.",
+  "@oneOffMoneyEmptyMessage": {
+    "description": "A one-off's Money tab, no costs yet: the empty state's line (V2OneOffMoney). Sprint 17.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "pastEventMakeRound": "Make it a round",
+  "@pastEventMakeRound": {
+    "description": "A finished one-off's page, for its host: in place of Do it again, opens Make it a round (V2OneOffOver). Sprint 17."
+  },
+  "roundSheetTitle": "Make it a round",
+  "@roundSheetTitle": {
+    "description": "Make it a round's sheet: the title (V2RoundSheet). Sprint 17."
+  },
+  "roundSheetSubtitle": "{title} · {count} came",
+  "@roundSheetSubtitle": {
+    "description": "Make it a round's sheet: under the title (V2RoundSheet). Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night at mine"
+      },
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "roundSheetGroup": "Start a group with these {count}",
+  "@roundSheetGroup": {
+    "description": "Make it a round's sheet: the group choice (V2RoundSheet). Sprint 17.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "roundSheetGroupLine": "Everyone who came is invited. This night becomes the group’s first past event.",
+  "@roundSheetGroupLine": {
+    "description": "Make it a round's sheet: under the group choice (V2RoundSheet). Sprint 17."
+  },
+  "roundGroupTitle": "New group",
+  "@roundGroupTitle": {
+    "description": "Make it a round's New group: the top bar title (V2RoundGroup). Sprint 17."
+  },
+  "roundGroupWhosIn": "Who’s in · {count}",
+  "@roundGroupWhosIn": {
+    "description": "Make it a round's New group: the heading over who came (V2RoundGroup). Shown in capitals. Sprint 17.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "roundGroupMembers": "Members · {count}",
+  "@roundGroupMembers": {
+    "description": "Make it a round's New group once the group is made: the heading (Motion 28). Shown in capitals. Sprint 17.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "roundGroupOwner": "Owner",
+  "@roundGroupOwner": {
+    "description": "Make it a round's New group: under your row, as the group's owner (V2RoundGroup). Sprint 17."
+  },
+  "roundGroupHasRounds": "Has Rounds",
+  "@roundGroupHasRounds": {
+    "description": "Make it a round's New group: someone with an account, added to the group (V2RoundGroup). Sprint 17."
+  },
+  "roundGroupGetsLink": "Gets the link",
+  "@roundGroupGetsLink": {
+    "description": "Make it a round's New group: a guest from the web, sent the group's invite link (V2RoundGroup). Sprint 17."
+  },
+  "roundGroupMember": "Member",
+  "@roundGroupMember": {
+    "description": "Make it a round's New group once made: someone added (Motion 28). Sprint 17."
+  },
+  "roundGroupInviteSent": "Invite sent",
+  "@roundGroupInviteSent": {
+    "description": "Make it a round's New group once made: a web guest sent the invite link (Motion 28). Sprint 17."
+  },
+  "roundGroupNote": "Friends with the app are added. The others get the group’s invite link. {title} moves into the group’s past events.",
+  "@roundGroupNote": {
+    "description": "Make it a round's New group: the line under who's in (V2RoundGroup). Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Game night at mine"
+      }
+    }
+  },
+  "roundGroupLinkSent": "{names} {count, plural, =1{doesn’t have Rounds yet. They got the group’s invite link.} other{don’t have Rounds yet. They got the group’s invite link.}}",
+  "@roundGroupLinkSent": {
+    "description": "Make it a round's New group once made: who was sent the invite link (Motion 28). Sprint 17.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Kai and Robin"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "roundGroupAllAdded": "Everyone who came is in the group.",
+  "@roundGroupAllAdded": {
+    "description": "Make it a round's New group once made, when everyone had the app. Sprint 17."
+  },
+  "roundGroupStart": "Start the group",
+  "@roundGroupStart": {
+    "description": "Make it a round's New group: the main button (V2RoundGroup). Sprint 17."
+  },
+  "roundGroupStarting": "Starting the group",
+  "@roundGroupStarting": {
+    "description": "Make it a round's New group: the main button while it works. Sprint 17."
+  },
+  "roundGroupOpen": "Open {name}",
+  "@roundGroupOpen": {
+    "description": "Make it a round's New group once made: the button that goes into the group (Motion 28). Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Game night crew"
+      }
+    }
+  },
+  "roundGroupLoadFailedTitle": "Couldn’t load who came",
+  "@roundGroupLoadFailedTitle": {
+    "description": "Make it a round's New group: error state title. Sprint 17."
+  },
+  "roundGroupLoadFailedMessage": "Check your connection and try again.",
+  "@roundGroupLoadFailedMessage": {
+    "description": "Make it a round's New group: error state line. Sprint 17."
+  },
+  "roundStartFailed": "Couldn’t start the group. Check your connection and try again.",
+  "@roundStartFailed": {
+    "description": "Make it a round's New group: problem toast when the group couldn't be made. Sprint 17."
+  },
+  "roundShareFailed": "Couldn’t open sharing for the invite link.",
+  "@roundShareFailed": {
+    "description": "Make it a round's New group: problem toast when the invite link couldn't be shared. Sprint 17."
+  },
+  "listNext": "{start}, {next}",
+  "@listNext": {
+    "description": "Joins the next item onto a list: 'Kai, Robin', 'Venmo, Cash App'. Sprint 17.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "Kai"
+      },
+      "next": {
+        "type": "String",
+        "example": "Robin"
+      }
+    }
+  },
+  "listLast": "{start} and {last}",
+  "@listLast": {
+    "description": "Joins the last name in a list: 'Kai and Robin'. Sprint 17.",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "Kai"
+      },
+      "last": {
+        "type": "String",
+        "example": "Robin"
+      }
+    }
+  },
+  "oneOffSettingsProfileDetail": "{name} · {links}",
+  "@oneOffSettingsProfileDetail": {
+    "description": "A one-off's Settings tab: the line under Profile and pay links, your name and the pay links you have (V2OneOffSettings). Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      },
+      "links": {
+        "type": "String",
+        "example": "Venmo, Cash App"
+      }
+    }
+  },
+  "groupSelectorOneOffInvited": "{day} · {host} invited you",
+  "@groupSelectorOneOffInvited": {
+    "description": "Group selector menu: a one-off's line when you're a guest on it (V2SelectorOpen). Sprint 17.",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "example": "Sat, Dec 5"
+      },
+      "host": {
+        "type": "String",
+        "example": "Maya"
+      }
+    }
+  },
+  "groupSelectorOneOffInvitedNoDay": "{host} invited you",
+  "@groupSelectorOneOffInvitedNoDay": {
+    "description": "Group selector menu: a one-off's line when you're a guest on it and it has no day yet. Sprint 17.",
+    "placeholders": {
+      "host": {
+        "type": "String",
+        "example": "Maya"
+      }
+    }
+  },
+  "guestClaimTitle": "You’re in, {name}",
+  "@guestClaimTitle": {
+    "description": "A guest gets the app: the title once their web answer is theirs (V2GuestApp). Sprint 17.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "guestClaimAnswer": "Your {answer} for {title} came with you from the web page.",
+  "@guestClaimAnswer": {
+    "description": "A guest gets the app: their web answer came with them (V2GuestApp). {answer} is guestClaimGoing, guestClaimMaybe or guestClaimCantGo. Sprint 17.",
+    "placeholders": {
+      "answer": {
+        "type": "String",
+        "example": "Going"
+      },
+      "title": {
+        "type": "String",
+        "example": "Maya’s housewarming"
+      }
+    }
+  },
+  "guestClaimGoing": "Going",
+  "@guestClaimGoing": {
+    "description": "A guest gets the app: the Going answer, inside guestClaimAnswer. Sprint 17."
+  },
+  "guestClaimMaybe": "Maybe",
+  "@guestClaimMaybe": {
+    "description": "A guest gets the app: the Maybe answer, inside guestClaimAnswer. Sprint 17."
+  },
+  "guestClaimCantGo": "Can’t go",
+  "@guestClaimCantGo": {
+    "description": "A guest gets the app: the Can't go answer, inside guestClaimAnswer. Sprint 17."
+  },
+  "guestClaimNoAnswer": "You’re on the guest list for {title}.",
+  "@guestClaimNoAnswer": {
+    "description": "A guest gets the app, with no answer to bring along. Sprint 17.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Maya’s housewarming"
+      }
+    }
+  },
+  "guestClaimOpen": "Open the event",
+  "@guestClaimOpen": {
+    "description": "A guest gets the app: the button into the event (V2GuestApp). Sprint 17."
+  },
+  "guestClaimFailedTitle": "Couldn’t open the event",
+  "@guestClaimFailedTitle": {
+    "description": "A guest gets the app: error state title when the claim couldn't reach the server. Sprint 17."
+  },
+  "guestClaimFailedMessage": "Check your connection and try again.",
+  "@guestClaimFailedMessage": {
+    "description": "A guest gets the app: error state line. Sprint 17."
+  },
+  "guestClaimBadLink": "That link didn’t work. Ask the host to send it again.",
+  "@guestClaimBadLink": {
+    "description": "Toast when a guest link's code or token isn't good any more (RD055). Sprint 17."
+  },
+  "eventLinkCantOpen": "Couldn’t open that event.",
+  "@eventLinkCantOpen": {
+    "description": "Toast when a guest link without a token can't be opened in the app or on the web. Sprint 17."
   }
 }

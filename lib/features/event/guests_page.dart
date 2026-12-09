@@ -22,6 +22,12 @@ import 'guest_words.dart';
 ///
 /// A cancelled event's reads "Who was coming", as its page does
 /// (MvpEventCancelled), and leaves out when people were invited.
+///
+/// A group event with guests (Sprint 17, V2GuestList) keeps them apart:
+/// "Going from The Usuals", then "Guests" with those going from its link,
+/// and under the list "Guests see this event and nothing else from The
+/// Usuals." Its host gets the link card on top ([top]), and with
+/// [onRemove] each guest's row is tapped to remove them.
 class GuestsPage extends StatelessWidget {
   const GuestsPage({
     super.key,
@@ -29,7 +35,17 @@ class GuestsPage extends StatelessWidget {
     this.nudges,
     required this.onStale,
     this.title,
+    this.top,
+    this.onRemove,
   });
+
+  /// What sits under the counts, over the parts: the host's link card
+  /// (`GuestLinkCard`), or null.
+  final Widget? top;
+
+  /// Removes a guest, for the host: each row with a guest row's id is
+  /// tapped for it. Null for everyone else.
+  final void Function(GuestRow row)? onRemove;
 
   final GuestList list;
 
@@ -50,13 +66,31 @@ class GuestsPage extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final cancelled = list.event.isCancelled;
     final topic = nudges;
+    final group = list.withGuestsOf;
+    int going(List<GuestRow> rows) =>
+        rows.fold(rows.length, (sum, row) => sum + row.guests);
     final parts = [
       (strings.guestsNoReplySection(list.noReply.length), list.noReply, true),
-      (strings.guestsGoingSection(list.goingCount), list.going, false),
+      if (group == null)
+        (strings.guestsGoingSection(list.goingCount), list.going, false)
+      else ...[
+        (
+          strings.guestsGoingFromSection(group, going(list.going)),
+          list.going,
+          false,
+        ),
+        (
+          strings.guestsLinkSection(going(list.linkGuests)),
+          list.linkGuests,
+          false,
+        ),
+      ],
       (strings.guestsMaybeSection(list.maybe.length), list.maybe, false),
       (strings.guestsCantGoSection(list.cantGo.length), list.cantGo, false),
     ].where((part) => part.$2.isNotEmpty).toList();
     final counts = strings.guestCounts(list);
+    final remove = onRemove;
+    final topPart = top;
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
       children: [
@@ -93,6 +127,11 @@ class GuestsPage extends StatelessWidget {
                   ),
                 ),
               ),
+              if (topPart != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space3),
+                  child: topPart,
+                ),
               for (final (i, (heading, rows, unanswered)) in parts.indexed)
                 Padding(
                   padding: EdgeInsets.only(
@@ -112,7 +151,11 @@ class GuestsPage extends StatelessWidget {
                             photo: null,
                             personId: row.member.id,
                           ),
-                          trailing: topic == null || !unanswered || row.isYou
+                          trailing:
+                              topic == null ||
+                                  !unanswered ||
+                                  row.isYou ||
+                                  row.guestId != null
                               ? null
                               : NudgeSlot(
                                   topic: topic,
@@ -120,8 +163,28 @@ class GuestsPage extends StatelessWidget {
                                   name: row.member.firstName,
                                   onStale: onStale,
                                 ),
+                          onTap:
+                              remove == null ||
+                                  row.guestId == null ||
+                                  row.isHost
+                              ? null
+                              : () => remove(row),
+                          inPlaceOfChevron: const SizedBox.shrink(),
                         ),
                     ],
+                  ),
+                ),
+              if (group != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.space1,
+                    AppSpacing.space2,
+                    AppSpacing.space1,
+                    0,
+                  ),
+                  child: Text(
+                    strings.guestsOnlyThisEvent(group),
+                    style: AppTextStyles.footnote.copyWith(color: c.textMuted),
                   ),
                 ),
             ],

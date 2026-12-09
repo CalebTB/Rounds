@@ -25,6 +25,9 @@ import 'guests_navigation.dart';
 /// only as tall as its words (Sprint 16.6, decision 11).
 /// A cancelled event's reads "Who was coming" (MvpEventCancelled), and
 /// its See all opens the list to read.
+///
+/// A group event with guests counts its guests too: "6 going, 2 of them
+/// guests · 1 no reply" (V2EventGuests, Sprint 17).
 class WhosComingCard extends StatelessWidget {
   const WhosComingCard({super.key, required this.view});
 
@@ -41,11 +44,19 @@ class WhosComingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
-    final counts = strings.eventCounts(
-      view.goingCount,
-      view.maybeCount,
-      view.noReplyCount,
-    );
+    // A group event with guests says how many are guests (V2EventGuests).
+    final counts = view.withGuestsOf != null && view.guestCount > 0
+        ? strings.guestsOnCounts(
+            view.goingCount,
+            view.guestCount,
+            view.maybeCount,
+            view.noReplyCount,
+          )
+        : strings.eventCounts(
+            view.goingCount,
+            view.maybeCount,
+            view.noReplyCount,
+          );
     final me = view.me;
     return AppSectionCard(
       title: view.event.isCancelled

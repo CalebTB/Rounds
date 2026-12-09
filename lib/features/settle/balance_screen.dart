@@ -5,11 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/connectivity/connectivity_providers.dart';
-import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../crew/crew_providers.dart';
+import '../money/money_crew.dart';
 import '../money/balance.dart';
 import '../money/balance_side.dart';
 import '../money/money_providers.dart';
@@ -89,8 +88,9 @@ class _BalanceScreenState extends ConsumerState<BalanceScreen> {
     final tab = BalanceTab.of(context);
     final items = ref.watch(balanceItemsProvider(_personId));
     final overview = ref.watch(moneyOverviewProvider);
-    final groupId = ref.watch(currentGroupIdProvider);
-    final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    // Inside a one-off, its people with accounts (Sprint 17).
+    final crewOf = moneyCrewOf(ref.watch(moneyScopeProvider));
+    final crew = crewOf == null ? null : ref.watch(crewOf);
     final links = _settling ? ref.watch(payLinksProvider(_personId)) : null;
     final paid = ref.watch(markPaidProvider(_key));
     final online = ref.watch(isOnlineProvider).value ?? true;

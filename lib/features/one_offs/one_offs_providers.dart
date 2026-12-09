@@ -20,3 +20,11 @@ final eventPeopleProvider = FutureProvider.autoDispose
           ref.watch(oneOffsRepositoryProvider).eventPeople(eventId),
       retry: noAutomaticRetry,
     );
+
+/// An event's live guest link code, by the event's id, for its host
+/// (`event_link`): made now when it has none. Read again after a new link
+/// is made.
+final eventLinkProvider = FutureProvider.autoDispose.family<String, String>(
+  (ref, eventId) => ref.watch(oneOffsRepositoryProvider).eventLink(eventId),
+  retry: noAutomaticRetry,
+);

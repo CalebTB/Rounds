@@ -38,6 +38,7 @@ class MoneyView extends StatefulWidget {
     required this.me,
     required this.online,
     this.controller,
+    this.tabRoot = AppRoutes.money,
   });
 
   final MoneyOverview overview;
@@ -49,6 +50,10 @@ class MoneyView extends StatefulWidget {
 
   /// The tab's scroll position, so tapping Money again goes to the top.
   final ScrollController? controller;
+
+  /// The tab it shows in: Money, or a one-off's Money tab (Sprint 17). A
+  /// cost or a balance opens inside it.
+  final String tabRoot;
 
   @override
   State<MoneyView> createState() => _MoneyViewState();
@@ -117,6 +122,7 @@ class _MoneyViewState extends State<MoneyView> {
                         side: side,
                         overview: overview,
                         crew: widget.crew,
+                        tabRoot: widget.tabRoot,
                       ),
                     ),
                   AppSectionHeading(strings.moneyTabActivityHeading),
@@ -140,7 +146,7 @@ class _MoneyViewState extends State<MoneyView> {
                               ),
                               onOpen: () => context.go(
                                 AppRoutes.expenseOn(
-                                  AppRoutes.money,
+                                  widget.tabRoot,
                                   item.expenseId,
                                 ),
                               ),

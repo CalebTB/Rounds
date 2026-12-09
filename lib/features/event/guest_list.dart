@@ -16,6 +16,8 @@ class GuestRow {
     required this.isHost,
     this.guests = 0,
     this.invitedDaysAgo,
+    this.guestId,
+    this.byLink = false,
   });
 
   final CrewMember member;
@@ -33,6 +35,14 @@ class GuestRow {
   /// calendar they were invited; null for everyone else.
   final int? invitedDaysAgo;
 
+  /// Their row among the event's guests (Sprint 17), or null for a
+  /// member of its group and for a one-off's host: what its host removes.
+  final String? guestId;
+
+  /// Whether they answered through the event's link: "Answered by link"
+  /// (V2GuestList).
+  final bool byLink;
+
   @override
   bool operator ==(Object other) =>
       other is GuestRow &&
@@ -40,11 +50,20 @@ class GuestRow {
       other.isYou == isYou &&
       other.isHost == isHost &&
       other.guests == guests &&
-      other.invitedDaysAgo == invitedDaysAgo;
+      other.invitedDaysAgo == invitedDaysAgo &&
+      other.guestId == guestId &&
+      other.byLink == byLink;
 
   @override
-  int get hashCode =>
-      Object.hash(member, isYou, isHost, guests, invitedDaysAgo);
+  int get hashCode => Object.hash(
+    member,
+    isYou,
+    isHost,
+    guests,
+    invitedDaysAgo,
+    guestId,
+    byLink,
+  );
 }
 
 /// Who's coming to an event, as the guest list shows it (MvpGuests;
@@ -69,6 +88,8 @@ class GuestList {
     required this.going,
     required this.maybe,
     required this.cantGo,
+    this.linkGuests = const [],
+    this.withGuestsOf,
   });
 
   /// [detail] among [crew]'s active members as [personId] sees it, with
@@ -135,8 +156,20 @@ class GuestList {
   final List<GuestRow> maybe;
   final List<GuestRow> cantGo;
 
-  /// The guests everyone going brings.
-  int get guestCount => going.fold(0, (sum, row) => sum + row.guests);
+  /// On a group event with guests (Sprint 17, V2GuestList), the guests
+  /// from its link who are going, apart from the members in [going].
+  /// Their Maybe and Can't go are in [maybe] and [cantGo].
+  final List<GuestRow> linkGuests;
+
+  /// On a group event with guests, the group's name: Going reads "Going
+  /// from The Usuals" and the guests are listed apart. Null otherwise.
+  final String? withGuestsOf;
+
+  /// The guests everyone going brings, and on a group event with guests
+  /// everyone going from its link too: "2 of them guests".
+  int get guestCount =>
+      linkGuests.length +
+      [...going, ...linkGuests].fold(0, (sum, row) => sum + row.guests);
 
   /// Everyone going, their guests included.
   int get goingCount => going.length + guestCount;
@@ -169,7 +202,9 @@ class GuestList {
       listEquals(other.noReply, noReply) &&
       listEquals(other.going, going) &&
       listEquals(other.maybe, maybe) &&
-      listEquals(other.cantGo, cantGo);
+      listEquals(other.cantGo, cantGo) &&
+      listEquals(other.linkGuests, linkGuests) &&
+      other.withGuestsOf == withGuestsOf;
 
   @override
   int get hashCode => Object.hash(
@@ -178,5 +213,7 @@ class GuestList {
     Object.hashAll(going),
     Object.hashAll(maybe),
     Object.hashAll(cantGo),
+    Object.hashAll(linkGuests),
+    withGuestsOf,
   );
 }

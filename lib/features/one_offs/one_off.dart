@@ -18,6 +18,7 @@ class OneOff {
     this.timeZone,
     this.endsAt,
     this.cancelled = false,
+    this.hostName,
   });
 
   final String eventId;
@@ -43,6 +44,10 @@ class OneOff {
   /// Whether the person hosts it; otherwise they are a guest on it.
   final bool isHost;
 
+  /// Its host's name, for a guest's row ("Maya invited you"), or null
+  /// when the server doesn't say.
+  final String? hostName;
+
   /// Whether it is over at [now], and so marked Over: cancelled, or its
   /// day has ended in its own zone.
   bool isOverAt(DateTime now) {
@@ -61,6 +66,7 @@ class OneOff {
     timeZone: timeZone,
     endsAt: endsAt,
     cancelled: cancelled,
+    hostName: hostName,
   );
 
   @override
@@ -74,7 +80,8 @@ class OneOff {
       other.endsAt == endsAt &&
       other.cancelled == cancelled &&
       other.muted == muted &&
-      other.isHost == isHost;
+      other.isHost == isHost &&
+      other.hostName == hostName;
 
   @override
   int get hashCode => Object.hash(
@@ -87,6 +94,7 @@ class OneOff {
     cancelled,
     muted,
     isHost,
+    hostName,
   );
 
   @override

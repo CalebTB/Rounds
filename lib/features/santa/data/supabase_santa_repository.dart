@@ -56,12 +56,18 @@ class SupabaseSantaRepository implements SantaRepository {
         final santa = _oneRow(event['secret_santa']);
         if (santa == null) throw const SantaFailure(SantaProblem.off);
 
-        final groupId = event['group_id'] as String;
+        // A one-off has no group: its people with accounts (Sprint 17).
+        final groupId = event['group_id'] as String?;
         final receiverId = _receiverOf(santa, personId);
-        final (members, receiverName) = await (
-          _activeMembers(groupId),
-          receiverId == null ? Future<String?>.value() : _firstName(receiverId),
+        final (members, groupName) = await (
+          groupId == null ? _eventAccounts(eventId) : _activeMembers(groupId),
+          receiverId == null || groupId == null
+              ? Future<String?>.value()
+              : _firstName(receiverId),
         ).wait;
+        final receiverName = groupId == null && receiverId != null
+            ? (_accountNames[eventId] ?? const {})[receiverId]
+            : groupName;
         final wishes = _wishesByPerson(santa);
         return SantaDetail(
           eventId: eventId,
@@ -158,6 +164,28 @@ class SupabaseSantaRepository implements SantaRepository {
       },
     ),
   );
+
+  /// A one-off's people with accounts, its host first (`event_people`):
+  /// web guests aren't in a draw (Sprint 17 contract).
+  ///
+  /// Their names are kept by event ([_accountNames]), so a match's name
+  /// comes from the people on the one-off, not from a group.
+  Future<List<String>> _eventAccounts(String eventId) async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'event_people',
+      params: {'event_id': eventId},
+    );
+    final names = <String, String>{
+      for (final row in rows)
+        if ((row as Map)['user_id'] case final String id)
+          id: row['display_name'] as String? ?? '',
+    };
+    _accountNames[eventId] = names;
+    return names.keys.toList();
+  }
+
+  /// A one-off's people with accounts' names, by event, then by person.
+  final _accountNames = <String, Map<String, String>>{};
 
   /// The group's active members' ids, in the order they joined.
   Future<List<String>> _activeMembers(String groupId) async {

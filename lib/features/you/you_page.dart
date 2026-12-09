@@ -41,7 +41,10 @@ class YouPage extends StatelessWidget {
 
   /// You in your group: your role and your colour.
   final CrewMember me;
-  final CrewGroup group;
+
+  /// Your selected group, or null with none: someone whose only places
+  /// are one-offs (Sprint 17) has no group row.
+  final CrewGroup? group;
   final PayLinks links;
 
   /// Today on this phone's calendar (`PhoneToday.day`).
@@ -67,8 +70,7 @@ class YouPage extends StatelessWidget {
       joinedAt: me.joinedAt,
       joinOrder: me.joinOrder,
     );
-    final owner = group.owner;
-    final count = group.members.length;
+    final inGroup = group;
     final names = groupNamesLine(strings, groupNames);
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.space6),
@@ -86,7 +88,7 @@ class YouPage extends StatelessWidget {
                 ),
                 child: MemberHeader(
                   member: shown,
-                  groupName: group.name,
+                  groupName: inGroup?.name,
                   line: groupNames.length > 1
                       ? strings.yourGroupsIn(groupNames.length)
                       : null,
@@ -116,17 +118,14 @@ class YouPage extends StatelessWidget {
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
                 child: AppListGroup(
                   children: [
-                    AppListRow(
-                      kind: AppListRowKind.setting,
-                      leading: const AppRowIcon(AppIcons.tabCrew),
-                      title: group.name,
-                      subtitle: owner == null
-                          ? strings.crewMemberCount(count)
-                          : owner.id == me.id
-                          ? strings.youGroupLineYours(count)
-                          : strings.youGroupLine(count, owner.firstName),
-                      onTap: onOpenGroup,
-                    ),
+                    if (inGroup != null)
+                      AppListRow(
+                        kind: AppListRowKind.setting,
+                        leading: const AppRowIcon(AppIcons.tabCrew),
+                        title: inGroup.name,
+                        subtitle: _groupLine(strings, inGroup),
+                        onTap: onOpenGroup,
+                      ),
                     AppListRow(
                       kind: AppListRowKind.setting,
                       leading: const AppRowIcon(AppIcons.tabCrew),
@@ -149,5 +148,14 @@ class YouPage extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _groupLine(AppLocalizations strings, CrewGroup group) {
+    final owner = group.owner;
+    final count = group.members.length;
+    if (owner == null) return strings.crewMemberCount(count);
+    return owner.id == me.id
+        ? strings.youGroupLineYours(count)
+        : strings.youGroupLine(count, owner.firstName);
   }
 }

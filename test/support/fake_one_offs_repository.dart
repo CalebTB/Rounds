@@ -24,6 +24,32 @@ class FakeOneOffsRepository implements OneOffsRepository {
   /// The live link code, by event.
   final links = <String, String>{};
 
+  /// The guest rows a link's browser holds: by `code:token`, the event.
+  final claimable = <String, String>{};
+
+  /// The guests removed, by their row's id.
+  final removed = <String>[];
+
+  /// The guest claims sent, as `code:token`.
+  final claims = <String>[];
+
+  /// Each Make it a round sent.
+  final rounds = <({String eventId, String groupName})>[];
+
+  /// Makes the group for a Make it a round, and returns its id: the test
+  /// wires it to its crew. Without one, the group is `round-group`.
+  String Function(String eventId, String groupName)? makeGroup;
+
+  /// What `eventPeople` throws, apart from [failure].
+  Object? peopleFailure;
+
+  /// Holds `eventLink` alone until it completes.
+  Completer<void>? linkHold;
+
+  Object? removeFailure;
+  Object? claimFailure;
+  Object? roundFailure;
+
   final mutes = <({String eventId, bool muted})>[];
   final left = <String>[];
   final linksAsked = <String>[];
@@ -44,6 +70,7 @@ class FakeOneOffsRepository implements OneOffsRepository {
   Future<String> eventLink(String eventId) async {
     linksAsked.add(eventId);
     await hold?.future;
+    await linkHold?.future;
     _check(failure);
     return links[eventId] ??= 'ABCD2345';
   }
@@ -80,9 +107,57 @@ class FakeOneOffsRepository implements OneOffsRepository {
   Future<List<EventPerson>> eventPeople(String eventId) async {
     await hold?.future;
     _check(failure);
+    _check(peopleFailure);
     final found = people[eventId];
     if (found == null) throw const OneOffsFailure(OneOffsProblem.notFound);
     return found;
+  }
+
+  @override
+  Future<void> removeGuest(String guestId) async {
+    await hold?.future;
+    _check(removeFailure);
+    removed.add(guestId);
+    for (final list in people.values) {
+      list.removeWhere((person) => person.guestId == guestId);
+    }
+  }
+
+  @override
+  Future<String> claimGuest({
+    required String code,
+    required String token,
+  }) async {
+    claims.add('$code:$token');
+    await hold?.future;
+    _check(claimFailure);
+    final eventId = claimable['$code:$token'];
+    if (eventId == null) {
+      throw const OneOffsFailure(OneOffsProblem.guestNotFound);
+    }
+    return eventId;
+  }
+
+  @override
+  Future<String?> eventOfLink(String code) async {
+    await hold?.future;
+    _check(failure);
+    for (final entry in links.entries) {
+      if (entry.value == code) return entry.key;
+    }
+    return null;
+  }
+
+  @override
+  Future<String> makeRound({
+    required String eventId,
+    required String groupName,
+  }) async {
+    rounds.add((eventId: eventId, groupName: groupName));
+    await hold?.future;
+    _check(roundFailure);
+    oneOffs[_me()]?.removeWhere((one) => one.eventId == eventId);
+    return makeGroup?.call(eventId, groupName) ?? 'round-group';
   }
 
   String _me() {

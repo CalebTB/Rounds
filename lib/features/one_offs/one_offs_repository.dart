@@ -29,4 +29,25 @@ abstract interface class OneOffsRepository {
   /// Everyone on the event (`event_people`): the host first, then members
   /// who answered, then guests, each by name.
   Future<List<EventPerson>> eventPeople(String eventId);
+
+  /// Takes a guest off the event (`remove_guest`). Host only: notHost,
+  /// guestNotFound.
+  Future<void> removeGuest(String guestId);
+
+  /// Makes the guest row the browser kept for link [code] and [token] the
+  /// signed-in person's (`claim_guest`), and returns the event's id. Sent
+  /// again it changes nothing. guestNotFound for a bad code or token.
+  Future<String> claimGuest({required String code, required String token});
+
+  /// The event whose live link has [code], when the signed-in person may
+  /// read the link (its host), or null.
+  Future<String?> eventOfLink(String code);
+
+  /// Make it a round (`make_round`): a group named [groupName] from the
+  /// finished one-off, with everyone who came, and returns the group's
+  /// id. notHost, notAOneOff, notOver, cancelled, refused (the name).
+  Future<String> makeRound({
+    required String eventId,
+    required String groupName,
+  });
 }

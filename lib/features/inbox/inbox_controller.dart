@@ -7,6 +7,7 @@ import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
 import '../../core/setup/setup_gate.dart';
 import '../money/money_providers.dart';
+import '../money/money_scope.dart';
 import 'inbox_item.dart';
 import 'inbox_providers.dart';
 import 'inbox_view.dart';
@@ -117,7 +118,7 @@ class InboxController extends Notifier<InboxState> {
     try {
       final overview = await ref
           .read(moneyRepositoryProvider)
-          .overview(groupId);
+          .overview(MoneyScope.group(groupId));
       return {
         for (final balance in overview.balances)
           if (balance.youOweCents > 0 && payees.contains(balance.personId))

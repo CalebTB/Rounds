@@ -35,7 +35,10 @@ import '../poll/poll_words.dart';
 import '../groups/selector/group_selector.dart';
 import '../inbox/bell_button.dart';
 import '../one_offs/event_crew.dart';
+import '../one_offs/guests/link_guest_counts.dart';
 import '../one_offs/one_offs_providers.dart';
+import '../one_offs/round/make_round_sheet.dart';
+import '../one_offs/round/round_people.dart';
 import '../one_offs/web_guest_answers.dart';
 import '../santa/state/santa_providers.dart';
 import 'add_to_calendar_flow.dart';
@@ -223,7 +226,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
               final myAnswer = picked == null
                   ? shown.answerOf(personId)
                   : picked.response;
-              final view = EventView.of(
+              final members = EventView.of(
                 detail: shown,
                 crew: crew!.requireValue,
                 personId: personId!,
@@ -232,11 +235,33 @@ class _EventScreenState extends ConsumerState<EventScreen>
                     ? 0
                     : picked?.guests ?? shown.guestsOf(personId),
               );
+              // A group event with guests counts them too (Sprint 17).
+              final view = members.withGuestsOf == null
+                  ? members
+                  : withLinkGuestCounts(
+                      members,
+                      ref.watch(eventPeopleProvider(eventId)).value ?? const [],
+                    );
               final riseAfter = _riseAfter ??=
                   AppDurations.durationFast * (1 - _sinceOpened.value);
               if (past) {
                 return PastEventPage(
                   view: view,
+                  // A finished one-off's host makes it a round (Sprint 17).
+                  onMakeRound: oneOffId == eventId && view.hosting
+                      ? () => unawaited(
+                          openMakeRound(
+                            context,
+                            eventId: eventId,
+                            title: view.event.title,
+                            came: roundPeople(
+                              ref.read(eventPeopleProvider(eventId)).value ??
+                                  const [],
+                              personId,
+                            ).length,
+                          ),
+                        )
+                      : null,
                   line: strings.pastEventLine(
                     view.event,
                     zone,
@@ -389,6 +414,10 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final event = ref.read(eventDetailProvider(widget.eventId)).value?.event;
     if (event != null && event.isPolling) {
       ref.invalidate(nudgedRecentlyProvider((event.id, NudgeKind.poll)));
+    }
+    // A group event's guests are read beside it, and keep their count.
+    if (event != null && event.guestsOn && oneOffId != widget.eventId) {
+      ref.invalidate(eventPeopleProvider(widget.eventId));
     }
     await Future.wait([
       ref.refresh(eventDetailProvider(widget.eventId).future),

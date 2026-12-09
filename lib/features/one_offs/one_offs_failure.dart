@@ -24,6 +24,17 @@ enum OneOffsProblem {
   /// The event has a group (RD060).
   notAOneOff,
 
+  /// No guest row matches: a bad link code or guest token, or a guest
+  /// already removed (RD055).
+  guestNotFound,
+
+  /// The event is cancelled (RD015).
+  cancelled,
+
+  /// The server turned down what was sent, as a group name it can't take
+  /// (23514).
+  refused,
+
   /// Anything else, no connection included.
   unreachable,
 }
@@ -47,5 +58,8 @@ OneOffsProblem oneOffsProblemForCode(String? code) => switch (code) {
   'RD058' => OneOffsProblem.notAGuest,
   'RD059' => OneOffsProblem.notOver,
   'RD060' => OneOffsProblem.notAOneOff,
+  'RD055' => OneOffsProblem.guestNotFound,
+  'RD015' => OneOffsProblem.cancelled,
+  '23514' => OneOffsProblem.refused,
   _ => OneOffsProblem.unreachable,
 };

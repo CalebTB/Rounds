@@ -109,7 +109,7 @@ class MarkPaidController extends Notifier<MarkPaidState> {
     _start(PaidWork.marking);
     try {
       final mark = await _money
-          .markPaid(key.personId, key.side, moneyGroupIdNow(ref))
+          .markPaid(key.personId, key.side, moneyScopeNow(ref))
           .timeout(LoadingTiming.giveUpAfter);
       if (!ref.mounted) return PaidOutcome.done;
       state = MarkPaidState(mark: mark);

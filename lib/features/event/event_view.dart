@@ -28,6 +28,7 @@ class EventView {
     this.myGuests = 0,
     this.othersGuests = 0,
     this.withGuestsOf,
+    this.linkGuests = 0,
   });
 
   /// [detail] as [personId] sees it, among [crew]'s active members, with
@@ -109,11 +110,34 @@ class EventView {
   /// (V2EventGuests). Null for any other event, and on a one-off.
   final String? withGuestsOf;
 
+  /// On a group event with guests, the people going from its link, their
+  /// plus-ones included (Sprint 17): "6 going, 2 of them guests"
+  /// (V2EventGuests). They count as guests.
+  final int linkGuests;
+
+  /// This view with the guests from the link counted (Sprint 17): [going]
+  /// of them going, their plus-ones included, and [maybe] who said Maybe.
+  EventView withLinkGuests({required int going, required int maybe}) =>
+      EventView(
+        event: event,
+        hosting: hosting,
+        host: host,
+        me: me,
+        myAnswer: myAnswer,
+        othersGoing: othersGoing,
+        maybeCount: maybeCount + maybe,
+        noReplyCount: noReplyCount,
+        myGuests: myGuests,
+        othersGuests: othersGuests,
+        withGuestsOf: withGuestsOf,
+        linkGuests: linkGuests + going,
+      );
+
   /// Whether the signed-in person is going: their face leads Who's coming.
   bool get youreGoing => me != null && myAnswer == RsvpResponse.going;
 
-  /// Everyone's guests, yours included.
-  int get guestCount => myGuests + othersGuests;
+  /// Everyone's guests, yours included, and anyone going from the link.
+  int get guestCount => myGuests + othersGuests + linkGuests;
 
   /// Everyone going, their guests included.
   int get goingCount => othersGoing.length + (youreGoing ? 1 : 0) + guestCount;
@@ -131,7 +155,8 @@ class EventView {
       other.noReplyCount == noReplyCount &&
       other.myGuests == myGuests &&
       other.othersGuests == othersGuests &&
-      other.withGuestsOf == withGuestsOf;
+      other.withGuestsOf == withGuestsOf &&
+      other.linkGuests == linkGuests;
 
   @override
   int get hashCode => Object.hash(
@@ -146,5 +171,6 @@ class EventView {
     myGuests,
     othersGuests,
     withGuestsOf,
+    linkGuests,
   );
 }

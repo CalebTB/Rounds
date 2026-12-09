@@ -14,6 +14,9 @@ import '../../features/invite/invite_joining_screen.dart';
 import '../../features/invite/invite_link_screen.dart';
 import '../../features/join/group_add_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
+import '../../features/one_offs/claim/follow_event_link.dart';
+import '../../features/one_offs/claim/guest_claim_screen.dart';
+import '../../features/one_offs/round/make_round_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
 import '../../features/poll_form/start_poll_screen.dart';
@@ -32,6 +35,7 @@ import '../auth/auth_providers.dart';
 import '../auth/session_lapse.dart';
 import '../auth/stand_in/sign_in_as_screen.dart';
 import '../launch/brought_back.dart';
+import '../links/event_links.dart';
 import '../links/incoming_links.dart';
 import '../links/invite_links.dart';
 import '../links/link_providers.dart';
@@ -123,6 +127,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         places: _setupPlaces,
         notify: now.notify,
         pendingInvite: now.pendingInvite,
+        claimPending: now.claimPending,
       );
       if (now.stage != SetupStage.ready) return setup;
       // A group's tabs or a one-off's, whichever is picked (Sprint 17).
@@ -234,6 +239,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             risePage(state, const GroupAddScreen()),
       ),
+      // A guest link with its token is claimed here (Sprint 17).
+      GoRoute(
+        path: AppRoutes.guestClaiming,
+        pageBuilder: (context, state) =>
+            fadePage(state, const GuestClaimScreen()),
+      ),
+      // Make it a round's New group rises over a finished one-off
+      // (Sprint 17).
+      GoRoute(
+        path: AppRoutes.makeRoundPattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          MakeRoundScreen(
+            eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+          ),
+        ),
+      ),
       // Allow notifications fades in after the last setup step, and the
       // tabs fade in over it once it is answered (Motion 23 plays then).
       GoRoute(
@@ -329,6 +351,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     broughtBack: () => ref.read(broughtBackProvider).mark(),
     signIn: (tokenHash) =>
         unawaited(ref.read(signInLinkProvider.notifier).follow(tokenHash)),
+    eventLink: (tap) => unawaited(followEventLink(ref, router, tap)),
   );
   ref.onDispose(() {
     stopLinks();
@@ -369,20 +392,24 @@ String _inviteCode(GoRouterState state) =>
     state.pathParameters[AppRoutes.inviteCodeParameter]!.toUpperCase();
 
 /// Follows each link that opens the app: the one that started it, once,
-/// and each after. An invite link goes to its invite; the sign-in email's
-/// link goes to [signIn] with its token hash. Any other is left alone. Call
-/// what it returns when the router goes.
+/// and each after. An invite link goes to its invite; a guest link to
+/// [eventLink] (Sprint 17); the sign-in email's link goes to [signIn] with
+/// its token hash. Any other is left alone. Call what it returns when the
+/// router goes.
 void Function() _followLinks(
   IncomingLinks links,
   GoRouter router, {
   required void Function(String tokenHash) signIn,
   required void Function() broughtBack,
+  required void Function(EventLinkTap tap) eventLink,
 }) {
   var open = true;
   void follow(Uri? link) {
     if (!open || link == null) return;
     final code = InviteLinks.codeIn(link);
     if (code != null) return router.go(AppRoutes.inviteLink(code));
+    final guest = EventLinks.read(link);
+    if (guest != null) return eventLink(guest);
     final tokenHash = SignInLinks.tokenHashIn(link);
     if (tokenHash != null) signIn(tokenHash);
   }

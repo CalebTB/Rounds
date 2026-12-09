@@ -8,8 +8,10 @@ import 'one_offs_failure.dart';
 import 'one_offs_repository.dart';
 
 /// [OneOffsRepository] on the server functions `my_one_offs`, `event_link`,
-/// `replace_event_link`, `set_event_muted`, `leave_event` and
-/// `event_people`. Every error is read by its SQLSTATE alone.
+/// `replace_event_link`, `set_event_muted`, `leave_event`, `event_people`,
+/// `remove_guest`, `claim_guest` and `make_round`, and the `event_links`
+/// table, which only an event's host reads. Every error is read by its
+/// SQLSTATE alone.
 class SupabaseOneOffsRepository implements OneOffsRepository {
   SupabaseOneOffsRepository(this._client);
 
@@ -56,6 +58,42 @@ class SupabaseOneOffsRepository implements OneOffsRepository {
     return [for (final row in rows) _person(row as Map<String, dynamic>)];
   });
 
+  @override
+  Future<void> removeGuest(String guestId) => _call(
+    () => _client.rpc<void>('remove_guest', params: {'guest_id': guestId}),
+  );
+
+  @override
+  Future<String> claimGuest({required String code, required String token}) =>
+      _call(
+        () => _client.rpc<String>(
+          'claim_guest',
+          params: {'link_code': code, 'guest_token': token},
+        ),
+      );
+
+  @override
+  Future<String?> eventOfLink(String code) => _call(() async {
+    final row = await _client
+        .from('event_links')
+        .select('event_id')
+        .eq('code', code)
+        .isFilter('ended_at', null)
+        .maybeSingle();
+    return row?['event_id'] as String?;
+  });
+
+  @override
+  Future<String> makeRound({
+    required String eventId,
+    required String groupName,
+  }) => _call(
+    () => _client.rpc<String>(
+      'make_round',
+      params: {'event_id': eventId, 'group_name': groupName},
+    ),
+  );
+
   static OneOff _oneOff(Map<String, dynamic> row) => OneOff(
     eventId: row['event_id'] as String,
     title: row['title'] as String,
@@ -69,6 +107,7 @@ class SupabaseOneOffsRepository implements OneOffsRepository {
     cancelled: row['status'] == 'cancelled',
     muted: row['muted'] as bool? ?? false,
     isHost: row['is_host'] as bool? ?? false,
+    hostName: row['host_name'] as String?,
   );
 
   static EventPerson _person(Map<String, dynamic> row) => EventPerson(
@@ -89,6 +128,7 @@ class SupabaseOneOffsRepository implements OneOffsRepository {
     venmo: row['venmo'] as String?,
     cashapp: row['cashapp'] as String?,
     zelle: row['zelle'] as String?,
+    invitedAt: _moment(row['invited_at']),
   );
 
   static DateTime? _moment(Object? value) =>

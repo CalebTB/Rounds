@@ -30,6 +30,9 @@ import 'who_came_card.dart';
 ///
 /// With [opening] the parts rise in after [riseAfter], as the event page's
 /// do when a card grows into it (Motion 14, `RiseIn`).
+///
+/// A finished one-off's host gets Make it a round in place of Do it again
+/// (V2OneOffOver, Sprint 17): [onMakeRound] opens its sheet.
 class PastEventPage extends StatelessWidget {
   const PastEventPage({
     super.key,
@@ -37,6 +40,7 @@ class PastEventPage extends StatelessWidget {
     required this.line,
     this.opening = false,
     this.riseAfter = Duration.zero,
+    this.onMakeRound,
   });
 
   final EventView view;
@@ -45,6 +49,10 @@ class PastEventPage extends StatelessWidget {
   final String line;
   final bool opening;
   final Duration riseAfter;
+
+  /// Opens Make it a round, for a finished one-off's host; null for
+  /// everyone else, who get Do it again.
+  final VoidCallback? onMakeRound;
 
   @override
   Widget build(BuildContext context) {
@@ -119,12 +127,20 @@ class PastEventPage extends StatelessWidget {
                     PastEventCosts(eventId: eventId),
                     Padding(
                       padding: const EdgeInsets.only(top: AppSpacing.space4),
-                      child: AppButton(
-                        label: strings.pastEventDoItAgain,
-                        icon: AppIcons.repeat,
-                        tone: AppButtonTone.secondary,
-                        onPressed: () => openEventAgain(context, view.event),
-                      ),
+                      child: onMakeRound != null
+                          ? AppButton(
+                              label: strings.pastEventMakeRound,
+                              icon: AppIcons.repeat,
+                              tone: AppButtonTone.secondary,
+                              onPressed: onMakeRound,
+                            )
+                          : AppButton(
+                              label: strings.pastEventDoItAgain,
+                              icon: AppIcons.repeat,
+                              tone: AppButtonTone.secondary,
+                              onPressed: () =>
+                                  openEventAgain(context, view.event),
+                            ),
                     ),
                   ],
                 ),

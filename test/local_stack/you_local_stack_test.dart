@@ -44,6 +44,7 @@ import 'dart:math' show Random;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/auth/stand_in/stand_in_auth.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
@@ -258,7 +259,7 @@ void main() {
       Future<List<Object?>> snapshot(SupabaseClient c, String personId) async {
         final crew = asSam.crew;
         final money = SupabaseMoneyRepository(c);
-        final overview = await money.overview(groupId);
+        final overview = await money.overview(MoneyScope.group(groupId));
         return [
           await crew.myGroupId(personId),
           (await asSam.events.event(eventId)).event.title,
@@ -278,7 +279,7 @@ void main() {
       await phone.auth.signOut();
       expect(phone.auth.currentUser, isNull);
       final signedOutBalances = await SupabaseMoneyRepository(phone)
-          .overview(groupId)
+          .overview(MoneyScope.group(groupId))
           .then<Object?>((o) => o.owedToYouCents)
           .catchError((Object _) => 'refused');
       expect(
@@ -297,7 +298,9 @@ void main() {
         password: localTestPeoplePassword,
       ).signInAs(sam);
       expect(phone.auth.currentUser?.id, sam.id);
-      final overview = await SupabaseMoneyRepository(phone).overview(groupId);
+      final overview = await SupabaseMoneyRepository(
+        phone,
+      ).overview(MoneyScope.group(groupId));
       expect(overview.owedToYouCents, before[2]);
       expect(overview.youOweCents, before[3]);
       final back = LocalPerson(sam, phone);
@@ -392,19 +395,25 @@ void main() {
     );
     final jordans = SupabaseMoneyRepository(asJordan.client);
     Future<Balance> owedToTaylor() async => (await jordans.overview(
-      groupId,
+      MoneyScope.group(groupId),
     )).balances.singleWhere((b) => b.personId == taylor.id);
     final before = await owedToTaylor();
     expect(before.name, 'Taylor');
     expect(before.youOweCents, 1200);
-    final itemsBefore = await jordans.balanceItems(taylor.id, groupId);
+    final itemsBefore = await jordans.balanceItems(
+      taylor.id,
+      MoneyScope.group(groupId),
+    );
 
     await SupabaseAccountRepository(asTaylor.client).deleteAccount();
 
     final after = await owedToTaylor();
     expect(after.name, 'Taylor');
     expect(after.youOweCents, 1200);
-    final itemsAfter = await jordans.balanceItems(taylor.id, groupId);
+    final itemsAfter = await jordans.balanceItems(
+      taylor.id,
+      MoneyScope.group(groupId),
+    );
     expect(
       itemsAfter.map((i) => i.shareCents),
       itemsBefore.map((i) => i.shareCents),

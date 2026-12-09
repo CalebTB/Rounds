@@ -19,7 +19,8 @@ String? oneOffDayWords({
 
 /// A one-off's line in the group selector's menu (V2SelectorOpen): "Over ·
 /// Sat, Nov 14" once it is over at [now], "Sat, Dec 19 · You're hosting"
-/// for its host, or its day alone; "Day not set yet" with no day.
+/// for its host, "Sat, Dec 5 · Maya invited you" for a guest when its
+/// host's name is known, or its day alone; "Day not set yet" with no day.
 String oneOffSelectorLine(
   OneOff oneOff, {
   required AppLocalizations strings,
@@ -42,6 +43,12 @@ String oneOffSelectorLine(
     return day == null
         ? strings.groupSelectorOneOffHostingNoDay
         : strings.groupSelectorOneOffHosting(day);
+  }
+  final host = oneOff.hostName;
+  if (host != null && host.isNotEmpty) {
+    return day == null
+        ? strings.groupSelectorOneOffInvitedNoDay(host)
+        : strings.groupSelectorOneOffInvited(day, host);
   }
   return day ?? strings.groupSelectorOneOffNoDay;
 }

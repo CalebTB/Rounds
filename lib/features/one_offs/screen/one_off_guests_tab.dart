@@ -5,11 +5,10 @@ import '../../../core/setup/setup_gate.dart';
 import '../my_one_offs.dart';
 import 'one_off_guest_list_view.dart';
 
-/// A one-off's Guests tab (Sprint 17). Everyone but its host sees who's
-/// coming, grouped by answer (V2OneOffGuests, `OneOffGuestListView`).
-///
-/// Its host's view, with the link, Copy, Share, a new link and removing a
-/// guest (V2OneOffHostGuests), is built next, in place of [_hostView].
+/// A one-off's Guests tab (Sprint 17). Everyone sees who's coming, grouped
+/// by answer (V2OneOffGuests, `OneOffGuestListView`); its host also gets
+/// the invite link on top, with Copy, Share and a new link, and taps a
+/// guest to remove them (V2OneOffHostGuests, V2GuestRemove).
 class OneOffGuestsTab extends ConsumerWidget {
   const OneOffGuestsTab({super.key});
 
@@ -22,13 +21,7 @@ class OneOffGuestsTab extends ConsumerWidget {
         ref.read(myOneOffsProvider.notifier).of(eventId)?.isHost ?? false;
     return KeyedSubtree(
       key: ValueKey(eventId),
-      child: hosting ? _hostView(eventId) : _guestView(eventId),
+      child: OneOffGuestListView(eventId: eventId, hosting: hosting),
     );
   }
-
-  /// Everyone else's view: the list.
-  Widget _guestView(String eventId) => OneOffGuestListView(eventId: eventId);
-
-  /// The host's view. Until it is built, the host sees the list too.
-  Widget _hostView(String eventId) => OneOffGuestListView(eventId: eventId);
 }

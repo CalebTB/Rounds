@@ -10,6 +10,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -340,7 +341,11 @@ void main() {
       expect(memberRowTitles(tester), ['You owe Jordan']);
       expect(onMember(find.byType(MemberSquareRow)), findsNothing);
 
-      await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
+      await money.markPaid(
+        jordan.id,
+        BalanceSide.youOwe,
+        MoneyScope.group(seedGroup),
+      );
       money.emitChange();
       await tester.pumpAndSettle();
       expect(onMember(find.byType(BalanceRow)), findsNothing);

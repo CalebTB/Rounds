@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rounds/app.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/links/incoming_links.dart';
 import 'package:rounds/core/navigation/app_router.dart';
 import 'package:rounds/core/navigation/app_shell.dart';
 import 'package:rounds/core/widgets/tab_bar/tab_bar_tab.dart';
@@ -17,6 +19,10 @@ import '../../support/fake_auth.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_last_group_store.dart';
+import '../../support/fake_link_opener.dart';
+import '../../support/fake_money_repository.dart';
+import '../../support/fake_online_status.dart';
+import '../../support/fake_share_sheet.dart';
 import '../../support/fake_one_offs_repository.dart';
 
 final sam = testPeople[0];
@@ -74,6 +80,10 @@ class OneOffWorld {
 
   final auth = FakeAuth.signedInAs(sam);
   final lastGroup = FakeLastGroupStore();
+  final share = FakeShareSheet();
+  final browser = FakeLinkOpener();
+  final online = FakeOnlineStatus();
+  late final money = FakeMoneyRepository(me: () => auth.current?.id);
   late final FakeCrewRepository crew;
   late final FakeEventsRepository events;
   late final FakeOneOffsRepository oneOffs;
@@ -128,6 +138,8 @@ class OneOffWorld {
     WidgetTester tester, {
     Phone phone = everydayPhone,
     double textScale = 1,
+    IncomingLinks? incomingLinks,
+    List<Override> overrides = const [],
   }) => pumpApp(
     tester,
     auth: auth,
@@ -135,6 +147,12 @@ class OneOffWorld {
     events: events,
     oneOffs: oneOffs,
     lastGroup: lastGroup,
+    share: share,
+    links: browser,
+    online: online,
+    money: money,
+    incomingLinks: incomingLinks,
+    overrides: overrides,
     phone: phone,
     textScale: textScale,
   );
