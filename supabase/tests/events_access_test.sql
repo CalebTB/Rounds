@@ -171,9 +171,9 @@ select is(
 select is(
   (select count(*)::int from pg_policies
     where schemaname = 'public' and tablename in ('events', 'rsvps', 'secret_santa')
-      and (coalesce(qual, '') || ' ' || coalesce(with_check, '')) like '%is_group_member%'),
+      and (coalesce(qual, '') || ' ' || coalesce(with_check, '')) ~ 'is_group_member|can_see_event'),
   9,
-  'all nine policies on the three tables call is_group_member'
+  'all nine policies on the three tables call is_group_member, or since Sprint 16.5 can_see_event, which is built on it'
 );
 
 -- Privileges ----------------------------------------------------------------------
@@ -234,7 +234,7 @@ select column_privs_are('public', 'secret_santa', 'drawn_at', 'authenticated',
 
 select function_privs_are('public', 'create_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean', 'uuid',
-        'text', 'text', 'integer', 'boolean'],
+        'text', 'text', 'integer', 'boolean', 'uuid'],
   'anon', array[]::text[], 'signed out: cannot run create_event');
 select function_privs_are('public', 'update_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean',
@@ -246,7 +246,7 @@ select function_privs_are('public', 'refuse_key_change', array[]::text[], 'anon'
   'signed out: cannot run refuse_key_change');
 select function_privs_are('public', 'create_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean', 'uuid',
-        'text', 'text', 'integer', 'boolean'],
+        'text', 'text', 'integer', 'boolean', 'uuid'],
   'authenticated', array['EXECUTE'], 'signed in: can run create_event');
 select function_privs_are('public', 'update_event',
   array['uuid', 'text', 'timestamp with time zone', 'date', 'text', 'text', 'text', 'boolean',

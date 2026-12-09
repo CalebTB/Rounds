@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 
-/// Under an empty bring list's field tile: the quiet circles and the
+/// Above an empty bring list's Add tile: the quiet circles and the
 /// heading in `title2`, centred (MvpBringEmpty: `space-8` above, `space-6`
 /// at the sides, `space-2` apart with `space-2` more over the heading). The
 /// circles are the size `EmptyState` draws them. The note under it is the

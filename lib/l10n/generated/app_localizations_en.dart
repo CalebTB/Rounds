@@ -1763,6 +1763,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get whosItForLabel => 'Who’s it for';
+
+  @override
+  String get whosItForGroupLine => 'Everyone in the group is invited.';
+
+  @override
+  String whosItForCircleLine(String groupName, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A circle in $groupName. Just its $count people are invited.',
+      one: 'A circle in $groupName. Just its 1 person is invited.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whosItForPicked => 'Picked';
+
+  @override
+  String whosItForSendTo(String circleName) {
+    return 'Send to $circleName';
+  }
+
+  @override
+  String get whosItForCircleGone =>
+      'That circle isn’t there any more, so this is back to the whole group. Check who it’s for, then send.';
+
+  @override
   String get eventFormSend => 'Send';
 
   @override
@@ -1868,6 +1897,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventBringNothingYet => 'Nothing yet';
 
   @override
+  String eventBringMore(int count) {
+    return '$count more';
+  }
+
+  @override
   String get bringClaim => 'Claim';
 
   @override
@@ -1942,6 +1976,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventSantaQuestionTitle => 'Join Secret Santa?';
+
+  @override
+  String eventSantaQuestionLine(int limit, int count) {
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return 'Open to everyone, coming or not. \$$limitString limit · $count in';
+  }
+
+  @override
+  String eventSantaQuestionLineNoLimit(int count) {
+    return 'Open to everyone, coming or not. $count in';
+  }
+
+  @override
+  String get eventSantaQuestionIn => 'I’m in';
+
+  @override
+  String get eventSantaQuestionOut => 'Not this year';
+
+  @override
   String get santaTitle => 'Secret Santa';
 
   @override
@@ -1989,28 +2046,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get santaAskTitle => 'Are you in?';
-
-  @override
-  String santaAskExplainer(String host) {
-    return '$host draws names once everyone has answered. After that nobody can join or drop out.';
-  }
-
-  @override
-  String get santaAskExplainerYou =>
-      'You draw names once everyone has answered. After that nobody can join or drop out.';
-
-  @override
-  String get santaAskExplainerNoHost =>
-      'Names are drawn once everyone has answered. After that nobody can join or drop out.';
-
-  @override
-  String get santaAnswerIn => 'I’m in';
-
-  @override
-  String get santaAnswerOut => 'Not this year';
 
   @override
   String get santaAnswerFailed =>
@@ -4181,6 +4216,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageRenameSaving => 'Saving';
 
   @override
+  String crewBirthdayDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
   String crewBirthdayYoursLabel(DateTime date, String countdown) {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
     final String dateString = dateDateFormat.format(date);
@@ -5107,4 +5150,295 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inviteJoiningFailedMessage =>
       'Check your connection and try again. Your invite is still here.';
+
+  @override
+  String groupSelectorLabel(String name) {
+    return '$name. Switch group';
+  }
+
+  @override
+  String get groupSelectorMenuLabel => 'Switch group';
+
+  @override
+  String get groupSelectorClose => 'Close';
+
+  @override
+  String get groupSelectorYourGroups => 'Your groups';
+
+  @override
+  String groupSelectorNext(String title, String day) {
+    return 'Next: $title · $day';
+  }
+
+  @override
+  String groupSelectorNextNoDay(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get groupSelectorNothingPlanned => 'Nothing planned';
+
+  @override
+  String groupSelectorWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count waiting on you',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupSelectorYouAreHere => 'You are here';
+
+  @override
+  String get groupSelectorStartOrJoin => 'Start or join a group';
+
+  @override
+  String inboxGroupAndWhen(String group, String when) {
+    return '$group · $when';
+  }
+
+  @override
+  String get groupAddTitle => 'Add a group';
+
+  @override
+  String get groupAddHeading => 'Join or start another group';
+
+  @override
+  String get groupAddNote =>
+      'Join the group a friend already made, or start your own. You stay in the groups you’re already in.';
+
+  @override
+  String inviteJoinTitle(String group) {
+    return 'Join $group?';
+  }
+
+  @override
+  String inviteJoinMessage(String inviter, int count, String current) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$inviter invited you. $_temp0. You’ll stay in $current too.';
+  }
+
+  @override
+  String inviteJoinFailed(String group) {
+    return 'Couldn’t join $group. Check your connection and try again.';
+  }
+
+  @override
+  String get inviteJoinNotNow => 'Not now';
+
+  @override
+  String get manageMuteTitle => 'Mute this group';
+
+  @override
+  String manageMuteDetail(String groupName) {
+    return 'No pushes from $groupName. It still shows in the bell.';
+  }
+
+  @override
+  String get manageMuteFailed =>
+      'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get yourGroupsTitle => 'Your groups';
+
+  @override
+  String get yourGroupsIntro =>
+      'One profile and one set of pay links for all of them. Open a group to mute it or leave it.';
+
+  @override
+  String get yourGroupsMuted => 'Muted';
+
+  @override
+  String yourGroupsIn(int count) {
+    return 'In $count groups';
+  }
+
+  @override
+  String yourGroupsNamesLast(String start, String last) {
+    return '$start and $last';
+  }
+
+  @override
+  String yourGroupsNamesNext(String start, String next) {
+    return '$start, $next';
+  }
+
+  @override
+  String get yourGroupsLoadFailedTitle => 'Couldn’t load your groups';
+
+  @override
+  String get yourGroupsLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get circlesHeading => 'Circles';
+
+  @override
+  String circlePeopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get circleNew => 'New circle';
+
+  @override
+  String circleIntro(int count, String group) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'A circle in $group. Only the $count people in it can see it.',
+      one: 'A circle in $group. Only the 1 person in it can see it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String circleMembersHeading(int count) {
+    return 'In this circle · $count';
+  }
+
+  @override
+  String get circleMembersLabel => 'People in this circle';
+
+  @override
+  String get circleStartedIt => 'Started it';
+
+  @override
+  String get circleComingUp => 'Coming up';
+
+  @override
+  String get circleNothingComingUp => 'Nothing planned for this circle yet.';
+
+  @override
+  String circleNewEventFor(String name) {
+    return 'New event for $name';
+  }
+
+  @override
+  String get circleEdit => 'Edit';
+
+  @override
+  String get circleLoadFailedTitle => 'Couldn’t load this circle';
+
+  @override
+  String get circleLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String get circleGoneTitle => 'Couldn’t find this circle';
+
+  @override
+  String get circleGoneMessage =>
+      'It may have been deleted, or you’re no longer in it.';
+
+  @override
+  String circleGoneBack(String screen) {
+    return 'Back to $screen';
+  }
+
+  @override
+  String get circleFormNewTitle => 'New circle';
+
+  @override
+  String get circleFormEditTitle => 'Edit circle';
+
+  @override
+  String get circleFormCancel => 'Cancel';
+
+  @override
+  String get circleFormName => 'Circle name';
+
+  @override
+  String circleFormWho(int count) {
+    return 'Who’s in · $count picked';
+  }
+
+  @override
+  String get circleFormWhoLabel => 'Who’s in';
+
+  @override
+  String circleFormNote(String group) {
+    return 'You’re in it too. Only the people in a circle can see it, and the rest of $group aren’t told.';
+  }
+
+  @override
+  String get circleFormCreate => 'Create circle';
+
+  @override
+  String get circleFormCreating => 'Creating circle';
+
+  @override
+  String get circleFormSave => 'Save';
+
+  @override
+  String get circleFormSaving => 'Saving';
+
+  @override
+  String get circleFormLoadFailedTitle => 'Couldn’t load this circle';
+
+  @override
+  String get circleFormLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get circleFormDelete => 'Delete circle';
+
+  @override
+  String get circleDeleteTitle => 'Delete this circle?';
+
+  @override
+  String get circleDeleteNote =>
+      'Its events stay, seen only by the people in it.';
+
+  @override
+  String get circleDeleteConfirm => 'Delete';
+
+  @override
+  String get circleDeleteKeep => 'Keep it';
+
+  @override
+  String get circleDeleted => 'Circle deleted';
+
+  @override
+  String get circleProblemNotAMember => 'You’re no longer in this group.';
+
+  @override
+  String get circleProblemNotFound =>
+      'This circle is gone. It may have been deleted.';
+
+  @override
+  String get circleProblemNeedsPeople =>
+      'Pick at least one person for the circle.';
+
+  @override
+  String get circleProblemNotCreator =>
+      'Only the person who started this circle can change it.';
+
+  @override
+  String get circleProblemMemberGone =>
+      'Someone you picked has left the group. Check who’s in and try again.';
+
+  @override
+  String get circleProblemNameRefused =>
+      'That name can’t be used. Try a shorter one, on one line.';
+
+  @override
+  String get circleProblemUnreachable =>
+      'Couldn’t save the circle. Check your connection and try again.';
+
+  @override
+  String get circleProblemDeleteUnreachable =>
+      'Couldn’t delete the circle. Check your connection and try again.';
 }

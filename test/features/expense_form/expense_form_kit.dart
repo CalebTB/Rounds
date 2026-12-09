@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
+import '../../support/fake_circles_repository.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
@@ -94,6 +95,9 @@ class ExpenseWorld {
   late final FakeCrewRepository crew;
   late final FakeEventsRepository events;
   late final FakeMoneyRepository money;
+
+  /// Sam's circles, by group id: none unless a test adds some.
+  final circles = FakeCirclesRepository();
   late final String friendsgiving;
   late final String marioKart;
   late final String pizzaNight;
@@ -121,6 +125,7 @@ class ExpenseWorld {
       auth: auth,
       crew: crew,
       events: events,
+      circles: circles,
       limits: limits,
       clock: clock,
       ids: ids,

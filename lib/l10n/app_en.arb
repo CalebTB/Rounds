@@ -2816,6 +2816,46 @@
       }
     }
   },
+  "whosItForLabel": "Who’s it for",
+  "@whosItForLabel": {
+    "description": "New event: the label of the first field, and the title of the sheet it opens, where the group or one of your circles in it is picked (V2CircleCreate, V2CircleWho)."
+  },
+  "whosItForGroupLine": "Everyone in the group is invited.",
+  "@whosItForGroupLine": {
+    "description": "Who's it for sheet: the line under the group's name (V2CircleWho)."
+  },
+  "whosItForCircleLine": "{count, plural, =1{A circle in {groupName}. Just its 1 person is invited.} other{A circle in {groupName}. Just its {count} people are invited.}}",
+  "@whosItForCircleLine": {
+    "description": "Who's it for sheet: the line under a circle's name, with the group it's in and how many people are in it (V2CircleWho).",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "whosItForPicked": "Picked",
+  "@whosItForPicked": {
+    "description": "Who's it for sheet: what a screen reader hears on the row picked now (V2CircleWho)."
+  },
+  "whosItForSendTo": "Send to {circleName}",
+  "@whosItForSendTo": {
+    "description": "New event with a circle picked: the main button, pinned at the bottom. It sends the event to just that circle's people (V2CircleCreate).",
+    "placeholders": {
+      "circleName": {
+        "type": "String",
+        "example": "Climbers"
+      }
+    }
+  },
+  "whosItForCircleGone": "That circle isn’t there any more, so this is back to the whole group. Check who it’s for, then send.",
+  "@whosItForCircleGone": {
+    "description": "New event: the problem toast when the circle picked was deleted, or you were taken out of it, before the event was sent. Who's it for is back on the group."
+  },
   "eventFormSend": "Send",
   "@eventFormSend": {
     "description": "Create event: the main button while the group's name hasn't loaded, or couldn't be. Not on a board: approved by Caleb (decision 28)."
@@ -2950,6 +2990,15 @@
   "@eventBringNothingYet": {
     "description": "Sprint 12. Event page: the Bring list card's line on the right of its heading while nothing is on the list."
   },
+  "eventBringMore": "{count} more",
+  "@eventBringMore": {
+    "description": "Under the Bring list card's first rows on the event page, when the list has more things than the card shows: how many more there are. The whole card opens the list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bringClaim": "Claim",
   "@bringClaim": {
     "description": "Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent)."
@@ -3074,6 +3123,43 @@
       }
     }
   },
+  "eventSantaQuestionTitle": "Join Secret Santa?",
+  "@eventSantaQuestionTitle": {
+    "description": "Event page: the Secret Santa choice that shows inside the RSVP card, under Going, Maybe and Can't go, once you've answered the RSVP, until names are drawn (Sprint 16.6, decision 8)."
+  },
+  "eventSantaQuestionLine": "Open to everyone, coming or not. ${limit} limit · {count} in",
+  "@eventSantaQuestionLine": {
+    "description": "Event page: the line under the Secret Santa choice, with the gift limit in whole dollars: you can join whether or not you're coming. Always US dollars, whatever the phone's region. Count is everyone who said I'm in.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "30"
+      },
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaQuestionLineNoLimit": "Open to everyone, coming or not. {count} in",
+  "@eventSantaQuestionLineNoLimit": {
+    "description": "Event page: the line under the Secret Santa choice, with no gift limit set. Count is everyone who said I'm in.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaQuestionIn": "I’m in",
+  "@eventSantaQuestionIn": {
+    "description": "Event page: the Secret Santa choice's option that joins you, ticked once picked."
+  },
+  "eventSantaQuestionOut": "Not this year",
+  "@eventSantaQuestionOut": {
+    "description": "Event page: the Secret Santa choice's option that says you're sitting this one out, ticked once picked."
+  },
   "santaTitle": "Secret Santa",
   "@santaTitle": {
     "description": "Secret Santa screen: its large title (MvpSanta)."
@@ -3129,36 +3215,6 @@
         "example": "30"
       }
     }
-  },
-  "santaAskTitle": "Are you in?",
-  "@santaAskTitle": {
-    "description": "Secret Santa screen: the heading of the card where you answer, and what a screen reader calls the choice (MvpSanta)."
-  },
-  "santaAskExplainer": "{host} draws names once everyone has answered. After that nobody can join or drop out.",
-  "@santaAskExplainer": {
-    "description": "Secret Santa screen: the line under Are you in?, naming the event's host (MvpSanta).",
-    "placeholders": {
-      "host": {
-        "type": "String",
-        "example": "Priya"
-      }
-    }
-  },
-  "santaAskExplainerYou": "You draw names once everyone has answered. After that nobody can join or drop out.",
-  "@santaAskExplainerYou": {
-    "description": "Secret Santa screen: the line under Are you in? on the host's own phone (Sprint 3 note, decision 8)."
-  },
-  "santaAskExplainerNoHost": "Names are drawn once everyone has answered. After that nobody can join or drop out.",
-  "@santaAskExplainerNoHost": {
-    "description": "Secret Santa screen: the line under Are you in? when the host has left the group and can't be named."
-  },
-  "santaAnswerIn": "I’m in",
-  "@santaAnswerIn": {
-    "description": "Secret Santa screen: the first answer to Are you in? (MvpSanta)."
-  },
-  "santaAnswerOut": "Not this year",
-  "@santaAnswerOut": {
-    "description": "Secret Santa screen: the second answer to Are you in? (MvpSanta)."
   },
   "santaAnswerFailed": "Couldn’t save your answer. Check your connection and try again.",
   "@santaAnswerFailed": {
@@ -6470,6 +6526,17 @@
   "@manageRenameSaving": {
     "description": "The rename sheet's Save button while the new name is on its way. No board draws it. Sprint 8."
   },
+  "crewBirthdayDate": "{date}",
+  "@crewBirthdayDate": {
+    "description": "Crew tab's Birthdays strip: the date at the top of a birthday tile, beside the face (MvpCrew's compact tiles, Dec 8). The month and day, in the order of the phone's region. Never the year.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      }
+    }
+  },
   "crewBirthdayYoursLabel": "Your birthday, {date}, {countdown}",
   "@crewBirthdayYoursLabel": {
     "description": "Crew tab's Birthdays strip: what a screen reader says for your own birthday card, which shows You. {countdown} is birthdayCountdown. No board draws it. Sprint 8.",
@@ -7921,5 +7988,430 @@
   "inviteJoiningFailedMessage": "Check your connection and try again. Your invite is still here.",
   "@inviteJoiningFailedMessage": {
     "description": "The joining place's error state line under inviteJoiningFailedTitle."
+  },
+  "groupSelectorLabel": "{name}. Switch group",
+  "@groupSelectorLabel": {
+    "description": "Group selector pill in the top bar: its screen reader label. Sprint 16.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSelectorMenuLabel": "Switch group",
+  "@groupSelectorMenuLabel": {
+    "description": "Group selector menu: its screen reader label. Sprint 16."
+  },
+  "groupSelectorClose": "Close",
+  "@groupSelectorClose": {
+    "description": "Group selector menu: the screen reader label of the scrim that closes it. Sprint 16."
+  },
+  "groupSelectorYourGroups": "Your groups",
+  "@groupSelectorYourGroups": {
+    "description": "Group selector menu: the heading over the groups. Sprint 16."
+  },
+  "groupSelectorNext": "Next: {title} · {day}",
+  "@groupSelectorNext": {
+    "description": "Group selector menu row: the group's next event and its day. Sprint 16.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSelectorNextNoDay": "Next: {title}",
+  "@groupSelectorNextNoDay": {
+    "description": "Group selector menu row: the group's next event when it has no day yet. Sprint 16.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSelectorNothingPlanned": "Nothing planned",
+  "@groupSelectorNothingPlanned": {
+    "description": "Group selector menu row: the group has no upcoming event. Sprint 16."
+  },
+  "groupSelectorWaiting": "{count, plural, other{{count} waiting on you}}",
+  "@groupSelectorWaiting": {
+    "description": "Group selector menu row: the badge's screen reader label. Sprint 16.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupSelectorYouAreHere": "You are here",
+  "@groupSelectorYouAreHere": {
+    "description": "Group selector menu row: the current group's tick, for the screen reader. Sprint 16."
+  },
+  "groupSelectorStartOrJoin": "Start or join a group",
+  "@groupSelectorStartOrJoin": {
+    "description": "Group selector menu: the button at the bottom. Sprint 16."
+  },
+  "inboxGroupAndWhen": "{group} · {when}",
+  "@inboxGroupAndWhen": {
+    "description": "Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "when": {
+        "type": "String",
+        "example": "2 hours ago"
+      }
+    }
+  },
+  "groupAddTitle": "Add a group",
+  "@groupAddTitle": {
+    "description": "Start or join another group: the top bar's title, beside Cancel (V2GroupAdd), Sprint 16."
+  },
+  "groupAddHeading": "Join or start another group",
+  "@groupAddHeading": {
+    "description": "Start or join another group: the heading (V2GroupAdd), Sprint 16."
+  },
+  "groupAddNote": "Join the group a friend already made, or start your own. You stay in the groups you’re already in.",
+  "@groupAddNote": {
+    "description": "Start or join another group: the line under the heading (V2GroupAdd), Sprint 16."
+  },
+  "inviteJoinTitle": "Join {group}?",
+  "@inviteJoinTitle": {
+    "description": "Invite link opened by someone already in a group: the title (V2InviteJoin: “Join Work Friends?”), Sprint 16.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Work Friends"
+      }
+    }
+  },
+  "inviteJoinMessage": "{inviter} invited you. {count, plural, =1{1 member} other{{count} members}}. You’ll stay in {current} too.",
+  "@inviteJoinMessage": {
+    "description": "Invite link opened by someone already in a group: who invited them, how many are in it, and the group they stay in (V2InviteJoin), Sprint 16.",
+    "placeholders": {
+      "inviter": {
+        "type": "String",
+        "example": "Dana"
+      },
+      "count": {
+        "type": "int",
+        "example": "6"
+      },
+      "current": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "inviteJoinFailed": "Couldn’t join {group}. Check your connection and try again.",
+  "@inviteJoinFailed": {
+    "description": "Invite link opened by someone already in a group: in place of the message when Join couldn't reach the server, Sprint 16.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Work Friends"
+      }
+    }
+  },
+  "inviteJoinNotNow": "Not now",
+  "@inviteJoinNotNow": {
+    "description": "Invite link opened by someone already in a group: the quiet button that goes back to their group without joining (V2InviteJoin), Sprint 16."
+  },
+  "manageMuteTitle": "Mute this group",
+  "@manageMuteTitle": {
+    "description": "Group settings (V2ManageMute). Sprint 16. The switch row above Leave group."
+  },
+  "manageMuteDetail": "No pushes from {groupName}. It still shows in the bell.",
+  "@manageMuteDetail": {
+    "description": "Group settings (V2ManageMute). Sprint 16. Under Mute this group.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "manageMuteFailed": "Couldn’t change that. Check your connection and try again.",
+  "@manageMuteFailed": {
+    "description": "Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it."
+  },
+  "yourGroupsTitle": "Your groups",
+  "@yourGroupsTitle": {
+    "description": "Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it."
+  },
+  "yourGroupsIntro": "One profile and one set of pay links for all of them. Open a group to mute it or leave it.",
+  "@yourGroupsIntro": {
+    "description": "Your groups (V2YouGroups). Sprint 16. Under the title."
+  },
+  "yourGroupsMuted": "Muted",
+  "@yourGroupsMuted": {
+    "description": "Your groups (V2YouGroups). Sprint 16. At the end of a muted group's row."
+  },
+  "yourGroupsIn": "In {count} groups",
+  "@yourGroupsIn": {
+    "description": "Your profile (V2You). Sprint 16. Under your name when you are in more than one group.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "yourGroupsNamesLast": "{start} and {last}",
+  "@yourGroupsNamesLast": {
+    "description": "Your profile (V2You). Sprint 16. The Your groups row's subtitle: the last group's name joined on (The Usuals, Work Friends and Roommates).",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "The Usuals, Work Friends"
+      },
+      "last": {
+        "type": "String",
+        "example": "Roommates"
+      }
+    }
+  },
+  "yourGroupsNamesNext": "{start}, {next}",
+  "@yourGroupsNamesNext": {
+    "description": "Your profile (V2You). Sprint 16. The Your groups row's subtitle: a group's name joined on before the last (The Usuals, Work Friends).",
+    "placeholders": {
+      "start": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "next": {
+        "type": "String",
+        "example": "Work Friends"
+      }
+    }
+  },
+  "yourGroupsLoadFailedTitle": "Couldn’t load your groups",
+  "@yourGroupsLoadFailedTitle": {
+    "description": "Your groups. Sprint 16. Its error state title."
+  },
+  "yourGroupsLoadFailedMessage": "Check your connection and try again.",
+  "@yourGroupsLoadFailedMessage": {
+    "description": "Your groups. Sprint 16. Its error state line."
+  },
+  "circlesHeading": "Circles",
+  "@circlesHeading": {
+    "description": "Crew tab: the heading of the circles you're in, above Members. Sprint 16.5."
+  },
+  "circlePeopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@circlePeopleCount": {
+    "description": "Crew tab: the line under a circle's name on its tile. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "circleNew": "New circle",
+  "@circleNew": {
+    "description": "Crew tab: the tile after your circles that starts a new one. Sprint 16.5."
+  },
+  "circleIntro": "{count, plural, =1{A circle in {group}. Only the 1 person in it can see it.} other{A circle in {group}. Only the {count} people in it can see it.}}",
+  "@circleIntro": {
+    "description": "A circle: the line under its name. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "circleMembersHeading": "In this circle · {count}",
+  "@circleMembersHeading": {
+    "description": "A circle: the heading over the people in it. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "circleMembersLabel": "People in this circle",
+  "@circleMembersLabel": {
+    "description": "A circle: what a screen reader calls the people in it, as one group. Sprint 16.5."
+  },
+  "circleStartedIt": "Started it",
+  "@circleStartedIt": {
+    "description": "A circle: the line under whoever started it. Sprint 16.5."
+  },
+  "circleComingUp": "Coming up",
+  "@circleComingUp": {
+    "description": "A circle: the heading over its upcoming events. Sprint 16.5."
+  },
+  "circleNothingComingUp": "Nothing planned for this circle yet.",
+  "@circleNothingComingUp": {
+    "description": "A circle: under Coming up when none of its events are coming up. Not drawn. Sprint 16.5."
+  },
+  "circleNewEventFor": "New event for {name}",
+  "@circleNewEventFor": {
+    "description": "A circle: the button that starts an event for it. Sprint 16.5.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Climbers"
+      }
+    }
+  },
+  "circleEdit": "Edit",
+  "@circleEdit": {
+    "description": "A circle: the top bar word that opens Edit circle, for whoever started it. Sprint 16.5."
+  },
+  "circleLoadFailedTitle": "Couldn’t load this circle",
+  "@circleLoadFailedTitle": {
+    "description": "A circle: the error state's title. Sprint 16.5."
+  },
+  "circleLoadFailedMessage": "Check your connection and try again.",
+  "@circleLoadFailedMessage": {
+    "description": "A circle: the error state's line. Sprint 16.5."
+  },
+  "circleGoneTitle": "Couldn’t find this circle",
+  "@circleGoneTitle": {
+    "description": "A circle: the state when it was deleted or you're no longer in it. Sprint 16.5."
+  },
+  "circleGoneMessage": "It may have been deleted, or you’re no longer in it.",
+  "@circleGoneMessage": {
+    "description": "A circle: the gone state's line. Sprint 16.5."
+  },
+  "circleGoneBack": "Back to {screen}",
+  "@circleGoneBack": {
+    "description": "A circle: the gone state's button, back to the Crew tab. Sprint 16.5.",
+    "placeholders": {
+      "screen": {
+        "type": "String",
+        "example": "Crew"
+      }
+    }
+  },
+  "circleFormNewTitle": "New circle",
+  "@circleFormNewTitle": {
+    "description": "New circle: the title in the top bar. Sprint 16.5."
+  },
+  "circleFormEditTitle": "Edit circle",
+  "@circleFormEditTitle": {
+    "description": "Edit circle: the title in the top bar. Sprint 16.5."
+  },
+  "circleFormCancel": "Cancel",
+  "@circleFormCancel": {
+    "description": "New and Edit circle: the top bar's Cancel. Sprint 16.5."
+  },
+  "circleFormName": "Circle name",
+  "@circleFormName": {
+    "description": "New and Edit circle: the name field's label. Sprint 16.5."
+  },
+  "circleFormWho": "Who’s in · {count} picked",
+  "@circleFormWho": {
+    "description": "New and Edit circle: the heading over the people to pick. Sprint 16.5.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "circleFormWhoLabel": "Who’s in",
+  "@circleFormWhoLabel": {
+    "description": "New and Edit circle: what a screen reader calls the people to pick, as one group. Sprint 16.5."
+  },
+  "circleFormNote": "You’re in it too. Only the people in a circle can see it, and the rest of {group} aren’t told.",
+  "@circleFormNote": {
+    "description": "New and Edit circle: the line under the people. Sprint 16.5.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "circleFormCreate": "Create circle",
+  "@circleFormCreate": {
+    "description": "New circle: the main button. Sprint 16.5."
+  },
+  "circleFormCreating": "Creating circle",
+  "@circleFormCreating": {
+    "description": "New circle: the main button while it saves, for a screen reader. Sprint 16.5."
+  },
+  "circleFormSave": "Save",
+  "@circleFormSave": {
+    "description": "Edit circle: the main button. Sprint 16.5."
+  },
+  "circleFormSaving": "Saving",
+  "@circleFormSaving": {
+    "description": "Edit circle: the main button while it saves, for a screen reader. Sprint 16.5."
+  },
+  "circleFormLoadFailedTitle": "Couldn’t load this circle",
+  "@circleFormLoadFailedTitle": {
+    "description": "Edit circle: the error state's title. Sprint 16.5."
+  },
+  "circleFormLoadFailedMessage": "Check your connection and try again.",
+  "@circleFormLoadFailedMessage": {
+    "description": "Edit circle: the error state's line. Sprint 16.5."
+  },
+  "circleFormDelete": "Delete circle",
+  "@circleFormDelete": {
+    "description": "Edit circle: the destructive row at the bottom. Not drawn. Sprint 16.5."
+  },
+  "circleDeleteTitle": "Delete this circle?",
+  "@circleDeleteTitle": {
+    "description": "Edit circle: the sheet that asks before deleting it. Not drawn. Sprint 16.5."
+  },
+  "circleDeleteNote": "Its events stay, seen only by the people in it.",
+  "@circleDeleteNote": {
+    "description": "Edit circle: what deleting means, in the ask-first sheet. Sprint 16.5."
+  },
+  "circleDeleteConfirm": "Delete",
+  "@circleDeleteConfirm": {
+    "description": "Edit circle: the ask-first sheet's danger button. Sprint 16.5."
+  },
+  "circleDeleteKeep": "Keep it",
+  "@circleDeleteKeep": {
+    "description": "Edit circle: the ask-first sheet's way out. Sprint 16.5."
+  },
+  "circleDeleted": "Circle deleted",
+  "@circleDeleted": {
+    "description": "Crew tab: the toast once a circle is deleted. Sprint 16.5."
+  },
+  "circleProblemNotAMember": "You’re no longer in this group.",
+  "@circleProblemNotAMember": {
+    "description": "New and Edit circle: a problem toast when you've left or been removed. Sprint 16.5."
+  },
+  "circleProblemNotFound": "This circle is gone. It may have been deleted.",
+  "@circleProblemNotFound": {
+    "description": "Edit circle: a problem toast when the circle no longer exists. Sprint 16.5."
+  },
+  "circleProblemNeedsPeople": "Pick at least one person for the circle.",
+  "@circleProblemNeedsPeople": {
+    "description": "New and Edit circle: a problem toast when nobody else is picked. Sprint 16.5."
+  },
+  "circleProblemNotCreator": "Only the person who started this circle can change it.",
+  "@circleProblemNotCreator": {
+    "description": "Edit circle: a problem toast for someone who didn't start it. Sprint 16.5."
+  },
+  "circleProblemMemberGone": "Someone you picked has left the group. Check who’s in and try again.",
+  "@circleProblemMemberGone": {
+    "description": "New and Edit circle: a problem toast when a picked person is no longer in the group. Sprint 16.5."
+  },
+  "circleProblemNameRefused": "That name can’t be used. Try a shorter one, on one line.",
+  "@circleProblemNameRefused": {
+    "description": "New and Edit circle: a problem toast when the server refuses the name. Sprint 16.5."
+  },
+  "circleProblemUnreachable": "Couldn’t save the circle. Check your connection and try again.",
+  "@circleProblemUnreachable": {
+    "description": "New and Edit circle: a problem toast when saving didn't reach the server. Sprint 16.5."
+  },
+  "circleProblemDeleteUnreachable": "Couldn’t delete the circle. Check your connection and try again.",
+  "@circleProblemDeleteUnreachable": {
+    "description": "Edit circle: a problem toast when deleting didn't reach the server. Sprint 16.5."
   }
 }

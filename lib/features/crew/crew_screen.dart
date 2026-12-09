@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,10 +15,12 @@ import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../circles/circles_providers.dart';
 import 'crew_list.dart';
 import 'crew_providers.dart';
 import 'crew_skeleton.dart';
 import 'group_left_check.dart';
+import '../groups/selector/group_selector.dart';
 
 /// The Crew tab (MvpCrew, MvpCrewSolo): "Crew" pinned in the top bar with
 /// the Group settings button and your avatar, then the group, the next
@@ -31,6 +35,10 @@ import 'group_left_check.dart';
 /// phone, and move on when its day turns (`freshnessProvider`). A read
 /// refused because you are no longer in the group checks whether you were
 /// removed (`checkGroupLeftOnRefusal`).
+///
+/// The circles you're in come with the group (Sprint 16.5): the list waits
+/// for both, a pull down refreshes both, and Try again reads whichever
+/// failed.
 class CrewScreen extends ConsumerWidget {
   const CrewScreen({super.key});
 
@@ -50,6 +58,7 @@ class CrewScreen extends ConsumerWidget {
             ),
           const AccountButton(),
         ],
+        selector: groupSelectorOf(ref),
       ),
       body: groupId == null
           ? const CrewSkeleton()
@@ -67,6 +76,7 @@ class _CrewBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final crew = ref.watch(crewGroupProvider(groupId));
+    final circles = ref.watch(groupCirclesProvider(groupId));
     final personId = ref.watch(currentPersonProvider)?.id;
     final scroll = ref.watch(tabScrollProvider(AppRoutes.crew));
     // Read again when the phone's day turns, so the countdowns move on.
@@ -77,18 +87,24 @@ class _CrewBody extends ConsumerWidget {
     ).day;
     checkGroupLeftOnRefusal(ref, groupId);
     return LoadView(
-      hasContent: crew.hasValue,
-      failed: crew.hasError,
-      working: crew.isLoading,
-      onRefresh: () => ref.refresh(crewGroupProvider(groupId).future),
+      hasContent: crew.hasValue && circles.hasValue,
+      failed: crew.hasError || circles.hasError,
+      working: crew.isLoading || circles.isLoading,
+      onRefresh: () => Future.wait([
+        ref.refresh(crewGroupProvider(groupId).future),
+        ref.refresh(groupCirclesProvider(groupId).future),
+      ]),
       content: (context) => CrewList(
         group: crew.requireValue,
+        circles: circles.requireValue,
         personId: personId,
         today: today,
         controller: scroll,
         onInvite: () => context.go(AppRoutes.crewInvite),
         onOpenMember: (id) => context.go(AppRoutes.crewMember(id)),
         onOpenYou: () => context.go(AppRoutes.youOn(AppRoutes.crew)),
+        onOpenCircle: (id) => context.go(AppRoutes.crewCircle(id)),
+        onNewCircle: () => unawaited(context.push(AppRoutes.newCircle)),
       ),
       loading: (context) => const CrewSkeleton(),
       failure: (context, {required onRetry, required retrying}) =>
@@ -100,7 +116,14 @@ class _CrewBody extends ConsumerWidget {
               onRetry: onRetry,
             ),
           ),
-      onRetry: () => ref.invalidate(crewGroupProvider(groupId)),
+      onRetry: () {
+        if (crew.hasError || !crew.hasValue) {
+          ref.invalidate(crewGroupProvider(groupId));
+        }
+        if (circles.hasError || !circles.hasValue) {
+          ref.invalidate(groupCirclesProvider(groupId));
+        }
+      },
     );
   }
 }

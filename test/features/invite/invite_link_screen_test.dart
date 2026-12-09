@@ -131,7 +131,23 @@ void main() {
       expect(world.location, '/home');
     });
 
-    testWidgets('another one: names their own, one group at a time', (
+    testWidgets('one of theirs, not selected: already a member, Open goes '
+        'home', (tester) async {
+      final world = InviteWorld(
+        person: taylor,
+        stage: SetupStage.ready,
+        groupId: otherId,
+        groupIds: [otherId, usualsId],
+      );
+      await pumpInvite(tester, world);
+      expect(find.text('You’re already in The Usuals'), findsOneWidget);
+      expect(find.text('Join The Usuals'), findsNothing);
+      await tester.tap(find.text('Open The Usuals'));
+      await tester.pumpAndSettle();
+      expect(world.location, '/home');
+    });
+
+    testWidgets('another one: Join it, staying in their own (V2InviteJoin)', (
       tester,
     ) async {
       final world = InviteWorld(
@@ -140,13 +156,14 @@ void main() {
         groupId: otherId,
       );
       await pumpInvite(tester, world);
-      expect(find.text('You’re already in Book Club'), findsOneWidget);
+      expect(find.text('Join The Usuals?'), findsOneWidget);
       expect(
-        find.text(strings.invitePreviewOtherGroupMessage(AppConfig.appName)),
+        find.text(strings.inviteJoinMessage('Jordan', 8, 'Book Club')),
         findsOneWidget,
       );
-      expect(find.text('Join The Usuals'), findsNothing);
-      await tester.tap(find.text('Open Book Club'));
+      expect(find.text('Join The Usuals'), findsOneWidget);
+      expect(find.text('You’re already in Book Club'), findsNothing);
+      await tester.tap(find.text(strings.inviteJoinNotNow));
       await tester.pumpAndSettle();
       expect(world.location, '/home');
     });

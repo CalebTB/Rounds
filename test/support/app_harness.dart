@@ -30,11 +30,13 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
+import 'package:rounds/features/circles/circles_providers.dart';
 import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/events/events_providers.dart';
 import 'package:rounds/features/poll/poll_providers.dart';
 import 'package:rounds/features/nudge/nudge_providers.dart';
+import 'package:rounds/features/groups/groups_providers.dart';
 import 'package:rounds/features/home/saved/saved_plans_providers.dart';
 import 'package:rounds/features/inbox/inbox_providers.dart';
 import 'package:rounds/features/invite/invite_providers.dart';
@@ -51,7 +53,10 @@ import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
 import 'fake_clock.dart';
+import 'fake_circles_repository.dart';
 import 'fake_crew_repository.dart';
+import 'fake_groups_repository.dart';
+import 'fake_last_group_store.dart';
 import 'fake_apple_revoke.dart';
 import 'fake_apple_sign_in.dart';
 import 'fake_email_code_sign_in.dart';
@@ -75,6 +80,7 @@ import 'fake_profile_photos.dart';
 import 'fake_profile_repository.dart';
 import 'fake_pushes.dart';
 import 'fake_santa_repository.dart';
+import 'fake_saved_groups_store.dart';
 import 'fake_saved_plans_store.dart';
 import 'fake_settings.dart';
 import 'fake_share_sheet.dart';
@@ -192,6 +198,7 @@ Future<void> pumpApp(
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
+  FakeCirclesRepository? circles,
   FakePollsRepository? polls,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
@@ -232,6 +239,9 @@ Future<void> pumpApp(
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
+  FakeGroupsRepository? groups,
+  FakeLastGroupStore? lastGroup,
+  FakeSavedGroupsStore? savedGroups,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool settle = true,
@@ -251,6 +261,7 @@ Future<void> pumpApp(
       profiles: profiles,
       crew: crew,
       events: events,
+      circles: circles,
       polls: polls,
       limits: limits,
       share: share,
@@ -291,6 +302,9 @@ Future<void> pumpApp(
       seenInviteAtStart: seenInviteAtStart,
       invitePreviews: invitePreviews,
       savedPlans: savedPlans,
+      groups: groups,
+      lastGroup: lastGroup,
+      savedGroups: savedGroups,
       textScale: textScale,
       overrides: overrides,
     ),
@@ -328,6 +342,7 @@ Widget appOnFakes({
   FakeProfileRepository? profiles,
   FakeCrewRepository? crew,
   FakeEventsRepository? events,
+  FakeCirclesRepository? circles,
   FakePollsRepository? polls,
   FakeLimitsRepository? limits,
   FakeShareSheet? share,
@@ -368,6 +383,9 @@ Widget appOnFakes({
   String? seenInviteAtStart,
   InviteRepository? invitePreviews,
   FakeSavedPlansStore? savedPlans,
+  FakeGroupsRepository? groups,
+  FakeLastGroupStore? lastGroup,
+  FakeSavedGroupsStore? savedGroups,
   double textScale = 1,
   List<Override> overrides = const [],
 }) {
@@ -468,6 +486,18 @@ Widget appOnFakes({
       // No phone preferences in a test: Home's saved plans stay in memory.
       savedPlansStoreProvider.overrideWithValue(
         savedPlans ?? FakeSavedPlansStore(),
+      ),
+      circlesRepositoryProvider.overrideWithValue(
+        circles ?? FakeCirclesRepository(caller: () => auth.current?.id),
+      ),
+      groupsRepositoryProvider.overrideWithValue(
+        groups ?? FakeGroupsRepository(theCrew, caller: () => auth.current?.id),
+      ),
+      lastGroupStoreProvider.overrideWithValue(
+        lastGroup ?? FakeLastGroupStore(),
+      ),
+      savedGroupsStoreProvider.overrideWithValue(
+        savedGroups ?? FakeSavedGroupsStore(),
       ),
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
       moneyRepositoryProvider.overrideWithValue(

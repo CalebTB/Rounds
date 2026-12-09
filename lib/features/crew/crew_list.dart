@@ -4,6 +4,8 @@ import '../../core/clock/calendar_day.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../circles/circle.dart';
+import '../circles/crew_circles.dart';
 import 'crew_birthdays.dart';
 import 'crew_group.dart';
 import 'crew_invite_button.dart';
@@ -14,10 +16,13 @@ import 'group_mark.dart';
 /// The Crew tab once the group has loaded (MvpCrew, MvpCrewSolo): the
 /// group card, led by the group's photo or letter tile (`GroupMark`), with
 /// Invite; then "Birthdays", the next three (`CrewBirthdays`); then
+/// "Circles", the circles you're in and New circle (`CrewCircles`,
+/// V2CircleCrew, Sprint 16.5); then
 /// "Members" and everyone in it, you first, the owner tagged. A friend's
 /// card or row opens their profile; your own row opens Your profile.
 /// When it's just you, there are no birthdays to count down to but your
-/// own: the strip is left out, as MvpCrewSolo draws it, and the empty
+/// own: the strip and the circles, which need someone else, are left out,
+/// as MvpCrewSolo draws it, and the empty
 /// state fills the rest with Invite friends.
 ///
 /// It scrolls under the pinned title; the screen's `LoadView` lets it be
@@ -26,15 +31,21 @@ class CrewList extends StatelessWidget {
   const CrewList({
     super.key,
     required this.group,
+    required this.circles,
     required this.personId,
     required this.today,
     required this.onInvite,
     required this.onOpenMember,
     required this.onOpenYou,
+    required this.onOpenCircle,
+    required this.onNewCircle,
     this.controller,
   });
 
   final CrewGroup group;
+
+  /// The circles you're in, oldest first.
+  final List<Circle> circles;
 
   /// Who is signed in: their row comes first, as "You".
   final String? personId;
@@ -50,6 +61,12 @@ class CrewList extends StatelessWidget {
 
   /// Opens Your profile, from your own row (Sprint 11).
   final VoidCallback onOpenYou;
+
+  /// Opens a circle, by its id (Sprint 16.5).
+  final ValueChanged<String> onOpenCircle;
+
+  /// Opens New circle.
+  final VoidCallback onNewCircle;
 
   /// The tab's scroll position, so tapping Crew again goes to the top.
   final ScrollController? controller;
@@ -79,6 +96,7 @@ class CrewList extends StatelessWidget {
                     mark: GroupMark(
                       name: group.name,
                       photoPath: group.photoPath,
+                      groupId: group.id,
                     ),
                   ),
                   if (!justYou)
@@ -87,6 +105,14 @@ class CrewList extends StatelessWidget {
                       personId: personId,
                       today: today,
                       onOpenMember: onOpenMember,
+                    ),
+                  if (!justYou)
+                    CrewCircles(
+                      circles: circles,
+                      group: group,
+                      personId: personId,
+                      onOpen: onOpenCircle,
+                      onNew: onNewCircle,
                     ),
                   AppSectionHeading(strings.crewMembersHeading),
                   AppListGroup(

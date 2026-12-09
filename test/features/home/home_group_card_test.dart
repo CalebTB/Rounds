@@ -1,7 +1,10 @@
 // Home's group card with friends in (MvpHomeNewJoined): the avatars lead
 // "6 friends joined", beside them as the board draws it, and over them once
 // the words' widest word would not fit beside the stack, so no word breaks.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Widget;
+import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_group.dart';
@@ -41,11 +44,7 @@ void main() {
         'centred on them, as the board draws them, at $width wide', (
       tester,
     ) async {
-      await pumpComponent(
-        tester,
-        HomeGroupCard(progress: progress),
-        width: width,
-      );
+      await pumpComponent(tester, _card(progress), width: width);
       final stack = tester.getRect(avatars());
       final words = tester.getRect(joined());
       expect(words.left, moreOrLessEquals(stack.right + AppSpacing.space2));
@@ -57,7 +56,7 @@ void main() {
           '${scale}x text', (tester) async {
         await pumpComponent(
           tester,
-          HomeGroupCard(progress: progress),
+          _card(progress),
           width: width,
           textScale: scale,
         );
@@ -81,7 +80,7 @@ void main() {
   ) async {
     await pumpComponent(
       tester,
-      HomeGroupCard(progress: progress),
+      _card(progress),
       width: smallPhone,
       textScale: largestText,
     );
@@ -91,3 +90,10 @@ void main() {
     );
   });
 }
+
+/// The card reads which group it is for its tile's tint (Sprint 16); here
+/// it is no group, so the tile is lavender, as before.
+Widget _card(NewGroupProgress progress) => ProviderScope(
+  overrides: [currentGroupIdProvider.overrideWithValue(null)],
+  child: HomeGroupCard(progress: progress),
+);

@@ -38,6 +38,13 @@ void main() {
           '$where', (tester) async {
         final auth = FakeAuth.signedInAs(sam);
         final crew = HeldCrew.usuals(caller: () => auth.current?.id);
+        // An eight-character code, as the server makes since Sprint 16: the
+        // skeleton is held as wide as one.
+        crew.addInvite(
+          crew.groupOf(sam.id)!,
+          'K7Q2XMAB',
+          expiresAt: DateTime(2027),
+        );
         await pumpApp(
           tester,
           auth: auth,
@@ -59,7 +66,7 @@ void main() {
 
         crew.inviteHold!.complete();
         await tester.pumpAndSettle();
-        expect(onInvite(find.text('K7Q2XM')), findsOneWidget);
+        expect(onInvite(find.text('K7Q2 XMAB')), findsOneWidget);
         expect(tester.getRect(onInvite(find.byType(InviteQrCard))), qr);
         expect(tester.getRect(onInvite(find.byType(AppListGroup))), row);
         expect(
@@ -111,14 +118,15 @@ void main() {
           await tester.pump(AppDurations.durationSlow);
           expect(onCrew(find.byType(SkeletonRow)), findsWidgets);
           final card = tester.getRect(onCrew(find.byType(AppCard)).first);
-          // Birthdays, then Members.
+          // Birthdays, Circles (with none yet, just New circle), then
+          // Members.
           final headings = [
             for (final heading in onCrew(
               find.byType(AppSectionHeading),
             ).evaluate())
               tester.getRect(find.byElementPredicate((e) => e == heading)),
           ];
-          expect(headings, hasLength(2));
+          expect(headings, hasLength(3));
           final firstRow = tester.getRect(
             onCrew(find.byType(SkeletonRow)).first,
           );

@@ -10,6 +10,14 @@ abstract interface class CrewRepository {
   /// code.
   Future<String?> myGroupId(String personId);
 
+  /// The ids of the groups [personId] is an active member of, oldest
+  /// joined first (Sprint 16: one person, several groups). Empty when
+  /// they are in none.
+  ///
+  /// A refused read throws the server's error with its SQLSTATE as its
+  /// code.
+  Future<List<String>> myGroupIds(String personId);
+
   /// The group with its active members in the order they joined. Only its
   /// active members can read it.
   ///
@@ -84,6 +92,6 @@ abstract interface class CrewRepository {
   /// are removed, so the phone can leave the group's screens at once
   /// (Realtime on `memberships`). Also fires each time it joins, as
   /// `SupabaseAnswerChanges` does. A change carries nothing: read
-  /// [myGroupId] again. It never fails; without a connection it is quiet.
+  /// [myGroupIds] again. It never fails; without a connection it is quiet.
   Stream<void> membershipChanges(String personId);
 }

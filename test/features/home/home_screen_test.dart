@@ -122,13 +122,13 @@ void main() {
     expect(onHome(strings.homeNewFootnoteSolo), findsNothing);
     expect(onHome(strings.homeNewInviteNote), findsNothing);
 
-    // The friends who joined, in their join colours; never you.
+    // The friends who joined, in their own colours; never you.
     final stack = tester.widget<AppAvatarStack>(find.byType(AppAvatarStack));
     expect(stack.size, AvatarSize.xs);
     expect(stack.people.map((p) => (p.name, p.color)), [
-      ('Jordan', AvatarColor.sunny),
-      ('Alex', AvatarColor.mint),
-      ('Riley', AvatarColor.coral),
+      ('Jordan', AvatarColor.forPerson(jordan.id)),
+      ('Alex', AvatarColor.forPerson(alex.id)),
+      ('Riley', AvatarColor.forPerson(riley.id)),
     ]);
     // The count is heard once.
     expect(
@@ -497,12 +497,12 @@ void main() {
     expect(onHome(usuals), findsOneWidget);
   });
 
-  testWidgets('your avatar is in your join order\'s colour, as on Crew: '
-      'the owner is plum whoever they are', (tester) async {
+  testWidgets('your avatar is in your own colour, as on Crew: '
+      'the same whoever owns the group', (tester) async {
     final taylor = testPeople[6];
     for (final (person, colour) in [
-      (taylor, AvatarColor.plum),
-      (sam, AvatarColor.sunny),
+      (taylor, AvatarColor.forPerson(taylor.id)),
+      (sam, AvatarColor.forPerson(sam.id)),
     ]) {
       await tester.pumpWidget(const SizedBox.shrink());
       final auth = FakeAuth.signedInAs(person);
@@ -527,7 +527,7 @@ void main() {
     );
     AvatarColor colour() => tester.widget<AppAvatar>(avatar).color;
 
-    // Quick: unseen during the quiet wait, then in its join colour.
+    // Quick: unseen during the quiet wait, then in its own colour.
     final auth = FakeAuth.signedInAs(taylor);
     final world = groupOf(auth, [taylor]);
     world.crew.groupHold = Completer<void>();
@@ -540,10 +540,9 @@ void main() {
     world.crew.groupHold!.complete();
     await tester.pumpAndSettle();
     expect(avatar.hitTestable(), findsOneWidget);
-    expect(colour(), AvatarColor.plum);
+    expect(colour(), AvatarColor.forPerson(taylor.id));
 
-    // Slow, then failing: after the quiet wait it shows anyway, in the
-    // first colour with no initial (Sprint 11: no test people's list in a
+    // Slow, then failing: after the quiet wait it shows anyway,     // its own colour with no initial (Sprint 11: no test people's list in a
     // release build), and stays tappable on the error state.
     await tester.pumpWidget(const SizedBox.shrink());
     final slowAuth = FakeAuth.signedInAs(taylor);
@@ -553,7 +552,7 @@ void main() {
     await tester.pump();
     await tester.pump(LoadingTiming.quietFor);
     expect(avatar.hitTestable(), findsOneWidget);
-    expect(colour(), AvatarColor.forJoinOrder(0));
+    expect(colour(), AvatarColor.forPerson(taylor.id));
     slow.crew.groupError = const CrewFailure(CrewProblem.unreachable);
     slow.crew.groupHold!.complete();
     await tester.pumpAndSettle();

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_screen.dart';
+import '../../features/circles/circle_screen.dart';
 import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
 import '../../features/event/event_screen.dart';
@@ -22,6 +23,7 @@ import '../../features/settle/owed_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/settle/settle_screen.dart';
 import '../../features/you/you_screen.dart';
+import '../../features/your_groups/your_groups_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../widgets/widgets.dart';
 import 'app_routes.dart';
@@ -130,10 +132,28 @@ final appTabs = <AppTab>[
           ),
         ),
       ),
+      // A circle, from its tile, and its events' pages, from its Coming up
+      // (Sprint 16.5).
+      GoRoute(
+        path: AppRoutes.circlePattern,
+        pageBuilder: (context, state) => pushPage(
+          state,
+          CircleScreen(
+            circleId: state.pathParameters[AppRoutes.circleIdParameter]!,
+          ),
+        ),
+      ),
+      _eventPage(),
+      _santaPage(),
+      _bringPage(),
+      _guestsPage(),
+      _answersPage(),
+      _expensePage(),
       _settlePage(),
       _owedPage(),
       _youPage(),
     ],
+    coveringRoutes: _chatPage,
   ),
   AppTab(
     path: AppRoutes.money,
@@ -153,9 +173,10 @@ final appTabs = <AppTab>[
 /// profile.
 List<RouteBase> _moneyPages() => [_expensePage(), _settlePage(), _owedPage()];
 
-/// Your profile, with Settings and Calendar feed pushed over it, inside the
-/// tab it was opened from (`AppRoutes.youOn`, Sprint 11). Every tab's top
-/// bar has your initial, so every tab has these. Group settings opens over
+/// Your profile, with Your groups, Settings and Calendar feed pushed over
+/// it, inside the tab it was opened from (`AppRoutes.youOn`, Sprint 11).
+/// Every tab's top bar has your initial, so every tab has these. Group
+/// settings opens over
 /// Your profile or Settings in the same tab, so its back returns there.
 /// Invite to group, in the Crew tab and, from Home's Invite buttons, in
 /// Home (`AppRoutes.inviteOn`).
@@ -169,6 +190,23 @@ GoRoute _youPage() => GoRoute(
   pageBuilder: (context, state) => pushPage(state, const YouScreen()),
   routes: [
     _groupSettingsPage(back: (s) => s.settingsBack),
+    GoRoute(
+      path: AppRoutes.youGroupsSegment,
+      pageBuilder: (context, state) =>
+          pushPage(state, const YourGroupsScreen()),
+      routes: [
+        GoRoute(
+          path: AppRoutes.youGroupManagePattern,
+          pageBuilder: (context, state) => pushPage(
+            state,
+            ManageScreen(
+              back: (s) => s.yourGroupsTitle,
+              groupId: state.pathParameters['groupId'],
+            ),
+          ),
+        ),
+      ],
+    ),
     GoRoute(
       path: AppRoutes.settingsSegment,
       pageBuilder: (context, state) => pushPage(state, const SettingsScreen()),

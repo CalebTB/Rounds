@@ -3,8 +3,14 @@
 
 import type { Device, Notification, Prefs } from "./types.ts";
 
-/** An active membership: a memberships row with no left_at. */
-export type Membership = { user_id: string; group_id: string };
+/**
+ * An active membership: a memberships row with no left_at. muted: the
+ * person muted the group (Sprint 16); missing reads as not muted.
+ */
+export type Membership = { user_id: string; group_id: string; muted?: boolean };
+
+/** One person in one circle: a circle_members row (Sprint 16.5). */
+export type CircleMember = { circle_id: string; user_id: string };
 
 export interface PushStore {
   /** The ids of up to [limit] rows with no pushed_at, oldest first. */
@@ -23,7 +29,13 @@ export interface PushStore {
   /** Each event's group: event id to group id. */
   eventGroups(eventIds: string[]): Promise<Map<string, string>>;
 
-  /** The active memberships of [userIds]. */
+  /** Each of [eventIds] made for a circle: event id to circle id. Group events aren't in it. */
+  eventCircles(eventIds: string[]): Promise<Map<string, string>>;
+
+  /** The people in [circleIds]. */
+  circleMembers(circleIds: string[]): Promise<CircleMember[]>;
+
+  /** The active memberships of [userIds], with muted. */
   memberships(userIds: string[]): Promise<Membership[]>;
 
   /**

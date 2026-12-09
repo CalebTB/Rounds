@@ -34,6 +34,26 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.sunnyInk,
     required this.danger,
     required this.onDanger,
+    required this.sky,
+    required this.onSky,
+    required this.rose,
+    required this.onRose,
+    required this.lime,
+    required this.onLime,
+    required this.peach,
+    required this.onPeach,
+    required this.berry,
+    required this.onBerry,
+    required this.ocean,
+    required this.onOcean,
+    required this.pine,
+    required this.onPine,
+    required this.cocoa,
+    required this.onCocoa,
+    required this.slate,
+    required this.onSlate,
+    required this.butter,
+    required this.onButter,
     required this.scrim,
   });
 
@@ -160,6 +180,77 @@ class AppColors extends ThemeExtension<AppColors> {
   /// in dark.
   final Color onDanger;
 
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-sky.
+  final Color sky;
+
+  /// The initial on sky (6.4:1 light, 7.6:1 dark). Dark ink in both themes.
+  final Color onSky;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-rose.
+  final Color rose;
+
+  /// The initial on rose (7.5:1 light, 8.9:1 dark). Dark ink in both themes.
+  final Color onRose;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-lime.
+  final Color lime;
+
+  /// The initial on lime (8.9:1 light, 10.5:1 dark). Dark ink in both themes.
+  final Color onLime;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-peach.
+  final Color peach;
+
+  /// The initial on peach (9.4:1 light, 11.1:1 dark). Dark ink in both themes.
+  final Color onPeach;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-berry.
+  final Color berry;
+
+  /// The initial on berry (4.9:1 in both themes). White in both themes.
+  final Color onBerry;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-ocean.
+  final Color ocean;
+
+  /// The initial on ocean (4.9:1 in both themes). White in both themes.
+  final Color onOcean;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-pine.
+  final Color pine;
+
+  /// The initial on pine (5.3:1 in both themes). White in both themes.
+  final Color onPine;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-cocoa.
+  final Color cocoa;
+
+  /// The initial on cocoa (5.8:1 in both themes). White in both themes.
+  final Color onCocoa;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-slate.
+  final Color slate;
+
+  /// The initial on slate (5.3:1 light, 6.3:1 dark). Dark ink in both themes.
+  final Color onSlate;
+
+  /// A member colour, the same in both themes. An avatar ground only: never a
+  /// button, a chip or a status. Text on it is on-butter.
+  final Color butter;
+
+  /// The initial on butter (12.3:1 light, 14.6:1 dark). Dark ink in both
+  /// themes.
+  final Color onButter;
+
   /// Dim layer behind sheets and menus.
   final Color scrim;
 
@@ -192,6 +283,26 @@ class AppColors extends ThemeExtension<AppColors> {
     sunnyInk: Color(0xFF6B4A00),
     danger: Color(0xFFB42318),
     onDanger: Color(0xFFFFFFFF),
+    sky: Color(0xFF4AA8FF),
+    onSky: Color(0xFF2A1745),
+    rose: Color(0xFFFF8FB1),
+    onRose: Color(0xFF2A1745),
+    lime: Color(0xFF9BD13B),
+    onLime: Color(0xFF2A1745),
+    peach: Color(0xFFF6B98A),
+    onPeach: Color(0xFF2A1745),
+    berry: Color(0xFFC2388F),
+    onBerry: Color(0xFFFFFFFF),
+    ocean: Color(0xFF1F6FD6),
+    onOcean: Color(0xFFFFFFFF),
+    pine: Color(0xFF1F7A4D),
+    onPine: Color(0xFFFFFFFF),
+    cocoa: Color(0xFF8A5A3C),
+    onCocoa: Color(0xFFFFFFFF),
+    slate: Color(0xFF8A94A8),
+    onSlate: Color(0xFF2A1745),
+    butter: Color(0xFFF7E27A),
+    onButter: Color(0xFF2A1745),
     scrim: Color(0x592A1745),
   );
 
@@ -224,6 +335,26 @@ class AppColors extends ThemeExtension<AppColors> {
     sunnyInk: Color(0xFFFFD261),
     danger: Color(0xFFFF8A78),
     onDanger: Color(0xFF140B22),
+    sky: Color(0xFF4AA8FF),
+    onSky: Color(0xFF140B22),
+    rose: Color(0xFFFF8FB1),
+    onRose: Color(0xFF140B22),
+    lime: Color(0xFF9BD13B),
+    onLime: Color(0xFF140B22),
+    peach: Color(0xFFF6B98A),
+    onPeach: Color(0xFF140B22),
+    berry: Color(0xFFC2388F),
+    onBerry: Color(0xFFFFFFFF),
+    ocean: Color(0xFF1F6FD6),
+    onOcean: Color(0xFFFFFFFF),
+    pine: Color(0xFF1F7A4D),
+    onPine: Color(0xFFFFFFFF),
+    cocoa: Color(0xFF8A5A3C),
+    onCocoa: Color(0xFFFFFFFF),
+    slate: Color(0xFF8A94A8),
+    onSlate: Color(0xFF140B22),
+    butter: Color(0xFFF7E27A),
+    onButter: Color(0xFF140B22),
     scrim: Color(0x8C000000),
   );
 
@@ -256,6 +387,26 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? sunnyInk,
     Color? danger,
     Color? onDanger,
+    Color? sky,
+    Color? onSky,
+    Color? rose,
+    Color? onRose,
+    Color? lime,
+    Color? onLime,
+    Color? peach,
+    Color? onPeach,
+    Color? berry,
+    Color? onBerry,
+    Color? ocean,
+    Color? onOcean,
+    Color? pine,
+    Color? onPine,
+    Color? cocoa,
+    Color? onCocoa,
+    Color? slate,
+    Color? onSlate,
+    Color? butter,
+    Color? onButter,
     Color? scrim,
   }) {
     return AppColors(
@@ -286,6 +437,26 @@ class AppColors extends ThemeExtension<AppColors> {
       sunnyInk: sunnyInk ?? this.sunnyInk,
       danger: danger ?? this.danger,
       onDanger: onDanger ?? this.onDanger,
+      sky: sky ?? this.sky,
+      onSky: onSky ?? this.onSky,
+      rose: rose ?? this.rose,
+      onRose: onRose ?? this.onRose,
+      lime: lime ?? this.lime,
+      onLime: onLime ?? this.onLime,
+      peach: peach ?? this.peach,
+      onPeach: onPeach ?? this.onPeach,
+      berry: berry ?? this.berry,
+      onBerry: onBerry ?? this.onBerry,
+      ocean: ocean ?? this.ocean,
+      onOcean: onOcean ?? this.onOcean,
+      pine: pine ?? this.pine,
+      onPine: onPine ?? this.onPine,
+      cocoa: cocoa ?? this.cocoa,
+      onCocoa: onCocoa ?? this.onCocoa,
+      slate: slate ?? this.slate,
+      onSlate: onSlate ?? this.onSlate,
+      butter: butter ?? this.butter,
+      onButter: onButter ?? this.onButter,
       scrim: scrim ?? this.scrim,
     );
   }
@@ -321,6 +492,26 @@ class AppColors extends ThemeExtension<AppColors> {
       sunnyInk: Color.lerp(sunnyInk, other.sunnyInk, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       onDanger: Color.lerp(onDanger, other.onDanger, t)!,
+      sky: Color.lerp(sky, other.sky, t)!,
+      onSky: Color.lerp(onSky, other.onSky, t)!,
+      rose: Color.lerp(rose, other.rose, t)!,
+      onRose: Color.lerp(onRose, other.onRose, t)!,
+      lime: Color.lerp(lime, other.lime, t)!,
+      onLime: Color.lerp(onLime, other.onLime, t)!,
+      peach: Color.lerp(peach, other.peach, t)!,
+      onPeach: Color.lerp(onPeach, other.onPeach, t)!,
+      berry: Color.lerp(berry, other.berry, t)!,
+      onBerry: Color.lerp(onBerry, other.onBerry, t)!,
+      ocean: Color.lerp(ocean, other.ocean, t)!,
+      onOcean: Color.lerp(onOcean, other.onOcean, t)!,
+      pine: Color.lerp(pine, other.pine, t)!,
+      onPine: Color.lerp(onPine, other.onPine, t)!,
+      cocoa: Color.lerp(cocoa, other.cocoa, t)!,
+      onCocoa: Color.lerp(onCocoa, other.onCocoa, t)!,
+      slate: Color.lerp(slate, other.slate, t)!,
+      onSlate: Color.lerp(onSlate, other.onSlate, t)!,
+      butter: Color.lerp(butter, other.butter, t)!,
+      onButter: Color.lerp(onButter, other.onButter, t)!,
       scrim: Color.lerp(scrim, other.scrim, t)!,
     );
   }

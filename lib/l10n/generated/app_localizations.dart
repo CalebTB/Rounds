@@ -2669,6 +2669,42 @@ abstract class AppLocalizations {
   /// **'Send to {groupName}'**
   String eventFormSendTo(String groupName);
 
+  /// New event: the label of the first field, and the title of the sheet it opens, where the group or one of your circles in it is picked (V2CircleCreate, V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s it for'**
+  String get whosItForLabel;
+
+  /// Who's it for sheet: the line under the group's name (V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group is invited.'**
+  String get whosItForGroupLine;
+
+  /// Who's it for sheet: the line under a circle's name, with the group it's in and how many people are in it (V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A circle in {groupName}. Just its 1 person is invited.} other{A circle in {groupName}. Just its {count} people are invited.}}'**
+  String whosItForCircleLine(String groupName, int count);
+
+  /// Who's it for sheet: what a screen reader hears on the row picked now (V2CircleWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get whosItForPicked;
+
+  /// New event with a circle picked: the main button, pinned at the bottom. It sends the event to just that circle's people (V2CircleCreate).
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {circleName}'**
+  String whosItForSendTo(String circleName);
+
+  /// New event: the problem toast when the circle picked was deleted, or you were taken out of it, before the event was sent. Who's it for is back on the group.
+  ///
+  /// In en, this message translates to:
+  /// **'That circle isn’t there any more, so this is back to the whole group. Check who it’s for, then send.'**
+  String get whosItForCircleGone;
+
   /// Create event: the main button while the group's name hasn't loaded, or couldn't be. Not on a board: approved by Caleb (decision 28).
   ///
   /// In en, this message translates to:
@@ -2861,6 +2897,12 @@ abstract class AppLocalizations {
   /// **'Nothing yet'**
   String get eventBringNothingYet;
 
+  /// Under the Bring list card's first rows on the event page, when the list has more things than the card shows: how many more there are. The whole card opens the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String eventBringMore(int count);
+
   /// Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent).
   ///
   /// In en, this message translates to:
@@ -2963,6 +3005,36 @@ abstract class AppLocalizations {
   /// **'\${limit} limit · {count} in · names are drawn'**
   String eventSantaSummaryDrawnWithLimit(int limit, int count);
 
+  /// Event page: the Secret Santa choice that shows inside the RSVP card, under Going, Maybe and Can't go, once you've answered the RSVP, until names are drawn (Sprint 16.6, decision 8).
+  ///
+  /// In en, this message translates to:
+  /// **'Join Secret Santa?'**
+  String get eventSantaQuestionTitle;
+
+  /// Event page: the line under the Secret Santa choice, with the gift limit in whole dollars: you can join whether or not you're coming. Always US dollars, whatever the phone's region. Count is everyone who said I'm in.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to everyone, coming or not. \${limit} limit · {count} in'**
+  String eventSantaQuestionLine(int limit, int count);
+
+  /// Event page: the line under the Secret Santa choice, with no gift limit set. Count is everyone who said I'm in.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to everyone, coming or not. {count} in'**
+  String eventSantaQuestionLineNoLimit(int count);
+
+  /// Event page: the Secret Santa choice's option that joins you, ticked once picked.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m in'**
+  String get eventSantaQuestionIn;
+
+  /// Event page: the Secret Santa choice's option that says you're sitting this one out, ticked once picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this year'**
+  String get eventSantaQuestionOut;
+
   /// Secret Santa screen: its large title (MvpSanta).
   ///
   /// In en, this message translates to:
@@ -2992,42 +3064,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{\${limit} limit · names are drawn · 1 is in} other{\${limit} limit · names are drawn · {count} are in}}'**
   String santaLineDrawnWithLimit(int count, int limit);
-
-  /// Secret Santa screen: the heading of the card where you answer, and what a screen reader calls the choice (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'Are you in?'**
-  String get santaAskTitle;
-
-  /// Secret Santa screen: the line under Are you in?, naming the event's host (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'{host} draws names once everyone has answered. After that nobody can join or drop out.'**
-  String santaAskExplainer(String host);
-
-  /// Secret Santa screen: the line under Are you in? on the host's own phone (Sprint 3 note, decision 8).
-  ///
-  /// In en, this message translates to:
-  /// **'You draw names once everyone has answered. After that nobody can join or drop out.'**
-  String get santaAskExplainerYou;
-
-  /// Secret Santa screen: the line under Are you in? when the host has left the group and can't be named.
-  ///
-  /// In en, this message translates to:
-  /// **'Names are drawn once everyone has answered. After that nobody can join or drop out.'**
-  String get santaAskExplainerNoHost;
-
-  /// Secret Santa screen: the first answer to Are you in? (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'I’m in'**
-  String get santaAnswerIn;
-
-  /// Secret Santa screen: the second answer to Are you in? (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'Not this year'**
-  String get santaAnswerOut;
 
   /// Secret Santa screen: the problem toast when an answer to Are you in? didn't save; the choice has gone back to what it was.
   ///
@@ -5886,6 +5922,12 @@ abstract class AppLocalizations {
   /// **'Saving'**
   String get manageRenameSaving;
 
+  /// Crew tab's Birthdays strip: the date at the top of a birthday tile, beside the face (MvpCrew's compact tiles, Dec 8). The month and day, in the order of the phone's region. Never the year.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String crewBirthdayDate(DateTime date);
+
   /// Crew tab's Birthdays strip: what a screen reader says for your own birthday card, which shows You. {countdown} is birthdayCountdown. No board draws it. Sprint 8.
   ///
   /// In en, this message translates to:
@@ -7312,6 +7354,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again. Your invite is still here.'**
   String get inviteJoiningFailedMessage;
+
+  /// Group selector pill in the top bar: its screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. Switch group'**
+  String groupSelectorLabel(String name);
+
+  /// Group selector menu: its screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch group'**
+  String get groupSelectorMenuLabel;
+
+  /// Group selector menu: the screen reader label of the scrim that closes it. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get groupSelectorClose;
+
+  /// Group selector menu: the heading over the groups. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get groupSelectorYourGroups;
+
+  /// Group selector menu row: the group's next event and its day. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title} · {day}'**
+  String groupSelectorNext(String title, String day);
+
+  /// Group selector menu row: the group's next event when it has no day yet. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {title}'**
+  String groupSelectorNextNoDay(String title);
+
+  /// Group selector menu row: the group has no upcoming event. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned'**
+  String get groupSelectorNothingPlanned;
+
+  /// Group selector menu row: the badge's screen reader label. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} waiting on you}}'**
+  String groupSelectorWaiting(int count);
+
+  /// Group selector menu row: the current group's tick, for the screen reader. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get groupSelectorYouAreHere;
+
+  /// Group selector menu: the button at the bottom. Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or join a group'**
+  String get groupSelectorStartOrJoin;
+
+  /// Notifications: a row's meta line, its group's name then when it came (V2Inbox: “The Usuals · 2 hours ago”), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {when}'**
+  String inboxGroupAndWhen(String group, String when);
+
+  /// Start or join another group: the top bar's title, beside Cancel (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group'**
+  String get groupAddTitle;
+
+  /// Start or join another group: the heading (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join or start another group'**
+  String get groupAddHeading;
+
+  /// Start or join another group: the line under the heading (V2GroupAdd), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the group a friend already made, or start your own. You stay in the groups you’re already in.'**
+  String get groupAddNote;
+
+  /// Invite link opened by someone already in a group: the title (V2InviteJoin: “Join Work Friends?”), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {group}?'**
+  String inviteJoinTitle(String group);
+
+  /// Invite link opened by someone already in a group: who invited them, how many are in it, and the group they stay in (V2InviteJoin), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'{inviter} invited you. {count, plural, =1{1 member} other{{count} members}}. You’ll stay in {current} too.'**
+  String inviteJoinMessage(String inviter, int count, String current);
+
+  /// Invite link opened by someone already in a group: in place of the message when Join couldn't reach the server, Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t join {group}. Check your connection and try again.'**
+  String inviteJoinFailed(String group);
+
+  /// Invite link opened by someone already in a group: the quiet button that goes back to their group without joining (V2InviteJoin), Sprint 16.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get inviteJoinNotNow;
+
+  /// Group settings (V2ManageMute). Sprint 16. The switch row above Leave group.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute this group'**
+  String get manageMuteTitle;
+
+  /// Group settings (V2ManageMute). Sprint 16. Under Mute this group.
+  ///
+  /// In en, this message translates to:
+  /// **'No pushes from {groupName}. It still shows in the bell.'**
+  String manageMuteDetail(String groupName);
+
+  /// Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change that. Check your connection and try again.'**
+  String get manageMuteFailed;
+
+  /// Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Your groups'**
+  String get yourGroupsTitle;
+
+  /// Your groups (V2YouGroups). Sprint 16. Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'One profile and one set of pay links for all of them. Open a group to mute it or leave it.'**
+  String get yourGroupsIntro;
+
+  /// Your groups (V2YouGroups). Sprint 16. At the end of a muted group's row.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get yourGroupsMuted;
+
+  /// Your profile (V2You). Sprint 16. Under your name when you are in more than one group.
+  ///
+  /// In en, this message translates to:
+  /// **'In {count} groups'**
+  String yourGroupsIn(int count);
+
+  /// Your profile (V2You). Sprint 16. The Your groups row's subtitle: the last group's name joined on (The Usuals, Work Friends and Roommates).
+  ///
+  /// In en, this message translates to:
+  /// **'{start} and {last}'**
+  String yourGroupsNamesLast(String start, String last);
+
+  /// Your profile (V2You). Sprint 16. The Your groups row's subtitle: a group's name joined on before the last (The Usuals, Work Friends).
+  ///
+  /// In en, this message translates to:
+  /// **'{start}, {next}'**
+  String yourGroupsNamesNext(String start, String next);
+
+  /// Your groups. Sprint 16. Its error state title.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your groups'**
+  String get yourGroupsLoadFailedTitle;
+
+  /// Your groups. Sprint 16. Its error state line.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get yourGroupsLoadFailedMessage;
+
+  /// Crew tab: the heading of the circles you're in, above Members. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Circles'**
+  String get circlesHeading;
+
+  /// Crew tab: the line under a circle's name on its tile. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String circlePeopleCount(int count);
+
+  /// Crew tab: the tile after your circles that starts a new one. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'New circle'**
+  String get circleNew;
+
+  /// A circle: the line under its name. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A circle in {group}. Only the 1 person in it can see it.} other{A circle in {group}. Only the {count} people in it can see it.}}'**
+  String circleIntro(int count, String group);
+
+  /// A circle: the heading over the people in it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'In this circle · {count}'**
+  String circleMembersHeading(int count);
+
+  /// A circle: what a screen reader calls the people in it, as one group. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'People in this circle'**
+  String get circleMembersLabel;
+
+  /// A circle: the line under whoever started it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Started it'**
+  String get circleStartedIt;
+
+  /// A circle: the heading over its upcoming events. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get circleComingUp;
+
+  /// A circle: under Coming up when none of its events are coming up. Not drawn. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned for this circle yet.'**
+  String get circleNothingComingUp;
+
+  /// A circle: the button that starts an event for it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'New event for {name}'**
+  String circleNewEventFor(String name);
+
+  /// A circle: the top bar word that opens Edit circle, for whoever started it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get circleEdit;
+
+  /// A circle: the error state's title. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this circle'**
+  String get circleLoadFailedTitle;
+
+  /// A circle: the error state's line. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get circleLoadFailedMessage;
+
+  /// A circle: the state when it was deleted or you're no longer in it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t find this circle'**
+  String get circleGoneTitle;
+
+  /// A circle: the gone state's line. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted, or you’re no longer in it.'**
+  String get circleGoneMessage;
+
+  /// A circle: the gone state's button, back to the Crew tab. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {screen}'**
+  String circleGoneBack(String screen);
+
+  /// New circle: the title in the top bar. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'New circle'**
+  String get circleFormNewTitle;
+
+  /// Edit circle: the title in the top bar. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit circle'**
+  String get circleFormEditTitle;
+
+  /// New and Edit circle: the top bar's Cancel. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get circleFormCancel;
+
+  /// New and Edit circle: the name field's label. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle name'**
+  String get circleFormName;
+
+  /// New and Edit circle: the heading over the people to pick. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in · {count} picked'**
+  String circleFormWho(int count);
+
+  /// New and Edit circle: what a screen reader calls the people to pick, as one group. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in'**
+  String get circleFormWhoLabel;
+
+  /// New and Edit circle: the line under the people. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in it too. Only the people in a circle can see it, and the rest of {group} aren’t told.'**
+  String circleFormNote(String group);
+
+  /// New circle: the main button. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Create circle'**
+  String get circleFormCreate;
+
+  /// New circle: the main button while it saves, for a screen reader. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating circle'**
+  String get circleFormCreating;
+
+  /// Edit circle: the main button. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get circleFormSave;
+
+  /// Edit circle: the main button while it saves, for a screen reader. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get circleFormSaving;
+
+  /// Edit circle: the error state's title. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this circle'**
+  String get circleFormLoadFailedTitle;
+
+  /// Edit circle: the error state's line. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get circleFormLoadFailedMessage;
+
+  /// Edit circle: the destructive row at the bottom. Not drawn. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete circle'**
+  String get circleFormDelete;
+
+  /// Edit circle: the sheet that asks before deleting it. Not drawn. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this circle?'**
+  String get circleDeleteTitle;
+
+  /// Edit circle: what deleting means, in the ask-first sheet. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Its events stay, seen only by the people in it.'**
+  String get circleDeleteNote;
+
+  /// Edit circle: the ask-first sheet's danger button. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get circleDeleteConfirm;
+
+  /// Edit circle: the ask-first sheet's way out. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get circleDeleteKeep;
+
+  /// Crew tab: the toast once a circle is deleted. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle deleted'**
+  String get circleDeleted;
+
+  /// New and Edit circle: a problem toast when you've left or been removed. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re no longer in this group.'**
+  String get circleProblemNotAMember;
+
+  /// Edit circle: a problem toast when the circle no longer exists. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'This circle is gone. It may have been deleted.'**
+  String get circleProblemNotFound;
+
+  /// New and Edit circle: a problem toast when nobody else is picked. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one person for the circle.'**
+  String get circleProblemNeedsPeople;
+
+  /// Edit circle: a problem toast for someone who didn't start it. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the person who started this circle can change it.'**
+  String get circleProblemNotCreator;
+
+  /// New and Edit circle: a problem toast when a picked person is no longer in the group. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone you picked has left the group. Check who’s in and try again.'**
+  String get circleProblemMemberGone;
+
+  /// New and Edit circle: a problem toast when the server refuses the name. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'That name can’t be used. Try a shorter one, on one line.'**
+  String get circleProblemNameRefused;
+
+  /// New and Edit circle: a problem toast when saving didn't reach the server. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the circle. Check your connection and try again.'**
+  String get circleProblemUnreachable;
+
+  /// Edit circle: a problem toast when deleting didn't reach the server. Sprint 16.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete the circle. Check your connection and try again.'**
+  String get circleProblemDeleteUnreachable;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,129 @@
+-- The test people's cases (supabase/seeds/cases.sql, loaded by
+-- scripts/seed_cases.sh): each person is in the case the Sprint 16 table
+-- gives them. The file is run here inside this test's transaction, which
+-- rolls back, so every other test still starts from the plain seed.
+-- It sits beside cases.sql, not in supabase/tests/, because `supabase test
+-- db` mounts only the files it is given: run it with
+--   scripts/seed_cases.sh --check
+-- (which is `supabase test db supabase/seeds/cases_test.sql`).
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(22);
+
+\ir cases.sql
+
+create function pg_temp.groups_of(n integer)
+returns text
+language sql
+as $$
+  select coalesce(string_agg(g.name || ':' || m.role, ', ' order by g.name), '')
+    from public.memberships m
+    join public.groups g on g.id = m.group_id
+   where m.user_id = format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
+     and m.left_at is null;
+$$;
+
+select is(
+  (select count(*)::int from public.profiles where id = '00000000-0000-4000-8000-000000000005'),
+  0, 'Casey is brand new: no profile');
+select is(pg_temp.groups_of(5), '', 'and no group');
+
+select is(
+  (select display_name from public.profiles where id = '00000000-0000-4000-8000-000000000004'),
+  'Riley', 'Riley has a profile');
+select is(pg_temp.groups_of(4), '', 'and no group');
+
+select is(pg_temp.groups_of(7), 'Book Club:owner', 'Taylor is alone in Book Club');
+select is(
+  (select count(*)::int from public.memberships
+    where group_id = current_setting('cases.book_club')::uuid and left_at is null),
+  1, 'with nobody else in it');
+
+select is(pg_temp.groups_of(2), 'The Usuals:member', 'Jordan is in one group, The Usuals');
+select ok(
+  (select count(*) from public.events
+    where group_id = current_setting('cases.usuals')::uuid
+      and creator_id = '00000000-0000-4000-8000-000000000002') between 2 and 5,
+  'where he has hosted a few events');
+
+select is(pg_temp.groups_of(3), 'The Usuals:member, Work Friends:owner', 'Alex is in exactly two groups');
+
+select is(pg_temp.groups_of(6), '', 'Morgan is in no group');
+select ok(
+  exists (select 1 from public.group_invites i
+           where i.code = current_setting('cases.morgan_code')
+             and i.group_id = current_setting('cases.usuals')::uuid
+             and i.revoked_at is null and i.expires_at > now()),
+  'and has a live, unrevoked invite to The Usuals');
+
+select is(pg_temp.groups_of(1), 'Roommates:member, The Usuals:owner, Work Friends:member',
+  'Sam is in three groups and owns one, The Usuals');
+select is(
+  (select count(*)::int from public.memberships
+    where group_id = current_setting('cases.usuals')::uuid and left_at is null),
+  8, 'The Usuals is a full crew of eight');
+select results_eq(
+  $$ select g.name, count(*)::int from public.memberships m join public.groups g on g.id = m.group_id
+      where m.left_at is null and g.id in (current_setting('cases.work')::uuid,
+                                           current_setting('cases.roommates')::uuid)
+      group by g.name order by g.name $$,
+  $$ values ('Roommates'::text, 3), ('Work Friends', 4) $$,
+  'Sam''s other two groups have a few members each');
+select ok(
+  (select count(*) from public.events e
+    where e.group_id = current_setting('cases.usuals')::uuid and e.ends_at < now()) >= 30
+  and (select count(*) from public.rsvps r join public.events e on e.id = r.event_id
+        where e.group_id = current_setting('cases.usuals')::uuid and e.ends_at < now()) >= 150,
+  'The Usuals has a long history: thirty-odd past nights, answered by the crew of the day');
+select ok(
+  (select count(*) from public.expenses x join public.events e on e.id = x.event_id
+    where e.group_id = current_setting('cases.usuals')::uuid) >= 3
+  and exists (select 1 from public.expense_shares s join public.expenses x on x.id = s.expense_id
+                join public.events e on e.id = x.event_id
+               where e.group_id = current_setting('cases.usuals')::uuid
+                 and s.paid_at is not null and s.user_id <> x.payer_id),
+  'and costs, one of them settled');
+
+-- Circles: Sam's Climbers, with Alex and Priya; Jordan in none.
+select results_eq(
+  $$ select c.name, c.creator_id, array_agg(cm.user_id order by cm.added_at)
+       from public.circles c join public.circle_members cm on cm.circle_id = c.id
+      where c.group_id = current_setting('cases.usuals')::uuid and c.deleted_at is null
+      group by c.id $$,
+  $$ values ('Climbers'::text, '00000000-0000-4000-8000-000000000001'::uuid,
+             array['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000003',
+                   '00000000-0000-4000-8000-000000000201']::uuid[]) $$,
+  'Sam started one circle, Climbers, with Alex and Priya: three people');
+select is(
+  (select count(*)::int from public.circle_members where user_id = '00000000-0000-4000-8000-000000000002'),
+  0, 'Jordan is in no circle');
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000003", "role": "authenticated"}';
+select is(
+  (select count(*)::int from public.events
+    where circle_id = current_setting('cases.climbers')::uuid and title = 'Climbing gym'
+      and ends_at > now()),
+  1, 'Alex sees Climbing gym, coming up for Climbers');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select is(
+  (select count(*)::int from public.events where title = 'Climbing gym'), 0,
+  'Jordan, in The Usuals, doesn''t');
+reset role;
+
+-- The crew: five fillers, nobody can sign in as them.
+select is(
+  (select count(*)::int from auth.users u
+    where u.id::text like '00000000-0000-4000-8000-0000000002__'
+      and u.encrypted_password is null
+      and not exists (select 1 from auth.identities i where i.user_id = u.id)
+      and exists (select 1 from public.profiles p where p.id = u.id)),
+  5, 'five crew people with profiles, no password and no sign-in identity');
+select is(
+  (select count(*)::int from auth.users
+    where id::text like '00000000-0000-4000-8000-00000000000_'),
+  7, 'and the seven test people are still the only accounts with those ids');
+
+select * from finish();
+rollback;

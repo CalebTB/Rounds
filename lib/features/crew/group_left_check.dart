@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
@@ -5,13 +6,15 @@ import '../../core/setup/setup_gate.dart';
 import 'crew_failure.dart';
 import 'crew_providers.dart';
 
-/// Finds out whether the signed-in person is still in the group the phone
-/// shows, and when they aren't, removed on another phone, tells the setup
-/// gate (`SetupGate.groupLeft`), which sends them to Join or start a group
-/// with no message (Sprint 8, Caleb: live removal).
+/// Finds out whether the signed-in person's groups are still the ones the
+/// phone knows, and when they aren't, removed on another phone or a group
+/// joined there, tells the setup gate (`SetupGate.groupsFound`). Out of the
+/// group on screen, the first that remains is shown, or with none left Join
+/// or start a group, with no message (Sprint 8, Caleb: live removal;
+/// several groups since Sprint 16).
 ///
-/// It asks the server for their group again (`CrewRepository.myGroupId`):
-/// none now, or another one, means out of this one. A check that can't
+/// It asks the server for their groups again
+/// (`CrewRepository.myGroupIds`). A check that can't
 /// reach the server changes nothing; the next one will tell. A check asked
 /// for while one runs runs once more after it, so a change in between is
 /// never missed.
@@ -41,21 +44,28 @@ class GroupLeftCheck {
 
   Future<void> _checkOnce() async {
     final personId = _ref.read(currentPersonProvider)?.id;
-    final shown = _ref.read(currentGroupIdProvider);
-    if (personId == null || shown == null) return;
-    final String? now;
+    final known = _knownGroups();
+    if (personId == null || known == null) return;
+    final List<String> now;
     try {
-      now = await _ref.read(crewRepositoryProvider).myGroupId(personId);
+      now = await _ref.read(crewRepositoryProvider).myGroupIds(personId);
     } catch (_) {
       return;
     }
-    if (now == shown) return;
-    // Someone else signed in, or the group changed, while it asked.
+    if (listEquals(now, known)) return;
+    // Someone else signed in, or the groups changed, while it asked.
     if (_ref.read(currentPersonProvider)?.id != personId ||
-        _ref.read(currentGroupIdProvider) != shown) {
+        !listEquals(_knownGroups(), known)) {
       return;
     }
-    _ref.read(setupGateProvider.notifier).groupLeft();
+    _ref.read(setupGateProvider.notifier).groupsFound(now);
+  }
+
+  /// The groups the gate knows the person is in, or null while they are in
+  /// none, as then there is nothing to be removed from.
+  List<String>? _knownGroups() {
+    if (_ref.read(currentGroupIdProvider) == null) return null;
+    return _ref.read(setupGateProvider).value?.groupIds;
   }
 }
 

@@ -18,7 +18,7 @@ import 'package:rounds/features/bring/models/bring_list.dart';
 import 'package:rounds/features/bring/models/slot.dart';
 import 'package:rounds/features/bring/screen/bring_screen.dart';
 import 'package:rounds/features/bring/state/bring_providers.dart';
-import 'package:rounds/features/bring/widgets/bring_tile.dart';
+import 'package:rounds/features/bring/widgets/bring_row.dart';
 import 'package:rounds/features/events/event_start.dart';
 
 import '../../support/app_harness.dart';
@@ -211,17 +211,15 @@ class BringWorld {
 Finder onBring(Finder finder) =>
     find.descendant(of: find.byType(BringScreen), matching: finder);
 
-/// The tile for [label].
-BringTile tileFor(WidgetTester tester, String label) => tester
-    .widgetList<BringTile>(onBring(find.byType(BringTile)))
-    .firstWhere((tile) => tile.label == label);
+/// The row for [label].
+BringRow rowFor(WidgetTester tester, String label) => tester
+    .widgetList<BringRow>(onBring(find.byType(BringRow)))
+    .firstWhere((row) => row.label == label);
 
-/// The tiles' labels, in the order they show.
-List<String> tileLabels(WidgetTester tester) => [
-  for (final tile in tester.widgetList<BringTile>(
-    onBring(find.byType(BringTile)),
-  ))
-    tile.label,
+/// The rows' labels, in the order they show.
+List<String> rowLabels(WidgetTester tester) => [
+  for (final row in tester.widgetList<BringRow>(onBring(find.byType(BringRow))))
+    row.label,
 ];
 
 /// Lets what a tap started finish and its toast rise in, short of the

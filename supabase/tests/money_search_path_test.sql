@@ -207,7 +207,7 @@ select is(
                       'balance_items', 'money_activity', 'expense_people', 'refuse_delete_while_owed')
       and prosecdef
       and proconfig = array['search_path=pg_catalog, pg_temp']),
-  12, 'the twelve that run as their owner pin search_path to pg_catalog, with pg_temp searched last');
+  18, 'the twelve that run as their owner, and Sprint 16''s six group overloads, pin search_path to pg_catalog, with pg_temp searched last');
 select is(
   (select count(*)::int from pg_proc
     where pronamespace = 'public'::regnamespace

@@ -125,6 +125,9 @@ class FakeCrewRepository implements CrewRepository {
     final id = 'group-${++_made}';
     _groups[id] = _FakeGroup(name: name, ownerId: members.first)
       ..members.addAll(members);
+    for (final person in members) {
+      _joined(id, person);
+    }
     return id;
   }
 
@@ -144,8 +147,10 @@ class FakeCrewRepository implements CrewRepository {
 
   /// Puts [personId] in [groupId] as a member, as a friend joining on
   /// another phone would.
-  void addMember(String groupId, String personId) =>
-      _groups[groupId]!.members.add(personId);
+  void addMember(String groupId, String personId) {
+    _groups[groupId]!.members.add(personId);
+    _joined(groupId, personId);
+  }
 
   /// Takes [personId] out of [groupId], as the owner removing them on
   /// another phone would, and tells their [membershipChanges] unless
@@ -170,15 +175,53 @@ class FakeCrewRepository implements CrewRepository {
   /// [groupId]'s name now.
   String nameOf(String groupId) => _groups[groupId]!.name;
 
+  /// [groupId]'s active members now, in the order they were added.
+  List<String> membersOf(String groupId) =>
+      List.unmodifiable(_groups[groupId]!.members);
+
+  /// When [personId] joined [groupId], by the order of joining: a minute
+  /// apart, as `group`'s members are.
+  DateTime joinedAtOf(String groupId, String personId) => DateTime.utc(
+    2026,
+    11,
+    1,
+    18,
+  ).add(Duration(minutes: _joinOrder['$groupId/$personId'] ?? 0));
+
   /// [groupId]'s photo path now.
   String? photoOf(String groupId) => _groups[groupId]!.photoPath;
 
-  /// The group [personId] is in, or null.
+  /// The first group [personId] joined of those they are in, or null.
   String? groupOf(String personId) {
-    for (final entry in _groups.entries) {
-      if (entry.value.members.contains(personId)) return entry.key;
-    }
-    return null;
+    final groups = groupsOf(personId);
+    return groups.isEmpty ? null : groups.first;
+  }
+
+  /// The groups [personId] is in, oldest joined first, as `my_groups()`
+  /// and `CrewRepository.myGroupIds` order them.
+  List<String> groupsOf(String personId) {
+    final groups = [
+      for (final entry in _groups.entries)
+        if (entry.value.members.contains(personId)) entry.key,
+    ];
+    int joined(String groupId) => _joinOrder['$groupId/$personId'] ?? 0;
+    groups.sort((a, b) => joined(a).compareTo(joined(b)));
+    return groups;
+  }
+
+  /// When each person joined each group, in the order of joining.
+  final _joinOrder = <String, int>{};
+  var _joins = 0;
+
+  void _joined(String groupId, String personId) =>
+      _joinOrder['$groupId/$personId'] = ++_joins;
+
+  @override
+  Future<List<String>> myGroupIds(String personId) async {
+    await hold?.future;
+    final failure = lookUpError;
+    if (failure != null) throw failure;
+    return groupsOf(personId);
   }
 
   @override
@@ -233,10 +276,8 @@ class FakeCrewRepository implements CrewRepository {
     await hold?.future;
     final failure = startFailure;
     if (failure != null) throw failure;
+    // Since Sprint 16 starting a group keeps the others.
     final me = _withProfile(_me());
-    if (groupOf(me) != null) {
-      throw const CrewFailure(CrewProblem.alreadyInGroup);
-    }
     final trimmed = name.trim();
     if (trimmed.isEmpty || trimmed.runes.length > groupNameMax) {
       throw const CrewFailure(CrewProblem.nameRefused);
@@ -253,16 +294,16 @@ class FakeCrewRepository implements CrewRepository {
     final me = _withProfile(_me());
     final typed = code.toUpperCase().replaceAll(RegExp(r'[\s-]+'), '');
     final invite = invites[typed];
-    final mine = groupOf(me);
-    if (mine != null) {
-      if (invite != null && invite.groupId == mine) return mine;
-      throw const CrewFailure(CrewProblem.alreadyInGroup);
+    // Since Sprint 16 joining keeps the others; a group already joined is
+    // simply returned.
+    if (invite != null && groupsOf(me).contains(invite.groupId)) {
+      return invite.groupId;
     }
     if (invite == null) throw const CrewFailure(CrewProblem.codeNotFound);
     if (invite.revoked || !invite.expiresAt.isAfter(now)) {
       throw const CrewFailure(CrewProblem.codeExpired);
     }
-    _groups[invite.groupId]!.members.add(me);
+    addMember(invite.groupId, me);
     return invite.groupId;
   }
 

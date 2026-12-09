@@ -270,12 +270,14 @@ void main() {
     );
 
     await back(tester);
+    // A Secret Santa nudge is answered under the event page's RSVP, so its
+    // Reply opens the event (Sprint 16.6, decision 10).
     await tester.tap(onInbox(find.text(strings.inboxReply)));
     await tester.pumpAndSettle();
-    expect(routerPath(tester), AppRoutes.santaOn(AppRoutes.home, 'swap'));
+    expect(routerPath(tester), AppRoutes.eventOn(AppRoutes.home, 'swap'));
   });
 
-  testWidgets('faces by the order people joined; someone who left on '
+  testWidgets('faces in each person\'s own colour; someone who left on '
       'lavender with their name; a reminder has the calendar', (tester) async {
     final gone = InboxItem(
       id: 'gone',
@@ -303,8 +305,8 @@ void main() {
         avatar.name: avatar.color,
     };
     expect(faces, {
-      'Sam': AvatarColor.forJoinOrder(0),
-      'Jordan': AvatarColor.forJoinOrder(1),
+      'Sam': AvatarColor.forPerson(sam.id),
+      'Jordan': AvatarColor.forPerson(jordan.id),
       'Quinn': AvatarColor.lavender,
     });
     expect(onInbox(find.byType(AppRowIcon)), findsOneWidget);

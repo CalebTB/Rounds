@@ -75,7 +75,7 @@ class GuestsSkeleton extends StatelessWidget {
                     subtitle: strings.guestsInvited(5),
                     leading: AppAvatar(
                       name: strings.guestsYou,
-                      color: AvatarColor.forJoinOrder(0),
+                      color: AvatarColor.plum,
                     ),
                     // The host's No reply yet rows end in Nudge, which goes
                     // under the words at the largest text.

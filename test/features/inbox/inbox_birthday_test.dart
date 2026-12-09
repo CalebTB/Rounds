@@ -129,7 +129,7 @@ void main() {
         find.descendant(of: row, matching: find.byType(AppAvatar)),
       );
       expect(avatar.name, 'Jordan');
-      expect(avatar.color, AvatarColor.forJoinOrder(1));
+      expect(avatar.color, AvatarColor.forPerson(jordan.id));
       final sentence = tester.widget<RichText>(
         find.descendant(
           of: row,
@@ -187,7 +187,9 @@ void main() {
       await openInbox(tester);
       expect(onInbox(find.byType(InboxRow)), findsNWidgets(2));
       expect(
-        onInbox(find.textContaining('birthday is in a week', findRichText: true)),
+        onInbox(
+          find.textContaining('birthday is in a week', findRichText: true),
+        ),
         findsOneWidget,
       );
     });

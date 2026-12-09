@@ -100,15 +100,15 @@ void main() {
     expect((tile.size, tile.state), (DateTileSize.large, DateTileState.upNext));
     expect(tile.day, saturday);
 
-    // Who is going, in the order they answered, in their join colours.
+    // Who is going, in the order they answered, in their own colours.
     final stack = tester.widget<AppAvatarStack>(
       find.descendant(of: upNext, matching: find.byType(AppAvatarStack)),
     );
     expect(stack.size, AvatarSize.xs);
     expect(stack.people.map((p) => (p.name, p.color)), [
-      ('Jordan', AvatarColor.sunny),
-      ('Alex', AvatarColor.mint),
-      ('Sam', AvatarColor.plum),
+      ('Jordan', AvatarColor.forPerson(jordan.id)),
+      ('Alex', AvatarColor.forPerson(alex.id)),
+      ('Sam', AvatarColor.forPerson(sam.id)),
     ]);
 
     // Your Going: the standard chip, with the check (MvpHome).

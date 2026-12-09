@@ -159,63 +159,39 @@ select is(
 set local role authenticated;
 
 -- In another group: Riley, who owns Book Club --------------------------------------------
+-- Since Sprint 16 someone in a group joins another as anyone would, and
+-- keeps the first: a wrong code is a counted miss, an expired one is
+-- expired, a live one joins.
 
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000004", "role": "authenticated"}';
-select throws_ok($$ select public.join_group('K7Q2XM') $$, 'RD003', 'already_in_a_group',
-  'joining while in another group is refused');
-select throws_ok($$ select public.join_group('K7Q2XN') $$, 'RD003', 'already_in_a_group',
-  'in another group, a code that doesn''t exist gets the same refusal, not "not found"');
+select is(public.join_group('K7Q2XN'), null::uuid,
+  'in another group, a code that doesn''t exist returns null, as for anyone (Sprint 16)');
 
--- Someone in a group can't tell a live code from an expired or a made-up
--- one: all three fail the same way, with no detail or hint.
 reset role;
 update public.group_invites set expires_at = now() where code = 'K7Q2XM';
 set local role authenticated;
-select throws_ok($$ select public.join_group('K7Q2XM') $$, 'RD003', 'already_in_a_group',
-  'in another group, an expired code gets the same refusal, not "expired"');
+select throws_ok($$ select public.join_group('K7Q2XM') $$, 'RD005', 'invite_code_expired',
+  'in another group, an expired code is expired, as for anyone (Sprint 16)');
 reset role;
 update public.group_invites set expires_at = now() + interval '6 days' where code = 'K7Q2XM';
 set local role authenticated;
 
-do $$
-declare
-  attempt text;
-  outcome text;
-  outcomes text[] := '{}';
-  error_state text;
-  error_message text;
-  error_detail text;
-  error_hint text;
-begin
-  foreach attempt in array array['K7Q2XM', 'K7Q2XN', 'ZZZZZZ', ''] loop
-    begin
-      perform public.join_group(attempt);
-      outcome := 'joined';
-    exception when others then
-      get stacked diagnostics
-        error_state = returned_sqlstate,
-        error_message = message_text,
-        error_detail = pg_exception_detail,
-        error_hint = pg_exception_hint;
-      outcome := concat_ws('|', error_state, error_message, error_detail, error_hint);
-    end;
-    outcomes := outcomes || outcome;
-  end loop;
-  perform set_config('test.in_group_outcomes',
-    array_to_string(array(select distinct o from unnest(outcomes) o), ', '), true);
-end $$;
-select is(
-  current_setting('test.in_group_outcomes'),
-  'RD003|already_in_a_group||',
-  'in another group, a live code, a mistyped one, a made-up one and none all fail alike'
-);
+select is(public.join_group('K7Q2XM'), current_setting('test.usuals')::uuid,
+  'joining while in another group adds the group (Sprint 16)');
 reset role;
 select results_eq(
   $$ select g.name, m.role from public.memberships m join public.groups g on g.id = m.group_id
-      where m.user_id = '00000000-0000-4000-8000-000000000004' $$,
-  $$ values ('Book Club', 'owner') $$,
-  'Riley is still only in Book Club'
+      where m.user_id = '00000000-0000-4000-8000-000000000004' and m.left_at is null
+      order by g.name $$,
+  $$ values ('Book Club'::text, 'owner'::text), ('The Usuals', 'member') $$,
+  'Riley is in The Usuals and still owns Book Club'
+);
+select is(
+  (select count(*)::int from public.invite_code_attempts
+    where user_id = '00000000-0000-4000-8000-000000000004'),
+  1,
+  'Riley''s wrong code was counted, though he was in a group (Sprint 16)'
 );
 set local role authenticated;
 
@@ -229,8 +205,8 @@ select is(
   'Jordan joining again gets the group''s id'
 );
 
-select throws_ok($$ select public.join_group('K7Q2XN') $$, 'RD003', 'already_in_a_group',
-  'a member mistyping their own group''s code gets the already-in-a-group refusal');
+select is(public.join_group('K7Q2XN'), null::uuid,
+  'a member mistyping their own group''s code gets null, a miss, as anyone does (Sprint 16)');
 
 reset role;
 update public.group_invites set revoked_at = now() where code = 'K7Q2XM';
@@ -261,6 +237,7 @@ select results_eq(
        ('00000000-0000-4000-8000-000000000001'::uuid, 'owner'),
        ('00000000-0000-4000-8000-000000000002'::uuid, 'member'),
        ('00000000-0000-4000-8000-000000000003'::uuid, 'member'),
+       ('00000000-0000-4000-8000-000000000004'::uuid, 'member'),
        ('00000000-0000-4000-8000-000000000006'::uuid, 'member') $$,
   'joining again added no row, and Sam is still the owner'
 );
@@ -337,8 +314,8 @@ select is(
   'Casey and Taylor have no membership'
 );
 select is(
-  (select count(*)::int from public.memberships where left_at is null), 4,
-  'four active memberships: Sam, Jordan and Alex in The Usuals, Riley in Book Club'
+  (select count(*)::int from public.memberships where left_at is null), 5,
+  'five active memberships: Sam, Jordan, Alex and Riley in The Usuals, Riley in Book Club'
 );
 
 select * from finish();

@@ -6,7 +6,6 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/theme/theme.dart';
-import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_failure.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/home/home_skeleton.dart';
@@ -17,6 +16,7 @@ import '../../support/fake_crew_repository.dart';
 import '../../support/real_font.dart';
 import '../../support/reachable.dart';
 import 'home_support.dart';
+import '../../support/selector_reachable.dart';
 
 /// A group name as long as the server takes: 40 characters.
 const longGroupName = 'The Saturday Morning Pancake Supper Club';
@@ -39,7 +39,7 @@ Future<void> expectAllReachable(
   List<String> buttons,
 ) async {
   expect(tester.takeException(), isNull);
-  await expectReachable(tester, find.byType(BrandLockup), tappable: false);
+  expectSelectorReachable(tester);
   for (final line in lines) {
     await expectReachable(tester, onHome(line), tappable: false);
   }

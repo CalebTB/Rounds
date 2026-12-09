@@ -101,9 +101,7 @@ class GuestsPage extends StatelessWidget {
                           subtitle: strings.guestLine(row, readOnly: cancelled),
                           leading: AppAvatar(
                             name: row.member.firstName,
-                            color: AvatarColor.forJoinOrder(
-                              row.member.joinOrder,
-                            ),
+                            color: AvatarColor.forPerson(row.member.id),
                             photo: null,
                             personId: row.member.id,
                           ),

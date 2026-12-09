@@ -1,9 +1,9 @@
 # Rounds v1 feature spec
 
-> Mirror of the claude.ai doc "Friends App — v1 Feature Spec" (revision 31, copied Nov 27, 2026).
+> Mirror of the claude.ai doc "Friends App — v1 Feature Spec" (revision 46, copied Dec 6, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 >
-> Written in October. Its data model and stack are current. Its sign-in rows and build order are not: where it disagrees with the sprint plan or the screen plan, they win.
+> Written in October. Its data model, stack and sign-in rows were brought up to date on Dec 6, 2026. Its build order is not current: where it disagrees with the sprint plan or the screen plan, they win.
 
 Oct 25, 2026 · Caleb
 
@@ -19,7 +19,7 @@ Nine features ship in v1. Build order follows the table: invites and one event e
 
 | # | Feature | What it does | Notes |
 | --- | --- | --- | --- |
-| 1 | Login | Magic link or phone code, no passwords | Friends who hit a signup form bounce |
+| 1 | Login | One email with a link and a 6-digit code, or Sign in with Apple. No passwords | Friends who hit a signup form bounce |
 | 2 | Group & invites | One group. Invite via link/code. Profiles: name, birthday, Venmo / Cash App / Zelle handles | Multiple groups wait for v2 |
 | 3 | Events & RSVP | Create, edit, cancel. RSVP yes / no / maybe with +1 count. Location with map link. Recurring (monthly game night) | Cancel is a status, not a delete |
 | 4 | Find a date | Dates × people yes/no grid before the event exists; host picks the winner and it becomes the event | Where plans start, not just where they're recorded |
@@ -73,9 +73,9 @@ Locked in planning on 2026-10-25. Revisit only with a reason.
 
 | Decision | Choice | Why |
 | --- | --- | --- |
-| Platform | Flutter (iOS + Android), Supabase backend | One codebase, native push, Supabase covers auth / Postgres / realtime / scheduling |
+| Platform | Flutter (iOS + Android), Supabase backend. Version 1 ships on iPhone; Android follows after v2 | One codebase, native push, Supabase covers auth / Postgres / realtime / scheduling |
 | Groups | One group in v1 | Removes permissions and switching UI |
-| Login | Magic link or phone OTP, no passwords | Lowest friction for friends joining |
+| Login | Email link or 6-digit code, or Sign in with Apple. No passwords and no phone codes | Lowest friction for friends joining |
 | Event chat lifetime | Deleted 7 days after event end, or at once on cancel or removal | Keeps the app light; post-event chatter still has a window |
 | Cancel vs delete | Cancel is a status; delete is blocked while unpaid shares exist | Keeps balances intact; the chat and bring list go when an event is cancelled |
 | Money model | Even split across "going," per event | Covers 90% without becoming Splitwise |
@@ -88,9 +88,11 @@ Locked in planning on 2026-10-25. Revisit only with a reason.
 
 ## Data model
 
-Twenty-six tables in Postgres, all with row-level security keyed on group membership. Every timestamp is `timestamptz`. Times are stored as exact moments and each phone shows them in its own time zone. The group is one row in v1, but every table reaches a `group_id`, directly or through its event, so v2 doesn't need a migration.
+Twenty-nine tables in Postgres, all with row-level security keyed on group membership. Every timestamp is `timestamptz`. Times are stored as exact moments and each phone shows them in its own time zone. The group is one row in v1, but every table reaches a `group_id`, directly or through its event, so v2 doesn't need a migration.
 
 Updated Nov 26, 2026 to match the approved screens. Nine tables are new: `group_invites`, `blocks`, `reports`, `event_chat_state`, `nudges`, `notifications`, `ss_participants`, `ss_wishes` and `app_config`. A date poll is now an event with status `polling`, so the separate `date_polls` table is gone.
+
+Updated Dec 6, 2026 to match what was built. Three tables were added to slow down guessing and bots: `invite_code_attempts`, `invite_preview_misses` and `rate_counts`. Two columns were added that the table doesn't list: `data` on `event_messages`, and `resolution` on `reports` (dismissed, or member removed). The migrations in `supabase/migrations/` are the exact record.
 
 | Table | Key columns | Notes |
 | --- | --- | --- |
@@ -102,7 +104,9 @@ Updated Nov 26, 2026 to match the approved screens. Nine tables are new: `group_
 | `invite_preview_misses` | `id`, `address_hash`, `missed_at` | One row per invite-link lookup with an unknown code, keyed on a sha256 of the caller's network address. Nobody reads or writes it but `invite_preview`. After 10 misses from one address, or 200 from all, in an hour, every preview is refused until the oldest ages out. |
 | `blocks` | `blocker_id`, `blocked_id`, `created_at` | Hides the blocked person's chat messages from the blocker only. Readable by the blocker alone. |
 | `reports` | `id`, `reporter_id`, `reported_user_id`, `message_id?`, `message_body?`, `created_at`, `resolved_at?` | A reported message or member. Keeps a copy of the message text, because chat is deleted after 7 days. Read by the Rounds team only; a reporter can see which messages they reported, so those stay hidden. |
-| `events` | `id`, `group_id`, `creator_id`, `title`, `note?`, `status` (polling / scheduled / cancelled), `starts_at?`, `starts_on?`, `ends_at?`, `time_zone`, `place_name?`, `address?`, `repeat_unit?`, `repeat_every?`, `series_id?`, `bring_list_on`, `cancelled_at?` | No drafts. An event with a time stores the exact moment in `starts_at`, and every phone shows it in its own time zone. An event with a day and no time stores the date in `starts_on`, which reads the same for everyone. Both are empty while a date poll is open. `time_zone` is the zone of the phone that made the event; only the server uses it, to end the event's day (`ends_at`) and to keep a repeat at the same clock time across daylight saving. `ends_a``t` drives chat cleanup and when a repeat's next event is made. Can't be deleted while it has unpaid shares. |
+| `events` | `id`, `group_id`, `circle_id?`,`creator_id`, `title`, `note?`, `status` (polling / scheduled / cancelled), `starts_at?`, `starts_on?`, `ends_at?`, `time_zone`, `place_name?`, `address?`, `repeat_unit?`, `repeat_every?`, `series_id?`, `bring_list_on`, `cancelled_at?` | No drafts. An event with a time stores the exact moment in `starts_at`, and every phone shows it in its own time zone. An event with a day and no time stores the date in `starts_on`, which reads the same for everyone. Both are empty while a date poll is open. `time_zone` is the zone of the phone that made the event; only the server uses it, to end the event's day (`ends_at`) and to keep a repeat at the same clock time across daylight saving. `ends_a``t` drives chat cleanup and when a repeat's next event is made. Can't be deleted while it has unpaid shares. |
+| `circles` | `id`, `group_id`, `name`, `creator_id`, `created_at`, `deleted_at?` | A smaller set of people inside one group (Sprint 16.5). Read only by the people in it. Its creator edits or deletes it; deleting sets `deleted_at` and keeps its events, still seen only by its people. When the creator leaves the group, the person in it longest becomes creator. |
+| `circle_members` | `circle_id`, `user_id`, `added_at` | Who's in a circle; the creator always is. An event with `events.circle_id` set is seen only by these people, and its costs can only be split among them. Leaving the group removes the rows. |
 | `rsvps` | `event_id`, `user_id`, `response` (going / maybe / no), `plus_ones` (0 to 5), `updated_at` | Unique on (event, user). No row means no reply yet. |
 | `date_poll_options` | `id`, `event_id`, `starts_at?`, `starts_on?` | 2 to 5 per polling event. Each option is the offered day joined with the poll's one time and stored as an exact moment, so a friend in another time zone votes on their own local time. A poll with no time stores plain dates in `starts_on`. The cap is `poll_max_days` in `app_config`, checked by a trigger. The place and note sit on the event. |
 | `date_poll_votes` | `option_id`, `user_id`, `available`, `updated_at` | Unique on (option, user). |
@@ -135,17 +139,27 @@ Flutter talks to Supabase directly for reads and writes (RLS does the authorizat
 | Concern | Choice | Notes |
 | --- | --- | --- |
 | Mobile | Flutter (iOS + Android). `supabase_flutter`, Riverpod for state, `go_router` for routes and deep links, `freezed` for models | No web build in v1; the invite landing page is a static page |
-| Auth | Supabase Auth: email magic link to start; phone OTP later | Phone OTP needs an SMS provider (per-message cost); email is free out of the box |
+| Auth | Supabase Auth: one email with a link and a 6-digit code, sent through Resend from mail.roundsapp.net, and Sign in with Apple. A Turnstile CAPTCHA guards sign-in | No phone codes, so no SMS provider |
 | Database | Supabase Postgres with row-level security on every table, keyed on `memberships` | Migrations live in the repo (`supabase/migrations/`) and apply via the Supabase CLI |
 | Realtime | Supabase Realtime on `event_messages` and `rsvps` | Chat and RSVP counts update live |
 | Push | Firebase Cloud Messaging for both platforms (APNs via FCM on iOS). Edge Function `send-push` calls the FCM HTTP v1 API with the Firebase service account stored as a Supabase secret | Firebase is used for messaging only; no Firebase database or auth |
-| Scheduling | `pg_cron` + `pg_net` in Postgres. Every minute: due `reminders` → `send-push`. Nightly: delete `event_messages` where `ends_at < now() - 7 days`. Sunday evening: week-ahead digest | One scheduler, three jobs |
+| Scheduling | `pg_cron` + `pg_net` in Postgres. Every minute: due `reminders` → `send-push`. Nightly: delete `event_messages` where `ends_at < now() - 7 days`. Also built: birthday pushes, the next event of a repeat, and clearing old job runs. The Sunday week-ahead digest was not built | One scheduler, five jobs |
 | Deep links | `https://<domain>/join/<code>` and auth redirects via Universal Links (iOS) and App Links (Android) | Needs `apple-app-site-association` and `assetlinks.json` hosted on the domain |
 | Calendar feed | Edge Function `ics` serving `/ics/<per-user-token>.ics` | Token is a random string on `profiles`, revocable |
 | Secret Santa | `SECURITY DEFINER` SQL function does the draw; RLS lets a giver read only their own row |  |
 | Payments | `url_launcher` opens Venmo / Cash App URLs with recipient and amount; Zelle handle copies to clipboard | Payment stays in their apps; nothing is processed here |
-| Distribution | TestFlight (iOS) and Play internal testing (Android); friends install from a link |  |
+| Distribution | The App Store for iPhone, through TestFlight. Android follows after v2 |  |
 | CI | GitHub Actions: `flutter analyze`, `flutter test`, migration check on every PR |  |
+
+**As built, Dec 6, 2026**
+
+- The domain is roundsapp.net. Cloudflare Pages serves the repo's `web/` folder from `main`: the home page, the invite page, the sign-in page, terms, help and delete-account. `/ics/*` redirects to the `ics` function.
+- Sign-in email goes through Resend on mail.roundsapp.net.
+- Three edge functions: `send-push`, `ics` and `apple-revoke`, which revokes Apple's token when an account is deleted.
+- Bot defence: a Turnstile CAPTCHA on sign-in, and limits per account and per network address, counted in `rate_counts`.
+- Version 1 is for iPhone only. Android is on hold until after v2.
+- `main` is the release branch: every merge into it is a new build for users. Work merges into `dev`.
+- CI on GitHub Actions runs the repo's own checks, analyze, the tests in eight parts, and the migrations with their access tests.
 
 **Accounts and costs to set up before coding**
 
@@ -160,11 +174,11 @@ Flutter talks to Supabase directly for reads and writes (RLS does the authorizat
 
 ## Open questions
 
-- [ ] App name and domain
-- [ ] Email magic link only for v1, or phone OTP from day one (adds an SMS provider and per-message cost)?
-- [ ] Chat grace window: 7 days, or shorter (3)?
+- [ ] App name and domain. Answered: Rounds, at roundsapp.net
+- [ ] Email magic link only for v1, or phone OTP from day one (adds an SMS provider and per-message cost)? Answered: the email link and code, and Sign in with Apple. No phone codes.
+- [ ] Chat grace window: 7 days, or shorter (3)? Answered: 7 days.
 - [ ] Reminder defaults: 1 week / 1 day / 2 hours, or fewer out of the box?
-- [ ] Recurring events in v1, or create them by hand for now?
-- [ ] Who can create events — anyone in the group, or owner only?
+- [ ] Recurring events in v1, or create them by hand for now? Answered: in v1, as Repeats.
+- [ ] Who can create events — anyone in the group, or owner only? Answered: anyone in the group.
 - [ ] Supabase Free or Pro for launch?
 - [ ] Which friends are the first 3 testers for Friendsgiving?

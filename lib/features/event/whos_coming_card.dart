@@ -18,7 +18,9 @@ import 'guests_navigation.dart';
 ///
 /// When you answer, your face joins and the counts tick (Motion 5,
 /// `ComingFaces` and `TickIn`). Going counts the guests, and so does the
-/// faces' "+N". See all opens the guest list (MvpGuests) in the same tab.
+/// faces' "+N". The whole card opens the guest list (MvpGuests) in the
+/// same tab, "See all" saying so beside the heading, so the heading row is
+/// only as tall as its words (Sprint 16.6, decision 11).
 /// A cancelled event's reads "Who was coming" (MvpEventCancelled), and
 /// its See all opens the list to read.
 class WhosComingCard extends StatelessWidget {
@@ -28,7 +30,7 @@ class WhosComingCard extends StatelessWidget {
 
   static AvatarPerson _person(CrewMember member) => (
     name: member.firstName,
-    color: AvatarColor.forJoinOrder(member.joinOrder),
+    color: AvatarColor.forPerson(member.id),
     photo: null,
     id: member.id,
   );
@@ -48,7 +50,7 @@ class WhosComingCard extends StatelessWidget {
           ? strings.eventWhoWasComing
           : strings.eventWhosComing,
       linkLabel: strings.eventSeeAll,
-      onLink: () => openGuests(
+      onTap: () => openGuests(
         context,
         tabRoot: EventTab.of(context).root,
         eventId: view.event.id,

@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../circles/circle.dart';
+import '../circles/circles_providers.dart';
 import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../events/event_detail.dart';
@@ -12,6 +14,8 @@ import '../money/money_providers.dart';
 class ExpenseLoad {
   const ExpenseLoad({
     required this.crew,
+    required this.circles,
+    required this.costCircleId,
     required this.event,
     required this.expense,
     required this.failed,
@@ -21,6 +25,10 @@ class ExpenseLoad {
   /// Reads them through their repositories' providers: the crew always,
   /// [eventId]'s detail when opened from it (who is going), [expenseId]'s
   /// cost when changing it. With no [groupId] yet it is still loading.
+  ///
+  /// The person's circles, and the circle of a changed cost's event, are
+  /// read alongside without holding the form back: until they are, a
+  /// circle's event offers those going and the payer.
   factory ExpenseLoad.watch(
     WidgetRef ref, {
     required String? groupId,
@@ -36,6 +44,16 @@ class ExpenseLoad {
       crew: groupId == null
           ? null
           : ref.watch(crewGroupProvider(groupId)).value,
+      circles: groupId == null
+          ? null
+          : ref.watch(groupCirclesProvider(groupId)).value,
+      costCircleId: switch (expenseId == null
+          ? null
+          : ref.watch(expenseProvider(expenseId)).value) {
+        final expense? =>
+          ref.watch(eventDetailProvider(expense.eventId)).value?.event.circleId,
+        null => null,
+      },
       event: eventId == null
           ? null
           : ref.watch(eventDetailProvider(eventId)).value,
@@ -48,6 +66,13 @@ class ExpenseLoad {
   }
 
   final CrewGroup? crew;
+
+  /// The person's circles in the group, once read.
+  final List<Circle>? circles;
+
+  /// Changing a cost: the circle its event is for, once the event is read
+  /// and when it is for one.
+  final String? costCircleId;
   final EventDetail? event;
   final Expense? expense;
 

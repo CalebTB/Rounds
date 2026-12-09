@@ -15,8 +15,11 @@ Rounds is a private app for one friend group: events and RSVPs, birthdays, remin
 | `docs/HANDOFF.md` | Where the work stands. Rewritten at the end of every sprint |
 | `docs/plan/sprint-plan.md` | What each sprint builds, its tables, motions, "Not yet" and "Done when" |
 | `docs/plan/screen-build-notes.md` | How each screen behaves, set by set |
+| `docs/plan/v2-screen-build-notes.md` | The same for the v2 screens, Sprint 16 on |
 | `docs/spec/v1-feature-spec.md` | The data model and the stack |
 | `docs/sprints/` | One note per sprint |
+| `docs/RELEASES.md` | How sprints, releases, hotfixes, version numbers and tags work |
+| `docs/releases/` | One notes file per release |
 | `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
 | `docs/SOURCES.md` | Where the copies come from, and which doc wins |
 | `design/` | Tokens, the design system, every screen and motion board. Read-only |
@@ -34,8 +37,8 @@ Which doc wins when two disagree: the sprint plan for what is built when, the bu
 5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts, the keyboard and the chat message menu.
 6. **Motion from tokens only.** Text never changes size in a motion. Reduce Motion gets the fast crossfade.
 7. **Modern, simple, iOS-like.** Follow the board. If a board looks wrong, stop and say so.
-8. **Light first.** The app shows the light theme until the dark sprint.
-9. **Sign-in is built last.** Until Sprint 4 the app opens on a "Sign in as" list of seven test people, each a real Supabase account. Features reach sign-in only through the auth interface.
+8. **Light first.** A screen is built against its light board. The dark sprint walks it against its dark board: Sprint 14 for version 1, Sprint 25 for v2.
+9. **Test people for building.** Sign-in is built. Debug builds keep the "Sign in as" list of seven test people, each seeded on the local stack as a different case, from empty to full. A release build can't reach it. Features reach sign-in only through the auth interface.
 10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
 11. **Ask before removing or renaming.** Unused code goes through `/prune`. A name changes through `/change-name`.
 12. **Every sprint ends with a hand-off note.** Caleb marks a sprint done, after running its "Done when" list on real phones.
@@ -91,14 +94,16 @@ Created by `/bootstrap`. Until then only the folders above exist.
 
 - `python3 scripts/check_all.py` runs the name, reference and Dart checks. CI runs it on every pull request.
 - A hook runs the Dart check on every Dart file as it is written, and the name and reference checks before a turn ends.
-- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main`, a commit on `main`, a pull request from `main` and merging a pull request, before the command runs.
+- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, and merging a pull request, before the command runs.
 - `python3 scripts/selftest.py` proves each check fails when its rule is broken.
 
 ## Never
 
 - Edit anything under `design/`, `docs/plan/` or `docs/spec/`.
-- Push to `main`, commit on it, or merge a pull request. Work goes on its own branch (`sprint-<n>/<topic>`), is pushed there, and reaches `main` through a pull request that Caleb merges. A hook blocks the rest.
-- Edit a committed migration, or deploy to or reset the live Supabase project. A committed migration goes to live only with `supabase db push --remote`, after a `--dry-run`.
+- Push to `main` or `dev`, commit on either, or merge a pull request. `main` is the release branch: every merge into it is a new build for users. Work goes on its own branch (`sprint-<n>/<topic>`), cut from `dev`, is pushed there, and reaches `dev` through a pull request that Caleb merges. Open it with the base named: `--base dev`.
+- Open a pull request into `main` unless Caleb asks for one. A release is a pull request from `dev` into `main`. A fix for the live app goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`. A hook blocks the rest.
+- Edit a committed migration, or deploy to or reset the live Supabase project. A committed migration goes to staging (`staging-dev`) when it merges into `dev`, and to live only with a release merged into `main` (`docs/RELEASES.md`). Never `supabase db push` to either.
 - Put a secret, or a key that bypasses row-level security, in the app or the repo.
 - Weaken a test or a check to make it pass.
 - Mark a sprint done.
+- Create, move, delete or push a tag. `sprint-<n>` and `v<X.Y.Z>` tags are made only by the GitHub workflows in `docs/RELEASES.md`.

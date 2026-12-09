@@ -154,9 +154,9 @@ select is(
   (select count(*)::int from pg_policies
     where schemaname = 'public'
       and tablename in ('ss_participants', 'ss_exclusions', 'ss_assignments', 'ss_wishes')
-      and (coalesce(qual, '') || ' ' || coalesce(with_check, '')) like '%is_group_member%'),
+      and (coalesce(qual, '') || ' ' || coalesce(with_check, '')) ~ 'is_group_member|can_see_event'),
   8,
-  'all eight policies on the four tables call is_group_member'
+  'all eight policies on the four tables call is_group_member, or since Sprint 16.5 can_see_event, which is built on it'
 );
 select is(
   (select count(*)::int from pg_policies

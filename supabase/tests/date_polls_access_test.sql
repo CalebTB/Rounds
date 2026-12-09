@@ -106,9 +106,9 @@ select is(
   'each table has one policy: reading, for signed-in people'
 );
 select ok(
-  (select bool_and(qual ~ 'is_group_member') from pg_policies
+  (select bool_and(qual ~ 'is_group_member|can_see_event') from pg_policies
     where schemaname = 'public' and tablename in ('date_poll_options', 'date_poll_votes')),
-  'both policies ask the one membership helper'
+  'both policies ask the one membership helper, or since Sprint 16.5 the one event access check built on it'
 );
 select table_privs_are('public', 'date_poll_options', 'anon', array[]::text[],
   'signed out: no privilege on date_poll_options');
@@ -132,8 +132,8 @@ select is(
     where pronamespace = 'public'::regnamespace
       and proname in ('create_poll', 'vote_on_poll', 'pick_poll_day')
       and has_function_privilege('authenticated', oid, 'execute')),
-  3,
-  'signed in: can run the three poll functions, which check the caller themselves'
+  4,
+  'signed in: can run the three poll functions and Sprint 16''s create_poll(target_group_id, ...), which check the caller themselves'
 );
 select is(
   (select count(*)::int from pg_proc

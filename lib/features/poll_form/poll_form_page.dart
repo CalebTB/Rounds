@@ -44,10 +44,15 @@ import 'poll_form_words.dart';
 class PollFormPage extends ConsumerStatefulWidget {
   const PollFormPage({
     super.key,
+    required this.groupId,
     required this.limits,
     required this.label,
     required this.onSent,
   });
+
+  /// The selected group, the poll's group; null until it is known, when a
+  /// send fails as not a member.
+  final String? groupId;
 
   /// The fewest and most days.
   final PollLimits limits;
@@ -84,6 +89,7 @@ class PollFormPageState extends ConsumerState<PollFormPage> {
     super.initState();
     _form = PollForm(
       polls: ref.read(pollsRepositoryProvider),
+      groupId: () => widget.groupId,
       zoneName: () => ref.read(phoneZoneNameProvider).read(),
       ids: ref.read(idMakerProvider),
     );

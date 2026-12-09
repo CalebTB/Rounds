@@ -60,7 +60,7 @@ class _TransferPickerState extends State<TransferPicker> {
             for (final member in widget.members)
               AppPersonTile(
                 name: member.firstName,
-                color: AvatarColor.forJoinOrder(member.joinOrder),
+                color: AvatarColor.forPerson(member.id),
                 personId: member.id,
                 picked: picked?.id == member.id,
                 exclusive: true,

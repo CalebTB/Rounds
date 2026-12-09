@@ -71,6 +71,11 @@ abstract final class AppRoutes {
   /// back arrow returns to Pay links.
   static const joinAfterProfile = '$payLinksAfterProfile/$joinSegment';
 
+  /// Start or join another group (Sprint 16), risen over the tabs from the
+  /// bottom of the group selector, with a way back. You land in the new
+  /// group.
+  static const groupAdd = '/group-add';
+
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1), with back to Crew.
   static const crewInvite = '$crew/$inviteSegment';
@@ -89,6 +94,31 @@ abstract final class AppRoutes {
   /// row, keeping the tab bar. Its back button reads Crew.
   static String crewMember(String personId) => '$crew/$memberSegment/$personId';
 
+  /// A circle (V2Circle), pushed inside the Crew tab from its tile,
+  /// keeping the tab bar. Its back button reads Crew (Sprint 16.5).
+  static String crewCircle(String circleId) => '$crew/$circleSegment/$circleId';
+
+  /// The part of [crewCircle] before the circle's id.
+  static const circleSegment = 'circle';
+
+  /// The name of the circle's id in [circlePattern] and
+  /// [editCirclePattern].
+  static const circleIdParameter = 'circleId';
+
+  /// [crewCircle] for the router, inside the Crew tab.
+  static const circlePattern = '$circleSegment/:$circleIdParameter';
+
+  /// New circle (V2CircleNew): full screen, outside the tabs, with no tab
+  /// bar, rising over Crew with Cancel, as Create event does.
+  static const newCircle = '/new-circle';
+
+  /// Edit circle: New circle's form, filled in, for whoever started it.
+  /// Full screen, outside the tabs, with no tab bar.
+  static String editCircle(String circleId) => '/edit-circle/$circleId';
+
+  /// [editCircle]'s path, for the router.
+  static const editCirclePattern = '/edit-circle/:$circleIdParameter';
+
   /// Allow notifications (MvpNotify): once per phone, after Join or start a
   /// group, or at the next open for someone set up before Sprint 6.
   /// Outside the tabs, with no tab bar. Both its buttons lead to Home.
@@ -104,6 +134,11 @@ abstract final class AppRoutes {
   /// Create event: full screen, outside the tabs, with no tab bar ("Create
   /// and Edit hide the tab bar").
   static const newEvent = '/new-event';
+
+  /// Create event for a circle (V2CircleCreate), from a circle's "New
+  /// event for …": [newEvent] with the circle in the query, its Who's it
+  /// for set to that circle.
+  static String newEventFor(String circleId) => '$newEvent?circle=$circleId';
 
   /// Start a poll (MvpPollNew), from the New event sheet's Poll the group:
   /// full screen, outside the tabs, with no tab bar ("The poll form hides
@@ -142,6 +177,23 @@ abstract final class AppRoutes {
   /// in the same tab, so its back returns to Your profile.
   static String groupSettingsOn(String tabRoot) =>
       '${youOn(tabRoot)}/$manageSegment';
+
+  /// Your groups (V2YouGroups) pushed over Your profile by its Your groups
+  /// row, in the same tab, so its back returns to Your profile (Sprint 16).
+  static String youGroupsOn(String tabRoot) =>
+      '${youOn(tabRoot)}/$youGroupsSegment';
+
+  /// The part of [youGroupsOn] after Your profile.
+  static const youGroupsSegment = 'groups';
+
+  /// One group's settings pushed over Your groups by its card, for any of
+  /// the person's groups, without switching to it (Caleb, Sprint 16), so
+  /// its back returns to Your groups.
+  static String youGroupManageOn(String tabRoot, String groupId) =>
+      '${youGroupsOn(tabRoot)}/$groupId';
+
+  /// The part of [youGroupManageOn] after Your groups.
+  static const youGroupManagePattern = ':groupId';
 
   /// Group settings pushed over Settings by the owner's "Open group
   /// settings" (Delete account), so its back returns to Settings.

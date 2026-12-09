@@ -140,7 +140,7 @@ select is(
                       'balance_items', 'money_activity', 'expense_people')
       and has_function_privilege('authenticated', oid, 'execute')
       and not has_function_privilege('anon', oid, 'execute')),
-  11, 'signed in runs the eleven money functions; signed out runs none');
+  17, 'signed in runs the eleven money functions and Sprint 16''s six group overloads; signed out runs none');
 select is(
   (select count(*)::int from pg_proc
     where pronamespace = 'public'::regnamespace

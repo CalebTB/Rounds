@@ -236,7 +236,6 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | Motion | Board | Note |
 | --- | --- | --- |
 | Motion 1 · Launch → Welcome (first open) | `design/motion/MotionLaunch.dc.html` | Sprint 13 built it. Sprint 14 rebuilds the opening: the mark spins while the app loads, then connects. |
-| Motion 2 · Launch → Home (replaced by Motion 25) | `design/motion/MotionReturn.dc.html` | Replaced by Motion 25 on Dec 5 and not built any more. The board stays until the code that points at it is removed. |
 
 ## Sprint 14 · Dark mode
 
@@ -253,9 +252,175 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | No connection at launch | `design/screens/light/MvpSysOffline.dc.html` | Not placed in the Sprint Plan; put with Release. |
 | Update required | `design/screens/light/MvpSysUpdate.dc.html` | Not placed in the Sprint Plan; put with Release. |
 
+## Sprint 16 · Multiple groups
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Home | `design/screens/light/V2SelectorHome.dc.html` |  |
+| Group selector, open | `design/screens/light/V2SelectorOpen.dc.html` |  |
+| Home, loading | `design/screens/light/V2HomeLoading.dc.html` |  |
+| Home, offline | `design/screens/light/V2HomeOffline.dc.html` |  |
+| Home, couldn’t load | `design/screens/light/V2HomeError.dc.html` |  |
+| Start or join another group | `design/screens/light/V2GroupAdd.dc.html` |  |
+| Invite link, already in a group | `design/screens/light/V2InviteJoin.dc.html` |  |
+| Notifications | `design/screens/light/V2Inbox.dc.html` |  |
+| Manage group, with Mute | `design/screens/light/V2ManageMute.dc.html` | Redrawn Dec 8. It replaces the Settings tab board: the app keeps four tabs. |
+| Your profile | `design/screens/light/V2You.dc.html` |  |
+| Your groups | `design/screens/light/V2YouGroups.dc.html` |  |
+| Events tab | `design/screens/light/V2TabEvents.dc.html` |  |
+| Crew tab | `design/screens/light/V2TabCrew.dc.html` |  |
+| Money tab | `design/screens/light/V2TabMoney.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 18 · Group switcher | `design/motion/MotionGroupsV2.dc.html` | Redrawn on the approved group selector. It replaces the parked Motion 18, which is not built. |
+
+## Sprint 17 · One-off events and guests
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| New event, who it’s for | `design/screens/light/V2CreateWho.dc.html` |  |
+| Who’s it for, the choices | `design/screens/light/V2CreateWhoSheet.dc.html` |  |
+| New event, a one-off picked | `design/screens/light/V2CreateOneOff.dc.html` |  |
+| One-off, Event tab | `design/screens/light/V2OneOffInside.dc.html` |  |
+| One-off, Guests tab | `design/screens/light/V2OneOffGuests.dc.html` |  |
+| One-off, Money tab | `design/screens/light/V2OneOffMoney.dc.html` |  |
+| One-off, Settings tab | `design/screens/light/V2OneOffSettings.dc.html` |  |
+| One-off, Guests tab, host | `design/screens/light/V2OneOffHostGuests.dc.html` |  |
+| A guest gets the app | `design/screens/light/V2GuestApp.dc.html` |  |
+| Group event with guests | `design/screens/light/V2EventGuests.dc.html` |  |
+| Guest list, members and guests | `design/screens/light/V2GuestList.dc.html` |  |
+| One-off that’s over, host | `design/screens/light/V2OneOffOver.dc.html` |  |
+| Make it a round | `design/screens/light/V2RoundSheet.dc.html` |  |
+| Make it a round, new group | `design/screens/light/V2RoundGroup.dc.html` |  |
+| Guest RSVP page (web) | `design/screens/light/V2GuestWebRsvp.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
+| Guest event page (web), after answering | `design/screens/light/V2GuestWebEvent.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
+| Guest RSVP page, on a computer | `design/screens/light/V2GuestWebRsvpWide.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
+| Guest event page, on a computer | `design/screens/light/V2GuestWebEventWide.dc.html` | A web page, not an app screen. Built once, for Sprints 17 and 18. |
+| One-off, removing a guest | `design/screens/light/V2GuestRemove.dc.html` |  |
+| Event detail · Going, asked about Secret Santa | `design/screens/light/MvpSantaEventAsk.dc.html` | Changes a version 1 screen: tapping Going on a Secret Santa event asks this inside the RSVP card (Caleb, Dec 7). Dark: `design/screens/dark/DarkSantaEventAsk.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 28 · Make it a round | `design/motion/MotionRound.dc.html` |  |
+| Motion 35 · The Secret Santa question | `design/motion/MotionSantaAsk.dc.html` | Approved Dec 7. It goes with "Event detail · Going, asked about Secret Santa". |
+| Motion 36 · I’m in | `design/motion/MotionSantaIn.dc.html` | Approved Dec 7. The question folds away and the Secret Santa card comes back saying You’re in. |
+| Motion 37 · Not this year | `design/motion/MotionSantaNo.dc.html` | Approved Dec 7. The question folds away and the Secret Santa card comes back as it was. |
+
+## Sprint 18 · The website: make an event from roundsapp.net
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Website · Home | `design/screens/light/SiteHome.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Create an event | `design/screens/light/SiteCreate.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Host’s page | `design/screens/light/SiteHost.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Guest invite | `design/screens/light/SiteInvite.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Guest invite, answered | `design/screens/light/SiteInviteAnswered.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Your events | `design/screens/light/SiteYourEvents.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Home, phone | `design/screens/light/SiteHomePhone.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Create an event, phone | `design/screens/light/SiteCreatePhone.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Host’s page, phone | `design/screens/light/SiteHostPhone.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Guest invite, phone | `design/screens/light/SiteInvitePhone.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+| Website · Guest invite, answered, phone | `design/screens/light/SiteInviteAnsweredPhone.dc.html` | A capture of the Rounds Website preview. The preview is the source. |
+
+## Sprint 19 · Traditions
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Past event, with Make it a tradition | `design/screens/light/V2TraditionPast.dc.html` |  |
+| Make it a tradition | `design/screens/light/V2TraditionSheet.dc.html` |  |
+| Tradition page | `design/screens/light/V2Tradition.dc.html` |  |
+| Events tab, Traditions | `design/screens/light/V2TraditionsTab.dc.html` |  |
+| Home, a tradition is due | `design/screens/light/V2TraditionDue.dc.html` |  |
+| This year’s draft | `design/screens/light/V2TraditionDraft.dc.html` |  |
+| Secret Santa, no repeats | `design/screens/light/V2SantaNoRepeats.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 29 · Make it a tradition | `design/motion/MotionTradition.dc.html` |  |
+
+## Sprint 20 · Rotation and fairness
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Home, whose round is it | `design/screens/light/V2RoundHome.dc.html` |  |
+| This round’s draft | `design/screens/light/V2RoundCreate.dc.html` |  |
+| Hosts take turns, as the owner | `design/screens/light/V2RotationSetup.dc.html` |  |
+| The repeating event, as the owner | `design/screens/light/V2RotationHistory.dc.html` |  |
+| Home, your round to host | `design/screens/light/V2RoundYours.dc.html` |  |
+| The repeating event, as anyone else | `design/screens/light/V2RotationHistoryMember.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 30 · The round passes | `design/motion/MotionPass.dc.html` |  |
+
+## Sprint 21 · Money in the event
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| New event, cost per person | `design/screens/light/V2CostCreate.dc.html` |  |
+| Event page, the cost before you answer | `design/screens/light/V2CostEvent.dc.html` |  |
+| Home, the host is offered a split | `design/screens/light/V2CostOffer.dc.html` |  |
+| Split it after | `design/screens/light/V2CostSplit.dc.html` |  |
+| Pay from the event | `design/screens/light/V2CostPay.dc.html` |  |
+| A guest’s share, on the web | `design/screens/light/V2CostGuestWeb.dc.html` | A web page, not an app screen. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 31 · Splitting the cost | `design/motion/MotionSplit.dc.html` |  |
+
+## Sprint 22 · Nudges
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Event page, as the host | `design/screens/light/V2NudgeEvent.dc.html` |  |
+| Who hasn’t | `design/screens/light/V2NudgeWho.dc.html` |  |
+| Who hasn’t, nudged today | `design/screens/light/V2NudgeSent.dc.html` |  |
+| Automatic nudges, turned on | `design/screens/light/V2NudgeAuto.dc.html` |  |
+| What a nudge says | `design/screens/light/V2NudgePush.dc.html` |  |
+| Group Settings, nudges turned down | `design/screens/light/V2NudgeDown.dc.html` |  |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 32 · Nudge all | `design/motion/MotionNudge.dc.html` |  |
+
+## Sprint 23 · Birthday autopilot
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Home, a birthday two weeks out | `design/screens/light/V2BdayHome.dc.html` |  |
+| What the birthday pushes say | `design/screens/light/V2BdayPush.dc.html` |  |
+| Birthday plan | `design/screens/light/V2BdayPlan.dc.html` |  |
+| A friend’s wishlist | `design/screens/light/V2BdayWish.dc.html` |  |
+| Your profile, with a wishlist | `design/screens/light/V2BdayWishMine.dc.html` |  |
+| Start a chip-in | `design/screens/light/V2BdayChipInNew.dc.html` |  |
+| Gift chip-in | `design/screens/light/V2BdayChipIn.dc.html` |  |
+| Chip in | `design/screens/light/V2BdayChipInPay.dc.html` |  |
+| Sign the group card | `design/screens/light/V2BdayCard.dc.html` | Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23. |
+| The card, opened on the day | `design/screens/light/V2BdayCardOpen.dc.html` | Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 27 · The birthday card opens | `design/motion/V2BdayCardMotion.dc.html` | Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23. |
+| Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
+| Motion 34 · Signing the card | `design/motion/MotionSign.dc.html` | Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23. |
+
+## Sprint 24 · Supporting tools: carpools and circles
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Event page, with rides | `design/screens/light/V2RideEvent.dc.html` |  |
+| Rides | `design/screens/light/V2Rides.dc.html` |  |
+| Offer a ride | `design/screens/light/V2RideOffer.dc.html` |  |
+| Crew tab, with circles | `design/screens/light/V2CircleCrew.dc.html` |  |
+| A circle | `design/screens/light/V2Circle.dc.html` |  |
+| New circle | `design/screens/light/V2CircleNew.dc.html` |  |
+| Who’s it for, with circles | `design/screens/light/V2CircleWho.dc.html` |  |
+| New event, for a circle | `design/screens/light/V2CircleCreate.dc.html` |  |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.
-Sprint 14 checks each one. Boards that exist only in dark:
+Sprint 14 checks each one. A v2 app screen (Sprint 16 on) has its twin under a `DarkV2` name, approved on Dec 6, and Sprint 25 checks those. The website and the guest web pages have none: they follow the browser. Boards that exist only in dark:
 
 - `design/screens/dark/DarkPalette.dc.html`

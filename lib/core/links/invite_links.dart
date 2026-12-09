@@ -8,7 +8,12 @@ abstract final class InviteLinks {
   static const joinSegment = 'join';
 
   /// The letters and digits an invite code is made of: no 0, O, 1, I or L.
-  static final _code = RegExp(r'^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$');
+  /// Eight of them from Sprint 16; six before, still good until they
+  /// expire.
+  static final _code = RegExp(
+    r'^(?:[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}|'
+    r'[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8})$',
+  );
 
   /// The link for [code], to share or draw as a QR.
   static Uri build(String code) => AppConfig.webBase.isEmpty

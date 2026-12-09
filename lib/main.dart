@@ -22,6 +22,10 @@ import 'core/pushes/firebase_push_messages.dart';
 import 'core/pushes/push_messages.dart';
 import 'core/pushes/push_providers.dart';
 import 'features/chat/shared_preferences_chat_thread_copies.dart';
+import 'core/setup/saved_setup.dart';
+import 'features/groups/groups_providers.dart';
+import 'features/groups/shared_preferences_last_group_store.dart';
+import 'features/groups/shared_preferences_saved_groups_store.dart';
 import 'features/home/saved/shared_preferences_saved_plans_store.dart';
 import 'features/home/saved/saved_plans_providers.dart';
 import 'features/invite/pending_invite.dart';
@@ -86,6 +90,13 @@ Future<void> main() async {
         savedPlansStoreProvider.overrideWithValue(
           const SharedPreferencesSavedPlansStore(),
         ),
+        // The groups list and the last selected group too (Sprint 16).
+        savedGroupsStoreProvider.overrideWithValue(
+          const SharedPreferencesSavedGroupsStore(),
+        ),
+        lastGroupStoreProvider.overrideWithValue(
+          const SharedPreferencesLastGroupStore(),
+        ),
       ],
       child: const App(),
     ),
@@ -138,15 +149,20 @@ Future<String?> _seenInvite() async {
   }
 }
 
-/// Whether Home's plans are saved on this phone for the person signed in
-/// (Sprint 15): offline at start, Home opens on them rather than No
-/// connection. False when nobody is signed in or they can't be read.
+/// Whether Home's plans are saved on this phone for one of the signed-in
+/// person's groups (Sprint 15; per group since Sprint 16): offline at
+/// start, Home opens on them rather than No connection. False when nobody
+/// is signed in or they can't be read.
 Future<bool> _savedPlansAtStart() async {
   final personId = Supabase.instance.client.auth.currentUser?.id;
   if (personId == null) return false;
   try {
-    return await const SharedPreferencesSavedPlansStore().read(personId) !=
-        null;
+    const saved = SavedSetup(
+      plans: SharedPreferencesSavedPlansStore(),
+      groups: SharedPreferencesSavedGroupsStore(),
+      lastGroup: SharedPreferencesLastGroupStore(),
+    );
+    return await saved.statusOf(personId) != null;
   } catch (error) {
     debugPrint('No saved plans: they could not be read ($error).');
     return false;

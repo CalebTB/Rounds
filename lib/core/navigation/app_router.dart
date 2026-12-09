@@ -5,12 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/circles/circle_form_screen.dart';
 import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
 import '../../features/expense_form/expense_form_screen.dart';
 import '../../features/invite/invite_joining_screen.dart';
 import '../../features/invite/invite_link_screen.dart';
+import '../../features/join/group_add_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
@@ -218,6 +220,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             fadePage(state, const JoinOrStartScreen()),
       ),
+      GoRoute(
+        path: AppRoutes.groupAdd,
+        pageBuilder: (context, state) =>
+            risePage(state, const GroupAddScreen()),
+      ),
       // Allow notifications fades in after the last setup step, and the
       // tabs fade in over it once it is answered (Motion 23 plays then).
       GoRoute(
@@ -226,7 +233,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Create and Edit rise over the tab they were opened from, with no
       // tab bar (set 3's build notes), as a form opened with Cancel does.
-      // Do it again passes the past event's copy along (Sprint 5).
+      // Do it again passes the past event's copy along (Sprint 5); New
+      // event for a circle names it in `?circle=` (Sprint 16.5).
       GoRoute(
         path: AppRoutes.newEvent,
         pageBuilder: (context, state) => risePage(
@@ -236,6 +244,23 @@ final routerProvider = Provider<GoRouter>((ref) {
               final EventCopy copy => copy,
               _ => null,
             },
+            circleId: state.uri.queryParameters['circle'],
+          ),
+        ),
+      ),
+      // New circle and Edit circle rise over Crew with no tab bar, as
+      // Create does (Sprint 16.5).
+      GoRoute(
+        path: AppRoutes.newCircle,
+        pageBuilder: (context, state) =>
+            risePage(state, const CircleFormScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.editCirclePattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          CircleFormScreen(
+            circleId: state.pathParameters[AppRoutes.circleIdParameter],
           ),
         ),
       ),

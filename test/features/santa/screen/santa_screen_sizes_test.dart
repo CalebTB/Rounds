@@ -60,8 +60,7 @@ void main() {
         await world.open(tester);
         expect(tester.takeException(), isNull);
         for (final words in [
-          strings.santaAnswerIn,
-          strings.santaAnswerOut,
+          strings.santaInSoFar(2),
           strings.santaAddLinkTile,
           'The three piece stainless grill set',
           strings.santaWishFootnote,
@@ -104,15 +103,26 @@ void main() {
         expectNoBrokenWords(tester, within: find.byType(SantaScreen));
       });
 
-      testWidgets('the card on the event page holds $at', (tester) async {
-        final world = SantaWorld(jordan)..santa.budgetCents = 30000;
-        await world.pump(tester, phone: phone, textScale: scale);
-        await openEvent(tester, world.eventId);
-        expect(tester.takeException(), isNull);
-        final card = onEvent(find.byType(SantaEventCard));
-        await expectReachable(tester, card);
-        expectNoBrokenWords(tester, within: card);
-      });
+      // The card shows once you're in, and to the host before they are
+      // (Sprint 16.6, decision 9): both chips.
+      for (final host in [false, true]) {
+        final who = host
+            ? 'for the host before they\'re in'
+            : 'once you\'re in';
+        testWidgets('the card on the event page holds $at, $who', (
+          tester,
+        ) async {
+          final world = SantaWorld(host ? sam : jordan)
+            ..santa.budgetCents = 30000;
+          if (!host) world.answers({jordan: SantaAnswer.joined});
+          await world.pump(tester, phone: phone, textScale: scale);
+          await openEvent(tester, world.eventId);
+          expect(tester.takeException(), isNull);
+          final card = onEvent(find.byType(SantaEventCard));
+          await expectReachable(tester, card);
+          expectNoBrokenWords(tester, within: card);
+        });
+      }
     }
   }
 }

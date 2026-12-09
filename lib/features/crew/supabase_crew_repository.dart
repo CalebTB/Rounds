@@ -42,6 +42,18 @@ class SupabaseCrewRepository implements CrewRepository {
   }
 
   @override
+  Future<List<String>> myGroupIds(String personId) async {
+    final rows = await _client
+        .from(_memberships)
+        .select('group_id')
+        .eq('user_id', personId)
+        .isFilter('left_at', null)
+        .order('joined_at')
+        .order('group_id');
+    return [for (final row in rows) row['group_id'] as String];
+  }
+
+  @override
   Future<CrewGroup> group(String groupId) async {
     try {
       return await _readGroup(groupId);

@@ -188,7 +188,7 @@ void main() {
     final columns = request.query['select']!;
     expect(
       columns,
-      'id,group_id,creator_id,title,note,starts_at,starts_on,place_name,'
+      'id,group_id,circle_id,creator_id,title,note,starts_at,starts_on,place_name,'
       'address,created_at,status,cancelled_at,ends_at,time_zone,'
       'repeat_unit,repeat_every,series_id,bring_list_on,'
       'rsvps(user_id,response,plus_ones,updated_at),'
@@ -529,7 +529,24 @@ void main() {
         'event_time_zone': 'America/Chicago',
         'event_repeat_unit': 'month',
         'event_repeat_every': 1,
+        'event_circle_id': null,
       });
+    });
+
+    test('sends the circle an event is for (Sprint 16.5)', () async {
+      server.answer = (_) => (status: 200, body: swap);
+      await events.create(
+        usuals,
+        allDayDraft,
+        zone: FakeTimeZone.central,
+        eventId: swap,
+        circleId: 'circle-climbers',
+      );
+
+      expect(
+        server.seen.single.body,
+        containsPair('event_circle_id', 'circle-climbers'),
+      );
     });
 
     test('sends a day with no time as the day, the same in every '
@@ -565,6 +582,8 @@ void main() {
           // Never: both repeat fields, as null.
           'event_repeat_unit': null,
           'event_repeat_every': null,
+          // The whole group.
+          'event_circle_id': null,
         });
       }
     });

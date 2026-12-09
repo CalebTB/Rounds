@@ -21,6 +21,16 @@ extension SantaWords on AppLocalizations {
         : eventSantaSummaryOpenWithLimit(limit, count);
   }
 
+  /// The line under the event page's "Join Secret Santa too?": "Going
+  /// doesn't add you. $30 limit · 6 in" (MvpSantaEventAsk).
+  String eventSantaQuestionWords(SantaDetail detail) {
+    final count = detail.joinedIds.length;
+    final limit = detail.budgetDollars;
+    return limit == null
+        ? eventSantaQuestionLineNoLimit(count)
+        : eventSantaQuestionLine(limit, count);
+  }
+
   /// The line under the screen's title: "$30 limit · swap on Sat, Dec 19"
   /// before the draw (MvpSanta), "You're running this one · swap on …" on
   /// the host's phone (MvpSantaHost), and "$30 limit · names are drawn ·

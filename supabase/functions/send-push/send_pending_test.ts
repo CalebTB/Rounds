@@ -42,6 +42,14 @@ class FakeStore implements PushStore {
   eventGroups(eventIds: string[]) {
     return Promise.resolve(new Map([...this.groups].filter(([id]) => eventIds.includes(id))));
   }
+  circles = new Map<string, string>();
+  circlePeople: { circle_id: string; user_id: string }[] = [];
+  eventCircles(eventIds: string[]) {
+    return Promise.resolve(new Map([...this.circles].filter(([id]) => eventIds.includes(id))));
+  }
+  circleMembers(circleIds: string[]) {
+    return Promise.resolve(this.circlePeople.filter((m) => circleIds.includes(m.circle_id)));
+  }
   memberships(userIds: string[]) {
     return Promise.resolve(this.members.filter((m) => userIds.includes(m.user_id)));
   }
@@ -98,6 +106,20 @@ Deno.test("Done when: someone who has left the group gets nothing, and the row i
     [ANA_EASTERN, BEN],
   );
   store.members = [{ user_id: "ben", group_id: "g1" }, { user_id: "ana", group_id: "other" }];
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.token), ["token-ben"]);
+  assertEquals(summary.skipped, 1);
+  assertEquals(store.pushed.has("n1"), true);
+});
+
+Deno.test("a circle event reaches only the people still in the circle (Sprint 16.5)", async () => {
+  const store = new FakeStore(
+    [row("n1", "ana", "event_new"), row("n2", "ben", "event_new")],
+    [ANA_EASTERN, BEN],
+  );
+  store.circles = new Map([["e1", "c1"]]);
+  store.circlePeople = [{ circle_id: "c1", user_id: "ben" }];
   const sender = new FakeSender();
   const summary = await sendPending(store, sender);
   assertEquals(sender.sent.map((m) => m.token), ["token-ben"]);
@@ -328,4 +350,54 @@ Deno.test("a new cost's push names its expense, and a balance nudge's who nudged
     { kind: "balance_nudge", notification_id: "x2", actor_id: "jordan" },
     { kind: "balance_paid", notification_id: "x3" },
   ]);
+});
+
+// Sprint 16: several groups. A muted group's rows are handled and not sent;
+// a birthday waits for every shared group to be muted; the push names its group.
+
+function inGroup(id: string, kind: string, group_id: string, extra: Partial<Notification> = {}): Notification {
+  return { id, user_id: "ana", kind, event_id: null, actor_id: "ben", group_id, data: { actor_name: "Ben", amount_cents: 500 }, ...extra };
+}
+
+Deno.test("a muted group's rows are handled and not sent; another group's are, with their group_id", async () => {
+  const store = new FakeStore(
+    [inGroup("m1", "balance_nudge", "g1"), inGroup("m2", "balance_nudge", "g2"), row("m3", "ana", "event_new")],
+    [ANA_EASTERN],
+  );
+  store.members = [
+    { user_id: "ana", group_id: "g1", muted: true },
+    { user_id: "ana", group_id: "g2", muted: false },
+  ];
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.data), [
+    { kind: "balance_nudge", notification_id: "m2", actor_id: "ben", group_id: "g2" },
+  ]);
+  assertEquals(summary, { claimed: 3, sent: 1, skipped: 2, gone: 0, failed: 0 });
+  assertEquals(store.pushed.size, 3);
+});
+
+Deno.test("a birthday push stops only when every group shared with the birthday person is muted", async () => {
+  const birthday = (id: string) =>
+    inGroup(id, "birthday", "g1", { data: { actor_name: "Ben", year: 2026, days_before: 7 } });
+  const shared = (g2Muted: boolean): Membership[] => [
+    { user_id: "ana", group_id: "g1", muted: true },
+    { user_id: "ana", group_id: "g2", muted: g2Muted },
+    { user_id: "ben", group_id: "g1" },
+    { user_id: "ben", group_id: "g2" },
+  ];
+
+  const open = new FakeStore([birthday("b1")], [ANA_EASTERN]);
+  open.members = shared(false);
+  const heard = new FakeSender();
+  await sendPending(open, heard);
+  assertEquals(heard.sent.map((m) => m.data), [
+    { kind: "birthday", notification_id: "b1", group_id: "g1" },
+  ]);
+
+  const closed = new FakeStore([birthday("b2")], [ANA_EASTERN]);
+  closed.members = shared(true);
+  const quiet = new FakeSender();
+  assertEquals((await sendPending(closed, quiet)).skipped, 1);
+  assertEquals(quiet.sent, []);
 });

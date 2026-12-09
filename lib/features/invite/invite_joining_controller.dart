@@ -99,10 +99,12 @@ class InviteJoiningController extends Notifier<InviteJoiningState> {
   ) async {
     if (personId == null) return false;
     try {
-      final groupId = await crew
-          .myGroupId(personId)
+      final groupIds = await crew
+          .myGroupIds(personId)
           .timeout(LoadingTiming.giveUpAfter);
-      if (groupId == null) return false;
+      if (groupIds.isEmpty) return false;
+      // The one joined last is the one this try got into.
+      final groupId = groupIds.last;
       _entered(gate, pending, groupId);
       return true;
     } on Exception {

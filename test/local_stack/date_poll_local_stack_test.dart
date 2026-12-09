@@ -142,10 +142,11 @@ void main() {
 
   /// Step 1: one day and six days refused, then five days sent.
   Future<void> sent() => sentOnce ??= () async {
-    await theUsuals();
+    final groupId = await theUsuals();
     await expectLater(
       polls[sam]!.createPoll(
         draftOf(days.take(1).toList()),
+        groupId: groupId,
         zoneName: 'America/Chicago',
         eventId: randomUuid(),
       ),
@@ -154,6 +155,7 @@ void main() {
     await expectLater(
       polls[sam]!.createPoll(
         draftOf([...days, const CalendarDay(2030, 1, 20)]),
+        groupId: groupId,
         zoneName: 'America/Chicago',
         eventId: randomUuid(),
       ),
@@ -162,6 +164,7 @@ void main() {
     expect(
       await polls[sam]!.createPoll(
         draftOf(days),
+        groupId: groupId,
         zoneName: 'America/Chicago',
         eventId: pollId,
       ),

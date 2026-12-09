@@ -8,6 +8,10 @@ import 'package:rounds/features/money/balance_side.dart';
 import 'package:rounds/features/money/paid_mark.dart';
 import 'package:rounds/features/money/pay_links.dart';
 
+/// A group to seed with ([FakeMoneyRepository.markPaid] in a test's set
+/// up): a cost on an event `eventGroups` doesn't name counts in it too.
+const seedGroup = 'seed-group';
+
 /// Money in memory, worked out as the server does: a cost is split evenly
 /// between the people in, in whole cents, with the leftover cents on the
 /// payer's row when the payer is in; the payer's row is born paid. Mark as
@@ -17,6 +21,11 @@ import 'package:rounds/features/money/pay_links.dart';
 /// [put] or [split], [putPayLinks] and [nudgedAt]. [failure] makes every call
 /// fail with it; while [hold] is set every write waits on it first. Each
 /// write is kept in its list, and [emitChange] fires [changes].
+///
+/// Balances are per group (Sprint 16): [eventGroups] puts an event's costs
+/// in one group; a cost on an event it doesn't name counts in every group,
+/// so a test of one group needn't name it. Each group asked for is kept in
+/// [groupsAsked].
 class FakeMoneyRepository implements MoneyRepository {
   FakeMoneyRepository({required this.me, DateTime Function()? now})
     : _now = now ?? DateTime.now;
@@ -31,8 +40,17 @@ class FakeMoneyRepository implements MoneyRepository {
   /// says; seed it for nudges before the test began.
   final nudgedAt = <String, DateTime>{};
 
-  /// Everyone nudged during the test, in order.
+  /// Everyone nudged during the test, in order, and the group each was
+  /// nudged in.
   final nudged = <String>[];
+  final nudgedIn = <String>[];
+
+  /// Which group each event is in, by event id.
+  final eventGroups = <String, String>{};
+
+  /// The group every overview, balance-items, mark, undo and nudge call
+  /// named, in order.
+  final groupsAsked = <String>[];
 
   /// Every Mark as paid and Undo, in order.
   final marks = <PaidMark>[];
@@ -151,7 +169,11 @@ class FakeMoneyRepository implements MoneyRepository {
   /// First names beyond the seven test people's.
   final names = <String, String>{};
 
-  List<Expense> _mine(String me) => _newestFirst
+  bool _inGroup(Expense expense, String groupId) =>
+      (eventGroups[expense.eventId] ?? groupId) == groupId;
+
+  List<Expense> _mine(String me, String groupId) => _newestFirst
+      .where((e) => _inGroup(e, groupId))
       .where((e) => e.payerId == me || e.shareOf(me) != null)
       .toList();
 
@@ -170,11 +192,12 @@ class FakeMoneyRepository implements MoneyRepository {
       };
 
   @override
-  Future<MoneyOverview> overview() async {
+  Future<MoneyOverview> overview(String groupId) async {
     overviewReads++;
+    groupsAsked.add(groupId);
     await _ready();
     final me = _me;
-    final mine = _mine(me);
+    final mine = _mine(me, groupId);
     final youOwe = <String, int>{};
     final owedToYou = <String, int>{};
     for (final expense in mine) {
@@ -235,11 +258,15 @@ class FakeMoneyRepository implements MoneyRepository {
   }
 
   @override
-  Future<List<BalanceItem>> balanceItems(String personId) async {
+  Future<List<BalanceItem>> balanceItems(
+    String personId,
+    String groupId,
+  ) async {
+    groupsAsked.add(groupId);
     await _ready();
     final me = _me;
     return [
-      for (final expense in _mine(me))
+      for (final expense in _mine(me, groupId))
         for (final share in expense.shares)
           for (final side in BalanceSide.values)
             if (_owed(expense, share, me, personId, side))
@@ -351,7 +378,12 @@ class FakeMoneyRepository implements MoneyRepository {
   }
 
   @override
-  Future<PaidMark> markPaid(String personId, BalanceSide side) async {
+  Future<PaidMark> markPaid(
+    String personId,
+    BalanceSide side,
+    String groupId,
+  ) async {
+    groupsAsked.add(groupId);
     await _ready();
     final me = _me;
     final at = _now().toUtc();
@@ -359,6 +391,7 @@ class FakeMoneyRepository implements MoneyRepository {
     var total = 0;
     var count = 0;
     for (final expense in _newestFirst) {
+      if (!_inGroup(expense, groupId)) continue;
       var changed = false;
       final shares = <ExpenseShare>[];
       for (final share in expense.shares) {
@@ -384,6 +417,7 @@ class FakeMoneyRepository implements MoneyRepository {
     }
     if (count == 0) throw const MoneyFailure(MoneyFailureKind.nothingToMark);
     final mark = PaidMark(
+      groupId: groupId,
       personId: personId,
       side: side,
       paidAt: at,
@@ -397,10 +431,12 @@ class FakeMoneyRepository implements MoneyRepository {
 
   @override
   Future<void> undoPaid(PaidMark mark) async {
+    groupsAsked.add(mark.groupId);
     await _ready();
     final me = _me;
     var count = 0;
     for (final expense in _expenses.values.toList()) {
+      if (!_inGroup(expense, mark.groupId)) continue;
       final shares = <ExpenseShare>[];
       for (final share in expense.shares) {
         final marked =
@@ -442,17 +478,18 @@ class FakeMoneyRepository implements MoneyRepository {
   );
 
   @override
-  Future<void> nudge(String personId) async {
+  Future<void> nudge(String personId, String groupId) async {
     await _ready();
     final last = nudgedAt[personId];
     if (last != null && _now().toUtc().difference(last).inHours < 24) {
       throw const MoneyFailure(MoneyFailureKind.nudgeTooSoon);
     }
-    final overview = await this.overview();
+    final overview = await this.overview(groupId);
     if ((overview.balanceWith(personId)?.owedToYouCents ?? 0) == 0) {
       throw const MoneyFailure(MoneyFailureKind.nothingToNudge);
     }
     nudged.add(personId);
+    nudgedIn.add(groupId);
     nudgedAt[personId] = _now().toUtc();
   }
 

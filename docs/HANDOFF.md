@@ -4,58 +4,90 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Where things stand
 
-- **Built so far:**
-  - Bootstrap and Sprints 0 to 14.5 are merged to `main`, including PR 32 (the feed redirect, decision 22 of Sprint 14.5).
-  - **Sprint 15 · Release**, built Dec 6 on `sprint-15/release`. It isn't pushed and has no pull request yet. Built from the plan's entry, with two decisions from Caleb (Home's plans saved this sprint, `APP_STORE_ID` at build time):
-    - **No connection and Update required**, in `lib/features/system/`, with a launch gate that checks the connection, then the version (`app_config`'s `min_app_version_ios`/`_android`), then sign-in. Any failure of the version check lets the app through;
-    - **Home's saved plans**, in `lib/features/home/saved/`. Offline, Home shows the last plans it loaded under the offline banner, and the setup gate lets the person in on the saved group. The copy is dropped at sign-out, Delete account and leaving the group;
-    - **release drafts** in `docs/release/`: the store listing, privacy answers and Data safety, how reports are handled, and every step to App Review;
-    - **Delete account revokes Apple's token** through the new edge function `apple-revoke`, and **Welcome shows the terms line** (decisions 17 to 19, added after the release review);
-    - **local demo plans** for the screenshots, `scripts/store_screenshots/demo_plans.sql`, for the local stack only.
-
-    No migration. `docs/sprints/sprint-15.md` has decisions 1 to 16. The steps on real phones are in `docs/sprints/sprint-15-phone-steps.md`.
-- **The domain is `roundsapp.net`** (Cloudflare, Dec 4). Cloudflare Pages serves `web/` from `main`, with no build step and `web` as the output directory. `/ics/*` redirects to the `ics` function (PR 32, merged).
-  - **Sign-in email** goes through Resend on `mail.roundsapp.net` since Dec 5 (Sprint 13's note).
-  - **Android is on hold** (Caleb, Dec 4): its link pieces are commented out or moved to `android/app-links/` (Sprint 13, decision 13), with `FIREBASE_APP_ID_ANDROID` still missing.
-  - **Pushes work** on Caleb's iPhone since Dec 2 (Sprint 9).
-  - **The live project** (Rounds, `jyjgugcyfsbuqwtfzuqo`) has every migration through Sprint 14.5, `ics` version 2 and `send-push` version 4. CAPTCHA (Turnstile) has been on since Dec 6. Sprint 15 adds nothing to push.
-- **Current sprint:** Sprint 15 · Release, built and checked, waiting on the store screenshots, Caleb's store and dashboard steps, and the phone steps. Its checks, Dec 6:
-  - **Flutter:** 5,121 passed, 25 skipped (the local-stack ones), 0 failed. The new Done-when file passes too. `flutter analyze` is clean;
-  - **Database:** 74 files, 3,080 tests, pass;
-  - **Checks:** `check_all.py` is clean and `selftest.py` is 85 of 85;
-  - **Dependencies:** none of the 194 locked pub packages has an advisory in OSV;
-  - **Reviews:**
-    - the full access audit found no must-fix;
-    - No connection and Update required had no must-fix;
-    - Home offline had two must-fixes: the group leak is fixed, and the banner's 2-second wait is decision 11.
-  - **Not yet:**
-    - the store screenshots (the simulator access prompt went unanswered; the build and the demo plans are ready);
-    - the push, the pull request and Caleb's merge;
-    - App Review.
-- **Sprints 6 to 14.5:** merged, waiting on their phone steps. **Sprints 1 to 5:** merged. Marking each done is Caleb's, after its phone steps.
-- **Last sprint note:** `docs/sprints/sprint-15.md`. The one before is `docs/sprints/sprint-14.5.md`.
+- **The plan changed on Dec 7 (Caleb): version 1.5.0 is the first build friends get.**
+  - **What it carries:** version 1, Sprint 16's groups, circles (pulled forward from Sprint 24, without carpools), and the Secret Santa question.
+  - **The sprints that make it:** 16.5 · Circles and 16.6 · Ready for 1.5. After that, v2 carries on from Sprint 17 in its old order, and Sprint 24 keeps only carpools.
+  - **Where the entries are:** both are in `docs/sprints/v1.5-entries-draft.md`, which also covers the release steps. They aren't in the Sprint Plan on claude.ai yet (see "For the source docs").
+- **Sprint 16.6 · Ready for 1.5 is built** (Dec 8). It has two branches cut from `dev`, each with a pull request into `dev`:
+  - **`sprint-16.6/ready-for-1.5`:**
+    - the Secret Santa question under the RSVP after any answer, the Secret Santa card above Who's coming once you're in, and the Secret Santa screen without "Are you in?" (Caleb's Dec 8 change, decisions 8 to 11);
+    - a shorter Who's coming, whose whole card opens the guest list;
+    - Home after 30 minutes away (`AppConfig.homeAfter`, `LongAway`);
+    - picked, I'm in green and Not this year red;
+    - the Crew tab's compact birthday tiles, from PR 53's boards (decision 17);
+    - the group selector with one group too, so Start or join a group is always in reach (decision 18);
+    - the bring list as rows with a small Claim and Undo, a claim that rises and pops, and Add pinned at the bottom above the tabs with new things growing in under the rest (Caleb's asks while walking it, decisions 12 to 16);
+    - the sprint note and phone steps. This branch is PR 51.
+  - **`sprint-16.6/release-1.5.0`:** the release prep. It has `1.5.0+1`, the 1.5.0 release notes, 1.0.0 folded in, and `docs/RELEASES.md`'s first release. `scripts/release.py check` says "Ready to release v1.5.0 (build 1)."
+  - **Done in the sprint:** the dark pass against the boards found no differences, and the contrast test already covers the new tints. The push icon has a likely cause: an old `com.example.rounds` app still on the iPhone.
+  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 18. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`; step 7 is the bring list.
+  - **No migration.**
+  - **Checks:**
+    - every check passed: `check_all`, `flutter analyze`, 5,401 Flutter tests and 3,280 database tests, before the bring list changes;
+    - after them and decision 18 (Dec 9): the full suite, 5,412 passed and 25 skipped;
+    - `/design-check`'s two must-fixes were fixed;
+    - seen on the simulator as Sam, in light and dark (Dec 8), and the Dec 8 changes as Jordan in light. Not yet run on a phone.
+- **Sprint 16.5 · Circles** was merged into `dev` (PR 50, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16.5-phone-steps.md`), then his "done" and the tag. Its decisions 7 and 9 stay as built, and its rough edges wait (Caleb, Dec 8).
+- **Sprint 16 · Multiple groups** was merged into `dev` (PR 46, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16-phone-steps.md`), then his "done" and the `sprint-16` tag. Its note is `docs/sprints/sprint-16.md`.
+- **Environments** (PR 45, Dec 7; `docs/RELEASES.md`):
+  - **Staging:** `staging-dev` (`mzmephyzwvhkipmqjeql`) follows `dev`. A merge into `dev` applies its migrations and functions there.
+  - **Live:** production (`jyjgugcyfsbuqwtfzuqo`) changes only with a release merged into `main`. Never `supabase db push` to either.
+  - **Tags:** made by GitHub workflows only.
+- **Version 1 (Sprints 0 to 15)** is on `main` (PRs 33 to 38). It never ships alone: it goes out inside 1.5.0 (Caleb, Dec 7). Sprints 6 to 15 still wait on their phone steps. Marking each done is Caleb's.
+- **The domain is `roundsapp.net`** (Cloudflare). Cloudflare Pages serves `web/` from `main`.
+  - **Sign-in email** goes through Resend on `mail.roundsapp.net`.
+  - **Android is on hold** until after v2 (Caleb, Dec 6).
+  - **Pushes work** on Caleb's iPhone.
+  - **CAPTCHA** (Turnstile) has been on live since Dec 6.
+- **CI** (GitHub Actions) is running again. Subagents run only the tests for what they touch, and the full suite runs on the pull request.
+- **The boards moved to four tabs** (PR 53, merged into `dev` Dec 8, and into this branch): every v2 board, its dark twin and the motions with a tab bar show Home, Events, Crew and Money, with the profile circle in the top bar. The Crew tab's birthdays are now compact tiles in version 1 and v2; Caleb asked for them in 1.5, and they are built on PR 51 (Sprint 16.6's decision 17).
+- **Last sprint note:** `docs/sprints/sprint-16.6.md`. The one before is `docs/sprints/sprint-16.5.md`.
 
 ## Next three tasks
 
-1. **Finish Sprint 15's branch:**
-   - grant the simulator access, so the screenshots can be taken (six, light and dark, 6.9 inch, from the local demo plans);
-   - push `sprint-15/release` and open its pull request, for Caleb to merge.
-2. **Caleb's steps to App Review**, in order, from `docs/release/app-store-submission.md`:
-   - the App Store Connect record, whose Apple ID goes in `.env.live.json` as `APP_STORE_ID`;
-   - `HELP_EMAIL` and the date on `web/terms/` and `web/delete-account/`, plus the providers the terms page leaves out;
-   - a Sign in with Apple key, the four `apple-revoke` secrets and its deploy, so Delete account revokes Apple's token (Sprint 15, decision 17);
-   - the live Auth settings (Site URL, minimum length 8, leaked-password protection);
-   - the test people's password on live, or their accounts deleted;
-   - the release build, TestFlight, the store page and the reviewer's notes;
-   - the submission.
-3. **Phone steps on an iPhone:**
-   - Sprint 15's (`docs/sprints/sprint-15-phone-steps.md`): Update required from a raised minimum, No connection on a fresh install, offline Home with saved plans, and a stranger's account start to deletion;
-   - Sprint 14.5's still to run;
-   - the earlier sprints' still waiting.
+1. **Merge Sprint 16.6** (Caleb): PR 51 (the app) and PR 52 (the release prep) into `dev`. Steps 1 to 4, 6, 7 and 8 of `docs/sprints/sprint-16.6-phone-steps.md` use the local stack; step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
+2. **Release 1.5.0 to TestFlight, then to App Review** (Caleb, Dec 9: friends test it on TestFlight, then the official build is resubmitted). In this order:
+   1. `/ship-check` and `/rls-audit` on `dev`.
+   2. Claude opens "Release v1.5.0" from `dev` into `main` when Caleb asks. Its "Release check" must pass.
+   3. Caleb merges it with "Create a merge commit". GitHub tags `v1.5.0`, and Supabase applies the groups, mute and circle migrations to production. Check Supabase's check is green on the merge commit before building: the 1.5.0 build needs those migrations on live.
+   4. Remove the test people from live before friends sign in: run `scripts/review/remove_test_people.sql` in live's SQL editor (Caleb, Dec 9). It deletes their groups, then each of them as Delete account does, refuses if a real person is in one of their groups, and leaves Apple's reviewer and the demo friends alone. Its last row should read 0, 0, 0; delete any files it counts in Storage.
+   5. Build from the tag (`docs/release/app-store-submission.md`, section 2) and upload with Transporter or Xcode's Organizer. Test it on Caleb's iPhone from TestFlight (internal).
+   6. Add friends to an external TestFlight group. The first build there goes through Beta App Review, usually within a day.
+   7. Once friends have tried it: in App Store Connect, take the 1.0.0 submission that is waiting for review out with Remove from Review, change its version to 1.5.0, pick build 1.5.0 (1), paste "What's new", and submit.
+   - Staging (`send-push`'s secrets on `staging-dev`, a private test-people password, `.env.staging.json`) is still wanted for later sprints' phone steps, but 1.5.0 doesn't wait on it.
+3. **Sprint 17 · One-off events and guests**, once 1.5.0 is out. It loses the Secret Santa question to 16.6.
 
-   **Held for later:** Android (its Firebase app ID, a phone, the link pieces in Sprint 13's decision 13, the Play listing, Data safety, a closed test of 14 days and the production application).
+   **Held for later:** Android.
 
 ## Open questions
+
+From Sprint 16.6 (each is in `docs/sprints/sprint-16.6.md`):
+
+Caleb took the defaults on decisions 1 to 7 (Dec 8). Still open:
+
+- **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone. It shows on the Secret Santa card's "Not this year" chip, which only a host who said Not this year now sees. Fix the shared chip, which touches every chip, in a later sprint?
+- **The push icon:** is there a second "Rounds" app with Flutter's logo on your iPhone? Phone step 5 deletes it. Every icon in the repo and in the built app is the Rounds mark (checked again Dec 8), so the cause is on the phone.
+- **What's new in the 1.5.0 release notes** (on `sprint-16.6/release-1.5.0`): your words before it goes into App Store Connect?
+- **The open poll "Cabin weekend"** shows under This week on Events, with no day ("JAN ?"), as Sprint 7 built it. Worth changing later?
+
+From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
+
+- **The rough edges** wait, Caleb said on Dec 8. They are:
+  - a new migration to clear the 4 lint warnings;
+  - the 40-character cap on the circle name field;
+  - "Do it again" keeping the circle.
+
+  Which sprint?
+- **The Sprint Plan on claude.ai** needs the 16.5 and 16.6 entries. Until then, both are built from the draft.
+
+From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
+
+- **A one-off's settings** (Mute, Leave) for Sprint 17, now that there is no Settings tab. Manage-group style, from the one-off's own screen?
+- **Two people sharing an avatar colour** within a group is possible with fifteen colours picked from the account id. Is that fine, or should a group nudge clashes apart?
+- **The selected group's profile row and Your groups** share the crew icon. Keep, or give Your groups its own?
+- **`cases_test.sql` in CI:** add a step that resets, loads the cases and runs it?
+- **`/prune`:** the RD003 paths, `CrewRepository.myGroupId`, and the v1 money and poll functions once only v2 calls them.
+- **The phone steps say "local stack only".** Staging now has the migrations but not the cases. Seed the cases on staging too?
 
 From Sprint 15 (each is in `docs/sprints/sprint-15.md`):
 
@@ -83,12 +115,12 @@ From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
 - **The access audit's two nits:** revoke `service_role`'s rights on `rate_counts`, and its execute on `check_rate_on_insert` and `photo_folder_has_room`, in a later migration, or leave them?
 - **A delete inside an older chat page** already loaded shows only after the chat is reopened. Fine for now?
 - **The longer invite code.** The review asked for 8 characters instead of 6. It waits for the Join board to be redrawn with 8 boxes; Invite to group and the invite page show the code too. Since this sprint, wrong codes are limited per address as well as per account (10 an hour each), so it's less urgent. Redraw the boards, then build it in Sprint 15 or later?
-- **Passwords:** only Apple's reviewer account and the seven test people have one. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. The test people's password on live still needs changing before friends use it.
+- **Passwords:** only Apple's reviewer account and the seven test people have one. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. The test people are removed from live before friends use it (`scripts/review/remove_test_people.sql`, Caleb, Dec 9); after that only the reviewer has a password there.
 
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
 - **The launch's decisions 17 to 21:** one circle opening for both motions; Home's cascade keeping Motion 23's order (the board's tab bar comes two staggers earlier); the steady spin with no curve token; `easeSettle` for the boards' ease-out; the minute on the app clock.
-- **`MotionReturn.dc.html`:** the Motion 2 code is gone, so the board and its row in `design/INDEX.md` can be retired on the canvas.
+- **Motion 2's board is retired** (Caleb, Dec 6): it is off the canvas, and its file and its rows in `design/INDEX.md` are gone.
 
 - **Decisions 1 to 8** were made while building, each to keep or change. The ones most worth a look:
   - 2: the switch shows at once, with no cross-fade;
@@ -225,6 +257,46 @@ Carried from Sprint 0:
 
 ## Decisions not yet in the plan
 
+From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
+
+- **1.5.0 is the first release.** 1.0.0 is folded into it, and Sprints 16.5 and 16.6 come before Sprint 17.
+- **Circles were pulled forward from Sprint 24,** without carpools.
+- **The Secret Santa question moves from Sprint 17 to 16.6.**
+- **Circle rules:**
+  - Costs on a circle event stay inside the circle.
+  - When the creator leaves, the person in the circle longest takes over.
+  - The creator can delete a circle, and its events stay with its people.
+- **Coming back to the app:** under 30 minutes away, it returns to the same screen. Longer, it opens on Home in the same group with any sheet closed. The 30 minutes lives in the app config.
+- **New circle's people are white cards** with a plum edge once picked (Dec 8).
+- **The Crew tile has no round mark,** as `V2CircleCrew` draws it.
+
+From Sprint 16.6 (Caleb, Dec 8):
+
+- **Build `1.5.0+1`.** A 1.0.0 submission is waiting for review in App Store Connect (Caleb, Dec 9). It becomes 1.5.0 once friends have tested 1.5.0 on TestFlight; nothing of 1.0.0 reaches people.
+- **16.5's decisions 7 and 9 stay as built:** the three undrawn circle states, and circle chat reports going to the group's owner.
+- **Coming back after 30 minutes or more** opens Home in the same group, with every tab at its root and sheets closed (`AppConfig.homeAfter`). A push tap or link while away wins.
+- **"Join Secret Santa?"** sits inside the RSVP card (`AppChoice.below`) on the event page only. It shows once you've answered the RSVP, whatever the answer, and stays, changeable, until the draw: someone who can't come can still be in the swap.
+- **The Secret Santa card** sits above Who's coming, and shows once you're in, or to the host.
+- **The Secret Santa screen** is for who's in, the wish list and the reveal; "Are you in?" is answered on the event page only, and a Secret Santa nudge opens the event page.
+- **The whole Who's coming card** opens the guest list.
+- **Picked, I'm in is green (`mint`) and Not this year red (`danger`).**
+- **A bring list claim rises and pops,** and nothing on the list jumps on a claim (Motion 20; decisions 13 and 14).
+- **The bring list is rows,** each its own rounded card with a small Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). The old tiles and `AppButton.fillsWidth` were removed through `/prune` (the note's Removed).
+- **The bring list's Add is pinned at the bottom, right above the tabs,** from an empty list on; new things grow in under the rest with a mint flash (Motion 15), and Add and the field crossfade both ways (decision 16).
+- **The Crew tab's birthdays are compact tiles,** as PR 53's boards draw them: the date and face on one line, the next one on `sunny-tint` (decision 17).
+- **The group selector shows with one group too** (decision 18), replacing Sprint 16's "one group: the wordmark, no selector".
+- **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `PinnedActionBody.contentTop`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
+
+From Sprint 16:
+
+- **No Settings tab** (Caleb, Dec 7). Four tabs and the profile circle stay. Mute is in Manage group, and Your groups is a profile row whose groups open over it without switching. The boards were redrawn on four tabs on Dec 8 (PR 53): the Settings tab board is now Manage group with Mute, and the profile gains Your groups and Settings rows.
+- **Birthday notifications** name the oldest group shared with the birthday person, and the push stops only when every shared group is muted (Caleb, Dec 6).
+- **One avatar colour per person** in every group, from the account id, out of fifteen (Caleb, Dec 7).
+- **Group tiles** are tinted by the group's place among your groups (lavender, sunny, mint, coral) everywhere.
+- **Every switch plays Motion 18,** and a switch that lands on a page slides it in after the tab.
+- **The v1 functions stay** beside the group-scoped overloads, so the App Store build keeps working when v2's migrations reach live.
+- **The test people's cases** load with `scripts/seed_cases.sh`, outside `seed.sql`.
+
 From Sprint 15:
 
 - **The launch gate:** connection, then version, then sign-in; any failure of the version check counts as clear (Caleb, Dec 6). The minimum is read once per start.
@@ -271,11 +343,11 @@ From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 - **Every migration** revokes the default privileges and grants back only what it needs, because new tables and functions get every privilege by default.
 - **The live project** is `jyjgugcyfsbuqwtfzuqo` (Canada Central), linked in `supabase/.temp/`.
   - The app runs against it with `.env.live.json` (git-ignored). The local stack keeps `.env.json`.
-  - The seven test people there have the seed's ids and emails. Their password is Caleb's, in `.env.live.json`, and is never in the repo: `supabase/seed.sql` keeps `test-person-local` for the local stack only.
-  - This Supabase CLI aims at the local stack by default: push to live with `supabase db push --remote`, after a `--dry-run`.
-  - `supabase db push` is no longer on the deny list (Caleb, Nov 27). Deploying functions and resetting live still are.
-- **Git:** nothing is pushed to `main`. Work is pushed to its own branch (`sprint-<n>/<topic>`) and reaches `main` through a pull request that Caleb merges (Caleb, Nov 28). `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
-  - `.claude/hooks/pre_bash.py` enforces it. Before a command runs, it blocks a push that would update `main`, a commit on `main`, `gh pr create` from `main`, and `gh pr merge`.
+  - The seven test people there have the seed's ids and emails until `scripts/review/remove_test_people.sql` is run there before friends sign in (Caleb, Dec 9). Their password is Caleb's, in `.env.live.json`, and is never in the repo: `supabase/seed.sql` keeps `test-person-local` for the local stack only. With them gone, "Sign in as" in a debug build against live finds nobody; it is for the local stack.
+  - Since Dec 7, nothing is pushed to live by hand: a release merged into `main` applies its migrations and functions to live, and a merge into `dev` applies them to staging, the persistent branch `staging-dev` (`mzmephyzwvhkipmqjeql`). `docs/RELEASES.md` has the flow.
+  - This Supabase CLI aims at the local stack by default. Deploying functions and resetting live are on the deny list.
+- **Git:** `main` is the release branch since Dec 6 (Caleb): every merge into it is a new build for users. Nothing is pushed to `main` or `dev`. Work is pushed to its own branch (`sprint-<n>/<topic>`), cut from `dev`, and reaches `dev` through a pull request that Caleb merges. A release is a pull request from `dev` into `main`; a fix for the live app goes on `hotfix/<topic>`, cut from `main`, merged into `main` and then into `dev`. Only Caleb asks for either. `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
+  - `.claude/hooks/pre_bash.py` enforces it. Before a command runs, it blocks a push that would update `main` or `dev`, a commit on either, a pull request with no base named, a sprint branch's pull request into `main`, and `gh pr merge`.
   - It reads compound commands, `cd`, `git -C`, `bash -c` and git aliases. `scripts/selftest.py` covers each case.
 - **CI** (`.github/workflows/ci.yml`, Caleb, Nov 28): a push that changes only files under `docs/` and Markdown files runs the names and references checks and the Flutter tests that read `docs/` or `design/`, found by searching `test/` for those paths, but only when every check on the push before it passed (Nov 29); otherwise, or for anything else, or a push the runner can't compare with the last one, it runs everything. Every push's run finishes; a newer push no longer cancels an older one (Caleb, Nov 29). The Flutter tests run in eight parts, one runner each (four until Dec 1, when each part had grown to 12 minutes). The parts are balanced by each file's seconds in `scripts/test_times.json` (`scripts/test_shards.py pick`), and each part uploads a "test times part N" report; refresh the file with `python3 scripts/test_shards.py times <reports>`. A new test file counts as the median until then. Since Sprint 3 the database job also runs `supabase db lint --fail-on error` and `supabase db advisors --type security --fail-on error`, the guards job runs a gitleaks secret scan, and Dependabot (`.github/dependabot.yml`) opens one grouped pull request a week for actions and pub packages, majors on their own.
 
@@ -464,7 +536,7 @@ From Sprint 12: decisions 1 to 33 in `docs/sprints/sprint-12.md`. The ones a lat
 - **`slot_removed`** opens the bring list from the push and the bell; its words are in `send-push/words.ts` and the strings file, checked by `check_push_words.py`.
 - **Limits** come from `app_config` (`slot_label_max_length` 40, `slots_max_per_event` 30) through `bringLimitsProvider`.
 - **Error codes:** RD039 to RD044 are the bring list's. The next free code is RD045.
-- **Parallel builders** start their worktrees at `origin/main`, not the sprint branch: each brief names the contract commit to reset to. Two builders adding the same string merge into duplicate keys without a conflict, so check the strings file after merging.
+- **Parallel builders** start their worktrees at `origin/dev` (`origin/main` before Dec 6), not the sprint branch: each brief names the contract commit to reset to. Two builders adding the same string merge into duplicate keys without a conflict, so check the strings file after merging.
 - **The local data:** after a reset the local database has only the seven accounts. On Dec 4 it was seeded by hand for the simulator (The Usuals, Friendsgiving with six things); the database tests need a reset after the local-stack tests.
 
 From Sprint 13: decisions 1 to 23 in `docs/sprints/sprint-13.md`. The ones a later sprint must know:
@@ -491,6 +563,35 @@ From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a late
 ## For the source docs on claude.ai
 
 Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan (the V1.5 re-plan):**
+  - paste the 16.5 and 16.6 entries and the v2 table rows from `docs/sprints/v1.5-entries-draft.md`;
+  - take the Secret Santa question (its build line, Motions 35 to 37 and its "Done when" line) out of Sprint 17;
+  - take circles out of Sprint 24, which keeps carpools;
+  - say the first release is 1.5.0;
+  - then refresh `docs/plan/sprint-plan.md`, and delete the draft.
+- **Sprint plan, 16.6's Builds and "Done when":** the question shows under the RSVP after any answer and stays until the draw; the Secret Santa card sits above Who's coming, once you're in or to the host; and every tab goes back to its root after 30 minutes away (Sprint 16.6's decisions 5 and 8 to 10). Motions 35 to 37 no longer apply as drawn.
+- **Build notes, the event page:** the question shows on the event page only, not on Home's RSVP; the Secret Santa card's place and who sees it (decision 9); the whole Who's coming card opens the guest list (decision 11).
+- **Build notes, the Secret Santa screen:** no "Are you in?"; a Secret Santa nudge opens the event page (decision 10).
+- **Build notes and boards, set 9 (the bring list, Sprint 16.6's decisions 12 to 16):** rows, each its own card, against set 9's "Don't use rows or tags for them"; the small Claim and Undo; a claim that rises and pops (Motion 20 draws one crossfade); the event page card's four, then "N more"; Add pinned at the bottom above the tabs from an empty list on, against `MvpBringEmpty`'s open field; new things growing in under the rest (Motion 15). `MvpBring`, `MvpBringEmpty` and `MvpEvent`'s Bring list card draw the old tiles.
+- **Build notes, the event page:** once picked, I'm in is `mint` and Not this year `danger`, while the RSVP's pick stays plum (decision 12).
+- **Boards:** `MvpSantaEventAsk`, `MvpSantaEvent`, `MvpSanta` and `MvpSantaIn` draw the old flow. `design/` is read-only here; a redraw is Caleb's call.
+- **Sprint plan, 16.5's Builds:** "two-per-row tiles with the round mark" should read "with their faces", as `V2CircleCrew` draws it.
+- **Spec, data model (Sprint 16.5):**
+  - the `circles` and `circle_members` rows and `events.circle_id` are in (Caleb, Dec 8); fix the missing space before `creator_id` in the copy;
+  - still to add: RD048 to RD051, `circle_name_max_length` in `app_config`, `can_see_event` as the one event access check, and `event_audience` for who an event reaches.
+- **V2 build notes, set 8:**
+  - Who's it for hides when you're in no circle, and on Edit;
+  - circle marks rotate mint, sunny, coral and lavender;
+  - a circle's events open inside the Crew tab.
+- **Design, set 8:** the three undrawn states (Delete circle, a circle with nothing planned, a circle that's gone) want boards, if Caleb keeps them.
+
+- **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. The boards were redrawn on four tabs with the profile circle on Dec 8 (PR 53, canvas `1796785455-df43`); the V2 Screen Plan's words, and set 2's one-off Settings tab, still need a new home.
+- **V2 build notes, set 1:** Your groups opens a group's settings over the list, without switching; and every switch, wherever it starts, plays Motion 18.
+- **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab. Its Done-when line 3 now reads: one group still shows the selector, whose menu offers Start or join a group (Sprint 16.6's decision 18).
+- **V2 build notes and boards, set 1:** the selector shows with one group; `V2SelectorHome` and Home's one-group boards draw the wordmark (decision 18).
+- **Spec, data model:** `memberships.muted` (private to its owner), `notifications.group_id` (a birthday takes the oldest shared group), `my_groups()`, `set_group_muted`, and the per-group money and poll overloads.
+- **Design, Avatar README:** colours are picked from the account id, out of fifteen (already in the README since Dec 7). Group tiles rotate lavender, sunny-tint, mint-tint and coral-tint by place.
 
 - **Build notes, final pass (Sprint 15):**
   - the version check lets the app through when the server can't say;

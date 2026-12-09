@@ -18,6 +18,7 @@ import 'package:rounds/features/member/member_square_row.dart';
 import 'package:rounds/features/money/balance_side.dart';
 import 'package:rounds/features/money/money_failure.dart';
 
+import '../../support/fake_money_repository.dart';
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
 import '../../support/fake_link_opener.dart';
@@ -339,7 +340,7 @@ void main() {
       expect(memberRowTitles(tester), ['You owe Jordan']);
       expect(onMember(find.byType(MemberSquareRow)), findsNothing);
 
-      await money.markPaid(jordan.id, BalanceSide.youOwe);
+      await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
       money.emitChange();
       await tester.pumpAndSettle();
       expect(onMember(find.byType(BalanceRow)), findsNothing);

@@ -51,7 +51,7 @@ void main() {
     expect(avatar, findsOneWidget);
     final drawn = tester.widget<AppAvatar>(avatar);
     expect(drawn.name, caleb.firstName);
-    expect(drawn.color, AvatarColor.forJoinOrder(1));
+    expect(drawn.color, AvatarColor.forPerson(caleb.id));
 
     await tester.tap(find.byType(AccountButton));
     await tester.pumpAndSettle();

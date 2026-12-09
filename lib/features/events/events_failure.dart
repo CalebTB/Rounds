@@ -66,7 +66,7 @@ class EventsFailure implements Exception {
 /// message.
 EventsProblem eventsProblemForCode(String? code) => switch (code) {
   'RD006' => EventsProblem.notAMember,
-  'RD007' || '42501' || 'RD001' => EventsProblem.notFound,
+  'RD007' || '42501' || 'RD001' || 'RD049' => EventsProblem.notFound,
   'RD008' => EventsProblem.idTaken,
   'RD009' => EventsProblem.alreadyDrawn,
   'RD015' => EventsProblem.cancelled,

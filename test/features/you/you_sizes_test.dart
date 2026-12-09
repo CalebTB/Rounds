@@ -39,10 +39,12 @@ void main() {
           strings.youPayNotAdded,
           'The Usuals',
           '7 members · Sam owns it',
+          strings.yourGroupsTitle,
           strings.youSettings,
           strings.youSettingsDetail,
         ]) {
-          await expectReachable(tester, onYou(find.text(words)));
+          // In one group, its name is also Your groups' subtitle.
+          await expectReachable(tester, onYou(find.text(words)).first);
         }
         await expectReachable(
           tester,

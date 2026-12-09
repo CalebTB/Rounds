@@ -7,6 +7,7 @@ import '../../core/clock/time_zone_provider.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../circles/circles_providers.dart';
 import '../crew/crew_providers.dart';
 import '../events/events_providers.dart';
 import '../money/expense.dart';
@@ -67,6 +68,7 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
   ExpenseForm? _formFrom({required String? me, required ExpenseLoad load}) {
     final crew = load.crew;
     if (me == null || crew == null) return null;
+    final circles = load.circles ?? const [];
     final form = _form;
     if (form != null) {
       final people = SplitPerson.everyone(
@@ -76,7 +78,14 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
       // Not while the screen is still being built: the form redraws parts
       // of it.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) form.people = people;
+        if (!mounted) return;
+        form
+          ..people = people
+          ..circles = circles;
+        final changing = load.expense;
+        if (changing != null && load.costCircleId != null) {
+          form.eventIsForCircle(changing.eventId, load.costCircleId!);
+        }
       });
       return form;
     }
@@ -95,10 +104,12 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
       return _form = ExpenseForm.changing(
         expense,
         people: SplitPerson.everyone(crew, shares: expense.shares),
+        circles: circles,
         event: ExpenseEventChoice(
           id: expense.eventId,
           title: expense.eventTitle,
           goingIds: const [],
+          circleId: load.costCircleId,
         ),
       );
     }
@@ -108,6 +119,7 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
     return _form = ExpenseForm(
       payerId: me,
       people: SplitPerson.everyone(crew),
+      circles: circles,
       event: detail == null || !ExpenseEventChoice.takesCosts(detail.event)
           ? null
           : ExpenseEventChoice.ofDetail(
@@ -184,7 +196,11 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
 
   void _retry() {
     final groupId = ref.read(currentGroupIdProvider);
-    if (groupId != null) ref.invalidate(crewGroupProvider(groupId));
+    if (groupId != null) {
+      ref
+        ..invalidate(crewGroupProvider(groupId))
+        ..invalidate(groupCirclesProvider(groupId));
+    }
     if (widget.eventId case final eventId?) {
       ref.invalidate(eventDetailProvider(eventId));
     }

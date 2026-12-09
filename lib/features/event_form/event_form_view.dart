@@ -7,8 +7,9 @@ import '../../l10n/generated/app_localizations.dart';
 import 'event_form.dart';
 import 'event_when_group.dart';
 
-/// Create event's and Edit event's one form (MvpCreate, MvpEdit): the
-/// name, the day, time and repeats, where, the note to guests, and under
+/// Create event's and Edit event's one form (MvpCreate, MvpEdit): on
+/// Create, when there is a choice, Who's it for first ([who],
+/// V2CircleCreate), `space-3` above the name; then the name, the day, time and repeats, where, the note to guests, and under
 /// "Add to this event" the Secret Santa switch, spaced as the boards space
 /// them. Edit ends with the Cancel event row ([onCancelEvent], MvpEdit,
 /// MvpEditCancel; Sprint 5, decision 9).
@@ -32,6 +33,7 @@ class EventFormView extends StatelessWidget {
     required this.onOpenWhere,
     required this.onOpenRepeats,
     this.onCancelEvent,
+    this.who,
     this.whenKey,
     this.dayRowKey,
     this.timeRowKey,
@@ -59,6 +61,9 @@ class EventFormView extends StatelessWidget {
   /// Edit only: asks, then cancels the event.
   final VoidCallback? onCancelEvent;
 
+  /// Create only, with circles to pick from: the Who's it for field.
+  final Widget? who;
+
   /// On the Date and Time rows together and on each, which the iPhone
   /// wheels keep above them as they fill them in.
   final Key? whenKey;
@@ -71,6 +76,11 @@ class EventFormView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (who case final who?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.space3),
+            child: who,
+          ),
         AppTextField(
           label: strings.eventFormNameLabel,
           controller: form.title,

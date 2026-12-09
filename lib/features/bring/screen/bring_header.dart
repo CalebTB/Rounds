@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/theme.dart';
@@ -10,6 +13,11 @@ import '../../../core/widgets/widgets.dart';
 /// The line takes a new count in place (Motion 20, "the count line takes
 /// the new total"): it settles up from `space-1` in `durationFast`, and
 /// with Reduce Motion on it crossfades (`TickIn`).
+///
+/// The line keeps the tallest height it has had at this width, so a count
+/// that needs one line fewer leaves the tiles below where they were
+/// (Motion 20: "Tiles keep their places when you claim, so nothing
+/// jumps").
 class BringHeader extends StatelessWidget {
   const BringHeader({super.key, required this.title, required this.line});
 
@@ -39,16 +47,47 @@ class BringHeader extends StatelessWidget {
           ),
           Semantics(
             liveRegion: true,
-            child: TickIn(
-              value: line,
-              child: Text(
-                line,
-                style: AppTextStyles.callout.copyWith(color: c.textMuted),
+            child: _KeepsTallest(
+              child: TickIn(
+                value: line,
+                child: Text(
+                  line,
+                  style: AppTextStyles.callout.copyWith(color: c.textMuted),
+                ),
               ),
             ),
           ),
         ],
       ),
     );
+  }
+}
+
+/// [child], at least as tall as it has been since its width last changed.
+class _KeepsTallest extends SingleChildRenderObjectWidget {
+  const _KeepsTallest({required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderTallest();
+}
+
+class _RenderTallest extends RenderProxyBox {
+  double _tallest = 0;
+  double? _width;
+
+  @override
+  void performLayout() {
+    final kid = child;
+    if (kid == null) {
+      size = constraints.smallest;
+      return;
+    }
+    if (_width != constraints.maxWidth) {
+      _width = constraints.maxWidth;
+      _tallest = 0;
+    }
+    kid.layout(constraints, parentUsesSize: true);
+    _tallest = math.max(_tallest, kid.size.height);
+    size = constraints.constrain(Size(kid.size.width, _tallest));
   }
 }

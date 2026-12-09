@@ -2,35 +2,34 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../data/bring_failure.dart';
 import 'bring_field_tile.dart';
 
-/// The last cell of the bring list's tiles: the Add tile, which a tap
-/// turns into the Add field in its place, with the keyboard up
-/// (MvpBring, MvpBringEmpty).
+/// Under the bring list's rows: the Add tile, which a tap turns into the
+/// Add field in its place, with the keyboard up (MvpBring, MvpBringEmpty).
+/// The two crossfade over `durationFast` while the height moves between
+/// them on `easeGlide`; with Reduce Motion on the height simply changes
+/// and they only crossfade.
 ///
 /// Return sends what was typed, trimmed, through [add]. While it saves the
 /// words stay; once saved the field empties and stays open for the next
 /// thing. When it couldn't be saved the words stay and [onProblem] hears
 /// why, with a way to send them again. Return on an empty field, or the
-/// field losing focus while empty, closes it back to the Add tile.
-///
-/// With [alwaysOpen], as on an empty list, the field shows from the start
-/// and doesn't close.
+/// field losing focus while empty, closes it back to the Add tile. An
+/// empty list starts with the Add tile too (Caleb, Dec 8).
 class BringAddTile extends StatefulWidget {
   const BringAddTile({
     super.key,
     required this.add,
     required this.onProblem,
-    this.alwaysOpen = false,
     this.maxLength,
   });
 
   final Future<BringProblem?> Function(String label) add;
   final void Function(BringProblem problem, VoidCallback retry) onProblem;
-  final bool alwaysOpen;
   final int? maxLength;
 
   @override
@@ -40,7 +39,7 @@ class BringAddTile extends StatefulWidget {
 class _BringAddTileState extends State<BringAddTile> {
   final _words = TextEditingController();
   final _focus = FocusNode();
-  late bool _open = widget.alwaysOpen;
+  bool _open = false;
   bool _saving = false;
 
   bool get _blank => _words.text.trim().isEmpty;
@@ -49,17 +48,6 @@ class _BringAddTileState extends State<BringAddTile> {
   void initState() {
     super.initState();
     _focus.addListener(_focusChanged);
-  }
-
-  @override
-  void didUpdateWidget(BringAddTile oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // The list stopped being empty: the field stays only while in use.
-    if (oldWidget.alwaysOpen && !widget.alwaysOpen) {
-      _open = _focus.hasFocus || !_blank;
-    } else if (widget.alwaysOpen) {
-      _open = true;
-    }
   }
 
   @override
@@ -76,7 +64,7 @@ class _BringAddTileState extends State<BringAddTile> {
   }
 
   void _close() {
-    if (widget.alwaysOpen || !_open) return;
+    if (!_open) return;
     setState(() => _open = false);
   }
 
@@ -111,16 +99,42 @@ class _BringAddTileState extends State<BringAddTile> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    if (!_open) {
-      return AppAddTile(label: strings.bringAdd, onTap: _openField);
-    }
-    return BringFieldTile(
-      controller: _words,
-      focusNode: _focus,
-      hint: strings.bringAddHint,
-      note: strings.bringAddNote,
-      maxLength: widget.maxLength,
-      onSubmitted: (_) => unawaited(_submit()),
+    final reduce = ReduceMotion.isOn(context);
+    return AnimatedSize(
+      duration: reduce ? Duration.zero : AppDurations.durationFast,
+      curve: AppEasing.easeGlide,
+      alignment: AlignmentDirectional.topStart,
+      child: KeptSwitcher(
+        duration: AppDurations.durationFast,
+        // On the glide the list's rows use, so the swap reads as one
+        // motion rather than a jump.
+        switchInCurve: AppEasing.easeGlide,
+        switchOutCurve: AppEasing.easeGlide,
+        layoutBuilder: (current, previous) => Stack(
+          alignment: AlignmentDirectional.topStart,
+          children: [
+            // The one leaving keeps its own height; the size motion clips it.
+            for (final gone in previous)
+              PositionedDirectional(top: 0, start: 0, end: 0, child: gone),
+            ?current,
+          ],
+        ),
+        child: _open
+            ? BringFieldTile(
+                key: const ValueKey(BringFieldTile),
+                controller: _words,
+                focusNode: _focus,
+                hint: strings.bringAddHint,
+                note: strings.bringAddNote,
+                maxLength: widget.maxLength,
+                onSubmitted: (_) => unawaited(_submit()),
+              )
+            : AppAddTile(
+                key: const ValueKey(AppAddTile),
+                label: strings.bringAdd,
+                onTap: _openField,
+              ),
+      ),
     );
   }
 }
