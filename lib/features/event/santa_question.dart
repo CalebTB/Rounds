@@ -16,7 +16,8 @@ import '../santa/screen/santa_words.dart';
 /// coming or not. $30 limit · 6 in" under it in `footnote` and
 /// `text-muted`, then, `space-3` below, I'm in and Not this year on the
 /// same ticked track as the RSVP (`AppChoice`), nothing picked until you
-/// answer.
+/// answer. Picked, I'm in is `mint` with `on-mint` words and Not this year
+/// `danger` with `on-danger` (Caleb, Dec 8: green for in, red for out).
 ///
 /// It stays while you've answered the RSVP, whatever the answer, since
 /// someone who can't come can still be in the swap, and you can change it
@@ -66,10 +67,14 @@ class SantaQuestion extends StatelessWidget {
               AppChoiceOption(
                 value: SantaAnswer.joined,
                 label: strings.eventSantaQuestionIn,
+                pickedFill: c.mint,
+                pickedInk: c.onMint,
               ),
               AppChoiceOption(
                 value: SantaAnswer.notThisYear,
                 label: strings.eventSantaQuestionOut,
+                pickedFill: c.danger,
+                pickedInk: c.onDanger,
               ),
             ],
             onPicked: (answer) => unawaited(

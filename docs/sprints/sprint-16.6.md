@@ -83,6 +83,7 @@ Caleb, Dec 8: the defaults stand. Decisions 1 and 4 went with the first question
 9. **The Secret Santa card sits above Who's coming, and shows once you're in, or to the host** (Caleb, Dec 8). The boards put it under the Bring list, for everyone. The host always sees it, to set the limit and draw names.
 10. **The Secret Santa screen is for who's in, the wish list and the reveal** (Caleb, Dec 8). "Are you in?" is answered on the event page only, so a Secret Santa nudge opens the event page.
 11. **The whole Who's coming card opens the guest list** (Caleb, Dec 8), so "See all" needs no tap box of its own and the card is shorter.
+12. **Picked, I'm in is green and Not this year red** (Caleb, Dec 8): `mint` with `on-mint`, and `danger` with `on-danger`, each at 6:1 or better in both themes. Unpicked, both are plain, and the RSVP's pick stays plum. `AppChoiceOption` gained `pickedFill` and `pickedInk`, and the pill blends between them as it slides.
 
 ## Names added or changed
 

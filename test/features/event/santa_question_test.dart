@@ -6,8 +6,10 @@
 // to the host; to anyone else it isn't there.
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/choice/choice_tick_label.dart';
+import 'package:rounds/core/widgets/choice/choice_track.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/santa_event_card.dart';
 import 'package:rounds/features/event/santa_question.dart';
@@ -218,6 +220,48 @@ void main() {
     expect(find.text(strings.toastRetry), findsNothing);
     expect(find.text(strings.santaAnswerJustDrawn), findsOneWidget);
     expect(santa.santa.answers, isNot(contains(alex.id)));
+  });
+
+  testWidgets('picked, I\'m in is green and Not this year red (Caleb, '
+      'Dec 8); unpicked, both are plain', (tester) async {
+    final santa = _SantaWorld();
+    await santa.open(tester);
+    await answer(tester, strings.eventRsvpGoing);
+    const colors = AppColors.light;
+    Color? inkOf(String words) => tester
+        .widget<Text>(find.descendant(of: question, matching: find.text(words)))
+        .style
+        ?.color;
+    Color pill() => tester
+        .widget<ChoiceTrack>(
+          find.descendant(of: question, matching: find.byType(ChoiceTrack)),
+        )
+        .pillColor;
+
+    await tapQuestion(tester, strings.eventSantaQuestionIn);
+    expect(pill(), colors.mint);
+    expect(inkOf(strings.eventSantaQuestionIn), colors.onMint);
+    expect(inkOf(strings.eventSantaQuestionOut), colors.text);
+
+    await tapQuestion(tester, strings.eventSantaQuestionOut);
+    expect(pill(), colors.danger);
+    expect(inkOf(strings.eventSantaQuestionOut), colors.onDanger);
+    expect(inkOf(strings.eventSantaQuestionIn), colors.text);
+
+    // The RSVP's own pick stays plum.
+    expect(
+      tester
+          .widget<ChoiceTrack>(
+            find
+                .descendant(
+                  of: onEvent(find.byType(AppChoice<RsvpResponse>)),
+                  matching: find.byType(ChoiceTrack),
+                )
+                .first,
+          )
+          .pillColor,
+      colors.plum,
+    );
   });
 
   testWidgets('the host sees the card even before they\'re in', (tester) async {

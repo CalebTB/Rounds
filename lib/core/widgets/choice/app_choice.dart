@@ -14,10 +14,21 @@ import 'choice_track.dart';
 /// on it ("Going"), from the strings file.
 @immutable
 class AppChoiceOption<T> {
-  const AppChoiceOption({required this.value, required this.label});
+  const AppChoiceOption({
+    required this.value,
+    required this.label,
+    this.pickedFill,
+    this.pickedInk,
+  }) : assert((pickedFill == null) == (pickedInk == null));
 
   final T value;
   final String label;
+
+  /// The ground and the words' ink once this option is picked, in place of
+  /// `plum` and `on-plum`: a token pair, such as `mint` with `on-mint`.
+  /// Unpicked it is the same as every other option.
+  final Color? pickedFill;
+  final Color? pickedInk;
 }
 
 /// A choice that records an answer, such as the RSVP: Going, Maybe, Can't
@@ -183,6 +194,17 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
     super.dispose();
   }
 
+  /// The pill's colour where it sits: an option's own [AppChoiceOption.
+  /// pickedFill], or `plum`, blending from one to the next as it slides.
+  Color _pillColor(AppColors c) {
+    final options = widget.options;
+    Color fillAt(int i) =>
+        options[i.clamp(0, options.length - 1)].pickedFill ?? c.plum;
+    final at = _at;
+    final from = at.floor();
+    return Color.lerp(fillAt(from), fillAt(from + 1), at - from)!;
+  }
+
   void _pick(T value) {
     if (value == widget.picked) return;
     unawaited(HapticFeedback.lightImpact());
@@ -200,6 +222,8 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
           label: option.label,
           picked: option.value == widget.picked,
           fills: crossfade,
+          fill: option.pickedFill,
+          pickedInk: option.pickedInk,
           ticks: widget.ticks,
           fillRadius: tight ? AppRadii.radiusXs : AppRadii.radiusSm,
           minHeight: tight
@@ -219,7 +243,7 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
         // With Reduce Motion on each option fades its own plum.
         pillOpacity: crossfade ? 0 : _shown,
         pillScale: _scale,
-        pillColor: c.plum,
+        pillColor: _pillColor(c),
         pillRadius: tight ? AppRadii.radiusXs : AppRadii.radiusSm,
         padding: AppSpacing.space1,
         gap: AppSpacing.space1,
