@@ -19,7 +19,7 @@
 --   Old dinner    Sam's one-off, May 1 2020, nobody else
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(86);
+select plan(91);
 
 create function pg_temp.p(n integer)
 returns uuid
@@ -405,6 +405,39 @@ select results_eq(
 );
 select pg_temp.act_as(2);
 select is((select count(*)::int from public.my_one_offs()), 0, 'Jordan has no one-offs');
+
+-- host_name and invited_at (20261209161226_one_off_reads) ------------------------------------
+select pg_temp.act_as(7);
+select results_eq(
+  $$ select title, is_host, host_name from public.my_one_offs() $$,
+  $$ values ('Game night'::text, false, 'Sam'::text), ('Past party', false, 'Sam') $$,
+  'my_one_offs as a guest: host_name is the host''s display name'
+);
+select set_eq(
+  $$ select guest_id, invited_at from public.event_people(pg_temp.t('game')) where kind = 'guest' $$,
+  $$ select g.id, g.created_at from public.event_guests g
+      where g.event_id = pg_temp.t('game') and g.left_at is null $$,
+  'event_people: each guest''s invited_at is their guest row''s created_at'
+);
+select is(
+  (select count(*)::int from public.event_people(pg_temp.t('game'))
+    where is_host and invited_at is null),
+  1, 'event_people: the host has no invited_at');
+select pg_temp.act_as(1);
+select results_eq(
+  $$ select title, is_host, host_name from public.my_one_offs() $$,
+  $$ values ('Game night'::text, true, 'Sam'::text), ('Old dinner', true, 'Sam'),
+            ('Past party', true, 'Sam') $$,
+  'my_one_offs as the host: host_name is their own display name'
+);
+select pg_temp.act_as(2);
+insert into public.rsvps (event_id, user_id, response) values (pg_temp.t('trivia'), pg_temp.p(2), 'going');
+select results_eq(
+  $$ select kind, display_name, is_host, invited_at from public.event_people(pg_temp.t('trivia')) $$,
+  $$ values ('member'::text, 'Sam'::text, true, null::timestamptz),
+            ('member', 'Jordan', false, null) $$,
+  'event_people: a member who answered, like the host, has no invited_at'
+);
 
 -- The guest token is never readable ---------------------------------------------------------
 
