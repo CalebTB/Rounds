@@ -78,7 +78,7 @@ No table or server function. In the app: `NameLimits.circleName`, `circleCountsP
 
 - `python3 scripts/check_all.py`: clean.
 - `flutter analyze`: no issues.
-- Flutter tests: FULL_SUITE_RESULT.
+- Flutter tests: the full suite, 5,428 passed and 25 skipped (Flutter 3.50.2 here; the generated strings file was left as committed).
 - Database: 81 files, 3,296 tests; `db lint` and the security advisors are clean.
 - Access audit (`rls-auditor`) on the migration: no must-fix. It found that each function lost no check, and that nothing used the revoked rights. Its nits are above.
 
