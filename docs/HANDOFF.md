@@ -50,7 +50,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
    1. `/ship-check` and `/rls-audit` on `dev`.
    2. Claude opens "Release v1.5.0" from `dev` into `main` when Caleb asks. Its "Release check" must pass.
    3. Caleb merges it with "Create a merge commit". GitHub tags `v1.5.0`, and Supabase applies the groups, mute and circle migrations to production. Check Supabase's check is green on the merge commit before building: the 1.5.0 build needs those migrations on live.
-   4. Change the test people's password on live before friends sign in.
+   4. Remove the test people from live before friends sign in: run `scripts/review/remove_test_people.sql` in live's SQL editor (Caleb, Dec 9). It deletes their groups, then each of them as Delete account does, refuses if a real person is in one of their groups, and leaves Apple's reviewer and the demo friends alone. Its last row should read 0, 0, 0; delete any files it counts in Storage.
    5. Build from the tag (`docs/release/app-store-submission.md`, section 2) and upload with Transporter or Xcode's Organizer. Test it on Caleb's iPhone from TestFlight (internal).
    6. Add friends to an external TestFlight group. The first build there goes through Beta App Review, usually within a day.
    7. Once friends have tried it: in App Store Connect, take the 1.0.0 submission that is waiting for review out with Remove from Review, change its version to 1.5.0, pick build 1.5.0 (1), paste "What's new", and submit.
@@ -115,7 +115,7 @@ From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
 - **The access audit's two nits:** revoke `service_role`'s rights on `rate_counts`, and its execute on `check_rate_on_insert` and `photo_folder_has_room`, in a later migration, or leave them?
 - **A delete inside an older chat page** already loaded shows only after the chat is reopened. Fine for now?
 - **The longer invite code.** The review asked for 8 characters instead of 6. It waits for the Join board to be redrawn with 8 boxes; Invite to group and the invite page show the code too. Since this sprint, wrong codes are limited per address as well as per account (10 an hour each), so it's less urgent. Redraw the boards, then build it in Sprint 15 or later?
-- **Passwords:** only Apple's reviewer account and the seven test people have one. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. The test people's password on live still needs changing before friends use it.
+- **Passwords:** only Apple's reviewer account and the seven test people have one. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. The test people are removed from live before friends use it (`scripts/review/remove_test_people.sql`, Caleb, Dec 9); after that only the reviewer has a password there.
 
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
@@ -343,7 +343,7 @@ From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 - **Every migration** revokes the default privileges and grants back only what it needs, because new tables and functions get every privilege by default.
 - **The live project** is `jyjgugcyfsbuqwtfzuqo` (Canada Central), linked in `supabase/.temp/`.
   - The app runs against it with `.env.live.json` (git-ignored). The local stack keeps `.env.json`.
-  - The seven test people there have the seed's ids and emails. Their password is Caleb's, in `.env.live.json`, and is never in the repo: `supabase/seed.sql` keeps `test-person-local` for the local stack only.
+  - The seven test people there have the seed's ids and emails until `scripts/review/remove_test_people.sql` is run there before friends sign in (Caleb, Dec 9). Their password is Caleb's, in `.env.live.json`, and is never in the repo: `supabase/seed.sql` keeps `test-person-local` for the local stack only. With them gone, "Sign in as" in a debug build against live finds nobody; it is for the local stack.
   - Since Dec 7, nothing is pushed to live by hand: a release merged into `main` applies its migrations and functions to live, and a merge into `dev` applies them to staging, the persistent branch `staging-dev` (`mzmephyzwvhkipmqjeql`). `docs/RELEASES.md` has the flow.
   - This Supabase CLI aims at the local stack by default. Deploying functions and resetting live are on the deny list.
 - **Git:** `main` is the release branch since Dec 6 (Caleb): every merge into it is a new build for users. Nothing is pushed to `main` or `dev`. Work is pushed to its own branch (`sprint-<n>/<topic>`), cut from `dev`, and reaches `dev` through a pull request that Caleb merges. A release is a pull request from `dev` into `main`; a fix for the live app goes on `hotfix/<topic>`, cut from `main`, merged into `main` and then into `dev`. Only Caleb asks for either. `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
