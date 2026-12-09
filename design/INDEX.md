@@ -264,7 +264,7 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | Start or join another group | `design/screens/light/V2GroupAdd.dc.html` |  |
 | Invite link, already in a group | `design/screens/light/V2InviteJoin.dc.html` |  |
 | Notifications | `design/screens/light/V2Inbox.dc.html` |  |
-| Settings tab | `design/screens/light/V2ManageMute.dc.html` |  |
+| Manage group, with Mute | `design/screens/light/V2ManageMute.dc.html` | Redrawn Dec 8. It replaces the Settings tab board: the app keeps four tabs. |
 | Your profile | `design/screens/light/V2You.dc.html` |  |
 | Your groups | `design/screens/light/V2YouGroups.dc.html` |  |
 | Events tab | `design/screens/light/V2TabEvents.dc.html` |  |
