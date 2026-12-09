@@ -22,6 +22,7 @@ class CircleFormView extends StatelessWidget {
     required this.group,
     required this.personId,
     required this.nameController,
+    this.nameMaxLength,
     this.onDelete,
   });
 
@@ -29,6 +30,10 @@ class CircleFormView extends StatelessWidget {
   final CrewGroup group;
   final String? personId;
   final TextEditingController nameController;
+
+  /// The longest name the server takes (`circle_name_max_length`), so the
+  /// field stops there and counts down. Null until the limit has loaded.
+  final int? nameMaxLength;
   final VoidCallback? onDelete;
 
   @override
@@ -50,6 +55,7 @@ class CircleFormView extends StatelessWidget {
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.done,
             autofocus: form.isNew,
+            maxLength: nameMaxLength,
             onChanged: (value) => form.name = value,
           ),
         ),

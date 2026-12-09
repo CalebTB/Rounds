@@ -277,7 +277,7 @@ void main() {
     test('a name past the limit says so without asking the server', () async {
       final world = await worldFor(
         limits: FakeLimitsRepository(
-          limits: const NameLimits(firstName: 40, groupName: 12),
+          limits: const NameLimits(firstName: 40, groupName: 12, circleName: 40),
         ),
       );
       world.form.groupNameChanged('Thirteen chrs');

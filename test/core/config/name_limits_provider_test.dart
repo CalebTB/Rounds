@@ -15,7 +15,7 @@ void main() {
 
     expect(
       await container.read(nameLimitsProvider.future),
-      const NameLimits(firstName: 40, groupName: 40),
+      const NameLimits(firstName: 40, groupName: 40, circleName: 40),
     );
     await container.read(nameLimitsProvider.future);
     expect(limits.reads, 1);

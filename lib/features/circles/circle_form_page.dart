@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/config/limits_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/under_the_form.dart';
 import '../../core/theme/theme.dart';
@@ -190,6 +191,7 @@ class _CircleFormPageState extends ConsumerState<CircleFormPage> {
           group: widget.group,
           personId: widget.personId,
           nameController: _name,
+          nameMaxLength: ref.watch(nameLimitsProvider).value?.circleName,
           onDelete: _form.isNew ? null : _delete,
         ),
       ),

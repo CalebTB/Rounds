@@ -15,6 +15,7 @@ import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../circles/circle_counts.dart';
 import '../circles/circles_providers.dart';
 import 'crew_list.dart';
 import 'crew_providers.dart';
@@ -38,7 +39,8 @@ import '../groups/selector/group_selector.dart';
 ///
 /// The circles you're in come with the group (Sprint 16.5): the list waits
 /// for both, a pull down refreshes both, and Try again reads whichever
-/// failed.
+/// failed. The skeleton holds as many circle tiles as the tab last showed
+/// for the group (`circleCountsProvider`, Sprint 16.7).
 class CrewScreen extends ConsumerWidget {
   const CrewScreen({super.key});
 
@@ -86,6 +88,15 @@ class _CrewBody extends ConsumerWidget {
       ref.watch(phoneTimeZoneProvider),
     ).day;
     checkGroupLeftOnRefusal(ref, groupId);
+    // Remembered for the skeleton, the next time this group loads.
+    ref.listen(groupCirclesProvider(groupId), (_, next) {
+      final shown = next.value;
+      if (shown == null) return;
+      ref.read(circleCountsProvider.notifier).saw(groupId, shown.length);
+    });
+    final heldCircles = ref.watch(
+      circleCountsProvider.select((counts) => counts[groupId] ?? 0),
+    );
     return LoadView(
       hasContent: crew.hasValue && circles.hasValue,
       failed: crew.hasError || circles.hasError,
@@ -106,7 +117,7 @@ class _CrewBody extends ConsumerWidget {
         onOpenCircle: (id) => context.go(AppRoutes.crewCircle(id)),
         onNewCircle: () => unawaited(context.push(AppRoutes.newCircle)),
       ),
-      loading: (context) => const CrewSkeleton(),
+      loading: (context) => CrewSkeleton(circles: heldCircles),
       failure: (context, {required onRetry, required retrying}) =>
           AppCenteredBody(
             child: ErrorState(

@@ -7,9 +7,10 @@ const JWT_KEY = "header.payload.signature";
 const NOW = () => new Date("2026-11-30T12:00:00Z");
 
 Deno.test("claiming is one update that only takes rows still unpushed", async () => {
-  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [{ id: "a" }])]);
+  const row = { id: "a", user_id: "u", kind: "event_new", event_id: null, data: {} };
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [row])]);
   const rows = await new PostgrestStore(URL_, JWT_KEY, fetcher, NOW).claim(["a", "b"]);
-  assertEquals(rows, [{ id: "a" }]);
+  assertEquals(rows, [row]);
   const call = calls[0];
   assertEquals(call.init?.method, "PATCH");
   assertEquals(

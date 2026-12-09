@@ -381,7 +381,7 @@ void main() {
       await pumpYourProfile(
         tester,
         limits: FakeLimitsRepository(
-          limits: const NameLimits(firstName: 5, groupName: 40),
+          limits: const NameLimits(firstName: 5, groupName: 40, circleName: 40),
         ),
       );
       await type(tester, nameField, 'Christopher');
@@ -391,7 +391,7 @@ void main() {
     testWidgets('a name typed before the limit arrived, and too long, says '
         'so', (tester) async {
       final limits = FakeLimitsRepository(
-        limits: const NameLimits(firstName: 5, groupName: 40),
+        limits: const NameLimits(firstName: 5, groupName: 40, circleName: 40),
       )..hold = Completer<void>();
       await pumpYourProfile(tester, limits: limits);
       await type(tester, nameField, 'Christopher');

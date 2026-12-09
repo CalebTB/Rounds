@@ -20,6 +20,13 @@ void openNewPoll(BuildContext context) =>
 
 /// Opens Create event filled in from [past], from a past event's Do it
 /// again (Sprint 5, decision 11): its name, place, address and note, with
-/// the day and time to pick, Repeats at Never and Secret Santa off.
-void openEventAgain(BuildContext context, Event past) =>
-    unawaited(context.push(AppRoutes.newEvent, extra: EventCopy.of(past)));
+/// the day and time to pick, Repeats at Never and Secret Santa off. A
+/// circle's event opens on that circle (Sprint 16.7); one gone since falls
+/// back to the group, as New event for a circle does.
+void openEventAgain(BuildContext context, Event past) {
+  final circleId = past.circleId;
+  final location = circleId == null
+      ? AppRoutes.newEvent
+      : AppRoutes.newEventFor(circleId);
+  unawaited(context.push(location, extra: EventCopy.of(past)));
+}

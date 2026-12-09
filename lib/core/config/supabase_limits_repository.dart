@@ -18,6 +18,7 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _table = 'app_config';
   static const _firstNameKey = 'display_name_max_length';
   static const _groupNameKey = 'group_name_max_length';
+  static const _circleNameKey = 'circle_name_max_length';
   static const _eventTitleKey = 'event_title_max_length';
   static const _placeNameKey = 'place_name_max_length';
   static const _addressKey = 'address_max_length';
@@ -42,10 +43,15 @@ class SupabaseLimitsRepository implements LimitsRepository {
 
   @override
   Future<NameLimits> nameLimits() async {
-    final values = await _read(const [_firstNameKey, _groupNameKey]);
+    final values = await _read(const [
+      _firstNameKey,
+      _groupNameKey,
+      _circleNameKey,
+    ]);
     return NameLimits(
       firstName: _count(values, _firstNameKey),
       groupName: _count(values, _groupNameKey),
+      circleName: _count(values, _circleNameKey),
     );
   }
 

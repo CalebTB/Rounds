@@ -115,14 +115,46 @@ class AppChip extends StatelessWidget {
     );
   }
 
+  /// How wide a chip saying [label] lays out here, at the phone's text
+  /// size and Bold Text: its words on one line, its side padding and its
+  /// check. Chips never wrap or truncate (Chip README), so a row with too
+  /// little room moves the chip, never squeezes it; this says when
+  /// (Sprint 16.7). Not for tags.
+  static double widthOf(
+    BuildContext context,
+    String label, {
+    bool compact = false,
+    bool showCheck = false,
+  }) {
+    var style = DefaultTextStyle.of(
+      context,
+    ).style.merge(_styleOf(tag: false, compact: compact));
+    if (MediaQuery.boldTextOf(context)) {
+      style = style.withBoldText;
+    }
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final words = painter.width;
+    painter.dispose();
+    final side = compact ? AppSpacing.space2 : AppSpacing.space3;
+    final check = showCheck ? AppSizes.iconSm + AppSpacing.space1 : 0.0;
+    return words + 2 * side + check;
+  }
+
+  static TextStyle _styleOf({required bool tag, required bool compact}) => tag
+      ? AppTextStyles.micro
+      : compact
+      ? AppTextStyles.captionStrong
+      : AppTextStyles.label;
+
   /// The pill on [ground] with its words in [ink]; while [landing], the
   /// pill grows from nothing and the words fade in at full size.
   Widget _face(Color ground, Color ink) {
-    final style = tag
-        ? AppTextStyles.micro
-        : compact
-        ? AppTextStyles.captionStrong
-        : AppTextStyles.label;
+    final style = _styleOf(tag: tag, compact: compact);
     final pill = BoxDecoration(
       color: ground,
       borderRadius: BorderRadius.circular(AppRadii.radiusPill),

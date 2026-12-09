@@ -54,7 +54,7 @@ const fakeBringLimits = BringLimits(labelMaxLength: 40, maxPerEvent: 30);
 /// fails; while [hold] is set it waits on it.
 class FakeLimitsRepository implements LimitsRepository {
   FakeLimitsRepository({
-    this.limits = const NameLimits(firstName: 40, groupName: 40),
+    this.limits = const NameLimits(firstName: 40, groupName: 40, circleName: 40),
     this.events = fakeEventLimits,
     this.santa = fakeSantaLimits,
     this.polls = fakePollLimits,
