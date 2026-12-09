@@ -42,10 +42,13 @@
       "Edit(/docs/spec/**)",
       "Bash(supabase db reset --linked)",
       "Bash(supabase db reset --linked *)",
+      "Bash(supabase db push)",
+      "Bash(supabase db push *)",
       "Bash(supabase functions deploy *)",
       "Bash(supabase secrets *)",
       "Bash(git push --force *)",
       "Bash(git push -f *)",
+      "Bash(git push --tags*)",
       "Bash(rm -rf *)"
     ]
   },

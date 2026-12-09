@@ -58,8 +58,6 @@ The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design f
 
 ## Project layout
 
-Created by `/bootstrap`. Until then only the folders above exist.
-
 - `lib/core/theme/` is generated from `design/tokens.json`. The only place a value is written.
 - `lib/core/config/` holds the app config, including the app name.
 - `lib/core/auth/` holds the auth interface, the stand-in and, from Sprint 4, the real one.
@@ -73,8 +71,7 @@ Created by `/bootstrap`. Until then only the folders above exist.
 | Command | Use it to |
 | --- | --- |
 | `/pickup` | Find out where the work stands and what is next |
-| `/bootstrap` | Start Sprint 0: create the Flutter project and the Supabase wiring. Once |
-| `/sprint` | Build one part of an approved sprint plan (`/sprint 17 B`), or close the sprint once every part is merged (`/sprint 17 close`) |
+| `/sprint` | Build one part of an approved sprint plan (`/sprint 18 B`), or close the sprint once every part is merged (`/sprint 18 close`) |
 | `/screen` | Build one screen from its board, with its states and motion |
 | `/migration` | Add a database change with its access rules and tests |
 | `/rls-audit` | Audit who can read and write what, as each test person |
@@ -105,7 +102,7 @@ Created by `/bootstrap`. Until then only the folders above exist.
 
 - `python3 scripts/check_all.py` runs the name, reference and Dart checks. CI runs it on every pull request.
 - A hook runs the Dart check on every Dart file as it is written, and the name and reference checks before a turn ends.
-- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, and merging a pull request, before the command runs.
+- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, merging a pull request, and making or pushing a tag, before the command runs. Another (`.claude/hooks/pre_edit.py`) blocks edits to `design/`, `docs/plan/`, `docs/spec/`, env files, committed migrations and a committed sprint plan.
 - `python3 scripts/selftest.py` proves each check fails when its rule is broken.
 
 ## Never

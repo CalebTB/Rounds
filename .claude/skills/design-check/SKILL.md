@@ -8,8 +8,8 @@ background: false
 
 Review this against its sources: $ARGUMENTS
 
-If nothing was named, review every screen changed since the last commit on the main branch.
+If nothing was named, review every screen this branch changed since it left `dev` (`git diff --name-only origin/dev...HEAD`).
 
-Find each screen's board in `design/INDEX.md` and compare the code with the board, its state boards, its build notes, its motion boards and the sprint's entry, as your instructions set out. Run `python3 scripts/check_all.py` and `flutter analyze`.
+Find each screen's board in `design/INDEX.md` and compare the code with the board, its state boards, its build notes, its motion boards and the sprint's plan (and the part it belongs to), as your instructions set out. Run `python3 scripts/check_all.py` and `flutter analyze`.
 
 Report must fix, should fix, and fine as is, with file and line and the source each must-fix breaks.
