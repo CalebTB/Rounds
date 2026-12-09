@@ -111,12 +111,16 @@ class _OneOffSelectorRowState extends ConsumerState<OneOffSelectorRow> {
                         children: [
                           Text(
                             oneOff.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.bodyStrong.copyWith(
                               color: c.text,
                             ),
                           ),
                           Text(
                             line,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.footnote.copyWith(
                               color: c.textMuted,
                             ),

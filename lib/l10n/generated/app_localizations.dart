@@ -7853,6 +7853,12 @@ abstract class AppLocalizations {
   /// **'Create and share the link'**
   String get eventFormCreateAndShare;
 
+  /// Toast, with Retry, when Create and share the link couldn't read the one-off's link or open the share sheet (Sprint 17).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open sharing. Your link is on the Guests tab.'**
+  String get oneOffShareFailed;
+
   /// The text the share sheet opens with after a one-off is made. No board words it. Sprint 17.
   ///
   /// In en, this message translates to:

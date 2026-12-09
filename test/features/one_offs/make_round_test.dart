@@ -9,8 +9,11 @@ import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/links/invite_links.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/crew/invite_code_text.dart';
+import 'package:rounds/features/event/past_event_page.dart';
+import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/one_offs/event_person.dart';
+import 'package:rounds/features/one_offs/one_off.dart';
 
 import '../../support/app_harness.dart';
 import 'one_off_world.dart';
@@ -85,18 +88,53 @@ void main() {
     expect(find.text(strings.pastEventDoItAgain), findsNothing);
   });
 
-  testWidgets('its guests get Do it again, not Make it a round', (
+  testWidgets('its guests get neither Make it a round nor Do it again', (
     tester,
   ) async {
     final world = OneOffWorld();
+    final quiz = world.events.addEvent(
+      groupId: null,
+      creatorId: jordan.id,
+      title: 'Pub quiz',
+      start: StartsAt(testToday.subtract(const Duration(days: 3))),
+    );
+    world.events.oneOffGuests[quiz] = {sam.id};
     world.oneOffs.oneOffs[sam.id] = [
-      ...world.oneOffs.oneOffs[sam.id]!.where(
-        (one) => one.eventId != world.gameNight,
+      ...world.oneOffs.oneOffs[sam.id]!,
+      OneOff(
+        eventId: quiz,
+        title: 'Pub quiz',
+        startsAt: testToday.subtract(const Duration(days: 3)).toUtc(),
+        endsAt: testToday.subtract(const Duration(days: 2)).toUtc(),
+        timeZone: 'UTC',
+        muted: false,
+        isHost: false,
+        hostName: 'Jordan',
       ),
     ];
-    world.lastGroup.oneOffs[sam.id] = world.housewarming;
+    world.oneOffs.people[quiz] = [
+      EventPerson(
+        kind: EventPersonKind.member,
+        userId: jordan.id,
+        displayName: 'Jordan',
+        isHost: true,
+        answer: RsvpResponse.going,
+      ),
+      EventPerson(
+        kind: EventPersonKind.guest,
+        userId: sam.id,
+        guestId: 'guest-sam',
+        displayName: 'Sam',
+        isHost: false,
+        answer: RsvpResponse.going,
+      ),
+    ];
+    world.lastGroup.oneOffs[sam.id] = quiz;
     await world.pump(tester);
+    expect(find.text('Pub quiz'), findsWidgets);
+    expect(find.byType(PastEventPage), findsOneWidget);
     expect(find.text(strings.pastEventMakeRound), findsNothing);
+    expect(find.text(strings.pastEventDoItAgain), findsNothing);
   });
 
   testWidgets('the sheet offers a group with those who came, and no '

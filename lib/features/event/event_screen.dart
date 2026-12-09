@@ -262,6 +262,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
                           ),
                         )
                       : null,
+                  // Its guests don't repeat a one-off (Sprint 17).
+                  doItAgain: oneOffId != eventId,
                   line: strings.pastEventLine(
                     view.event,
                     zone,

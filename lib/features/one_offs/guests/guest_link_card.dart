@@ -21,7 +21,7 @@ import 'new_link_line.dart';
 /// wait; when it can't be read the line says so and Copy becomes Try
 /// again. Offline, Share and a new link are off; Copy still works on the
 /// link already shown.
-class GuestLinkCard extends ConsumerWidget {
+class GuestLinkCard extends ConsumerStatefulWidget {
   const GuestLinkCard({
     super.key,
     required this.eventId,
@@ -45,24 +45,34 @@ class GuestLinkCard extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GuestLinkCard> createState() => _GuestLinkCardState();
+}
+
+class _GuestLinkCardState extends ConsumerState<GuestLinkCard> {
+  /// Share the link's button: where the iPad's share sheet points from.
+  final _shareKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    final eventId = widget.eventId;
+    final title = widget.title;
+    final online = widget.online;
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final link = ref.watch(eventLinkProvider(eventId));
     final code = link.value;
     final failed = link.hasError && !link.hasValue;
     final actions = GuestLinkActions(context, eventId: eventId);
-    final shareKey = GlobalKey();
 
     Rect? origin() {
-      final box = shareKey.currentContext?.findRenderObject();
+      final box = _shareKey.currentContext?.findRenderObject();
       if (box is! RenderBox || !box.hasSize) return null;
       return box.localToGlobal(Offset.zero) & box.size;
     }
 
     final Widget value = code != null
         ? Text(
-            shown(code),
+            GuestLinkCard.shown(code),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.bodyStrong.copyWith(color: c.text),
@@ -114,7 +124,7 @@ class GuestLinkCard extends ConsumerWidget {
             ],
           ),
           KeyedSubtree(
-            key: shareKey,
+            key: _shareKey,
             child: AppButton(
               label: strings.guestLinkShare,
               size: AppButtonSize.medium,

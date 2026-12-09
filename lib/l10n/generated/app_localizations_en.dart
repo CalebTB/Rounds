@@ -5492,6 +5492,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventFormCreateAndShare => 'Create and share the link';
 
   @override
+  String get oneOffShareFailed =>
+      'Couldn’t open sharing. Your link is on the Guests tab.';
+
+  @override
   String oneOffShareMessage(String title, String link) {
     return 'You’re invited to $title. Answer here: $link';
   }

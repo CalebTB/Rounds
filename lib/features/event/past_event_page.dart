@@ -32,7 +32,8 @@ import 'who_came_card.dart';
 /// do when a card grows into it (Motion 14, `RiseIn`).
 ///
 /// A finished one-off's host gets Make it a round in place of Do it again
-/// (V2OneOffOver, Sprint 17): [onMakeRound] opens its sheet.
+/// (V2OneOffOver, Sprint 17): [onMakeRound] opens its sheet. Its guests
+/// get neither ([doItAgain] false): the event isn't theirs to repeat.
 class PastEventPage extends StatelessWidget {
   const PastEventPage({
     super.key,
@@ -41,6 +42,7 @@ class PastEventPage extends StatelessWidget {
     this.opening = false,
     this.riseAfter = Duration.zero,
     this.onMakeRound,
+    this.doItAgain = true,
   });
 
   final EventView view;
@@ -53,6 +55,10 @@ class PastEventPage extends StatelessWidget {
   /// Opens Make it a round, for a finished one-off's host; null for
   /// everyone else, who get Do it again.
   final VoidCallback? onMakeRound;
+
+  /// Whether Do it again shows when there's no [onMakeRound]: false for a
+  /// one-off's guests.
+  final bool doItAgain;
 
   @override
   Widget build(BuildContext context) {
@@ -125,23 +131,24 @@ class PastEventPage extends StatelessWidget {
                       child: WhoCameCard(view: view),
                     ),
                     PastEventCosts(eventId: eventId),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.space4),
-                      child: onMakeRound != null
-                          ? AppButton(
-                              label: strings.pastEventMakeRound,
-                              icon: AppIcons.repeat,
-                              tone: AppButtonTone.secondary,
-                              onPressed: onMakeRound,
-                            )
-                          : AppButton(
-                              label: strings.pastEventDoItAgain,
-                              icon: AppIcons.repeat,
-                              tone: AppButtonTone.secondary,
-                              onPressed: () =>
-                                  openEventAgain(context, view.event),
-                            ),
-                    ),
+                    if (onMakeRound != null || doItAgain)
+                      Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.space4),
+                        child: onMakeRound != null
+                            ? AppButton(
+                                label: strings.pastEventMakeRound,
+                                icon: AppIcons.repeat,
+                                tone: AppButtonTone.secondary,
+                                onPressed: onMakeRound,
+                              )
+                            : AppButton(
+                                label: strings.pastEventDoItAgain,
+                                icon: AppIcons.repeat,
+                                tone: AppButtonTone.secondary,
+                                onPressed: () =>
+                                    openEventAgain(context, view.event),
+                              ),
+                      ),
                   ],
                 ),
               ),

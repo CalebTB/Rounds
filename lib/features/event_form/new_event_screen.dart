@@ -111,17 +111,30 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
   /// Just a guest list made the one-off with [eventId] (Sprint 17): its
   /// link goes out through the phone's own share sheet, then the app
   /// switches into the one-off, on its Event tab, in place of the form.
+  /// When the link didn't go out, a toast there says so, with Retry.
   Future<void> _oneOffMade(String eventId, String title) async {
-    await shareOneOffLink(
-      ref,
+    final strings = AppLocalizations.of(context);
+    final read = ProviderScope.containerOf(context).read;
+    final shared = await shareOneOffLink(
+      read,
       eventId: eventId,
       title: title,
-      strings: AppLocalizations.of(context),
+      strings: strings,
     );
     if (!mounted) return;
     final router = GoRouter.of(context);
     selectOneOff(ref.read, eventId);
     router.go(AppRoutes.oneOffEvent);
+    if (shared) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => sayOneOffLinkNotShared(
+        read,
+        UnderTheForm.toasts(router),
+        eventId: eventId,
+        title: title,
+        strings: strings,
+      ),
+    );
   }
 
   /// The new event's page, in place of the form, on the tab under it. The

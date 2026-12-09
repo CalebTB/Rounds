@@ -3,12 +3,14 @@
 // marked; picking one switches into it, with its own four tabs and no +;
 // the last pick is kept apart from the group, so a launch reopens it; and
 // someone with a one-off and no group lands inside it with the selector.
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/events/new_event_button.dart';
 import 'package:rounds/features/groups/selector/group_selector_menu.dart';
 import 'package:rounds/features/groups/selector/one_off_mark.dart';
 import 'package:rounds/features/groups/selector/one_off_selector_row.dart';
+import 'package:rounds/features/one_offs/one_off.dart';
 
 import '../../support/app_harness.dart';
 import 'one_off_world.dart';
@@ -121,6 +123,44 @@ void main() {
     await world.pump(tester, phone: smallestPhone, textScale: largestTextScale);
     await tester.tap(pill);
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a long name and a long "invited you" line keep to one line '
+      'each on a 320 phone at the largest text', (tester) async {
+    const title = 'Maya and Theo’s housewarming and rooftop dinner party';
+    const host = 'Maximiliana Montgomery-Wellington';
+    final world = OneOffWorld();
+    world.oneOffs.oneOffs[sam.id] = [
+      for (final one in world.oneOffs.oneOffs[sam.id]!)
+        one.eventId == world.housewarming
+            ? OneOff(
+                eventId: one.eventId,
+                title: title,
+                startsAt: one.startsAt,
+                endsAt: one.endsAt,
+                timeZone: one.timeZone,
+                muted: one.muted,
+                isHost: false,
+                hostName: host,
+              )
+            : one,
+    ];
+    await world.pump(tester, phone: smallestPhone, textScale: largestTextScale);
+    await tester.tap(pill);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    for (final text in [
+      title,
+      strings.groupSelectorOneOffInvited('Sat, Dec 5', host),
+    ]) {
+      final shown = inMenu(find.text(text));
+      await tester.ensureVisible(shown);
+      await tester.pumpAndSettle();
+      final paragraph = tester.renderObject<RenderParagraph>(shown);
+      expect(paragraph.maxLines, 1, reason: text);
+      expect(paragraph.didExceedMaxLines, isTrue, reason: text);
+    }
     expect(tester.takeException(), isNull);
   });
 }

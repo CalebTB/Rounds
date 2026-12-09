@@ -6,6 +6,7 @@
 // Repeats, Bring list and Secret Santa stay for every choice.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event_form/whos_it_for_field.dart';
 import 'package:rounds/features/groups/selector/one_off_mark.dart';
@@ -97,6 +98,31 @@ void main() {
       strings.oneOffShareMessage('Sam’s 30th', 'rounds://e/ABCD2345'),
     ]);
     expect(locationOf(tester), AppRoutes.oneOffEvent);
+  });
+
+  testWidgets('when the link doesn\'t go out, the one-off still opens and '
+      'a toast says so, with Retry', (tester) async {
+    final world = FormWorld();
+    world.share.error = Exception('no sheet');
+    await world.pump(tester);
+    await openCreate(tester);
+    await pick(tester, strings.whosItForGuestList);
+    await fillIn(tester);
+    await tapShown(tester, mainButton);
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(AppDurations.durationFast);
+    }
+    expect(locationOf(tester), AppRoutes.oneOffEvent);
+    expect(find.text(strings.oneOffShareFailed), findsOneWidget);
+
+    world.share.error = null;
+    await tester.tap(find.text(strings.toastRetry).hitTestable());
+    await tester.pumpAndSettle();
+    final message = strings.oneOffShareMessage(
+      'Sam’s 30th',
+      'rounds://e/ABCD2345',
+    );
+    expect(world.share.shared, [message, message]);
   });
 
   testWidgets('Cancel asks first once just a guest list is picked', (

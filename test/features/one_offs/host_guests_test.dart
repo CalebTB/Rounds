@@ -5,10 +5,12 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/links/event_links.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/one_offs/event_person.dart';
 import 'package:rounds/features/one_offs/guests/guest_link_card.dart';
@@ -101,6 +103,32 @@ void main() {
         EventLinks.build('ABCD2345').toString(),
       ),
     ]);
+  });
+
+  testWidgets('the card rebuilds with the same Share button, and Share '
+      'points from it', (tester) async {
+    final world = await hosting(tester);
+    Element shareButton() => tester.element(
+      find
+          .ancestor(
+            of: find.text(strings.guestLinkShare),
+            matching: find.byType(KeyedSubtree),
+          )
+          .first,
+    );
+    final before = shareButton();
+    world.online.online = false;
+    await tester.pumpAndSettle();
+    world.online.online = true;
+    await tester.pumpAndSettle();
+    expect(shareButton(), same(before));
+    final button = find.ancestor(
+      of: find.text(strings.guestLinkShare),
+      matching: find.byType(AppButton),
+    );
+    await tester.tap(find.text(strings.guestLinkShare));
+    await tester.pumpAndSettle();
+    expect(world.share.origins, [tester.getRect(button)]);
   });
 
   testWidgets('make a new link asks first, then shows the new link', (

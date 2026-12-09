@@ -8500,6 +8500,10 @@
   "@eventFormCreateAndShare": {
     "description": "New event with Just a guest list: the main button (V2CreateOneOff). Sprint 17."
   },
+  "oneOffShareFailed": "Couldn’t open sharing. Your link is on the Guests tab.",
+  "@oneOffShareFailed": {
+    "description": "Toast, with Retry, when Create and share the link couldn't read the one-off's link or open the share sheet (Sprint 17)."
+  },
   "oneOffShareMessage": "You’re invited to {title}. Answer here: {link}",
   "@oneOffShareMessage": {
     "description": "The text the share sheet opens with after a one-off is made. No board words it. Sprint 17.",
