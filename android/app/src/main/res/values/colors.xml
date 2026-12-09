@@ -6,4 +6,8 @@
          Motions 1 and 2 start on the same plain plum, so the hand-off from
          this screen into the app can't be seen. Plum in both themes. -->
     <color name="launch_plum">#2A1745</color>
+    <!-- The `coral` token, written out because Android draws a push's icon
+         before Flutter starts: the tint of the small icon in the shade.
+         Coral, not plum, as plum can't be seen on a dark shade. -->
+    <color name="notification_coral">#FF6B4A</color>
 </resources>

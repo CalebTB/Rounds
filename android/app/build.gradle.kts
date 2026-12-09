@@ -1,7 +1,23 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// The upload key for Google Play (Sprint 17.5), read from android/key.properties,
+// which is git-ignored, as is the key file it names. Its four lines:
+//   storeFile=/absolute/path/to/rounds-upload.jks
+//   storePassword=...
+//   keyAlias=upload
+//   keyPassword=...
+// With no file, a release build is signed with the debug key and says so, so a
+// fresh clone still builds. Google re-signs what Play gets with its own key
+// (Play App Signing); this one only proves an upload came from Caleb.
+val uploadKeyFile = rootProject.file("key.properties")
+val uploadKey = Properties().apply {
+    if (uploadKeyFile.exists()) uploadKeyFile.inputStream().use { load(it) }
 }
 
 android {
@@ -18,21 +34,40 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // The same id as iPhone's bundle id (Caleb, Dec 2). It never changes
+        // once the app is on Google Play.
         applicationId = "com.calebbyers.rounds"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        // Google Play takes new apps and updates only when they target
+        // Android 16 (API 36) or later, from Aug 31, 2026 (Sprint 17.5).
+        targetSdk = maxOf(flutter.targetSdkVersion, 36)
+        // From pubspec.yaml's version: the name before the +, the code after.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (uploadKeyFile.exists()) {
+            create("upload") {
+                storeFile = file(uploadKey.getProperty("storeFile"))
+                storePassword = uploadKey.getProperty("storePassword")
+                keyAlias = uploadKey.getProperty("keyAlias")
+                keyPassword = uploadKey.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (uploadKeyFile.exists()) {
+                signingConfigs.getByName("upload")
+            } else {
+                logger.warn(
+                    "Rounds: no android/key.properties, so this release build is " +
+                        "signed with the debug key. Google Play won't take it.",
+                )
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
