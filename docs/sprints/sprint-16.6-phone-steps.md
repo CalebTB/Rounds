@@ -1,7 +1,7 @@
 ### Steps on real phones
 
 Sprint 16.6 is Ready for 1.5:
-- the Secret Santa question after Going;
+- the Secret Santa question under the RSVP, the Secret Santa card above Who's coming, and a shorter Who's coming (Caleb's Dec 8 change);
 - coming back to the app after a long time away;
 - the dark pass for groups, circles and the question;
 - the push icon.
@@ -9,7 +9,8 @@ Sprint 16.6 is Ready for 1.5:
 Every step is for the iPhone against the local stack, except step 5, which needs pushes. Nothing in 16.6 changes the database.
 
 The tests already prove what a fake phone can, with no phone:
-- **The question:** who is asked and who isn't, I'm in and Not this year, a failed save, the headline on one line at 320 wide, the largest text, and Reduce Motion. They are in `test/features/event/santa_question_test.dart`.
+- **The question:** asked after Going, Maybe and Can't go and not before; I'm in and Not this year and the check on the pick; who sees the card; the draw; a failed save; an answer after the draw; the headline on one line at 320 wide; the largest text; and Reduce Motion. They are in `test/features/event/santa_question_test.dart`.
+- **The Secret Santa screen without "Are you in?",** and a Secret Santa nudge opening the event page: `test/features/santa/` and `test/core/navigation/push_taps_test.dart`.
 - **Coming back:** after 3 seconds, 10 minutes, 29:59, 30 minutes and 2 hours, an open sheet, and a push tap while away, all on the app clock. They are in `test/core/navigation/long_away_test.dart`.
 - **Contrast:** every new tint and member colour in both themes, in `test/theme/token_contrast_test.dart`.
 
@@ -22,24 +23,23 @@ The steps below prove what only a phone can.
 2. Run the app on the iPhone against the local stack, with the phone and the Mac on the same Wi-Fi.
 3. The cases give The Usuals "Holiday swap", Sam's event 17 days out, with Secret Santa on, no gift limit and nobody answered yet. Before step 1, as Sam, open its Secret Santa and set a $25 limit, so the line shows it.
 
-**1. Going asks the question, with its headline on one line.**
-1. As Jordan, open Holiday swap. (On a re-run, use any test person in The Usuals who hasn't answered its Secret Santa.)
-2. Tap Going. Expect, inside the RSVP card, the question "Join Secret Santa too?" to open just after the tap. Under it: "Going doesn't add you. $25 limit · N in", then I'm in and Not this year side by side.
-3. As it opens, expect the Secret Santa card and "Bringing anyone?" below to fold away in the same beat, so the page moves once, smoothly.
+**1. Any RSVP asks the question, with its headline on one line.**
+1. As Jordan, open Holiday swap. (On a re-run, use any test person in The Usuals who hasn't answered its Secret Santa.) Expect no Secret Santa card and no question yet.
+2. Expect Who's coming to be compact: the faces or counts close under its heading. Tap anywhere on it. Expect the guest list. Go back.
+3. Tap Maybe. Expect "Join Secret Santa?" inside the RSVP card, under the three answers. Under it: "Open to everyone, coming or not. $25 limit · N in", then I'm in and Not this year on one track, nothing picked.
 4. Expect the headline on one line. For the smallest phone, run it on an iPhone SE or the SE simulator at the default text size.
 5. Settings › Accessibility › Display & Text Size › Larger Text, at the largest size. Expect the headline to wrap and nothing to be cut off or overlap. Put the size back.
 
 **2. I'm in, and Not this year.**
-1. From step 1, tap I'm in. Expect the question to fold, then the Secret Santa card to come back saying You're in, with the count one higher. Tap the card. Expect your wish list.
-2. Sign in as another test person who hasn't answered. Open the same event, tap Going, then Not this year. Expect the question to fold, and the card to come back as before with its Not this year chip. Expect the count unchanged.
-3. On that card, tap I'm in. Expect to join with one tap.
+1. From step 1, tap I'm in. Expect a check before I'm in, the question staying, and the Secret Santa card arriving above Who's coming saying You're in, with the count one higher.
+2. Tap the card. Expect who's in so far and your wish list, and no "Are you in?". Go back.
+3. Tap Can't go, then Going. Expect the question to stay, still on I'm in. Expect "Bringing anyone?" with Going only.
+4. Tap Not this year. Expect the check to move and the Secret Santa card to fold away.
 
-**3. Who is never asked.**
-1. As someone who hasn't answered, tap Maybe. Then tap Can't go. Expect no question either time.
-2. Now tap Going. Expect the question. Tap Maybe while it's open. Expect it to fold.
-3. As Jordan, who is in from step 2, tap Can't go, then Going again. Expect no question.
-4. As the person who said Not this year in step 2, do the same. Expect no question.
-5. Settings › Accessibility › Motion › Reduce Motion on. Repeat step 1's Going on a fresh person. Expect the question and the card to crossfade quickly, with no sliding. Turn Reduce Motion off.
+**3. The host, and after the draw.**
+1. As Sam, the host, open Holiday swap before answering anything. Expect the Secret Santa card, saying "Are you in?", above Who's coming.
+2. Settings › Accessibility › Motion › Reduce Motion on. On a fresh person, tap Going. Expect the question to fade in quickly, with no sliding. Turn Reduce Motion off.
+3. Last, since it can't be undone: with at least three in, draw names from the card's screen as Sam. Back on the event page, expect no question, and the card saying names are drawn. As someone who wasn't in, expect no card. Step 6's dark walk of the question needs a fresh reset after this.
 
 **4. Coming back to the app.** Run this on the phone itself. A simulator can't be left long enough.
 1. Open Crew, then open the Climbers circle. Swipe home and come back within a few seconds. Expect Climbers, as it was.

@@ -13,21 +13,20 @@ import 'event_costs_card.dart';
 import 'event_details.dart';
 import 'event_rsvp.dart';
 import 'event_view.dart';
-import 'santa_event_card.dart';
-import 'santa_question_fold.dart';
+import 'santa_event_slot.dart';
 import 'whos_coming_card.dart';
 
 /// The event page's one scroll (MvpEvent): the title in `title-1`, the
-/// details, Who's coming, your RSVP under it, "Bringing anyone?" under
-/// that while you're going, opening and folding as Motion 5 has it
-/// (`Unfold`), then, for an event with its bring list on, the Bring list
-/// card (`BringEventCard`, Sprint 12), and, for an event with Secret Santa
-/// on, its card (MvpSantaEvent), then the Chat card (`EventChatCard`),
+/// details, then, for an event with Secret Santa on, its card
+/// (MvpSantaEvent) once you're in or to the host (`SantaEventSlot`), above
+/// Who's coming so it is seen (Sprint 16.6, decision 9). Then Who's
+/// coming, your RSVP under it, with "Join Secret Santa?" inside it once
+/// you've answered (`SantaQuestion`), "Bringing anyone?" under that while
+/// you're going, opening and folding as Motion 5 has it (`Unfold`), then,
+/// for an event with its bring list on, the Bring list card
+/// (`BringEventCard`, Sprint 12), then the Chat card (`EventChatCard`),
 /// then, while the event has a cost, the Costs card (`EventCostsCard`,
 /// Sprint 10). MvpEvent's order: the RSVP, the Bring list, the Chat.
-/// While the RSVP asks "Join Secret Santa too?" (MvpSantaEventAsk),
-/// "Bringing anyone?" and the Secret Santa card fold away, and come back
-/// once it is answered or closed (`SantaQuestionFold`, Motions 35 to 37).
 ///
 /// A cancelled event (MvpEventCancelled) has its title struck through in
 /// `text-muted`, the banner saying who cancelled it under the details,
@@ -120,7 +119,10 @@ class EventPage extends StatelessWidget {
                       ),
                       // A one-word title wider than the screen shrinks to
                       // fit rather than break (Sprint 1, decision 28).
+                      // Its own node, so a screen reader hears the title as
+                      // the heading and the details apart from it.
                       child: Semantics(
+                        container: true,
                         header: true,
                         child: OneWordFits(
                           view.event.title,
@@ -203,7 +205,15 @@ class EventPage extends StatelessWidget {
             1,
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.space4),
-              child: WhosComingCard(view: view),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (view.event.secretSanta && !cancelled)
+                    SantaEventSlot(eventId: view.event.id),
+                  WhosComingCard(view: view),
+                ],
+              ),
             ),
           ),
         if (!cancelled)
@@ -221,9 +231,8 @@ class EventPage extends StatelessWidget {
                     secretSanta: view.event.secretSanta,
                   ),
                 ),
-                SantaQuestionFold(
-                  eventId: view.event.id,
-                  shown: view.youreGoing,
+                Unfold(
+                  open: view.youreGoing,
                   child: Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.space2),
                     child: BringingAnyone(
@@ -239,14 +248,6 @@ class EventPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.space3),
             child: BringEventCard(eventId: view.event.id),
-          ),
-        if (view.event.secretSanta && !cancelled)
-          SantaQuestionFold(
-            eventId: view.event.id,
-            child: Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.space3),
-              child: SantaEventCard(eventId: view.event.id),
-            ),
           ),
       ],
     );

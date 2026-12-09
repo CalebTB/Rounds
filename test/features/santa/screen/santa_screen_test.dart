@@ -1,7 +1,9 @@
 // The Secret Santa card on the event page (MvpSantaEvent) and the Secret
-// Santa screen in its friend states: before you answer (MvpSanta), signed
+// Santa screen in its friend states: before the draw (MvpSanta), signed
 // up with the wish list (MvpSantaIn, MvpSantaInEdit), drawn (MvpSantaMatch,
-// MvpSantaRevealed) and not in the draw; the host's screen with setup
+// MvpSantaRevealed) and not in the draw; whether you're in is answered on
+// the event page, under the RSVP, since Sprint 16.6 (decision 10;
+// santa_question_test.dart); the host's screen with setup
 // above the same sections; and loading, couldn't load, not found and off.
 // Done-when: "The match hides again every time you leave the screen."
 //
@@ -14,7 +16,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/theme/theme.dart';
-import 'package:rounds/core/widgets/choice/choice_tick_label.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/event_screen.dart';
@@ -25,7 +26,6 @@ import 'package:rounds/features/santa/host/santa_host_setup.dart';
 import 'package:rounds/features/santa/models/santa_answer.dart';
 import 'package:rounds/features/santa/models/wish_list.dart';
 import 'package:rounds/features/santa/screen/santa_screen.dart';
-import 'package:rounds/features/santa/screen/santa_not_in_draw.dart';
 import 'package:rounds/features/santa/screen/santa_skeleton.dart';
 import 'package:rounds/features/santa/screen/santa_whos_in.dart';
 import 'package:rounds/features/santa/screen/santa_wish_screen.dart';
@@ -50,24 +50,16 @@ Finder get noteField =>
 Finder editable(Finder field) =>
     find.descendant(of: field, matching: find.byType(EditableText));
 
-Future<void> pick(WidgetTester tester, String label) async {
-  await tester.tap(
-    find.descendant(
-      of: onSanta(find.byType(AppChoice<SantaAnswer>)),
-      matching: find.text(label),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
-
 void main() {
   group('the card on the event page', () {
-    testWidgets('shows Secret Santa, Are you in? and the summary, and opens '
-        'the screen with back naming the event', (tester) async {
+    testWidgets('once you\'re in, shows Secret Santa, You\'re in and the '
+        'summary, and opens the screen with back naming the event', (
+      tester,
+    ) async {
       final world = SantaWorld(alex)
         ..santa.budgetCents = 3000
         ..answers({
-          for (final p in [sam, jordan, riley, casey, morgan, taylor])
+          for (final p in [sam, jordan, riley, casey, morgan, taylor, alex])
             p: SantaAnswer.joined,
         });
       await world.pump(tester);
@@ -80,13 +72,16 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(of: card, matching: find.text(strings.eventSantaAsk)),
+        find.descendant(
+          of: card,
+          matching: find.text(strings.eventSantaYoureIn),
+        ),
         findsOneWidget,
       );
       expect(
         find.descendant(
           of: card,
-          matching: find.text('\$30 limit · 6 in · names not drawn yet'),
+          matching: find.text('\$30 limit · 7 in · names not drawn yet'),
         ),
         findsOneWidget,
       );
@@ -142,8 +137,8 @@ void main() {
   });
 
   group('before the draw', () {
-    testWidgets('before you answer: the limit and day, the host named, '
-        'nothing picked, and who\'s in so far (MvpSanta)', (tester) async {
+    testWidgets('before you\'re in: the limit and day and who\'s in so far, '
+        'with no Are you in? and no wish list (MvpSanta)', (tester) async {
       final world = SantaWorld(jordan)
         ..santa.budgetCents = 3000
         ..answers({
@@ -158,14 +153,7 @@ void main() {
         onSanta(find.text('\$30 limit · swap on Sat, Dec 19')),
         findsOneWidget,
       );
-      expect(
-        onSanta(find.text(strings.santaAskExplainer('Sam'))),
-        findsOneWidget,
-      );
-      final choice = tester.widget<AppChoice<SantaAnswer>>(
-        onSanta(find.byType(AppChoice<SantaAnswer>)),
-      );
-      expect(choice.picked, isNull);
+      expect(onSanta(find.byType(AppChoice<SantaAnswer>)), findsNothing);
       expect(onSanta(find.text(strings.santaInSoFar(5))), findsOneWidget);
       expect(
         onSanta(find.text('You and Alex haven’t answered.')),
@@ -209,105 +197,36 @@ void main() {
       );
     });
 
-    testWidgets('I\'m in saves and shows your wish list; Not this year hides '
-        'it again', (tester) async {
-      final world = SantaWorld(jordan);
-      await world.pump(tester);
-      await world.open(tester);
+    for (final mine in SantaAnswer.values) {
+      testWidgets('your wish list shows once you\'re in, and not after '
+          '${mine.name}', (tester) async {
+        final world = SantaWorld(jordan)..answers({jordan: mine});
+        await world.pump(tester);
+        await world.open(tester);
+        final shows = mine == SantaAnswer.joined
+            ? findsOneWidget
+            : findsNothing;
+        expect(
+          onSanta(find.text(strings.santaYourWishList.toUpperCase())),
+          shows,
+        );
+        expect(noteField, shows);
+        expect(onSanta(find.text(strings.santaAddLinkTile)), shows);
+      });
+    }
 
-      await pick(tester, strings.santaAnswerIn);
-      expect(world.santa.answers[jordan.id], SantaAnswer.joined);
-      expect(
-        onSanta(find.text(strings.santaYourWishList.toUpperCase())),
-        findsOneWidget,
-      );
-      expect(noteField, findsOneWidget);
-      expect(onSanta(find.text(strings.santaAddLinkTile)), findsOneWidget);
-      expect(onSanta(find.text(strings.santaInSoFar(1))), findsOneWidget);
-
-      await pick(tester, strings.santaAnswerOut);
-      expect(world.santa.answers[jordan.id], SantaAnswer.notThisYear);
-      expect(noteField, findsNothing);
-    });
-
-    testWidgets('your answer has a check before its words (MvpSantaIn)', (
-      tester,
-    ) async {
-      final world = SantaWorld(jordan);
-      await world.pump(tester);
-      await world.open(tester);
-      Finder checkBy(String words) => onSanta(
-        find.descendant(
-          of: find.ancestor(
-            of: find.text(words),
-            matching: find.byType(ChoiceTickLabel),
-          ),
-          matching: find.byType(AppIcon),
-        ),
-      );
-      expect(checkBy(strings.santaAnswerIn), findsNothing);
-      expect(checkBy(strings.santaAnswerOut), findsNothing);
-
-      await pick(tester, strings.santaAnswerIn);
-      expect(checkBy(strings.santaAnswerIn), findsOneWidget);
-      expect(checkBy(strings.santaAnswerOut), findsNothing);
-
-      await pick(tester, strings.santaAnswerOut);
-      expect(checkBy(strings.santaAnswerIn), findsNothing);
-      expect(checkBy(strings.santaAnswerOut), findsOneWidget);
-    });
-
-    testWidgets('an answer that doesn\'t save goes back and says so', (
-      tester,
-    ) async {
-      final world = SantaWorld(jordan);
-      world.santa.answerFailure = const SantaFailure(SantaProblem.unreachable);
-      await world.pump(tester);
-      await world.open(tester);
-      await pick(tester, strings.santaAnswerIn);
-      final choice = tester.widget<AppChoice<SantaAnswer>>(
-        onSanta(find.byType(AppChoice<SantaAnswer>)),
-      );
-      expect(choice.picked, isNull);
-      expect(find.text(strings.santaAnswerFailed), findsOneWidget);
-    });
-
-    testWidgets('an answer that comes after the draw moves on to it, with no '
-        'connection problem', (tester) async {
-      final world = SantaWorld(jordan);
-      await world.pump(tester);
-      await world.open(tester);
-      // The host draws while Jordan is deciding.
-      world.santa.drawnAt = DateTime.utc(2026, 12, 10, 20);
-      await tester.tap(
-        find.descendant(
-          of: onSanta(find.byType(AppChoice<SantaAnswer>)),
-          matching: find.text(strings.santaAnswerIn),
-        ),
-      );
-      // Short of the confirm toast's own time, which a settle would outrun.
-      await tester.pump();
-      await tester.pump(AppDurations.durationBase * 2);
-
-      expect(find.text(strings.santaAnswerFailed), findsNothing);
-      expect(find.text(strings.toastRetry), findsNothing);
-      expect(find.text(strings.santaAnswerJustDrawn), findsOneWidget);
-      expect(onSanta(find.byType(SantaNotInDraw)), findsOneWidget);
-      expect(world.santa.answers, isNot(contains(jordan.id)));
-    });
-
-    testWidgets('the host sees setup, then Are you in? and the wish list, '
-        'and no who\'s in row of the friends\'', (tester) async {
+    testWidgets('the host sees setup, then the wish list, and no who\'s in '
+        'row of the friends\'', (tester) async {
       final world = SantaWorld(sam)..answers({sam: SantaAnswer.joined});
       await world.pump(tester);
       await world.open(tester);
       expect(find.byType(SantaHostSetup), findsOneWidget);
-      expect(onSanta(find.text(strings.santaAskExplainerYou)), findsOneWidget);
+      expect(onSanta(find.byType(AppChoice<SantaAnswer>)), findsNothing);
       expect(find.byType(SantaWhosIn), findsNothing);
       expect(noteField, findsOneWidget);
       final setup = tester.getTopLeft(find.byType(SantaHostSetup));
-      final ask = tester.getTopLeft(onSanta(find.text(strings.santaAskTitle)));
-      expect(setup.dy, lessThan(ask.dy));
+      final wish = tester.getTopLeft(noteField);
+      expect(setup.dy, lessThan(wish.dy));
     });
   });
 
@@ -773,7 +692,7 @@ void main() {
       world.santa.hold!.complete();
       await tester.pumpAndSettle();
       expect(find.byType(SantaSkeleton), findsNothing);
-      expect(onSanta(find.text(strings.santaAskTitle)), findsOneWidget);
+      expect(onSanta(find.byType(SantaWhosIn)), findsOneWidget);
     });
 
     testWidgets('a failed load says so, and Try again loads it', (
@@ -787,7 +706,7 @@ void main() {
       world.santa.loadFailure = null;
       await tester.tap(onSanta(find.text(strings.errorStateTryAgain)));
       await tester.pumpAndSettle();
-      expect(onSanta(find.text(strings.santaAskTitle)), findsOneWidget);
+      expect(onSanta(find.byType(SantaWhosIn)), findsOneWidget);
     });
 
     testWidgets('Secret Santa switched off says so, with the way back', (
@@ -824,7 +743,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text(strings.refreshFailed), findsOneWidget);
-      expect(onSanta(find.text(strings.santaAskTitle)), findsOneWidget);
+      expect(onSanta(find.byType(SantaWhosIn)), findsOneWidget);
     });
   });
 }

@@ -1971,7 +1971,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get eventSantaQuestionTitle => 'Join Secret Santa too?';
+  String get eventSantaQuestionTitle => 'Join Secret Santa?';
 
   @override
   String eventSantaQuestionLine(int limit, int count) {
@@ -1979,12 +1979,12 @@ class AppLocalizationsEn extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String limitString = limitNumberFormat.format(limit);
 
-    return 'Going doesn’t add you. \$$limitString limit · $count in';
+    return 'Open to everyone, coming or not. \$$limitString limit · $count in';
   }
 
   @override
   String eventSantaQuestionLineNoLimit(int count) {
-    return 'Going doesn’t add you. $count in';
+    return 'Open to everyone, coming or not. $count in';
   }
 
   @override
@@ -2041,28 +2041,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get santaAskTitle => 'Are you in?';
-
-  @override
-  String santaAskExplainer(String host) {
-    return '$host draws names once everyone has answered. After that nobody can join or drop out.';
-  }
-
-  @override
-  String get santaAskExplainerYou =>
-      'You draw names once everyone has answered. After that nobody can join or drop out.';
-
-  @override
-  String get santaAskExplainerNoHost =>
-      'Names are drawn once everyone has answered. After that nobody can join or drop out.';
-
-  @override
-  String get santaAnswerIn => 'I’m in';
-
-  @override
-  String get santaAnswerOut => 'Not this year';
 
   @override
   String get santaAnswerFailed =>

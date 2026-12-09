@@ -6,9 +6,9 @@ import '../data/santa_failure.dart';
 import '../models/santa_answer.dart';
 import '../state/santa_answer_controller.dart';
 
-/// Saves [answer] to [eventId]'s Secret Santa, as "Are you in?" on its
-/// screen (`SantaAskCard`) and the question on the event page
-/// (`SantaQuestion`) both do: it shows at once and saves behind. When the
+/// Saves [answer] to [eventId]'s Secret Santa, as "Join Secret Santa?"
+/// under the event page's RSVP (`SantaQuestion`) does: it shows at once
+/// and saves behind. When the
 /// save fails a problem toast says so, with Retry, which sends the same
 /// answer again; when names were drawn meanwhile a toast says that
 /// instead, with no Retry.

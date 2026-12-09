@@ -3,15 +3,12 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../events/rsvp_response.dart';
-import '../santa/models/santa_detail.dart';
 import '../santa/state/santa_answer_controller.dart';
 import 'event_answer_controller.dart';
 import 'santa_question.dart';
-import 'santa_question_controller.dart';
 
 /// Your RSVP (MvpEvent): Going, Maybe and Can't go, with nothing picked
 /// until you answer. A pick shows at once and saves behind it (Sprint 2;
@@ -19,16 +16,15 @@ import 'santa_question_controller.dart';
 /// a problem toast says so, with Retry, which sends the same answer again
 /// (decision 4; ErrorState README, "An action fails (RSVP, pay, send)").
 ///
-/// On an event with [secretSanta] on, a Going tap from anything else asks
-/// "Join Secret Santa too?" inside the same card, under the answers, while
-/// you haven't answered it and names aren't drawn (MvpSantaEventAsk,
-/// `SantaQuestion`, `santaQuestionProvider`). It opens `durationFast`
-/// after Going fills and folds away at once when answered (Motions 35 to
-/// 37). Maybe, Can't go, and an RSVP that didn't save close it. An event
-/// without Secret Santa never reads one.
+/// On an event with [secretSanta] on, once you've answered, whatever the
+/// answer, "Join Secret Santa?" shows inside the same card, under the
+/// answers, until names are drawn (`SantaQuestion`; Sprint 16.6, decision
+/// 8): someone who can't come can still be in the swap. It unfolds under
+/// your first answer as Motion 5 opens "Bringing anyone?", and stays. An
+/// event without Secret Santa never reads one.
 ///
-/// "Bringing anyone?" sits under it while you're going (`BringingAnyone`,
-/// on the event page).
+/// "Bringing anyone?" sits under the card while you're going
+/// (`BringingAnyone`, on the event page).
 class EventRsvp extends ConsumerWidget {
   const EventRsvp({
     super.key,
@@ -51,7 +47,6 @@ class EventRsvp extends ConsumerWidget {
     final santa = secretSanta
         ? ref.watch(shownSantaProvider(eventId)).value
         : null;
-    final asking = secretSanta && ref.watch(santaQuestionProvider(eventId));
     return AppChoice<RsvpResponse>(
       semanticLabel: strings.eventRsvpLabel,
       picked: answer,
@@ -66,34 +61,22 @@ class EventRsvp extends ConsumerWidget {
         ),
         AppChoiceOption(value: RsvpResponse.no, label: strings.eventRsvpCantGo),
       ],
-      below: secretSanta ? _question(asking, santa) : null,
+      below: santa == null
+          ? null
+          : HeldUnfold(
+              open: answer != null && !santa.isDrawn,
+              child: SantaQuestion(detail: santa),
+            ),
       onPicked: (response) {
         // The app's own container, which outlives this page, so a Retry in
         // a toast still left showing works after the page has gone.
         final container = ProviderScope.containerOf(context, listen: false);
-        if (secretSanta) {
-          container
-              .read(santaQuestionProvider(eventId).notifier)
-              .picked(was: answer, now: response, santa: santa);
-        }
         unawaited(
           _answer(container, ToastHost.maybeOf(context), strings, response),
         );
       },
     );
   }
-
-  /// The question, opening `durationPress` and `durationFast` after the
-  /// tap, as Going fills, and folding at once, its height on `easeGlide`
-  /// (Motions 35 to 37), with the words it showed while it folds.
-  Widget _question(bool asking, SantaDetail? santa) => HeldUnfold(
-    open: asking && santa != null,
-    openAfter: AppDurations.durationPress + AppDurations.durationFast,
-    heightCurve: AppEasing.easeGlide,
-    child: santa == null
-        ? const SizedBox.shrink()
-        : SantaQuestion(detail: santa),
-  );
 
   Future<void> _answer(
     ProviderContainer container,
@@ -105,9 +88,6 @@ class EventRsvp extends ConsumerWidget {
         .read(eventAnswerProvider(eventId).notifier)
         .pick(response);
     if (saved) return;
-    if (secretSanta) {
-      container.read(santaQuestionProvider(eventId).notifier).close();
-    }
     toasts?.show(
       AppToastMessage.problem(
         strings.eventRsvpFailed,

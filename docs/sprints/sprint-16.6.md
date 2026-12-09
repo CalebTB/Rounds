@@ -13,28 +13,21 @@ It was built from the 16.6 entry in `docs/sprints/v1.5-entries-draft.md`, becaus
 
 ## What was built
 
-**The Secret Santa question** (`MvpSantaEventAsk`, Motions 35 to 37; `03b1ad6`, `bf87349`)
-- **Where it opens:** tapping Going on an event with Secret Santa opens "Join Secret Santa too?" inside the RSVP card, under the three answers (`AppChoice`'s new `below`). Under the headline is "Going doesn't add you. $25 limit · 4 in", or the count alone with no limit. Then I'm in (coral) and Not this year (secondary), side by side, each half the row.
-- **I'm in** saves joined. The question folds, and the Secret Santa card comes back saying You're in, with the count up by one.
-- **Not this year** saves that answer. The question folds, and the card comes back with its Not this year chip, so joining later is one tap, as before.
-- **Who is never asked:**
-  - anyone picking Maybe or Can't go;
-  - anyone already in, or who said Not this year on that event;
-  - anyone after the names are drawn;
-  - anyone moving from Going to Going.
-  
-  Picking anything but Going closes an open question, and so does an RSVP that doesn't save.
-- **The motion:**
-  - The question opens `durationPress` + `durationFast` after the tap, its height gliding (`easeGlide`). The Secret Santa card and "Bringing anyone?" fold in the same beat (`SantaQuestionFold`), so what is under it moves once.
-  - On an answer, the question folds and the card comes back `durationFast` later.
-  - Reduce Motion gets the fast crossfade.
-- **The save and its toasts** moved into `santa_answer_save.dart`, so the Secret Santa card and the question share them.
+**The Secret Santa question**, as Caleb reshaped it on Dec 8 after walking the first build (decisions 8 to 11)
+- **Where it shows:** on an event with Secret Santa, once you've answered the RSVP, whatever the answer, "Join Secret Santa?" shows inside the RSVP card under the three answers (`AppChoice`'s new `below`). It stays there, changeable, until names are drawn. Someone who can't come can still be in the swap. Before you answer the RSVP, only the three answers show.
+- **What it says:** "Open to everyone, coming or not. $25 limit · 4 in", or the count alone with no limit. Then I'm in and Not this year on the same ticked track as the RSVP (`AppChoice`, with the picked one's check), nothing picked until you answer.
+- **The Secret Santa card** sits above Who's coming (`SantaEventSlot`). It shows once you're in, and always to the host, who sets the limit and draws names on its screen. To anyone else it isn't there. I'm in unfolds it and Not this year folds it away, as Motion 5 opens "Bringing anyone?".
+- **The Secret Santa screen** is for who's in so far, your wish list and the reveal. "Are you in?" came off it (`SantaAskCard` and its six strings are gone), and so did its block in the loading skeleton.
+- **A Secret Santa nudge** now opens the event page, where it is answered, not the Secret Santa screen. Names drawn still opens the screen.
+- **The save and its toasts** are `saveSantaAnswer` (`santa_answer_save.dart`): it shows at once and saves behind; a failed save goes back, with Retry; an answer after the draw says names are drawn.
+- **Who's coming is shorter.** "See all" stood in its own 44-point tap box, which made the heading row taller than its words and pushed the faces down. Now the whole card opens the guest list, as the Secret Santa and Chat cards open, and "See all" is its words alone (`AppSectionCard.onTap`).
 - **Shared parts gained:**
-  - `AppButton.fillsWidth`, a small button as wide as its column;
+  - `AppChoice.below`;
+  - `AppSectionCard.onTap`;
   - `Unfold`'s `openAfter`, `foldAfter` and `heightCurve`, passed through `HeldUnfold`;
-  - `AppChoice.below`.
+  - `AppButton.fillsWidth`, a small button as wide as its column. The first question used it; nothing uses it now (see Known bugs).
 
-**On Dec 8, in the walk-through:** at the largest text, "Not this year" wrapped to three lines and its pill became a ball. Now, once either label wouldn't fit on one line in its half, I'm in and Not this year go one over the other, each the full width, I'm in first. The largest-text test checks it.
+**What the Dec 8 change replaced** (`03b1ad6`, `bf87349`, `7908cf2`): the first build opened "Join Secret Santa too?" only on a Going tap, as `MvpSantaEventAsk` draws it, with coral and lavender pill buttons. It folded away once answered, and the Secret Santa card and "Bringing anyone?" folded while it asked (Motions 35 to 37, `SantaQuestionFold`, `santaQuestionProvider`). The walk-through also found that "Not this year" wrapped into a ball at the largest text; the stacking fix for that went with the buttons. The event title also gained its own screen-reader node, so the title is heard as the heading apart from the details.
 
 **Coming back to the app** (`03b1ad6`)
 - **The rule:** away for less than 30 minutes, the app comes back exactly where you left it, as before. Away for 30 minutes or more, it opens on Home in the same group, with every tab back at its root and any open sheet closed.
@@ -73,50 +66,56 @@ It was built from the 16.6 entry in `docs/sprints/v1.5-entries-draft.md`, becaus
 
 ## Schema changes
 
-None. The question saves the answer Secret Santa already keeps: the same `ss_participants` write (`SantaRepository`) as the card.
+None. The question saves the answer Secret Santa already keeps: the same `ss_participants` write (`SantaRepository`). Joining has never been tied to the RSVP on the server, so Maybe and Can't go join with no change.
 
 ## Decisions made along the way
 
-Each one is Caleb's to keep or change.
+Caleb, Dec 8: the defaults stand. Decisions 1 and 4 went with the first question's buttons and fold, which decision 8 replaced.
 
-1. **The question's words are `label` size.** It uses `AppButton`'s small size, so I'm in and Not this year use `label` where the board draws `callout-strong`. Every small button in the app is drawn that way.
+1. ~~**The question's words are `label` size.**~~ Gone with the pill buttons: the question now uses `AppChoice`'s own words.
 2. **No tick on the picked Going.** The board draws one. `MvpEvent` and Motion 5 don't, and Sprint 3's decision 24 follows them.
 3. **The headline wraps at large text sizes.** At the default size it is one line on the smallest phone, as the Done-when line asks. At the larger sizes it wraps rather than ending in "…", so all of it is read.
-4. **"Bringing anyone?" folds while the question is open**, with the Secret Santa card, so only one thing asks at a time. The Bring list card stays. Both come back once the question is answered.
+4. ~~**"Bringing anyone?" folds while the question is open.**~~ Nothing folds now: the question stays, and "Bringing anyone?" shows with Going as it did before 16.6.
 5. **After 30 minutes away every tab goes back to its root**, not only the one in front. This is the same reset as a cold start or a group switch, so Home's Events and Money are fresh too.
 6. **A push tap or link while away wins** over the 30-minute reset.
 7. **The release notes' What's new** is written for friends, and names Secret Santa's question as one line of the Secret Santa bullet. Caleb's words are welcome before it goes into App Store Connect.
+8. **"Join Secret Santa?" shows under the RSVP once you've answered it, whatever the answer, and stays there until names are drawn** (Caleb, Dec 8). Someone who can't come can still be in the swap, so Maybe and Can't go are asked too. The board (`MvpSantaEventAsk`) asks on Going only and folds once answered. The headline lost its "too", and the line says "Open to everyone, coming or not."
+9. **The Secret Santa card sits above Who's coming, and shows once you're in, or to the host** (Caleb, Dec 8). The boards put it under the Bring list, for everyone. The host always sees it, to set the limit and draw names.
+10. **The Secret Santa screen is for who's in, the wish list and the reveal** (Caleb, Dec 8). "Are you in?" is answered on the event page only, so a Secret Santa nudge opens the event page.
+11. **The whole Who's coming card opens the guest list** (Caleb, Dec 8), so "See all" needs no tap box of its own and the card is shorter.
 
 ## Names added or changed
 
 No tables, server functions, screens or tabs. New Dart names:
 - `LongAway`;
 - `AppConfig.homeAfter`;
-- `SantaQuestion`, `SantaQuestionFold` and `santaQuestionProvider`;
-- `saveSantaAnswer`.
+- `SantaQuestion` and `SantaEventSlot`;
+- `saveSantaAnswer`;
+- `AppSectionCard.onTap`.
 
-New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`.
+Gone, at Caleb's Dec 8 change: `SantaAskCard`; and, from earlier the same day, `SantaQuestionFold` and `santaQuestionProvider`.
+
+New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`. Removed with "Are you in?" on the screen: `santaAskTitle`, `santaAskExplainer`, `santaAskExplainerYou`, `santaAskExplainerNoHost`, `santaAnswerIn` and `santaAnswerOut`.
 
 ## Known bugs and rough edges
 
-- **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone when its words are wider than the row. Seen on the Secret Santa card's "Not this year" chip.
+- **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone when its words are wider than the row. Seen on the Secret Santa card's "Not this year" chip, which only the host who said Not this year now sees.
   - Its text is one line with no wrap (`app_chip.dart`, from Sprint 3). Fixing it changes every chip, so it isn't fixed here.
-  - The largest-text test for the question checks the open question only, and says why.
+- **`AppButton.fillsWidth` is unused** since the question moved to `AppChoice`. It is small and shared, so it stays until `/prune` says otherwise.
+- **The Done-when lines below were written for the first question.** Their checks were rerun against decisions 8 to 11; where a line no longer holds as written, it says so.
 - **The Events list shows the open poll "Cabin weekend"** (no day, "JAN ?") under This week. Seen in passing on the simulator. That is Sprint 7's rule, open polls first and at the head of This week, so it is as built. It reads oddly for a poll whose days are all in January: worth a look later.
 - **The 16.5 phone steps run the seed check after loading the cases,** which fails ("people already exist"). The check loads the cases itself, so run it on a fresh reset before `seed_cases.sh`. The 16.6 steps have the working order.
 - **The 30-minute case** is proven by tests only: a simulator can't be left for 30 minutes. It is phone step 4.
 
 ## Done-when checks
 
-- [x] **Tapping Going on a Secret Santa event shows the question, with its headline on one line on the smallest phone.**
-  - Tests: `santa_question_test.dart`, "Going asks…" and "the question is one line on the smallest phone" (320 wide, default text).
-  - Simulator: seen as Sam, light and dark.
-- [x] **I'm in adds you to the swap and the card says You're in. Not this year doesn't add you, and the card is as it was.**
-  - Tests: the two save tests.
-  - Simulator: I'm in gave You're in, 1 in; Not this year gave the Not this year chip.
-- [x] **Maybe and Can't go never ask. Someone already in isn't asked, and someone who said Not this year isn't asked again on that event.**
-  - Tests: "never asks", "isn't asked", and "nobody is asked once names are drawn".
-  - Simulator: Maybe, then Going after answering, asked nothing.
+- [x] **Tapping Going on a Secret Santa event shows the question, with its headline on one line on the smallest phone.** Now any RSVP shows it (decision 8).
+  - Tests: `santa_question_test.dart`, "Going asks…", "Maybe asks…", "Can't go asks…" and "the question is one line on the smallest phone" (320 wide, default text).
+  - Simulator, Dec 8: Maybe showed it; I'm in brought the card above Who's coming.
+- [x] **I'm in adds you to the swap and the card says You're in. Not this year doesn't add you.** Not this year now takes the card away, unless you're the host (decision 9).
+  - Tests: "I'm in saves joined…" and "Not this year after I'm in…".
+- [x] **Maybe and Can't go never ask. Someone already in isn't asked, and someone who said Not this year isn't asked again on that event.** Replaced by decision 8: everyone who has answered the RSVP sees the question, with their answer ticked, until the draw.
+  - Tests: the three "asks" tests, "your answer has a check…", and "once names are drawn there is no question…".
 - [ ] **Leaving on the Crew tab and coming back after a few seconds or 10 minutes shows Crew as it was. After 30 minutes it opens on Home in the same group.**
   - Tests: `long_away_test.dart`, with 8 tests, on the app clock (3 s, 10 min, 29:59, 30 min, 2 h, sheets, a push tap).
   - Simulator: a few seconds kept Crew.
@@ -130,7 +129,7 @@ New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQue
 
 **Checks, Dec 8:**
 - `check_all` clean, and `flutter analyze` clean.
-- Flutter tests: 5,394 passed and 10 skipped, on the full suite.
+- Flutter tests: 5,394 passed and 10 skipped, on the full suite, before the Dec 8 change. After it: 5,401 passed and 25 skipped. The skips are the local-stack, web-address and time-zone tests, which need their own setup; no skip was added.
 - Database tests: 3,280 passed in 80 files.
 - `scripts/seed_cases.sh --check` passes on a fresh reset.
 - Design check: two must-fixes, the glide and the press + fast wait, both fixed and checked again.
