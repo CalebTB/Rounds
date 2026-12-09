@@ -2,6 +2,8 @@
 
 Dates: start to end. Status: in progress, or done (confirmed by Caleb on DATE).
 
+Plan: `docs/sprints/sprint-N-plan.md`, approved by Caleb on DATE. Parts: each part with its branch, pull request and note.
+
 ## What was built
 
 Screen by screen, with the board each one was built from.
@@ -24,7 +26,7 @@ New tables, server functions, screens or tabs, and any rename. Each one is alrea
 
 ## Done-when checks
 
-Copy the sprint's "Done when" list from `docs/plan/sprint-plan.md` and mark each line passed or not, with how it was checked.
+Copy the "Done when" list from the sprint's plan (or, for a sprint without one, its entry in `docs/plan/sprint-plan.md`) and mark each line passed or not, with how it was checked.
 
 ## Where the next sprint picks up
 

@@ -51,9 +51,9 @@ It is **not** a release when it only changes the website (`web/`, which publishe
 
 ## A sprint, step by step
 
-1. Claude cuts `sprint-<n>/<topic>` from `dev`, builds, pushes, and opens a pull request into `dev` (`--base dev`). A sprint can have several.
+1. The coordinator writes the sprint's plan and you approve it. Each part's thread cuts `sprint-<n>/<topic>` from `dev`, builds, pushes, and opens a pull request into `dev` (`--base dev`). A sprint can have several.
 2. You merge them. CI must be green.
-3. The sprint ends with `/handoff`: `docs/sprints/` gets the sprint's note and `docs/HANDOFF.md` is rewritten. Merged into `dev` like the rest.
+3. The sprint ends with `/sprint <n> close`, which runs `/handoff`: `docs/sprints/` gets the sprint's note and `docs/HANDOFF.md` is rewritten. Merged into `dev` like the rest.
 4. You run the sprint's "Done when" list on real phones and mark it done.
 5. **You tag it:** Actions → "Tag a sprint" → Run workflow → enter the sprint number (`16`, or `15.5`) → Run. Leave "Commit" empty to tag the newest commit on `dev`, or give a commit if later work has already landed.
    - It refuses if the tag exists, the commit isn't on `dev`, or the sprint's note isn't in that commit.
