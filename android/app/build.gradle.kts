@@ -12,7 +12,7 @@ plugins {
 //   storePassword=...
 //   keyAlias=upload
 //   keyPassword=...
-// With no file, a release build is signed with the debug key and says so, so a
+// With no file, a release build is signed with the debug key and Gradle warns, so a
 // fresh clone still builds. Google re-signs what Play gets with its own key
 // (Play App Signing); this one only proves an upload came from Caleb.
 val uploadKeyFile = rootProject.file("key.properties")
@@ -23,8 +23,8 @@ val uploadKey = Properties().apply {
 android {
     namespace = "com.calebbyers.rounds"
     // permission_handler (Sprint 6, Allow notifications) compiles against
-    // Android 17's APIs, one past Flutter 3.50's template. Only the compile
-    // SDK moves: targetSdk and minSdk stay Flutter's.
+    // Android 17's APIs, one past Flutter 3.50's template. The compile SDK
+    // moves for that alone; targetSdk is set below for Google Play.
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
@@ -63,8 +63,8 @@ android {
                 signingConfigs.getByName("upload")
             } else {
                 logger.warn(
-                    "Rounds: no android/key.properties, so this release build is " +
-                        "signed with the debug key. Google Play won't take it.",
+                    "Rounds: no android/key.properties, so release builds are " +
+                        "signed with the debug key. Google Play won't take them.",
                 )
                 signingConfigs.getByName("debug")
             }
