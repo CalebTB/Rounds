@@ -84,6 +84,7 @@ Caleb, Dec 8: the defaults stand. Decisions 1 and 4 went with the first question
 10. **The Secret Santa screen is for who's in, the wish list and the reveal** (Caleb, Dec 8). "Are you in?" is answered on the event page only, so a Secret Santa nudge opens the event page.
 11. **The whole Who's coming card opens the guest list** (Caleb, Dec 8), so "See all" needs no tap box of its own and the card is shorter.
 12. **Picked, I'm in is green and Not this year red** (Caleb, Dec 8): `mint` with `on-mint`, and `danger` with `on-danger`, each at 6:1 or better in both themes. Unpicked, both are plain, and the RSVP's pick stays plum. `AppChoiceOption` gained `pickedFill` and `pickedInk`, and the pill blends between them as it slides.
+13. **A bring list tile's bottom line fades through** (Caleb, Dec 8): the old line is gone in the first 35% of `durationFast` and the new one fades in after it, with your face's pop, so Claim and your face never sit over each other. Motion 20 draws one crossfade; recorded on the simulator, its overlap read as a blur on Claim, Undo and Claim again.
 
 ## Names added or changed
 

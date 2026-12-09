@@ -16,7 +16,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - the sprint note and phone steps.
   - **`sprint-16.6/release-1.5.0`:** the release prep. It has `1.5.0+1`, the 1.5.0 release notes, 1.0.0 folded in, and `docs/RELEASES.md`'s first release. `scripts/release.py check` says "Ready to release v1.5.0 (build 1)."
   - **Done in the sprint:** the dark pass against the boards found no differences, and the contrast test already covers the new tints. The push icon has a likely cause: an old `com.example.rounds` app still on the iPhone.
-  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 12. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`.
+  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 13. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`.
   - **No migration.**
   - **Checks:**
     - every check passed: `check_all`, `flutter analyze`, 5,394 Flutter tests and 3,280 database tests;
@@ -273,6 +273,7 @@ From Sprint 16.6 (Caleb, Dec 8):
 - **The Secret Santa screen** is for who's in, the wish list and the reveal; "Are you in?" is answered on the event page only, and a Secret Santa nudge opens the event page.
 - **The whole Who's coming card** opens the guest list.
 - **Picked, I'm in is green (`mint`) and Not this year red (`danger`).**
+- **A bring list tile's bottom line fades through** rather than crossfading, so Claim and your face never overlap (Motion 20).
 - **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `AppButton.fillsWidth`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
 
 From Sprint 16:
