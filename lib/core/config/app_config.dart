@@ -123,9 +123,9 @@ abstract final class AppConfig {
   static const appleSignInOn = true;
   static const googleSignInOn = false;
 
-  /// The app's version as Settings' last line shows it ("Rounds 1.0"):
+  /// The app's version as Settings' last line shows it ("Rounds 1.5"):
   /// pubspec's version name without its patch when that is 0.
-  static const versionName = '1.0';
+  static const versionName = '1.5';
 
   /// Rounds' web address, such as `https://rounds.app`, with no slash at
   /// the end. Empty until the domain is bought (Sprint 11, decision 1):

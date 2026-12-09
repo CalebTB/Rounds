@@ -124,6 +124,8 @@ Both in the repo's Settings. Nothing here works worse without them, but both are
 
 ## The first release
 
-No tags exist before this system. The first merge into `main` that brings it, the merge of `dev` into `main`, is tagged `v1.0.0` from `pubspec.yaml`'s `1.0.0+1`, with the notes in `docs/releases/v1.0.0.md`. Make that merge the one that carries the build you send to App Review. If 1.0.0 has to change after that, it goes out as 1.0.1.
+No tags exist before this system. The first release is **1.5.0** (Caleb, Dec 7): version 1, Sprint 16's groups, Sprint 16.5's circles and Sprint 16.6's Secret Santa question, shipped together. 1.0.0 never went out on its own; `docs/releases/v1.0.0.md` says so.
+
+The first merge into `main` that brings it, the merge of `dev` into `main`, is tagged `v1.5.0` from `pubspec.yaml`'s `1.5.0+1`, with the notes in `docs/releases/v1.5.0.md`. Make that merge the one that carries the build you send to App Review. If 1.5.0 has to change after that, it goes out as 1.5.1.
 
 Sprints 0 to 15 have no sprint tags. They can be added later with "Tag a sprint" and a commit, one at a time, if you want them.
