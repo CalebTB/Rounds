@@ -796,7 +796,7 @@
    "dark": "design/screens/dark/DarkV2Inbox.dc.html"
   },
   {
-   "title": "Settings tab",
+   "title": "Manage group, with Mute",
    "file": "design/screens/light/V2ManageMute.dc.html",
    "sprint": 16,
    "dark": "design/screens/dark/DarkV2ManageMute.dc.html"
