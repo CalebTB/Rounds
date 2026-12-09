@@ -73,7 +73,7 @@ It is **not** a release when it only changes the website (`web/`, which publishe
 4. **Merge it with "Create a merge commit"**, not squash, so `dev` and `main` share their history.
 5. **GitHub tags it.** The "Release" workflow tags the merge commit `vX.Y.Z` and publishes the release page with your notes and the list of pull requests since the last release.
 6. **Supabase deploys it.** The same merge applies the release's migrations and functions to production. Check that Supabase's check on the merge commit is green before building.
-7. **Build and submit from the tag.** Check out `vX.Y.Z`, build, upload to TestFlight, test, paste "What's new" into App Store Connect and submit. The steps are in `docs/release/app-store-submission.md`; the release notes' "Before submitting" list is the checklist.
+7. **Build and submit from the tag.** Check out `vX.Y.Z`, build, upload to TestFlight, test, paste "What's new" into App Store Connect and submit. The steps are in `docs/app-store/app-store-submission.md`; the release notes' "Before submitting" list is the checklist.
 
 ## A hotfix, step by step
 

@@ -22,7 +22,8 @@ From Sprint 18 (Caleb, Dec 9, 2026), planning and building are separate. Sprint 
 
 | Path | What it is |
 | --- | --- |
-| `docs/HANDOFF.md` | Where the work stands. Rewritten at the end of every sprint |
+| `docs/HANDOFF.md` | Where the work stands and what is next. Rewritten at the end of every sprint |
+| `docs/handoff/` | The rest of the hand-off: open questions, decisions not yet in the plan, and what to carry back to the claude.ai docs |
 | `docs/plan/sprint-plan.md` | What each sprint builds, its tables, motions, "Not yet" and "Done when" |
 | `docs/plan/screen-build-notes.md` | How each screen behaves, set by set |
 | `docs/plan/v2-screen-build-notes.md` | The same for the v2 screens, Sprint 16 on |
@@ -31,6 +32,7 @@ From Sprint 18 (Caleb, Dec 9, 2026), planning and building are separate. Sprint 
 | `docs/sprints/PLAN-TEMPLATE.md` | The shape of a sprint's plan, and how to cut it into parts |
 | `docs/RELEASES.md` | How sprints, releases, hotfixes, version numbers and tags work |
 | `docs/releases/` | One notes file per release |
+| `docs/app-store/` | The store listing, screenshots, privacy answers and the steps to App Review |
 | `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
 | `docs/SOURCES.md` | Where the copies come from, and which doc wins |
 | `design/` | Tokens, the design system, every screen and motion board. Read-only |

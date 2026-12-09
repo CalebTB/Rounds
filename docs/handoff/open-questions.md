@@ -1,0 +1,202 @@
+# Open questions
+
+Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
+
+From Sprint 16.7 (each is in `docs/sprints/sprint-16.7.md`):
+
+- **`NSContactsUsageDescription` stays** (decision 1): iPhone's add-to-calendar screen may reach Contacts for places, and iOS closes an app that does so without the line. Fine?
+- **The Sprint Plan on claude.ai** needs the 16.7 entry, from `docs/sprints/sprint-16.7-entry-draft.md`.
+
+From Sprint 16.6 (each is in `docs/sprints/sprint-16.6.md`):
+
+Caleb took the defaults on decisions 1 to 7 (Dec 8). Still open:
+
+- **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone. It shows on the Secret Santa card's "Not this year" chip, which only a host who said Not this year now sees. Fix the shared chip, which touches every chip, in a later sprint?
+- **The push icon:** is there a second "Rounds" app with Flutter's logo on your iPhone? Phone step 5 deletes it. Every icon in the repo and in the built app is the Rounds mark (checked again Dec 8), so the cause is on the phone.
+- **What's new in the 1.5.0 release notes** (on `sprint-16.6/release-1.5.0`): your words before it goes into App Store Connect?
+- **The open poll "Cabin weekend"** shows under This week on Events, with no day ("JAN ?"), as Sprint 7 built it. Worth changing later?
+
+From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
+
+- **The rough edges** wait, Caleb said on Dec 8. They are:
+  - a new migration to clear the 4 lint warnings;
+  - the 40-character cap on the circle name field;
+  - "Do it again" keeping the circle.
+
+  Which sprint?
+- **The Sprint Plan on claude.ai** needs the 16.5 and 16.6 entries. Until then, both are built from the draft.
+
+From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
+
+- **A one-off's settings** (Mute, Leave) for Sprint 17, now that there is no Settings tab. Manage-group style, from the one-off's own screen?
+- **Two people sharing an avatar colour** within a group is possible with fifteen colours picked from the account id. Is that fine, or should a group nudge clashes apart?
+- **The selected group's profile row and Your groups** share the crew icon. Keep, or give Your groups its own?
+- **`cases_test.sql` in CI:** add a step that resets, loads the cases and runs it?
+- **`/prune`:** the RD003 paths, `CrewRepository.myGroupId`, and the v1 money and poll functions once only v2 calls them.
+- **The phone steps say "local stack only".** Staging now has the migrations but not the cases. Seed the cases on staging too?
+
+From Sprint 15 (each is in `docs/sprints/sprint-15.md`):
+
+- **Decisions 4 to 16** were made while building, each to keep or change. The ones most worth a look:
+  - 11: no 2-second wait before the offline banner, matching every other screen, where the README asks for one;
+  - 13: the banner's saved time drops under "You're offline" when the two don't fit, a change to the shared banner;
+  - 5: a store page that won't open shows a toast with Retry;
+  - 8: the banner shows over live plans too while offline.
+- **Reports:** who reads them and how fast (`docs/app-store/reports.md` proposes Caleb, within 24 hours, with a daily look). Build an email nudge for a new report in a later sprint?
+- **`NSContactsUsageDescription`** is still in `Info.plist` with no feature behind it (Sprint 5's question). Remove it before review?
+- **`ITSAppUsesNonExemptEncryption` = `NO`** in `Info.plist`, so App Store Connect stops asking on every upload. Add it?
+- **The board and the OfflineBanner README disagree** on the banner's padding (`space-2` against `space-3`, decision 12). Which wins?
+- **Secret Santa from year to year** (asked Dec 6): pairs belong to one event and last year's match isn't remembered. Add pairs that copy over from last year, or a one-way "not the same as last year" rule, in a later sprint?
+
+From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
+
+- **Decisions 5 to 21** were made while building, each to keep or change. Caleb said yes to 22, the feed redirect, on Dec 6. The ones most worth a look:
+  - 5: one open report covers reports of a person only, not of messages;
+  - 6 and 7: what isn't counted (a device re-registering, polls, the repeats job, retries);
+  - 8: `join_group` with no address header skips the count per address;
+  - 12: the Turnstile page at `WEB_BASE`, so the widget lists `roundsapp.net` and not `localhost`;
+  - 15: with more than 100 unread, the New line sits at the top of the first page;
+  - 19: Android's `allowBackup` is off, which also stops backing up the theme choice;
+  - 21: the plan test now checks that an index is used, not which one.
+- **The access audit's two nits:** revoke `service_role`'s rights on `rate_counts`, and its execute on `check_rate_on_insert` and `photo_folder_has_room`, in a later migration, or leave them?
+- **A delete inside an older chat page** already loaded shows only after the chat is reopened. Fine for now?
+- **The longer invite code.** The review asked for 8 characters instead of 6. It waits for the Join board to be redrawn with 8 boxes; Invite to group and the invite page show the code too. Since this sprint, wrong codes are limited per address as well as per account (10 an hour each), so it's less urgent. Redraw the boards, then build it in Sprint 15 or later?
+- **Passwords:** on live only Apple's reviewer account has one; the test people have one on the local stack only. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. Live has no test people (checked Dec 9).
+
+From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
+
+- **The launch's decisions 17 to 21:** one circle opening for both motions; Home's cascade keeping Motion 23's order (the board's tab bar comes two staggers earlier); the steady spin with no curve token; `easeSettle` for the boards' ease-out; the minute on the app clock.
+- **Motion 2's board is retired** (Caleb, Dec 6): it is off the canvas, and its file and its rows in `design/INDEX.md` are gone.
+
+- **Decisions 1 to 8** were made while building, each to keep or change. The ones most worth a look:
+  - 2: the switch shows at once, with no cross-fade;
+  - 3: the Android navigation bar see-through, its buttons following the theme;
+  - 7: `SystemBars.onBg` replaced by `onLight` and `onDark` without asking first.
+- **Your profile's Settings row** still says "Notifications, calendar feed, account". Add "appearance"?
+- **The text field's cursor and focus ring** are `plum`, as the board draws them. In dark that is about 3.1 to 1 on `surface`, the faintest edge in the app. Keep it, or ask for a brighter ring in dark?
+- **`web/terms/` and `web/delete-account/`** have no dark styles. The plan names only the invite page. Add them?
+- **"Make a new link" is underlined** where `MvpCrewInvite` draws no underline (from Sprint 13). Keep it?
+- **Home's half of Motion 2 and Welcome's buttons rising one by one** stayed out, since Sprint 14 adds no motions. Put them in Sprint 15, or leave them?
+
+From Sprint 13 (each is in `docs/sprints/sprint-13.md`):
+
+- **Decisions 7 to 10 and 17 to 22** were made while building, each to keep or change. The ones most worth a look:
+  - 7: Copy invite link in an event menu copies the group's link;
+  - 9: the overall cap of 200 wrong lookups an hour can close every preview;
+  - 18: Enter a code hidden for someone already in a group;
+  - 21: Motion 1 at about 2.9 s against the board's 3.3 s.
+- **`invite_preview`'s unused photo paths:** drop them? That means changing the committed migration before it goes to live, or adding a second one.
+- **Renames for `/change-name`:** the "new code" names behind Make a new link, `signInSendCode` holding "Send link", and `PendingInviteStore` serving the seen invite too.
+- **Two older local-stack failures** (`cold_start` since Sprint 6, `live_answers`), and local-stack files breaking each other when run together. Fix in the next sprint?
+- **Home's half of Motion 2 and Welcome's buttons rising one by one:** moved to Sprint 14's questions.
+
+From Sprint 12 (each is in `docs/sprints/sprint-12.md`):
+
+- **Decisions 9 to 33** were made while building, each to keep or change. The ones most worth a look: 28 (your face opens in as a circle, not the board's scale, so the initial never changes size), 21 and 22 (the label as typed in "You're bringing …", and the foot saying "something else" instead of naming an open thing), 17 (the card's bottom padding `space4`, the board's `space3`), 12 (claims freed when someone leaves, the things they added kept) and 15 (the push and bell words, no board).
+- **The host board's order** (claimed first, `MvpBringHost` and `MvpEvent`) is treated as a drawing slip (decisions 1 and 16). The boards could be redrawn to match.
+- **`/prune` candidate from Sprint 12:** the ×, a copy of `AppLinkTile`'s private badge (decision 19). Make one shared badge?
+- **Deno in CI:** `send-push` gained `slot_removed`, and its tests still never run.
+
+From Sprint 11 (each is in `docs/sprints/sprint-11.md`):
+
+- **A group's only member can't delete their account.** `delete_account` refuses any owner, an owner can't leave, and there's nobody to transfer to. Apple wants deletion possible from inside the app. One way: when the owner is the group's only member, deleting the account deletes the group too. Which?
+- **Decisions 10 to 37** were made while building, each to keep or change. The ones most worth a look: 25 (Delete account stops before anything is removed if the photo can't be deleted), 33 ("Make a new link" inline, its tap area the words alone), 24 (the owner's sheet words, no board), 11 (what the feed holds: no open polls, the last 90 days, a timed event two hours long).
+- **The `web/` drafts** need Caleb's read, the help address and a date before they're hosted.
+- **The other ask-first sheets** (member, manage, chat, cancel) could move onto `showAppConfirmSheet` (decision 29), which settles Sprint 9's "one shared ask-first sheet?" for the new ones only.
+- **`/prune` candidates from Sprint 11:** removed in Sprint 14.
+- **Deno in CI:** `ics` adds 34 tests that never run here or in CI.
+
+Settled by Sprint 11: Sprint 10's "no way to add pay links after Not now" (Edit profile has them), Sprint 6's "Not now is final until Settings" (Turn on asks the phone if it was never asked, decision 9), and Sprint 4's "real accounts can't sign out" (Settings has Sign out).
+
+From Sprint 10 (each is in `docs/sprints/sprint-10.md`):
+
+- **Decisions 11 to 53** were made while building, each to keep or change.
+- **The push words** (decision 16) were written by the build: "Jordan paid you back", "You owe Jordan $18. Pay them back when you can." and the new-cost line.
+- **The bell's nudge row** drops `MvpInbox`'s "for Cabin weekend": a nudge covers every event between two people. Keep it short, or name the events?
+- **Cost and pay-link rows wrap** on Settle up and the pay links card, against the ListRow README's one line and "…" (decision 39). Fine, or cap the note and event line?
+- **Home's Balances shows at most three rows** (decision 41). The boards draw two.
+- **The pay links sheet asks once per person per phone** (decision 27). Since Sprint 11, Edit profile adds links any time.
+- **The Events tab's Past list money line** (`MvpEventsPast`: "You owe $18", "all settled") isn't in the entry, so it isn't built. Add it?
+- **The host's More menu scrolls** at the largest text on the smallest phone, with four tiles. Fine?
+- **Shared names:** the offline banner's cap reuses `chatNoticesMaxShare`, and someone who left reads `santaSomeoneWhoLeft`. Rename them to general names (`/change-name`)?
+- **`/prune` candidates from Sprint 10:** removed in Sprint 14.
+- **Deno in CI** matters more again: `send-push` changed twice this sprint and has never run.
+
+From Sprint 9 (each is in `docs/sprints/sprint-9.md`):
+
+- **Motion 9's rising rows on a tab switch:** no tab switch has them, because the TabBar README says "Nothing slides". Which wins?
+- **Keeping chats on the phone** (the offline fix): fine as built, with the last 200 messages per chat?
+- **Decisions 6 to 28** were made while building, each to keep or change.
+- **A muted chat still gets its bell row** (decision 8). Should mute also leave the bell alone?
+- **The grey lines' words** (decision 12). Only "moved the time" has a board. The build adds the day ("Sat, Nov 28 at 5 PM") and words the other changes itself.
+- **A cancelled event's chat** has no message box and no notice (decision 15). Does it need a board?
+- **The push is cut to 200 characters** (decision 7). Is that the right length?
+- **Reports have no "remove message" action** in the app (decision 10 and the note's "left out"). Is the dashboard enough?
+- **One shared ask-first sheet?** The chat's sheet is the third copy of the shape, after cancel and the member sheets (decision 28).
+- **Deno in CI** (Sprint 6's question) is more pressing now: Sprint 9's `send-push` changes have never run.
+
+From Sprint 8 (each is in `docs/sprints/sprint-8.md`):
+
+- **Decisions 6 to 13, 15 to 17 and 20 to 26** were made while building, each to keep or change. Caleb answered 5, 14, 18 and 19 on Dec 1 (the note's "Answered by Caleb").
+
+From Sprint 7 (each is in `docs/sprints/sprint-7.md`):
+
+- **Decisions 6 to 29** were made while building, each to keep or change.
+- **The cancel sheet on a poll** says "Everyone who was invited will be told", but only those who voted are told (decision 9). It joins Sprint 6's question on the same sheet, below.
+- **`refuse_answer_after_cancel`** now also refuses an answer to a poll. Rename it (`/change-name`)?
+- **The bell's coral button** goes to the first waiting row, whatever its kind; `MvpInbox` draws Vote as fill under a coral Reply. Keep "one coral per screen", or Reply coral and Vote always fill?
+- **A cancelled poll is in no list** (decision 11): it has no day, so it is neither upcoming nor past, and opens only from the bell. Fine?
+- **Votes aren't live** (decision 12). Add `date_poll_votes` to Realtime, as `rsvps` is?
+
+From Sprint 6 (each is in `docs/sprints/sprint-6.md`):
+
+- **Who a cancel tells.** The cancel sheet says "Everyone who was invited will be told" (`MvpEditCancel`), but the server tells only those who replied, as the spec and `MvpEventCancelled` have it (decision 8). Change the sheet's words, or tell everyone?
+- **The next event of a repeat** pushes "invited you" every time it is made (decision 7). Too many for a weekly event?
+- **Push times are always 12-hour** (decision 12). Should `device_tokens` also record the phone's 24-hour setting?
+- **Not now is final** until Settings' banner in Sprint 11 (decision 14). Is that the "ask again later" the build notes mean?
+- **The in-app banner's corner** is `radius-md` (the token's "banners") where Motion 9 draws 22, nearer `radius-lg` (decision 18).
+- **Deno in CI:** the 59 `send-push` tests never run under Deno. Add a `setup-deno` step to CI?
+
+From Sprint 5 (each is in `docs/sprints/sprint-5.md`):
+
+- **Decisions 12 to 31** were made while building, each to keep or change.
+- **The tappable answer chip** against the Chip README (decision 25).
+- **`NSContactsUsageDescription`**, which the calendar plugin never uses (decision 30).
+- **A cancelled event can't be edited,** so its series can't be ended from it. Is that fine?
+- **"I'm in" and wish lists still work on a cancelled event's Secret Santa.** Should they be refused too?
+
+From Sprint 4 (each is in `docs/sprints/sprint-4.md`):
+
+- **The new words** have no board, since the screens and the email say "code" until Sprint 13's link. Are they fine as written? The note's "Waiting on Caleb" lists them.
+- **Sign in again** on "You've been signed out" goes to Welcome, but the board links Log in. Which one? (decision 23)
+- **A wrong code in the resend minute** shows a disabled "Try again in 0:24" where `MvpCodeWrong` draws a live "Send a new code". Is that right? (decision 20)
+- **The guess limit is per account,** and making accounts takes only an email. Is that enough with Supabase's own rate limits? (decision 16)
+- **Real accounts can't sign out** in the friends' build until Sprint 11 (decision 18). Is that fine for December?
+
+From Sprint 3 (each is in `docs/sprints/sprint-3.md`):
+
+- **Motion 24's ring** pulses in half-turn beats (`easeGlide`) where the board turns steadily on a linear curve, which has no token. Add a linear token, or keep the beats? (decision 21)
+- **The RSVP's tick:** `MvpSantaEvent` draws the event page's RSVP with a tick on the picked answer; `MvpEvent` and `MvpEventMenu` don't. The build follows the two without (decision 24).
+- **A friend who leaves after the draw** can no longer read whom they buy for (decision 13). Should they?
+- **The draw isn't uniform:** every allowed match comes up, not each equally often. Does that matter?
+- **Copy with no board** (decision 27): the errors, "None", "Nobody's in yet", "Someone who left" and the rest. Fine as written?
+
+From Sprint 2 (each is in `docs/sprints/sprint-2.md`):
+
+- **A lapsed session:** settled in Sprint 4. The router shows "You've been signed out" (decisions 6 and 17 there).
+- **A problem toast always has Retry.** Edit's "Only the person who made this event can edit it." has one that just reloads. A toast without Retry needs the Toast component and its README to change: worth it?
+- **Sprint 1's `.maybeSingle()` reads:** fixed in Sprint 4 (decision 12).
+
+Sprint 1's "Waiting on Caleb" list was settled as decisions 19 to 30 in `docs/sprints/sprint-1.md`. Decisions 28 to 30 also settle three of Sprint 0's questions: the 3.1x size tests, the pinned large titles on Events and Crew, and the waits named in `timing.dart`.
+
+From Sprint 1:
+
+- **The EmptyState README and `MvpCrewSolo` disagree** on the just-you empty state's spacing: `space-8` above and below, against no space above and `space-6` below. The build follows the board. Should the README win?
+- **Crew's small Invite draws a 16 pt plus on the boards;** the app uses `icon-sm` (18), so it is 2 pt wider. Should the small button's icon be `icon-sm`, or does it need a token of its own?
+- **Six Sprint 1 files were folded into shared components** without asking first (none was ever on `main`). The sprint note lists each one and where its job went. Caleb: fine as is?
+
+Carried from Sprint 0:
+
+- **Picture-size tokens** for the empty-state picture (96) and the error picture (120×80). Until they reach `tokens.json`, both use `avatarLg` (64).
+- **The sheet's grabber is 36×4** (the boards draw 36×5, which isn't a token), and its 44 pt close button makes the header 44 tall where the boards draw 36.
+- **`/prune` candidates:** settled in Sprint 14. The `.gitkeep` files and the placeholder lines are removed. Every icon is used except the mail icon, which went too. `AppButton.disabledKeepsTone` is used again.
