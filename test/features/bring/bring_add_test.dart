@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/config/bring_limits.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/bring/data/bring_failure.dart';
 import 'package:rounds/features/bring/screen/bring_empty.dart';
@@ -45,16 +46,15 @@ void main() {
         onBring(find.text(strings.bringEmptyFoot)),
       );
       expect(foot.textAlign, TextAlign.center);
-      // The empty state sits above the Add tile, the foot under it.
+      // The empty state and its line sit above the Add tile, which is
+      // pinned at the bottom of the screen, above the tabs.
       final tile = tester.getRect(addTile());
       expect(
-        tester.getRect(onBring(find.text(strings.bringEmptyTitle))).bottom,
+        tester.getRect(onBring(find.text(strings.bringEmptyFoot))).bottom,
         lessThan(tile.top),
       );
-      expect(
-        tester.getRect(onBring(find.text(strings.bringEmptyFoot))).top,
-        greaterThan(tile.bottom),
-      );
+      final tabs = tester.getRect(find.byType(AppTabBar));
+      expect(tabs.top - tile.bottom, AppSpacing.space4);
 
       // The tile opens the field; losing focus empty closes it again.
       await tester.tap(addTile());

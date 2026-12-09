@@ -110,6 +110,26 @@ void main() {
     expect(tall(tester), row * 2);
   });
 
+  testWidgets('at the end of a long list, it follows a new thing down; '
+      'scrolled up, it stays put', (tester) async {
+    final names = [for (var i = 0; i < 20; i++) 'Thing $i'];
+    await show(tester, names);
+    final at = tester.state<ScrollableState>(find.byType(Scrollable)).position;
+    at.jumpTo(at.maxScrollExtent);
+    await tester.pump();
+
+    await show(tester, [...names, 'Pie']);
+    await tester.pumpAndSettle();
+    expect(at.pixels, at.maxScrollExtent);
+    expect(find.text('Pie'), findsOneWidget);
+
+    at.jumpTo(0);
+    await tester.pump();
+    await show(tester, [...names, 'Pie', 'Ice']);
+    await tester.pumpAndSettle();
+    expect(at.pixels, 0);
+  });
+
   testWidgets('with Reduce Motion a new thing is there at once and fades in', (
     tester,
   ) async {

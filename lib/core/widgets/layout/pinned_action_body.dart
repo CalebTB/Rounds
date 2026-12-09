@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
+import '../motion/reduce_motion.dart';
 import '../toast/toast_host.dart';
 import 'measured_height.dart';
 
@@ -19,9 +20,11 @@ import 'measured_height.dart';
 /// (a long label at the largest text on a small phone, or with the
 /// keyboard up), it gives way: it goes after the content, at the bottom
 /// while there is room, and scrolls with it, so the fields keep theirs.
+/// When it gives way while you are typing in it, it scrolls into view.
 ///
 /// A form outside the setup steps passes its own board's [margin] and
-/// [actionGap]: MvpCreate's are `space-4` and `space-3`.
+/// [actionGap]: MvpCreate's are `space-4` and `space-3`. The bring list
+/// pins its Add tile with it, with no [contentTop].
 class PinnedActionBody extends StatefulWidget {
   const PinnedActionBody({
     super.key,
@@ -29,6 +32,7 @@ class PinnedActionBody extends StatefulWidget {
     required this.action,
     this.margin = AppSpacing.space6,
     this.actionGap = AppSpacing.space4,
+    this.contentTop = AppSpacing.space3,
   });
 
   /// What scrolls: a column that doesn't scroll by itself.
@@ -43,6 +47,11 @@ class PinnedActionBody extends StatefulWidget {
 
   /// Between the content and the button's bar.
   final double actionGap;
+
+  /// Above the content, under the top bar. A screen whose content starts
+  /// with its own large title passes 0, so the title sits where its other
+  /// pushed screens put it.
+  final double contentTop;
 
   @override
   State<PinnedActionBody> createState() => _PinnedActionBodyState();
@@ -71,7 +80,40 @@ class _PinnedActionBodyState extends State<PinnedActionBody> {
       final room = _room;
       if (!mounted || bar == null || room == null) return;
       final flows = bar > room * ComponentAmounts.pinnedActionMaxShare;
-      if (flows != _flows) setState(() => _flows = flows);
+      if (flows == _flows) return;
+      setState(() => _flows = flows);
+      if (flows && _focusInBar) _showBarAfterFrame();
+    });
+  }
+
+  /// Whether what has the keyboard's focus is inside the bar, such as the
+  /// bring list's Add field.
+  bool get _focusInBar {
+    final bar = _bar.currentContext;
+    final focused = FocusManager.instance.primaryFocus?.context;
+    if (bar == null || focused == null) return false;
+    var inside = identical(focused, bar);
+    focused.visitAncestorElements((above) {
+      if (identical(above, bar)) inside = true;
+      return !inside;
+    });
+    return inside;
+  }
+
+  /// A bar that gave way while you were typing in it goes after the
+  /// content, past the bottom: this brings it back into view.
+  void _showBarAfterFrame() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final bar = _bar.currentContext;
+      if (!mounted || bar == null) return;
+      Scrollable.ensureVisible(
+        bar,
+        alignment: 1,
+        duration: ReduceMotion.isOn(context)
+            ? Duration.zero
+            : AppDurations.durationBase,
+        curve: AppEasing.easeGlide,
+      );
     });
   }
 
@@ -110,7 +152,7 @@ class _PinnedActionBodyState extends State<PinnedActionBody> {
                 SliverPadding(
                   padding: EdgeInsets.fromLTRB(
                     widget.margin,
-                    AppSpacing.space3,
+                    widget.contentTop,
                     widget.margin,
                     AppSpacing.space6,
                   ),

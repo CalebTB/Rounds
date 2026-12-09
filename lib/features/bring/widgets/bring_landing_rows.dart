@@ -7,10 +7,11 @@ import '../../../core/widgets/widgets.dart';
 /// and leave in place (Motion 15 · Add to a list, which draws a bring
 /// list: "New items grow into place with a mint flash"). A row that
 /// wasn't there grows from nothing to its height on `easeGlide` over
-/// `durationSlow` as it fades in, pushing the rows under it and the Add
-/// tile down, and its ground flashes `mint-tint`, held to 60% and gone by
-/// the end ([BringLanding]). A row that has gone folds away the same way
-/// back over `durationBase`, without the flash.
+/// `durationSlow` as it fades in, pushing the rows under it down, and
+/// its ground flashes `mint-tint`, held to 60% and gone by the end
+/// ([BringLanding]). A row that has gone folds away the same way back
+/// over `durationBase`, without the flash. When the list was at its end,
+/// it follows a landing row down so the row stays in sight.
 ///
 /// Each child needs a key of its own, which says which row it is. On the
 /// first build every row is simply there: only a change moves anything.
@@ -161,7 +162,32 @@ class _LandingState extends State<_Landing>
     _run.duration = _reduce
         ? AppDurations.durationFast
         : AppDurations.durationSlow;
+    _follow();
     _run.forward();
+  }
+
+  /// When the list was at its end as this row came, keeps it at its end
+  /// while the row grows, so a thing you add stays in sight above the Add
+  /// tile. Scrolled up reading, the list stays where it is.
+  void _follow() {
+    final at = Scrollable.maybeOf(context)?.position;
+    if (at == null || !at.hasContentDimensions) return;
+    if (at.pixels < at.maxScrollExtent - AppSizes.rowMin) return;
+    void keep() => WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && at.hasPixels) at.jumpTo(at.maxScrollExtent);
+    });
+    void done(AnimationStatus status) {
+      if (status != AnimationStatus.forward) {
+        _run
+          ..removeListener(keep)
+          ..removeStatusListener(done);
+        keep();
+      }
+    }
+
+    _run
+      ..addListener(keep)
+      ..addStatusListener(done);
   }
 
   void _leave() {

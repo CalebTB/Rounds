@@ -274,8 +274,8 @@ From Sprint 16.6 (Caleb, Dec 8):
 - **Picked, I'm in is green (`mint`) and Not this year red (`danger`).**
 - **A bring list claim rises and pops,** and nothing on the list jumps on a claim (Motion 20; decisions 13 and 14).
 - **The bring list is rows,** each its own rounded card with Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). The old tiles and `AppButton.fillsWidth` were removed through `/prune` (the note's Removed).
-- **An empty bring list starts with Add at the bottom,** and new things grow in under the rest with a mint flash (Motion 15); Add and the field crossfade both ways (decision 16).
-- **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
+- **The bring list's Add is pinned at the bottom, right above the tabs,** from an empty list on; new things grow in under the rest with a mint flash (Motion 15), and Add and the field crossfade both ways (decision 16).
+- **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `PinnedActionBody.contentTop`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
 
 From Sprint 16:
 
