@@ -14,7 +14,11 @@ import 'bring_tile_motion.dart';
 /// friend's face and first name; or your face, "You" and Undo as the
 /// small `surface` button, at either end of the line.
 ///
-/// It is given the tile's width. The words beside the buttons are left to
+/// It is given the tile's width, and is at least as tall as a small
+/// button's tap target (`tap-min`) whichever look it has, its parts
+/// centred in it, so a row of tiles keeps its height when every Claim
+/// turns to "Still open" (Motion 20: "Tiles keep their places when you
+/// claim, so nothing jumps"). The words beside the buttons are left to
 /// the tile's own label for a screen reader; the buttons say themselves.
 /// Claim gives the success haptic and Undo a light one (Motion 20).
 class BringTileLine extends StatelessWidget {
@@ -40,7 +44,7 @@ class BringTileLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    return switch (look) {
+    final Widget line = switch (look) {
       BringTileLook.claimable => Align(
         alignment: AlignmentDirectional.centerStart,
         child: AppButton(
@@ -56,26 +60,34 @@ class BringTileLine extends StatelessWidget {
       BringTileLook.friends => ExcludeSemantics(
         child: _Who(face: face, name: name ?? '', popFace: false),
       ),
-      BringTileLook.yours => Wrap(
-        // At either end of the line while they fit; Undo under your face
-        // once they don't, at the largest text.
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.space2,
-        runSpacing: AppSpacing.space2,
-        children: [
-          ExcludeSemantics(
-            child: _Who(face: face, name: strings.bringYou, popFace: popFace),
-          ),
-          AppButton(
-            label: strings.bringUndo,
-            size: AppButtonSize.small,
-            tone: AppButtonTone.surface,
-            onPressed: _withHaptic(onUndo, HapticFeedback.lightImpact),
-          ),
-        ],
+      // The line's whole width, so Undo can sit at its end.
+      BringTileLook.yours => SizedBox(
+        width: double.infinity,
+        child: Wrap(
+          // At either end of the line while they fit; Undo under your face
+          // once they don't, at the largest text.
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.space2,
+          runSpacing: AppSpacing.space2,
+          children: [
+            ExcludeSemantics(
+              child: _Who(face: face, name: strings.bringYou, popFace: popFace),
+            ),
+            AppButton(
+              label: strings.bringUndo,
+              size: AppButtonSize.small,
+              tone: AppButtonTone.surface,
+              onPressed: _withHaptic(onUndo, HapticFeedback.lightImpact),
+            ),
+          ],
+        ),
       ),
     };
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppSizes.tapMin),
+      child: Align(alignment: AlignmentDirectional.centerStart, child: line),
+    );
   }
 
   static VoidCallback? _withHaptic(
