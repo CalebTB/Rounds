@@ -79,32 +79,88 @@ class SantaQuestion extends StatelessWidget {
                 ),
               ],
             ),
-            Row(
-              spacing: AppSpacing.space2,
-              children: [
-                Expanded(
-                  child: AppButton(
-                    label: strings.eventSantaQuestionIn,
-                    size: AppButtonSize.small,
-                    fillsWidth: true,
-                    tone: AppButtonTone.accent,
-                    onPressed: () => answer(SantaAnswer.joined),
-                  ),
-                ),
-                Expanded(
-                  child: AppButton(
-                    label: strings.eventSantaQuestionOut,
-                    size: AppButtonSize.small,
-                    fillsWidth: true,
-                    tone: AppButtonTone.secondary,
-                    onPressed: () => answer(SantaAnswer.notThisYear),
-                  ),
-                ),
-              ],
+            _Answers(
+              joinLabel: strings.eventSantaQuestionIn,
+              skipLabel: strings.eventSantaQuestionOut,
+              onAnswer: answer,
             ),
           ],
         ),
       ),
     );
+  }
+}
+
+/// I'm in and Not this year: two equal columns `space-2` apart, as the
+/// board draws them, while each label fits on one line in its column.
+/// Once one wouldn't, at the larger text sizes, they go one over the
+/// other, each the full width, I'm in first, the way iPhone stacks a pair
+/// of buttons at the accessibility sizes. A pill never wraps into a ball.
+class _Answers extends StatelessWidget {
+  const _Answers({
+    required this.joinLabel,
+    required this.skipLabel,
+    required this.onAnswer,
+  });
+
+  final String joinLabel;
+  final String skipLabel;
+  final void Function(SantaAnswer) onAnswer;
+
+  @override
+  Widget build(BuildContext context) {
+    final join = AppButton(
+      label: joinLabel,
+      size: AppButtonSize.small,
+      fillsWidth: true,
+      tone: AppButtonTone.accent,
+      onPressed: () => onAnswer(SantaAnswer.joined),
+    );
+    final skip = AppButton(
+      label: skipLabel,
+      size: AppButtonSize.small,
+      fillsWidth: true,
+      tone: AppButtonTone.secondary,
+      onPressed: () => onAnswer(SantaAnswer.notThisYear),
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // A column's room for its label: half the row less the gap, less
+        // the small button's `space-4` each side.
+        final column = (constraints.maxWidth - AppSpacing.space2) / 2;
+        final room = column - AppSpacing.space4 * 2;
+        final side =
+            _fitsOnOneLine(context, joinLabel, room) &&
+            _fitsOnOneLine(context, skipLabel, room);
+        if (!side) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.space2,
+            children: [join, skip],
+          );
+        }
+        return Row(
+          spacing: AppSpacing.space2,
+          children: [
+            Expanded(child: join),
+            Expanded(child: skip),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Whether [label], in the small button's words at the phone's text
+  /// size, fits on one line in [room].
+  static bool _fitsOnOneLine(BuildContext context, String label, double room) {
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: AppTextStyles.label),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final fits = painter.width <= room;
+    painter.dispose();
+    return fits;
   }
 }

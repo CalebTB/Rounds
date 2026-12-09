@@ -34,6 +34,8 @@ It was built from the 16.6 entry in `docs/sprints/v1.5-entries-draft.md`, becaus
   - `Unfold`'s `openAfter`, `foldAfter` and `heightCurve`, passed through `HeldUnfold`;
   - `AppChoice.below`.
 
+**On Dec 8, in the walk-through:** at the largest text, "Not this year" wrapped to three lines and its pill became a ball. Now, once either label wouldn't fit on one line in its half, I'm in and Not this year go one over the other, each the full width, I'm in first. The largest-text test checks it.
+
 **Coming back to the app** (`03b1ad6`)
 - **The rule:** away for less than 30 minutes, the app comes back exactly where you left it, as before. Away for 30 minutes or more, it opens on Home in the same group, with every tab back at its root and any open sheet closed.
 - **The 30 minutes** is `AppConfig.homeAfter`, beside `loadInAfter`.

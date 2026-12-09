@@ -310,6 +310,27 @@ void main() {
           findsOneWidget,
         );
       }
+      // The two answers go one over the other rather than squeeze, so
+      // neither label wraps inside its pill: I'm in first, each the full
+      // width.
+      Finder label(String words) =>
+          find.descendant(of: question, matching: find.text(words));
+      final joinBox = tester.getRect(label(strings.eventSantaQuestionIn));
+      final skipBox = tester.getRect(label(strings.eventSantaQuestionOut));
+      expect(skipBox.top, greaterThanOrEqualTo(joinBox.bottom));
+      for (final words in [
+        strings.eventSantaQuestionIn,
+        strings.eventSantaQuestionOut,
+      ]) {
+        final paragraph = tester.renderObject<RenderParagraph>(label(words));
+        final painter = TextPainter(
+          text: paragraph.text,
+          textDirection: paragraph.textDirection,
+          textScaler: paragraph.textScaler,
+        )..layout(maxWidth: paragraph.size.width);
+        addTearDown(painter.dispose);
+        expect(painter.computeLineMetrics(), hasLength(1), reason: words);
+      }
       // Folding it brings back the Secret Santa card, whose "Not this
       // year" chip overflows at this size: a Sprint 3 bug in the shared
       // chip, in the Sprint 16.6 note's known bugs, not this question's.
