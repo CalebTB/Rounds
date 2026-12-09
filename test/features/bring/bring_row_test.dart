@@ -121,7 +121,12 @@ void main() {
       final claim = tester.getRect(find.byType(AppButton));
       expect(claim.left, greaterThan(label.right));
       expect(claim.center.dy, moreOrLessEquals(label.center.dy, epsilon: 1));
-      expect(claim.height, greaterThanOrEqualTo(AppSizes.buttonMd));
+      // The small button: drawn button-sm tall, still a tap-min target.
+      expect(
+        tester.widget<AppButton>(find.byType(AppButton)).size,
+        AppButtonSize.small,
+      );
+      expect(claim.height, greaterThanOrEqualTo(AppSizes.tapMin));
       expect(rowSize(tester).height, greaterThanOrEqualTo(AppSizes.rowMin));
       await tester.tap(find.text(strings.bringClaim));
       expect(claims, 1);

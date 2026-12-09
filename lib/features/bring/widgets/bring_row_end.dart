@@ -9,10 +9,11 @@ import '../../../l10n/generated/app_localizations.dart';
 import 'bring_tile_look.dart';
 import 'bring_tile_motion.dart';
 
-/// The end of a bring list row, for its [look] (Caleb, Dec 8: rows, with
-/// bigger buttons): Claim as the medium `fill` button; "Still open"; a
-/// friend's face and first name; or your face, "You" and Undo as the
-/// medium `surface` button.
+/// The end of a bring list row, for its [look] (Caleb, Dec 8: rows): Claim
+/// as the small `fill` button; "Still open"; a friend's face and first
+/// name; or your face, "You" and Undo as the small `surface` button. Small
+/// is drawn `button-sm` tall, its tap target still `tap-min` (Caleb, Dec
+/// 8: the medium ones felt too big on the rows).
 ///
 /// It is at least `tap-min` tall whichever look it has, so a row keeps its
 /// height when its Claim turns to "Still open" (Motion 20: "Tiles keep
@@ -46,7 +47,7 @@ class BringRowEnd extends StatelessWidget {
     final Widget end = switch (look) {
       BringTileLook.claimable => AppButton(
         label: strings.bringClaim,
-        size: AppButtonSize.medium,
+        size: AppButtonSize.small,
         tone: AppButtonTone.secondary,
         onPressed: _withHaptic(onClaim, HapticFeedback.successNotification),
       ),
@@ -69,7 +70,7 @@ class BringRowEnd extends StatelessWidget {
           ),
           AppButton(
             label: strings.bringUndo,
-            size: AppButtonSize.medium,
+            size: AppButtonSize.small,
             tone: AppButtonTone.surface,
             onPressed: _withHaptic(onUndo, HapticFeedback.lightImpact),
           ),
