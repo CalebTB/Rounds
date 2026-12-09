@@ -1,6 +1,6 @@
 # Rounds sprint plan
 
-> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 204, copied Dec 7, 2026).
+> Mirror of the claude.ai doc "Rounds Sprint Plan" (revision 205, copied Dec 8, 2026).
 > The doc is the source. Don't edit this file by hand: when the doc changes, replace this file with a fresh copy.
 
 Nov 27, 2026 · Caleb
@@ -812,6 +812,7 @@ Host an event for people outside the group. Guests answer on the web with a name
 - Make it a round, for the host of a finished one-off: a new group with the people who came. Friends who have the app are added, and the others get the group's invite link.
 - The web pages get the same bot defence as sign-in: Turnstile, and limits per network address.
 - Secret Santa on the event page (Caleb, Dec 7): tapping Going on an event with Secret Santa opens one question inside the same card, "Join Secret Santa too?", with I'm in and Not this year. I'm in joins: the question folds away and the Secret Santa card comes back saying You're in, and tapping it opens the wish list. Not this year folds it away and brings the card back as it is today, so joining later is one tap. Maybe and Can't go never ask. Someone already in is never asked, and someone who said Not this year isn't asked again on that event. The board is "Event detail · Going, asked about Secret Santa", with its dark twin.
+- The Crew tab's birthdays become compact tiles (Caleb, Dec 8): still three across, the date as one line of text in place of the date block, the person's small avatar in the corner, and the next birthday on the sunny tint. The boards are the Crew tab in version 1 and v2, light and dark.
 
 **Tables:** two new ones, named when they are built. One holds a guest on one event: name, answer, plus-ones, and their account once they have one. The other holds an event's invite link: its code, who made it, and when it was ended. `events` no longer needs a group.
 
