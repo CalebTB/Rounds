@@ -4216,6 +4216,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageRenameSaving => 'Saving';
 
   @override
+  String crewBirthdayDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
   String crewBirthdayYoursLabel(DateTime date, String countdown) {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
     final String dateString = dateDateFormat.format(date);

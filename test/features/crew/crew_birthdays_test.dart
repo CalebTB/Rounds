@@ -6,8 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_birthday_card.dart';
+import 'package:rounds/features/crew/crew_birthday_ground.dart';
 import 'package:rounds/features/crew/group_mark.dart';
 import 'package:rounds/features/home/home_screen.dart';
 import 'package:rounds/features/member/member_screen.dart';
@@ -60,18 +62,37 @@ List<String> wordsOn(WidgetTester tester, String name) {
   ];
 }
 
-/// The date tile on the card for [name].
-DateTile tileOn(WidgetTester tester, String name) => tester.widget<DateTile>(
-  find.descendant(
-    of: onCrew(
-      find.ancestor(
-        of: find.text(name),
-        matching: find.byType(CrewBirthdayCard),
-      ),
-    ),
-    matching: find.byType(DateTile),
-  ),
-);
+/// The ground of the tile for [name] (MvpCrew's compact tiles, Dec 8).
+BoxDecoration groundOn(WidgetTester tester, String name) =>
+    tester
+            .widget<DecoratedBox>(
+              find
+                  .descendant(
+                    of: onCrew(
+                      find.ancestor(
+                        of: find.text(name),
+                        matching: find.byType(CrewBirthdayGround),
+                      ),
+                    ),
+                    matching: find.byType(DecoratedBox),
+                  )
+                  .first,
+            )
+            .decoration
+        as BoxDecoration;
+
+/// Whether the tile for [name] is the sunny one: `sunny-tint` with no
+/// edge, where the others are `surface` with the `outline` edge.
+bool sunnyOn(WidgetTester tester, String name) {
+  final ground = groundOn(tester, name);
+  if (ground.color == AppColors.light.sunnyTint) {
+    expect(ground.border, isNull);
+    return true;
+  }
+  expect(ground.color, AppColors.light.surface);
+  expect(ground.border, Border.all(color: AppColors.light.outline));
+  return false;
+}
 
 void main() {
   testWidgets('the next three birthdays among everyone, you included, '
@@ -124,9 +145,37 @@ void main() {
     expect(strings.birthdayCountdown(0), 'Today');
     expect(wordsOn(tester, 'Bea'), contains(strings.birthdayCountdown(1)));
     expect(strings.birthdayCountdown(1), 'Tomorrow');
-    expect(tileOn(tester, 'Ari').state, DateTileState.birthday);
-    expect(tileOn(tester, 'Bea').state, DateTileState.answered);
-    expect(tileOn(tester, 'Cam').state, DateTileState.answered);
+    expect(sunnyOn(tester, 'Ari'), isTrue);
+    expect(sunnyOn(tester, 'Bea'), isFalse);
+    expect(sunnyOn(tester, 'Cam'), isFalse);
+
+    // The date line: the month and day, and the face at its end.
+    final ari = onCrew(
+      find.ancestor(
+        of: find.text('Ari'),
+        matching: find.byType(CrewBirthdayCard),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: ari,
+        matching: find.text(strings.crewBirthdayDate(DateTime(2000, 11, 28))),
+      ),
+      findsOneWidget,
+    );
+    final face = tester.widget<AppAvatar>(
+      find.descendant(of: ari, matching: find.byType(AppAvatar)),
+    );
+    expect(face.size, AvatarSize.xs);
+    expect(face.name, 'Ari');
+    expect(
+      tester.getCenter(find.byWidget(face)).dx,
+      greaterThan(
+        tester
+            .getCenter(find.descendant(of: ari, matching: find.text('Ari')))
+            .dx,
+      ),
+    );
   });
 
   testWidgets('two birthdays on the next day are both sunny', (tester) async {
@@ -137,9 +186,9 @@ void main() {
     await pumpApp(tester, auth: world.auth, crew: world.crew);
     await openCrew(tester);
 
-    expect(tileOn(tester, 'Ari').state, DateTileState.birthday);
-    expect(tileOn(tester, 'Bea').state, DateTileState.birthday);
-    expect(tileOn(tester, strings.crewYou).state, DateTileState.answered);
+    expect(sunnyOn(tester, 'Ari'), isTrue);
+    expect(sunnyOn(tester, 'Bea'), isTrue);
+    expect(sunnyOn(tester, strings.crewYou), isFalse);
   });
 
   testWidgets('a Feb 29 birthday falls on Feb 28 in a year without one', (

@@ -5,7 +5,8 @@ Sprint 16.6 is Ready for 1.5:
 - coming back to the app after a long time away;
 - the dark pass for groups, circles and the question;
 - the push icon;
-- the bring list as rows, with Add pinned above the tabs (Caleb's Dec 8 changes, decisions 12 to 16).
+- the bring list as rows, with Add pinned above the tabs (Caleb's Dec 8 changes, decisions 12 to 16);
+- the Crew tab's compact birthday tiles (decision 17).
 
 Every step is for the iPhone against the local stack, except step 5, which needs pushes. Nothing in 16.6 changes the database.
 
@@ -82,3 +83,8 @@ The steps below prove what only a phone can.
 6. Go back to the event page. Expect the Bring list card to show the first four, then how many more. Tap Claim there too.
 7. Settings › Accessibility › Display & Text Size › Larger Text, at the largest size, on the smallest phone you have. Open the bring list and tap Add. Expect the field in sight, under the list, and nothing cut off. Put the size back.
 8. Reduce Motion on. Add one more. Expect it to fade in quickly, with no flash and no sliding. Turn Reduce Motion off.
+
+**8. The Crew tab's birthdays.** In light, then dark.
+1. Open Crew. Expect three birthday tiles across: each with the date and a small face on its top line, then the name and "in N days". Expect the next birthday's tile yellow with no edge, and the others white with a thin edge, as `MvpCrew` and its dark twin draw them.
+2. Tap a friend's tile. Expect their profile. Your own tile doesn't open anything.
+3. At the largest text size, expect the tiles one per row, with nothing cut off.

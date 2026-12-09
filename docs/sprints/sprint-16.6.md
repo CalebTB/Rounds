@@ -36,6 +36,8 @@ It was built from the 16.6 entry in `docs/sprints/v1.5-entries-draft.md`, becaus
 - **Removed through `/prune`:** the old tiles and `AppButton.fillsWidth` (see Removed).
 - Commits `67fe3f8` to `9806fab`.
 
+**The Crew tab's compact birthday tiles** (decision 17), from PR 53's `MvpCrew`, `V2TabCrew` and `V2CircleCrew`: `CrewBirthdayCard` on `CrewBirthdayGround`, and `CrewBirthdaysSkeleton` to match.
+
 **Coming back to the app** (`03b1ad6`)
 - **The rule:** away for less than 30 minutes, the app comes back exactly where you left it, as before. Away for 30 minutes or more, it opens on Home in the same group, with every tab back at its root and any open sheet closed.
 - **The 30 minutes** is `AppConfig.homeAfter`, beside `loadInAfter`.
@@ -96,6 +98,7 @@ Caleb, Dec 8: the defaults stand. Decisions 1 and 4 went with the first question
 14. **Nothing on the bring list jumps on a claim** (Motion 20: "Tiles keep their places"). Every tile's bottom line is at least `tap-min` tall whichever look it has, so a row keeps its height when Claim turns to "Still open"; and the count line keeps the tallest height it has had, so "You're bringing Water." after a two-line line leaves the tiles where they were. Found with twelve things on Holiday swap on the simulator.
 15. **The bring list is rows, not tiles** (Caleb, Dec 8, against set 9's "Don't use rows or tags for them"): twelve tiles two to a row ran past a screen. Each thing is its own rounded card, `space-2` apart, so no two run together: the thing in `body-strong`, and at the end Claim, "Still open", a friend's face and name, or your face, "You" and Undo. Claim and Undo are the small buttons, `button-sm` tall with a `tap-min` target: medium felt too big on the rows (Caleb, Dec 8). Rows are at least `row-min` tall; on the screen they sit on `surface` with the `outline` ring, `radius-md`; yours fills `mint-tint`. The event page card shows the first four on `bg`, `radius-sm`, then "8 more". Motion 20 plays at the row's end as decision 13 has it, and a row keeps its size through a claim. The Add tile stays full width under the rows; the loading skeleton draws rows.
 16. **The bring list's Add tile is pinned at the bottom of the screen, right above the tabs, and the list grows top down towards it** (Caleb, Dec 8, against MvpBringEmpty's open field and the boards' Add tile under the rows): an empty list shows its empty state and line above, and Add, from the start; it opens the field in place, and the field rides above the keyboard. Each new thing grows into place under the rest with a mint flash (Motion 15 · Add to a list, `duration-slow` on `ease-glide`, the flash fading over its last 40%); the empty state folds away as the first lands, and Add doesn't move. When you're at the end of a long list it follows a new thing down; scrolled up, it stays put. A removed thing folds away in place over `duration-base`. Add and the field crossfade both ways over `duration-fast` on `ease-glide` while the height moves; `ease-settle` did most of it in two frames and read as a jump. Reduce Motion: a new thing is there at once and fades in over `duration-fast`, with no flash. The page sits on `PinnedActionBody`, so at the largest text on a small phone Add gives way and scrolls after the list, and toasts rise above it. `BringAddTile.alwaysOpen`, which kept the empty list's field open, went with the change.
+17. **The Crew tab's birthdays are compact tiles** (Caleb, Dec 8: "build the compact birthday tiles for 1.5", from PR 53's redrawn `MvpCrew` and the v2 Crew boards): each tile is the date in `caption-strong` with the person's face (`avatar-xs`) at the end of its line, then the first name and "in N days" as before. The next birthday fills `sunny-tint` with its date in `sunny-ink` and no edge; the others are `surface` with the `outline` edge and the date in `text-muted`. Padding is `space-2` by `space-3`, `radius-md`. The date block (`DateTile`) is gone from the strip, and the loading skeleton draws the new shape. Three across, or one per row at large text sizes, as before.
 
 ## Names added or changed
 
@@ -108,11 +111,12 @@ No tables, server functions, screens or tabs. New Dart names:
 - `BringRow` and `BringRowEnd`;
 - `BringEventCard.shown`;
 - `BringLandingRows` and `BringLanding`;
-- `PinnedActionBody.contentTop`, and a bar you're typing in that gives way scrolls into view.
+- `PinnedActionBody.contentTop`, and a bar you're typing in that gives way scrolls into view;
+- `CrewBirthdayGround` (decision 17).
 
 Gone, at Caleb's Dec 8 changes: `BringAddTile.alwaysOpen` (decision 16); `SantaAskCard`; and, from earlier the same day, `SantaQuestionFold` and `santaQuestionProvider`.
 
-New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`. Removed with "Are you in?" on the screen: `santaAskTitle`, `santaAskExplainer`, `santaAskExplainerYou`, `santaAskExplainerNoHost`, `santaAnswerIn` and `santaAnswerOut`. With decision 15: `eventBringMore`.
+New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`. Removed with "Are you in?" on the screen: `santaAskTitle`, `santaAskExplainer`, `santaAskExplainerYou`, `santaAskExplainerNoHost`, `santaAnswerIn` and `santaAnswerOut`. With decision 15: `eventBringMore`. With decision 17: `crewBirthdayDate`.
 
 ## Removed
 
@@ -153,6 +157,9 @@ Through `/prune`, at Caleb's yes (Dec 8), once decision 15 left them unused:
 - [ ] **A chat push and an RSVP push both show the Rounds icon on a phone with a fresh install.**
   - Phone only: step 5, after deleting the old app.
 - [x] **`python3 scripts/release.py check` passes for 1.5.0 on the release prep branch.** Run Dec 8: "Ready to release v1.5.0 (build 1)."
+- [ ] **Not in the entry: the compact birthday tiles** (decision 17).
+  - Tests: `crew_birthdays_test.dart` (the sunny ground on the next one or two, the plain ground and edge on the rest, the date line and the face at its end), the Crew sizes tests and `app_phone_sizes_test.dart`.
+  - On Caleb's iPhone against the local stack, Dec 8: installed, not yet looked at with him.
 - [ ] **Not in the entry: the bring list** (decisions 12 to 16).
   - Tests: `test/features/bring/` and `test/core/widgets/pinned_action_body_test.dart`, including the follow at the list's end and the scroll into view, each seen failing without its fix.
   - Simulator, Dec 8, as Jordan on Jordan's game night: rows, the small Claim and Undo through a claim and an Undo, Add above the tabs, and eleven things added with the list following each.

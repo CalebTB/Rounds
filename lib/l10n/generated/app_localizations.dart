@@ -5922,6 +5922,12 @@ abstract class AppLocalizations {
   /// **'Saving'**
   String get manageRenameSaving;
 
+  /// Crew tab's Birthdays strip: the date at the top of a birthday tile, beside the face (MvpCrew's compact tiles, Dec 8). The month and day, in the order of the phone's region. Never the year.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String crewBirthdayDate(DateTime date);
+
   /// Crew tab's Birthdays strip: what a screen reader says for your own birthday card, which shows You. {countdown} is birthdayCountdown. No board draws it. Sprint 8.
   ///
   /// In en, this message translates to:

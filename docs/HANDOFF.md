@@ -14,11 +14,12 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - a shorter Who's coming, whose whole card opens the guest list;
     - Home after 30 minutes away (`AppConfig.homeAfter`, `LongAway`);
     - picked, I'm in green and Not this year red;
+    - the Crew tab's compact birthday tiles, from PR 53's boards (decision 17);
     - the bring list as rows with a small Claim and Undo, a claim that rises and pops, and Add pinned at the bottom above the tabs with new things growing in under the rest (Caleb's asks while walking it, decisions 12 to 16);
     - the sprint note and phone steps. This branch is PR 51.
   - **`sprint-16.6/release-1.5.0`:** the release prep. It has `1.5.0+1`, the 1.5.0 release notes, 1.0.0 folded in, and `docs/RELEASES.md`'s first release. `scripts/release.py check` says "Ready to release v1.5.0 (build 1)."
   - **Done in the sprint:** the dark pass against the boards found no differences, and the contrast test already covers the new tints. The push icon has a likely cause: an old `com.example.rounds` app still on the iPhone.
-  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 16. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`; step 7 is the bring list.
+  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 17. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`; step 7 is the bring list.
   - **No migration.**
   - **Checks:**
     - every check passed: `check_all`, `flutter analyze`, 5,401 Flutter tests and 3,280 database tests, before the bring list changes;
@@ -38,7 +39,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **Pushes work** on Caleb's iPhone.
   - **CAPTCHA** (Turnstile) has been on live since Dec 6.
 - **CI** (GitHub Actions) is running again. Subagents run only the tests for what they touch, and the full suite runs on the pull request.
-- **The boards moved to four tabs** (PR 53, merged into `dev` Dec 8, and into this branch): every v2 board, its dark twin and the motions with a tab bar show Home, Events, Crew and Money, with the profile circle in the top bar. The Crew tab's birthdays are now compact tiles in version 1 and v2; the app doesn't draw them that way yet, and no sprint lists it.
+- **The boards moved to four tabs** (PR 53, merged into `dev` Dec 8, and into this branch): every v2 board, its dark twin and the motions with a tab bar show Home, Events, Crew and Money, with the profile circle in the top bar. The Crew tab's birthdays are now compact tiles in version 1 and v2; Caleb asked for them in 1.5, and they are built on PR 51 (Sprint 16.6's decision 17).
 - **Last sprint note:** `docs/sprints/sprint-16.6.md`. The one before is `docs/sprints/sprint-16.5.md`.
 
 ## Next three tasks
@@ -78,7 +79,6 @@ From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
 
 From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
 
-- **The Crew tab's compact birthday tiles** (PR 53's boards): build them in 1.5, or with a later sprint?
 - **A one-off's settings** (Mute, Leave) for Sprint 17, now that there is no Settings tab. Manage-group style, from the one-off's own screen?
 - **Two people sharing an avatar colour** within a group is possible with fifteen colours picked from the account id. Is that fine, or should a group nudge clashes apart?
 - **The selected group's profile row and Your groups** share the crew icon. Keep, or give Your groups its own?
@@ -280,6 +280,7 @@ From Sprint 16.6 (Caleb, Dec 8):
 - **A bring list claim rises and pops,** and nothing on the list jumps on a claim (Motion 20; decisions 13 and 14).
 - **The bring list is rows,** each its own rounded card with a small Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). The old tiles and `AppButton.fillsWidth` were removed through `/prune` (the note's Removed).
 - **The bring list's Add is pinned at the bottom, right above the tabs,** from an empty list on; new things grow in under the rest with a mint flash (Motion 15), and Add and the field crossfade both ways (decision 16).
+- **The Crew tab's birthdays are compact tiles,** as PR 53's boards draw them: the date and face on one line, the next one on `sunny-tint` (decision 17).
 - **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `PinnedActionBody.contentTop`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
 
 From Sprint 16:
