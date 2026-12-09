@@ -214,7 +214,10 @@ void main() {
         ]) {
           await expectReachable(tester, onHome(line), tappable: false);
         }
-        expectNoBrokenWords(tester);
+        // Under the top bar: there the group's name in the selector is cut
+        // short with an ellipsis by design (V2SelectorHome), checked by
+        // group_selector_sizes_test.dart.
+        expectNoBrokenWords(tester, within: find.byType(LoadView));
         expect(tester.takeException(), isNull);
       });
     }

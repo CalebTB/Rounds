@@ -3,6 +3,8 @@
 // every row, amount, Pay and Nudge readable, whole and reachable, no word
 // broken; and with long names, events and amounts nothing overflows.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/home/home_balances.dart';
 
@@ -45,6 +47,18 @@ void main() {
           );
           expect(tester.takeException(), isNull);
 
+          // Scrolled to, as a friend would: at the largest text the list
+          // doesn't build what is far below the screen until it nears.
+          await tester.scrollUntilVisible(
+            onHome(strings.homeBalancesHeading),
+            AppSizes.rowMin,
+            scrollable: find
+                .descendant(
+                  of: find.byType(LoadView),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          );
           await expectReachable(
             tester,
             onHome(strings.homeBalancesHeading),

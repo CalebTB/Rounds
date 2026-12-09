@@ -15,15 +15,16 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
     - Home after 30 minutes away (`AppConfig.homeAfter`, `LongAway`);
     - picked, I'm in green and Not this year red;
     - the Crew tab's compact birthday tiles, from PR 53's boards (decision 17);
+    - the group selector with one group too, so Start or join a group is always in reach (decision 18);
     - the bring list as rows with a small Claim and Undo, a claim that rises and pops, and Add pinned at the bottom above the tabs with new things growing in under the rest (Caleb's asks while walking it, decisions 12 to 16);
     - the sprint note and phone steps. This branch is PR 51.
   - **`sprint-16.6/release-1.5.0`:** the release prep. It has `1.5.0+1`, the 1.5.0 release notes, 1.0.0 folded in, and `docs/RELEASES.md`'s first release. `scripts/release.py check` says "Ready to release v1.5.0 (build 1)."
   - **Done in the sprint:** the dark pass against the boards found no differences, and the contrast test already covers the new tints. The push icon has a likely cause: an old `com.example.rounds` app still on the iPhone.
-  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 17. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`; step 7 is the bring list.
+  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 18. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`; step 7 is the bring list.
   - **No migration.**
   - **Checks:**
     - every check passed: `check_all`, `flutter analyze`, 5,401 Flutter tests and 3,280 database tests, before the bring list changes;
-    - after them: the bring, event and shared widget tests (1,229) and the forms on `PinnedActionBody` (848); the full suite runs in CI on PR 51;
+    - after them and decision 18 (Dec 9): the full suite, 5,412 passed and 25 skipped;
     - `/design-check`'s two must-fixes were fixed;
     - seen on the simulator as Sam, in light and dark (Dec 8), and the Dec 8 changes as Jordan in light. Not yet run on a phone.
 - **Sprint 16.5 · Circles** was merged into `dev` (PR 50, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16.5-phone-steps.md`), then his "done" and the tag. Its decisions 7 and 9 stay as built, and its rough edges wait (Caleb, Dec 8).
@@ -44,14 +45,16 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Next three tasks
 
-1. **Sprint 16.6's answers, pull requests and phone steps.**
-   - Caleb merges both 16.6 pull requests into `dev`. He took the defaults on the 16.6 questions (Dec 8); the ones left are below.
-   - Caleb runs `docs/sprints/sprint-16.6-phone-steps.md`. Steps 1 to 4, 6 and 7 use the local stack. Step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
-2. **Release 1.5.0** (the draft's "Release 1.5.0, after 16.6"):
-   - set staging up for phone steps: `send-push`'s secrets on `staging-dev`, a private test-people password, and `.env.staging.json`;
-   - run the 16, 16.5 and 16.6 phone steps and tag each sprint;
-   - `/ship-check` and `/rls-audit`;
-   - then "Release v1.5.0" from `dev` into `main`, opened when Caleb asks.
+1. **Merge Sprint 16.6** (Caleb): PR 51 (the app) and PR 52 (the release prep) into `dev`. Steps 1 to 4, 6, 7 and 8 of `docs/sprints/sprint-16.6-phone-steps.md` use the local stack; step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
+2. **Release 1.5.0 to TestFlight, then to App Review** (Caleb, Dec 9: friends test it on TestFlight, then the official build is resubmitted). In this order:
+   1. `/ship-check` and `/rls-audit` on `dev`.
+   2. Claude opens "Release v1.5.0" from `dev` into `main` when Caleb asks. Its "Release check" must pass.
+   3. Caleb merges it with "Create a merge commit". GitHub tags `v1.5.0`, and Supabase applies the groups, mute and circle migrations to production. Check Supabase's check is green on the merge commit before building: the 1.5.0 build needs those migrations on live.
+   4. Change the test people's password on live before friends sign in.
+   5. Build from the tag (`docs/release/app-store-submission.md`, section 2) and upload with Transporter or Xcode's Organizer. Test it on Caleb's iPhone from TestFlight (internal).
+   6. Add friends to an external TestFlight group. The first build there goes through Beta App Review, usually within a day.
+   7. Once friends have tried it: in App Store Connect, take the 1.0.0 submission that is waiting for review out with Remove from Review, change its version to 1.5.0, pick build 1.5.0 (1), paste "What's new", and submit.
+   - Staging (`send-push`'s secrets on `staging-dev`, a private test-people password, `.env.staging.json`) is still wanted for later sprints' phone steps, but 1.5.0 doesn't wait on it.
 3. **Sprint 17 · One-off events and guests**, once 1.5.0 is out. It loses the Secret Santa question to 16.6.
 
    **Held for later:** Android.
@@ -269,7 +272,7 @@ From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
 
 From Sprint 16.6 (Caleb, Dec 8):
 
-- **Build `1.5.0+1`.** Nothing has gone to App Store Connect.
+- **Build `1.5.0+1`.** A 1.0.0 submission is waiting for review in App Store Connect (Caleb, Dec 9). It becomes 1.5.0 once friends have tested 1.5.0 on TestFlight; nothing of 1.0.0 reaches people.
 - **16.5's decisions 7 and 9 stay as built:** the three undrawn circle states, and circle chat reports going to the group's owner.
 - **Coming back after 30 minutes or more** opens Home in the same group, with every tab at its root and sheets closed (`AppConfig.homeAfter`). A push tap or link while away wins.
 - **"Join Secret Santa?"** sits inside the RSVP card (`AppChoice.below`) on the event page only. It shows once you've answered the RSVP, whatever the answer, and stays, changeable, until the draw: someone who can't come can still be in the swap.
@@ -281,6 +284,7 @@ From Sprint 16.6 (Caleb, Dec 8):
 - **The bring list is rows,** each its own rounded card with a small Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). The old tiles and `AppButton.fillsWidth` were removed through `/prune` (the note's Removed).
 - **The bring list's Add is pinned at the bottom, right above the tabs,** from an empty list on; new things grow in under the rest with a mint flash (Motion 15), and Add and the field crossfade both ways (decision 16).
 - **The Crew tab's birthdays are compact tiles,** as PR 53's boards draw them: the date and face on one line, the next one on `sunny-tint` (decision 17).
+- **The group selector shows with one group too** (decision 18), replacing Sprint 16's "one group: the wordmark, no selector".
 - **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `PinnedActionBody.contentTop`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
 
 From Sprint 16:
@@ -584,7 +588,8 @@ Decisions to carry back, so the docs and the repo agree:
 
 - **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. The boards were redrawn on four tabs with the profile circle on Dec 8 (PR 53, canvas `1796785455-df43`); the V2 Screen Plan's words, and set 2's one-off Settings tab, still need a new home.
 - **V2 build notes, set 1:** Your groups opens a group's settings over the list, without switching; and every switch, wherever it starts, plays Motion 18.
-- **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab.
+- **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab. Its Done-when line 3 now reads: one group still shows the selector, whose menu offers Start or join a group (Sprint 16.6's decision 18).
+- **V2 build notes and boards, set 1:** the selector shows with one group; `V2SelectorHome` and Home's one-group boards draw the wordmark (decision 18).
 - **Spec, data model:** `memberships.muted` (private to its owner), `notifications.group_id` (a birthday takes the oldest shared group), `my_groups()`, `set_group_muted`, and the per-group money and poll overloads.
 - **Design, Avatar README:** colours are picked from the account id, out of fifteen (already in the README since Dec 7). Group tiles rotate lavender, sunny-tint, mint-tint and coral-tint by place.
 

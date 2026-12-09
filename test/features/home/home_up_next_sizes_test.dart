@@ -15,6 +15,7 @@ import '../../support/one_line_words.dart';
 import '../../support/reachable.dart';
 import '../events/events_support.dart';
 import 'home_support.dart';
+import '../../support/selector_reachable.dart';
 
 /// A title and a place as long as the server takes: 60 characters each.
 const longTitle =
@@ -47,11 +48,7 @@ void main() {
           Set<String> widerThanBox = const {},
         }) async {
           expect(tester.takeException(), isNull);
-          await expectReachable(
-            tester,
-            find.byType(BrandLockup),
-            tappable: false,
-          );
+          expectSelectorReachable(tester);
           for (final line in lines) {
             await expectReachable(tester, onHome(line), tappable: false);
           }

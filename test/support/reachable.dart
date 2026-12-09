@@ -2,6 +2,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'selector_reachable.dart';
+
 /// How far a box may sit past an edge before it counts as cut off: the
 /// rounding of a layout, not a visible amount.
 const double _edge = 0.01;
@@ -124,6 +126,7 @@ void expectNoBrokenWords(
     // face by the working-state tests (test/core/widgets/
     // button_working_test.dart, Join's sizes test).
     if (_hidden(element)) continue;
+    if (inGroupSelector(element)) continue;
     final paragraph = element.renderObject! as RenderParagraph;
     final text = paragraph.text.toPlainText();
     if (text.trim().isEmpty) continue;
