@@ -58,7 +58,6 @@ From Sprint 16.6 (each is in `docs/sprints/sprint-16.6.md`):
 Caleb took the defaults on decisions 1 to 7 (Dec 8). Still open:
 
 - **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone. It shows on the Secret Santa card's "Not this year" chip, which only a host who said Not this year now sees. Fix the shared chip, which touches every chip, in a later sprint?
-- **`AppButton.fillsWidth`** has nothing using it since the question moved to the ticked track. Leave it, or `/prune` it?
 - **The push icon:** is there a second "Rounds" app with Flutter's logo on your iPhone? Phone step 5 deletes it.
 - **What's new in the 1.5.0 release notes** (on `sprint-16.6/release-1.5.0`): your words before it goes into App Store Connect?
 - **The open poll "Cabin weekend"** shows under This week on Events, with no day ("JAN ?"), as Sprint 7 built it. Worth changing later?
@@ -274,8 +273,8 @@ From Sprint 16.6 (Caleb, Dec 8):
 - **The whole Who's coming card** opens the guest list.
 - **Picked, I'm in is green (`mint`) and Not this year red (`danger`).**
 - **A bring list claim rises and pops,** and nothing on the list jumps on a claim (Motion 20; decisions 13 and 14).
-- **The bring list is rows,** each its own rounded card with Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). `BringTile` and `BringTileLine` are unused and wait for `/prune`.
-- **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `AppButton.fillsWidth`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
+- **The bring list is rows,** each its own rounded card with Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). The old tiles and `AppButton.fillsWidth` were removed through `/prune` (the note's Removed).
+- **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
 
 From Sprint 16:
 

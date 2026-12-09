@@ -25,7 +25,7 @@ It was built from the 16.6 entry in `docs/sprints/v1.5-entries-draft.md`, becaus
   - `AppChoice.below`;
   - `AppSectionCard.onTap`;
   - `Unfold`'s `openAfter`, `foldAfter` and `heightCurve`, passed through `HeldUnfold`;
-  - `AppButton.fillsWidth`, a small button as wide as its column. The first question used it; nothing uses it now (see Known bugs).
+  - `AppButton.fillsWidth`, a small button as wide as its column. The first question used it; removed by `/prune` once nothing did (see Removed).
 
 **What the Dec 8 change replaced** (`03b1ad6`, `bf87349`, `7908cf2`): the first build opened "Join Secret Santa too?" only on a Going tap, as `MvpSantaEventAsk` draws it, with coral and lavender pill buttons. It folded away once answered, and the Secret Santa card and "Bringing anyone?" folded while it asked (Motions 35 to 37, `SantaQuestionFold`, `santaQuestionProvider`). The walk-through also found that "Not this year" wrapped into a ball at the largest text; the stacking fix for that went with the buttons. The event title also gained its own screen-reader node, so the title is heard as the heading apart from the details.
 
@@ -96,19 +96,27 @@ No tables, server functions, screens or tabs. New Dart names:
 - `SantaQuestion` and `SantaEventSlot`;
 - `saveSantaAnswer`;
 - `AppSectionCard.onTap`;
-- `BringRow` and `BringRowEnd`, with `BringLineFade.alignment` and `BringRemoveBadge.centred`;
+- `BringRow` and `BringRowEnd`;
 - `BringEventCard.shown`.
 
 Gone, at Caleb's Dec 8 change: `SantaAskCard`; and, from earlier the same day, `SantaQuestionFold` and `santaQuestionProvider`.
 
 New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`. Removed with "Are you in?" on the screen: `santaAskTitle`, `santaAskExplainer`, `santaAskExplainerYou`, `santaAskExplainerNoHost`, `santaAnswerIn` and `santaAnswerOut`. With decision 15: `eventBringMore`.
 
+## Removed
+
+Through `/prune`, at Caleb's yes (Dec 8), once decision 15 left them unused:
+- `BringTile` (`bring_tile.dart`), `BringTileLine` (`bring_tile_line.dart`) and their tests (`bring_tile_test.dart`); `bring_row_test.dart` covers the row.
+- `BringRemoveBadge`'s top-corner place: the × now always sits in the middle of its target, at a row's end.
+- `BringLineFade`'s bottom-start place: the end always swaps at the row's end.
+- `AppButton.fillsWidth`, and its test in `button_test.dart`.
+
+`bring_tile_motion.dart` and `BringTileLook` keep their names; renaming them is `/change-name`'s.
+
 ## Known bugs and rough edges
 
 - **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone when its words are wider than the row. Seen on the Secret Santa card's "Not this year" chip, which only the host who said Not this year now sees.
   - Its text is one line with no wrap (`app_chip.dart`, from Sprint 3). Fixing it changes every chip, so it isn't fixed here.
-- **`BringTile` and `BringTileLine` are unused** since decision 15, and so are their tests (`bring_tile_test.dart`). They stay until Caleb says, through `/prune`.
-- **`AppButton.fillsWidth` is unused** since the question moved to `AppChoice`. It is small and shared, so it stays until `/prune` says otherwise.
 - **The Done-when lines below were written for the first question.** Their checks were rerun against decisions 8 to 11; where a line no longer holds as written, it says so.
 - **The Events list shows the open poll "Cabin weekend"** (no day, "JAN ?") under This week. Seen in passing on the simulator. That is Sprint 7's rule, open polls first and at the head of This week, so it is as built. It reads oddly for a poll whose days are all in January: worth a look later.
 - **The 16.5 phone steps run the seed check after loading the cases,** which fails ("people already exist"). The check loads the cases itself, so run it on a fresh reset before `seed_cases.sh`. The 16.6 steps have the working order.

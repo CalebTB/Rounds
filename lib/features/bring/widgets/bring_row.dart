@@ -121,7 +121,6 @@ class _BringRowState extends State<BringRow> {
                   ),
                 ),
                 end: BringLineFade(
-                  alignment: AlignmentDirectional.centerEnd,
                   child: BringRowEnd(
                     key: ValueKey((look, widget.name)),
                     look: look,
@@ -138,7 +137,6 @@ class _BringRowState extends State<BringRow> {
               BringRemoveBadge(
                 label: strings.bringRemove(widget.label),
                 onTap: remove,
-                centred: true,
               ),
           ],
         ),
