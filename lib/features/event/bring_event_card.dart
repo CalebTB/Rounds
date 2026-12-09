@@ -9,7 +9,7 @@ import '../bring/models/slot.dart';
 import '../bring/screen/bring_navigation.dart';
 import '../bring/state/bring_controller.dart';
 import '../bring/widgets/bring_faces.dart';
-import '../bring/widgets/bring_tile.dart';
+import '../bring/widgets/bring_row.dart';
 import '../bring/widgets/bring_tile_look.dart';
 import '../crew/crew_providers.dart';
 import 'bring_card_actions.dart';
@@ -18,9 +18,11 @@ import 'event_tab.dart';
 /// The Bring list card on the event page (MvpEvent): "Bring list" in
 /// `headline`, "4 of 6 claimed" (or "Nothing yet") at its end in
 /// `callout`, `text-muted`, and under it, `space-2` below, the list's
-/// first two tiles, a friend's on `bg`. Claim and Undo work on the card
-/// in place (`BringCardActions`); a tap anywhere else opens the Bring list
-/// screen inside the tab the page is in.
+/// first [shown] things as rows on `bg`, `space-2` apart (Caleb, Dec 8:
+/// rows rather than the boards' two tiles), then "8 more" in `footnote`,
+/// `text-muted`, when there are more. Claim and Undo work on the card in place
+/// (`BringCardActions`); a tap anywhere else opens the Bring list screen
+/// inside the tab the page is in.
 ///
 /// The count goes under the heading once the two wouldn't fit side by
 /// side, at the largest text on a small phone (`TextAndEnd`). Until the
@@ -30,6 +32,9 @@ class BringEventCard extends ConsumerWidget {
   const BringEventCard({super.key, required this.eventId});
 
   final String eventId;
+
+  /// How many things the card shows before "8 more".
+  static const shown = 4;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -74,10 +79,12 @@ class BringEventCard extends ConsumerWidget {
               ),
             ),
           if (list != null && !list.isEmpty)
-            AppTileGrid(
-              tiles: [
-                for (final slot in list.slots.take(2))
-                  _tile(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.space2,
+              children: [
+                for (final slot in list.slots.take(shown))
+                  _row(
                     context,
                     ref,
                     list,
@@ -86,12 +93,22 @@ class BringEventCard extends ConsumerWidget {
                   ),
               ],
             ),
+          if (list != null && list.total > shown)
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.space3,
+              ),
+              child: Text(
+                strings.eventBringMore(list.total - shown),
+                style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+              ),
+            ),
         ],
       ),
     );
   }
 
-  Widget _tile(
+  Widget _row(
     BuildContext context,
     WidgetRef ref,
     BringList list,
@@ -109,11 +126,11 @@ class BringEventCard extends ConsumerWidget {
       toasts: ToastHost.maybeOf(context),
       strings: strings,
     );
-    return BringTile(
+    return BringRow(
       key: ValueKey(slot.id),
       label: slot.label,
       look: look,
-      onCard: true,
+      inCard: true,
       face: claimer == null ? null : faces?.faceOf(claimer),
       name: switch (look) {
         BringTileLook.yours => strings.bringYou,

@@ -2990,6 +2990,15 @@
   "@eventBringNothingYet": {
     "description": "Sprint 12. Event page: the Bring list card's line on the right of its heading while nothing is on the list."
   },
+  "eventBringMore": "{count} more",
+  "@eventBringMore": {
+    "description": "Under the Bring list card's first rows on the event page, when the list has more things than the card shows: how many more there are. The whole card opens the list.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bringClaim": "Claim",
   "@bringClaim": {
     "description": "Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent)."
@@ -3114,6 +3123,43 @@
       }
     }
   },
+  "eventSantaQuestionTitle": "Join Secret Santa?",
+  "@eventSantaQuestionTitle": {
+    "description": "Event page: the Secret Santa choice that shows inside the RSVP card, under Going, Maybe and Can't go, once you've answered the RSVP, until names are drawn (Sprint 16.6, decision 8)."
+  },
+  "eventSantaQuestionLine": "Open to everyone, coming or not. ${limit} limit · {count} in",
+  "@eventSantaQuestionLine": {
+    "description": "Event page: the line under the Secret Santa choice, with the gift limit in whole dollars: you can join whether or not you're coming. Always US dollars, whatever the phone's region. Count is everyone who said I'm in.",
+    "placeholders": {
+      "limit": {
+        "type": "int",
+        "format": "decimalPattern",
+        "example": "30"
+      },
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaQuestionLineNoLimit": "Open to everyone, coming or not. {count} in",
+  "@eventSantaQuestionLineNoLimit": {
+    "description": "Event page: the line under the Secret Santa choice, with no gift limit set. Count is everyone who said I'm in.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "6"
+      }
+    }
+  },
+  "eventSantaQuestionIn": "I’m in",
+  "@eventSantaQuestionIn": {
+    "description": "Event page: the Secret Santa choice's option that joins you, ticked once picked."
+  },
+  "eventSantaQuestionOut": "Not this year",
+  "@eventSantaQuestionOut": {
+    "description": "Event page: the Secret Santa choice's option that says you're sitting this one out, ticked once picked."
+  },
   "santaTitle": "Secret Santa",
   "@santaTitle": {
     "description": "Secret Santa screen: its large title (MvpSanta)."
@@ -3169,36 +3215,6 @@
         "example": "30"
       }
     }
-  },
-  "santaAskTitle": "Are you in?",
-  "@santaAskTitle": {
-    "description": "Secret Santa screen: the heading of the card where you answer, and what a screen reader calls the choice (MvpSanta)."
-  },
-  "santaAskExplainer": "{host} draws names once everyone has answered. After that nobody can join or drop out.",
-  "@santaAskExplainer": {
-    "description": "Secret Santa screen: the line under Are you in?, naming the event's host (MvpSanta).",
-    "placeholders": {
-      "host": {
-        "type": "String",
-        "example": "Priya"
-      }
-    }
-  },
-  "santaAskExplainerYou": "You draw names once everyone has answered. After that nobody can join or drop out.",
-  "@santaAskExplainerYou": {
-    "description": "Secret Santa screen: the line under Are you in? on the host's own phone (Sprint 3 note, decision 8)."
-  },
-  "santaAskExplainerNoHost": "Names are drawn once everyone has answered. After that nobody can join or drop out.",
-  "@santaAskExplainerNoHost": {
-    "description": "Secret Santa screen: the line under Are you in? when the host has left the group and can't be named."
-  },
-  "santaAnswerIn": "I’m in",
-  "@santaAnswerIn": {
-    "description": "Secret Santa screen: the first answer to Are you in? (MvpSanta)."
-  },
-  "santaAnswerOut": "Not this year",
-  "@santaAnswerOut": {
-    "description": "Secret Santa screen: the second answer to Are you in? (MvpSanta)."
   },
   "santaAnswerFailed": "Couldn’t save your answer. Check your connection and try again.",
   "@santaAnswerFailed": {
@@ -6509,6 +6525,17 @@
   "manageRenameSaving": "Saving",
   "@manageRenameSaving": {
     "description": "The rename sheet's Save button while the new name is on its way. No board draws it. Sprint 8."
+  },
+  "crewBirthdayDate": "{date}",
+  "@crewBirthdayDate": {
+    "description": "Crew tab's Birthdays strip: the date at the top of a birthday tile, beside the face (MvpCrew's compact tiles, Dec 8). The month and day, in the order of the phone's region. Never the year.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      }
+    }
   },
   "crewBirthdayYoursLabel": "Your birthday, {date}, {countdown}",
   "@crewBirthdayYoursLabel": {

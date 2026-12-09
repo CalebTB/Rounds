@@ -1,14 +1,15 @@
-// A thing on the bring list as a tile (MvpBring, MvpBringMine,
-// MvpBringHost; Motion 20 · Claim an item): its four looks, the × for
-// whoever may remove it, what a screen reader hears, the haptics, the
-// claim's motion and its fast crossfade, and the largest text on the
+// A thing on the bring list as a row (Caleb, Dec 8: rows in place of the
+// boards' tiles, each its own rounded card): its four looks, the × for
+// whoever may remove it, what a screen reader hears, the haptics, Motion
+// 20 · Claim an item with its fast crossfade, and the largest text on the
 // small phone.
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
-import 'package:rounds/features/bring/widgets/bring_tile.dart';
+import 'package:rounds/features/bring/widgets/bring_landing_rows.dart';
+import 'package:rounds/features/bring/widgets/bring_row.dart';
 import 'package:rounds/features/bring/widgets/bring_tile_look.dart';
 import 'package:rounds/features/bring/widgets/bring_tile_motion.dart';
 
@@ -29,16 +30,17 @@ const AvatarPerson yourFace = (
   id: 'casey',
 );
 
-/// The tile for "Cranberry sauce" as [look], keyed as the screen keys it.
-BringTile cranberry(
+/// The row for "Cranberry sauce" as [look], keyed as the screen keys it.
+BringRow cranberry(
   BringTileLook look, {
   VoidCallback? onClaim,
   VoidCallback? onUndo,
   VoidCallback? onRemove,
-  bool onCard = false,
-}) => BringTile(
+  bool inCard = false,
+  String label = 'Cranberry sauce',
+}) => BringRow(
   key: const ValueKey('cranberry'),
-  label: 'Cranberry sauce',
+  label: label,
   look: look,
   face: switch (look) {
     BringTileLook.friends => jordanFace,
@@ -53,10 +55,10 @@ BringTile cranberry(
   onClaim: look == BringTileLook.claimable ? onClaim ?? () {} : null,
   onUndo: look == BringTileLook.yours ? onUndo ?? () {} : null,
   onRemove: onRemove,
-  onCard: onCard,
+  inCard: inCard,
 );
 
-/// The boxes painted on the tile, ground and outline.
+/// The grounds painted behind the row.
 Iterable<BoxDecoration> groundsOf(WidgetTester tester) => tester
     .widgetList<DecoratedBox>(
       find.descendant(
@@ -66,21 +68,19 @@ Iterable<BoxDecoration> groundsOf(WidgetTester tester) => tester
     )
     .map((box) => box.decoration as BoxDecoration);
 
-/// How far your face has popped in, 1 once it is in: the circle opens
-/// around it and it fades in on the same curve. Nothing under it scales,
-/// so an initial never changes size (build rule 6).
-double faceScale(WidgetTester tester) {
-  final face = find.byType(BringFacePop);
-  expect(
-    find.descendant(of: face, matching: find.byType(Transform)),
-    findsNothing,
-  );
-  return tester
-      .widget<Opacity>(
-        find.descendant(of: face, matching: find.byType(Opacity)).first,
-      )
-      .opacity;
-}
+/// How far your face has popped in, 1 once it is in.
+double faceIn(WidgetTester tester) => tester
+    .widget<Opacity>(
+      find
+          .descendant(
+            of: find.byType(BringFacePop),
+            matching: find.byType(Opacity),
+          )
+          .first,
+    )
+    .opacity;
+
+Size rowSize(WidgetTester tester) => tester.getSize(find.byType(BringRow));
 
 List<String?> recordHaptics(WidgetTester tester) {
   final haptics = <String?>[];
@@ -106,67 +106,83 @@ void main() {
   setUpAll(loadRoboto);
 
   group('the looks', () {
-    testWidgets('open and claimable: the lavender outline and Claim', (
-      tester,
-    ) async {
+    testWidgets('open and claimable: its own card, Claim at its end on the '
+        'same line, row-min tall', (tester) async {
       var claims = 0;
       await pumpComponent(
         tester,
         cranberry(BringTileLook.claimable, onClaim: () => claims++),
       );
       final ground = groundsOf(tester).single;
-      expect(ground.color, isNull);
+      expect(ground.color, colors.surface);
+      expect(ground.border, Border.all(color: colors.outline));
+      expect(ground.borderRadius, BorderRadius.circular(AppRadii.radiusMd));
+      final label = tester.getRect(find.text('Cranberry sauce'));
+      final claim = tester.getRect(find.byType(AppButton));
+      expect(claim.left, greaterThan(label.right));
+      expect(claim.center.dy, moreOrLessEquals(label.center.dy, epsilon: 1));
+      // The small button: drawn button-sm tall, still a tap-min target.
       expect(
-        ground.border,
-        Border.all(color: colors.lavender, width: Hairlines.ring),
+        tester.widget<AppButton>(find.byType(AppButton)).size,
+        AppButtonSize.small,
       );
-      expect(find.text('Cranberry sauce'), findsOneWidget);
-      expect(
-        tester.getRect(find.text(strings.bringClaim)).top,
-        greaterThan(tester.getRect(find.text('Cranberry sauce')).bottom),
-      );
-      expect(
-        tester.getSize(find.byType(BringTile)).height,
-        greaterThanOrEqualTo(AppSizes.dateTileLg),
-      );
+      expect(claim.height, greaterThanOrEqualTo(AppSizes.tapMin));
+      expect(rowSize(tester).height, greaterThanOrEqualTo(AppSizes.rowMin));
       await tester.tap(find.text(strings.bringClaim));
       expect(claims, 1);
     });
 
-    testWidgets('open while you claim another: the outline and "Still '
-        'open"', (tester) async {
+    testWidgets('open while you claim another: "Still open", no button', (
+      tester,
+    ) async {
       await pumpComponent(tester, cranberry(BringTileLook.stillOpen));
-      expect(groundsOf(tester).single.border?.top.color, colors.lavender);
       expect(find.text(strings.bringStillOpen), findsOneWidget);
       expect(inkOf(tester, strings.bringStillOpen), colors.textMuted);
       expect(find.byType(AppButton), findsNothing);
     });
 
-    testWidgets("a friend's: surface with the edge, their face and name", (
-      tester,
-    ) async {
+    testWidgets("a friend's: their face and name at the end", (tester) async {
       await pumpComponent(tester, cranberry(BringTileLook.friends));
-      final ground = groundsOf(tester).single;
-      expect(ground.color, colors.surface);
-      expect(ground.border, Border.all(color: colors.outline));
       expect(find.byType(AppAvatar), findsOneWidget);
       expect(inkOf(tester, 'Jordan'), colors.textMuted);
       expect(find.byType(AppButton), findsNothing);
     });
 
-    testWidgets("a friend's on the event page's card sits on bg", (
+    testWidgets("on the event page's card a row sits on bg, radius-sm", (
       tester,
     ) async {
       await pumpComponent(
         tester,
-        cranberry(BringTileLook.friends, onCard: true),
+        cranberry(BringTileLook.friends, inCard: true),
       );
-      expect(groundsOf(tester).single.color, colors.bg);
+      final ground = groundsOf(tester).single;
+      expect(ground.color, colors.bg);
+      expect(ground.border, isNull);
+      expect(ground.borderRadius, BorderRadius.circular(AppRadii.radiusSm));
     });
 
-    testWidgets('yours: mint, your face and "You", Undo at the end', (
+    testWidgets('landing, its own ground flashes mint, then settles', (
       tester,
     ) async {
+      final flash = ValueNotifier<double>(1);
+      addTearDown(flash.dispose);
+      await pumpComponent(
+        tester,
+        BringLanding(
+          flash: _Notified(flash),
+          child: cranberry(BringTileLook.claimable),
+        ),
+      );
+      expect(groundsOf(tester).single.color, colors.mintTint);
+      // The ring stays through the flash; only the fill changes.
+      expect(groundsOf(tester).single.border, isNotNull);
+
+      flash.value = 0;
+      await tester.pump();
+      expect(groundsOf(tester).single.color, colors.surface);
+    });
+
+    testWidgets('yours: mint, your face and "You", then Undo', (tester) async {
       var undos = 0;
       await pumpComponent(
         tester,
@@ -176,35 +192,36 @@ void main() {
       expect(ground.color, colors.mintTint);
       expect(ground.border, isNull);
       expect(find.text(strings.bringYou), findsOneWidget);
-      final tile = tester.getRect(find.byType(BringTile));
-      final undo = tester.getRect(find.byType(AppButton));
-      expect(tile.right - undo.right, moreOrLessEquals(AppSpacing.space3));
-      expect(faceScale(tester), 1);
+      expect(
+        tester.getRect(find.byType(AppButton)).left,
+        greaterThan(tester.getRect(find.text(strings.bringYou)).right),
+      );
+      expect(faceIn(tester), 1);
       await tester.tap(find.text(strings.bringUndo));
       expect(undos, 1);
     });
   });
 
   group('the ×', () {
-    testWidgets('is named for the thing, a tap-min target, and the label '
-        'keeps clear of it', (tester) async {
+    testWidgets('sits at the very end, named for the thing, a tap-min '
+        'target', (tester) async {
       var removes = 0;
       await pumpComponent(
         tester,
-        cranberry(BringTileLook.friends, onRemove: () => removes++),
+        cranberry(BringTileLook.stillOpen, onRemove: () => removes++),
       );
       final badge = find.bySemanticsLabel(
         strings.bringRemove('Cranberry sauce'),
       );
       expect(badge, findsOneWidget);
-      final target = tester.getSize(badge);
+      final target = tester.getRect(badge);
       expect(target.width, greaterThanOrEqualTo(AppSizes.tapMin));
       expect(target.height, greaterThanOrEqualTo(AppSizes.tapMin));
-      final tile = tester.getRect(find.byType(BringTile));
-      final label = tester.getRect(find.text('Cranberry sauce'));
       expect(
-        tile.right - label.right,
-        greaterThanOrEqualTo(AppSpacing.space3 + AppSpacing.space6),
+        target.left,
+        greaterThanOrEqualTo(
+          tester.getRect(find.text(strings.bringStillOpen)).right,
+        ),
       );
       await tester.tap(badge);
       expect(removes, 1);
@@ -212,7 +229,6 @@ void main() {
 
     testWidgets('is not there without a remove', (tester) async {
       await pumpComponent(tester, cranberry(BringTileLook.claimable));
-      expect(find.byType(AppIcon), findsNothing);
       expect(find.bySemanticsLabel(RegExp('^Remove')), findsNothing);
     });
   });
@@ -224,7 +240,6 @@ void main() {
     expect(find.bySemanticsLabel('Cranberry sauce, Jordan'), findsOneWidget);
 
     await pumpComponent(tester, cranberry(BringTileLook.yours));
-    // Undo is heard once it has faded in.
     await tester.pumpAndSettle();
     expect(
       find.bySemanticsLabel('Cranberry sauce, ${strings.bringYou}'),
@@ -258,51 +273,48 @@ void main() {
   });
 
   group('Motion 20', () {
-    testWidgets('a claim fades the mint in, pops your face and fades Undo in '
-        'where Claim was', (tester) async {
+    testWidgets('a claim fades the mint in and pops your face, and the row '
+        'keeps its size', (tester) async {
       await pumpComponent(tester, cranberry(BringTileLook.claimable));
-      final size = tester.getSize(find.byType(BringTile));
+      final size = rowSize(tester);
       await pumpComponent(tester, cranberry(BringTileLook.yours));
       await tester.pump(AppDurations.durationFast ~/ 4);
-      // Both grounds while the mint fades in over the outline.
-      expect(groundsOf(tester).map((g) => g.color), contains(colors.mintTint));
       expect(groundsOf(tester), hasLength(2));
       expect(find.text(strings.bringClaim), findsOneWidget);
       expect(find.text(strings.bringUndo), findsOneWidget);
-      expect(faceScale(tester), lessThan(1));
-      expect(tester.getSize(find.byType(BringTile)), size);
+      expect(faceIn(tester), lessThan(1));
+      expect(rowSize(tester), size);
 
       await tester.pump(AppDurations.durationFast);
       await tester.pump();
       expect(groundsOf(tester), hasLength(1));
       expect(find.text(strings.bringClaim), findsNothing);
-      expect(faceScale(tester), 1);
-      expect(tester.getSize(find.byType(BringTile)), size);
+      expect(faceIn(tester), 1);
+      expect(rowSize(tester), size);
     });
 
-    testWidgets('another claim fades Claim to "Still open"', (tester) async {
+    testWidgets('another claim fades Claim to "Still open" and the row keeps '
+        'its height', (tester) async {
       await pumpComponent(tester, cranberry(BringTileLook.claimable));
+      final height = rowSize(tester).height;
       await pumpComponent(tester, cranberry(BringTileLook.stillOpen));
       await tester.pump(AppDurations.durationFast ~/ 2);
       expect(find.text(strings.bringClaim), findsOneWidget);
       expect(find.text(strings.bringStillOpen), findsOneWidget);
       await tester.pumpAndSettle();
       expect(find.text(strings.bringClaim), findsNothing);
-      expect(
-        tester.getSize(find.byType(BringTile)).height,
-        greaterThanOrEqualTo(AppSizes.dateTileLg),
-      );
+      expect(rowSize(tester).height, height);
     });
 
-    testWidgets('Undo is a plain crossfade back: nothing pops', (tester) async {
+    testWidgets('Undo crossfades back: nothing pops', (tester) async {
       await pumpComponent(tester, cranberry(BringTileLook.yours));
       await pumpComponent(tester, cranberry(BringTileLook.claimable));
       await tester.pump(AppDurations.durationFast ~/ 4);
-      expect(faceScale(tester), 1);
+      expect(faceIn(tester), 1);
       expect(find.text(strings.bringClaim), findsOneWidget);
       await tester.pumpAndSettle();
       expect(find.text(strings.bringUndo), findsNothing);
-      expect(groundsOf(tester).single.color, isNull);
+      expect(groundsOf(tester).single.color, colors.surface);
     });
 
     testWidgets('with Reduce Motion the claim is the fast crossfade alone', (
@@ -319,7 +331,7 @@ void main() {
         reduceMotion: true,
       );
       await tester.pump(AppDurations.durationFast ~/ 4);
-      expect(faceScale(tester), 1);
+      expect(faceIn(tester), 1);
       expect(find.text(strings.bringClaim), findsOneWidget);
       await tester.pump(AppDurations.durationFast);
       await tester.pump();
@@ -332,10 +344,11 @@ void main() {
   ) async {
     await pumpComponent(
       tester,
-      AppTileGrid(
-        tiles: [
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           for (final look in BringTileLook.values)
-            BringTile(
+            BringRow(
               key: ValueKey(look),
               label: 'Sparkling cider and cranberry sauce',
               look: look,
@@ -357,4 +370,27 @@ void main() {
     expect(label.maxLines, isNull);
     expect(label.style?.fontSize, AppTextStyles.bodyStrong.fontSize);
   });
+}
+
+/// A flash the test moves by hand.
+class _Notified extends Animation<double>
+    with
+        AnimationLazyListenerMixin,
+        AnimationLocalListenersMixin,
+        AnimationLocalStatusListenersMixin {
+  _Notified(this._at);
+
+  final ValueNotifier<double> _at;
+
+  @override
+  double get value => _at.value;
+
+  @override
+  AnimationStatus get status => AnimationStatus.forward;
+
+  @override
+  void didStartListening() => _at.addListener(notifyListeners);
+
+  @override
+  void didStopListening() => _at.removeListener(notifyListeners);
 }

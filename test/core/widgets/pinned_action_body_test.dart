@@ -144,6 +144,71 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a bar you are typing in that gives way scrolls into view', (
+    tester,
+  ) async {
+    final tall = ValueNotifier(false);
+    final focus = FocusNode();
+    addTearDown(tall.dispose);
+    addTearDown(focus.dispose);
+    await pumpStep(
+      tester,
+      PinnedActionBody(
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [for (var i = 0; i < 60; i++) Text('Line $i')],
+        ),
+        action: ValueListenableBuilder<bool>(
+          valueListenable: tall,
+          builder: (context, isTall, _) => Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(focusNode: focus),
+              // Grows past its share, as the bring list's Add field does
+              // at the largest text on a small phone.
+              if (isTall) const SizedBox(height: 700),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(TextField));
+    await tester.pump();
+    expect(focus.hasFocus, isTrue);
+
+    tall.value = true;
+    await tester.pumpAndSettle();
+    expect(
+      find.ancestor(
+        of: find.byType(TextField),
+        matching: find.byType(Scrollable),
+      ),
+      findsOneWidget,
+    );
+    // Still focused, and back in view at the end of the content.
+    expect(focus.hasFocus, isTrue);
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text('Line 59'), findsOneWidget);
+  });
+
+  testWidgets('the content starts space-3 under the top, or at contentTop', (
+    tester,
+  ) async {
+    await pumpStep(tester, step());
+    final top = tester.getTopLeft(find.byType(PinnedActionBody)).dy;
+    expect(tester.getTopLeft(find.text('Line 0')).dy - top, AppSpacing.space3);
+
+    await pumpStep(
+      tester,
+      PinnedActionBody(
+        contentTop: 0,
+        content: const Text('Line 0'),
+        action: AppButton(label: 'Continue', onPressed: () {}),
+      ),
+    );
+    expect(tester.getTopLeft(find.text('Line 0')).dy, top);
+  });
+
   testWidgets('at 2x on the smallest phone, a two-line button stays pinned', (
     tester,
   ) async {

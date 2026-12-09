@@ -22,6 +22,7 @@ import '../../support/router_path.dart';
 
 const reminder = PushTarget(kind: PushKind.reminder, eventId: 'e1');
 const drawn = PushTarget(kind: PushKind.santaDrawn, eventId: 'e1');
+const santaNudge = PushTarget(kind: PushKind.santaNudge, eventId: 'e1');
 
 const open = RouteGate(
   session: SessionState.signedIn,
@@ -41,13 +42,16 @@ void main() {
       opener = PushTapOpener(gate: () => gate, go: went.add);
     });
 
-    test('opens the event page inside Home, or the Secret Santa for a '
-        'Secret Santa push', () {
+    test('opens the event page inside Home, or the Secret Santa once names '
+        'are drawn; a Secret Santa nudge opens the event page, where it is '
+        'answered under the RSVP', () {
       opener.open(reminder);
       opener.open(drawn);
+      opener.open(santaNudge);
       expect(went, [
         AppRoutes.eventOn(AppRoutes.home, 'e1'),
         AppRoutes.santaOn(AppRoutes.home, 'e1'),
+        AppRoutes.eventOn(AppRoutes.home, 'e1'),
       ]);
     });
 

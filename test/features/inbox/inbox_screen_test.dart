@@ -270,9 +270,11 @@ void main() {
     );
 
     await back(tester);
+    // A Secret Santa nudge is answered under the event page's RSVP, so its
+    // Reply opens the event (Sprint 16.6, decision 10).
     await tester.tap(onInbox(find.text(strings.inboxReply)));
     await tester.pumpAndSettle();
-    expect(routerPath(tester), AppRoutes.santaOn(AppRoutes.home, 'swap'));
+    expect(routerPath(tester), AppRoutes.eventOn(AppRoutes.home, 'swap'));
   });
 
   testWidgets('faces in each person\'s own colour; someone who left on '

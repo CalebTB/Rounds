@@ -7,7 +7,6 @@ import '../host/santa_host_setup.dart';
 import '../models/santa_answer.dart';
 import '../models/santa_detail.dart';
 import '../widgets/match_card_controller.dart';
-import 'santa_ask_card.dart';
 import 'santa_header.dart';
 import 'santa_match_section.dart';
 import 'santa_not_in_draw.dart';
@@ -18,13 +17,13 @@ import 'your_wish_list.dart';
 
 /// The Secret Santa screen's one scroll, in the state [detail] is in:
 ///
-/// - Before you answer (MvpSanta): the header, "Are you in?", and who's in
-///   so far.
-/// - Signed up (MvpSantaIn): the same, then your wish list. "Not this
-///   year" hides it.
+/// - Before the draw (MvpSanta, MvpSantaIn): the header, who's in so far
+///   and, once you're in, your wish list. Whether you're in is answered
+///   on the event page, under the RSVP, not here (Sprint 16.6, decision
+///   10).
 /// - The host, before the draw: the header, host setup
 ///   (`SantaHostSetup`: the gift limit, the pairs, who's in and Draw
-///   names), then the same "Are you in?" and wish list (Sprint 3 note,
+///   names), then, once they're in, the same wish list (Sprint 3 note,
 ///   decision 8).
 /// - Drawn (MvpSantaMatch, MvpSantaRevealed): your match card with your
 ///   match's wish list under it, then the row to your own wish list; or,
@@ -87,16 +86,9 @@ class SantaPage extends StatelessWidget {
 
   List<Widget> _open(AppLocalizations strings) => [
     if (detail.isHost)
-      Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.space5),
-        child: SantaHostSetup(detail: detail),
-      ),
-    SantaAskCard(detail: detail, people: people),
-    if (!detail.isHost)
-      Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.space3),
-        child: SantaWhosIn(detail: detail, people: people),
-      ),
+      SantaHostSetup(detail: detail)
+    else
+      SantaWhosIn(detail: detail, people: people),
     if (detail.myAnswer == SantaAnswer.joined) ...[
       SantaOverline(strings.santaYourWishList),
       YourWishList(

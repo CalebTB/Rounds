@@ -187,7 +187,9 @@ void main() {
       await openInbox(tester);
       expect(onInbox(find.byType(InboxRow)), findsNWidgets(2));
       expect(
-        onInbox(find.textContaining('birthday is in a week', findRichText: true)),
+        onInbox(
+          find.textContaining('birthday is in a week', findRichText: true),
+        ),
         findsOneWidget,
       );
     });

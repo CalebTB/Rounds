@@ -3,15 +3,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../widgets/bring_row.dart';
+import '../widgets/bring_tile_look.dart';
 
 /// The bring list while its first load runs, after the quiet wait: the
-/// title and its line, then four tiles, two to a row, each holding the
-/// place a tile takes at this text size (Loading README).
+/// title and its line, then four rows, `space-2` apart, each holding the
+/// place a row takes at this text size (Loading README).
 class BringSkeleton extends StatelessWidget {
   const BringSkeleton({super.key});
 
-  /// The tiles a list shows before it is read.
-  static const _tiles = 4;
+  /// The rows a list shows before it is read.
+  static const _rows = 4;
 
   @override
   Widget build(BuildContext context) {
@@ -61,17 +63,19 @@ class BringSkeleton extends StatelessWidget {
                         ],
                       ),
                     ),
-                    AppTileGrid(
-                      tiles: [
-                        for (var i = 0; i < _tiles; i++)
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppSpacing.space2,
+                      children: [
+                        for (var i = 0; i < _rows; i++)
                           HeldPlace(
                             over: const SkeletonBlock(
                               height: double.infinity,
                               radius: AppRadii.radiusMd,
                             ),
-                            child: AppAddTile(
+                            child: BringRow(
                               label: strings.bringAdd,
-                              onTap: () {},
+                              look: BringTileLook.stillOpen,
                             ),
                           ),
                       ],

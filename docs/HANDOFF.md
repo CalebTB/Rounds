@@ -5,24 +5,30 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 ## Where things stand
 
 - **The plan changed on Dec 7 (Caleb): version 1.5.0 is the first build friends get.**
-  - **What it carries:** version 1, Sprint 16's groups, circles (pulled forward from Sprint 24, without carpools), and a clearer Secret Santa answer.
+  - **What it carries:** version 1, Sprint 16's groups, circles (pulled forward from Sprint 24, without carpools), and the Secret Santa question.
   - **The sprints that make it:** 16.5 · Circles and 16.6 · Ready for 1.5. After that, v2 carries on from Sprint 17 in its old order, and Sprint 24 keeps only carpools.
-  - **Where the entries are:** both are written in `docs/sprints/v1.5-entries-draft.md`, which also covers the release steps. They aren't in the Sprint Plan on claude.ai yet (see "For the source docs").
-- **Sprint 16.5 · Circles is built** (Dec 7 to 8) on `sprint-16.5/circles`, cut from `dev`. It has not been pushed and has no pull request yet.
-  - **What it built:**
-    - circles on the Crew tab, a circle's own screen, and New, Edit and Delete circle;
-    - Who's it for on New event, and New event for a circle;
-    - an event for a circle reaches only its people everywhere: lists, chat, bring list, costs, Secret Santa, the bell, pushes and the calendar feed;
-    - costs on a circle event split only within it;
-    - the test people's circle cases.
-  - **The note:** `docs/sprints/sprint-16.5.md`, with decisions 1 to 9. The phone steps are in `docs/sprints/sprint-16.5-phone-steps.md`.
-  - **Migration:** `20261208055636_circles`. It isn't on staging or live. Merging into `dev` takes it to staging.
+  - **Where the entries are:** both are in `docs/sprints/v1.5-entries-draft.md`, which also covers the release steps. They aren't in the Sprint Plan on claude.ai yet (see "For the source docs").
+- **Sprint 16.6 · Ready for 1.5 is built** (Dec 8). It has two branches cut from `dev`, each with a pull request into `dev`:
+  - **`sprint-16.6/ready-for-1.5`:**
+    - the Secret Santa question under the RSVP after any answer, the Secret Santa card above Who's coming once you're in, and the Secret Santa screen without "Are you in?" (Caleb's Dec 8 change, decisions 8 to 11);
+    - a shorter Who's coming, whose whole card opens the guest list;
+    - Home after 30 minutes away (`AppConfig.homeAfter`, `LongAway`);
+    - picked, I'm in green and Not this year red;
+    - the Crew tab's compact birthday tiles, from PR 53's boards (decision 17);
+    - the group selector with one group too, so Start or join a group is always in reach (decision 18);
+    - the bring list as rows with a small Claim and Undo, a claim that rises and pops, and Add pinned at the bottom above the tabs with new things growing in under the rest (Caleb's asks while walking it, decisions 12 to 16);
+    - the sprint note and phone steps. This branch is PR 51.
+  - **`sprint-16.6/release-1.5.0`:** the release prep. It has `1.5.0+1`, the 1.5.0 release notes, 1.0.0 folded in, and `docs/RELEASES.md`'s first release. `scripts/release.py check` says "Ready to release v1.5.0 (build 1)."
+  - **Done in the sprint:** the dark pass against the boards found no differences, and the contrast test already covers the new tints. The push icon has a likely cause: an old `com.example.rounds` app still on the iPhone.
+  - **The note:** `docs/sprints/sprint-16.6.md`, with decisions 1 to 18. The phone steps are in `docs/sprints/sprint-16.6-phone-steps.md`; step 7 is the bring list.
+  - **No migration.**
   - **Checks:**
-    - every check passed: `check_all`, `flutter analyze`, 5,351 Flutter tests, 3,280 database tests and 103 `send-push` tests;
-    - `/rls-audit` was clean, and `/design-check` found nothing that must be fixed;
-    - seen on the simulator as Sam (Dec 8). Not yet run on a phone.
+    - every check passed: `check_all`, `flutter analyze`, 5,401 Flutter tests and 3,280 database tests, before the bring list changes;
+    - after them and decision 18 (Dec 9): the full suite, 5,412 passed and 25 skipped;
+    - `/design-check`'s two must-fixes were fixed;
+    - seen on the simulator as Sam, in light and dark (Dec 8), and the Dec 8 changes as Jordan in light. Not yet run on a phone.
+- **Sprint 16.5 · Circles** was merged into `dev` (PR 50, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16.5-phone-steps.md`), then his "done" and the tag. Its decisions 7 and 9 stay as built, and its rough edges wait (Caleb, Dec 8).
 - **Sprint 16 · Multiple groups** was merged into `dev` (PR 46, Dec 8). It is waiting on Caleb's phone steps (`docs/sprints/sprint-16-phone-steps.md`), then his "done" and the `sprint-16` tag. Its note is `docs/sprints/sprint-16.md`.
-- **PR 49** (merged Dec 7) brought the Secret Santa question's board and Motions 35 to 37, which Sprint 16.6 builds.
 - **Environments** (PR 45, Dec 7; `docs/RELEASES.md`):
   - **Staging:** `staging-dev` (`mzmephyzwvhkipmqjeql`) follows `dev`. A merge into `dev` applies its migrations and functions there.
   - **Live:** production (`jyjgugcyfsbuqwtfzuqo`) changes only with a release merged into `main`. Never `supabase db push` to either.
@@ -34,45 +40,45 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **Pushes work** on Caleb's iPhone.
   - **CAPTCHA** (Turnstile) has been on live since Dec 6.
 - **CI** (GitHub Actions) is running again. Subagents run only the tests for what they touch, and the full suite runs on the pull request.
-- **Last sprint note:** `docs/sprints/sprint-16.5.md`. The one before is `docs/sprints/sprint-16.md`.
+- **The boards moved to four tabs** (PR 53, merged into `dev` Dec 8, and into this branch): every v2 board, its dark twin and the motions with a tab bar show Home, Events, Crew and Money, with the profile circle in the top bar. The Crew tab's birthdays are now compact tiles in version 1 and v2; Caleb asked for them in 1.5, and they are built on PR 51 (Sprint 16.6's decision 17).
+- **Last sprint note:** `docs/sprints/sprint-16.6.md`. The one before is `docs/sprints/sprint-16.5.md`.
 
 ## Next three tasks
 
-1. **Sprint 16.5's pull request and phone steps.**
-   - Push `sprint-16.5/circles` and open its pull request with `--base dev`.
-   - Caleb runs `docs/sprints/sprint-16.5-phone-steps.md` against the local stack. Start with `supabase db reset --local && scripts/seed_cases.sh`. Steps 2, 4 and 5 need a second phone.
-   - Before merging, say yes or no to the three undrawn states (note decision 7) and to circle chat reports going to the owner (decision 9).
-2. **Sprint 16.6 · Ready for 1.5**, from `dev` once 16.5 is merged, from its entry in `docs/sprints/v1.5-entries-draft.md`:
-   - the Secret Santa question after Going (`MvpSantaEventAsk`, Motions 35 to 37);
-   - coming back to the app: under 30 minutes, the same screen; longer, Home in the same group;
-   - the dark pass for set 1, set 8 and the question;
-   - the push icon check on a fresh install;
-   - release prep for `1.5.0+1`.
-3. **Release 1.5.0** (the draft's "Release 1.5.0, after 16.6"):
-   - set staging up for phone steps: `send-push`'s secrets on `staging-dev`, a private test-people password, and `.env.staging.json`;
-   - run the 16, 16.5 and 16.6 phone steps and tag each sprint;
-   - `/ship-check` and `/rls-audit`;
-   - then "Release v1.5.0" from `dev` into `main`, opened when Caleb asks.
+1. **Merge Sprint 16.6** (Caleb): PR 51 (the app) and PR 52 (the release prep) into `dev`. Steps 1 to 4, 6, 7 and 8 of `docs/sprints/sprint-16.6-phone-steps.md` use the local stack; step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
+2. **Release 1.5.0 to TestFlight, then to App Review** (Caleb, Dec 9: friends test it on TestFlight, then the official build is resubmitted). In this order:
+   1. `/ship-check` and `/rls-audit` on `dev`.
+   2. Claude opens "Release v1.5.0" from `dev` into `main` when Caleb asks. Its "Release check" must pass.
+   3. Caleb merges it with "Create a merge commit". GitHub tags `v1.5.0`, and Supabase applies the groups, mute and circle migrations to production. Check Supabase's check is green on the merge commit before building: the 1.5.0 build needs those migrations on live.
+   4. Change the test people's password on live before friends sign in.
+   5. Build from the tag (`docs/release/app-store-submission.md`, section 2) and upload with Transporter or Xcode's Organizer. Test it on Caleb's iPhone from TestFlight (internal).
+   6. Add friends to an external TestFlight group. The first build there goes through Beta App Review, usually within a day.
+   7. Once friends have tried it: in App Store Connect, take the 1.0.0 submission that is waiting for review out with Remove from Review, change its version to 1.5.0, pick build 1.5.0 (1), paste "What's new", and submit.
+   - Staging (`send-push`'s secrets on `staging-dev`, a private test-people password, `.env.staging.json`) is still wanted for later sprints' phone steps, but 1.5.0 doesn't wait on it.
+3. **Sprint 17 · One-off events and guests**, once 1.5.0 is out. It loses the Secret Santa question to 16.6.
 
-   **Held for later:** Sprint 17 (one-off events and guests), and Android.
+   **Held for later:** Android.
 
 ## Open questions
 
+From Sprint 16.6 (each is in `docs/sprints/sprint-16.6.md`):
+
+Caleb took the defaults on decisions 1 to 7 (Dec 8). Still open:
+
+- **`AppChip` overflows by about 3 pt** at the largest text on the smallest phone. It shows on the Secret Santa card's "Not this year" chip, which only a host who said Not this year now sees. Fix the shared chip, which touches every chip, in a later sprint?
+- **The push icon:** is there a second "Rounds" app with Flutter's logo on your iPhone? Phone step 5 deletes it. Every icon in the repo and in the built app is the Rounds mark (checked again Dec 8), so the cause is on the phone.
+- **What's new in the 1.5.0 release notes** (on `sprint-16.6/release-1.5.0`): your words before it goes into App Store Connect?
+- **The open poll "Cabin weekend"** shows under This week on Events, with no day ("JAN ?"), as Sprint 7 built it. Worth changing later?
+
 From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
 
-- **Three states no board draws** (decision 7). Keep them as built, or draw them?
-  - the Delete circle row and its confirm sheet;
-  - "Nothing planned for this circle yet.";
-  - the circle-gone screen with Back to Crew.
-- **A report of a message in a circle's chat** goes to the group's owner, even if the owner isn't in the circle (decision 9). Keep, as recommended?
-- **The rough edges:**
+- **The rough edges** wait, Caleb said on Dec 8. They are:
   - a new migration to clear the 4 lint warnings;
   - the 40-character cap on the circle name field;
   - "Do it again" keeping the circle.
 
-  Fix them in 16.6, or later?
-- **Sprint 16.6's build number:** assumed to be 1, because build 1 of 1.0.0 was never uploaded. If anything has gone to App Store Connect, it's 2.
-- **The Sprint Plan on claude.ai** needs the 16.5 and 16.6 entries before `/sprint 16.6` can read them from `docs/plan/`. Until then, 16.6 is built from the draft, as 16.5 was.
+  Which sprint?
+- **The Sprint Plan on claude.ai** needs the 16.5 and 16.6 entries. Until then, both are built from the draft.
 
 From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
 
@@ -264,9 +270,26 @@ From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
 - **New circle's people are white cards** with a plum edge once picked (Dec 8).
 - **The Crew tile has no round mark,** as `V2CircleCrew` draws it.
 
+From Sprint 16.6 (Caleb, Dec 8):
+
+- **Build `1.5.0+1`.** A 1.0.0 submission is waiting for review in App Store Connect (Caleb, Dec 9). It becomes 1.5.0 once friends have tested 1.5.0 on TestFlight; nothing of 1.0.0 reaches people.
+- **16.5's decisions 7 and 9 stay as built:** the three undrawn circle states, and circle chat reports going to the group's owner.
+- **Coming back after 30 minutes or more** opens Home in the same group, with every tab at its root and sheets closed (`AppConfig.homeAfter`). A push tap or link while away wins.
+- **"Join Secret Santa?"** sits inside the RSVP card (`AppChoice.below`) on the event page only. It shows once you've answered the RSVP, whatever the answer, and stays, changeable, until the draw: someone who can't come can still be in the swap.
+- **The Secret Santa card** sits above Who's coming, and shows once you're in, or to the host.
+- **The Secret Santa screen** is for who's in, the wish list and the reveal; "Are you in?" is answered on the event page only, and a Secret Santa nudge opens the event page.
+- **The whole Who's coming card** opens the guest list.
+- **Picked, I'm in is green (`mint`) and Not this year red (`danger`).**
+- **A bring list claim rises and pops,** and nothing on the list jumps on a claim (Motion 20; decisions 13 and 14).
+- **The bring list is rows,** each its own rounded card with a small Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). The old tiles and `AppButton.fillsWidth` were removed through `/prune` (the note's Removed).
+- **The bring list's Add is pinned at the bottom, right above the tabs,** from an empty list on; new things grow in under the rest with a mint flash (Motion 15), and Add and the field crossfade both ways (decision 16).
+- **The Crew tab's birthdays are compact tiles,** as PR 53's boards draw them: the date and face on one line, the next one on `sunny-tint` (decision 17).
+- **The group selector shows with one group too** (decision 18), replacing Sprint 16's "one group: the wordmark, no selector".
+- **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `PinnedActionBody.contentTop`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
+
 From Sprint 16:
 
-- **No Settings tab** (Caleb, Dec 7). Four tabs and the profile circle stay. Mute is in Manage group, and Your groups is a profile row whose groups open over it without switching. Every v2 board with a Settings tab is out of date on this.
+- **No Settings tab** (Caleb, Dec 7). Four tabs and the profile circle stay. Mute is in Manage group, and Your groups is a profile row whose groups open over it without switching. The boards were redrawn on four tabs on Dec 8 (PR 53): the Settings tab board is now Manage group with Mute, and the profile gains Your groups and Settings rows.
 - **Birthday notifications** name the oldest group shared with the birthday person, and the push stops only when every shared group is muted (Caleb, Dec 6).
 - **One avatar colour per person** in every group, from the account id, out of fifteen (Caleb, Dec 7).
 - **Group tiles** are tinted by the group's place among your groups (lavender, sunny, mint, coral) everywhere.
@@ -547,6 +570,12 @@ Decisions to carry back, so the docs and the repo agree:
   - take circles out of Sprint 24, which keeps carpools;
   - say the first release is 1.5.0;
   - then refresh `docs/plan/sprint-plan.md`, and delete the draft.
+- **Sprint plan, 16.6's Builds and "Done when":** the question shows under the RSVP after any answer and stays until the draw; the Secret Santa card sits above Who's coming, once you're in or to the host; and every tab goes back to its root after 30 minutes away (Sprint 16.6's decisions 5 and 8 to 10). Motions 35 to 37 no longer apply as drawn.
+- **Build notes, the event page:** the question shows on the event page only, not on Home's RSVP; the Secret Santa card's place and who sees it (decision 9); the whole Who's coming card opens the guest list (decision 11).
+- **Build notes, the Secret Santa screen:** no "Are you in?"; a Secret Santa nudge opens the event page (decision 10).
+- **Build notes and boards, set 9 (the bring list, Sprint 16.6's decisions 12 to 16):** rows, each its own card, against set 9's "Don't use rows or tags for them"; the small Claim and Undo; a claim that rises and pops (Motion 20 draws one crossfade); the event page card's four, then "N more"; Add pinned at the bottom above the tabs from an empty list on, against `MvpBringEmpty`'s open field; new things growing in under the rest (Motion 15). `MvpBring`, `MvpBringEmpty` and `MvpEvent`'s Bring list card draw the old tiles.
+- **Build notes, the event page:** once picked, I'm in is `mint` and Not this year `danger`, while the RSVP's pick stays plum (decision 12).
+- **Boards:** `MvpSantaEventAsk`, `MvpSantaEvent`, `MvpSanta` and `MvpSantaIn` draw the old flow. `design/` is read-only here; a redraw is Caleb's call.
 - **Sprint plan, 16.5's Builds:** "two-per-row tiles with the round mark" should read "with their faces", as `V2CircleCrew` draws it.
 - **Spec, data model (Sprint 16.5):**
   - the `circles` and `circle_members` rows and `events.circle_id` are in (Caleb, Dec 8); fix the missing space before `creator_id` in the copy;
@@ -557,9 +586,10 @@ Decisions to carry back, so the docs and the repo agree:
   - a circle's events open inside the Crew tab.
 - **Design, set 8:** the three undrawn states (Delete circle, a circle with nothing planned, a circle that's gone) want boards, if Caleb keeps them.
 
-- **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. Every v2 board draws five tabs and no profile circle; set 2's one-off Settings tab needs a new home.
+- **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. The boards were redrawn on four tabs with the profile circle on Dec 8 (PR 53, canvas `1796785455-df43`); the V2 Screen Plan's words, and set 2's one-off Settings tab, still need a new home.
 - **V2 build notes, set 1:** Your groups opens a group's settings over the list, without switching; and every switch, wherever it starts, plays Motion 18.
-- **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab.
+- **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab. Its Done-when line 3 now reads: one group still shows the selector, whose menu offers Start or join a group (Sprint 16.6's decision 18).
+- **V2 build notes and boards, set 1:** the selector shows with one group; `V2SelectorHome` and Home's one-group boards draw the wordmark (decision 18).
 - **Spec, data model:** `memberships.muted` (private to its owner), `notifications.group_id` (a birthday takes the oldest shared group), `my_groups()`, `set_group_muted`, and the per-group money and poll overloads.
 - **Design, Avatar README:** colours are picked from the account id, out of fifteen (already in the README since Dec 7). Group tiles rotate lavender, sunny-tint, mint-tint and coral-tint by place.
 

@@ -48,9 +48,7 @@ void main() {
     expect(bubbleOf(tester, 'Always.').color, colors.surface);
   });
 
-  testWidgets('your own tapped bubble goes lavender with text', (
-    tester,
-  ) async {
+  testWidgets('your own tapped bubble goes lavender with text', (tester) async {
     final world = ChatWorld(sam);
     final id = world.friendsgiving();
     world.say(id, sam, 'I can.', noonInCentral);

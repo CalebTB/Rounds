@@ -1897,6 +1897,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventBringNothingYet => 'Nothing yet';
 
   @override
+  String eventBringMore(int count) {
+    return '$count more';
+  }
+
+  @override
   String get bringClaim => 'Claim';
 
   @override
@@ -1971,6 +1976,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventSantaQuestionTitle => 'Join Secret Santa?';
+
+  @override
+  String eventSantaQuestionLine(int limit, int count) {
+    final intl.NumberFormat limitNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String limitString = limitNumberFormat.format(limit);
+
+    return 'Open to everyone, coming or not. \$$limitString limit · $count in';
+  }
+
+  @override
+  String eventSantaQuestionLineNoLimit(int count) {
+    return 'Open to everyone, coming or not. $count in';
+  }
+
+  @override
+  String get eventSantaQuestionIn => 'I’m in';
+
+  @override
+  String get eventSantaQuestionOut => 'Not this year';
+
+  @override
   String get santaTitle => 'Secret Santa';
 
   @override
@@ -2018,28 +2046,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get santaAskTitle => 'Are you in?';
-
-  @override
-  String santaAskExplainer(String host) {
-    return '$host draws names once everyone has answered. After that nobody can join or drop out.';
-  }
-
-  @override
-  String get santaAskExplainerYou =>
-      'You draw names once everyone has answered. After that nobody can join or drop out.';
-
-  @override
-  String get santaAskExplainerNoHost =>
-      'Names are drawn once everyone has answered. After that nobody can join or drop out.';
-
-  @override
-  String get santaAnswerIn => 'I’m in';
-
-  @override
-  String get santaAnswerOut => 'Not this year';
 
   @override
   String get santaAnswerFailed =>
@@ -4208,6 +4214,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manageRenameSaving => 'Saving';
+
+  @override
+  String crewBirthdayDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
 
   @override
   String crewBirthdayYoursLabel(DateTime date, String countdown) {

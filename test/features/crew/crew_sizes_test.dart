@@ -23,6 +23,7 @@ import '../../support/fake_crew_repository.dart';
 import '../../support/real_font.dart';
 import '../../support/reachable.dart';
 import 'crew_test_kit.dart';
+import '../../support/selector_reachable.dart';
 
 Finder onInvite(Finder finder) =>
     find.descendant(of: find.byType(InviteScreen), matching: finder);
@@ -52,7 +53,10 @@ void main() {
           onCrew(find.byType(AccountButton)),
           tappable: false,
         );
-        await expectReachable(tester, onCrew(find.text('The Usuals')));
+        await expectReachable(
+          tester,
+          onCrew(textOutsideSelector('The Usuals')),
+        );
         await expectReachable(
           tester,
           onCrew(find.text(strings.crewMemberCount(7))),

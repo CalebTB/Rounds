@@ -2897,6 +2897,12 @@ abstract class AppLocalizations {
   /// **'Nothing yet'**
   String get eventBringNothingYet;
 
+  /// Under the Bring list card's first rows on the event page, when the list has more things than the card shows: how many more there are. The whole card opens the list.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more'**
+  String eventBringMore(int count);
+
   /// Sprint 12. A bring list tile: the small button that claims an open thing for you (MvpBring, MvpEvent).
   ///
   /// In en, this message translates to:
@@ -2999,6 +3005,36 @@ abstract class AppLocalizations {
   /// **'\${limit} limit · {count} in · names are drawn'**
   String eventSantaSummaryDrawnWithLimit(int limit, int count);
 
+  /// Event page: the Secret Santa choice that shows inside the RSVP card, under Going, Maybe and Can't go, once you've answered the RSVP, until names are drawn (Sprint 16.6, decision 8).
+  ///
+  /// In en, this message translates to:
+  /// **'Join Secret Santa?'**
+  String get eventSantaQuestionTitle;
+
+  /// Event page: the line under the Secret Santa choice, with the gift limit in whole dollars: you can join whether or not you're coming. Always US dollars, whatever the phone's region. Count is everyone who said I'm in.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to everyone, coming or not. \${limit} limit · {count} in'**
+  String eventSantaQuestionLine(int limit, int count);
+
+  /// Event page: the line under the Secret Santa choice, with no gift limit set. Count is everyone who said I'm in.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to everyone, coming or not. {count} in'**
+  String eventSantaQuestionLineNoLimit(int count);
+
+  /// Event page: the Secret Santa choice's option that joins you, ticked once picked.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m in'**
+  String get eventSantaQuestionIn;
+
+  /// Event page: the Secret Santa choice's option that says you're sitting this one out, ticked once picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this year'**
+  String get eventSantaQuestionOut;
+
   /// Secret Santa screen: its large title (MvpSanta).
   ///
   /// In en, this message translates to:
@@ -3028,42 +3064,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{\${limit} limit · names are drawn · 1 is in} other{\${limit} limit · names are drawn · {count} are in}}'**
   String santaLineDrawnWithLimit(int count, int limit);
-
-  /// Secret Santa screen: the heading of the card where you answer, and what a screen reader calls the choice (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'Are you in?'**
-  String get santaAskTitle;
-
-  /// Secret Santa screen: the line under Are you in?, naming the event's host (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'{host} draws names once everyone has answered. After that nobody can join or drop out.'**
-  String santaAskExplainer(String host);
-
-  /// Secret Santa screen: the line under Are you in? on the host's own phone (Sprint 3 note, decision 8).
-  ///
-  /// In en, this message translates to:
-  /// **'You draw names once everyone has answered. After that nobody can join or drop out.'**
-  String get santaAskExplainerYou;
-
-  /// Secret Santa screen: the line under Are you in? when the host has left the group and can't be named.
-  ///
-  /// In en, this message translates to:
-  /// **'Names are drawn once everyone has answered. After that nobody can join or drop out.'**
-  String get santaAskExplainerNoHost;
-
-  /// Secret Santa screen: the first answer to Are you in? (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'I’m in'**
-  String get santaAnswerIn;
-
-  /// Secret Santa screen: the second answer to Are you in? (MvpSanta).
-  ///
-  /// In en, this message translates to:
-  /// **'Not this year'**
-  String get santaAnswerOut;
 
   /// Secret Santa screen: the problem toast when an answer to Are you in? didn't save; the choice has gone back to what it was.
   ///
@@ -5921,6 +5921,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saving'**
   String get manageRenameSaving;
+
+  /// Crew tab's Birthdays strip: the date at the top of a birthday tile, beside the face (MvpCrew's compact tiles, Dec 8). The month and day, in the order of the phone's region. Never the year.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String crewBirthdayDate(DateTime date);
 
   /// Crew tab's Birthdays strip: what a screen reader says for your own birthday card, which shows You. {countdown} is birthdayCountdown. No board draws it. Sprint 8.
   ///

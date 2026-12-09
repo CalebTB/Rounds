@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../setup/setup_gate.dart';
 import 'group_landing.dart';
+import 'long_away.dart';
 
 /// Holds the tabs' navigators ([child], the router's shell) and, when
 /// another group is selected (`SetupGate.groupSelected`, or the selected
@@ -20,11 +21,16 @@ import 'group_landing.dart';
 /// push) goes first to the root of the landing's tab, then, once the shell
 /// is back, to the landing itself, so its page slides in as it would in
 /// the same group rather than appearing.
+///
+/// Back after `AppConfig.homeAfter` or more away (`LongAway`), the same
+/// reset lands on [homeRoot] in the same group, as a fresh start does,
+/// after any open sheet on the root navigator has closed (Sprint 16.6).
 class GroupSwitchReset extends ConsumerStatefulWidget {
   const GroupSwitchReset({
     super.key,
     required this.currentRoot,
     required this.tabRoots,
+    required this.homeRoot,
     required this.child,
   });
 
@@ -33,6 +39,9 @@ class GroupSwitchReset extends ConsumerStatefulWidget {
 
   /// Every tab's root path.
   final List<String> tabRoots;
+
+  /// Home's root path, where coming back after a long time away lands.
+  final String homeRoot;
 
   final Widget child;
 
@@ -46,14 +55,30 @@ class _GroupSwitchResetState extends ConsumerState<GroupSwitchReset> {
   void _switched(String? before, String? after) {
     if (before == null || after == null || before == after) return;
     final landing = ref.read(groupLandingProvider).take();
-    final router = GoRouter.of(context);
     final root = landing == null ? widget.currentRoot() : _tabRootOf(landing);
-    router.go(root ?? landing!);
+    _reset(root ?? landing!, landing: landing);
+  }
+
+  /// Back after a long time away: sheets close, and every tab goes back
+  /// to its root, on Home.
+  void _longAway() {
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).popUntil((route) => route.settings is Page);
+    _reset(widget.homeRoot);
+  }
+
+  /// Sends every tab back to its root, showing [root], then goes on to
+  /// [landing] when it is somewhere under it.
+  void _reset(String root, {String? landing}) {
+    final router = GoRouter.of(context);
+    router.go(root);
     setState(() => _resetting = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       setState(() => _resetting = false);
-      if (landing == null || root == null || landing == root) return;
+      if (landing == null || landing == root) return;
       // The shell is back on the tab's root: now the page slides in.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) router.go(landing);
@@ -72,6 +97,9 @@ class _GroupSwitchResetState extends ConsumerState<GroupSwitchReset> {
   @override
   Widget build(BuildContext context) {
     ref.listen<String?>(currentGroupIdProvider, _switched);
-    return _resetting ? const SizedBox.shrink() : widget.child;
+    return LongAway(
+      onLongAway: _longAway,
+      child: _resetting ? const SizedBox.shrink() : widget.child,
+    );
   }
 }

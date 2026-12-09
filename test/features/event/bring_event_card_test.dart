@@ -20,7 +20,7 @@ import 'package:rounds/features/bring/data/bring_repository.dart';
 import 'package:rounds/features/bring/models/bring_list.dart';
 import 'package:rounds/features/bring/models/slot.dart';
 import 'package:rounds/features/bring/state/bring_providers.dart';
-import 'package:rounds/features/bring/widgets/bring_tile.dart';
+import 'package:rounds/features/bring/widgets/bring_row.dart';
 import 'package:rounds/features/crew/crew_group.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/event/bring_event_card.dart';
@@ -172,34 +172,57 @@ Future<void> pumpCard(
   await tester.pumpAndSettle();
 }
 
-Finder tileOf(String label) =>
-    find.ancestor(of: find.text(label), matching: find.byType(BringTile));
+Finder rowOf(String label) =>
+    find.ancestor(of: find.text(label), matching: find.byType(BringRow));
+
+/// The Claim button on [label]'s row.
+Finder claimOn(String label) =>
+    find.descendant(of: rowOf(label), matching: find.text(strings.bringClaim));
 
 void main() {
-  testWidgets('it says how much is claimed and shows the first two tiles', (
-    tester,
-  ) async {
+  testWidgets('it says how much is claimed and shows every thing as a row, '
+      'up to four', (tester) async {
     await pumpCard(tester, friendsgiving());
     expect(find.text(strings.eventBringTitle), findsOneWidget);
     expect(find.text(strings.bringClaimedCount(2, 4)), findsOneWidget);
-    expect(find.byType(BringTile), findsNWidgets(2));
-    expect(find.text('Turkey'), findsOneWidget);
-    expect(find.text('Cranberry sauce'), findsOneWidget);
-    expect(find.text('Rolls'), findsNothing);
+    expect(find.byType(BringRow), findsNWidgets(4));
+    for (final label in ['Turkey', 'Cranberry sauce', 'Rolls', 'Pie']) {
+      expect(find.text(label), findsOneWidget, reason: label);
+    }
+    for (var more = 1; more <= 4; more++) {
+      expect(find.text(strings.eventBringMore(more)), findsNothing);
+    }
     expect(
-      find.descendant(of: tileOf('Turkey'), matching: find.text('Jordan')),
+      find.descendant(of: rowOf('Turkey'), matching: find.text('Jordan')),
       findsOneWidget,
     );
+    expect(tester.widget<BringRow>(rowOf('Turkey')).inCard, isTrue);
+    expect(tester.widget<BringRow>(rowOf('Turkey')).onRemove, isNull);
     expect(
-      tester.widget<BringTile>(tileOf('Turkey')).onCard,
-      isTrue,
-      reason: "a friend's tile sits on bg on the card",
-    );
-    expect(tester.widget<BringTile>(tileOf('Turkey')).onRemove, isNull);
-    expect(
-      tester.getRect(find.byType(BringTile).first).top -
+      tester.getRect(find.byType(BringRow).first).top -
           tester.getRect(find.text(strings.eventBringTitle)).bottom,
       greaterThanOrEqualTo(AppSpacing.space2),
+    );
+  });
+
+  testWidgets('past four things, the first four show and then how many more', (
+    tester,
+  ) async {
+    await pumpCard(
+      tester,
+      FakeBring([
+        ...friendsgiving().slots,
+        slot('ice', 'Ice'),
+        slot('napkins', 'Napkins', claimedBy: priya),
+      ]),
+    );
+    expect(find.byType(BringRow), findsNWidgets(4));
+    expect(find.text('Ice'), findsNothing);
+    expect(find.text('Napkins'), findsNothing);
+    expect(find.text(strings.eventBringMore(2)), findsOneWidget);
+    expect(
+      tester.getRect(find.text(strings.eventBringMore(2))).top,
+      greaterThanOrEqualTo(tester.getRect(find.byType(BringRow).last).bottom),
     );
   });
 
@@ -213,12 +236,10 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('an empty list says "Nothing yet", with no tiles', (
-    tester,
-  ) async {
+  testWidgets('an empty list says "Nothing yet", with no rows', (tester) async {
     await pumpCard(tester, FakeBring([]));
     expect(find.text(strings.eventBringNothingYet), findsOneWidget);
-    expect(find.byType(BringTile), findsNothing);
+    expect(find.byType(BringRow), findsNothing);
   });
 
   testWidgets('while it loads, and when it fails, the heading is alone', (
@@ -235,29 +256,29 @@ void main() {
     await tester.pump();
     expect(find.text(strings.eventBringTitle), findsOneWidget);
     expect(find.textContaining('claimed'), findsNothing);
-    expect(find.byType(BringTile), findsNothing);
+    expect(find.byType(BringRow), findsNothing);
 
     bring
       ..failLoad = true
       ..hold!.complete();
     await tester.pumpAndSettle();
     expect(find.text(strings.eventBringTitle), findsOneWidget);
-    expect(find.byType(BringTile), findsNothing);
+    expect(find.byType(BringRow), findsNothing);
   });
 
-  testWidgets('Claim on the card makes the tile yours at once, and saves', (
+  testWidgets('Claim on the card makes the row yours at once, and saves', (
     tester,
   ) async {
     final bring = friendsgiving();
     await pumpCard(tester, bring);
-    await tester.tap(find.text(strings.bringClaim));
+    await tester.tap(claimOn('Cranberry sauce'));
     await tester.pump();
     expect(bring.claims, ['cranberry']);
     expect(find.text(strings.bringClaimedCount(3, 4)), findsOneWidget);
     await tester.pumpAndSettle();
     expect(
       find.descendant(
-        of: tileOf('Cranberry sauce'),
+        of: rowOf('Cranberry sauce'),
         matching: find.text(strings.bringYou),
       ),
       findsOneWidget,
@@ -267,7 +288,8 @@ void main() {
     await tester.tap(find.text(strings.bringUndo));
     await tester.pumpAndSettle();
     expect(bring.undos, ['cranberry']);
-    expect(find.text(strings.bringClaim), findsOneWidget);
+    expect(claimOn('Cranberry sauce'), findsOneWidget);
+    expect(claimOn('Pie'), findsOneWidget);
     expect(find.text(strings.bringClaimedCount(2, 4)), findsOneWidget);
   });
 
@@ -275,10 +297,10 @@ void main() {
       'Retry', (tester) async {
     final bring = friendsgiving()..nextProblem = BringProblem.unreachable;
     await pumpCard(tester, bring);
-    await tester.tap(find.text(strings.bringClaim));
+    await tester.tap(claimOn('Cranberry sauce'));
     await tester.pumpAndSettle();
     expect(find.text(strings.bringCouldntSave), findsOneWidget);
-    expect(find.text(strings.bringClaim), findsOneWidget);
+    expect(claimOn('Cranberry sauce'), findsOneWidget);
 
     await tester.tap(find.text(strings.toastRetry));
     await tester.pumpAndSettle();
@@ -286,13 +308,13 @@ void main() {
     expect(find.text(strings.bringYou), findsOneWidget);
   });
 
-  testWidgets('a friend who claimed it first takes the tile, and the toast '
+  testWidgets('a friend who claimed it first takes the row, and the toast '
       'names them', (tester) async {
     final bring = friendsgiving()
       ..nextProblem = BringProblem.taken
       ..winner = priya;
     await pumpCard(tester, bring);
-    await tester.tap(find.text(strings.bringClaim));
+    await tester.tap(claimOn('Cranberry sauce'));
     // The toast is up; settling would wait out its lifetime too.
     await tester.pump();
     await tester.pump(AppDurations.durationBase);
@@ -300,7 +322,7 @@ void main() {
     expect(find.text(strings.bringTakenBy('Priya')), findsOneWidget);
     expect(
       find.descendant(
-        of: tileOf('Cranberry sauce'),
+        of: rowOf('Cranberry sauce'),
         matching: find.text('Priya'),
       ),
       findsOneWidget,
