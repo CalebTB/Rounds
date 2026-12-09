@@ -1,7 +1,7 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import { sendPending } from "./send_pending.ts";
 import type { PushSender, SendResult } from "./sender.ts";
-import type { Membership, PushStore } from "./store.ts";
+import type { GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
 
 const EVENT_DATA = {
@@ -52,6 +52,10 @@ class FakeStore implements PushStore {
   }
   memberships(userIds: string[]) {
     return Promise.resolve(this.members.filter((m) => userIds.includes(m.user_id)));
+  }
+  reach: GuestReach[] = [];
+  guestReach(eventIds: string[]) {
+    return Promise.resolve(this.reach.filter((r) => eventIds.includes(r.event_id)));
   }
   bodies = new Map<string, string>();
   askedForBodies: string[][] = [];
@@ -400,4 +404,42 @@ Deno.test("a birthday push stops only when every group shared with the birthday 
   const quiet = new FakeSender();
   assertEquals((await sendPending(closed, quiet)).skipped, 1);
   assertEquals(quiet.sent, []);
+});
+
+// Sprint 17: one-offs and guests. A one-off has no group; its rows reach its
+// host and its claimed guests, as event_guest_reach says.
+
+Deno.test("a one-off's row goes to its host and claimed guests still on it, not to anyone who left", async () => {
+  const store = new FakeStore(
+    [row("n1", "ana", "guest_answered", { actor_name: "Pat", answer: "going" }), row("n2", "ben", "event_changed",
+      { changed: ["place"] })],
+    [ANA_EASTERN, BEN],
+  );
+  store.groups = new Map();
+  store.members = [];
+  store.reach = [{ event_id: "e1", user_id: "ana", muted: false }];
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.title, m.body]), [
+    ["token-ana-eastern", "Holiday party", "Pat is going."],
+  ]);
+  assertEquals(sender.sent[0].data.group_id, undefined);
+  assertEquals(summary.skipped, 1);
+});
+
+Deno.test("a guest on a group event is told, even outside the group and its circle; a muted guest isn't", async () => {
+  const store = new FakeStore(
+    [row("n1", "ana", "event_new"), row("n2", "ben", "event_new")],
+    [ANA_EASTERN, BEN],
+  );
+  store.members = [];
+  store.circles = new Map([["e1", "c1"]]);
+  store.reach = [
+    { event_id: "e1", user_id: "ana", muted: false },
+    { event_id: "e1", user_id: "ben", muted: true },
+  ];
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.token), ["token-ana-eastern"]);
+  assertEquals(summary.skipped, 1);
 });

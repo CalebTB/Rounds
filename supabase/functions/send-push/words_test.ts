@@ -206,3 +206,15 @@ Deno.test("a thing taken off the bring list names the host and the thing (Sprint
   });
   assertEquals(wordsFor(row("slot_removed", { actor_name: "Jordan" }), EASTERN), null);
 });
+
+Deno.test("a web guest's answer names the guest and the event (Sprint 17)", () => {
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "going" }), EASTERN), {
+    title: "Holiday party",
+    body: "Pat is going.",
+  });
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "maybe" }), EASTERN)?.body,
+    "Pat might come.");
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "no" }), EASTERN)?.body,
+    "Pat can't make it.");
+  assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "sure" }), EASTERN), null);
+});

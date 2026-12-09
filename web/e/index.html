@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Rounds · You’re invited</title>
+<!-- The guest page (Sprint 17): an event's link, <domain>/e/<CODE>, for
+     someone without an account. Built from the boards V2GuestWebRsvp,
+     V2GuestWebEvent and their Wide twins. Before answering: the event, a
+     count and the form. After: who's coming, the bring list and the app.
+     The server is the guest Edge Function (supabase/functions/guest). The
+     guest token it hands back is kept in localStorage, one per code. One
+     page for every code: the host rewrites /e/* to it, so the script and
+     styles live here (a file beside it would be rewritten too).
+     Styles copied from join/index.html, which copies design/tokens.json. -->
+<style>
+  /* The wordmark's face, the same file the app bundles (design/system/fonts). */
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/fonts/BricolageGrotesque-Variable.ttf") format("truetype");
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  /* Values copied from design/tokens.json: the light set, then the dark set.
+     Change them there first, then here. */
+  :root {
+    --plum: #2A1745; --coral: #FF6B4A; --sunny: #FFB000; --mint: #00B3A4; --lavender: #CDBFE3;
+    --bg: #F4F1F8; --surface: #FFFFFF; --fill: #E9E2F2; --border: #EFE9F5;
+    --outline: rgba(255, 255, 255, 0); --raised: #FFFFFF;
+    --text: #2A1745; --text-muted: #5B4A72; --text-subtle: #6B5F80;
+    --on-plum: #FFFFFF; --on-coral: #2A1745; --on-sunny: #2A1745; --on-mint: #2A1745;
+    --mint-tint: #D6F3F0; --mint-ink: #0B5E57;
+    --coral-tint: #FFE4DD; --coral-ink: #8A2E17;
+    --sunny-tint: #FFF1CC; --sunny-ink: #6B4A00;
+    --danger: #B42318;
+    --shadow-control: 0 1px 3px rgba(42, 23, 69, 0.15);
+    --shadow-float: 0 10px 30px rgba(42, 23, 69, 0.2);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-5: 20px; --space-6: 24px; --space-8: 32px;
+    --radius-xs: 8px; --radius-sm: 12px; --radius-md: 16px; --radius-lg: 20px; --radius-pill: 999px;
+    --tap-min: 44px; --top-bar: 44px; --button-lg: 54px; --button-md: 44px; --button-sm: 32px;
+    --icon-button: 36px; --icon-md: 24px; --icon-sm: 18px;
+    --avatar-sm: 32px; --avatar-md: 40px; --avatar-lg: 64px;
+    --field-min: 58px; --toast-min: 48px; --chip-md: 28px; --content-max: 560px;
+    --duration-press: 90ms; --duration-fast: 200ms; --duration-base: 450ms;
+    --duration-stagger: 60ms; --duration-loader: 900ms;
+    --ease-pop: cubic-bezier(.34,1.56,.64,1); --ease-settle: cubic-bezier(.2,.8,.2,1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --plum: #7250D3; --lavender: #5C4792;
+      --bg: #140B22; --surface: #20143A; --fill: #34264F; --border: #45356A;
+      --outline: #45356A; --raised: #4A3A70;
+      --text: #F4EFFA; --text-muted: #C0B3D7; --text-subtle: #A99CC3;
+      --on-coral: #140B22; --on-sunny: #140B22; --on-mint: #140B22;
+      --mint-tint: #0D3A36; --mint-ink: #7DE0D5;
+      --coral-tint: #4C2017; --coral-ink: #FFB5A4;
+      --sunny-tint: #483600; --sunny-ink: #FFD261;
+      --danger: #FF8A78;
+      --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  /* Type styles, from the type groups in design/tokens.json. */
+  .wordmark-sm { font: 800 20px/20px var(--font-display); letter-spacing: -0.03em; }
+  .large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; }
+  .title-1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; }
+  .title-2 { font-size: 20px; line-height: 25px; font-weight: 700; letter-spacing: -0.01em; }
+  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
+  .body { font-size: 16px; line-height: 22px; font-weight: 400; }
+  .body-strong { font-size: 16px; line-height: 22px; font-weight: 600; }
+  .callout { font-size: 15px; line-height: 20px; font-weight: 400; }
+  .callout-strong { font-size: 15px; line-height: 20px; font-weight: 600; }
+  .footnote { font-size: 13px; line-height: 18px; font-weight: 400; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 600; }
+  .caption { font-size: 12px; line-height: 16px; font-weight: 400; }
+  .caption-strong { font-size: 12px; line-height: 16px; font-weight: 600; }
+  .micro { font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: 0.04em; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  h1, h2, p { margin: 0; }
+  a { color: var(--text); }
+  a:hover { color: var(--text-muted); }
+  button, input { font-family: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .muted { color: var(--text-muted); }
+  .subtle { color: var(--text-subtle); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .icon { width: var(--icon-md); height: var(--icon-md); flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-sm { width: var(--icon-sm); height: var(--icon-sm); }
+
+  /* The page: the site's top bar, the content, the footer. */
+  .wrap {
+    width: 100%; max-width: calc(var(--content-max) * 2); margin: 0 auto;
+    padding-left: calc(var(--space-5) + env(safe-area-inset-left));
+    padding-right: calc(var(--space-5) + env(safe-area-inset-right));
+  }
+  .site-top { padding-top: env(safe-area-inset-top); }
+  .site-top-in { min-height: calc(var(--top-bar) + var(--space-4)); display: flex; align-items: center; }
+  .lockup { display: inline-flex; align-items: center; gap: calc(var(--space-1) * 1.5); color: var(--text); text-decoration: none; min-height: var(--tap-min); }
+  .lockup:hover { color: var(--text); }
+  .lockup svg { flex-shrink: 0; width: 22px; height: 22px; }
+  main { flex: 1; padding-top: var(--space-4); padding-bottom: var(--space-8); }
+  .site-foot { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
+  .site-foot-in { min-height: calc(var(--tap-min) + var(--space-4)); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; color: var(--text-muted); }
+  .site-foot a { color: var(--text-muted); }
+
+  /* The event: one column on a phone, the answer beside it on a computer. */
+  .event-layout { display: flex; flex-direction: column; gap: var(--space-4); }
+  .event-main, .event-side { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  .event-hero { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) 0 var(--space-3); }
+  .event-hero-top { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+  .event-title { overflow-wrap: anywhere; }
+  [tabindex="-1"]:focus { outline: none; }
+  .event-note { color: var(--text-muted); overflow-wrap: anywhere; }
+  .date-tile {
+    min-width: var(--avatar-lg); min-height: var(--avatar-lg); border-radius: var(--radius-md);
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--coral); color: var(--on-coral); flex-shrink: 0;
+  }
+  .date-tile span { text-transform: uppercase; }
+
+  .card {
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline);
+    border-radius: var(--radius-md); padding: var(--space-4);
+    display: flex; flex-direction: column; gap: var(--space-4);
+  }
+  .row-text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+  .fact { display: flex; align-items: flex-start; gap: var(--space-3); }
+  .fact .icon { color: var(--text-muted); }
+  .locked { flex-direction: row; align-items: center; gap: var(--space-3); }
+  .avatar-stack { display: flex; flex-shrink: 0; }
+  .avatar-stack .avatar { background: var(--fill); box-shadow: 0 0 0 2px var(--surface); }
+  .avatar-stack .avatar + .avatar { margin-left: calc(var(--space-2) * -1); }
+  .avatar {
+    width: var(--avatar-sm); height: var(--avatar-sm); border-radius: var(--radius-pill); flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .av-plum { background: var(--plum); color: var(--on-plum); }
+  .av-sunny { background: var(--sunny); color: var(--on-sunny); }
+  .av-mint { background: var(--mint); color: var(--on-mint); }
+  .av-coral { background: var(--coral); color: var(--on-coral); }
+  .av-lavender { background: var(--lavender); color: var(--text); }
+
+  .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+  .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--avatar-sm) * 4), 1fr)); gap: var(--space-3) var(--space-4); }
+  .person { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+  .rows { display: flex; flex-direction: column; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap-min); padding: var(--space-2) 0; }
+  .row + .row { border-top: 1px solid var(--border); }
+  .row-end { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+  .row > .callout { flex-shrink: 0; white-space: nowrap; }
+
+  /* Buttons, from the Button component. */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    border: none; cursor: pointer; text-decoration: none; text-align: center;
+    min-height: var(--button-md); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-5);
+    background: var(--plum); color: var(--on-plum);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { color: var(--on-plum); }
+  .btn-secondary, .btn-secondary:hover { background: var(--fill); color: var(--text); }
+  .btn-lg { min-height: var(--button-lg); border-radius: var(--radius-md); }
+  .btn-block { width: 100%; }
+  .btn-sm { min-height: var(--button-sm); padding: 0 var(--space-4); }
+  .btn-quiet, .btn-quiet:hover { background: var(--fill); color: var(--text); }
+  .btn[disabled] { cursor: default; background: var(--fill); color: var(--text-subtle); }
+  .btn-sm { position: relative; }
+  .btn-sm::after { content: ""; position: absolute; inset: calc((var(--tap-min) - var(--button-sm)) / -2) 0; }
+  .icon-btn {
+    width: var(--icon-button); height: var(--icon-button); border-radius: var(--radius-pill); border: none;
+    background: var(--fill); color: var(--text); cursor: pointer; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center; position: relative;
+  }
+  .icon-btn::after { content: ""; position: absolute; inset: calc((var(--tap-min) - var(--icon-button)) / -2); }
+  .icon-btn[disabled] { color: var(--text-subtle); cursor: default; }
+  .linklike {
+    background: none; border: none; padding: 0; cursor: pointer; min-height: var(--tap-min);
+    color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-align: left;
+  }
+  .linklike:hover { color: var(--text-muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .actions .btn { flex: 1 1 auto; }
+
+  /* The answer form. */
+  .answer { gap: var(--space-4); }
+  .stack { display: flex; flex-direction: column; gap: var(--space-1); }
+  .field {
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: var(--field-min); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md);
+    background: var(--surface); box-shadow: inset 0 0 0 2px var(--fill); cursor: text;
+  }
+  .field:focus-within { box-shadow: inset 0 0 0 2px var(--plum); }
+  .field.has-error { box-shadow: inset 0 0 0 2px var(--danger); }
+  /* Floated: the label at the top, the name under it (TextField). Empty and
+     not focused, the label sits in the middle instead. */
+  .field-label { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-muted); }
+  .field:not(.filled):not(:focus-within) .field-label {
+    position: absolute; left: var(--space-4); right: var(--space-4); top: 50%; transform: translateY(-50%);
+    font-size: 16px; line-height: 22px; font-weight: 400; color: var(--text-subtle); pointer-events: none;
+  }
+  .field input { border: none; outline: none; background: transparent; padding: 0; width: 100%; font-size: 16px; line-height: 22px; font-weight: 600; }
+  .error { color: var(--danger); display: flex; gap: var(--space-1); align-items: flex-start; }
+  .seg { border: none; margin: 0; padding: var(--space-1); display: flex; gap: var(--space-1); background: var(--bg); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 1px var(--outline); min-height: var(--tap-min); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label {
+    flex: 1; min-height: calc(var(--tap-min) - var(--space-2)); border-radius: var(--radius-xs);
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 var(--space-1);
+    cursor: pointer; color: var(--text-muted);
+  }
+  .seg input:checked + label { background: var(--plum); color: var(--on-plum); }
+  .seg input:focus-visible + label { outline: 2px solid var(--plum); outline-offset: 2px; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .stepper-controls { display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; }
+  .stepper-value { min-width: var(--space-6); text-align: center; }
+  .turnstile:empty { display: none; }
+
+  /* After answering. */
+  .answer-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+  .chip { min-height: var(--chip-md); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); display: inline-flex; align-items: center; gap: var(--space-1); }
+  .chip-going { background: var(--mint-tint); color: var(--mint-ink); }
+  .chip-maybe { background: var(--sunny-tint); color: var(--sunny-ink); }
+  .chip-no { background: var(--fill); color: var(--text-muted); }
+  .divider { height: 1px; background: var(--border); }
+
+  /* Waiting, and the page's messages. */
+  .skeleton { display: flex; flex-direction: column; gap: var(--space-4); }
+  .bone { background: var(--fill); border-radius: var(--radius-xs); }
+  .bone-tile { width: var(--avatar-lg); height: var(--avatar-lg); border-radius: var(--radius-md); }
+  .bone-line { height: var(--space-4); width: 60%; }
+  .bone-title { height: var(--space-8); width: 80%; }
+  .bone-card { height: calc(var(--field-min) * 2); border-radius: var(--radius-md); }
+  .message { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--space-2); padding: var(--space-8) var(--space-2); max-width: var(--content-max); margin: 0 auto; }
+  .message svg { width: calc(var(--avatar-lg) * 2); height: var(--avatar-lg); margin-bottom: var(--space-2); }
+  .message .btn { margin-top: var(--space-3); }
+  .toast {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+    max-width: calc(100% - var(--space-8)); min-height: var(--toast-min);
+    padding: var(--space-3) var(--space-5); border-radius: var(--radius-lg);
+    background: var(--plum); color: var(--on-plum); box-shadow: var(--shadow-float);
+    display: flex; align-items: center; text-align: center;
+  }
+
+  @media (min-width: 840px) {
+    .wrap { padding-left: var(--space-8); padding-right: var(--space-8); }
+    main { padding-top: var(--space-8); }
+    .event-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-8); align-items: start; }
+    .event-side { position: sticky; top: var(--space-6); }
+    .event-title { font-size: 34px; line-height: 41px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, .icon-btn { transition: transform var(--duration-press) var(--ease-settle), background-color var(--duration-fast) var(--ease-settle); }
+    .btn:active, .icon-btn:active { transform: scale(0.95); }
+    .seg label { transition: background-color var(--duration-fast) var(--ease-settle), color var(--duration-fast) var(--ease-settle); }
+    .field { transition: box-shadow var(--duration-fast) var(--ease-settle); }
+    .bone { animation: breathe var(--duration-loader) ease-in-out infinite alternate; }
+    .cascade-in .person { animation: rise var(--duration-base) var(--ease-settle) both; animation-delay: calc(var(--i, 0) * var(--duration-stagger)); }
+    .pop-in { animation: pop var(--duration-base) var(--ease-pop) both; }
+    .fade-in { animation: fade var(--duration-fast) var(--ease-settle) both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .icon-btn { transition: opacity var(--duration-fast) linear; }
+    .btn:active, .icon-btn:active { opacity: 0.7; }
+    .fade-in, .pop-in, .cascade-in .person { animation: fade var(--duration-fast) linear both; }
+  }
+  @keyframes breathe { from { opacity: 1; } to { opacity: 0.45; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--space-2)); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(var(--space-1)); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<header class="site-top">
+  <div class="wrap site-top-in">
+    <a class="lockup" href="/" aria-label="Rounds home">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- Waiting: the page's shape, after 300ms. -->
+  <div id="view-loading" class="skeleton" aria-busy="true" hidden>
+    <span class="sr-only" role="status">Loading</span>
+    <div class="bone bone-tile"></div>
+    <div class="bone bone-line"></div>
+    <div class="bone bone-title"></div>
+    <div class="bone bone-card"></div>
+    <div class="bone bone-card"></div>
+  </div>
+
+  <!-- A link that doesn't work, couldn't load, too many tries. -->
+  <section id="view-message" class="message" hidden>
+    <svg viewBox="0 0 128 64" aria-hidden="true"><circle cx="32" cy="32" r="28" style="fill: var(--fill)"></circle><circle cx="96" cy="32" r="28" style="fill: var(--coral-tint)"></circle></svg>
+    <h1 id="message-title" class="title-2" tabindex="-1"></h1>
+    <p id="message-line" class="callout muted"></p>
+    <button id="message-retry" type="button" class="btn btn-secondary callout-strong" hidden>Try again</button>
+  </section>
+
+  <div id="view-event" class="event-layout" hidden>
+    <div class="event-main">
+      <section class="event-hero">
+        <div class="event-hero-top">
+          <span id="date-tile" class="date-tile" aria-hidden="true"><span id="tile-label" class="micro"></span><b id="tile-day" class="title-1"></b></span>
+          <p id="lead" class="callout muted"></p>
+        </div>
+        <h1 id="event-title" class="event-title large-title" tabindex="-1"></h1>
+        <p id="event-note" class="event-note body" hidden></p>
+      </section>
+
+      <div class="card facts">
+        <div class="fact">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+          <div class="row-text"><span id="when-day" class="body-strong"></span><span id="when-time" class="callout muted"></span></div>
+        </div>
+        <div id="fact-place" class="fact">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg>
+          <div class="row-text"><span id="place-name" class="body-strong"></span><span id="place-address" class="callout muted"></span></div>
+        </div>
+      </div>
+
+      <!-- Before answering: a count, no names. -->
+      <div id="locked" class="card locked">
+        <div id="locked-stack" class="avatar-stack" aria-hidden="true"></div>
+        <div><p id="locked-count" class="body-strong"></p><p class="callout muted">You’ll see who once you’ve answered.</p></div>
+      </div>
+
+      <!-- After answering. -->
+      <section id="coming" class="card block" aria-labelledby="coming-title" hidden>
+        <div class="block-head"><h2 id="coming-title" class="title-2">Who’s coming</h2><span id="coming-counts" class="callout muted"></span></div>
+        <ul id="people" class="people"></ul>
+      </section>
+      <section id="bring" class="card block" aria-labelledby="bring-title" hidden>
+        <div class="block-head"><h2 id="bring-title" class="title-2">Bring list</h2><span id="bring-count" class="callout muted"></span></div>
+        <div id="bring-rows" class="rows"></div>
+      </section>
+    </div>
+
+    <aside class="event-side" aria-label="Your answer">
+      <form id="form" class="card answer" novalidate hidden>
+        <h2 class="title-2">Are you coming?</h2>
+        <div class="stack">
+          <label id="name-field" class="field" for="guest-name">
+            <span class="field-label">Your name</span>
+            <input id="guest-name" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="send" aria-describedby="guest-name-error">
+          </label>
+          <p class="footnote error" id="guest-name-error" role="alert" hidden></p>
+        </div>
+        <fieldset class="seg" aria-label="Your answer">
+          <input type="radio" name="answer" id="answer-going" value="going" checked><label for="answer-going" class="callout-strong">Going</label>
+          <input type="radio" name="answer" id="answer-maybe" value="maybe"><label for="answer-maybe" class="callout-strong">Maybe</label>
+          <input type="radio" name="answer" id="answer-no" value="no"><label for="answer-no" class="callout-strong">Can’t go</label>
+        </fieldset>
+        <div id="stepper" class="stepper">
+          <span class="row-text"><span class="body">Bringing anyone?</span><span id="stepper-line" class="footnote muted">Just you for now.</span></span>
+          <div class="stepper-controls">
+            <button id="fewer" type="button" class="icon-btn" aria-label="One fewer guest"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></button>
+            <span id="stepper-value" class="stepper-value body-strong" aria-live="polite">0</span>
+            <button id="more" type="button" class="icon-btn" aria-label="One more guest"><svg class="icon icon-sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button>
+          </div>
+        </div>
+        <div id="turnstile-box" class="turnstile"></div>
+        <p id="form-error" class="footnote error" role="alert" hidden></p>
+        <button id="send" type="submit" class="btn btn-lg btn-block headline">Send my answer</button>
+        <button id="keep" type="button" class="linklike callout-strong" hidden>Keep my answer</button>
+        <p id="form-note" class="footnote muted"></p>
+      </form>
+
+      <div id="answered" class="card answer" hidden>
+        <div class="answer-head">
+          <span id="answer-chip" class="chip label pop-in" role="status"></span>
+          <button id="change" type="button" class="linklike callout-strong">Change</button>
+        </div>
+        <p id="answer-line" class="callout muted"></p>
+        <div class="divider" role="presentation"></div>
+        <h2 class="headline">The chat is in the app</h2>
+        <p class="callout muted">Get Rounds to chat with the group, get a reminder before it starts and keep this event.</p>
+        <div class="actions">
+          <a id="get-app" class="btn callout-strong" href="#">Get Rounds for iPhone</a>
+          <a id="open-app" class="btn btn-secondary callout-strong" href="#">Open in Rounds</a>
+        </div>
+        <button id="someone-else" type="button" class="linklike callout-strong"></button>
+      </div>
+
+      <div id="cancelled" class="card answer" hidden>
+        <h2 id="cancelled-title" class="title-2"></h2>
+        <p class="callout muted">There’s nothing to answer now.</p>
+      </div>
+
+      <div id="over" class="card answer" hidden>
+        <h2 class="title-2">This one’s over</h2>
+        <p id="over-line" class="callout muted"></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in caption">
+    <span>© 2026 Rounds</span>
+    <a href="/terms">Terms · Privacy</a>
+  </div>
+</footer>
+
+<div id="toast" class="toast callout fade-in" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- Fill these in when hosting (see web/README.md) ----------------------
+  var SUPABASE_URL = 'https://jyjgugcyfsbuqwtfzuqo.supabase.co';   // e.g. https://<ref>.supabase.co
+  var TURNSTILE_SITE_KEY = 'TURNSTILE_SITE_KEY';                   // 0x4AAA…, the widget's site key; public
+  var APP_STORE_URL = 'APP_STORE_URL';                             // https://apps.apple.com/app/id…
+  var APP_SCHEME_EVENT = 'rounds://e/';
+  // --------------------------------------------------------------------------
+
+  // Over plain http (web/ served on this machine, or to a phone on the same
+  // network) the page talks to the local stack and uses Cloudflare's
+  // always-pass test site key, which pairs with the test secret in
+  // supabase/functions/.env.example.
+  var LOCAL = window.location.protocol !== 'https:';
+  var LOCAL_TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+  var API = (LOCAL ? 'http://' + (window.location.hostname || '127.0.0.1') + ':54321' : SUPABASE_URL.replace(/\/$/, '')) +
+    '/functions/v1/guest';
+  var SITE_KEY = LOCAL ? LOCAL_TURNSTILE_SITE_KEY : TURNSTILE_SITE_KEY;
+  var TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=roundsTurnstileReady';
+
+  var CODE_ALPHABET = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$/;
+  var TOKEN_SHAPE = /^[0-9a-f]{64}$/;
+  var STORAGE_PREFIX = 'rounds.guest.';
+  var SKELETON_AFTER_MS = 300;    // Loading: under 300ms, show nothing
+  var REQUEST_TIMEOUT_MS = 10000; // Loading: after 10 seconds, the error state
+  var TURNSTILE_WAIT_MS = 10000;
+  var TOAST_SHOWN_MS = 4000;
+
+  // Words on the page. The HTML above carries the board's own.
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var STRINGS = {
+    pageTitle: function (title) { return 'Rounds · ' + title; },
+    invitedYouTo: function (host) { return host + ' invited you to'; },
+    allDay: 'All day',
+    noDayYet: 'The day isn’t set yet',
+    goingSoFar: function (n) { return n === 0 ? 'No one’s answered yet' : n + ' going so far'; },
+    counts: function (going, maybe) { return going + ' going' + (maybe ? ' · ' + maybe + ' maybe' : ''); },
+    host: 'Host', you: 'You', maybe: 'Maybe',
+    plusOnes: function (n) { return '+' + n; },
+    claimedCount: function (claimed, total) { return claimed + ' of ' + total + ' claimed'; },
+    claim: 'Claim', undo: 'Undo', stillOpen: 'Still open',
+    justYou: 'Just you for now.',
+    youAnd: function (n) { return n === 1 ? 'You and 1 guest.' : 'You and ' + n + ' guests.'; },
+    stepperValue: function (n) { return n === 0 ? '0' : '+' + n; },
+    nameNeeded: function (host) { return 'Add your name so ' + host + ' knows who answered.'; },
+    nameRefused: 'That name can’t be used. Try it another way.',
+    formNote: function (host) { return 'No account and no app needed. ' + host + ' sees your name and your answer.'; },
+    sending: 'Sending',
+    chip: {
+      going: function (name) { return 'You’re going, ' + name; },
+      maybe: function (name) { return 'You’re a maybe, ' + name; },
+      no: function (name) { return 'You can’t go, ' + name; }
+    },
+    canSee: function (host) { return host + ' can see your answer now.'; },
+    seeYou: function (day) { return ' See you on ' + day + '.'; },
+    someoneElse: function (name) { return 'Not ' + name + '? Answer as someone else'; },
+    cancelledBy: function (host) { return 'Cancelled by ' + host; },
+    overLine: function (host) { return host + ' can’t take answers any more.'; },
+    answerGone: 'Your answer isn’t on this event any more. Send it again.',
+    endedTitle: 'This link has ended',
+    endedLine: 'The host made a new one. Ask whoever sent it for the new link.',
+    unknownTitle: 'This link doesn’t work',
+    unknownLine: 'Check that the whole link was copied, or ask whoever sent it for a new one.',
+    loadFailedTitle: 'Couldn’t load this event',
+    loadFailedLine: 'Check your connection and try again.',
+    tooManyTitle: 'Too many tries',
+    tooManyLine: 'This network has opened too many links that don’t work. Wait a while, then try again.',
+    tooManyAnswers: 'Too many answers from this network. Wait a while, then send yours again.',
+    notAPerson: 'Couldn’t check that you’re a person. Try again.',
+    sendFailed: 'Couldn’t send your answer. Check your connection and try again.',
+    saveFailed: 'Couldn’t save. Check your connection and try again.',
+    takenBy: function (name) { return name + ' claimed it first.'; },
+    takenBySomeone: 'Someone claimed it first.'
+  };
+
+  function el(id) { return document.getElementById(id); }
+
+  // A node with its text set as text: every name and label here is typed by
+  // someone, so none ever goes in as HTML.
+  function h(tag, props, kids) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (key) {
+      var value = props[key];
+      if (value === null || value === undefined || value === false) return;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key === 'style') node.setAttribute('style', value);
+      else if (key.indexOf('on') === 0) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    });
+    (kids || []).forEach(function (kid) {
+      if (kid === null || kid === undefined) return;
+      node.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+    });
+    return node;
+  }
+
+  function firstLetter(name) {
+    var letter = Array.from((name || '').trim())[0];
+    return letter ? letter.toLocaleUpperCase() : '';
+  }
+
+  // The same five grounds the board uses, picked from the name so a person
+  // keeps their colour between visits.
+  var AVATAR_TONES = ['av-plum', 'av-sunny', 'av-mint', 'av-coral', 'av-lavender'];
+  function avatarTone(name) {
+    var sum = 0;
+    Array.from(name || '').forEach(function (ch) { sum = (sum * 31 + ch.codePointAt(0)) % 9973; });
+    return AVATAR_TONES[sum % AVATAR_TONES.length];
+  }
+
+  // ---- The code and the token ----------------------------------------------
+
+  // The code: /e/<CODE> on the host, or ?code=<CODE> to try the page locally.
+  // Read as the server reads it: any case, whitespace and hyphens ignored.
+  function readCode() {
+    var match = window.location.pathname.match(/\/e\/([^\/?#]+)/);
+    var raw = match ? decodeURIComponent(match[1]) : '';
+    if (!raw) raw = new URLSearchParams(window.location.search).get('code') || '';
+    var code = raw.toUpperCase().replace(/[\s-]/g, '');
+    return CODE_ALPHABET.test(code) ? code : null;
+  }
+
+  var code = readCode();
+  var storageKey = STORAGE_PREFIX + code;
+
+  function readToken() {
+    try {
+      var token = window.localStorage.getItem(storageKey);
+      return token && TOKEN_SHAPE.test(token) ? token : null;
+    } catch (e) {
+      return null; // storage blocked: answer again next visit
+    }
+  }
+  function keepToken(token) {
+    try { window.localStorage.setItem(storageKey, token); } catch (e) { /* storage blocked */ }
+  }
+  function forgetToken() {
+    try { window.localStorage.removeItem(storageKey); } catch (e) { /* storage blocked */ }
+  }
+
+  // ---- Talking to the guest function ---------------------------------------
+
+  // Resolves to {status, body}; rejects when the server can't be reached.
+  function call(method, query, payload) {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS);
+    var init = { method: method, signal: controller.signal };
+    if (payload) {
+      init.headers = { 'Content-Type': 'application/json' };
+      init.body = JSON.stringify(payload);
+    }
+    return fetch(API + (query || ''), init).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (body) {
+        return { status: response.status, body: body || {} };
+      });
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  // ---- What the page holds --------------------------------------------------
+
+  var state = {
+    page: null,      // guest_event's answer, with limits
+    editing: false,  // Change was tapped
+    over: false,     // the server said the event is over (guest_answer)
+    plusOnes: 0,
+    announce: false  // the answer was just sent: the chip pops in
+  };
+
+  // ---- Views ----------------------------------------------------------------
+
+  var skeletonTimer = null;
+  function showOnly(id) {
+    ['view-loading', 'view-message', 'view-event'].forEach(function (view) { el(view).hidden = view !== id; });
+  }
+
+  function showMessage(title, line, retry) {
+    clearTimeout(skeletonTimer);
+    document.title = STRINGS.pageTitle(title);
+    el('message-title').textContent = title;
+    el('message-line').textContent = line;
+    el('message-retry').hidden = !retry;
+    showOnly('view-message');
+  }
+  function showEnded() { showMessage(STRINGS.endedTitle, STRINGS.endedLine, false); }
+  function showUnknown() { showMessage(STRINGS.unknownTitle, STRINGS.unknownLine, false); }
+  function showTooMany() { showMessage(STRINGS.tooManyTitle, STRINGS.tooManyLine, false); }
+  function showLoadFailed() { showMessage(STRINGS.loadFailedTitle, STRINGS.loadFailedLine, true); }
+
+  var toastTimer = null;
+  function toast(text) {
+    var node = el('toast');
+    node.textContent = text;
+    node.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { node.hidden = true; }, TOAST_SHOWN_MS);
+  }
+
+  // ---- When: in the event's own time zone ------------------------------------
+  // Intl reads the wall clock as numbers; the names are written here, as the
+  // push words do (supabase/functions/send-push/when.ts).
+
+  function wallClock(moment, zone) {
+    var parts = {};
+    var format;
+    try {
+      format = new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
+    } catch (e) {
+      format = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' });
+    }
+    format.formatToParts(moment).forEach(function (part) {
+      if (part.type !== 'literal') parts[part.type] = Number(part.value);
+    });
+    return { year: parts.year, month: parts.month, day: parts.day, hour: parts.hour % 24, minute: parts.minute };
+  }
+
+  function zoneName(moment, zone) {
+    try {
+      var part = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'short' })
+        .formatToParts(moment).filter(function (p) { return p.type === 'timeZoneName'; })[0];
+      return part ? part.value : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function timeWords(hour, minute) {
+    var period = hour < 12 ? 'AM' : 'PM';
+    var h12 = hour % 12 === 0 ? 12 : hour % 12;
+    return minute === 0 ? h12 + ' ' + period : h12 + ':' + String(minute).padStart(2, '0') + ' ' + period;
+  }
+
+  // {day: "Saturday, Dec 12", time: "7 PM", short: "Dec 12", tileLabel, tileDay}, or null.
+  function eventWhen(event) {
+    var zone = event.time_zone || 'UTC';
+    var year, month, day, time;
+    if (event.starts_at) {
+      var moment = new Date(event.starts_at);
+      if (isNaN(moment.getTime())) return null;
+      var clock = wallClock(moment, zone);
+      year = clock.year; month = clock.month; day = clock.day;
+      time = timeWords(clock.hour, clock.minute);
+      // Someone reading from another time zone sees whose clock it is.
+      var mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (mine && mine !== zone) {
+        var name = zoneName(moment, zone);
+        if (name) time += ' ' + name;
+      }
+    } else if (event.starts_on) {
+      var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(event.starts_on);
+      if (!match) return null;
+      year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+      time = STRINGS.allDay;
+    } else {
+      return null;
+    }
+    var weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+    // The date tile's label: the weekday within the next seven days, else the
+    // month (DateTile).
+    var today = wallClock(new Date(), zone);
+    var daysAway = (Date.UTC(year, month - 1, day) - Date.UTC(today.year, today.month - 1, today.day)) / 86400000;
+    return {
+      day: WEEKDAYS[weekday] + ', ' + MONTHS[month - 1] + ' ' + day,
+      time: time,
+      short: MONTHS[month - 1] + ' ' + day,
+      tileLabel: daysAway >= 0 && daysAway < 7 ? WEEKDAYS[weekday].slice(0, 3) : MONTHS[month - 1],
+      tileDay: String(day)
+    };
+  }
+
+  // ---- Rendering the event --------------------------------------------------
+
+  function hostName(page) {
+    return (page.event.host_first_name || '').trim();
+  }
+
+  function renderEvent(page) {
+    var event = page.event;
+    var host = hostName(page);
+    document.title = STRINGS.pageTitle(event.title || '');
+    var when = eventWhen(event);
+    el('date-tile').hidden = !when;
+    if (when) {
+      el('tile-label').textContent = when.tileLabel;
+      el('tile-day').textContent = when.tileDay;
+    }
+    el('lead').textContent = host ? STRINGS.invitedYouTo(host) : '';
+    el('event-title').textContent = event.title || '';
+    var note = (event.note || '').trim();
+    el('event-note').hidden = !note;
+    el('event-note').textContent = note ? '“' + note + '”' : '';
+    el('when-day').textContent = when ? when.day : STRINGS.noDayYet;
+    el('when-time').textContent = when ? when.time : '';
+    el('when-time').hidden = !when;
+    var place = (event.place_name || '').trim();
+    var address = (event.address || '').trim();
+    el('fact-place').hidden = !place && !address;
+    el('place-name').textContent = place || address;
+    el('place-address').textContent = place ? address : '';
+    el('place-address').hidden = !place || !address;
+  }
+
+  function renderLocked(page) {
+    var going = page.counts.going || 0;
+    var stack = el('locked-stack');
+    stack.textContent = '';
+    for (var i = 0; i < Math.min(going, 4); i++) stack.appendChild(h('span', { class: 'avatar' }));
+    stack.hidden = going === 0;
+    el('locked-count').textContent = STRINGS.goingSoFar(going);
+  }
+
+  function renderPeople(page, cascade) {
+    var list = el('people');
+    list.textContent = '';
+    (page.people || []).forEach(function (person, i) {
+      var tags = [];
+      if (person.is_host) tags.push(STRINGS.host);
+      if (person.is_you) tags.push(STRINGS.you);
+      if (person.answer === 'maybe') tags.push(STRINGS.maybe);
+      if (person.plus_ones > 0) tags.push(STRINGS.plusOnes(person.plus_ones));
+      var name = person.first_name || '';
+      list.appendChild(h('li', { class: 'person', style: '--i:' + i }, [
+        h('span', { class: 'avatar label ' + avatarTone(name), 'aria-hidden': 'true', text: firstLetter(name) }),
+        h('span', { class: 'body' }, [
+          name,
+          tags.length ? h('span', { class: 'footnote subtle', text: ' ' + tags.join(' · ') }) : null
+        ])
+      ]));
+    });
+    el('coming-counts').textContent = STRINGS.counts(page.counts.going || 0, page.counts.maybe || 0);
+    el('coming').classList.toggle('cascade-in', !!cascade);
+  }
+
+  function renderBring(page) {
+    var slots = page.slots || [];
+    var rows = el('bring-rows');
+    rows.textContent = '';
+    el('bring').hidden = !page.event.bring_list_on || slots.length === 0;
+    var holdsOne = slots.some(function (slot) { return slot.mine; });
+    var claimed = slots.filter(function (slot) { return slot.claimer_first_name; }).length;
+    el('bring-count').textContent = STRINGS.claimedCount(claimed, slots.length);
+    var open = page.event.status !== 'cancelled' && !isOver(page);
+    slots.forEach(function (slot) {
+      var end;
+      if (slot.mine) {
+        end = h('span', { class: 'row-end' }, [
+          h('span', { class: 'callout muted', text: STRINGS.you }),
+          open ? h('button', { type: 'button', class: 'btn btn-sm btn-quiet label', text: STRINGS.undo, onclick: function (e) { bringAction('unclaim', slot, e.currentTarget); } }) : null
+        ]);
+      } else if (slot.claimer_first_name) {
+        end = h('span', { class: 'callout muted', text: slot.claimer_first_name });
+      } else if (holdsOne || !open) {
+        end = h('span', { class: 'callout subtle', text: STRINGS.stillOpen });
+      } else {
+        end = h('button', { type: 'button', class: 'btn btn-sm btn-quiet label', text: STRINGS.claim, 'aria-pressed': 'false', onclick: function (e) { bringAction('claim', slot, e.currentTarget); } });
+      }
+      rows.appendChild(h('div', { class: 'row' }, [h('span', { class: 'row-text body', text: slot.label || '' }), end]));
+    });
+  }
+
+  function renderAnswered(page) {
+    var guest = page.guest;
+    var host = hostName(page);
+    var name = (guest.name || '').trim();
+    var chip = el('answer-chip');
+    var answer = STRINGS.chip[guest.answer] ? guest.answer : 'no';
+    chip.className = 'chip label chip-' + answer + (state.announce ? ' pop-in' : '');
+    chip.textContent = '';
+    if (answer === 'going') {
+      // Your own Going carries a check (Chip).
+      var check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      check.setAttribute('class', 'icon icon-sm');
+      check.setAttribute('viewBox', '0 0 24 24');
+      check.setAttribute('aria-hidden', 'true');
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5');
+      check.appendChild(path);
+      chip.appendChild(check);
+    }
+    chip.appendChild(document.createTextNode(STRINGS.chip[answer](name)));
+    var when = eventWhen(page.event);
+    el('answer-line').textContent = STRINGS.canSee(host) + (answer === 'going' && when && !isOver(page) ? STRINGS.seeYou(when.short) : '');
+    el('someone-else').textContent = STRINGS.someoneElse(name);
+    var token = readToken();
+    el('open-app').href = APP_SCHEME_EVENT + encodeURIComponent(code) + (token ? '?g=' + encodeURIComponent(token) : '');
+  }
+
+  // Over once its end has passed: guest_answer turns answers away then, and
+  // the page says so in place of the form. The server's word wins over this
+  // browser's clock.
+  function isOver(page) {
+    if (state.over) return true;
+    var ends = page.event.ends_at ? new Date(page.event.ends_at).getTime() : NaN;
+    return !isNaN(ends) && ends <= Date.now();
+  }
+
+  function render() {
+    var page = state.page;
+    var cancelled = page.event.status === 'cancelled';
+    var over = !cancelled && isOver(page);
+    if (over) state.editing = false;
+    var answered = !!page.guest && !state.editing;
+    renderEvent(page);
+    el('locked').hidden = cancelled || over || !!page.guest;
+    if (!page.guest) renderLocked(page);
+    el('coming').hidden = !page.guest;
+    if (page.guest) {
+      renderPeople(page, state.announce);
+      renderBring(page);
+    } else {
+      el('bring').hidden = true;
+    }
+    el('cancelled').hidden = !cancelled;
+    el('cancelled-title').textContent = STRINGS.cancelledBy(hostName(page));
+    el('over').hidden = !over || answered;
+    el('over-line').textContent = STRINGS.overLine(hostName(page));
+    el('answered').hidden = cancelled || !answered;
+    if (!cancelled && answered) renderAnswered(page);
+    // Over: the answer stays, but there's no changing it.
+    el('change').hidden = over;
+    el('someone-else').hidden = over;
+    el('form').hidden = cancelled || over || answered;
+    if (!cancelled && !over && !answered) showForm(page);
+    clearTimeout(skeletonTimer);
+    showOnly('view-event');
+    state.announce = false;
+  }
+
+  // ---- The form -------------------------------------------------------------
+
+  function plusOnesMax() {
+    var limits = state.page && state.page.limits;
+    return limits ? limits.plus_ones_max : 0;
+  }
+
+  function pickedAnswer() {
+    var picked = document.querySelector('input[name="answer"]:checked');
+    return picked ? picked.value : 'going';
+  }
+
+  function renderStepper() {
+    var going = pickedAnswer() === 'going';
+    el('stepper').hidden = !going;
+    var n = state.plusOnes;
+    el('stepper-value').textContent = STRINGS.stepperValue(n);
+    el('stepper-line').textContent = n === 0 ? STRINGS.justYou : STRINGS.youAnd(n);
+    el('fewer').disabled = n <= 0;
+    el('more').disabled = n >= plusOnesMax();
+  }
+
+  function setNameError(text) {
+    el('guest-name-error').textContent = text || '';
+    el('guest-name-error').hidden = !text;
+    el('name-field').classList.toggle('has-error', !!text);
+    if (text) el('guest-name').setAttribute('aria-invalid', 'true');
+    else el('guest-name').removeAttribute('aria-invalid');
+  }
+
+  function setFormError(text) {
+    el('form-error').textContent = text || '';
+    el('form-error').hidden = !text;
+  }
+
+  function markFilled() {
+    el('name-field').classList.toggle('filled', el('guest-name').value !== '');
+  }
+
+  var formFor = null; // the guest the form was last filled for
+  function showForm(page) {
+    var host = hostName(page);
+    var input = el('guest-name');
+    if (page.limits) input.maxLength = page.limits.name_max_length;
+    var key = page.guest ? page.guest.id : '';
+    if (formFor !== key) {
+      // Change fills in the answer as it is; a new guest starts empty.
+      formFor = key;
+      input.value = page.guest ? page.guest.name || '' : '';
+      var answer = page.guest ? page.guest.answer : 'going';
+      var radio = el('answer-' + answer) || el('answer-going');
+      radio.checked = true;
+      state.plusOnes = page.guest ? page.guest.plus_ones || 0 : 0;
+      setNameError('');
+      setFormError('');
+    }
+    markFilled();
+    el('keep').hidden = !page.guest;
+    el('form-note').textContent = STRINGS.formNote(host);
+    renderStepper();
+    setSending(false);
+    startTurnstile();
+  }
+
+  function setSending(sending) {
+    var button = el('send');
+    button.disabled = sending;
+    button.textContent = sending ? STRINGS.sending : 'Send my answer';
+  }
+
+  // ---- Turnstile ------------------------------------------------------------
+
+  var turnstile = { loading: false, id: null, token: null, waiting: null };
+
+  window.roundsTurnstileReady = function () { renderTurnstile(); };
+
+  function startTurnstile() {
+    if (window.turnstile) { renderTurnstile(); return; }
+    if (turnstile.loading) return;
+    turnstile.loading = true;
+    var script = document.createElement('script');
+    script.src = TURNSTILE_SCRIPT;
+    script.async = true;
+    script.onerror = function () { turnstile.loading = false; };
+    document.head.appendChild(script);
+  }
+
+  function renderTurnstile() {
+    if (!window.turnstile || el('form').hidden) return;
+    if (turnstile.id !== null) return;
+    // Interaction-only: Cloudflare shows the widget only when it needs the
+    // guest to tick it.
+    turnstile.id = window.turnstile.render('#turnstile-box', {
+      sitekey: SITE_KEY,
+      appearance: 'interaction-only',
+      size: 'flexible',
+      callback: function (token) {
+        turnstile.token = token;
+        if (turnstile.waiting) turnstile.waiting(token);
+      },
+      'expired-callback': function () { turnstile.token = null; },
+      'error-callback': function () { turnstile.token = null; }
+    });
+  }
+
+  // Resolves with a fresh token; rejects when none comes in time.
+  function turnstileToken() {
+    if (turnstile.token) return Promise.resolve(turnstile.token);
+    startTurnstile();
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { turnstile.waiting = null; reject(new Error('turnstile')); }, TURNSTILE_WAIT_MS);
+      turnstile.waiting = function (token) { clearTimeout(timer); turnstile.waiting = null; resolve(token); };
+    });
+  }
+
+  // A token is good once: the next answer needs a new one.
+  function spendTurnstile() {
+    turnstile.token = null;
+    if (window.turnstile && turnstile.id !== null) window.turnstile.reset(turnstile.id);
+  }
+
+  function sendAnswer(event) {
+    event.preventDefault();
+    var page = state.page;
+    var name = el('guest-name').value.trim();
+    setFormError('');
+    if (!name) {
+      setNameError(STRINGS.nameNeeded(hostName(page)));
+      el('guest-name').focus();
+      return;
+    }
+    setNameError('');
+    setSending(true);
+    var answer = pickedAnswer();
+    turnstileToken().then(function (check) {
+      spendTurnstile();
+      return call('POST', '', {
+        action: 'answer', code: code, token: readToken(), name: name, answer: answer,
+        plus_ones: answer === 'going' ? state.plusOnes : 0, turnstile: check
+      }).then(function (reply) {
+        var body = reply.body;
+        if (reply.status === 200 && body.status === 'saved') {
+          keepToken(body.token);
+          state.editing = false;
+          state.announce = true;
+          return load(true);
+        }
+        setSending(false);
+        if (body.status === 'over') {
+          state.over = true;
+          state.editing = false;
+          return render();
+        }
+        if (body.status === 'ended') return showEnded();
+        if (body.status === 'unknown') return showUnknown();
+        switch (body.error) {
+          case 'too_many_tries': return showTooMany();
+          case 'too_many_answers': return setFormError(STRINGS.tooManyAnswers);
+          case 'invalid_answer': return setNameError(STRINGS.nameRefused);
+          case 'turnstile_failed': return setFormError(STRINGS.notAPerson);
+          case 'event_cancelled': return load(true);
+          default: return setFormError(STRINGS.sendFailed);
+        }
+      }, function () {
+        setSending(false);
+        setFormError(STRINGS.sendFailed);
+      });
+    }, function () {
+      setSending(false);
+      setFormError(STRINGS.notAPerson);
+    });
+  }
+
+  // ---- The bring list -------------------------------------------------------
+
+  function bringAction(action, slot, button) {
+    button.disabled = true;
+    call('POST', '', { action: action, code: code, token: readToken(), slot_id: slot.id }).then(function (reply) {
+      if (reply.status === 200) return load(true);
+      switch (reply.body.error) {
+        case 'too_many_tries': return showTooMany();
+        case 'guest_not_found':
+          // The host removed this answer, or the link changed: forget the
+          // token and start over. A replaced link loads as ended.
+          forgetToken();
+          state.editing = false;
+          formFor = null;
+          return load(true).then(function () {
+            if (!el('form').hidden) toast(STRINGS.answerGone);
+          });
+        case 'slot_taken':
+          return load(true).then(function () {
+            var now = (state.page && state.page.slots || []).filter(function (s) { return s.id === slot.id; })[0];
+            toast(now && now.claimer_first_name ? STRINGS.takenBy(now.claimer_first_name) : STRINGS.takenBySomeone);
+          });
+        case 'already_claimed':
+        case 'not_your_slot':
+        case 'slot_not_found':
+        case 'bring_list_off':
+        case 'event_cancelled':
+          return load(true);
+        default:
+          button.disabled = false;
+          toast(STRINGS.saveFailed);
+      }
+    }, function () {
+      button.disabled = false;
+      toast(STRINGS.saveFailed);
+    });
+  }
+
+  // ---- Loading --------------------------------------------------------------
+
+  // quiet: the page already shows the event; keep it while this loads.
+  function load(quiet) {
+    if (!quiet) {
+      clearTimeout(skeletonTimer);
+      skeletonTimer = setTimeout(function () { showOnly('view-loading'); }, SKELETON_AFTER_MS);
+    }
+    var token = readToken();
+    var query = '?code=' + encodeURIComponent(code) + (token ? '&token=' + encodeURIComponent(token) : '');
+    return call('GET', query).then(function (reply) {
+      var body = reply.body;
+      if (reply.status === 200 && body.status === 'live') {
+        // A token that no longer names a guest (the host removed them) is
+        // forgotten: the page asks again.
+        if (token && !body.guest) forgetToken();
+        state.page = body;
+        render();
+        if (!quiet) el('event-title').focus({ preventScroll: true });
+        return;
+      }
+      if (reply.status === 200 && body.status === 'ended') return showEnded();
+      if (reply.status === 200 && body.status === 'unknown') return showUnknown();
+      if (body.error === 'too_many_tries') return showTooMany();
+      setSending(false);
+      if (quiet && state.page) return toast(STRINGS.saveFailed);
+      showLoadFailed();
+    }, function () {
+      setSending(false);
+      if (quiet && state.page) return toast(STRINGS.saveFailed);
+      showLoadFailed();
+    });
+  }
+
+  // ---- Wiring ---------------------------------------------------------------
+
+  function wire() {
+    el('form').addEventListener('submit', sendAnswer);
+    el('guest-name').addEventListener('input', function () {
+      markFilled();
+      if (el('guest-name').value.trim()) setNameError('');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="answer"]'), function (radio) {
+      radio.addEventListener('change', renderStepper);
+    });
+    el('fewer').addEventListener('click', function () {
+      state.plusOnes = Math.max(0, state.plusOnes - 1);
+      renderStepper();
+    });
+    el('more').addEventListener('click', function () {
+      state.plusOnes = Math.min(plusOnesMax(), state.plusOnes + 1);
+      renderStepper();
+    });
+    el('change').addEventListener('click', function () {
+      state.editing = true;
+      formFor = null;
+      render();
+      el('guest-name').focus();
+    });
+    el('keep').addEventListener('click', function () {
+      state.editing = false;
+      render();
+    });
+    el('someone-else').addEventListener('click', function () {
+      forgetToken();
+      state.editing = false;
+      formFor = null;
+      load(true).then(function () { el('guest-name').focus(); });
+    });
+    el('message-retry').addEventListener('click', function () { load(false); });
+
+    // Until the App Store link is filled in there is nowhere to send the
+    // button, so it stays hidden (as on the invite page).
+    if (APP_STORE_URL.indexOf('https://') === 0) el('get-app').href = APP_STORE_URL;
+    else el('get-app').hidden = true;
+    // The app's own scheme opens nothing on a computer: offered on phones only.
+    var phone = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    el('open-app').hidden = !phone;
+  }
+
+  wire();
+  if (!code) {
+    showUnknown();
+    return;
+  }
+  load(false);
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,10 @@
 # /join/index.html, because Pages redirects index.html to its folder.
 /join/*  /join/  200
 
+# The guest page (Sprint 17): every event link shows the one guest page,
+# keeping /e/<CODE> in the address bar, as /join/* does.
+/e/*  /e/  200
+
 # The calendar feed (Sprint 14.5): the app hands out <domain>/ics/<token>.ics
 # once WEB_BASE is set, and the feed is the Supabase function `ics`. Pages can't
 # proxy to another domain, so this redirects; calendar apps follow it, and the

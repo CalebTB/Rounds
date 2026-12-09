@@ -63,7 +63,9 @@
   "ss_wishes",
   "app_config",
   "circles",
-  "circle_members"
+  "circle_members",
+  "event_links",
+  "event_guests"
  ],
  "server_functions": [
   "is_group_member",
@@ -185,7 +187,27 @@
   "delete_circle",
   "group_circles",
   "follow_circle_members",
-  "leave_circles"
+  "leave_circles",
+  "my_event_ids",
+  "event_people",
+  "event_link",
+  "replace_event_link",
+  "remove_guest",
+  "claim_guest",
+  "set_event_muted",
+  "leave_event",
+  "my_one_offs",
+  "make_round",
+  "guest_event",
+  "guest_answer",
+  "guest_claim_slot",
+  "guest_unclaim_slot",
+  "guest_address_limit",
+  "guest_count_miss",
+  "follow_event_guests",
+  "release_guest_claims",
+  "shares_event_with",
+  "event_guest_reach"
  ],
  "notification_kinds": [
   "event_new",
@@ -203,6 +225,7 @@
   "expense_new",
   "balance_paid",
   "balance_nudge",
-  "slot_removed"
+  "slot_removed",
+  "guest_answered"
  ]
 }

@@ -15,6 +15,9 @@
 --           events, RSVPs, costs and a date poll), and is in Work Friends
 --           and Roommates
 --
+-- Guests (Sprint 17): Sam hosts Game night at mine, a one-off with two web
+-- guests (Pat, Kim) and one claimed guest, Jordan.
+--
 -- Circles (Sprint 16.5): Sam started Climbers in The Usuals with Alex and
 -- Priya, and made Climbing gym, coming up, just for them. Jordan, also in
 -- The Usuals, is in no circle and doesn't see Climbing gym.
@@ -299,6 +302,24 @@ begin
   perform public.create_event(current_setting('cases.book_club')::uuid, 'Book Club: chapters 1-10',
     event_starts_at => ((current_date + 9)::timestamp + time '19:00') at time zone 'America/Chicago',
     event_place_name => 'Taylor''s place', event_time_zone => 'America/Chicago', bring_list_on => false);
+
+  -- Guests (Sprint 17): Sam hosts Game night at mine, a one-off in 12 days.
+  -- Two web guests answered from the link (Pat going with one more, Kim
+  -- maybe), and Jordan answered on the web and then claimed the row from
+  -- the app, so it is a one-off in Jordan's selector too.
+  perform pg_temp.act_as(1);
+  perform set_config('cases.game_night', public.create_event(null, 'Game night at mine',
+    event_starts_at => ((current_date + 12)::timestamp + time '19:00') at time zone 'America/Chicago',
+    event_place_name => 'Sam''s place', event_time_zone => 'America/Chicago',
+    bring_list_on => true)::text, true);
+  perform set_config('cases.game_link',
+    public.event_link(current_setting('cases.game_night')::uuid), true);
+  perform public.guest_answer(current_setting('cases.game_link'), null, 'Pat', 'going', 1, '127.0.0.1');
+  perform public.guest_answer(current_setting('cases.game_link'), null, 'Kim', 'maybe', 0, '127.0.0.1');
+  perform pg_temp.act_as(2);
+  perform public.claim_guest(current_setting('cases.game_link'),
+    public.guest_answer(current_setting('cases.game_link'), null, 'Jordan', 'going', 0,
+                        '127.0.0.1') ->> 'token');
 
   -- Morgan's invite: the live code of The Usuals, which Morgan hasn't used.
   perform pg_temp.act_as(1);
