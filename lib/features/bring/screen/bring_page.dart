@@ -8,6 +8,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../models/bring_list.dart';
 import '../models/slot.dart';
 import '../widgets/bring_faces.dart';
+import '../widgets/bring_landing_rows.dart';
 import '../widgets/bring_row.dart';
 import '../widgets/bring_tile_look.dart';
 import 'bring_actions.dart';
@@ -23,9 +24,12 @@ import 'bring_words.dart';
 /// rather than the boards' tiles, so a long list stays compact), then the
 /// Add tile under them, `space-3` below, and the note.
 ///
-/// An empty list has the Add field open from the start in place of the
-/// Add tile, and the empty state under it. A full list ([maxPerEvent])
-/// has no Add tile (Sprint 12, decision 7).
+/// The list grows down from the top and the Add tile stays at the bottom
+/// (Caleb, Dec 8, as Motion 15 · Add to a list draws it): a thing added
+/// lands in its place and pushes the Add tile down (`BringLandingRows`).
+/// An empty list shows the empty state above the Add tile, which folds
+/// away as the first thing lands. A full list ([maxPerEvent]) has no Add
+/// tile (Sprint 12, decision 7).
 class BringPage extends StatelessWidget {
   const BringPage({
     super.key,
@@ -60,30 +64,35 @@ class BringPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BringHeader(title: strings.bringTitle, line: words.line),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSpacing.space3,
+              BringLandingRows(
                 children: [
-                  if (!list.isEmpty)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: AppSpacing.space2,
-                      children: [
-                        for (final slot in list.slots)
-                          _row(context, strings, slot),
-                      ],
-                    ),
-                  if (!full)
-                    BringAddTile(
-                      key: const ValueKey(BringAddTile),
-                      alwaysOpen: list.isEmpty,
-                      maxLength: labelMaxLength,
-                      add: actions.add,
-                      onProblem: actions.sayAddProblem,
-                    ),
+                  for (final slot in list.slots) _row(context, strings, slot),
                 ],
               ),
-              if (list.isEmpty) BringEmpty(title: strings.bringEmptyTitle),
+              Unfold(
+                open: list.isEmpty,
+                heightCurve: AppEasing.easeGlide,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+                  // Full width, so the empty state centres in the screen.
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: BringEmpty(title: strings.bringEmptyTitle),
+                  ),
+                ),
+              ),
+              if (!full)
+                Padding(
+                  // `space-3` under the last row: its own `space-2`, and
+                  // `space-1` more.
+                  padding: const EdgeInsets.only(top: AppSpacing.space1),
+                  child: BringAddTile(
+                    key: const ValueKey(BringAddTile),
+                    maxLength: labelMaxLength,
+                    add: actions.add,
+                    onProblem: actions.sayAddProblem,
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.space4,

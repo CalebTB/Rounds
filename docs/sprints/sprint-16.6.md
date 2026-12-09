@@ -87,6 +87,7 @@ Caleb, Dec 8: the defaults stand. Decisions 1 and 4 went with the first question
 13. **A bring list claim rises and pops** (Caleb, Dec 8, picked from three): the old bottom line sinks `space-1` as it fades, gone in the first 35% of `durationFast`; the new one rises `space-1` into place after it, with your face's pop. Claim and your face never sit over each other, which on the simulator had read as a blur. Reduce Motion: the lines only fade. Motion 20 draws one crossfade.
 14. **Nothing on the bring list jumps on a claim** (Motion 20: "Tiles keep their places"). Every tile's bottom line is at least `tap-min` tall whichever look it has, so a row keeps its height when Claim turns to "Still open"; and the count line keeps the tallest height it has had, so "You're bringing Water." after a two-line line leaves the tiles where they were. Found with twelve things on Holiday swap on the simulator.
 15. **The bring list is rows, not tiles** (Caleb, Dec 8, against set 9's "Don't use rows or tags for them"): twelve tiles two to a row ran past a screen. Each thing is its own rounded card, `space-2` apart, so no two run together: the thing in `body-strong`, and at the end the medium Claim, "Still open", a friend's face and name, or your face, "You" and the medium Undo. Rows are at least `row-min` tall; on the screen they sit on `surface` with the `outline` ring, `radius-md`; yours fills `mint-tint`. The event page card shows the first four on `bg`, `radius-sm`, then "8 more". Motion 20 plays at the row's end as decision 13 has it, and a row keeps its size through a claim. The Add tile stays full width under the rows; the loading skeleton draws rows.
+16. **An empty bring list starts with the Add tile, at the bottom, and the list grows top down** (Caleb, Dec 8, against MvpBringEmpty's open field): the empty state sits above the Add tile, which opens the field in place like a full list's. Each new thing grows into place under the rest with a mint flash (Motion 15 · Add to a list, `duration-slow` on `ease-glide`, the flash fading over its last 40%), pushing Add down; the empty state folds away as the first lands. A removed thing folds away in place over `duration-base`. Add and the field crossfade both ways over `duration-fast` on `ease-glide` while the height moves; `ease-settle` did most of it in two frames and read as a jump. Reduce Motion: a new thing is there at once and fades in over `duration-fast`, with no flash. `BringAddTile.alwaysOpen`, which kept the empty list's field open, went with the change.
 
 ## Names added or changed
 
@@ -97,9 +98,10 @@ No tables, server functions, screens or tabs. New Dart names:
 - `saveSantaAnswer`;
 - `AppSectionCard.onTap`;
 - `BringRow` and `BringRowEnd`;
-- `BringEventCard.shown`.
+- `BringEventCard.shown`;
+- `BringLandingRows` and `BringLanding`.
 
-Gone, at Caleb's Dec 8 change: `SantaAskCard`; and, from earlier the same day, `SantaQuestionFold` and `santaQuestionProvider`.
+Gone, at Caleb's Dec 8 changes: `BringAddTile.alwaysOpen` (decision 16); `SantaAskCard`; and, from earlier the same day, `SantaQuestionFold` and `santaQuestionProvider`.
 
 New strings: `eventSantaQuestionTitle`, `eventSantaQuestionLine`, `eventSantaQuestionLineNoLimit`, `eventSantaQuestionIn` and `eventSantaQuestionOut`. Removed with "Are you in?" on the screen: `santaAskTitle`, `santaAskExplainer`, `santaAskExplainerYou`, `santaAskExplainerNoHost`, `santaAnswerIn` and `santaAnswerOut`. With decision 15: `eventBringMore`.
 

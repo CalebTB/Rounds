@@ -29,29 +29,43 @@ void main() {
   }
 
   group('an empty list', () {
-    testWidgets('has the field open and says what to add', (tester) async {
+    testWidgets('has the Add tile at the bottom and says what to add', (
+      tester,
+    ) async {
       final world = BringWorld(alex);
       await world.pump(tester);
       await world.open(tester);
 
       expect(onBring(find.text(strings.bringLineEmpty)), findsOneWidget);
-      expect(onBring(find.byType(BringFieldTile)), findsOneWidget);
-      expect(onBring(find.text(strings.bringAddHint)), findsOneWidget);
-      expect(onBring(find.text(strings.bringAddNote)), findsOneWidget);
-      expect(addTile(), findsNothing);
+      expect(addTile(), findsOneWidget);
+      expect(onBring(find.byType(BringFieldTile)), findsNothing);
       expect(onBring(find.byType(BringEmpty)), findsOneWidget);
       expect(onBring(find.text(strings.bringEmptyTitle)), findsOneWidget);
       final foot = tester.widget<Text>(
         onBring(find.text(strings.bringEmptyFoot)),
       );
       expect(foot.textAlign, TextAlign.center);
+      // The empty state sits above the Add tile, the foot under it.
+      final tile = tester.getRect(addTile());
+      expect(
+        tester.getRect(onBring(find.text(strings.bringEmptyTitle))).bottom,
+        lessThan(tile.top),
+      );
+      expect(
+        tester.getRect(onBring(find.text(strings.bringEmptyFoot))).top,
+        greaterThan(tile.bottom),
+      );
 
-      // Losing focus empty leaves it open: there is no Add tile to go to.
-      await tester.tap(field());
-      await tester.pump();
+      // The tile opens the field; losing focus empty closes it again.
+      await tester.tap(addTile());
+      await tester.pumpAndSettle();
+      expect(field(), findsOneWidget);
+      expect(onBring(find.text(strings.bringAddHint)), findsOneWidget);
+      expect(onBring(find.text(strings.bringAddNote)), findsOneWidget);
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
-      expect(onBring(find.byType(BringFieldTile)), findsOneWidget);
+      expect(field(), findsNothing);
+      expect(addTile(), findsOneWidget);
     });
 
     testWidgets('takes thing after thing, then closes on an empty return', (
@@ -61,7 +75,8 @@ void main() {
       await world.pump(tester);
       await world.open(tester);
 
-      await tester.tap(field());
+      await tester.tap(addTile());
+      await tester.pumpAndSettle();
       await tester.enterText(field(), '  Pie  ');
       await pressReturn(tester);
       await tester.pumpAndSettle();
@@ -102,6 +117,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(field(), findsNothing);
     expect(addTile(), findsOneWidget);
+  });
+
+  testWidgets('Add and the field crossfade, both ways', (tester) async {
+    final world = rolls();
+    await world.pump(tester);
+    await world.open(tester);
+    double shown(Finder of) => tester
+        .widget<FadeTransition>(
+          find.ancestor(of: of, matching: find.byType(FadeTransition)).first,
+        )
+        .opacity
+        .value;
+
+    await tester.tap(addTile());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    // Halfway: both are there, the field coming in, the Add tile going out.
+    expect(shown(onBring(find.byType(BringFieldTile))), inExclusiveRange(0, 1));
+    expect(shown(addTile()), inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+    expect(addTile(), findsNothing);
+
+    FocusManager.instance.primaryFocus?.unfocus();
+    // Focus leaves on this frame; the swap starts on the next.
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(shown(addTile()), inExclusiveRange(0, 1));
+    expect(shown(onBring(find.byType(BringFieldTile))), inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+    expect(field(), findsNothing);
   });
 
   testWidgets('a slow add keeps its words until it saves', (tester) async {

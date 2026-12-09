@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import 'bring_landing_rows.dart';
 import 'bring_remove_badge.dart';
 import 'bring_row_end.dart';
 import 'bring_tile_look.dart';
@@ -26,7 +27,8 @@ import 'bring_tile_motion.dart';
 /// row plays Motion 20 · Claim an item from the look it had: the mint
 /// fades in, the old end sinks away and the new one rises in, and on a
 /// claim your face pops in (`bring_tile_motion.dart`). The row keeps its
-/// size and place; no text changes size.
+/// size and place; no text changes size. A row that has just landed
+/// flashes `mint-tint` first (`BringLandingRows`).
 ///
 /// A screen reader hears the row as one item, the thing and who has it
 /// ("Turkey, Jordan"), then its Claim or Undo button, and the ×.
@@ -150,23 +152,53 @@ class _BringRowState extends State<BringRow> {
         children: [
           Positioned.fill(
             child: BringGroundFade(
-              child: DecoratedBox(
+              child: _Ground(
                 key: ValueKey(yours),
-                decoration: BoxDecoration(
-                  color: yours
-                      ? c.mintTint
-                      : inCard
-                      ? c.bg
-                      : c.surface,
-                  borderRadius: radius,
-                  border: yours || inCard ? null : Border.all(color: c.outline),
-                ),
+                color: yours
+                    ? c.mintTint
+                    : inCard
+                    ? c.bg
+                    : c.surface,
+                radius: radius,
+                ringed: !yours && !inCard,
               ),
             ),
           ),
           row,
         ],
       ),
+    );
+  }
+}
+
+/// A row's ground in [color], rounded [radius], with the `outline` ring
+/// when [ringed]. While the row is landing it flashes `mint-tint` first
+/// (`BringLanding`), under the words.
+class _Ground extends StatelessWidget {
+  const _Ground({
+    super.key,
+    required this.color,
+    required this.radius,
+    required this.ringed,
+  });
+
+  final Color color;
+  final BorderRadius radius;
+  final bool ringed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final flash = BringLanding.flashOf(context);
+    BoxDecoration paint(double flashed) => BoxDecoration(
+      color: Color.lerp(color, c.mintTint, flashed),
+      borderRadius: radius,
+      border: ringed ? Border.all(color: c.outline) : null,
+    );
+    if (flash == null) return DecoratedBox(decoration: paint(0));
+    return AnimatedBuilder(
+      animation: flash,
+      builder: (context, _) => DecoratedBox(decoration: paint(flash.value)),
     );
   }
 }

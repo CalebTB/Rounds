@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/bring/widgets/bring_landing_rows.dart';
 import 'package:rounds/features/bring/widgets/bring_row.dart';
 import 'package:rounds/features/bring/widgets/bring_tile_look.dart';
 import 'package:rounds/features/bring/widgets/bring_tile_motion.dart';
@@ -153,6 +154,27 @@ void main() {
       expect(ground.color, colors.bg);
       expect(ground.border, isNull);
       expect(ground.borderRadius, BorderRadius.circular(AppRadii.radiusSm));
+    });
+
+    testWidgets('landing, its own ground flashes mint, then settles', (
+      tester,
+    ) async {
+      final flash = ValueNotifier<double>(1);
+      addTearDown(flash.dispose);
+      await pumpComponent(
+        tester,
+        BringLanding(
+          flash: _Notified(flash),
+          child: cranberry(BringTileLook.claimable),
+        ),
+      );
+      expect(groundsOf(tester).single.color, colors.mintTint);
+      // The ring stays through the flash; only the fill changes.
+      expect(groundsOf(tester).single.border, isNotNull);
+
+      flash.value = 0;
+      await tester.pump();
+      expect(groundsOf(tester).single.color, colors.surface);
     });
 
     testWidgets('yours: mint, your face and "You", then Undo', (tester) async {
@@ -343,4 +365,27 @@ void main() {
     expect(label.maxLines, isNull);
     expect(label.style?.fontSize, AppTextStyles.bodyStrong.fontSize);
   });
+}
+
+/// A flash the test moves by hand.
+class _Notified extends Animation<double>
+    with
+        AnimationLazyListenerMixin,
+        AnimationLocalListenersMixin,
+        AnimationLocalStatusListenersMixin {
+  _Notified(this._at);
+
+  final ValueNotifier<double> _at;
+
+  @override
+  double get value => _at.value;
+
+  @override
+  AnimationStatus get status => AnimationStatus.forward;
+
+  @override
+  void didStartListening() => _at.addListener(notifyListeners);
+
+  @override
+  void didStopListening() => _at.removeListener(notifyListeners);
 }
