@@ -4,7 +4,7 @@ import { CODE, jsonResponse, scriptedFetch, SLOT, TOKEN } from "./test_support.t
 
 const URL_ = "http://127.0.0.1:54321/";
 const SECRET_KEY = "sb_secret_test_only";
-const LEGACY_JWT = "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.c2lnbmF0dXJl";
+const LEGACY_JWT = "header.payload.signature"; // three parts, as send-push's test; never a real-looking JWT
 
 Deno.test("guest_event is called by rpc with the code, the token and the address", async () => {
   const page = { status: "unknown" };
