@@ -20,12 +20,19 @@
       "Bash(git status *)",
       "Bash(git diff)",
       "Bash(git diff *)",
-      "Bash(git log *)"
+      "Bash(git log *)",
+      "Edit(/design/**)",
+      "Edit(/docs/plan/**)",
+      "Edit(/docs/spec/**)"
     ],
     "ask": [
       "Bash(git push *)",
       "Bash(supabase link *)",
-      "Bash(supabase migration up *)"
+      "Bash(supabase migration up *)",
+      "Bash(supabase db reset --linked)",
+      "Bash(supabase db reset --linked *)",
+      "Bash(supabase functions deploy *)",
+      "Bash(supabase secrets *)"
     ],
     "deny": [
       "Read(./.env)",
@@ -37,15 +44,8 @@
       "Read(**/*.jks)",
       "Read(**/*.keystore)",
       "Read(**/service-account*.json)",
-      "Edit(/design/**)",
-      "Edit(/docs/plan/**)",
-      "Edit(/docs/spec/**)",
-      "Bash(supabase db reset --linked)",
-      "Bash(supabase db reset --linked *)",
       "Bash(supabase db push)",
       "Bash(supabase db push *)",
-      "Bash(supabase functions deploy *)",
-      "Bash(supabase secrets *)",
       "Bash(git push --force *)",
       "Bash(git push -f *)",
       "Bash(git push --tags*)",
