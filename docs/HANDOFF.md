@@ -45,15 +45,16 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Next three tasks
 
-1. **Merge Sprint 16.6** (Caleb): PR 51 (the app) and PR 52 (the release prep) into `dev`. Steps 1 to 4, 6, 7 and 8 of `docs/sprints/sprint-16.6-phone-steps.md` use the local stack; step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
+1. **Sprint 16.6's phone steps** (Caleb). PR 51 (the app), PR 52 (the release prep) and PR 62 (the removal script) were merged into `dev` on Dec 9. Steps 1 to 4, 6, 7 and 8 of `docs/sprints/sprint-16.6-phone-steps.md` use the local stack; step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
 2. **Release 1.5.0 to TestFlight, then to App Review** (Caleb, Dec 9: friends test it on TestFlight, then the official build is resubmitted). In this order:
-   1. `/ship-check` and `/rls-audit` on `dev`.
-   2. Claude opens "Release v1.5.0" from `dev` into `main` when Caleb asks. Its "Release check" must pass.
-   3. Caleb merges it with "Create a merge commit". GitHub tags `v1.5.0`, and Supabase applies the groups, mute and circle migrations to production. Check Supabase's check is green on the merge commit before building: the 1.5.0 build needs those migrations on live.
-   4. Remove the test people from live before friends sign in: run `scripts/review/remove_test_people.sql` in live's SQL editor (Caleb, Dec 9). It deletes their groups, then each of them as Delete account does, refuses if a real person is in one of their groups, and leaves Apple's reviewer and the demo friends alone. Its last row should read 0, 0, 0; delete any files it counts in Storage.
-   5. Build from the tag (`docs/release/app-store-submission.md`, section 2) and upload with Transporter or Xcode's Organizer. Test it on Caleb's iPhone from TestFlight (internal).
-   6. Add friends to an external TestFlight group. The first build there goes through Beta App Review, usually within a day.
-   7. Once friends have tried it: in App Store Connect, take the 1.0.0 submission that is waiting for review out with Remove from Review, change its version to 1.5.0, pick build 1.5.0 (1), paste "What's new", and submit.
+   1. Done, Dec 9: `/ship-check` and `/rls-audit` on `dev`.
+   2. Done, Dec 9: "Release v1.5.0" (PR 61) from `dev` into `main`, merged with a merge commit. GitHub tagged `v1.5.0` on `127a554`; Supabase's check passed, and live lists all 19 migrations through `circles`.
+   3. Not needed: live has no test people. A read-only check on Dec 9 found 7 accounts, none with the seed's ids or an `@example.test` email, and no profile with the seed's ids; they were removed before. `scripts/review/remove_test_people.sql` stays for any project that has them.
+   4. Built from the tag on Dec 9 (`docs/release/app-store-submission.md`, section 2): 1.5.0 (1), `com.calebbyers.rounds`, Apple Distribution. Caleb uploads it with Transporter or Xcode's Organizer, then tests it on his iPhone from TestFlight (internal).
+   5. Add build 1.5.0 (1) to the external TestFlight group "Friends", which already has five friends on 1.0.0 (1) through a public link. The first build of a new version there goes through Beta App Review, usually within a day.
+   6. Done, Dec 9 (Caleb's go): the 1.0.0 submission was taken out of review with Cancel Submission (App Store Connect's name for Remove from Review now), the version changed to 1.5.0, build 1.0.0 (1) swapped for 1.5.0 (1), and saved. Release stays "Manually release this version", so an approval publishes nothing until Caleb presses Release; friends test on TestFlight meanwhile, and a bug they find means build 1.5.0 (2) and a resubmit.
+   7. Submitted, Dec 9 (Caleb): iOS 1.5.0 to App Review and build 1.5.0 (1) to TestFlight's Beta App Review for the Friends group, both "Waiting for Review". The App Review notes were rewritten for 1.5 (groups, circles, Mute this group; "one group per account" gone). There is no "What's New" on a first version.
+   8. Next: when TestFlight's review passes, friends get 1.5.0 (1) through the same public link. When App Review approves, Caleb presses Release (the version is set to release manually). A bug friends find before then means build 1.5.0 (2) and a resubmit.
    - Staging (`send-push`'s secrets on `staging-dev`, a private test-people password, `.env.staging.json`) is still wanted for later sprints' phone steps, but 1.5.0 doesn't wait on it.
 3. **Sprint 17 · One-off events and guests**, once 1.5.0 is out. It loses the Secret Santa question to 16.6.
 
@@ -115,7 +116,7 @@ From Sprint 14.5 (each is in `docs/sprints/sprint-14.5.md`):
 - **The access audit's two nits:** revoke `service_role`'s rights on `rate_counts`, and its execute on `check_rate_on_insert` and `photo_folder_has_room`, in a later migration, or leave them?
 - **A delete inside an older chat page** already loaded shows only after the chat is reopened. Fine for now?
 - **The longer invite code.** The review asked for 8 characters instead of 6. It waits for the Join board to be redrawn with 8 boxes; Invite to group and the invite page show the code too. Since this sprint, wrong codes are limited per address as well as per account (10 an hour each), so it's less urgent. Redraw the boards, then build it in Sprint 15 or later?
-- **Passwords:** only Apple's reviewer account and the seven test people have one. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. The test people are removed from live before friends use it (`scripts/review/remove_test_people.sql`, Caleb, Dec 9); after that only the reviewer has a password there.
+- **Passwords:** on live only Apple's reviewer account has one; the test people have one on the local stack only. Friends use the email link or code, or Apple. The Auth settings (minimum length 8, leaked-password protection) guard only those accounts. Live has no test people (checked Dec 9).
 
 From Sprint 14 (each is in `docs/sprints/sprint-14.md`):
 
@@ -343,7 +344,7 @@ From Sprint 0 (details in `docs/sprints/sprint-0.md`):
 - **Every migration** revokes the default privileges and grants back only what it needs, because new tables and functions get every privilege by default.
 - **The live project** is `jyjgugcyfsbuqwtfzuqo` (Canada Central), linked in `supabase/.temp/`.
   - The app runs against it with `.env.live.json` (git-ignored). The local stack keeps `.env.json`.
-  - The seven test people there have the seed's ids and emails until `scripts/review/remove_test_people.sql` is run there before friends sign in (Caleb, Dec 9). Their password is Caleb's, in `.env.live.json`, and is never in the repo: `supabase/seed.sql` keeps `test-person-local` for the local stack only. With them gone, "Sign in as" in a debug build against live finds nobody; it is for the local stack.
+  - Live has no test people: a read-only check on Dec 9 found none with the seed's ids or an `@example.test` email. They were there once and were removed before; `scripts/review/remove_test_people.sql` removes them from any project that has them. "Sign in as" in a debug build against live finds nobody; it is for the local stack, where `supabase/seed.sql` keeps `test-person-local`.
   - Since Dec 7, nothing is pushed to live by hand: a release merged into `main` applies its migrations and functions to live, and a merge into `dev` applies them to staging, the persistent branch `staging-dev` (`mzmephyzwvhkipmqjeql`). `docs/RELEASES.md` has the flow.
   - This Supabase CLI aims at the local stack by default. Deploying functions and resetting live are on the deny list.
 - **Git:** `main` is the release branch since Dec 6 (Caleb): every merge into it is a new build for users. Nothing is pushed to `main` or `dev`. Work is pushed to its own branch (`sprint-<n>/<topic>`), cut from `dev`, and reaches `dev` through a pull request that Caleb merges. A release is a pull request from `dev` into `main`; a fix for the live app goes on `hotfix/<topic>`, cut from `main`, merged into `main` and then into `dev`. Only Caleb asks for either. `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
