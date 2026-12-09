@@ -1,6 +1,7 @@
 // The group selector (Sprint 16, V2SelectorHome, V2SelectorOpen, Motion
-// 18): shown in every tab's top bar with two or more groups, the wordmark
-// with one; its menu lists the groups with their next event, a count and
+// 18): shown in every tab's top bar whenever you have a group, one
+// included (Caleb, Dec 8: its Start or join a group is the way to a
+// second); its menu lists the groups with their next event, a count and
 // the current one marked; picking one switches every tab to it; Start or
 // join a group opens its screen; offline the saved list opens.
 import 'package:material_ui/material_ui.dart';
@@ -29,13 +30,21 @@ Finder rowOf(String name) =>
     find.ancestor(of: find.text(name), matching: find.byType(GroupSelectorRow));
 
 void main() {
-  testWidgets('with one group, Home keeps the wordmark and no selector', (
-    tester,
-  ) async {
+  testWidgets('with one group, every tab shows the selector, and its menu '
+      'offers Start or join a group', (tester) async {
     final world = SelectorWorld(count: 1);
     await world.pump(tester);
-    expect(find.byType(BrandLockup).hitTestable(), findsOneWidget);
-    expect(pill, findsNothing);
+    expect(pill, findsOneWidget);
+    expect(find.byType(BrandLockup).hitTestable(), findsNothing);
+    for (final tab in [1, 2, 3]) {
+      await openTab(tester, tab);
+      expect(pill, findsOneWidget, reason: 'tab $tab');
+    }
+    await openTab(tester, 0);
+    await tester.tap(pill);
+    await tester.pumpAndSettle();
+    expect(find.byType(GroupSelectorRow), findsOneWidget);
+    expect(find.text(strings.groupSelectorStartOrJoin), findsOneWidget);
   });
 
   testWidgets('with two groups, every tab shows the selector and keeps the '

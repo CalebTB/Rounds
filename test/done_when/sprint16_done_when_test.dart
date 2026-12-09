@@ -4,7 +4,8 @@
 //   1. switching between two groups; every tab shows only that group
 //                                              -> group 1
 //   2. close and reopen: back in the last group -> group 2
-//   3. one group: the wordmark, no selector     -> group 3
+//   3. one group: the wordmark, no selector     -> group 3, changed by
+//      Caleb on Dec 8: the selector shows with one group too
 //   4. muting one group stops its pushes only   -> the server decides who is
 //      pushed: supabase/tests/notifications_group_test.sql and the send-push
 //      function's tests; the mute switch is in test/features/your_groups/;
@@ -159,18 +160,18 @@ void main() {
     });
   });
 
-  group('3. one group: the wordmark and no selector', () {
-    testWidgets('Home keeps the wordmark, with the profile circle', (
+  group('3. one group: the selector, as with more (Caleb, Dec 8)', () {
+    testWidgets('Home shows the selector, with the profile circle', (
       tester,
     ) async {
       final world = selector.SelectorWorld(count: 1);
       await world.pump(tester);
-      expect(find.byType(BrandLockup).hitTestable(), findsOneWidget);
-      expect(_pill, findsNothing);
+      expect(_pill, findsOneWidget);
+      expect(find.byType(BrandLockup).hitTestable(), findsNothing);
       expect(find.byType(AccountButton).hitTestable(), findsOneWidget);
     });
 
-    testWidgets('a second group turns the wordmark into the selector', (
+    testWidgets('with a second group it is still the selector', (
       tester,
     ) async {
       final world = selector.SelectorWorld(count: 2);

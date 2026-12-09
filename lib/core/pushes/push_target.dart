@@ -86,8 +86,9 @@ class PushTarget {
   /// Expense screen inside the Home tab, or its event's page when the cost
   /// isn't named; a thing taken off the bring list, the event's Bring list
   /// inside the Home tab (Sprint 12); otherwise, inside the Home tab,
-  /// keeping the tab bar, the event's Secret Santa for a Secret Santa kind,
-  /// or the event page.
+  /// keeping the tab bar, the event's Secret Santa once names are drawn,
+  /// or the event page, which is also where a Secret Santa nudge is
+  /// answered, under the RSVP (Sprint 16.6, decision 10).
   String get location {
     // Only the kinds about no event read no event (`PushKind.aboutEvent`).
     String event() => eventId!;
@@ -106,12 +107,12 @@ class PushTarget {
             : AppRoutes.expenseOn(AppRoutes.home, expense),
       PushKind.chatMessage => AppRoutes.chatOn(AppRoutes.home, event()),
       PushKind.slotRemoved => AppRoutes.bringOn(AppRoutes.home, event()),
-      PushKind.santaNudge ||
       PushKind.santaDrawn => AppRoutes.santaOn(AppRoutes.home, event()),
       PushKind.eventNew ||
       PushKind.eventChanged ||
       PushKind.eventCancelled ||
       PushKind.rsvpNudge ||
+      PushKind.santaNudge ||
       PushKind.reminder ||
       PushKind.pollNew ||
       PushKind.pollNudge ||

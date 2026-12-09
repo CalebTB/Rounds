@@ -19,8 +19,8 @@
 //   - "A second draw, a late "I'm in" and a draw by someone who isn't the
 //     host are each refused." Sam's second phone, loaded before the draw,
 //     draws again: refused, the pairs stay as drawn, and the screen moves
-//     on. Taylor, whose screen loaded before the draw, says "I'm in" after
-//     it: refused, and her screen says she isn't in the draw. Nobody but
+//     on. Taylor, whose event page loaded before the draw, says "I'm in"
+//     under her RSVP after it: refused, and the question goes. Nobody but
 //     Sam has Draw names.
 //   - "The match hides again every time you leave the screen." On every
 //     phone: revealed, then back to the event page and in again, hidden.
@@ -44,7 +44,9 @@ import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/event/santa_event_card.dart';
+import 'package:rounds/features/event/santa_question.dart';
 import 'package:rounds/features/events/event_start.dart';
+import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/santa/data/santa_failure.dart';
 import 'package:rounds/features/santa/host/add_pair_sheet.dart';
 import 'package:rounds/features/santa/host/santa_host_setup.dart';
@@ -184,14 +186,26 @@ Future<void> shown(WidgetTester tester, Finder finder) async {
   await tester.pump();
 }
 
-Future<void> pickAnswer(
-  WidgetTester tester,
-  String label, {
-  bool settle = true,
-}) async {
+/// On the swap's event page: answers the RSVP Going, so "Join Secret
+/// Santa?" shows under it, and says I'm in there unless [join] is false
+/// (Sprint 16.6, decision 8).
+Future<void> answerOnEvent(WidgetTester tester, {bool join = true}) async {
+  final going = find.descendant(
+    of: onEvent(find.byType(AppChoice<RsvpResponse>)),
+    matching: find.text(strings.eventRsvpGoing),
+  );
+  await shown(tester, going);
+  await tester.tap(going);
+  await tester.pumpAndSettle();
+  if (join) await sayImIn(tester);
+}
+
+/// Taps I'm in under the event page's RSVP, and lets it settle unless
+/// [settle] is false.
+Future<void> sayImIn(WidgetTester tester, {bool settle = true}) async {
   final option = find.descendant(
-    of: onSanta(find.byType(AppChoice<SantaAnswer>)),
-    matching: find.text(label),
+    of: onEvent(find.byType(SantaQuestion)),
+    matching: find.text(strings.eventSantaQuestionIn),
   );
   await shown(tester, option);
   await tester.tap(option);
@@ -322,22 +336,25 @@ void main() {
       for (final person in testPeople.skip(1)) person: phoneOf(person),
     };
 
-    // Sam opens the swap's Secret Santa from its card and says he's in,
-    // below his setup (decision 8).
+    // Sam says he's in under his RSVP on the event page (Sprint 16.6,
+    // decision 8), then opens the swap's Secret Santa from its card: his
+    // setup.
     await server.restart(tester, sams);
-    await openSwapSanta(tester);
-    expect(onSanta(find.byType(SantaHostSetup)), findsOneWidget);
-    await pickAnswer(tester, strings.santaAnswerIn);
+    await openEvent(tester, swapId);
+    await answerOnEvent(tester);
     expect(santa.answers[sam.id], SantaAnswer.joined);
+    await tapSantaCard(tester);
+    expect(onSanta(find.byType(SantaHostSetup)), findsOneWidget);
 
     // Jordan and Alex say they're in. Neither has setup or Draw names.
     for (final person in [jordan, alex]) {
       await server.restart(tester, phones[person]!);
-      await openSwapSanta(tester);
+      await openEvent(tester, swapId);
+      await answerOnEvent(tester);
+      expect(santa.answers[person.id], SantaAnswer.joined);
+      await tapSantaCard(tester);
       expect(find.byType(SantaHostSetup), findsNothing);
       expect(onSanta(find.text(strings.santaHostDrawNames)), findsNothing);
-      await pickAnswer(tester, strings.santaAnswerIn);
-      expect(santa.answers[person.id], SantaAnswer.joined);
     }
 
     // Three in, and Sam blocks himself and Jordan: no draw exists. The
@@ -360,17 +377,20 @@ void main() {
     expect(santa.matches, isEmpty);
     expect(santa.pairs, {SantaPair(sam.id, jordan.id)});
 
-    // Riley, Casey and Morgan say they're in. Taylor opens it and doesn't
-    // answer yet.
+    // Riley, Casey and Morgan say they're in. Taylor says she's going and
+    // leaves "Join Secret Santa?" unanswered: no card for her yet.
     for (final person in [riley, casey, morgan]) {
       await server.restart(tester, phones[person]!);
-      await openSwapSanta(tester);
+      await openEvent(tester, swapId);
+      await answerOnEvent(tester);
+      await tapSantaCard(tester);
       expect(onSanta(find.text(strings.santaHostDrawNames)), findsNothing);
-      await pickAnswer(tester, strings.santaAnswerIn);
     }
     await server.restart(tester, phones[taylor]!);
-    await openSwapSanta(tester);
-    expect(onSanta(find.text(strings.santaHostDrawNames)), findsNothing);
+    await openEvent(tester, swapId);
+    await answerOnEvent(tester, join: false);
+    expect(onEvent(find.byType(SantaQuestion)), findsOneWidget);
+    expect(santaCard, findsNothing);
     expect(santa.answers.containsKey(taylor.id), isFalse);
 
     // Sam's other phone opens setup too, before the draw.
@@ -480,18 +500,18 @@ void main() {
     await step(tester);
     expectHidden(tester);
 
-    // A late "I'm in": Taylor's screen loaded before the draw. The server
-    // refuses it, and her screen moves on to say she isn't in the draw.
+    // A late "I'm in": Taylor's event page loaded before the draw. The
+    // server refuses it, and her page moves on: the question goes, and no
+    // card comes.
     // Hidden match cards on the phones in the pocket still wiggle, so from
     // here on the screen never settles.
     await server.show(tester, phones[taylor]!, settle: false);
-    expect(onSanta(find.byType(AppChoice<SantaAnswer>)), findsOneWidget);
-    await pickAnswer(tester, strings.santaAnswerIn, settle: false);
+    expect(onEvent(find.byType(SantaQuestion)), findsOneWidget);
+    await sayImIn(tester, settle: false);
     expect(santa.answers.containsKey(taylor.id), isFalse);
     expect(santa.matches.containsKey(taylor.id), isFalse);
-    expect(onSanta(find.text(strings.santaNotInDrawTitle)), findsOneWidget);
-    expect(onSanta(find.byType(AppChoice<SantaAnswer>)), findsNothing);
-    expect(onSanta(find.byType(MatchCard)), findsNothing);
+    expect(onEvent(find.byType(SantaQuestion)), findsNothing);
+    expect(santaCard, findsNothing);
 
     // A second draw, from Sam's other phone, whose setup loaded before the
     // first: refused, nothing redrawn, and the screen moves on to his

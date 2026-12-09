@@ -14,13 +14,16 @@ import 'support/app_harness.dart';
 import 'support/fake_auth.dart';
 import 'support/real_font.dart';
 import 'support/reachable.dart';
+import 'support/selector_reachable.dart';
 
 /// The group everyone is in, in `pumpApp`'s default crew.
 const groupName = 'The Usuals';
 
 /// [text] on [screen].
-Finder textOn(Type screen, String text) =>
-    find.descendant(of: find.byType(screen), matching: find.text(text));
+Finder textOn(Type screen, String text) => find.descendant(
+  of: find.byType(screen),
+  matching: textOutsideSelector(text),
+);
 
 /// Checks the text size really reached the screens, so the test can't pass
 /// at the default size by mistake.
@@ -56,7 +59,7 @@ Future<void> expectTabRoot(
   if (title != null) {
     await expectReachable(tester, topBarText(title));
   } else {
-    await expectReachable(tester, find.byType(BrandLockup), tappable: false);
+    expectSelectorReachable(tester);
   }
   await expectReachable(
     tester,

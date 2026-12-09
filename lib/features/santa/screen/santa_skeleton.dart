@@ -3,15 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../models/santa_answer.dart';
 
 /// The Secret Santa screen on its first load (Loading README, Skeleton):
 /// its tallest common shape, before the draw (MvpSanta), in `fill`
-/// blocks. The title held at its real size and the line under it; "Are
-/// you in?" with its heading, its two lines of explainer and the choice's
-/// track held at their real size, which stacks its answers at the larger
-/// text sizes as the real one does; and the who's in row, four faces
-/// beside two lines.
+/// blocks. The title held at its real size and the line under it, and
+/// the who's in row, four faces beside two lines. "Are you in?" isn't on
+/// the screen since Sprint 16.6 (decision 10), so it isn't held here.
 ///
 /// It shows nothing for its first 300 ms. Screen readers hear "Loading"
 /// once. Its blocks pulse together (`SkeletonPulse`).
@@ -57,67 +54,14 @@ class SantaSkeleton extends StatelessWidget {
                         ],
                       ),
                     ),
-                    AppCard(
-                      kind: AppCardKind.section,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: AppSpacing.space3,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _Held(
-                                text: strings.santaAskTitle,
-                                style: AppTextStyles.headline,
-                              ),
-                              HeldPlace(
-                                over: const SkeletonBlock(
-                                  height: double.infinity,
-                                  radius: AppRadii.radiusXs,
-                                ),
-                                child: Text(
-                                  strings.santaAskExplainer(strings.santaTitle),
-                                  style: AppTextStyles.footnote,
-                                ),
-                              ),
-                            ],
-                          ),
-                          HeldPlace(
-                            over: const SkeletonBlock(
-                              height: double.infinity,
-                              radius: AppRadii.radiusMd,
-                            ),
-                            child: AppChoice<SantaAnswer>(
-                              semanticLabel: strings.santaAskTitle,
-                              inCard: true,
-                              picked: null,
-                              onPicked: (_) {},
-                              options: [
-                                AppChoiceOption(
-                                  value: SantaAnswer.joined,
-                                  label: strings.santaAnswerIn,
-                                ),
-                                AppChoiceOption(
-                                  value: SantaAnswer.notThisYear,
-                                  label: strings.santaAnswerOut,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.space3),
-                      child: SkeletonList(
-                        rows: 1,
-                        avatars: true,
-                        details: true,
-                        holds: AppListRow(
-                          title: strings.santaInSoFar(6),
-                          subtitle: strings.santaWaitingYouAndOne(
-                            strings.santaTitle,
-                          ),
+                    SkeletonList(
+                      rows: 1,
+                      avatars: true,
+                      details: true,
+                      holds: AppListRow(
+                        title: strings.santaInSoFar(6),
+                        subtitle: strings.santaWaitingYouAndOne(
+                          strings.santaTitle,
                         ),
                       ),
                     ),

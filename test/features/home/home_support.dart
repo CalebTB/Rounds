@@ -77,9 +77,15 @@ class HomeCrew extends FakeCrewRepository {
   );
 }
 
-/// [text] on Home.
-Finder onHome(String text) =>
-    find.descendant(of: find.byType(HomeScreen), matching: find.text(text));
+/// [text] on Home's page, under its top bar: the group's name in the
+/// selector, which shows with one group too (Caleb, Dec 8), isn't counted.
+Finder onHome(String text) => find.descendant(
+  of: find.descendant(
+    of: find.byType(HomeScreen),
+    matching: find.byType(LoadView),
+  ),
+  matching: find.text(text),
+);
 
 /// The button labelled [label]. Its two faces (at rest and working) both
 /// carry the label, so it is found once through either.

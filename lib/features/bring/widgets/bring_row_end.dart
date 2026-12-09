@@ -9,16 +9,20 @@ import '../../../l10n/generated/app_localizations.dart';
 import 'bring_tile_look.dart';
 import 'bring_tile_motion.dart';
 
-/// The bottom line of a bring list tile, for its [look] (MvpBring,
-/// MvpBringMine): Claim as the small `fill` button; "Still open"; a
-/// friend's face and first name; or your face, "You" and Undo as the
-/// small `surface` button, at either end of the line.
+/// The end of a bring list row, for its [look] (Caleb, Dec 8: rows): Claim
+/// as the small `fill` button; "Still open"; a friend's face and first
+/// name; or your face, "You" and Undo as the small `surface` button. Small
+/// is drawn `button-sm` tall, its tap target still `tap-min` (Caleb, Dec
+/// 8: the medium ones felt too big on the rows).
 ///
-/// It is given the tile's width. The words beside the buttons are left to
-/// the tile's own label for a screen reader; the buttons say themselves.
-/// Claim gives the success haptic and Undo a light one (Motion 20).
-class BringTileLine extends StatelessWidget {
-  const BringTileLine({
+/// It is at least `tap-min` tall whichever look it has, so a row keeps its
+/// height when its Claim turns to "Still open" (Motion 20: "Tiles keep
+/// their places when you claim, so nothing jumps"). The words beside the
+/// buttons are left to the row's own label for a screen reader; the
+/// buttons say themselves. Claim gives the success haptic and Undo a light
+/// one (Motion 20).
+class BringRowEnd extends StatelessWidget {
+  const BringRowEnd({
     super.key,
     required this.look,
     required this.face,
@@ -34,21 +38,18 @@ class BringTileLine extends StatelessWidget {
   final VoidCallback? onClaim;
   final VoidCallback? onUndo;
 
-  /// Whether your face pops in, on the claim that made this tile yours.
+  /// Whether your face pops in, on the claim that made this row yours.
   final bool popFace;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    return switch (look) {
-      BringTileLook.claimable => Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: AppButton(
-          label: strings.bringClaim,
-          size: AppButtonSize.small,
-          tone: AppButtonTone.secondary,
-          onPressed: _withHaptic(onClaim, HapticFeedback.successNotification),
-        ),
+    final Widget end = switch (look) {
+      BringTileLook.claimable => AppButton(
+        label: strings.bringClaim,
+        size: AppButtonSize.small,
+        tone: AppButtonTone.secondary,
+        onPressed: _withHaptic(onClaim, HapticFeedback.successNotification),
       ),
       BringTileLook.stillOpen => ExcludeSemantics(
         child: _Muted(strings.bringStillOpen),
@@ -57,11 +58,11 @@ class BringTileLine extends StatelessWidget {
         child: _Who(face: face, name: name ?? '', popFace: false),
       ),
       BringTileLook.yours => Wrap(
-        // At either end of the line while they fit; Undo under your face
-        // once they don't, at the largest text.
-        alignment: WrapAlignment.spaceBetween,
+        // Side by side while they fit; Undo under your face once they
+        // don't, at the largest text.
+        alignment: WrapAlignment.end,
         crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.space2,
+        spacing: AppSpacing.space3,
         runSpacing: AppSpacing.space2,
         children: [
           ExcludeSemantics(
@@ -76,6 +77,14 @@ class BringTileLine extends StatelessWidget {
         ],
       ),
     };
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: AppSizes.tapMin),
+      child: Align(
+        alignment: AlignmentDirectional.centerEnd,
+        widthFactor: 1,
+        child: end,
+      ),
+    );
   }
 
   static VoidCallback? _withHaptic(

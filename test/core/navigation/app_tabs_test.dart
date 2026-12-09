@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/features/groups/selector/group_selector_pill.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_tabs.dart';
-import 'package:rounds/core/widgets/brand/brand_lockup.dart';
 import 'package:rounds/core/widgets/tab_bar/tab_bar_tab.dart';
 
 import '../../support/app_harness.dart';
@@ -54,7 +54,7 @@ void main() {
     await pumpApp(tester, auth: FakeAuth.signedInAs(testPeople.first));
 
     // Home: the lockup in its top bar, and its Get started.
-    expect(find.byType(BrandLockup).hitTestable(), findsOneWidget);
+    expect(find.byType(GroupSelectorPill).hitTestable(), findsOneWidget);
     expectCurrentTab(tester, 0);
 
     await tester.tap(tabBarLabel(strings.tabEvents));
@@ -79,7 +79,7 @@ void main() {
     // And back: Home is still there, as it was.
     await tester.tap(tabBarLabel(strings.tabHome));
     await tester.pumpAndSettle();
-    expect(find.byType(BrandLockup).hitTestable(), findsOneWidget);
+    expect(find.byType(GroupSelectorPill).hitTestable(), findsOneWidget);
     expectCurrentTab(tester, 0);
     semantics.dispose();
   });

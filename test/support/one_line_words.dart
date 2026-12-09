@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'reachable.dart';
+import 'selector_reachable.dart';
 
 /// `expectNoBrokenWords` for a screen with lines that end in "…" by design
 /// (`OneLineText`; Card README, "Names truncate with an ellipsis on one
@@ -32,6 +33,7 @@ void expectNoBrokenWordsWithEllipses(
       checkedOthers = true;
       continue;
     }
+    if (inGroupSelector(element)) continue;
     final text = paragraph.text.toPlainText();
     final painter = TextPainter(
       text: paragraph.text,

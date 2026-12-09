@@ -72,9 +72,7 @@ void main() {
   });
 
   group('someone taken out of a circle', () {
-    testWidgets('no longer has its tile on Crew', (
-      tester,
-    ) async {
+    testWidgets('no longer has its tile on Crew', (tester) async {
       final world = CircleWorld(as: jordan);
       takeOut(world, jordan.id);
       await world.pump(tester);

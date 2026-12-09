@@ -14,10 +14,21 @@ import 'choice_track.dart';
 /// on it ("Going"), from the strings file.
 @immutable
 class AppChoiceOption<T> {
-  const AppChoiceOption({required this.value, required this.label});
+  const AppChoiceOption({
+    required this.value,
+    required this.label,
+    this.pickedFill,
+    this.pickedInk,
+  }) : assert((pickedFill == null) == (pickedInk == null));
 
   final T value;
   final String label;
+
+  /// The ground and the words' ink once this option is picked, in place of
+  /// `plum` and `on-plum`: a token pair, such as `mint` with `on-mint`.
+  /// Unpicked it is the same as every other option.
+  final Color? pickedFill;
+  final Color? pickedInk;
 }
 
 /// A choice that records an answer, such as the RSVP: Going, Maybe, Can't
@@ -62,10 +73,15 @@ class AppChoiceOption<T> {
 /// in with the plum (`ChoiceTickLabel`). The RSVP has none (MvpEvent,
 /// Motion 5).
 ///
+/// [below] sits under the options inside the same track, its edge and
+/// corners around both: the event page's RSVP holds the Secret Santa
+/// question there (MvpSantaEventAsk, Motion 35 · Santa ask). Give it its
+/// own padding; it is as wide as the track. None unless given.
+///
 /// A screen reader hears it as Cupertino's segmented control is heard: a
 /// radio group named [semanticLabel] ("Your RSVP"), where exactly one
 /// answer can be picked, holding one button per option, the picked one
-/// "selected".
+/// "selected". [below] is outside the group, heard after it.
 class AppChoice<T> extends StatefulWidget {
   const AppChoice({
     super.key,
@@ -77,6 +93,7 @@ class AppChoice<T> extends StatefulWidget {
     this.tight = false,
     this.ticks = false,
     this.small = false,
+    this.below,
   });
 
   final List<AppChoiceOption<T>> options;
@@ -87,6 +104,7 @@ class AppChoice<T> extends StatefulWidget {
   final bool tight;
   final bool ticks;
   final bool small;
+  final Widget? below;
 
   @override
   State<AppChoice<T>> createState() => _AppChoiceState<T>();
@@ -176,6 +194,17 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
     super.dispose();
   }
 
+  /// The pill's colour where it sits: an option's own [AppChoiceOption.
+  /// pickedFill], or `plum`, blending from one to the next as it slides.
+  Color _pillColor(AppColors c) {
+    final options = widget.options;
+    Color fillAt(int i) =>
+        options[i.clamp(0, options.length - 1)].pickedFill ?? c.plum;
+    final at = _at;
+    final from = at.floor();
+    return Color.lerp(fillAt(from), fillAt(from + 1), at - from)!;
+  }
+
   void _pick(T value) {
     if (value == widget.picked) return;
     unawaited(HapticFeedback.lightImpact());
@@ -193,6 +222,8 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
           label: option.label,
           picked: option.value == widget.picked,
           fills: crossfade,
+          fill: option.pickedFill,
+          pickedInk: option.pickedInk,
           ticks: widget.ticks,
           fillRadius: tight ? AppRadii.radiusXs : AppRadii.radiusSm,
           minHeight: tight
@@ -205,35 +236,47 @@ class _AppChoiceState<T> extends State<AppChoice<T>>
           onTap: () => _pick(option.value),
         ),
     ];
-    final control = Semantics(
+    final track = AnimatedBuilder(
+      animation: _run,
+      builder: (context, _) => ChoiceTrack(
+        pillAt: _at,
+        // With Reduce Motion on each option fades its own plum.
+        pillOpacity: crossfade ? 0 : _shown,
+        pillScale: _scale,
+        pillColor: _pillColor(c),
+        pillRadius: tight ? AppRadii.radiusXs : AppRadii.radiusSm,
+        padding: AppSpacing.space1,
+        gap: AppSpacing.space1,
+        options: options,
+      ),
+    );
+    Widget group(Widget child) => Semantics(
       container: true,
       explicitChildNodes: true,
       role: SemanticsRole.radioGroup,
       label: widget.semanticLabel,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: widget.inCard || tight ? c.bg : c.surface,
-          borderRadius: BorderRadius.circular(
-            tight ? AppRadii.radiusSm : AppRadii.radiusMd,
-          ),
-          border: Border.all(color: c.outline),
-        ),
-        child: AnimatedBuilder(
-          animation: _run,
-          builder: (context, _) => ChoiceTrack(
-            pillAt: _at,
-            // With Reduce Motion on each option fades its own plum.
-            pillOpacity: crossfade ? 0 : _shown,
-            pillScale: _scale,
-            pillColor: c.plum,
-            pillRadius: tight ? AppRadii.radiusXs : AppRadii.radiusSm,
-            padding: AppSpacing.space1,
-            gap: AppSpacing.space1,
-            options: options,
-          ),
-        ),
-      ),
+      child: child,
     );
+    Widget box(Widget child) => DecoratedBox(
+      decoration: BoxDecoration(
+        color: widget.inCard || tight ? c.bg : c.surface,
+        borderRadius: BorderRadius.circular(
+          tight ? AppRadii.radiusSm : AppRadii.radiusMd,
+        ),
+        border: Border.all(color: c.outline),
+      ),
+      child: child,
+    );
+    final below = widget.below;
+    final control = below == null
+        ? group(box(track))
+        : box(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [group(track), below],
+            ),
+          );
     // As wide as its words need, its options still equal.
     return widget.small ? IntrinsicWidth(child: control) : control;
   }

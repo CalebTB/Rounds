@@ -3,16 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 
-/// The parts of Motion 20 · Claim an item a bring list tile is made of.
-/// Every change of a tile's look is a fade over `durationFast`: its ground
-/// and outline, and its bottom line, each crossfade from the old to the
-/// new. On a claim your face also pops in beside "You" ([BringFacePop]).
-/// Nothing moves or scales but the face's circle opening, so with Reduce Motion on the
-/// tile asks for no pop and what is left is the fast crossfade.
+/// The parts of Motion 20 · Claim an item a bring list row is made of.
+/// Every change of a row's look takes `durationFast`: its ground
+/// crossfades from the old to the new, and its end hands over, the old end
+/// sinking `space-1` as it fades and gone before the new one rises
+/// `space-1` into place, so Claim and your face never sit over each other
+/// (Caleb, Dec 8: rise and pop). On a claim your face also pops in beside
+/// "You" ([BringFacePop]) as the new end rises. With Reduce Motion on the
+/// row asks for no pop, nothing moves, and what is left is the fast
+/// crossfade.
 
-/// [child], the tile's ground and outline for its look, crossfading from
-/// the one before whenever its [key] changes: "the tile fills mint, its
-/// outline fades". It fills the tile behind its words.
+/// [child], the row's ground for its look, crossfading from the one
+/// before whenever its [key] changes: "the tile fills mint". It fills the
+/// row behind its words.
 class BringGroundFade extends StatelessWidget {
   const BringGroundFade({super.key, required this.child});
 
@@ -29,10 +32,22 @@ class BringGroundFade extends StatelessWidget {
   );
 }
 
-/// [child], the tile's bottom line, fading in where the one before fades
-/// out whenever its [key] changes: Undo where Claim was, or "Still open"
-/// where Claim was. The lines share the tile's width and sit at its
-/// bottom, so the tile keeps its size and place while they swap.
+/// How far into the end's fade the old end has gone and the new one
+/// starts: the old fades out in the first part, the new fades in after.
+const double _lineHandover = 0.35;
+
+/// The new end's fade in, and your face's pop, after the handover.
+const Interval _lineIn = Interval(
+  _lineHandover,
+  1,
+  curve: AppEasing.easeSettle,
+);
+
+/// [child], the row's end, rising in after the one before has sunk away
+/// whenever its [key] changes: Undo where Claim was, or "Still open" where
+/// Claim was. Both sit at the row's end while they swap, so the row keeps
+/// its size and place. With Reduce Motion on nothing moves: they only
+/// fade.
 class BringLineFade extends StatelessWidget {
   const BringLineFade({super.key, required this.child});
 
@@ -41,20 +56,43 @@ class BringLineFade extends StatelessWidget {
   @override
   Widget build(BuildContext context) => KeptSwitcher(
     duration: AppDurations.durationFast,
-    switchInCurve: AppEasing.easeSettle,
-    switchOutCurve: AppEasing.easeSettle,
+    transitionBuilder: ReduceMotion.isOn(context) ? _fade : _riseAndSink,
+    switchInCurve: _lineIn,
+    // Going out the run counts down from 1, so this is the first part.
+    switchOutCurve: const Interval(
+      1 - _lineHandover,
+      1,
+      curve: AppEasing.easeSettle,
+    ),
     layoutBuilder: (current, previous) => Stack(
-      // Each line takes the tile's width, so Undo can sit at its end.
       fit: StackFit.passthrough,
-      alignment: AlignmentDirectional.bottomStart,
+      alignment: AlignmentDirectional.centerEnd,
       children: [...previous, ?current],
     ),
     child: child,
   );
 }
 
-/// Your face, popping in from nothing on `easePop` in `durationFast` when
-/// [pop] ("Your photo pops in beside “You”"); otherwise simply there.
+Widget _fade(Widget child, Animation<double> shown) =>
+    FadeTransition(opacity: shown, child: child);
+
+/// [child] `space-1` below its place when hidden: coming in it rises as
+/// it shows, going out it sinks as it fades.
+Widget _riseAndSink(Widget child, Animation<double> shown) => AnimatedBuilder(
+  animation: shown,
+  child: child,
+  builder: (context, line) => Opacity(
+    opacity: shown.value.clamp(0, 1),
+    child: Transform.translate(
+      offset: Offset(0, AppSpacing.space1 * (1 - shown.value)),
+      child: line,
+    ),
+  ),
+);
+
+/// Your face, popping in from nothing on `easePop` when [pop] ("Your photo
+/// pops in beside “You”"), in step with its end fading in after the old
+/// one has gone ([BringLineFade]); otherwise simply there.
 ///
 /// The circle opens from its centre around the face rather than the face
 /// growing, so an initial never changes size (build rule 6).
@@ -68,7 +106,7 @@ class BringFacePop extends StatelessWidget {
   Widget build(BuildContext context) => KeptTween<double>(
     tween: Tween(begin: pop ? 0 : 1, end: 1),
     duration: AppDurations.durationFast,
-    curve: AppEasing.easePop,
+    curve: const Interval(_lineHandover, 1, curve: AppEasing.easePop),
     child: child,
     builder: (context, grown, face) => Opacity(
       opacity: grown.clamp(0, 1),
