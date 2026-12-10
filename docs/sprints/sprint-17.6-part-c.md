@@ -1,6 +1,6 @@
 # Sprint 17.6 · Part C · The Privacy policy row
 
-Built December 10, 2026 on `sprint-17.6/privacy-row`, pull request NN into `dev`. From `docs/sprints/sprint-17.6-plan.md`, Part C.
+Built December 10, 2026 on `sprint-17.6/privacy-row`, pull request 74 into `dev`. From `docs/sprints/sprint-17.6-plan.md`, Part C.
 
 The close folds this note into `docs/sprints/sprint-17.6.md`. Keep it short and factual.
 
