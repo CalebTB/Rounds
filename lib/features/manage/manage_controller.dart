@@ -21,9 +21,9 @@ typedef ManageWork = ({ManageJob job, String? memberId});
 
 /// Group settings' changes (set 6 build notes): the owner's rename, group
 /// photo, Remove, Transfer ownership and Delete group (Caleb, Dec 10), and
-/// a member's Leave, through the crew repository and the group photo store. Its state is the change on
-/// its way, or null; one goes at a time, and another asked for meanwhile
-/// comes back [ManageOutcome.busy]. Group settings watches it to show the
+/// a member's Leave, through the crew repository and the group photo
+/// store. Its state is the change on its way, or null; one goes at a time,
+/// and another asked for meanwhile comes back [ManageOutcome.busy]. Group settings watches it to show the
 /// change's work on its row, Retry's included.
 ///
 /// Each gives up after `LoadingTiming.giveUpAfter`. When a change goes
