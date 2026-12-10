@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Rounds icon on Android 8 and later (Sprint 17.5): the mark on plum,
+     as on iPhone, with a one-colour layer for Android 13's themed icons.
+     Older phones use the mipmap-*dpi PNGs, cut from iPhone's 1024 px icon. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/launch_plum"/>
+    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
+</adaptive-icon>

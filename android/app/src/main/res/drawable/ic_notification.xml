@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The small icon a push shows in the status bar and the notification
+     shade (Sprint 17.5). Android draws it in one colour from its shape alone,
+     so it is the mark in white on clear, with the lens left empty. The mark
+     is 20 dp wide in the 24 dp icon: 0.2083 dp a unit, centred at (12, 12).
+     Geometry from the Logos README (design/system/assets/Logos). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.2083333"
+        android:scaleY="0.2083333"
+        android:translateX="-0.5"
+        android:translateY="-0.5">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M60,29.02 A34,34 0 1,0 60,90.98 A34,34 0 0,1 60,29.02 Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M60,29.02 A34,34 0 1,1 60,90.98 A34,34 0 0,0 60,29.02 Z"/>
+    </group>
+</vector>
