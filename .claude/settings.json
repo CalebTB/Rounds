@@ -32,11 +32,11 @@
       "Bash(supabase db reset --linked)",
       "Bash(supabase db reset --linked *)",
       "Bash(supabase functions deploy *)",
-      "Bash(supabase secrets *)"
+      "Bash(supabase secrets *)",
+      "Read(./.env)",
+      "Read(./.env.*)"
     ],
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
       "Read(./supabase/.env)",
       "Read(./supabase/.env.*)",
       "Read(**/*.p8)",
