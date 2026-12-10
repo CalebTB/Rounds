@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.calebbyers.rounds",
-      "sha256_cert_fingerprints": ["PLAY_APP_SIGNING_SHA256"]
+      "sha256_cert_fingerprints": ["4C:E5:7A:8B:7E:21:FC:BD:E5:0C:E4:B4:02:E1:90:30:55:BF:D3:D6:2D:F1:EF:3D:6F:62:08:04:50:65:19:BF"]
     }
   }
 ]

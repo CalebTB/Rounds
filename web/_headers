@@ -2,3 +2,8 @@
 # has no extension to say so.
 /.well-known/apple-app-site-association
   Content-Type: application/json
+
+# Android App Links (Dec 10): Pages already sends a .json file as JSON, but
+# Android won't verify the domain otherwise, so it is said here too.
+/.well-known/assetlinks.json
+  Content-Type: application/json
