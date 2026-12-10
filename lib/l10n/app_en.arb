@@ -7364,13 +7364,17 @@
       }
     }
   },
-  "settingsTerms": "Terms and privacy",
+  "settingsPrivacy": "Privacy policy",
+  "@settingsPrivacy": {
+    "description": "Settings (MvpSettings): the row that opens the privacy policy page, above Terms. Hidden until the domain exists (Sprint 17.6)."
+  },
+  "settingsTerms": "Terms",
   "@settingsTerms": {
-    "description": "Settings (MvpSettings): the row that opens the terms and privacy page. Hidden until the domain exists (Sprint 11, decision 1)."
+    "description": "Settings (MvpSettings): the row that opens the terms of use page. Read \"Terms and privacy\" until Sprint 17.6 gave the privacy policy its own row. Hidden until the domain exists (Sprint 11, decision 1)."
   },
   "settingsOpenFailed": "Couldn’t open that.",
   "@settingsOpenFailed": {
-    "description": "Settings (MvpSettings): the problem toast when the phone can't open the email or the terms page."
+    "description": "Settings (MvpSettings): the problem toast when the phone can't open the email, the privacy policy or the terms page."
   },
   "settingsSignOut": "Sign out",
   "@settingsSignOut": {

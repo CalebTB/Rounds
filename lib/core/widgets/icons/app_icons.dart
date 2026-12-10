@@ -78,7 +78,8 @@ enum AppIcons {
   /// Sprint 11).
   help('help'),
 
-  /// Settings' Terms and privacy, a page (MvpSettings; Sprint 11).
+  /// Settings' Privacy policy and Terms, a page (MvpSettings' Terms and
+  /// privacy, Sprint 11; split in two in Sprint 17.6).
   document('document'),
 
   /// Settings' Delete account, a bin (MvpSettings; Sprint 11).

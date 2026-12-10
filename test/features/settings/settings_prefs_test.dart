@@ -2,8 +2,8 @@
 // whole row at once with only itself changed, a failed save is put back
 // with a problem toast whose Retry saves it again, offline they can't be
 // changed, and a failed read shows the section's error while the rest of
-// Settings stays. Help and contact and Terms and privacy are hidden while
-// the app config has no address or page.
+// Settings stays. Help and contact, Privacy policy and Terms are hidden
+// while the app config has no address or page, and each opens its own.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Rect;
 import 'package:rounds/core/config/app_config.dart';
@@ -12,6 +12,7 @@ import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/settings/notification_prefs.dart';
 import 'package:rounds/features/settings/reminder_tile.dart';
 import 'package:rounds/features/settings/settings_failure.dart';
+import 'package:rounds/features/settings/settings_providers.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_auth.dart';
@@ -30,7 +31,7 @@ void main() {
     FakeOnlineStatus? online,
     FakeHelpMail? helpMail,
     FakeLinkOpener? links,
-    ({String helpEmail, Uri? termsPage})? settingsLinks,
+    SettingsLinks? settingsLinks,
   }) async {
     final repo = settings ?? FakeSettingsRepository();
     await pumpApp(
@@ -203,11 +204,14 @@ void main() {
     expect(switchOf(strings.settingsEventReminders), findsOneWidget);
   });
 
-  testWidgets('Help and Terms are hidden while the config has neither', (
-    tester,
-  ) async {
-    await open(tester, settingsLinks: (helpEmail: '', termsPage: null));
+  testWidgets('Help, Privacy policy and Terms are hidden while the config '
+      'has none of them', (tester) async {
+    await open(
+      tester,
+      settingsLinks: (helpEmail: '', privacyPage: null, termsPage: null),
+    );
     expect(find.text(strings.settingsHelp), findsNothing);
+    expect(find.text(strings.settingsPrivacy), findsNothing);
     expect(find.text(strings.settingsTerms), findsNothing);
     expect(find.text(strings.settingsCalendarFeed), findsOneWidget);
   });
@@ -219,20 +223,28 @@ void main() {
     expect(find.text(strings.settingsHelp), findsOneWidget);
   });
 
-  testWidgets('Help writes an email, Terms opens the page', (tester) async {
+  testWidgets('Help writes an email, Privacy policy and Terms open their '
+      'pages', (tester) async {
     final mail = FakeHelpMail();
     final links = FakeLinkOpener();
-    final page = Uri.parse('https://rounds.test/terms');
+    final privacy = Uri.parse('https://rounds.test/privacy');
+    final terms = Uri.parse('https://rounds.test/terms');
     await open(
       tester,
       helpMail: mail,
       links: links,
-      settingsLinks: (helpEmail: 'help@rounds.test', termsPage: page),
+      settingsLinks: (
+        helpEmail: 'help@rounds.test',
+        privacyPage: privacy,
+        termsPage: terms,
+      ),
     );
     await tapAndSettle(tester, onSettings(find.text(strings.settingsHelp)));
     expect(mail.written, ['help@rounds.test']);
+    await tapAndSettle(tester, onSettings(find.text(strings.settingsPrivacy)));
+    expect(links.opened, [privacy]);
     await tapAndSettle(tester, onSettings(find.text(strings.settingsTerms)));
-    expect(links.opened, [page]);
+    expect(links.opened, [privacy, terms]);
 
     mail.opens = false;
     await tapAndSettle(tester, onSettings(find.text(strings.settingsHelp)));

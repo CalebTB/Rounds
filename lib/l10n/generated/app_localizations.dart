@@ -6701,13 +6701,19 @@ abstract class AppLocalizations {
   /// **'Email the {appName} team.'**
   String settingsHelpDetail(String appName);
 
-  /// Settings (MvpSettings): the row that opens the terms and privacy page. Hidden until the domain exists (Sprint 11, decision 1).
+  /// Settings (MvpSettings): the row that opens the privacy policy page, above Terms. Hidden until the domain exists (Sprint 17.6).
   ///
   /// In en, this message translates to:
-  /// **'Terms and privacy'**
+  /// **'Privacy policy'**
+  String get settingsPrivacy;
+
+  /// Settings (MvpSettings): the row that opens the terms of use page. Read "Terms and privacy" until Sprint 17.6 gave the privacy policy its own row. Hidden until the domain exists (Sprint 11, decision 1).
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
   String get settingsTerms;
 
-  /// Settings (MvpSettings): the problem toast when the phone can't open the email or the terms page.
+  /// Settings (MvpSettings): the problem toast when the phone can't open the email, the privacy policy or the terms page.
   ///
   /// In en, this message translates to:
   /// **'Couldn’t open that.'**
