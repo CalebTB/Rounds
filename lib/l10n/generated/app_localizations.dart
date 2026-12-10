@@ -5648,6 +5648,36 @@ abstract class AppLocalizations {
   /// **'Transfer ownership first.'**
   String get manageLeaveOwnerDetail;
 
+  /// Manage group, owner: the delete row at the end of the settings, and the Delete sheet's button. No board draws it; it follows Leave group's row and sheet (Caleb, Dec 10).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get manageDelete;
+
+  /// Manage group, owner: the delete row's second line while a cost in the group is still owed on, the row turned off; also the toast when a delete is refused for it (Caleb, Dec 10).
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up first.'**
+  String get manageDeleteOwedDetail;
+
+  /// Manage group, owner: the Delete sheet's title (Caleb, Dec 10).
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {groupName}?'**
+  String manageDeleteTitle(String groupName);
+
+  /// Manage group, owner: the Delete sheet's line under its title (Caleb, Dec 10).
+  ///
+  /// In en, this message translates to:
+  /// **'It’s gone for everyone, right away: its events, chats, bring lists and Secret Santa. This can’t be undone.'**
+  String get manageDeleteMessage;
+
+  /// Manage group, owner: the toast when a delete didn't get through, with Retry (Caleb, Dec 10).
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete {groupName}. Check your connection and try again.'**
+  String manageDeleteFailed(String groupName);
+
   /// Manage group, member: the heading over the owner's row (MvpManageMember). Sprint 8.
   ///
   /// In en, this message translates to:

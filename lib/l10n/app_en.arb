@@ -6230,6 +6230,36 @@
   "@manageLeaveOwnerDetail": {
     "description": "Manage group, owner: the leave row's second line, the row turned off (MvpManage). Sprint 8."
   },
+  "manageDelete": "Delete group",
+  "@manageDelete": {
+    "description": "Manage group, owner: the delete row at the end of the settings, and the Delete sheet's button. No board draws it; it follows Leave group's row and sheet (Caleb, Dec 10)."
+  },
+  "manageDeleteOwedDetail": "Settle up first.",
+  "@manageDeleteOwedDetail": {
+    "description": "Manage group, owner: the delete row's second line while a cost in the group is still owed on, the row turned off; also the toast when a delete is refused for it (Caleb, Dec 10)."
+  },
+  "manageDeleteTitle": "Delete {groupName}?",
+  "@manageDeleteTitle": {
+    "description": "Manage group, owner: the Delete sheet's title (Caleb, Dec 10).",
+    "placeholders": {
+      "groupName": {
+        "type": "String"
+      }
+    }
+  },
+  "manageDeleteMessage": "It’s gone for everyone, right away: its events, chats, bring lists and Secret Santa. This can’t be undone.",
+  "@manageDeleteMessage": {
+    "description": "Manage group, owner: the Delete sheet's line under its title (Caleb, Dec 10)."
+  },
+  "manageDeleteFailed": "Couldn’t delete {groupName}. Check your connection and try again.",
+  "@manageDeleteFailed": {
+    "description": "Manage group, owner: the toast when a delete didn't get through, with Retry (Caleb, Dec 10).",
+    "placeholders": {
+      "groupName": {
+        "type": "String"
+      }
+    }
+  },
   "manageOwnerHeading": "Owner",
   "@manageOwnerHeading": {
     "description": "Manage group, member: the heading over the owner's row (MvpManageMember). Sprint 8."

@@ -4037,6 +4037,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageLeaveOwnerDetail => 'Transfer ownership first.';
 
   @override
+  String get manageDelete => 'Delete group';
+
+  @override
+  String get manageDeleteOwedDetail => 'Settle up first.';
+
+  @override
+  String manageDeleteTitle(String groupName) {
+    return 'Delete $groupName?';
+  }
+
+  @override
+  String get manageDeleteMessage =>
+      'It’s gone for everyone, right away: its events, chats, bring lists and Secret Santa. This can’t be undone.';
+
+  @override
+  String manageDeleteFailed(String groupName) {
+    return 'Couldn’t delete $groupName. Check your connection and try again.';
+  }
+
+  @override
   String get manageOwnerHeading => 'Owner';
 
   @override

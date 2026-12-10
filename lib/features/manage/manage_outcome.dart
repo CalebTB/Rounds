@@ -24,6 +24,10 @@ enum ManageOutcome {
   /// been read again.
   ownerMustTransfer,
 
+  /// The owner tried to delete the group while a cost in it is still owed
+  /// on. The group has been read again, and whether it is owed on too.
+  unpaidShares,
+
   /// The caller isn't in the group any more: the setup gate has heard, and
   /// sends them to Join or start a group.
   notAMember,
@@ -37,6 +41,7 @@ enum ManageOutcome {
     CrewProblem.notTheOwner => notTheOwner,
     CrewProblem.memberGone => memberGone,
     CrewProblem.ownerMustTransfer => ownerMustTransfer,
+    CrewProblem.unpaidShares => unpaidShares,
     CrewProblem.notAMember => notAMember,
     _ => failed,
   };
@@ -47,5 +52,6 @@ enum ManageOutcome {
       this == done ||
       this == notTheOwner ||
       this == memberGone ||
-      this == ownerMustTransfer;
+      this == ownerMustTransfer ||
+      this == unpaidShares;
 }

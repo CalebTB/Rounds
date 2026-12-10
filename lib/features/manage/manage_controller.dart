@@ -13,15 +13,15 @@ import '../crew/group_photo_store.dart';
 import 'manage_outcome.dart';
 
 /// One of Group settings' changes on its way.
-enum ManageJob { rename, photo, remove, transfer, leave }
+enum ManageJob { rename, photo, remove, transfer, leave, delete }
 
 /// The change on its way, and for a Remove, whose: the screen shows its
 /// work on that row (Caleb, Dec 1).
 typedef ManageWork = ({ManageJob job, String? memberId});
 
 /// Group settings' changes (set 6 build notes): the owner's rename, group
-/// photo, Remove and Transfer ownership, and a member's Leave, through the
-/// crew repository and the group photo store. Its state is the change on
+/// photo, Remove, Transfer ownership and Delete group (Caleb, Dec 10), and
+/// a member's Leave, through the crew repository and the group photo store. Its state is the change on
 /// its way, or null; one goes at a time, and another asked for meanwhile
 /// comes back [ManageOutcome.busy]. Group settings watches it to show the
 /// change's work on its row, Retry's included.
@@ -112,6 +112,25 @@ class ManageController extends Notifier<ManageWork?> {
     return outcome;
   }
 
+  /// Deletes the group for everyone, then its photo at [photoPath], which
+  /// nothing points at any more. Once it is gone, the setup gate hears it,
+  /// as for a leave. Refused while it is owed on, whether it is owed on is
+  /// read again with the group.
+  Future<ManageOutcome> deleteGroup(String groupId, {String? photoPath}) async {
+    final photos = ref.read(groupPhotoStoreProvider);
+    final outcome = await _run(
+      ManageJob.delete,
+      groupId,
+      (crew) => crew.deleteGroup(groupId),
+      rereadsWhenDone: false,
+    );
+    if (outcome == ManageOutcome.done) {
+      ref.read(setupGateProvider.notifier).groupLeft(groupId);
+      if (photoPath != null) await photos.delete(photoPath);
+    }
+    return outcome;
+  }
+
   /// Reads the group again, as a toast's Retry does once the server said
   /// the screen was out of date. Never fails: the screen keeps what it has.
   Future<void> reread(String groupId) async {
@@ -119,7 +138,9 @@ class ManageController extends Notifier<ManageWork?> {
     // has gone.
     final held = ref.listen(crewGroupProvider(groupId), (_, _) {});
     try {
-      ref.invalidate(crewGroupProvider(groupId));
+      ref
+        ..invalidate(crewGroupProvider(groupId))
+        ..invalidate(groupOwedProvider(groupId));
       await ref.read(crewGroupProvider(groupId).future);
     } catch (_) {
       // What was on screen stays; the next pull down tries again.
