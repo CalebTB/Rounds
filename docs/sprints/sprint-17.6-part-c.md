@@ -22,8 +22,8 @@ None.
 
 ## Decisions made along the way
 
-- **C1** (default, waiting on Caleb). The Privacy policy row uses the same page icon as Terms (`AppIcons.document`). The icon set in `assets/icons/` has no lock or shield, and a new icon would need a board. If Caleb wants a different icon, it's drawn on the canvas first and then added here.
-- **C2** (default, waiting on Caleb). Privacy policy sits above Terms, under Help and contact: the policy is the page both stores point at.
+- **C1** (Caleb, Dec 10: keep it). The Privacy policy row uses the same page icon as Terms (`AppIcons.document`). The icon set in `assets/icons/` has no lock or shield, and a new icon would need a board. If Caleb wants a different icon, it's drawn on the canvas first and then added here.
+- **C2** (Caleb, Dec 10: keep it). Privacy policy sits above Terms, under Help and contact: the policy is the page both stores point at.
 - **C3** (default). The string key `settingsTerms` keeps its name and changes its words to "Terms"; the new row is `settingsPrivacy`, "Privacy policy". `docs/plan/screen-build-notes.md` still says "Terms and privacy are one row"; the approved plan wins for this sprint, and the close carries the change back (`docs/handoff/for-source-docs.md`).
 
 ## Names added or changed
