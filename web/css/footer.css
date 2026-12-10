@@ -1,0 +1,12 @@
+/* roundsapp.net: the one footer every page shares (Sprint 17.6), the invite
+   page (/join) and the sign-in page (/auth) included. Those two keep their own
+   copy of the tokens inline, so each value here falls back to the same token
+   value where a page doesn't name it. */
+.site-foot { padding-block: var(--space-8, 32px); box-shadow: inset 0 1px 0 var(--fill); color: var(--text-muted); font: var(--text-footnote, 400 13px/18px var(--font-sans)); }
+.site-foot-in { display: flex; flex-direction: column; gap: var(--space-3); }
+.site-foot-links { display: flex; flex-wrap: wrap; column-gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.site-foot-links a { display: inline-flex; align-items: center; min-height: var(--tap-min, 44px); color: var(--text-muted); font-weight: 600; text-decoration: none; }
+.site-foot-links a:hover { color: var(--text); text-decoration: underline; }
+.site-foot p { margin: 0; }
+/* Inside a one-column page (/join, /auth): closer to what's above, and the page's own padding below. */
+.site-foot-compact { margin-top: var(--space-4); padding-bottom: 0; }

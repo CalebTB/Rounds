@@ -1,0 +1,84 @@
+/* roundsapp.net: the home page's motion, all in one place (Sprint 17.6), from the Rounds Website preview's motion.css.
+   Every time and curve is a design-system token (press, fast, base, slow, stagger, loader; pop, glide, settle).
+   Nothing here hides content: things move into place from where they can already be read.
+   With Reduce Motion on, base.css switches every animation and transition off, motion.js runs nothing,
+   and the page sits at rest. The hero plays once a visit: after that, index.html marks the page
+   .hero-seen and it starts at rest. */
+:root {
+  --rise: var(--space-6);                          /* how far something travels as it arrives */
+  --drift: var(--space-2);                         /* how far the phone floats and the hero follows the pointer */
+  --ambient: calc(var(--duration-loader) * 5);     /* one slow loop of background movement */
+}
+
+/* ---------- Shared moves ---------- */
+@keyframes pop-in { 0% { transform: scale(0); } 60% { transform: scale(1.15); } }
+@keyframes settle-in { from { transform: translateY(var(--space-2)); opacity: 0; } }
+@keyframes arrive { from { transform: translateY(var(--rise)); opacity: 0; } }
+@keyframes bump { 50% { transform: scale(1.3); } }
+@keyframes wiggle { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
+.pop-in { animation: pop-in var(--duration-base) var(--ease-pop) backwards; }
+.settle-in { animation: settle-in var(--duration-base) var(--ease-settle) backwards; }
+.bump { animation: bump var(--duration-fast) var(--ease-pop); }
+.wiggle { animation: wiggle var(--duration-fast) ease-in-out 2; }
+.arrive { animation: arrive var(--duration-slow) var(--ease-settle) backwards; animation-delay: calc(var(--duration-stagger) * var(--i, 0)); }
+
+/* ---------- Hero: the app's starting-up animation. The circles spin, meet, and the phone arrives. ---------- */
+.words > span { display: inline-block; animation: word-in var(--duration-slow) var(--ease-settle) backwards; animation-delay: calc(var(--duration-stagger) * var(--i, 0)); }
+@keyframes word-in { from { transform: translateY(0.45em) rotate(5deg); opacity: 0; } }
+
+.hero-mark { translate: calc(var(--px, 0) * var(--drift) * -1.5) calc(var(--py, 0) * var(--drift) * -1.5); transition: translate var(--duration-base) var(--ease-settle); }
+.hero-spin { transform-box: fill-box; transform-origin: center; animation: spin-in var(--duration-loader) var(--ease-glide) backwards; }
+@keyframes spin-in { from { transform: rotate(-1.25turn) scale(0.5); } }
+.hero-mark .mark-left { animation: meet-left var(--duration-base) var(--ease-glide) var(--duration-base) backwards; }
+.hero-mark .mark-right { animation: meet-right var(--duration-base) var(--ease-glide) var(--duration-base) backwards; }
+.hero-mark .mark-lens { transform-box: fill-box; transform-origin: center; animation: lens-pop var(--duration-base) var(--ease-pop) var(--duration-loader) backwards; }
+@keyframes lens-pop { from { transform: scale(0); } }
+@keyframes meet-left { from { transform: translateX(calc(var(--space-4) * -1)); } }
+@keyframes meet-right { from { transform: translateX(var(--space-4)); } }
+
+.phone { translate: calc(var(--px, 0) * var(--drift)) calc(var(--py, 0) * var(--drift)); transition: translate var(--duration-base) var(--ease-settle); animation: phone-in var(--duration-slow) var(--ease-settle) var(--duration-base) backwards; }
+@keyframes phone-in { from { transform: translateY(var(--space-8)) scale(0.94); opacity: 0; } }
+.phone-body { animation: float var(--ambient) ease-in-out calc(var(--duration-slow) * 2) infinite alternate; }
+@keyframes float { to { transform: translateY(calc(var(--drift) * -1)); } }
+
+/* Inside the phone: the tab bar slides up, then the cards cascade, then the bell's dot pops. */
+.cascade { animation: settle-in var(--duration-base) var(--ease-settle) backwards; animation-delay: calc(var(--duration-loader) + var(--duration-stagger) * var(--i, 0)); }
+.tabs { animation: tabs-up var(--duration-base) var(--ease-settle) var(--duration-loader) backwards; }
+@keyframes tabs-up { from { transform: translateY(100%); } }
+.dot { animation: pop-in var(--duration-fast) var(--ease-pop) calc(var(--duration-loader) + var(--duration-slow)) backwards; }
+
+/* Once a visit: coming back to the home page in the same visit, the hero is already in place. */
+.hero-seen .words > span, .hero-seen .arrive, .hero-seen .hero-spin, .hero-seen .hero-mark circle, .hero-seen .hero-mark path,
+.hero-seen .phone, .hero-seen .cascade, .hero-seen .tabs, .hero-seen .dot { animation: none; }
+.hero-seen .phone-body { animation-delay: 0s; }
+
+/* ---------- Arriving on scroll. A waiting thing is only moved, never hidden. ---------- */
+[data-reveal] { transition: transform var(--duration-slow) var(--ease-settle) calc(var(--duration-stagger) * var(--i, 0)); }
+[data-reveal].is-waiting { transform: translateY(var(--rise)); }
+
+/* The roadmap: each rule draws itself from the left. */
+[data-reveal="draw"]::before { transition: transform var(--duration-slow) var(--ease-glide) calc(var(--duration-stagger) * var(--i, 0)); }
+[data-reveal="draw"].is-waiting::before { transform: scaleX(0); }
+
+/* The brand cover: the discs pop in one after another. */
+[data-reveal="discs"] circle { transform-box: fill-box; transform-origin: center; transition: transform var(--duration-base) var(--ease-pop); }
+[data-reveal="discs"] circle:nth-of-type(2) { transition-delay: var(--duration-stagger); }
+[data-reveal="discs"] circle:nth-of-type(3) { transition-delay: calc(var(--duration-stagger) * 2); }
+[data-reveal="discs"] circle:nth-of-type(4) { transition-delay: calc(var(--duration-stagger) * 3); }
+[data-reveal="discs"].is-waiting circle { transform: scale(0); }
+
+/* ---------- Small scenes inside the feature cards ---------- */
+.typing { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--space-5); }
+.typing i { width: calc(var(--space-1) * 1.5); height: calc(var(--space-1) * 1.5); border-radius: var(--radius-pill); background: currentColor; animation: typing var(--duration-loader) ease-in-out infinite; }
+.typing i:nth-child(2) { animation-delay: calc(var(--duration-stagger) * 2); }
+.typing i:nth-child(3) { animation-delay: calc(var(--duration-stagger) * 4); }
+@keyframes typing { 0%, 60%, 100% { transform: none; opacity: var(--dim); } 30% { transform: translateY(calc(var(--space-1) * -1)); opacity: 1; } }
+.bubble.pop-in { transform-origin: bottom left; }
+.bubble-mine.pop-in { transform-origin: bottom right; }
+.poll-day { transition: background var(--duration-fast) var(--ease-settle), color var(--duration-fast) var(--ease-settle); }
+
+/* ---------- Hover, for devices that have one ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature .card { transition: transform var(--duration-fast) var(--ease-settle), box-shadow var(--duration-fast) var(--ease-settle); }
+  .feature:hover .card { transform: translateY(calc(var(--space-1) * -1)); box-shadow: inset 0 0 0 1px var(--outline), var(--shadow-float); }
+}

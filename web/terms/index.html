@@ -2,23 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rounds · Terms of use</title>
 <meta name="description" content="The rules for using Rounds.">
 <!-- Sprint 17.6 Part A: the terms on their own page; the privacy policy
      moved to /privacy. Today's app opens this page from Settings ("Terms and
      privacy"), so the policy is linked first thing. When the terms change,
      update "Last changed". It isn't legal advice. -->
-<style>
-  body { font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #1f1a24; }
-  h1 { font-size: 1.75rem; line-height: 1.2; }
-  h2 { font-size: 1.2rem; margin-top: 2rem; }
-  .muted { color: #6b6472; }
-  .see { padding: 0.75rem 1rem; background: #f4f1f8; border-radius: 12px; }
-</style>
+<meta name="theme-color" content="#f4f1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140b22" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/footer.css">
+<link rel="stylesheet" href="/css/doc.css">
 </head>
 <body>
-<p><a href="/">Rounds</a></p>
+<header class="site-top">
+  <div class="wrap site-top-in">
+    <a class="lockup" href="/" aria-label="Rounds home">
+      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><circle class="mark-left" cx="46" cy="60" r="34"></circle><circle class="mark-right" cx="74" cy="60" r="34"></circle><path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path></svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-link" href="/help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
 <h1>Terms of use</h1>
 <p class="muted">Last changed: December 10, 2026.</p>
 <p class="see">Looking for how Rounds handles your information? Read the <a href="/privacy">privacy policy</a>. How we keep children safe is in our <a href="/child-safety">child safety standards</a>.</p>
@@ -62,5 +75,24 @@
 
 <h2>Contact</h2>
 <p>Email <a href="mailto:help@roundsapp.net">help@roundsapp.net</a>, or see <a href="/help">help</a>.</p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <nav aria-label="About Rounds">
+      <ul class="site-foot-links">
+        <li><a href="/help">Help</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/child-safety">Child safety</a></li>
+        <li><a href="/delete-account">Delete your account</a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Caleb Byers</p>
+    <p data-store-trademark hidden>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
 </body>
 </html>
