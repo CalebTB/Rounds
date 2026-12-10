@@ -4,7 +4,7 @@
   "name": "Rounds",
   "wordmark": "rounds",
   "dart_package": "rounds",
-  "bundle_id": null,
+  "bundle_id": "com.calebbyers.rounds",
   "_bundle_id_note": "Set in Sprint 4. It can't be changed after the first upload to TestFlight or Google Play."
  },
  "retired": [

@@ -51,9 +51,9 @@ It is **not** a release when it only changes the website (`web/`, which publishe
 
 ## A sprint, step by step
 
-1. Claude cuts `sprint-<n>/<topic>` from `dev`, builds, pushes, and opens a pull request into `dev` (`--base dev`). A sprint can have several.
+1. The coordinator writes the sprint's plan and you approve it. Each part's thread cuts `sprint-<n>/<topic>` from `dev`, builds, pushes, and opens a pull request into `dev` (`--base dev`). A sprint can have several.
 2. You merge them. CI must be green.
-3. The sprint ends with `/handoff`: `docs/sprints/` gets the sprint's note and `docs/HANDOFF.md` is rewritten. Merged into `dev` like the rest.
+3. The sprint ends with `/sprint <n> close`, which runs `/handoff`: `docs/sprints/` gets the sprint's note and `docs/HANDOFF.md` is rewritten. Merged into `dev` like the rest.
 4. You run the sprint's "Done when" list on real phones and mark it done.
 5. **You tag it:** Actions → "Tag a sprint" → Run workflow → enter the sprint number (`16`, or `15.5`) → Run. Leave "Commit" empty to tag the newest commit on `dev`, or give a commit if later work has already landed.
    - It refuses if the tag exists, the commit isn't on `dev`, or the sprint's note isn't in that commit.
@@ -73,7 +73,7 @@ It is **not** a release when it only changes the website (`web/`, which publishe
 4. **Merge it with "Create a merge commit"**, not squash, so `dev` and `main` share their history.
 5. **GitHub tags it.** The "Release" workflow tags the merge commit `vX.Y.Z` and publishes the release page with your notes and the list of pull requests since the last release.
 6. **Supabase deploys it.** The same merge applies the release's migrations and functions to production. Check that Supabase's check on the merge commit is green before building.
-7. **Build and submit from the tag.** Check out `vX.Y.Z`, build, upload to TestFlight, test, paste "What's new" into App Store Connect and submit. The steps are in `docs/release/app-store-submission.md`; the release notes' "Before submitting" list is the checklist.
+7. **Build and submit from the tag.** Check out `vX.Y.Z`, build, upload to TestFlight, test, paste "What's new" into App Store Connect and submit. The steps are in `docs/app-store/app-store-submission.md`; the release notes' "Before submitting" list is the checklist.
 
 ## A hotfix, step by step
 

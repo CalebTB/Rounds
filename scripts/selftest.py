@@ -136,6 +136,18 @@ ON_BRANCH = [
     ("a push to HEAD:dev", "git push origin HEAD:dev", 2),
     ("deleting dev", "git push origin --delete dev", 2),
     ("a comment that mentions a push to main", "git status # git push origin main", 0),
+    ("making a tag", "git tag sprint-17", 2),
+    ("making an annotated tag", "git tag -a v1.6.0 -m 'Release'", 2),
+    ("deleting a tag", "git tag -d sprint-16", 2),
+    ("pushing every tag", "git push origin --tags", 2),
+    ("pushing with its tags", "git push --follow-tags origin sprint-1/crew", 2),
+    ("pushing a tag by name", "git push origin sprint-16", 2),
+    ("pushing a tag by its ref", "git push origin refs/tags/v1.5.0", 2),
+    ("deleting a tag on GitHub", "git push origin --delete v1.5.0", 2),
+    ("a tag through gh api", "gh api repos/o/r/git/refs -f ref=refs/tags/sprint-17 -f sha=abc", 2),
+    ("a release through gh", "gh release create v1.6.0", 2),
+    ("listing tags", "git tag && git tag -l 'sprint-*' && git tag --sort=-creatordate --list", 0),
+    ("listing releases through gh api", "gh api repos/o/r/releases", 0),
 ]
 
 
@@ -297,6 +309,16 @@ def main():
         expect("the before-edit hook blocks .env", hook(tmp, "pre_edit.py", payload)[0], 2)
         payload = {"tool_name": "Write", "tool_input": {"file_path": str(lib / "new.dart")}, "cwd": str(tmp)}
         expect("the before-edit hook allows ordinary files", hook(tmp, "pre_edit.py", payload)[0], 0)
+        plan = tmp / "docs/sprints/sprint-99-plan.md"
+        plan.parent.mkdir(parents=True, exist_ok=True)
+        plan.write_text("# Sprint 99 · the plan\n")
+        payload = {"tool_name": "Edit", "tool_input": {"file_path": str(plan)}, "cwd": str(tmp)}
+        expect("the before-edit hook allows a sprint plan git doesn't have yet", hook(tmp, "pre_edit.py", payload)[0], 0)
+        git_in(tmp, "init", "-q")
+        git_in(tmp, "add", "-f", str(plan))
+        expect("the before-edit hook blocks a committed sprint plan", hook(tmp, "pre_edit.py", payload)[0], 2)
+        shutil.rmtree(tmp / ".git")
+        plan.unlink()
         expect("the end-of-turn hook passes on a clean repo", hook(tmp, "stop_check.py", {"cwd": str(tmp)})[0], 0)
 
         print("Nothing reaches main or dev")

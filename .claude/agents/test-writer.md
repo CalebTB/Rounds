@@ -14,7 +14,7 @@ How to read: everything you read stays in your context, and every step reads all
 - Read the code under test by range: the public members and the states, not every private helper.
 - Run only the files you wrote or touched, and cut the output to the failures and the totals (`| tail -5`).
 
-Start from the sprint's "Done when" list in `docs/plan/sprint-plan.md`. Each line becomes a test, or a written step for a real phone when a test can't cover it. Say which is which.
+Start from the "Done when" lines your brief names, from the sprint's plan in `docs/sprints/` (or its entry in `docs/plan/sprint-plan.md` for a sprint without one). Each line becomes a test, or a written step for a real phone when a test can't cover it. Say which is which.
 
 - Database tests sign in as the seven test people. Cover the member, the non-member and the signed-out caller for every table the sprint adds.
 - Widget tests cover each state of a screen: empty, loading, error, offline, long content, small and large width, largest text size.

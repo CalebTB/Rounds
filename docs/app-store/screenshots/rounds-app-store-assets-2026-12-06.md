@@ -2,7 +2,7 @@
 
 First set of App Store marketing images for iOS version 1.0.0: a product page header, a search results asset, and a captioned screenshot set built from the seven raw app screenshots.
 
-Files are in the repo at `docs/release/screenshots/app-store-assets/`. The raw screenshots beside that folder were not changed. Nothing was uploaded to App Store Connect.
+Files are in the repo at `docs/app-store/screenshots/app-store-assets/`. The raw screenshots beside that folder were not changed. Nothing was uploaded to App Store Connect.
 
 ## Files
 

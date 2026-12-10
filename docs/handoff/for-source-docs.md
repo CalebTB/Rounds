@@ -1,0 +1,287 @@
+# For the source docs on claude.ai
+
+What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
+
+Decisions to carry back, so the docs and the repo agree:
+
+- **Sprint plan, Sprint 17:** name the tables (`event_guests`, `event_links`); "the guest's share of the cost" on the guest event page waits for Sprint 21; the Secret Santa question and compact tiles were built in 16.6. **Spec:** the data model rows were added here on Dec 9 (Caleb's edit); copy them to the claude.ai spec.
+- **V2 build notes, set 2:** the guest token, web guests claiming from the bring list, Make it a round moving the one-off into the group, and the More button if Caleb keeps it.
+
+- **Sprint plan (the V1.5 re-plan):**
+  - paste the 16.5 and 16.6 entries and the v2 table rows from `docs/sprints/v1.5-entries-draft.md`;
+  - take the Secret Santa question (its build line, Motions 35 to 37 and its "Done when" line) out of Sprint 17;
+  - take circles out of Sprint 24, which keeps carpools;
+  - say the first release is 1.5.0;
+  - then refresh `docs/plan/sprint-plan.md`, and delete the draft.
+- **Sprint plan, 16.6's Builds and "Done when":** the question shows under the RSVP after any answer and stays until the draw; the Secret Santa card sits above Who's coming, once you're in or to the host; and every tab goes back to its root after 30 minutes away (Sprint 16.6's decisions 5 and 8 to 10). Motions 35 to 37 no longer apply as drawn.
+- **Build notes, the event page:** the question shows on the event page only, not on Home's RSVP; the Secret Santa card's place and who sees it (decision 9); the whole Who's coming card opens the guest list (decision 11).
+- **Build notes, the Secret Santa screen:** no "Are you in?"; a Secret Santa nudge opens the event page (decision 10).
+- **Build notes and boards, set 9 (the bring list, Sprint 16.6's decisions 12 to 16):** rows, each its own card, against set 9's "Don't use rows or tags for them"; the small Claim and Undo; a claim that rises and pops (Motion 20 draws one crossfade); the event page card's four, then "N more"; Add pinned at the bottom above the tabs from an empty list on, against `MvpBringEmpty`'s open field; new things growing in under the rest (Motion 15). `MvpBring`, `MvpBringEmpty` and `MvpEvent`'s Bring list card draw the old tiles.
+- **Build notes, the event page:** once picked, I'm in is `mint` and Not this year `danger`, while the RSVP's pick stays plum (decision 12).
+- **Boards:** `MvpSantaEventAsk`, `MvpSantaEvent`, `MvpSanta` and `MvpSantaIn` draw the old flow. `design/` is read-only here; a redraw is Caleb's call.
+- **Sprint plan, 16.5's Builds:** "two-per-row tiles with the round mark" should read "with their faces", as `V2CircleCrew` draws it.
+- **Spec, data model (Sprint 16.5):**
+  - the `circles` and `circle_members` rows and `events.circle_id` are in (Caleb, Dec 8); fix the missing space before `creator_id` in the copy;
+  - still to add: RD048 to RD051, `circle_name_max_length` in `app_config`, `can_see_event` as the one event access check, and `event_audience` for who an event reaches.
+- **V2 build notes, set 8:**
+  - Who's it for hides when you're in no circle, and on Edit;
+  - circle marks rotate mint, sunny, coral and lavender;
+  - a circle's events open inside the Crew tab.
+- **Design, set 8:** the three undrawn states (Delete circle, a circle with nothing planned, a circle that's gone) want boards, if Caleb keeps them.
+
+- **V2 Screen Plan and boards, set 1 (Sprint 16):** there is no Settings tab. `V2ManageMute`'s "This group" rows move into Manage group (Mute above Leave), and its "You" rows stay in the profile with a new Your groups row. The boards were redrawn on four tabs with the profile circle on Dec 8 (PR 53, canvas `1796785455-df43`); the V2 Screen Plan's words, and set 2's one-off Settings tab, still need a new home.
+- **V2 build notes, set 1:** Your groups opens a group's settings over the list, without switching; and every switch, wherever it starts, plays Motion 18.
+- **Sprint plan, Sprint 16:** Mute lives in Manage group, not a Settings tab. Its Done-when line 3 now reads: one group still shows the selector, whose menu offers Start or join a group (Sprint 16.6's decision 18).
+- **V2 build notes and boards, set 1:** the selector shows with one group; `V2SelectorHome` and Home's one-group boards draw the wordmark (decision 18).
+- **Spec, data model:** `memberships.muted` (private to its owner), `notifications.group_id` (a birthday takes the oldest shared group), `my_groups()`, `set_group_muted`, and the per-group money and poll overloads.
+- **Design, Avatar README:** colours are picked from the account id, out of fifteen (already in the README since Dec 7). Group tiles rotate lavender, sunny-tint, mint-tint and coral-tint by place.
+
+- **Build notes, final pass (Sprint 15):**
+  - the version check lets the app through when the server can't say;
+  - Try again stays on No connection while it checks;
+  - Home's offline banner shows over live plans too;
+  - "Back online" lasts 2 seconds.
+- **Spec (Sprint 15):** Home's last load is kept on the phone per person, dropped at sign-out, Delete account and leaving the group.
+- **Sprint plan, Sprint 15:** the entry's "Done when" line 3 needed Home's saved plans, which the entry didn't list; add them to the entry's Builds.
+- **Design, OfflineBanner:** the README's `space-3` against `MvpHomeOffline`'s `space-2`; and the one-line saved time dropping under the title when it doesn't fit.
+
+- **Spec, data model (Sprint 14.5):**
+  - RD047 `too_many_writes`;
+  - the `app_config` keys `rate_*_max_count`, `rate_window_minutes`, `invite_code_address_misses_*`, `photo_folder_max_count`, `chat_clear_lookback_days` and `cron_runs_keep_days`;
+  - one open report of a person per reporter;
+  - the session in the Keychain and Keystore;
+  - the Turnstile token on email and password sign-in, and not on Apple's.
+
+  (`rate_counts` is already in, Caleb, Dec 6.)
+- **Build notes and spec, the calendar feed (Sprint 14.5, decision 22):** on the domain, `/ics/*` is a 302 redirect to the `ics` function, since Pages can't proxy to another domain. The link stays `<domain>/ics/<token>.ics`.
+- **Sprint plan, Sprint 14.5 (Sprint 14.5's note):**
+  - decision 4 came out the other way: Apple sends no token, and the password sign-ins do;
+  - "the email step sends a Turnstile token" also covers resend, the reviewer's password and Sign in as;
+  - the limits' values (1);
+  - not counting device re-registers, polls, the repeats job and retries (6, 7).
+- **Build notes, set 5 (chat):** pages of 100, older loading before the top, and the New line within the first page (14, 15). Copies without a clear day are dropped at start-up (16).
+
+- **Build notes, the launch (Sprint 14's decisions 13 to 21):** what "ready" means; the iPhone card being native; the bell dot and New chip not built; one circle opening for both; Home's cascade order; `AppConfig.loadInAfter`.
+- **Sprint plan and build notes, against "no switch inside Rounds":** Settings has Appearance (Automatic, Light, Dark), kept on the phone (Caleb, Dec 5; decision 9). A board for it is wanted.
+- **Sprint plan, Sprint 1's decision 1:** Home's Invite buttons now open Invite to group over Home, not on the Crew tab (Caleb, Dec 5; decision 10).
+- **Build notes, Sprint 11's decision 28:** an unpicked reminder time has its words in the middle, as `MvpSettings` draws it, with the tick's room opening as it pops in (Caleb, Dec 5; decision 11).
+- **Sprint plan, Sprint 14 (Sprint 14's note):** the switch at once with no cross-fade (2); the Android navigation bar see-through, its buttons following the theme (3); the contrast test's pairs taken from the boards (6); the web legal pages left light (left out).
+- **Build notes, dark mode pass:** Motion 2's mark landing in Home's own colours on a dark Home (4); photos needing nothing, since the boards' light island wraps a stand-in (5).
+- **Design system, from Sprint 14:** the text field's `plum` ring at about 3.1 to 1 in dark (open question); "Make a new link" underlined, not on the board.
+
+- **Sprint plan, Sprint 13 (Sprint 13's note):**
+  - the six decisions before the build: build now with the domain as one setting, Apple on iPhone only, the preview as drawn with a cap, expired showing only who to ask, `rounds://`, the other-group screen;
+  - the domain `roundsapp.net` and Cloudflare Pages (11);
+  - Android on hold (13);
+  - Join or start filling in an opened invite's code (16);
+  - the Start early item "the domain" is done (Dec 4).
+- **Spec, data model (Sprint 13):** `invite_preview` and its columns; RD046; `app_config`'s three `invite_preview_misses_*` values. (`invite_preview_misses` is already in, Caleb, Dec 4.) Deep links: `rounds://` beside the domain's links.
+- **Build notes, set 1:**
+  - Share carries the link and the code, and Text it the link (12);
+  - the sign-in email's design (14);
+  - Continue with email matching Apple's title size (15);
+  - the expired, other-group and too-many-tries words (18).
+- **Design system, from Sprint 13:**
+  - Apple's button title is 43% of its height, bigger than the boards' text stand-in (15);
+  - the QR's sizing (19);
+  - no board for the joining place, the other-group state or the email.
+
+- **Sprint plan, Sprint 12 (Sprint 12's note):**
+  - the eight decisions made before the build (1 to 8): one order for everyone with the host claiming like anyone, Add turning into the field in place, your own open things getting the ×, asking first only for a friend's claim, switching off keeping the things, `slot_removed` always sending, 40 characters and 30 things, anyone in the group claiming whatever their RSVP;
+  - claims freed when someone leaves, the things they added kept (12); the next repeat copying the switch but no things (14);
+  - the card before Secret Santa, and not on the past-event page (30).
+- **Spec, data model (Sprint 12):** `events.bring_list_on`; `slots` with its columns and one claim per person per event; `create_event` and `update_event` gaining `bring_list_on`; the `slot_removed` kind with `data.label`; `app_config`'s `slot_label_max_length` and `slots_max_per_event`; RD039 to RD044.
+- **Build notes, the bring list:** the toasts (20); the way-back pages for off, cancelled and not found (25); the remove sheet's words, including when the claimer left (24); the cancel sheet mentioning the bring list (32).
+- **Design system, from Sprint 12:**
+  - `MvpBringHost` and `MvpEvent` draw claimed things first, against the one order (1, 16);
+  - the face's pop scales an initial, against rule 6 (28);
+  - "You're bringing" lowercases the label, and the foot names an open thing (21, 22);
+  - the card's bottom padding, `space3` on the board (17);
+  - no board for the remove sheet (4), the push and bell words (15), or the empty state's foot placement (26).
+
+- **Sprint plan, Sprint 11 (Sprint 11's note):**
+  - the nine decisions made before the build (1 to 9): the domain as one config value with the feed on the function's address until then, Caleb deploys `ics`, delete account as one server function with the profile kept scrubbed, Balance reminders covering paid-you-back, Birthday reminders meaning "tell my group" a week before, photos on every face, the development sign-out gone, the help address empty for now, Turn on asking the phone first;
+  - the group card opens Group settings over Your profile, and the owner's sheet opens it over Settings (17);
+  - a tab left on Your profile comes back on its root screen (38);
+  - what an owner who is the group's only member does on Delete account (the open question).
+- **Spec, data model (Sprint 11):** `profiles.avatar_url`, `ics_token`, `ics_birthdays`, `deleted_at`; the `profiles` foreign key to `auth.users` dropped; the `profile-photos` bucket; `notifications.data.days_before` on the birthday push; the feed's contents (11).
+- **Build notes, set 8 (You):** Sign out's words without Apple (23); the owner's sheet (24); Delete account's order, photo first (25); Settings with choices that can't be read, and offline (26); the Google Calendar caption (31).
+- **Design system, from Sprint 11:**
+  - no board draws the owner's "transfer first" sheet (24), the problem toasts (35), or Edit's saving state;
+  - `MvpYou` draws the top bar's avatar plum, where the build uses your colour from the join order (19);
+  - `MvpCalFeed`'s inline "Make a new link" against a 44-point reach (33);
+  - an unpicked reminder tile keeps room for its tick (28);
+  - a setting row's second line shrinks a too-wide word (21).
+
+- **Sprint plan, Sprint 10 (Sprint 10's note):**
+  - the ten decisions made before the build (1 to 10);
+  - Nudge in a list opens Owed to you (50);
+  - Add expense in the event's More menu (44);
+  - Home's Balances shows up to three rows (41).
+- **Spec, data model (Sprint 10):** `app_config` gains `expense_amount_max_cents`, `expense_note_max_length`, `pay_link_max_length`; the notification kinds `expense_new`, `balance_paid`, `balance_nudge`; a payer left out of the split charges the leftover cents to nobody (13).
+- **Build notes, set 1:** Pay links is setup's step 2 of 3 for everyone until invite links (Sprint 13).
+- **Build notes, set 7:** change mode and Delete (24); the pay links sheet asked once per phone (27); "All square" only when nothing is owed either way (31); the captions by the links given (34).
+- **Design system, from Sprint 10:**
+  - no board draws the payer's Expense screen before anyone pays (21), change mode (24), Settle up's nothing-left state (33), a past event's unpaid costs (46), or the member profile offline;
+  - `MvpInbox`'s nudge row names an event a nudge doesn't have;
+  - `MvpMoney` mixes link and non-link Activity rows; the ListRow README's one-line rule against Settle up's wrapping rows (39);
+  - Motion 16's plain-ease fade has no curve token;
+  - the sheets' close buttons, which the boards leave off (28).
+
+- **Sprint plan, Sprint 8, and build notes set 6 (Caleb, Dec 2):** birthdays in the next 30 days show on the Events tab's Upcoming, and Home's birthday row shows only within 30 days. Crew keeps the next three.
+- **Sprint plan, Sprint 9 (Sprint 9's note):**
+  - the five decisions made before the build (1 to 5): a cancel deletes and leaves one grey line, one bell row per chat, `connectivity_plus` and the saved waiting messages, chat on polls, the 15-minute clear and the 1,000-character cap;
+  - a muted chat keeps its bell row (8);
+  - a chat push opens on Home (11).
+- **Spec, data model (Sprint 9):**
+  - `event_messages.data` for a grey line's snapshot (6);
+  - `reports.message_id` references `event_messages`, set null on delete;
+  - `app_config` gains `chat_message_max_length` and `chat_keep_days`;
+  - the notification kind `chat_message`;
+  - the clear runs every 15 minutes, not nightly (5).
+- **Build notes, set 5:**
+  - a cancelled chat reads without a message box (15);
+  - runs within 5 minutes (16);
+  - the New line's rule (18);
+  - only waiting messages go when the phone is back, and failed ones wait for a tap (20).
+- **Design system, from Sprint 9:**
+  - the grey lines' words beyond "moved the time", and the day in it (12);
+  - no board draws a cancelled chat (15), the past event before its clear (25), the Chat card on a poll (26), or the countdown's today form (13);
+  - the phone's own menu against the drawn bubble, with Delete not red (24);
+  - Motion 21's avatar pop and its plain ease (27, and the note's "left out");
+  - the Delete and Report boards have no close button (28);
+  - the chat icons at 12, 14, 16 and 20 have no size token.
+
+- **Sprint plan, Sprint 8 (Sprint 8's note):**
+  - the four decisions made before the build (1 to 4): Report's sheet then toast, the push at 09:00 local, live removal, `image_picker` and a private bucket;
+  - removing someone ends the invite code (5);
+  - Group settings opens from Crew's sliders button (10);
+  - Home's birthday row is extra to Coming up's two, and shows only with something coming up (11);
+  - the birthday push and its row open Crew (12);
+  - reports are resolved in the dashboard, and a message's report waits for chat (15).
+- **Spec, data model (Sprint 8):** `reports.resolution`; `profiles.birthday_reminders`; `groups.photo_url` holds a storage path; the `group-photos` bucket; the notification kind `birthday`.
+- **Build notes, set 6:** the blocked menu shows Report only (14); your own row opens nothing until Sprint 11 (7); the birthday strip's sunny tile and ties (17).
+- **Design system, from Sprint 8:**
+  - `MvpMemberBlock`'s last sentence: the build says "You can unblock from Jordan's profile any time.", pointing at `MvpMemberBlocked`'s banner, not the menu (Caleb, Dec 1);
+  - EmptyState, ListRow and Sheet READMEs: a word wider than its line shrinks the title rather than break (Caleb, Dec 1);
+  - Group settings' working state: "Removing" on Remove, the loader in place of a row's chevron (19);
+  - `MvpManageRemove` and `MvpManageLeave` mention chats and money, which don't exist yet (6);
+  - `MvpCrewInviteNew`'s inline link, against a 44-point reach (18);
+  - no board draws the Report sheet, the rename sheet, the Transfer button before a pick, or the banner's fold (8, 14);
+  - the Block and Make a new code sheets have no close button on their boards (21).
+
+- **Sprint plan, Sprint 7 (Sprint 7's note):**
+  - the host starts Can on every day and can change their votes (decision 1);
+  - polls lead Upcoming and Coming up, never Up next (2, 20);
+  - Cancel only on a poll's More (3);
+  - a poll whose days have passed stays open, and Pick shows on days still to come (4, 8);
+  - "Asked 2 days ago" counts from the poll's sending (5);
+  - a cancelled poll is in no list (11).
+- **Spec, data model (Sprint 7):** `app_config` gains `poll_min_days`; `nudges.kind` already had `poll`; the notification kinds `poll_new`, `poll_nudge`, `poll_picked`.
+- **Design system, from Sprint 7:**
+  - no board draws the host voting (decision 1), a cancelled poll, or the poll card's state after a vote (19);
+  - the poll card's "Picking a day" is the details line, not a chip (19);
+  - the grid's names shrink together at large text (22);
+  - `MvpPollPick` has no close button (27);
+  - the sheet's 20-point icons, the grid's tick and cross, and the 16-point chevron have no size token (26).
+
+- **Sprint plan, Sprint 6 (Sprint 6's note):**
+  - the six decisions made before the build (1 to 6): `permission_handler`, who gets reminders, day-only reminders, push words in the strings file, asked once per phone, up to the send;
+  - who each push goes to (7);
+  - nudges per person, kind and event, with a Secret Santa kind (9).
+- **Spec, data model:** `nudges.kind` gains `santa`; `notifications.data`'s fields (decision 7 and the note's schema section).
+- **Build notes, set 8:** "moved" rows give the day and time; reminder rows' calendar tile; only the first Reply coral (19).
+- **Build notes, set 1:** Not now is final until Settings (14).
+- **Design system, from Sprint 6:**
+  - Motion 9's banner: the Rounds mark for the face, `radius-md`, the lift's length (18);
+  - the dots' sizes, and the pop's timing (21);
+  - Motion 12's Nudge plane on `durationSlow` (22);
+  - Button README: a one-word label shrinks to fit (23);
+  - no board draws a reminder row, the Nudged guest row, or Notifications' error state.
+
+- **Sprint plan, Sprint 5 (Sprint 5's note):**
+  - how a series works and what a cancel does to one (decisions 1 and 2);
+  - cancel refused after the draw (3);
+  - Cancel in both More and Edit (9);
+  - past means the day is over (8);
+  - Add to calendar through the phone's own screen (10);
+  - Do it again's fill (11 and 26).
+- **Build notes, set 3:**
+  - the cancel words wait for pushes, chat and the bring list (5, 15);
+  - start time only (6);
+  - iPhone's maps sheet and Android's long-press copy (7, 24);
+  - Coming up shows 2 (20).
+- **Design system, from Sprint 5:**
+  - Chip README: your answer's chip can be tapped (25);
+  - Motion 5's chip pop scales the pill, not the words (29);
+  - Motion 19's stepper starts at 1 (13);
+  - `MvpEditCancel` has no close button (16);
+  - the Repeats tile's tick room (28);
+  - no board draws a member's More menu, a cancelled Up next, a cancelled past event or an empty Past (17 to 19, 23).
+- **Spec, data model (Sprint 4, decision 19):** add `invite_code_attempts`, as the repo's copy now has it.
+- **Sprint plan, Sprint 4 (Sprint 4's note):**
+  - the words say "code" until Sprint 13 (decision 1);
+  - Apple and Google are groundwork with no buttons, and Google sign-in is new to the plan (decision 2);
+  - no Terms line (decision 4);
+  - the guess limit (decisions 5, 15, 16);
+  - a lapsed session shows `MvpSysSignedOut` (decision 6);
+  - code timing (decision 7);
+  - the reviewer's password path (decision 10);
+  - Sign out in development builds only until Sprint 11 (decision 18).
+- **Sprint plan, Sprint 13:** bring back the boards' link words, and add Google beside Apple if wanted. That needs a board.
+- **Build notes, set 1:** the code-only words, and a resend inside the minute counting down (decision 20).
+- **Design system, from Sprint 4:**
+  - Motion 4's code boxes close their gaps at the smallest widths (decision 21);
+  - the Welcome mark (168) has no size token;
+  - `MvpSysSignedOut` links Log in, but the build goes to Welcome (decision 23);
+  - Motion 4 draws a push after a right code, but the build fades into setup (decision 24);
+  - `MvpLogin`'s field is drawn unfocused, but the build focuses it.
+
+- **Sprint plan, Sprint 3 (Sprint 3's note):** the host answers and keeps a wish list below setup (decision 8); no Nudge until pushes (decision 9); everything locks at the draw, the gift limit included (decisions 1, 12); a leaver keeps their pair (decision 5).
+- **Build notes, set 9:** the gift limit typed in place (decision 15); a third pick replaces the first (decision 16); your wish list after the draw is its own screen (decision 17); a late answer says names were just drawn (decision 25).
+- **Design system, from Sprint 3:**
+  - `MvpSantaHost`'s gift-limit chevron, against a limit typed in place.
+  - Motion 8's board is older than its screens (hex colours, a coral back face); the build follows `MvpSantaMatch` and `MvpSantaRevealed` for the look.
+  - Motion 24's linear turn has no token (decision 21).
+  - The RSVP's tick: `MvpSantaEvent` against `MvpEvent` (decision 24).
+  - Avatar README: a plum face on a plum ground needs a ring (decision 23).
+  - Tile README: the remove badge is `raised` in the README, `fill` on `MvpSantaIn`; the link icon (14) and remove cross (12) have no size token.
+  - `MvpSantaDraw` has no close button (decision 22).
+
+- **Design system:**
+  - The icon approach: board SVGs, drawn with `flutter_svg`.
+  - Waits that aren't motion are allowed, like the toast lifetimes: the 300 ms before a skeleton, Copy's 1.6 s reset and the 10 s give-up (decision 30).
+  - Picture-size tokens for the empty and error states.
+  - At the largest text, what doesn't fit gives way rather than break a word: a row's end part goes under its words, a one-word title shrinks to fit (decision 28 and the sprint note's choices within the rules).
+- **Sheet component:**
+  - Scrim only.
+  - A close button on every sheet; the `MvpSettingsSignOut` board has none.
+  - The preview's padding should match the screen boards (`space-6` and `space-4`).
+  - The README's motion (ease-settle) should match Motion 10.
+- **Toast component:**
+  - The README's motion (ease-pop, 300 ms) should match Motion 12.
+  - Motion 12's Undo label is coral; the README says `on-plum`.
+  - Motion 23's toast arrives on Settle (decision 18), so the README should name the two entrances.
+- **Loading README:** the pull-down loader is labelled "Refreshing", as the motion boards have it.
+- **Button README:** "width does not change while loading" holds for a button that can load. A button that never loads is its label and padding, as the boards draw Invite, Invite more and Start. A working button's loader goes over its label once a word won't fit beside it.
+- **EmptyState README:** its spacing against `MvpCrewSolo`'s (the open question above).
+- **Motion 11's text field** scales the label. The build crossfades it instead.
+- **Sprint plan, Sprint 1:**
+  - Invite to group is a pushed screen, not a sheet.
+  - Codes are 6 characters.
+  - Two step dots in December.
+  - Join's field label is "Invite code" until the invite link comes.
+- **Screen build notes, set 1:** Join has no back arrow on a cold start (decision 17).
+- **Sprint plan, Sprint 2 (Sprint 2's note):** an event has a start time only (decision 1); Secret Santa's switch is a `secret_santa` row from Sprint 2 (decision 2); Sprint 2's columns only (decision 3); no Upcoming | Past switch until Sprint 5 (decision 8); Cancel asks first (decision 22); the phone picks the event's id (decision 23); `animations` dropped for a token-built Motion 14 (decisions 13, 26).
+- **Build notes, set 2:** Up next with nobody going puts the chip beside the title (decision 34); Up next shows at most three faces, as `MvpHome` draws it.
+- **Design system, from Sprint 2:**
+  - DateTile README: "the top of an event" against `MvpEvent`, which has no tile (decision 25).
+  - TextField README: one line, against Note to guests of several lines (decision 29).
+  - ListRow README: the one- and two-line caps, against settings rows wrapping in full (decision 30).
+  - Chip README: the check on Going, which the Events cards' board leaves off.
+  - Avatar README: four faces, against Up next's three and Who's coming's five.
+  - Toast README: a problem toast with no Retry, for what can't be retried.
+  - Motion: every Reduce Motion crossfade keeps its `duration-fast` with the phone's setting on (decision 24); the wheels rise like a sheet.
+- **Sprint plan, Sprint 2, and the build notes (decision 31):** on iPhone, dates are picked on one month, day and year wheel and times on an hour, minute and AM/PM wheel, for the event's day and time and, from Sprint 2, Your profile's birthday. The wheels' text stops growing at the larger sizes. Decisions 5 and 23, Month from a list and Day and Year typed, now hold on Android only.
+
+- **Screen build notes, the end of the file:** the open questions moved from `docs/HANDOFF.md` to `docs/handoff/open-questions.md` (Dec 9).
