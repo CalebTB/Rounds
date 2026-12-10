@@ -211,6 +211,12 @@ jobs:
         run: supabase db reset
       - if: steps.has.outputs.db == 'true'
         run: supabase test db
+      # The seven test people's cases (Sprint 16): cases_test.sql loads
+      # supabase/seeds/cases.sql inside a transaction on the fresh reset,
+      # checks each person's case and rolls back (Sprint 16.7).
+      - name: The test people's cases
+        if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
+        run: scripts/seed_cases.sh --check
       # Mistakes inside the database functions' own code, which the tests
       # find only on the paths they happen to run.
       - name: Database functions are free of errors
@@ -223,3 +229,25 @@ jobs:
       - name: Security advisors
         if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
         run: supabase db advisors --type security --fail-on error
+
+  # The Edge Functions' own tests (ics, send-push, apple-revoke), type
+  # checked, one folder at a time (Sprint 16.7). They need no database:
+  # every call out is scripted in the test.
+  functions:
+    name: Edge Function tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: deno test, in each function's folder
+        run: |
+          for dir in supabase/functions/*/; do
+            echo "::group::$dir"
+            (cd "$dir" && deno test)
+            echo "::endgroup::"
+          done

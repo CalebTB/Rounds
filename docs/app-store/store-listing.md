@@ -46,7 +46,7 @@ The description says plainly that anyone can start a group. App Review can push 
 - **No iPad screenshots.** Rounds is iPhone only (Caleb, Dec 6; `TARGETED_DEVICE_FAMILY = 1`).
 - **All light** (Caleb, Dec 6).
 
-**Taken Dec 6**, in `docs/release/screenshots/` at 1320 × 2868 on the iPhone 17 Pro Max simulator, status bar at 9:41:
+**Taken Dec 6**, in `docs/app-store/screenshots/` at 1320 × 2868 on the iPhone 17 Pro Max simulator, status bar at 9:41:
 
 1. `1-home.png`: Home with Up next, Coming up and Balances
 2. `2-event.png`: Friendsgiving with who's coming, the bring list and chat
@@ -55,6 +55,6 @@ The description says plainly that anyone can start a group. App Review can push 
 5. `5-money.png`: Money, with who owes whom and the activity
 6. `6-santa.png`: Secret Santa after the draw, with Riley's wish list
 
-`extra-events.png` (the Events list) is a spare.
+The captioned sets App Store Connect takes, at 6.9 and 6.3 inches, are in `docs/app-store/screenshots/app-store-assets/`. A plain 6.3-inch copy and a spare Events list shot were removed on Dec 9; both are in git history.
 
 They were taken against the local stack, with `scripts/store_screenshots/demo_plans.sql` loaded, so no friend's real data appears. The demo chat has no emoji. The iOS 26.3 simulator draws them as boxes, though they show on a real phone.

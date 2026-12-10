@@ -13,24 +13,26 @@ void main() {
   setUp(() async => server = await FakePostgrest.start());
   tearDown(() => server.stop());
 
-  test('reads both name limits from app_config', () async {
+  test('reads the three name limits from app_config', () async {
     server.answer = (_) => (
       status: 200,
       body: [
         {'key': 'display_name_max_length', 'value': 40},
         {'key': 'group_name_max_length', 'value': 32},
+        {'key': 'circle_name_max_length', 'value': 24},
       ],
     );
 
     final limits = await SupabaseLimitsRepository(server.client).nameLimits();
 
-    expect(limits, const NameLimits(firstName: 40, groupName: 32));
+    expect(limits, const NameLimits(firstName: 40, groupName: 32, circleName: 24));
     final request = server.seen.single;
     expect(request.target, 'app_config');
     expect(request.query['select'], 'key,value');
     expect(
       request.query['key'],
-      'in.("display_name_max_length","group_name_max_length")',
+      'in.("display_name_max_length","group_name_max_length",'
+      '"circle_name_max_length")',
     );
   });
 

@@ -385,6 +385,28 @@ void main() {
     });
   });
 
+  group('the Secret Santa card at real widths', () {
+    setUpAll(() async {
+      await loadRoboto();
+      await loadRobotoAsIphoneFont();
+    });
+
+    testWidgets('the host who said Not this year sees the whole chip on '
+        'the smallest phone at the largest text (16.7)', (tester) async {
+      final santa = _SantaWorld(mine: SantaAnswer.notThisYear, alexHosts: true);
+      await santa.open(
+        tester,
+        phone: smallestPhone,
+        textScale: largestTextScale,
+      );
+      await tester.ensureVisible(santaCard);
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(cardSays(strings.eventSantaNotThisYear), findsOneWidget);
+    });
+  });
+
   testWidgets('with Reduce Motion on the question comes in place at once, '
       'at its full height', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =

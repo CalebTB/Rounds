@@ -57,3 +57,6 @@ __pycache__/
 # Claude Code, this machine only
 .claude/launch.json
 .claude/worktrees/
+
+# A release build's symbols, from --split-debug-info (docs/app-store/app-store-submission.md).
+/symbols/

@@ -9,6 +9,7 @@ import 'group_invite.dart';
 import 'group_photo_store.dart';
 import 'supabase_crew_repository.dart';
 import 'supabase_group_photo_store.dart';
+import '../../core/photos/photo_link_renewal.dart';
 
 /// What the crew screens and the setup gate read the crew through.
 final crewRepositoryProvider = Provider<CrewRepository>(
@@ -46,8 +47,10 @@ final groupPhotoStoreProvider = Provider<GroupPhotoStore>(
 
 /// A link to the group photo at a path, kept while anything shows it and
 /// for as long as the app runs after, so every tile of one photo loads
-/// from one link. A new photo has a new path, so it gets a new link.
-final groupPhotoLinkProvider = FutureProvider.family<Uri, String>(
-  (ref, path) => ref.watch(groupPhotoStoreProvider).link(path),
-  retry: noAutomaticRetry,
-);
+/// from one link. A new photo has a new path, so it gets a new link. The
+/// link is made again when the app comes back after [photoLinkRenewAfter]
+/// (`photoLinkRenewalProvider`), before it runs out.
+final groupPhotoLinkProvider = FutureProvider.family<Uri, String>((ref, path) {
+  ref.watch(photoLinkRenewalProvider);
+  return ref.watch(groupPhotoStoreProvider).link(path);
+}, retry: noAutomaticRetry);

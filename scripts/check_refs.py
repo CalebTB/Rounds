@@ -18,7 +18,8 @@ BUILT_IN_COMMANDS = {"clear", "compact", "permissions", "model", "agents", "hook
 BUILT_IN_AGENTS = {"Explore", "Plan", "general-purpose"}
 ALWAYS_DIRS = (".claude/", "docs/", "design/", "scripts/", ".github/")
 CODE_DIRS = ("lib/", "test/", "supabase/", "tool/", "integration_test/")
-DOC_FILES = ["CLAUDE.md", "README.md", "docs/HANDOFF.md", "docs/SOURCES.md", "design/README.md"]
+DOC_FILES = ["CLAUDE.md", "README.md", "docs/HANDOFF.md", "docs/handoff/open-questions.md", "docs/handoff/decisions.md",
+             "docs/handoff/for-source-docs.md", "docs/SOURCES.md", "design/README.md"]
 
 
 def agents():

@@ -41,44 +41,82 @@ class SantaEventCard extends ConsumerWidget {
         tabRoot: EventTab.of(context).root,
         eventId: eventId,
       ),
-      child: Row(
-        spacing: AppSpacing.space3,
-        children: [
-          Expanded(
-            child: Column(
+      // A chip wider than the room beside the chevron (the largest text
+      // on the smallest phone) moves to its own line across the card,
+      // under the heading, since a chip never wraps or truncates
+      // (Sprint 16.7).
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final chip = detail == null ? null : _chipOf(strings, detail);
+          final room =
+              constraints.maxWidth - AppSizes.iconSm - AppSpacing.space3;
+          final chipFits =
+              chip == null ||
+              AppChip.widthOf(
+                    context,
+                    chip.label,
+                    compact: true,
+                    showCheck: chip.showCheck,
+                  ) <=
+                  room;
+          final heading = Semantics(
+            header: true,
+            child: Text(
+              strings.eventSantaTitle,
+              style: AppTextStyles.headline.copyWith(color: c.text),
+            ),
+          );
+          final line = summary == null
+              ? null
+              : Text(
+                  summary,
+                  style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+                );
+          if (!chipFits) {
+            return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.space1,
               children: [
-                Wrap(
-                  spacing: AppSpacing.space2,
-                  runSpacing: AppSpacing.space1,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+                Row(
+                  spacing: AppSpacing.space3,
                   children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        strings.eventSantaTitle,
-                        style: AppTextStyles.headline.copyWith(color: c.text),
-                      ),
-                    ),
-                    if (detail != null) _chip(strings, detail),
+                    Expanded(child: heading),
+                    const AppRowChevron(),
                   ],
                 ),
-                if (summary != null)
-                  Text(
-                    summary,
-                    style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-                  ),
+                chip,
+                ?line,
               ],
-            ),
-          ),
-          const AppRowChevron(),
-        ],
+            );
+          }
+          return Row(
+            spacing: AppSpacing.space3,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Wrap(
+                      spacing: AppSpacing.space2,
+                      runSpacing: AppSpacing.space1,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [heading, ?chip],
+                    ),
+                    ?line,
+                  ],
+                ),
+              ),
+              const AppRowChevron(),
+            ],
+          );
+        },
       ),
     );
   }
 
-  static Widget _chip(AppLocalizations strings, SantaDetail detail) {
+  static AppChip _chipOf(AppLocalizations strings, SantaDetail detail) {
     if (detail.isDrawn) {
       return AppChip(
         label: strings.eventSantaDrawn,

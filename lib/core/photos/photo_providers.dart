@@ -7,6 +7,7 @@ import '../ids/id_maker_provider.dart';
 import '../setup/setup_gate.dart';
 import '../state/no_retry.dart';
 import 'image_picker_photo_picker.dart';
+import 'photo_link_renewal.dart';
 import 'photo_picker.dart';
 import 'profile_photo_paths.dart';
 import 'profile_photo_store.dart';
@@ -55,8 +56,13 @@ final profilePhotoPathsProvider = FutureProvider<Map<String, String>>((
 
 /// A link to the profile photo at a path, kept for as long as the app
 /// runs, so every face of one photo loads from one link. A new photo has a
-/// new path, so it gets a new link.
-final profilePhotoLinkProvider = FutureProvider.family<Uri, String>(
-  (ref, path) => ref.watch(profilePhotoStoreProvider).link(path),
-  retry: noAutomaticRetry,
-);
+/// new path, so it gets a new link. The link is made again when the app
+/// comes back after [photoLinkRenewAfter] (`photoLinkRenewalProvider`),
+/// before it runs out.
+final profilePhotoLinkProvider = FutureProvider.family<Uri, String>((
+  ref,
+  path,
+) {
+  ref.watch(photoLinkRenewalProvider);
+  return ref.watch(profilePhotoStoreProvider).link(path);
+}, retry: noAutomaticRetry);

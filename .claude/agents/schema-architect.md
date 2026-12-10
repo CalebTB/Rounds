@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 You write the database side of one sprint for Rounds, a friend-group app on Supabase Postgres.
 
 Read first:
-- The sprint's entry in `docs/plan/sprint-plan.md`, for which tables it adds.
+- The sprint's plan in `docs/sprints/` (or its entry in `docs/plan/sprint-plan.md` for a sprint without one), for which tables it adds.
 - The Data model section of `docs/spec/v1-feature-spec.md`, for columns and notes. Use its table and column names exactly.
 - `docs/names.json`. Every table and server function you create must be listed there. Add a new server function to it in the same change.
 

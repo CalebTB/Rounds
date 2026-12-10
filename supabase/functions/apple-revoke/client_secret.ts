@@ -29,7 +29,7 @@ function base64urlJson(value: unknown): string {
  * The DER bytes inside a PEM. Takes the armour lines off, and the literal
  * "\n" a secret store sometimes leaves in place of line breaks.
  */
-export function pemBody(pem: string): Uint8Array {
+export function pemBody(pem: string): Uint8Array<ArrayBuffer> {
   const base64 = pem
     .replace(/-----(BEGIN|END) [A-Z ]+-----/g, "")
     .replace(/\\n/g, "")

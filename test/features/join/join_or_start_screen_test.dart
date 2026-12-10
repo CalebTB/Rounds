@@ -397,7 +397,7 @@ void main() {
       await openJoin(
         tester,
         limits: FakeLimitsRepository(
-          limits: const NameLimits(firstName: 40, groupName: 12),
+          limits: const NameLimits(firstName: 40, groupName: 12, circleName: 40),
         ),
       );
       await typeInto(tester, groupNameField, 'The Usuals and friends');

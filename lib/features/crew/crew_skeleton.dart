@@ -35,7 +35,11 @@ import 'crew_member_row.dart';
 ///
 /// Its blocks pulse together, as MvpHomeLoading's do (`SkeletonPulse`).
 class CrewSkeleton extends StatelessWidget {
-  const CrewSkeleton({super.key});
+  const CrewSkeleton({super.key, this.circles = 0});
+
+  /// How many circles the tab last showed for the group, held by the
+  /// Circles section (`CrewCirclesSkeleton`).
+  final int circles;
 
   /// Enough rows to fill a phone, so the list doesn't grow when it lands.
   static const _rows = 4;
@@ -75,7 +79,7 @@ class CrewSkeleton extends StatelessWidget {
                 children: [
                   const QuietStart(child: ExcludeSemantics(child: _Card())),
                   const CrewBirthdaysSkeleton(),
-                  const CrewCirclesSkeleton(),
+                  CrewCirclesSkeleton(circles: circles),
                   QuietStart(
                     child: ExcludeSemantics(
                       child: AppSectionHeading.skeleton(

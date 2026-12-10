@@ -11,7 +11,9 @@ pull request that Caleb merges. Before a command runs, this blocks:
 - a `git commit` while on `main` or `dev`, so the work starts on its own branch;
 - a pull request with no base named, one from `main`, and one into `main`
   unless it comes from `dev` (a release) or a `hotfix/` branch;
-- merging a pull request.
+- merging a pull request;
+- making, moving, deleting or pushing a tag: `sprint-<n>` and `v<X.Y.Z>` are made
+  only by the GitHub workflows in docs/RELEASES.md.
 
 It reads compound commands (`&&`, `;`, `|`, new lines), follows `cd` and
 `git -C`, and looks inside `bash -c`, `eval` and git aliases.
@@ -53,6 +55,9 @@ PR_FROM_WORK = (f"Blocked: `{WORK}` opens a pull request only into `{RELEASE}`, 
 PR_UNREADABLE = ("Blocked: this pull request's branches can't be read from the command. "
                  "Pass them as fields (`-f head=<branch> -f base=<branch>`), not in a file.")
 MERGE = "Blocked: pull requests are merged by Caleb, not from here."
+TAG = ("Blocked: tags are made only by GitHub. `sprint-<n>` comes from the \"Tag a sprint\" workflow once Caleb "
+       "marks a sprint done, and `v<X.Y.Z>` from the release workflow when a release merges into `main` "
+       "(docs/RELEASES.md). Nothing creates, moves, deletes or pushes a tag from here.")
 
 SEPARATOR_CHARS = set("();|&")
 WRAPPERS = {"command", "builtin", "env", "exec", "nohup", "time", "sudo"}
@@ -60,10 +65,18 @@ SHELLS = {"bash", "sh", "zsh", "dash"}
 GIT_OPTS_WITH_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--super-prefix", "--config-env"}
 PUSH_OPTS_WITH_VALUE = {"-o", "--push-option", "--repo", "--receive-pack", "--exec"}
 SWEEPS = {"--all", "--branches", "--mirror"}
+TAG_SWEEPS = {"--tags", "--follow-tags"}
+TAG_NAME = re.compile(r"(?:refs/tags/)?(?:v\d+\.\d+\.\d+|sprint-\d+(?:\.\d+)?)")
+TAG_READ_OPTS_WITH_VALUE = {"--contains", "--no-contains", "--merged", "--no-merged", "--points-at", "--sort",
+                            "--format"}
+# `git tag` with only these options lists or reads tags and changes nothing.
+TAG_READ_OPTS = {"-l", "--list", "-n", "--contains", "--no-contains", "--merged", "--no-merged",
+                 "--points-at", "--sort", "--format", "--column", "--no-column", "-i", "--ignore-case", "-v", "--verify"}
 # Subcommands that never commit or push, so no alias lookup is needed.
 PLAIN_GIT = {"status", "diff", "log", "show", "add", "fetch", "pull", "switch", "checkout", "branch",
-             "rev-parse", "config", "stash", "restore", "reset", "merge", "rebase", "tag", "remote",
+             "rev-parse", "config", "stash", "restore", "reset", "merge", "rebase", "remote",
              "ls-files", "init", "clone", "cherry-pick", "worktree", "blame", "grep", "symbolic-ref"}
+TAG_SUBCOMMANDS = {"tag"}
 ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 HEREDOC = re.compile(r"(?<!<)<<-?(?!<)\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
 MAX_DEPTH = 3
@@ -192,14 +205,18 @@ def check_git(args, cwd, depth):
     if i >= len(args):
         return None
     sub, rest = args[i], args[i + 1:]
-    if sub not in PLAIN_GIT and sub not in ("push", "commit"):
+    if sub not in PLAIN_GIT and sub not in ("push", "commit", "tag"):
         alias = git(cwd, "config", "--get", f"alias.{sub}")
         if alias.startswith("!") and depth < MAX_DEPTH:
             return check(alias[1:] + " " + " ".join(shlex.quote(a) for a in rest), cwd, depth + 1)
         if alias:
             words = alias.split()
             sub, rest = words[0], words[1:] + rest
+    if sub == "tag" and tag_changes(rest):
+        return TAG
     if sub == "push":
+        if push_touches_tag(rest, cwd):
+            return TAG
         reached = push_reaches_protected(rest, cwd)
         if reached:
             return push_blocked(reached)
@@ -240,6 +257,49 @@ def push_reaches_protected(args, cwd):
             return RELEASE
         return tracked_protected(cwd, branch)
     return next((d for d in (destination(spec, cwd) for spec in specs) if d in PROTECTED), None)
+
+
+def is_tag(cwd, name):
+    try:
+        return subprocess.run(["git", "-C", cwd, "show-ref", "--verify", "--quiet", f"refs/tags/{name}"],
+                              capture_output=True, timeout=5).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def tag_changes(args):
+    """True when `git tag` would make, move or delete a tag rather than list them."""
+    names, opts, i = [], [], 0
+    while i < len(args):
+        a = args[i]
+        i += 1
+        if not a.startswith("-"):
+            names.append(a)
+            continue
+        opt = a.split("=", 1)[0]
+        opt = "-n" if re.fullmatch(r"-n\d*", opt) else opt
+        if opt not in TAG_READ_OPTS:
+            return True
+        opts.append(opt)
+        if opt in TAG_READ_OPTS_WITH_VALUE and "=" not in a and i < len(args):
+            i += 1
+    listing = any(o in ("-l", "--list", "-n", "-v", "--verify") for o in opts)
+    return bool(names) and not listing
+
+
+def push_touches_tag(args, cwd):
+    """True when a push would send, move or delete a tag."""
+    if any(a in TAG_SWEEPS or a.startswith("--follow-tags") for a in args):
+        return True
+    positional = [a for a in args if not a.startswith("-")]
+    for spec in positional[1:]:
+        spec = spec.lstrip("+")
+        if spec == "tag" or "refs/tags/" in spec:
+            return True
+        for side in spec.split(":"):
+            if side and (TAG_NAME.fullmatch(side) or is_tag(cwd, side)):
+                return True
+    return False
 
 
 def destination(spec, cwd):
@@ -297,6 +357,8 @@ def pull_request_blocked(head, base):
 
 
 def check_gh(args, cwd):
+    if len(args) >= 2 and args[0] == "release" and args[1] in ("create", "delete", "edit"):
+        return TAG
     if len(args) >= 2 and args[0] == "pr":
         if args[1] == "merge":
             return MERGE
@@ -307,6 +369,11 @@ def check_gh(args, cwd):
         rest = args[1:]
         if any(re.search(r"pulls/\d+/merge\b|/merges\b", a) for a in rest):
             return MERGE
+        if any(re.search(r"/git/(refs/)?tags\b|/releases/?$", a) for a in rest) or \
+                any(v.startswith("refs/tags/") for v in api_fields(rest).values()):
+            method = (option_value(rest, ("--method", "-X")) or "").upper()
+            if api_fields(rest) or method in API_WRITE_METHODS | {"DELETE"}:
+                return TAG
         if any(re.search(r"/pulls/?$", a) for a in rest):
             fields = api_fields(rest)
             method = (option_value(rest, ("--method", "-X")) or "").upper()

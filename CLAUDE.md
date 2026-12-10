@@ -5,32 +5,45 @@ Rounds is a private app for one friend group: events and RSVPs, birthdays, remin
 ## Start here
 
 1. Read `docs/HANDOFF.md`. It says which sprint is running and the next three tasks.
-2. Read that sprint's entry in `docs/plan/sprint-plan.md`.
+2. Read that sprint's approved plan, `docs/sprints/sprint-<n>-plan.md`, and the part you were given. A sprint before Sprint 18 has its entry in `docs/plan/sprint-plan.md` instead.
 3. Or run `/pickup`, which does both and checks them against the repo.
+
+## How a sprint runs
+
+From Sprint 18 (Caleb, Dec 9, 2026), planning and building are separate. Sprint 17 was started the old way, with its entry from `docs/plan/sprint-plan.md`, and finishes that way.
+
+1. **Plan.** The coordinator, the Claude in the project chat, writes the sprint's plan from `docs/sprints/PLAN-TEMPLATE.md`: the entry, every open question decided, and the work cut into parts a thread can each build alone.
+2. **Approve.** Caleb says yes, and the plan gets its "Approved by Caleb on" line. Nothing is built before it.
+3. **Build.** Each part goes to its own thread, which runs `/sprint <n> <part>`: one branch, one part note, one pull request into `dev`. Parts with nothing to wait for run at the same time.
+4. **Close.** Once every part is merged, one thread runs `/sprint <n> close`: the checks on everything together, the phone steps, the sprint note and the hand-off.
+5. **Done.** Caleb runs the "Done when" list on real phones and marks the sprint done.
 
 ## Where things live
 
 | Path | What it is |
 | --- | --- |
-| `docs/HANDOFF.md` | Where the work stands. Rewritten at the end of every sprint |
+| `docs/HANDOFF.md` | Where the work stands and what is next. Rewritten at the end of every sprint |
+| `docs/handoff/` | The rest of the hand-off: open questions, decisions not yet in the plan, and what to carry back to the claude.ai docs |
 | `docs/plan/sprint-plan.md` | What each sprint builds, its tables, motions, "Not yet" and "Done when" |
 | `docs/plan/screen-build-notes.md` | How each screen behaves, set by set |
 | `docs/plan/v2-screen-build-notes.md` | The same for the v2 screens, Sprint 16 on |
 | `docs/spec/v1-feature-spec.md` | The data model and the stack |
-| `docs/sprints/` | One note per sprint |
+| `docs/sprints/` | One note per sprint, and from Sprint 18 its approved plan (`sprint-<n>-plan.md`) and a note per part |
+| `docs/sprints/PLAN-TEMPLATE.md` | The shape of a sprint's plan, and how to cut it into parts |
 | `docs/RELEASES.md` | How sprints, releases, hotfixes, version numbers and tags work |
 | `docs/releases/` | One notes file per release |
+| `docs/app-store/` | The store listing, screenshots, privacy answers and the steps to App Review |
 | `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
 | `docs/SOURCES.md` | Where the copies come from, and which doc wins |
 | `design/` | Tokens, the design system, every screen and motion board. Read-only |
 | `design/INDEX.md` | Every board, grouped by the sprint that builds it |
 | `scripts/` | The checks, and the rename tool |
 
-Which doc wins when two disagree: the sprint plan for what is built when, the build notes for behaviour, `design/` for look and motion, the spec for data and stack.
+Which doc wins when two disagree: the sprint plan for what is built when (and a sprint's approved plan over it, for that sprint), the build notes for behaviour, `design/` for look and motion, the spec for data and stack.
 
 ## Build rules
 
-1. **One feature per sprint, with its screens built in the same sprint.** Build only what the sprint's entry lists. Its "Not yet" line is out, even when a board shows it.
+1. **One feature per sprint, with its screens built in the same sprint.** Build only what the sprint's plan lists, and in a part only what that part takes. Its "Not yet" line is out, even when a board shows it.
 2. **No hardcoded values.** Every colour, text style, space, radius, size, curve and duration comes from the theme generated from `design/tokens.json`. Words come from the strings file; the app name from the app config.
 3. **No fixed widths or heights.** Every screen holds on a small and a large phone and at the largest text size.
 4. **Simple and SOLID.** One job per file, files well under the line limit, widgets never call Supabase, anything that will change sits behind an interface.
@@ -41,13 +54,11 @@ Which doc wins when two disagree: the sprint plan for what is built when, the bu
 9. **Test people for building.** Sign-in is built. Debug builds keep the "Sign in as" list of seven test people, each seeded on the local stack as a different case, from empty to full. A release build can't reach it. Features reach sign-in only through the auth interface.
 10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
 11. **Ask before removing or renaming.** Unused code goes through `/prune`. A name changes through `/change-name`.
-12. **Every sprint ends with a hand-off note.** Caleb marks a sprint done, after running its "Done when" list on real phones.
+12. **Every sprint ends with a hand-off note,** written by its close. Caleb marks a sprint done, after running its "Done when" list on real phones.
 
 The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design files and tests.
 
 ## Project layout
-
-Created by `/bootstrap`. Until then only the folders above exist.
 
 - `lib/core/theme/` is generated from `design/tokens.json`. The only place a value is written.
 - `lib/core/config/` holds the app config, including the app name.
@@ -62,8 +73,7 @@ Created by `/bootstrap`. Until then only the folders above exist.
 | Command | Use it to |
 | --- | --- |
 | `/pickup` | Find out where the work stands and what is next |
-| `/bootstrap` | Start Sprint 0: create the Flutter project and the Supabase wiring. Once |
-| `/sprint` | Run one sprint from the plan, start to finish |
+| `/sprint` | Build one part of an approved sprint plan (`/sprint 18 B`), or close the sprint once every part is merged (`/sprint 18 close`) |
 | `/screen` | Build one screen from its board, with its states and motion |
 | `/migration` | Add a database change with its access rules and tests |
 | `/rls-audit` | Audit who can read and write what, as each test person |
@@ -94,7 +104,7 @@ Created by `/bootstrap`. Until then only the folders above exist.
 
 - `python3 scripts/check_all.py` runs the name, reference and Dart checks. CI runs it on every pull request.
 - A hook runs the Dart check on every Dart file as it is written, and the name and reference checks before a turn ends.
-- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, and merging a pull request, before the command runs.
+- A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, merging a pull request, and making or pushing a tag, before the command runs. Another (`.claude/hooks/pre_edit.py`) blocks edits to `design/`, `docs/plan/`, `docs/spec/`, env files, committed migrations and a committed sprint plan.
 - `python3 scripts/selftest.py` proves each check fails when its rule is broken.
 
 ## Never

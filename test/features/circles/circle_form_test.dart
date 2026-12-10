@@ -58,6 +58,25 @@ void main() {
     expect(mainButton(tester, strings.circleFormCreate).onPressed, isNotNull);
   });
 
+  testWidgets('the circle name stops at circle_name_max_length (16.7)', (
+    tester,
+  ) async {
+    await CircleWorld().pump(tester);
+    await pushTo(tester, AppRoutes.newCircle);
+
+    final field = onForm(find.byType(AppTextField));
+    // FakeLimitsRepository's circle name limit.
+    expect(tester.widget<AppTextField>(field).maxLength, 40);
+    await tester.enterText(onForm(find.byType(EditableText)), 'a' * 41);
+    await tester.pump();
+    expect(
+      tester.widget<EditableText>(onForm(find.byType(EditableText)))
+          .controller
+          .text,
+      'a' * 40,
+    );
+  });
+
   testWidgets('lists everyone else in the group, never you, and says the '
       'rest of the group is not told', (tester) async {
     await CircleWorld().pump(tester);

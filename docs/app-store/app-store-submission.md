@@ -17,7 +17,7 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
 2. **iPhone only** (Caleb, Dec 6). The project targets iPhone alone (`TARGETED_DEVICE_FAMILY = 1`), so App Store Connect asks for no iPad screenshots. iPad owners can still install it; it runs phone-sized on their screen.
 3. **The web pages.** Done in Sprint 15: `help@roundsapp.net` in both pages and `AppConfig.helpEmail`, the terms dated December 6, 2026, and the wording for Guidelines 1.2 and 3.2 (`privacy-answers.md`).
 4. **Caleb: live Supabase.**
-   - Delete the test people's accounts: run `scripts/review/remove_test_people.sql` in the live project's SQL editor (Caleb, Dec 9). Apple's reviewer account and its demo friends are untouched.
+   - No test people on live: a read-only check on Dec 9 found none. If they are ever there again, `scripts/review/remove_test_people.sql` in the live project's SQL editor removes them and leaves Apple's reviewer and its demo friends untouched.
    - Check the reviewer's account signs in on live with CAPTCHA on.
    - Give the reviewer a real-looking Home. Run `scripts/review/reviewer_demo.sql` in the live project's SQL editor, after typing the reviewer's email at its top. It makes "The Usuals" with six demo friends who are profiles only (they can never sign in), and the same week of plans as the store screenshots. It refuses any other account and can be run again. Run it again shortly before submitting, so the dates are fresh (Caleb, Dec 6: demo friends rather than the test people, who get deleted).
    - Auth settings: Site URL `https://roundsapp.net`, minimum password length 8, and leaked-password protection, if the plan has it.
@@ -34,8 +34,11 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - the Firebase keys.
 
    ```bash
-   flutter build ipa --release --dart-define-from-file=.env.live.json
+   flutter build ipa --release --dart-define-from-file=.env.live.json \
+     --obfuscate --split-debug-info=symbols/<version>+<build>
    ```
+
+   `--obfuscate` hides the app's own names in the build (review S-07, Sprint 16.7). The names go to `symbols/<version>+<build>/` instead, for example `symbols/1.5.0+2/`, which is git-ignored and stays on the Mac that built it. Keep that folder for as long as the build is out: a crash's stack from an obfuscated build reads only through it, with `flutter symbolize -i <stack file> -d symbols/<version>+<build>/app.ios-arm64.symbols`.
 
 2. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open the archive in Xcode's Organizer and choose Distribute App › App Store Connect. In the Organizer, Generate Privacy Report first (`privacy-answers.md`).
 3. **TestFlight, internal.** Once the build finishes processing, install it from TestFlight on Caleb's iPhone. This is the real release build, so "Sign in as" is gone. Check:
