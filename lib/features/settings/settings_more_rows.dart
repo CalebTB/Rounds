@@ -13,9 +13,10 @@ import 'settings_action_row.dart';
 import 'settings_providers.dart';
 
 /// Settings under the reminder times (MvpSettings, MvpSettingsEnd), each
-/// group `space-5` under the one before: Calendar feed; Help and contact
-/// and Terms and privacy, each hidden until the app config has its value
-/// (Sprint 11, decisions 1 and 8); Sign out and the red Delete account;
+/// group `space-5` under the one before: Calendar feed; Help and contact,
+/// Privacy policy and Terms, each hidden until the app config has its
+/// value (Sprint 11, decisions 1 and 8; Sprint 17.6, which split the
+/// privacy policy from the terms); Sign out and the red Delete account;
 /// then, `space-4` down, "Rounds 1.0 · signed in as …" in `caption` and
 /// `text-subtle`, centred.
 class SettingsMoreRows extends ConsumerWidget {
@@ -35,6 +36,7 @@ class SettingsMoreRows extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final c = context.colors;
     final links = ref.watch(settingsLinksProvider);
+    final privacy = links.privacyPage;
     final terms = links.termsPage;
     final email = ref.watch(currentPersonProvider)?.email;
     final help = [
@@ -48,6 +50,14 @@ class SettingsMoreRows extends ConsumerWidget {
             context,
             () => ref.read(helpMailProvider).write(links.helpEmail),
           ),
+        ),
+      if (privacy != null)
+        AppListRow(
+          leading: const ExcludeSemantics(child: AppRowIcon(AppIcons.document)),
+          title: strings.settingsPrivacy,
+          kind: AppListRowKind.setting,
+          onTap: () =>
+              _open(context, () => ref.read(linkOpenerProvider).open(privacy)),
         ),
       if (terms != null)
         AppListRow(

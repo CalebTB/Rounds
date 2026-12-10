@@ -4728,7 +4728,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsTerms => 'Terms and privacy';
+  String get settingsPrivacy => 'Privacy policy';
+
+  @override
+  String get settingsTerms => 'Terms';
 
   @override
   String get settingsOpenFailed => 'Couldn’t open that.';
