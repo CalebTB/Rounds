@@ -1,15 +1,14 @@
-# Rounds repo starter
+# Rounds
 
-The Claude Code setup, the plans and the design hand-off for Rounds. Drop the contents of this folder into the root of a new, private repo and make it the first commit. There is no app code yet: `/bootstrap` creates it.
+A private app for one friend group: events and RSVPs, birthdays, reminders, splitting costs, event chat, a bring list and Secret Santa. One Flutter codebase for iPhone and Android, on Supabase.
 
-## First commit
+`CLAUDE.md` holds the rules, the layout and how a sprint runs. `docs/HANDOFF.md` says where the work stands.
 
-1. Create the repo as private.
-2. Copy everything here into its root, including the hidden `.claude`, `.github` and `.gitignore`.
-3. Check that `python3 --version` works. The hooks and checks need Python 3 and nothing else.
-4. Run `python3 scripts/selftest.py`, then `python3 scripts/check_all.py`. Both should pass.
-5. Commit and push.
-6. Open Claude Code in the repo and run `/pickup`, then `/bootstrap`.
+## Getting started
+
+1. Check that `python3 --version` works. The hooks and checks need Python 3 and nothing else.
+2. Run `python3 scripts/selftest.py`, then `python3 scripts/check_all.py`. Both should pass.
+3. Open Claude Code in the repo and run `/pickup`.
 
 ## What is here
 
@@ -18,20 +17,21 @@ The Claude Code setup, the plans and the design hand-off for Rounds. Drop the co
 | `CLAUDE.md` | What Claude Code reads at the start of every chat: the rules, the layout, the commands |
 | `.claude/settings.json` | What Claude Code may run, what it may never touch, and the four hooks |
 | `.claude/agents/` | Five subagents: schema, Flutter, tests, access audit, review |
-| `.claude/skills/` | Eleven commands, from `/pickup` to `/handoff` |
+| `.claude/skills/` | Ten commands, from `/pickup` to `/handoff` |
 | `.claude/rules/` | Rules that load only when Claude works on matching files |
 | `.claude/hooks/` | The scripts the hooks run |
-| `docs/` | The hand-off, the plans, the spec, the sprint notes and the list of names |
-| `design/` | Tokens, the design system, 119 light screens, their dark twins and 21 motion boards |
-| `scripts/` | The checks and the rename tool |
-| `.github/workflows/ci.yml` | Runs the checks on every pull request |
+| `lib/`, `test/`, `supabase/` | The app, its tests, and the database with its access tests |
+| `docs/` | The hand-off, the plans, the spec, the sprint plans and notes, the releases and the list of names |
+| `design/` | Tokens, the design system, every screen board with its dark twin, and the motion boards |
+| `scripts/` | The checks, the release check and the rename tool |
+| `.github/workflows/` | CI on every pull request, and the workflows that make the sprint and release tags |
 
 ## The four hooks
 
 | When | What it does |
 | --- | --- |
-| Before an edit | Blocks edits to `design/`, the plan and spec copies, env files and committed migrations |
-| Before a command | Blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a sprint branch's pull request into `main`, and merging a pull request. `main` is the release branch, so work goes through a branch and a pull request into `dev` |
+| Before an edit | Blocks edits to `design/`, the plan and spec copies, env files, committed migrations and a committed sprint plan |
+| Before a command | Blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a sprint branch's pull request into `main`, merging a pull request, and making or pushing a tag. `main` is the release branch, so work goes through a branch and a pull request into `dev` |
 | After an edit | Runs the Dart check on the file just written and sends any problem straight back to be fixed |
 | Before a turn ends | Runs the name and reference checks, so a rename can't be left half done |
 

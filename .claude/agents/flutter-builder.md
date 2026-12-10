@@ -34,6 +34,6 @@ Rules you don't bend:
 - Read data through the feature's repository. A widget never calls Supabase.
 - Sign-in goes through the auth interface. Don't reach for the stand-in or the real one directly.
 
-Only build what the sprint's entry lists. Its "Not yet" line names what to leave out, even when the board shows it.
+Only build what your brief and the sprint's plan give your part. Its "Not yet" line names what to leave out, even when the board shows it.
 
 Finish by listing the files you made, the boards you built from, and anything on the board you could not match and why.

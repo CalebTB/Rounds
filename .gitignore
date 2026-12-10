@@ -58,5 +58,5 @@ __pycache__/
 .claude/launch.json
 .claude/worktrees/
 
-# A release build's symbols, from --split-debug-info (docs/release/app-store-submission.md).
+# A release build's symbols, from --split-debug-info (docs/app-store/app-store-submission.md).
 /symbols/

@@ -1,0 +1,306 @@
+# Decisions not yet in the plan
+
+What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
+
+From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
+
+- **1.5.0 is the first release.** 1.0.0 is folded into it, and Sprints 16.5 and 16.6 come before Sprint 17.
+- **Circles were pulled forward from Sprint 24,** without carpools.
+- **The Secret Santa question moves from Sprint 17 to 16.6.**
+- **Circle rules:**
+  - Costs on a circle event stay inside the circle.
+  - When the creator leaves, the person in the circle longest takes over.
+  - The creator can delete a circle, and its events stay with its people.
+- **Coming back to the app:** under 30 minutes away, it returns to the same screen. Longer, it opens on Home in the same group with any sheet closed. The 30 minutes lives in the app config.
+- **New circle's people are white cards** with a plum edge once picked (Dec 8).
+- **The Crew tile has no round mark,** as `V2CircleCrew` draws it.
+
+From Sprint 16.6 (Caleb, Dec 8):
+
+- **Build `1.5.0+1`.** A 1.0.0 submission is waiting for review in App Store Connect (Caleb, Dec 9). It becomes 1.5.0 once friends have tested 1.5.0 on TestFlight; nothing of 1.0.0 reaches people.
+- **16.5's decisions 7 and 9 stay as built:** the three undrawn circle states, and circle chat reports going to the group's owner.
+- **Coming back after 30 minutes or more** opens Home in the same group, with every tab at its root and sheets closed (`AppConfig.homeAfter`). A push tap or link while away wins.
+- **"Join Secret Santa?"** sits inside the RSVP card (`AppChoice.below`) on the event page only. It shows once you've answered the RSVP, whatever the answer, and stays, changeable, until the draw: someone who can't come can still be in the swap.
+- **The Secret Santa card** sits above Who's coming, and shows once you're in, or to the host.
+- **The Secret Santa screen** is for who's in, the wish list and the reveal; "Are you in?" is answered on the event page only, and a Secret Santa nudge opens the event page.
+- **The whole Who's coming card** opens the guest list.
+- **Picked, I'm in is green (`mint`) and Not this year red (`danger`).**
+- **A bring list claim rises and pops,** and nothing on the list jumps on a claim (Motion 20; decisions 13 and 14).
+- **The bring list is rows,** each its own rounded card with a small Claim or Undo at its end; the event page card shows the first four, then "8 more" (decision 15). The old tiles and `AppButton.fillsWidth` were removed through `/prune` (the note's Removed).
+- **The bring list's Add is pinned at the bottom, right above the tabs,** from an empty list on; new things grow in under the rest with a mint flash (Motion 15), and Add and the field crossfade both ways (decision 16).
+- **The Crew tab's birthdays are compact tiles,** as PR 53's boards draw them: the date and face on one line, the next one on `sunny-tint` (decision 17).
+- **The group selector shows with one group too** (decision 18), replacing Sprint 16's "one group: the wordmark, no selector".
+- **Shared from 16.6:** `AppChoice.below`, `AppSectionCard.onTap`, `PinnedActionBody.contentTop`, and `Unfold`'s and `HeldUnfold`'s `openAfter`, `foldAfter` and `heightCurve`.
+
+From Sprint 16:
+
+- **No Settings tab** (Caleb, Dec 7). Four tabs and the profile circle stay. Mute is in Manage group, and Your groups is a profile row whose groups open over it without switching. The boards were redrawn on four tabs on Dec 8 (PR 53): the Settings tab board is now Manage group with Mute, and the profile gains Your groups and Settings rows.
+- **Birthday notifications** name the oldest group shared with the birthday person, and the push stops only when every shared group is muted (Caleb, Dec 6).
+- **One avatar colour per person** in every group, from the account id, out of fifteen (Caleb, Dec 7).
+- **Group tiles** are tinted by the group's place among your groups (lavender, sunny, mint, coral) everywhere.
+- **Every switch plays Motion 18,** and a switch that lands on a page slides it in after the tab.
+- **The v1 functions stay** beside the group-scoped overloads, so the App Store build keeps working when v2's migrations reach live.
+- **The test people's cases** load with `scripts/seed_cases.sh`, outside `seed.sql`.
+
+From Sprint 15:
+
+- **The launch gate:** connection, then version, then sign-in; any failure of the version check counts as clear (Caleb, Dec 6). The minimum is read once per start.
+- **`APP_STORE_ID`** is a build-time setting (Caleb, Dec 6). Every release build needs it, or Update required's button can't open the App Store on iPhone.
+- **Home's saved plans** were built in Sprint 15 for Done-when line 3 (Caleb, Dec 6). Sprint 1's decision 12 ("nothing is saved on the phone") no longer holds.
+- **Packages:** `package_info_plus`, to read the installed version.
+
+Carried from bootstrap:
+
+- **Versions:** Flutter is 3.50.1 (Dart 3.14), with Riverpod 3.5, go_router 18 and freezed 4.
+- **The Flutter SDK lives at `/Volumes/Coding/Code/flutter`** (Nov 28). The shell's PATH doesn't name it, so run `/Volumes/Coding/Code/flutter/bin/flutter`, or add it to your PATH.
+- **Material and Cupertino** come from `material_ui` and `cupertino_ui` (flutter.dev), not `package:flutter/material.dart` or `cupertino.dart`, which Flutter 3.47 deprecated. The localization delegates are listed once, as `appLocalizationsDelegates` in `lib/l10n/app_locale.dart`, which `lib/app.dart` and the tests use. `lib/l10n/generated/` is left out of analysis because gen-l10n still names the old ones.
+- **The file line limit** is 1000, not the 400 the plan suggests (`scripts/guard_config.json`).
+- **Packages beyond the spec, approved:**
+  - `flutter_localizations` and `intl` for the strings file;
+  - `json_annotation` and `json_serializable` for models;
+  - from Sprint 0, `flutter_svg` for the icons;
+  - from Sprint 1, `share_plus` for the phone's share sheet;
+  - from Sprint 3, `url_launcher` for opening a wish list's link in the phone's browser.
+  - from Sprint 14.5, `flutter_secure_storage` (^11.2.0) for the session, and `cloudflare_turnstile` (^3.8.0, invisible) for the sign-in token. The second brings in `flutter_inappwebview` 6.1.5, whose iOS part comes through CocoaPods (Caleb, Dec 5).
+- **The bundle ID** is `com.calebbyers.rounds` on iPhone and Android (Caleb, Dec 2), registered with Apple as an explicit App ID with Push Notifications. It replaced the placeholder `com.example.rounds`; Android's `MainActivity` moved to the new package. Firebase's two apps use it, and so does `FIREBASE_IOS_BUNDLE_ID`. It never changes once the app is in a store.
+- **The test people** are Sam, Jordan, Alex, Riley, Casey, Morgan and Taylor, `<first name>@example.test`, with fixed ids ending 001 to 007 (`supabase/seed.sql`).
+- **Build-time settings:** the app reads `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and, for "Sign in as", `TEST_PEOPLE_PASSWORD` from `--dart-define-from-file=.env.json`, which is git-ignored. From Sprint 14.5, `TURNSTILE_SITE_KEY` too: the Turnstile widget's site key, which is public. With none set, no token is sent, so a build without it can't sign in once CAPTCHA is on. Cloudflare's always-pass test key `1x00000000000000000000AA` works for dev. Three files exist: `.env.json` (the local stack), `.env.android.json` (the local stack from the Android emulator, at `10.0.2.2`) and `.env.live.json` (live). The simulator build is `flutter build ios --simulator --debug --dart-define-from-file=.env.json`.
+- **The theme generator** is `tool/generate_theme.dart`. A test fails when the generated files are older than `tokens.json`. Never run `dart format` on `lib/core/theme/generated/`: it changes the files, and that test fails.
+- **The local stack** runs only what the December build uses: the database, auth, the REST API, its gateway and Studio. Each one turned off in `supabase/config.toml` comes back when it's needed:
+  - `local_smtp` (local email): back on since Sprint 4. Sign-in emails land in Mailpit at `http://127.0.0.1:54324`.
+  - `realtime`: on since Sprint 5 (RSVP counts), and Sprint 8 (removals).
+  - `storage`: on since Sprint 8 (group photos).
+  - `edge_runtime`: on since Sprint 6 (`send-push`).
+  - `analytics` (logs explorer): only when debugging needs logs.
+- **Docker Desktop** keeps its disk image on the external Coding drive (`/Volumes/Coding/Docker/DockerDesktop`). Plug the drive in before starting Docker.
+- **The project's home** is `/Volumes/Coding/Code/Rounds`. `~/Code/Rounds` is the old copy until it's removed.
+
+From Sprint 0 (details in `docs/sprints/sprint-0.md`):
+
+- **Icons** are the boards' own SVGs in `assets/icons/`, drawn by `AppIcon`.
+- **"Sign in as"** and the empty tabs are built from the design system with no board. Since Sprint 11 the avatar in every tab's top bar opens Your profile, and Sign out is in Settings in every build.
+- **Motions 13 and 15** come with the first screen that shows them. Sprint 1 built Pull to refresh and Field error.
+- **Sheets:** the scrim only, with no sink behind, and a close button on every sheet. Padding follows the 24 screen boards (`space-6` sides, `space-4` gaps), not the Sheet preview.
+- **Toast lifetimes** (3 s and 5 s) are an allowed exception, named once in `lib/core/theme/timing.dart`.
+- **Amounts with no token** (hairlines, motion amounts, gestures, component amounts, timings) are named once, with their source, in hand-written files in `lib/core/theme/`.
+- **Where a component README and a motion board disagree,** the motion board wins (sheet and toast timing, and from Sprint 1 the "Refreshing" label). The text field's label crossfades instead of scaling.
+- **The phone-size tests** load Roboto from the Flutter SDK, so text is measured at real widths.
+- **Every migration** revokes the default privileges and grants back only what it needs, because new tables and functions get every privilege by default.
+- **The live project** is `jyjgugcyfsbuqwtfzuqo` (Canada Central), linked in `supabase/.temp/`.
+  - The app runs against it with `.env.live.json` (git-ignored). The local stack keeps `.env.json`.
+  - Live has no test people: a read-only check on Dec 9 found none with the seed's ids or an `@example.test` email. They were there once and were removed before; `scripts/review/remove_test_people.sql` removes them from any project that has them. "Sign in as" in a debug build against live finds nobody; it is for the local stack, where `supabase/seed.sql` keeps `test-person-local`.
+  - Since Dec 7, nothing is pushed to live by hand: a release merged into `main` applies its migrations and functions to live, and a merge into `dev` applies them to staging, the persistent branch `staging-dev` (`mzmephyzwvhkipmqjeql`). `docs/RELEASES.md` has the flow.
+  - This Supabase CLI aims at the local stack by default. Deploying functions and resetting live are on the deny list.
+- **Git:** `main` is the release branch since Dec 6 (Caleb): every merge into it is a new build for users. Nothing is pushed to `main` or `dev`. Work is pushed to its own branch (`sprint-<n>/<topic>`), cut from `dev`, and reaches `dev` through a pull request that Caleb merges. A release is a pull request from `dev` into `main`; a fix for the live app goes on `hotfix/<topic>`, cut from `main`, merged into `main` and then into `dev`. Only Caleb asks for either. `CLAUDE.md`'s "Never" list says so, along with the live-project rule above.
+  - `.claude/hooks/pre_bash.py` enforces it. Before a command runs, it blocks a push that would update `main` or `dev`, a commit on either, a pull request with no base named, a sprint branch's pull request into `main`, and `gh pr merge`.
+  - It reads compound commands, `cd`, `git -C`, `bash -c` and git aliases. `scripts/selftest.py` covers each case.
+- **CI** (`.github/workflows/ci.yml`, Caleb, Nov 28): a push that changes only files under `docs/` and Markdown files runs the names and references checks and the Flutter tests that read `docs/` or `design/`, found by searching `test/` for those paths, but only when every check on the push before it passed (Nov 29); otherwise, or for anything else, or a push the runner can't compare with the last one, it runs everything. Every push's run finishes; a newer push no longer cancels an older one (Caleb, Nov 29). The Flutter tests run in eight parts, one runner each (four until Dec 1, when each part had grown to 12 minutes). The parts are balanced by each file's seconds in `scripts/test_times.json` (`scripts/test_shards.py pick`), and each part uploads a "test times part N" report; refresh the file with `python3 scripts/test_shards.py times <reports>`. A new test file counts as the median until then. Since Sprint 3 the database job also runs `supabase db lint --fail-on error` and `supabase db advisors --type security --fail-on error`, the guards job runs a gitleaks secret scan, and Dependabot (`.github/dependabot.yml`) opens one grouped pull request a week for actions and pub packages, majors on their own.
+
+From Sprint 1: decisions 1 to 31 in `docs/sprints/sprint-1.md`, plus the choices made within the rules. The ones a later sprint must know:
+
+- **On iPhone every date and time is picked on a wheel** (decision 31): month, day and year in the phone's region order, and hour, minute and AM/PM (or 24-hour, as the phone is set), with ‹ › and Done above. Their text stops growing at the larger sizes, as iPhone's own wheels do. Built in Sprint 2. Android keeps its own pickers. A birthday's Year column starts with "No year".
+
+- **Nobody can read `profiles.birth_year`,** its owner included. Name your columns, because `select *` on `profiles` is refused. The owner reads their year through `my_birth_year()` (Sprint 11).
+- **Every SECURITY DEFINER function sets `search_path = pg_catalog, pg_temp`.** An empty search path still lets a caller's temporary types run as the owner (`supabase/tests/definer_search_path_test.sql`).
+- **Server errors are told apart by SQLSTATE,** never by message text: RD001 to RD006, listed at the top of `20261128163602_create_crew_and_invites.sql`. A new function picks the next free RD code.
+- **Limits the app shows live in `app_config`,** read through `LimitsRepository`.
+- **Sprint 4 must add a limit on wrong invite-code guesses** before friends get the build (decision 13). It must also remove the test people's groups before removing the test people, because an owner can't be deleted yet, and look at Supabase's leaked-password protection, which is off on live (the security advisor flags it).
+- **Android** uses Gradle 9.5.0, the Android plugin 9.3.1 and Kotlin 2.4.20, Flutter 3.50's template versions (decision 14).
+- **Dates follow the phone's region** (decision 22). Put a date in the strings file as a `DateTime` placeholder with an intl format, and `lib/l10n/app_locale.dart` formats it in the phone's English region. Tests pump through `appLocalizationsDelegates` too.
+- **Every phone-size test runs at 1x, 2x and 3.1x** (`phoneTextScales` in `test/support/app_harness.dart`, decision 28).
+- **Shared patterns from Sprint 1's fixes:**
+  - `LoadView` for a screen's first load, give-up and pull down;
+  - `PinnedActionBody` for a step with a pinned main button;
+  - `AppSectionHeading` for a `title-2` section heading, and its skeleton;
+  - `SkeletonList(holds:)` to size skeleton rows from a real row, and a skeleton holds the tallest shape that can land;
+  - `TextAndEnd` for words with something at their end (a chip, a button, a tile, a circle): the end part goes over or under the words once a word wouldn't fit, so a word breaks only when it is wider than its whole box;
+  - every phone-size test ends with `expectNoBrokenWords` (`test/support/reachable.dart`), at 1x, 2x and 3.1x;
+  - an `AppButton` that can load gets its `loadingLabel`: only then does it keep room for the loader while it rests. A button that never loads is the boards' width.
+
+From Sprint 2: decisions 1 to 35 in `docs/sprints/sprint-2.md`, plus the choices made within the rules. The ones a later sprint must know:
+
+- **Testing:** the full suite runs on CI, not locally. Builders run only the tests for the files they change, plus `flutter analyze` and `check_all.py` (decision 32). CI splits the Flutter tests in eight (four until Dec 1), every run finishes (no concurrency group, decision 33), each test fails after 2 minutes (`dart_test.yaml`) and each job has a time cap.
+- **Never change the process's time zone in a test.** Use `FakeTimeZone` through `phoneTimeZoneProvider`. Tests of the system zone itself carry the `system_tz` tag and run in CI's first part, one process per zone. A changed zone mid-run is what set off the endless midnight timer that hung CI.
+- **Read time through `Clock` and `PhoneTimeZone`, ids through `IdMaker`.** Format `zone.wallClock(moment)`, never `toLocal()`. An event with a time is an exact moment (`starts_at`); a day-only event is a date (`starts_on`).
+- **Events errors are read by SQLSTATE alone; signed out is `notFound`.** Read single rows as a list of one (`.limit(1)`), not `.maybeSingle()`, which loses the code. RD007 `event_not_found`, RD008 `event_id_taken` (the form retries once with a fresh id).
+- **Motion keeps its length under the phone's Reduce Motion.** Controllers use `ReduceMotion.behavior`; routes use `KeepsMotionLength`; implicit animations use the `Kept*` widgets, never Flutter's own `Animated*` or `TweenAnimationBuilder`.
+- **Wheels and forms:** a picker that fills a form goes through `pickEventDay`/`pickEventTime` (or `showBirthdayWheel`), inside a `WheelRoom`, opened from the row's own context. Only the parts of a page that read a form should listen to it.
+- **Motion 14 is `CardOpenRoute`/`CardOpener`,** not the `animations` package (removed). A card-opened page sits on the tab's navigator; don't call `GoRouterState.of` inside it.
+- **Reviewers, the access auditor and, since Sprint 4, the test writer run on Sonnet** (`model: sonnet` in their agent files). The builders and the schema architect stay on the main model.
+
+From Sprint 3: decisions 1 to 27 in `docs/sprints/sprint-3.md`. The ones a later sprint must know:
+
+- **Nobody reads a Secret Santa pair but its giver,** the host included, enforced by `ss_assignments`' one policy. A wish list reads for its owner and, after the draw, their Santa. Any change to these tables reruns `/rls-audit` and `secret_santa_secrecy_test.sql`.
+- **Nothing changes after the draw:** answers, pairs, the gift limit and the Secret Santa switch are all refused with RD009. Only wish lists stay editable.
+- **New errors** RD009 to RD013. Sprint 4 added RD014; the next free code is RD015.
+- **Limits that change with a number** use `enforce_max_value`, the twin of Sprint 1's `enforce_max_length`.
+- **Person and short-list tiles** are `AppTileGrid` with `AppPickTile` (Motion 19). Repeats (Sprint 5) and reminder times (Sprint 11) reuse them.
+- **A paragraph whose widest word won't fit shrinks** (`WidestWordFits`, through `OneWordFits`) rather than breaking a word or taking a size-test exemption.
+- **Links open through `LinkOpener`** (`lib/core/links/`), http and https only.
+- **A face on a plum ground gets an `on-plum` ring** when its own colour is plum; nobody's colour changes.
+- **Local-stack runs leave drawn swaps behind;** reset (`supabase db reset --local`) before `supabase test db`.
+
+From Sprint 4: decisions 1 to 24 in `docs/sprints/sprint-4.md`. The ones a later sprint must know:
+
+- **Sign-in goes through `EmailCodeSignIn`** (`emailCodeSignInProvider`). The router follows `sessionStateProvider` (signedIn, signedOut, lapsed) through `routeGateProvider`, never the person and the lapse side by side.
+- **Sprint 13's link plugs in where `sendCode` says "Sprint 13".** The strings to change back carry "Sprint 13: link". Apple and Google are `SignInMethod`s switched off in `AppConfig`: a button shows only for a method that's on.
+- **"Sign in as", the test people and `TEST_PEOPLE_PASSWORD`** sit behind compile-time `kReleaseMode` guards. `scripts/check_release_guards.py` fails a use outside them. A new use has to be added to its list with a guard.
+- **A wrong invite code returns null from `join_group`;** RD004 is retired, never reused. RD014 `too_many_code_tries`; the next free code is RD015.
+- **Wrong and expired codes look the same to Supabase** (`otp_expired`). The phone tells them apart with `CodeSends` and the `Clock`.
+- **Code timing** is in two places that must agree: `SignInTiming` in `lib/core/theme/timing.dart`, and Supabase's `otp_expiry` (600) and `max_frequency` (60s), locally in `config.toml` and on live in the dashboard.
+- **Live's email templates:** both Magic Link and Confirm signup need the code-only template from `supabase/templates/`.
+- **The local stack:** `supabase/.temp/rest-version` pins a PostgREST image that doesn't exist. Move it aside for `supabase start` and resets, then put it back. The local-stack tests send six emails a run, against 30 an hour.
+- **Apple's reviewer** is the address in `REVIEWER_EMAIL` at build time. It signs in with a password set on live. The password is never in the repo.
+
+From Sprint 5: decisions 1 to 31 in `docs/sprints/sprint-5.md`. The ones a later sprint must know:
+
+- **An event is past when `ends_at <= now`** (decision 8). The server sets `ends_at` as midnight after the event's local day in `time_zone`. Read Upcoming and Past by it, never by the start.
+- **`update_event` replaces everything:** send the repeat and the zone on every edit, or the repeat becomes Never.
+- **Cancel is a status.** RD015 `event_cancelled` refuses answers, edits and Secret Santa setup on a cancelled event. The next free code is RD016.
+- **The next event in a series** is made by `make_next_repeats` on `pg_cron` every 15 minutes. Nobody but the owner can run it, and tests call it with a chosen `at`.
+- **Live answers** come from Realtime on `rsvps` through `LiveAnswers` and `SupabaseAnswerChanges`. A screen listens inside `WhileShown`, which stops while it's hidden or the app is in the background. A change only signals; the screen reads again.
+- **Maps and calendar** go through `MapsOpener` (`lib/core/maps/`) and `CalendarAdder` (`lib/core/calendar/`). The phone's time-zone name comes through `PhoneZoneName`.
+- **Shared from Sprint 5:** `AppStepper`, `AppViewSwitch`, `Unfold`, `TapSlop`/`TapSlopScope` (a 44 pt reach that doesn't grow the layout), and `AppChip`'s `landing` and `easesTone`.
+- **Parallel builders:** set the names and interfaces first, then run the builders in parallel worktrees and merge them (Caleb, Nov 30).
+
+From Sprint 7: decisions 1 to 29 in `docs/sprints/sprint-7.md`. The ones a later sprint must know:
+
+- **An event can be a date poll** (`status` `polling`): `Event.start` and `endsAt` are null while it has no day. Code that only sees dated events reads `Event.datedStart`, which throws for one with no day. `EventDetail.poll` carries the days and votes, kept after the pick.
+- **Upcoming includes open polls,** first (`phoneOrder`) and at the head of This week; they are never Up next. A poll cancelled before its pick is in no list.
+- **Poll writes go through `PollsRepository`** (`createPoll`, `vote`, `pick`); a poll is read as an event. `FakePollsRepository` sits on `FakeEventsRepository` (`addPoll`, `putVote`, `putPick`), and `pumpApp(..., polls:)` overrides it.
+- **New errors:** RD018 `event_polling` (an answer, edit, Secret Santa step or RSVP nudge on a poll), RD019 `poll_closed`, RD020 `day_passed`. The next free code is RD021.
+- **"Past" for a poll's day is whole days in the event's zone:** today can be offered and picked after its time has passed.
+- **Only active members count** in a poll's counts, grid and Going.
+- **Shared from Sprint 7:** `DateTile`'s `mostCan` tone, `AppChoice`'s `small` look, `showPlaceSheet`, `PollLimits`/`pollLimitsProvider`, `AppIcons.poll`.
+
+From Sprint 6: decisions 1 to 26 in `docs/sprints/sprint-6.md`. The ones a later sprint must know:
+
+- **Every push goes through one writer,** `notify_people(recipients, kind, event_id, actor_id, data)`. It writes the bell's row first, for active members only and never the actor, and the rows wake `send-push`. A new kind needs:
+  - the kind in `notifications.kind`'s check;
+  - a `PushKind`;
+  - its `push*` words in the strings file (then `python3 scripts/export_push_words.py`);
+  - its inbox sentence.
+- **Push words are `push*` keys in the strings file,** exported to `supabase/functions/send-push/push_words.json`; `check_push_words` fails when they differ. An app string must not start with `push` (the banner's "now" is `inAppBannerNow`).
+- **`notifications.data` holds snapshots:** `title`, `actor_name`, the start (`starts_at` or `starts_on`) and `time_zone`, plus `changed` or `lead`. It holds exact moments, never written-out times, and never a Secret Santa pair.
+- **Reminders** are rows in `reminders`, rebuilt by triggers. `queue_due_reminders` runs on `pg_cron` every minute. Settings (Sprint 11) changes `notification_prefs.lead_times`, which rebuilds them, and `send-push` already reads the switches.
+- **Firebase starts only with its build-time settings** (`FIREBASE_*` in `.env.json`). Without them the app runs on `NoPushMessages`. Phone-side push code depends on `PushMessages`, `PushPermission`, `NotifyAskStore` and `DeviceRepository` (`lib/core/pushes/`), so tests use fakes.
+- **The test harness takes the push fakes** (`pushPermission`, `notifyAsk`, `devices`, `pushMessages`). Allow notifications is answered by default, so a set-up person opens on the tabs.
+- **New errors** RD016 `nudge_too_soon` and RD017 `nothing_to_nudge`. The next free code is RD018.
+- **Shared from Sprint 6:**
+  - `NudgeButton` (Motion 12's Nudge, for Money and polls);
+  - `AppPushBanner`;
+  - `NewDot`'s `size`;
+  - `AppIconButton`'s `iconMotion` and `dotMotion`;
+  - `RowHairline`'s `endInset`.
+
+  A one-word `AppButton` label shrinks to fit rather than break.
+- **Agents' worktrees** live in the main folder's `.claude` worktrees folder, or an agent's scratchpad. The repo checks skip any folder that is another git worktree.
+- **Agents read in ranges (Dec 2).** All five agent files in `.claude/agents/` now have a "How to read" section:
+  - trust the brief;
+  - `grep -n` to find a spot, then read only that range, never a whole file;
+  - read each file once;
+  - cut tool output short.
+
+  A subagent's cost is its steps times its context. Sprint 10's largest builder reached 442k tokens of context and used 53.9M tokens, about $16 at API prices; the sprint's 14 agents came to about $73. So keep each builder's slice narrow, and put the contract and the decisions it needs in its brief.
+- **CI's database job** starts the stack with `-x edge-runtime`.
+
+From Sprint 8: decisions 1 to 26 in `docs/sprints/sprint-8.md`. The ones a later sprint must know:
+
+- **Removing and leaving set `left_at`,** and every policy keys on `is_group_member`, so the person loses the group at once. A person always reads their own membership rows, and `memberships` is in Realtime: the phone listens in the tab shell (`live_membership.dart`) and moves to Join or start a group. Removing also ends the group's invite code.
+- **The owner's and members' calls** are server functions (`rename_group`, `remove_member`, `leave_group`, `transfer_ownership`, `replace_group_invite`, `set_group_photo`); `groups`, `memberships` and `group_invites` are still never written directly.
+- **`blocks` is read by the blocker alone.** Sprint 9 hides a blocked person's messages from the blocker with it, and fills `reports.message_id` and `message_body`.
+- **Photos:** pick through `PhotoPicker` (`lib/core/photos/`), store through `GroupPhotoStore`; `groups.photo_url` holds a path in the private `group-photos` bucket, read through a signed link (`groupPhotoLinkProvider`). Sprint 11's profile photos can follow the same shape.
+- **The birthday push** is written by `queue_birthday_pushes` on `pg_cron` every 15 minutes, at 09:00 in each recipient's zone, skipping anyone with `birthday_reminders` off. Sprint 11's Settings switches that column; `birthday_reminders_on()` reads it.
+- **New errors:** RD021 `not_owner`, RD022 `owner_must_transfer`, RD023 `member_not_found`, RD024 `photo_not_found`, RD025 `report_not_found`, RD026 `report_resolved`. The next free code is RD027.
+- **A too-wide word shrinks a shared title rather than break** (Caleb, Dec 1): `EmptyState` and `ErrorState`'s headings, a setting row's `AppListRow` title and `AppSheetPanel`'s title go through `WidestWordFits`. A size test no longer needs an exemption for those; a thing's row title still ends in "…".
+- **Group settings' working state** watches `manageControllerProvider` (a `ManageWork`: the job, and the member for a Remove) and shows `ManageWorking` on the row.
+- **Shared from Sprint 8:** `GroupMark` and `GroupCard`'s `mark`, `DateTileState.birthday`, `AppTileGrid`'s `columns`, `NextBirthday` and `upcomingBirthdays`, `AppIcons.block`, `flag`, `camera`, `leave` and `settings`. The test harness takes `blocks`, `reports`, `photoPicker` and `groupPhotos`.
+- **The local data:** a reset leaves only the seven accounts. Sprint 8's local-stack test, run on a fresh reset, leaves Sam owning The Usuals with Jordan and Taylor, Game night on Jan 15, and Alex in no group: a good place to try the app on the simulator.
+
+From Sprint 9: decisions 1 to 28 in `docs/sprints/sprint-9.md`. The ones a later sprint must know:
+
+- **Chat writes go through server functions,** never directly: `send_message` (keyed by the phone's `client_id`, so a retry never posts twice), `delete_message`, `report_message`, `set_chat_muted`, `mark_chat_read` and `chat_summary`. `event_messages`' policy hides anyone the reader blocked, so Realtime and every read obey it.
+- **Grey lines** come from `chat_follows_event`, a trigger on `events`. A change to an event's time, place, cancel or pick writes one, with a snapshot in `event_messages.data`. Word it through `chatLineText`.
+- **A cancel deletes the chat at once,** and `clear_old_chats` (`pg_cron`, every 15 minutes) deletes it `chat_keep_days` after `ends_at`. Sprint 12's bring list goes on a cancel the same way. Its words go back into the cancel sheet beside "The chat goes with it."
+- **The bell keeps one `chat_message` row per person per chat** until it is read (`notify_people` merges them), and each message still pushes once (`claim_chat_pushes`). Sprint 11's switch for all chats is `notification_prefs.chat_messages`, which `send-push` already reads.
+- **Chats are kept on the phone** (`ChatThreadCopies`, `shared_preferences`, key `chat_copy:<person>:<event>`, the last 200 messages), replaced on every online read. A failed read never removes a thread on screen. Sprint 11's sign out and delete account should clear the copies, with the outbox.
+- **Tab switches from inside a tab go through `TabSwitch`,** the tab bar's own path, not `context.go`.
+- **Birthdays within 30 days** (`birthdaysSoon()`, `birthdaySoonDays`) show on Events' Upcoming and Home. Crew shows the next three however far (Caleb, Dec 2).
+- **Online status:** read it through `isOnlineProvider` (`lib/core/connectivity/`, on `connectivity_plus`), treating "loading" as online. Sprint 10's Pay and Nudge are off offline through it. Tests take `online:` through `pumpApp`.
+- **Waiting messages** are in `ChatOutbox` (`shared_preferences`, key `chat_outbox`), each with its `authorId`. An app-wide sender in the tab shell drains them when the phone comes back. Sprint 11's sign out and delete account should clear the outbox.
+- **Screens over the tab bar** go on the root navigator through `AppTab.coveringRoutes`, as the chat does. A screen there needs its own `ToastHost`.
+- **The phone's own menu** is `ContextMenuController` with `AdaptiveTextSelectionToolbar`. Its words stop growing at `phoneMenuTextScaleMax`.
+- **A chat push gets the bell's dot only** (`BellMotion.ring(swing: false)`). Any other kind that doesn't need you should do the same.
+- **New errors:** RD027 `message_not_found`, RD028 `not_your_message`, RD029 `not_reportable`, RD030 `client_id_taken`. The next free code is RD031.
+- **Shared from Sprint 9:**
+  - `ChatClearing` (the countdown, one count for every screen);
+  - `OfflineBanner.offline(oneLine:)`;
+  - the back button's optional name style;
+  - `AppIcons.clock`, `bellOff` and `send`.
+
+  The test harness takes `chat`, `chatOutbox` and `online`, and `FriendPhones` shares one chat.
+- **The local data:** Sprint 9's local-stack test leaves two chat events, one cancelled. Reset first, and run Sprint 8's local-stack test to get back Sam owning The Usuals with Jordan and Taylor.
+
+From Sprint 10: decisions 1 to 53 in `docs/sprints/sprint-10.md`. The ones a later sprint must know:
+
+- **Money writes go through server functions,** never directly: `add_expense` (the phone's id; a retry returns the first row), `update_expense`, `delete_expense`, `mark_paid`, `undo_mark_paid`, `send_balance_nudge`, `set_pay_links`. The reads `money_balances`, `balance_items`, `money_activity` and `expense_people` run as owner so someone who left is still named.
+- **Amounts are whole cents everywhere,** and every amount on screen goes through `MoneyWords` (`strings.amount`, `strings.amountWithCents`).
+- **Nothing is netted:** `mark_paid(person, direction)` marks every unpaid share one way between two people; Undo sends back the `paid_at` it returned.
+- **An event with unpaid shares can't be deleted** (`refuse_delete_while_owed`). Sprint 11's delete account must leave a person's shares on the books (the profile is scrubbed, not deleted).
+- **Pay links:** `profiles.venmo`, `cashapp`, `zelle`, read by group-mates; written only by `set_pay_links`. The fields are `PayLinksFields` (`lib/features/pay_links/`), for Sprint 11's Edit form. Whether someone was asked is `PayLinksAskStore` (`shared_preferences`); Sprint 11's sign out should clear it with the chat outbox.
+- **Balance nudges** are `nudges` kind `balance` with no event, once in 24 hours per pair (`NudgeTiming.onceIn`). Nudge in a list opens Owed to you (`MoneyNudgeLink`); only Owed to you's sends.
+- **A push's `data` can carry `expense_id` and `actor_id`** (`send-push` reads `actor_id` since Sprint 10). `PushKind.needsYou` decides whether the bell rings.
+- **Setup is three steps:** Your profile, Pay links (`/profile/pay-links`), Join or start (under it).
+- **New errors:** RD031 to RD038. The next free code is RD039.
+- **Shared from Sprint 10:** `BalanceRow`, `PayLinksCard`, `OfflineStrip`, `UnfoldingList`, `HeldUnfold`, `TileNameRoom`, `DateTileState.raised`, `AppTextField`'s `leading`, `AppTopBar.steps`' Skip, `NudgeButton`'s `opens`, `MoneyFace`. The test harness takes `money` (`FakeMoneyRepository`).
+- **Parallel reads:** waiting on two requests with a record's `.wait` throws a `ParallelWaitError`; unwrap it (`SupabaseMoneyRepository._both`) so the error's code is read.
+
+From Sprint 11: decisions 1 to 38 in `docs/sprints/sprint-11.md`. The ones a later sprint must know:
+
+- **Your profile and its pages open inside the tab they came from:** `AppRoutes.youOn(tab)`, with Settings, Calendar feed and Group settings under it. A new tab adds `_youPage()` to its routes. Leaving a tab on any of them brings it back on its root screen, and the dropped pages go at once (`QuietTabReset`, read by `PushPage`), so only the tab's crossfade shows (Caleb, Dec 2).
+- **Group settings takes its back label** (`ManageScreen(back:)`): Crew from the group card on Crew, Profile over Your profile, Settings over Settings.
+- **Settings writes go through server functions:** `set_notification_prefs` (lead times stored once each, in the order week, day, hours), `set_calendar_birthdays`, `replace_calendar_link`, `set_profile_photo`. Read with `my_notification_prefs`, `my_calendar_feed`, `my_birth_year`.
+- **Delete account** is `delete_account`: it refuses an owner (RD022), scrubs the profile to id and first name with `deleted_at`, removes the rest (RSVPs, votes, chat messages, wish lists, phones, reminders, settings, blocks, nudges), keeps costs and shares, and deletes the sign-in. `profiles` no longer cascades from `auth.users`; `refuse_deleted_account` blocks an old sign-in. The phone deletes the photo first.
+- **Sign out clears the phone** (`SignOutFlow`): the push token, the person's outbox entries, saved chats (`ChatThreadCopies.clear`) and the pay links ask (`PayLinksAskStore.forget`). A failing clean-up step never stops the sign-out.
+- **The calendar feed:** the link is `AppConfig.calendarFeedBase` plus the 48-hex token. Until the domain it is the Supabase function's own address (`/functions/v1/ics`). `calendar_feed(token)` runs for the service role only. Phone-side opening goes through `CalendarSubscriber`.
+- **Photos:** `profile-photos` bucket, `profiles.avatar_url` a path, read through `profilePhotoLinkProvider` (a signed link, 7 days). `AppAvatar(personId:)` looks a photo up; the initial shows while it loads or if it fails. Invalidate `profilePhotoPathsProvider` after saving one.
+- **The birthday push** goes 7 days before, only for someone with Birthday reminders on: that switch now means "tell my group about my birthday" (decision 5).
+- **Balance reminders** gates `balance_nudge` and `balance_paid`; `expense_new` always goes (decision 4).
+- **App config:** `versionName`, `webBase` (`WEB_BASE` at build time), `termsPage`, `calendarFeedBase`, `helpEmail` (empty, so Help and contact is hidden).
+- **Shared from Sprint 11:** `showAppConfirmSheet`, `PayLinkRow`, `tabOfPage`, `AppSheetRoute`'s rule that a working sheet can't be dragged away, `AppIcons.help`, `document` and `trash`. The test harness takes `you`, `settings`, `account`, `helpMail`, `settingsLinks`, `calendarFeed`, `calendarSubscriber`, `profilePhotos` and `profilePhotoStore`.
+- **No new error codes.** The next free code is still RD039.
+- **The local data:** `you_local_stack_test.dart` deletes Taylor's account, so reset after it. A reset leaves only the seven accounts, and signing in goes through setup.
+
+From Sprint 12: decisions 1 to 33 in `docs/sprints/sprint-12.md`. The ones a later sprint must know:
+
+- **Every bring list change goes through a server function:** `add_slot`, `claim_slot`, `unclaim_slot`, `remove_slot`. Nobody writes `slots` directly; members read through `is_group_member`. One claim per person per event is a partial unique index, so a race has one winner (RD041 for the other).
+- **Triggers:** `check_slot_count` (30 per event), `clear_slots_on_cancel` (a cancel deletes the list, beside the chat), `release_claims_on_leave` (on `memberships.left_at`, so leaving, removal and Delete account all free a claim).
+- **`events.bring_list_on`** goes through `create_event` and `update_event` (`bring_list_on`, default false), and `make_next_repeats` copies it. A new event argument goes through all three.
+- **The bring list in the app:** `bringListProvider` is the server's list; `BringController` lays claims, Undos, removals and adds over it while they save, and `shownBringListProvider` is what the screen and the card show. Tiles keep their places until a pull down (`BringList.sorted`); a list-changed problem reads the list again in place (`BringList.inPlaceOf`).
+- **The route** is `AppRoutes.bringOn(tabRoot, eventId)`, on the Home and Events tabs (`_bringPage()` in `app_tabs.dart`). A new tab that opens events adds it.
+- **`slot_removed`** opens the bring list from the push and the bell; its words are in `send-push/words.ts` and the strings file, checked by `check_push_words.py`.
+- **Limits** come from `app_config` (`slot_label_max_length` 40, `slots_max_per_event` 30) through `bringLimitsProvider`.
+- **Error codes:** RD039 to RD044 are the bring list's. The next free code is RD045.
+- **Parallel builders** start their worktrees at `origin/dev` (`origin/main` before Dec 6), not the sprint branch: each brief names the contract commit to reset to. Two builders adding the same string merge into duplicate keys without a conflict, so check the strings file after merging.
+- **The local data:** after a reset the local database has only the seven accounts. On Dec 4 it was seeded by hand for the simulator (The Usuals, Friendsgiving with six things); the database tests need a reset after the local-stack tests.
+
+From Sprint 13: decisions 1 to 23 in `docs/sprints/sprint-13.md`. The ones a later sprint must know:
+
+- **Links:** `InviteLinks` builds and reads every invite link; `WEB_BASE` switches them, the email link (`AppConfig.emailRedirect`) and Terms to `roundsapp.net` together. `rounds://` stays registered as the fallback, and Flutter's own deep linking is off (`app_links` hears links; `supabase_flutter` takes `rounds://auth` itself).
+- **Getting in from an invite:** the pending invite (`PendingInvite`, kept on the phone, read in `main()`) sends someone with a profile and no group to the joining place (`AppRoutes.inviteJoining`). With it, Your profile shows no step dots and skips Pay links. It is forgotten once in a group, or on sign-out. The seen invite (`SeenInvite`) only fills in Join or start's code field.
+- **Apple:** iPhone only. Its button keeps Apple's proportions (title 43% of the height). A large button beside it takes the same size and regular weight (`AppButton.matchesAppleTitle`).
+- **Android is on hold:** to bring it back, see `web/README.md`'s "Android, on hold".
+- **The secret scanner:** `.gitleaksignore` lists only the publishable key's one finding in `web/join/index.html` (decision 23). Editing that line makes CI flag it again, for a fresh look.
+- **The launch cover** (`lib/core/launch/`) reads the first open in `main()` (`firstOpenProvider`). The native launch screens are plain plum, and iOS's status bar is light over them.
+
+From Sprint 14: decisions 1 to 8 in `docs/sprints/sprint-14.md`. The ones a later sprint must know:
+
+- **Two themes from one set of names.** `AppColors.light` and `.dark` are generated together. A widget reads `context.colors` and never asks which theme is showing (`check_dart.py`). A new colour token needs both values in `tokens.json`.
+- **Light-only pieces** go in `KeepLight`: the launch cover, Welcome and the QR tile. Anything else stays themed.
+- **The phone's own pieces** read `context.systemLook`: the bar icons over `bg`, and Apple's button style. A screen on another ground still puts its own `AnnotatedRegion` (`SystemBars.onPlum`).
+- **A route with a scrim** uses the `ThemedScrim` mixin (`startScrim` in its constructor, `watchScrim` around its page), so the scrim follows a live switch.
+- **The contrast test** lists the boards' text and icon pairs. A board that sets a new colour on its own ground fails it until the pair is listed and passes.
+- **The launch:** `LaunchCover` (Motions 1 and 25) and `LoadInCover` (Motion 26) wrap the app in `lib/app.dart`. Anything that should wait for the cold start's opening reads `startUpArrivalProvider`'s cue (Home and the tab bar do, through `ArrivalCue` and `TabBarArrival.cue`). Home must call `homeReady()` once its first read lands, or the spin waits for the 10-second cap. A new way in from outside (like a push or a link) should call `broughtBackProvider.mark()`, so coming back doesn't play the load-in.
+- **Appearance** is kept on the phone (`lib/core/appearance/`) and read in `main()`. The app root's `themeMode` comes from `themeChoiceProvider`, so anything that needs the theme reads `context.colors`, never the phone's brightness.
+- **Invite to group** lives in Home and Crew (`AppRoutes.inviteOn`) and reads its tab with `tabOfPage`.
+- **Dark boards are the light markup** with `data-theme="dark"`, apart from `DarkWelcome`, which is light. A new board check can compare against either.
