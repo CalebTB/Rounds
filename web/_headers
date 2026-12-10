@@ -7,3 +7,17 @@
 # Android won't verify the domain otherwise, so it is said here too.
 /.well-known/assetlinks.json
   Content-Type: application/json
+
+# Sprint 17.6: invite links, sign-in and calendar feeds never reach a search
+# engine. robots.txt asks crawlers to stay out too, but a page a crawler finds
+# through a shared link is only kept out of results by this header.
+/join/*
+  X-Robots-Tag: noindex
+/e/*
+  X-Robots-Tag: noindex
+/auth
+  X-Robots-Tag: noindex
+/auth.html
+  X-Robots-Tag: noindex
+/ics/*
+  X-Robots-Tag: noindex

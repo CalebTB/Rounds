@@ -1,0 +1,7 @@
+# roundsapp.net (Sprint 17.6). Invite links, sign-in and calendar feeds are
+# private to the people they were sent to; _headers also marks them noindex.
+User-agent: *
+Disallow: /join/
+Disallow: /e/
+Disallow: /auth
+Disallow: /ics/
