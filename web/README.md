@@ -4,7 +4,7 @@ The pages on roundsapp.net, served by Cloudflare Pages from `main`. A change her
 
 | Page | Served at | What it is | Who points at it |
 | --- | --- | --- | --- |
-| `index.html` | `/` | The home page (Sprint 15): what Rounds is, the App Store button once `APP_STORE_URL` is filled in (until then "Coming soon") | App Store Connect: Marketing URL. Play Console: Website |
+| `index.html` | `/` | The home page (Sprint 17.6): the Rounds Website preview's home view, with its motion. Apple's and Google's store badges once each link is public (until then "The app is on its way to iPhone and Android") | App Store Connect: Marketing URL. Play Console: Website |
 | `privacy/index.html` | `/privacy` | The privacy policy (Sprint 17.6) | App Store Connect: Privacy Policy URL. Play Console: Privacy policy. In the app: Settings' "Privacy policy" row (Sprint 17.6 Part C) |
 | `terms/index.html` | `/terms` | The terms of use, with the privacy policy and child safety standards linked at the top. Until the app's Privacy policy row ships, today's Settings row "Terms and privacy" opens this page | Play Console: trader status. In the app: Settings' "Terms" row |
 | `help/index.html` | `/help` | Help and contact: the address, a reply time, common questions, links to every page | App Store Connect: Support URL. Play Console: Website or support (with the email) |
@@ -13,7 +13,30 @@ The pages on roundsapp.net, served by Cloudflare Pages from `main`. A change her
 | `404.html` | any address with no page | "There's no page here", with a 404. While it exists, Pages doesn't fall back to the home page for unknown addresses | |
 | `robots.txt` | `/robots.txt` | Keeps crawlers out of invite links, sign-in and calendar feeds | |
 | `favicon.ico`, `apple-touch-icon.png` | `/favicon.ico`, `/apple-touch-icon.png` | The app icon, for browser tabs and a phone's home screen. Browsers ask for both at these addresses without a tag | |
-| `og-image.png` | `/og-image.png` | The home page's link preview, 1200 by 630, from the Play feature graphic. The home page's `og:image` tag comes with Part B | |
+| `og-image.png` | `/og-image.png` | The home page's link preview, 1200 by 630, from the Play feature graphic, named in the home page's `og:image` tag | |
+
+## The site's look (Sprint 17.6)
+
+Every page shares one header (the wordmark, back to `/`) and one footer: Help, Privacy, Terms, Child safety, Delete your account, © Caleb Byers. `/join` and `/auth` keep their own look and take the footer. The home page is built from the Rounds Website preview (boards `SiteHome` and `SiteHomePhone`; the preview is the source). Create an event, the One-offs band and confetti come with Sprint 18.
+
+| File | What it is |
+| --- | --- |
+| `css/tokens.css` | The design system's tokens, light and dark, copied unchanged from the preview |
+| `css/base.css` | What every page shares: type, the header, buttons, store badges, cards. Headlines use the app's type; Bricolage Grotesque (`fonts/`) is the wordmark's alone, self-hosted, so no Google Fonts and no cookies |
+| `css/footer.css` | The one footer, on every page, `/join` and `/auth` included |
+| `css/doc.css` | The pages that are mostly words: privacy, terms, help, delete your account, child safety, the 404 |
+| `css/home.css`, `css/motion.css` | The home page and its motion. The hero plays once a visit. With Reduce Motion, nothing moves |
+| `js/site.js` | On every page: the store links, named once (`APP_STORE_URL`, `PLAY_STORE_URL`, `PLAY_PUBLIC`), and the top bar's line on scroll. `/join` reads its store links from here |
+| `js/dom.js`, `js/motion.js`, `js/home.js` | The home page's scenes, scroll motion and live demos |
+
+### Store buttons
+
+Apple's "Download on the App Store" and Google's "Get it on Google Play" badges, official and unaltered, each shown only once its link is public:
+
+- **App Store:** once Rounds is on the App Store, add Apple's badge (black, US English, SVG, from Apple's marketing tools) as `badges/app-store.svg`, and put `https://apps.apple.com/app/id<the Apple ID>` in `APP_STORE_URL` in `js/site.js`. The invite page's iPhone button turns on with it.
+- **Google Play:** once Rounds reaches production, add Google's badge (English, PNG, from Google's badge page) as `badges/google-play.png`, and set `PLAY_PUBLIC` to `true` in `js/site.js`. Google's trademark line shows in the footer with it.
+
+A badge whose file isn't there stays hidden, link or not.
 
 The words a store needs from each page:
 
@@ -36,7 +59,7 @@ To try the invite page without a host, open `web/join/index.html?code=ABCDEF` in
 
 ### Fill in before hosting
 
-- `join/index.html`, the constants at the top of the script: `SUPABASE_URL` (`https://<ref>.supabase.co`), `SUPABASE_PUBLISHABLE_KEY` (the project's publishable key, `sb_publishable_…`; it is meant to be public, but never put the secret or service key here), and `APP_STORE_URL`.
+- `join/index.html`, the constants at the top of the script: `SUPABASE_URL` (`https://<ref>.supabase.co`) and `SUPABASE_PUBLISHABLE_KEY` (the project's publishable key, `sb_publishable_…`; it is meant to be public, but never put the secret or service key here). The store links are in `js/site.js`.
 - `.well-known/apple-app-site-association`: filled in with the Team ID `8BMWV7FR7N` (Dec 4).
 
 ### Android
@@ -44,7 +67,7 @@ To try the invite page without a host, open `web/join/index.html?code=ABCDEF` in
 Android was on hold from Dec 4 to Dec 10, when Rounds 1.5.1 went to Google Play's closed test track (Alpha) with Play App Signing. App Links came back after it:
 
 - `.well-known/assetlinks.json` (moved here from `android/app-links/`) holds the SHA-256 of the Play app-signing key, from Play Console, Test and release, App signing. Google re-signs every build installed from Play with that key. The upload key isn't listed, so a build installed outside Play opens links in the browser, not the app; add its SHA-256 to `sha256_cert_fingerprints` if that should change. `_headers` serves the file as `application/json`.
-- `join/index.html` shows "Get Rounds for Android" with `PLAY_STORE_URL`, first and primary on an Android phone. While `APP_STORE_URL` is still a placeholder and the iPhone button hidden, other phones and computers don't see it either. Until the app is in production, that store page opens only for testers who have opted in to the closed test.
+- `join/index.html` shows "Get Rounds for Android" with `PLAY_STORE_URL` (`js/site.js`), first and primary on an Android phone. While `APP_STORE_URL` is still a placeholder and the iPhone button hidden, other phones and computers don't see it either. Until the app is in production, that store page opens only for testers who have opted in to the closed test.
 - `android/app/src/main/AndroidManifest.xml` has the https `intent-filter` for `roundsapp.net` (`/join` prefix, `/auth`) with `autoVerify`. It isn't in 1.5.1: it ships with the next Android build.
 
 To check, once the site deploys: `curl -I https://roundsapp.net/.well-known/assetlinks.json` shows `200` and `application/json`, with no redirect. Once that build is installed from Play: `adb shell pm get-app-links com.calebbyers.rounds` shows `roundsapp.net: verified`.
