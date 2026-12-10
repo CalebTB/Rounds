@@ -28,6 +28,14 @@ final crewGroupProvider = FutureProvider.autoDispose.family<CrewGroup, String>(
   retry: noAutomaticRetry,
 );
 
+/// Whether anything in a group is still owed on, by the group's id: Group
+/// settings turns its owner's Delete group off while it is (Caleb, Dec 10).
+/// Asked each time Group settings opens and on a pull down; owner only.
+final groupOwedProvider = FutureProvider.autoDispose.family<bool, String>(
+  (ref, groupId) => ref.watch(crewRepositoryProvider).hasUnpaidShares(groupId),
+  retry: noAutomaticRetry,
+);
+
 /// A group's live invite, by the group's id: the one there is, or a fresh
 /// one good for 7 days. Each time Invite to group opens it is asked again,
 /// so an invite that ran out while the screen was closed is replaced.

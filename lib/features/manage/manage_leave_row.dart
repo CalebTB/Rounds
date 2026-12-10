@@ -14,12 +14,16 @@ import 'manage_working.dart';
 /// destructive row has none, so it is laid out here as an `AppListRow`
 /// lays out a row with an icon tile. While the leave is on its way, the
 /// loader sits at its end and a tap does nothing (Caleb, Dec 1).
+///
+/// The owner's Delete group is the same row with the trash icon (Caleb,
+/// Dec 10): no board draws it, so it takes Leave group's look.
 class ManageLeaveRow extends StatelessWidget {
   const ManageLeaveRow({
     super.key,
     required this.onTap,
     this.leaving = false,
     this.label,
+    this.icon = AppIcons.leave,
   });
 
   final VoidCallback onTap;
@@ -27,6 +31,9 @@ class ManageLeaveRow extends StatelessWidget {
   /// Its words in place of "Leave group": a one-off's "Leave this one-off"
   /// (V2OneOffSettings, Sprint 17).
   final String? label;
+
+  /// Its icon: the leave icon, or the trash icon for Delete group.
+  final AppIcons icon;
 
   /// Whether the leave is on its way.
   final bool leaving;
@@ -48,7 +55,7 @@ class ManageLeaveRow extends StatelessWidget {
             child: Row(
               spacing: AppSpacing.space3,
               children: [
-                ManageRowIcon(AppIcons.leave, ink: c.danger),
+                ManageRowIcon(icon, ink: c.danger),
                 Expanded(
                   child: Text(
                     label ?? AppLocalizations.of(context).manageLeave,

@@ -126,6 +126,8 @@
   "remove_member",
   "leave_group",
   "transfer_ownership",
+  "delete_group",
+  "group_has_unpaid_shares",
   "replace_group_invite",
   "set_group_photo",
   "birthday_reminders_on",

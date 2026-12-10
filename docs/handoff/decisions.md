@@ -2,6 +2,10 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Delete group (Caleb, Dec 10, `docs/sprints/sprint-17-delete-group.md`):
+
+- **An owner can delete their group** from Group settings, with members still in, but not while any cost in it has an unpaid share: the row says "Settle up first." It takes Leave group's row and sheet, as no board draws it. Nobody is pushed.
+
 From Sprint 17 (Caleb, Dec 9, and decisions 3 to 18 in `docs/sprints/sprint-17.md`):
 
 - **A guest on the web is known by a private guest token** kept in the browser; only its hash is stored. The tables are `event_guests` and `event_links`.
