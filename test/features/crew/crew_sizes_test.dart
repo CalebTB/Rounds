@@ -230,20 +230,9 @@ void main() {
         double lineOf(int offset) =>
             code.getOffsetForCaret(TextPosition(offset: offset), Rect.zero).dy;
         expect(lineOf(5), lineOf(0), reason: 'the code never breaks');
-        for (final copy in [0, 1]) {
-          await expectReachable(
-            tester,
-            onInvite(find.byType(CopyButton)).at(copy),
-            whole: true,
-          );
-        }
         await expectReachable(
           tester,
-          onInvite(find.text(strings.crewInviteLinkLabel)),
-        );
-        await expectReachable(
-          tester,
-          onInvite(find.text('…/join/K7Q2XM')),
+          onInvite(find.byType(CopyButton)),
           whole: true,
         );
         await expectReachable(
@@ -254,11 +243,6 @@ void main() {
         await expectReachable(
           tester,
           onInvite(find.text(strings.crewInviteLinkQrHint)),
-        );
-        await expectReachable(
-          tester,
-          button(strings.crewInviteLinkTextIt, on: InviteScreen),
-          whole: true,
         );
         await expectReachable(
           tester,

@@ -1176,39 +1176,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t open the share sheet. Copy the code instead.';
 
   @override
-  String get crewInviteLinkLabel => 'Link';
-
-  @override
-  String crewInviteLinkShown(String segment, String code) {
-    return '…/$segment/$code';
-  }
-
-  @override
-  String get crewInviteLinkCopyLabel => 'Copy the link';
-
-  @override
   String crewInviteLinkQrLabel(String groupName) {
     return 'QR code to join $groupName';
   }
 
   @override
   String get crewInviteLinkQrHint => 'Scan with a phone camera';
-
-  @override
-  String get crewInviteLinkTextIt => 'Text it';
-
-  @override
-  String crewInviteLinkTextMessage(
-    String groupName,
-    String appName,
-    String link,
-  ) {
-    return 'Join $groupName on $appName: $link';
-  }
-
-  @override
-  String get crewInviteLinkTextFailed =>
-      'Couldn’t open Messages. Copy the link instead.';
 
   @override
   String get homeNewYourGroup => 'Your group';

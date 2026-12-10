@@ -103,6 +103,8 @@ The spec's data model has the new tables and fields (Caleb's edit, Dec 9).
 16. **No Do it again for a one-off's guests,** who may have no group.
 17. **Mute applies to pushes, not to the audience,** so a muted guest is still in the draw, the reminders and the chat.
 18. **Words the boards don't give** (web): "This link has ended", "This link doesn't work", "This one's over", "Too many tries", and the others in the guest function's README. App: the share message, the Leave confirm, and "Couldn't open sharing. Your link is on the Guests tab."
+19. **Invite to group loses its Link row and Text it** (Caleb, Dec 9, asked while reviewing this sprint). The code with Copy, the QR and Share are enough, so Share stands alone, plum and full width, as before Sprint 13. Share's message still carries the link and the code, and the QR is still drawn from the link. Messages failing to open no longer needs its toast. `MvpCrewInvite` still draws both.
+20. **The web invite page read every new code as expired.** Codes have been eight characters since Sprint 16, but `web/join/index.html` still took six only, so every link from the QR, Share or the Link row showed "This invite has expired". It now takes six or eight, as the app does. Pages serves `main`, so the fix reaches roundsapp.net only with a release or a hotfix.
 
 ## Names added or changed
 

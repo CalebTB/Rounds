@@ -10,6 +10,7 @@ From Sprint 17 (Caleb, Dec 9, and decisions 3 to 18 in `docs/sprints/sprint-17.m
 - **Web guests can claim from the bring list,** and nobody can answer after an event ends.
 - **Settling money works per event** for one-offs and for guests on a group event.
 - **Make it a round** moves the one-off into the new group, and its guests get no Do it again.
+- **Invite to group has no Link row and no Text it** (Caleb, Dec 9): the code with Copy, the QR, and Share alone, plum and full width.
 
 From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
 

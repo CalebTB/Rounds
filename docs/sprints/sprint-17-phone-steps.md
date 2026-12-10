@@ -84,3 +84,8 @@ Only the database can prove this, and `one_off_guests_access_test.sql` does. On 
 
 **10. Secret Santa's question.**
 Done in Sprint 16.6's steps. Before this sprint ends, run its steps again on Holiday swap: tap Going, expect "Join Secret Santa too?" on one line on the smallest phone, I'm in adds you and Not this year doesn't.
+
+**11. Invite to group, without the Link row and Text it (decision 19).**
+1. As Sam, open Crew, Invite to group. Expect the QR, the Code row with Copy, and one plum Share button across the width. No Link row, no Text it.
+2. Tap Share and send it to yourself. Open the link in Safari on a phone without the app. Expect the invite page with the eight-character code, not "This invite has expired" (decision 20; this needs `web/` served from this branch, `web/README.md`).
+3. At the largest text size on the smallest phone, expect Share's label to wrap rather than cut off.

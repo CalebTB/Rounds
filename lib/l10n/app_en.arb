@@ -1840,28 +1840,6 @@
   "@inviteShareFailed": {
     "description": "Invite to group: the problem toast when the share sheet won't open."
   },
-  "crewInviteLinkLabel": "Link",
-  "@crewInviteLinkLabel": {
-    "description": "Invite to group: the Link row's word, under the Code row (MvpCrewInvite; Sprint 13)."
-  },
-  "crewInviteLinkShown": "…/{segment}/{code}",
-  "@crewInviteLinkShown": {
-    "description": "Invite to group: the end of the invite link as the Link row shows it (MvpCrewInvite draws \"…/join/7Q2X\"). Copy copies the whole link.",
-    "placeholders": {
-      "segment": {
-        "type": "String",
-        "example": "join"
-      },
-      "code": {
-        "type": "String",
-        "example": "K7Q2XM"
-      }
-    }
-  },
-  "crewInviteLinkCopyLabel": "Copy the link",
-  "@crewInviteLinkCopyLabel": {
-    "description": "Invite to group: what a screen reader hears for the Link row's Copy."
-  },
   "crewInviteLinkQrLabel": "QR code to join {groupName}",
   "@crewInviteLinkQrLabel": {
     "description": "Invite to group: what a screen reader hears for the QR (MvpCrewInvite's aria-label).",
@@ -1875,32 +1853,6 @@
   "crewInviteLinkQrHint": "Scan with a phone camera",
   "@crewInviteLinkQrHint": {
     "description": "Invite to group: the line under the QR (MvpCrewInvite)."
-  },
-  "crewInviteLinkTextIt": "Text it",
-  "@crewInviteLinkTextIt": {
-    "description": "Invite to group: the plum button that opens the phone's Messages with the link typed (MvpCrewInvite)."
-  },
-  "crewInviteLinkTextMessage": "Join {groupName} on {appName}: {link}",
-  "@crewInviteLinkTextMessage": {
-    "description": "Invite to group: the message Text it types in Messages. The app name comes from the app config.",
-    "placeholders": {
-      "groupName": {
-        "type": "String",
-        "example": "The Usuals"
-      },
-      "appName": {
-        "type": "String",
-        "example": "the app's name"
-      },
-      "link": {
-        "type": "String",
-        "example": "rounds://join/K7Q2XM"
-      }
-    }
-  },
-  "crewInviteLinkTextFailed": "Couldn’t open Messages. Copy the link instead.",
-  "@crewInviteLinkTextFailed": {
-    "description": "Invite to group: the problem toast when Messages won't open for Text it."
   },
   "homeNewYourGroup": "Your group",
   "@homeNewYourGroup": {

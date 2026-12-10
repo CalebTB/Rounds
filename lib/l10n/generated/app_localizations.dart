@@ -1886,24 +1886,6 @@ abstract class AppLocalizations {
   /// **'Couldn’t open the share sheet. Copy the code instead.'**
   String get inviteShareFailed;
 
-  /// Invite to group: the Link row's word, under the Code row (MvpCrewInvite; Sprint 13).
-  ///
-  /// In en, this message translates to:
-  /// **'Link'**
-  String get crewInviteLinkLabel;
-
-  /// Invite to group: the end of the invite link as the Link row shows it (MvpCrewInvite draws "…/join/7Q2X"). Copy copies the whole link.
-  ///
-  /// In en, this message translates to:
-  /// **'…/{segment}/{code}'**
-  String crewInviteLinkShown(String segment, String code);
-
-  /// Invite to group: what a screen reader hears for the Link row's Copy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy the link'**
-  String get crewInviteLinkCopyLabel;
-
   /// Invite to group: what a screen reader hears for the QR (MvpCrewInvite's aria-label).
   ///
   /// In en, this message translates to:
@@ -1915,28 +1897,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan with a phone camera'**
   String get crewInviteLinkQrHint;
-
-  /// Invite to group: the plum button that opens the phone's Messages with the link typed (MvpCrewInvite).
-  ///
-  /// In en, this message translates to:
-  /// **'Text it'**
-  String get crewInviteLinkTextIt;
-
-  /// Invite to group: the message Text it types in Messages. The app name comes from the app config.
-  ///
-  /// In en, this message translates to:
-  /// **'Join {groupName} on {appName}: {link}'**
-  String crewInviteLinkTextMessage(
-    String groupName,
-    String appName,
-    String link,
-  );
-
-  /// Invite to group: the problem toast when Messages won't open for Text it.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t open Messages. Copy the link instead.'**
-  String get crewInviteLinkTextFailed;
 
   /// Home, new group: the overline on the group card. Shown in upper case.
   ///

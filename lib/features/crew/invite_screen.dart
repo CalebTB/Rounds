@@ -10,9 +10,9 @@ import 'crew_providers.dart';
 import 'invite_body.dart';
 import 'invite_new_code.dart';
 
-/// Invite to group (MvpCrewInvite, MvpCrewInviteNew): the QR, the code and
-/// the link with Copy, Text it, Share, and Make a new link, which shows the
-/// new QR, code and link here. Pushed inside the tab it was opened from,
+/// Invite to group (MvpCrewInvite, MvpCrewInviteNew): the QR, the code with
+/// Copy, Text it, Share, and Make a new link, which shows the new QR and
+/// code here. No Link row (Caleb, Dec 9). Pushed inside the tab it was opened from,
 /// keeping the tab bar, with back to that tab: Crew's Invite in Crew
 /// (decision 1), Home's Invite buttons in Home (Caleb, Dec 5).
 ///

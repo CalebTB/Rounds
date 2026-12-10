@@ -1,7 +1,8 @@
 // Invite to group (MvpCrewInvite, decisions 1 to 3): the code with Copy,
 // Share through the share interface with the approved message, the real end
-// date, and the code asked for fresh each time the screen opens. The QR,
-// the Link row and Text it (Sprint 13) are in invite_link_test.dart.
+// date, and the code asked for fresh each time the screen opens. The QR
+// (Sprint 13) is in invite_link_test.dart; there is no Link row and no
+// Text it (Caleb, Dec 9).
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +32,7 @@ Finder onInvite(Finder finder) =>
 
 Finder shareButton() => button(strings.inviteShare, on: InviteScreen);
 
-/// The Code row's Copy, not the Link row's.
+/// The Code row's Copy, the only one.
 Finder codeCopy() => find.descendant(
   of: find.byType(InviteCodeRow),
   matching: find.byType(CopyButton),
@@ -58,42 +59,35 @@ void main() {
       expect(onInvite(find.text('K7Q2XM')), findsOneWidget);
       expect(onInvite(codeCopy()), findsOneWidget);
       final share = tester.widget<AppButton>(shareButton());
-      // In `fill` beside the plum Text it, from Sprint 13.
-      expect(share.tone, AppButtonTone.secondary);
+      // Alone and plum: no Text it beside it (Caleb, Dec 9).
+      expect(share.tone, AppButtonTone.primary);
       expect(share.size, AppButtonSize.large);
       expect(share.icon, AppIcons.share);
       // Seven days from Sat, Nov 28, in the phone's language (decision 3).
       expect(onInvite(find.text('Works until Sat, Dec 5.')), findsOneWidget);
     });
 
-    testWidgets('one group of two rows, Code and Link, each with Copy; two '
-        'buttons, Text it and Share', (tester) async {
+    testWidgets('one group with the Code row and its Copy, and no Link row; '
+        'one button, Share', (tester) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(sam));
       await openInvite(tester);
 
       // Make a new link is a quiet link (invite_new_code_test.dart).
       expect(onInvite(find.byType(AppListGroup)), findsOneWidget);
-      expect(onInvite(find.byType(CopyButton)), findsNWidgets(2));
-      expect(onInvite(find.byType(AppButton)), findsNWidgets(2));
+      expect(onInvite(find.byType(CopyButton)), findsOneWidget);
+      expect(onInvite(find.byType(AppButton)), findsOneWidget);
     });
 
-    testWidgets('Text it and Share sit side by side, half the width each', (
+    testWidgets('Share takes the full width, as tall as a large button', (
       tester,
     ) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(sam));
       await openInvite(tester);
 
-      final text = tester.getRect(
-        button(strings.crewInviteLinkTextIt, on: InviteScreen),
-      );
       final share = tester.getRect(shareButton());
       final row = tester.getRect(onInvite(find.byType(AppListGroup)));
-      expect(text.left, row.left);
+      expect(share.left, row.left);
       expect(share.right, row.right);
-      expect(share.left - text.right, AppSpacing.space2);
-      expect(text.width, share.width);
-      expect(text.top, share.top);
-      expect(text.height, share.height);
       expect(share.height, greaterThanOrEqualTo(AppSizes.buttonLg));
     });
 
@@ -220,9 +214,9 @@ void main() {
       await openInvite(tester, settle: false);
       await tester.pump();
 
-      // The code's line and the link's.
+      // The code's line; no Link row (Caleb, Dec 9).
       final skeleton = onInvite(find.byType(SkeletonText));
-      expect(skeleton, findsNWidgets(2));
+      expect(skeleton, findsOneWidget);
       expect(shown(tester, skeleton.first), isFalse, reason: 'quiet at first');
       expect(onInvite(find.text(strings.inviteCodeLabel)), findsOneWidget);
       expect(tester.widget<AppButton>(shareButton()).onPressed, isNull);
