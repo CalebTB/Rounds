@@ -87,3 +87,15 @@ Deno.test("an error names the table and status, never the filter or key", async 
   const error = await assertRejects(() => new PostgrestStore(URL_, JWT_KEY, fetcher).devices(["u1"]));
   assertEquals((error as Error).message, "send-push: GET device_tokens answered 500");
 });
+
+Deno.test("guest reach is asked of the SQL, and one-offs are left out of the event groups (Sprint 17)", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, []), () => jsonResponse(200, [])]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  await store.guestReach(["e1", "e1", "e2"]);
+  assertEquals(calls[0].url, "http://127.0.0.1:54321/rest/v1/rpc/event_guest_reach");
+  assertEquals(calls[0].init?.method, "POST");
+  assertEquals(JSON.parse(String(calls[0].init?.body)), { event_ids: ["e1", "e2"] });
+  await store.eventGroups(["e1"]);
+  assertEquals(calls[1].url, 'http://127.0.0.1:54321/rest/v1/events?select=id,group_id&group_id=not.is.null&id=in.("e1")');
+  assertEquals((await store.guestReach([])).length, 0);
+});

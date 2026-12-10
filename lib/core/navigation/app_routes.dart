@@ -10,6 +10,41 @@ abstract final class AppRoutes {
   /// The Money tab (MvpMoney, Sprint 10).
   static const money = '/money';
 
+  /// Inside a one-off (Sprint 17): its own four tabs, Event, Guests, Money
+  /// and Settings, under this root, shown while one is picked in the group
+  /// selector (`currentOneOffIdProvider`). The one-off isn't in the path:
+  /// it is the one picked.
+  static const oneOff = '/one-off';
+
+  /// A one-off's Event tab: its event page (V2OneOffInside).
+  static const oneOffEvent = '$oneOff/event';
+
+  /// A one-off's Guests tab (V2OneOffGuests).
+  static const oneOffGuests = '$oneOff/guests';
+
+  /// A one-off's Money tab (V2OneOffMoney).
+  static const oneOffMoney = '$oneOff/money';
+
+  /// A one-off's Settings tab (V2OneOffSettings).
+  static const oneOffSettings = '$oneOff/settings';
+
+  /// Notifications pushed by the bell inside a one-off, over its Event
+  /// tab.
+  static const oneOffNotifications = '$oneOffEvent/$notificationsSegment';
+
+  /// Whether [location] is inside a one-off's tabs.
+  static bool isOneOff(String location) =>
+      location == oneOff || location.startsWith('$oneOff/');
+
+  /// Whether [location] is inside a group's tabs: Home, Events, Crew or
+  /// Money, or a page pushed in one.
+  static bool isGroupTabs(String location) => [
+    home,
+    events,
+    crew,
+    money,
+  ].any((root) => location == root || location.startsWith('$root/'));
+
   /// Welcome (MvpWelcome): where a signed-out person lands. Every place
   /// before sign-in is under it, so the back arrow and the back swipe
   /// return to it.
@@ -75,6 +110,23 @@ abstract final class AppRoutes {
   /// bottom of the group selector, with a way back. You land in the new
   /// group.
   static const groupAdd = '/group-add';
+
+  /// Make it a round's New group (V2RoundGroup, Sprint 17), risen over a
+  /// finished one-off's tabs from its sheet, for the one-off with
+  /// [eventId]. Start the group lands in the new group.
+  static String makeRound(String eventId) => '$makeRoundRoot/$eventId';
+
+  /// The part of [makeRound] before the event's id.
+  static const makeRoundRoot = '/round';
+
+  /// [makeRound]'s path, for the router.
+  static const makeRoundPattern = '$makeRoundRoot/:$eventIdParameter';
+
+  /// Where a guest link opened in the app with its guest token is used
+  /// (Sprint 17): the claim, then "You're in" (V2GuestApp). The setup gate
+  /// sends a signed-in person here while a claim waits
+  /// (`PendingGuestClaim`).
+  static const guestClaiming = '/guest-claiming';
 
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1), with back to Crew.

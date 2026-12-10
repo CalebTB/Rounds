@@ -10,6 +10,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../crew/crew_providers.dart';
+import '../../one_offs/one_off_crew.dart';
 import '../../nudge/nudge_kind.dart';
 import '../../nudge/nudge_providers.dart';
 import '../data/santa_failure.dart';
@@ -112,7 +113,15 @@ class _SantaHostSetupState extends ConsumerState<SantaHostSetup> {
   Widget build(BuildContext context) {
     final detail = widget.detail;
     final strings = AppLocalizations.of(context);
-    final crew = ref.watch(crewGroupProvider(detail.groupId)).value;
+    final groupId = detail.groupId;
+    // On a one-off, its people with accounts (Sprint 17).
+    final crew = ref
+        .watch(
+          groupId == null
+              ? oneOffAccountsCrewProvider(_eventId)
+              : crewGroupProvider(groupId),
+        )
+        .value;
     final limits = ref.watch(santaLimitsProvider).value;
     final work = ref.watch(santaControllerProvider(_eventId));
     // Kept alive for the screen while the ring plays.

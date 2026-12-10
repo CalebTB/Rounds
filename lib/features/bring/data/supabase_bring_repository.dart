@@ -44,7 +44,7 @@ class SupabaseBringRepository implements BringRepository {
       final event = events.single;
       return BringList.sorted(
         eventId: eventId,
-        groupId: event['group_id'] as String,
+        groupId: event['group_id'] as String?,
         hostId: event['creator_id'] as String,
         personId: personId,
         slots: slots.map(_slotFrom),

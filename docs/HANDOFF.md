@@ -4,12 +4,14 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 
 ## Where things stand
 
-- **Sprint 16.7 · Clean-up is built** (Dec 9). Caleb chose it before Sprint 17, after 1.5.0 went to App Review. Its entry is `docs/sprints/sprint-16.7-entry-draft.md`, its note `docs/sprints/sprint-16.7.md`, its phone steps `docs/sprints/sprint-16.7-phone-steps.md`. One branch, `claude/project-thread-svbq8o`, with a pull request into `dev`. It has:
-  - one migration, `20261209080523_clean_up.sql`, with 16.5's lint warnings gone, a Secret Santa shuffle no seed reaches (review S-06), and the 14.5 access nits;
-  - the circle name's 40-character limit, Do it again on a circle's event, the Crew skeleton's circles, the host's Secret Santa chip at the largest text, and 6-hour photo links made again on coming back (review S-04);
-  - obfuscated release builds (S-07), and CI running the Edge Function tests and the seven cases;
-  - PRs 40 and 41 closed unmerged (Caleb: CI no longer goes the Mac mini way).
-  - `NSContactsUsageDescription` stays, against the entry's default (decision 1).
+- **Sprint 17 · One-off events and guests is built** (Dec 9). Its note is `docs/sprints/sprint-17.md`, its phone steps `docs/sprints/sprint-17-phone-steps.md`. One branch, `claude/project-thread-g2yye5`, with a pull request into `dev`. It has:
+  - two migrations, `20261209150829_one_off_events_and_guests.sql` and `20261209161226_one_off_reads.sql`: `event_guests`, `event_links`, one-offs (`events.group_id` optional), the one event-level access check read once per query (review P-04), money scoped to one event, and the guest's web functions with per-address limits;
+  - the `guest` Edge Function and the guest page at `web/e/` (Turnstile on answers, a private guest token in the browser);
+  - Who's it for, one-offs in the selector with Event, Guests, Money and Settings tabs, the host's link and removing a guest, a group event with guests, Over and Make it a round (Motion 28), and You're in from `rounds://e/<CODE>?g=<token>`;
+  - the access audit's two must-fixes and the design check's should-fixes, fixed;
+  - the spec's data model with the new tables (Caleb's edit, Dec 9).
+  - Caleb's calls on Dec 9: guests are known by a private token, not anonymous sign-in; the tables are `event_guests` and `event_links`; no cost share on the guest page before Sprint 21; the guest pages go live with v2.
+- **Sprint 16.7 · Clean-up** was merged into `dev` (PR 64, Dec 9). It waits on Caleb's phone steps (`docs/sprints/sprint-16.7-phone-steps.md`) and his answer on the contacts line.
 - **The plan changed on Dec 7 (Caleb): version 1.5.0 is the first build friends get.**
   - **What it carries:** version 1, Sprint 16's groups, circles (pulled forward from Sprint 24, without carpools), and the Secret Santa question.
   - **The sprints that make it:** 16.5 · Circles and 16.6 · Ready for 1.5. After that, v2 carries on from Sprint 17 in its old order, and Sprint 24 keeps only carpools.
@@ -47,12 +49,11 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
   - **CAPTCHA** (Turnstile) has been on live since Dec 6.
 - **CI** (GitHub Actions) is running again. Subagents run only the tests for what they touch, and the full suite runs on the pull request.
 - **The boards moved to four tabs** (PR 53, merged into `dev` Dec 8, and into this branch): every v2 board, its dark twin and the motions with a tab bar show Home, Events, Crew and Money, with the profile circle in the top bar. The Crew tab's birthdays are now compact tiles in version 1 and v2; Caleb asked for them in 1.5, and they are built on PR 51 (Sprint 16.6's decision 17).
-- **Last sprint note:** `docs/sprints/sprint-16.7.md`. The one before is `docs/sprints/sprint-16.6.md`.
+- **Last sprint note:** `docs/sprints/sprint-17.md`. The one before is `docs/sprints/sprint-16.7.md`.
 
 ## Next three tasks
 
-1. **Sprint 16.7's pull request and phone steps** (Caleb): review and merge it into `dev`, then `docs/sprints/sprint-16.7-phone-steps.md`, with 16.6's below.
-1. **Sprint 16.6's phone steps** (Caleb). PR 51 (the app), PR 52 (the release prep) and PR 62 (the removal script) were merged into `dev` on Dec 9. Steps 1 to 4, 6, 7 and 8 of `docs/sprints/sprint-16.6-phone-steps.md` use the local stack; step 5, the push icon, starts by deleting the old Flutter-icon Rounds app.
+1. **Sprint 17's pull request and phone steps** (Caleb): review and merge it into `dev`, then `docs/sprints/sprint-17-phone-steps.md`, with 16.6's and 16.7's (`docs/sprints/sprint-16.7-phone-steps.md`, `docs/sprints/sprint-16.6-phone-steps.md`). The guest page needs the `guest` function served locally (`web/README.md`). Before v2 ships, the live Turnstile site key goes in `web/e/index.html` and `TURNSTILE_SECRET_KEY` in the function's secrets.
 2. **Release 1.5.0 to TestFlight, then to App Review** (Caleb, Dec 9: friends test it on TestFlight, then the official build is resubmitted). In this order:
    1. Done, Dec 9: `/ship-check` and `/rls-audit` on `dev`.
    2. Done, Dec 9: "Release v1.5.0" (PR 61) from `dev` into `main`, merged with a merge commit. GitHub tagged `v1.5.0` on `127a554`; Supabase's check passed, and live lists all 19 migrations through `circles`.
@@ -63,7 +64,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
    7. Submitted, Dec 9 (Caleb): iOS 1.5.0 to App Review and build 1.5.0 (1) to TestFlight's Beta App Review for the Friends group, both "Waiting for Review". The App Review notes were rewritten for 1.5 (groups, circles, Mute this group; "one group per account" gone). There is no "What's New" on a first version.
    8. Next: when TestFlight's review passes, friends get 1.5.0 (1) through the same public link. When App Review approves, Caleb presses Release (the version is set to release manually). A bug friends find before then means build 1.5.0 (2) and a resubmit.
    - Staging (`send-push`'s secrets on `staging-dev`, a private test-people password, `.env.staging.json`) is still wanted for later sprints' phone steps, but 1.5.0 doesn't wait on it.
-3. **Sprint 17 · One-off events and guests**, once 1.5.0 is out. It loses the Secret Santa question to 16.6. Its new event-level access check takes the review's P-04 with it (the member check once per query, not per row), as 16.7's entry says.
+3. **Sprint 18 · The website: make an event from roundsapp.net.** It builds on the guest page and the `guest` function from Sprint 17.
 
    **Held for later:** Android.
 

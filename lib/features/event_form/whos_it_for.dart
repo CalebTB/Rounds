@@ -2,9 +2,10 @@ import 'package:flutter/foundation.dart';
 
 import '../circles/circle.dart';
 
-/// What New event's Who's it for can pick (V2CircleWho, Sprint 16.5): the
-/// group, named [groupName], or one of the caller's [circles] in it, oldest
-/// first. [groupPlace] is the group's place among the person's groups,
+/// What New event's Who's it for can pick (V2CircleWho, Sprint 16.5;
+/// V2CreateWhoSheet, Sprint 17): the group, named [groupName], the group
+/// plus guests, one of the caller's [circles] in it, oldest first, or just
+/// a guest list. [groupPlace] is the group's place among the person's groups,
 /// from 0, which its square mark is tinted by, as in the group selector.
 @immutable
 class WhosItFor {
@@ -18,9 +19,9 @@ class WhosItFor {
   final int groupPlace;
   final List<Circle> circles;
 
-  /// Whether there is anything to choose: with no circles in the group,
-  /// an event is always for the group, and the row doesn't show.
-  bool get offersChoice => circles.isNotEmpty;
+  /// Whether there is anything to choose: always, since Sprint 17 offers
+  /// the group plus guests and a guest list beside the group.
+  bool get offersChoice => true;
 
   /// The circle with [id] among [circles], or null.
   Circle? circle(String? id) {
@@ -50,11 +51,20 @@ class WhosItFor {
       Object.hash(groupName, groupPlace, Object.hashAll(circles));
 }
 
-/// What the Who's it for sheet closed with: the circle tapped, or the
-/// group when [circleId] is null.
+/// Who an event outside a circle is for (Sprint 17): the group, the group
+/// plus anyone with its link, or just a guest list, a one-off with no
+/// group.
+enum WhoFor { group, groupAndGuests, guestList }
+
+/// What the Who's it for sheet closed with: the circle tapped, or, when
+/// [circleId] is null, [whoFor].
 @immutable
 class WhoPicked {
-  const WhoPicked(this.circleId);
+  const WhoPicked(this.circleId, [this.whoFor = WhoFor.group]);
+
+  /// Just a guest list, or the group plus guests.
+  const WhoPicked.whoFor(WhoFor whoFor) : this(null, whoFor);
 
   final String? circleId;
+  final WhoFor whoFor;
 }

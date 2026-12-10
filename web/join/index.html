@@ -185,7 +185,9 @@
   var APP_SCHEME_JOIN = 'rounds://join/';
   // --------------------------------------------------------------------------
 
-  var CODE_ALPHABET = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/;
+  // Eight characters from Sprint 16; six before, still good until they expire.
+  // Six alone turned every new code away as "expired" (Caleb, Dec 9).
+  var CODE_ALPHABET = /^(?:[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}|[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8})$/;
   var REQUEST_TIMEOUT_MS = 8000;
   var COPIED_SHOWN_MS = 2000;
 

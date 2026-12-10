@@ -10,6 +10,11 @@ enum AppIcons {
   tabCrewCurrent('tab_crew_filled'),
   tabMoney('tab_money_outline'),
   tabMoneyCurrent('tab_money_filled', hasGround: true),
+
+  /// A one-off's Settings tab (V2OneOffInside, V2OneOffSettings; Sprint
+  /// 17).
+  tabSettings('tab_settings_outline'),
+  tabSettingsCurrent('tab_settings_filled'),
   back('back'),
   chevronForward('chevron_forward'),
 
@@ -73,6 +78,10 @@ enum AppIcons {
   /// Invite to group's Text it, a speech bubble (MvpCrewInvite; Sprint
   /// 13).
   message('message'),
+
+  /// A one-off's mark, a ticket, in Who's it for and the group selector
+  /// (V2CreateWhoSheet, V2SelectorOpen; Sprint 17).
+  ticket('ticket'),
 
   /// Settings' Help and contact, a question in a circle (MvpSettings;
   /// Sprint 11).

@@ -2,6 +2,20 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Delete group (Caleb, Dec 10, `docs/sprints/sprint-17-delete-group.md`):
+
+- **An owner can delete their group** from Group settings, with members still in, but not while any cost in it has an unpaid share: the row says "Settle up first." It takes Leave group's row and sheet, as no board draws it. Nobody is pushed.
+
+From Sprint 17 (Caleb, Dec 9, and decisions 3 to 18 in `docs/sprints/sprint-17.md`):
+
+- **A guest on the web is known by a private guest token** kept in the browser; only its hash is stored. The tables are `event_guests` and `event_links`.
+- **No cost share on the guest page before Sprint 21,** and the guest pages go live with v2.
+- **A claimed guest on a group event** reaches that event alone, under One-offs in their selector. Pay links reach a guest only on a one-off.
+- **Web guests can claim from the bring list,** and nobody can answer after an event ends.
+- **Settling money works per event** for one-offs and for guests on a group event.
+- **Make it a round** moves the one-off into the new group, and its guests get no Do it again.
+- **Invite to group has no Link row and no Text it** (Caleb, Dec 9): the code with Copy, the QR, and Share alone, plum and full width.
+
 From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
 
 - **1.5.0 is the first release.** 1.0.0 is folded into it, and Sprints 16.5 and 16.6 come before Sprint 17.

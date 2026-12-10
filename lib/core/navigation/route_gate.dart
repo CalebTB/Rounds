@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/invite/pending_invite.dart';
+import '../../features/one_offs/claim/pending_guest_claim.dart';
 import '../auth/session_lapse.dart';
 import '../launch/launch_check.dart';
 import '../launch/launch_check_notifier.dart';
@@ -29,6 +30,8 @@ class RouteGate {
     this.notify = NotifyAsk.settled,
     this.pendingInvite,
     this.launch = LaunchCheck.clear,
+    this.oneOffId,
+    this.claimPending = false,
   });
 
   final SessionState session;
@@ -41,6 +44,14 @@ class RouteGate {
 
   /// Where the launch's checks stand: read before sign-in.
   final LaunchCheck launch;
+
+  /// The one-off the person is inside, or null in a group (Sprint 17):
+  /// which tabs show.
+  final String? oneOffId;
+
+  /// Whether a guest link opened in the app waits to be claimed (Sprint
+  /// 17): the setup gate sends the person to claim it.
+  final bool claimPending;
 
   /// Whether the person is past every setup place, Allow notifications
   /// included, so the tabs and what opens in them can be reached: where a
@@ -58,17 +69,27 @@ class RouteGate {
       other.landing == landing &&
       other.notify == notify &&
       other.pendingInvite == pendingInvite &&
-      other.launch == launch;
+      other.launch == launch &&
+      other.oneOffId == oneOffId &&
+      other.claimPending == claimPending;
 
   @override
-  int get hashCode =>
-      Object.hash(session, stage, landing, notify, pendingInvite, launch);
+  int get hashCode => Object.hash(
+    session,
+    stage,
+    landing,
+    notify,
+    pendingInvite,
+    launch,
+    oneOffId,
+    claimPending,
+  );
 
   @override
   String toString() =>
       'RouteGate(${session.name}, ${stage.name}, landing: $landing, '
       'notify: ${notify.name}, pendingInvite: $pendingInvite, '
-      'launch: ${launch.name})';
+      'launch: ${launch.name}, oneOff: $oneOffId, claim: $claimPending)';
 }
 
 /// Allow notifications is looked up as soon as someone is signed in, so it
@@ -84,5 +105,7 @@ final routeGateProvider = Provider<RouteGate>((ref) {
         : ref.watch(notifyAskProvider),
     pendingInvite: ref.watch(pendingInviteProvider),
     launch: ref.watch(launchCheckProvider),
+    oneOffId: ref.watch(currentOneOffIdProvider),
+    claimPending: ref.watch(pendingGuestClaimProvider) != null,
   );
 });

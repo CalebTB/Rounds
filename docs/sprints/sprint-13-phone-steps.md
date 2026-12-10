@@ -14,13 +14,13 @@ Sprint 13 adds one migration, `20261204215400_finish_getting_in.sql` (`invite_pr
 6. A real Apple ID for step 5, and an email address you can open on the phone.
 
 **1. A link tapped in Messages opens Join for that group on a phone with the app, and the web page on a phone without it.**
-1. As Sam, open Crew, Invite to group. Tap Text it. Expect Messages to open with the message and the link typed in and no one chosen. Send it to the second iPhone's number.
+1. As Sam, open Crew, Invite to group. Tap Share and pick Messages. Expect the message with the link and the code typed in. Send it to the second iPhone's number. (Text it was taken out in Sprint 17, decision 19.)
 2. On the second iPhone (app installed, signed out), tap the link in Messages. Expect the app to open on "Sam invited you to The Usuals" with Join, not the web page and not Welcome.
 3. On an iPhone without the app, tap the same link. Expect the web page with the code and the iPhone button, and nothing broken.
 4. Tap Share on Invite to group and send the link to Notes. Expect the link and the code in the message, and the link to be tappable.
 
 **2. An expired or replaced link says so.**
-1. As Sam, tap Make a new link on Invite to group and confirm. Expect a new QR, code and link together.
+1. As Sam, tap Make a new link on Invite to group and confirm. Expect a new QR and code together.
 2. On the second iPhone, tap the old link in Messages. Expect "This invite has expired", Sam's name in the line, and no Join.
 3. Tap the new link. Expect Join for The Usuals.
 

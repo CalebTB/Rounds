@@ -97,12 +97,14 @@ class TwoGroupsMoney {
 Finder _onHome(Finder finder) =>
     find.descendant(of: find.byType(HomeBalances), matching: finder);
 
-/// A container with [money] and [groupId] selected, for the controllers.
+/// A container with [money] and [groupId] selected, for the controllers:
+/// in no one-off (Sprint 17), so money is the group's.
 ProviderContainer _containerIn(FakeMoneyRepository money, String groupId) {
   final container = ProviderContainer(
     overrides: [
       moneyRepositoryProvider.overrideWithValue(money),
       currentGroupIdProvider.overrideWithValue(groupId),
+      currentOneOffIdProvider.overrideWithValue(null),
     ],
   );
   addTearDown(container.dispose);

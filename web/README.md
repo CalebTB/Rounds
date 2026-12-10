@@ -18,7 +18,7 @@ The calendar feed is `<domain>/ics/<token>.ics` once `WEB_BASE` is set. `web/_re
 | File | Served at | What it is |
 | --- | --- | --- |
 | `join/index.html` | `<domain>/join/<CODE>` | The web invite page, for a phone without the app. One page for every code: the host rewrites `/join/*` to it |
-| `.well-known/apple-app-site-association` | `<domain>/.well-known/apple-app-site-association` | Lets the iPhone app open `/join/*` and `/auth` links |
+| `.well-known/apple-app-site-association` | `<domain>/.well-known/apple-app-site-association` | Lets the iPhone app open `/join/*`, `/e/*` and `/auth` links |
 
 To try the invite page without a host, open `web/join/index.html?code=ABCDEF` in a browser. With no code in the path it reads `?code=`. Until `SUPABASE_URL` is filled in it shows the generic page with the code and doesn't call Supabase.
 
@@ -26,6 +26,26 @@ To try the invite page without a host, open `web/join/index.html?code=ABCDEF` in
 
 - `join/index.html`, the constants at the top of the script: `SUPABASE_URL` (`https://<ref>.supabase.co`), `SUPABASE_PUBLISHABLE_KEY` (the project's publishable key, `sb_publishable_…`; it is meant to be public, but never put the secret or service key here), and `APP_STORE_URL`.
 - `.well-known/apple-app-site-association`: filled in with the Team ID `8BMWV7FR7N` (Dec 4).
+
+## Sprint 17: the guest page
+
+| File | Served at | What it is |
+| --- | --- | --- |
+| `e/index.html` | `<domain>/e/<CODE>` | An event's link, for someone without an account. One page for every code: the host rewrites `/e/*` to it (`_redirects`), so its styles and script are in the file |
+
+Built from the boards `V2GuestWebRsvp`, `V2GuestWebEvent` and their Wide twins. Before answering, a guest sees the event, how many are going and the form: a name, Going, Maybe or Can't go, and Bringing anyone while going. After answering, who's coming, the bring list (Claim, and Undo on their own thing), their answer with Change, "The chat is in the app" with Get Rounds for iPhone and, on a phone, Open in Rounds (`rounds://e/<CODE>?g=<token>`), and "Not <name>? Answer as someone else". It shows no cost share yet (Sprint 21) and nothing else from the group. Dates and times are in the event's time zone, with the zone's short name when the browser is in another one.
+
+- **The server** is the `guest` Edge Function (`supabase/functions/guest/README.md`). The page never talks to the database itself.
+- **The guest token** the function hands back on the first answer is kept in localStorage under `rounds.guest.<CODE>`. "Answer as someone else" forgets it, and so does the page when the token no longer names a guest (the host removed them).
+- **Turnstile** checks each answer, with the widget in interaction-only mode: it shows only when Cloudflare wants a tick.
+- **States:** loading (the page's shape, after 300ms), the form, answered, a cancelled event, an event that's over (no form, and no Change: "This one's over"), a link that has ended or doesn't work, couldn't load (with Try again, also after 10 seconds), and too many tries. A bring-list claim the server answers with guest_not_found (the host removed the answer, or the link changed) forgets the token and reloads.
+
+To try it without a host, serve `web/` (`cd web && python3 -m http.server 8000`) and open `http://localhost:8000/e/?code=<CODE>`. Over plain http the page calls the local stack's functions at port 54321 of the same host and uses Cloudflare's always-pass test site key, `1x00000000000000000000AA`, which pairs with the test secret in `supabase/functions/.env.example`. Serve the `guest` function as its README says.
+
+### Fill in before hosting
+
+- `e/index.html`, the constants at the top of the script: `SUPABASE_URL` (filled in), `TURNSTILE_SITE_KEY` (the widget's site key, public; the widget's list needs `roundsapp.net`) and `APP_STORE_URL` (until then Get Rounds for iPhone is hidden).
+- The function's secrets, `TURNSTILE_SECRET_KEY` and `WEB_BASE`.
 
 ### Android, on hold
 

@@ -8,6 +8,7 @@ import '../../core/clock/freshness.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/pushes/push_providers.dart';
 import '../../core/pushes/push_target.dart';
+import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'bell_motion.dart';
@@ -64,7 +65,13 @@ class _BellButtonState extends ConsumerState<BellButton>
 
   void _open() {
     setState(() => _heard = false);
-    unawaited(context.push(AppRoutes.notifications));
+    // Inside a one-off, over its Event tab (Sprint 17).
+    final inOneOff = ref.read(currentOneOffIdProvider) != null;
+    unawaited(
+      context.push(
+        inOneOff ? AppRoutes.oneOffNotifications : AppRoutes.notifications,
+      ),
+    );
   }
 
   @override

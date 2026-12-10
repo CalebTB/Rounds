@@ -14,6 +14,7 @@ import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/top_bar/top_bar_text_button.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../groups/group_summary.dart';
 import '../groups/my_groups.dart';
@@ -49,9 +50,19 @@ class YouScreen extends ConsumerWidget {
     // page doesn't wait for them: without them it reads as one group.
     final groups = ref.watch(myGroupsProvider);
     final reads = [profile, ?group, ?links];
-    final member = me == null ? null : group?.value?.member(me);
+    // With no group, only one-offs (Sprint 17), you are shown on your own.
+    final member = me == null
+        ? null
+        : group == null
+        ? CrewMember.onEvent(
+            id: me,
+            firstName: profile.value?.firstName ?? '',
+            joinOrder: 0,
+          )
+        : group.value?.member(me);
     final hasContent =
-        reads.length == 3 &&
+        me != null &&
+        links != null &&
         reads.every((read) => read.hasValue) &&
         member != null;
     void edit() => unawaited(context.push(AppRoutes.editProfile));
@@ -73,7 +84,7 @@ class YouScreen extends ConsumerWidget {
         content: (context) => YouPage(
           profile: profile.requireValue,
           me: member!,
-          group: group!.requireValue,
+          group: group?.requireValue,
           links: links!.requireValue,
           today: PhoneToday.of(
             ref.read(clockProvider),

@@ -186,6 +186,19 @@ class SupabaseCrewRepository implements CrewRepository {
   );
 
   @override
+  Future<bool> hasUnpaidShares(String groupId) => _call(
+    () => _client.rpc<bool>(
+      'group_has_unpaid_shares',
+      params: {'group_id': groupId},
+    ),
+  );
+
+  @override
+  Future<void> deleteGroup(String groupId) => _call(
+    () => _client.rpc<void>('delete_group', params: {'group_id': groupId}),
+  );
+
+  @override
   Stream<void> membershipChanges(String personId) =>
       SupabaseMembershipChanges(_client).forPerson(personId);
 

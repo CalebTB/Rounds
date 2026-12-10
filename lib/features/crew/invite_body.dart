@@ -9,22 +9,21 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'group_invite.dart';
 import 'invite_code_row.dart';
-import 'invite_link_row.dart';
 import 'invite_new_code_button.dart';
 import 'invite_code_text.dart';
 import 'invite_qr_card.dart';
 import 'invite_share_button.dart';
-import 'invite_text_button.dart';
 
 /// Invite to group's page (MvpCrewInvite, decisions 1 to 3): "Invite
 /// friends", the line naming the group, the QR drawn from the invite link
-/// (Sprint 13), the Code and Link rows with Copy, Text it and Share side by
-/// side, and the day the code stops working, on the phone's own calendar
+/// (Sprint 13), the Code row with Copy, and Share, plum and full width (no
+/// Link row and no Text it: the code, the QR and Share are enough; Caleb,
+/// Dec 9), and the day the code stops working, on the phone's own calendar
 /// (decision 3), read through the phone's zone; then, once the code is
 /// there, Make a new link under it (MvpCrewInviteNew).
 ///
-/// Before the code lands, the QR and both rows show their skeletons and
-/// Text it and Share wait; before the group's name lands, its line does.
+/// Before the code lands, the QR and the Code row show their skeletons and
+/// Share waits; before the group's name lands, its line does.
 /// A new link replaces the QR, the code and the link together, as all
 /// three come from [invite].
 class InviteBody extends ConsumerWidget {
@@ -100,7 +99,6 @@ class InviteBody extends ConsumerWidget {
                 child: AppListGroup(
                   children: [
                     InviteCodeRow(code: live?.code),
-                    InviteLinkRow(code: live?.code),
                   ],
                 ),
               ),
@@ -136,9 +134,8 @@ class InviteBody extends ConsumerWidget {
   }
 }
 
-/// Text it and Share, side by side and as tall as each other, `space-2`
-/// apart (MvpCrewInvite): each takes half the width, and its label wraps
-/// at large text sizes rather than breaking.
+/// Share, plum and the full width (Caleb, Dec 9: no Text it). Its message
+/// carries the link and the code.
 class _SendButtons extends StatelessWidget {
   const _SendButtons({required this.groupName, required this.code});
 
@@ -150,37 +147,15 @@ class _SendButtons extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final name = groupName;
     final value = code;
-    final ready = name != null && value != null;
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.space2,
-        children: [
-          Expanded(
-            child: InviteTextButton(
-              message: ready
-                  ? strings.crewInviteLinkTextMessage(
-                      name,
-                      AppConfig.appName,
-                      InviteLinks.build(value).toString(),
-                    )
-                  : null,
-            ),
-          ),
-          Expanded(
-            child: InviteShareButton(
-              message: ready
-                  ? strings.inviteShareMessage(
-                      name,
-                      AppConfig.appName,
-                      InviteLinks.build(value).toString(),
-                      InviteCodeText.shown(value),
-                    )
-                  : null,
-            ),
-          ),
-        ],
-      ),
+    return InviteShareButton(
+      message: name != null && value != null
+          ? strings.inviteShareMessage(
+              name,
+              AppConfig.appName,
+              InviteLinks.build(value).toString(),
+              InviteCodeText.shown(value),
+            )
+          : null,
     );
   }
 }

@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -416,7 +417,11 @@ void main() {
     testWidgets('paying the last thing you owe, and being paid, ends on All '
         'square (Motion 6)', (tester) async {
       final money = await pumpSam(tester);
-      await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
+      await money.markPaid(
+        jordan.id,
+        BalanceSide.youOwe,
+        MoneyScope.group(seedGroup),
+      );
       money.emitChange();
       await tester.pumpAndSettle();
       expect(balanceRow('Jordan'), findsNothing);
@@ -429,7 +434,11 @@ void main() {
       );
       expect(onMoney(find.text(strings.moneyTabSquareTitle)), findsNothing);
 
-      await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
+      await money.markPaid(
+        alex.id,
+        BalanceSide.owedToYou,
+        MoneyScope.group(seedGroup),
+      );
       money.emitChange();
       await pumpUntil(tester, onMoney(find.byType(AllSquareCard)));
       // The tick waits for the totals to roll, then pops in.

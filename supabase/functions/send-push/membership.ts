@@ -14,18 +14,26 @@
 // mutedFor: a row of a group the person muted sends no push; the bell still
 // has it. A birthday row is held back only when the person has muted every
 // group they share with the birthday person (actor_id) (Caleb, Dec 6).
+//
+// One-offs and guests (Sprint 17): a row about an event, with no group,
+// goes to someone who still reaches the event outside its group (reach,
+// from event_guest_reach: a one-off's host, a claimed guest), as
+// can_see_event says. Such a person passes the circle check, and their mute
+// is their mute on that event.
 
-import type { CircleMember, Membership } from "./store.ts";
+import type { CircleMember, GuestReach, Membership } from "./store.ts";
 import type { Notification } from "./types.ts";
 
 export function stillMember(
   row: Notification,
   eventGroups: Map<string, string>,
   memberships: Membership[],
+  reach: GuestReach[] = [],
 ): boolean {
   const mine = memberships.filter((m) => m.user_id === row.user_id);
   if (row.group_id) return mine.some((m) => m.group_id === row.group_id);
   if (row.event_id === null) return mine.length > 0;
+  if (reachOf(row, reach)) return true;
   const group = eventGroups.get(row.event_id);
   return group !== undefined && mine.some((m) => m.group_id === group);
 }
@@ -34,8 +42,10 @@ export function inEventCircle(
   row: Notification,
   eventCircles: Map<string, string>,
   circleMembers: CircleMember[],
+  reach: GuestReach[] = [],
 ): boolean {
   if (row.event_id === null) return true;
+  if (!row.group_id && reachOf(row, reach)) return true;
   const circle = eventCircles.get(row.event_id);
   if (circle === undefined) return true;
   return circleMembers.some((m) => m.circle_id === circle && m.user_id === row.user_id);
@@ -45,8 +55,11 @@ export function mutedFor(
   row: Notification,
   eventGroups: Map<string, string>,
   memberships: Membership[],
+  reach: GuestReach[] = [],
 ): boolean {
   const mine = memberships.filter((m) => m.user_id === row.user_id);
+  const guest = row.group_id ? undefined : reachOf(row, reach);
+  if (guest) return guest.muted;
   if (row.kind === "birthday" && row.actor_id) {
     const theirs = new Set(
       memberships.filter((m) => m.user_id === row.actor_id).map((m) => m.group_id),
@@ -57,4 +70,10 @@ export function mutedFor(
   const group = row.group_id ?? (row.event_id === null ? undefined : eventGroups.get(row.event_id));
   if (group === undefined) return false;
   return mine.some((m) => m.group_id === group && m.muted === true);
+}
+
+/** The person's reach of the row's event outside its group, if any. */
+function reachOf(row: Notification, reach: GuestReach[]): GuestReach | undefined {
+  if (row.event_id === null) return undefined;
+  return reach.find((r) => r.event_id === row.event_id && r.user_id === row.user_id);
 }

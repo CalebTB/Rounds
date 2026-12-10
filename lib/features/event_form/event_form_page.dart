@@ -71,6 +71,7 @@ class EventFormPage extends ConsumerStatefulWidget {
     this.whosItFor,
     this.circleId,
     this.onCircleGone,
+    this.onOneOffSaved,
     this.closeTo = AppRoutes.home,
   });
 
@@ -113,6 +114,10 @@ class EventFormPage extends ConsumerStatefulWidget {
 
   /// Create only: the circle picked was gone when it sent.
   final VoidCallback? onCircleGone;
+
+  /// Create only: just a guest list was sent, making the one-off with
+  /// [eventId] and the title given (Sprint 17). Without it, [onSaved].
+  final void Function(String eventId, String title)? onOneOffSaved;
 
   /// Where Cancel goes when the form was opened straight, with nothing
   /// under it.
@@ -203,13 +208,17 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       context,
       choices: choices,
       pickedCircleId: _form.circleId,
+      pickedWhoFor: _form.whoFor,
     );
-    if (picked != null && mounted) _form.pickCircle(picked.circleId);
+    if (picked != null && mounted) _form.pickWho(picked);
   }
 
-  /// The main button's label: "Send to" the circle picked; a plain Send
-  /// while the circle's name isn't known yet; else the screen's own.
+  /// The main button's label: "Create and share the link" for just a
+  /// guest list (V2CreateOneOff); "Send to" the circle picked; a plain
+  /// Send while the circle's name isn't known yet; else the screen's own,
+  /// "Send to" the group, for the group plus guests too.
   String _label(AppLocalizations strings) {
+    if (_form.makesOneOff) return strings.eventFormCreateAndShare;
     final circleId = _form.circleId;
     if (circleId == null) return widget.label;
     final circle = widget.whosItFor?.circle(circleId);
@@ -297,6 +306,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     final outcome = await _form.save();
     if (!mounted) return;
     switch (outcome) {
+      case EventSaved(:final eventId)
+          when _form.makesOneOff && widget.onOneOffSaved != null:
+        widget.onOneOffSaved!(eventId, _form.title.text.trim());
       case EventSaved(:final eventId):
         widget.onSaved(eventId);
       case EventNotSaved(problem: EventsProblem.notFound)
@@ -384,6 +396,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
                     builder: (context, _) => WhosItForField(
                       choices: choices,
                       circleId: _form.circleId,
+                      whoFor: _form.whoFor,
                       onTap: _openWho,
                     ),
                   ),

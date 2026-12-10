@@ -9,7 +9,8 @@ import 'manage_outcome.dart';
 /// A change that didn't get through says [failed], and its Retry [retry]s
 /// it. When the server said the screen was out of date (the caller isn't
 /// the owner now, [who] has left, the owner must transfer first) it says
-/// so, and its Retry reads the group again; the controller already has
+/// so, as it does a delete refused while the group is owed on, and its
+/// Retry reads the group again; the controller already has
 /// once. A refused name that reaches here, through a Retry, says so in
 /// Start a group's words. A change that went through, one that wasn't sent
 /// while another was on its way, and one the caller is out of the group
@@ -50,6 +51,10 @@ class ManageToasts {
       ),
       ManageOutcome.ownerMustTransfer => AppToastMessage.problem(
         strings.manageLeaveOwnerDetail,
+        onRetry: reread,
+      ),
+      ManageOutcome.unpaidShares => AppToastMessage.problem(
+        strings.manageDeleteOwedDetail,
         onRetry: reread,
       ),
       ManageOutcome.nameRefused => AppToastMessage.problem(

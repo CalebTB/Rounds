@@ -4,13 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
 import '../../core/clock/time_zone_provider.dart';
-import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../circles/circles_providers.dart';
-import '../crew/crew_providers.dart';
 import '../events/events_providers.dart';
 import '../money/expense.dart';
+import '../money/money_crew.dart';
 import '../money/money_providers.dart';
 import '../money/money_repository.dart';
 import 'close_expense_form.dart';
@@ -195,11 +194,10 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
   }
 
   void _retry() {
-    final groupId = ref.read(currentGroupIdProvider);
-    if (groupId != null) {
-      ref
-        ..invalidate(crewGroupProvider(groupId))
-        ..invalidate(groupCirclesProvider(groupId));
+    final scope = ref.read(moneyScopeProvider);
+    retryMoneyCrew(ref, scope);
+    if (scope?.groupId case final groupId?) {
+      ref.invalidate(groupCirclesProvider(groupId));
     }
     if (widget.eventId case final eventId?) {
       ref.invalidate(eventDetailProvider(eventId));
@@ -213,10 +211,10 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final me = ref.watch(currentPersonProvider)?.id;
-    final groupId = ref.watch(currentGroupIdProvider);
+    final scope = ref.watch(moneyScopeProvider);
     final load = ExpenseLoad.watch(
       ref,
-      groupId: groupId,
+      scope: scope,
       eventId: widget.eventId,
       expenseId: widget.expenseId,
     );
@@ -230,12 +228,12 @@ class _ExpenseFormScreenState extends ConsumerState<ExpenseFormScreen> {
           onCancel: () => closeExpenseForm(context),
         ),
         body: LoadView(
-          hasContent: form != null && groupId != null,
+          hasContent: form != null && scope != null,
           failed: load.failed && form == null && !_leaving,
           working: load.working,
           content: (context) => ExpenseFormPage(
             form: form!,
-            groupId: groupId!,
+            groupId: scope?.groupId,
             onSent: _sent,
             onClosed: _closed,
             onDeleted: _deleted,

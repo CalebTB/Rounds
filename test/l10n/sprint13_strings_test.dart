@@ -25,8 +25,6 @@ void main() {
         link,
         'K7Q2XM',
       ),
-      'Join The Usuals on ${AppConfig.appName}: $link': strings
-          .crewInviteLinkTextMessage('The Usuals', AppConfig.appName, link),
     };
     for (final entry in lines.entries) {
       expect(plain(entry.value), entry.key);

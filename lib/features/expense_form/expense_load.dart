@@ -3,11 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../circles/circle.dart';
 import '../circles/circles_providers.dart';
 import '../crew/crew_group.dart';
-import '../crew/crew_providers.dart';
 import '../events/event_detail.dart';
 import '../events/events_providers.dart';
 import '../money/expense.dart';
+import '../money/money_crew.dart';
 import '../money/money_providers.dart';
+import '../money/money_scope.dart';
 
 /// What Add expense opens with, as far as it is read: the group's active
 /// members, the event it was opened from, and the cost being changed.
@@ -24,26 +25,29 @@ class ExpenseLoad {
 
   /// Reads them through their repositories' providers: the crew always,
   /// [eventId]'s detail when opened from it (who is going), [expenseId]'s
-  /// cost when changing it. With no [groupId] yet it is still loading.
+  /// cost when changing it. With no [scope] yet it is still loading.
+  ///
+  /// Inside a one-off ([MoneyScope.event], Sprint 17) the crew is its
+  /// people with accounts, and there are no circles.
   ///
   /// The person's circles, and the circle of a changed cost's event, are
   /// read alongside without holding the form back: until they are, a
   /// circle's event offers those going and the payer.
   factory ExpenseLoad.watch(
     WidgetRef ref, {
-    required String? groupId,
+    required MoneyScope? scope,
     required String? eventId,
     required String? expenseId,
   }) {
+    final groupId = scope?.groupId;
+    final crewOf = moneyCrewOf(scope);
     final loads = <AsyncValue<Object?>>[
-      if (groupId != null) ref.watch(crewGroupProvider(groupId)),
+      if (crewOf != null) ref.watch(crewOf),
       if (eventId != null) ref.watch(eventDetailProvider(eventId)),
       if (expenseId != null) ref.watch(expenseProvider(expenseId)),
     ];
     return ExpenseLoad(
-      crew: groupId == null
-          ? null
-          : ref.watch(crewGroupProvider(groupId)).value,
+      crew: crewOf == null ? null : ref.watch(crewOf).value,
       circles: groupId == null
           ? null
           : ref.watch(groupCirclesProvider(groupId)).value,
@@ -61,7 +65,7 @@ class ExpenseLoad {
           ? null
           : ref.watch(expenseProvider(expenseId)).value,
       failed: loads.any((load) => load.hasError && !load.hasValue),
-      working: groupId == null || loads.any((load) => load.isLoading),
+      working: scope == null || loads.any((load) => load.isLoading),
     );
   }
 

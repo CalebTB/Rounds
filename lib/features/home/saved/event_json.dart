@@ -68,6 +68,7 @@ abstract final class EventJson {
     'address': event.address,
     'secret_santa': event.secretSanta,
     'bring_list_on': event.bringListOn,
+    'guests_on': event.guestsOn,
     'created_at': event.createdAt.toIso8601String(),
     'status': event.status.wireName,
     'cancelled_at': event.cancelledAt?.toIso8601String(),
@@ -79,8 +80,9 @@ abstract final class EventJson {
 
   static Event _eventFromJson(Map<String, dynamic> json) => Event(
     id: json['id'] as String,
-    groupId: json['group_id'] as String,
+    groupId: json['group_id'] as String?,
     circleId: json['circle_id'] as String?,
+    guestsOn: json['guests_on'] as bool? ?? false,
     creatorId: json['creator_id'] as String,
     title: json['title'] as String,
     note: json['note'] as String?,

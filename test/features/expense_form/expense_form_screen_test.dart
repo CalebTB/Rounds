@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/expense_form/expense_event_row.dart';
@@ -53,7 +54,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(formScreen, findsNothing);
       expect(find.byType(AppTabBar), findsOneWidget);
-      expect((await world.money.overview(seedGroup)).activity, isEmpty);
+      expect(
+        (await world.money.overview(MoneyScope.group(seedGroup))).activity,
+        isEmpty,
+      );
     });
   });
 

@@ -2,6 +2,13 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Sprint 17 (each is in `docs/sprints/sprint-17.md`):
+
+- **The More button on a one-off's Event tab** (decision 14): `V2OneOffInside` shows only the bell, but without More the host can't edit, cancel or add a cost. Keep it?
+- **A link with no token opens the event in the app only for its host** (decision 13). A member who taps it gets the web page in the in-app browser. Worth a server function so members land on the event?
+- **The Turnstile site key and secret** for the guest page and the `guest` function, before v2 ships.
+- **Rough edges:** a one-off can't start as a date poll (`create_poll` is group-only), and the bell's money rows stay group-scoped. Which sprint?
+
 From Sprint 16.7 (each is in `docs/sprints/sprint-16.7.md`):
 
 - **`NSContactsUsageDescription` stays** (decision 1): iPhone's add-to-calendar screen may reach Contacts for places, and iOS closes an app that does so without the line. Fine?

@@ -48,6 +48,22 @@ export function wordsKey(row: Notification): string | null {
       return "pushBalanceNudge";
     case "slot_removed":
       return "pushSlotRemoved";
+    case "guest_answered":
+      return guestKey(row.data["answer"]);
+    default:
+      return null;
+  }
+}
+
+/** A web guest's answer (Sprint 17): going, maybe or no. */
+function guestKey(answer: unknown): string | null {
+  switch (answer) {
+    case "going":
+      return "pushGuestGoing";
+    case "maybe":
+      return "pushGuestMaybe";
+    case "no":
+      return "pushGuestCantGo";
     default:
       return null;
   }

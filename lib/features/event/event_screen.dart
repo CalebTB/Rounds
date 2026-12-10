@@ -18,7 +18,6 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../chat/chat_providers.dart';
 import '../crew/crew_group.dart';
-import '../crew/crew_providers.dart';
 import '../events/event.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
@@ -33,6 +32,14 @@ import '../poll/poll_shown_again.dart';
 import '../poll/poll_view.dart';
 import '../poll/poll_vote_controller.dart';
 import '../poll/poll_words.dart';
+import '../groups/selector/group_selector.dart';
+import '../inbox/bell_button.dart';
+import '../one_offs/event_crew.dart';
+import '../one_offs/guests/link_guest_counts.dart';
+import '../one_offs/one_offs_providers.dart';
+import '../one_offs/round/make_round_sheet.dart';
+import '../one_offs/round/round_people.dart';
+import '../one_offs/web_guest_answers.dart';
 import '../santa/state/santa_providers.dart';
 import 'add_to_calendar_flow.dart';
 import 'cancel_event_flow.dart';
@@ -83,11 +90,25 @@ import 'poll_host_menu.dart';
 /// container transform, the top bar fades in and the title and details
 /// rise in, in order (`EventPage`). Content that lands late rises as soon
 /// as it lands.
+///
+/// With [asTab] it is a one-off's Event tab (Sprint 17, V2OneOffInside):
+/// the group selector and the bell in the top bar in place of back, and
+/// More beside the bell while there is one; the event's people are the
+/// one-off's (`eventCrewOf`).
 class EventScreen extends ConsumerStatefulWidget {
-  const EventScreen({super.key, required this.eventId, this.opening = false});
+  const EventScreen({
+    super.key,
+    required this.eventId,
+    this.opening = false,
+    this.asTab = false,
+  });
 
   final String eventId;
   final bool opening;
+
+  /// Whether it is a one-off's Event tab rather than a page pushed in a
+  /// tab.
+  final bool asTab;
 
   @override
   ConsumerState<EventScreen> createState() => _EventScreenState();
@@ -127,9 +148,16 @@ class _EventScreenState extends ConsumerState<EventScreen>
     final tab = EventTab.of(context);
     final eventId = widget.eventId;
     final groupId = ref.watch(currentGroupIdProvider);
+    // Inside a one-off its people are its crew (Sprint 17).
+    final oneOffId = ref.watch(currentOneOffIdProvider);
     final personId = ref.watch(currentPersonProvider)?.id;
     final detail = ref.watch(eventDetailProvider(eventId));
-    final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    final crewOf = eventCrewOf(
+      eventId: eventId,
+      groupId: groupId,
+      oneOffId: oneOffId,
+    );
+    final crew = crewOf == null ? null : ref.watch(crewOf);
     final picked = ref.watch(eventAnswerProvider(eventId));
     final votes = ref.watch(pollVotesProvider(eventId));
     final pick = ref.watch(pollPickProvider(eventId));
@@ -144,6 +172,14 @@ class _EventScreenState extends ConsumerState<EventScreen>
 
     final polling = event?.isPolling ?? false;
     final hostsPoll = polling && event!.isHostedBy(personId);
+    final more =
+        event != null && !event.isCancelled && !past && (!polling || hostsPoll)
+        ? AppIconButton(
+            icon: AppIcons.more,
+            semanticLabel: strings.eventMoreOptions,
+            onPressed: () => _openMenu(event, personId: personId),
+          )
+        : null;
     return WhileShown(
       listen: liveEventAnswersProvider(eventId),
       child: PollShownAgain(
@@ -151,27 +187,22 @@ class _EventScreenState extends ConsumerState<EventScreen>
             ? () => ref.invalidate(eventDetailProvider(eventId))
             : null,
         child: AppScreen(
-          topBar: RiseIn(
-            order: 1,
-            after: AppDurations.durationFast,
-            rises: false,
-            play: widget.opening,
-            child: AppTopBar.pushed(
-              parentTitle: tab.title(strings),
-              onBack: () => _back(tab),
-              actions: [
-                if (event != null &&
-                    !event.isCancelled &&
-                    !past &&
-                    (!polling || hostsPoll))
-                  AppIconButton(
-                    icon: AppIcons.more,
-                    semanticLabel: strings.eventMoreOptions,
-                    onPressed: () => _openMenu(event, personId: personId),
+          topBar: widget.asTab
+              ? AppTopBar.home(
+                  actions: [const BellButton(), ?more],
+                  selector: groupSelectorOf(ref),
+                )
+              : RiseIn(
+                  order: 1,
+                  after: AppDurations.durationFast,
+                  rises: false,
+                  play: widget.opening,
+                  child: AppTopBar.pushed(
+                    parentTitle: tab.title(strings),
+                    onBack: () => _back(tab),
+                    actions: [?more],
                   ),
-              ],
-            ),
-          ),
+                ),
           body: LoadView(
             hasContent:
                 detail.hasValue &&
@@ -183,13 +214,19 @@ class _EventScreenState extends ConsumerState<EventScreen>
                 ? (detailFailed && detail.isLoading) ||
                       (crewFailed && crew.isLoading)
                 : detail.isLoading || (crew?.isLoading ?? false),
-            onRefresh: () => _refresh(groupId),
+            onRefresh: () => _refresh(groupId, oneOffId),
             content: (context) {
-              final shown = detail.requireValue;
+              // Inside a one-off, its web guests are on it too.
+              final shown = oneOffId == eventId
+                  ? withWebGuestAnswers(
+                      detail.requireValue,
+                      ref.watch(eventPeopleProvider(eventId)).value ?? const [],
+                    )
+                  : detail.requireValue;
               final myAnswer = picked == null
                   ? shown.answerOf(personId)
                   : picked.response;
-              final view = EventView.of(
+              final members = EventView.of(
                 detail: shown,
                 crew: crew!.requireValue,
                 personId: personId!,
@@ -198,11 +235,35 @@ class _EventScreenState extends ConsumerState<EventScreen>
                     ? 0
                     : picked?.guests ?? shown.guestsOf(personId),
               );
+              // A group event with guests counts them too (Sprint 17).
+              final view = members.withGuestsOf == null
+                  ? members
+                  : withLinkGuestCounts(
+                      members,
+                      ref.watch(eventPeopleProvider(eventId)).value ?? const [],
+                    );
               final riseAfter = _riseAfter ??=
                   AppDurations.durationFast * (1 - _sinceOpened.value);
               if (past) {
                 return PastEventPage(
                   view: view,
+                  // A finished one-off's host makes it a round (Sprint 17).
+                  onMakeRound: oneOffId == eventId && view.hosting
+                      ? () => unawaited(
+                          openMakeRound(
+                            context,
+                            eventId: eventId,
+                            title: view.event.title,
+                            came: roundPeople(
+                              ref.read(eventPeopleProvider(eventId)).value ??
+                                  const [],
+                              personId,
+                            ).length,
+                          ),
+                        )
+                      : null,
+                  // Its guests don't repeat a one-off (Sprint 17).
+                  doItAgain: oneOffId != eventId,
                   line: strings.pastEventLine(
                     view.event,
                     zone,
@@ -248,8 +309,13 @@ class _EventScreenState extends ConsumerState<EventScreen>
               if (!detail.hasValue) {
                 ref.invalidate(eventDetailProvider(eventId));
               }
-              if (groupId != null && !(crew?.hasValue ?? false)) {
-                ref.invalidate(crewGroupProvider(groupId));
+              if (!(crew?.hasValue ?? false)) {
+                retryEventCrew(
+                  ref,
+                  eventId: eventId,
+                  groupId: groupId,
+                  oneOffId: oneOffId,
+                );
               }
             },
           ),
@@ -332,7 +398,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
   /// A pull down: the event and the group again, throwing when either
   /// fails, so the toast says so and what shows stays; and its Secret
   /// Santa, when it has one, and its Chat card.
-  Future<void> _refresh(String? groupId) async {
+  Future<void> _refresh(String? groupId, String? oneOffId) async {
     // The Secret Santa card reads its own; it loads again beside the page,
     // and keeps what it shows if that fails.
     if (ref
@@ -351,9 +417,18 @@ class _EventScreenState extends ConsumerState<EventScreen>
     if (event != null && event.isPolling) {
       ref.invalidate(nudgedRecentlyProvider((event.id, NudgeKind.poll)));
     }
+    // A group event's guests are read beside it, and keep their count.
+    if (event != null && event.guestsOn && oneOffId != widget.eventId) {
+      ref.invalidate(eventPeopleProvider(widget.eventId));
+    }
     await Future.wait([
       ref.refresh(eventDetailProvider(widget.eventId).future),
-      if (groupId != null) ref.refresh(crewGroupProvider(groupId).future),
+      ?refreshEventCrew(
+        ref,
+        eventId: widget.eventId,
+        groupId: groupId,
+        oneOffId: oneOffId,
+      ),
     ]);
   }
 
@@ -412,9 +487,15 @@ class _EventScreenState extends ConsumerState<EventScreen>
     }
     if (!event.isHostedBy(personId)) {
       final groupId = ref.read(currentGroupIdProvider);
-      final host = groupId == null
+      final oneOffId = ref.read(currentOneOffIdProvider);
+      final crewOf = eventCrewOf(
+        eventId: event.id,
+        groupId: groupId,
+        oneOffId: oneOffId,
+      );
+      final host = crewOf == null
           ? null
-          : ref.read(crewGroupProvider(groupId)).value?.member(event.creatorId);
+          : ref.read(crewOf).value?.member(event.creatorId);
       unawaited(
         showEventMemberMenu(
           context,

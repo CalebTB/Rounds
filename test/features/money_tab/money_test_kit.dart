@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/balance.dart';
@@ -26,9 +27,9 @@ class HeldMoney extends FakeMoneyRepository {
   Completer<void>? readHold;
 
   @override
-  Future<MoneyOverview> overview(String groupId) async {
+  Future<MoneyOverview> overview(MoneyScope scope) async {
     await readHold?.future;
-    return super.overview(groupId);
+    return super.overview(scope);
   }
 
   @override

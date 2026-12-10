@@ -5,6 +5,7 @@
         "appIDs": ["8BMWV7FR7N.com.calebbyers.rounds"],
         "components": [
           { "/": "/join/*", "comment": "Invite links: Join for that group" },
+          { "/": "/e/*", "comment": "Event links (Sprint 17): the guest's one-off or event in the app" },
           { "/": "/auth", "comment": "The sign-in link in the email" },
           { "/": "/auth", "?": "*", "comment": "The sign-in link with its query" }
         ]

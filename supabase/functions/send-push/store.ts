@@ -12,6 +12,15 @@ export type Membership = { user_id: string; group_id: string; muted?: boolean };
 /** One person in one circle: a circle_members row (Sprint 16.5). */
 export type CircleMember = { circle_id: string; user_id: string };
 
+/**
+ * Someone who reaches an event other than as a member of its group (Sprint
+ * 17): a one-off's host who hasn't left it, or a guest who claimed their row
+ * and hasn't left. muted: their mute on that event (events.host_muted or
+ * event_guests.muted). From the SQL function event_guest_reach, which
+ * follows can_see_event's rule.
+ */
+export type GuestReach = { event_id: string; user_id: string; muted: boolean };
+
 export interface PushStore {
   /** The ids of up to [limit] rows with no pushed_at, oldest first. */
   unpushedIds(limit: number): Promise<string[]>;
@@ -26,7 +35,7 @@ export interface PushStore {
   devices(userIds: string[]): Promise<Device[]>;
   prefs(userIds: string[]): Promise<Prefs[]>;
 
-  /** Each event's group: event id to group id. */
+  /** Each event's group: event id to group id. A one-off (no group) isn't in it. */
   eventGroups(eventIds: string[]): Promise<Map<string, string>>;
 
   /** Each of [eventIds] made for a circle: event id to circle id. Group events aren't in it. */
@@ -34,6 +43,9 @@ export interface PushStore {
 
   /** The people in [circleIds]. */
   circleMembers(circleIds: string[]): Promise<CircleMember[]>;
+
+  /** Who reaches each of [eventIds] outside its group: a one-off's host, its claimed guests. */
+  guestReach(eventIds: string[]): Promise<GuestReach[]>;
 
   /** The active memberships of [userIds], with muted. */
   memberships(userIds: string[]): Promise<Membership[]>;

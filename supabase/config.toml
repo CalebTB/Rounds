@@ -440,6 +440,13 @@ verify_jwt = false
 [functions.apple-revoke]
 verify_jwt = true
 
+# guest serves the guest page at <WEB_BASE>/e/<CODE> (Sprint 17). A guest has no account, so it
+# takes no JWT: the link code opens the event, the guest token names the guest, Turnstile checks
+# each answer and only WEB_BASE's pages may call it from a browser (see
+# supabase/functions/guest/README.md).
+[functions.guest]
+verify_jwt = false
+
 [analytics]
 # Off: the logs explorer isn't needed to build Rounds. Turn on to debug with logs.
 enabled = false
