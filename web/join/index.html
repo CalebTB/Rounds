@@ -113,8 +113,6 @@
     background: var(--fill); color: var(--text);
   }
   .btn-sm svg { flex-shrink: 0; width: 16px; height: 16px; }
-  .legal { margin: var(--space-3) 0 0; text-align: center; }
-  .legal a { color: var(--text-muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -126,6 +124,8 @@
     .btn:active { opacity: 0.7; }
   }
 </style>
+<!-- The footer every page shares (Sprint 17.6). -->
+<link rel="stylesheet" href="/css/footer.css">
 </head>
 <body>
 <main class="page">
@@ -167,9 +167,24 @@
     <a id="open-app" class="btn btn-plain callout-strong" href="#" hidden>I already have Rounds</a>
   </div>
 
-  <p class="legal caption"><a id="legal" href="/terms">Terms · Privacy</a></p>
+  <footer class="site-foot site-foot-compact">
+    <div class="site-foot-in">
+      <nav aria-label="About Rounds">
+        <ul class="site-foot-links">
+          <li><a href="/help">Help</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/child-safety">Child safety</a></li>
+          <li><a href="/delete-account">Delete your account</a></li>
+        </ul>
+      </nav>
+      <p>© 2026 Caleb Byers</p>
+      <p data-store-trademark hidden>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+  </footer>
 </main>
 
+<script src="/js/site.js"></script>
 <script>
 (function () {
   'use strict';
@@ -177,9 +192,11 @@
   // ---- Fill these in when hosting (see web/README.md) ----------------------
   var SUPABASE_URL = 'https://jyjgugcyfsbuqwtfzuqo.supabase.co';                 // e.g. https://<ref>.supabase.co
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KPstWzoY2OqGozL_VGugjQ_EIZhd9Pz'; // sb_publishable_…, not a secret
-  var APP_STORE_URL = 'APP_STORE_URL';               // https://apps.apple.com/app/id…
-  // Until production, this page opens only for the closed test's testers.
-  var PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.calebbyers.rounds';
+  // The store links are named once, for every page, in /js/site.js. Until
+  // production, the Play page opens only for the closed test's testers.
+  var SITE = window.RoundsSite || {};
+  var APP_STORE_URL = SITE.appStoreUrl || '';
+  var PLAY_STORE_URL = SITE.playStoreUrl || '';
   var APP_SCHEME_JOIN = 'rounds://join/';
   // --------------------------------------------------------------------------
 
@@ -225,7 +242,9 @@
     var isAndroid = /Android/i.test(ua);
     var android = el('android');
     android.href = PLAY_STORE_URL;
-    if (isAndroid) {
+    if (!PLAY_STORE_URL) {
+      android.hidden = true;
+    } else if (isAndroid) {
       el('actions').insertBefore(android, ios);
       android.className = 'btn btn-lg btn-primary headline';
       ios.className = 'btn btn-lg btn-secondary headline';
