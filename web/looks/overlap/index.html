@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounds · Overlap</title>
+<meta name="claude:search" content="A motion concept for the Rounds website built on the logo's two overlapping circles. Big brand circles glide and overlap as you scroll, a phone with real app screens stays pinned in the middle, and the key part of each screen lifts out toward you: the next plan, a date poll, an RSVP and bring list, the event chat, who owes who and Secret Santa. Light, plum and coral.">
+<meta name="description" content="Rounds is the app your friend group uses to make plans, remember birthdays and settle who owes who.">
+<meta name="theme-color" content="#f4f1f8">
+<link rel="stylesheet" href="kit/tokens.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="overlap.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 120 120">
+    <circle class="mark-left" cx="46" cy="60" r="34"></circle>
+    <circle class="mark-right" cx="74" cy="60" r="34"></circle>
+    <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="lockup" href="#top" aria-label="Rounds home"><svg class="mark" aria-hidden="true"><use href="#mark"></use></svg><span class="wordmark" aria-hidden="true">rounds</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="#tour">Tour</a><a href="#help">Help</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: the logo's two circles slide in and overlap, and the phone rises in front of them -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 class="display display-xl" id="hero-title"><span class="line">Everyone’s in.</span> <span class="line">Everything’s sorted.</span></h1>
+      <p class="lede">Rounds is the app your friend group uses to make plans, remember birthdays and settle who owes who.</p>
+      <p class="callout muted">The app is on its way to iPhone and Android.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="disc disc-l"></span><span class="disc disc-r"></span><span class="lens"></span>
+      <div class="phone hero-phone"><img src="shots/home.webp" alt="" width="660" height="1434"><img class="pop hero-pop" src="shots/pop-upnext.webp" alt="" data-box="44 470 1276 885"></div>
+    </div>
+  </section>
+
+  <!-- The tour: the phone stays put while you scroll. Each step changes the screen, moves the circles
+       and lifts the part that matters out of the screen. -->
+  <section class="tour" id="tour" aria-label="A tour of Rounds">
+    <div class="tour-stage">
+      <div class="wrap tour-in">
+        <ol class="tour-steps" aria-hidden="true">
+          <li>Home</li><li>Find a day</li><li>Who’s coming</li><li>Event chat</li><li>Money</li><li>Secret Santa</li>
+        </ol>
+        <div class="tour-text">
+          <article class="step-text" data-step="0"><h2 class="display display-lg">The whole week, on one screen.</h2><p class="lede">What’s next, who’s going and whose birthday is close. A week before a birthday, the whole group hears about it.</p></article>
+          <article class="step-text" data-step="1"><h2 class="display display-lg">Find a day everyone can do.</h2><p class="lede">Offer a few days. Friends tap Can or Can’t, and the host picks once the votes are in. The poll becomes the plan.</p></article>
+          <article class="step-text" data-step="2"><h2 class="display display-lg">One tap to say you’re in.</h2><p class="lede">Going, Maybe or Can’t go. Then claim something on the bring list, so you end up with one cake, not three.</p></article>
+          <article class="step-text" data-step="3"><h2 class="display display-lg">The chat stays with the plan.</h2><p class="lede">Every event has its own chat, so the details never get buried. It clears itself 7 days after the event.</p></article>
+          <article class="step-text" data-step="4"><h2 class="display display-lg">Settle up without the awkward part.</h2><p class="lede">Rounds keeps track of who owes who. Pay back in Venmo, Cash App, Zelle or cash, and let Rounds send the nudge.</p></article>
+          <article class="step-text" data-step="5"><h2 class="display display-lg">Secret Santa, sorted.</h2><p class="lede">Set a limit, add wish lists, and Rounds draws the names. Only you see who you got. The host can’t peek either.</p></article>
+        </div>
+        <div class="tour-art" aria-hidden="true">
+          <span class="disc t1"></span><span class="disc t2"></span>
+          <div class="phone tour-phone">
+            <img class="screen" data-step="0" src="shots/home.webp" alt="" width="660" height="1434">
+            <img class="screen" data-step="1" src="shots/poll.webp" alt="" width="660" height="1434" loading="lazy">
+            <img class="screen" data-step="2" src="shots/event.webp" alt="" width="660" height="1434" loading="lazy">
+            <img class="screen" data-step="3" src="shots/chat.webp" alt="" width="660" height="1434" loading="lazy">
+            <img class="screen" data-step="4" src="shots/money.webp" alt="" width="660" height="1434" loading="lazy">
+            <img class="screen" data-step="5" src="shots/santa.webp" alt="" width="660" height="1434" loading="lazy">
+            <img class="pop" data-step="0" data-side="r" src="shots/pop-upnext.webp" alt="" data-box="44 470 1276 885">
+            <img class="pop" data-step="0" data-side="l" data-i="1" src="shots/pop-bday.webp" alt="" data-box="44 1625 1276 1852">
+            <img class="pop" data-step="1" data-side="l" src="shots/pop-days.webp" alt="" data-box="44 995 1276 1625">
+            <img class="pop" data-step="2" data-side="r" src="shots/pop-rsvp.webp" alt="" data-box="44 1140 1276 1300">
+            <img class="pop" data-step="2" data-side="l" data-i="1" src="shots/pop-bring.webp" alt="" data-box="44 1530 1276 1965">
+            <img class="pop pop-pill" data-step="3" data-side="r" src="shots/pop-ice.webp" alt="" data-box="668 1904 1272 2008">
+            <img class="pop" data-step="4" data-side="r" src="shots/pop-owe.webp" alt="" data-box="44 690 1276 890">
+            <img class="pop pop-dark" data-step="5" data-side="l" src="shots/pop-santa.webp" alt="" data-box="44 555 1276 1290">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tour-track" aria-hidden="true"></div>
+  </section>
+
+  <!-- More: small scenes that play on their own -->
+  <section class="wrap more" aria-labelledby="more-title">
+    <h2 class="display display-lg" id="more-title">And the rest of the crew’s life.</h2>
+    <ul class="more-grid">
+      <li class="more-item">
+        <div class="scene scene-circle" aria-hidden="true"><span class="ring"></span><i style="--a:0"></i><i style="--a:1"></i><i style="--a:2"></i><i style="--a:3"></i><i style="--a:4"></i><i style="--a:5"></i></div>
+        <h3 class="title-2">Groups and circles</h3>
+        <p class="callout muted">Be in more than one group and switch from the top of Home. Make a circle to plan something for just a few of you.</p>
+      </li>
+      <li class="more-item">
+        <div class="scene scene-guests" aria-hidden="true"><span class="qr"></span><span class="gname" style="--i:0">Lena</span><span class="gname" style="--i:1">Theo</span><span class="gname" style="--i:2">Ines</span></div>
+        <h3 class="title-2">Friends of friends</h3>
+        <p class="callout muted">One-off events with a link, a code or a QR. Guests answer on the web with just a name. Coming with v2.</p>
+      </li>
+      <li class="more-item">
+        <div class="scene scene-time" aria-hidden="true"><span class="clock"><b class="t1">8 PM</b><b class="t2">9 PM</b></span><span class="zone"><span class="z1">Central</span><span class="z2">Eastern</span></span></div>
+        <h3 class="title-2">Your calendar, your time zone</h3>
+        <p class="callout muted">Subscribe once and the group’s plans sit in your phone’s calendar, at your own local time.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Closing: the circles meet and become the logo -->
+  <section class="closing" aria-labelledby="closing-name">
+    <div class="wrap closing-in">
+      <div class="meet" aria-hidden="true"><span class="disc m-l"></span><span class="disc m-r"></span><span class="lens m-lens"></span></div>
+      <p class="wordmark closing-name" id="closing-name">rounds</p>
+      <p class="lede">Plans, birthdays and who owes who, for your whole crew. On the roadmap: traditions it remembers, and whose turn it is to host.</p>
+      <p class="callout muted">The app is on its way to iPhone and Android.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="help">
+  <div class="wrap site-foot-in">
+    <ul><li><a href="#help">Help</a></li><li><a href="#help">Privacy</a></li><li><a href="#help">Terms</a></li><li><a href="#help">Child safety</a></li><li><a href="#help">Delete your account</a></li></ul>
+    <p>© 2026 Caleb Byers</p>
+  </div>
+</footer>
+<script src="overlap.js"></script>
+</body>
+</html>

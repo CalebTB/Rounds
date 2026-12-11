@@ -1,8 +1,8 @@
 # Website looks (explorations, Dec 11, 2026)
 
-Two alternative designs for the home page, made for Caleb to compare with the redesign on `/`. Not linked from the site and not for merging as they are.
+Two alternative designs for the home page, made for Caleb to compare with the redesign on `/`. Motion only: nothing to tap. Not linked from the site and not for merging as they are.
 
-- `year/` · **Round the year.** The page is one crew's year: scrolling moves a hand round a year dial, and each month holds a small demo (date poll, birthday heads-up, circle, guests, cabin bill, bring list and chat, Secret Santa).
-- `chat/` · **Rounded up.** A messy group chat plays out, and each tangle of messages is swept into the one Rounds card that sorts it.
+- `overlap/` · **Overlap.** The logo's two circles slide together behind a phone. Then a pinned tour: as you scroll, the screen changes, the big circles glide to new colours, and the part of each real screen that matters lifts out toward you.
+- `chat/` · **Rounded up.** At night. A messy group chat plays out on its own, then sweeps into the real Rounds screen that sorts it, and that screen's key part lifts out.
 
-Each folder is self-contained (its own copy of `tokens.css`, a cut-down kit and the wordmark font) so it can also be published on its own. Reduce Motion gets crossfades only. The QR codes are decorative and scan to nothing.
+The screens are the App Store screenshots in `docs/app-store/screenshots/`, made smaller as WebP. Each folder is self-contained so it can also be published on its own. Reduce Motion gets crossfades only. The first, interactive versions are in this branch's history (commit 157bdf8).

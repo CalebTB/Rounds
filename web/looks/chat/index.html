@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rounds · Rounded up</title>
-<meta name="claude:search" content="A concept for the Rounds website at night: a messy group chat plays out, and each tangle of messages gets swept into one tidy Rounds card you can use. Chapters cover a date poll, birthdays, a bring list, settling up, circles and guests, Secret Santa and the event chat. Dark plum with bright cards.">
+<meta name="claude:search" content="A motion concept for the Rounds website at night: a messy group chat plays out on its own, then each tangle of messages sweeps into a phone showing the real Rounds screen that sorts it, and the key part lifts out. Threads cover a date poll, birthdays, a bring list, who owes who, circles and guests, Secret Santa and the event chat. Dark plum with bright screens.">
 <meta name="description" content="Rounds is the app your friend group uses to make plans, remember birthdays and settle who owes who.">
 <meta name="theme-color" content="#140b22">
 <link rel="stylesheet" href="kit/tokens.css">
@@ -18,16 +18,13 @@
     <circle class="mark-right" cx="74" cy="60" r="34"></circle>
     <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
   </symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"></path></symbol>
-  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"></path></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></symbol>
 </svg>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="lockup" href="#top" aria-label="Rounds home"><svg class="mark" aria-hidden="true"><use href="#mark"></use></svg><span class="wordmark" aria-hidden="true">rounds</span></a>
-    <p class="tally" aria-live="polite"><span class="tally-dots" aria-hidden="true"></span><span data-tally>6 threads to round up</span></p>
+    <p class="tally" aria-hidden="true"><span class="tally-dots"></span><span data-tally>6 threads to round up</span></p>
   </div>
 </header>
 
@@ -36,98 +33,68 @@
     <div class="hero-copy">
       <h1 class="display display-xl" id="hero-title">Your group chat, rounded up.</h1>
       <p class="lede">The plans, the birthdays, the bring list and who owes who all get lost in the thread. Rounds gives each one its own place, and leaves the chat for the jokes.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-lg btn-coral" data-roundup>Round it up</button>
-        <a class="btn btn-lg btn-ghost" href="#plans">See how</a>
-      </div>
-      <p class="proto-note">A sample group. The chats and cards below are demos you can tap.</p>
+      <a class="btn btn-lg btn-ghost" href="#plans">See how <svg class="icon icon-sm" aria-hidden="true"><use href="#i-down"></use></svg></a>
+      <p class="callout muted">The app is on its way to iPhone and Android.</p>
     </div>
     <div class="hero-art">
       <div class="phone-chat" aria-hidden="true">
-        <div class="pc-top"><span class="avatar-stack"><span class="avatar avatar-xs av-plum">J</span><span class="avatar avatar-xs av-sunny">P</span><span class="avatar avatar-xs av-mint">S</span></span><span class="callout-strong">the crew</span><span class="unread"><b data-unread>12</b> unread</span></div>
+        <div class="pc-top"><span class="avatar-stack"><span class="avatar avatar-xs av-sunny">J</span><span class="avatar avatar-xs av-mint">A</span><span class="avatar avatar-xs av-coral">R</span></span><span class="callout-strong">the crew</span><span class="unread"><b data-unread>12</b> unread</span></div>
         <div class="pc-log"></div>
         <div class="pc-done">
           <svg class="pc-mark"><use href="#mark"></use></svg>
           <p class="headline">All caught up.</p>
           <div class="pc-cards">
-            <span class="mini"><span class="date-tile date-tile-coral"><span>Sat</span><b>16</b></span><span class="row-text"><span class="callout-strong">Cabin weekend</span><span class="footnote muted">6 going</span></span></span>
-            <span class="mini"><span class="date-tile date-tile-sunny"><span>Mar</span><b>13</b></span><span class="row-text"><span class="callout-strong">Priya’s birthday</span><span class="footnote muted">in 7 days</span></span></span>
-            <span class="mini"><span class="avatar av-plum">J</span><span class="row-text"><span class="callout-strong">You owe Jordan</span><span class="footnote muted">Cabin weekend</span></span><b class="mini-amt">$140</b></span>
+            <span class="mini"><span class="date-tile date-tile-coral"><span>Tue</span><b>8</b></span><span class="row-text"><span class="callout-strong">Brunch</span><span class="footnote muted">11 AM · Lou’s Diner</span></span></span>
+            <span class="mini"><span class="date-tile date-tile-sunny"><span>Dec</span><b>16</b></span><span class="row-text"><span class="callout-strong">Alex’s birthday</span><span class="footnote muted">in 10 days</span></span></span>
+            <span class="mini"><span class="avatar av-sunny">J</span><span class="row-text"><span class="callout-strong">You owe Jordan</span><span class="footnote muted">Game night</span></span><b class="mini-amt">$60</b></span>
           </div>
         </div>
       </div>
+      <p class="sample">A sample group. Everything here plays on its own.</p>
     </div>
   </section>
 
-  <!-- Each thread: the chat plays, then sweeps into the card beside it. -->
+  <!-- Each thread: the chat plays, then sweeps into the real screen that sorts it, and its key part lifts out. -->
   <section class="thread" id="plans" data-thread="plans" aria-labelledby="t-plans">
     <div class="wrap thread-in">
-      <header class="thread-head"><p class="quote" id="t-plans">“ok so when are we doing the cabin”</p><p class="answer">Rounded up into <b>a poll that becomes the plan.</b> Everyone taps the days they can do, the host picks one, and the whole group is asked if they’re going. Reminders go out a week, a day and 2 hours before, in each friend’s own time zone.</p></header>
-      <div class="chat" aria-hidden="true"><div class="chat-log"></div><button type="button" class="replay" tabindex="-1"><svg class="icon icon-sm"><use href="#i-replay"></use></svg>Play the chat again</button></div>
-      <div class="lit card rcard" data-card="plans">
-        <div class="rc-head"><span class="headline">Cabin weekend</span><span class="footnote muted" data-poll-note>Tap the days you can do</span></div>
-        <div class="days"></div>
-        <button type="button" class="btn btn-coral" data-pick disabled>Pick this day</button>
-        <div class="event" hidden>
-          <div class="ev-top"><span class="date-tile date-tile-coral"><span>Sat</span><b data-ev-day>16</b></span><span class="row-text"><span class="title-2">Cabin weekend</span><span class="footnote muted">4 PM · Marcus’s uncle’s place</span></span></div>
-          <div class="rsvp" role="group" aria-label="Your answer"><button type="button" class="btn btn-sm btn-quiet" data-rsvp="going">Going</button><button type="button" class="btn btn-sm btn-quiet" data-rsvp="maybe">Maybe</button><button type="button" class="btn btn-sm btn-quiet" data-rsvp="cant">Can’t</button></div>
-          <button type="button" class="link-btn" data-repoll>Vote again</button>
-        </div>
-      </div>
+      <header class="thread-head"><p class="quote" id="t-plans">“ok cabin weekend. when”</p><p class="answer">Rounded up into <b>a poll that becomes the plan.</b> Friends tap Can or Can’t, and the host picks once the votes are in. Reminders go out a week, a day and 2 hours before, in each friend’s own time zone.</p></header>
+      <div class="chat" aria-hidden="true"><div class="chat-log"></div></div>
+      <div class="shot" aria-hidden="true"><div class="phone"><img src="shots/poll.webp" alt="" width="660" height="1434" loading="lazy"><img class="pop" src="shots/pop-days.webp" alt="" data-box="44 995 1276 1625" data-side="l" loading="lazy"></div></div>
     </div>
   </section>
 
   <section class="thread" data-thread="bday" aria-labelledby="t-bday">
     <div class="wrap thread-in">
-      <header class="thread-head"><p class="quote" id="t-bday">“wait is it priya’s birthday today”</p><p class="answer">Rounded up into <b>one shared birthday calendar.</b> A week out, the whole group hears about it, so the plan starts in time and nobody finds out the day after.</p></header>
-      <div class="chat" aria-hidden="true"><div class="chat-log"></div><button type="button" class="replay" tabindex="-1"><svg class="icon icon-sm"><use href="#i-replay"></use></svg>Play the chat again</button></div>
-      <div class="lit card rcard" data-card="bday">
-        <div class="push"><svg class="mark" aria-hidden="true"><use href="#mark"></use></svg><span class="row-text"><span class="callout-strong">Priya’s birthday</span><span class="footnote muted">Priya’s birthday is a week from today.</span></span><span class="caption muted">now</span></div>
-        <div class="count"><span class="count-n" data-count>7</span><span class="row-text"><span class="headline" data-count-who>days until Priya’s birthday</span><span class="footnote muted" data-count-when>Saturday, March 13</span></span></div>
-        <div class="btiles" role="group" aria-label="The crew’s birthdays"></div>
-      </div>
+      <header class="thread-head"><p class="quote" id="t-bday">“wait when is alex’s birthday”</p><p class="answer">Rounded up into <b>one shared birthday calendar.</b> Birthdays sit on Home with everything else coming up, and a week out the whole group hears about it.</p></header>
+      <div class="chat" aria-hidden="true"><div class="chat-log"></div></div>
+      <div class="shot" aria-hidden="true"><div class="phone"><img src="shots/home.webp" alt="" width="660" height="1434" loading="lazy"><img class="pop" src="shots/pop-bday.webp" alt="" data-box="44 1625 1276 1852" data-side="r" loading="lazy"></div></div>
     </div>
   </section>
 
   <section class="thread" data-thread="bring" aria-labelledby="t-bring">
     <div class="wrap thread-in">
-      <header class="thread-head"><p class="quote" id="t-bring">“is anyone bringing ice or”</p><p class="answer">Rounded up into <b>a bring list.</b> Add what the night needs, and friends claim one thing each. One cake, not three.</p></header>
-      <div class="chat" aria-hidden="true"><div class="chat-log"></div><button type="button" class="replay" tabindex="-1"><svg class="icon icon-sm"><use href="#i-replay"></use></svg>Play the chat again</button></div>
-      <div class="lit card rcard" data-card="bring">
-        <div class="rc-head"><span class="headline">Friendsgiving · bring list</span><span class="footnote muted" data-bring-note>2 left to claim</span></div>
-        <div class="bring-rows"></div>
-        <form class="add" data-add><label class="sr" for="add-in">Add something</label><input id="add-in" maxlength="28" autocomplete="off" placeholder="Add something"><button type="submit" class="btn btn-sm btn-quiet"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"></use></svg>Add</button></form>
-      </div>
+      <header class="thread-head"><p class="quote" id="t-bring">“so 3 mashed potatoes and no rolls”</p><p class="answer">Rounded up into <b>a bring list.</b> Add what the night needs and friends claim one thing each, right under Going, Maybe and Can’t go.</p></header>
+      <div class="chat" aria-hidden="true"><div class="chat-log"></div></div>
+      <div class="shot" aria-hidden="true"><div class="phone"><img src="shots/event.webp" alt="" width="660" height="1434" loading="lazy"><img class="pop" src="shots/pop-bring.webp" alt="" data-box="44 1530 1276 1965" data-side="l" loading="lazy"></div></div>
     </div>
   </section>
 
   <section class="thread" data-thread="money" aria-labelledby="t-money">
     <div class="wrap thread-in">
-      <header class="thread-head"><p class="quote" id="t-money">“did everyone venmo jordan for the cabin”</p><p class="answer">Rounded up into <b>who owes who.</b> Costs sit on the event they belong to. Pay back with the Venmo, Cash App or Zelle link on a friend’s profile, or cash, and let Rounds send the nudge.</p></header>
-      <div class="chat" aria-hidden="true"><div class="chat-log"></div><button type="button" class="replay" tabindex="-1"><svg class="icon icon-sm"><use href="#i-replay"></use></svg>Play the chat again</button></div>
-      <div class="lit card rcard" data-card="money">
-        <div class="net"><span class="footnote muted">Cabin weekend · $840, split 6 ways</span><span class="amount" data-net>You owe $140</span></div>
-        <div class="row"><span class="avatar av-plum" aria-hidden="true">J</span><span class="row-text"><span class="body-strong">Jordan</span><span class="footnote muted" data-jline>Paid for the cabin</span></span><span class="amt" data-jamt>$140</span></div>
-        <div class="paywith" role="group" aria-label="Pay Jordan with"><button type="button" class="btn btn-sm btn-quiet" data-pay="Venmo">Venmo</button><button type="button" class="btn btn-sm btn-quiet" data-pay="Cash App">Cash App</button><button type="button" class="btn btn-sm btn-quiet" data-pay="Zelle">Zelle</button><button type="button" class="btn btn-sm btn-quiet" data-pay="cash">Cash</button></div>
-        <div class="row"><span class="avatar av-mint" aria-hidden="true">S</span><span class="row-text"><span class="body-strong">Sam owes you</span><span class="footnote muted">Gas on the way up</span></span><span class="amt">$24</span><button type="button" class="btn btn-sm btn-quiet" data-nudge>Nudge</button></div>
-      </div>
+      <header class="thread-head"><p class="quote" id="t-money">“did everyone venmo me for game night”</p><p class="answer">Rounded up into <b>who owes who.</b> Costs sit on the event they belong to. Pay back with the Venmo, Cash App or Zelle link on a friend’s profile, or cash, and let Rounds send the nudge.</p></header>
+      <div class="chat" aria-hidden="true"><div class="chat-log"></div></div>
+      <div class="shot" aria-hidden="true"><div class="phone"><img src="shots/money.webp" alt="" width="660" height="1434" loading="lazy"><img class="pop" src="shots/pop-owe.webp" alt="" data-box="44 690 1276 890" data-side="r" loading="lazy"></div></div>
     </div>
   </section>
 
   <section class="thread" data-thread="who" aria-labelledby="t-who">
     <div class="wrap thread-in">
-      <header class="thread-head"><p class="quote" id="t-who">“can i bring my roommate? she’s not in here”</p><p class="answer">Rounded up into <b>exactly the right people.</b> A circle plans something for a few of the group, and the rest never see it. A one-off invites friends of friends with a link, a code or a QR, and guests answer on the web with just a name.</p></header>
-      <div class="chat" aria-hidden="true"><div class="chat-log"></div><button type="button" class="replay" tabindex="-1"><svg class="icon icon-sm"><use href="#i-replay"></use></svg>Play the chat again</button></div>
-      <div class="lit card rcard" data-card="who">
-        <div class="seg" role="tablist" aria-label="Who it’s for"><button type="button" role="tab" aria-selected="true" data-seg="circle">Just a circle</button><button type="button" role="tab" aria-selected="false" data-seg="guests">Plus guests</button></div>
-        <div class="seg-panel" data-panel="circle">
-          <p class="footnote muted" data-circle-line>Tap who gets the four concert tickets.</p>
-          <div class="ring" role="group" aria-label="The group"></div>
-        </div>
-        <div class="seg-panel" data-panel="guests" hidden>
-          <div class="share"><svg class="qr" viewBox="0 0 29 29" role="img" aria-label="A sample QR code"></svg><div class="row-text"><span class="footnote muted">Backyard party · anyone with the link</span><span class="callout-strong code">roundsapp.net/e/K7QM4RZP</span><span class="footnote muted">or the code <b>K7QM4RZP</b></span></div></div>
-          <form class="guest" data-guest><label class="footnote muted" for="g-in">As a guest, all you give is a name</label><div class="guest-row"><input id="g-in" maxlength="24" autocomplete="off" placeholder="Your name"><button class="btn btn-sm btn-coral" type="submit">I’m going</button></div></form>
-          <div class="glist" aria-live="polite"></div>
+      <header class="thread-head"><p class="quote" id="t-who">“can i bring my roommate? she’s not in here”</p><p class="answer">Rounded up into <b>exactly the right people.</b> A circle plans something for a few of the group, and the rest never see it. One-off events invite friends of friends with a link, a code or a QR, and guests answer on the web with just a name (coming with v2).</p></header>
+      <div class="chat" aria-hidden="true"><div class="chat-log"></div></div>
+      <div class="shot" aria-hidden="true">
+        <div class="lit scenes">
+          <div class="scene scene-circle"><span class="ring"></span><i style="--a:0"></i><i style="--a:1"></i><i style="--a:2"></i><i style="--a:3"></i><i style="--a:4"></i><i style="--a:5"></i><span class="scene-label">Just a circle</span></div>
+          <div class="scene scene-guests"><span class="qr"></span><span class="gname" style="--i:0">Lena · guest</span><span class="gname" style="--i:1">Theo · guest</span><span class="gname" style="--i:2">Ines · guest</span><span class="scene-label">Plus guests</span></div>
         </div>
       </div>
     </div>
@@ -136,25 +103,17 @@
   <section class="thread" data-thread="santa" aria-labelledby="t-santa">
     <div class="wrap thread-in">
       <header class="thread-head"><p class="quote" id="t-santa">“who’s drawing names this year”</p><p class="answer">Rounded up into <b>a Secret Santa nobody can rig.</b> Set a limit and add wish lists. Rounds draws the names, and only you see who you got. The host can’t peek either.</p></header>
-      <div class="chat" aria-hidden="true"><div class="chat-log"></div><button type="button" class="replay" tabindex="-1"><svg class="icon icon-sm"><use href="#i-replay"></use></svg>Play the chat again</button></div>
-      <div class="lit card rcard" data-card="santa">
-        <div class="rc-head"><span class="headline">Secret Santa · $25 limit</span><span class="footnote muted" data-santa-line>6 in · names not drawn yet</span></div>
-        <div class="reel" aria-live="polite"><div class="reel-track"></div></div>
-        <div class="santa-foot"><button type="button" class="btn btn-coral" data-draw>Draw names</button><button type="button" class="btn btn-quiet" data-hide hidden>Hide</button></div>
-      </div>
+      <div class="chat" aria-hidden="true"><div class="chat-log"></div></div>
+      <div class="shot" aria-hidden="true"><div class="phone"><img src="shots/santa.webp" alt="" width="660" height="1434" loading="lazy"><img class="pop" src="shots/pop-santa.webp" alt="" data-box="44 555 1276 1290" data-side="l" loading="lazy"></div></div>
     </div>
   </section>
 
-  <section class="wrap finale" aria-labelledby="t-final">
+  <section class="wrap finale" data-finale aria-labelledby="t-final">
     <div class="finale-copy">
       <h2 class="display display-lg" id="t-final">And the chat? It stays with the plan.</h2>
-      <p class="lede">Every event has its own chat, so the details never get buried. It clears itself 7 days after the event. Go on, say something.</p>
+      <p class="lede">Every event has its own chat, so the details never get buried in the group chat. It clears itself 7 days after the event.</p>
     </div>
-    <div class="lit card echat">
-      <div class="echat-top"><span class="date-tile date-tile-coral"><span>Sat</span><b>16</b></span><span class="row-text"><span class="headline">Cabin weekend</span><span class="footnote muted">6 going · chat clears 7 days after</span></span></div>
-      <div class="echat-log" aria-live="polite"></div>
-      <form class="echat-form" data-echat><label class="sr" for="e-in">Message</label><input id="e-in" maxlength="80" autocomplete="off" placeholder="Message"><button class="send" type="submit" aria-label="Send"><svg class="icon icon-sm"><use href="#i-send"></use></svg></button></form>
-    </div>
+    <div class="shot" aria-hidden="true"><div class="phone"><img src="shots/chat.webp" alt="" width="660" height="1434" loading="lazy"><img class="pop pop-pill" src="shots/pop-ice.webp" alt="" data-box="668 1904 1272 2008" data-side="l" loading="lazy"></div></div>
   </section>
 
   <section class="closing" aria-labelledby="closing-name">
