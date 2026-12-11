@@ -4,6 +4,8 @@ What to carry back to the claude.ai docs so they and the repo agree. Part of the
 
 Decisions to carry back, so the docs and the repo agree:
 
+- **Sprint plan, Sprint 18 · The website:** its home page was built in Sprint 17.6 (`docs/sprints/sprint-17.6-plan.md`); Sprint 18 keeps the create flow, the host's page, Your events, the One-offs band and confetti. Add a 17.6 row to the plan's table.
+- **Build notes, Settings (Sprint 17.6 Part C, decision C3):** "Terms and privacy are one row" now reads three rows: Help and contact, Privacy policy, Terms.
 - **Sprint plan (the V1.5 re-plan):**
   - paste the 16.5 and 16.6 entries and the v2 table rows from `docs/sprints/v1.5-entries-draft.md`;
   - take the Secret Santa question (its build line, Motions 35 to 37 and its "Done when" line) out of Sprint 17;

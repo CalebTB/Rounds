@@ -1,6 +1,6 @@
 # Sprint 17.6 · Part B · The home page and the site's look
 
-Built December 10, 2026 on `hotfix/site-home`, cut from `main` after Part A (PR 75), with a pull request into `main` and the same commit brought back into `dev`. From `docs/sprints/sprint-17.6-plan.md`, Part B.
+Built December 10, 2026 on `hotfix/site-home`, cut from `main` after Part A (PR 75): PR 77 into `main` and PR 78, the same commit, into `dev`, both merged Dec 11. From `docs/sprints/sprint-17.6-plan.md`, Part B.
 
 The close folds this note into `docs/sprints/sprint-17.6.md`. Keep it short and factual.
 

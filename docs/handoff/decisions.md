@@ -2,6 +2,14 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Sprint 17.6 (Caleb, Dec 10):
+
+- **The website's pages:** the privacy policy has its own page, `roundsapp.net/privacy`; the minimum age is 18; no analytics and no Google Fonts, so no cookie banner; no governing law or mailing address in the terms.
+- **The home page went live in 17.6,** without the create flow, so Sprint 18 builds only what has data: Create an event, the host's page, Your events, the One-offs band and confetti.
+- **The site's store links are named once,** in `web/js/site.js`, which the invite page (`web/join/`) reads too. Each badge shows only once its link is public and its official file is in `web/badges/`.
+- **Every page shares one header and footer;** a new page takes `css/base.css`, `css/footer.css` and, for words, `css/doc.css`.
+- **A web-only change goes into `main` on a `hotfix/` branch** with no release, and the same commit comes back into `dev` in its own pull request.
+
 From the V1.5 re-plan and Sprint 16.5 (Caleb, Dec 7 to 8):
 
 - **1.5.0 is the first release.** 1.0.0 is folded into it, and Sprints 16.5 and 16.6 come before Sprint 17.
