@@ -5,6 +5,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/clock_time.dart';
+import 'package:rounds/core/pushes/push_permission.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/groups/group_summary.dart';
@@ -20,7 +21,9 @@ import '../support/fake_auth.dart';
 import '../support/fake_member_actions.dart';
 import '../support/fake_circles_repository.dart';
 import '../support/fake_clock.dart';
+import '../support/fake_inbox_repository.dart';
 import '../support/fake_link_opener.dart';
+import '../support/fake_pushes.dart';
 import '../support/fake_crew_repository.dart';
 import '../support/fake_events_repository.dart';
 import '../support/fake_groups_repository.dart';
@@ -105,6 +108,7 @@ class BoardWorld {
   late final circles = FakeCirclesRepository(caller: () => auth.current?.id);
   final blocks = FakeBlocksRepository();
   final links = FakeLinkOpener();
+  late final inbox = FakeInboxRepository(clock: clock);
   String? climbers;
   final savedGroups = FakeSavedGroupsStore();
   final savedPlans = FakeSavedPlansStore();
@@ -202,10 +206,11 @@ class BoardWorld {
   }
 
   /// The Events tab's two more: Trivia night on Dec 8, cancelled by Sam,
-  /// and Jordan's Game night poll, three days to choose from.
-  void addTabExtras() {
+  /// and Jordan's Game night poll, three days to choose from, whose id it
+  /// returns.
+  String addTabExtras() {
     add('Trivia night', central(december(8), 19), cancelled: true);
-    events.addPoll(
+    return events.addPoll(
       groupId: groupId,
       creatorId: jordan.id,
       title: 'Game night',
@@ -313,11 +318,13 @@ class BoardWorld {
     );
   }
 
-  /// Pumps the app on Home, settled unless [settle] is false.
+  /// Pumps the app on Home, settled unless [settle] is false, with the
+  /// phone's pushes as [pushes] says.
   Future<void> pump(
     WidgetTester tester, {
     bool settle = true,
     bool withGroups = false,
+    PushPermissionState? pushes,
   }) => pumpApp(
     tester,
     auth: auth,
@@ -332,7 +339,9 @@ class BoardWorld {
     circles: circles,
     blocks: blocks,
     links: links,
+    inbox: inbox,
     savedGroups: withGroups ? savedGroups : null,
+    pushPermission: pushes == null ? null : FakePushPermission(state: pushes),
     settle: settle,
   );
 }
