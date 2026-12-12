@@ -688,6 +688,13 @@
       "canvas": "Rounds · Secret Santa"
     },
     {
+      "board": "MvpSantaEventAsk",
+      "dark": "DarkSantaEventAsk",
+      "sprint": "16.6",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpSantaHost",
       "dark": "DarkSantaHost",
       "sprint": "3",
