@@ -16,7 +16,10 @@ import '../features/home/home_support.dart';
 import '../features/money_tab/money_test_kit.dart' show HeldMoney;
 import '../support/app_harness.dart';
 import '../support/fake_auth.dart';
+import '../support/fake_member_actions.dart';
+import '../support/fake_circles_repository.dart';
 import '../support/fake_clock.dart';
+import '../support/fake_link_opener.dart';
 import '../support/fake_crew_repository.dart';
 import '../support/fake_events_repository.dart';
 import '../support/fake_groups_repository.dart';
@@ -48,6 +51,7 @@ class BoardWorld {
     bool events = true,
     bool money = true,
     bool moreGroups = false,
+    bool withCircles = false,
   }) : auth = FakeAuth.signedInAs(me ?? sam) {
     final world = groupOf(
       auth,
@@ -79,6 +83,7 @@ class BoardWorld {
       _groupsNext();
     }
     if (events) ids = _boardEvents();
+    if (withCircles) _circles();
     if (money) _boardMoney();
   }
 
@@ -92,6 +97,10 @@ class BoardWorld {
     FakeTimeZone.central.momentAt(saturday, const ClockTime(12, 0)),
   );
   final online = FakeOnlineStatus();
+  late final circles = FakeCirclesRepository(caller: () => auth.current?.id);
+  final blocks = FakeBlocksRepository();
+  final links = FakeLinkOpener();
+  String? climbers;
   final savedGroups = FakeSavedGroupsStore();
   final savedPlans = FakeSavedPlansStore();
   String? workFriends;
@@ -158,6 +167,34 @@ class BoardWorld {
       answers: {sam: RsvpResponse.maybe, riley: RsvpResponse.going},
     ),
   );
+
+  /// Climbers, Sam's, with Jordan, Alex and Riley, and Bouldering on Sat,
+  /// Dec 5 at 10 AM, three going; Book club, Jordan's, with Sam and Casey.
+  void _circles() {
+    climbers = circles.addCircle(
+      groupId: groupId,
+      name: 'Climbers',
+      creatorId: sam.id,
+      memberIds: [jordan.id, alex.id, riley.id],
+    );
+    circles.addCircle(
+      groupId: groupId,
+      name: 'Book club',
+      creatorId: jordan.id,
+      memberIds: [sam.id, casey.id],
+    );
+    final bouldering = events.addEvent(
+      groupId: groupId,
+      creatorId: sam.id,
+      title: 'Bouldering',
+      start: central(december(5), 10),
+      placeName: 'The Wall',
+      circleId: climbers,
+    );
+    for (final person in [sam, jordan, alex]) {
+      events.putAnswer(bouldering, person.id, RsvpResponse.going);
+    }
+  }
 
   /// The Events tab's two more: Trivia night on Dec 8, cancelled by Sam,
   /// and Jordan's Game night poll, three days to choose from.
@@ -246,6 +283,9 @@ class BoardWorld {
     online: online,
     savedPlans: savedPlans,
     groups: withGroups ? groups : null,
+    circles: circles,
+    blocks: blocks,
+    links: links,
     savedGroups: withGroups ? savedGroups : null,
     settle: settle,
   );

@@ -72,6 +72,13 @@
       "canvas": "Rounds · Crew"
     },
     {
+      "board": "MvpCrewInviteNew",
+      "dark": "DarkCrewInviteNew",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpCrewSolo",
       "dark": "DarkCrewSolo",
       "sprint": "1",
@@ -289,6 +296,83 @@
       "canvas": null
     },
     {
+      "board": "MvpManage",
+      "dark": "DarkManage",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpManageLeave",
+      "dark": "DarkManageLeave",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpManageMember",
+      "dark": "DarkManageMember",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpManagePhoto",
+      "dark": "DarkManagePhoto",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpManageRemove",
+      "dark": "DarkManageRemove",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpManageTransfer",
+      "dark": "DarkManageTransfer",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpMember",
+      "dark": "DarkMember",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpMemberBlock",
+      "dark": "DarkMemberBlock",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpMemberBlocked",
+      "dark": "DarkMemberBlocked",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpMemberMenu",
+      "dark": "DarkMemberMenu",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpMemberNoPay",
+      "dark": "DarkMemberNoPay",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpProfile",
       "dark": "DarkProfile",
       "sprint": "1",
@@ -387,6 +471,41 @@
       "canvas": null
     },
     {
+      "board": "V2Circle",
+      "dark": "DarkV2Circle",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2CircleCreate",
+      "dark": "DarkV2CircleCreate",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2CircleCrew",
+      "dark": "DarkV2CircleCrew",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2CircleNew",
+      "dark": "DarkV2CircleNew",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2CircleWho",
+      "dark": "DarkV2CircleWho",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "V2GroupAdd",
       "dark": "DarkV2GroupAdd",
       "sprint": "16",
@@ -422,6 +541,13 @@
       "canvas": null
     },
     {
+      "board": "V2ManageMute",
+      "dark": "DarkV2ManageMute",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "V2SelectorHome",
       "dark": "DarkV2SelectorHome",
       "sprint": "16",
@@ -431,6 +557,13 @@
     {
       "board": "V2SelectorOpen",
       "dark": "DarkV2SelectorOpen",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2TabCrew",
+      "dark": "DarkV2TabCrew",
       "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": null

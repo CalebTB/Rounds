@@ -3,10 +3,19 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/widgets/widgets.dart';
 
 import '../features/event/event_test_kit.dart' show moreButton;
 import '../features/event_form/event_form_support.dart'
-    show fillWhere, nameField, openCreate, openEdit, tapShown, type, dateRow;
+    show
+        addressField,
+        nameField,
+        placeField,
+        openCreate,
+        openEdit,
+        tapShown,
+        type,
+        dateRow;
 import '../support/app_harness.dart';
 import '../support/wheels.dart';
 import 'board_shot.dart';
@@ -43,13 +52,14 @@ Future<BoardWorld> openNewEvent(WidgetTester tester) async {
 }
 
 /// Create event filled in: [name]; the day wheel turned to [month] and
-/// [day] and the time wheel to [hour] PM; Where's [place] and [address].
+/// [day] and the time wheel to [hour], PM unless [morning]; Where's [place] and [address].
 Future<void> fillNewEvent(
   WidgetTester tester, {
   required String name,
   String? month,
   String? day,
   required String hour,
+  bool morning = false,
   required String place,
   String? address,
 }) async {
@@ -62,9 +72,18 @@ Future<void> fillNewEvent(
   await tester.tap(find.bySemanticsLabel(strings.wheelNextField));
   await tester.pumpAndSettle();
   await turnTo(tester, strings.wheelHourLabel, hour);
+  if (morning) await turnTo(tester, strings.wheelPeriodLabel, 'AM');
   await tester.tap(find.text(strings.monthPickerDone));
   await tester.pumpAndSettle();
-  await fillWhere(tester, place: place, address: address);
+  // Where, by its label: with circles, Who's it for is a summary field too.
+  await tapShown(
+    tester,
+    find.widgetWithText(AppSummaryField, strings.eventFormWhereLabel).first,
+  );
+  await type(tester, placeField, place);
+  if (address != null) await type(tester, addressField, address);
+  await tester.tap(find.text(strings.eventFormWhereDone));
+  await tester.pumpAndSettle();
   await still(tester);
 }
 
