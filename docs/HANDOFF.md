@@ -7,7 +7,7 @@ The one file a new chat reads first. `/handoff` rewrites it at the end of every 
 - **Sprint 17 · One-off events and guests is built** (Dec 9). Its note is `docs/sprints/sprint-17.md`, its phone steps `docs/sprints/sprint-17-phone-steps.md`. One branch, `claude/project-thread-g2yye5`, with a pull request into `dev`. It has:
   - two migrations, `20261209150829_one_off_events_and_guests.sql` and `20261209161226_one_off_reads.sql`: `event_guests`, `event_links`, one-offs (`events.group_id` optional), the one event-level access check read once per query (review P-04), money scoped to one event, and the guest's web functions with per-address limits;
   - the `guest` Edge Function and the guest page at `web/e/` (Turnstile on answers, a private guest token in the browser);
-  - Who's it for, one-offs in the selector with Event, Guests, Money and Settings tabs, the host's link and removing a guest, a group event with guests, Over and Make it a round (Motion 28), and You're in from `rounds://e/<CODE>?g=<token>`;
+  - Who's it for, one-offs in the selector with Event, Guests and Money tabs (Mute and Leave in Your profile since Dec 12), the host's link and removing a guest, a group event with guests, Over and Make it a round (Motion 28), and You're in from `rounds://e/<CODE>?g=<token>`;
   - the access audit's two must-fixes and the design check's should-fixes, fixed;
   - the spec's data model with the new tables (Caleb's edit, Dec 9).
   - Caleb's calls on Dec 9: guests are known by a private token, not anonymous sign-in; the tables are `event_guests` and `event_links`; no cost share on the guest page before Sprint 21; the guest pages go live with v2.

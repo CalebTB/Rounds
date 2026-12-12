@@ -7909,12 +7909,6 @@ abstract class AppLocalizations {
   /// **'Guests'**
   String get oneOffTabGuests;
 
-  /// A one-off's tab bar: the Settings tab (V2OneOffInside). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get oneOffTabSettings;
-
   /// A one-off's Guests tab: its title (V2OneOffGuests). Sprint 17.
   ///
   /// In en, this message translates to:
@@ -7944,12 +7938,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Money'**
   String get oneOffMoneyTitle;
-
-  /// A one-off's Settings tab: its title (V2OneOffSettings). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get oneOffSettingsTitle;
 
   /// A one-off's Settings tab: the heading over the one-off's rows (V2OneOffSettings). Sprint 17.
   ///
@@ -8016,36 +8004,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t leave. Check your connection and try again.'**
   String get oneOffLeaveFailed;
-
-  /// A one-off's Settings tab: the heading over your rows (V2OneOffSettings). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'You'**
-  String get oneOffSettingsYou;
-
-  /// A one-off's Settings tab: the row to Your profile (V2OneOffSettings). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile and pay links'**
-  String get oneOffSettingsProfile;
-
-  /// A one-off's Settings tab: the row to Your groups (V2OneOffSettings). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'Your groups'**
-  String get oneOffSettingsGroups;
-
-  /// A one-off's Settings tab: the row to Settings (V2OneOffSettings). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications and account'**
-  String get oneOffSettingsAccount;
-
-  /// A one-off's Settings tab: the line under Notifications and account (V2OneOffSettings). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'Reminders, calendar feed, sign out'**
-  String get oneOffSettingsAccountDetail;
 
   /// A group event with guests' list: the members going, headed with the group's name (V2GuestList). Sprint 17.
   ///
@@ -8358,12 +8316,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{start} and {last}'**
   String listLast(String start, String last);
-
-  /// A one-off's Settings tab: the line under Profile and pay links, your name and the pay links you have (V2OneOffSettings). Sprint 17.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} · {links}'**
-  String oneOffSettingsProfileDetail(String name, String links);
 
   /// Group selector menu: a one-off's line when you're a guest on it (V2SelectorOpen). Sprint 17.
   ///

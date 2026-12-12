@@ -35,7 +35,6 @@ From Sprint 16.5 (each is in `docs/sprints/sprint-16.5.md`):
 
 From Sprint 16 (each is in `docs/sprints/sprint-16.md`):
 
-- **A one-off's settings** (Mute, Leave) for Sprint 17, now that there is no Settings tab. Manage-group style, from the one-off's own screen?
 - **Two people sharing an avatar colour** within a group is possible with fifteen colours picked from the account id. Is that fine, or should a group nudge clashes apart?
 - **The selected group's profile row and Your groups** share the crew icon. Keep, or give Your groups its own?
 - **`cases_test.sql` in CI:** add a step that resets, loads the cases and runs it?

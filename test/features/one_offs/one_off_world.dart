@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rounds/app.dart';
+import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/links/incoming_links.dart';
 import 'package:rounds/core/navigation/app_router.dart';
@@ -190,5 +191,21 @@ Finder tabLabelled(String label) =>
 /// Taps the tab labelled [label].
 Future<void> openTab(WidgetTester tester, String label) async {
   await tester.tap(tabLabelled(label));
+  await tester.pumpAndSettle();
+}
+
+/// Taps your profile circle in the top bar, opening Your profile inside the
+/// tab: a one-off has no Settings tab, so its Mute and Leave are there
+/// (Caleb, Dec 12).
+Future<void> openProfile(WidgetTester tester) async {
+  await tester.tap(find.byType(AccountButton).hitTestable().first);
+  await tester.pumpAndSettle();
+}
+
+/// Scrolls [finder] into view, then taps it.
+Future<void> tapShown(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
   await tester.pumpAndSettle();
 }

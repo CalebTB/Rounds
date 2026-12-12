@@ -15,7 +15,8 @@ import '../one_off.dart';
 import '../one_off_words.dart';
 import '../one_offs_providers.dart';
 
-/// This one-off, on its Settings tab (V2OneOffSettings, Sprint 17): the
+/// This one-off, in Your profile while you are inside it (V2OneOffSettings,
+/// Sprint 17; there is no Settings tab since Caleb's Dec 12 call): the
 /// one-off, its mark, its name and "Hosted by Maya · Sat, Dec 5", opening
 /// its Event tab; Mute this one-off; and Leave this one-off, which asks
 /// first. A guest can leave at any time; its host only once it is over,

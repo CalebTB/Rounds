@@ -42,7 +42,7 @@ import 'package:rounds/features/one_offs/guests/guest_link_card.dart';
 import 'package:rounds/features/one_offs/event_person.dart';
 
 import '../features/event_form/event_form_support.dart' hide locationOf, sam;
-import '../features/one_offs/one_off_world.dart';
+import '../features/one_offs/one_off_world.dart' hide tapShown;
 import '../support/app_harness.dart';
 import '../support/fake_incoming_links.dart';
 
@@ -218,9 +218,8 @@ void main() {
       await tester.tapAt(const Offset(1, 1));
       await tester.pumpAndSettle();
 
-      await openTab(tester, strings.oneOffTabSettings);
-      await tester.tap(find.text(strings.oneOffLeave));
-      await tester.pumpAndSettle();
+      await openProfile(tester);
+      await tapShown(tester, find.text(strings.oneOffLeave));
       await tester.tap(find.text(strings.oneOffLeaveConfirm));
       await tester.pumpAndSettle();
       expect(world.oneOffs.left, [world.gameNight]);

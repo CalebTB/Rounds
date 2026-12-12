@@ -16,8 +16,8 @@ Caleb said yes to the restated entry on Dec 9, with two defaults: no cost share 
 **The selector and inside a one-off** (`V2SelectorOpen`'s One-offs part, `V2OneOffInside`, `V2OneOffGuests`, `V2OneOffSettings`)
 - The selector lists one-offs under the groups: "Sat, Dec 5 · Maya invited you", "You're hosting", or "Over · …". Each row is one line with an ellipsis, as the board draws it.
 - Someone with one group and a one-off sees the selector. A launch reopens the last one-off while it is still theirs.
-- Inside a one-off the tabs are Event, Guests, Money and Settings, with no +. See all switches to Guests and the Costs row to Money.
-- Settings has Mute this one-off, Leave this one-off (for the host only once it's over), and the You rows.
+- Inside a one-off the tabs are Event, Guests and Money, with no +. See all switches to Guests and the Costs row to Money. Until Dec 12 there was a fourth, Settings tab (decision 21).
+- Your profile circle sits in each tab's top bar, as in a group. Inside a one-off, Your profile starts with This one-off: the one-off itself, Mute this one-off and Leave this one-off (for the host only once it's over).
 
 **Guests** (`V2OneOffHostGuests`, `V2GuestRemove`, `V2EventGuests`, `V2GuestList`)
 - The host's Guests tab has the link on top, with Copy, Share the link, and make a new link behind a confirm.
@@ -105,12 +105,13 @@ The spec's data model has the new tables and fields (Caleb's edit, Dec 9).
 18. **Words the boards don't give** (web): "This link has ended", "This link doesn't work", "This one's over", "Too many tries", and the others in the guest function's README. App: the share message, the Leave confirm, and "Couldn't open sharing. Your link is on the Guests tab."
 19. **Invite to group loses its Link row and Text it** (Caleb, Dec 9, asked while reviewing this sprint). The code with Copy, the QR and Share are enough, so Share stands alone, plum and full width, as before Sprint 13. Share's message still carries the link and the code, and the QR is still drawn from the link. Messages failing to open no longer needs its toast. `MvpCrewInvite` still draws both.
 20. **The web invite page read every new code as expired.** Codes have been eight characters since Sprint 16, but `web/join/index.html` still took six only, so every link from the QR, Share or the Link row showed "This invite has expired". It now takes six or eight, as the app does. Pages serves `main`, so the fix reaches roundsapp.net only with a release or a hotfix.
+21. **No Settings tab inside a one-off** (Caleb, Dec 12, after walking it on the simulator: the tab felt odd, and moving between it and the profile pages it opened was confusing). As in a group, the profile circle is in each tab's top bar and opens Your profile inside that tab. Mute and Leave this one-off sit at the top of Your profile while you are inside a one-off. The profile already holds Your groups and Settings, so the tab's You rows went with it. `V2OneOffInside` and `V2OneOffSettings` still draw the tab. `AppIcons.tabSettings` and `tabSettingsCurrent` are now unused and wait for `/prune`.
 
 ## Names added or changed
 
 - **Tables and server functions:** as under Schema changes, each in `docs/names.json`. The notification kind is `guest_answered`.
 - **Edge Function:** `guest`.
-- **App routes:** the `/one-off/*` tabs (`AppRoutes.oneOff`, `oneOffEvent`, `oneOffGuests`, `oneOffMoney`, `oneOffSettings`, `oneOffNotifications`), `AppRoutes.makeRound(eventId)` and `AppRoutes.guestClaiming`.
+- **App routes:** the `/one-off/*` tabs (`AppRoutes.oneOff`, `oneOffEvent`, `oneOffGuests`, `oneOffMoney`, `oneOffNotifications`; `oneOffSettings` was removed with the tab on Dec 12), `AppRoutes.makeRound(eventId)` and `AppRoutes.guestClaiming`.
 - **App features and providers:** `lib/features/one_offs/` with `OneOffsRepository`, `myOneOffsProvider`, `eventPeopleProvider` and `oneOffCrewProvider`. Also `EventLinks`, and `moneyScope` / `moneyScopeNow`, which replace `moneyGroupId` / `moneyGroupIdNow`.
 - **Icons:** `AppIcons.ticket`, `tabSettings` and `tabSettingsCurrent`.
 

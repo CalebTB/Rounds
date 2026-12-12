@@ -5527,9 +5527,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get oneOffTabGuests => 'Guests';
 
   @override
-  String get oneOffTabSettings => 'Settings';
-
-  @override
   String get oneOffGuestsTitle => 'Guests';
 
   @override
@@ -5544,9 +5541,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oneOffMoneyTitle => 'Money';
-
-  @override
-  String get oneOffSettingsTitle => 'Settings';
 
   @override
   String get oneOffSettingsThis => 'This one-off';
@@ -5589,22 +5583,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get oneOffLeaveFailed =>
       'Couldn’t leave. Check your connection and try again.';
-
-  @override
-  String get oneOffSettingsYou => 'You';
-
-  @override
-  String get oneOffSettingsProfile => 'Profile and pay links';
-
-  @override
-  String get oneOffSettingsGroups => 'Your groups';
-
-  @override
-  String get oneOffSettingsAccount => 'Notifications and account';
-
-  @override
-  String get oneOffSettingsAccountDetail =>
-      'Reminders, calendar feed, sign out';
 
   @override
   String guestsGoingFromSection(String group, int count) {
@@ -5829,11 +5807,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String listLast(String start, String last) {
     return '$start and $last';
-  }
-
-  @override
-  String oneOffSettingsProfileDetail(String name, String links) {
-    return '$name · $links';
   }
 
   @override

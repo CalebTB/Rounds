@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/auth/account_button.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/setup/setup_gate.dart';
@@ -44,6 +45,7 @@ class OneOffMoneyTab extends ConsumerWidget {
             semanticLabel: strings.moneyTabAddExpense,
             onPressed: eventId == null ? null : addExpense,
           ),
+          const AccountButton(),
         ],
         selector: Row(
           spacing: AppSpacing.space3,
