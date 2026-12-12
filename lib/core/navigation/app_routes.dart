@@ -26,7 +26,6 @@ abstract final class AppRoutes {
   static const oneOffMoney = '$oneOff/money';
 
   /// A one-off's Settings tab (V2OneOffSettings).
-  static const oneOffSettings = '$oneOff/settings';
 
   /// Notifications pushed by the bell inside a one-off, over its Event
   /// tab.

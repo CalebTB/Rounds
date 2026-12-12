@@ -34,15 +34,16 @@ class AppTopBar extends StatelessWidget {
       step = null,
       total = null;
 
-  /// Events, Crew and Money: the large title on the left and one or two
-  /// icon buttons on the right. With a [selector], it sits in a row of its
-  /// own above the title (V2TabEvents, V2TabCrew, V2TabMoney).
+  /// Events, Crew and Money: the large title on the left and up to three
+  /// icon buttons on the right (three on a one-off's Money tab: the bell,
+  /// + and your avatar, Caleb, Dec 12). With a [selector], it sits in a
+  /// row of its own above the title (V2TabEvents, V2TabCrew, V2TabMoney).
   const AppTopBar.tabRoot({
     super.key,
     required String this.title,
     this.actions = const [],
     this.selector,
-  }) : assert(actions.length <= 2),
+  }) : assert(actions.length <= 3),
        _form = _Form.tabRoot,
        onBack = null,
        onCancel = null,

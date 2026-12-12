@@ -1,10 +1,10 @@
 // The smaller lines of Sprint 17: who invited you on the selector's row
 // for a one-off you're a guest on, "Invited 5 days ago" on its guest list,
-// your name and pay links under Profile and pay links, and Your profile
-// with no group (V2GroupSelector, V2OneOffGuests, V2OneOffSettings).
+// and Your profile with no group, from the profile circle
+// (V2GroupSelector, V2OneOffGuests).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
-import 'package:rounds/features/money/pay_links.dart';
 import 'package:rounds/features/one_offs/event_person.dart';
 import 'package:rounds/features/one_offs/one_off.dart';
 
@@ -74,34 +74,18 @@ void main() {
     expect(find.textContaining(strings.guestsInvited(5)), findsOneWidget);
   });
 
-  testWidgets('Profile and pay links says your name and your pay links', (
-    tester,
-  ) async {
-    await inHousewarming(
-      tester,
-      before: (world) => world.money.putPayLinks(
-        sam.id,
-        const PayLinks(venmo: 'sam-v', cashApp: r'$sam'),
-      ),
-    );
-    await openTab(tester, strings.oneOffTabSettings);
+  testWidgets('Your profile opens with no group', (tester) async {
+    await inHousewarming(tester, inGroup: false);
+    // The circle carries your initial from your own profile.
     expect(
-      find.text(
-        strings.oneOffSettingsProfileDetail(
-          'Sam',
-          strings.listNext(strings.settlePayVenmo, strings.settlePayCashApp),
-        ),
+      find.descendant(
+        of: find.byType(AccountButton).hitTestable(),
+        matching: find.text('S'),
       ),
       findsOneWidget,
     );
-  });
-
-  testWidgets('Your profile opens with no group', (tester) async {
-    await inHousewarming(tester, inGroup: false);
-    await openTab(tester, strings.oneOffTabSettings);
-    await tester.tap(find.text(strings.oneOffSettingsProfile));
-    await tester.pumpAndSettle();
-    expect(locationOf(tester), AppRoutes.youOn(AppRoutes.oneOffSettings));
+    await openProfile(tester);
+    expect(locationOf(tester), AppRoutes.youOn(AppRoutes.oneOffEvent));
     expect(find.text('Sam'), findsWidgets);
     expect(tester.takeException(), isNull);
   });

@@ -1,28 +1,27 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'event_copy_invite_link.dart';
 
 /// The host's More menu (MvpEventMenu): a sheet with the event's [title]
 /// and [subtitle], "Sat, Nov 28 · You're hosting" (`EventWhenWords`), in
 /// its header, and its action tiles: Edit event, Copy invite link (Sprint
-/// 13; the group's link, `copyGroupInviteLink`), Add to calendar, Add
+/// 13; [onCopyInviteLink] copies the group's link, or a one-off's own guest
+/// link from Sprint 17), Add to calendar, Add
 /// expense (Sprint 10; no board draws it here), then Cancel event last, in
 /// `danger`.
 ///
 /// A cancelled event has no menu at all: it can't be edited or cancelled
 /// again (MvpEventCancelled draws no More).
 ///
-/// Each action closes the sheet, then copies the link or calls [onEdit],
+/// Each action closes the sheet, then calls [onEdit], [onCopyInviteLink],
 /// [onAddToCalendar], [onAddExpense] or [onCancel].
 Future<void> showEventHostMenu(
   BuildContext context, {
   required String title,
   required String subtitle,
   required VoidCallback onEdit,
+  required VoidCallback onCopyInviteLink,
   required VoidCallback onAddToCalendar,
   required VoidCallback onAddExpense,
   required VoidCallback onCancel,
@@ -47,7 +46,7 @@ Future<void> showEventHostMenu(
           icon: AppIcons.link,
           onTap: () {
             Navigator.of(sheet).pop();
-            unawaited(copyGroupInviteLink(context));
+            onCopyInviteLink();
           },
         ),
         AppSheetAction(

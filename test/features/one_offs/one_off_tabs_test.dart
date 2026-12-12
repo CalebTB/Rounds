@@ -1,12 +1,15 @@
 // Inside a one-off (Sprint 17; V2OneOffInside, V2OneOffGuests,
 // V2OneOffSettings): the Event tab is its event page, See all switches to
 // Guests and the Costs card to Money; Guests lists everyone on it by
-// answer, web guests included; Settings mutes it, leaves it (asking
-// first, then back to the group, or Start or join with none), and opens
-// the You screens.
+// answer, web guests included. There is no Settings tab (Caleb, Dec 12):
+// the profile circle opens Your profile inside the tab, which mutes the
+// one-off and leaves it (asking first, then back to the group, or Start
+// or join with none).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/inbox/bell_button.dart';
 
 import '../../support/app_harness.dart';
 import 'one_off_world.dart';
@@ -71,12 +74,11 @@ void main() {
     expect(find.text(strings.guestsHost), findsOneWidget);
   });
 
-  testWidgets('Settings mutes the one-off', (tester) async {
+  testWidgets('Your profile mutes the one-off', (tester) async {
     final world = await inside(tester, (world) => world.housewarming);
-    await openTab(tester, strings.oneOffTabSettings);
+    await openProfile(tester);
     expect(find.text(strings.oneOffSettingsThis.toUpperCase()), findsWidgets);
-    await tester.tap(switchFor(strings.oneOffMuteTitle));
-    await tester.pumpAndSettle();
+    await tapShown(tester, switchFor(strings.oneOffMuteTitle));
     expect(world.oneOffs.mutes, [(eventId: world.housewarming, muted: true)]);
     expect(
       tester.widget<AppSwitch>(switchFor(strings.oneOffMuteTitle)).value,
@@ -88,9 +90,8 @@ void main() {
     tester,
   ) async {
     final world = await inside(tester, (world) => world.housewarming);
-    await openTab(tester, strings.oneOffTabSettings);
-    await tester.tap(find.text(strings.oneOffLeave));
-    await tester.pumpAndSettle();
+    await openProfile(tester);
+    await tapShown(tester, find.text(strings.oneOffLeave));
     expect(
       find.text(strings.oneOffLeaveAskTitle('Maya’s housewarming')),
       findsOneWidget,
@@ -107,9 +108,8 @@ void main() {
       (world) => world.gameNight,
       inGroup: false,
     );
-    await openTab(tester, strings.oneOffTabSettings);
-    await tester.tap(find.text(strings.oneOffLeave));
-    await tester.pumpAndSettle();
+    await openProfile(tester);
+    await tapShown(tester, find.text(strings.oneOffLeave));
     expect(find.text(strings.oneOffLeaveAskHost), findsOneWidget);
     await tester.tap(find.text(strings.oneOffLeaveConfirm));
     await tester.pumpAndSettle();
@@ -124,19 +124,38 @@ void main() {
     tester,
   ) async {
     await inside(tester, (world) => world.birthday);
-    await openTab(tester, strings.oneOffTabSettings);
+    await openProfile(tester);
     expect(find.text(strings.oneOffLeave), findsNothing);
     expect(find.text(strings.oneOffMuteTitle), findsOneWidget);
   });
 
-  testWidgets('Profile and pay links opens Your profile inside Settings', (
+  testWidgets('the profile circle opens Your profile inside each tab', (
     tester,
   ) async {
     await inside(tester, (world) => world.birthday);
-    await openTab(tester, strings.oneOffTabSettings);
-    await tester.tap(find.text(strings.oneOffSettingsProfile));
-    await tester.pumpAndSettle();
-    expect(locationOf(tester), AppRoutes.youOn(AppRoutes.oneOffSettings));
+    expect(tabLabelled('Settings'), findsNothing);
+    for (final (label, tab) in [
+      (strings.oneOffTabEvent, AppRoutes.oneOffEvent),
+      (strings.oneOffTabGuests, AppRoutes.oneOffGuests),
+      (strings.tabMoney, AppRoutes.oneOffMoney),
+    ]) {
+      await openTab(tester, label);
+      await openProfile(tester);
+      expect(locationOf(tester), AppRoutes.youOn(tab), reason: label);
+    }
+  });
+
+  testWidgets('on Money the bell sits beside + and the profile circle', (
+    tester,
+  ) async {
+    await inside(tester, (world) => world.housewarming);
+    await openTab(tester, strings.tabMoney);
+    double rowOf(Finder finder) =>
+        tester.getCenter(finder.hitTestable().first).dy;
+    final bell = rowOf(find.byType(BellButton));
+    expect(rowOf(find.bySemanticsLabel(strings.moneyTabAddExpense)), bell);
+    expect(rowOf(find.byType(AccountButton)), bell);
+    expect(rowOf(pill), lessThan(bell));
   });
 
   testWidgets('every tab holds on the smallest phone at the largest text', (
@@ -149,13 +168,11 @@ void main() {
       textScale: largestTextScale,
     );
     expect(tester.takeException(), isNull);
-    for (final label in [
-      strings.oneOffTabGuests,
-      strings.tabMoney,
-      strings.oneOffTabSettings,
-    ]) {
+    for (final label in [strings.oneOffTabGuests, strings.tabMoney]) {
       await openTab(tester, label);
       expect(tester.takeException(), isNull, reason: label);
     }
+    await openProfile(tester);
+    expect(tester.takeException(), isNull, reason: 'Your profile');
   });
 }

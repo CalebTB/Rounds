@@ -8558,10 +8558,6 @@
   "@oneOffTabGuests": {
     "description": "A one-off's tab bar: the Guests tab (V2OneOffInside). Sprint 17."
   },
-  "oneOffTabSettings": "Settings",
-  "@oneOffTabSettings": {
-    "description": "A one-off's tab bar: the Settings tab (V2OneOffInside). Sprint 17."
-  },
   "oneOffGuestsTitle": "Guests",
   "@oneOffGuestsTitle": {
     "description": "A one-off's Guests tab: its title (V2OneOffGuests). Sprint 17."
@@ -8581,10 +8577,6 @@
   "oneOffMoneyTitle": "Money",
   "@oneOffMoneyTitle": {
     "description": "A one-off's Money tab: its title while the tab is still to come. Sprint 17."
-  },
-  "oneOffSettingsTitle": "Settings",
-  "@oneOffSettingsTitle": {
-    "description": "A one-off's Settings tab: its title (V2OneOffSettings). Sprint 17."
   },
   "oneOffSettingsThis": "This one-off",
   "@oneOffSettingsThis": {
@@ -8645,26 +8637,6 @@
   "oneOffLeaveFailed": "Couldn’t leave. Check your connection and try again.",
   "@oneOffLeaveFailed": {
     "description": "A one-off's Settings tab: the problem toast when leaving didn't go through. Sprint 17."
-  },
-  "oneOffSettingsYou": "You",
-  "@oneOffSettingsYou": {
-    "description": "A one-off's Settings tab: the heading over your rows (V2OneOffSettings). Sprint 17."
-  },
-  "oneOffSettingsProfile": "Profile and pay links",
-  "@oneOffSettingsProfile": {
-    "description": "A one-off's Settings tab: the row to Your profile (V2OneOffSettings). Sprint 17."
-  },
-  "oneOffSettingsGroups": "Your groups",
-  "@oneOffSettingsGroups": {
-    "description": "A one-off's Settings tab: the row to Your groups (V2OneOffSettings). Sprint 17."
-  },
-  "oneOffSettingsAccount": "Notifications and account",
-  "@oneOffSettingsAccount": {
-    "description": "A one-off's Settings tab: the row to Settings (V2OneOffSettings). Sprint 17."
-  },
-  "oneOffSettingsAccountDetail": "Reminders, calendar feed, sign out",
-  "@oneOffSettingsAccountDetail": {
-    "description": "A one-off's Settings tab: the line under Notifications and account (V2OneOffSettings). Sprint 17."
   },
   "guestsGoingFromSection": "Going from {group} · {count}",
   "@guestsGoingFromSection": {
@@ -9027,20 +8999,6 @@
       "last": {
         "type": "String",
         "example": "Robin"
-      }
-    }
-  },
-  "oneOffSettingsProfileDetail": "{name} · {links}",
-  "@oneOffSettingsProfileDetail": {
-    "description": "A one-off's Settings tab: the line under Profile and pay links, your name and the pay links you have (V2OneOffSettings). Sprint 17.",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Caleb"
-      },
-      "links": {
-        "type": "String",
-        "example": "Venmo, Cash App"
       }
     }
   },

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/calendar/calendar_providers.dart';
 import '../../core/clock/clock_provider.dart';
@@ -34,6 +35,7 @@ import '../poll/poll_vote_controller.dart';
 import '../poll/poll_words.dart';
 import '../groups/selector/group_selector.dart';
 import '../inbox/bell_button.dart';
+import '../one_offs/copy_one_off_link.dart';
 import '../one_offs/event_crew.dart';
 import '../one_offs/guests/link_guest_counts.dart';
 import '../one_offs/one_offs_providers.dart';
@@ -44,6 +46,7 @@ import '../santa/state/santa_providers.dart';
 import 'add_to_calendar_flow.dart';
 import 'cancel_event_flow.dart';
 import 'event_answer_controller.dart';
+import 'event_copy_invite_link.dart';
 import 'event_host_menu.dart';
 import 'event_member_menu.dart';
 import 'event_page.dart';
@@ -189,7 +192,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
         child: AppScreen(
           topBar: widget.asTab
               ? AppTopBar.home(
-                  actions: [const BellButton(), ?more],
+                  actions: [const BellButton(), ?more, const AccountButton()],
                   selector: groupSelectorOf(ref),
                 )
               : RiseIn(
@@ -460,6 +463,11 @@ class _EventScreenState extends ConsumerState<EventScreen>
         if (mounted) ref.invalidate(eventCostsProvider(event.id));
       }),
     );
+    // A one-off copies its own guest link, host only; a group's event the
+    // group's invite (Sprint 17).
+    final oneOff = event.groupId == null;
+    void copyGroupLink() => unawaited(copyGroupInviteLink(context));
+    void copyOwnLink() => unawaited(copyOneOffLink(context, eventId: event.id));
     void addToCalendar() => unawaited(
       addEventToCalendar(
         context,
@@ -505,6 +513,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
             zone,
             hostName: host?.firstName,
           ),
+          onCopyInviteLink: oneOff ? null : copyGroupLink,
           onAddToCalendar: addToCalendar,
           onAddExpense: addExpense,
         ),
@@ -517,6 +526,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
         title: event.title,
         subtitle: strings.eventMenuLine(event.datedStart, zone),
         onEdit: () => unawaited(router.push(AppRoutes.editEvent(event.id))),
+        onCopyInviteLink: oneOff ? copyOwnLink : copyGroupLink,
         onAddToCalendar: addToCalendar,
         onAddExpense: addExpense,
         onCancel: () => unawaited(
