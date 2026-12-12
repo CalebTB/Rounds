@@ -69,63 +69,63 @@
       "dark": "DarkSanta",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaDraw",
       "dark": "DarkSantaDraw",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaEvent",
       "dark": "DarkSantaEvent",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaHost",
       "dark": "DarkSantaHost",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaIn",
       "dark": "DarkSantaIn",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaInEdit",
       "dark": "DarkSantaInEdit",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaMatch",
       "dark": "DarkSantaMatch",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaPair",
       "dark": "DarkSantaPair",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     },
     {
       "board": "MvpSantaRevealed",
       "dark": "DarkSantaRevealed",
       "sprint": "3",
       "shipped": "v1.5.0",
-      "canvas": null
+      "canvas": "Rounds · Secret Santa"
     }
   ]
 }
