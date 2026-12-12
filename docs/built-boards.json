@@ -2,6 +2,27 @@
   "about": "Every board the app has built and has goldens for (docs/board-shots.md). shipped: the first store release with the screen, or null. canvas: the feature canvas whose board is now its screenshot, or null. scripts/check_board_shots.py checks this against test/goldens/ and test/board_shots/.",
   "boards": [
     {
+      "board": "MvpCode",
+      "dark": "DarkCode",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpCodeExpired",
+      "dark": "DarkCodeExpired",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpCodeWrong",
+      "dark": "DarkCodeWrong",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpCrew",
       "dark": "DarkCrew",
       "sprint": "1",
@@ -21,6 +42,27 @@
       "sprint": "1",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpEmail",
+      "dark": "DarkEmail",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpEmailError",
+      "dark": "DarkEmailError",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpEmailLimit",
+      "dark": "DarkEmailLimit",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
     },
     {
       "board": "MvpGroup",
@@ -56,6 +98,62 @@
       "sprint": "1",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpInvite",
+      "dark": "DarkInvite",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpInviteCode",
+      "dark": "DarkInviteCode",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpInviteEmail",
+      "dark": "DarkInviteEmail",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpInviteExpired",
+      "dark": "DarkInviteExpired",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpInviteMember",
+      "dark": "DarkInviteMember",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpInviteProfile",
+      "dark": "DarkInviteProfile",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpInviteSheet",
+      "dark": "DarkInviteSheet",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpLogin",
+      "dark": "DarkLogin",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
     },
     {
       "board": "MvpProfile",
@@ -126,6 +224,41 @@
       "sprint": "3",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSysOffline",
+      "dark": "DarkSysOffline",
+      "sprint": "15",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSysSignedOut",
+      "dark": "DarkSysSignedOut",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSysUpdate",
+      "dark": "DarkSysUpdate",
+      "sprint": "15",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpWelcome",
+      "dark": "DarkWelcome",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2InviteJoin",
+      "dark": "DarkV2InviteJoin",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
     }
   ]
 }
