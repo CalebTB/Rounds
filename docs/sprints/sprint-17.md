@@ -38,7 +38,7 @@ Caleb said yes to the restated entry on Dec 9, with two defaults: no cost share 
 
 **The guest's web page** (`V2GuestWebRsvp`, `V2GuestWebEvent` and their Wide twins), at `web/e/`
 - Before answering: the event, a count, a name, Going, Maybe or Can't go, Bringing anyone, and Turnstile.
-- After answering: who's coming (first names), the bring list with Claim and Undo, the answer with Change, "The chat is in the app", Get Rounds for iPhone, "Open in Rounds" (phones only), and "Not Alex? Answer as someone else".
+- After answering: who's coming (first names), the bring list with Claim and Undo, the answer with Change, "The chat is in the app", Get Rounds for iPhone, "Open in Rounds" (phones only), and, until Dec 11, "Not Alex? Answer as someone else". Caleb had it taken off on Dec 11: it forgot the answer's token, which left that answer on the guest list with no way to change or remove it from the page.
 - Other states: ended, unknown, over, cancelled, couldn't load, and too many tries or answers. The guest token is kept in the browser per link code.
 - The `guest` Edge Function serves it: Turnstile on answers, the address read as `invite_preview` reads it, and CORS for `WEB_BASE` only. `/e/*` is in `_redirects` and the app-site-association file.
 

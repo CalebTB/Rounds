@@ -36,7 +36,7 @@ Tests that use the local stack's API (Kong and PostgREST) can't run in the conta
 2. Expect the page: the event, a name field, Going, Maybe and Can't go, and no sample banner, no preview footer and no sign-in.
 3. Type "Dana from the web", tap Going and send. Expect the page to say you're going, with who's coming.
 4. On Sam's phone, open the one-off's Guests tab. Expect "Dana from the web" in Going, with no refresh needed beyond coming back to the tab.
-5. Reload the page. Expect it to remember Dana, and offer "Not Dana from the web? Answer as someone else".
+5. Reload the page. Expect it to remember Dana, with Change, and no "Answer as someone else" (taken off on Dec 11).
 6. Turn the phone sideways and open the page on a laptop. Expect the wide layout to hold, and a long name to wrap.
 
 **3. A guest sees a count before answering, and names after.**
