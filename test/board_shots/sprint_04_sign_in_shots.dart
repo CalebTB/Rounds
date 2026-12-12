@@ -106,11 +106,8 @@ final sprint04Shots = [
   BoardShot(
     board: 'MvpCodeWrong',
     dark: 'DarkCodeWrong',
-    open: (tester) => _codeTyped(
-      tester,
-      code: '417209',
-      after: SignInTiming.resendAfter,
-    ),
+    open: (tester) =>
+        _codeTyped(tester, code: '417209', after: SignInTiming.resendAfter),
   ),
   BoardShot(
     board: 'MvpCodeExpired',

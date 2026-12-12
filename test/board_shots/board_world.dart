@@ -1,0 +1,232 @@
+// The boards' sample world, shared by the shots of Home, Events and the
+// tabs around them: Sam signed in, in The Usuals with all seven test
+// people, on a clock at noon on Saturday, Nov 28, 2026, in Central, with
+// the boards' events, Casey's birthday and the boards' money.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/clock/clock_time.dart';
+import 'package:rounds/features/events/event_start.dart';
+import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/groups/group_summary.dart';
+
+import '../features/events/events_support.dart';
+import '../features/home/home_support.dart';
+import '../features/money_tab/money_test_kit.dart' show HeldMoney;
+import '../support/app_harness.dart';
+import '../support/fake_auth.dart';
+import '../support/fake_clock.dart';
+import '../support/fake_crew_repository.dart';
+import '../support/fake_events_repository.dart';
+import '../support/fake_groups_repository.dart';
+import '../support/fake_online_status.dart';
+import '../support/fake_saved_groups_store.dart';
+import '../support/fake_saved_plans_store.dart';
+import '../support/fake_time_zone.dart';
+
+final casey = testPeople[4];
+final morgan = testPeople[5];
+final taylor = testPeople[6];
+
+/// The ids of the boards' events, once added.
+typedef BoardEvents = ({
+  String friendsgiving,
+  String pizza,
+  String holiday,
+  String swap,
+});
+
+/// Sam's world on the boards.
+class BoardWorld {
+  /// [me] signed in (Sam unless said), in The Usuals with all seven, Sam
+  /// its owner; Casey's birthday on Tuesday, Dec 15. With [events], the
+  /// boards' four events; with [money], the boards' balances; with
+  /// [moreGroups], Sam also in Work Friends (Sam's) and Roommates (Alex's).
+  BoardWorld({
+    TestPerson? me,
+    bool events = true,
+    bool money = true,
+    bool moreGroups = false,
+  }) : auth = FakeAuth.signedInAs(me ?? sam) {
+    final world = groupOf(
+      auth,
+      testPeople,
+      people: {
+        ...fakePeople,
+        casey.id: (firstName: casey.firstName, birthMonth: 12, birthDay: 15),
+      },
+    );
+    crew = world.crew;
+    groupId = world.groupId;
+    this.events = FakeEventsRepository.forCrew(
+      crew,
+      caller: () => auth.current?.id,
+      clock: clock,
+      zone: FakeTimeZone.central,
+    );
+    this.money = HeldMoney(me: () => auth.current?.id, now: clock.now);
+    groups = FakeGroupsRepository(crew, caller: () => auth.current?.id);
+    if (moreGroups) {
+      workFriends = crew.addGroup(
+        name: 'Work Friends',
+        members: [sam.id, jordan.id, casey.id, morgan.id, taylor.id, riley.id],
+      );
+      roommates = crew.addGroup(
+        name: 'Roommates',
+        members: [alex.id, sam.id, riley.id],
+      );
+      _groupsNext();
+    }
+    if (events) ids = _boardEvents();
+    if (money) _boardMoney();
+  }
+
+  final FakeAuth auth;
+  late final HomeCrew crew;
+  late final String groupId;
+  late final FakeEventsRepository events;
+  late final HeldMoney money;
+  late final FakeGroupsRepository groups;
+  final clock = FakeClock(
+    FakeTimeZone.central.momentAt(saturday, const ClockTime(12, 0)),
+  );
+  final online = FakeOnlineStatus();
+  final savedGroups = FakeSavedGroupsStore();
+  final savedPlans = FakeSavedPlansStore();
+  String? workFriends;
+  String? roommates;
+  BoardEvents? ids;
+
+  /// Adds an event to The Usuals, made by [host] (Sam unless said), with
+  /// each of [answers]. Returns its id.
+  String add(
+    String title,
+    EventStart start, {
+    String? place,
+    TestPerson? host,
+    Map<TestPerson, RsvpResponse> answers = const {},
+    String? group,
+  }) {
+    final id = events.addEvent(
+      groupId: group ?? groupId,
+      creatorId: (host ?? sam).id,
+      title: title,
+      start: start,
+      placeName: place,
+    );
+    for (final MapEntry(key: person, value: answer) in answers.entries) {
+      events.putAnswer(id, person.id, answer);
+    }
+    return id;
+  }
+
+  /// Friendsgiving today at 5 PM, Jordan hosting, all seven going; Pizza +
+  /// Mario Kart on Thu, Dec 3, five going, Sam among them; the Holiday
+  /// party on Dec 12, Morgan's, waiting on Sam; the swap on Dec 19, Sam
+  /// a maybe.
+  BoardEvents _boardEvents() => (
+    friendsgiving: add(
+      'Friendsgiving',
+      central(saturday, 17),
+      place: 'Jordan’s place',
+      host: jordan,
+      answers: {for (final p in testPeople) p: RsvpResponse.going},
+    ),
+    pizza: add(
+      'Pizza + Mario Kart',
+      central(december(3), 19),
+      place: 'Sam’s',
+      answers: {for (final p in testPeople.take(5)) p: RsvpResponse.going},
+    ),
+    holiday: add(
+      'Holiday party',
+      central(december(12), 20),
+      place: 'Morgan’s',
+      host: morgan,
+      answers: {morgan: RsvpResponse.going, jordan: RsvpResponse.going},
+    ),
+    swap: add(
+      'Secret Santa swap',
+      central(december(19), 18),
+      place: 'Riley’s',
+      host: riley,
+      answers: {sam: RsvpResponse.maybe, riley: RsvpResponse.going},
+    ),
+  );
+
+  /// The selector's rows: The Usuals next has Friendsgiving today; Work
+  /// Friends has Trivia night on Thursday, waiting on Sam; Roommates has
+  /// nothing planned.
+  void _groupsNext() {
+    GroupSummary next(GroupSummary row, String title, DateTime at, int wait) =>
+        GroupSummary(
+          groupId: row.groupId,
+          name: row.name,
+          role: row.role,
+          muted: row.muted,
+          joinedAt: row.joinedAt,
+          memberCount: row.memberCount,
+          ownerName: row.ownerName,
+          waitingCount: wait,
+          nextEventId: 'next-${row.groupId}',
+          nextEventTitle: title,
+          nextEventStartsAt: at.toUtc(),
+        );
+    final friendsgiving = FakeTimeZone.central.momentAt(
+      saturday,
+      const ClockTime(17, 0),
+    );
+    final trivia = FakeTimeZone.central.momentAt(
+      december(3),
+      const ClockTime(19, 0),
+    );
+    groups.extras[groupId] = (row) =>
+        next(row, 'Friendsgiving', friendsgiving, 0);
+    groups.extras[workFriends!] = (row) => next(row, 'Trivia night', trivia, 1);
+  }
+
+  /// MvpHome's balances: Sam owes Jordan $18 for the Cabin weekend; Alex
+  /// owes Sam $12 for Pizza night (as home_balances_kit's seedMvpHome).
+  void _boardMoney() {
+    final now = clock.now().toUtc();
+    money.split(
+      id: 'cabin',
+      eventId: 'cabin-weekend',
+      eventTitle: 'Cabin weekend',
+      payerId: jordan.id,
+      amountCents: 10800,
+      note: 'Cabin + groceries',
+      people: [for (final p in testPeople.take(6)) p.id],
+      createdAt: now.subtract(const Duration(days: 1)),
+    );
+    money.split(
+      id: 'pizza',
+      eventId: 'pizza-night',
+      eventTitle: 'Pizza night',
+      payerId: sam.id,
+      amountCents: 2400,
+      note: 'Pizza',
+      people: [sam.id, alex.id],
+      createdAt: now.subtract(const Duration(days: 2)),
+    );
+  }
+
+  /// Pumps the app on Home, settled unless [settle] is false.
+  Future<void> pump(
+    WidgetTester tester, {
+    bool settle = true,
+    bool withGroups = false,
+  }) => pumpApp(
+    tester,
+    auth: auth,
+    crew: crew,
+    events: events,
+    money: money,
+    clock: clock,
+    timeZone: FakeTimeZone.central,
+    online: online,
+    savedPlans: savedPlans,
+    groups: withGroups ? groups : null,
+    savedGroups: withGroups ? savedGroups : null,
+    settle: settle,
+  );
+}

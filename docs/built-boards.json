@@ -86,6 +86,27 @@
       "canvas": "Rounds · Getting in"
     },
     {
+      "board": "MvpHome",
+      "dark": "DarkHome",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpHomeError",
+      "dark": "DarkHomeError",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpHomeLoading",
+      "dark": "DarkHomeLoading",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpHomeNew",
       "dark": "DarkHomeNew",
       "sprint": "1",
@@ -98,6 +119,13 @@
       "sprint": "1",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpHomeOffline",
+      "dark": "DarkHomeOffline",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": null
     },
     {
       "board": "MvpInvite",
@@ -254,9 +282,58 @@
       "canvas": null
     },
     {
+      "board": "V2GroupAdd",
+      "dark": "DarkV2GroupAdd",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2HomeError",
+      "dark": "DarkV2HomeError",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2HomeLoading",
+      "dark": "DarkV2HomeLoading",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2HomeOffline",
+      "dark": "DarkV2HomeOffline",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "V2InviteJoin",
       "dark": "DarkV2InviteJoin",
       "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2SelectorHome",
+      "dark": "DarkV2SelectorHome",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2SelectorOpen",
+      "dark": "DarkV2SelectorOpen",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "V2YouGroups",
+      "dark": "DarkV2YouGroups",
+      "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": null
     }
