@@ -10,7 +10,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test/board_shots/board_shots.dart';
 
+/// The integration binding, with the test text input the goldens use, so
+/// typing into a field never raises the simulator's own keyboard, which the
+/// boards don't draw and which pushes the screen out of reach.
+class _BoardShotsBinding extends IntegrationTestWidgetsFlutterBinding {
+  @override
+  bool get registerTestTextInput => true;
+}
+
 void main() {
+  _BoardShotsBinding();
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   for (final shot in boardShots) {
