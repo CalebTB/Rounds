@@ -9,7 +9,6 @@ import '../../../core/config/app_config.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/setup/setup_gate.dart';
 import '../../../core/state/while_shown.dart';
-import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../groups/selector/group_selector.dart';
@@ -19,8 +18,9 @@ import '../../money_tab/live_money_overview.dart';
 import '../../money_tab/money_body.dart';
 import '../../money_tab/money_skeleton.dart';
 
-/// A one-off's Money tab (V2OneOffMoney, Sprint 17): the selector and the
-/// bell, then "Money" with the "+" that opens Add expense on this event.
+/// A one-off's Money tab (V2OneOffMoney, Sprint 17): the selector, then
+/// "Money" with the bell, the "+" that opens Add expense on this event and
+/// your profile circle side by side (Caleb, Dec 12).
 /// Under them it is the Money tab's own body for this event alone
 /// (`MoneyBody`, `MoneyScope.event`): "No costs yet" with Add an expense,
 /// then the costs, who owes whom and settling up, which open inside this
@@ -35,11 +35,11 @@ class OneOffMoneyTab extends ConsumerWidget {
     final eventId = ref.watch(currentOneOffIdProvider);
     void addExpense() =>
         unawaited(context.push(AppRoutes.newExpense(eventId: eventId)));
-    final selector = groupSelectorOf(ref);
     return AppScreen(
       topBar: AppTopBar.tabRoot(
         title: strings.tabMoney,
         actions: [
+          const BellButton(),
           AppIconButton(
             icon: AppIcons.plus,
             semanticLabel: strings.moneyTabAddExpense,
@@ -47,18 +47,7 @@ class OneOffMoneyTab extends ConsumerWidget {
           ),
           const AccountButton(),
         ],
-        selector: Row(
-          spacing: AppSpacing.space3,
-          children: [
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: selector ?? const SizedBox.shrink(),
-              ),
-            ),
-            const BellButton(),
-          ],
-        ),
+        selector: groupSelectorOf(ref),
       ),
       body: eventId == null
           ? const MoneySkeleton()

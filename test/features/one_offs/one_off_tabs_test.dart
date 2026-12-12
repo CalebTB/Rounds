@@ -6,8 +6,10 @@
 // one-off and leaves it (asking first, then back to the group, or Start
 // or join with none).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/account_button.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/inbox/bell_button.dart';
 
 import '../../support/app_harness.dart';
 import 'one_off_world.dart';
@@ -141,6 +143,19 @@ void main() {
       await openProfile(tester);
       expect(locationOf(tester), AppRoutes.youOn(tab), reason: label);
     }
+  });
+
+  testWidgets('on Money the bell sits beside + and the profile circle', (
+    tester,
+  ) async {
+    await inside(tester, (world) => world.housewarming);
+    await openTab(tester, strings.tabMoney);
+    double rowOf(Finder finder) =>
+        tester.getCenter(finder.hitTestable().first).dy;
+    final bell = rowOf(find.byType(BellButton));
+    expect(rowOf(find.bySemanticsLabel(strings.moneyTabAddExpense)), bell);
+    expect(rowOf(find.byType(AccountButton)), bell);
+    expect(rowOf(pill), lessThan(bell));
   });
 
   testWidgets('every tab holds on the smallest phone at the largest text', (
