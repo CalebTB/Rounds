@@ -8,12 +8,13 @@ import 'package:rounds/core/clock/clock_time.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/groups/group_summary.dart';
+import 'package:rounds/features/money/expense.dart';
 
 export '../features/home/home_support.dart' show alex, jordan, riley, sam;
 
 import '../features/events/events_support.dart';
 import '../features/home/home_support.dart';
-import '../features/money_tab/money_test_kit.dart' show HeldMoney;
+import '../features/money_tab/money_test_kit.dart' show HeldMoney, paidBy;
 import '../support/app_harness.dart';
 import '../support/fake_auth.dart';
 import '../support/fake_member_actions.dart';
@@ -52,6 +53,7 @@ class BoardWorld {
     bool money = true,
     bool moreGroups = false,
     bool withCircles = false,
+    this.squareMoney = false,
   }) : auth = FakeAuth.signedInAs(me ?? sam) {
     final world = groupOf(
       auth,
@@ -88,6 +90,9 @@ class BoardWorld {
   }
 
   final FakeAuth auth;
+
+  /// Whether every share of the boards' money is paid.
+  final bool squareMoney;
   late final HomeCrew crew;
   late final String groupId;
   late final FakeEventsRepository events;
@@ -241,29 +246,70 @@ class BoardWorld {
     groups.extras[workFriends!] = (row) => next(row, 'Trivia night', trivia, 1);
   }
 
-  /// MvpHome's balances: Sam owes Jordan $18 for the Cabin weekend; Alex
-  /// owes Sam $12 for Pizza night (as home_balances_kit's seedMvpHome).
+  /// The boards' money: Sam owes Jordan $18 of the $108 Cabin weekend;
+  /// Alex owes Sam $12 of the $48 Pizza night, which Riley and Casey have
+  /// paid; Sam has paid a share of Jordan's $96 Friendsgiving groceries and
+  /// had all of the $64 Bonfire night s'mores paid back.
   void _boardMoney() {
     final now = clock.now().toUtc();
-    money.split(
-      id: 'cabin',
-      eventId: 'cabin-weekend',
-      eventTitle: 'Cabin weekend',
-      payerId: jordan.id,
-      amountCents: 10800,
-      note: 'Cabin + groceries',
-      people: [for (final p in testPeople.take(6)) p.id],
-      createdAt: now.subtract(const Duration(days: 1)),
+    Expense cost(
+      String id,
+      String title,
+      String note,
+      TestPerson payer,
+      int cents,
+      List<TestPerson> people,
+      int daysAgo, {
+      List<TestPerson> paid = const [],
+    }) {
+      var made = money.split(
+        id: id,
+        eventId: id == 'groceries' && ids != null ? ids!.friendsgiving : id,
+        eventTitle: title,
+        payerId: payer.id,
+        amountCents: cents,
+        note: note,
+        people: [for (final p in people) p.id],
+        createdAt: now.subtract(Duration(days: daysAgo)),
+      );
+      for (final person in squareMoney ? people : paid) {
+        made = paidBy(made, person.id);
+      }
+      money.put(made);
+      return made;
+    }
+
+    final six = testPeople.take(6).toList();
+    cost(
+      'groceries',
+      'Friendsgiving',
+      'Groceries',
+      jordan,
+      9600,
+      six,
+      0,
+      paid: [sam],
     );
-    money.split(
-      id: 'pizza',
-      eventId: 'pizza-night',
-      eventTitle: 'Pizza night',
-      payerId: sam.id,
-      amountCents: 2400,
-      note: 'Pizza',
-      people: [sam.id, alex.id],
-      createdAt: now.subtract(const Duration(days: 2)),
+    cost(
+      'pizza',
+      'Pizza night',
+      'Pizza',
+      sam,
+      4800,
+      [sam, alex, riley, casey],
+      2,
+      paid: [riley, casey],
+    );
+    cost('cabin', 'Cabin weekend', 'Cabin + groceries', jordan, 10800, six, 1);
+    cost(
+      'smores',
+      'Bonfire night',
+      'S’mores + firewood',
+      sam,
+      6400,
+      testPeople.take(4).toList(),
+      40,
+      paid: [jordan, alex, riley],
     );
   }
 

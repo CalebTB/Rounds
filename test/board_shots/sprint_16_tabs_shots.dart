@@ -8,6 +8,7 @@ import 'board_shot.dart';
 import 'board_world.dart';
 import 'sprint_02_events_shots.dart';
 import 'sprint_08_crew_shots.dart';
+import 'sprint_10_money_shots.dart';
 
 /// Sam's Home in three groups.
 Future<BoardWorld> _inThree(WidgetTester tester) async {
@@ -28,6 +29,14 @@ final sprint16TabsShots = [
     open: (tester) async {
       await _inThree(tester);
       await openCrew(tester);
+    },
+  ),
+  BoardShot(
+    board: 'V2TabMoney',
+    dark: 'DarkV2TabMoney',
+    open: (tester) async {
+      await _inThree(tester);
+      await openMoneyTab(tester);
     },
   ),
   BoardShot(
