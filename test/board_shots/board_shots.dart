@@ -3,19 +3,25 @@
 // checks the two agree, and that each board has its pictures.
 import 'board_shot.dart';
 import 'sprint_01_crew_shots.dart';
+import 'sprint_02_events_shots.dart';
 import 'sprint_02_home_shots.dart';
 import 'sprint_03_santa_shots.dart';
 import 'sprint_04_sign_in_shots.dart';
+import 'sprint_05_events_shots.dart';
 import 'sprint_13_invite_shots.dart';
 import 'sprint_15_release_shots.dart';
 import 'sprint_16_home_shots.dart';
+import 'sprint_16_tabs_shots.dart';
 
 final List<BoardShot> boardShots = [
   ...sprint01Shots,
   ...sprint02HomeShots,
+  ...sprint02EventsShots,
   ...sprint03Shots,
   ...sprint04Shots,
+  ...sprint05EventsShots,
   ...sprint13Shots,
   ...sprint15Shots,
   ...sprint16HomeShots,
+  ...sprint16TabsShots,
 ];

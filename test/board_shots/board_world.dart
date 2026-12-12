@@ -9,6 +9,8 @@ import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/groups/group_summary.dart';
 
+export '../features/home/home_support.dart' show alex, jordan, riley, sam;
+
 import '../features/events/events_support.dart';
 import '../features/home/home_support.dart';
 import '../features/money_tab/money_test_kit.dart' show HeldMoney;
@@ -105,6 +107,8 @@ class BoardWorld {
     TestPerson? host,
     Map<TestPerson, RsvpResponse> answers = const {},
     String? group,
+    String? note,
+    bool cancelled = false,
   }) {
     final id = events.addEvent(
       groupId: group ?? groupId,
@@ -112,6 +116,8 @@ class BoardWorld {
       title: title,
       start: start,
       placeName: place,
+      note: note,
+      cancelled: cancelled,
     );
     for (final MapEntry(key: person, value: answer) in answers.entries) {
       events.putAnswer(id, person.id, answer);
@@ -152,6 +158,20 @@ class BoardWorld {
       answers: {sam: RsvpResponse.maybe, riley: RsvpResponse.going},
     ),
   );
+
+  /// The Events tab's two more: Trivia night on Dec 8, cancelled by Sam,
+  /// and Jordan's Game night poll, three days to choose from.
+  void addTabExtras() {
+    add('Trivia night', central(december(8), 19), cancelled: true);
+    events.addPoll(
+      groupId: groupId,
+      creatorId: jordan.id,
+      title: 'Game night',
+      days: [december(4), december(5), december(11)],
+      time: const ClockTime(19, 0),
+      dayZone: FakeTimeZone.central,
+    );
+  }
 
   /// The selector's rows: The Usuals next has Friendsgiving today; Work
   /// Friends has Trivia night on Thursday, waiting on Sam; Roommates has
