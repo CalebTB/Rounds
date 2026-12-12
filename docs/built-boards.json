@@ -2,6 +2,34 @@
   "about": "Every board the app has built and has goldens for (docs/board-shots.md). shipped: the first store release with the screen, or null. canvas: the feature canvas whose board is now its screenshot, or null. scripts/check_board_shots.py checks this against test/goldens/ and test/board_shots/.",
   "boards": [
     {
+      "board": "MvpBring",
+      "dark": "DarkBring",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpBringEmpty",
+      "dark": "DarkBringEmpty",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpBringHost",
+      "dark": "DarkBringHost",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpBringMine",
+      "dark": "DarkBringMine",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpCalFeed",
       "dark": "DarkCalFeed",
       "sprint": "11",

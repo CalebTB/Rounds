@@ -3,7 +3,10 @@
 // going with guests, one maybe and one no reply, with its bring list, its
 // chat and its groceries.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/bring/state/bring_providers.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 
@@ -12,10 +15,16 @@ import '../features/event/event_test_kit.dart';
 import '../support/app_harness.dart';
 
 /// Friendsgiving as [me] sees it (Sam unless said), hosted by [host]
-/// (Jordan unless said), cancelled when [cancelled].
+/// (Jordan unless said), cancelled when [cancelled]. Its bring list is
+/// empty when [emptyBring]; its cranberry sauce claimed by [cranberryBy].
 class FriendsgivingBoard {
-  FriendsgivingBoard({TestPerson? me, TestPerson? host, bool cancelled = false})
-    : world = EventWorld(me ?? sam) {
+  FriendsgivingBoard({
+    TestPerson? me,
+    TestPerson? host,
+    bool cancelled = false,
+    bool emptyBring = false,
+    TestPerson? cranberryBy,
+  }) : world = EventWorld(me ?? sam) {
     final hostedBy = host ?? jordan;
     id = world.friendsgiving(
       host: hostedBy,
@@ -37,13 +46,15 @@ class FriendsgivingBoard {
       groupId: world.groupId,
       hostId: hostedBy.id,
     );
-    bring
-      ..put('Turkey', by: hostedBy, claimedBy: jordan)
-      ..put('Cranberry sauce', by: hostedBy)
-      ..put('Pumpkin pie', by: hostedBy, claimedBy: alex)
-      ..put('Rolls', by: hostedBy, claimedBy: riley)
-      ..put('Green beans', by: hostedBy)
-      ..put('Drinks', by: hostedBy, claimedBy: casey);
+    if (!emptyBring) {
+      bring
+        ..put('Turkey', by: hostedBy, claimedBy: jordan)
+        ..put('Cranberry sauce', by: hostedBy, claimedBy: cranberryBy)
+        ..put('Pumpkin pie', by: hostedBy, claimedBy: alex)
+        ..put('Rolls', by: hostedBy, claimedBy: riley)
+        ..put('Green beans', by: hostedBy)
+        ..put('Drinks', by: hostedBy, claimedBy: casey);
+    }
     final morning = noonInCentral.subtract(const Duration(hours: 2));
     world.chat
       ..addText(id, authorId: jordan.id, body: 'Doors at 5!', sentAt: morning)
@@ -98,6 +109,15 @@ class FriendsgivingBoard {
     timeZone: zone,
     overrides: [bringRepositoryProvider.overrideWithValue(bring)],
   );
+
+  /// Pumps the app and opens the bring list in Events.
+  Future<void> openBring(WidgetTester tester) async {
+    await pump(tester);
+    GoRouter.of(
+      tester.element(find.byType(AppTabBar)),
+    ).go(AppRoutes.bringOn(AppRoutes.events, id));
+    await tester.pumpAndSettle();
+  }
 
   /// Pumps the app and opens the event page in Events.
   Future<void> open(WidgetTester tester) async {
