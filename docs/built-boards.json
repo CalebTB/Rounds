@@ -492,6 +492,13 @@
       "canvas": null
     },
     {
+      "board": "MvpNew",
+      "dark": "DarkNew",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpNotify",
       "dark": "DarkNotify",
       "sprint": "6",
@@ -516,6 +523,62 @@
       "board": "MvpPay",
       "dark": "DarkPay",
       "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPoll",
+      "dark": "DarkPoll",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPollGrid",
+      "dark": "DarkPollGrid",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPollGridFive",
+      "dark": "DarkPollGridFive",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPollHost",
+      "dark": "DarkPollHost",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPollNew",
+      "dark": "DarkPollNew",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPollNewEmpty",
+      "dark": "DarkPollNewEmpty",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPollPick",
+      "dark": "DarkPollPick",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpPollSet",
+      "dark": "DarkPollSet",
+      "sprint": "7",
       "shipped": "v1.5.0",
       "canvas": null
     },
