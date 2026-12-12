@@ -33,13 +33,16 @@ From Sprint 18 (Caleb, Dec 9, 2026), planning and building are separate. Sprint 
 | `docs/RELEASES.md` | How sprints, releases, hotfixes, version numbers and tags work |
 | `docs/releases/` | One notes file per release |
 | `docs/app-store/` | The store listing, screenshots, privacy answers and the steps to App Review |
+| `docs/board-shots.md` | How a built, shipped screen's board becomes a screenshot of the app, and its goldens |
+| `docs/built-boards.json` | Every board the app has built, with its goldens, and whether it has shipped |
 | `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
 | `docs/SOURCES.md` | Where the copies come from, and which doc wins |
 | `design/` | Tokens, the design system, every screen and motion board. Read-only |
 | `design/INDEX.md` | Every board, grouped by the sprint that builds it |
+| `test/goldens/` | The goldens: each built board's screen as the tests draw it, light and dark |
 | `scripts/` | The checks, and the rename tool |
 
-Which doc wins when two disagree: the sprint plan for what is built when (and a sprint's approved plan over it, for that sprint), the build notes for behaviour, `design/` for look and motion, the spec for data and stack.
+Which doc wins when two disagree: the sprint plan for what is built when (and a sprint's approved plan over it, for that sprint), the build notes for behaviour, `design/` for look and motion, the spec for data and stack. A board that has shipped (`docs/built-boards.json`, `shipped` set) is the exception: for its look the app and its goldens win (`docs/board-shots.md`).
 
 ## Build rules
 
@@ -49,7 +52,7 @@ Which doc wins when two disagree: the sprint plan for what is built when (and a 
 4. **Simple and SOLID.** One job per file, files well under the line limit, widgets never call Supabase, anything that will change sits behind an interface.
 5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts, the keyboard and the chat message menu.
 6. **Motion from tokens only.** Text never changes size in a motion. Reduce Motion gets the fast crossfade.
-7. **Modern, simple, iOS-like.** Follow the board. If a board looks wrong, stop and say so.
+7. **Modern, simple, iOS-like.** Follow the board. If a board looks wrong, stop and say so. A screen that has shipped follows its goldens instead, and a pull request that changes them lists each under "Look changes".
 8. **Light first.** A screen is built against its light board. The dark sprint walks it against its dark board: Sprint 14 for version 1, Sprint 25 for v2.
 9. **Test people for building.** Sign-in is built. Debug builds keep the "Sign in as" list of seven test people, each seeded on the local stack as a different case, from empty to full. A release build can't reach it. Features reach sign-in only through the auth interface.
 10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
@@ -82,6 +85,7 @@ The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design f
 | `/change-name` | Rename something everywhere it is referenced |
 | `/prune` | Find unused code and remove what Caleb confirms |
 | `/handoff` | Write the sprint note and rewrite the hand-off |
+| `/board-shots` | Once screens ship, take their screenshots on the Mac and swap their boards on the feature canvases |
 
 ## Subagents
 
@@ -102,7 +106,8 @@ The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design f
 
 ## Checks
 
-- `python3 scripts/check_all.py` runs the name, reference and Dart checks. CI runs it on every pull request.
+- `python3 scripts/check_all.py` runs the name, reference and Dart checks, and checks every built board has its goldens and shot. CI runs it on every pull request.
+- `test/board_shots/board_shots_test.dart` compares every built screen with its goldens, on Linux. `flutter test --update-goldens test/board_shots/board_shots_test.dart` makes them again, on purpose only.
 - A hook runs the Dart check on every Dart file as it is written, and the name and reference checks before a turn ends.
 - A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, merging a pull request, and making or pushing a tag, before the command runs. Another (`.claude/hooks/pre_edit.py`) blocks edits to `design/`, `docs/plan/`, `docs/spec/`, env files, committed migrations and a committed sprint plan.
 - `python3 scripts/selftest.py` proves each check fails when its rule is broken.

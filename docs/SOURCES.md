@@ -14,7 +14,7 @@ The planning docs live on claude.ai. The files here are copies, so Claude Code c
 
 1. `docs/plan/sprint-plan.md` decides what is built in which sprint, and what waits. From Sprint 18, a sprint's approved plan (`docs/sprints/sprint-<n>-plan.md`) is newer and wins for that sprint.
 2. `docs/plan/screen-build-notes.md` decides how a screen behaves.
-3. `design/` decides how a screen looks and moves.
+3. `design/` decides how a screen looks and moves, until it ships. Once a screen is in a store release (`docs/built-boards.json`, `shipped` set), the app and its goldens in `test/goldens/` decide how it looks, and its board on the canvas becomes a screenshot of the app (`docs/board-shots.md`). Motion boards stay the source for motion.
 4. `docs/spec/v1-feature-spec.md` decides the data model and the stack. Its sign-in rows and build order are out of date.
 
 ## Keeping them current

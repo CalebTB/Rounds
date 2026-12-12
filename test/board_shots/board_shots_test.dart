@@ -6,6 +6,9 @@
 //
 // Goldens are made and checked on Linux only, in CI and in cloud threads:
 // a Mac draws a few pixels differently, so the test skips itself there.
+// They are compared pixel for pixel. A new Flutter that draws an edge a
+// pixel differently fails them too: make them again in that pull request,
+// and say so under "Look changes".
 @TestOn('linux')
 library;
 
@@ -15,17 +18,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/real_font.dart';
 import 'board_shots.dart';
-import 'tolerant_comparator.dart';
 
 void main() {
   setUpAll(() async {
     await loadRoboto();
     await loadRobotoAsIphoneFont();
-    goldenFileComparator = TolerantComparator(
-      (goldenFileComparator as LocalFileComparator).basedir.resolve(
-        'board_shots_test.dart',
-      ),
-    );
   });
 
   for (final shot in boardShots) {
