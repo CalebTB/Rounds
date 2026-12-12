@@ -1,0 +1,131 @@
+{
+  "about": "Every board the app has built and has goldens for (docs/board-shots.md). shipped: the first store release with the screen, or null. canvas: the feature canvas whose board is now its screenshot, or null. scripts/check_board_shots.py checks this against test/goldens/ and test/board_shots/.",
+  "boards": [
+    {
+      "board": "MvpCrew",
+      "dark": "DarkCrew",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpCrewInvite",
+      "dark": "DarkCrewInvite",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpCrewSolo",
+      "dark": "DarkCrewSolo",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpGroup",
+      "dark": "DarkGroup",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpGroupBadCode",
+      "dark": "DarkGroupBadCode",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpGroupNew",
+      "dark": "DarkGroupNew",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpHomeNew",
+      "dark": "DarkHomeNew",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpHomeNewJoined",
+      "dark": "DarkHomeNewJoined",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpProfile",
+      "dark": "DarkProfile",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSanta",
+      "dark": "DarkSanta",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaDraw",
+      "dark": "DarkSantaDraw",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaEvent",
+      "dark": "DarkSantaEvent",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaHost",
+      "dark": "DarkSantaHost",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaIn",
+      "dark": "DarkSantaIn",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaInEdit",
+      "dark": "DarkSantaInEdit",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaMatch",
+      "dark": "DarkSantaMatch",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaPair",
+      "dark": "DarkSantaPair",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpSantaRevealed",
+      "dark": "DarkSantaRevealed",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": null
+    }
+  ]
+}
