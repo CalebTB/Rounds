@@ -130,8 +130,13 @@ final sprint03Shots = [
     dark: 'DarkSantaDraw',
     open: (tester) async {
       await _hostSetup(tester);
+      // Draw names sits under the tab bar until the screen is scrolled.
+      await tester.ensureVisible(find.text(strings.santaHostDrawNames));
+      await tester.pumpAndSettle();
       await tester.tap(find.text(strings.santaHostDrawNames));
       await tester.pumpAndSettle();
+      // The confirm sheet: its own Draw names under the screen's.
+      expect(find.text(strings.santaHostDrawNames), findsNWidgets(2));
     },
   ),
 ];

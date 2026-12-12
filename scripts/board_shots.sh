@@ -5,19 +5,23 @@
 # /board-shots puts them on the design canvases (docs/board-shots.md).
 #
 # Usage: scripts/board_shots.sh
-# BOARD_SHOTS_DEVICE names another simulator; the default, iPhone 16e, is
-# 390x844 points, the boards' own frame.
+# It uses the first of these simulators the Mac has, each 390x844 points,
+# the boards' own frame: iPhone 17e, 16e, 14, 13. BOARD_SHOTS_DEVICE names
+# another.
 set -euo pipefail
 
-device="${BOARD_SHOTS_DEVICE:-iPhone 16e}"
+wanted="${BOARD_SHOTS_DEVICE:-iPhone 17e,iPhone 16e,iPhone 14,iPhone 13}"
 udid=$(xcrun simctl list devices available -j | python3 -c '
 import json, sys
 devices = json.load(sys.stdin)["devices"]
-found = [d["udid"] for runtime in devices.values() for d in runtime if d["name"] == sys.argv[1]]
-print(found[-1] if found else "")
-' "$device")
+for name in sys.argv[1].split(","):
+    found = [d["udid"] for runtime in devices.values() for d in runtime if d["name"] == name]
+    if found:
+        print(found[-1])
+        break
+' "$wanted")
 if [ -z "$udid" ]; then
-  echo "No \"$device\" simulator. Add one in Xcode, or set BOARD_SHOTS_DEVICE." >&2
+  echo "None of these simulators is installed: $wanted. Add one in Xcode, or set BOARD_SHOTS_DEVICE." >&2
   exit 1
 fi
 

@@ -6,7 +6,7 @@ Once a screen is built and has shipped in a store release, the app is its source
 
 | | Golden (for tests) | Canvas screenshot (for people) |
 | --- | --- | --- |
-| Made by | `flutter test` on Linux, in CI or a cloud thread | The iPhone 16e simulator on Caleb's Mac (390x844 points, the boards' own frame) |
+| Made by | `flutter test` on Linux, in CI or a cloud thread | A 390x844-point iPhone simulator on Caleb's Mac (the 17e or 16e, the boards' own frame) |
 | Lives in | `test/goldens/light/` and `test/goldens/dark/`, named by board | The board's feature canvas, "Rounds · <Feature>", with " · app" after its title |
 | Font | Bricolage, with Roboto standing in for SF | SF, as on the phone |
 | Updated | In the pull request that changes the screen | When the screen ships, with `/board-shots` |
