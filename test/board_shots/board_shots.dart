@@ -11,6 +11,7 @@ import 'sprint_05_events_shots.dart';
 import 'sprint_06_inbox_shots.dart';
 import 'sprint_07_poll_shots.dart';
 import 'sprint_08_crew_shots.dart';
+import 'sprint_09_chat_shots.dart';
 import 'sprint_10_money_shots.dart';
 import 'sprint_11_you_shots.dart';
 import 'sprint_12_bring_shots.dart';
@@ -30,6 +31,7 @@ final List<BoardShot> boardShots = [
   ...sprint06InboxShots,
   ...sprint07PollShots,
   ...sprint08CrewShots,
+  ...sprint09ChatShots,
   ...sprint10MoneyShots,
   ...sprint11YouShots,
   ...sprint12BringShots,

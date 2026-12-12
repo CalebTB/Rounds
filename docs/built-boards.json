@@ -44,6 +44,83 @@
       "canvas": null
     },
     {
+      "board": "MvpChat",
+      "dark": "DarkChat",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatAfter",
+      "dark": "DarkChatAfter",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatDelete",
+      "dark": "DarkChatDelete",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatEmpty",
+      "dark": "DarkChatEmpty",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatFailed",
+      "dark": "DarkChatFailed",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatMenu",
+      "dark": "DarkChatMenu",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatMenuOwn",
+      "dark": "DarkChatMenuOwn",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatMuted",
+      "dark": "DarkChatMuted",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatOffline",
+      "dark": "DarkChatOffline",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatReport",
+      "dark": "DarkChatReport",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
+      "board": "MvpChatReported",
+      "dark": "DarkChatReported",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": null
+    },
+    {
       "board": "MvpCode",
       "dark": "DarkCode",
       "sprint": "4",
