@@ -1,0 +1,45 @@
+// The canvas screenshots: every built board's screen, light and dark, as
+// the iPhone simulator draws it, with iPhone's own font. Each picture goes
+// to build/board_shots/<light|dark>/<board>.png through
+// test_driver/board_shots.dart. Run it on a Mac with scripts/board_shots.sh
+// (docs/board-shots.md). The same shot list makes the goldens in test/.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../test/board_shots/board_shots.dart';
+
+/// The integration binding, with the test text input the goldens use, so
+/// typing into a field never raises the simulator's own keyboard, which the
+/// boards don't draw and which pushes the screen out of reach.
+class _BoardShotsBinding extends IntegrationTestWidgetsFlutterBinding {
+  @override
+  bool get registerTestTextInput => true;
+}
+
+void main() {
+  _BoardShotsBinding();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  for (final shot in boardShots) {
+    for (final (theme, name, brightness) in [
+      ('light', shot.board, Brightness.light),
+      if (shot.dark case final dark?) ('dark', dark, Brightness.dark),
+    ]) {
+      testWidgets(name, (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+        await shot.open(tester);
+        // The shot list sets the boards' 390x844 at 1x, as the goldens
+        // need. Here the simulator's own size and scale draw it instead.
+        tester.view.reset();
+        for (var i = 0; i < 10; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+        await binding.takeScreenshot('$theme/$name');
+      });
+    }
+  }
+}
