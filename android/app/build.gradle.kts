@@ -81,3 +81,5 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+this line is not Kotlin and breaks the Android build
