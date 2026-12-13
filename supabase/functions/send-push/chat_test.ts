@@ -1,5 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { chatPushes, PUSH_MESSAGE_MAX, sendingIds, shorten } from "./chat.ts";
+import { aboutMessageId, chatPushes, messagePushes, PUSH_MESSAGE_MAX, sendingIds, shorten } from "./chat.ts";
 import type { Notification } from "./types.ts";
 
 function chatRow(data: Record<string, unknown>): Notification {
@@ -53,4 +53,16 @@ Deno.test("the longest message of emoji still makes a push well under FCM's 4,09
   const [push] = chatPushes(row, new Map([["m1", worst]]));
   const bytes = new TextEncoder().encode(String(push.data["message"])).length;
   assertEquals(bytes < 1024, true);
+});
+
+Deno.test("a reaction or a mention pushes once, with its message's words", () => {
+  // chat-1
+  const reaction: Notification = {
+    id: "r1", user_id: "u1", kind: "chat_reaction", event_id: "e1",
+    data: { title: "Friendsgiving", actor_name: "Priya", message_id: "m1", reaction: "love" },
+  };
+  assertEquals(aboutMessageId(reaction), "m1");
+  assertEquals(messagePushes(reaction, new Map([["m1", "Pie?"]])).map((p) => p.data["message"]), ["Pie?"]);
+  assertEquals(messagePushes(reaction, new Map()), []);
+  assertEquals(aboutMessageId(chatRow({ message_id: "m1" })), null);
 });

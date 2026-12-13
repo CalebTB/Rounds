@@ -8,6 +8,7 @@ Each wake:
 2. Sends nothing for a row whose person has left its group (`group_id`, else the event's), has muted that group (`memberships.muted`; a `birthday` row only when every group they share with the birthday person is muted), or has the push switched off in `notification_prefs` (`event_reminders` for reminders, `rsvp_nudges` for the RSVP, Secret Santa and poll nudges, `chat_messages` for chat, `balance_reminders` for the balance nudge and "paid you back").
 3. Writes the title and body from the push words, with times in each phone's own zone, and sends one push per phone in `device_tokens`.
    A `chat_message` row is the bell's one row for a chat, so it sends one push per message in its `data.sending`, which the claim itself fills (the database's `claim_chat_pushes` trigger moves `pending` there). It reads each message's words from `event_messages` as it sends, cut to 200 characters so the push stays under FCM's 4,096 bytes; a message deleted since is skipped. A muted chat's row has nothing in `sending`, so it sends nothing.
+   A `chat_reaction` or `chat_mention` row (chat-1) is a push only, which the phone can't read, about the one message in its `data.message_id`: it is sent once, with that message's words read the same way, and not at all when the message has gone. Both follow the `chat_messages` switch. The push data adds the `message_id`.
 4. Deletes a token that FCM calls `UNREGISTERED` or `INVALID_ARGUMENT`.
 
 Without `FIREBASE_SERVICE_ACCOUNT` it uses `LogSender`, which logs each push and sends nothing.

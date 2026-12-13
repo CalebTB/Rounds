@@ -54,6 +54,7 @@ select results_eq(
             ('rate_events_max_count', '20'::jsonb),
             ('rate_expenses_max_count', '30'::jsonb),
             ('rate_messages_max_count', '300'::jsonb),
+            ('rate_reactions_max_count', '300'::jsonb),
             ('rate_reports_max_count', '10'::jsonb),
             ('rate_window_minutes', '60'::jsonb) $$,
   'the limits per person per hour are in app_config'

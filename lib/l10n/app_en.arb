@@ -6570,6 +6570,174 @@
       }
     }
   },
+  "pushChatReactionLikeTitle": "{title}",
+  "@pushChatReactionLikeTitle": {
+    "description": "Push, a like reaction to your message in an event's chat (chat_reaction, reaction like): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionLikeBody": "{name} liked: {message}",
+  "@pushChatReactionLikeBody": {
+    "description": "Push, a like reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionLoveTitle": "{title}",
+  "@pushChatReactionLoveTitle": {
+    "description": "Push, a love reaction to your message in an event's chat (chat_reaction, reaction love): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionLoveBody": "{name} loved: {message}",
+  "@pushChatReactionLoveBody": {
+    "description": "Push, a love reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionDislikeTitle": "{title}",
+  "@pushChatReactionDislikeTitle": {
+    "description": "Push, a dislike reaction to your message in an event's chat (chat_reaction, reaction dislike): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionDislikeBody": "{name} disliked: {message}",
+  "@pushChatReactionDislikeBody": {
+    "description": "Push, a dislike reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionHahaTitle": "{title}",
+  "@pushChatReactionHahaTitle": {
+    "description": "Push, a haha reaction to your message in an event's chat (chat_reaction, reaction haha): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionHahaBody": "{name} laughed at: {message}",
+  "@pushChatReactionHahaBody": {
+    "description": "Push, a haha reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionWowTitle": "{title}",
+  "@pushChatReactionWowTitle": {
+    "description": "Push, a wow reaction to your message in an event's chat (chat_reaction, reaction wow): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionWowBody": "{name} was amazed by: {message}",
+  "@pushChatReactionWowBody": {
+    "description": "Push, a wow reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionQuestionTitle": "{title}",
+  "@pushChatReactionQuestionTitle": {
+    "description": "Push, a question reaction to your message in an event's chat (chat_reaction, reaction question): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionQuestionBody": "{name} questioned: {message}",
+  "@pushChatReactionQuestionBody": {
+    "description": "Push, a question reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatMentionTitle": "{title}",
+  "@pushChatMentionTitle": {
+    "description": "Push, someone mentioned you in an event's chat (chat_mention): the push's title, the event's title. Sent even when you muted the chat, in place of that message's chat_message push; never across a block. No bell row of its own. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatMentionBody": "{name} mentioned you: {message}",
+  "@pushChatMentionBody": {
+    "description": "Push, someone mentioned you in an event's chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
   "inboxChatMessage": "{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}",
   "@inboxChatMessage": {
     "description": "Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.",

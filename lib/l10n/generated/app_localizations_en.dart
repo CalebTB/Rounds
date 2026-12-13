@@ -4244,6 +4244,76 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushChatReactionLikeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionLikeBody(String name, String message) {
+    return '$name liked: $message';
+  }
+
+  @override
+  String pushChatReactionLoveTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionLoveBody(String name, String message) {
+    return '$name loved: $message';
+  }
+
+  @override
+  String pushChatReactionDislikeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionDislikeBody(String name, String message) {
+    return '$name disliked: $message';
+  }
+
+  @override
+  String pushChatReactionHahaTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionHahaBody(String name, String message) {
+    return '$name laughed at: $message';
+  }
+
+  @override
+  String pushChatReactionWowTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionWowBody(String name, String message) {
+    return '$name was amazed by: $message';
+  }
+
+  @override
+  String pushChatReactionQuestionTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatReactionQuestionBody(String name, String message) {
+    return '$name questioned: $message';
+  }
+
+  @override
+  String pushChatMentionTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatMentionBody(String name, String message) {
+    return '$name mentioned you: $message';
+  }
+
+  @override
   String inboxChatMessage(int others, String name, String title) {
     String _temp0 = intl.Intl.pluralLogic(
       others,

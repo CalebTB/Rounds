@@ -2,7 +2,9 @@
 // until Settings (Sprint 11), and for anyone with no settings row.
 //   rsvp_nudges      gates rsvp_nudge, santa_nudge and poll_nudge
 //   event_reminders  gates reminder
-//   chat_messages    gates chat_message (Sprint 9)
+//   chat_messages    gates chat_message (Sprint 9), and chat_reaction and
+//                    chat_mention (chat-1): a mention gets past a muted
+//                    chat, not past chat pushes switched off
 //   balance_reminders  gates balance_nudge (Sprint 10) and balance_paid,
 //                    "paid you back" (Sprint 11). A new cost (expense_new)
 //                    always goes, as a new event does.
@@ -19,6 +21,8 @@ export function allowsPush(kind: string, prefs: Prefs | undefined): boolean {
     case "poll_nudge":
       return prefs?.rsvp_nudges ?? true;
     case "chat_message":
+    case "chat_reaction":
+    case "chat_mention":
       return prefs?.chat_messages ?? true;
     case "balance_nudge":
     case "balance_paid":

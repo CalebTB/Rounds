@@ -48,6 +48,7 @@
   "date_poll_votes",
   "event_messages",
   "event_chat_state",
+  "message_reactions",
   "expenses",
   "expense_shares",
   "nudges",
@@ -209,7 +210,10 @@
   "follow_event_guests",
   "release_guest_claims",
   "shares_event_with",
-  "event_guest_reach"
+  "event_guest_reach",
+  "blocked_either_way",
+  "react_to_message",
+  "take_back_reaction"
  ],
  "notification_kinds": [
   "event_new",
@@ -228,6 +232,8 @@
   "balance_paid",
   "balance_nudge",
   "slot_removed",
-  "guest_answered"
+  "guest_answered",
+  "chat_reaction",
+  "chat_mention"
  ]
 }

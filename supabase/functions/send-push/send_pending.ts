@@ -9,9 +9,11 @@
 //
 // A chat_message row is one bell row per chat, and sends one push per
 // message in its data.sending (chat.ts): none for a muted chat, whose row
-// has nothing to send, and none for a message deleted since.
+// has nothing to send, and none for a message deleted since. A
+// chat_reaction or chat_mention row (chat-1) pushes once, with its
+// message's words, and not at all when the message has gone.
 
-import { chatPushes, sendingIds } from "./chat.ts";
+import { aboutMessageId, chatPushes, isAboutOneMessage, messagePushes, sendingIds } from "./chat.ts";
 import { inEventCircle, mutedFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
@@ -54,7 +56,11 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     rows.flatMap((row) => (row.kind === "birthday" && row.actor_id ? [row.actor_id] : [])),
   );
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
-  const messages = unique(rows.flatMap((row) => (row.kind === "chat_message" ? sendingIds(row) : [])));
+  const messages = unique(rows.flatMap((row) => {
+    if (row.kind === "chat_message") return sendingIds(row);
+    const id = aboutMessageId(row);
+    return id === null ? [] : [id];
+  }));
   const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach] = await Promise.all([
     store.devices(people),
     store.prefs(people),
@@ -79,7 +85,11 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       summary.skipped++;
       continue;
     }
-    const pushes = row.kind === "chat_message" ? chatPushes(row, bodies) : [row];
+    const pushes = row.kind === "chat_message"
+      ? chatPushes(row, bodies)
+      : isAboutOneMessage(row)
+      ? messagePushes(row, bodies)
+      : [row];
     if (pushes.length === 0) {
       summary.skipped++;
       continue;
@@ -120,7 +130,8 @@ async function sendToPhones(
  * The push's data, what the app's PushTarget opens: the kind, the row and
  * its event; a new cost's expense_id, and a balance nudge's actor_id, so
  * the tap opens the cost, or Settle up with whoever nudged (Sprint 10);
- * and the row's group_id, so it opens in that group (Sprint 16).
+ * and the row's group_id, so it opens in that group (Sprint 16); a
+ * reaction's or mention's message_id, so it opens at that message (chat-1).
  */
 function pushData(row: Notification): PushMessage["data"] {
   const data: PushMessage["data"] = { kind: row.kind, notification_id: row.id };
@@ -129,6 +140,8 @@ function pushData(row: Notification): PushMessage["data"] {
   const expense = row.data.expense_id;
   if (row.kind === "expense_new" && typeof expense === "string") data.expense_id = expense;
   if (row.kind === "balance_nudge" && row.actor_id) data.actor_id = row.actor_id;
+  const message = aboutMessageId(row);
+  if (message !== null) data.message_id = message;
   return data;
 }
 

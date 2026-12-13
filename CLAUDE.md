@@ -52,10 +52,10 @@ Which doc wins when two disagree: the sprint plan for what is built when (and a 
 2. **No hardcoded values.** Every colour, text style, space, radius, size, curve and duration comes from the theme generated from `design/tokens.json`. Words come from the strings file; the app name from the app config.
 3. **No fixed widths or heights.** Every screen holds on a small and a large phone and at the largest text size.
 4. **Simple and SOLID.** One job per file, files well under the line limit, widgets never call Supabase, anything that will change sits behind an interface.
-5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts, the keyboard and the chat message menu.
+5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts and the keyboard. The chat's hold menu is Rounds' own, with its reaction row (Caleb, Dec 12, 2026).
 6. **Motion from tokens only.** Text never changes size in a motion. Reduce Motion gets the fast crossfade.
 7. **Modern, simple, iOS-like.** Follow the board. If a board looks wrong, stop and say so. A screen that has shipped follows its goldens instead, and a pull request that changes them lists each under "Look changes".
-8. **Light first.** A screen is built against its light board. The dark sprint walks it against its dark board: Sprint 14 for version 1, Sprint 25 for v2.
+8. **Light first.** A screen is built against its light board. The dark sprint walks it against its dark board: Sprint 14 for version 1, Sprint 25 for v2. A feature built in pieces, such as Chat, ships each piece with its light and dark boards together (Caleb, Dec 12, 2026).
 9. **Test people for building.** Sign-in is built. Debug builds keep the "Sign in as" list of seven test people, each seeded on the local stack as a different case, from empty to full. A release build can't reach it. Features reach sign-in only through the auth interface.
 10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
 11. **Ask before removing or renaming.** Unused code goes through `/prune`. A name changes through `/change-name`.

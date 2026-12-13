@@ -5954,6 +5954,90 @@ abstract class AppLocalizations {
   /// **'{name}: {message}'**
   String pushChatMessageBody(String name, String message);
 
+  /// Push, a like reaction to your message in an event's chat (chat_reaction, reaction like): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionLikeTitle(String title);
+
+  /// Push, a like reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} liked: {message}'**
+  String pushChatReactionLikeBody(String name, String message);
+
+  /// Push, a love reaction to your message in an event's chat (chat_reaction, reaction love): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionLoveTitle(String title);
+
+  /// Push, a love reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loved: {message}'**
+  String pushChatReactionLoveBody(String name, String message);
+
+  /// Push, a dislike reaction to your message in an event's chat (chat_reaction, reaction dislike): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionDislikeTitle(String title);
+
+  /// Push, a dislike reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} disliked: {message}'**
+  String pushChatReactionDislikeBody(String name, String message);
+
+  /// Push, a haha reaction to your message in an event's chat (chat_reaction, reaction haha): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionHahaTitle(String title);
+
+  /// Push, a haha reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} laughed at: {message}'**
+  String pushChatReactionHahaBody(String name, String message);
+
+  /// Push, a wow reaction to your message in an event's chat (chat_reaction, reaction wow): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionWowTitle(String title);
+
+  /// Push, a wow reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was amazed by: {message}'**
+  String pushChatReactionWowBody(String name, String message);
+
+  /// Push, a question reaction to your message in an event's chat (chat_reaction, reaction question): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionQuestionTitle(String title);
+
+  /// Push, a question reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} questioned: {message}'**
+  String pushChatReactionQuestionBody(String name, String message);
+
+  /// Push, someone mentioned you in an event's chat (chat_mention): the push's title, the event's title. Sent even when you muted the chat, in place of that message's chat_message push; never across a block. No bell row of its own. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatMentionTitle(String title);
+
+  /// Push, someone mentioned you in an event's chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} mentioned you: {message}'**
+  String pushChatMentionBody(String name, String message);
+
   /// Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.
   ///
   /// In en, this message translates to:
