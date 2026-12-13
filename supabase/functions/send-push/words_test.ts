@@ -107,6 +107,40 @@ Deno.test("a reaction says who reacted how to your message, and a mention who me
   assertEquals(wordsFor(row("chat_mention", { actor_name: "Priya" }), EASTERN), null);
 });
 
+Deno.test("a crew chat's push is titled with the group's name (chat-2)", () => {
+  const crew = (kind: string, extra: Record<string, unknown>): Notification => ({
+    id: "n1", user_id: "u1", kind, event_id: null, group_id: "g1",
+    data: { group_name: "The Usuals", actor_name: "Priya", ...extra },
+  });
+  assertEquals(wordsFor(crew("crew_message", { message: "Lake?" }), EASTERN), {
+    title: "The Usuals", body: "Priya: Lake?",
+  });
+  assertEquals(wordsFor(crew("crew_message", { card: "headcount", message: "Lake day Saturday?" }), EASTERN), {
+    title: "The Usuals", body: "Priya asked who’s free: Lake day Saturday?",
+  });
+  assertEquals(wordsFor(crew("crew_message", { card: "poll", message: "Which pie?" }), EASTERN), {
+    title: "The Usuals", body: "Priya started a poll: Which pie?",
+  });
+  assertEquals(wordsFor(crew("chat_reaction", { reaction: "love", message: "Lake?" }), EASTERN), {
+    title: "The Usuals", body: "Priya loved: Lake?",
+  });
+  assertEquals(wordsFor(crew("chat_mention", { message: "Jordan?" }), EASTERN), {
+    title: "The Usuals", body: "Priya mentioned you: Jordan?",
+  });
+  assertEquals(wordsFor(crew("crew_message", { card: "sticker", message: "?" }), EASTERN), null,
+    "a card this build doesn't know has no words");
+  assertEquals(wordsFor(crew("crew_message", { group_name: "", message: "Lake?" }), EASTERN), null);
+});
+
+Deno.test("a poll in an event chat is titled with the event (chat-2); a headcount there has no words", () => {
+  assertEquals(wordsFor(row("chat_message", { actor_name: "Priya", card: "poll", message: "Which pie?" }), EASTERN), {
+    title: "Holiday party", body: "Priya started a poll: Which pie?",
+  });
+  assertEquals(wordsKey(row("chat_message", { card: "headcount" })), null);
+  assertEquals(wordsFor(row("chat_message", { group_name: "The Usuals", title: undefined, actor_name: "Priya", message: "Hi" }), EASTERN),
+    null, "an event's row never takes a group's name for its title");
+});
+
 Deno.test("each of the six reactions has its words", () => {
   for (const reaction of ["like", "love", "dislike", "haha", "wow", "question"]) {
     const words = wordsFor(row("chat_reaction", { actor_name: "Priya", reaction, message: "Pie?" }), EASTERN);
@@ -203,6 +237,7 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushReminderWeek", "pushReminderDay", "pushReminderHours",
     "pushPollNew", "pushPollNudge", "pushPollPicked", "pushBirthday", "pushChatMessage",
     "pushExpenseNew", "pushBalancePaidByDebtor", "pushBalancePaidByCreditor", "pushBalanceNudge",
+    "pushCrewMessage", "pushCrewHeadcount", "pushChatPoll",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {

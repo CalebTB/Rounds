@@ -4314,6 +4314,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushCrewMessageTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushCrewMessageBody(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String pushCrewHeadcountTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushCrewHeadcountBody(String name, String message) {
+    return '$name asked who’s free: $message';
+  }
+
+  @override
+  String pushChatPollTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatPollBody(String name, String message) {
+    return '$name started a poll: $message';
+  }
+
+  @override
   String inboxChatMessage(int others, String name, String title) {
     String _temp0 = intl.Intl.pluralLogic(
       others,

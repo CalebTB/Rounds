@@ -6038,6 +6038,42 @@ abstract class AppLocalizations {
   /// **'{name} mentioned you: {message}'**
   String pushChatMentionBody(String name, String message);
 
+  /// Push, a new message in a group's crew chat (crew_message): the push's title, the group's name (data.group_name). One push per message, never to its sender, never across a block, nor for a muted crew chat or a muted group, nor to a phone older than crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushCrewMessageTitle(String title);
+
+  /// Push, a new message in a group's crew chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String pushCrewMessageBody(String name, String message);
+
+  /// Push, someone asked who's free in a group's crew chat (crew_message, card headcount): the push's title, the group's name. Sent as a crew message is. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushCrewHeadcountTitle(String title);
+
+  /// Push, someone asked who's free in a group's crew chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked who’s free: {message}'**
+  String pushCrewHeadcountBody(String name, String message);
+
+  /// Push, someone started a poll in a chat (chat_message or crew_message, card poll): the push's title, the event's title, or for a crew chat the group's name. Sent as a message is, and only to a phone at or above crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatPollTitle(String title);
+
+  /// Push, someone started a poll in a chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a poll: {message}'**
+  String pushChatPollBody(String name, String message);
+
   /// Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.
   ///
   /// In en, this message translates to:
