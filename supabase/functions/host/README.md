@@ -25,8 +25,9 @@ goes straight to the REST API with the host's own token, under the existing acce
 time with its offset (`Date.toISOString()`): an event has a start time only, as in the app. `id` is a uuid the page
 picks, so a send that is retried makes one event. `time_zone` is the browser's IANA zone.
 
-`host` is `{name, birth_month, birth_day}`. It is read only when the account has no profile yet (someone who signed up
-on the site), to make one as the app's profile step does; a profile needs a birthday. An existing profile keeps its name.
+`host` is `{name, birth_month?, birth_day?}`. It is read only when the account has no profile yet (someone who signed up
+on the site), to make one from the name. The birthday is optional (Caleb, Dec 13): without it the profile has none yet,
+and the app asks for it later. A month needs its day. An existing profile keeps its name and birthday.
 
 ## Refusals
 
@@ -41,7 +42,7 @@ Every refusal is JSON, `{"error": "<code>"}`:
 | `method_not_allowed` | 405 | Not POST or OPTIONS |
 | `event_id_taken` | 409 | RD008: the id is another event's |
 | `profile_needed` | 422 | RD002: the account has no profile and the form sent no name |
-| `invalid_event` | 422 | 23514: a field breaks its rule (a title, place, note or zone; a new profile's name or birthday) |
+| `invalid_event` | 422 | 23514: a field breaks its rule (a title, place, note or zone; a new profile's name, or a month without its day) |
 | `too_many_tries` | 429 | RD052: the address is over the guest pages' miss limit |
 | `too_many_events` | 429 | RD047: 5 one-offs a day from the account, or 10 from the address (`web_events_*` in `app_config`) |
 | `server_error` | 500 | Anything else. Logged as the SQL function and its status only |

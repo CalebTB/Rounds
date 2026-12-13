@@ -30,7 +30,11 @@ No screens: Part A has no boards.
 
 ## Schema changes
 
-`20261213072106_web_events_and_email_codes.sql`:
+`20261213072106_web_events_and_email_codes.sql`, and `20261213074800_profiles_birthday_optional.sql` (A2). The
+plan gives Part A one migration. The second came from Caleb's answer after the first was committed, and a committed
+migration isn't edited.
+
+The first:
 
 - **New table** `email_codes`: one live code per guest row or per account, kept as hashes only. Row-level security is
   on, with a deny-all policy and every privilege revoked. Only server functions read it.
@@ -43,6 +47,8 @@ No screens: Part A has no boards.
 - **Changed:** `claim_guest` (now calls `claim_guest_row`, the same behaviour), `guest_event` (adds the guest's own
   `proven_email`), `join_group` and `guest_address_limit` (each prunes and counts only its own kinds), the
   `rate_counts` kind checks, and `app_config`'s ten new keys.
+- **The second** replaces `profiles_birthday_unless_deleted` with `profiles_birthday_whole` and changes
+  `calendar_feed` to skip a crewmate with no birthday.
 - **Errors:** no new SQLSTATE. A web limit is RD047 with the kind as its detail, a bad email is 23514
   `invalid_email`. RD061 is still the next free code.
 
@@ -51,9 +57,11 @@ No screens: Part A has no boards.
 - **A1.** A new `host` Edge Function, rather than an action on `guest`: it has its own caller (a signed-in host, not a
   token holder) and its own CORS headers. It shares `guest`'s Turnstile, address, account and CORS files. Default,
   waiting on Caleb.
-- **A2.** A new host without a profile gives a name and a birthday with the form, and `web_create_event` makes the
-  profile, since a profile needs a birthday. Default, waiting on Caleb's answer in the Sprint 18 server thread. Part B
-  asks for the birthday only when the account has no profile.
+- **A2.** A profile may have no birthday yet. Caleb, Dec 13 (he chose this over asking for it on the website). A new
+  host without a profile gives only a name with the form, and `web_create_event` makes the profile with no birthday.
+  The app asks for it later. The database rule is now "month and day both set, or both null"
+  (`profiles_birthday_whole`), and the calendar feed leaves out a crewmate with no birthday. This needs app work that
+  no part of the plan has yet: see "For the other parts".
 - **A3.** The automatic claim matches only an email Supabase Auth has confirmed (`email_confirmed_at`). Default,
   waiting on Caleb.
 - **A4.** The account code action sits on the `guest` function (`account_code`), with the caller's access token, so
@@ -83,7 +91,7 @@ In `docs/names.json`: the table `email_codes`, and the server functions `count_b
 - **Part B.** `POST /functions/v1/host`, `{"action": "create", "turnstile", "event", "host"}` with
   `Authorization: Bearer <access token>`. It returns `{"status": "made", "event_id", "code"}`; share
   `<WEB_BASE>/e/<code>`. `event` is `{id?, title, starts_at, time_zone, place_name?, address?, note?, bring_list_on?}`.
-  `host` is `{name, birth_month, birth_day}` and is read only when the account has no profile (A2). The refusals are in
+  `host` is `{name, birth_month?, birth_day?}` and is read only when the account has no profile (A2). The refusals are in
   `supabase/functions/host/README.md`. The host's page and Your events read through the REST API with the host's token:
   the event, `event_people`, the bring list and `my_one_offs`, under the existing rules. The `/e/` preview calls
   `GET /functions/v1/guest?preview=<CODE>`.
@@ -92,6 +100,10 @@ In `docs/names.json`: the table `email_codes`, and the server functions `count_b
   `{"action": "check_code", "code", "token", "email", "email_code"}`, which answers `proven` or `wrong_code`.
   `guest_event`'s guest object now has `proven_email`, so the page can show that it is kept. New refusals:
   `invalid_email` 422, `too_many_codes` 429, `email_unavailable` 502.
+- **The app, for A2 (not yet in any part).** A profile with no birthday breaks the app today: the You and Crew
+  repositories read `birth_month` as a whole number. Before Part B's website signs anyone up, the app needs to read a
+  missing birthday, leave that person out of birthday lists, and ask for it after sign-in (the setup redirect sends a
+  profile with no birthday to the birthday step). The coordinator adds this to the plan.
 - **Part D.** `rpc/claim_web_answers` (no arguments) returns the claimed event ids. For another email:
   `POST /functions/v1/guest` `{"action": "account_code", "email"}` with the access token, then
   `rpc/claim_web_answers_with_code` `{email, code}`, which returns `{status, event_ids}` (A5). RD001 means not signed
@@ -125,7 +137,7 @@ None for Part A. Its server pieces are checked on phones through Parts B, C and 
 
 ## Checks
 
-- Database tests: 86 files, 3,607 tests, all pass, after a fresh `supabase start` applied every migration.
+- Database tests: 86 files, 3,610 tests, all pass, after a fresh `supabase start` applied every migration.
 - `deno test`: `guest` 86 pass, `host` 16 pass.
 - On the local stack: a web event made and shown in `my_one_offs`; a guest code sent to Mailpit, a wrong code refused, a
   right one proven; the account claimed it with `claim_web_answers`; the account code path; the host refused on

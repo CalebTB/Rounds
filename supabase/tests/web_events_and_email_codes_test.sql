@@ -14,7 +14,7 @@
 -- isn't theirs. Addresses are in the documentation ranges (RFC 5737).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(94);
+select plan(96);
 
 create function pg_temp.p(n integer)
 returns uuid
@@ -123,9 +123,21 @@ select throws_ok($$ select pg_temp.make(1, '198.51.100.1', 'Picnic') $$,
 select throws_ok($$ select pg_temp.make(1, '198.51.100.1', 'Picnic', '   ') $$,
   'RD002', 'no_profile', 'a name of spaces is no name');
 select throws_ok(
-  $$ select public.web_create_event(pg_temp.p(1), 'Sam Rivera', null, null, '198.51.100.1', 'Picnic',
+  $$ select public.web_create_event(pg_temp.p(1), 'Sam Rivera', 3::smallint, null, '198.51.100.1', 'Picnic',
        '2030-06-06 12:00-05', 'America/Chicago') $$,
-  '23514', null, 'a name with no birthday: refused, as a profile needs one');
+  '23514', null, 'a month with no day: refused');
+-- Sprint 18 (Caleb, Dec 13): a profile may have no birthday yet; the app asks for it later.
+reset role;
+insert into auth.users (id, email) values (pg_temp.p(8), 'quinn@example.test');
+set local role service_role;
+select is(
+  public.web_create_event(pg_temp.p(8), 'Quinn', null, null, '198.51.100.80', 'Brunch',
+    '2030-06-06 12:00-05', 'America/Chicago') ->> 'status',
+  'made', 'a new host with a name and no birthday: made');
+select results_eq(
+  $$ select display_name, birth_month, birth_day from public.profiles where id = pg_temp.p(8) $$,
+  $$ values ('Quinn'::text, null::smallint, null::smallint) $$,
+  'their profile has no birthday yet, for the app to ask');
 select throws_ok(
   $$ select public.web_create_event(gen_random_uuid(), 'Ghost', 3::smallint, 14::smallint,
        '198.51.100.1', 'Picnic', '2030-06-06 12:00-05', 'America/Chicago') $$,

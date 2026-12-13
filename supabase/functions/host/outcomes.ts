@@ -37,7 +37,7 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
   // The address is over the guest pages' miss limit.
   RD052: "too_many_tries",
   RD001: "not_signed_in",
-  // No profile yet, and no name and birthday to make one with.
+  // No profile yet, and no name to make one with.
   RD002: "profile_needed",
   // web_events_account or web_events_address: too many one-offs today.
   RD047: "too_many_events",

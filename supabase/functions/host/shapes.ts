@@ -14,7 +14,7 @@ export type EventForm = {
   bring_list_on: boolean;
 };
 
-/** The host's name and birthday: used only when they have no profile yet. */
+/** The host's name and, if given, birthday: used only when they have no profile yet. */
 export type HostForm = { name: string | null; birth_month: number | null; birth_day: number | null };
 
 /** Far over any app_config limit: the database has the real ones. */
