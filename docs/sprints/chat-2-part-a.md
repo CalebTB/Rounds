@@ -72,6 +72,22 @@ All are defaults, waiting on Caleb.
 - **A15.** If a poll in an event chat goes without its line (its asker deletes their account), a trigger takes the line too, so no line points at a missing poll.
 - **A16.** The clear counts 365 days of 24 hours from `created_at` and runs nightly at 03:41 UTC.
 
+## Audit fixes
+
+From the `/rls-audit` of the two migrations above. Both are committed, so the fixes are in a third, `supabase/migrations/20261213233320_chat_2_audit_fixes.sql`, which replaces the functions and the policy. It adds no table, function, grant or error code, so `docs/names.json` and the security definer lists are unchanged. Tests: `supabase/tests/chat_2_audit_fixes_test.sql` (37), each checked to fail without the migration (12 of them do) and pass with it.
+
+- **A17.** `headcount_to_event` for a circle's event writes no grey line and no event card in the crew chat. The whole group reads the crew chat, so the line's title ("Surprise party for Sam") reached people outside the circle. The headcount still closes and keeps its `event_id`; someone outside the circle can't read that event (`can_see_event`), so their phone shows the card simply as Closed. The function's comment says so. Tested: no line or card, Sam, outside the circle, finds the title in no crew message, his crew chat summary or his bell rows, and reads the headcount as closed.
+- **A18.** `group_messages`' read policy also hides a grey line (no `user_id`) whose `data.actor_id` is someone the reader blocked. The `headcount_event` line already carried `actor_id`. A block is still one way: the blocked person reads the line. `group_chat_summary` runs as its caller, so it follows. Tested.
+- **A19.** `resolve_report`'s fallback group, when the reported crew message is gone, is picked in a fixed order: the shared group the reporter joined first (`joined_at`), then group id. Tested with Book Club made Sam's first group.
+- **A20.** `notify_people`'s `chat_reaction` on a crew message also skips anyone who muted the whole group (`memberships.muted`), as its comment said. send-push already skipped those rows; now no row is written. Tested.
+- **A21.** `send_message` and `send_group_message` refuse a reply (RD062 `bad_reply`) to a poll line or a card whose asker the caller blocked: by `data.actor_id`, the poll's `asker_id` or the headcount's `asker_id`, besides the message's `user_id`. In the crew chat a card always has its asker as `user_id` (`group_messages_system_has_no_user`), so the new check matters for the event chat's poll line. Tested.
+
+Left as documented, no change:
+
+- A block made after a bell row is written doesn't stop its pending push, the same as the event chat.
+- `take_back_group_reaction` has no membership check: it only deletes the caller's own rows.
+- Someone the asker blocked can still make the asker's headcount an event: a block is one way.
+
 ## Names added or changed
 
 In `docs/names.json`:
@@ -143,7 +159,7 @@ Every function is granted to `authenticated` only. Arguments are named as shown 
 
 ## Checks
 
-- `supabase db reset`, then `supabase test db`: 88 files, 3,866 tests, all passed. `crew_chat_test.sql` has 131, `headcounts_and_polls_test.sql` 152.
+- `supabase db reset`, then `supabase test db`: 88 files, 3,866 tests, all passed. `crew_chat_test.sql` has 131, `headcounts_and_polls_test.sql` 152. With the audit fixes: 89 files, 3,903 tests, all passed; `chat_2_audit_fixes_test.sql` has 37.
 - `supabase db lint`: no schema errors. `supabase db advisors --type security --fail-on error`: no issues.
 - `deno test` in `supabase/functions/send-push`: 125 passed.
 - `python3 scripts/check_all.py`: clean. `python3 scripts/selftest.py`: 128 of 128 passed.
