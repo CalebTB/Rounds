@@ -43,6 +43,33 @@ export function shorten(text: string, max = PUSH_MESSAGE_MAX): string {
   return `${characters.slice(0, max).map((c) => c.segment).join("").trimEnd()}…`;
 }
 
+/**
+ * A chat_reaction or chat_mention row (chat-1) is one push about one
+ * message, its data.message_id. Like a chat_message row, it never holds the
+ * message's words: send-push reads them as it sends.
+ */
+export function isAboutOneMessage(row: Notification): boolean {
+  return row.kind === "chat_reaction" || row.kind === "chat_mention";
+}
+
+/** The message a chat_reaction or chat_mention row is about, or null. */
+export function aboutMessageId(row: Notification): string | null {
+  const id = row.data["message_id"];
+  return isAboutOneMessage(row) && typeof id === "string" ? id : null;
+}
+
+/**
+ * The row as wordsFor reads it, with its message's words, shortened, as
+ * message; none when the message is no longer in [bodies] (deleted, or
+ * cleared with the chat).
+ */
+export function messagePushes(row: Notification, bodies: Map<string, string>): Notification[] {
+  const id = aboutMessageId(row);
+  const body = id === null ? undefined : bodies.get(id);
+  if (body === undefined) return [];
+  return [{ ...row, data: { ...row.data, message: shorten(body) } }];
+}
+
 function sending(row: Notification): Sending[] {
   const list = row.data["sending"];
   if (!Array.isArray(list)) return [];

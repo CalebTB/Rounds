@@ -51,7 +51,8 @@ enum AppIcons {
   /// banner (MvpMemberMenu, MvpMemberBlocked; Sprint 8).
   block('block'),
 
-  /// Report's flag, on a member's More menu (MvpMemberMenu; Sprint 8).
+  /// Report's flag, on a member's More menu (MvpMemberMenu; Sprint 8), and
+  /// the chat hold menu's Report (V2ChatHold; chat piece 1).
   flag('flag'),
 
   /// The camera on the owner's group mark (MvpManage; Sprint 8).
@@ -91,8 +92,20 @@ enum AppIcons {
   /// privacy, Sprint 11; split in two in Sprint 17.6).
   document('document'),
 
-  /// Settings' Delete account, a bin (MvpSettings; Sprint 11).
-  trash('trash');
+  /// Settings' Delete account, a bin (MvpSettings; Sprint 11), and the
+  /// chat hold menu's Delete (V2ChatHoldOwn; chat piece 1).
+  trash('trash'),
+
+  /// The chat hold menu's Reply, a curved arrow back (V2ChatHold; chat
+  /// piece 1).
+  reply('reply'),
+
+  /// The chat hold menu's Copy, two sheets (V2ChatHold; chat piece 1).
+  copy('copy'),
+
+  /// The chat's "3 new" and "Back to newest" pills, an arrow down
+  /// (V2ChatNewBelow, Motion 41; chat piece 1).
+  arrowDown('arrow_down');
 
   const AppIcons(this._file, {this.hasGround = false});
 

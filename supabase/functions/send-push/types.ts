@@ -44,7 +44,8 @@ export type PushMessage = {
    * The push data's keys, the same as the app's PushTarget reads: a new
    * cost adds its expense_id, a balance nudge who nudged (actor_id), so a
    * tap opens the cost, or Settle up with them (Sprint 10). Every row's
-   * group_id, so the tap opens that group (Sprint 16).
+   * group_id, so the tap opens that group (Sprint 16). A reaction's or a
+   * mention's message_id, so the tap opens at that message (chat-1).
    */
   data: {
     kind: string;
@@ -53,5 +54,6 @@ export type PushMessage = {
     expense_id?: string;
     actor_id?: string;
     group_id?: string;
+    message_id?: string;
   };
 };

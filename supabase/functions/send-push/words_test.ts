@@ -95,6 +95,25 @@ Deno.test("a chat message is titled with the event and says who wrote what", () 
   assertEquals(wordsFor(row("chat_message", { actor_name: "Priya" }), EASTERN), null);
 });
 
+Deno.test("a reaction says who reacted how to your message, and a mention who mentioned you", () => {
+  // chat-1: the message's words come from messagePushes, as for a chat message.
+  const love = row("chat_reaction", { actor_name: "Priya", reaction: "love", message: "Pie?" });
+  assertEquals(wordsFor(love, EASTERN), { title: "Holiday party", body: "Priya loved: Pie?" });
+  const haha = row("chat_reaction", { actor_name: "Priya", reaction: "haha", message: "Pie?" });
+  assertEquals(wordsFor(haha, EASTERN), { title: "Holiday party", body: "Priya laughed at: Pie?" });
+  assertEquals(wordsFor(row("chat_reaction", { actor_name: "Priya", reaction: "heart", message: "Pie?" }), EASTERN), null);
+  const mention = row("chat_mention", { actor_name: "Priya", message: "Jordan, plates?" });
+  assertEquals(wordsFor(mention, EASTERN), { title: "Holiday party", body: "Priya mentioned you: Jordan, plates?" });
+  assertEquals(wordsFor(row("chat_mention", { actor_name: "Priya" }), EASTERN), null);
+});
+
+Deno.test("each of the six reactions has its words", () => {
+  for (const reaction of ["like", "love", "dislike", "haha", "wow", "question"]) {
+    const words = wordsFor(row("chat_reaction", { actor_name: "Priya", reaction, message: "Pie?" }), EASTERN);
+    assertEquals(words?.title, "Holiday party", reaction);
+  }
+});
+
 Deno.test("a new cost names the payer, the cost, what it was for and your share", () => {
   // Sprint 10: amounts arrive in cents, never written out.
   const cost = row("expense_new", {

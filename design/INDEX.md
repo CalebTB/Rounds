@@ -418,6 +418,30 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | Who’s it for, with circles | `design/screens/light/V2CircleWho.dc.html` |  |
 | New event, for a circle | `design/screens/light/V2CircleCreate.dc.html` |  |
 
+## Chat piece 1 · Reactions and replies
+
+Chat ships as one feature in pieces, not numbered sprints (Caleb, Dec 12). Each piece ships with its light and dark boards together.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a friend’s message | `design/screens/light/V2ChatHold.dc.html` | Dark: `design/screens/dark/DarkV2ChatHold.dc.html` |
+| Hold your own message | `design/screens/light/V2ChatHoldOwn.dc.html` | Dark: `design/screens/dark/DarkV2ChatHoldOwn.dc.html` |
+| Reactions on messages | `design/screens/light/V2ChatReactions.dc.html` | Dark: `design/screens/dark/DarkV2ChatReactions.dc.html` |
+| Who reacted | `design/screens/light/V2ChatWhoReacted.dc.html` | Dark: `design/screens/dark/DarkV2ChatWhoReacted.dc.html` |
+| Replying to a message | `design/screens/light/V2ChatReplying.dc.html` | Dark: `design/screens/dark/DarkV2ChatReplying.dc.html` |
+| Replies in the chat | `design/screens/light/V2ChatReply.dc.html` | Dark: `design/screens/dark/DarkV2ChatReply.dc.html` |
+| Reply to a message that’s gone | `design/screens/light/V2ChatReplyGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatReplyGone.dc.html` |
+| Mention someone | `design/screens/light/V2ChatMention.dc.html` | Dark: `design/screens/dark/DarkV2ChatMention.dc.html` |
+| New messages below | `design/screens/light/V2ChatNewBelow.dc.html` | Dark: `design/screens/dark/DarkV2ChatNewBelow.dc.html` |
+| Rounds reactions | `design/screens/light/V2ReactionPack.dc.html` | The six reactions’ art, not a screen. The same in light and dark. Sizes: 30 in the hold row, 24 in Who reacted, 16 on badges. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 38 · Hold a message (chat) | `design/motion/MotionChatHold.dc.html` | Approved Dec 12. The message lifts, the chat dims, the reaction row pops out and the menu rises under it. |
+| Motion 39 · React (chat) | `design/motion/MotionChatReact.dc.html` | Approved Dec 12. A reaction pops onto the bubble, yours turns lavender, and the count rolls. Double tap is thumbs up. |
+| Motion 40 · Swipe to reply (chat) | `design/motion/MotionChatSwipe.dc.html` | Approved Dec 12. The message follows your finger, the reply arrow pops in past the line, and the reply bar grows over the box. |
+| Motion 41 · Jump to the original (chat) | `design/motion/MotionChatJump.dc.html` | Approved Dec 12. The chat glides to the original, which glows lavender, then a pill takes you back. |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

@@ -13,7 +13,8 @@ READ_ONLY = {
     "docs/spec/": "docs/spec/ holds a copy of the spec. Put the decision in the sprint note and ask for the source doc to be updated.",
 }
 
-PLAN = re.compile(r"docs/sprints/sprint-[\d.]+-plan\.md")
+# A sprint's plan (sprint-18-plan.md) or a named piece's (chat-1-plan.md).
+PLAN = re.compile(r"docs/sprints/(?:sprint-[\d.]+|[a-z]+-\d+)-plan\.md")
 
 
 def main():
@@ -42,8 +43,8 @@ def main():
               file=sys.stderr)
         return 2
     if PLAN.fullmatch(rel) and tracked(root, rel):
-        print(f"Blocked: {rel} is a sprint plan Caleb approved. Put a change in the part note as a decision, "
-              "and take a change to what the sprint builds back to Caleb.", file=sys.stderr)
+        print(f"Blocked: {rel} is a plan Caleb approved. Put a change in the part note as a decision, "
+              "and take a change to what it builds back to Caleb.", file=sys.stderr)
         return 2
     return 0
 

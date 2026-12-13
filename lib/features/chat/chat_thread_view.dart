@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
+import '../../core/config/app_config.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
@@ -10,11 +11,17 @@ import '../../l10n/generated/app_localizations.dart';
 import '../event/event_when_words.dart';
 import 'chat_arrival.dart';
 import 'chat_friend_message.dart';
+import 'chat_jump.dart';
 import 'chat_line_words.dart';
 import 'chat_marks.dart';
+import 'chat_message.dart';
+import 'chat_new_below_pill.dart';
 import 'chat_own_message.dart';
+import 'chat_quote.dart';
+import 'chat_reply_quote.dart';
 import 'chat_rows.dart';
 import 'chat_scroll_controller.dart';
+import 'chat_swipe_to_reply.dart';
 import 'chat_words.dart';
 
 /// Who a message is from, as the thread shows them: a name and a face's
@@ -38,6 +45,14 @@ typedef ChatSender = ({String name, AvatarColor color});
 /// the rows above the anchor, and under it the ones that came while the
 /// reader was further up (`ChatScrollController`). Back at the newest, the
 /// next row in makes them one list again.
+///
+/// Chat piece 1: a sent text message can be swiped right to answer it
+/// ([onReply], Motion 40), a reply shows its quote, and tapping the quote
+/// takes the thread to the original ([onJump], Motion 41). While the
+/// reader is further up, the messages that land are counted on the "3
+/// new" pill above the message box (V2ChatNewBelow), which glides down to
+/// them and clears once the newest is in view. After a jump the pill reads
+/// "Back to newest" ([jump]).
 class ChatThreadView extends StatefulWidget {
   const ChatThreadView({
     super.key,
@@ -51,6 +66,9 @@ class ChatThreadView extends StatefulWidget {
     required this.wrap,
     required this.onRetry,
     required this.onNearOldest,
+    required this.jump,
+    this.onReply,
+    required this.onJump,
   });
 
   final List<ChatRow> rows;
@@ -76,6 +94,16 @@ class ChatThreadView extends StatefulWidget {
   /// scroll.
   final Future<bool> Function() onNearOldest;
 
+  /// Jumps to a quote's original, and the way back.
+  final ChatJump jump;
+
+  /// Starts a reply to a sent message; null where there's no message box,
+  /// when no message can be swiped.
+  final ValueChanged<ChatMessage>? onReply;
+
+  /// Takes the thread to a quote's original, by its id.
+  final ValueChanged<String> onJump;
+
   @override
   State<ChatThreadView> createState() => _ChatThreadViewState();
 }
@@ -91,6 +119,10 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   final _below = <String>{};
   final _anchor = UniqueKey();
 
+  /// The messages that came while the reader was further up and haven't
+  /// been scrolled down to: the "3 new" pill's count.
+  final _unseen = <String>{};
+
   /// Whether an older page failed to read during this scroll.
   bool _olderHeld = false;
 
@@ -98,7 +130,47 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   void initState() {
     super.initState();
     _seen.addAll([for (final row in widget.rows) row.key]);
+    widget.scroll.addListener(_scrolled);
+    widget.jump.addListener(_jumped);
   }
+
+  @override
+  void dispose() {
+    widget.scroll.removeListener(_scrolled);
+    widget.jump.removeListener(_jumped);
+    super.dispose();
+  }
+
+  /// A jump started or ended: the thread reaches further, or the pill
+  /// changes.
+  void _jumped() => setState(() {});
+
+  /// Back at the newest, nothing below is unseen, and there's nothing to
+  /// go back down to.
+  void _scrolled() {
+    if (!widget.scroll.restsAtNewest) return;
+    if (_unseen.isNotEmpty) setState(_unseen.clear);
+    widget.jump.reachedNewest();
+  }
+
+  /// Down to the newest, from the "3 new" pill.
+  Future<void> _toNewest() async {
+    await widget.scroll.toNewest(context);
+    if (mounted) _scrolled();
+  }
+
+  /// Back down after a jump, from the "Back to newest" pill.
+  Future<void> _back() async {
+    await widget.jump.back(context);
+    if (mounted) _scrolled();
+  }
+
+  /// Whether [row] counts as a new message on the pill: a friend's, or a
+  /// grey line. Your own take you down to them.
+  static bool _counts(ChatRow row) =>
+      (row is ChatTextRow && !row.own) ||
+      row is ChatLineRow ||
+      row is ChatUnknownRow;
 
   @override
   void didUpdateWidget(ChatThreadView oldWidget) {
@@ -134,6 +206,8 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       _below.clear();
     } else {
       _below.addAll(fresh);
+      final byKey = {for (final row in rows) row.key: row};
+      _unseen.addAll(fresh.where((key) => _counts(byKey[key]!)));
     }
     for (final key in fresh) {
       _arrived[key] = atNewest;
@@ -151,7 +225,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
     }
     final at = {for (var i = 0; i < rows.length; i++) rows[i].key: i};
     int? indexOf(Key key) => key is ValueKey<String> ? at[key.value] : null;
-    return NotificationListener<ScrollNotification>(
+    final thread = NotificationListener<ScrollNotification>(
       onNotification: (note) {
         // A new scroll may try a failed older page again.
         if (note is ScrollStartNotification && note.depth == 0) {
@@ -168,6 +242,11 @@ class _ChatThreadViewState extends State<ChatThreadView> {
           controller: widget.scroll,
           reverse: true,
           center: _anchor,
+          scrollCacheExtent: widget.jump.reaching
+              ? const ScrollCacheExtent.viewport(
+                  ChatReplyAmounts.jumpReachScreens,
+                )
+              : null,
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           slivers: [
             // Under the anchor, top to bottom.
@@ -206,6 +285,28 @@ class _ChatThreadViewState extends State<ChatThreadView> {
           ],
         ),
       ),
+    );
+    final unseen = rows.where((row) => _unseen.contains(row.key)).length;
+    final words = AppLocalizations.of(context);
+    return Stack(
+      children: [
+        Positioned.fill(child: thread),
+        PositionedDirectional(
+          start: 0,
+          end: 0,
+          bottom: AppSpacing.space4,
+          child: Center(
+            child: ChatNewBelowPill(
+              label: unseen > 0
+                  ? words.chatNewBelow(unseen)
+                  : widget.jump.backTo != null
+                  ? words.chatBackToNewest
+                  : null,
+              onTap: unseen > 0 ? _toNewest : _back,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -267,6 +368,9 @@ class _ChatThreadViewState extends State<ChatThreadView> {
           twentyFourHour: twentyFourHour,
         ),
       ),
+      ChatUnknownRow() => ChatLineMark(
+        words: words.chatUnknownKind(AppConfig.appName),
+      ),
       final ChatTextRow text => _text(text, words, twentyFourHour),
     };
   }
@@ -277,12 +381,29 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       twentyFourHour: twentyFourHour,
     );
     Widget wrap(Widget bubble) => widget.wrap(row, bubble);
+    final quote = _quote(row);
+    final mentions = [
+      for (final id in row.message?.mentions ?? row.entry?.mentions ?? [])
+        widget.senderOf(id).name,
+    ];
+    final message = row.message;
+    // Only a sent text message can be answered: not one still waiting,
+    // nor one you reported.
+    final onReply = widget.onReply;
+    final answerable = message != null && !row.reported && onReply != null;
+    Widget swipe(Widget child) => ChatSwipeToReply(
+      onReply: answerable ? () => onReply(message) : null,
+      child: child,
+    );
     if (row.own) {
       return ChatOwnMessage(
         row: row,
         time: time,
         wrap: wrap,
         onRetry: () => widget.onRetry(row),
+        quote: quote,
+        mentions: mentions,
+        swipe: swipe,
       );
     }
     final sender = widget.senderOf(row.authorId);
@@ -292,6 +413,35 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       color: sender.color,
       time: time,
       wrap: wrap,
+      quote: quote,
+      mentions: mentions,
+      swipe: swipe,
+    );
+  }
+
+  /// A reply's quote: of the message sent, or of the one still waiting.
+  Widget? _quote(ChatTextRow row) {
+    final message = row.message;
+    final entry = row.entry;
+    final ChatReplyOf replyOf;
+    if (message != null) {
+      if (!message.isReply) return null;
+      replyOf = message.replyOf;
+    } else if (entry?.replyToId case final replyToId?) {
+      replyOf = (
+        eventId: entry!.eventId,
+        replyToId: replyToId,
+        quotedId: replyToId,
+      );
+    } else {
+      return null;
+    }
+    return ChatReplyQuote(
+      replyOf: replyOf,
+      own: row.own,
+      viewerId: widget.viewerId,
+      nameOf: (id) => widget.senderOf(id).name,
+      onJump: widget.onJump,
     );
   }
 }

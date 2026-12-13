@@ -94,6 +94,8 @@ Updated Nov 26, 2026 to match the approved screens. Nine tables are new: `group_
 
 Updated Dec 6, 2026 to match what was built. Three tables were added to slow down guessing and bots: `invite_code_attempts`, `invite_preview_misses` and `rate_counts`. Two columns were added that the table doesn't list: `data` on `event_messages`, and `resolution` on `reports` (dismissed, or member removed). The migrations in `supabase/migrations/` are the exact record.
 
+Updated Dec 13, 2026 for Chat piece 1 (`docs/sprints/chat-1-plan.md`): `message_reactions` is new, and `event_messages` gains `reply_to_id?` and, in `data`, `reply_to` (kept after the original is deleted) and `mentions`.
+
 | Table | Key columns | Notes |
 | --- | --- | --- |
 | `profiles` | `id` (= auth user), `display_name`, `birth_month`, `birth_day`, `birth_year?`, `birthday_reminders`, `venmo?`, `cashapp?`, `zelle?`, `avatar_url?`, `ics_token`, `ics_birthdays`, `inbox_seen_at?`, `deleted_at?` | One row per auth user. A birthday is a month and a day with no time zone; each phone counts down to it on its own calendar. `ics_token` is the private calendar link and can be replaced. `inbox_seen_at` splits the bell's list into New and Earlier. Deleting the account scrubs the row down to the first name and `deleted_at`, so old balances still read. |
@@ -112,8 +114,9 @@ Updated Dec 6, 2026 to match what was built. Three tables were added to slow dow
 | `rsvps` | `event_id`, `user_id`, `response` (going / maybe / no), `plus_ones` (0 to 5), `updated_at` | Unique on (event, user). No row means no reply yet. |
 | `date_poll_options` | `id`, `event_id`, `starts_at?`, `starts_on?` | 2 to 5 per polling event. Each option is the offered day joined with the poll's one time and stored as an exact moment, so a friend in another time zone votes on their own local time. A poll with no time stores plain dates in `starts_on`. The cap is `poll_max_days` in `app_config`, checked by a trigger. The place and note sit on the event. |
 | `date_poll_votes` | `option_id`, `user_id`, `available`, `updated_at` | Unique on (option, user). |
-| `event_messages` | `id`, `event_id`, `user_id?`, `kind` (text / system), `body`, `client_id`, `created_at` | System lines have no user. `client_id` comes from the phone, so a retried send can't post twice. Cron deletes messages 7 days after `ends_at`; cancelling the event deletes them at once. |
+| `event_messages` | `id`, `event_id`, `user_id?`, `kind` (text / system), `body`, `client_id`, `reply_to_id?`, `created_at` | System lines have no user. `client_id` comes from the phone, so a retried send can't post twice. Cron deletes messages 7 days after `ends_at`; cancelling the event deletes them at once. |
 | `event_chat_state` | `event_id`, `user_id`, `muted`, `last_read_at?` | One row per person per chat: the mute bell, and where the "New" line starts. |
+| `message_reactions` | `message_id`, `event_id`, `user_id`, `reaction` (like / love / dislike / haha / wow / question), `created_at` | One reaction per person per text message (Chat piece 1). Read by whoever can read the message, less people they blocked. Written only by server functions; goes with its message. |
 | `expenses` | `id`, `event_id`, `payer_id`, `amount_cents`, `note`, `created_at` | Integer cents, never float. Whoever adds it is the payer. The payer can change or delete it until someone pays a share. |
 | `expense_shares` | `expense_id`, `user_id`, `amount_cents`, `paid_at?`, `marked_by?` | One row per person who is in, the payer included; the payer's row is born paid and carries any leftover cent. Balances = unpaid rows grouped by the other person. Nothing is netted. |
 | `nudges` | `id`, `from_user`, `to_user`, `kind` (balance / rsvp / poll), `event_id?`, `sent_at` | Once every 24 hours at most for the same pair, kind and event; the server refuses a second. |

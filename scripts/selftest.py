@@ -348,8 +348,21 @@ def main():
         git_in(tmp, "init", "-q")
         git_in(tmp, "add", "-f", str(plan))
         expect("the before-edit hook blocks a committed sprint plan", hook(tmp, "pre_edit.py", payload)[0], 2)
+        piece = tmp / "docs/sprints/demo-9-plan.md"
+        piece.write_text("# Demo piece 9 · the plan\n")
+        payload = {"tool_name": "Edit", "tool_input": {"file_path": str(piece)}, "cwd": str(tmp)}
+        expect("the before-edit hook allows a piece's plan git doesn't have yet", hook(tmp, "pre_edit.py", payload)[0], 0)
+        git_in(tmp, "add", "-f", str(piece))
+        expect("the before-edit hook blocks a committed piece's plan", hook(tmp, "pre_edit.py", payload)[0], 2)
+        note = tmp / "docs/sprints/demo-9-part-a.md"
+        note.write_text("# Demo piece 9 · Part A\n")
+        git_in(tmp, "add", "-f", str(note))
+        payload = {"tool_name": "Edit", "tool_input": {"file_path": str(note)}, "cwd": str(tmp)}
+        expect("the before-edit hook allows a committed part note", hook(tmp, "pre_edit.py", payload)[0], 0)
         shutil.rmtree(tmp / ".git")
         plan.unlink()
+        piece.unlink()
+        note.unlink()
         expect("the end-of-turn hook passes on a clean repo", hook(tmp, "stop_check.py", {"cwd": str(tmp)})[0], 0)
 
         print("Nothing reaches main or dev")

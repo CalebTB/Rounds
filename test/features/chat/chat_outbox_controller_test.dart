@@ -12,6 +12,7 @@ import 'package:rounds/core/auth/auth_providers.dart';
 import 'package:rounds/core/clock/clock_provider.dart';
 import 'package:rounds/core/connectivity/connectivity_providers.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
+import 'package:rounds/features/chat/chat_failure.dart';
 import 'package:rounds/features/chat/chat_outbox.dart';
 import 'package:rounds/features/chat/chat_outbox_controller.dart';
 import 'package:rounds/features/chat/chat_outbox_sending.dart';
@@ -84,6 +85,74 @@ ChatOutboxEntry kept(
 );
 
 void main() {
+  test('a reply and its mentions wait with the message and go out with '
+      'it (chat piece 1)', () async {
+    final phone = Phone(online: false);
+    await phone.listen();
+    await phone.controller.write(
+      'e1',
+      'On it @Riley',
+      replyToId: 'm1',
+      mentions: [riley.id],
+    );
+    final waiting = phone.outbox.entries.single;
+    expect(waiting.replyToId, 'm1');
+    expect(waiting.mentions, [riley.id]);
+    expect(phone.chat.sends, isEmpty);
+
+    phone.online.online = true;
+    await pumpEventQueue();
+    await phone.controller.attempt('c1');
+    final sent = phone.chat.sends.single;
+    expect(sent.replyToId, 'm1');
+    expect(sent.mentions, [riley.id]);
+    final message = phone.chat.messagesIn('e1').single;
+    expect(message.replyToId, 'm1');
+    expect(message.mentions, [riley.id]);
+  });
+
+  test('a waiting reply whose original was deleted goes as a plain message, '
+      'keeping its mentions (chat piece 1)', () async {
+    final phone = Phone(online: false);
+    await phone.listen();
+    await phone.controller.write(
+      'e1',
+      'On it @Riley',
+      replyToId: 'm1',
+      mentions: [riley.id],
+    );
+    phone.chat.deleted.add('m1');
+
+    phone.online.online = true;
+    await pumpEventQueue();
+    final result = await phone.controller.attempt('c1');
+
+    expect(result.outcome, ChatSendOutcome.sent);
+    expect(phone.chat.sends.map((send) => send.replyToId), ['m1', null]);
+    expect(phone.chat.sends.map((send) => send.clientId), ['c1', 'c1']);
+    final message = phone.chat.messagesIn('e1').single;
+    expect(message.isReply, isFalse);
+    expect(message.mentions, [riley.id]);
+    expect(phone.outbox.entries, isEmpty);
+  });
+
+  test('a failed reply whose original was deleted since goes without the '
+      'reply when tried again', () async {
+    final phone = Phone();
+    await phone.listen();
+    phone.chat.sendFailure = const ChatFailure(ChatFailureKind.offline);
+    final first = await phone.controller.write('e1', 'Sure', replyToId: 'm1');
+    expect(first?.outcome, ChatSendOutcome.failed);
+    phone.chat.sendFailure = null;
+    phone.chat.deleted.add('m1');
+
+    final result = await phone.controller.attempt('c1');
+
+    expect(result.outcome, ChatSendOutcome.sent);
+    expect(phone.chat.sends.last.replyToId, isNull);
+    expect(phone.chat.messagesIn('e1').single.isReply, isFalse);
+  });
+
   test('a message is kept on the phone before it is sent, and leaves once '
       'the server has it', () async {
     final phone = Phone();

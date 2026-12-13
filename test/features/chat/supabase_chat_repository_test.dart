@@ -40,17 +40,19 @@ void main() {
       'id': 'm2',
       'created_at': '2026-11-28T17:59:00+00:00',
     };
-    server.answer = (_) => (status: 200, body: [newer, messageRow]);
+    server.answer = (request) => request.target == 'message_reactions'
+        ? (status: 200, body: <Object>[])
+        : (status: 200, body: [newer, messageRow]);
     final messages = await chat.messages('e1');
 
     expect([for (final message in messages) message.id], ['m1', 'm2']);
     expect(messages.first.body, 'I can. Pick you up at 4:30.');
     expect(messages.first.kind, ChatMessageKind.text);
-    final request = server.seen.single;
+    final request = server.seen.first;
     expect(request.target, 'event_messages');
     expect(
       request.query['select'],
-      'id,event_id,user_id,kind,body,client_id,data,created_at',
+      'id,event_id,user_id,kind,body,client_id,reply_to_id,data,created_at',
     );
     expect(request.query['event_id'], 'eq.e1');
     expect(
@@ -63,7 +65,9 @@ void main() {
 
   test('messages before one reads the page sent before it, one sent at '
       'the same moment by its id', () async {
-    server.answer = (_) => (status: 200, body: [messageRow]);
+    server.answer = (request) => request.target == 'message_reactions'
+        ? (status: 200, body: <Object>[])
+        : (status: 200, body: [messageRow]);
     final before = ChatMessage.fromRow({
       ...messageRow,
       'id': 'm9',
@@ -71,7 +75,7 @@ void main() {
     });
     await chat.messages('e1', before: before, limit: 30);
 
-    final request = server.seen.single;
+    final request = server.seen.first;
     expect(request.query['event_id'], 'eq.e1');
     expect(
       request.query['or'],

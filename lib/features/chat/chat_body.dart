@@ -22,10 +22,16 @@ import '../crew/crew_providers.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import 'chat_composer.dart';
-import 'chat_message_menu.dart';
+import 'chat_held_message.dart';
+import 'chat_jump.dart';
+import 'chat_jump_glow.dart';
+import 'chat_message.dart';
 import 'chat_notice_row.dart';
 import 'chat_outbox_controller.dart';
+import 'chat_people.dart';
 import 'chat_providers.dart';
+import 'chat_quote.dart';
+import 'chat_reply_bar.dart';
 import 'chat_rows.dart';
 import 'chat_scroll_controller.dart';
 import 'chat_send_words.dart';
@@ -52,6 +58,11 @@ import 'live_chat.dart';
 /// A cancelled event's chat can still be read, but nothing can be posted
 /// (Caleb, Dec 2): it has no message box. No board draws it, so nothing
 /// stands in the box's place.
+///
+/// Chat piece 1: a swipe right on a message, or Reply in its hold menu,
+/// raises the reply bar over the message box, and the message sent then
+/// answers it; a reply's quote takes the thread to its original
+/// (`ChatJump`). Typing @ offers the chat's people (`chatPeopleProvider`).
 class ChatBody extends ConsumerStatefulWidget {
   const ChatBody({super.key, required this.eventId});
 
@@ -63,6 +74,10 @@ class ChatBody extends ConsumerStatefulWidget {
 
 class _ChatBodyState extends ConsumerState<ChatBody> {
   final _scroll = ChatScrollController();
+  late final _jump = ChatJump(_scroll);
+
+  /// The message the next one sent answers, while the reply bar shows.
+  ChatMessage? _replyTo;
 
   /// Set when a send was refused because the event is cancelled, before
   /// the event reads as cancelled.
@@ -72,6 +87,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
 
   @override
   void dispose() {
+    _jump.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -165,6 +181,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                     crew: crew!.requireValue,
                     zone: zone,
                     now: now,
+                    readOnly: readOnly,
                   ),
                   loading: (context) => const ChatSkeleton(),
                   failure: (context, {required onRetry, required retrying}) =>
@@ -189,11 +206,20 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                 ),
               ),
               if (hasContent && !readOnly)
-                ChatComposer(
-                  maxLength: limits?.messageMaxLength,
-                  maxBoxHeight:
-                      room.maxHeight * ComponentAmounts.chatBoxMaxShare,
-                  onSend: _send,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight:
+                        room.maxHeight * ChatReplyAmounts.composerMaxShare,
+                  ),
+                  child: ChatComposer(
+                    maxLength: limits?.messageMaxLength,
+                    maxBoxHeight:
+                        room.maxHeight * ComponentAmounts.chatBoxMaxShare,
+                    onSend: _send,
+                    replyTo: _replyTarget(words, crew?.value),
+                    onStopReply: () => setState(() => _replyTo = null),
+                    people: ref.watch(chatPeopleProvider(_eventId)),
+                  ),
                 ),
             ],
           ),
@@ -208,6 +234,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     required CrewGroup crew,
     required PhoneTimeZone zone,
     required DateTime now,
+    required bool readOnly,
   }) {
     final words = AppLocalizations.of(context);
     final viewerId = ref.watch(currentPersonProvider)?.id;
@@ -245,28 +272,85 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
         final message = row.message;
         if (message == null) return bubble;
         final thread = ref.read(chatThreadProvider(_eventId).notifier);
-        return ChatMessageMenu(
+        return ChatHeldMessage(
+          eventId: _eventId,
           message: message,
           own: row.own,
-          senderName: senderOf(row.authorId).name,
+          tail: row.endsRun,
+          viewerId: viewerId,
+          senderOf: senderOf,
           onDeleted: () => unawaited(thread.refresh()),
           onReported: () => unawaited(thread.refresh()),
-          child: bubble,
+          onReply: onReply,
+          child: ChatJumpGlow(
+            jump: _jump,
+            messageId: message.id,
+            own: row.own,
+            tail: row.endsRun,
+            child: bubble,
+          ),
         );
       },
       onRetry: _retry,
       onNearOldest: () =>
           ref.read(chatThreadProvider(_eventId).notifier).loadOlder(),
+      jump: _jump,
+      // A chat nothing can be posted to has nothing to reply with.
+      onReply: readOnly ? null : onReply,
+      onJump: _jumpTo,
     );
   }
 
-  /// Sends what was typed: it shows at once, and the thread goes back to
-  /// the newest message to show it.
-  Future<void> _send(String body) async {
+  /// Reply on [message], from a swipe or the hold menu: the reply bar
+  /// rises over the message box, and the keyboard comes up.
+  void onReply(ChatMessage message) {
+    if (!mounted) return;
+    setState(() => _replyTo = message);
+  }
+
+  /// The reply bar's message, named as the thread names its sender.
+  ChatReplyTarget? _replyTarget(AppLocalizations words, CrewGroup? crew) {
+    final message = _replyTo;
+    if (message == null) return null;
+    final authorId = message.authorId;
+    final yours =
+        authorId != null && authorId == ref.read(currentPersonProvider)?.id;
+    return ChatReplyTarget(
+      messageId: message.id,
+      name:
+          (authorId == null ? null : crew?.member(authorId)?.firstName) ??
+          words.santaSomeoneWhoLeft,
+      yours: yours,
+      firstLine: ChatQuoteShown(message).firstLine,
+    );
+  }
+
+  /// Takes the thread to a quote's original, reading back to it first
+  /// when it is older than what is loaded.
+  void _jumpTo(String messageId) {
+    final thread = ref.read(chatThreadProvider(_eventId).notifier);
+    List<ChatMessage> messages() =>
+        ref.read(chatThreadProvider(_eventId)).thread?.messages ?? const [];
+    unawaited(
+      _jump.go(
+        messageId,
+        loaded: (id) => messages().any((message) => message.id == id),
+        loadOlder: thread.loadOlder,
+        oldestId: () => messages().firstOrNull?.id,
+      ),
+    );
+  }
+
+  /// Sends what was typed, answering the reply bar's message and naming
+  /// whom it mentions: it shows at once, the bar folds away, and the
+  /// thread goes back to the newest message to show it.
+  Future<void> _send(String body, List<String> mentions) async {
+    final replyToId = _replyTo?.id;
+    setState(() => _replyTo = null);
     unawaited(_scroll.toNewest(context));
     final result = await ref
         .read(chatOutboxControllerProvider.notifier)
-        .write(_eventId, body);
+        .write(_eventId, body, replyToId: replyToId, mentions: mentions);
     _said(result, retry: null);
   }
 

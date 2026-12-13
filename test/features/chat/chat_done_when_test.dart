@@ -48,7 +48,7 @@ import '../../support/fake_clock.dart';
 import '../../support/fake_id_maker.dart';
 import '../../support/fake_time_zone.dart';
 import '../../support/friend_phones.dart';
-import 'chat_menu_kit.dart' show openMenu, menuItem, sheetButton;
+import 'chat_hold_kit.dart' show holdItem, holdOn, sheetButton;
 import 'chat_test_kit.dart';
 
 /// Friendsgiving, Jordan's, on the phones' server, at 5 PM tonight.
@@ -170,8 +170,8 @@ void main() {
     world.say(id, jordan, 'Door’s open', central(11, 28, 11, 30));
     await world.open(tester, id);
 
-    await openMenu(tester, 'Something rude');
-    await tester.tap(menuItem(strings.chatReport));
+    await holdOn(tester, 'Something rude');
+    await tester.tap(holdItem(strings.chatReport));
     await tester.pumpAndSettle();
     await tester.tap(sheetButton(strings.chatReportConfirm));
     await tester.pumpAndSettle();

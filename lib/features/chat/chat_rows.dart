@@ -45,6 +45,18 @@ final class ChatLineRow extends ChatRow {
   String get key => 'line ${message.id}';
 }
 
+/// A message of a kind this build can't show, which a newer build sent:
+/// a grey line reading "Update Rounds to see this" in its place (chat
+/// piece 1).
+final class ChatUnknownRow extends ChatRow {
+  const ChatUnknownRow(this.message);
+
+  final ChatMessage message;
+
+  @override
+  String get key => 'unknown ${message.id}';
+}
+
 /// What shows under your own message: its time, "Waiting to send", or
 /// "Not sent. Tap to retry." (Motion 21).
 enum ChatOwnStatus { time, waiting, failed }
@@ -115,7 +127,8 @@ final class ChatTextRow extends ChatRow {
 /// The thread's rows: the sent messages oldest first, then your waiting
 /// ones, with a day row wherever the day changes on this phone, and the
 /// New line above [firstUnreadId]. A grey line this build can't word is
-/// left out. A waiting message the server already has (the same client
+/// left out; a message of a kind it can't show reads "Update Rounds to see
+/// this" ([ChatUnknownRow]). A waiting message the server already has (the same client
 /// id) shows once, as sent.
 ///
 /// A message joins the run before it when it comes from the same person
@@ -145,6 +158,10 @@ List<ChatRow> chatRows({
     if (message.id == firstUnreadId) rows.add(const ChatNewRow());
     if (message.isSystem) {
       rows.add(ChatLineRow(message));
+      continue;
+    }
+    if (message.isUnknown) {
+      rows.add(ChatUnknownRow(message));
       continue;
     }
     rows.add(

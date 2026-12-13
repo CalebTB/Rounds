@@ -59,6 +59,8 @@ It is **not** a release when it only changes the website (`web/`, which publishe
    - It refuses if the tag exists, the commit isn't on `dev`, or the sprint's note isn't in that commit.
    - The tag's message is the note's title, such as "Sprint 16 · Multiple groups".
 
+A feature built in pieces instead of sprints (Chat, from Dec 12, 2026) goes through steps 1 to 4 under the piece's name: branches `chat-1/<topic>`, `/sprint chat-1 close`, the note `docs/sprints/chat-1.md`. Step 5 doesn't apply: a piece gets no tag. It reaches people in the next release, and that release's `v<X.Y.Z>` tag marks it.
+
 ## A release, step by step
 
 1. **Prepare it on a branch into `dev`.** Ask Claude for "release prep for vX.Y.Z". On `sprint-<n>/release-<X.Y.Z>` it:

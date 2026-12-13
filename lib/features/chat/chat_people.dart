@@ -1,0 +1,90 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/auth/auth_providers.dart';
+import '../../core/setup/setup_gate.dart';
+import '../../core/widgets/widgets.dart';
+import '../circles/circles_providers.dart';
+import '../crew/crew_providers.dart';
+import '../events/events_providers.dart';
+import '../events/rsvp_response.dart';
+
+/// Someone in an event's chat, as the @ list shows them (V2ChatMention):
+/// their name, their face's colour, and their answer to the event.
+@immutable
+class ChatPerson {
+  const ChatPerson({
+    required this.id,
+    required this.name,
+    required this.color,
+    this.answer,
+  });
+
+  final String id;
+  final String name;
+  final AvatarColor color;
+
+  /// Their answer, or null when they haven't given one.
+  final RsvpResponse? answer;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatPerson &&
+      other.id == id &&
+      other.name == name &&
+      other.color == color &&
+      other.answer == answer;
+
+  @override
+  int get hashCode => Object.hash(id, name, color, answer);
+}
+
+/// The people in an event's chat besides the signed-in person, as the @
+/// list offers them (chat piece 1, Builds 11): the group's active members,
+/// or for an event for a circle its people. Those going come first, then
+/// maybe, no answer and can't go, each in the group's order. Empty while
+/// the event or the group is being read.
+///
+/// An event for a circle is seen only by its people: the circle's members
+/// as the person's circles have them, or, while those aren't read or the
+/// circle is gone from them, everyone who answered, who are sure to be
+/// among its people.
+final chatPeopleProvider = Provider.autoDispose
+    .family<List<ChatPerson>, String>((ref, eventId) {
+      final viewerId = ref.watch(currentPersonProvider)?.id;
+      final detail = ref.watch(eventDetailProvider(eventId)).value;
+      final groupId =
+          detail?.event.groupId ?? ref.watch(currentGroupIdProvider);
+      if (detail == null || groupId == null) return const [];
+      final crew = ref.watch(crewGroupProvider(groupId)).value;
+      if (crew == null) return const [];
+      Set<String>? only;
+      final circleId = detail.event.circleId;
+      if (circleId != null) {
+        final circles = ref.watch(groupCirclesProvider(groupId)).value;
+        only = {...detail.answers.keys};
+        for (final circle in circles ?? const []) {
+          if (circle.id == circleId) only = {...circle.memberIds};
+        }
+      }
+      final people = [
+        for (final member in crew.members)
+          if (member.id != viewerId && (only?.contains(member.id) ?? true))
+            ChatPerson(
+              id: member.id,
+              name: member.firstName,
+              color: AvatarColor.forPerson(member.id),
+              answer: detail.answerOf(member.id),
+            ),
+      ];
+      int rank(RsvpResponse? answer) => switch (answer) {
+        RsvpResponse.going => 0,
+        RsvpResponse.maybe => 1,
+        null => 2,
+        RsvpResponse.no => 3,
+      };
+      return [
+        for (var r = 0; r <= 3; r++)
+          ...people.where((person) => rank(person.answer) == r),
+      ];
+    });

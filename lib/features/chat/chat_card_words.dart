@@ -1,4 +1,5 @@
 import '../../core/clock/phone_time_zone.dart';
+import '../../core/config/app_config.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'chat_line_words.dart';
 import 'chat_message.dart';
@@ -8,8 +9,9 @@ import 'chat_message.dart';
 extension ChatCardWords on AppLocalizations {
   /// The line for the chat's [last] message: its sender's first name and
   /// its text on one line, "You" for [viewerId]'s own; a grey line's own
-  /// words (`chatLineText`); "No messages yet" with none. Null for a grey
-  /// line this build can't read, which leaves the heading alone.
+  /// words (`chatLineText`); "No messages yet" with none; "Update Rounds
+  /// to see this" for a message of a kind this build can't show. Null for
+  /// a grey line this build can't read, which leaves the heading alone.
   ///
   /// [nameOf] gives a member's first name, or null for someone who left,
   /// who reads as someone who left.
@@ -31,6 +33,7 @@ extension ChatCardWords on AppLocalizations {
         twentyFourHour: twentyFourHour,
       );
     }
+    if (last.isUnknown) return chatUnknownKind(AppConfig.appName);
     final author = last.authorId;
     final name = author != null && author == viewerId
         ? chatYou

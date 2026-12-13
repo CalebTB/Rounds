@@ -13,6 +13,9 @@ import 'chat_rows.dart';
 /// `durationFast` (Motion 21, "Waiting or Not sent swaps underneath").
 ///
 /// [wrap] puts a sent bubble in the message's menu; a waiting one isn't.
+/// A reply carries its [quote] in the bubble (V2ChatReply), and the
+/// people it mentions show by name ([mentions], V2ChatMention). [swipe]
+/// lets the bubble and its line be swiped to reply (Motion 40).
 class ChatOwnMessage extends StatelessWidget {
   const ChatOwnMessage({
     super.key,
@@ -20,6 +23,9 @@ class ChatOwnMessage extends StatelessWidget {
     required this.time,
     required this.wrap,
     required this.onRetry,
+    this.quote,
+    this.mentions = const [],
+    this.swipe = _asIs,
   });
 
   final ChatTextRow row;
@@ -30,10 +36,23 @@ class ChatOwnMessage extends StatelessWidget {
 
   /// Sends a failed one again.
   final VoidCallback onRetry;
+  final Widget? quote;
+
+  /// The first names of the people it mentions.
+  final List<String> mentions;
+  final Widget Function(Widget message) swipe;
+
+  static Widget _asIs(Widget message) => message;
 
   @override
   Widget build(BuildContext context) {
-    final bubble = ChatBubble(body: row.body, own: true, tail: row.endsRun);
+    final bubble = ChatBubble(
+      body: row.body,
+      own: true,
+      tail: row.endsRun,
+      quote: quote,
+      mentions: mentions,
+    );
     final showsLine = row.endsRun || row.waits;
     final fade = ReduceMotion.plan(
       context,
@@ -45,36 +64,39 @@ class ChatOwnMessage extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) => Align(
         alignment: AlignmentDirectional.centerEnd,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisSize: MainAxisSize.min,
-          spacing: AppSpacing.space1 / 2,
-          children: [
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth:
-                    constraints.maxWidth * ComponentAmounts.chatBubbleMaxShare,
+        child: swipe(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.space1 / 2,
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth:
+                      constraints.maxWidth *
+                      ComponentAmounts.chatBubbleMaxShare,
+                ),
+                child: row.waits ? bubble : wrap(bubble),
               ),
-              child: row.waits ? bubble : wrap(bubble),
-            ),
-            KeptSwitcher(
-              duration: fade.duration,
-              switchInCurve: fade.curve,
-              switchOutCurve: fade.curve,
-              layoutBuilder: (current, previous) => Stack(
-                alignment: AlignmentDirectional.topEnd,
-                children: [...previous, ?current],
+              KeptSwitcher(
+                duration: fade.duration,
+                switchInCurve: fade.curve,
+                switchOutCurve: fade.curve,
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: AlignmentDirectional.topEnd,
+                  children: [...previous, ?current],
+                ),
+                child: showsLine
+                    ? ChatOwnStatusLine(
+                        key: ValueKey((row.status, time)),
+                        status: row.status,
+                        time: time,
+                        onRetry: onRetry,
+                      )
+                    : null,
               ),
-              child: showsLine
-                  ? ChatOwnStatusLine(
-                      key: ValueKey((row.status, time)),
-                      status: row.status,
-                      time: time,
-                      onRetry: onRetry,
-                    )
-                  : null,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

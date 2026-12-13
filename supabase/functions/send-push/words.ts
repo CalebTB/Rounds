@@ -40,6 +40,10 @@ export function wordsKey(row: Notification): string | null {
       return "pushBirthday";
     case "chat_message":
       return "pushChatMessage";
+    case "chat_reaction":
+      return reactionKey(row.data["reaction"]);
+    case "chat_mention":
+      return "pushChatMention";
     case "expense_new":
       return "pushExpenseNew";
     case "balance_paid":
@@ -64,6 +68,26 @@ function guestKey(answer: unknown): string | null {
       return "pushGuestMaybe";
     case "no":
       return "pushGuestCantGo";
+    default:
+      return null;
+  }
+}
+
+/** A reaction to your message (chat-1): one of the six Rounds reactions. */
+function reactionKey(reaction: unknown): string | null {
+  switch (reaction) {
+    case "like":
+      return "pushChatReactionLike";
+    case "love":
+      return "pushChatReactionLove";
+    case "dislike":
+      return "pushChatReactionDislike";
+    case "haha":
+      return "pushChatReactionHaha";
+    case "wow":
+      return "pushChatReactionWow";
+    case "question":
+      return "pushChatReactionQuestion";
     default:
       return null;
   }

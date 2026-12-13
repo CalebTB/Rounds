@@ -5954,6 +5954,90 @@ abstract class AppLocalizations {
   /// **'{name}: {message}'**
   String pushChatMessageBody(String name, String message);
 
+  /// Push, a like reaction to your message in an event's chat (chat_reaction, reaction like): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionLikeTitle(String title);
+
+  /// Push, a like reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} liked: {message}'**
+  String pushChatReactionLikeBody(String name, String message);
+
+  /// Push, a love reaction to your message in an event's chat (chat_reaction, reaction love): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionLoveTitle(String title);
+
+  /// Push, a love reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loved: {message}'**
+  String pushChatReactionLoveBody(String name, String message);
+
+  /// Push, a dislike reaction to your message in an event's chat (chat_reaction, reaction dislike): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionDislikeTitle(String title);
+
+  /// Push, a dislike reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} disliked: {message}'**
+  String pushChatReactionDislikeBody(String name, String message);
+
+  /// Push, a haha reaction to your message in an event's chat (chat_reaction, reaction haha): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionHahaTitle(String title);
+
+  /// Push, a haha reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} laughed at: {message}'**
+  String pushChatReactionHahaBody(String name, String message);
+
+  /// Push, a wow reaction to your message in an event's chat (chat_reaction, reaction wow): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionWowTitle(String title);
+
+  /// Push, a wow reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was amazed by: {message}'**
+  String pushChatReactionWowBody(String name, String message);
+
+  /// Push, a question reaction to your message in an event's chat (chat_reaction, reaction question): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionQuestionTitle(String title);
+
+  /// Push, a question reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} questioned: {message}'**
+  String pushChatReactionQuestionBody(String name, String message);
+
+  /// Push, someone mentioned you in an event's chat (chat_mention): the push's title, the event's title. Sent even when you muted the chat, in place of that message's chat_message push; never across a block. No bell row of its own. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatMentionTitle(String title);
+
+  /// Push, someone mentioned you in an event's chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} mentioned you: {message}'**
+  String pushChatMentionBody(String name, String message);
+
   /// Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.
   ///
   /// In en, this message translates to:
@@ -6044,6 +6128,12 @@ abstract class AppLocalizations {
   /// **'You reported this message'**
   String get chatReportedMessage;
 
+  /// Event chat: in place of a message of a kind this build can't show, which a newer build sent; also the Chat card's line when it is the last. {appName} is the app config's name. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {appName} to see this'**
+  String chatUnknownKind(String appName);
+
   /// Event chat: the message box's placeholder, and what a screen reader hears for the box (MvpChat, Motion 21). Sprint 9.
   ///
   /// In en, this message translates to:
@@ -6080,7 +6170,7 @@ abstract class AppLocalizations {
   /// **'Messages send later'**
   String get chatOfflineDetail;
 
-  /// Event chat: what a screen reader hears for the phone's own small menu over a tapped message (MvpChatMenu). Sprint 9.
+  /// Event chat: what a screen reader hears for the hold menu's actions under a held message (V2ChatHold, V2ChatHoldOwn). Sprint 9; Rounds' own menu from chat piece 1.
   ///
   /// In en, this message translates to:
   /// **'Message actions'**
@@ -6109,6 +6199,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message copied'**
   String get chatCopied;
+
+  /// Event chat: the hold menu's first action on a message, which starts a reply to it (V2ChatHold, V2ChatHoldOwn). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get chatReply;
+
+  /// Event chat: the reply bar over the message box, naming whose message the reply answers (V2ChatReplying). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String chatReplyingTo(String name);
+
+  /// Event chat: the reply bar over the message box when the reply answers your own message (V2ChatReplying draws a friend's). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to yourself'**
+  String get chatReplyingToYourself;
+
+  /// Event chat: what a screen reader hears for the reply bar's X, which takes the reply away and keeps what was typed (V2ChatReplying's aria-label). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop replying'**
+  String get chatStopReplying;
+
+  /// Event chat: what a screen reader hears for a reply's quote, which glides to the original (V2ChatReply's aria-label, Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {name}’s message'**
+  String chatQuoteGoTo(String name);
+
+  /// Event chat: what a screen reader hears for a reply's quote of your own message, which glides to it (V2ChatReply, Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to your message'**
+  String get chatQuoteGoToYours;
+
+  /// Event chat: a reply's quote when the message it answered was deleted (V2ChatReplyGone). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted'**
+  String get chatQuoteDeleted;
+
+  /// Event chat: a reply's quote when the message it answered is hidden from you: its sender is blocked, or you reported it (V2ChatReplyGone). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Message hidden'**
+  String get chatQuoteHidden;
+
+  /// Event chat: what a screen reader hears for the list of people that lifts over the message box when @ is typed (V2ChatMention's aria-label). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'People in this chat'**
+  String get chatMentionListLabel;
+
+  /// Event chat: under a name in the @ list, when that person is going (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get chatMentionGoing;
+
+  /// Event chat: under a name in the @ list, when that person answered Maybe (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get chatMentionMaybe;
+
+  /// Event chat: under a name in the @ list, when that person can't go (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t go'**
+  String get chatMentionCantGo;
+
+  /// Event chat: under a name in the @ list, when that person hasn't answered (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet'**
+  String get chatMentionNoReply;
+
+  /// Event chat: the pill above the message box when you're scrolled up and messages land, counting them; tapping it goes down to them (V2ChatNewBelow). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String chatNewBelow(int count);
+
+  /// Event chat: the pill above the message box after a reply's quote glided you to its original; tapping it glides back down (Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to newest'**
+  String get chatBackToNewest;
+
+  /// Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get chatReactLabel;
+
+  /// Event chat: the thumbs-up reaction's name, read for its button in the hold menu and its badge (V2ReactionPack). A double tap gives it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get chatReactionLike;
+
+  /// Event chat: the heart reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get chatReactionLove;
+
+  /// Event chat: the thumbs-down reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dislike'**
+  String get chatReactionDislike;
+
+  /// Event chat: the laughing reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ha ha'**
+  String get chatReactionHaha;
+
+  /// Event chat: the amazed reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wow'**
+  String get chatReactionWow;
+
+  /// Event chat: the question reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get chatReactionQuestion;
+
+  /// Event chat: under the hold menu's dimmed reaction row while offline (V2ChatHold, Offline). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline. Reactions come back when you are.'**
+  String get chatReactOffline;
+
+  /// Event chat: the problem toast when a reaction, or taking one back, didn't reach the server; the message is back as it was. No board draws it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your reaction. Check your connection and try again.'**
+  String get chatReactFailed;
+
+  /// Event chat: the count on a reaction's badge, shown from 2 (V2ChatReactions: 2, 3). Past 9 it reads chatReactionCountMore. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String chatReactionCount(int count);
+
+  /// Event chat: a reaction's badge past 9 (chat piece 1's plan, Builds 4: 9+). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{max}+'**
+  String chatReactionCountMore(int max);
+
+  /// Event chat: what a screen reader hears for a reaction's badge under a message, and its filter in Who reacted (V2ChatReactions: Love, 2). reaction is one of chatReactionLike to chatReactionQuestion. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{reaction}, {count}'**
+  String chatReactionBadgeLabel(String reaction, int count);
+
+  /// Event chat: the same for the badge of the reaction you gave, which is tinted (V2ChatReactions: Like, 3, including you). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{reaction}, {count}, including you'**
+  String chatReactionBadgeLabelYours(String reaction, int count);
+
+  /// Event chat: the title of the Who reacted sheet (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get chatWhoReactedTitle;
+
+  /// Event chat: under Who reacted's title, the friend's message it is about: their first name and the message's first line (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'On {name}’s “{message}”'**
+  String chatWhoReactedOn(String name, String message);
+
+  /// Event chat: the same, for your own message. No board draws it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'On your “{message}”'**
+  String chatWhoReactedOnYours(String message);
+
+  /// Event chat: Who reacted's first filter, everyone who reacted (V2ChatWhoReacted: All 4). Shown when more than one reaction was given. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String chatWhoReactedAll(int count);
+
+  /// Event chat: what a screen reader hears for that filter (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'All, {count}'**
+  String chatWhoReactedAllLabel(int count);
+
+  /// Event chat: under You in Who reacted; tapping the row takes your reaction back (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to take back'**
+  String get chatWhoReactedTakeBack;
 
   /// Event chat: the Delete confirmation sheet's title (MvpChatDelete). Sprint 9.
   ///

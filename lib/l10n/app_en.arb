@@ -6570,6 +6570,174 @@
       }
     }
   },
+  "pushChatReactionLikeTitle": "{title}",
+  "@pushChatReactionLikeTitle": {
+    "description": "Push, a like reaction to your message in an event's chat (chat_reaction, reaction like): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionLikeBody": "{name} liked: {message}",
+  "@pushChatReactionLikeBody": {
+    "description": "Push, a like reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionLoveTitle": "{title}",
+  "@pushChatReactionLoveTitle": {
+    "description": "Push, a love reaction to your message in an event's chat (chat_reaction, reaction love): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionLoveBody": "{name} loved: {message}",
+  "@pushChatReactionLoveBody": {
+    "description": "Push, a love reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionDislikeTitle": "{title}",
+  "@pushChatReactionDislikeTitle": {
+    "description": "Push, a dislike reaction to your message in an event's chat (chat_reaction, reaction dislike): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionDislikeBody": "{name} disliked: {message}",
+  "@pushChatReactionDislikeBody": {
+    "description": "Push, a dislike reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionHahaTitle": "{title}",
+  "@pushChatReactionHahaTitle": {
+    "description": "Push, a haha reaction to your message in an event's chat (chat_reaction, reaction haha): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionHahaBody": "{name} laughed at: {message}",
+  "@pushChatReactionHahaBody": {
+    "description": "Push, a haha reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionWowTitle": "{title}",
+  "@pushChatReactionWowTitle": {
+    "description": "Push, a wow reaction to your message in an event's chat (chat_reaction, reaction wow): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionWowBody": "{name} was amazed by: {message}",
+  "@pushChatReactionWowBody": {
+    "description": "Push, a wow reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionQuestionTitle": "{title}",
+  "@pushChatReactionQuestionTitle": {
+    "description": "Push, a question reaction to your message in an event's chat (chat_reaction, reaction question): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionQuestionBody": "{name} questioned: {message}",
+  "@pushChatReactionQuestionBody": {
+    "description": "Push, a question reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatMentionTitle": "{title}",
+  "@pushChatMentionTitle": {
+    "description": "Push, someone mentioned you in an event's chat (chat_mention): the push's title, the event's title. Sent even when you muted the chat, in place of that message's chat_message push; never across a block. No bell row of its own. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatMentionBody": "{name} mentioned you: {message}",
+  "@pushChatMentionBody": {
+    "description": "Push, someone mentioned you in an event's chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
   "inboxChatMessage": "{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}",
   "@inboxChatMessage": {
     "description": "Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.",
@@ -6666,6 +6834,15 @@
   "@chatReportedMessage": {
     "description": "Event chat: in place of a message you reported, for you alone; the sender isn't told (MvpChatReported). Sprint 9."
   },
+  "chatUnknownKind": "Update {appName} to see this",
+  "@chatUnknownKind": {
+    "description": "Event chat: in place of a message of a kind this build can't show, which a newer build sent; also the Chat card's line when it is the last. {appName} is the app config's name. Chat piece 1.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
   "chatComposerPlaceholder": "Message",
   "@chatComposerPlaceholder": {
     "description": "Event chat: the message box's placeholder, and what a screen reader hears for the box (MvpChat, Motion 21). Sprint 9."
@@ -6704,7 +6881,7 @@
   },
   "chatMenuLabel": "Message actions",
   "@chatMenuLabel": {
-    "description": "Event chat: what a screen reader hears for the phone's own small menu over a tapped message (MvpChatMenu). Sprint 9."
+    "description": "Event chat: what a screen reader hears for the hold menu's actions under a held message (V2ChatHold, V2ChatHoldOwn). Sprint 9; Rounds' own menu from chat piece 1."
   },
   "chatCopy": "Copy",
   "@chatCopy": {
@@ -6721,6 +6898,220 @@
   "chatCopied": "Message copied",
   "@chatCopied": {
     "description": "Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9."
+  },
+  "chatReply": "Reply",
+  "@chatReply": {
+    "description": "Event chat: the hold menu's first action on a message, which starts a reply to it (V2ChatHold, V2ChatHoldOwn). Chat piece 1."
+  },
+  "chatReplyingTo": "Replying to {name}",
+  "@chatReplyingTo": {
+    "description": "Event chat: the reply bar over the message box, naming whose message the reply answers (V2ChatReplying). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatReplyingToYourself": "Replying to yourself",
+  "@chatReplyingToYourself": {
+    "description": "Event chat: the reply bar over the message box when the reply answers your own message (V2ChatReplying draws a friend's). Chat piece 1."
+  },
+  "chatStopReplying": "Stop replying",
+  "@chatStopReplying": {
+    "description": "Event chat: what a screen reader hears for the reply bar's X, which takes the reply away and keeps what was typed (V2ChatReplying's aria-label). Chat piece 1."
+  },
+  "chatQuoteGoTo": "Go to {name}’s message",
+  "@chatQuoteGoTo": {
+    "description": "Event chat: what a screen reader hears for a reply's quote, which glides to the original (V2ChatReply's aria-label, Motion 41). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatQuoteGoToYours": "Go to your message",
+  "@chatQuoteGoToYours": {
+    "description": "Event chat: what a screen reader hears for a reply's quote of your own message, which glides to it (V2ChatReply, Motion 41). Chat piece 1."
+  },
+  "chatQuoteDeleted": "Message deleted",
+  "@chatQuoteDeleted": {
+    "description": "Event chat: a reply's quote when the message it answered was deleted (V2ChatReplyGone). Chat piece 1."
+  },
+  "chatQuoteHidden": "Message hidden",
+  "@chatQuoteHidden": {
+    "description": "Event chat: a reply's quote when the message it answered is hidden from you: its sender is blocked, or you reported it (V2ChatReplyGone). Chat piece 1."
+  },
+  "chatMentionListLabel": "People in this chat",
+  "@chatMentionListLabel": {
+    "description": "Event chat: what a screen reader hears for the list of people that lifts over the message box when @ is typed (V2ChatMention's aria-label). Chat piece 1."
+  },
+  "chatMentionGoing": "Going",
+  "@chatMentionGoing": {
+    "description": "Event chat: under a name in the @ list, when that person is going (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionMaybe": "Maybe",
+  "@chatMentionMaybe": {
+    "description": "Event chat: under a name in the @ list, when that person answered Maybe (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionCantGo": "Can’t go",
+  "@chatMentionCantGo": {
+    "description": "Event chat: under a name in the @ list, when that person can't go (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionNoReply": "No reply yet",
+  "@chatMentionNoReply": {
+    "description": "Event chat: under a name in the @ list, when that person hasn't answered (V2ChatMention). Chat piece 1."
+  },
+  "chatNewBelow": "{count} new",
+  "@chatNewBelow": {
+    "description": "Event chat: the pill above the message box when you're scrolled up and messages land, counting them; tapping it goes down to them (V2ChatNewBelow). Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatBackToNewest": "Back to newest",
+  "@chatBackToNewest": {
+    "description": "Event chat: the pill above the message box after a reply's quote glided you to its original; tapping it glides back down (Motion 41). Chat piece 1."
+  },
+  "chatReactLabel": "React",
+  "@chatReactLabel": {
+    "description": "Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1."
+  },
+  "chatReactionLike": "Like",
+  "@chatReactionLike": {
+    "description": "Event chat: the thumbs-up reaction's name, read for its button in the hold menu and its badge (V2ReactionPack). A double tap gives it. Chat piece 1."
+  },
+  "chatReactionLove": "Love",
+  "@chatReactionLove": {
+    "description": "Event chat: the heart reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionDislike": "Dislike",
+  "@chatReactionDislike": {
+    "description": "Event chat: the thumbs-down reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionHaha": "Ha ha",
+  "@chatReactionHaha": {
+    "description": "Event chat: the laughing reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionWow": "Wow",
+  "@chatReactionWow": {
+    "description": "Event chat: the amazed reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionQuestion": "Question",
+  "@chatReactionQuestion": {
+    "description": "Event chat: the question reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactOffline": "You’re offline. Reactions come back when you are.",
+  "@chatReactOffline": {
+    "description": "Event chat: under the hold menu's dimmed reaction row while offline (V2ChatHold, Offline). Chat piece 1."
+  },
+  "chatReactFailed": "Couldn’t save your reaction. Check your connection and try again.",
+  "@chatReactFailed": {
+    "description": "Event chat: the problem toast when a reaction, or taking one back, didn't reach the server; the message is back as it was. No board draws it. Chat piece 1."
+  },
+  "chatReactionCount": "{count}",
+  "@chatReactionCount": {
+    "description": "Event chat: the count on a reaction's badge, shown from 2 (V2ChatReactions: 2, 3). Past 9 it reads chatReactionCountMore. Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatReactionCountMore": "{max}+",
+  "@chatReactionCountMore": {
+    "description": "Event chat: a reaction's badge past 9 (chat piece 1's plan, Builds 4: 9+). Chat piece 1.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "9"
+      }
+    }
+  },
+  "chatReactionBadgeLabel": "{reaction}, {count}",
+  "@chatReactionBadgeLabel": {
+    "description": "Event chat: what a screen reader hears for a reaction's badge under a message, and its filter in Who reacted (V2ChatReactions: Love, 2). reaction is one of chatReactionLike to chatReactionQuestion. Chat piece 1.",
+    "placeholders": {
+      "reaction": {
+        "type": "String",
+        "example": "Love"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "chatReactionBadgeLabelYours": "{reaction}, {count}, including you",
+  "@chatReactionBadgeLabelYours": {
+    "description": "Event chat: the same for the badge of the reaction you gave, which is tinted (V2ChatReactions: Like, 3, including you). Chat piece 1.",
+    "placeholders": {
+      "reaction": {
+        "type": "String",
+        "example": "Like"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatWhoReactedTitle": "Reactions",
+  "@chatWhoReactedTitle": {
+    "description": "Event chat: the title of the Who reacted sheet (V2ChatWhoReacted). Chat piece 1."
+  },
+  "chatWhoReactedOn": "On {name}’s “{message}”",
+  "@chatWhoReactedOn": {
+    "description": "Event chat: under Who reacted's title, the friend's message it is about: their first name and the message's first line (V2ChatWhoReacted). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "anyone doing green beans?"
+      }
+    }
+  },
+  "chatWhoReactedOnYours": "On your “{message}”",
+  "@chatWhoReactedOnYours": {
+    "description": "Event chat: the same, for your own message. No board draws it. Chat piece 1.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "I can. Pick you up at 4:30."
+      }
+    }
+  },
+  "chatWhoReactedAll": "All {count}",
+  "@chatWhoReactedAll": {
+    "description": "Event chat: Who reacted's first filter, everyone who reacted (V2ChatWhoReacted: All 4). Shown when more than one reaction was given. Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "chatWhoReactedAllLabel": "All, {count}",
+  "@chatWhoReactedAllLabel": {
+    "description": "Event chat: what a screen reader hears for that filter (V2ChatWhoReacted). Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "chatWhoReactedTakeBack": "Tap to take back",
+  "@chatWhoReactedTakeBack": {
+    "description": "Event chat: under You in Who reacted; tapping the row takes your reaction back (V2ChatWhoReacted). Chat piece 1."
   },
   "chatDeleteTitle": "Delete this message?",
   "@chatDeleteTitle": {
