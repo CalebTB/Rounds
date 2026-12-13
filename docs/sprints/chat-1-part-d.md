@@ -27,12 +27,14 @@ These shipped goldens now show the hold menu, the same picture as V2ChatHold and
 - `test/goldens/dark/DarkChatMenu.png`
 - `test/goldens/dark/DarkChatMenuOwn.png`
 
+On Dec 13 these four and V2ChatHold, V2ChatHoldOwn (light and dark) were remade again when the hold began lifting the message in place.
+
 ## Where the build differs from a board
 
 - A count past 9 reads "9+", as the plan says; V2ChatReactions draws "12".
 - Who reacted is the app's shared sheet (surface panel, headline title, close button); the board has a `bg` panel, title-2 and no close. Its filters say "Like" and "Love", the plan's names, where the board says "Thumbs up" and "Heart".
 - Delete and Report reuse the existing `trash` and `flag` icons.
-- The held message lifts where it sits in the chat, not mid-screen as V2ChatHold and V2ChatHoldOwn draw it (Caleb, Dec 13, after testing: "i want it to lift from the message itself"). Near the top or bottom it moves only as far as the reactions and menu need, and a very long message scrolls inside its bubble (`chat_hold_layout.dart`). The goldens didn't change: the board shots draw the menu without a place.
+- The held message lifts where it sits in the chat, not mid-screen as V2ChatHold and V2ChatHoldOwn draw it (Caleb, Dec 13, after testing: "i want it to lift from the message itself"). Near the top or bottom it moves only as far as the reactions and menu need, and a very long message scrolls inside its bubble (`chat_hold_layout.dart`). Its goldens were remade (see Look changes).
 
 ## Decisions made along the way
 
