@@ -145,7 +145,7 @@ void main() {
     }
   });
 
-  testWidgets('on Money the bell sits beside + and the profile circle', (
+  testWidgets('on Money the bell, + and profile circle sit by the selector', (
     tester,
   ) async {
     await inside(tester, (world) => world.housewarming);
@@ -155,7 +155,11 @@ void main() {
     final bell = rowOf(find.byType(BellButton));
     expect(rowOf(find.bySemanticsLabel(strings.moneyTabAddExpense)), bell);
     expect(rowOf(find.byType(AccountButton)), bell);
-    expect(rowOf(pill), lessThan(bell));
+    expect(rowOf(pill), bell);
+    expect(
+      tester.getCenter(find.text(strings.tabMoney).last).dy,
+      greaterThan(bell),
+    );
   });
 
   testWidgets('every tab holds on the smallest phone at the largest text', (

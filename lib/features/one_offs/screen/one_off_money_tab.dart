@@ -9,6 +9,7 @@ import '../../../core/config/app_config.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/setup/setup_gate.dart';
 import '../../../core/state/while_shown.dart';
+import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../groups/selector/group_selector.dart';
@@ -18,9 +19,10 @@ import '../../money_tab/live_money_overview.dart';
 import '../../money_tab/money_body.dart';
 import '../../money_tab/money_skeleton.dart';
 
-/// A one-off's Money tab (V2OneOffMoney, Sprint 17): the selector, then
-/// "Money" with the bell, the "+" that opens Add expense on this event and
-/// your profile circle side by side (Caleb, Dec 12).
+/// A one-off's Money tab (V2OneOffMoney, Sprint 17): the selector with the
+/// bell, the "+" that opens Add expense on this event and your profile
+/// circle beside it, as on the one-off's other tabs (Caleb, Dec 13), then
+/// "Money".
 /// Under them it is the Money tab's own body for this event alone
 /// (`MoneyBody`, `MoneyScope.event`): "No costs yet" with Add an expense,
 /// then the costs, who owes whom and settling up, which open inside this
@@ -38,16 +40,29 @@ class OneOffMoneyTab extends ConsumerWidget {
     return AppScreen(
       topBar: AppTopBar.tabRoot(
         title: strings.tabMoney,
-        actions: [
-          const BellButton(),
-          AppIconButton(
-            icon: AppIcons.plus,
-            semanticLabel: strings.moneyTabAddExpense,
-            onPressed: eventId == null ? null : addExpense,
-          ),
-          const AccountButton(),
-        ],
-        selector: groupSelectorOf(ref),
+        selector: Row(
+          spacing: AppSpacing.space3,
+          children: [
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: groupSelectorOf(ref) ?? const SizedBox.shrink(),
+              ),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const BellButton(),
+                AppIconButton(
+                  icon: AppIcons.plus,
+                  semanticLabel: strings.moneyTabAddExpense,
+                  onPressed: eventId == null ? null : addExpense,
+                ),
+                const AccountButton(),
+              ],
+            ),
+          ],
+        ),
       ),
       body: eventId == null
           ? const MoneySkeleton()

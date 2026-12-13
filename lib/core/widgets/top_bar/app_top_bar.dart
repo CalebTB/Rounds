@@ -34,16 +34,17 @@ class AppTopBar extends StatelessWidget {
       step = null,
       total = null;
 
-  /// Events, Crew and Money: the large title on the left and up to three
-  /// icon buttons on the right (three on a one-off's Money tab: the bell,
-  /// + and your avatar, Caleb, Dec 12). With a [selector], it sits in a
-  /// row of its own above the title (V2TabEvents, V2TabCrew, V2TabMoney).
+  /// Events, Crew and Money: the large title on the left and one or two
+  /// icon buttons on the right. With a [selector], it sits in a row of its
+  /// own above the title (V2TabEvents, V2TabCrew, V2TabMoney), starting
+  /// where Home's does, so buttons a screen puts beside it line up with
+  /// Home's.
   const AppTopBar.tabRoot({
     super.key,
     required String this.title,
     this.actions = const [],
     this.selector,
-  }) : assert(actions.length <= 3),
+  }) : assert(actions.length <= 2),
        _form = _Form.tabRoot,
        onBack = null,
        onCancel = null,
@@ -224,8 +225,8 @@ class AppTopBar extends StatelessWidget {
             ConstrainedBox(
               constraints: const BoxConstraints(minHeight: AppSizes.topBar),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.space1,
+                padding: const EdgeInsetsDirectional.only(
+                  start: AppSpacing.space1,
                 ),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
