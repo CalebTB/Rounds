@@ -94,3 +94,33 @@ Deno.test("a missing limit is an error, not a guess", async () => {
   const { fetcher } = scriptedFetch([() => jsonResponse(200, [{ key: "plus_ones_max", value: 5 }])]);
   await assertRejects(() => new PostgrestGuestStore(URL_, SECRET_KEY, fetcher).limits(), StoreError);
 });
+
+Deno.test("Sprint 18's calls go to their SQL functions with their arguments named", async () => {
+  const { fetcher, calls } = scriptedFetch([
+    () => jsonResponse(200, { status: "plain" }),
+    () => jsonResponse(200, { status: "sent", email_code: "042917", event_title: "Picnic" }),
+    () => jsonResponse(200, { status: "proven" }),
+    () => jsonResponse(200, { status: "sent", email_code: "111111" }),
+  ]);
+  const store = new PostgrestGuestStore("http://kong:8000", "sb_secret_x", fetcher);
+  assertEquals(await store.preview(CODE), { status: "plain" });
+  assertEquals((await store.sendCode(CODE, TOKEN, "a@b.test", "203.0.113.1")).email_code, "042917");
+  assertEquals(await store.checkCode(CODE, TOKEN, "a@b.test", "042917", "203.0.113.1"), { status: "proven" });
+  assertEquals((await store.accountCode("acc-1", "a@b.test", "203.0.113.1")).email_code, "111111");
+  assertEquals(calls.map((call) => call.url.replace("http://kong:8000/rest/v1/rpc/", "")), [
+    "guest_preview",
+    "guest_send_code",
+    "guest_check_code",
+    "account_send_code",
+  ]);
+  assertEquals(JSON.parse(calls[0].body), { code: CODE });
+  assertEquals(JSON.parse(calls[1].body), { code: CODE, guest_token: TOKEN, email: "a@b.test", address: "203.0.113.1" });
+  assertEquals(JSON.parse(calls[2].body), {
+    code: CODE,
+    guest_token: TOKEN,
+    email: "a@b.test",
+    email_code: "042917",
+    address: "203.0.113.1",
+  });
+  assertEquals(JSON.parse(calls[3].body), { account_id: "acc-1", email: "a@b.test", address: "203.0.113.1" });
+});

@@ -1,5 +1,5 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { codeFrom, isSlotId, isToken, plusOnesFrom } from "./shapes.ts";
+import { codeFrom, emailCodeFrom, isEmail, isSlotId, isToken, plusOnesFrom } from "./shapes.ts";
 import { SLOT, TOKEN } from "./test_support.ts";
 
 Deno.test("a code is read in any case, with spaces and hyphens ignored", () => {
@@ -35,4 +35,17 @@ Deno.test("plus-ones is a whole number from 0, and nothing is 0", () => {
   assertEquals(plusOnesFrom(1.5), null);
   assertEquals(plusOnesFrom("2"), null);
   assertEquals(plusOnesFrom(100), null);
+});
+
+Deno.test("an email has one @ and a dot after it, and no spaces inside", () => {
+  for (const ok of ["a@b.co", " Alex@Example.TEST ", "x.y+z@mail.example.test"]) assertEquals(isEmail(ok), true);
+  for (const bad of ["", "a@b", "a b@c.d", "a@@b.c", "@b.c", null, 42, "a@b.c".padStart(400, "x")]) {
+    assertEquals(isEmail(bad), false);
+  }
+});
+
+Deno.test("an email code is 6 digits once spaces are dropped", () => {
+  assertEquals(emailCodeFrom("042917"), "042917");
+  assertEquals(emailCodeFrom(" 042 917 "), "042917");
+  for (const bad of ["", "12345", "1234567", "12345a", null, 42917]) assertEquals(emailCodeFrom(bad), null);
 });

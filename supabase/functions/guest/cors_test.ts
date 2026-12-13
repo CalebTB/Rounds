@@ -22,7 +22,7 @@ Deno.test("an allowed origin gets the CORS headers, named back", () => {
   const headers = corsHeaders("https://roundsapp.net", new Set(["https://roundsapp.net"]));
   assertEquals(headers["Access-Control-Allow-Origin"], "https://roundsapp.net");
   assertEquals(headers["Access-Control-Allow-Methods"], "GET, POST, OPTIONS");
-  assertEquals(headers["Access-Control-Allow-Headers"], "Content-Type");
+  assertEquals(headers["Access-Control-Allow-Headers"], "Content-Type, X-Guest-Token");
   assertEquals(headers["Vary"], "Origin");
 });
 
@@ -30,4 +30,9 @@ Deno.test("another origin, or none, gets no CORS headers", () => {
   const allowed = new Set(["https://roundsapp.net"]);
   assertEquals(corsHeaders("https://evil.example", allowed), {});
   assertEquals(corsHeaders(null, allowed), {});
+});
+
+Deno.test("another function may name its own request headers", () => {
+  const headers = corsHeaders("https://roundsapp.net", new Set(["https://roundsapp.net"]), "Content-Type, Authorization");
+  assertEquals(headers["Access-Control-Allow-Headers"], "Content-Type, Authorization");
 });

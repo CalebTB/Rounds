@@ -51,3 +51,20 @@ export function plusOnesFrom(value: unknown): number | null {
 export function isTurnstileToken(value: unknown): value is string {
   return typeof value === "string" && value !== "" && value.length <= TURNSTILE_MAX;
 }
+
+/** Far over 254 characters is never an email; the database has the real rule. */
+const EMAIL_MAX = 320;
+const EMAIL_SHAPE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+/** A code as email_code_send makes it: 6 digits. */
+const EMAIL_CODE_SHAPE = /^[0-9]{6}$/;
+
+export function isEmail(value: unknown): value is string {
+  return typeof value === "string" && value.length <= EMAIL_MAX && EMAIL_SHAPE.test(value.trim());
+}
+
+/** The code as typed: spaces are dropped, then it must be 6 digits. */
+export function emailCodeFrom(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const code = value.replace(/\s+/g, "");
+  return EMAIL_CODE_SHAPE.test(code) ? code : null;
+}

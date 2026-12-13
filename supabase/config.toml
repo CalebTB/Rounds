@@ -447,6 +447,12 @@ verify_jwt = true
 [functions.guest]
 verify_jwt = false
 
+# host makes a one-off from the website (Sprint 18). The host's access token is checked inside the
+# function with Supabase Auth, as guest's account_code does, so the gateway doesn't check it (see
+# supabase/functions/host/README.md).
+[functions.host]
+verify_jwt = false
+
 [analytics]
 # Off: the logs explorer isn't needed to build Rounds. Turn on to debug with logs.
 enabled = false

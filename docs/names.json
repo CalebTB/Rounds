@@ -65,7 +65,8 @@
   "circles",
   "circle_members",
   "event_links",
-  "event_guests"
+  "event_guests",
+  "email_codes"
  ],
  "server_functions": [
   "is_group_member",
@@ -209,7 +210,19 @@
   "follow_event_guests",
   "release_guest_claims",
   "shares_event_with",
-  "event_guest_reach"
+  "event_guest_reach",
+  "count_by_hash",
+  "clean_email",
+  "email_code_send",
+  "email_code_check",
+  "claim_guest_row",
+  "claim_web_answers",
+  "claim_web_answers_with_code",
+  "guest_send_code",
+  "guest_check_code",
+  "account_send_code",
+  "web_create_event",
+  "guest_preview"
  ],
  "notification_kinds": [
   "event_new",

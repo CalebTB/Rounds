@@ -20,13 +20,23 @@ export function allowedOrigins(webBase: string | undefined): Set<string> {
   return origins;
 }
 
+/**
+ * The request headers a page may send: Content-Type, and the guest token
+ * in X-Guest-Token (Sprint 18), so the token stays out of every URL.
+ */
+export const GUEST_HEADERS = "Content-Type, X-Guest-Token";
+
 /** The CORS headers for an allowed origin; none for anything else. */
-export function corsHeaders(origin: string | null, allowed: Set<string>): Record<string, string> {
+export function corsHeaders(
+  origin: string | null,
+  allowed: Set<string>,
+  allowHeaders: string = GUEST_HEADERS,
+): Record<string, string> {
   if (!origin || !allowed.has(origin)) return {};
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": allowHeaders,
     "Access-Control-Max-Age": "600",
     "Vary": "Origin",
   };

@@ -1,6 +1,7 @@
-// The guest page's data: the four SQL functions for the web (guest_event,
-// guest_answer, guest_claim_slot, guest_unclaim_slot) and two shared limits
-// from app_config, called through the database's REST API (PostgREST) as
+// The guest page's data: the SQL functions for the web (guest_event,
+// guest_answer, guest_claim_slot, guest_unclaim_slot; from Sprint 18
+// guest_preview, guest_send_code, guest_check_code and account_send_code)
+// and two shared limits from app_config, called through the database's REST API (PostgREST) as
 // the service role, with plain fetch. The key is only ever sent to
 // SUPABASE_URL. The SQL functions are granted to the service role alone.
 
@@ -22,6 +23,15 @@ export type AnswerResult =
   // The event's end has passed: answers are closed. Not a miss.
   | { status: "over" }
   | { status: "saved"; guest_id: string; token: string };
+
+/** What guest_preview returns: the event's name for a live link, else plain. */
+export type Preview = { status: "live"; title: string } | { status: "plain" };
+
+/** What guest_send_code and account_send_code return: the code to email. */
+export type SentCode = { status: "sent"; email_code: string; event_title?: string };
+
+/** What guest_check_code returns. */
+export type CheckedCode = { status: "proven" | "wrong_code" };
 
 /** The app_config values the form needs: the name's length, the plus-ones. */
 export type Limits = { name_max_length: number; plus_ones_max: number };
@@ -49,6 +59,10 @@ export interface GuestStore {
   claim(code: string, token: string, slotId: string): Promise<void>;
   unclaim(code: string, token: string, slotId: string): Promise<void>;
   limits(): Promise<Limits>;
+  preview(code: string): Promise<Preview>;
+  sendCode(code: string, token: string, email: string, address: string): Promise<SentCode>;
+  checkCode(code: string, token: string, email: string, emailCode: string, address: string): Promise<CheckedCode>;
+  accountCode(accountId: string, email: string, address: string): Promise<SentCode>;
 }
 
 const LIMIT_KEYS = { name_max_length: "guest_name_max_length", plus_ones_max: "plus_ones_max" } as const;
@@ -99,6 +113,34 @@ export class PostgrestGuestStore implements GuestStore {
     await this.rpc("guest_unclaim_slot", { code, guest_token: token, slot_id: slotId });
   }
 
+  async preview(code: string): Promise<Preview> {
+    return await this.rpc("guest_preview", { code }) as Preview;
+  }
+
+  async sendCode(code: string, token: string, email: string, address: string): Promise<SentCode> {
+    return await this.rpc("guest_send_code", { code, guest_token: token, email, address }) as SentCode;
+  }
+
+  async checkCode(
+    code: string,
+    token: string,
+    email: string,
+    emailCode: string,
+    address: string,
+  ): Promise<CheckedCode> {
+    return await this.rpc("guest_check_code", {
+      code,
+      guest_token: token,
+      email,
+      email_code: emailCode,
+      address,
+    }) as CheckedCode;
+  }
+
+  async accountCode(accountId: string, email: string, address: string): Promise<SentCode> {
+    return await this.rpc("account_send_code", { account_id: accountId, email, address }) as SentCode;
+  }
+
   async limits(): Promise<Limits> {
     const keys = Object.values(LIMIT_KEYS).join(",");
     const response = await this.fetcher(`${this.base}/app_config?select=key,value&key=in.(${keys})`, {
@@ -128,7 +170,7 @@ export class PostgrestGuestStore implements GuestStore {
     return text ? JSON.parse(text) : null;
   }
 
-  /** The SQLSTATE only: never the arguments, which hold the token and the address. */
+  /** The SQLSTATE only: never the arguments, which hold the token, the email and the address. */
   private async failure(fn: string, response: Response): Promise<StoreError> {
     let code: string | null = null;
     try {
