@@ -1,6 +1,6 @@
 # Chat piece 1 · Part A · The tools take a named piece
 
-Built Dec 13, 2026 on `claude/project-thread-o400gk`, pull request 84 into `dev`. From `docs/sprints/chat-1-plan.md`, Part A.
+Built Dec 13, 2026 on `chat-1/tools`, pull request 85 into `dev`. From `docs/sprints/chat-1-plan.md`, Part A.
 
 The close folds this note into `docs/sprints/chat-1.md`.
 
@@ -27,7 +27,7 @@ None.
 
 ## Decisions made along the way
 
-- **A1.** Built on `claude/project-thread-o400gk`, the branch this session was told to use, not `chat-1/tools`. Default, waiting on Caleb.
+- **A1.** First opened as pull request 84 from a session branch; moved to the plan's `chat-1/tools` the same night, and 84 was closed in favour of 85.
 - **A2.** The plan is committed by Part A, the first part to open a pull request, rather than by the schema part. The coordinator asked for this on Dec 13.
 - **A3.** The self-test uses a made-up piece (`demo-9`), so it never deletes the real `chat-1-plan.md` from its copy of the repo. Default.
 
