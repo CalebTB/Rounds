@@ -3,12 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'chat_message_menu.dart';
 
 /// One message's bubble (MvpChat): `body` text with `space-2` by `space-3`
 /// padding and `radius-lg` corners. A friend's is `surface` with an
 /// `outline` edge, yours `plum` with `on-plum` text. The last of a run
 /// ([tail]) has its lower corner on the sender's side at `radius-xs`.
+///
+/// A [lifted] bubble is the held message's copy in the hold menu
+/// (V2ChatHold, V2ChatHoldOwn): a friend's loses its edge, and either
+/// takes `shadow-float`.
 ///
 /// [ChatBubble.reported] is a message you reported, in its place:
 /// "You reported this message" with the flag, `callout` in `text-muted`
@@ -19,17 +22,20 @@ class ChatBubble extends StatelessWidget {
     required String this.body,
     required this.own,
     required this.tail,
+    this.lifted = false,
   }) : reported = false;
 
   const ChatBubble.reported({super.key, required this.tail})
     : body = null,
       own = false,
+      lifted = false,
       reported = true;
 
   final String? body;
   final bool own;
   final bool tail;
   final bool reported;
+  final bool lifted;
 
   @override
   Widget build(BuildContext context) {
@@ -43,20 +49,17 @@ class ChatBubble extends StatelessWidget {
       bottomRight: own ? corner : round,
     );
     final text = body;
-    // Its menu open, the bubble takes the boards' tint: `lavender` with
-    // `text` for yours, `fill` with no edge for a friend's (MvpChatMenuOwn,
-    // MvpChatMenu).
-    final tapped = !reported && ChatMessageMenu.isShownOf(context);
-    final edged = !own && !reported && !tapped;
+    final edged = !own && !reported && !lifted;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: reported
             ? c.fill
             : own
-            ? (tapped ? c.lavender : c.plum)
-            : (tapped ? c.fill : c.surface),
+            ? c.plum
+            : c.surface,
         borderRadius: shape,
         border: edged ? Border.all(color: c.outline) : null,
+        boxShadow: lifted ? context.shadows.shadowFloat : null,
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -71,7 +74,7 @@ class ChatBubble extends StatelessWidget {
                 // bubble ends as close to its words as a one-line one does.
                 textWidthBasis: TextWidthBasis.longestLine,
                 style: AppTextStyles.body.copyWith(
-                  color: own && !tapped ? c.onPlum : c.text,
+                  color: own ? c.onPlum : c.text,
                 ),
               ),
       ),

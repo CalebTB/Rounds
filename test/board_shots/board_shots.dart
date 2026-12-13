@@ -2,6 +2,7 @@
 // docs/built-boards.json lists the same boards; scripts/check_board_shots.py
 // checks the two agree, and that each board has its pictures.
 import 'board_shot.dart';
+import 'chat_1_reactions_shots.dart';
 import 'sprint_01_crew_shots.dart';
 import 'sprint_02_events_shots.dart';
 import 'sprint_02_home_shots.dart';
@@ -42,4 +43,5 @@ final List<BoardShot> boardShots = [
   ...sprint16TabsShots,
   ...sprint16CirclesShots,
   ...sprint16SantaShots,
+  ...chat1ReactionsShots,
 ];

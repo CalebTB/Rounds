@@ -22,7 +22,8 @@ import '../crew/crew_providers.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import 'chat_composer.dart';
-import 'chat_message_menu.dart';
+import 'chat_held_message.dart';
+import 'chat_message.dart';
 import 'chat_notice_row.dart';
 import 'chat_outbox_controller.dart';
 import 'chat_providers.dart';
@@ -245,12 +246,16 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
         final message = row.message;
         if (message == null) return bubble;
         final thread = ref.read(chatThreadProvider(_eventId).notifier);
-        return ChatMessageMenu(
+        return ChatHeldMessage(
+          eventId: _eventId,
           message: message,
           own: row.own,
-          senderName: senderOf(row.authorId).name,
+          tail: row.endsRun,
+          viewerId: viewerId,
+          senderOf: senderOf,
           onDeleted: () => unawaited(thread.refresh()),
           onReported: () => unawaited(thread.refresh()),
+          onReply: onReply,
           child: bubble,
         );
       },
@@ -259,6 +264,11 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
           ref.read(chatThreadProvider(_eventId).notifier).loadOlder(),
     );
   }
+
+  /// The hold menu's Reply on [message]. Replies come with chat piece 1's
+  /// Part E, which raises the reply bar from here; until then Reply only
+  /// closes the menu.
+  void onReply(ChatMessage message) {}
 
   /// Sends what was typed: it shows at once, and the thread goes back to
   /// the newest message to show it.

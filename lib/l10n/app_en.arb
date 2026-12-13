@@ -6881,7 +6881,7 @@
   },
   "chatMenuLabel": "Message actions",
   "@chatMenuLabel": {
-    "description": "Event chat: what a screen reader hears for the phone's own small menu over a tapped message (MvpChatMenu). Sprint 9."
+    "description": "Event chat: what a screen reader hears for the hold menu's actions under a held message (V2ChatHold, V2ChatHoldOwn). Sprint 9; Rounds' own menu from chat piece 1."
   },
   "chatCopy": "Copy",
   "@chatCopy": {
@@ -6898,6 +6898,146 @@
   "chatCopied": "Message copied",
   "@chatCopied": {
     "description": "Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9."
+  },
+  "chatReply": "Reply",
+  "@chatReply": {
+    "description": "Event chat: the hold menu's first action on a message, which starts a reply to it (V2ChatHold, V2ChatHoldOwn). Chat piece 1."
+  },
+  "chatReactLabel": "React",
+  "@chatReactLabel": {
+    "description": "Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1."
+  },
+  "chatReactionLike": "Like",
+  "@chatReactionLike": {
+    "description": "Event chat: the thumbs-up reaction's name, read for its button in the hold menu and its badge (V2ReactionPack). A double tap gives it. Chat piece 1."
+  },
+  "chatReactionLove": "Love",
+  "@chatReactionLove": {
+    "description": "Event chat: the heart reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionDislike": "Dislike",
+  "@chatReactionDislike": {
+    "description": "Event chat: the thumbs-down reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionHaha": "Ha ha",
+  "@chatReactionHaha": {
+    "description": "Event chat: the laughing reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionWow": "Wow",
+  "@chatReactionWow": {
+    "description": "Event chat: the amazed reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionQuestion": "Question",
+  "@chatReactionQuestion": {
+    "description": "Event chat: the question reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactOffline": "You’re offline. Reactions come back when you are.",
+  "@chatReactOffline": {
+    "description": "Event chat: under the hold menu's dimmed reaction row while offline (V2ChatHold, Offline). Chat piece 1."
+  },
+  "chatReactFailed": "Couldn’t save your reaction. Check your connection and try again.",
+  "@chatReactFailed": {
+    "description": "Event chat: the problem toast when a reaction, or taking one back, didn't reach the server; the message is back as it was. No board draws it. Chat piece 1."
+  },
+  "chatReactionCount": "{count}",
+  "@chatReactionCount": {
+    "description": "Event chat: the count on a reaction's badge, shown from 2 (V2ChatReactions: 2, 3). Past 9 it reads chatReactionCountMore. Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatReactionCountMore": "{max}+",
+  "@chatReactionCountMore": {
+    "description": "Event chat: a reaction's badge past 9 (chat piece 1's plan, Builds 4: 9+). Chat piece 1.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "9"
+      }
+    }
+  },
+  "chatReactionBadgeLabel": "{reaction}, {count}",
+  "@chatReactionBadgeLabel": {
+    "description": "Event chat: what a screen reader hears for a reaction's badge under a message, and its filter in Who reacted (V2ChatReactions: Love, 2). reaction is one of chatReactionLike to chatReactionQuestion. Chat piece 1.",
+    "placeholders": {
+      "reaction": {
+        "type": "String",
+        "example": "Love"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "chatReactionBadgeLabelYours": "{reaction}, {count}, including you",
+  "@chatReactionBadgeLabelYours": {
+    "description": "Event chat: the same for the badge of the reaction you gave, which is tinted (V2ChatReactions: Like, 3, including you). Chat piece 1.",
+    "placeholders": {
+      "reaction": {
+        "type": "String",
+        "example": "Like"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatWhoReactedTitle": "Reactions",
+  "@chatWhoReactedTitle": {
+    "description": "Event chat: the title of the Who reacted sheet (V2ChatWhoReacted). Chat piece 1."
+  },
+  "chatWhoReactedOn": "On {name}’s “{message}”",
+  "@chatWhoReactedOn": {
+    "description": "Event chat: under Who reacted's title, the friend's message it is about: their first name and the message's first line (V2ChatWhoReacted). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "anyone doing green beans?"
+      }
+    }
+  },
+  "chatWhoReactedOnYours": "On your “{message}”",
+  "@chatWhoReactedOnYours": {
+    "description": "Event chat: the same, for your own message. No board draws it. Chat piece 1.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "I can. Pick you up at 4:30."
+      }
+    }
+  },
+  "chatWhoReactedAll": "All {count}",
+  "@chatWhoReactedAll": {
+    "description": "Event chat: Who reacted's first filter, everyone who reacted (V2ChatWhoReacted: All 4). Shown when more than one reaction was given. Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "chatWhoReactedAllLabel": "All, {count}",
+  "@chatWhoReactedAllLabel": {
+    "description": "Event chat: what a screen reader hears for that filter (V2ChatWhoReacted). Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "chatWhoReactedTakeBack": "Tap to take back",
+  "@chatWhoReactedTakeBack": {
+    "description": "Event chat: under You in Who reacted; tapping the row takes your reaction back (V2ChatWhoReacted). Chat piece 1."
   },
   "chatDeleteTitle": "Delete this message?",
   "@chatDeleteTitle": {

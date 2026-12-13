@@ -835,6 +835,26 @@
       "canvas": "Rounds · You and notifications"
     },
     {
+      "board": "V2ChatHold",
+      "dark": "DarkV2ChatHold",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatHoldOwn",
+      "dark": "DarkV2ChatHoldOwn",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReactions",
+      "dark": "DarkV2ChatReactions",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatWhoReacted",
+      "dark": "DarkV2ChatWhoReacted",
+      "sprint": "chat-1"
+    },
+    {
       "board": "V2Circle",
       "dark": "DarkV2Circle",
       "sprint": "16.5",

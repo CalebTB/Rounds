@@ -6170,7 +6170,7 @@ abstract class AppLocalizations {
   /// **'Messages send later'**
   String get chatOfflineDetail;
 
-  /// Event chat: what a screen reader hears for the phone's own small menu over a tapped message (MvpChatMenu). Sprint 9.
+  /// Event chat: what a screen reader hears for the hold menu's actions under a held message (V2ChatHold, V2ChatHoldOwn). Sprint 9; Rounds' own menu from chat piece 1.
   ///
   /// In en, this message translates to:
   /// **'Message actions'**
@@ -6199,6 +6199,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Message copied'**
   String get chatCopied;
+
+  /// Event chat: the hold menu's first action on a message, which starts a reply to it (V2ChatHold, V2ChatHoldOwn). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get chatReply;
+
+  /// Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get chatReactLabel;
+
+  /// Event chat: the thumbs-up reaction's name, read for its button in the hold menu and its badge (V2ReactionPack). A double tap gives it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get chatReactionLike;
+
+  /// Event chat: the heart reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get chatReactionLove;
+
+  /// Event chat: the thumbs-down reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dislike'**
+  String get chatReactionDislike;
+
+  /// Event chat: the laughing reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ha ha'**
+  String get chatReactionHaha;
+
+  /// Event chat: the amazed reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wow'**
+  String get chatReactionWow;
+
+  /// Event chat: the question reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get chatReactionQuestion;
+
+  /// Event chat: under the hold menu's dimmed reaction row while offline (V2ChatHold, Offline). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline. Reactions come back when you are.'**
+  String get chatReactOffline;
+
+  /// Event chat: the problem toast when a reaction, or taking one back, didn't reach the server; the message is back as it was. No board draws it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your reaction. Check your connection and try again.'**
+  String get chatReactFailed;
+
+  /// Event chat: the count on a reaction's badge, shown from 2 (V2ChatReactions: 2, 3). Past 9 it reads chatReactionCountMore. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String chatReactionCount(int count);
+
+  /// Event chat: a reaction's badge past 9 (chat piece 1's plan, Builds 4: 9+). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{max}+'**
+  String chatReactionCountMore(int max);
+
+  /// Event chat: what a screen reader hears for a reaction's badge under a message, and its filter in Who reacted (V2ChatReactions: Love, 2). reaction is one of chatReactionLike to chatReactionQuestion. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{reaction}, {count}'**
+  String chatReactionBadgeLabel(String reaction, int count);
+
+  /// Event chat: the same for the badge of the reaction you gave, which is tinted (V2ChatReactions: Like, 3, including you). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{reaction}, {count}, including you'**
+  String chatReactionBadgeLabelYours(String reaction, int count);
+
+  /// Event chat: the title of the Who reacted sheet (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get chatWhoReactedTitle;
+
+  /// Event chat: under Who reacted's title, the friend's message it is about: their first name and the message's first line (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'On {name}’s “{message}”'**
+  String chatWhoReactedOn(String name, String message);
+
+  /// Event chat: the same, for your own message. No board draws it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'On your “{message}”'**
+  String chatWhoReactedOnYours(String message);
+
+  /// Event chat: Who reacted's first filter, everyone who reacted (V2ChatWhoReacted: All 4). Shown when more than one reaction was given. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String chatWhoReactedAll(int count);
+
+  /// Event chat: what a screen reader hears for that filter (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'All, {count}'**
+  String chatWhoReactedAllLabel(int count);
+
+  /// Event chat: under You in Who reacted; tapping the row takes your reaction back (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to take back'**
+  String get chatWhoReactedTakeBack;
 
   /// Event chat: the Delete confirmation sheet's title (MvpChatDelete). Sprint 9.
   ///

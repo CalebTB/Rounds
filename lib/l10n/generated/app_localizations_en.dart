@@ -4429,6 +4429,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatCopied => 'Message copied';
 
   @override
+  String get chatReply => 'Reply';
+
+  @override
+  String get chatReactLabel => 'React';
+
+  @override
+  String get chatReactionLike => 'Like';
+
+  @override
+  String get chatReactionLove => 'Love';
+
+  @override
+  String get chatReactionDislike => 'Dislike';
+
+  @override
+  String get chatReactionHaha => 'Ha ha';
+
+  @override
+  String get chatReactionWow => 'Wow';
+
+  @override
+  String get chatReactionQuestion => 'Question';
+
+  @override
+  String get chatReactOffline =>
+      'You’re offline. Reactions come back when you are.';
+
+  @override
+  String get chatReactFailed =>
+      'Couldn’t save your reaction. Check your connection and try again.';
+
+  @override
+  String chatReactionCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String chatReactionCountMore(int max) {
+    return '$max+';
+  }
+
+  @override
+  String chatReactionBadgeLabel(String reaction, int count) {
+    return '$reaction, $count';
+  }
+
+  @override
+  String chatReactionBadgeLabelYours(String reaction, int count) {
+    return '$reaction, $count, including you';
+  }
+
+  @override
+  String get chatWhoReactedTitle => 'Reactions';
+
+  @override
+  String chatWhoReactedOn(String name, String message) {
+    return 'On $name’s “$message”';
+  }
+
+  @override
+  String chatWhoReactedOnYours(String message) {
+    return 'On your “$message”';
+  }
+
+  @override
+  String chatWhoReactedAll(int count) {
+    return 'All $count';
+  }
+
+  @override
+  String chatWhoReactedAllLabel(int count) {
+    return 'All, $count';
+  }
+
+  @override
+  String get chatWhoReactedTakeBack => 'Tap to take back';
+
+  @override
   String get chatDeleteTitle => 'Delete this message?';
 
   @override

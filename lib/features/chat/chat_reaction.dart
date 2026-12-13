@@ -66,6 +66,12 @@ class ChatReactions {
     return Map.unmodifiable(counts);
   }
 
+  /// The reactions given, each once, in the order each was first given:
+  /// the badges' order under a message and Who reacted's (V2ChatReactions,
+  /// Motion 39: a new one goes on the end).
+  List<ChatReaction> get givenOrder =>
+      List.unmodifiable({for (final reaction in _byPerson.values) reaction});
+
   /// How many gave [reaction].
   int countOf(ChatReaction reaction) =>
       _byPerson.values.where((given) => given == reaction).length;
