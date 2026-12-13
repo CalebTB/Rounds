@@ -96,6 +96,8 @@ Updated Dec 6, 2026 to match what was built. Three tables were added to slow dow
 
 Updated Dec 13, 2026 for Chat piece 1 (`docs/sprints/chat-1-plan.md`): `message_reactions` is new, and `event_messages` gains `reply_to_id?` and, in `data`, `reply_to` (kept after the original is deleted) and `mentions`.
 
+Updated Dec 13, 2026 for Chat piece 2 (`docs/sprints/chat-2-plan.md`): the crew chat's tables (`group_messages`, `group_message_reactions`, `group_chat_state`), the headcount's (`headcounts`, `headcount_answers`) and the chat poll's (`chat_polls`, `chat_poll_choices`, `chat_poll_votes`) are new, and `device_tokens` gains `app_version?`.
+
 | Table | Key columns | Notes |
 | --- | --- | --- |
 | `profiles` | `id` (= auth user), `display_name`, `birth_month`, `birth_day`, `birth_year?`, `birthday_reminders`, `venmo?`, `cashapp?`, `zelle?`, `avatar_url?`, `ics_token`, `ics_birthdays`, `inbox_seen_at?`, `deleted_at?` | One row per auth user. A birthday is a month and a day with no time zone; each phone counts down to it on its own calendar. `ics_token` is the private calendar link and can be replaced. `inbox_seen_at` splits the bell's list into New and Earlier. Deleting the account scrubs the row down to the first name and `deleted_at`, so old balances still read. |
@@ -117,13 +119,21 @@ Updated Dec 13, 2026 for Chat piece 1 (`docs/sprints/chat-1-plan.md`): `message_
 | `event_messages` | `id`, `event_id`, `user_id?`, `kind` (text / system), `body`, `client_id`, `reply_to_id?`, `created_at` | System lines have no user. `client_id` comes from the phone, so a retried send can't post twice. Cron deletes messages 7 days after `ends_at`; cancelling the event deletes them at once. |
 | `event_chat_state` | `event_id`, `user_id`, `muted`, `last_read_at?` | One row per person per chat: the mute bell, and where the "New" line starts. |
 | `message_reactions` | `message_id`, `event_id`, `user_id`, `reaction` (like / love / dislike / haha / wow / question), `created_at` | One reaction per person per text message (Chat piece 1). Read by whoever can read the message, less people they blocked. Written only by server functions; goes with its message. |
+| `group_messages` | `id`, `group_id`, `user_id?`, `kind` (text / system / headcount / poll / event), `body`, `client_id`, `reply_to_id?`, `data`, `created_at` | The crew chat (Chat piece 2): one per group, read by its active members less people they blocked. Written only by server functions. A message is cleared `crew_chat_keep_days` (365) after it was sent; deleting the group takes them all. |
+| `group_message_reactions` | `message_id`, `group_id`, `user_id`, `reaction`, `created_at` | As `message_reactions`, for crew messages. |
+| `group_chat_state` | `group_id`, `user_id`, `muted`, `last_read_at?` | One row per person per crew chat: its bell, and where the "New" line starts. |
+| `headcounts` | `id`, `message_id`, `group_id`, `asker_id`, `question`, `day?`, `closed_at?`, `event_id?` | "Ask who's free" in a crew chat. Goes with its message; the event it became stays. |
+| `headcount_answers` | `headcount_id`, `user_id`, `answer` (in / maybe / out), `updated_at` | One per person per headcount. |
+| `chat_polls` | `id`, `event_message_id?`, `group_message_id?`, `asker_id`, `question`, `many`, `closed_at?` | A poll in an event chat or a crew chat (exactly one of the two messages). Not Find a date's date poll. Goes with its message. |
+| `chat_poll_choices` | `id`, `poll_id`, `position`, `label` | 2 to 6 per poll, in order. |
+| `chat_poll_votes` | `choice_id`, `poll_id`, `user_id`, `created_at` | One row per person per choice picked; one per poll when it isn't `many`. |
 | `expenses` | `id`, `event_id`, `payer_id`, `amount_cents`, `note`, `created_at` | Integer cents, never float. Whoever adds it is the payer. The payer can change or delete it until someone pays a share. |
 | `expense_shares` | `expense_id`, `user_id`, `amount_cents`, `paid_at?`, `marked_by?` | One row per person who is in, the payer included; the payer's row is born paid and carries any leftover cent. Balances = unpaid rows grouped by the other person. Nothing is netted. |
 | `nudges` | `id`, `from_user`, `to_user`, `kind` (balance / rsvp / poll), `event_id?`, `sent_at` | Once every 24 hours at most for the same pair, kind and event; the server refuses a second. |
 | `reminders` | `id`, `event_id`, `user_id`, `send_at`, `kind`, `sent_at?` | Scheduler scans `send_at <= now() AND sent_at IS NULL`. Rebuilt when the event's time or the person's lead times change. |
 | `notifications` | `id`, `user_id`, `kind`, `event_id?`, `actor_id?`, `data`, `created_at`, `pushed_at?` | The list behind the bell. Every push writes its row here first, so the list fills even with pushes off. Rows hold exact moments, not written-out times; the phone formats them in its own zone. |
 | `notification_prefs` | `user_id`, `event_reminders`, `rsvp_nudges`, `chat_messages`, `balance_reminders`, `lead_times[]` | All on by default. Lead times: 1 week, 1 day, 2 hours. |
-| `device_tokens` | `user_id`, `token`, `platform`, `time_zone`, `updated_at` | FCM tokens for push. `time_zone` is that phone's current zone, refreshed whenever the app opens, so a time written in a push matches the phone it lands on. |
+| `device_tokens` | `user_id`, `token`, `platform`, `time_zone`, `app_version?`, `updated_at` | FCM tokens for push. `time_zone` is that phone's current zone, refreshed whenever the app opens, so a time written in a push matches the phone it lands on. |
 | `slots` | `id`, `event_id`, `label`, `added_by`, `claimed_by?`, `claimed_by_guest?`, `claimed_at?` | The bring list. Anyone in the group adds. One claim per person per event. The adder can remove an unclaimed item; the host can remove any. Cancelling the event deletes the list. A guest on the web can claim one thing (Sprint 17); a thing is held by one person or one guest. |
 | `secret_santa` | `event_id`, `budget_cents`, `drawn_at?` | One row per event that has it switched on. |
 | `ss_participants` | `event_id`, `user_id`, `joined`, `answered_at` | "I'm in" or "Not this year", separate from the RSVP. Locked at the draw. |
