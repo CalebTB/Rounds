@@ -8,6 +8,7 @@ import '../circles/circles_providers.dart';
 import '../crew/crew_providers.dart';
 import '../events/events_providers.dart';
 import '../events/rsvp_response.dart';
+import 'chat_room.dart';
 
 /// Someone in an event's chat, as the @ list shows them (V2ChatMention):
 /// their name, their face's colour, and their answer to the event.
@@ -49,42 +50,52 @@ class ChatPerson {
 /// as the person's circles have them, or, while those aren't read or the
 /// circle is gone from them, everyone who answered, who are sure to be
 /// among its people.
+///
+/// Keyed by the chat's room. A crew chat offers no one yet: Part C of Chat
+/// piece 2 fills its branch, from the group's active members.
 final chatPeopleProvider = Provider.autoDispose
-    .family<List<ChatPerson>, String>((ref, eventId) {
-      final viewerId = ref.watch(currentPersonProvider)?.id;
-      final detail = ref.watch(eventDetailProvider(eventId)).value;
-      final groupId =
-          detail?.event.groupId ?? ref.watch(currentGroupIdProvider);
-      if (detail == null || groupId == null) return const [];
-      final crew = ref.watch(crewGroupProvider(groupId)).value;
-      if (crew == null) return const [];
-      Set<String>? only;
-      final circleId = detail.event.circleId;
-      if (circleId != null) {
-        final circles = ref.watch(groupCirclesProvider(groupId)).value;
-        only = {...detail.answers.keys};
-        for (final circle in circles ?? const []) {
-          if (circle.id == circleId) only = {...circle.memberIds};
-        }
-      }
-      final people = [
-        for (final member in crew.members)
-          if (member.id != viewerId && (only?.contains(member.id) ?? true))
-            ChatPerson(
-              id: member.id,
-              name: member.firstName,
-              color: AvatarColor.forPerson(member.id),
-              answer: detail.answerOf(member.id),
-            ),
-      ];
-      int rank(RsvpResponse? answer) => switch (answer) {
-        RsvpResponse.going => 0,
-        RsvpResponse.maybe => 1,
-        null => 2,
-        RsvpResponse.no => 3,
-      };
-      return [
-        for (var r = 0; r <= 3; r++)
-          ...people.where((person) => rank(person.answer) == r),
-      ];
-    });
+    .family<List<ChatPerson>, ChatRoom>(
+      (ref, room) => switch (room) {
+        EventChatRoom(:final eventId) => _eventPeople(ref, eventId),
+        GroupChatRoom() => const [],
+      },
+    );
+
+/// The people in the event's chat, as [chatPeopleProvider] offers them.
+List<ChatPerson> _eventPeople(Ref ref, String eventId) {
+  final viewerId = ref.watch(currentPersonProvider)?.id;
+  final detail = ref.watch(eventDetailProvider(eventId)).value;
+  final groupId = detail?.event.groupId ?? ref.watch(currentGroupIdProvider);
+  if (detail == null || groupId == null) return const [];
+  final crew = ref.watch(crewGroupProvider(groupId)).value;
+  if (crew == null) return const [];
+  Set<String>? only;
+  final circleId = detail.event.circleId;
+  if (circleId != null) {
+    final circles = ref.watch(groupCirclesProvider(groupId)).value;
+    only = {...detail.answers.keys};
+    for (final circle in circles ?? const []) {
+      if (circle.id == circleId) only = {...circle.memberIds};
+    }
+  }
+  final people = [
+    for (final member in crew.members)
+      if (member.id != viewerId && (only?.contains(member.id) ?? true))
+        ChatPerson(
+          id: member.id,
+          name: member.firstName,
+          color: AvatarColor.forPerson(member.id),
+          answer: detail.answerOf(member.id),
+        ),
+  ];
+  int rank(RsvpResponse? answer) => switch (answer) {
+    RsvpResponse.going => 0,
+    RsvpResponse.maybe => 1,
+    null => 2,
+    RsvpResponse.no => 3,
+  };
+  return [
+    for (var r = 0; r <= 3; r++)
+      ...people.where((person) => rank(person.answer) == r),
+  ];
+}

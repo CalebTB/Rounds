@@ -25,10 +25,13 @@ ProviderContainer containerOf(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(ChatScreen)));
 
 ChatThreadController controllerOf(WidgetTester tester, String eventId) =>
-    containerOf(tester).read(chatThreadProvider(eventId).notifier);
+    containerOf(
+      tester,
+    ).read(chatThreadProvider(ChatRoom.event(eventId)).notifier);
 
-List<ChatMessage> shownIn(WidgetTester tester, String eventId) =>
-    containerOf(tester).read(chatThreadProvider(eventId)).thread!.messages;
+List<ChatMessage> shownIn(WidgetTester tester, String eventId) => containerOf(
+  tester,
+).read(chatThreadProvider(ChatRoom.event(eventId))).thread!.messages;
 
 ChatMessage shown(WidgetTester tester, String eventId, String messageId) =>
     shownIn(tester, eventId).singleWhere((message) => message.id == messageId);
@@ -95,7 +98,9 @@ void main() {
     world.say(id, jordan, 'Bringing pie', central(11, 28, 11));
     final away = world.say(elsewhere, riley, 'Hi', central(11, 28, 11));
     await world.open(tester, id);
-    final before = containerOf(tester).read(chatThreadProvider(id)).thread;
+    final before = containerOf(
+      tester,
+    ).read(chatThreadProvider(ChatRoom.event(id))).thread;
 
     world.chat
       ..announceReaction(
@@ -110,7 +115,7 @@ void main() {
       );
     await tester.pumpAndSettle();
     expect(
-      containerOf(tester).read(chatThreadProvider(id)).thread,
+      containerOf(tester).read(chatThreadProvider(ChatRoom.event(id))).thread,
       same(before),
     );
   });

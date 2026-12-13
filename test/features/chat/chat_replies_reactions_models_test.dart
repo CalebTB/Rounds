@@ -258,7 +258,7 @@ void main() {
     test('keeps a reply and its mentions through the stored form', () {
       final entry = ChatOutboxEntry(
         clientId: 'c1',
-        eventId: 'e1',
+        room: ChatRoom.event('e1'),
         authorId: 'p1',
         body: 'On it @Sam',
         createdAt: createdAt,

@@ -2,9 +2,11 @@ import 'package:flutter/foundation.dart';
 
 import 'chat_line.dart';
 import 'chat_reaction.dart';
+import 'chat_room.dart';
 
 export 'chat_line.dart';
 export 'chat_reaction.dart';
+export 'chat_room.dart';
 
 /// What a chat message is: a person's text, or a grey system line for a
 /// plan change. The same names as `event_messages.kind`, and [unknown] for
@@ -45,7 +47,7 @@ enum ChatMessageKind {
 class ChatMessage {
   const ChatMessage({
     required this.id,
-    required this.eventId,
+    required this.room,
     required this.kind,
     required this.body,
     required this.sentAt,
@@ -59,7 +61,9 @@ class ChatMessage {
   });
 
   final String id;
-  final String eventId;
+
+  /// The chat it was sent in: an event's, or a group's crew chat.
+  final ChatRoom room;
 
   /// Who sent it; null for a system line.
   final String? authorId;
@@ -120,7 +124,7 @@ class ChatMessage {
   /// The same message with [reactions].
   ChatMessage withReactions(ChatReactions reactions) => ChatMessage(
     id: id,
-    eventId: eventId,
+    room: room,
     kind: kind,
     body: body,
     sentAt: sentAt,
@@ -136,19 +140,20 @@ class ChatMessage {
   /// Reads one `event_messages` row, as PostgREST returns it, or as
   /// `send_message` returns it: `id`, `event_id`, `user_id`, `kind`,
   /// `body`, `client_id`, `reply_to_id`, `data` and `created_at`; and the
-  /// phone's copy ([toRow]), which adds `reactions`. A kind it doesn't
+  /// phone's copy ([toRow]), which adds `reactions`. A crew chat's row
+  /// names its `group_id` in place of `event_id` ([ChatRoom.fromRow]). A kind it doesn't
   /// know reads as [ChatMessageKind.unknown], and a reply, mention or
   /// reaction it can't read is left out.
   ///
   /// Throws a [FormatException] or a [TypeError] for a row without its
-  /// id, event or moment.
+  /// id, room or moment.
   factory ChatMessage.fromRow(Map<String, dynamic> row) {
     final kind = ChatMessageKind.fromWire(row['kind']);
     final data = row['data'];
     final text = kind == ChatMessageKind.text && data is Map<String, dynamic>;
     return ChatMessage(
       id: row['id'] as String,
-      eventId: row['event_id'] as String,
+      room: ChatRoom.fromRow(row),
       authorId: row['user_id'] as String?,
       kind: kind,
       body: row['body'] as String? ?? '',
@@ -168,7 +173,7 @@ class ChatMessage {
   /// same: left out.
   Map<String, Object?> toRow() => {
     'id': id,
-    'event_id': eventId,
+    ...room.toRow(),
     'user_id': authorId,
     'kind': kind.wireName,
     'body': body,
@@ -201,7 +206,7 @@ class ChatMessage {
   bool operator ==(Object other) =>
       other is ChatMessage &&
       other.id == id &&
-      other.eventId == eventId &&
+      other.room == room &&
       other.authorId == authorId &&
       other.kind == kind &&
       other.body == body &&
@@ -216,7 +221,7 @@ class ChatMessage {
   @override
   int get hashCode => Object.hash(
     id,
-    eventId,
+    room,
     authorId,
     kind,
     body,

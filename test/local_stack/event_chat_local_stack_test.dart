@@ -199,7 +199,7 @@ void main() {
 
   test('line 1: Sam sends, Jordan\'s changes stream fires within 2 seconds '
       'of the send, and messages shows it', () async {
-    final heard = Heard(jordans.changes(chatEventId));
+    final heard = Heard(jordans.changes(ChatRoom.event(chatEventId)));
     addTearDown(heard.close);
     // It fires once as it joins.
     await heard.next(joinsWithin);
@@ -208,7 +208,7 @@ void main() {
     final arrives = heard.next(aCoupleOfSeconds + const Duration(seconds: 10));
     final clock = Stopwatch()..start();
     final sent = await sams.send(
-      eventId: chatEventId,
+      room: ChatRoom.event(chatEventId),
       clientId: randomUuid(Random(1)),
       body: '  Bringing the cards  ',
     );
@@ -221,7 +221,7 @@ void main() {
       reason: 'the stream fires within a couple of seconds of the send',
     );
 
-    final read = await jordans.messages(chatEventId);
+    final read = await jordans.messages(ChatRoom.event(chatEventId));
     final shown = read.singleWhere((m) => m.id == sent.id);
     expect(shown.body, 'Bringing the cards', reason: 'trimmed by the server');
     expect(shown.authorId, sam.id);
@@ -230,36 +230,36 @@ void main() {
 
   test('line 2: a send retried with the same clientId posts once', () async {
     final clientId = randomUuid(Random(2));
-    final before = (await jordans.messages(chatEventId)).length;
+    final before = (await jordans.messages(ChatRoom.event(chatEventId))).length;
 
     final first = await jordans.send(
-      eventId: chatEventId,
+      room: ChatRoom.event(chatEventId),
       clientId: clientId,
       body: 'On my way',
     );
     // The answer was lost on its way back, so the phone sends again, and
     // again after reopening.
     final again = await jordans.send(
-      eventId: chatEventId,
+      room: ChatRoom.event(chatEventId),
       clientId: clientId,
       body: 'On my way',
     );
     final onceMore = await jordans.send(
-      eventId: chatEventId,
+      room: ChatRoom.event(chatEventId),
       clientId: clientId,
       body: 'On my way',
     );
     expect(again.id, first.id);
     expect(onceMore.id, first.id);
 
-    final read = await sams.messages(chatEventId);
+    final read = await sams.messages(ChatRoom.event(chatEventId));
     expect(read.length, before + 1);
     expect(read.where((m) => m.clientId == clientId), hasLength(1));
 
     // The same id can't be used in another event.
     await expectLater(
       jordans.send(
-        eventId: cancelEventId,
+        room: ChatRoom.event(cancelEventId),
         clientId: clientId,
         body: 'On my way',
       ),
@@ -270,7 +270,7 @@ void main() {
   test('line 3: a report hides for its reporter only; a block hides for '
       'its blocker only', () async {
     final theirs = await jordans.send(
-      eventId: chatEventId,
+      room: ChatRoom.event(chatEventId),
       clientId: randomUuid(Random(3)),
       body: 'A message to report',
     );
@@ -278,10 +278,10 @@ void main() {
     // Only the message's sender can't report it; Sam can, and only he reads it
     // as reported.
     await expectLater(
-      jordans.report(theirs.id),
+      jordans.report(theirs.room, theirs.id),
       failsWith(ChatFailureKind.notReportable),
     );
-    await sams.report(theirs.id);
+    await sams.report(theirs.room, theirs.id);
     expect(await sams.reportedMessageIds(), contains(theirs.id));
     expect(await jordans.reportedMessageIds(), isNot(contains(theirs.id)));
     expect(await taylors.reportedMessageIds(), isNot(contains(theirs.id)));
@@ -290,7 +290,7 @@ void main() {
     // the screen is what puts "You reported this message" in its place.
     for (final reader in [sams, jordans, taylors]) {
       expect(
-        (await reader.messages(chatEventId)).map((m) => m.id),
+        (await reader.messages(ChatRoom.event(chatEventId))).map((m) => m.id),
         contains(theirs.id),
       );
     }
@@ -301,20 +301,22 @@ void main() {
       () => blocks.unblock(blockerId: taylor.id, personId: jordan.id),
     );
     await blocks.block(blockerId: taylor.id, personId: jordan.id);
-    final taylorsThread = await taylors.messages(chatEventId);
+    final taylorsThread = await taylors.messages(ChatRoom.event(chatEventId));
     expect(taylorsThread.where((m) => m.authorId == jordan.id), isEmpty);
     expect(taylorsThread.where((m) => m.authorId == sam.id), isNotEmpty);
     for (final reader in [sams, jordans]) {
       expect(
         (await reader.messages(
-          chatEventId,
+          ChatRoom.event(chatEventId),
         )).where((m) => m.authorId == jordan.id),
         isNotEmpty,
       );
     }
     // Jordan can't tell: his own messages and Sam's are all he reads.
     expect(
-      (await jordans.messages(chatEventId)).map((m) => m.authorId).toSet(),
+      (await jordans.messages(
+        ChatRoom.event(chatEventId),
+      )).map((m) => m.authorId).toSet(),
       containsAll([sam.id, jordan.id]),
     );
   });
@@ -324,25 +326,30 @@ void main() {
       'clear', () async {
     for (var n = 0; n < 3; n++) {
       await (n.isEven ? sams : jordans).send(
-        eventId: cancelEventId,
+        room: ChatRoom.event(cancelEventId),
         clientId: randomUuid(Random(40 + n)),
         body: 'Message $n',
       );
     }
     expect(
-      (await taylors.messages(cancelEventId)).where((m) => !m.isSystem),
+      (await taylors.messages(
+        ChatRoom.event(cancelEventId),
+      )).where((m) => !m.isSystem),
       hasLength(3),
     );
 
     await asSam.events.cancel(cancelEventId);
-    final after = await taylors.messages(cancelEventId);
+    final after = await taylors.messages(ChatRoom.event(cancelEventId));
     expect(after.where((m) => !m.isSystem), isEmpty);
     expect(after.single.isSystem, isTrue);
-    expect((await jordans.messages(cancelEventId)).single.isSystem, isTrue);
+    expect(
+      (await jordans.messages(ChatRoom.event(cancelEventId))).single.isSystem,
+      isTrue,
+    );
 
     await expectLater(
       jordans.send(
-        eventId: cancelEventId,
+        room: ChatRoom.event(cancelEventId),
         clientId: randomUuid(Random(50)),
         body: 'Still there?',
       ),
@@ -366,21 +373,41 @@ void main() {
   test(
     'line 5: the bell\'s mute saves for the person who pressed it only',
     () async {
-      expect((await jordans.summary(chatEventId)).muted, isFalse);
-      expect(await jordans.setMuted(chatEventId, muted: true), isTrue);
-      addTearDown(() => jordans.setMuted(chatEventId, muted: false));
-      expect((await jordans.summary(chatEventId)).muted, isTrue);
-      expect((await sams.summary(chatEventId)).muted, isFalse);
-      expect((await taylors.summary(chatEventId)).muted, isFalse);
-      expect(await jordans.setMuted(chatEventId, muted: false), isFalse);
-      expect((await jordans.summary(chatEventId)).muted, isFalse);
+      expect(
+        (await jordans.summary(ChatRoom.event(chatEventId))).muted,
+        isFalse,
+      );
+      expect(
+        await jordans.setMuted(ChatRoom.event(chatEventId), muted: true),
+        isTrue,
+      );
+      addTearDown(
+        () => jordans.setMuted(ChatRoom.event(chatEventId), muted: false),
+      );
+      expect(
+        (await jordans.summary(ChatRoom.event(chatEventId))).muted,
+        isTrue,
+      );
+      expect((await sams.summary(ChatRoom.event(chatEventId))).muted, isFalse);
+      expect(
+        (await taylors.summary(ChatRoom.event(chatEventId))).muted,
+        isFalse,
+      );
+      expect(
+        await jordans.setMuted(ChatRoom.event(chatEventId), muted: false),
+        isFalse,
+      );
+      expect(
+        (await jordans.summary(ChatRoom.event(chatEventId))).muted,
+        isFalse,
+      );
     },
   );
 
   test('line 6: someone in no group reads nothing, posts nothing, hears '
       'nothing, and a signed-out caller is refused', () async {
-    final heardByMember = Heard(jordans.changes(chatEventId));
-    final heardByOutsider = Heard(alexs.changes(chatEventId));
+    final heardByMember = Heard(jordans.changes(ChatRoom.event(chatEventId)));
+    final heardByOutsider = Heard(alexs.changes(ChatRoom.event(chatEventId)));
     addTearDown(heardByMember.close);
     addTearDown(heardByOutsider.close);
     await Future.wait([
@@ -392,7 +419,7 @@ void main() {
 
     final memberHeard = heardByMember.next(joinsWithin);
     final posted = await sams.send(
-      eventId: chatEventId,
+      room: ChatRoom.event(chatEventId),
       clientId: randomUuid(Random(6)),
       body: 'Only for the group',
     );
@@ -401,36 +428,36 @@ void main() {
     expect(heardByOutsider.count, joined, reason: 'Alex hears no message');
 
     // Reads: no message at all, however it is asked for.
-    expect(await alexs.messages(chatEventId), isEmpty);
+    expect(await alexs.messages(ChatRoom.event(chatEventId)), isEmpty);
     expect(await asAlex.client.from('event_messages').select('id'), isEmpty);
     expect(await asAlex.client.from('event_chat_state').select(), isEmpty);
     await expectLater(
-      alexs.summary(chatEventId),
+      alexs.summary(ChatRoom.event(chatEventId)),
       failsWith(ChatFailureKind.notFound),
     );
     // Writes: refused as if the event did not exist.
     await expectLater(
       alexs.send(
-        eventId: chatEventId,
+        room: ChatRoom.event(chatEventId),
         clientId: randomUuid(Random(7)),
         body: 'Let me in',
       ),
       failsWith(ChatFailureKind.notFound),
     );
     await expectLater(
-      alexs.setMuted(chatEventId, muted: true),
+      alexs.setMuted(ChatRoom.event(chatEventId), muted: true),
       failsWith(ChatFailureKind.notFound),
     );
     await expectLater(
-      alexs.markRead(chatEventId),
+      alexs.markRead(ChatRoom.event(chatEventId)),
       failsWith(ChatFailureKind.notFound),
     );
     await expectLater(
-      alexs.delete(posted.id),
+      alexs.delete(posted.room, posted.id),
       failsWith(ChatFailureKind.notFound),
     );
     await expectLater(
-      alexs.report(posted.id),
+      alexs.report(posted.room, posted.id),
       failsWith(ChatFailureKind.notFound),
     );
     // Not by writing the table, either.
@@ -446,7 +473,9 @@ void main() {
     // And Alex never became a member by trying.
     expect(await asAlex.crew.myGroupId(alex.id), isNull);
     expect(
-      (await sams.messages(chatEventId)).where((m) => m.authorId == alex.id),
+      (await sams.messages(
+        ChatRoom.event(chatEventId),
+      )).where((m) => m.authorId == alex.id),
       isEmpty,
     );
 
@@ -454,12 +483,12 @@ void main() {
     final signedOut = stack.signedOut();
     final nobody = SupabaseChatRepository(signedOut);
     await expectLater(
-      nobody.messages(chatEventId),
+      nobody.messages(ChatRoom.event(chatEventId)),
       failsWith(ChatFailureKind.notMember),
     );
     await expectLater(
       nobody.send(
-        eventId: chatEventId,
+        room: ChatRoom.event(chatEventId),
         clientId: randomUuid(Random(8)),
         body: 'Hello',
       ),

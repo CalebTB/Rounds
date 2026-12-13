@@ -62,7 +62,7 @@ void main() {
               ],
             )
           : (status: 200, body: [third, second, messageRow]);
-      final page = await chat.messages('e1');
+      final page = await chat.messages(ChatRoom.event('e1'));
 
       expect(server.seen, hasLength(2));
       final reactions = server.seen.last;
@@ -83,7 +83,7 @@ void main() {
 
     test('aren\'t read for an empty page', () async {
       server.answer = (_) => (status: 200, body: <Object>[]);
-      expect(await chat.messages('e1'), isEmpty);
+      expect(await chat.messages(ChatRoom.event('e1')), isEmpty);
       expect(server.seen.single.target, 'event_messages');
     });
 
@@ -98,7 +98,7 @@ void main() {
       server.answer = (request) => request.target == 'message_reactions'
           ? (status: 200, body: <Object>[])
           : (status: 200, body: [card, messageRow]);
-      final page = await chat.messages('e1');
+      final page = await chat.messages(ChatRoom.event('e1'));
       expect(
         [for (final message in page) message.kind],
         [ChatMessageKind.text, ChatMessageKind.unknown],
@@ -109,14 +109,14 @@ void main() {
   test('message reads one message by its id, and null when the caller '
       'can\'t see it', () async {
     server.answer = (_) => (status: 200, body: [messageRow]);
-    expect((await chat.message('m1'))?.id, 'm1');
+    expect((await chat.message(const ChatRoom.event('e1'), 'm1'))?.id, 'm1');
     final request = server.seen.single;
     expect(request.target, 'event_messages');
     expect(request.query['id'], 'eq.m1');
     expect(request.query['limit'], '1');
 
     server.answer = (_) => (status: 200, body: <Object>[]);
-    expect(await chat.message('m9'), isNull);
+    expect(await chat.message(const ChatRoom.event('e1'), 'm9'), isNull);
   });
 
   group('send', () {
@@ -133,7 +133,7 @@ void main() {
         },
       );
       final sent = await chat.send(
-        eventId: 'e1',
+        room: ChatRoom.event('e1'),
         clientId: 'c1',
         body: 'On it',
         replyToId: 'm0',
@@ -152,7 +152,7 @@ void main() {
 
     test('a plain message makes today\'s call, with neither', () async {
       server.answer = (_) => (status: 200, body: messageRow);
-      await chat.send(eventId: 'e1', clientId: 'c1', body: 'Hi');
+      await chat.send(room: ChatRoom.event('e1'), clientId: 'c1', body: 'Hi');
       expect(server.seen.single.body, {
         'event_id': 'e1',
         'client_id': 'c1',
@@ -174,8 +174,8 @@ void main() {
             },
           )
         : (status: 204, body: null);
-    await chat.react('m1', ChatReaction.wow);
-    await chat.takeBack('m1');
+    await chat.react(const ChatRoom.event('e1'), 'm1', ChatReaction.wow);
+    await chat.takeBack(const ChatRoom.event('e1'), 'm1');
     expect(
       [for (final request in server.seen) request.target],
       ['rpc/react_to_message', 'rpc/take_back_reaction'],
@@ -200,7 +200,7 @@ void main() {
         {'user_id': 'jordan', 'reaction': 'question'},
       ],
     );
-    expect(await chat.whoReacted('m1'), [
+    expect(await chat.whoReacted(const ChatRoom.event('e1'), 'm1'), [
       (userId: 'riley', reaction: ChatReaction.love),
       (userId: 'sam', reaction: ChatReaction.love),
       (userId: 'jordan', reaction: ChatReaction.question),
@@ -224,7 +224,7 @@ void main() {
       server.answer = (_) => postgrestError(code);
       await expectLater(
         chat.send(
-          eventId: 'e1',
+          room: ChatRoom.event('e1'),
           clientId: 'c1',
           body: 'Hi',
           replyToId: 'm0',
@@ -240,12 +240,18 @@ void main() {
       ('RD047', ChatFailureKind.refused),
     ]) {
       server.answer = (_) => postgrestError(code);
-      await expectLater(chat.react('m1', ChatReaction.like), failsWith(kind));
-      await expectLater(chat.takeBack('m1'), failsWith(kind));
+      await expectLater(
+        chat.react(const ChatRoom.event('e1'), 'm1', ChatReaction.like),
+        failsWith(kind),
+      );
+      await expectLater(
+        chat.takeBack(const ChatRoom.event('e1'), 'm1'),
+        failsWith(kind),
+      );
     }
     server.answer = (_) => postgrestError('42501');
     await expectLater(
-      chat.whoReacted('m1'),
+      chat.whoReacted(const ChatRoom.event('e1'), 'm1'),
       failsWith(ChatFailureKind.notMember),
     );
   });
@@ -253,10 +259,13 @@ void main() {
   test('no answer at all is offline', () async {
     await server.goOffline();
     await expectLater(
-      chat.react('m1', ChatReaction.like),
+      chat.react(const ChatRoom.event('e1'), 'm1', ChatReaction.like),
       failsWith(ChatFailureKind.offline),
     );
-    await expectLater(chat.message('m1'), failsWith(ChatFailureKind.offline));
+    await expectLater(
+      chat.message(const ChatRoom.event('e1'), 'm1'),
+      failsWith(ChatFailureKind.offline),
+    );
   });
 
   group('a reaction heard on Realtime', () {

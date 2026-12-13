@@ -188,7 +188,7 @@ void main() {
       world.chat.addMessage(
         ChatMessage(
           id: 'reply',
-          eventId: id,
+          room: ChatRoom.event(id),
           authorId: sam.id,
           kind: ChatMessageKind.text,
           body: 'Ha, no worries.',

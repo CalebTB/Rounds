@@ -1,13 +1,15 @@
 import 'dart:async';
 
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_thread_copies.dart';
 import 'package:rounds/features/chat/chat_thread_copy.dart';
 
 /// The chats' last threads in memory, as the phone keeps them, by person
-/// and event. It records every [kept] write; while [hold] is set every
+/// and chat. A chat is named by its room's `ChatRoom.storageKey`: the
+/// event's id for an event's chat. It records every [kept] write; while [hold] is set every
 /// call waits on it first, and [failure] makes every call throw it.
 class FakeChatThreadCopies implements ChatThreadCopies {
-  /// What is kept now, by `'<person id>:<event id>'`.
+  /// What is kept now, by `'<person id>:<room's storage key>'`.
   final copies = <String, ChatThreadCopy>{};
 
   /// Every copy written, in order.
@@ -16,26 +18,27 @@ class FakeChatThreadCopies implements ChatThreadCopies {
   Object? failure;
   Completer<void>? hold;
 
-  /// [personId]'s copy of the event's chat as kept now, or null.
+  /// [personId]'s copy of the chat [eventId] names as kept now, or null.
   ChatThreadCopy? of(String personId, String eventId) =>
       copies['$personId:$eventId'];
 
   @override
   Future<ChatThreadCopy?> read({
     required String personId,
-    required String eventId,
+    required ChatRoom room,
   }) async {
     await _check();
-    return of(personId, eventId);
+    return of(personId, room.storageKey);
   }
 
   @override
   Future<void> keep({
     required String personId,
-    required String eventId,
+    required ChatRoom room,
     required ChatThreadCopy copy,
   }) async {
     await _check();
+    final eventId = room.storageKey;
     kept.add((personId: personId, eventId: eventId, copy: copy));
     copies['$personId:$eventId'] = copy;
   }

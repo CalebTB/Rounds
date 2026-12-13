@@ -63,10 +63,16 @@ import 'live_chat.dart';
 /// raises the reply bar over the message box, and the message sent then
 /// answers it; a reply's quote takes the thread to its original
 /// (`ChatJump`). Typing @ offers the chat's people (`chatPeopleProvider`).
+///
+/// Chat piece 2: it shows the chat in [room]. What only an event's chat
+/// has (its event, the push banner's chat on screen, the way back to its
+/// event page) is read from the room's event, and a crew chat has none of
+/// it yet: Part C gives a crew chat its own.
 class ChatBody extends ConsumerStatefulWidget {
-  const ChatBody({super.key, required this.eventId});
+  const ChatBody({super.key, required this.room});
 
-  final String eventId;
+  /// The chat it shows.
+  final ChatRoom room;
 
   @override
   ConsumerState<ChatBody> createState() => _ChatBodyState();
@@ -83,7 +89,10 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   /// the event reads as cancelled.
   bool _refusedAsCancelled = false;
 
-  String get _eventId => widget.eventId;
+  ChatRoom get _room => widget.room;
+
+  /// The event whose chat this is; null for a crew chat.
+  String? get _eventId => _room.eventId;
 
   @override
   void dispose() {
@@ -96,26 +105,31 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   Widget build(BuildContext context) {
     ref.watch(freshnessProvider);
     final words = AppLocalizations.of(context);
-    final state = ref.watch(chatThreadProvider(_eventId));
-    final detail = ref.watch(eventDetailProvider(_eventId));
+    final state = ref.watch(chatThreadProvider(_room));
+    final eventId = _eventId;
+    final detail = eventId == null
+        ? null
+        : ref.watch(eventDetailProvider(eventId));
     final groupId = ref.watch(currentGroupIdProvider);
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final limits = ref.watch(chatLimitsProvider).value;
     final online = ref.watch(isOnlineProvider).value ?? true;
     final zone = ref.watch(phoneTimeZoneProvider);
     final now = ref.watch(clockProvider).now();
-    final event = detail.value?.event;
+    final event = detail?.value?.event;
     final thread = state.thread;
     final readOnly = _refusedAsCancelled || (event?.isCancelled ?? false);
-    final detailFailed = detail.hasError && !detail.hasValue;
+    final detailFailed = detail != null && detail.hasError && !detail.hasValue;
     final crewFailed = crew != null && crew.hasError && !crew.hasValue;
     final hasContent =
-        thread != null && event != null && (crew?.hasValue ?? false);
+        thread != null &&
+        (eventId == null || event != null) &&
+        (crew?.hasValue ?? false);
 
     return WhileShown(
-      listen: liveChatProvider(_eventId),
-      child: WhileShown(
-        listen: showingChatProvider(_eventId),
+      listen: liveChatProvider(_room),
+      child: _onScreen(
+        eventId,
         child: LayoutBuilder(
           builder: (context, room) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -173,7 +187,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                   failed: state.failed || detailFailed || crewFailed,
                   working:
                       state.working ||
-                      detail.isLoading ||
+                      (detail?.isLoading ?? false) ||
                       (crew?.isLoading ?? false),
                   content: (context) => _thread(
                     context,
@@ -186,7 +200,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                   loading: (context) => const ChatSkeleton(),
                   failure: (context, {required onRetry, required retrying}) =>
                       AppCenteredBody(
-                        child: _isNotFound(detail.error)
+                        child: _isNotFound(detail?.error)
                             ? ErrorState.wayBack(
                                 title: words.chatNotFoundTitle,
                                 message: words.eventNotFoundMessage,
@@ -218,7 +232,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                     onSend: _send,
                     replyTo: _replyTarget(words, crew?.value),
                     onStopReply: () => setState(() => _replyTo = null),
-                    people: ref.watch(chatPeopleProvider(_eventId)),
+                    people: ref.watch(chatPeopleProvider(_room)),
                   ),
                 ),
             ],
@@ -227,6 +241,12 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       ),
     );
   }
+
+  /// [child] as the chat on screen, so a push about it shows no banner
+  /// (`showingChatProvider`): an event's chat only, for now.
+  Widget _onScreen(String? eventId, {required Widget child}) => eventId == null
+      ? child
+      : WhileShown(listen: showingChatProvider(eventId), child: child);
 
   Widget _thread(
     BuildContext context, {
@@ -243,7 +263,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       messages: thread.messages,
       reported: thread.reported,
       firstUnreadId: thread.firstUnreadId,
-      waiting: outbox.inChat(_eventId, viewerId),
+      waiting: outbox.inChat(_room, viewerId),
       sending: outbox.sending,
       viewerId: viewerId,
       zone: zone,
@@ -271,9 +291,9 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       wrap: (row, bubble) {
         final message = row.message;
         if (message == null) return bubble;
-        final thread = ref.read(chatThreadProvider(_eventId).notifier);
+        final thread = ref.read(chatThreadProvider(_room).notifier);
         return ChatHeldMessage(
-          eventId: _eventId,
+          room: _room,
           message: message,
           own: row.own,
           tail: row.endsRun,
@@ -293,7 +313,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       },
       onRetry: _retry,
       onNearOldest: () =>
-          ref.read(chatThreadProvider(_eventId).notifier).loadOlder(),
+          ref.read(chatThreadProvider(_room).notifier).loadOlder(),
       jump: _jump,
       // A chat nothing can be posted to has nothing to reply with.
       onReply: readOnly ? null : onReply,
@@ -328,9 +348,9 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   /// Takes the thread to a quote's original, reading back to it first
   /// when it is older than what is loaded.
   void _jumpTo(String messageId) {
-    final thread = ref.read(chatThreadProvider(_eventId).notifier);
+    final thread = ref.read(chatThreadProvider(_room).notifier);
     List<ChatMessage> messages() =>
-        ref.read(chatThreadProvider(_eventId)).thread?.messages ?? const [];
+        ref.read(chatThreadProvider(_room)).thread?.messages ?? const [];
     unawaited(
       _jump.go(
         messageId,
@@ -350,7 +370,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     unawaited(_scroll.toNewest(context));
     final result = await ref
         .read(chatOutboxControllerProvider.notifier)
-        .write(_eventId, body, replyToId: replyToId, mentions: mentions);
+        .write(_room, body, replyToId: replyToId, mentions: mentions);
     _said(result, retry: null);
   }
 
@@ -372,7 +392,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       words: AppLocalizations.of(context),
       onCancelled: () {
         setState(() => _refusedAsCancelled = true);
-        ref.invalidate(eventDetailProvider(_eventId));
+        _readEventAgain();
       },
       reload: _reload,
       retry: retry ?? _reload,
@@ -380,15 +400,15 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   }
 
   void _reload() {
-    ref.invalidate(eventDetailProvider(_eventId));
-    unawaited(ref.read(chatThreadProvider(_eventId).notifier).refresh());
+    _readEventAgain();
+    unawaited(ref.read(chatThreadProvider(_room).notifier).refresh());
   }
 
   /// The bell: mutes or unmutes at once, and says so if the server
   /// didn't take it, the bell back as it was.
   Future<void> _mute(bool muted) async {
     final saved = await ref
-        .read(chatThreadProvider(_eventId).notifier)
+        .read(chatThreadProvider(_room).notifier)
         .setMuted(muted);
     if (saved || !mounted) return;
     final words = AppLocalizations.of(context);
@@ -402,11 +422,12 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
 
   /// Whatever isn't here yet: what failed, or what ran too long.
   void _retryLoad(String? groupId, AsyncValue<CrewGroup>? crew) {
-    if (ref.read(chatThreadProvider(_eventId)).thread == null) {
-      ref.read(chatThreadProvider(_eventId).notifier).retry();
+    if (ref.read(chatThreadProvider(_room)).thread == null) {
+      ref.read(chatThreadProvider(_room).notifier).retry();
     }
-    if (!ref.read(eventDetailProvider(_eventId)).hasValue) {
-      ref.invalidate(eventDetailProvider(_eventId));
+    if (_eventId case final eventId?
+        when !ref.read(eventDetailProvider(eventId)).hasValue) {
+      ref.invalidate(eventDetailProvider(eventId));
     }
     if (groupId != null && !(crew?.hasValue ?? false)) {
       ref.invalidate(crewGroupProvider(groupId));
@@ -419,8 +440,15 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
       navigator.pop();
-    } else {
-      context.go(AppRoutes.eventOn(_tabRoot(), _eventId));
+    } else if (_eventId case final eventId?) {
+      context.go(AppRoutes.eventOn(_tabRoot(), eventId));
+    }
+  }
+
+  /// Reads the chat's event again, when it has one.
+  void _readEventAgain() {
+    if (_eventId case final eventId?) {
+      ref.invalidate(eventDetailProvider(eventId));
     }
   }
 

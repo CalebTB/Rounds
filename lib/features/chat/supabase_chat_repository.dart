@@ -6,17 +6,22 @@ import 'chat_repository.dart';
 import 'chat_summary.dart';
 import 'supabase_chat_changes.dart';
 
-/// Events' chats on Supabase: `event_messages` and `message_reactions`
-/// read straight through their row-level security, the caller's own
-/// `reports.message_id`, and the server functions `send_message`,
-/// `delete_message`, `report_message`, `set_chat_muted`, `mark_chat_read`
-/// and `chat_summary` (Sprint 9's migration), and `react_to_message` and
-/// `take_back_reaction` (chat piece 1's). Messages and reactions are heard
+/// The chats on Supabase. An event's chat ([EventChatRoom]):
+/// `event_messages` and `message_reactions` read straight through their
+/// row-level security, the caller's own `reports.message_id`, and the
+/// server functions `send_message`, `delete_message`, `report_message`,
+/// `set_chat_muted`, `mark_chat_read` and `chat_summary` (Sprint 9's
+/// migration), and `react_to_message` and `take_back_reaction` (chat
+/// piece 1's). Messages and reactions are heard
 /// live through Realtime (`SupabaseChatChanges`).
 ///
 /// Every error is read by its SQLSTATE alone (`chatFailureKindForCode`);
 /// no answer at all is `offline`. Nothing reads with `.maybeSingle()`,
 /// which loses the code (see `SupabaseEventsRepository`).
+///
+/// A group's crew chat ([GroupChatRoom], Chat piece 2) has its own table
+/// and functions, which arrive with piece 2's migration; until Part C
+/// makes its calls, each method's crew chat branch is [_crewChat].
 class SupabaseChatRepository implements ChatRepository {
   SupabaseChatRepository(this._client)
     : _changes = SupabaseChatChanges(_client);
@@ -37,9 +42,22 @@ class SupabaseChatRepository implements ChatRepository {
   /// never fall between two pages; turned round to oldest first.
   @override
   Future<List<ChatMessage>> messages(
-    String eventId, {
+    ChatRoom room, {
     ChatMessage? before,
     int limit = chatPageSize,
+  }) => switch (room) {
+    EventChatRoom(:final eventId) => _eventMessages(
+      eventId,
+      before: before,
+      limit: limit,
+    ),
+    GroupChatRoom() => _crewChat(room),
+  };
+
+  Future<List<ChatMessage>> _eventMessages(
+    String eventId, {
+    required ChatMessage? before,
+    required int limit,
   }) => _call(() async {
     var query = _client
         .from(_messages)
@@ -83,7 +101,13 @@ class SupabaseChatRepository implements ChatRepository {
   }
 
   @override
-  Future<ChatMessage?> message(String messageId) => _call(() async {
+  Future<ChatMessage?> message(ChatRoom room, String messageId) =>
+      switch (room) {
+        EventChatRoom() => _eventMessage(messageId),
+        GroupChatRoom() => _crewChat(room),
+      };
+
+  Future<ChatMessage?> _eventMessage(String messageId) => _call(() async {
     final rows = await _client
         .from(_messages)
         .select(_messageColumns)
@@ -113,11 +137,28 @@ class SupabaseChatRepository implements ChatRepository {
 
   @override
   Future<ChatMessage> send({
-    required String eventId,
+    required ChatRoom room,
     required String clientId,
     required String body,
     String? replyToId,
     List<String> mentions = const [],
+  }) => switch (room) {
+    EventChatRoom(:final eventId) => _sendInEvent(
+      eventId,
+      clientId: clientId,
+      body: body,
+      replyToId: replyToId,
+      mentions: mentions,
+    ),
+    GroupChatRoom() => _crewChat(room),
+  };
+
+  Future<ChatMessage> _sendInEvent(
+    String eventId, {
+    required String clientId,
+    required String body,
+    required String? replyToId,
+    required List<String> mentions,
   }) => _call(() async {
     // A plain message makes today's call, which version 1.5 makes too.
     final row = await _client.rpc<Map<String, dynamic>>(
@@ -134,86 +175,132 @@ class SupabaseChatRepository implements ChatRepository {
   });
 
   @override
-  Future<void> react(String messageId, ChatReaction reaction) => _call(
-    () => _client.rpc<dynamic>(
-      'react_to_message',
-      params: {'message_id': messageId, 'reaction': reaction.wireName},
+  Future<void> react(ChatRoom room, String messageId, ChatReaction reaction) =>
+      switch (room) {
+        EventChatRoom() => _call(
+          () => _client.rpc<dynamic>(
+            'react_to_message',
+            params: {'message_id': messageId, 'reaction': reaction.wireName},
+          ),
+        ),
+        GroupChatRoom() => _crewChat(room),
+      };
+
+  @override
+  Future<void> takeBack(ChatRoom room, String messageId) => switch (room) {
+    EventChatRoom() => _call(
+      () => _client.rpc<void>(
+        'take_back_reaction',
+        params: {'message_id': messageId},
+      ),
     ),
-  );
+    GroupChatRoom() => _crewChat(room),
+  };
 
   @override
-  Future<void> takeBack(String messageId) => _call(
-    () => _client.rpc<void>(
-      'take_back_reaction',
-      params: {'message_id': messageId},
+  Future<List<ChatReactionBy>> whoReacted(ChatRoom room, String messageId) =>
+      switch (room) {
+        EventChatRoom() => _eventWhoReacted(messageId),
+        GroupChatRoom() => _crewChat(room),
+      };
+
+  Future<List<ChatReactionBy>> _eventWhoReacted(String messageId) =>
+      _call(() async {
+        final rows = await _client
+            .from(_reactions)
+            .select('user_id, reaction')
+            .eq('message_id', messageId)
+            .order('created_at', ascending: true)
+            .order('user_id', ascending: true);
+        return [
+          for (final row in rows)
+            if (ChatReaction.fromWire(row['reaction']) case final reaction?)
+              (userId: row['user_id'] as String, reaction: reaction),
+        ];
+      });
+
+  @override
+  Future<void> delete(ChatRoom room, String messageId) => switch (room) {
+    EventChatRoom() => _call(
+      () => _client.rpc<void>(
+        'delete_message',
+        params: {'message_id': messageId},
+      ),
     ),
-  );
+    GroupChatRoom() => _crewChat(room),
+  };
 
   @override
-  Future<List<ChatReactionBy>> whoReacted(String messageId) => _call(() async {
-    final rows = await _client
-        .from(_reactions)
-        .select('user_id, reaction')
-        .eq('message_id', messageId)
-        .order('created_at', ascending: true)
-        .order('user_id', ascending: true);
-    return [
-      for (final row in rows)
-        if (ChatReaction.fromWire(row['reaction']) case final reaction?)
-          (userId: row['user_id'] as String, reaction: reaction),
-    ];
-  });
-
-  @override
-  Future<void> delete(String messageId) => _call(
-    () =>
-        _client.rpc<void>('delete_message', params: {'message_id': messageId}),
-  );
-
-  @override
-  Future<void> report(String messageId) => _call(
-    () => _client.rpc<String>(
-      'report_message',
-      params: {'message_id': messageId},
+  Future<void> report(ChatRoom room, String messageId) => switch (room) {
+    EventChatRoom() => _call(
+      () => _client.rpc<String>(
+        'report_message',
+        params: {'message_id': messageId},
+      ),
     ),
-  );
+    GroupChatRoom() => _crewChat(room),
+  };
 
   @override
-  Future<bool> setMuted(String eventId, {required bool muted}) => _call(
-    () => _client.rpc<bool>(
-      'set_chat_muted',
-      params: {'event_id': eventId, 'muted': muted},
+  Future<bool> setMuted(ChatRoom room, {required bool muted}) => switch (room) {
+    EventChatRoom(:final eventId) => _call(
+      () => _client.rpc<bool>(
+        'set_chat_muted',
+        params: {'event_id': eventId, 'muted': muted},
+      ),
     ),
-  );
+    GroupChatRoom() => _crewChat(room),
+  };
 
   @override
-  Future<DateTime?> markRead(String eventId) => _call(() async {
-    final before = await _client.rpc<String?>(
-      'mark_chat_read',
-      params: {'event_id': eventId},
-    );
-    return before == null ? null : DateTime.parse(before).toUtc();
-  });
+  Future<DateTime?> markRead(ChatRoom room) => switch (room) {
+    EventChatRoom(:final eventId) => _call(() async {
+      final before = await _client.rpc<String?>(
+        'mark_chat_read',
+        params: {'event_id': eventId},
+      );
+      return before == null ? null : DateTime.parse(before).toUtc();
+    }),
+    GroupChatRoom() => _crewChat(room),
+  };
 
   @override
-  Future<ChatSummary> summary(String eventId) => _call(() async {
-    final rows = await _client.rpc<List<dynamic>>(
-      'chat_summary',
-      params: {'event_id': eventId},
-    );
-    if (rows.isEmpty) return const ChatSummary.empty();
-    return ChatSummary.fromRow(
-      rows.first as Map<String, dynamic>,
-      eventId: eventId,
-    );
-  });
+  Future<ChatSummary> summary(ChatRoom room) => switch (room) {
+    EventChatRoom(:final eventId) => _call(() async {
+      final rows = await _client.rpc<List<dynamic>>(
+        'chat_summary',
+        params: {'event_id': eventId},
+      );
+      if (rows.isEmpty) return const ChatSummary.empty();
+      return ChatSummary.fromRow(
+        rows.first as Map<String, dynamic>,
+        room: room,
+      );
+    }),
+    GroupChatRoom() => _crewChat(room),
+  };
 
   @override
-  Stream<void> changes(String eventId) => _changes.forEvent(eventId);
+  Stream<void> changes(ChatRoom room) => switch (room) {
+    EventChatRoom(:final eventId) => _changes.forEvent(eventId),
+    GroupChatRoom() => _crewChat(room),
+  };
 
   @override
-  Stream<ChatReactionChange> reactionChanges(String eventId) =>
-      _changes.reactionsFor(eventId);
+  Stream<ChatReactionChange> reactionChanges(ChatRoom room) => switch (room) {
+    EventChatRoom(:final eventId) => _changes.reactionsFor(eventId),
+    GroupChatRoom() => _crewChat(room),
+  };
+
+  /// Where a crew chat's calls go (Chat piece 2, Part C): `group_messages`
+  /// and `group_message_reactions` read as the event chat's are, and
+  /// `send_group_message`, `delete_group_message`, `report_group_message`,
+  /// `react_to_group_message`, `take_back_group_reaction`,
+  /// `set_group_chat_muted`, `mark_group_chat_read` and
+  /// `group_chat_summary` in place of the event chat's functions. Until
+  /// then nothing opens a crew chat, and a call for one is a mistake.
+  static Never _crewChat(GroupChatRoom room) =>
+      throw UnimplementedError('The crew chat calls arrive in Part C: $room');
 
   static Future<T> _call<T>(Future<T> Function() request) async {
     try {

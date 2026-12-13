@@ -428,11 +428,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       if (!message.isReply) return null;
       replyOf = message.replyOf;
     } else if (entry?.replyToId case final replyToId?) {
-      replyOf = (
-        eventId: entry!.eventId,
-        replyToId: replyToId,
-        quotedId: replyToId,
-      );
+      replyOf = (room: entry!.room, replyToId: replyToId, quotedId: replyToId);
     } else {
       return null;
     }

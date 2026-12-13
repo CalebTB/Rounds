@@ -35,7 +35,7 @@ import 'chat_who_reacted_sheet.dart';
 class ChatHeldMessage extends StatelessWidget {
   const ChatHeldMessage({
     super.key,
-    required this.eventId,
+    required this.room,
     required this.message,
     required this.own,
     required this.tail,
@@ -47,7 +47,8 @@ class ChatHeldMessage extends StatelessWidget {
     required this.child,
   });
 
-  final String eventId;
+  /// The chat the message is in.
+  final ChatRoom room;
 
   /// The sent text message the bubble shows.
   final ChatMessage message;
@@ -86,7 +87,7 @@ class ChatHeldMessage extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onLongPress: () => unawaited(_hold(context)),
           onDoubleTap: () => unawaited(
-            ChatReacting.of(context, eventId).like(context, message, viewerId),
+            ChatReacting.of(context, room).like(context, message, viewerId),
           ),
           child: child,
         ),
@@ -97,7 +98,7 @@ class ChatHeldMessage extends StatelessWidget {
           onTap: (_) => unawaited(
             showChatWhoReacted(
               context,
-              eventId: eventId,
+              room: room,
               message: message,
               own: own,
               viewerId: viewerId,
@@ -111,7 +112,7 @@ class ChatHeldMessage extends StatelessWidget {
 
   Future<void> _hold(BuildContext context) {
     final sender = senderOf(message.authorId ?? '');
-    final reacting = ChatReacting.of(context, eventId);
+    final reacting = ChatReacting.of(context, room);
     final box = context.findRenderObject();
     final messageTop = box is RenderBox && box.hasSize
         ? box.localToGlobal(Offset.zero).dy
@@ -134,6 +135,7 @@ class ChatHeldMessage extends StatelessWidget {
         onDelete: () => unawaited(
           askAndDeleteChatMessage(
             context,
+            room: room,
             messageId: message.id,
             onDeleted: onDeleted,
           ),
@@ -141,6 +143,7 @@ class ChatHeldMessage extends StatelessWidget {
         onReport: () => unawaited(
           askAndReportChatMessage(
             context,
+            room: room,
             messageId: message.id,
             senderName: sender.name,
             onReported: onReported,

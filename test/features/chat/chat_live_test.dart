@@ -56,7 +56,7 @@ void main() {
     await world.open(tester, id);
     expect(inChat(find.text('Oops, wrong chat')), findsOneWidget);
 
-    await world.chat.delete(gone.id);
+    await world.chat.delete(gone.room, gone.id);
     await tester.pumpAndSettle();
     expect(inChat(find.text('Oops, wrong chat')), findsNothing);
     expect(inChat(find.text('Ha')), findsOneWidget);

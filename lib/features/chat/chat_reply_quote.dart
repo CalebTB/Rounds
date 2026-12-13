@@ -50,7 +50,7 @@ class ChatReplyQuote extends ConsumerWidget {
     final knownAuthor = originalId == null
         ? null
         : ref.watch(
-            chatThreadProvider(replyOf.eventId).select(
+            chatThreadProvider(replyOf.room).select(
               (state) => state.thread?.messages
                   .where((message) => message.id == originalId)
                   .firstOrNull

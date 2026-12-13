@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/calendar_feed/calendar_feed_screen.dart';
+import '../../features/chat/chat_room.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../features/circles/circle_screen.dart';
 import '../../features/crew/crew_screen.dart';
@@ -336,7 +337,9 @@ List<RouteBase> _chatPage(GlobalKey<NavigatorState> root) => [
     parentNavigatorKey: root,
     pageBuilder: (context, state) => pushPage(
       state,
-      ChatScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+      ChatScreen(
+        room: ChatRoom.event(state.pathParameters[AppRoutes.eventIdParameter]!),
+      ),
     ),
   ),
 ];

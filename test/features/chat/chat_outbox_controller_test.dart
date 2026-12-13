@@ -18,6 +18,7 @@ import 'package:rounds/features/chat/chat_outbox_controller.dart';
 import 'package:rounds/features/chat/chat_outbox_sending.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 
 import '../../support/fake_auth.dart';
 import '../../support/fake_chat_outbox.dart';
@@ -77,7 +78,7 @@ ChatOutboxEntry kept(
   bool failed = false,
 }) => ChatOutboxEntry(
   clientId: id,
-  eventId: 'e1',
+  room: ChatRoom.event('e1'),
   authorId: authorId,
   body: id,
   createdAt: at,
@@ -90,7 +91,7 @@ void main() {
     final phone = Phone(online: false);
     await phone.listen();
     await phone.controller.write(
-      'e1',
+      ChatRoom.event('e1'),
       'On it @Riley',
       replyToId: 'm1',
       mentions: [riley.id],
@@ -116,7 +117,7 @@ void main() {
     final phone = Phone(online: false);
     await phone.listen();
     await phone.controller.write(
-      'e1',
+      ChatRoom.event('e1'),
       'On it @Riley',
       replyToId: 'm1',
       mentions: [riley.id],
@@ -141,7 +142,11 @@ void main() {
     final phone = Phone();
     await phone.listen();
     phone.chat.sendFailure = const ChatFailure(ChatFailureKind.offline);
-    final first = await phone.controller.write('e1', 'Sure', replyToId: 'm1');
+    final first = await phone.controller.write(
+      ChatRoom.event('e1'),
+      'Sure',
+      replyToId: 'm1',
+    );
     expect(first?.outcome, ChatSendOutcome.failed);
     phone.chat.sendFailure = null;
     phone.chat.deleted.add('m1');
@@ -158,7 +163,7 @@ void main() {
     final phone = Phone();
     await phone.listen();
     final hold = phone.chat.hold = Completer<void>();
-    final sending = phone.controller.write('e1', 'Hello');
+    final sending = phone.controller.write(ChatRoom.event('e1'), 'Hello');
     await pumpEventQueue();
     expect(phone.outbox.entries.single.clientId, 'c1');
     expect(phone.outbox.entries.single.authorId, sam.id);
@@ -175,7 +180,7 @@ void main() {
   test('offline, a message waits and nothing is sent', () async {
     final phone = Phone(online: false);
     await phone.listen();
-    final result = await phone.controller.write('e1', 'Hello');
+    final result = await phone.controller.write(ChatRoom.event('e1'), 'Hello');
     expect(result?.outcome, ChatSendOutcome.waiting);
     expect(phone.chat.sends, isEmpty);
     expect(phone.outbox.entries.single.failed, isFalse);
@@ -186,7 +191,7 @@ void main() {
     () async {
       final phone = Phone(online: false);
       await phone.listen();
-      await phone.controller.write('e1', 'Hello');
+      await phone.controller.write(ChatRoom.event('e1'), 'Hello');
       phone.online.online = true;
       await pumpEventQueue();
       final hold = phone.chat.hold = Completer<void>();
@@ -243,7 +248,7 @@ void main() {
     final phone = Phone();
     await phone.listen();
     phone.chat.sendFailure = const ChatFailure(ChatFailureKind.offline);
-    final failed = await phone.controller.write('e1', 'Hello');
+    final failed = await phone.controller.write(ChatRoom.event('e1'), 'Hello');
     expect(failed?.outcome, ChatSendOutcome.failed);
     expect(phone.outbox.entries.single.failed, isTrue);
 
@@ -259,7 +264,7 @@ void main() {
     final phone = Phone();
     await phone.listen();
     phone.outbox.failure = Exception('storage');
-    final result = await phone.controller.write('e1', 'Hello');
+    final result = await phone.controller.write(ChatRoom.event('e1'), 'Hello');
     expect(result?.outcome, ChatSendOutcome.sent);
     expect(phone.chat.sends, hasLength(1));
   });

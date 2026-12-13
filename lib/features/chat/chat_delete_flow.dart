@@ -6,6 +6,7 @@ import '../../l10n/generated/app_localizations.dart';
 import 'chat_confirm_sheet.dart';
 import 'chat_providers.dart';
 import 'chat_repository.dart';
+import 'chat_room.dart';
 
 /// Delete, from the menu on your own message (MvpChatMenuOwn): asks first
 /// (MvpChatDelete), then deletes it for everyone (`ChatRepository.delete`)
@@ -15,6 +16,7 @@ import 'chat_repository.dart';
 /// without asking twice.
 Future<void> askAndDeleteChatMessage(
   BuildContext context, {
+  required ChatRoom room,
   required String messageId,
   required VoidCallback onDeleted,
 }) async {
@@ -31,25 +33,26 @@ Future<void> askAndDeleteChatMessage(
     tone: AppButtonTone.danger,
   );
   if (!delete) return;
-  await _delete(container, strings, toasts, messageId, onDeleted);
+  await _delete(container, strings, toasts, room, messageId, onDeleted);
 }
 
 Future<void> _delete(
   ProviderContainer container,
   AppLocalizations strings,
   ToastController? toasts,
+  ChatRoom room,
   String messageId,
   VoidCallback onDeleted,
 ) async {
   try {
-    await container.read(chatRepositoryProvider).delete(messageId);
+    await container.read(chatRepositoryProvider).delete(room, messageId);
   } on ChatFailure catch (failure) {
     if (failure.kind != ChatFailureKind.notFound) {
       toasts?.show(
         AppToastMessage.problem(
           strings.chatDeleteFailed,
           onRetry: () =>
-              _delete(container, strings, toasts, messageId, onDeleted),
+              _delete(container, strings, toasts, room, messageId, onDeleted),
         ),
       );
       return;

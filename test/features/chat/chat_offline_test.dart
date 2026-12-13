@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/features/chat/chat_failure.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat/chat_thread_controller.dart';
 
@@ -99,7 +100,7 @@ void main() {
 
     ProviderScope.containerOf(
       tester.element(find.byType(ChatScreen)),
-    ).invalidate(chatThreadProvider(chat.id));
+    ).invalidate(chatThreadProvider(ChatRoom.event(chat.id)));
     await tester.pumpAndSettle();
 
     await expectThreadAndWaitingSend(tester, chat.world);
