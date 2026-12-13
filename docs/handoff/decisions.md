@@ -2,6 +2,15 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Chat piece 1 (Caleb, Dec 12 and 13, and decisions A1 to E6 in `docs/sprints/chat-1.md`):
+
+- **Chat is one feature, shipped in pieces** (`chat-<k>`), each with its own plan, part notes, note and phone steps, and no `sprint-<n>` tag. Each piece ships its light and dark boards together (rule 8).
+- **Rounds draws its own hold menu** (rule 5): six Rounds reactions (painted, never emoji), Reply, Copy, Report or Delete. The message lifts where it sits.
+- **Reactions:** `message_reactions`, one per person per text message, written only by `react_to_message` and `take_back_reaction`; a push to the writer only, the first time, never when muted or across a block, and no bell row.
+- **Replies and mentions** ride on `send_message` (`reply_to_id`, `mentions`), whose 1.5 call still works. `data.reply_to` keeps a quote's place after its original goes.
+- **A message kind the phone doesn't know** reads "Update Rounds to see this". Version 1.5 phones throw on an unknown kind in `event_messages`, so a later piece never adds one there; it uses a grey line (which 1.5 leaves out) or a table of its own.
+- **Testing** (Caleb, Dec 13): full suites on GitHub; locally only the tests for what changed, analyze, the checks and goldens.
+
 From Sprint 17.6 (Caleb, Dec 10):
 
 - **The website's pages:** the privacy policy has its own page, `roundsapp.net/privacy`; the minimum age is 18; no analytics and no Google Fonts, so no cookie banner; no governing law or mailing address in the terms.
