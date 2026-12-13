@@ -2,6 +2,12 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Chat piece 1:
+
+- **Spec:** the `message_reactions` row and `event_messages.reply_to_id` are in `docs/spec/v1-feature-spec.md` (Caleb's yes, Dec 13); copy them to the claude.ai spec.
+- **The Chat deep dive doc and Notion:** the hold lifts the message in place (Caleb, Dec 13); a mentioned name is `coral-ink` and the reply bar's edge `outline`, as the boards draw them; piece 2 now also carries piece 3 and polls (`chat-2`).
+- **Build notes, set 5 (chat):** the phone's message menu is replaced by Rounds' hold menu.
+
 Decisions to carry back, so the docs and the repo agree:
 
 - **Sprint plan, Sprint 18 · The website:** its home page was built in Sprint 17.6 (`docs/sprints/sprint-17.6-plan.md`); Sprint 18 keeps the create flow, the host's page, Your events, the One-offs band and confetti. Add a 17.6 row to the plan's table.
