@@ -6903,6 +6903,80 @@
   "@chatReply": {
     "description": "Event chat: the hold menu's first action on a message, which starts a reply to it (V2ChatHold, V2ChatHoldOwn). Chat piece 1."
   },
+  "chatReplyingTo": "Replying to {name}",
+  "@chatReplyingTo": {
+    "description": "Event chat: the reply bar over the message box, naming whose message the reply answers (V2ChatReplying). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatReplyingToYourself": "Replying to yourself",
+  "@chatReplyingToYourself": {
+    "description": "Event chat: the reply bar over the message box when the reply answers your own message (V2ChatReplying draws a friend's). Chat piece 1."
+  },
+  "chatStopReplying": "Stop replying",
+  "@chatStopReplying": {
+    "description": "Event chat: what a screen reader hears for the reply bar's X, which takes the reply away and keeps what was typed (V2ChatReplying's aria-label). Chat piece 1."
+  },
+  "chatQuoteGoTo": "Go to {name}’s message",
+  "@chatQuoteGoTo": {
+    "description": "Event chat: what a screen reader hears for a reply's quote, which glides to the original (V2ChatReply's aria-label, Motion 41). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatQuoteGoToYours": "Go to your message",
+  "@chatQuoteGoToYours": {
+    "description": "Event chat: what a screen reader hears for a reply's quote of your own message, which glides to it (V2ChatReply, Motion 41). Chat piece 1."
+  },
+  "chatQuoteDeleted": "Message deleted",
+  "@chatQuoteDeleted": {
+    "description": "Event chat: a reply's quote when the message it answered was deleted (V2ChatReplyGone). Chat piece 1."
+  },
+  "chatQuoteHidden": "Message hidden",
+  "@chatQuoteHidden": {
+    "description": "Event chat: a reply's quote when the message it answered is hidden from you: its sender is blocked, or you reported it (V2ChatReplyGone). Chat piece 1."
+  },
+  "chatMentionListLabel": "People in this chat",
+  "@chatMentionListLabel": {
+    "description": "Event chat: what a screen reader hears for the list of people that lifts over the message box when @ is typed (V2ChatMention's aria-label). Chat piece 1."
+  },
+  "chatMentionGoing": "Going",
+  "@chatMentionGoing": {
+    "description": "Event chat: under a name in the @ list, when that person is going (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionMaybe": "Maybe",
+  "@chatMentionMaybe": {
+    "description": "Event chat: under a name in the @ list, when that person answered Maybe (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionCantGo": "Can’t go",
+  "@chatMentionCantGo": {
+    "description": "Event chat: under a name in the @ list, when that person can't go (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionNoReply": "No reply yet",
+  "@chatMentionNoReply": {
+    "description": "Event chat: under a name in the @ list, when that person hasn't answered (V2ChatMention). Chat piece 1."
+  },
+  "chatNewBelow": "{count} new",
+  "@chatNewBelow": {
+    "description": "Event chat: the pill above the message box when you're scrolled up and messages land, counting them; tapping it goes down to them (V2ChatNewBelow). Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatBackToNewest": "Back to newest",
+  "@chatBackToNewest": {
+    "description": "Event chat: the pill above the message box after a reply's quote glided you to its original; tapping it glides back down (Motion 41). Chat piece 1."
+  },
   "chatReactLabel": "React",
   "@chatReactLabel": {
     "description": "Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1."

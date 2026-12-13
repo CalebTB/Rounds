@@ -217,7 +217,7 @@ void main() {
 
   test('the new errors are read by SQLSTATE alone', () async {
     for (final (code, kind) in [
-      ('RD062', ChatFailureKind.refused),
+      ('RD062', ChatFailureKind.replyGone),
       ('RD063', ChatFailureKind.refused),
       ('RD047', ChatFailureKind.refused),
     ]) {

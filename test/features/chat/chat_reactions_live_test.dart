@@ -350,7 +350,8 @@ void main() {
       final quote = await quoteOf(tester, toOld);
       expect(quote, ChatQuoteShown(old));
       expect(await quoteOf(tester, toBlocked), const ChatQuoteHidden());
-      expect(world.chat.messageLookups, [old.id, blocked.id]);
+      // Each once; the thread now shows both quotes, newest built first.
+      expect(world.chat.messageLookups, unorderedEquals([old.id, blocked.id]));
     });
   });
 }

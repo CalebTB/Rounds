@@ -845,8 +845,33 @@
       "sprint": "chat-1"
     },
     {
+      "board": "V2ChatMention",
+      "dark": "DarkV2ChatMention",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatNewBelow",
+      "dark": "DarkV2ChatNewBelow",
+      "sprint": "chat-1"
+    },
+    {
       "board": "V2ChatReactions",
       "dark": "DarkV2ChatReactions",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReply",
+      "dark": "DarkV2ChatReply",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReplyGone",
+      "dark": "DarkV2ChatReplyGone",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReplying",
+      "dark": "DarkV2ChatReplying",
       "sprint": "chat-1"
     },
     {

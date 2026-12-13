@@ -4432,6 +4432,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatReply => 'Reply';
 
   @override
+  String chatReplyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get chatReplyingToYourself => 'Replying to yourself';
+
+  @override
+  String get chatStopReplying => 'Stop replying';
+
+  @override
+  String chatQuoteGoTo(String name) {
+    return 'Go to $name’s message';
+  }
+
+  @override
+  String get chatQuoteGoToYours => 'Go to your message';
+
+  @override
+  String get chatQuoteDeleted => 'Message deleted';
+
+  @override
+  String get chatQuoteHidden => 'Message hidden';
+
+  @override
+  String get chatMentionListLabel => 'People in this chat';
+
+  @override
+  String get chatMentionGoing => 'Going';
+
+  @override
+  String get chatMentionMaybe => 'Maybe';
+
+  @override
+  String get chatMentionCantGo => 'Can’t go';
+
+  @override
+  String get chatMentionNoReply => 'No reply yet';
+
+  @override
+  String chatNewBelow(int count) {
+    return '$count new';
+  }
+
+  @override
+  String get chatBackToNewest => 'Back to newest';
+
+  @override
   String get chatReactLabel => 'React';
 
   @override

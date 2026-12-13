@@ -65,6 +65,9 @@ typedef ChatSendResult = ({ChatSendOutcome outcome, ChatFailureKind? failure});
 /// twice. It leaves the outbox once the server has taken it, or once it
 /// can never go.
 ///
+/// A waiting reply whose original was deleted before it went is sent as a
+/// plain message, without the reply, rather than failing for good.
+///
 /// Only the signed-in person's own entries are sent: on a phone where
 /// "Sign in as" changed who is signed in, another person's wait for them.
 final chatOutboxControllerProvider =
@@ -185,6 +188,13 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
       await _forget(clientId);
       return (outcome: ChatSendOutcome.sent, failure: null);
     } on ChatFailure catch (failure) {
+      // The message it answers was deleted while it waited: it goes as a
+      // plain message instead, with its same client id (chat piece 1).
+      if (failure.kind == ChatFailureKind.replyGone &&
+          entry.replyToId != null) {
+        await _keep(entry.withoutReply());
+        return _attempt(clientId);
+      }
       return _failed(entry, failure.kind);
     } on Exception {
       return _failed(entry, ChatFailureKind.offline);

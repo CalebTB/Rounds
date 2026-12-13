@@ -56,6 +56,18 @@ class ChatOutboxEntry {
     mentions: mentions,
   );
 
+  /// The entry as a plain message, answering nothing: what is sent when
+  /// the message it answered can't be answered any more (RD062).
+  ChatOutboxEntry withoutReply() => ChatOutboxEntry(
+    clientId: clientId,
+    eventId: eventId,
+    authorId: authorId,
+    body: body,
+    createdAt: createdAt,
+    failed: failed,
+    mentions: mentions,
+  );
+
   /// The entry as JSON, for the phone's storage.
   Map<String, Object?> toJson() => {
     'client_id': clientId,

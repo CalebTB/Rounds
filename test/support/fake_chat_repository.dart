@@ -128,6 +128,10 @@ class FakeChatRepository implements ChatRepository {
   /// How many times a page's reactions were read: once a page.
   int reactionReads = 0;
   final deletes = <String>[];
+
+  /// The ids of messages deleted with [delete]: a reply to one is refused
+  /// as the server does (RD062).
+  final deleted = <String>{};
   final reports = <String>[];
   final mutes = <({String eventId, bool muted})>[];
   final reads = <String>[];
@@ -341,6 +345,16 @@ class FakeChatRepository implements ChatRepository {
       mentions: mentions,
     ));
     await _check(sendFailure);
+    // As the server does, a reply to a deleted message is refused (RD062),
+    // unless it is a repeat of one already taken.
+    final repeat = _messages.values.any(
+      (messages) => messages.any(
+        (sent) => sent.authorId == callerId && sent.clientId == clientId,
+      ),
+    );
+    if (!repeat && replyToId != null && deleted.contains(replyToId)) {
+      throw const ChatFailure(ChatFailureKind.replyGone);
+    }
     for (final messages in _messages.values) {
       for (final sent in messages) {
         if (sent.authorId != callerId || sent.clientId != clientId) continue;
@@ -372,6 +386,7 @@ class FakeChatRepository implements ChatRepository {
       throw const ChatFailure(ChatFailureKind.notYours);
     }
     _messages[message.eventId]!.remove(message);
+    deleted.add(messageId);
     announceDelete();
   }
 

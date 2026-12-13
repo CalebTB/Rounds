@@ -6206,6 +6206,90 @@ abstract class AppLocalizations {
   /// **'Reply'**
   String get chatReply;
 
+  /// Event chat: the reply bar over the message box, naming whose message the reply answers (V2ChatReplying). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String chatReplyingTo(String name);
+
+  /// Event chat: the reply bar over the message box when the reply answers your own message (V2ChatReplying draws a friend's). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to yourself'**
+  String get chatReplyingToYourself;
+
+  /// Event chat: what a screen reader hears for the reply bar's X, which takes the reply away and keeps what was typed (V2ChatReplying's aria-label). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop replying'**
+  String get chatStopReplying;
+
+  /// Event chat: what a screen reader hears for a reply's quote, which glides to the original (V2ChatReply's aria-label, Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {name}’s message'**
+  String chatQuoteGoTo(String name);
+
+  /// Event chat: what a screen reader hears for a reply's quote of your own message, which glides to it (V2ChatReply, Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to your message'**
+  String get chatQuoteGoToYours;
+
+  /// Event chat: a reply's quote when the message it answered was deleted (V2ChatReplyGone). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted'**
+  String get chatQuoteDeleted;
+
+  /// Event chat: a reply's quote when the message it answered is hidden from you: its sender is blocked, or you reported it (V2ChatReplyGone). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Message hidden'**
+  String get chatQuoteHidden;
+
+  /// Event chat: what a screen reader hears for the list of people that lifts over the message box when @ is typed (V2ChatMention's aria-label). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'People in this chat'**
+  String get chatMentionListLabel;
+
+  /// Event chat: under a name in the @ list, when that person is going (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get chatMentionGoing;
+
+  /// Event chat: under a name in the @ list, when that person answered Maybe (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get chatMentionMaybe;
+
+  /// Event chat: under a name in the @ list, when that person can't go (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t go'**
+  String get chatMentionCantGo;
+
+  /// Event chat: under a name in the @ list, when that person hasn't answered (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet'**
+  String get chatMentionNoReply;
+
+  /// Event chat: the pill above the message box when you're scrolled up and messages land, counting them; tapping it goes down to them (V2ChatNewBelow). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String chatNewBelow(int count);
+
+  /// Event chat: the pill above the message box after a reply's quote glided you to its original; tapping it glides back down (Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to newest'**
+  String get chatBackToNewest;
+
   /// Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1.
   ///
   /// In en, this message translates to:

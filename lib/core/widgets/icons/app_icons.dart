@@ -101,7 +101,11 @@ enum AppIcons {
   reply('reply'),
 
   /// The chat hold menu's Copy, two sheets (V2ChatHold; chat piece 1).
-  copy('copy');
+  copy('copy'),
+
+  /// The chat's "3 new" and "Back to newest" pills, an arrow down
+  /// (V2ChatNewBelow, Motion 41; chat piece 1).
+  arrowDown('arrow_down');
 
   const AppIcons(this._file, {this.hasGround = false});
 
