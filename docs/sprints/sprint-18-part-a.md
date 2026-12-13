@@ -27,8 +27,6 @@ No screens: Part A has no boards.
 
 - The `?token=` fallback on `GET guest` stays until Part C's page sends the header. The close, or the first change after
   Part C merges, removes it (`handler.ts`, one line).
-- The spec's data model doesn't list `email_codes` or `event_guests.proven_email` yet. `docs/spec/` is Caleb's to edit,
-  so `check_refs` fails on this branch until his line is added. The wording is in the pull request.
 
 ## Schema changes
 
@@ -135,6 +133,6 @@ None for Part A. Its server pieces are checked on phones through Parts B, C and 
 - Access audit: every public table has row-level security, every definer function sets `search_path`, the new helpers
   can be called by nobody, `email_codes` grants nothing to the app, and `supabase db advisors --type security` finds no
   issues.
-- `check_all`: names, Dart, release guards, push words and board shots clean. `check_refs` fails on `email_codes`
-  missing from the spec's data model (see "What was left out").
+- `check_all`: clean. `email_codes` and `event_guests.proven_email` were added to the spec's data model as Caleb's
+  edit (his yes, Dec 13).
 - `flutter analyze` and `flutter test`: not run, Flutter isn't installed in the build container, and no Dart changed.
