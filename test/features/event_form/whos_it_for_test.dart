@@ -1,8 +1,9 @@
 // Who's it for on New event (V2CircleWho, V2CircleCreate; Sprint 16.5):
-// with circles in the group, the first field picks the group or one of
-// them, the button names the circle, and the circle goes with the event.
-// With none there is nothing to choose and the row doesn't show. Edit
-// can't change who an event is for.
+// the first field picks the group or one of its circles, the button names
+// the circle, and the circle goes with the event. From Sprint 17 it shows
+// with no circles too, since the group plus guests and just a guest list
+// are always there (whos_it_for_guests_test.dart). Edit can't change who
+// an event is for.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
@@ -52,17 +53,22 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('with no circles in the group there is nothing to choose: '
-      'no Who\'s it for row, and Send goes to the group', (tester) async {
+  testWidgets('with no circles in the group Who\'s it for still comes first, '
+      'on the group, and Send goes to the group', (tester) async {
     final world = FormWorld();
     await world.pump(tester);
     await openCreate(tester);
-    expect(whoRow(), findsNothing);
-    expect(find.text(strings.whosItForLabel), findsNothing);
+    expect(whoRow(), findsOneWidget);
+    expect(
+      find.descendant(of: whoRow(), matching: find.text('The Usuals')),
+      findsOneWidget,
+    );
     expect(buttonLabel(tester), strings.eventFormSendTo('The Usuals'));
     await fillIn(tester);
     await tapShown(tester, mainButton);
     expect(world.events.createdCircleIds, [null]);
+    expect(world.events.createdGuestsOn, [false]);
+    expect(world.events.created.single.groupId, world.groupId);
   });
 
   testWidgets('with circles, Who\'s it for comes first on the group, and its '
@@ -83,7 +89,7 @@ void main() {
 
     await tapShown(tester, whoRow());
     final rows = find.byType(WhosItForRow);
-    expect(rows, findsNWidgets(3));
+    expect(rows, findsNWidgets(5));
     expect(find.text(strings.whosItForGroupLine), findsOneWidget);
     expect(
       find.text(strings.whosItForCircleLine('The Usuals', 4)),
@@ -96,9 +102,18 @@ void main() {
     final picked = tester.widgetList<WhosItForRow>(rows).toList();
     expect(
       [for (final row in picked) row.name],
-      ['The Usuals', 'Climbers', 'Book club'],
+      [
+        'The Usuals',
+        'Climbers',
+        'Book club',
+        strings.whosItForGroupAndGuests('The Usuals'),
+        strings.whosItForGuestList,
+      ],
     );
-    expect([for (final row in picked) row.picked], [true, false, false]);
+    expect(
+      [for (final row in picked) row.picked],
+      [true, false, false, false, false],
+    );
     expect(
       find.bySemanticsLabel(RegExp(strings.whosItForPicked)),
       findsOneWidget,
@@ -214,7 +229,7 @@ void main() {
     await world.pump(tester, phone: smallestPhone, textScale: largestTextScale);
     await openCreate(tester);
     await tapShown(tester, whoRow());
-    expect(find.byType(WhosItForRow), findsNWidgets(3));
+    expect(find.byType(WhosItForRow), findsNWidgets(5));
     expect(tester.takeException(), isNull);
     await tapShown(tester, find.text('Book club'));
     FocusManager.instance.primaryFocus?.unfocus();

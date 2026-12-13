@@ -4,6 +4,7 @@
 // it goes; not found, couldn't load, offline
 // and live (Sprint 10).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/navigation/expense_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -313,7 +314,11 @@ void main() {
         'pizza',
         seed: (money) => seedPizza(money, anyPaid: false),
       );
-      await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
+      await money.markPaid(
+        alex.id,
+        BalanceSide.owedToYou,
+        MoneyScope.group(seedGroup),
+      );
       money.emitChange();
       await tester.pumpAndSettle();
       expect(

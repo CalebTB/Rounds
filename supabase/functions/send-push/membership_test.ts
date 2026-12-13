@@ -1,6 +1,7 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import { inEventCircle, mutedFor, stillMember } from "./membership.ts";
 import type { Notification } from "./types.ts";
+import type { GuestReach } from "./store.ts";
 
 const groups = new Map([["e1", "g1"]]);
 
@@ -86,4 +87,25 @@ Deno.test("someone taken out of the event's circle is not", () => {
 Deno.test("a group event and a row with no event pass the circle check", () => {
   assertEquals(inEventCircle(row("e2"), circles, []), true);
   assertEquals(inEventCircle(row(null), circles, []), true);
+});
+
+// Sprint 17: rows about a one-off, or for a guest, have no group.
+
+const reach: GuestReach[] = [{ event_id: "e7", user_id: "ana", muted: false }];
+
+Deno.test("someone who reaches the event outside its group is told; nobody else is", () => {
+  assertEquals(stillMember(row("e7"), groups, [], reach), true);
+  assertEquals(stillMember(row("e7"), groups, [], []), false, "a host or guest who left");
+  assertEquals(stillMember({ ...row("e7"), user_id: "ben" }, groups, [], reach), false);
+});
+
+Deno.test("a guest passes the circle check of the event they reach", () => {
+  const circles = new Map([["e7", "c1"]]);
+  assertEquals(inEventCircle(row("e7"), circles, [], reach), true);
+  assertEquals(inEventCircle(row("e7"), circles, [], []), false);
+});
+
+Deno.test("a guest's mute is their mute on the event", () => {
+  assertEquals(mutedFor(row("e7"), groups, [], reach), false);
+  assertEquals(mutedFor(row("e7"), groups, [], [{ event_id: "e7", user_id: "ana", muted: true }]), true);
 });

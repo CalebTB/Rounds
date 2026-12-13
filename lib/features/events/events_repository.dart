@@ -65,16 +65,22 @@ abstract interface class EventsRepository {
   /// [circleId] makes it for one of the caller's circles in the group
   /// (Sprint 16.5): only its people see it. Null is the whole group.
   ///
+  /// [guestsOn] makes it take guests from a link as well (Sprint 17): the
+  /// group plus guests. A null [groupId] makes a one-off, an event with no
+  /// group, which always takes guests. Either way its first link is made
+  /// with it.
+  ///
   /// Throws an [EventsFailure]: notAMember, refused, idTaken (another
   /// event has [eventId]: send again with a fresh one), notFound (signed
   /// out, or a circle the caller isn't in) or unreachable.
   Future<String> create(
-    String groupId,
+    String? groupId,
     EventDraft draft, {
     required PhoneTimeZone zone,
     String? zoneName,
     required String eventId,
     String? circleId,
+    bool guestsOn = false,
   });
 
   /// Replaces every field of the event with [draft]'s, the repeat and the

@@ -100,6 +100,10 @@ class FakeCrewRepository implements CrewRepository {
   CrewFailure? removeFailure;
   CrewFailure? leaveFailure;
   CrewFailure? transferFailure;
+  CrewFailure? deleteFailure;
+
+  /// Groups with a cost still owed on: Delete group is refused for them.
+  final owed = <String>{};
   Object? lookUpError;
   Object? groupError;
   Completer<void>? hold;
@@ -114,6 +118,7 @@ class FakeCrewRepository implements CrewRepository {
   final removed = <String>[];
   final left = <String>[];
   final transferredTo = <String>[];
+  final deleted = <String>[];
   int groupReads = 0;
 
   final _groups = <String, _FakeGroup>{};
@@ -413,6 +418,29 @@ class FakeCrewRepository implements CrewRepository {
       throw const CrewFailure(CrewProblem.memberGone);
     }
     group.ownerId = newOwnerId;
+  }
+
+  @override
+  Future<bool> hasUnpaidShares(String groupId) async {
+    await hold?.future;
+    _ownedBy(groupId);
+    return owed.contains(groupId);
+  }
+
+  @override
+  Future<void> deleteGroup(String groupId) async {
+    deleted.add(groupId);
+    await hold?.future;
+    final failure = deleteFailure;
+    if (failure != null) throw failure;
+    final group = _ownedBy(groupId);
+    if (owed.contains(groupId)) {
+      throw const CrewFailure(CrewProblem.unpaidShares);
+    }
+    _groups.remove(groupId);
+    for (final person in group.members) {
+      _changed(person);
+    }
   }
 
   @override

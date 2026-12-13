@@ -95,7 +95,10 @@ class _ManageLoad extends ConsumerWidget {
       hasContent: group.hasValue && personId != null,
       failed: group.hasError && !group.hasValue,
       working: group.isLoading,
-      onRefresh: () => ref.refresh(crewGroupProvider(groupId).future),
+      onRefresh: () {
+        ref.invalidate(groupOwedProvider(groupId));
+        return ref.refresh(crewGroupProvider(groupId).future);
+      },
       content: (context) =>
           _ManageBody(group: group.requireValue, personId: personId!),
       loading: (context) => const ManageSkeleton(),
@@ -139,6 +142,8 @@ class _ManageBody extends ConsumerWidget {
       onPhoto: () => flows().changePhoto(),
       onTransfer: () => flows().transfer(personId),
       onRemove: (member) => flows().remove(member),
+      onDelete: () => flows().delete(),
+      owed: ref.watch(groupOwedProvider(group.id)).value ?? false,
     );
   }
 }

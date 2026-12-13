@@ -144,6 +144,32 @@ class ManageFlows {
     );
   }
 
+  /// The owner's Delete group: asks first, as Leave group does (no board
+  /// draws it; Caleb, Dec 10), then deletes it for everyone, its photo
+  /// with it. The router then moves on as after a leave: to the person's
+  /// next group, or Join or start a group.
+  Future<void> delete() async {
+    final yes = await askFirst(
+      context,
+      title: _strings.manageDeleteTitle(group.name),
+      message: _strings.manageDeleteMessage,
+      confirmLabel: _strings.manageDelete,
+    );
+    if (yes) await _delete();
+  }
+
+  Future<void> _delete() async {
+    final outcome = await actions.deleteGroup(
+      group.id,
+      photoPath: group.photoPath,
+    );
+    _say.say(
+      outcome,
+      failed: _strings.manageDeleteFailed(group.name),
+      retry: _delete,
+    );
+  }
+
   /// A member's Leave group: asks first (MvpManageLeave), then leaves.
   /// The router then sends them to Join or start a group.
   Future<void> leave() async {

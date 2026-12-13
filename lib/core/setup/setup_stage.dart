@@ -20,7 +20,7 @@ enum SetupStage {
   /// A profile but no group: Join or start a group.
   needsGroup,
 
-  /// A profile and a group: the tabs.
+  /// A profile and a group, or a one-off (Sprint 17): the tabs.
   ready,
 }
 
@@ -37,7 +37,7 @@ SetupStage setupStageOf({
   final known = status.value;
   if (known != null && known.personId == personId) {
     if (!known.hasProfile) return SetupStage.needsProfile;
-    return known.groupId == null ? SetupStage.needsGroup : SetupStage.ready;
+    return known.hasPlace ? SetupStage.ready : SetupStage.needsGroup;
   }
   if (status.hasError && !status.isLoading) return SetupStage.failed;
   return SetupStage.checking;

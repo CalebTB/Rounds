@@ -13,6 +13,7 @@ class SetupPlaces {
     required this.joining,
     required this.notify,
     required this.home,
+    this.claiming = AppRoutes.guestClaiming,
   });
 
   /// The quiet loading place, and its error state.
@@ -33,6 +34,9 @@ class SetupPlaces {
 
   /// Allow notifications, once per phone after setup.
   final String notify;
+
+  /// Where a guest link opened in the app is claimed (Sprint 17).
+  final String claiming;
   final String home;
 }
 
@@ -55,12 +59,17 @@ class SetupPlaces {
 /// from a link isn't bounced to the waiting place and on to the tabs. With
 /// a pending invite, a profile and no group, every place leads to
 /// [SetupPlaces.joining], where the invite is used.
+///
+/// A guest link waiting to be claimed ([claimPending], Sprint 17) leads
+/// every place to [SetupPlaces.claiming] once there is a profile, with no
+/// group, or past Allow notifications; no invite is pending then.
 String? setupRedirect({
   required SetupStage stage,
   required String location,
   required SetupPlaces places,
   NotifyAsk notify = NotifyAsk.settled,
   String? pendingInvite,
+  bool claimPending = false,
 }) {
   String? goTo(String place, {Set<String> alsoFine = const {}}) =>
       location == place || alsoFine.contains(location) ? null : place;
@@ -76,6 +85,7 @@ String? setupRedirect({
       return goTo(places.profile);
     case SetupStage.needsGroup:
       if (pendingInvite != null) return goTo(places.joining);
+      if (claimPending) return goTo(places.claiming);
       return goTo(
         places.join,
         alsoFine: {places.joinAfterProfile, places.payLinks, places.profile},
@@ -87,6 +97,9 @@ String? setupRedirect({
         case NotifyAsk.unknown:
           return null;
         case NotifyAsk.settled:
+          if (claimPending && pendingInvite == null) {
+            return goTo(places.claiming);
+          }
           final inSetup = {
             places.waiting,
             places.profile,
@@ -95,6 +108,7 @@ String? setupRedirect({
             places.joinAfterProfile,
             places.joining,
             places.notify,
+            places.claiming,
           }.contains(location);
           return inSetup ? places.home : null;
       }

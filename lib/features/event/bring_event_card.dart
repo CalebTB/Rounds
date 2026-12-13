@@ -11,9 +11,10 @@ import '../bring/state/bring_controller.dart';
 import '../bring/widgets/bring_faces.dart';
 import '../bring/widgets/bring_row.dart';
 import '../bring/widgets/bring_tile_look.dart';
-import '../crew/crew_providers.dart';
 import 'bring_card_actions.dart';
 import 'event_tab.dart';
+import '../one_offs/event_crew.dart';
+import '../../core/setup/setup_gate.dart';
 
 /// The Bring list card on the event page (MvpEvent): "Bring list" in
 /// `headline`, "4 of 6 claimed" (or "Nothing yet") at its end in
@@ -43,7 +44,14 @@ class BringEventCard extends ConsumerWidget {
     final list = ref.watch(shownBringListProvider(eventId)).value;
     final crew = list == null
         ? null
-        : ref.watch(crewGroupProvider(list.groupId)).value;
+        : switch (eventCrewOf(
+            eventId: eventId,
+            groupId: list.groupId,
+            oneOffId: ref.watch(currentOneOffIdProvider),
+          )) {
+            final crewOf? => ref.watch(crewOf).value,
+            null => null,
+          };
     final heading = Semantics(
       // Its own node, so it's heard as a heading inside the card's button.
       container: true,

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/tab_switch.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -23,6 +25,9 @@ import 'guests_navigation.dart';
 /// only as tall as its words (Sprint 16.6, decision 11).
 /// A cancelled event's reads "Who was coming" (MvpEventCancelled), and
 /// its See all opens the list to read.
+///
+/// A group event with guests counts its guests too: "6 going, 2 of them
+/// guests · 1 no reply" (V2EventGuests, Sprint 17).
 class WhosComingCard extends StatelessWidget {
   const WhosComingCard({super.key, required this.view});
 
@@ -39,22 +44,33 @@ class WhosComingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
-    final counts = strings.eventCounts(
-      view.goingCount,
-      view.maybeCount,
-      view.noReplyCount,
-    );
+    // A group event with guests says how many are guests (V2EventGuests).
+    final counts = view.withGuestsOf != null && view.guestCount > 0
+        ? strings.guestsOnCounts(
+            view.goingCount,
+            view.guestCount,
+            view.maybeCount,
+            view.noReplyCount,
+          )
+        : strings.eventCounts(
+            view.goingCount,
+            view.maybeCount,
+            view.noReplyCount,
+          );
     final me = view.me;
     return AppSectionCard(
       title: view.event.isCancelled
           ? strings.eventWhoWasComing
           : strings.eventWhosComing,
       linkLabel: strings.eventSeeAll,
-      onTap: () => openGuests(
-        context,
-        tabRoot: EventTab.of(context).root,
-        eventId: view.event.id,
-      ),
+      // Inside a one-off, its Guests tab (Sprint 17).
+      onTap: EventTab.of(context) == EventTab.oneOff
+          ? () => TabSwitch.of(context).open(AppRoutes.oneOffGuests)
+          : () => openGuests(
+              context,
+              tabRoot: EventTab.of(context).root,
+              eventId: view.event.id,
+            ),
       child: Wrap(
         // The counts sit at the end beside faces, and at the start with
         // nobody going. They move as they tick, so the move doesn't show.

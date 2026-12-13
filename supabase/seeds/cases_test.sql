@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(24);
 
 \ir cases.sql
 
@@ -110,6 +110,16 @@ set local request.jwt.claims to
 select is(
   (select count(*)::int from public.events where title = 'Climbing gym'), 0,
   'Jordan, in The Usuals, doesn''t');
+select results_eq(
+  $$ select title, is_host from public.my_one_offs() $$,
+  $$ values ('Game night at mine'::text, false) $$,
+  'Jordan is a claimed guest on Sam''s one-off, in his selector');
+select results_eq(
+  $$ select kind, display_name, answer, answered_by_link
+       from public.event_people(current_setting('cases.game_night')::uuid) where not is_host $$,
+  $$ values ('guest'::text, 'Jordan'::text, 'going'::text, false),
+            ('guest', 'Kim', 'maybe', true), ('guest', 'Pat', 'going', true) $$,
+  'Game night at mine has two web guests and Jordan, claimed');
 reset role;
 
 -- The crew: five fillers, nobody can sign in as them.

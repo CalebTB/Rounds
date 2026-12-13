@@ -50,7 +50,9 @@ class ExpenseFormPage extends ConsumerStatefulWidget {
   final ExpenseForm form;
 
   /// The group whose events the Event row offers.
-  final String groupId;
+  /// The group whose events the Event row picks from; null inside a
+  /// one-off (Sprint 17), whose one event is filled in and stays.
+  final String? groupId;
   final ValueChanged<Expense> onSent;
   final ValueChanged<MoneyFailureKind> onClosed;
   final VoidCallback onDeleted;
@@ -93,10 +95,12 @@ class _ExpenseFormPageState extends ConsumerState<ExpenseFormPage> {
   bool get _busy => _form.saving || _links.saving || _deleting;
 
   Future<void> _pickEvent() async {
+    final groupId = widget.groupId;
+    if (groupId == null) return;
     FocusManager.instance.primaryFocus?.unfocus();
     final choice = await pickExpenseEvent(
       context,
-      groupId: widget.groupId,
+      groupId: groupId,
       pickedId: _form.event?.id,
     );
     if (choice != null && choice.id != _form.event?.id) {
@@ -210,7 +214,7 @@ class _ExpenseFormPageState extends ConsumerState<ExpenseFormPage> {
             AbsorbPointer(key: _toastArea, absorbing: _busy, child: fields),
         child: ExpenseFormView(
           form: _form,
-          onPickEvent: _pickEvent,
+          onPickEvent: widget.groupId == null ? null : _pickEvent,
           onDelete: _form.isNew ? null : _delete,
         ),
       ),

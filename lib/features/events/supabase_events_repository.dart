@@ -44,6 +44,7 @@ class SupabaseEventsRepository implements EventsRepository {
       'id, group_id, circle_id, creator_id, title, note, starts_at, starts_on, '
       'place_name, address, created_at, status, cancelled_at, ends_at, '
       'time_zone, repeat_unit, repeat_every, series_id, bring_list_on, '
+      'guests_on, '
       'rsvps(user_id, response, plus_ones, updated_at), '
       'secret_santa(event_id), '
       'date_poll_options(id, starts_at, starts_on, '
@@ -111,12 +112,13 @@ class SupabaseEventsRepository implements EventsRepository {
 
   @override
   Future<String> create(
-    String groupId,
+    String? groupId,
     EventDraft draft, {
     required PhoneTimeZone zone,
     String? zoneName,
     required String eventId,
     String? circleId,
+    bool guestsOn = false,
   }) => _call(
     () => _client.rpc<String>(
       'create_event',
@@ -125,6 +127,7 @@ class SupabaseEventsRepository implements EventsRepository {
         ..._fields(draft, zone, zoneName),
         'new_event_id': eventId,
         'event_circle_id': circleId,
+        'event_guests_on': guestsOn,
       },
     ),
   );
@@ -280,8 +283,9 @@ class SupabaseEventsRepository implements EventsRepository {
 
   static Event _event(Map<String, dynamic> row) => Event(
     id: row['id'] as String,
-    groupId: row['group_id'] as String,
+    groupId: row['group_id'] as String?,
     circleId: row['circle_id'] as String?,
+    guestsOn: row['guests_on'] as bool? ?? false,
     creatorId: row['creator_id'] as String,
     title: row['title'] as String,
     note: row['note'] as String?,

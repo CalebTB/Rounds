@@ -8,10 +8,14 @@ import '../../l10n/generated/app_localizations.dart';
 /// from, Home, Events or, from a circle's Coming up, Crew (Sprint 16.5),
 /// keeping the tab bar, and its back button names that tab and goes back
 /// to it (MvpEvent, "‹ Events").
+///
+/// A one-off's Event tab (Sprint 17) is its event page itself: what that
+/// page opens, the bring list or the Secret Santa, opens inside it.
 enum EventTab {
   home(AppRoutes.home),
   events(AppRoutes.events),
-  crew(AppRoutes.crew);
+  crew(AppRoutes.crew),
+  oneOff(AppRoutes.oneOffEvent);
 
   const EventTab(this.root);
 
@@ -23,6 +27,7 @@ enum EventTab {
     EventTab.home => strings.tabHome,
     EventTab.events => strings.tabEvents,
     EventTab.crew => strings.tabCrew,
+    EventTab.oneOff => strings.oneOffTabEvent,
   };
 
   /// The tab the page at [context] is in: the tab whose navigator holds

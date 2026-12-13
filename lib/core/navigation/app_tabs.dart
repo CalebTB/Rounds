@@ -165,6 +165,34 @@ final appTabs = <AppTab>[
   ),
 ];
 
+/// The pages an event page opens inside its tab, for a one-off's Event
+/// tab (Sprint 17, `oneOffTabs`): its Secret Santa, bring list, poll
+/// answers, a cost's pages, Your profile and, from the bell,
+/// Notifications. Its chat covers the tab bar
+/// ([eventCoveringPages]).
+List<RouteBase> eventTabPages() => [
+  _santaPage(),
+  _bringPage(),
+  _answersPage(),
+  ..._moneyPages(),
+  _youPage(),
+  GoRoute(
+    path: AppRoutes.notificationsSegment,
+    pageBuilder: (context, state) => pushPage(state, const InboxScreen()),
+  ),
+];
+
+/// An event page's chat, over the tabs, for a one-off's Event tab.
+List<RouteBase> eventCoveringPages(GlobalKey<NavigatorState> root) =>
+    _chatPage(root);
+
+/// Your profile and what opens over it, for a one-off's tabs.
+List<RouteBase> youPages() => [_youPage()];
+
+/// A cost's Expense screen, Settle up and Owed to you, for a one-off's
+/// Money tab.
+List<RouteBase> moneyPages() => _moneyPages();
+
 /// Money's pages, pushed inside the tab they were opened from, keeping the
 /// tab bar: a cost's Expense screen, Settle up and Owed to you (Sprint 10).
 /// Home's Balances and the Money tab open all three; Events opens the

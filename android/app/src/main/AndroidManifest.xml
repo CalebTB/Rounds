@@ -36,13 +36,16 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <!-- Sprint 13: rounds://join/<code> opens an invite, rounds://auth is
-                 the sign-in email's way back, until the domain's App Links. -->
+                 the sign-in email's way back, until the domain's App Links.
+                 Sprint 17: rounds://e/<code>?g=<token> is the guest page's
+                 Open in Rounds. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="rounds" android:host="join"/>
                 <data android:scheme="rounds" android:host="auth"/>
+                <data android:scheme="rounds" android:host="e"/>
             </intent-filter>
             <!-- Sprint 13: the domain's links, back on Dec 10 after 1.5.1. Android
                  verifies roundsapp.net against web/.well-known/assetlinks.json,

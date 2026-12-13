@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'balance_side.dart';
+import 'money_scope.dart';
 
 /// What one Mark as paid did, kept for its Undo: every unpaid share on one
 /// side between the two, across every event, marked paid at one moment
@@ -9,7 +10,7 @@ import 'balance_side.dart';
 @immutable
 class PaidMark {
   const PaidMark({
-    required this.groupId,
+    required this.scope,
     required this.personId,
     required this.side,
     required this.paidAt,
@@ -18,8 +19,12 @@ class PaidMark {
     required this.eventTitles,
   });
 
-  /// The group the shares were marked in: Undo goes back to it.
-  final String groupId;
+  /// The group the shares were marked in, or the one-off (Sprint 17):
+  /// Undo goes back to it.
+  final MoneyScope scope;
+
+  /// The group it was marked in, or null in a one-off.
+  String? get groupId => scope.groupId;
 
   /// The other person.
   final String personId;
@@ -39,12 +44,12 @@ class PaidMark {
   final List<String> eventTitles;
 
   /// Reads `mark_paid`'s answer: `person_id`, `direction`, `paid_at`,
-  /// `amount_cents`, `share_count` and `event_titles`, in [groupId].
+  /// `amount_cents`, `share_count` and `event_titles`, in [scope].
   ///
   /// Throws a [FormatException] or a [TypeError] for one it can't read.
-  factory PaidMark.fromJson(Map<String, dynamic> json, String groupId) =>
+  factory PaidMark.fromJson(Map<String, dynamic> json, MoneyScope scope) =>
       PaidMark(
-        groupId: groupId,
+        scope: scope,
         personId: json['person_id'] as String,
         side: BalanceSide.fromWire(json['direction'] as String),
         paidAt: DateTime.parse(json['paid_at'] as String).toUtc(),
@@ -59,7 +64,7 @@ class PaidMark {
   @override
   bool operator ==(Object other) =>
       other is PaidMark &&
-      other.groupId == groupId &&
+      other.scope == scope &&
       other.personId == personId &&
       other.side == side &&
       other.paidAt == paidAt &&
@@ -69,7 +74,7 @@ class PaidMark {
 
   @override
   int get hashCode => Object.hash(
-    groupId,
+    scope,
     personId,
     side,
     paidAt,

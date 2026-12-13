@@ -30,8 +30,10 @@ Finder onManage(Finder finder) =>
 Finder manageRow(String title) =>
     onManage(find.widgetWithText(AppListRow, title));
 
-/// A member's Leave group row.
-Finder leaveRow() => onManage(find.byType(ManageLeaveRow));
+/// A member's Leave group row. The owner's Delete group is laid out by the
+/// same widget, with its own words.
+Finder leaveRow() =>
+    onManage(find.widgetWithText(ManageLeaveRow, strings.manageLeave));
 
 /// The titles of Group settings' list rows, top to bottom.
 List<String> manageRowTitles(WidgetTester tester) => [

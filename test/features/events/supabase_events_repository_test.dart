@@ -190,7 +190,7 @@ void main() {
       columns,
       'id,group_id,circle_id,creator_id,title,note,starts_at,starts_on,place_name,'
       'address,created_at,status,cancelled_at,ends_at,time_zone,'
-      'repeat_unit,repeat_every,series_id,bring_list_on,'
+      'repeat_unit,repeat_every,series_id,bring_list_on,guests_on,'
       'rsvps(user_id,response,plus_ones,updated_at),'
       'secret_santa(event_id),'
       'date_poll_options(id,starts_at,starts_on,'
@@ -408,6 +408,21 @@ void main() {
     });
 
     test(
+      'reads a one-off: no group, and it takes guests (Sprint 17)',
+      () async {
+        server.answer = (_) => (
+          status: 200,
+          body: [
+            {...swapRow(), 'group_id': null, 'guests_on': true},
+          ],
+        );
+        final event = (await events.event(swap)).event;
+        expect(event.groupId, isNull);
+        expect(event.guestsOn, isTrue);
+      },
+    );
+
+    test(
       'reads a date poll: no day yet, its days earliest first, and '
       'everyone\'s votes with when each person last voted (Sprint 7)',
       () async {
@@ -497,6 +512,20 @@ void main() {
   });
 
   group('create', () {
+    test('makes a one-off: no group, and guests on (Sprint 17)', () async {
+      server.answer = (_) => (status: 200, body: swap);
+      await events.create(
+        null,
+        allDayDraft,
+        zone: FakeTimeZone.central,
+        eventId: swap,
+        guestsOn: true,
+      );
+      final body = server.seen.single.body as Map<String, Object?>;
+      expect(body, containsPair('event_group_id', null));
+      expect(body, containsPair('event_guests_on', true));
+    });
+
     test('calls create_event with the moment for a day and a time, and '
         'returns the id', () async {
       server.answer = (_) => (status: 200, body: swap);
@@ -530,6 +559,7 @@ void main() {
         'event_repeat_unit': 'month',
         'event_repeat_every': 1,
         'event_circle_id': null,
+        'event_guests_on': false,
       });
     });
 
@@ -584,6 +614,7 @@ void main() {
           'event_repeat_every': null,
           // The whole group.
           'event_circle_id': null,
+          'event_guests_on': false,
         });
       }
     });

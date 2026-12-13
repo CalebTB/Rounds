@@ -7,11 +7,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/expense_back.dart';
-import '../../core/setup/setup_gate.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../crew/crew_providers.dart';
+import '../money/money_crew.dart';
 import '../money/money_failure.dart';
 import '../money/money_providers.dart';
 import 'expense_skeleton.dart';
@@ -49,10 +48,12 @@ class ExpenseScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final root = expenseTabRoot(context);
-    final groupId = ref.watch(currentGroupIdProvider);
+    // Inside a one-off, its people with accounts (Sprint 17).
+    final scope = ref.watch(moneyScopeProvider);
+    final crewOf = moneyCrewOf(scope);
     final me = ref.watch(currentPersonProvider)?.id;
     final expense = ref.watch(expenseProvider(expenseId));
-    final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
+    final crew = crewOf == null ? null : ref.watch(crewOf);
     final balances = ref.watch(moneyOverviewProvider).value;
     final gone = _isGone(expense.error);
     final shown = gone ? null : expense.value;
@@ -106,7 +107,7 @@ class ExpenseScreen extends ConsumerWidget {
               : expense.isLoading || (crew?.isLoading ?? false),
           onRefresh: () => Future.wait([
             ref.refresh(expenseProvider(expenseId).future),
-            if (groupId != null) ref.refresh(crewGroupProvider(groupId).future),
+            ?refreshMoneyCrew(ref, scope),
           ]),
           content: (context) => ExpenseView(
             expense: shown!,
@@ -137,9 +138,7 @@ class ExpenseScreen extends ConsumerWidget {
             if (!expense.hasValue || expense.hasError) {
               ref.invalidate(expenseProvider(expenseId));
             }
-            if (groupId != null && !(crew?.hasValue ?? false)) {
-              ref.invalidate(crewGroupProvider(groupId));
-            }
+            if (!(crew?.hasValue ?? false)) retryMoneyCrew(ref, scope);
           },
         ),
       ),

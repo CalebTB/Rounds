@@ -19,7 +19,6 @@ import 'package:rounds/core/links/invite_links.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/widgets/widgets.dart';
-import 'package:rounds/features/crew/invite_link_row.dart';
 import 'package:rounds/features/crew/invite_new_code_button.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
 import 'package:rounds/features/home/home_screen.dart';
@@ -34,7 +33,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../support/fake_incoming_links.dart';
-import '../features/crew/crew_test_kit.dart' show PhoneClipboard, openInvite;
+import '../features/crew/crew_test_kit.dart' show openInvite;
 import '../features/invite/invite_joining_test.dart' show typeShown;
 import '../features/profile/profile_screen_support.dart' as profile;
 import '../features/sign_in/sign_in_test_world.dart' show emailField, typeCode;
@@ -371,10 +370,9 @@ void main() {
   });
 
   group('6. The QR opens the same place as the link', () {
-    testWidgets('the QR, the copied link, Share and Text it all carry '
+    testWidgets('the QR and Share both carry '
         'InviteLinks.build(code), and the incoming link handler routes it '
         'to that code', (tester) async {
-      final clipboard = PhoneClipboard(tester);
       final share = FakeShareSheet();
       final opener = FakeLinkOpener();
       final world = World(signedIn: true);
@@ -398,15 +396,8 @@ void main() {
       final qrLink = (qr.key! as ValueKey<String>).value;
       expect(qrLink, link);
 
-      final copy = find.descendant(
-        of: find.byType(InviteLinkRow),
-        matching: find.byType(CopyButton),
-      );
-      await tester.ensureVisible(copy);
-      await tester.pumpAndSettle();
-      await tester.tap(copy);
-      await tester.pumpAndSettle();
-      expect(clipboard.copied, [link]);
+      // No Link row to copy it from (Caleb, Dec 9).
+      expect(onInvite(find.textContaining('/join/')), findsNothing);
 
       Future<void> tapButton(String label) async {
         final b = onInvite(find.widgetWithText(AppButton, label)).first;
@@ -418,14 +409,11 @@ void main() {
 
       await tapButton(strings.inviteShare);
       expect(share.shared.single, contains(link));
-      await tapButton(strings.crewInviteLinkTextIt);
-      final sms = Uri.decodeComponent(
-        opener.opened.single.toString().split('body=').last,
-      );
-      expect(sms, contains(link));
+      // No Text it (Caleb, Dec 9).
+      expect(onInvite(find.text('Text it')), findsNothing);
 
       // Whatever a camera reads off the QR is what the app routes on.
-      for (final read in [qrLink, clipboard.copied.single]) {
+      for (final read in [qrLink, link]) {
         expect(InviteLinks.codeIn(Uri.parse(read)), code);
         world.links.open(Uri.parse(read));
         await tester.pumpAndSettle();

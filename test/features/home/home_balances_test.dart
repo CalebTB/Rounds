@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -236,8 +237,16 @@ void main() {
     final world = balancesWorld();
     final money = moneyOf(world);
     seedMvpHome(money, world);
-    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
-    await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
+    await money.markPaid(
+      jordan.id,
+      BalanceSide.youOwe,
+      MoneyScope.group(seedGroup),
+    );
+    await money.markPaid(
+      alex.id,
+      BalanceSide.owedToYou,
+      MoneyScope.group(seedGroup),
+    );
     await pumpHome(tester, world, money);
 
     expect(find.byType(UpNextCard), findsOneWidget);
@@ -327,14 +336,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(rowTitles(tester), ['You owe Jordan', 'Alex owes you']);
 
-    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
+    await money.markPaid(
+      jordan.id,
+      BalanceSide.youOwe,
+      MoneyScope.group(seedGroup),
+    );
     money.emitChange();
     await tester.pumpAndSettle();
     expect(rowTitles(tester), ['Alex owes you']);
 
     // The last balance cleared: Balances folds away with its last row
     // still in it, not empty.
-    await money.markPaid(alex.id, BalanceSide.owedToYou, seedGroup);
+    await money.markPaid(
+      alex.id,
+      BalanceSide.owedToYou,
+      MoneyScope.group(seedGroup),
+    );
     money.emitChange();
     await tester.pump();
     await tester.pump();

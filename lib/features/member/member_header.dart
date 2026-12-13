@@ -24,7 +24,10 @@ class MemberHeader extends StatelessWidget {
   });
 
   final CrewMember member;
-  final String groupName;
+
+  /// The group they are shown in, or null with none (Sprint 17: someone
+  /// whose only places are one-offs), when [line] says nothing either.
+  final String? groupName;
 
   /// In place of the circle, as Your profile's with your photo
   /// (`YouAvatar`); the same `avatar-lg` size.
@@ -62,15 +65,21 @@ class MemberHeader extends StatelessWidget {
               style: AppTextStyles.title1.copyWith(color: c.text),
             ),
           ),
-          Text(
-            line ??
-                (member.isOwner
-                    ? strings.memberOwnerOf(groupName)
-                    : strings.memberIn(groupName)),
-            style: AppTextStyles.callout.copyWith(color: c.textMuted),
-          ),
+          if (_line(strings) case final words?)
+            Text(
+              words,
+              style: AppTextStyles.callout.copyWith(color: c.textMuted),
+            ),
         ],
       ),
     );
+  }
+
+  String? _line(AppLocalizations strings) {
+    final group = groupName;
+    if (line != null || group == null) return line;
+    return member.isOwner
+        ? strings.memberOwnerOf(group)
+        : strings.memberIn(group);
   }
 }

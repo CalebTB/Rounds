@@ -31,11 +31,15 @@ class BalanceSection extends StatelessWidget {
     required this.side,
     required this.overview,
     required this.crew,
+    this.tabRoot = AppRoutes.money,
   });
 
   final BalanceSide side;
   final MoneyOverview overview;
   final CrewGroup crew;
+
+  /// The tab it shows in, where Settle up and Owed to you open.
+  final String tabRoot;
 
   /// Whether anyone is on [side] of [overview].
   static bool hasRows(MoneyOverview overview, BalanceSide side) =>
@@ -82,12 +86,12 @@ class BalanceSection extends StatelessWidget {
           : strings.moneyTabRowYouOwe(balance.name, amount),
       action: owedToYou
           ? MoneyNudgeLink(
-              tabRoot: AppRoutes.money,
+              tabRoot: tabRoot,
               personId: id,
               name: balance.name,
               nudgedAt: balance.nudgedAt,
             )
-          : MoneyPayButton(tabRoot: AppRoutes.money, personId: id),
+          : MoneyPayButton(tabRoot: tabRoot, personId: id),
     );
   }
 }

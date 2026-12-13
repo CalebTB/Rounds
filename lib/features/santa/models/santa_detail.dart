@@ -27,7 +27,10 @@ class SantaDetail {
   });
 
   final String eventId;
-  final String groupId;
+
+  /// The event's group, or null on a one-off (Sprint 17), whose people
+  /// with accounts are [members].
+  final String? groupId;
 
   /// The event's host: the only one who sets it up and draws.
   final String hostId;

@@ -88,6 +88,20 @@ abstract interface class CrewRepository {
   /// unreachable.
   Future<void> transferOwnership(String groupId, String newOwnerId);
 
+  /// Whether any cost on the group's events still has an unpaid share,
+  /// whoever owes it, circle events included. Owner only: Group settings
+  /// turns Delete group off while it is true (Caleb, Dec 10).
+  ///
+  /// Throws a [CrewFailure]: notTheOwner, notAMember or unreachable.
+  Future<bool> hasUnpaidShares(String groupId);
+
+  /// Deletes the group and everything in it for every member. Owner only,
+  /// and refused while anything in it is still owed (Caleb, Dec 10).
+  ///
+  /// Throws a [CrewFailure]: notTheOwner, unpaidShares, notAMember or
+  /// unreachable.
+  Future<void> deleteGroup(String groupId);
+
   /// Fires when [personId]'s own memberships change: above all when they
   /// are removed, so the phone can leave the group's screens at once
   /// (Realtime on `memberships`). Also fires each time it joins, as

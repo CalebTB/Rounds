@@ -33,7 +33,7 @@ void main() {
     for (final scale in phoneTextScales) {
       final where = 'on the ${phone.name} at ${scale}x text';
 
-      testWidgets('Invite: the QR and the Code and Link rows are as tall '
+      testWidgets('Invite: the QR and the Code row are as tall '
           'while the code loads as once it lands, so Share never moves, '
           '$where', (tester) async {
         final auth = FakeAuth.signedInAs(sam);
@@ -56,8 +56,8 @@ void main() {
         await openInvite(tester, settle: false);
         await tester.pump(LoadingTiming.quietFor);
         await tester.pump(AppDurations.durationSlow);
-        // The code's line and the link's.
-        expect(onInvite(find.byType(SkeletonText)), findsNWidgets(2));
+        // The code's line; no Link row (Caleb, Dec 9).
+        expect(onInvite(find.byType(SkeletonText)), findsOneWidget);
         final qr = tester.getRect(onInvite(find.byType(InviteQrCard)));
         final row = tester.getRect(onInvite(find.byType(AppListGroup)));
         final share = tester.getRect(

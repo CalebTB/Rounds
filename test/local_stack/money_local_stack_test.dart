@@ -50,6 +50,7 @@ library;
 import 'dart:math' show Random;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/ids/random_uuid.dart';
@@ -191,15 +192,22 @@ void main() {
     expect(await bell(asTaylor, 'expense_new'), hasLength(1));
     expect(await bell(asSam, 'expense_new'), isEmpty);
 
-    final overview = await sams.overview(groupId);
+    final overview = await sams.overview(MoneyScope.group(groupId));
     expect(overview.owedToYouCents, 666);
     expect(overview.youOweCents, 0);
-    expect((await jordans.overview(groupId)).youOweCents, 333);
+    expect(
+      (await jordans.overview(MoneyScope.group(groupId))).youOweCents,
+      333,
+    );
   });
 
   test('line 2: Jordan marks paid, Sam has a balance_paid row; Undo takes '
       'it back and the share is unpaid again', () async {
-    final mark = await jordans.markPaid(sam.id, BalanceSide.youOwe, groupId);
+    final mark = await jordans.markPaid(
+      sam.id,
+      BalanceSide.youOwe,
+      MoneyScope.group(groupId),
+    );
     expect(mark.amountCents, 333);
     expect(mark.shareCount, 1);
     expect(mark.eventTitles, ['Pizza night']);
@@ -215,9 +223,12 @@ void main() {
     );
 
     expect((await sams.expense(expenseId)).shareOf(jordan.id)!.paid, isTrue);
-    expect(await sams.balanceItems(jordan.id, groupId), isEmpty);
     expect(
-      (await sams.overview(groupId)).owedToYouCents,
+      await sams.balanceItems(jordan.id, MoneyScope.group(groupId)),
+      isEmpty,
+    );
+    expect(
+      (await sams.overview(MoneyScope.group(groupId))).owedToYouCents,
       333,
       reason: 'Taylor',
     );
@@ -228,7 +239,7 @@ void main() {
     );
     // A second mark finds nothing left.
     await expectLater(
-      jordans.markPaid(sam.id, BalanceSide.youOwe, groupId),
+      jordans.markPaid(sam.id, BalanceSide.youOwe, MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.nothingToMark),
     );
 
@@ -237,8 +248,14 @@ void main() {
     final back = (await sams.expense(expenseId)).shareOf(jordan.id)!;
     expect(back.paid, isFalse);
     expect(back.markedBy, isNull);
-    expect((await sams.overview(groupId)).owedToYouCents, 666);
-    expect((await jordans.overview(groupId)).youOweCents, 333);
+    expect(
+      (await sams.overview(MoneyScope.group(groupId))).owedToYouCents,
+      666,
+    );
+    expect(
+      (await jordans.overview(MoneyScope.group(groupId))).youOweCents,
+      333,
+    );
     // Undo twice finds nothing.
     await expectLater(
       jordans.undoPaid(mark),
@@ -249,7 +266,7 @@ void main() {
     final bySam = await sams.markPaid(
       jordan.id,
       BalanceSide.owedToYou,
-      groupId,
+      MoneyScope.group(groupId),
     );
     expect(bySam.amountCents, 333);
     final jordanTold = await bell(asJordan, 'balance_paid');
@@ -257,24 +274,29 @@ void main() {
     expect(jordanTold.single['actor_id'], sam.id);
     await sams.undoPaid(bySam);
     expect(await bell(asJordan, 'balance_paid'), isEmpty);
-    expect((await jordans.overview(groupId)).youOweCents, 333);
+    expect(
+      (await jordans.overview(MoneyScope.group(groupId))).youOweCents,
+      333,
+    );
   });
 
   test('line 3: Sam nudges Taylor once; a second nudge the same day is '
       'refused and adds nothing', () async {
-    await sams.nudge(taylor.id, groupId);
+    await sams.nudge(taylor.id, MoneyScope.group(groupId));
     final nudges = await bell(asTaylor, 'balance_nudge');
     expect(nudges, hasLength(1));
     expect(nudges.single['actor_id'], sam.id);
     expect(nudges.single['data']['amount_cents'], 333);
     expect(
-      (await sams.overview(groupId)).balanceWith(taylor.id)!.nudgedAt,
+      (await sams.overview(
+        MoneyScope.group(groupId),
+      )).balanceWith(taylor.id)!.nudgedAt,
       isNotNull,
       reason: 'the screen reads "Nudged today" from this',
     );
 
     await expectLater(
-      sams.nudge(taylor.id, groupId),
+      sams.nudge(taylor.id, MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.nudgeTooSoon),
     );
     expect(await bell(asTaylor, 'balance_nudge'), hasLength(1));
@@ -282,18 +304,28 @@ void main() {
     // Nudging is for what someone owes you: Taylor owes Sam, not the other
     // way round.
     await expectLater(
-      taylors.nudge(sam.id, groupId),
+      taylors.nudge(sam.id, MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.nothingToNudge),
     );
   });
 
   test('line 4: Taylor marks the last thing she owes and her overview is all '
       'square', () async {
-    expect((await taylors.overview(groupId)).youOweCents, 333);
-    expect((await taylors.overview(groupId)).allSquare, isFalse);
+    expect(
+      (await taylors.overview(MoneyScope.group(groupId))).youOweCents,
+      333,
+    );
+    expect(
+      (await taylors.overview(MoneyScope.group(groupId))).allSquare,
+      isFalse,
+    );
 
-    await taylors.markPaid(sam.id, BalanceSide.youOwe, groupId);
-    final after = await taylors.overview(groupId);
+    await taylors.markPaid(
+      sam.id,
+      BalanceSide.youOwe,
+      MoneyScope.group(groupId),
+    );
+    final after = await taylors.overview(MoneyScope.group(groupId));
     expect(after.balances, isEmpty);
     expect(after.youOweCents, 0);
     expect(after.activity, hasLength(1), reason: 'the cost is still there');
@@ -301,7 +333,7 @@ void main() {
     expect(after.noCosts, isFalse);
     expect(await bell(asSam, 'balance_paid'), hasLength(1));
     // Sam is still owed by Jordan: nothing is netted across people.
-    final samsView = await sams.overview(groupId);
+    final samsView = await sams.overview(MoneyScope.group(groupId));
     expect(samsView.owedToYouCents, 333);
     expect(samsView.allSquare, isFalse);
   });
@@ -310,12 +342,12 @@ void main() {
       'or nudge, and a signed-out caller is refused', () async {
     // Sprint 16: the group's balances refuse someone not in it.
     await expectLater(
-      alexs.overview(groupId),
+      alexs.overview(MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.notMember),
     );
     expect(await alexs.eventCosts(eventId), isEmpty);
     await expectLater(
-      alexs.balanceItems(sam.id, groupId),
+      alexs.balanceItems(sam.id, MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.notMember),
     );
     expect(await asAlex.client.from('expenses').select('id'), isEmpty);
@@ -334,11 +366,11 @@ void main() {
       failsWith(MoneyFailureKind.notFound),
     );
     await expectLater(
-      alexs.markPaid(sam.id, BalanceSide.youOwe, groupId),
+      alexs.markPaid(sam.id, BalanceSide.youOwe, MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.notMember),
     );
     await expectLater(
-      alexs.nudge(jordan.id, groupId),
+      alexs.nudge(jordan.id, MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.notMember),
     );
     // Not by writing the tables, either.
@@ -366,7 +398,7 @@ void main() {
     final signedOut = stack.signedOut();
     final nobody = SupabaseMoneyRepository(signedOut);
     await expectLater(
-      nobody.markPaid(sam.id, BalanceSide.youOwe, groupId),
+      nobody.markPaid(sam.id, BalanceSide.youOwe, MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.notMember),
     );
     await expectLater(
@@ -389,7 +421,7 @@ void main() {
     );
     final nobody = SupabaseMoneyRepository(stack.signedOut());
     await expectLater(
-      nobody.overview(groupId),
+      nobody.overview(MoneyScope.group(groupId)),
       failsWith(MoneyFailureKind.notMember),
     );
   });

@@ -55,13 +55,14 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   );
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
   const messages = unique(rows.flatMap((row) => (row.kind === "chat_message" ? sendingIds(row) : [])));
-  const [devices, prefs, eventGroups, eventCircles, memberships, bodies] = await Promise.all([
+  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach] = await Promise.all([
     store.devices(people),
     store.prefs(people),
     store.eventGroups(events),
     store.eventCircles(events),
     store.memberships(unique([...people, ...birthdayPeople])),
     store.messageBodies(messages),
+    store.guestReach(events),
   ]);
   const circleMembers = await store.circleMembers(unique([...eventCircles.values()]));
   const phones = byUser(devices);
@@ -70,9 +71,9 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
 
   for (const row of rows) {
     if (
-      !stillMember(row, eventGroups, memberships) ||
-      !inEventCircle(row, eventCircles, circleMembers) ||
-      mutedFor(row, eventGroups, memberships) ||
+      !stillMember(row, eventGroups, memberships, reach) ||
+      !inEventCircle(row, eventCircles, circleMembers, reach) ||
+      mutedFor(row, eventGroups, memberships, reach) ||
       !allowsPush(row.kind, settings.get(row.user_id))
     ) {
       summary.skipped++;

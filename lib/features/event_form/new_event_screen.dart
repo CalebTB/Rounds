@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/group_landing.dart';
 import '../../core/navigation/under_the_form.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
@@ -12,6 +13,7 @@ import '../crew/crew_providers.dart';
 import '../events/event_copy.dart';
 import '../events/events_providers.dart';
 import '../groups/my_groups.dart';
+import '../one_offs/share_one_off_link.dart';
 import 'close_event_form.dart';
 import 'event_form.dart';
 import 'event_form_page.dart';
@@ -34,9 +36,12 @@ import 'whos_it_for.dart';
 /// something has changed.
 ///
 /// Who's it for comes first once the person's circles in the group are
-/// read and there is at least one (Sprint 16.5): the group, or one of
-/// them. New event for a circle ([circleId], `?circle=`) opens on that
-/// circle.
+/// read (Sprint 16.5; from Sprint 17 with or without circles): the group,
+/// one of the circles, the group plus guests, or just a guest list. New
+/// event for a circle ([circleId], `?circle=`) opens on that circle. Just
+/// a guest list sends with "Create and share the link": the one-off is
+/// made, its link opens in the phone's share sheet, and the app switches
+/// into it.
 class NewEventScreen extends ConsumerStatefulWidget {
   const NewEventScreen({super.key, this.copyOf, this.circleId});
 
@@ -97,7 +102,37 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
           workingLabel: strings.eventFormSending,
           hint: strings.eventFormSendHint,
           onSaved: (eventId) => _opened(groupId, eventId),
+          onOneOffSaved: _oneOffMade,
         ),
+      ),
+    );
+  }
+
+  /// Just a guest list made the one-off with [eventId] (Sprint 17): its
+  /// link goes out through the phone's own share sheet, then the app
+  /// switches into the one-off, on its Event tab, in place of the form.
+  /// When the link didn't go out, a toast there says so, with Retry.
+  Future<void> _oneOffMade(String eventId, String title) async {
+    final strings = AppLocalizations.of(context);
+    final read = ProviderScope.containerOf(context).read;
+    final shared = await shareOneOffLink(
+      read,
+      eventId: eventId,
+      title: title,
+      strings: strings,
+    );
+    if (!mounted) return;
+    final router = GoRouter.of(context);
+    selectOneOff(ref.read, eventId);
+    router.go(AppRoutes.oneOffEvent);
+    if (shared) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => sayOneOffLinkNotShared(
+        read,
+        UnderTheForm.toasts(router),
+        eventId: eventId,
+        title: title,
+        strings: strings,
       ),
     );
   }

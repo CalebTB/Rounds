@@ -38,6 +38,29 @@ class GroupMemory {
   Future<void> select(String personId, String groupId) =>
       _letGo(() => lastGroup.write(personId, groupId));
 
+  /// Keeps the one-off with [eventId] as the place the app opens on next
+  /// time, or, with null, forgets it: the selected group is it again.
+  Future<void> selectOneOff(String personId, String? eventId) => _letGo(
+    () => eventId == null
+        ? lastGroup.clearOneOff(personId)
+        : lastGroup.writeOneOff(personId, eventId),
+  );
+
+  /// [personId]'s last one-off, or null when their last pick was a group,
+  /// or it can't be read in the loading wait.
+  static Future<String?> lastOneOffOf(
+    LastGroupStore store,
+    String personId,
+  ) async {
+    try {
+      return await store
+          .readOneOff(personId)
+          .timeout(LoadingTiming.giveUpAfter);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Forgets [groupId]'s saved plans, so a group left or removed from
   /// never opens again offline.
   Future<void> forget(String personId, String groupId) =>

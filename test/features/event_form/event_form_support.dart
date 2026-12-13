@@ -22,6 +22,8 @@ import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_id_maker.dart';
 import '../../support/fake_limits_repository.dart';
+import '../../support/fake_one_offs_repository.dart';
+import '../../support/fake_share_sheet.dart';
 
 /// Sam, the group's owner, and Jordan, another of the seven.
 final sam = testPeople[0];
@@ -70,6 +72,12 @@ class FormWorld {
   /// some.
   final circles = FakeCirclesRepository();
 
+  /// The phone's share sheet, which a one-off's link goes out through.
+  final share = FakeShareSheet();
+
+  /// The signed-in person's one-offs and their links (Sprint 17).
+  late final oneOffs = FakeOneOffsRepository(caller: () => auth.current?.id);
+
   /// The Usuals' id.
   String get groupId => crew.groupOf(sam.id)!;
 
@@ -108,6 +116,8 @@ class FormWorld {
     events: events,
     circles: circles,
     limits: limits,
+    share: share,
+    oneOffs: oneOffs,
     clock: clock,
     timeZone: timeZone,
     ids: ids,
@@ -167,7 +177,12 @@ Finder get nameField => fieldLabelled(strings.eventFormNameLabel);
 Finder get noteField => fieldLabelled(strings.eventFormNoteLabel);
 Finder get placeField => fieldLabelled(strings.eventFormPlaceNameLabel);
 Finder get addressField => fieldLabelled(strings.eventFormAddressLabel);
-Finder get whereField => find.byType(AppSummaryField);
+
+/// Where, by its label: Who's it for is a summary field too (Sprint 17).
+Finder get whereField => find.byWidgetPredicate(
+  (widget) =>
+      widget is AppSummaryField && widget.label == strings.eventFormWhereLabel,
+);
 Finder get mainButton => find.byType(AppButton).last;
 
 /// The Date and Time rows.

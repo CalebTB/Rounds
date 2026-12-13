@@ -6,3 +6,14 @@
 # row-level security decides what it reads. A later commit that changes that
 # line gets a new fingerprint, so it is flagged again and looked at again.
 a24614afd332b42196c9fb4c7b9467110610bd1b:web/join/index.html:generic-api-key:172
+
+# A made-up three-part test key (an "eyJ…" header, a {"role":"service_role"}
+# payload and "signature" as its signature) in the guest function's first test
+# (Sprint 17). It signs nothing, and the next commit (478a3d6) replaced it
+# with "header.payload.signature". Caleb chose this entry on Dec 9. It covers
+# only that line in that commit.
+8911daead96ae8a5aa2671ab87d1a443b5543acb:supabase/functions/guest/guest_store_test.ts:jwt:7
+# The same commit's two made-up guest tokens in the tests' shared values,
+# "0123456789abcdef" and "fedcba9876543210" repeated four times.
+8911daead96ae8a5aa2671ab87d1a443b5543acb:supabase/functions/guest/test_support.ts:generic-api-key:11
+8911daead96ae8a5aa2671ab87d1a443b5543acb:supabase/functions/guest/test_support.ts:generic-api-key:12

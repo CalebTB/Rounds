@@ -11,7 +11,10 @@ enum BalanceTab {
   home(AppRoutes.home),
   events(AppRoutes.events),
   crew(AppRoutes.crew),
-  money(AppRoutes.money);
+  money(AppRoutes.money),
+
+  /// A one-off's Money tab (Sprint 17).
+  oneOffMoney(AppRoutes.oneOffMoney);
 
   const BalanceTab(this.root);
 
@@ -23,7 +26,7 @@ enum BalanceTab {
     BalanceTab.home => strings.tabHome,
     BalanceTab.events => strings.tabEvents,
     BalanceTab.crew => strings.tabCrew,
-    BalanceTab.money => strings.tabMoney,
+    BalanceTab.money || BalanceTab.oneOffMoney => strings.tabMoney,
   };
 
   /// Whether a cost's Expense screen opens inside this tab

@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/features/money/money_scope.dart';
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
@@ -274,7 +275,11 @@ void main() {
   ) async {
     final money = await openSettle(tester);
     // Jordan marks it on their phone; the change is heard live.
-    await money.markPaid(jordan.id, BalanceSide.youOwe, seedGroup);
+    await money.markPaid(
+      jordan.id,
+      BalanceSide.youOwe,
+      MoneyScope.group(seedGroup),
+    );
     money.emitChange();
     await tester.pumpAndSettle();
 

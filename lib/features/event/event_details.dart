@@ -14,7 +14,8 @@ import 'event_view.dart';
 /// nor an address; an address opens the maps chooser, with Directions at
 /// the end (`EventPlace`). Hosting reads "You're
 /// hosting" for the host and "Hosted by Jordan" for everyone else, and is
-/// left out once the host has left the group.
+/// left out once the host has left the group. For the group plus guests
+/// (Sprint 17) it goes on "· The Usuals + guests" (V2EventGuests).
 ///
 /// The day line ticks when it changes (`TickIn`), as Motion 22 has it
 /// take the day once a poll's host picks; a poll cancelled before its pick
@@ -38,11 +39,19 @@ class EventDetails extends StatelessWidget {
     final host = view.host;
     final note = event.note;
     final callout = AppTextStyles.callout.copyWith(color: c.text);
-    final hosting = view.hosting
+    final hostLine = view.hosting
         ? strings.eventYoureHosting
         : host == null
         ? null
         : strings.eventHostedBy(host.firstName);
+    final guestsOf = view.withGuestsOf;
+    // The group plus guests says so after the host (V2EventGuests).
+    final hosting = hostLine == null || guestsOf == null
+        ? hostLine
+        : strings.eventHostLineWithGuests(
+            hostLine,
+            strings.whosItForGroupAndGuests(guestsOf),
+          );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space1),
       child: Column(

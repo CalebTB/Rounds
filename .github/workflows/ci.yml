@@ -230,7 +230,7 @@ jobs:
         if: ${{ !cancelled() && steps.has.outputs.db == 'true' }}
         run: supabase db advisors --type security --fail-on error
 
-  # The Edge Functions' own tests (ics, send-push, apple-revoke), type
+  # The Edge Functions' own tests (ics, send-push, apple-revoke, guest), type
   # checked, one folder at a time (Sprint 16.7). They need no database:
   # every call out is scripted in the test.
   functions:

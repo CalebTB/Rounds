@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/navigation/app_routes.dart';
+import '../../core/navigation/tab_switch.dart';
 import '../../core/state/while_shown.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
@@ -11,6 +13,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../money/expense.dart';
 import '../money/money_providers.dart';
 import 'costs_words.dart';
+import 'event_tab.dart';
 import 'live_event_costs.dart';
 import 'open_event_cost.dart';
 
@@ -32,6 +35,8 @@ import 'open_event_cost.dart';
 /// costs are heard live (`liveEventCostsProvider`, `WhileShown`): a new
 /// cost, a change or a payment shows with no pull down. A re-read that
 /// fails keeps what showed.
+///
+/// Inside a one-off it is a way to its Money tab instead (`_ToMoney`).
 class EventCostsCard extends ConsumerWidget {
   const EventCostsCard({super.key, required this.eventId});
 
@@ -41,6 +46,15 @@ class EventCostsCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final costs = ref.watch(eventCostsProvider(eventId)).value;
     final personId = ref.watch(currentPersonProvider)?.id;
+    if (EventTab.of(context) == EventTab.oneOff) {
+      return WhileShown(
+        listen: liveEventCostsProvider(eventId),
+        child: Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.space3),
+          child: _ToMoney(cost: costs?.firstOrNull, personId: personId),
+        ),
+      );
+    }
     return WhileShown(
       listen: liveEventCostsProvider(eventId),
       child: costs == null || costs.isEmpty
@@ -142,6 +156,48 @@ class _SeveralCosts extends StatelessWidget {
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Inside a one-off (V2OneOffInside, Sprint 17): the card always shows,
+/// its line the newest cost, or "Nothing to split yet" with none, and the
+/// whole card switches to the Money tab.
+class _ToMoney extends StatelessWidget {
+  const _ToMoney({required this.cost, required this.personId});
+
+  final Expense? cost;
+  final String? personId;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final strings = AppLocalizations.of(context);
+    final shown = cost;
+    return AppCard(
+      kind: AppCardKind.section,
+      onTap: () => TabSwitch.of(context).open(AppRoutes.oneOffMoney),
+      child: Row(
+        spacing: AppSpacing.space3,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const _Heading(),
+                OneLineText(
+                  shown == null
+                      ? strings.oneOffCostsNone
+                      : strings.costsLine(shown, personId: personId),
+                  style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+                ),
+              ],
+            ),
+          ),
+          const AppRowChevron(),
         ],
       ),
     );
