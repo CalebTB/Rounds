@@ -18,6 +18,8 @@ From Sprint 18 (Caleb, Dec 9, 2026), planning and building are separate. Sprint 
 4. **Close.** Once every part is merged, one thread runs `/sprint <n> close`: the checks on everything together, the phone steps, the sprint note and the hand-off.
 5. **Done.** Caleb runs the "Done when" list on real phones and marks the sprint done.
 
+A feature can ship in pieces instead of numbered sprints: Chat does, from Dec 12, 2026. A piece runs the same five steps under its name: `/sprint chat-1 B`, its plan `docs/sprints/chat-1-plan.md`, its branches `chat-1/<topic>`. It gets no `sprint-<n>` tag; it ships in the next release once Caleb has checked it on phones.
+
 ## Where things live
 
 | Path | What it is |
@@ -115,7 +117,7 @@ The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design f
 ## Never
 
 - Edit anything under `design/`, `docs/plan/` or `docs/spec/`.
-- Push to `main` or `dev`, commit on either, or merge a pull request. `main` is the release branch: every merge into it is a new build for users. Work goes on its own branch (`sprint-<n>/<topic>`), cut from `dev`, is pushed there, and reaches `dev` through a pull request that Caleb merges. Open it with the base named: `--base dev`.
+- Push to `main` or `dev`, commit on either, or merge a pull request. `main` is the release branch: every merge into it is a new build for users. Work goes on its own branch (`sprint-<n>/<topic>`, or `chat-1/<topic>` for a piece), cut from `dev`, is pushed there, and reaches `dev` through a pull request that Caleb merges. Open it with the base named: `--base dev`.
 - Open a pull request into `main` unless Caleb asks for one. A release is a pull request from `dev` into `main`. A fix for the live app goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`. A hook blocks the rest.
 - Edit a committed migration, or deploy to or reset the live Supabase project. A committed migration goes to staging (`staging-dev`) when it merges into `dev`, and to live only with a release merged into `main` (`docs/RELEASES.md`). Never `supabase db push` to either.
 - Put a secret, or a key that bypasses row-level security, in the app or the repo.
