@@ -10,8 +10,9 @@ export 'chat_failure.dart';
 const chatPageSize = 100;
 
 /// Events' chats: the messages, the signed-in person's reports, mute and
-/// read state, and the messages as they come. Only this knows
-/// `event_messages`, `reports` and the chat's server functions (Sprint 9).
+/// read state, the reactions, and the messages and reactions as they come.
+/// Only this knows `event_messages`, `message_reactions`, `reports` and the
+/// chat's server functions (Sprint 9, chat piece 1).
 ///
 /// The access rules do the hiding: a person reads only their group's
 /// chats, and never a message from someone they blocked. A message they
@@ -24,6 +25,7 @@ abstract interface class ChatRepository {
   /// The newest [limit] messages of the event's chat the caller can see that
   /// were sent before [before] (by sentAt, then id), oldest first. With no
   /// [before], the newest [limit]. Fewer than [limit] means there are no older.
+  /// Each carries its reactions, read for the whole page at once.
   ///
   /// Throws a `ChatFailure`: offline, notMember or refused. An event the
   /// caller can't see reads as no messages.
@@ -32,6 +34,14 @@ abstract interface class ChatRepository {
     ChatMessage? before,
     int limit = chatPageSize,
   });
+
+  /// The one message [messageId], as the caller may see it, without its
+  /// reactions; null when there is none they can see: deleted, or from
+  /// someone they blocked. A reply's quote reads its original this way
+  /// when it isn't in the thread read.
+  ///
+  /// Throws a `ChatFailure`: offline, notMember or refused.
+  Future<ChatMessage?> message(String messageId);
 
   /// The ids of every message the caller has reported and that still
   /// exists, in any chat.
@@ -44,15 +54,42 @@ abstract interface class ChatRepository {
   /// id for the send (`IdMaker`): sending again with the same one returns
   /// the first message and never posts twice.
   ///
+  /// It answers [replyToId], a message in the same chat, when given, and
+  /// names [mentions], people of the chat by profile id, when any.
+  ///
   /// Throws a `ChatFailure`: offline (it may or may not have arrived; send
   /// again with the same [clientId]), notFound (no such event, or not the
   /// caller's group), cancelled, or refused (empty, too long, characters
-  /// that can't be shown, or a [clientId] used in another event).
+  /// that can't be shown, a [clientId] used in another event, a
+  /// [replyToId] that isn't a person's message in this chat, or a mention
+  /// of someone outside it).
   Future<ChatMessage> send({
     required String eventId,
     required String clientId,
     required String body,
+    String? replyToId,
+    List<String> mentions = const [],
   });
+
+  /// Gives [reaction] to the message as the caller, in place of the one
+  /// they gave before, if any.
+  ///
+  /// Throws a `ChatFailure`: offline, notFound (gone already, or the
+  /// caller can't see it), cancelled, or refused (a grey line, or too
+  /// many at once).
+  Future<void> react(String messageId, ChatReaction reaction);
+
+  /// Takes the caller's reaction to the message back; nothing happens
+  /// when they gave none.
+  ///
+  /// Throws a `ChatFailure`: offline, notFound or refused.
+  Future<void> takeBack(String messageId);
+
+  /// Who reacted to the message and with what, oldest first: Who reacted.
+  /// A blocked person's are never among them.
+  ///
+  /// Throws a `ChatFailure`: offline, notMember or refused.
+  Future<List<ChatReactionBy>> whoReacted(String messageId);
 
   /// Deletes the caller's own text message, for everyone.
   ///
@@ -95,4 +132,14 @@ abstract interface class ChatRepository {
   /// A change carries nothing: read again. It never fails; while it can't
   /// join it is quiet. Listen inside `WhileShown`.
   Stream<void> changes(String eventId);
+
+  /// Each reaction given, swapped or taken back on a message in the
+  /// event's chat, as it happens, so the thread changes that one message
+  /// in place. A taken-back reaction carries no event, so it may be for
+  /// a message in another chat: the thread leaves out any for a message
+  /// it doesn't hold.
+  ///
+  /// It never fails; while it can't join it is quiet, and [changes] says
+  /// when it joins again, so the newest page is read again.
+  Stream<ChatReactionChange> reactionChanges(String eventId);
 }

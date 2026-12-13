@@ -4387,6 +4387,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatReportedMessage => 'You reported this message';
 
   @override
+  String chatUnknownKind(String appName) {
+    return 'Update $appName to see this';
+  }
+
+  @override
   String get chatComposerPlaceholder => 'Message';
 
   @override

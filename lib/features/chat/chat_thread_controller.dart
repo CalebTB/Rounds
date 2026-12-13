@@ -4,12 +4,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/connectivity/connectivity_providers.dart';
 import '../events/events_providers.dart';
 import 'chat_clearing.dart';
 import 'chat_message.dart';
 import 'chat_outbox_controller.dart';
 import 'chat_pages.dart';
 import 'chat_providers.dart';
+import 'chat_reaction_edits.dart';
 import 'chat_repository.dart';
 import 'chat_thread.dart';
 import 'chat_thread_copy.dart';
@@ -28,6 +30,13 @@ class ChatThreadState {
   final bool working;
   final bool failed;
 }
+
+/// Whether the signed-in person can react now: only online (chat piece 1:
+/// offline the reaction row is dimmed and does nothing). While the phone's
+/// first answer loads it reads as online, as the offline banner does.
+final chatCanReactProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(isOnlineProvider).value ?? true,
+);
 
 /// One event's chat while its screen is open, by the event's id (MvpChat).
 final chatThreadProvider = NotifierProvider.autoDispose
@@ -58,6 +67,11 @@ final chatThreadProvider = NotifierProvider.autoDispose
 ///
 /// When the screen closes it marks the chat read once more, and the event
 /// page's Chat card reads its count again (`chatSummaryProvider`).
+///
+/// Reactions (chat piece 1) change one message in place, never reading
+/// again: the signed-in person's own at once as they pick it ([react],
+/// [takeBack]), put back if the server doesn't take it, and a friend's as
+/// it is heard ([heardReaction]).
 class ChatThreadController extends Notifier<ChatThreadState> {
   ChatThreadController(this.eventId);
 
@@ -79,6 +93,12 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// phone finding 4).
   Future<({bool known, DateTime? at})>? _opening;
   String? _firstUnreadId;
+
+  /// The signed-in person's reactions on their way to the server, by
+  /// message id (null for a take-back), laid over every read that lands
+  /// meanwhile; and each message's latest such call, so only it settles.
+  final _pending = <String, ChatReaction?>{};
+  final _reactCalls = <String, int>{};
 
   @override
   ChatThreadState build() {
@@ -178,6 +198,109 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       }
       return false;
     }
+  }
+
+  /// Gives the message [reaction] as the signed-in person, in place of
+  /// theirs before; picking the one they gave takes it back. It shows at
+  /// once. False when it didn't go: offline ([chatCanReactProvider]),
+  /// nothing to react to, or the server didn't take it, and then the
+  /// message is back as it was, for the screen's toast.
+  Future<bool> react(String messageId, ChatReaction reaction) {
+    final mine = _mineOn(messageId);
+    return _setMine(messageId, mine == reaction ? null : reaction);
+  }
+
+  /// Takes the signed-in person's reaction on the message back, at once.
+  /// False as for [react].
+  Future<bool> takeBack(String messageId) => _setMine(messageId, null);
+
+  /// A reaction heard live: changes its one message in place, if the
+  /// thread holds it. The signed-in person's own, while one of theirs is
+  /// on its way for that message, is left to that call.
+  void heardReaction(ChatReactionChange change) {
+    final thread = state.thread;
+    if (thread == null || !ref.mounted) return;
+    final viewerId = ref.read(currentPersonProvider)?.id;
+    if (change.userId == viewerId && _pending.containsKey(change.messageId)) {
+      return;
+    }
+    _setMessages(
+      thread,
+      withReactionOn(
+        thread.messages,
+        messageId: change.messageId,
+        personId: change.userId,
+        reaction: change.reaction,
+      ),
+    );
+  }
+
+  ChatReaction? _mineOn(String messageId) {
+    final viewerId = ref.read(currentPersonProvider)?.id;
+    final message = state.thread?.messages
+        .where((message) => message.id == messageId)
+        .firstOrNull;
+    return message?.reactions.of(viewerId);
+  }
+
+  /// Makes the signed-in person's reaction on the message [reaction] (null
+  /// takes it back): shown at once, then sent; put back if it fails.
+  Future<bool> _setMine(String messageId, ChatReaction? reaction) async {
+    final viewerId = ref.read(currentPersonProvider)?.id;
+    final message = state.thread?.messages
+        .where((message) => message.id == messageId)
+        .firstOrNull;
+    if (viewerId == null || message == null || !canTakeReaction(message)) {
+      return false;
+    }
+    if (!ref.read(chatCanReactProvider)) return false;
+    final before = message.reactions.of(viewerId);
+    if (before == reaction) return true;
+    final call = (_reactCalls[messageId] ?? 0) + 1;
+    _reactCalls[messageId] = call;
+    _pending[messageId] = reaction;
+    _applyMine(messageId, viewerId, reaction);
+    final repository = ref.read(chatRepositoryProvider);
+    try {
+      if (reaction == null) {
+        await repository.takeBack(messageId);
+      } else {
+        await repository.react(messageId, reaction);
+      }
+      if (_reactCalls[messageId] == call) _settle(messageId);
+      return true;
+    } on ChatFailure {
+      if (_reactCalls[messageId] != call || !ref.mounted) return false;
+      _settle(messageId);
+      _applyMine(messageId, viewerId, before);
+      return false;
+    }
+  }
+
+  void _settle(String messageId) {
+    _pending.remove(messageId);
+    _reactCalls.remove(messageId);
+  }
+
+  void _applyMine(String messageId, String viewerId, ChatReaction? reaction) {
+    final thread = state.thread;
+    if (thread == null || !ref.mounted) return;
+    _setMessages(
+      thread,
+      withReactionOn(
+        thread.messages,
+        messageId: messageId,
+        personId: viewerId,
+        reaction: reaction,
+      ),
+    );
+  }
+
+  /// Shows [messages] in [thread]'s place, as is: nothing read again, the
+  /// list never jumping.
+  void _setMessages(ChatThread thread, List<ChatMessage> messages) {
+    if (identical(messages, thread.messages)) return;
+    state = ChatThreadState(thread: thread.copyWith(messages: messages));
   }
 
   /// Reads the chat and shows it, keeping a copy on the phone; when that
@@ -284,11 +407,15 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     // Before the first read lands, what shows is the phone's copy, if
     // anything: the server's page replaces it whole.
     final shown = _opened ? state.thread?.messages : null;
-    final messages = mergeNewestPage(
+    final merged = mergeNewestPage(
       shown ?? const [],
       page,
       limit: chatPageSize,
     );
+    final viewerId = ref.read(currentPersonProvider)?.id;
+    final messages = viewerId == null || _pending.isEmpty
+        ? merged
+        : withPendingReactions(merged, personId: viewerId, pending: _pending);
     if (page.length < chatPageSize) {
       _hasOlder = false;
     } else if (messages.length == page.length) {
@@ -303,7 +430,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
           ? ChatThread.firstUnread(
               messages,
               readBefore: readBefore.at,
-              viewerId: ref.read(currentPersonProvider)?.id,
+              viewerId: viewerId,
             )
           : null;
       ref.invalidate(chatSummaryProvider(eventId));

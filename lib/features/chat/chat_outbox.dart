@@ -13,6 +13,8 @@ class ChatOutboxEntry {
     required this.body,
     required this.createdAt,
     this.failed = false,
+    this.replyToId,
+    this.mentions = const [],
   });
 
   /// The phone's own id for the send (`IdMaker`), kept for every try, so
@@ -36,6 +38,12 @@ class ChatOutboxEntry {
   /// Whether a send failed: "Not sent. Tap to retry." rather than waiting.
   final bool failed;
 
+  /// The message it answers, if any (chat piece 1).
+  final String? replyToId;
+
+  /// The people it names, by profile id; empty for none.
+  final List<String> mentions;
+
   /// The same entry, marked failed or waiting again.
   ChatOutboxEntry withFailed(bool failed) => ChatOutboxEntry(
     clientId: clientId,
@@ -44,6 +52,8 @@ class ChatOutboxEntry {
     body: body,
     createdAt: createdAt,
     failed: failed,
+    replyToId: replyToId,
+    mentions: mentions,
   );
 
   /// The entry as JSON, for the phone's storage.
@@ -54,10 +64,13 @@ class ChatOutboxEntry {
     'body': body,
     'created_at': createdAt.toUtc().toIso8601String(),
     'failed': failed,
+    if (replyToId != null) 'reply_to_id': replyToId,
+    if (mentions.isNotEmpty) 'mentions': mentions,
   };
 
-  /// An entry [toJson] wrote. Throws a [FormatException] or a [TypeError]
-  /// for anything else.
+  /// An entry [toJson] wrote, one written before replies and mentions
+  /// included. Throws a [FormatException] or a [TypeError] for anything
+  /// else.
   factory ChatOutboxEntry.fromJson(Map<String, dynamic> json) =>
       ChatOutboxEntry(
         clientId: json['client_id'] as String,
@@ -66,6 +79,11 @@ class ChatOutboxEntry {
         body: json['body'] as String,
         createdAt: DateTime.parse(json['created_at'] as String).toUtc(),
         failed: json['failed'] as bool? ?? false,
+        replyToId: json['reply_to_id'] as String?,
+        mentions: [
+          for (final id in json['mentions'] as List<dynamic>? ?? const [])
+            id as String,
+        ],
       );
 
   @override
@@ -76,11 +94,21 @@ class ChatOutboxEntry {
       other.authorId == authorId &&
       other.body == body &&
       other.createdAt == createdAt &&
-      other.failed == failed;
+      other.failed == failed &&
+      other.replyToId == replyToId &&
+      listEquals(other.mentions, mentions);
 
   @override
-  int get hashCode =>
-      Object.hash(clientId, eventId, authorId, body, createdAt, failed);
+  int get hashCode => Object.hash(
+    clientId,
+    eventId,
+    authorId,
+    body,
+    createdAt,
+    failed,
+    replyToId,
+    Object.hashAll(mentions),
+  );
 
   @override
   String toString() =>

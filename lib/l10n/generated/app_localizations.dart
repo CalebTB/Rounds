@@ -6128,6 +6128,12 @@ abstract class AppLocalizations {
   /// **'You reported this message'**
   String get chatReportedMessage;
 
+  /// Event chat: in place of a message of a kind this build can't show, which a newer build sent; also the Chat card's line when it is the last. {appName} is the app config's name. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {appName} to see this'**
+  String chatUnknownKind(String appName);
+
   /// Event chat: the message box's placeholder, and what a screen reader hears for the box (MvpChat, Motion 21). Sprint 9.
   ///
   /// In en, this message translates to:

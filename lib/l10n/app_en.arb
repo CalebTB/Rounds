@@ -6834,6 +6834,15 @@
   "@chatReportedMessage": {
     "description": "Event chat: in place of a message you reported, for you alone; the sender isn't told (MvpChatReported). Sprint 9."
   },
+  "chatUnknownKind": "Update {appName} to see this",
+  "@chatUnknownKind": {
+    "description": "Event chat: in place of a message of a kind this build can't show, which a newer build sent; also the Chat card's line when it is the last. {appName} is the app config's name. Chat piece 1.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
   "chatComposerPlaceholder": "Message",
   "@chatComposerPlaceholder": {
     "description": "Event chat: the message box's placeholder, and what a screen reader hears for the box (MvpChat, Motion 21). Sprint 9."

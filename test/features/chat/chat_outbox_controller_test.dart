@@ -84,6 +84,32 @@ ChatOutboxEntry kept(
 );
 
 void main() {
+  test('a reply and its mentions wait with the message and go out with '
+      'it (chat piece 1)', () async {
+    final phone = Phone(online: false);
+    await phone.listen();
+    await phone.controller.write(
+      'e1',
+      'On it @Riley',
+      replyToId: 'm1',
+      mentions: [riley.id],
+    );
+    final waiting = phone.outbox.entries.single;
+    expect(waiting.replyToId, 'm1');
+    expect(waiting.mentions, [riley.id]);
+    expect(phone.chat.sends, isEmpty);
+
+    phone.online.online = true;
+    await pumpEventQueue();
+    await phone.controller.attempt('c1');
+    final sent = phone.chat.sends.single;
+    expect(sent.replyToId, 'm1');
+    expect(sent.mentions, [riley.id]);
+    final message = phone.chat.messagesIn('e1').single;
+    expect(message.replyToId, 'm1');
+    expect(message.mentions, [riley.id]);
+  });
+
   test('a message is kept on the phone before it is sent, and leaves once '
       'the server has it', () async {
     final phone = Phone();

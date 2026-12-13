@@ -25,7 +25,10 @@ enum ChatFailureKind {
 
   /// The server refused it: a message empty once trimmed, too long, or
   /// with characters that can't be shown (23514), a client id used in
-  /// another event (RD030), or anything else.
+  /// another event (RD030), too many writes at once (RD047), a reply to a
+  /// message that can't be answered (RD062), a mention of someone outside
+  /// the chat (RD063), a reaction to a grey line (RD064), or anything
+  /// else.
   refused,
 }
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
+import '../../core/config/app_config.dart';
 import '../../core/clock/phone_time_zone.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
@@ -266,6 +267,9 @@ class _ChatThreadViewState extends State<ChatThreadView> {
           viewerId: widget.viewerId,
           twentyFourHour: twentyFourHour,
         ),
+      ),
+      ChatUnknownRow() => ChatLineMark(
+        words: words.chatUnknownKind(AppConfig.appName),
       ),
       final ChatTextRow text => _text(text, words, twentyFourHour),
     };

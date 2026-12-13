@@ -91,8 +91,14 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
   }
 
   /// Puts [body] in the outbox as the signed-in person's message in the
-  /// event's chat, then sends it. Null when nobody is signed in.
-  Future<ChatSendResult?> write(String eventId, String body) async {
+  /// event's chat, answering [replyToId] and naming [mentions] when given,
+  /// then sends it. Null when nobody is signed in.
+  Future<ChatSendResult?> write(
+    String eventId,
+    String body, {
+    String? replyToId,
+    List<String> mentions = const [],
+  }) async {
     final authorId = ref.read(currentPersonProvider)?.id;
     if (authorId == null) return null;
     final entry = ChatOutboxEntry(
@@ -101,6 +107,8 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
       authorId: authorId,
       body: body,
       createdAt: ref.read(clockProvider).now().toUtc(),
+      replyToId: replyToId,
+      mentions: List.unmodifiable(mentions),
     );
     await _keep(entry);
     return attempt(entry.clientId);
@@ -166,7 +174,13 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
     try {
       final message = await ref
           .read(chatRepositoryProvider)
-          .send(eventId: entry.eventId, clientId: clientId, body: entry.body);
+          .send(
+            eventId: entry.eventId,
+            clientId: clientId,
+            body: entry.body,
+            replyToId: entry.replyToId,
+            mentions: entry.mentions,
+          );
       if (ref.mounted) _sent.add(message);
       await _forget(clientId);
       return (outcome: ChatSendOutcome.sent, failure: null);

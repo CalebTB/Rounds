@@ -11,18 +11,26 @@ import 'chat_thread_controller.dart';
 /// so a friend's message shows within a couple of seconds with no pull
 /// down (Sprint 9).
 ///
+/// A reaction heard changes its one message in place, with no read
+/// (`ChatThreadController.heardReaction`, chat piece 1).
+///
 /// Let go, it stops listening. With no connection it is quiet; joining
 /// again signals once, so what came meanwhile is read.
 final liveChatProvider = Provider.autoDispose.family<void, String>((
   ref,
   eventId,
 ) {
-  final changes = ref
-      .watch(chatRepositoryProvider)
+  final repository = ref.watch(chatRepositoryProvider);
+  ChatThreadController thread() =>
+      ref.read(chatThreadProvider(eventId).notifier);
+  final changes = repository
       .changes(eventId)
-      .listen(
-        (_) =>
-            unawaited(ref.read(chatThreadProvider(eventId).notifier).heard()),
-      );
-  ref.onDispose(changes.cancel);
+      .listen((_) => unawaited(thread().heard()));
+  final reactions = repository
+      .reactionChanges(eventId)
+      .listen((change) => thread().heardReaction(change));
+  ref.onDispose(() {
+    unawaited(changes.cancel());
+    unawaited(reactions.cancel());
+  });
 });
