@@ -1,6 +1,6 @@
 # Chat piece 1 · Part A · The tools take a named piece
 
-Built Dec 13, 2026 on `claude/project-thread-o400gk`, pull request NN into `dev`. From `docs/sprints/chat-1-plan.md`, Part A.
+Built Dec 13, 2026 on `claude/project-thread-o400gk`, pull request 84 into `dev`. From `docs/sprints/chat-1-plan.md`, Part A.
 
 The close folds this note into `docs/sprints/chat-1.md`.
 
