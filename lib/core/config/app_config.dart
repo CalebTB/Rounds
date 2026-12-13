@@ -129,13 +129,21 @@ abstract final class AppConfig {
 
   /// Rounds' web address, such as `https://rounds.app`, with no slash at
   /// the end. Empty until the domain is bought (Sprint 11, decision 1):
-  /// then Terms and privacy is hidden, and the calendar feed is served
-  /// from the Supabase function's own address.
+  /// then Settings' Privacy policy and Terms are hidden, and the calendar
+  /// feed is served from the Supabase function's own address.
   static const webBase = String.fromEnvironment('WEB_BASE');
 
-  /// Terms and privacy, one page on the domain; null with no domain.
+  /// The terms of use on the domain; null with no domain. Welcome and the
+  /// invite sheet link it as "Terms and Privacy Policy": its top links
+  /// the privacy policy (Sprint 17.6).
   static Uri? get termsPage =>
       webBase.isEmpty ? null : Uri.parse('$webBase/terms');
+
+  /// The privacy policy, its own page on the domain since Sprint 17.6
+  /// (Caleb, Dec 10: Google asks for a page plainly titled as one); null
+  /// with no domain.
+  static Uri? get privacyPage =>
+      webBase.isEmpty ? null : Uri.parse('$webBase/privacy');
 
   /// The app's own link scheme (Sprint 13, decision 5): `rounds://join/<code>`
   /// opens an invite and `rounds://auth` is the email link's way back,

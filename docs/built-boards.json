@@ -1,0 +1,971 @@
+{
+  "about": "Every board the app has built and has goldens for (docs/board-shots.md). shipped: the first store release with the screen, or null. canvas: the feature canvas whose board is now its screenshot, or null. scripts/check_board_shots.py checks this against test/goldens/ and test/board_shots/.",
+  "boards": [
+    {
+      "board": "MvpBring",
+      "dark": "DarkBring",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Bring list"
+    },
+    {
+      "board": "MvpBringEmpty",
+      "dark": "DarkBringEmpty",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Bring list"
+    },
+    {
+      "board": "MvpBringHost",
+      "dark": "DarkBringHost",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Bring list"
+    },
+    {
+      "board": "MvpBringMine",
+      "dark": "DarkBringMine",
+      "sprint": "12",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Bring list"
+    },
+    {
+      "board": "MvpCalFeed",
+      "dark": "DarkCalFeed",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpCalFeedNew",
+      "dark": "DarkCalFeedNew",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpChat",
+      "dark": "DarkChat",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatAfter",
+      "dark": "DarkChatAfter",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatDelete",
+      "dark": "DarkChatDelete",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatEmpty",
+      "dark": "DarkChatEmpty",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatFailed",
+      "dark": "DarkChatFailed",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatMenu",
+      "dark": "DarkChatMenu",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatMenuOwn",
+      "dark": "DarkChatMenuOwn",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatMuted",
+      "dark": "DarkChatMuted",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatOffline",
+      "dark": "DarkChatOffline",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatReport",
+      "dark": "DarkChatReport",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpChatReported",
+      "dark": "DarkChatReported",
+      "sprint": "9",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Chat"
+    },
+    {
+      "board": "MvpCode",
+      "dark": "DarkCode",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpCodeExpired",
+      "dark": "DarkCodeExpired",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpCodeWrong",
+      "dark": "DarkCodeWrong",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpCreate",
+      "dark": "DarkCreate",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpCreateEmpty",
+      "dark": "DarkCreateEmpty",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpCreateRepeats",
+      "dark": "DarkCreateRepeats",
+      "sprint": "5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpCreateRepeatsCustom",
+      "dark": "DarkCreateRepeatsCustom",
+      "sprint": "5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpCreateWhere",
+      "dark": "DarkCreateWhere",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpCrew",
+      "dark": "DarkCrew",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpCrewInvite",
+      "dark": "DarkCrewInvite",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpCrewInviteNew",
+      "dark": "DarkCrewInviteNew",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpCrewSolo",
+      "dark": "DarkCrewSolo",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpEdit",
+      "dark": "DarkEdit",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEditCancel",
+      "dark": "DarkEditCancel",
+      "sprint": "5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEmail",
+      "dark": "DarkEmail",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpEmailError",
+      "dark": "DarkEmailError",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpEmailLimit",
+      "dark": "DarkEmailLimit",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpEvent",
+      "dark": "DarkEvent",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEventCancelled",
+      "dark": "DarkEventCancelled",
+      "sprint": "5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEventMenu",
+      "dark": "DarkEventMenu",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEventPast",
+      "dark": "DarkEventPast",
+      "sprint": "5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEvents",
+      "dark": "DarkEvents",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEventsEmpty",
+      "dark": "DarkEventsEmpty",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpEventsPast",
+      "dark": "DarkEventsPast",
+      "sprint": "5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpExpense",
+      "dark": "DarkExpense",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpExpenseEvent",
+      "dark": "DarkExpenseEvent",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpExpenseMine",
+      "dark": "DarkExpenseMine",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpExpenseNew",
+      "dark": "DarkExpenseNew",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpExpenseNewEmpty",
+      "dark": "DarkExpenseNewEmpty",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpExpensePayLinks",
+      "dark": "DarkExpensePayLinks",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpGroup",
+      "dark": "DarkGroup",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpGroupBadCode",
+      "dark": "DarkGroupBadCode",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpGroupNew",
+      "dark": "DarkGroupNew",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpGuests",
+      "dark": "DarkGuests",
+      "sprint": "5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "MvpHome",
+      "dark": "DarkHome",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpHomeError",
+      "dark": "DarkHomeError",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpHomeLoading",
+      "dark": "DarkHomeLoading",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpHomeNew",
+      "dark": "DarkHomeNew",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpHomeNewJoined",
+      "dark": "DarkHomeNewJoined",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpHomeOffline",
+      "dark": "DarkHomeOffline",
+      "sprint": "2",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "MvpInbox",
+      "dark": "DarkInbox",
+      "sprint": "6",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpInboxEmpty",
+      "dark": "DarkInboxEmpty",
+      "sprint": "6",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpInvite",
+      "dark": "DarkInvite",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpInviteCode",
+      "dark": "DarkInviteCode",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpInviteEmail",
+      "dark": "DarkInviteEmail",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpInviteExpired",
+      "dark": "DarkInviteExpired",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpInviteMember",
+      "dark": "DarkInviteMember",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpInviteProfile",
+      "dark": "DarkInviteProfile",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpInviteSheet",
+      "dark": "DarkInviteSheet",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpLogin",
+      "dark": "DarkLogin",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpManage",
+      "dark": "DarkManage",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpManageLeave",
+      "dark": "DarkManageLeave",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpManageMember",
+      "dark": "DarkManageMember",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpManagePhoto",
+      "dark": "DarkManagePhoto",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpManageRemove",
+      "dark": "DarkManageRemove",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpManageTransfer",
+      "dark": "DarkManageTransfer",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpMember",
+      "dark": "DarkMember",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpMemberBlock",
+      "dark": "DarkMemberBlock",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpMemberBlocked",
+      "dark": "DarkMemberBlocked",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpMemberMenu",
+      "dark": "DarkMemberMenu",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpMemberNoPay",
+      "dark": "DarkMemberNoPay",
+      "sprint": "8",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "MvpMoney",
+      "dark": "DarkMoney",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpMoneyEmpty",
+      "dark": "DarkMoneyEmpty",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpMoneySquare",
+      "dark": "DarkMoneySquare",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpNew",
+      "dark": "DarkNew",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpNotify",
+      "dark": "DarkNotify",
+      "sprint": "6",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpOwed",
+      "dark": "DarkOwed",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpOwedNudged",
+      "dark": "DarkOwedNudged",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpPay",
+      "dark": "DarkPay",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpPoll",
+      "dark": "DarkPoll",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpPollGrid",
+      "dark": "DarkPollGrid",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpPollGridFive",
+      "dark": "DarkPollGridFive",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpPollHost",
+      "dark": "DarkPollHost",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpPollNew",
+      "dark": "DarkPollNew",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpPollNewEmpty",
+      "dark": "DarkPollNewEmpty",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpPollPick",
+      "dark": "DarkPollPick",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpPollSet",
+      "dark": "DarkPollSet",
+      "sprint": "7",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Find a date"
+    },
+    {
+      "board": "MvpProfile",
+      "dark": "DarkProfile",
+      "sprint": "1",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpSanta",
+      "dark": "DarkSanta",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaDraw",
+      "dark": "DarkSantaDraw",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaEvent",
+      "dark": "DarkSantaEvent",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaEventAsk",
+      "dark": "DarkSantaEventAsk",
+      "sprint": "16.6",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaHost",
+      "dark": "DarkSantaHost",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaIn",
+      "dark": "DarkSantaIn",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaInEdit",
+      "dark": "DarkSantaInEdit",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaMatch",
+      "dark": "DarkSantaMatch",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaPair",
+      "dark": "DarkSantaPair",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSantaRevealed",
+      "dark": "DarkSantaRevealed",
+      "sprint": "3",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Secret Santa"
+    },
+    {
+      "board": "MvpSettings",
+      "dark": "DarkSettings",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpSettingsDelete",
+      "dark": "DarkSettingsDelete",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpSettingsEnd",
+      "dark": "DarkSettingsEnd",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpSettingsOff",
+      "dark": "DarkSettingsOff",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpSettingsSignOut",
+      "dark": "DarkSettingsSignOut",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpSettle",
+      "dark": "DarkSettle",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpSettlePaid",
+      "dark": "DarkSettlePaid",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpSettleZelle",
+      "dark": "DarkSettleZelle",
+      "sprint": "10",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "MvpSysOffline",
+      "dark": "DarkSysOffline",
+      "sprint": "15",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpSysSignedOut",
+      "dark": "DarkSysSignedOut",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpSysUpdate",
+      "dark": "DarkSysUpdate",
+      "sprint": "15",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpWelcome",
+      "dark": "DarkWelcome",
+      "sprint": "4",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "MvpYou",
+      "dark": "DarkYou",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "MvpYouEdit",
+      "dark": "DarkYouEdit",
+      "sprint": "11",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "V2Circle",
+      "dark": "DarkV2Circle",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2CircleCreate",
+      "dark": "DarkV2CircleCreate",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2CircleCrew",
+      "dark": "DarkV2CircleCrew",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2CircleNew",
+      "dark": "DarkV2CircleNew",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2CircleWho",
+      "dark": "DarkV2CircleWho",
+      "sprint": "16.5",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2GroupAdd",
+      "dark": "DarkV2GroupAdd",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2HomeError",
+      "dark": "DarkV2HomeError",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2HomeLoading",
+      "dark": "DarkV2HomeLoading",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2HomeOffline",
+      "dark": "DarkV2HomeOffline",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2Inbox",
+      "dark": "DarkV2Inbox",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "V2InviteJoin",
+      "dark": "DarkV2InviteJoin",
+      "sprint": "13",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Getting in"
+    },
+    {
+      "board": "V2ManageMute",
+      "dark": "DarkV2ManageMute",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2SelectorHome",
+      "dark": "DarkV2SelectorHome",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2SelectorOpen",
+      "dark": "DarkV2SelectorOpen",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2TabCrew",
+      "dark": "DarkV2TabCrew",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2TabEvents",
+      "dark": "DarkV2TabEvents",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Events and RSVP"
+    },
+    {
+      "board": "V2TabMoney",
+      "dark": "DarkV2TabMoney",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Money"
+    },
+    {
+      "board": "V2You",
+      "dark": "DarkV2You",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · You and notifications"
+    },
+    {
+      "board": "V2YouGroups",
+      "dark": "DarkV2YouGroups",
+      "sprint": "16",
+      "shipped": "v1.5.0",
+      "canvas": "Rounds · Home and groups"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 // Settings and its sheets hold on a small and a large phone at 1x, 2x and
 // 3.1x text: every row, switch and tile readable and reachable by
-// scrolling, no word broken. Settings with the pushes-off banner, the Sign
-// out and Delete account sheets, and the owner's sheet too.
+// scrolling, no word broken, with Help, Privacy policy and Terms shown.
+// Settings with the pushes-off banner, the Sign out and Delete account
+// sheets, and the owner's sheet too.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/config/app_config.dart';
 import 'package:rounds/core/pushes/push_permission.dart';
@@ -32,6 +33,11 @@ void main() {
           tester,
           auth: FakeAuth.signedInAs(owner ? sam : jordan),
           pushPermission: FakePushPermission(state: pushes),
+          settingsLinks: (
+            helpEmail: 'help@rounds.test',
+            privacyPage: Uri.parse('https://rounds.test/privacy'),
+            termsPage: Uri.parse('https://rounds.test/terms'),
+          ),
           phone: phone,
           textScale: scale,
         );
@@ -70,6 +76,13 @@ void main() {
           tester,
           onSettings(find.text(strings.settingsCalendarFeedDetail)),
         );
+        for (final title in [
+          strings.settingsHelp,
+          strings.settingsPrivacy,
+          strings.settingsTerms,
+        ]) {
+          await expectReachable(tester, onSettings(find.text(title)));
+        }
         await expectReachable(tester, actionRow(strings.settingsSignOut));
         await expectReachable(tester, actionRow(strings.settingsDeleteAccount));
         await expectReachable(

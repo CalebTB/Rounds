@@ -2,6 +2,11 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Sprint 17.6 (each is in `docs/sprints/sprint-17.6.md`):
+
+- **The store badge files:** the cloud containers can't download Apple's or Google's badges. Add each from the Mac when its link goes public, or allow those two hosts in the cloud environment's network settings so a thread can?
+- **Part B's defaults B1 to B4** (the hero's button with no store link, the header's nav, where the demos live, the closing wordmark at large text): keep?
+
 From Sprint 17 (each is in `docs/sprints/sprint-17.md`):
 
 - **The More button on a one-off's Event tab** (decision 14): `V2OneOffInside` shows only the bell, but without More the host can't edit, cancel or add a cost. Keep it?

@@ -4,6 +4,8 @@ What to carry back to the claude.ai docs so they and the repo agree. Part of the
 
 Decisions to carry back, so the docs and the repo agree:
 
+- **Sprint plan, Sprint 18 · The website:** its home page was built in Sprint 17.6 (`docs/sprints/sprint-17.6-plan.md`); Sprint 18 keeps the create flow, the host's page, Your events, the One-offs band and confetti. Add a 17.6 row to the plan's table.
+- **Build notes, Settings (Sprint 17.6 Part C, decision C3):** "Terms and privacy are one row" now reads three rows: Help and contact, Privacy policy, Terms.
 - **Delete group (Caleb, Dec 10):** the spec's Admin basics gains "delete group (owner, once nothing is owed)", and set 6's build notes its row and sheet. No board draws them; a `MvpManage` redraw with the row is Caleb's call. The two server functions (`delete_group`, `group_has_unpaid_shares`) go in the spec's list.
 
 - **Sprint plan, Sprint 17:** name the tables (`event_guests`, `event_links`); "the guest's share of the cost" on the guest event page waits for Sprint 21; the Secret Santa question and compact tiles were built in 16.6. **Spec:** the data model rows were added here on Dec 9 (Caleb's edit); copy them to the claude.ai spec.

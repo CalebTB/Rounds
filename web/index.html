@@ -4,151 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rounds · Plans for your friend group</title>
-<meta name="description" content="Rounds keeps your friend group's plans in one place: events and RSVPs, birthdays, event chat, a bring list, Secret Santa and who owes whom.">
-<meta name="theme-color" content="#F4F1F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#140B22" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Rounds is the app your friend group uses to make plans, remember birthdays and settle who owes who.">
+<meta name="theme-color" content="#f4f1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140b22" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Rounds">
-<meta property="og:description" content="Plans for your friend group: events, birthdays, chat, a bring list, Secret Santa and who owes whom.">
+<meta property="og:description" content="The app your friend group uses to make plans, remember birthdays and settle who owes who.">
 <meta property="og:url" content="https://roundsapp.net/">
 <meta property="og:type" content="website">
-<!-- The home page (Sprint 15): what Rounds is, where to get it, and the
-     terms, help and account-deletion links. Its styles are the invite page's
-     (web/join/index.html), from the same tokens; change design/tokens.json
-     first, then both. -->
-<style>
-  @font-face {
-    font-family: "Bricolage Grotesque";
-    src: url("/fonts/BricolageGrotesque-Variable.ttf") format("truetype");
-    font-weight: 200 800;
-    font-display: swap;
-  }
-  :root {
-    --plum: #2A1745; --coral: #FF6B4A; --lavender: #CDBFE3;
-    --bg: #F4F1F8; --surface: #FFFFFF; --fill: #E9E2F2;
-    --outline: rgba(255, 255, 255, 0);
-    --text: #2A1745; --text-muted: #5B4A72; --on-plum: #FFFFFF;
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
-    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
-    --space-5: 20px; --space-6: 24px; --space-8: 32px;
-    --radius-md: 16px; --radius-lg: 20px; --radius-pill: 999px;
-    --top-bar: 44px; --button-lg: 54px; --button-md: 44px;
-    --avatar-xs: 24px; --avatar-lg: 64px; --content-max: 560px;
-    --duration-press: 90ms; --duration-fast: 200ms;
-    --ease-settle: cubic-bezier(.2,.8,.2,1);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --plum: #7250D3; --lavender: #5C4792;
-      --bg: #140B22; --surface: #20143A; --fill: #34264F;
-      --outline: #45356A;
-      --text: #F4EFFA; --text-muted: #C0B3D7;
-    }
-  }
-
-  .wordmark-sm { font: 800 20px/20px var(--font-display); letter-spacing: -0.03em; }
-  .large-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; }
-  .headline { font-size: 17px; line-height: 22px; font-weight: 600; }
-  .body { font-size: 16px; line-height: 22px; font-weight: 400; }
-  .callout { font-size: 15px; line-height: 20px; font-weight: 400; }
-  .caption { font-size: 12px; line-height: 16px; font-weight: 400; }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
-  a { color: var(--text); }
-  a:hover { color: var(--text-muted); }
-  [hidden] { display: none !important; }
-
-  .page {
-    min-height: 100vh; min-height: 100dvh;
-    max-width: var(--content-max); margin: 0 auto;
-    display: flex; flex-direction: column;
-    padding: calc(var(--space-5) + env(safe-area-inset-top)) calc(var(--space-6) + env(safe-area-inset-right)) calc(var(--space-6) + env(safe-area-inset-bottom)) calc(var(--space-6) + env(safe-area-inset-left));
-  }
-  .top { min-height: var(--top-bar); display: flex; align-items: center; }
-  .brand { display: flex; align-items: center; gap: calc(var(--space-1) * 1.5); }
-  .brand svg { flex-shrink: 0; width: 22px; height: 22px; }
-  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: var(--space-8) 0 var(--space-6); }
-  .hero p, .hero h1 { margin: 0; }
-  .muted { color: var(--text-muted); }
-  .card {
-    background: var(--surface); box-shadow: inset 0 0 0 1px var(--outline);
-    border-radius: var(--radius-md); padding: var(--space-4);
-    display: flex; flex-direction: column; gap: var(--space-3);
-    margin: 0; list-style: none;
-  }
-  .feature { display: flex; align-items: flex-start; gap: var(--space-3); }
-  .dot {
-    min-width: var(--avatar-xs); min-height: var(--avatar-xs); border-radius: var(--radius-pill);
-    background: var(--fill); flex-shrink: 0;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .dot::after { content: ""; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--coral); }
-  .grow { flex: 1; min-height: var(--space-6); }
-  .actions { display: flex; flex-direction: column; gap: var(--space-2); }
-  .btn {
-    display: flex; align-items: center; justify-content: center; gap: var(--space-2);
-    text-decoration: none; text-align: center;
-    padding: var(--space-2) var(--space-5);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .btn-lg { min-height: var(--button-lg); border-radius: var(--radius-md); }
-  .btn-primary { background: var(--plum); color: var(--on-plum); }
-  .btn-primary:hover { color: var(--on-plum); }
-  .soon { min-height: var(--button-md); display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; }
-  .legal { margin: var(--space-4) 0 0; text-align: center; }
-  .legal a { color: var(--text-muted); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .btn { transition: transform var(--duration-press) var(--ease-settle); }
-    .btn:active { transform: scale(0.95); }
-  }
-</style>
+<meta property="og:image" content="https://roundsapp.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rounds: plans for your friend group">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- The home page (Sprint 17.6 Part B): the Rounds Website preview's home
+     view (boards SiteHome and SiteHomePhone; the preview is the source).
+     Create an event, the One-offs band and confetti come with Sprint 18; the
+     store buttons stand in for them, shown by /js/site.js once each store's
+     link is public. Headlines use the app's type; Bricolage Grotesque is the
+     wordmark's alone. -->
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/footer.css">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/motion.css">
+<script>
+  // The hero plays once a visit: back on this page in the same visit, it starts at rest (motion.css).
+  try {
+    if (window.sessionStorage.getItem('rounds.heroSeen')) { document.documentElement.classList.add('hero-seen'); }
+    else { window.sessionStorage.setItem('rounds.heroSeen', '1'); }
+  } catch (e) { /* No storage: the hero plays each time. */ }
+</script>
 </head>
 <body>
-<main class="page">
-  <div class="top">
-    <div class="brand">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="46" cy="60" r="34" style="fill: var(--plum)"></circle><circle cx="74" cy="60" r="34" style="fill: var(--coral)"></circle><path d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z" style="fill: var(--bg)"></path></svg>
-      <span class="wordmark-sm">rounds</span>
+
+<!-- The logo and the icons the sample phone uses, drawn once and reused -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 120 120">
+    <circle class="mark-left" cx="46" cy="60" r="34"></circle>
+    <circle class="mark-right" cx="74" cy="60" r="34"></circle>
+    <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"></path></symbol>
+  <symbol id="i-events" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"></rect><path d="M8 3v5M16 3v5M4 11h16"></path></symbol>
+  <symbol id="i-crew" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.5"></circle><circle cx="16.5" cy="10" r="2.8"></circle><path d="M3 19c0-3.5 3-5 6-5s6 1.5 6 5M15 14.5c3 0 6 1 6 4"></path></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.5 9.5c-1-1-4.5-1-4.5 1s4 1 4 3-3.5 2-4.5 1M12 7.5v9"></path></symbol>
+</svg>
+
+<header class="site-top">
+  <div class="wrap site-top-in">
+    <a class="lockup" href="/" aria-label="Rounds home">
+      <svg class="mark" aria-hidden="true"><use href="#mark"></use></svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-link nav-optional" href="#inside">What’s inside</a>
+      <a class="nav-link" href="/help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="home">
+
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 class="display display-xl words" id="hero-title"><span style="--i:0">The</span> <span style="--i:1">group</span> <span style="--i:2">chat</span> <span style="--i:3">on</span> <span style="--i:4">a</span> <span style="--i:5">good</span> <span style="--i:6">day.</span></h1>
+      <p class="lede arrive" style="--i:6">Rounds is the app your friend group uses to make plans, remember birthdays and settle who owes who.</p>
+      <div class="hero-actions arrive" style="--i:8">
+        <div class="store-badges" data-store-badges hidden>
+          <a class="store-badge store-badge-ios" data-store="ios" href="#" hidden><img data-src="/badges/app-store.svg" alt="Download on the App Store"></a>
+          <a class="store-badge store-badge-play" data-store="android" href="#" hidden><img data-src="/badges/google-play.png" alt="Get it on Google Play"></a>
+        </div>
+        <a class="btn btn-lg" href="#inside">See what’s inside</a>
+      </div>
+      <p class="footnote muted arrive" style="--i:10" data-store-soon>The app is on its way to iPhone and Android.</p>
     </div>
-  </div>
 
-  <div class="hero">
-    <h1 class="large-title">Plans for your friend group, in one place.</h1>
-    <p class="body muted">Start a group, invite your friends with a link, and keep everything you do together in one app.</p>
-  </div>
+    <div class="hero-art">
+      <svg class="hero-mark" viewBox="8 22 104 76" aria-hidden="true">
+        <g class="hero-spin">
+          <circle class="mark-left" cx="46" cy="60" r="34"></circle>
+          <circle class="mark-right" cx="74" cy="60" r="34"></circle>
+          <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
+        </g>
+      </svg>
 
-  <ul class="card" aria-label="What Rounds does">
-    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Events and RSVPs, or a vote on the day first</span></li>
-    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Birthdays, with a reminder ahead of time</span></li>
-    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">A chat for each event, and a bring list</span></li>
-    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Secret Santa, with names drawn for you</span></li>
-    <li class="feature"><span class="dot" aria-hidden="true"></span><span class="callout">Who owes whom, paid back in Venmo, Cash App, Zelle or cash</span></li>
-  </ul>
+      <figure class="phone">
+        <div class="phone-body">
+          <div class="phone-screen">
+            <div class="app-top cascade" style="--i:0">
+              <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark"></use></svg><span class="wordmark-sm">rounds</span></span>
+              <span class="app-actions" aria-hidden="true">
+                <span class="icon-btn"><svg class="icon icon-sm"><use href="#i-bell"></use></svg><span class="dot"></span></span>
+                <span class="icon-btn"><svg class="icon icon-sm"><use href="#i-plus"></use></svg></span>
+                <span class="avatar av-plum">C</span>
+              </span>
+            </div>
+            <p class="large-title cascade" style="--i:1">Home</p>
 
-  <div class="grow"></div>
+            <div class="card card-lg up-next cascade" style="--i:2">
+              <div class="up-next-main">
+                <span class="date-tile date-tile-lg date-tile-coral"><span>Sat</span><b>28</b></span>
+                <span class="row-text"><span class="overline">Up next</span><span class="title-2">Friendsgiving</span><span class="callout muted">5 PM · Jordan’s place</span></span>
+              </div>
+              <div class="up-next-foot">
+                <span class="avatar-stack" aria-hidden="true"><span class="avatar av-plum">J</span><span class="avatar av-sunny">P</span><span class="avatar av-mint">M</span></span>
+                <span class="footnote muted">8 going</span>
+                <span class="chip chip-going"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>Going</span>
+              </div>
+            </div>
 
-  <div class="actions">
-    <a id="ios" class="btn btn-lg btn-primary headline" href="#" hidden>Get Rounds for iPhone</a>
-    <p id="soon" class="soon callout muted">Coming soon to the App Store.</p>
-  </div>
+            <div class="app-head cascade" style="--i:3"><span class="title-2">Coming up</span><span class="callout muted">See all</span></div>
+            <div class="app-list">
+              <div class="card event-row cascade" style="--i:4">
+                <div class="event-row-main">
+                  <span class="date-tile"><span>Thu</span><b>3</b></span>
+                  <span class="row-text"><span class="body-strong">Pizza + Mario Kart</span><span class="footnote muted">7 PM · Sam’s · 5 going</span></span>
+                  <span class="chip chip-sm chip-going">Going</span>
+                </div>
+              </div>
+              <div class="card event-row cascade" style="--i:5">
+                <div class="event-row-main">
+                  <span class="date-tile date-tile-reply" id="demo-tile"><span>Dec</span><b>12</b></span>
+                  <span class="row-text"><span class="body-strong">Holiday party</span><span class="footnote muted">8 PM · Marcus’s · bring a sweater</span></span>
+                  <span class="chip chip-sm chip-reply" id="demo-reply">Reply</span>
+                  <button type="button" class="chip chip-sm" id="demo-status" aria-label="Change your RSVP" hidden></button>
+                </div>
+                <div class="rsvp" id="demo-rsvp" role="group" aria-label="Your RSVP to the holiday party">
+                  <button type="button" class="btn btn-sm btn-quiet" data-rsvp="going">Going</button>
+                  <button type="button" class="btn btn-sm btn-quiet" data-rsvp="maybe">Maybe</button>
+                  <button type="button" class="btn btn-sm btn-quiet" data-rsvp="cant">Can’t</button>
+                </div>
+              </div>
+              <div class="card event-row cascade" style="--i:6">
+                <div class="event-row-main">
+                  <span class="date-tile date-tile-sunny"><span>Dec</span><b>15</b></span>
+                  <span class="row-text"><span class="body-strong">Priya’s birthday</span><span class="footnote muted">Tuesday · in 19 days</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabs" aria-hidden="true">
+            <span class="tab" aria-current="page"><svg class="icon icon-solid"><use href="#i-home"></use></svg>Home</span>
+            <span class="tab"><svg class="icon"><use href="#i-events"></use></svg>Events</span>
+            <span class="tab"><svg class="icon"><use href="#i-crew"></use></svg>Crew</span>
+            <span class="tab"><svg class="icon"><use href="#i-money"></use></svg>Money</span>
+          </div>
+        </div>
+        <figcaption class="footnote muted">A sample group. Go on, answer the holiday party.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <p class="legal caption">
-    <a href="/terms">Terms · Privacy</a> · <a href="mailto:help@roundsapp.net">Help</a> · <a href="/delete-account">Delete your account</a>
-  </p>
+  <section class="wrap section" id="inside" aria-labelledby="inside-title">
+    <div class="section-head" data-reveal>
+      <h2 class="display display-lg" id="inside-title">Plans, birthdays and who owes who.</h2>
+      <p class="lede">One app for the whole crew. Everything below is in the first release.</p>
+    </div>
+
+    <div class="features" data-stagger="2">
+      <article class="feature" data-reveal>
+        <div class="feature-copy">
+          <h3 class="title-2">Make the plan</h3>
+          <p class="callout muted">Start an event and the whole group is invited. Everyone answers in one tap, and Rounds reminds them before it starts. Can’t settle on a day? Put a few to a vote.</p>
+        </div>
+        <div class="card poll" data-scene="poll">
+          <div class="poll-day"><span class="body-strong">Fri, Dec 11</span><span class="footnote muted"><span data-count="3">3</span> can make it</span></div>
+          <div class="poll-day is-picked"><span class="body-strong">Sat, Dec 12</span><span class="footnote muted"><span data-count="6">6</span> can make it</span></div>
+        </div>
+      </article>
+
+      <article class="feature" data-reveal>
+        <div class="feature-copy">
+          <h3 class="title-2">Remember every birthday</h3>
+          <p class="callout muted">Everyone’s birthday sits on one shared calendar, and the group gets a heads-up before it sneaks up.</p>
+        </div>
+        <div class="card rows" data-scene="birthday">
+          <div class="row">
+            <span class="date-tile date-tile-sunny"><span>Dec</span><b>15</b></span>
+            <span class="row-text"><span class="body-strong">Priya’s birthday</span><span class="footnote muted">Tuesday · in 19 days</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature" data-reveal>
+        <div class="feature-copy">
+          <h3 class="title-2">Sort out who brings what</h3>
+          <p class="callout muted">Add what the night needs. Friends claim one thing each, so nobody turns up with the third bag of ice.</p>
+        </div>
+        <div class="card rows" data-scene="bring">
+          <div class="row"><span class="body-strong">Turkey</span><span class="person"><span class="avatar avatar-xs av-plum" aria-hidden="true">J</span><span class="footnote muted">Jordan</span></span></div>
+          <div class="row"><span class="body-strong">Cranberry sauce</span><button type="button" class="btn btn-sm btn-quiet" id="demo-claim" aria-pressed="false">Claim</button></div>
+        </div>
+      </article>
+
+      <article class="feature" data-reveal>
+        <div class="feature-copy">
+          <h3 class="title-2">Run Secret Santa</h3>
+          <p class="callout muted">Set a budget, add wish lists and draw names in the app. Only you see who you got. The host can’t peek either.</p>
+        </div>
+        <div class="card santa" data-scene="santa">
+          <span class="avatar av-sunny" aria-hidden="true" data-santa-face>P</span>
+          <span class="row-text"><span class="footnote muted">You’re giving to</span><span class="body-strong" data-santa-name>Priya</span></span>
+          <span class="footnote muted">$25 budget</span>
+        </div>
+      </article>
+
+      <article class="feature" data-reveal>
+        <div class="feature-copy">
+          <h3 class="title-2">Settle up without the awkward part</h3>
+          <p class="callout muted">Split a cost on the event it belongs to. Pay with the Venmo, Cash App or Zelle link on a friend’s profile, and let Rounds send the nudge.</p>
+        </div>
+        <div class="card rows">
+          <div class="row"><span class="avatar av-plum" aria-hidden="true">J</span><span class="row-text"><span class="body-strong">You owe Jordan</span><span class="footnote muted">Cabin weekend</span></span><span class="amount-sm">$18</span><button type="button" class="btn btn-sm btn-coral" id="demo-pay" aria-pressed="false">Pay</button></div>
+          <div class="row"><span class="avatar av-mint" aria-hidden="true">S</span><span class="row-text"><span class="body-strong">Sam owes you</span><span class="footnote muted">Pizza night</span></span><span class="amount-sm">$12</span><button type="button" class="btn btn-sm btn-quiet" id="demo-nudge" aria-pressed="false">Nudge</button></div>
+        </div>
+      </article>
+
+      <article class="feature" data-reveal>
+        <div class="feature-copy">
+          <h3 class="title-2">Keep the chat with the plan</h3>
+          <p class="callout muted">Every event has its own chat. It clears itself 7 days after the event, so the details never get buried in the group chat.</p>
+        </div>
+        <div class="card bubbles" data-scene="chat">
+          <span class="bubble callout">Priya: anyone doing green beans?</span>
+          <span class="bubble bubble-mine callout">On it.</span>
+        </div>
+      </article>
+    </div>
+
+    <ul class="facts-strip" data-stagger="3">
+      <li class="stack gap-1" data-reveal><span class="headline">Your own time zone</span><span class="callout muted">An 8 PM Central start reads 9 PM for a friend on Eastern.</span></li>
+      <li class="stack gap-1" data-reveal><span class="headline">On your phone’s calendar</span><span class="callout muted">Subscribe once and the group’s events sit next to everything else.</span></li>
+      <li class="stack gap-1" data-reveal><span class="headline">Light and dark</span><span class="callout muted">Rounds follows your phone’s appearance setting.</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap section" id="next" aria-labelledby="next-title">
+    <div class="section-head" data-reveal>
+      <p class="overline">On the roadmap</p>
+      <h2 class="display display-lg" id="next-title">Built for the same people, year after year.</h2>
+    </div>
+    <ul class="next" data-stagger="3">
+      <li data-reveal="draw"><span class="headline">Traditions</span><span class="callout muted">Friendsgiving comes round every year. Rounds remembers who hosted and who brought what.</span></li>
+      <li data-reveal="draw"><span class="headline">Whose turn it is</span><span class="callout muted">Hosting and driving rotate. Rounds keeps the order so nobody has to.</span></li>
+      <li data-reveal="draw"><span class="headline">More than one group</span><span class="callout muted">Switch between your groups from the top of the screen.</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap closing" id="get-rounds" aria-labelledby="closing-name">
+    <div class="closing-copy" data-reveal>
+      <p class="closing-name" id="closing-name">rounds</p>
+      <p class="lede">Plans, birthdays and who owes who, for your whole crew.</p>
+      <div class="store-badges" data-store-badges hidden>
+        <a class="store-badge store-badge-ios" data-store="ios" href="#" hidden><img data-src="/badges/app-store.svg" alt="Download on the App Store"></a>
+        <a class="store-badge store-badge-play" data-store="android" href="#" hidden><img data-src="/badges/google-play.png" alt="Get it on Google Play"></a>
+      </div>
+      <p class="callout muted" data-store-soon>The app is on its way to iPhone and Android.</p>
+    </div>
+    <svg class="cover-art" viewBox="0 0 480 288" aria-hidden="true" data-reveal="discs">
+      <defs><path id="cover-lens" class="c-ground" d="M0 -12.39 A13.6 13.6 0 0 1 0 12.39 A13.6 13.6 0 0 1 0 -12.39 Z"></path></defs>
+      <rect class="c-plum" x="304" y="32" width="208" height="288" rx="28"></rect>
+      <circle class="c-lav" cx="64" cy="72" r="48"></circle>
+      <circle class="c-coral" cx="176" cy="112" r="88"></circle>
+      <circle class="c-sunny" cx="232" cy="208" r="56"></circle>
+      <circle class="c-mint" cx="72" cy="224" r="32"></circle>
+      <path class="c-ground" d="M108.91 55.05 A88 88 0 0 0 88.01 113.56 A48 48 0 0 0 108.91 55.05 Z"></path>
+      <path class="c-ground" d="M176.57 200 A88 88 0 0 0 252.32 155.82 A56 56 0 0 0 176.57 200 Z"></path>
+      <use href="#cover-lens" x="336" y="80"></use><use href="#cover-lens" x="368" y="80"></use><use href="#cover-lens" x="400" y="80"></use><use href="#cover-lens" x="432" y="80"></use><use href="#cover-lens" x="464" y="80"></use>
+      <use href="#cover-lens" x="352" y="128"></use><use href="#cover-lens" x="384" y="128"></use><use href="#cover-lens" x="416" y="128"></use><use href="#cover-lens" x="448" y="128"></use>
+      <use href="#cover-lens" x="336" y="176"></use><use href="#cover-lens" x="368" y="176"></use><use href="#cover-lens" x="400" y="176"></use><use href="#cover-lens" x="432" y="176"></use><use href="#cover-lens" x="464" y="176"></use>
+      <use href="#cover-lens" x="352" y="224"></use><use href="#cover-lens" x="384" y="224"></use><use href="#cover-lens" x="416" y="224"></use><use href="#cover-lens" x="448" y="224"></use>
+      <use href="#cover-lens" x="336" y="272"></use><use href="#cover-lens" x="368" y="272"></use><use href="#cover-lens" x="400" y="272"></use><use href="#cover-lens" x="432" y="272"></use><use href="#cover-lens" x="464" y="272"></use>
+    </svg>
+  </section>
+
 </main>
-<script>
-  // Fill in once Rounds is on the App Store, the same link as the invite
-  // page's APP_STORE_URL. Until then the page says "Coming soon".
-  var APP_STORE_URL = 'APP_STORE_URL';               // https://apps.apple.com/app/id…
-  if (APP_STORE_URL.indexOf('https://') === 0) {
-    var ios = document.getElementById('ios');
-    ios.href = APP_STORE_URL;
-    ios.hidden = false;
-    document.getElementById('soon').hidden = true;
-  }
-</script>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <nav aria-label="About Rounds">
+      <ul class="site-foot-links">
+        <li><a href="/help">Help</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/child-safety">Child safety</a></li>
+        <li><a href="/delete-account">Delete your account</a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Caleb Byers</p>
+    <p data-store-trademark hidden>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+<script src="/js/dom.js"></script>
+<script src="/js/motion.js"></script>
+<script src="/js/home.js"></script>
 </body>
 </html>
