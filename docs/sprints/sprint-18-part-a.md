@@ -1,6 +1,6 @@
 # Sprint 18 · Part A · Schema and server
 
-Built Dec 13, 2026 on `sprint-18/server`, pull request NN into `dev`. From `docs/sprints/sprint-18-plan.md`, Part A.
+Built Dec 13, 2026 on `sprint-18/server`, pull request 90 into `dev`. From `docs/sprints/sprint-18-plan.md`, Part A.
 
 The close folds this note into `docs/sprints/sprint-18.md`. Keep it short and factual.
 
@@ -101,6 +101,8 @@ In `docs/names.json`: the table `email_codes`, and the server functions `count_b
 - **Chat piece 1** (PR 85) replaces the same `rate_counts_kind_known` check. This migration's list already includes its
   `reactions` kind. Whichever merges second takes the later timestamp and keeps both lists. Both change the definer list
   in `supabase/tests/crew_access_test.sql` too.
+- **Files outside Part A's.** `supabase/config.toml` (`[functions.host] verify_jwt = false`) and
+  `supabase/functions/.env.example` (`MAILPIT_URL`).
 - **The close.** Caleb deploys `guest` and `host` with `--no-verify-jwt` and sets `RESEND_API_KEY` on staging. Drop
   the `?token=` fallback once Part C is in.
 
