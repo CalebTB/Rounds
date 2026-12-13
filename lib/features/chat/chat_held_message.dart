@@ -112,6 +112,10 @@ class ChatHeldMessage extends StatelessWidget {
   Future<void> _hold(BuildContext context) {
     final sender = senderOf(message.authorId ?? '');
     final reacting = ChatReacting.of(context, eventId);
+    final box = context.findRenderObject();
+    final messageTop = box is RenderBox && box.hasSize
+        ? box.localToGlobal(Offset.zero).dy
+        : null;
     return showChatHoldMenu(
       context,
       ChatHeld(
@@ -122,6 +126,7 @@ class ChatHeldMessage extends StatelessWidget {
         senderColor: sender.color,
         senderId: message.authorId ?? '',
         mine: message.reactions.of(viewerId),
+        messageTop: messageTop,
         onReact: (reaction) =>
             unawaited(reacting.pick(context, message, reaction, viewerId)),
         onReply: () => onReply(message),

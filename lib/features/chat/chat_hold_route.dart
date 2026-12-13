@@ -95,6 +95,7 @@ class _ChatHoldRoute extends PopupRoute<void> with KeepsMotionLength<void> {
               onCopy: then(held.onCopy),
               onDelete: then(held.onDelete),
               onReport: then(held.onReport),
+              messageTop: held.messageTop,
             ),
             opening: opens ? animation : kAlwaysCompleteAnimation,
             moves: !reduceMotion,

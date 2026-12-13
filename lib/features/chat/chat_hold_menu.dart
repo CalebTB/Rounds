@@ -8,6 +8,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'chat_bubble.dart';
 import 'chat_hold_actions.dart';
+import 'chat_hold_layout.dart';
 import 'chat_hold_timing.dart';
 import 'chat_reaction.dart';
 import 'chat_reaction_row.dart';
@@ -30,6 +31,7 @@ class ChatHeld {
     required this.onCopy,
     required this.onDelete,
     required this.onReport,
+    this.messageTop,
   });
 
   final String body;
@@ -51,14 +53,19 @@ class ChatHeld {
   final VoidCallback onCopy;
   final VoidCallback onDelete;
   final VoidCallback onReport;
+
+  /// Where the message's top sits on the screen, so the menu opens around
+  /// it there (`ChatHoldLayout`). Null opens it in the middle.
+  final double? messageTop;
 }
 
 /// What the hold menu shows over the dimmed, blurred chat (V2ChatHold,
 /// V2ChatHoldOwn): the six reactions, the held message lifted, and its
-/// actions under it, at the side of the screen the message is on, in the
-/// middle of the screen's height. Taller than the screen, at the largest
-/// text on a small phone, it scrolls. A tap anywhere else closes it
-/// ([onClose]).
+/// actions under it, at the side of the screen the message is on. The
+/// message lifts where it sits in the thread (`ChatHoldLayout`, Caleb,
+/// Dec 13); with no place given it sits in the middle of the screen's
+/// height, and taller than the screen it scrolls. A tap anywhere else
+/// closes it ([onClose]).
 ///
 /// Offline the reaction row is dimmed and does nothing, with "You're
 /// offline. Reactions come back when you are." under it
@@ -118,30 +125,79 @@ class ChatHoldMenu extends ConsumerWidget {
             behavior: HitTestBehavior.opaque,
             onTap: onClose,
             child: SafeArea(
-              child: LayoutBuilder(
-                builder: (context, room) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: room.maxHeight),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          maxWidth: AppSizes.contentMax,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.space4,
-                            vertical: AppSpacing.space2,
-                          ),
-                          child: _column(context, canReact, from, words),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              child: held.messageTop == null
+                  ? _middle(context, canReact, from, words)
+                  : _inPlace(context, canReact, from, words),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  /// The menu around the message, where it sits in the thread.
+  Widget _inPlace(
+    BuildContext context,
+    bool canReact,
+    Alignment from,
+    AppLocalizations words,
+  ) {
+    const gap = AppSpacing.space2;
+    final top = held.messageTop! - MediaQuery.paddingOf(context).top - gap;
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.space4,
+        vertical: gap,
+      ),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
+          child: CustomMultiChildLayout(
+            delegate: ChatHoldLayout(messageTop: top, gap: gap, end: held.own),
+            children: [
+              LayoutId(
+                id: ChatHoldPiece.reactions,
+                child: _reactions(context, canReact, from, words),
+              ),
+              LayoutId(
+                id: ChatHoldPiece.message,
+                child: LayoutBuilder(
+                  builder: (context, room) =>
+                      SingleChildScrollView(child: _lifted(room.maxWidth)),
+                ),
+              ),
+              LayoutId(id: ChatHoldPiece.actions, child: _actions()),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The menu in the middle of the screen's height, scrolling when taller.
+  Widget _middle(
+    BuildContext context,
+    bool canReact,
+    Alignment from,
+    AppLocalizations words,
+  ) {
+    return LayoutBuilder(
+      builder: (context, room) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: room.maxHeight),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.space4,
+                  vertical: AppSpacing.space2,
+                ),
+                child: _column(context, canReact, from, words),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -152,7 +208,6 @@ class ChatHoldMenu extends ConsumerWidget {
     Alignment from,
     AppLocalizations words,
   ) {
-    final c = context.colors;
     return LayoutBuilder(
       builder: (context, room) => Column(
         mainAxisSize: MainAxisSize.min,
@@ -161,47 +216,70 @@ class ChatHoldMenu extends ConsumerWidget {
             : CrossAxisAlignment.start,
         spacing: AppSpacing.space2,
         children: [
-          ChatReactionRow(
-            mine: held.mine,
-            enabled: canReact,
-            onPick: held.onReact,
-            opening: opening,
-            moves: moves,
-            from: from,
-          ),
-          if (!canReact)
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: c.surface,
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(AppRadii.radiusPill),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.space3,
-                  vertical: AppSpacing.space1,
-                ),
-                child: Text(
-                  words.chatReactOffline,
-                  style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-                ),
-              ),
-            ),
+          _reactions(context, canReact, from, words),
           _lifted(room.maxWidth),
-          _rises(
-            ChatHoldActions(
-              own: held.own,
-              onReply: held.onReply,
-              onCopy: held.onCopy,
-              onDelete: held.onDelete,
-              onReport: held.onReport,
-            ),
-          ),
+          _actions(),
         ],
       ),
     );
   }
+
+  /// The six reactions, and offline the line that says why they're dim.
+  Widget _reactions(
+    BuildContext context,
+    bool canReact,
+    Alignment from,
+    AppLocalizations words,
+  ) {
+    final c = context.colors;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: held.own
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
+      spacing: AppSpacing.space2,
+      children: [
+        ChatReactionRow(
+          mine: held.mine,
+          enabled: canReact,
+          onPick: held.onReact,
+          opening: opening,
+          moves: moves,
+          from: from,
+        ),
+        if (!canReact)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.surface,
+              borderRadius: const BorderRadius.all(
+                Radius.circular(AppRadii.radiusPill),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.space3,
+                vertical: AppSpacing.space1,
+              ),
+              child: Text(
+                words.chatReactOffline,
+                style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Reply, Copy, and Report or Delete, rising into place.
+  Widget _actions() => _rises(
+    ChatHoldActions(
+      own: held.own,
+      onReply: held.onReply,
+      onCopy: held.onCopy,
+      onDelete: held.onDelete,
+      onReport: held.onReport,
+    ),
+  );
 
   /// The held message, lifted: at most `chatBubbleMaxShare` of the room,
   /// as in the thread, with a friend's face beside it.
