@@ -1277,6 +1277,66 @@
    "file": "design/screens/light/V2CircleCreate.dc.html",
    "sprint": 24,
    "dark": "design/screens/dark/DarkV2CircleCreate.dc.html"
+  },
+  {
+   "title": "Hold a friend’s message",
+   "file": "design/screens/light/V2ChatHold.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatHold.dc.html"
+  },
+  {
+   "title": "Hold your own message",
+   "file": "design/screens/light/V2ChatHoldOwn.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatHoldOwn.dc.html"
+  },
+  {
+   "title": "Reactions on messages",
+   "file": "design/screens/light/V2ChatReactions.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReactions.dc.html"
+  },
+  {
+   "title": "Who reacted",
+   "file": "design/screens/light/V2ChatWhoReacted.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatWhoReacted.dc.html"
+  },
+  {
+   "title": "Replying to a message",
+   "file": "design/screens/light/V2ChatReplying.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReplying.dc.html"
+  },
+  {
+   "title": "Replies in the chat",
+   "file": "design/screens/light/V2ChatReply.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReply.dc.html"
+  },
+  {
+   "title": "Reply to a message that’s gone",
+   "file": "design/screens/light/V2ChatReplyGone.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReplyGone.dc.html"
+  },
+  {
+   "title": "Mention someone",
+   "file": "design/screens/light/V2ChatMention.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatMention.dc.html"
+  },
+  {
+   "title": "New messages below",
+   "file": "design/screens/light/V2ChatNewBelow.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatNewBelow.dc.html"
+  },
+  {
+   "title": "Rounds reactions",
+   "file": "design/screens/light/V2ReactionPack.dc.html",
+   "piece": "chat-1",
+   "note": "The six reactions’ art, not a screen. The same in light and dark. Sizes: 30 in the hold row, 24 in Who reacted, 16 on badges."
   }
  ],
  "motion": [
@@ -1567,9 +1627,48 @@
     17
    ],
    "note": "Approved Dec 7. The question folds away and the Secret Santa card comes back as it was."
+  },
+  {
+   "number": 38,
+   "title": "Hold a message (chat)",
+   "file": "design/motion/MotionChatHold.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. The message lifts, the chat dims, the reaction row pops out and the menu rises under it."
+  },
+  {
+   "number": 39,
+   "title": "React (chat)",
+   "file": "design/motion/MotionChatReact.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. A reaction pops onto the bubble, yours turns lavender, and the count rolls. Double tap is thumbs up."
+  },
+  {
+   "number": 40,
+   "title": "Swipe to reply (chat)",
+   "file": "design/motion/MotionChatSwipe.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. The message follows your finger, the reply arrow pops in past the line, and the reply bar grows over the box."
+  },
+  {
+   "number": 41,
+   "title": "Jump to the original (chat)",
+   "file": "design/motion/MotionChatJump.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. The chat glides to the original, which glows lavender, then a pill takes you back."
   }
  ],
  "dark_only": [
   "design/screens/dark/DarkPalette.dc.html"
- ]
+ ],
+ "pieces": {
+  "chat-1": "Chat piece 1: reactions and replies"
+ }
 }
