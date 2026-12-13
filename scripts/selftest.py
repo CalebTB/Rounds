@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 COPY = ["CLAUDE.md", "README.md", ".claude", "docs", "scripts", "design/index.json", "design/README.md",
-        "design/INDEX.md", "design/tokens.json", "design/system", ".github"]
+        "design/INDEX.md", "design/tokens.json", "design/system", ".github", "test/board_shots", "test/goldens"]
 
 GOOD_DART = """import 'package:flutter/material.dart';
 
@@ -264,6 +264,37 @@ def push_words(tmp):
     shutil.rmtree(tmp / "supabase/functions")
 
 
+def board_shots(tmp):
+    """The built boards, their goldens and their shot list (docs/board-shots.md)."""
+    listed = tmp / "docs/built-boards.json"
+    good = listed.read_text()
+    expect("the built boards pass on the real files", run(tmp, "check_board_shots.py")[0], 0)
+    first = json.loads(good)["boards"][0]
+    golden = tmp / "test/goldens/light" / (first["board"] + ".png")
+    golden.rename(golden.with_suffix(".bak"))
+    expect("a built board with no golden is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    expect("the CI entry point rejects it too", run(tmp, "check_all.py")[0], 1)
+    golden.with_suffix(".bak").rename(golden)
+    (tmp / "test/goldens/dark/DarkStray.png").write_bytes(b"")
+    expect("a golden for a board not listed is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    (tmp / "test/goldens/dark/DarkStray.png").unlink()
+    data = json.loads(good)
+    data["boards"][0]["shipped"] = None
+    data["boards"][0]["canvas"] = "Rounds · Crew"
+    listed.write_text(json.dumps(data))
+    expect("a screenshot on the canvas before the board shipped is rejected",
+           run(tmp, "check_board_shots.py")[0], 1)
+    data["boards"][0]["shipped"] = "v9.9.9"
+    listed.write_text(json.dumps(data))
+    expect("a release with no notes is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    listed.write_text(good)
+    shots = tmp / "test/board_shots/stray_shots.dart"
+    shots.write_text("final x = BoardShot(board: 'MvpStray', dark: null, open: open);\n")
+    expect("a shot for a board not listed is rejected", run(tmp, "check_board_shots.py")[0], 1)
+    shots.unlink()
+    expect("and the built boards pass again", run(tmp, "check_board_shots.py")[0], 0)
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="rounds-selftest-"))
     try:
@@ -381,6 +412,9 @@ def main():
 
         print("Push words")
         push_words(tmp)
+
+        print("Built boards")
+        board_shots(tmp)
 
         print("Rename")
         (lib / "rounds_title.dart").write_text("class RoundsTitle {}\nconst roundsKey = 'rounds_key';\nconst bg = 'backgrounds';\n")

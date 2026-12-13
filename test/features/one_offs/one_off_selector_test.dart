@@ -48,8 +48,8 @@ void main() {
     expect(inMenu(find.text('Sat, Dec 5')), findsOneWidget);
   });
 
-  testWidgets('picking a one-off switches into it: Event, Guests, Money and '
-      'Settings, and no +', (tester) async {
+  testWidgets('picking a one-off switches into it: Event, Guests and Money, '
+      'no Settings tab and no +', (tester) async {
     final world = OneOffWorld();
     await world.pump(tester);
     await pickInMenu(tester, 'Maya’s housewarming');
@@ -58,10 +58,10 @@ void main() {
       strings.oneOffTabEvent,
       strings.oneOffTabGuests,
       strings.tabMoney,
-      strings.oneOffTabSettings,
     ]) {
       expect(tabLabelled(label), findsOneWidget, reason: label);
     }
+    expect(tabLabelled('Settings'), findsNothing);
     expect(tabLabelled(strings.tabHome), findsNothing);
     expect(find.byType(NewEventButton), findsNothing);
     expect(

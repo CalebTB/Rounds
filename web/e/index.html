@@ -391,7 +391,6 @@
           <a id="get-app" class="btn callout-strong" href="#">Get Rounds for iPhone</a>
           <a id="open-app" class="btn btn-secondary callout-strong" href="#">Open in Rounds</a>
         </div>
-        <button id="someone-else" type="button" class="linklike callout-strong"></button>
       </div>
 
       <div id="cancelled" class="card answer" hidden>
@@ -474,7 +473,6 @@
     },
     canSee: function (host) { return host + ' can see your answer now.'; },
     seeYou: function (day) { return ' See you on ' + day + '.'; },
-    someoneElse: function (name) { return 'Not ' + name + '? Answer as someone else'; },
     cancelledBy: function (host) { return 'Cancelled by ' + host; },
     overLine: function (host) { return host + ' can’t take answers any more.'; },
     answerGone: 'Your answer isn’t on this event any more. Send it again.',
@@ -801,7 +799,6 @@
     chip.appendChild(document.createTextNode(STRINGS.chip[answer](name)));
     var when = eventWhen(page.event);
     el('answer-line').textContent = STRINGS.canSee(host) + (answer === 'going' && when && !isOver(page) ? STRINGS.seeYou(when.short) : '');
-    el('someone-else').textContent = STRINGS.someoneElse(name);
     var token = readToken();
     el('open-app').href = APP_SCHEME_EVENT + encodeURIComponent(code) + (token ? '?g=' + encodeURIComponent(token) : '');
   }
@@ -839,7 +836,6 @@
     if (!cancelled && answered) renderAnswered(page);
     // Over: the answer stays, but there's no changing it.
     el('change').hidden = over;
-    el('someone-else').hidden = over;
     el('form').hidden = cancelled || over || answered;
     if (!cancelled && !over && !answered) showForm(page);
     clearTimeout(skeletonTimer);
@@ -1120,12 +1116,6 @@
     el('keep').addEventListener('click', function () {
       state.editing = false;
       render();
-    });
-    el('someone-else').addEventListener('click', function () {
-      forgetToken();
-      state.editing = false;
-      formFor = null;
-      load(true).then(function () { el('guest-name').focus(); });
     });
     el('message-retry').addEventListener('click', function () { load(false); });
 

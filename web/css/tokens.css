@@ -1,0 +1,301 @@
+/* Rounds tokens for the website, copied unchanged from the Rounds Website preview
+   (artifacts/rounds-website/site-latest/css/tokens.css), which builds them from
+   the Rounds design system. Change design/tokens.json and the preview first,
+   then copy the file again. Light values sit in :root; the dark values apply
+   when the device is in dark mode. */
+:root {
+  --plum: #2a1745;
+  --coral: #ff6b4a;
+  --sunny: #ffb000;
+  --mint: #00b3a4;
+  --lavender: #cdbfe3;
+  --bg: #f4f1f8;
+  --surface: #ffffff;
+  --fill: #e9e2f2;
+  --border: #efe9f5;
+  --outline: rgba(255, 255, 255, 0);
+  --raised: var(--surface);
+  --text: var(--plum);
+  --text-muted: #5b4a72;
+  --text-subtle: #6b5f80;
+  --on-plum: #ffffff;
+  --on-plum-muted: var(--lavender);
+  --on-coral: var(--plum);
+  --on-sunny: var(--plum);
+  --on-mint: var(--plum);
+  --mint-tint: #d6f3f0;
+  --mint-ink: #0b5e57;
+  --coral-tint: #ffe4dd;
+  --coral-ink: #8a2e17;
+  --sunny-tint: #fff1cc;
+  --sunny-ink: #6b4a00;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --scrim: rgba(42, 23, 69, 0.35);
+  --shadow-control: 0 1px 3px rgba(42, 23, 69, 0.15);
+  --shadow-float: 0 10px 30px rgba(42, 23, 69, 0.2);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plum: #7250d3;
+    --lavender: #5c4792;
+    --bg: #140b22;
+    --surface: #20143a;
+    --fill: #34264f;
+    --border: #45356a;
+    --outline: var(--border);
+    --raised: #4a3a70;
+    --text: #f4effa;
+    --text-muted: #c0b3d7;
+    --text-subtle: #a99cc3;
+    --on-plum-muted: #f0e9fc;
+    --on-coral: var(--bg);
+    --on-sunny: var(--bg);
+    --on-mint: var(--bg);
+    --mint-tint: #0d3a36;
+    --mint-ink: #7de0d5;
+    --coral-tint: #4c2017;
+    --coral-ink: #ffb5a4;
+    --sunny-tint: #483600;
+    --sunny-ink: #ffd261;
+    --danger: #ff8a78;
+    --on-danger: var(--bg);
+    --scrim: rgba(0, 0, 0, 0.55);
+    --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --plum: #7250d3;
+  --lavender: #5c4792;
+  --bg: #140b22;
+  --surface: #20143a;
+  --fill: #34264f;
+  --border: #45356a;
+  --outline: var(--border);
+  --raised: #4a3a70;
+  --text: #f4effa;
+  --text-muted: #c0b3d7;
+  --text-subtle: #a99cc3;
+  --on-plum-muted: #f0e9fc;
+  --on-coral: var(--bg);
+  --on-sunny: var(--bg);
+  --on-mint: var(--bg);
+  --mint-tint: #0d3a36;
+  --mint-ink: #7de0d5;
+  --coral-tint: #4c2017;
+  --coral-ink: #ffb5a4;
+  --sunny-tint: #483600;
+  --sunny-ink: #ffd261;
+  --danger: #ff8a78;
+  --on-danger: var(--bg);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+  --button-lg: 54px;
+  --button-md: 44px;
+  --button-sm: 32px;
+  --icon-button: 36px;
+  --row-min: 56px;
+  --top-bar: 44px;
+  --tab-bar: 49px;
+  --icon-md: 24px;
+  --icon-sm: 18px;
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 64px;
+  --field-min: 58px;
+  --toast-min: 48px;
+  --chip-md: 28px;
+  --chip-sm: 24px;
+  --date-tile: 48px;
+  --date-tile-lg: 56px;
+  --switch-width: 51px;
+  --switch-height: 31px;
+  --content-max: 560px;
+  --ease-pop: cubic-bezier(.34,1.56,.64,1);
+  --ease-glide: cubic-bezier(.65,0,.35,1);
+  --ease-settle: cubic-bezier(.2,.8,.2,1);
+  --duration-press: 90ms;
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+  --duration-slow: 700ms;
+  --duration-stagger: 60ms;
+  --duration-loader: 900ms;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --text-wordmark-lg: 800 56px/56px var(--font-display);
+  --text-wordmark-sm: 800 20px/20px var(--font-display);
+  --text-large-title: 700 34px/41px var(--font-sans);
+  --text-title-1: 700 28px/34px var(--font-sans);
+  --text-title-2: 700 20px/25px var(--font-sans);
+  --text-headline: 600 17px/22px var(--font-sans);
+  --text-body: 400 16px/22px var(--font-sans);
+  --text-body-strong: 600 16px/22px var(--font-sans);
+  --text-callout: 400 15px/20px var(--font-sans);
+  --text-callout-strong: 600 15px/20px var(--font-sans);
+  --text-footnote: 400 13px/18px var(--font-sans);
+  --text-label: 600 13px/18px var(--font-sans);
+  --text-overline: 600 13px/18px var(--font-sans);
+  --text-caption: 400 12px/16px var(--font-sans);
+  --text-caption-strong: 600 12px/16px var(--font-sans);
+  --text-micro: 600 10px/12px var(--font-sans);
+  --text-amount: 700 48px/52px var(--font-sans);
+  --text-date-day-lg: 700 24px/24px var(--font-sans);
+  --text-date-day: 700 20px/20px var(--font-sans);
+}
+.wordmark-lg {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 56px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 56;
+}
+.wordmark-sm {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'opsz' 20;
+}
+.large-title {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.title-1 {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.title-2 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.headline {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.callout {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.callout-strong {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.footnote {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption-strong {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.micro {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.amount {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.date-day-lg {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.date-day {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+}

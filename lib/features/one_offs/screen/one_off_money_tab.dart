@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/auth/account_button.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/setup/setup_gate.dart';
@@ -18,8 +19,10 @@ import '../../money_tab/live_money_overview.dart';
 import '../../money_tab/money_body.dart';
 import '../../money_tab/money_skeleton.dart';
 
-/// A one-off's Money tab (V2OneOffMoney, Sprint 17): the selector and the
-/// bell, then "Money" with the "+" that opens Add expense on this event.
+/// A one-off's Money tab (V2OneOffMoney, Sprint 17): the selector with the
+/// bell, the "+" that opens Add expense on this event and your profile
+/// circle beside it, as on the one-off's other tabs (Caleb, Dec 13), then
+/// "Money".
 /// Under them it is the Money tab's own body for this event alone
 /// (`MoneyBody`, `MoneyScope.event`): "No costs yet" with Add an expense,
 /// then the costs, who owes whom and settling up, which open inside this
@@ -34,27 +37,30 @@ class OneOffMoneyTab extends ConsumerWidget {
     final eventId = ref.watch(currentOneOffIdProvider);
     void addExpense() =>
         unawaited(context.push(AppRoutes.newExpense(eventId: eventId)));
-    final selector = groupSelectorOf(ref);
     return AppScreen(
       topBar: AppTopBar.tabRoot(
         title: strings.tabMoney,
-        actions: [
-          AppIconButton(
-            icon: AppIcons.plus,
-            semanticLabel: strings.moneyTabAddExpense,
-            onPressed: eventId == null ? null : addExpense,
-          ),
-        ],
         selector: Row(
           spacing: AppSpacing.space3,
           children: [
             Expanded(
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: selector ?? const SizedBox.shrink(),
+                child: groupSelectorOf(ref) ?? const SizedBox.shrink(),
               ),
             ),
-            const BellButton(),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const BellButton(),
+                AppIconButton(
+                  icon: AppIcons.plus,
+                  semanticLabel: strings.moneyTabAddExpense,
+                  onPressed: eventId == null ? null : addExpense,
+                ),
+                const AccountButton(),
+              ],
+            ),
           ],
         ),
       ),

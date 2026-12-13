@@ -35,6 +35,7 @@ class YouPage extends StatelessWidget {
     required this.onOpenGroups,
     required this.onOpenSettings,
     this.groupNames = const [],
+    this.oneOff,
   });
 
   final YouProfile profile;
@@ -50,6 +51,12 @@ class YouPage extends StatelessWidget {
   /// Today on this phone's calendar (`PhoneToday.day`).
   final CalendarDay today;
   final VoidCallback onEdit;
+
+  /// The one-off you are in, with its Mute and Leave (Sprint 17), above
+  /// your group's rows; null outside a one-off. A one-off has no Settings
+  /// tab: they live here, as a group's do in Manage group (Caleb, Dec 12).
+  final Widget? oneOff;
+
   final VoidCallback onOpenGroup;
   final VoidCallback onOpenGroups;
   final VoidCallback onOpenSettings;
@@ -114,6 +121,11 @@ class YouPage extends StatelessWidget {
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
                 child: YouPayLinks(links: links, onAdd: onEdit),
               ),
+              if (oneOff case final oneOff?)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space5),
+                  child: oneOff,
+                ),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
                 child: AppListGroup(

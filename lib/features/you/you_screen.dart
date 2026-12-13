@@ -20,6 +20,7 @@ import '../groups/group_summary.dart';
 import '../groups/my_groups.dart';
 import '../member/member_skeleton.dart';
 import '../money/money_providers.dart';
+import '../one_offs/screen/one_off_settings_this.dart';
 import 'you_page.dart';
 import 'you_providers.dart';
 
@@ -27,7 +28,8 @@ import 'you_providers.dart';
 /// the tab bar: your initial in a tab's top bar, or your own row on Crew.
 /// Its back names that tab; Edit, on the right, raises Edit profile.
 ///
-/// Its Your groups row opens Your groups over it (Sprint 16).
+/// Its Your groups row opens Your groups over it (Sprint 16). Inside a
+/// one-off it also holds the one-off, with Mute and Leave (Caleb, Dec 12).
 ///
 /// It reads your profile, your group and your pay links; until all three
 /// are in it shows its skeleton, and if one fails, the error state with
@@ -41,6 +43,7 @@ class YouScreen extends ConsumerWidget {
     final tab = tabOfPage(context);
     final me = ref.watch(currentPersonProvider)?.id;
     final groupId = ref.watch(currentGroupIdProvider);
+    final oneOffId = ref.watch(currentOneOffIdProvider);
     final profile = ref.watch(youProfileProvider);
     final group = groupId == null
         ? null
@@ -94,6 +97,9 @@ class YouScreen extends ConsumerWidget {
           onOpenGroup: () => context.go(AppRoutes.groupSettingsOn(tab.path)),
           onOpenGroups: () => context.go(AppRoutes.youGroupsOn(tab.path)),
           onOpenSettings: () => context.go(AppRoutes.settingsOn(tab.path)),
+          oneOff: oneOffId == null
+              ? null
+              : OneOffSettingsThis(key: ValueKey(oneOffId), eventId: oneOffId),
           groupNames: [
             for (final summary in groups.value ?? const <GroupSummary>[])
               summary.name,

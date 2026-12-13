@@ -29,14 +29,14 @@ Tests that use the local stack's API (Kong and PostgREST) can't run in the conta
 1. As Sam, tap + and open New event. "Who's it for" is the first field.
 2. Tap it and pick "Just a guest list". Expect the button to read "Create and share the link", and Repeats, Bring list and Secret Santa to stay.
 3. Name it "Pizza and film", pick a day and tap the button. Expect the phone's own share sheet to open with a message holding the link. Send it to yourself in Messages or Notes.
-4. Expect the app inside the new one-off, on its Event tab, with Event, Guests, Money and Settings and no +.
+4. Expect the app inside the new one-off, on its Event tab, with Event, Guests and Money, your profile circle in the top bar, and no +.
 
 **2. On a phone without the app, the link opens the RSVP page.**
 1. Use the link from step 1, or Game night at mine's. On another phone, or in a private tab on the same phone, open it with the Mac's address as above. (The page is served from the Mac over plain http, so a message's link shows only when it is a real address. If your Messages won't open it, type the address in Safari.)
 2. Expect the page: the event, a name field, Going, Maybe and Can't go, and no sample banner, no preview footer and no sign-in.
 3. Type "Dana from the web", tap Going and send. Expect the page to say you're going, with who's coming.
 4. On Sam's phone, open the one-off's Guests tab. Expect "Dana from the web" in Going, with no refresh needed beyond coming back to the tab.
-5. Reload the page. Expect it to remember Dana, and offer "Not Dana from the web? Answer as someone else".
+5. Reload the page. Expect it to remember Dana, with Change, and no "Answer as someone else" (taken off on Dec 11).
 6. Turn the phone sideways and open the page on a laptop. Expect the wide layout to hold, and a long name to wrap.
 
 **3. A guest sees a count before answering, and names after.**
@@ -65,9 +65,9 @@ Only the database can prove this, and `one_off_guests_access_test.sql` does. On 
 **7. Over, Leave and Mute.**
 1. Game night at mine is 12 days away. To see Over today, change its date in the database to two days ago: `update events set starts_at = now() - interval '2 days', ends_at = now() - interval '2 days' + interval '3 hours' where title = 'Game night at mine'`.
 2. As Sam, open the selector. Expect Game night at mine under One-offs, marked Over.
-3. Open it, Settings. Expect Mute and Leave. Turn Mute on and back off.
+3. Open it and tap your profile circle. Expect This one-off at the top of Your profile, with Mute and Leave. Turn Mute on and back off.
 4. Tap Leave. Expect to be asked first. Confirm. Expect to land in The Usuals, and the selector to no longer list it.
-5. Before it is over, expect Settings to have Mute but no Leave for the host.
+5. Before it is over, expect Your profile to have Mute but no Leave for the host.
 6. As Jordan, a guest, open a one-off you reach and expect Leave at any time.
 
 **8. Make it a round.**

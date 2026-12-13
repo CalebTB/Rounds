@@ -23,11 +23,11 @@ Since Sprint 18 a sprint is planned before it is built (Caleb, Dec 9, 2026). The
 6. **Branch.** Cut the plan's branch for the part (`sprint-<n>/<topic>`) from `dev`. A session told to use another branch uses that one and says so in the pull request. If the plan isn't in the repo yet, commit it to `docs/sprints/sprint-<n>-plan.md` unchanged as the branch's first commit.
 7. **Schema, if the part has it.** Use the `schema-architect` subagent: one migration with the part's tables, their row-level security and the access tests, and the names in `docs/names.json`. Then run `/rls-audit`.
 8. **Screens.** For each screen the part lists, run `/screen` with its board from `design/INDEX.md`. Build shared components before the screens that use them, and only the ones this part owns.
-9. **Tests.** Use the `test-writer` subagent to turn this part's "Done when" lines into tests, and into phone steps where a test can't reach.
+9. **Tests.** Use the `test-writer` subagent to turn this part's "Done when" lines into tests, and into phone steps where a test can't reach. Each screen the part builds gets its goldens, light and dark, as `/screen` says (`docs/board-shots.md`).
 10. **Review.** Run `/design-check` on every screen built. Fix each must-fix, then check again.
 11. **Checks.** `python3 scripts/check_all.py`, `flutter analyze`, `flutter test`, and the database tests if the part has a migration. All clean.
 12. **Part note.** Copy `docs/sprints/PART-TEMPLATE.md` to `docs/sprints/sprint-<n>-part-<x>.md` and fill every section from what was done. Don't rewrite `docs/HANDOFF.md` or write `docs/sprints/sprint-<n>.md`: the close does, so parallel parts don't collide.
-13. **Pull request.** Push the branch and open a pull request into `dev` (`--base dev`) titled "Sprint <n> · Part <X> · <name>". Its body links the plan's part and the part note, lists the decisions, and says what the part gives the parts after it. Caleb merges it.
+13. **Pull request.** Push the branch and open a pull request into `dev` (`--base dev`) titled "Sprint <n> · Part <X> · <name>". Its body links the plan's part and the part note, lists the decisions, says what the part gives the parts after it, and lists under "Look changes" every golden in `test/goldens/` it adds or changes. Caleb merges it.
 
 If the plan has only one part, the same thread closes the sprint once the part is built: steps 2 to 5 of the close run on the part's branch, and the note and hand-off go in the same pull request.
 
@@ -35,7 +35,7 @@ If the plan has only one part, the same thread closes the sprint once the part i
 
 1. **Check every part is merged** into `dev`. If one isn't, stop and say which.
 2. **Branch.** Cut `sprint-<n>/close` from `dev`, or the branch the session is told to use.
-3. **Check everything together.** On `dev` with every part in it: `python3 scripts/check_all.py`, `flutter analyze`, the full `flutter test`, and the database tests. If the sprint has a migration, run `/rls-audit`. Then a `reviewer` subagent pass over the whole sprint against the plan: is anything from "Not yet" built, any Builds line missing, any screen two parts both changed? Fix each must-fix on this branch.
+3. **Check everything together.** On `dev` with every part in it: `python3 scripts/check_all.py`, `flutter analyze`, the full `flutter test`, and the database tests. If the sprint has a migration, run `/rls-audit`. Then a `reviewer` subagent pass over the whole sprint against the plan: is anything from "Not yet" built, any Builds line missing, any screen two parts both changed, any screen built without its goldens in `test/goldens/` and its entry in `docs/built-boards.json`? Fix each must-fix on this branch.
 4. **Phone steps.** Gather the parts' phone steps, and any line that needed several parts together, into `docs/sprints/sprint-<n>-phone-steps.md`.
 5. **Hand off.** Run `/handoff`. It folds the part notes into `docs/sprints/sprint-<n>.md` and rewrites `docs/HANDOFF.md`.
 6. **Pull request** into `dev` (`--base dev`), titled "Sprint <n> · Close".

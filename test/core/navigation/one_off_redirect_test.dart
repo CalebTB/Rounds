@@ -24,7 +24,7 @@ void main() {
   test('inside a one-off, its own tabs and the forms stay', () {
     for (final place in [
       AppRoutes.oneOffEvent,
-      AppRoutes.oneOffSettings,
+      AppRoutes.oneOffMoney,
       AppRoutes.newEvent,
       AppRoutes.join,
     ]) {
