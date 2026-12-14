@@ -31,9 +31,11 @@ final class ChatQuoteShown extends ChatQuote {
       '';
 
   /// What the quote shows under the name: [firstLine], or for a headcount,
-  /// which has no words of its own, "Ask who's free" (Chat piece 2).
+  /// which has no words of its own, "Ask who's free", and for a poll
+  /// "Poll" (Chat piece 2).
   String lineIn(AppLocalizations words) => switch (original.card) {
     ChatHeadcountCard() => words.crewChatAskWhosFree,
+    ChatPollCard() => words.chatAddPoll,
     _ => firstLine,
   };
 

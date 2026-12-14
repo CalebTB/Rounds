@@ -113,7 +113,11 @@ enum AppIcons {
 
   /// A raised hand: the headcount card's sunny tile and Ask who's free in
   /// the chat's Add menu (V2HeadcountCard, V2ChatAddMenu; Chat piece 2).
-  hand('hand');
+  hand('hand'),
+
+  /// Three lines of different lengths: Poll in the chat's Add menu and the
+  /// poll card's coral tile (V2ChatAddMenu, V2PollCard; Chat piece 2).
+  chatPoll('chat_poll');
 
   const AppIcons(this._file, {this.hasGround = false});
 

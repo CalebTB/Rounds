@@ -9852,5 +9852,213 @@
         "example": "Priya"
       }
     }
+  },
+  "chatAddPoll": "Poll",
+  "@chatAddPoll": {
+    "description": "Chat's Add menu: the Poll item, in an event chat and a crew chat (V2ChatAddMenu); also a reply's quote of a poll. Chat piece 2, Part E."
+  },
+  "chatAddPollLine": "Ask a question with choices",
+  "@chatAddPollLine": {
+    "description": "Chat's Add menu: the line under Poll (V2ChatAddMenu). Chat piece 2, Part E."
+  },
+  "chatCardStartedPoll": "{name} started a poll",
+  "@chatCardStartedPoll": {
+    "description": "Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a poll. name is the asker's first name, or chatYou. Chat piece 2, Part E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatPollAsked": "{name} asked",
+  "@chatPollAsked": {
+    "description": "Poll card: who asked it, over the question (V2PollCard: You asked). name is their first name, or chatYou. Chat piece 2, Part E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatPollPickOne": "Pick one",
+  "@chatPollPickOne": {
+    "description": "Poll card: under the question when each person picks one choice (V2PollCard). Chat piece 2, Part E."
+  },
+  "chatPollPickAny": "Pick any",
+  "@chatPollPickAny": {
+    "description": "Poll card: under the question when people can pick more than one (V2PollCard, More than one allowed). Chat piece 2, Part E."
+  },
+  "chatPollRow": "{choice}, {count}",
+  "@chatPollRow": {
+    "description": "Poll card: what a screen reader hears for a choice (V2PollCard: Pecan, 2). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pecan"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "chatPollRowYours": "{choice}, {count}, your answer",
+  "@chatPollRowYours": {
+    "description": "Poll card: what a screen reader hears for a choice you picked (V2PollCard: Pumpkin, 5, your answer). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pumpkin"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "chatPollVoted": "{voted} of {total} voted",
+  "@chatPollVoted": {
+    "description": "Poll card: the line under the choices while it is open (V2PollCard: 6 of 12 voted). total is everyone who can read the chat. Chat piece 2, Part E.",
+    "placeholders": {
+      "voted": {
+        "type": "int",
+        "example": "6"
+      },
+      "total": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "chatPollClosedWon": "Closed. {choice} won.",
+  "@chatPollClosedWon": {
+    "description": "Poll card: the line under a closed poll's choices when one choice had the most votes (V2PollCard, Closed). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "chatPollClosedTied": "Closed. {choices} tied.",
+  "@chatPollClosedTied": {
+    "description": "Poll card: the line under a closed poll's choices when choices tied for the most votes. choices is each that tied, joined with chatPollListComma and chatPollListAnd. Chat piece 2, Part E.",
+    "placeholders": {
+      "choices": {
+        "type": "String",
+        "example": "Pumpkin and Apple"
+      }
+    }
+  },
+  "chatPollClosedNoVotes": "Closed. No votes.",
+  "@chatPollClosedNoVotes": {
+    "description": "Poll card: the line under a closed poll's choices when nobody voted. Chat piece 2, Part E."
+  },
+  "chatPollListAnd": "{before} and {last}",
+  "@chatPollListAnd": {
+    "description": "Poll card: joins the last choice that tied to the ones before it (Pumpkin and Apple). Chat piece 2, Part E.",
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "Pumpkin"
+      },
+      "last": {
+        "type": "String",
+        "example": "Apple"
+      }
+    }
+  },
+  "chatPollListComma": "{before}, {next}",
+  "@chatPollListComma": {
+    "description": "Poll card: joins choices that tied before the last (Pumpkin, Pecan). Chat piece 2, Part E.",
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "Pumpkin"
+      },
+      "next": {
+        "type": "String",
+        "example": "Pecan"
+      }
+    }
+  },
+  "chatPollVoteFailed": "Couldn’t save your vote.",
+  "@chatPollVoteFailed": {
+    "description": "Poll card: toast when a vote didn't reach the server; it has Retry. Chat piece 2, Part E."
+  },
+  "chatPollCloseFailed": "Couldn’t close the poll.",
+  "@chatPollCloseFailed": {
+    "description": "Poll card: toast when Close from the hold menu didn't reach the server; it has Retry. Chat piece 2, Part E."
+  },
+  "chatPollLoadFailed": "Couldn’t load this.",
+  "@chatPollLoadFailed": {
+    "description": "Poll card: in place of the choices when the poll couldn't be read, over Try again. Chat piece 2, Part E."
+  },
+  "chatPollNew": "New poll",
+  "@chatPollNew": {
+    "description": "New poll sheet: its title (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollQuestionLabel": "Question",
+  "@chatPollQuestionLabel": {
+    "description": "New poll sheet: the question field's label (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollChoices": "Choices",
+  "@chatPollChoices": {
+    "description": "New poll sheet: the heading over the choices, shown in capitals (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollChoiceHint": "Choice",
+  "@chatPollChoiceHint": {
+    "description": "New poll sheet: the hint in an empty choice's field (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollRemove": "Remove {choice}",
+  "@chatPollRemove": {
+    "description": "New poll sheet: what a screen reader hears for the X that removes a choice (V2PollAsk: Remove Pumpkin). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "chatPollRemoveEmpty": "Remove this choice",
+  "@chatPollRemoveEmpty": {
+    "description": "New poll sheet: what a screen reader hears for the X on a choice with nothing typed yet. Chat piece 2, Part E."
+  },
+  "chatPollAddChoice": "Add a choice",
+  "@chatPollAddChoice": {
+    "description": "New poll sheet: the row under the choices that adds one (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollMany": "People can pick more than one",
+  "@chatPollMany": {
+    "description": "New poll sheet: the switch's row (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollNote": "Everyone in this chat can vote, and change their vote until you close it.",
+  "@chatPollNote": {
+    "description": "New poll sheet: the note over Send poll (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollSend": "Send poll",
+  "@chatPollSend": {
+    "description": "New poll sheet: the button that starts the poll (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollSending": "Sending…",
+  "@chatPollSending": {
+    "description": "New poll sheet: Send poll while it is working. Chat piece 2, Part E."
+  },
+  "chatPollFailed": "Couldn’t send the poll. Check your connection and try again.",
+  "@chatPollFailed": {
+    "description": "New poll sheet: under the question when the poll didn't reach the server. Chat piece 2, Part E."
+  },
+  "chatPollRefused": "That poll can’t be sent. Try different words.",
+  "@chatPollRefused": {
+    "description": "New poll sheet: under the question when the server refused the question's or a choice's text (23514). Chat piece 2, Part E."
+  },
+  "chatPollBadChoices": "Check the choices and try again.",
+  "@chatPollBadChoices": {
+    "description": "New poll sheet: under the question when the server refused the choices (RD069). Chat piece 2, Part E."
+  },
+  "chatPollCancelled": "This event was cancelled, so its chat takes no polls.",
+  "@chatPollCancelled": {
+    "description": "New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E."
   }
 }

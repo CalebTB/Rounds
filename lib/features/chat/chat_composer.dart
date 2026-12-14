@@ -182,9 +182,15 @@ class _ChatComposerState extends State<ChatComposer> {
                   textCapitalization: TextCapitalization.sentences,
                   cursorColor: c.plum,
                   style: AppTextStyles.body.copyWith(color: c.text),
+                  // "Message" is one word: beside the + at the largest
+                  // text on a small phone it shrinks to fit rather than
+                  // break inside itself (`OneWordFits`).
                   decoration: InputDecoration.collapsed(
-                    hintText: words.chatComposerPlaceholder,
-                    hintStyle: AppTextStyles.body.copyWith(color: c.textSubtle),
+                    hintText: null,
+                    hint: OneWordFits(
+                      words.chatComposerPlaceholder,
+                      style: AppTextStyles.body.copyWith(color: c.textSubtle),
+                    ),
                   ),
                 ),
               ),

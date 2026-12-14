@@ -1,14 +1,15 @@
 import 'package:flutter/foundation.dart';
 
-/// What a card message in a crew chat holds (Chat piece 2): a headcount,
-/// or the event a headcount became. The server writes each as a
+/// What a card message in a chat holds (Chat piece 2): a headcount, the
+/// event a headcount became, or a poll. The server writes each as a
 /// `group_messages` row with an empty body and the card's ids in `data`
 /// (the `headcounts_and_chat_polls` migration), so the phone reads the
-/// card itself by its id.
+/// card itself by its id. An event chat's poll is a grey line instead
+/// (`event_messages` kind `system`, `data.line` `poll`), which
+/// `ChatMessage.fromRow` reads as a poll card.
 ///
-/// A screen tells the kinds apart with a switch:
-/// `switch (card) { ChatHeadcountCard() => …, ChatEventCard() => … }`.
-/// Part E adds the poll's.
+/// A screen tells the kinds apart with a switch: `switch (card) {
+/// ChatHeadcountCard() => …, ChatEventCard() => …, ChatPollCard() => … }`.
 @immutable
 sealed class ChatCard {
   const ChatCard();
@@ -22,6 +23,9 @@ sealed class ChatCard {
     switch (kind) {
       case 'headcount':
         return headcountId == null ? null : ChatHeadcountCard(headcountId);
+      case 'poll':
+        final pollId = _id(data['poll_id']);
+        return pollId == null ? null : ChatPollCard(pollId);
       case 'event':
         final eventId = _id(data['event_id']);
         return eventId == null
@@ -83,4 +87,23 @@ final class ChatEventCard extends ChatCard {
 
   @override
   int get hashCode => Object.hash(eventId, headcountId);
+}
+
+/// A poll: "Priya asked", the question, "Pick one" or "Pick any", and its
+/// choices (V2PollCard). Its question, choices and votes are read by
+/// [pollId] from `chat_polls`, `chat_poll_choices` and `chat_poll_votes`.
+final class ChatPollCard extends ChatCard {
+  const ChatPollCard(this.pollId);
+
+  final String pollId;
+
+  @override
+  Map<String, Object?> toData() => {'poll_id': pollId};
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatPollCard && other.pollId == pollId;
+
+  @override
+  int get hashCode => pollId.hashCode;
 }

@@ -44,8 +44,9 @@ List<ChatMessage> withPendingReactions(
 }
 
 /// Whether a message can take a reaction: a person's message the server
-/// has, or a headcount (Chat piece 2), not a grey line or one this build
-/// can't read (chat piece 1's default: no reaction on a grey line).
+/// has, a headcount or a poll (Chat piece 2), not a grey line or one this
+/// build can't read (chat piece 1's default: no reaction on a grey line).
 bool canTakeReaction(ChatMessage message) =>
     message.kind == ChatMessageKind.text ||
-    message.kind == ChatMessageKind.headcount;
+    message.kind == ChatMessageKind.headcount ||
+    message.kind == ChatMessageKind.poll;

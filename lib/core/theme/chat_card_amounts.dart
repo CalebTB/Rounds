@@ -2,7 +2,8 @@ import 'generated/app_spacing.dart';
 
 /// The amounts Chat piece 2's cards and the chat's Add menu work with,
 /// where no token names them (V2ChatAddMenu, V2HeadcountCard,
-/// V2HeadcountDone, Motion 42). Part E's poll card shares them.
+/// V2HeadcountDone, Motion 42), and Part E's poll card and New poll
+/// (V2PollCard, V2PollAsk).
 ///
 /// Hand-written, each named once with the board it comes from.
 abstract final class ChatCardAmounts {
@@ -44,6 +45,14 @@ abstract final class ChatCardAmounts {
   /// A closed headcount shows at this opacity (V2HeadcountDone, Closed
   /// without one, `opacity: 0.7`).
   static const double closedOpacity = 0.7;
+
+  /// The X that removes a choice on New poll (V2PollAsk, `<svg
+  /// width="16">` in a `tap-min` button).
+  static const double pollRemoveIcon = 16;
+
+  /// The + before "Add a choice" on New poll (V2PollAsk, `<svg
+  /// width="18">`).
+  static const double pollAddIcon = 18;
 
   /// A face drops into its row from this scale (Motion 42, "A face pops
   /// into its row": `mPop` from `scale(0)`).

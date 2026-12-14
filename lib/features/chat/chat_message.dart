@@ -24,6 +24,11 @@ enum ChatMessageKind {
   /// [ChatEventCard].
   event('event'),
 
+  /// A poll (Chat piece 2): [ChatPollCard]. In a crew chat its own kind;
+  /// in an event chat a grey line the server writes as `system` with
+  /// `data.line` `poll`, read as this kind.
+  poll('poll'),
+
   /// A kind this build doesn't know: the thread reads "Update Rounds to
   /// see this" in its place, never failing the whole chat.
   unknown('unknown');
@@ -117,8 +122,8 @@ class ChatMessage {
   /// (`ChatRepository.messages`), and changed in place as heard live.
   final ChatReactions reactions;
 
-  /// For a card ([ChatMessageKind.headcount] or [ChatMessageKind.event]),
-  /// what it holds; null for any other kind.
+  /// For a card ([ChatMessageKind.headcount], [ChatMessageKind.event] or
+  /// [ChatMessageKind.poll]), what it holds; null for any other kind.
   final ChatCard? card;
 
   /// Whether it is a grey system line rather than a person's message.
@@ -164,7 +169,10 @@ class ChatMessage {
   /// id, room or moment.
   factory ChatMessage.fromRow(Map<String, dynamic> row) {
     final data = row['data'];
-    final read = ChatMessageKind.fromWire(row['kind']);
+    final pollLine = _isPollLine(row['kind'], data);
+    final read = pollLine
+        ? ChatMessageKind.poll
+        : ChatMessageKind.fromWire(row['kind']);
     final card = ChatCard.fromData(read.wireName, data);
     // A card whose ids can't be read is shown as a kind this build can't.
     final kind = _isCard(read) && card == null ? ChatMessageKind.unknown : read;
@@ -172,7 +180,11 @@ class ChatMessage {
     return ChatMessage(
       id: row['id'] as String,
       room: ChatRoom.fromRow(row),
-      authorId: row['user_id'] as String?,
+      // An event chat's poll line has no writer: whoever asked is its
+      // author here, as a crew chat's poll card has its asker.
+      authorId: pollLine
+          ? _id((data as Map<String, dynamic>)['actor_id'])
+          : row['user_id'] as String?,
       kind: kind,
       body: row['body'] as String? ?? '',
       clientId: row['client_id'] as String?,
@@ -187,7 +199,19 @@ class ChatMessage {
   }
 
   static bool _isCard(ChatMessageKind kind) =>
-      kind == ChatMessageKind.headcount || kind == ChatMessageKind.event;
+      kind == ChatMessageKind.headcount ||
+      kind == ChatMessageKind.event ||
+      kind == ChatMessageKind.poll;
+
+  /// Whether a row is an event chat's poll line (`system`, `data`
+  /// `{line: 'poll', poll_id, actor_id}`, Part A), read as a poll card. A
+  /// poll line without its poll's id stays a grey line this build can't
+  /// read, which the thread leaves out.
+  static bool _isPollLine(Object? kind, Object? data) =>
+      kind == ChatMessageKind.system.wireName &&
+      data is Map<String, dynamic> &&
+      data['line'] == 'poll' &&
+      _id(data['poll_id']) != null;
 
   /// The message as the row [ChatMessage.fromRow] reads, for the copy
   /// kept on the phone (`ChatThreadCopy`), with its reactions. A system

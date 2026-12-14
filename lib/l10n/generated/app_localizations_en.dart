@@ -6287,4 +6287,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String chatCardMadeEvent(String name) {
     return '$name made an event';
   }
+
+  @override
+  String get chatAddPoll => 'Poll';
+
+  @override
+  String get chatAddPollLine => 'Ask a question with choices';
+
+  @override
+  String chatCardStartedPoll(String name) {
+    return '$name started a poll';
+  }
+
+  @override
+  String chatPollAsked(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get chatPollPickOne => 'Pick one';
+
+  @override
+  String get chatPollPickAny => 'Pick any';
+
+  @override
+  String chatPollRow(String choice, int count) {
+    return '$choice, $count';
+  }
+
+  @override
+  String chatPollRowYours(String choice, int count) {
+    return '$choice, $count, your answer';
+  }
+
+  @override
+  String chatPollVoted(int voted, int total) {
+    return '$voted of $total voted';
+  }
+
+  @override
+  String chatPollClosedWon(String choice) {
+    return 'Closed. $choice won.';
+  }
+
+  @override
+  String chatPollClosedTied(String choices) {
+    return 'Closed. $choices tied.';
+  }
+
+  @override
+  String get chatPollClosedNoVotes => 'Closed. No votes.';
+
+  @override
+  String chatPollListAnd(String before, String last) {
+    return '$before and $last';
+  }
+
+  @override
+  String chatPollListComma(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get chatPollVoteFailed => 'Couldn’t save your vote.';
+
+  @override
+  String get chatPollCloseFailed => 'Couldn’t close the poll.';
+
+  @override
+  String get chatPollLoadFailed => 'Couldn’t load this.';
+
+  @override
+  String get chatPollNew => 'New poll';
+
+  @override
+  String get chatPollQuestionLabel => 'Question';
+
+  @override
+  String get chatPollChoices => 'Choices';
+
+  @override
+  String get chatPollChoiceHint => 'Choice';
+
+  @override
+  String chatPollRemove(String choice) {
+    return 'Remove $choice';
+  }
+
+  @override
+  String get chatPollRemoveEmpty => 'Remove this choice';
+
+  @override
+  String get chatPollAddChoice => 'Add a choice';
+
+  @override
+  String get chatPollMany => 'People can pick more than one';
+
+  @override
+  String get chatPollNote =>
+      'Everyone in this chat can vote, and change their vote until you close it.';
+
+  @override
+  String get chatPollSend => 'Send poll';
+
+  @override
+  String get chatPollSending => 'Sending…';
+
+  @override
+  String get chatPollFailed =>
+      'Couldn’t send the poll. Check your connection and try again.';
+
+  @override
+  String get chatPollRefused => 'That poll can’t be sent. Try different words.';
+
+  @override
+  String get chatPollBadChoices => 'Check the choices and try again.';
+
+  @override
+  String get chatPollCancelled =>
+      'This event was cancelled, so its chat takes no polls.';
 }

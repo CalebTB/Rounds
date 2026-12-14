@@ -11,8 +11,8 @@ extension ChatCardWords on AppLocalizations {
   /// its text on one line, "You" for [viewerId]'s own; a grey line's own
   /// words (`chatLineText`); "No messages yet" with none; "Update Rounds
   /// to see this" for a message of a kind this build can't show; for a
-  /// crew chat's card, "Priya asked who's free" or "Priya made an event"
-  /// (Chat piece 2). Null for
+  /// crew chat's card, "Priya asked who's free" or "Priya made an event",
+  /// and for a poll in either chat "Priya started a poll" (Chat piece 2). Null for
   /// a grey line this build can't read, which leaves the heading alone.
   ///
   /// [nameOf] gives a member's first name, or null for someone who left,
@@ -43,6 +43,7 @@ extension ChatCardWords on AppLocalizations {
     return switch (last.card) {
       ChatHeadcountCard() => chatCardAsked(name),
       ChatEventCard() => chatCardMadeEvent(name),
+      ChatPollCard() => chatCardStartedPoll(name),
       null => chatCardLast(name, _oneLine(last.body)),
     };
   }

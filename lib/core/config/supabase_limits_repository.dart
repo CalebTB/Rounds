@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'bring_limits.dart';
 import 'chat_limits.dart';
+import 'chat_poll_limits.dart';
 import 'event_limits.dart';
 import 'limits_repository.dart';
 import 'money_limits.dart';
@@ -36,6 +37,8 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _chatMessageKey = 'chat_message_max_length';
   static const _chatKeepDaysKey = 'chat_keep_days';
   static const _crewChatKeepDaysKey = 'crew_chat_keep_days';
+  static const _pollChoicesKey = 'poll_choices_max_count';
+  static const _pollChoiceKey = 'poll_choice_max_length';
   static const _expenseAmountKey = 'expense_amount_max_cents';
   static const _expenseNoteKey = 'expense_note_max_length';
   static const _payLinkKey = 'pay_link_max_length';
@@ -118,6 +121,15 @@ class SupabaseLimitsRepository implements LimitsRepository {
   Future<int> crewChatKeepDays() async {
     final values = await _read(const [_crewChatKeepDaysKey]);
     return _count(values, _crewChatKeepDaysKey);
+  }
+
+  @override
+  Future<ChatPollLimits> chatPollLimits() async {
+    final values = await _read(const [_pollChoicesKey, _pollChoiceKey]);
+    return ChatPollLimits(
+      choicesMaxCount: _count(values, _pollChoicesKey),
+      choiceMaxLength: _count(values, _pollChoiceKey),
+    );
   }
 
   @override

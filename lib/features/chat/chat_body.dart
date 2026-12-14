@@ -21,6 +21,7 @@ import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../chat_poll/chat_poll_sheet.dart';
 import '../headcount/ask_headcount_sheet.dart';
 import 'chat_add_button.dart';
 import 'chat_add_items.dart';
@@ -526,10 +527,26 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     await ref.read(chatThreadProvider(_room).notifier).heard();
   }
 
+  /// Poll, in the + menu of either chat (V2ChatAddMenu): opens New poll
+  /// (V2PollAsk). Once the poll is made the thread reads again and goes to
+  /// the newest, where its card unfolds out of the message box (Motion
+  /// 42).
+  Future<void> _startPoll() async {
+    final pollId = await showChatPollSheet(context, room: _room);
+    if (pollId == null || !mounted) return;
+    unawaited(_scroll.toNewest(context));
+    await ref.read(chatThreadProvider(_room).notifier).heard();
+  }
+
   /// The + beside the message box (V2ChatAddMenu), dimmed offline; none
   /// while the room offers nothing to add.
   Widget? _addButton(AppLocalizations words, {required bool online}) {
-    final items = chatAddItems(words, room: _room, onAskWhosFree: askWhosFree);
+    final items = chatAddItems(
+      words,
+      room: _room,
+      onPoll: () => unawaited(_startPoll()),
+      onAskWhosFree: askWhosFree,
+    );
     if (items.isEmpty) return null;
     return ChatAddButton(items: items, enabled: online);
   }

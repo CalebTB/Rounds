@@ -9000,6 +9000,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} made an event'**
   String chatCardMadeEvent(String name);
+
+  /// Chat's Add menu: the Poll item, in an event chat and a crew chat (V2ChatAddMenu); also a reply's quote of a poll. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Poll'**
+  String get chatAddPoll;
+
+  /// Chat's Add menu: the line under Poll (V2ChatAddMenu). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question with choices'**
+  String get chatAddPollLine;
+
+  /// Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a poll. name is the asker's first name, or chatYou. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a poll'**
+  String chatCardStartedPoll(String name);
+
+  /// Poll card: who asked it, over the question (V2PollCard: You asked). name is their first name, or chatYou. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked'**
+  String chatPollAsked(String name);
+
+  /// Poll card: under the question when each person picks one choice (V2PollCard). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get chatPollPickOne;
+
+  /// Poll card: under the question when people can pick more than one (V2PollCard, More than one allowed). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any'**
+  String get chatPollPickAny;
+
+  /// Poll card: what a screen reader hears for a choice (V2PollCard: Pecan, 2). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice}, {count}'**
+  String chatPollRow(String choice, int count);
+
+  /// Poll card: what a screen reader hears for a choice you picked (V2PollCard: Pumpkin, 5, your answer). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice}, {count}, your answer'**
+  String chatPollRowYours(String choice, int count);
+
+  /// Poll card: the line under the choices while it is open (V2PollCard: 6 of 12 voted). total is everyone who can read the chat. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{voted} of {total} voted'**
+  String chatPollVoted(int voted, int total);
+
+  /// Poll card: the line under a closed poll's choices when one choice had the most votes (V2PollCard, Closed). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. {choice} won.'**
+  String chatPollClosedWon(String choice);
+
+  /// Poll card: the line under a closed poll's choices when choices tied for the most votes. choices is each that tied, joined with chatPollListComma and chatPollListAnd. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. {choices} tied.'**
+  String chatPollClosedTied(String choices);
+
+  /// Poll card: the line under a closed poll's choices when nobody voted. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. No votes.'**
+  String get chatPollClosedNoVotes;
+
+  /// Poll card: joins the last choice that tied to the ones before it (Pumpkin and Apple). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String chatPollListAnd(String before, String last);
+
+  /// Poll card: joins choices that tied before the last (Pumpkin, Pecan). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String chatPollListComma(String before, String next);
+
+  /// Poll card: toast when a vote didn't reach the server; it has Retry. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your vote.'**
+  String get chatPollVoteFailed;
+
+  /// Poll card: toast when Close from the hold menu didn't reach the server; it has Retry. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the poll.'**
+  String get chatPollCloseFailed;
+
+  /// Poll card: in place of the choices when the poll couldn't be read, over Try again. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this.'**
+  String get chatPollLoadFailed;
+
+  /// New poll sheet: its title (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'New poll'**
+  String get chatPollNew;
+
+  /// New poll sheet: the question field's label (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get chatPollQuestionLabel;
+
+  /// New poll sheet: the heading over the choices, shown in capitals (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get chatPollChoices;
+
+  /// New poll sheet: the hint in an empty choice's field (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get chatPollChoiceHint;
+
+  /// New poll sheet: what a screen reader hears for the X that removes a choice (V2PollAsk: Remove Pumpkin). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {choice}'**
+  String chatPollRemove(String choice);
+
+  /// New poll sheet: what a screen reader hears for the X on a choice with nothing typed yet. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this choice'**
+  String get chatPollRemoveEmpty;
+
+  /// New poll sheet: the row under the choices that adds one (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a choice'**
+  String get chatPollAddChoice;
+
+  /// New poll sheet: the switch's row (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'People can pick more than one'**
+  String get chatPollMany;
+
+  /// New poll sheet: the note over Send poll (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in this chat can vote, and change their vote until you close it.'**
+  String get chatPollNote;
+
+  /// New poll sheet: the button that starts the poll (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Send poll'**
+  String get chatPollSend;
+
+  /// New poll sheet: Send poll while it is working. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get chatPollSending;
+
+  /// New poll sheet: under the question when the poll didn't reach the server. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the poll. Check your connection and try again.'**
+  String get chatPollFailed;
+
+  /// New poll sheet: under the question when the server refused the question's or a choice's text (23514). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'That poll can’t be sent. Try different words.'**
+  String get chatPollRefused;
+
+  /// New poll sheet: under the question when the server refused the choices (RD069). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the choices and try again.'**
+  String get chatPollBadChoices;
+
+  /// New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled, so its chat takes no polls.'**
+  String get chatPollCancelled;
 }
 
 class _AppLocalizationsDelegate
