@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:rounds/core/config/bring_limits.dart';
 import 'package:rounds/core/config/chat_limits.dart';
+import 'package:rounds/core/config/chat_poll_limits.dart';
 import 'package:rounds/core/config/event_limits.dart';
 import 'package:rounds/core/config/limits_repository.dart';
 import 'package:rounds/core/config/money_limits.dart';
@@ -53,6 +54,13 @@ const fakeMoneyLimits = MoneyLimits(
 /// 40 characters, 30 things a list.
 const fakeBringLimits = BringLimits(labelMaxLength: 40, maxPerEvent: 30);
 
+/// A chat poll's limits as `app_config` has them (Chat piece 2): 6 choices,
+/// each 40 characters.
+const fakeChatPollLimits = ChatPollLimits(
+  choicesMaxCount: 6,
+  choiceMaxLength: 40,
+);
+
 /// The limits, as `app_config` has them: names 40 and 40,
 /// [fakeEventLimits] and [fakeSantaLimits]. With [error] set reading them
 /// fails; while [hold] is set it waits on it.
@@ -70,6 +78,7 @@ class FakeLimitsRepository implements LimitsRepository {
     this.crewChatKeep = fakeCrewChatKeepDays,
     this.money = fakeMoneyLimits,
     this.bring = fakeBringLimits,
+    this.chatPolls = fakeChatPollLimits,
   });
 
   NameLimits limits;
@@ -80,6 +89,7 @@ class FakeLimitsRepository implements LimitsRepository {
   int crewChatKeep;
   MoneyLimits money;
   BringLimits bring;
+  ChatPollLimits chatPolls;
   Object? error;
   Completer<void>? hold;
   int reads = 0;
@@ -151,6 +161,14 @@ class FakeLimitsRepository implements LimitsRepository {
     final failure = error;
     if (failure != null) throw failure;
     return money;
+  }
+
+  @override
+  Future<ChatPollLimits> chatPollLimits() async {
+    await hold?.future;
+    final failure = error;
+    if (failure != null) throw failure;
+    return chatPolls;
   }
 
   @override

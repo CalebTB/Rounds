@@ -972,6 +972,16 @@
       "sprint": "chat-2"
     },
     {
+      "board": "V2PollAsk",
+      "dark": "DarkV2PollAsk",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2PollCard",
+      "dark": "DarkV2PollCard",
+      "sprint": "chat-2"
+    },
+    {
       "board": "V2HomeError",
       "dark": "DarkV2HomeError",
       "sprint": "16",

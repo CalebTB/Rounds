@@ -1,6 +1,7 @@
 // The + beside the message box and Ask who's free (Chat piece 2, Part D;
 // Builds 10 and 11, Done when 8): the crew chat's + opens the Add menu
-// with Ask who's free (no Poll yet), and an event chat has no +; the
+// with Poll and Ask who's free, and an event chat's offers no Ask who's
+// free (Part E's tests cover its Poll); the
 // sheet asks with a question and an optional day on the phone's own date
 // picker, and the card arrives in the thread. The empty crew chat's
 // button opens the same sheet.
@@ -42,8 +43,8 @@ Finder get questionField => find.descendant(
 );
 
 void main() {
-  testWidgets('the crew chat has the +, and it opens the Add menu with Ask '
-      'who\'s free and no Poll; its X closes it', (tester) async {
+  testWidgets('the crew chat has the +, and it opens the Add menu with Poll '
+      'and Ask who\'s free; its X closes it', (tester) async {
     final world = headcountWorld();
     world.sayInCrew(jordan, 'Saturday works for me.', central(11, 28, 11));
     await world.openCrewChat(tester);
@@ -53,7 +54,7 @@ void main() {
 
     expect(askItem, findsOneWidget);
     expect(find.text('In, Maybe or Out'), findsOneWidget);
-    expect(find.text('Poll'), findsNothing);
+    expect(find.text('Poll'), findsOneWidget);
     expect(find.bySemanticsLabel('Close'), findsOneWidget);
 
     await tester.tap(addButton);
@@ -61,14 +62,15 @@ void main() {
     expect(askItem, findsNothing);
   });
 
-  testWidgets('an event chat has no + yet (Part E brings its Poll)', (
+  testWidgets('an event chat\'s + offers no Ask who\'s free (Not yet)', (
     tester,
   ) async {
     final world = headcountWorld();
     final eventId = world.friendsgiving();
     await world.open(tester, eventId);
+    await openAddMenu(tester);
 
-    expect(addButton, findsNothing);
+    expect(askItem, findsNothing);
   });
 
   testWidgets('offline the + is dimmed and opens nothing', (tester) async {

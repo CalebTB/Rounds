@@ -30,6 +30,7 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
+import 'package:rounds/features/chat_poll/chat_poll_providers.dart';
 import 'package:rounds/features/headcount/headcount_providers.dart';
 import 'package:rounds/features/circles/circles_providers.dart';
 import 'package:rounds/features/settings/settings_providers.dart';
@@ -55,6 +56,7 @@ import 'fake_auth.dart';
 import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
+import 'fake_chat_poll_repository.dart';
 import 'fake_headcount_repository.dart';
 import 'fake_clock.dart';
 import 'fake_circles_repository.dart';
@@ -230,6 +232,7 @@ Future<void> pumpApp(
   ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeHeadcountRepository? headcounts,
+  FakeChatPollRepository? chatPolls,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
@@ -295,6 +298,7 @@ Future<void> pumpApp(
       profilePhotoStore: profilePhotoStore,
       chat: chat,
       headcounts: headcounts,
+      chatPolls: chatPolls,
       chatOutbox: chatOutbox,
       chatCopies: chatCopies,
       online: online,
@@ -378,6 +382,7 @@ Widget appOnFakes({
   ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
   FakeHeadcountRepository? headcounts,
+  FakeChatPollRepository? chatPolls,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
@@ -496,6 +501,14 @@ Widget appOnFakes({
             FakeHeadcountRepository(
               chat: theChat,
               events: theEvents,
+              caller: () => auth.current?.id,
+              now: () => now.now().toUtc(),
+            ),
+      ),
+      chatPollRepositoryProvider.overrideWithValue(
+        chatPolls ??
+            FakeChatPollRepository(
+              chat: theChat,
               caller: () => auth.current?.id,
               now: () => now.now().toUtc(),
             ),

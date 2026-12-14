@@ -92,10 +92,11 @@ void main() {
 
   group('a kind this build doesn\'t know', () {
     test('reads as unknown, never failing, and keeps through the copy', () {
-      expect(ChatMessageKind.fromWire('poll'), ChatMessageKind.unknown);
+      // A poll is known from Chat piece 2; a later piece's cost card isn't.
+      expect(ChatMessageKind.fromWire('cost'), ChatMessageKind.unknown);
       expect(ChatMessageKind.fromWire(null), ChatMessageKind.unknown);
       final message = ChatMessage.fromRow(
-        row(kind: 'poll', data: {'question': 'Pie or cake?'}),
+        row(kind: 'cost', data: {'question': 'Pie or cake?'}),
       );
       expect(message.isUnknown, isTrue);
       expect(message.isSystem, isFalse);
