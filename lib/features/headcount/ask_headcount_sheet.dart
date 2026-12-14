@@ -39,6 +39,7 @@ Future<ChatMessage?> showAskHeadcountSheet(
   return showAppSheet<ChatMessage>(
     context: context,
     title: strings.crewChatAskWhosFree,
+    onBg: true,
     builder: (_) => AskHeadcountSheet(groupId: groupId, groupName: groupName),
   );
 }

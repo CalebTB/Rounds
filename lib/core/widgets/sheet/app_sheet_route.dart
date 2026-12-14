@@ -19,6 +19,7 @@ Future<T?> showAppSheet<T>({
   required BuildContext context,
   required String title,
   String? subtitle,
+  bool onBg = false,
   required WidgetBuilder builder,
 }) {
   // The root navigator, so the sheet and its scrim cover the tab bar too.
@@ -27,6 +28,7 @@ Future<T?> showAppSheet<T>({
     AppSheetRoute<T>(
       title: title,
       subtitle: subtitle,
+      onBg: onBg,
       builder: builder,
       reduceMotion: ReduceMotion.isOn(context),
       scrim: context.colors.scrim,
@@ -42,6 +44,7 @@ class AppSheetRoute<T> extends PopupRoute<T>
   AppSheetRoute({
     required this.title,
     required this.subtitle,
+    this.onBg = false,
     required this.builder,
     required this.reduceMotion,
     required Color scrim,
@@ -53,6 +56,9 @@ class AppSheetRoute<T> extends PopupRoute<T>
 
   final String title;
   final String? subtitle;
+
+  /// Whether the panel is on `bg` (AppSheetPanel.onBg).
+  final bool onBg;
   final WidgetBuilder builder;
   final bool reduceMotion;
   final String dismissLabel;
@@ -113,6 +119,7 @@ class AppSheetRoute<T> extends PopupRoute<T>
     final panel = AppSheetPanel(
       title: title,
       subtitle: subtitle,
+      onBg: onBg,
       onClose: () => Navigator.of(context).maybePop(),
       onDragUpdate: _dragUpdate,
       onDragEnd: _dragEnd,

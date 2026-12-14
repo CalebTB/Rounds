@@ -35,6 +35,7 @@ Future<String?> showChatPollSheet(
 }) => showAppSheet<String>(
   context: context,
   title: AppLocalizations.of(context).chatPollNew,
+  onBg: true,
   builder: (_) => ChatPollSheet(room: room),
 );
 
