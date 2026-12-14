@@ -6878,16 +6878,6 @@
       }
     }
   },
-  "crewChatCardLabel": "Crew chat, {count} new",
-  "@crewChatCardLabel": {
-    "description": "Crew tab, the crew chat card: what a screen reader says for the card's heading with new messages (V2CrewChatCard, aria-label). Chat piece 2.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "example": "3"
-      }
-    }
-  },
   "chatTitle": "Chat",
   "@chatTitle": {
     "description": "Event chat: the top bar's title, between the back button (the event's title) and the mute bell (MvpChat). Sprint 9."

@@ -6122,12 +6122,6 @@ abstract class AppLocalizations {
   /// **'{name}:'**
   String crewChatCardSender(String name);
 
-  /// Crew tab, the crew chat card: what a screen reader says for the card's heading with new messages (V2CrewChatCard, aria-label). Chat piece 2.
-  ///
-  /// In en, this message translates to:
-  /// **'Crew chat, {count} new'**
-  String crewChatCardLabel(int count);
-
   /// Event chat: the top bar's title, between the back button (the event's title) and the mute bell (MvpChat). Sprint 9.
   ///
   /// In en, this message translates to:

@@ -915,6 +915,26 @@
       "canvas": "Rounds · Crew"
     },
     {
+      "board": "V2CrewChat",
+      "dark": "DarkV2CrewChat",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatBell",
+      "dark": "DarkV2CrewChatBell",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatCard",
+      "dark": "DarkV2CrewChatCard",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatEmpty",
+      "dark": "DarkV2CrewChatEmpty",
+      "sprint": "chat-2"
+    },
+    {
       "board": "V2GroupAdd",
       "dark": "DarkV2GroupAdd",
       "sprint": "16",

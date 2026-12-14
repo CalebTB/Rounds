@@ -22,8 +22,14 @@ import 'board_world.dart';
 /// Game night poll, both waiting on Sam, and the Friendsgiving chat, all
 /// new; then Jordan moving Friendsgiving to 5 PM yesterday, Jordan's nudge
 /// about the $18 for the cabin on Monday, and Casey paying back the pizza
-/// last week. With [groups], each row names its group.
-Future<void> _inbox(WidgetTester tester, {bool groups = false}) async {
+/// last week. With [groups], each row names its group. With [crewChat],
+/// Jordan and two others wrote in The Usuals' crew chat at 12:41 PM, a
+/// minute after the Friendsgiving chat (Chat piece 2's V2CrewChatBell).
+Future<void> openBoardInbox(
+  WidgetTester tester, {
+  bool groups = false,
+  bool crewChat = false,
+}) async {
   final world = BoardWorld(moreGroups: groups);
   final ids = world.ids!;
   final poll = world.addTabExtras();
@@ -92,6 +98,18 @@ Future<void> _inbox(WidgetTester tester, {bool groups = false}) async {
       title: 'Friendsgiving',
       senderCount: 3,
     ),
+    if (crewChat)
+      InboxItem(
+        id: 'crew',
+        kind: PushKind.crewMessage,
+        actorId: jordan.id,
+        actorName: jordan.firstName,
+        title: '',
+        senderCount: 3,
+        groupId: world.groupId,
+        groupName: 'The Usuals',
+        createdAt: now.subtract(const Duration(hours: 4, minutes: 19)),
+      ),
     row(
       'moved',
       PushKind.eventChanged,
@@ -126,7 +144,7 @@ Future<void> _inbox(WidgetTester tester, {bool groups = false}) async {
 }
 
 final sprint06InboxShots = [
-  BoardShot(board: 'MvpInbox', dark: 'DarkInbox', open: _inbox),
+  BoardShot(board: 'MvpInbox', dark: 'DarkInbox', open: openBoardInbox),
   BoardShot(
     board: 'MvpInboxEmpty',
     dark: 'DarkInboxEmpty',
@@ -152,6 +170,6 @@ final sprint06InboxShots = [
   BoardShot(
     board: 'V2Inbox',
     dark: 'DarkV2Inbox',
-    open: (tester) => _inbox(tester, groups: true),
+    open: (tester) => openBoardInbox(tester, groups: true),
   ),
 ];

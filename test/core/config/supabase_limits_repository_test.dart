@@ -122,6 +122,23 @@ void main() {
     );
   });
 
+  test('reads how long a crew chat keeps a message from app_config (Chat '
+      'piece 2)', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'crew_chat_keep_days', 'value': 365},
+      ],
+    );
+
+    final days = await SupabaseLimitsRepository(
+      server.client,
+    ).crewChatKeepDays();
+
+    expect(days, 365);
+    expect(server.seen.single.query['key'], 'in.("crew_chat_keep_days")');
+  });
+
   test('reads money\'s three limits from app_config (Sprint 10)', () async {
     server.answer = (_) => (
       status: 200,

@@ -4391,11 +4391,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String crewChatCardLabel(int count) {
-    return 'Crew chat, $count new';
-  }
-
-  @override
   String get chatTitle => 'Chat';
 
   @override
