@@ -75,38 +75,48 @@ class ChatTopBar extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.space4),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: AppSizes.topBar),
-            child: Row(
-              spacing: AppSpacing.space2,
-              children: [
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: parent == null
-                        ? TopBarBackArrow(onBack: onBack)
-                        : TopBarBack(
-                            parent: parent,
-                            onBack: onBack,
-                            nameStyle: AppTextStyles.body,
-                          ),
-                  ),
-                ),
-                // A group's long name is cut rather than push the sides
-                // out: the middle takes up to half the row.
-                if (subtitle == null)
-                  middle
-                else
-                  Flexible(flex: 2, child: middle),
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: AppIconButton(
-                      icon: muted ? AppIcons.bellOff : AppIcons.bell,
-                      semanticLabel: muted ? words.chatUnmute : words.chatMute,
-                      onPressed: onMute,
+            child: LayoutBuilder(
+              builder: (context, bar) => Row(
+                spacing: AppSpacing.space2,
+                children: [
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: parent == null
+                          ? TopBarBackArrow(onBack: onBack)
+                          : TopBarBack(
+                              parent: parent,
+                              onBack: onBack,
+                              nameStyle: AppTextStyles.body,
+                            ),
                     ),
                   ),
-                ),
-              ],
+                  // A group's long name is cut rather than push the sides
+                  // out: the middle takes up to half the row. It is held to
+                  // that, not given a flex share, so the two sides still
+                  // share what it leaves and it stays in the middle, the
+                  // bell at the right edge, as in the event chat.
+                  if (subtitle == null)
+                    middle
+                  else
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: bar.maxWidth / 2),
+                      child: middle,
+                    ),
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: AppIconButton(
+                        icon: muted ? AppIcons.bellOff : AppIcons.bell,
+                        semanticLabel: muted
+                            ? words.chatUnmute
+                            : words.chatMute,
+                        onPressed: onMute,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

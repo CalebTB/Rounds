@@ -119,6 +119,27 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(EventScreen), findsOneWidget);
+    // Over the tab bar, the page brings its own page behind it, so its
+    // words are drawn as a tab's page draws them (no Material fallback
+    // underlines), and its back names the crew chat.
+    expect(
+      find.ancestor(
+        of: find.byType(EventScreen),
+        matching: find.byType(Scaffold),
+      ),
+      findsWidgets,
+    );
+    final onPage = find.descendant(
+      of: find.byType(EventScreen),
+      matching: find.byType(Text),
+    );
+    final style = DefaultTextStyle.of(tester.element(onPage.first));
+    expect(style.style.decoration, isNot(TextDecoration.underline));
+    expect(find.text('Crew chat'), findsWidgets);
+
+    await tester.tap(find.text('Crew chat').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(EventScreen), findsNothing);
   });
 
   testWidgets('a cancelled event shows as cancelled on its card, the '

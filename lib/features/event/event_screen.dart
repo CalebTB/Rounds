@@ -105,10 +105,16 @@ class EventScreen extends ConsumerStatefulWidget {
     required this.eventId,
     this.opening = false,
     this.asTab = false,
+    this.backTitle,
   });
 
   final String eventId;
   final bool opening;
+
+  /// What the back button names, when the page opened from a screen over
+  /// the tab bar rather than from its tab: the crew chat's event card
+  /// (Chat piece 2). Null names the tab.
+  final String? backTitle;
 
   /// Whether it is a one-off's Event tab rather than a page pushed in a
   /// tab.
@@ -202,7 +208,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                   rises: false,
                   play: widget.opening,
                   child: AppTopBar.pushed(
-                    parentTitle: tab.title(strings),
+                    parentTitle: widget.backTitle ?? tab.title(strings),
                     onBack: () => _back(tab),
                     actions: [?more],
                   ),
@@ -297,7 +303,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                           title: strings.eventNotFoundTitle,
                           message: strings.eventNotFoundMessage,
                           backLabel: strings.eventNotFoundBack(
-                            tab.title(strings),
+                            widget.backTitle ?? tab.title(strings),
                           ),
                           onBack: () => _back(tab),
                         )

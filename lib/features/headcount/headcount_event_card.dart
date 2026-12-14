@@ -59,6 +59,7 @@ class HeadcountEventCard extends ConsumerWidget {
           : EventCardOpener(
               tabRoot: AppRoutes.crew,
               eventId: eventId,
+              overTabs: words.crewChatTitle,
               card: (context, open) {
                 final summary = EventSummary.of(detail, viewerId);
                 return EventCard(
