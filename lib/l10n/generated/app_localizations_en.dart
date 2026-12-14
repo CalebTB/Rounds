@@ -6127,4 +6127,164 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventLinkCantOpen => 'Couldn’t open that event.';
+
+  @override
+  String get chatAdd => 'Add';
+
+  @override
+  String get chatAddClose => 'Close';
+
+  @override
+  String get chatAddMenuLabel => 'Add to the chat';
+
+  @override
+  String get chatAddAskWhosFreeLine => 'In, Maybe or Out';
+
+  @override
+  String get chatHoldClose => 'Close';
+
+  @override
+  String get headcountQuestionLabel => 'Question';
+
+  @override
+  String get headcountDayLabel => 'Day';
+
+  @override
+  String get headcountDayOptional => 'Optional';
+
+  @override
+  String get headcountDayAdd => 'Add a day';
+
+  @override
+  String get headcountDayClear => 'Clear the day';
+
+  @override
+  String headcountAskNote(String groupName) {
+    return 'Everyone in $groupName can answer In, Maybe or Out.';
+  }
+
+  @override
+  String get headcountAsk => 'Ask';
+
+  @override
+  String get headcountAsking => 'Asking…';
+
+  @override
+  String get headcountAskFailed =>
+      'Couldn’t ask. Check your connection and try again.';
+
+  @override
+  String get headcountAskRefused =>
+      'That question can’t be asked. Try different words.';
+
+  @override
+  String headcountAsked(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get headcountIn => 'In';
+
+  @override
+  String get headcountMaybe => 'Maybe';
+
+  @override
+  String get headcountOut => 'Out';
+
+  @override
+  String headcountRow(String answer, int count) {
+    return '$answer, $count';
+  }
+
+  @override
+  String headcountRowYours(String answer, int count) {
+    return '$answer, $count, your answer';
+  }
+
+  @override
+  String headcountAnswered(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String get headcountClosed => 'Closed';
+
+  @override
+  String get headcountMakeEvent => 'Make it an event';
+
+  @override
+  String headcountMakeEventAnyone(String groupName) {
+    return 'Anyone in $groupName can do this.';
+  }
+
+  @override
+  String get headcountMakeEventNobody =>
+      'Once someone says In, anyone can make it an event.';
+
+  @override
+  String get headcountAnswerFailed => 'Couldn’t save your answer.';
+
+  @override
+  String get headcountCloseFailed => 'Couldn’t close the headcount.';
+
+  @override
+  String get headcountLoadFailed => 'Couldn’t load this.';
+
+  @override
+  String get headcountAlreadyEvent => 'It’s already an event.';
+
+  @override
+  String get headcountNowClosed => 'This headcount was closed.';
+
+  @override
+  String get headcountNobodyInNow => 'Nobody’s In anymore.';
+
+  @override
+  String headcountEventMade(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are Going.',
+      one: '1 person is Going.',
+    );
+    return '$title is made. $_temp0';
+  }
+
+  @override
+  String eventFromHeadcountSaidIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people said In.',
+      one: '1 person said In.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventFromHeadcountInvite(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'They’ll be marked Going. The other $count get the invite.',
+      one: 'They’ll be marked Going. The other 1 gets the invite.',
+      zero: 'They’ll be marked Going.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatLineMadeEvent(String name, String title) {
+    return '$name made $title an event';
+  }
+
+  @override
+  String chatCardAsked(String name) {
+    return '$name asked who’s free';
+  }
+
+  @override
+  String chatCardMadeEvent(String name) {
+    return '$name made an event';
+  }
 }

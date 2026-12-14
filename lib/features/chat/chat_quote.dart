@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/no_retry.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'chat_message.dart';
 import 'chat_providers.dart';
 import 'chat_thread_controller.dart';
@@ -28,6 +29,13 @@ final class ChatQuoteShown extends ChatQuote {
           .where((line) => line.isNotEmpty)
           .firstOrNull ??
       '';
+
+  /// What the quote shows under the name: [firstLine], or for a headcount,
+  /// which has no words of its own, "Ask who's free" (Chat piece 2).
+  String lineIn(AppLocalizations words) => switch (original.card) {
+    ChatHeadcountCard() => words.crewChatAskWhosFree,
+    _ => firstLine,
+  };
 
   @override
   bool operator ==(Object other) =>

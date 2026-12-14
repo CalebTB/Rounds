@@ -45,6 +45,7 @@ class ChatComposer extends StatefulWidget {
     this.replyTo,
     this.onStopReply,
     this.people = const [],
+    this.leading,
   });
 
   /// The most characters a message takes, or null while it isn't known,
@@ -61,6 +62,10 @@ class ChatComposer extends StatefulWidget {
 
   /// Everyone the @ list can offer.
   final List<ChatPerson> people;
+
+  /// Before the box: the + that opens the Add menu (Chat piece 2,
+  /// V2ChatAddMenu), or null for none.
+  final Widget? leading;
 
   @override
   State<ChatComposer> createState() => _ChatComposerState();
@@ -236,6 +241,7 @@ class _ChatComposerState extends State<ChatComposer> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 spacing: AppSpacing.space2,
                 children: [
+                  ?widget.leading,
                   Expanded(child: box),
                   ChatSendButton(
                     onSend: canSend

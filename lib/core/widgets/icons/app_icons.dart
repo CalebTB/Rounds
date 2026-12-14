@@ -109,7 +109,11 @@ enum AppIcons {
 
   /// The crew chat card's speech bubble, on its plum tile (V2CrewChatCard;
   /// Chat piece 2).
-  chat('chat');
+  chat('chat'),
+
+  /// A raised hand: the headcount card's sunny tile and Ask who's free in
+  /// the chat's Add menu (V2HeadcountCard, V2ChatAddMenu; Chat piece 2).
+  hand('hand');
 
   const AppIcons(this._file, {this.hasGround = false});
 

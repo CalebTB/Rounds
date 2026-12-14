@@ -16,7 +16,8 @@ extension CrewChatCardWords on AppLocalizations {
   /// The line for the crew chat's [last] message: its sender's first name,
   /// "You" for [viewerId]'s own, and its text on one line; "Say hi to The
   /// Usuals" with none (V2CrewChatCard); a grey line's own words, and
-  /// "Update Rounds to see this" for a kind this build can't show, as the
+  /// "Update Rounds to see this" for a kind this build can't show, and a
+  /// card's own words ("Priya asked who's free"), as the
   /// event page's Chat card words them (`chatCardLine`). Null for a grey
   /// line this build can't read, which leaves the heading alone.
   ///
@@ -31,7 +32,7 @@ extension CrewChatCardWords on AppLocalizations {
     required bool twentyFourHour,
   }) {
     if (last == null) return (sender: null, text: crewChatSayHi(groupName));
-    if (last.isSystem || last.isUnknown) {
+    if (last.isSystem || last.isUnknown || last.card != null) {
       final line = chatCardLine(
         last,
         viewerId: viewerId,

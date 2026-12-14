@@ -6,7 +6,9 @@ import '../../l10n/generated/app_localizations.dart';
 
 /// The hold menu's actions under the held message (V2ChatHold,
 /// V2ChatHoldOwn): Reply, Copy, then Report on a friend's message or
-/// Delete on your [own], in `danger`. A `surface` card with `radius-md`
+/// Delete on your [own], in `danger`. A card (Chat piece 2, Builds 19)
+/// has no Copy ([onCopy] null), and its asker gets Close while it is open
+/// ([onCloseCard]), before Delete. A `surface` card with `radius-md`
 /// and `shadow-float`, at least `menuMinWidth` wide; each action at least
 /// `tap-min` tall, its words in `body` and its icon at the end, a
 /// `border` line between them.
@@ -18,11 +20,13 @@ class ChatHoldActions extends StatelessWidget {
     required this.onCopy,
     required this.onDelete,
     required this.onReport,
+    this.onCloseCard,
   });
 
   final bool own;
   final VoidCallback onReply;
-  final VoidCallback onCopy;
+  final VoidCallback? onCopy;
+  final VoidCallback? onCloseCard;
   final VoidCallback onDelete;
   final VoidCallback onReport;
 
@@ -32,7 +36,9 @@ class ChatHoldActions extends StatelessWidget {
     final words = AppLocalizations.of(context);
     final actions = [
       (words.chatReply, AppIcons.reply, onReply, false),
-      (words.chatCopy, AppIcons.copy, onCopy, false),
+      if (onCopy case final copy?) (words.chatCopy, AppIcons.copy, copy, false),
+      if (onCloseCard case final close?)
+        (words.chatHoldClose, AppIcons.close, close, false),
       if (own)
         (words.chatDelete, AppIcons.trash, onDelete, true)
       else

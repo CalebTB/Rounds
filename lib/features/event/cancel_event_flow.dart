@@ -84,6 +84,9 @@ Future<void> _send(
         EventsProblem.pollClosed ||
         EventsProblem.dayPassed ||
         EventsProblem.idTaken ||
+        EventsProblem.alreadyAnEvent ||
+        EventsProblem.headcountClosed ||
+        EventsProblem.nobodyIn ||
         EventsProblem.unreachable => AppToastMessage.problem(
           strings.eventCancelFailed,
           onRetry: () => _send(

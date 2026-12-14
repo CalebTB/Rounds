@@ -34,7 +34,7 @@ Future<void> showChatWhoReacted(
   required ChatSender Function(String personId) senderOf,
 }) {
   final words = AppLocalizations.of(context);
-  final line = ChatQuoteShown(message).firstLine;
+  final line = ChatQuoteShown(message).lineIn(words);
   return showAppSheet<void>(
     context: context,
     title: words.chatWhoReactedTitle,

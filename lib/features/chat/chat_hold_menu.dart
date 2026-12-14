@@ -32,6 +32,8 @@ class ChatHeld {
     required this.onDelete,
     required this.onReport,
     this.messageTop,
+    this.card,
+    this.onCloseCard,
   });
 
   final String body;
@@ -50,13 +52,27 @@ class ChatHeld {
 
   final ValueChanged<ChatReaction> onReact;
   final VoidCallback onReply;
-  final VoidCallback onCopy;
+
+  /// Null for a card, which has no words to copy (Builds 19).
+  final VoidCallback? onCopy;
   final VoidCallback onDelete;
   final VoidCallback onReport;
 
   /// Where the message's top sits on the screen, so the menu opens around
   /// it there (`ChatHoldLayout`). Null opens it in the middle.
   final double? messageTop;
+
+  /// A crew chat's card (Chat piece 2): lifted in place of a bubble, across
+  /// the thread's width as it sits there, with the menu at its start.
+  final Widget? card;
+
+  /// Close, for a card whose asker holds it while it is open: a headcount,
+  /// and from Part E a poll. Null leaves it out.
+  final VoidCallback? onCloseCard;
+
+  /// Whether the menu sits at the end of the screen: your own message's
+  /// side. A card spans the thread, so its menu sits at the start.
+  bool get atEnd => own && card == null;
 }
 
 /// What the hold menu shows over the dimmed, blurred chat (V2ChatHold,
@@ -94,7 +110,7 @@ class ChatHoldMenu extends ConsumerWidget {
     final c = context.colors;
     final words = AppLocalizations.of(context);
     final canReact = ref.watch(chatCanReactProvider);
-    final start = !held.own;
+    final start = !held.atEnd;
     final from =
         (start
                 ? AlignmentDirectional.bottomStart
@@ -153,7 +169,11 @@ class ChatHoldMenu extends ConsumerWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AppSizes.contentMax),
           child: CustomMultiChildLayout(
-            delegate: ChatHoldLayout(messageTop: top, gap: gap, end: held.own),
+            delegate: ChatHoldLayout(
+              messageTop: top,
+              gap: gap,
+              end: held.atEnd,
+            ),
             children: [
               LayoutId(
                 id: ChatHoldPiece.reactions,
@@ -211,7 +231,7 @@ class ChatHoldMenu extends ConsumerWidget {
     return LayoutBuilder(
       builder: (context, room) => Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: held.own
+        crossAxisAlignment: held.atEnd
             ? CrossAxisAlignment.end
             : CrossAxisAlignment.start,
         spacing: AppSpacing.space2,
@@ -234,7 +254,7 @@ class ChatHoldMenu extends ConsumerWidget {
     final c = context.colors;
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: held.own
+      crossAxisAlignment: held.atEnd
           ? CrossAxisAlignment.end
           : CrossAxisAlignment.start,
       spacing: AppSpacing.space2,
@@ -276,6 +296,7 @@ class ChatHoldMenu extends ConsumerWidget {
       own: held.own,
       onReply: held.onReply,
       onCopy: held.onCopy,
+      onCloseCard: held.onCloseCard,
       onDelete: held.onDelete,
       onReport: held.onReport,
     ),
@@ -284,17 +305,20 @@ class ChatHoldMenu extends ConsumerWidget {
   /// The held message, lifted: at most `chatBubbleMaxShare` of the room,
   /// as in the thread, with a friend's face beside it.
   Widget _lifted(double width) {
-    Widget bubble = ConstrainedBox(
-      constraints: BoxConstraints(
-        maxWidth: width * ComponentAmounts.chatBubbleMaxShare,
-      ),
-      child: ChatBubble(
-        body: held.body,
-        own: held.own,
-        tail: held.tail,
-        lifted: true,
-      ),
-    );
+    final card = held.card;
+    Widget bubble = card != null
+        ? SizedBox(width: width, child: card)
+        : ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: width * ComponentAmounts.chatBubbleMaxShare,
+            ),
+            child: ChatBubble(
+              body: held.body,
+              own: held.own,
+              tail: held.tail,
+              lifted: true,
+            ),
+          );
     if (moves) {
       bubble = ScaleTransition(
         scale: opening
@@ -316,7 +340,7 @@ class ChatHoldMenu extends ConsumerWidget {
         child: bubble,
       );
     }
-    if (held.own) return bubble;
+    if (held.own || card != null) return bubble;
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,

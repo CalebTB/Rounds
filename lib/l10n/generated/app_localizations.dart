@@ -8772,6 +8772,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t open that event.'**
   String get eventLinkCantOpen;
+
+  /// Chat: the + button's label beside the message box, which opens the Add menu (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get chatAdd;
+
+  /// Chat: the + button's label while the Add menu is open, when it shows an X and closes the menu (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get chatAddClose;
+
+  /// Chat: what a screen reader hears for the small Add menu over the message box (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chat'**
+  String get chatAddMenuLabel;
+
+  /// Crew chat's Add menu: the line under Ask who’s free (V2ChatAddMenu, Crew chat). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'In, Maybe or Out'**
+  String get chatAddAskWhosFreeLine;
+
+  /// Chat hold menu on a headcount (and from Part E a poll): closes it, so it takes no more answers. Only whoever asked sees it, while it is open. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get chatHoldClose;
+
+  /// Ask who’s free sheet: the question field's label (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get headcountQuestionLabel;
+
+  /// Ask who’s free sheet: the day row's name (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get headcountDayLabel;
+
+  /// Ask who’s free sheet: the line under Day (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get headcountDayOptional;
+
+  /// Ask who’s free sheet: the day row's value before a day is picked; tapping the row opens the phone's own date picker. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a day'**
+  String get headcountDayAdd;
+
+  /// Ask who’s free sheet: the X beside the picked day, for a screen reader (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the day'**
+  String get headcountDayClear;
+
+  /// Ask who’s free sheet: the note above Ask (V2HeadcountAsk). groupName is the group's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in {groupName} can answer In, Maybe or Out.'**
+  String headcountAskNote(String groupName);
+
+  /// Ask who’s free sheet: the main button (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get headcountAsk;
+
+  /// Ask who’s free sheet: the main button while the headcount is sent. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking…'**
+  String get headcountAsking;
+
+  /// Ask who’s free sheet: under the field when the headcount didn't reach the server. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t ask. Check your connection and try again.'**
+  String get headcountAskFailed;
+
+  /// Ask who’s free sheet: under the field when the server refused the question's text. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'That question can’t be asked. Try different words.'**
+  String get headcountAskRefused;
+
+  /// Headcount card: who asked it, over the question (V2HeadcountCard: Priya asked). name is their first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked'**
+  String headcountAsked(String name);
+
+  /// Headcount card: the In row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get headcountIn;
+
+  /// Headcount card: the Maybe row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get headcountMaybe;
+
+  /// Headcount card: the Out row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get headcountOut;
+
+  /// Headcount card: what a screen reader hears for a row (V2HeadcountCard: In, 4). answer is headcountIn, headcountMaybe or headcountOut. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answer}, {count}'**
+  String headcountRow(String answer, int count);
+
+  /// Headcount card: what a screen reader hears for the row you picked (V2HeadcountCard: In, 5, your answer). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answer}, {count}, your answer'**
+  String headcountRowYours(String answer, int count);
+
+  /// Headcount card: the line under the rows (V2HeadcountCard: 6 of 9 answered). total is the group's members. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered'**
+  String headcountAnswered(int answered, int total);
+
+  /// Headcount card: the line under the rows once it is closed or became an event the reader can't see (V2HeadcountDone, Closed without one). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get headcountClosed;
+
+  /// Headcount card: the button that opens New event filled in from the headcount (V2HeadcountHost). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it an event'**
+  String get headcountMakeEvent;
+
+  /// Headcount card: the line under Make it an event (V2HeadcountHost). groupName is the group's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone in {groupName} can do this.'**
+  String headcountMakeEventAnyone(String groupName);
+
+  /// Headcount card: the line under the dimmed Make it an event while nobody has said In (V2HeadcountHost, Nobody In yet). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Once someone says In, anyone can make it an event.'**
+  String get headcountMakeEventNobody;
+
+  /// Headcount card: the problem toast when an answer didn't reach the server; the row goes back as it was. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your answer.'**
+  String get headcountAnswerFailed;
+
+  /// Headcount card: the problem toast when Close in the hold menu didn't reach the server. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the headcount.'**
+  String get headcountCloseFailed;
+
+  /// Headcount card: in place of the rows when the headcount couldn't be read; Try again under it. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this.'**
+  String get headcountLoadFailed;
+
+  /// Make it an event: the problem toast in the crew chat when someone else made it an event first (RD065). The form closes back to the chat. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s already an event.'**
+  String get headcountAlreadyEvent;
+
+  /// Make it an event: the problem toast in the crew chat when whoever asked closed it while the form was open (RD067). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'This headcount was closed.'**
+  String get headcountNowClosed;
+
+  /// Make it an event: the problem toast in the crew chat when everyone took back their In while the form was open (RD070). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody’s In anymore.'**
+  String get headcountNobodyInNow;
+
+  /// Crew chat: the toast after Make it an event made the event (Motion 43: Lake day is made. 4 people are Going.). title is the event's name; count is how many said In. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is made. {count, plural, =1{1 person is Going.} other{{count} people are Going.}}'**
+  String headcountEventMade(String title, int count);
+
+  /// New event from a headcount: the banner's first line (V2CreateFromHeadcount: 4 people said In.). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person said In.} other{{count} people said In.}}'**
+  String eventFromHeadcountSaidIn(int count);
+
+  /// New event from a headcount: the banner's second line (V2CreateFromHeadcount). count is the group's other members, who get the invite as for any event. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{They’ll be marked Going.} =1{They’ll be marked Going. The other 1 gets the invite.} other{They’ll be marked Going. The other {count} get the invite.}}'**
+  String eventFromHeadcountInvite(int count);
+
+  /// Crew chat: the grey line when a headcount became an event (V2HeadcountDone: Priya made Lake day an event). name is their first name, or chatYou; title is the event's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made {title} an event'**
+  String chatLineMadeEvent(String name, String title);
+
+  /// Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a headcount. name is the asker's first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked who’s free'**
+  String chatCardAsked(String name);
+
+  /// Crew chat card on the Crew tab: the last line when the last message is the event card a headcount became. name is the maker's first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made an event'**
+  String chatCardMadeEvent(String name);
 }
 
 class _AppLocalizationsDelegate

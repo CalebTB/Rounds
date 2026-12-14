@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
 
+import 'chat_card.dart';
 import 'chat_line.dart';
 import 'chat_reaction.dart';
 import 'chat_room.dart';
 
+export 'chat_card.dart';
 export 'chat_line.dart';
 export 'chat_reaction.dart';
 export 'chat_room.dart';
@@ -14,6 +16,13 @@ export 'chat_room.dart';
 enum ChatMessageKind {
   text('text'),
   system('system'),
+
+  /// A headcount card in a crew chat (Chat piece 2): [ChatHeadcountCard].
+  headcount('headcount'),
+
+  /// The event a headcount became, in a crew chat (Chat piece 2):
+  /// [ChatEventCard].
+  event('event'),
 
   /// A kind this build doesn't know: the thread reads "Update Rounds to
   /// see this" in its place, never failing the whole chat.
@@ -58,6 +67,7 @@ class ChatMessage {
     this.quotedId,
     this.mentions = const [],
     this.reactions = ChatReactions.none,
+    this.card,
   });
 
   final String id;
@@ -107,6 +117,10 @@ class ChatMessage {
   /// (`ChatRepository.messages`), and changed in place as heard live.
   final ChatReactions reactions;
 
+  /// For a card ([ChatMessageKind.headcount] or [ChatMessageKind.event]),
+  /// what it holds; null for any other kind.
+  final ChatCard? card;
+
   /// Whether it is a grey system line rather than a person's message.
   bool get isSystem => kind == ChatMessageKind.system;
 
@@ -135,6 +149,7 @@ class ChatMessage {
     quotedId: quotedId,
     mentions: mentions,
     reactions: reactions,
+    card: card,
   );
 
   /// Reads one `event_messages` row, as PostgREST returns it, or as
@@ -148,8 +163,11 @@ class ChatMessage {
   /// Throws a [FormatException] or a [TypeError] for a row without its
   /// id, room or moment.
   factory ChatMessage.fromRow(Map<String, dynamic> row) {
-    final kind = ChatMessageKind.fromWire(row['kind']);
     final data = row['data'];
+    final read = ChatMessageKind.fromWire(row['kind']);
+    final card = ChatCard.fromData(read.wireName, data);
+    // A card whose ids can't be read is shown as a kind this build can't.
+    final kind = _isCard(read) && card == null ? ChatMessageKind.unknown : read;
     final text = kind == ChatMessageKind.text && data is Map<String, dynamic>;
     return ChatMessage(
       id: row['id'] as String,
@@ -164,8 +182,12 @@ class ChatMessage {
       quotedId: text ? _id(data['reply_to']) : null,
       mentions: text ? _ids(data['mentions']) : const [],
       reactions: ChatReactions.fromJson(row['reactions']),
+      card: card,
     );
   }
+
+  static bool _isCard(ChatMessageKind kind) =>
+      kind == ChatMessageKind.headcount || kind == ChatMessageKind.event;
 
   /// The message as the row [ChatMessage.fromRow] reads, for the copy
   /// kept on the phone (`ChatThreadCopy`), with its reactions. A system
@@ -179,7 +201,7 @@ class ChatMessage {
     'body': body,
     'client_id': clientId,
     'reply_to_id': replyToId,
-    'data': line?.toData() ?? _textData(),
+    'data': line?.toData() ?? card?.toData() ?? _textData(),
     'created_at': sentAt.toUtc().toIso8601String(),
     if (!reactions.isEmpty) 'reactions': reactions.toJson(),
   };
@@ -216,7 +238,8 @@ class ChatMessage {
       other.replyToId == replyToId &&
       other.quotedId == quotedId &&
       listEquals(other.mentions, mentions) &&
-      other.reactions == reactions;
+      other.reactions == reactions &&
+      other.card == card;
 
   @override
   int get hashCode => Object.hash(
@@ -232,6 +255,7 @@ class ChatMessage {
     quotedId,
     Object.hashAll(mentions),
     reactions,
+    card,
   );
 
   @override

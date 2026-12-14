@@ -89,6 +89,9 @@ class PollVoteCard extends ConsumerWidget {
           EventsProblem.alreadyDrawn ||
           EventsProblem.polling ||
           EventsProblem.dayPassed ||
+          EventsProblem.alreadyAnEvent ||
+          EventsProblem.headcountClosed ||
+          EventsProblem.nobodyIn ||
           EventsProblem.unreachable:
         toasts?.show(
           AppToastMessage.problem(

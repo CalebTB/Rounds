@@ -21,6 +21,10 @@ import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../headcount/ask_headcount_sheet.dart';
+import 'chat_add_button.dart';
+import 'chat_add_items.dart';
+import 'chat_card_view.dart';
 import 'chat_composer.dart';
 import 'chat_held_message.dart';
 import 'chat_jump.dart';
@@ -250,6 +254,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                     replyTo: _replyTarget(words, crew?.value),
                     onStopReply: () => setState(() => _replyTo = null),
                     people: ref.watch(chatPeopleProvider(_room)),
+                    leading: _addButton(words, online: online),
                   ),
                 ),
             ],
@@ -347,6 +352,18 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
           ),
         );
       },
+      card: (row) => ChatCardView(
+        row: row,
+        crew: crew,
+        viewerId: viewerId,
+        zone: zone,
+        today: zone.dayOf(now),
+        senderOf: senderOf,
+        onReply: onReply,
+        onChanged: () =>
+            unawaited(ref.read(chatThreadProvider(_room).notifier).refresh()),
+        toNewest: () => unawaited(_scroll.toNewest(context)),
+      ),
       onRetry: _retry,
       onNearOldest: () =>
           ref.read(chatThreadProvider(_room).notifier).loadOlder(),
@@ -377,7 +394,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
           (authorId == null ? null : crew?.member(authorId)?.firstName) ??
           words.santaSomeoneWhoLeft,
       yours: yours,
-      firstLine: ChatQuoteShown(message).firstLine,
+      firstLine: ChatQuoteShown(message).lineIn(words),
     );
   }
 
@@ -484,11 +501,38 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     }
   }
 
-  /// "Ask who's free" under an empty crew chat (V2CrewChatEmpty, With
-  /// headcount): the hook Chat piece 2's Part D fills, to open the
-  /// headcount's Ask who's free sheet (V2HeadcountAsk). Null until then,
-  /// so the button is left out rather than shown doing nothing.
-  VoidCallback? get askWhosFree => null;
+  /// "Ask who's free", under an empty crew chat (V2CrewChatEmpty, With
+  /// headcount) and in the + menu (V2ChatAddMenu): opens the Ask who's
+  /// free sheet (V2HeadcountAsk). Null in an event chat, which has no
+  /// headcount (Not yet).
+  VoidCallback? get askWhosFree => switch (_room) {
+    GroupChatRoom(:final groupId) => () => unawaited(_askWhosFree(groupId)),
+    EventChatRoom() => null,
+  };
+
+  /// The Ask who's free sheet. Once the card is made the thread reads
+  /// again and goes to the newest, where the card unfolds out of the
+  /// message box (Motion 42).
+  Future<void> _askWhosFree(String groupId) async {
+    final crew = ref.read(crewGroupProvider(groupId)).value;
+    if (crew == null) return;
+    final card = await showAskHeadcountSheet(
+      context,
+      groupId: groupId,
+      groupName: crew.name,
+    );
+    if (card == null || !mounted) return;
+    unawaited(_scroll.toNewest(context));
+    await ref.read(chatThreadProvider(_room).notifier).heard();
+  }
+
+  /// The + beside the message box (V2ChatAddMenu), dimmed offline; none
+  /// while the room offers nothing to add.
+  Widget? _addButton(AppLocalizations words, {required bool online}) {
+    final items = chatAddItems(words, room: _room, onAskWhosFree: askWhosFree);
+    if (items.isEmpty) return null;
+    return ChatAddButton(items: items, enabled: online);
+  }
 
   /// Reads the chat's event again, when it has one.
   void _readEventAgain() {

@@ -10,7 +10,10 @@ import '../events/event_start.dart';
 ///
 /// A screen tells the kinds apart with a switch:
 /// `switch (line) { ChatLineEdited() => …, ChatLinePicked() => …,
-/// ChatLineCancelled() => … }`.
+/// ChatLineCancelled() => …, ChatLineMadeEvent() => … }`.
+///
+/// From Chat piece 2 a crew chat has a line of its own: a headcount became
+/// an event ([ChatLineMadeEvent]).
 @immutable
 sealed class ChatLine {
   const ChatLine({required this.actorId, required this.actorName});
@@ -67,6 +70,12 @@ sealed class ChatLine {
         ..._startData(start),
       },
       ChatLineCancelled() => {'change': 'cancelled'},
+      ChatLineMadeEvent(:final title, :final eventId, :final headcountId) => {
+        'line': 'headcount_event',
+        'title': title,
+        'event_id': eventId,
+        'headcount_id': headcountId,
+      },
     },
   };
 
@@ -78,6 +87,15 @@ sealed class ChatLine {
   static ChatLine? _read(Map<String, dynamic> data) {
     final actorId = _text(data['actor_id']);
     final actorName = _text(data['actor_name']);
+    if (data['line'] == 'headcount_event') {
+      return ChatLineMadeEvent(
+        actorId: actorId,
+        actorName: actorName,
+        title: data['title'] as String,
+        eventId: data['event_id'] as String,
+        headcountId: _text(data['headcount_id']),
+      );
+    }
     switch (data['change']) {
       case 'edited':
         final changed = data['changed'] as List<dynamic>;
@@ -194,4 +212,36 @@ final class ChatLineCancelled extends ChatLine {
 
   @override
   int get hashCode => Object.hash(actorId, actorName);
+}
+
+/// A headcount became an event, in a crew chat (Chat piece 2, Builds 14):
+/// "Priya made Lake day an event" (V2HeadcountDone). The server writes
+/// `data {line: 'headcount_event', actor_id, actor_name, title, event_id,
+/// headcount_id}` beside the event's card.
+final class ChatLineMadeEvent extends ChatLine {
+  const ChatLineMadeEvent({
+    required super.actorId,
+    required super.actorName,
+    required this.title,
+    required this.eventId,
+    this.headcountId,
+  });
+
+  /// The event's name when it was made.
+  final String title;
+  final String eventId;
+  final String? headcountId;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatLineMadeEvent &&
+      other.actorId == actorId &&
+      other.actorName == actorName &&
+      other.title == title &&
+      other.eventId == eventId &&
+      other.headcountId == headcountId;
+
+  @override
+  int get hashCode =>
+      Object.hash(actorId, actorName, title, eventId, headcountId);
 }

@@ -46,6 +46,16 @@ enum EventsProblem {
   /// poll, or picked by the host.
   dayPassed,
 
+  /// The headcount is already an event (RD065, `headcount_to_event`; Chat
+  /// piece 2): someone made it first.
+  alreadyAnEvent,
+
+  /// The headcount was closed by whoever asked (RD067).
+  headcountClosed,
+
+  /// Nobody in the group says In any more (RD070).
+  nobodyIn,
+
   /// Anything else, no connection included.
   unreachable,
 }
@@ -73,6 +83,10 @@ EventsProblem eventsProblemForCode(String? code) => switch (code) {
   'RD018' => EventsProblem.polling,
   'RD019' => EventsProblem.pollClosed,
   'RD020' => EventsProblem.dayPassed,
+  'RD065' => EventsProblem.alreadyAnEvent,
+  'RD066' => EventsProblem.notFound,
+  'RD067' => EventsProblem.headcountClosed,
+  'RD070' => EventsProblem.nobodyIn,
   '23514' => EventsProblem.refused,
   _ => EventsProblem.unreachable,
 };

@@ -64,6 +64,7 @@ class ChatThreadView extends StatefulWidget {
     required this.today,
     required this.empty,
     required this.wrap,
+    required this.card,
     required this.onRetry,
     required this.onNearOldest,
     required this.jump,
@@ -84,6 +85,10 @@ class ChatThreadView extends StatefulWidget {
 
   /// Puts a sent message's bubble in its menu.
   final Widget Function(ChatTextRow row, Widget bubble) wrap;
+
+  /// A crew chat's card (Chat piece 2): a headcount, or the event one
+  /// became. A folded headcount folds away here, its gap with it.
+  final Widget Function(ChatCardRow row) card;
 
   /// Sends a failed message again.
   final void Function(ChatTextRow row) onRetry;
@@ -169,6 +174,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   /// grey line. Your own take you down to them.
   static bool _counts(ChatRow row) =>
       (row is ChatTextRow && !row.own) ||
+      (row is ChatCardRow && !row.own && !row.folded) ||
       row is ChatLineRow ||
       row is ChatUnknownRow;
 
@@ -206,8 +212,12 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       _below.clear();
     } else {
       _below.addAll(fresh);
-      final byKey = {for (final row in rows) row.key: row};
-      _unseen.addAll(fresh.where((key) => _counts(byKey[key]!)));
+      // On the way to the newest, what comes in is gone on to after: it
+      // isn't left unseen under a pill.
+      if (!atNewest) {
+        final byKey = {for (final row in rows) row.key: row};
+        _unseen.addAll(fresh.where((key) => _counts(byKey[key]!)));
+      }
     }
     for (final key in fresh) {
       _arrived[key] = atNewest;
@@ -335,16 +345,26 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       arrives: _arrived.containsKey(row.key),
       grows: _arrived[row.key] ?? false,
       onArrived: () => _arrived.remove(row.key),
-      child: ContentMargins(
-        child: Padding(
-          padding: EdgeInsets.only(
-            top: index == 0 ? 0 : _gapAbove(rows[index - 1], row),
-          ),
-          child: _row(context, row),
-        ),
-      ),
+      child: ContentMargins(child: _folds(row, _spaced(context, index))),
     );
   }
+
+  /// The row at [index] under its gap.
+  Widget _spaced(BuildContext context, int index) {
+    final rows = widget.rows;
+    final row = rows[index];
+    return Padding(
+      padding: EdgeInsets.only(
+        top: index == 0 ? 0 : _gapAbove(rows[index - 1], row),
+      ),
+      child: _row(context, row),
+    );
+  }
+
+  /// A headcount that became an event folds away with its gap (Motion 43);
+  /// anything else is as it is.
+  static Widget _folds(ChatRow row, Widget spaced) =>
+      row is ChatCardRow ? Unfold(open: !row.folded, child: spaced) : spaced;
 
   /// `space-1` inside a run, `space-3` between everything else.
   static double _gapAbove(ChatRow before, ChatRow row) =>
@@ -372,6 +392,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
         words: words.chatUnknownKind(AppConfig.appName),
       ),
       final ChatTextRow text => _text(text, words, twentyFourHour),
+      final ChatCardRow card => widget.card(card),
     };
   }
 

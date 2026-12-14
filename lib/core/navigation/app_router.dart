@@ -10,6 +10,7 @@ import '../../features/event_form/edit_event_screen.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
 import '../../features/expense_form/expense_form_screen.dart';
+import '../../features/headcount/event_from_headcount.dart';
 import '../../features/invite/invite_joining_screen.dart';
 import '../../features/invite/invite_link_screen.dart';
 import '../../features/join/group_add_screen.dart';
@@ -265,7 +266,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Create and Edit rise over the tab they were opened from, with no
       // tab bar (set 3's build notes), as a form opened with Cancel does.
       // Do it again passes the past event's copy along (Sprint 5); New
-      // event for a circle names it in `?circle=` (Sprint 16.5).
+      // event for a circle names it in `?circle=` (Sprint 16.5); Make it
+      // an event passes its headcount (Chat piece 2).
       GoRoute(
         path: AppRoutes.newEvent,
         pageBuilder: (context, state) => risePage(
@@ -276,6 +278,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               _ => null,
             },
             circleId: state.uri.queryParameters['circle'],
+            fromHeadcount: switch (state.extra) {
+              final EventFromHeadcount headcount => headcount,
+              _ => null,
+            },
           ),
         ),
       ),

@@ -11,6 +11,7 @@ import 'system_bars.dart';
 export 'app_theme.dart';
 export 'bold_text.dart';
 // Hand-written: amounts the boards draw that no token names.
+export 'chat_card_amounts.dart';
 export 'chat_reaction_amounts.dart';
 export 'chat_reply_amounts.dart';
 export 'component_amounts.dart';
