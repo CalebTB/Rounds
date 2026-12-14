@@ -6,22 +6,30 @@ import 'chat_repository.dart';
 import 'chat_summary.dart';
 import 'supabase_chat_changes.dart';
 
-/// The chats on Supabase. An event's chat ([EventChatRoom]):
-/// `event_messages` and `message_reactions` read straight through their
-/// row-level security, the caller's own `reports.message_id`, and the
-/// server functions `send_message`, `delete_message`, `report_message`,
-/// `set_chat_muted`, `mark_chat_read` and `chat_summary` (Sprint 9's
-/// migration), and `react_to_message` and `take_back_reaction` (chat
-/// piece 1's). Messages and reactions are heard
-/// live through Realtime (`SupabaseChatChanges`).
+/// The chats on Supabase, one room at a time, each through its own tables
+/// and server functions ([_ChatNames]).
+///
+/// An event's chat ([EventChatRoom]): `event_messages` and
+/// `message_reactions` read straight through their row-level security,
+/// and the server functions `send_message`, `delete_message`,
+/// `report_message`, `set_chat_muted`, `mark_chat_read` and `chat_summary`
+/// (Sprint 9's migration), and `react_to_message` and `take_back_reaction`
+/// (chat piece 1's).
+///
+/// A group's crew chat ([GroupChatRoom], Chat piece 2): `group_messages`
+/// and `group_message_reactions`, read the same way, and
+/// `send_group_message`, `delete_group_message`, `report_group_message`,
+/// `react_to_group_message`, `take_back_group_reaction`,
+/// `set_group_chat_muted`, `mark_group_chat_read` and
+/// `group_chat_summary`, which take the same arguments with the group in
+/// place of the event (the `crew_chat` migration).
+///
+/// The caller's own `reports.message_id` cover both chats. Messages and
+/// reactions are heard live through Realtime (`SupabaseChatChanges`).
 ///
 /// Every error is read by its SQLSTATE alone (`chatFailureKindForCode`);
 /// no answer at all is `offline`. Nothing reads with `.maybeSingle()`,
 /// which loses the code (see `SupabaseEventsRepository`).
-///
-/// A group's crew chat ([GroupChatRoom], Chat piece 2) has its own table
-/// and functions, which arrive with piece 2's migration; until Part C
-/// makes its calls, each method's crew chat branch is [_crewChat].
 class SupabaseChatRepository implements ChatRepository {
   SupabaseChatRepository(this._client)
     : _changes = SupabaseChatChanges(_client);
@@ -29,15 +37,9 @@ class SupabaseChatRepository implements ChatRepository {
   final SupabaseClient _client;
   final SupabaseChatChanges _changes;
 
-  static const _messages = 'event_messages';
   static const _reports = 'reports';
-  static const _reactions = 'message_reactions';
 
-  static const _messageColumns =
-      'id, event_id, user_id, kind, body, client_id, reply_to_id, data, '
-      'created_at';
-
-  /// Newest first from `event_messages_event_id_created_at_idx`, cut at
+  /// Newest first from the chat's `(room, created_at)` index, cut at
   /// [before] by its moment and then its id, so messages sharing a moment
   /// never fall between two pages; turned round to oldest first.
   @override
@@ -45,30 +47,18 @@ class SupabaseChatRepository implements ChatRepository {
     ChatRoom room, {
     ChatMessage? before,
     int limit = chatPageSize,
-  }) => switch (room) {
-    EventChatRoom(:final eventId) => _eventMessages(
-      eventId,
-      before: before,
-      limit: limit,
-    ),
-    GroupChatRoom() => _crewChat(room),
-  };
-
-  Future<List<ChatMessage>> _eventMessages(
-    String eventId, {
-    required ChatMessage? before,
-    required int limit,
   }) => _call(() async {
+    final names = _ChatNames.of(room);
     var query = _client
-        .from(_messages)
-        .select(_messageColumns)
-        .eq('event_id', eventId);
+        .from(names.messages)
+        .select(names.messageColumns)
+        .eq(names.roomColumn, _idOf(room));
     if (before != null) query = query.or(olderThan(before));
     final rows = await query
         .order('created_at', ascending: false)
         .order('id', ascending: false)
         .limit(limit);
-    return _withReactions([
+    return _withReactions(names, [
       for (final row in rows.reversed) ChatMessage.fromRow(row),
     ]);
   });
@@ -76,10 +66,13 @@ class SupabaseChatRepository implements ChatRepository {
   /// [page] with each message's reactions, read in one request for the
   /// whole page, oldest first; none is read for an empty page. A reaction
   /// this build doesn't know is left out.
-  Future<List<ChatMessage>> _withReactions(List<ChatMessage> page) async {
+  Future<List<ChatMessage>> _withReactions(
+    _ChatNames names,
+    List<ChatMessage> page,
+  ) async {
     if (page.isEmpty) return page;
     final rows = await _client
-        .from(_reactions)
+        .from(names.reactions)
         .select('message_id, user_id, reaction')
         .inFilter('message_id', [for (final message in page) message.id])
         .order('created_at', ascending: true)
@@ -102,19 +95,15 @@ class SupabaseChatRepository implements ChatRepository {
 
   @override
   Future<ChatMessage?> message(ChatRoom room, String messageId) =>
-      switch (room) {
-        EventChatRoom() => _eventMessage(messageId),
-        GroupChatRoom() => _crewChat(room),
-      };
-
-  Future<ChatMessage?> _eventMessage(String messageId) => _call(() async {
-    final rows = await _client
-        .from(_messages)
-        .select(_messageColumns)
-        .eq('id', messageId)
-        .limit(1);
-    return rows.isEmpty ? null : ChatMessage.fromRow(rows.first);
-  });
+      _call(() async {
+        final names = _ChatNames.of(room);
+        final rows = await _client
+            .from(names.messages)
+            .select(names.messageColumns)
+            .eq('id', messageId)
+            .limit(1);
+        return rows.isEmpty ? null : ChatMessage.fromRow(rows.first);
+      });
 
   /// The PostgREST filter for messages sent before [message]: an earlier
   /// moment, or the same moment and a smaller id.
@@ -142,29 +131,13 @@ class SupabaseChatRepository implements ChatRepository {
     required String body,
     String? replyToId,
     List<String> mentions = const [],
-  }) => switch (room) {
-    EventChatRoom(:final eventId) => _sendInEvent(
-      eventId,
-      clientId: clientId,
-      body: body,
-      replyToId: replyToId,
-      mentions: mentions,
-    ),
-    GroupChatRoom() => _crewChat(room),
-  };
-
-  Future<ChatMessage> _sendInEvent(
-    String eventId, {
-    required String clientId,
-    required String body,
-    required String? replyToId,
-    required List<String> mentions,
   }) => _call(() async {
-    // A plain message makes today's call, which version 1.5 makes too.
+    // A plain message in an event's chat makes today's call, which version
+    // 1.5 makes too.
     final row = await _client.rpc<Map<String, dynamic>>(
-      'send_message',
+      _ChatNames.of(room).send,
       params: {
-        'event_id': eventId,
+        ...room.toRow(),
         'client_id': clientId,
         'body': body,
         'reply_to_id': ?replyToId,
@@ -176,38 +149,26 @@ class SupabaseChatRepository implements ChatRepository {
 
   @override
   Future<void> react(ChatRoom room, String messageId, ChatReaction reaction) =>
-      switch (room) {
-        EventChatRoom() => _call(
-          () => _client.rpc<dynamic>(
-            'react_to_message',
-            params: {'message_id': messageId, 'reaction': reaction.wireName},
-          ),
+      _call(
+        () => _client.rpc<dynamic>(
+          _ChatNames.of(room).react,
+          params: {'message_id': messageId, 'reaction': reaction.wireName},
         ),
-        GroupChatRoom() => _crewChat(room),
-      };
+      );
 
   @override
-  Future<void> takeBack(ChatRoom room, String messageId) => switch (room) {
-    EventChatRoom() => _call(
-      () => _client.rpc<void>(
-        'take_back_reaction',
-        params: {'message_id': messageId},
-      ),
+  Future<void> takeBack(ChatRoom room, String messageId) => _call(
+    () => _client.rpc<void>(
+      _ChatNames.of(room).takeBack,
+      params: {'message_id': messageId},
     ),
-    GroupChatRoom() => _crewChat(room),
-  };
+  );
 
   @override
   Future<List<ChatReactionBy>> whoReacted(ChatRoom room, String messageId) =>
-      switch (room) {
-        EventChatRoom() => _eventWhoReacted(messageId),
-        GroupChatRoom() => _crewChat(room),
-      };
-
-  Future<List<ChatReactionBy>> _eventWhoReacted(String messageId) =>
       _call(() async {
         final rows = await _client
-            .from(_reactions)
+            .from(_ChatNames.of(room).reactions)
             .select('user_id, reaction')
             .eq('message_id', messageId)
             .order('created_at', ascending: true)
@@ -220,87 +181,68 @@ class SupabaseChatRepository implements ChatRepository {
       });
 
   @override
-  Future<void> delete(ChatRoom room, String messageId) => switch (room) {
-    EventChatRoom() => _call(
-      () => _client.rpc<void>(
-        'delete_message',
-        params: {'message_id': messageId},
-      ),
+  Future<void> delete(ChatRoom room, String messageId) => _call(
+    () => _client.rpc<void>(
+      _ChatNames.of(room).delete,
+      params: {'message_id': messageId},
     ),
-    GroupChatRoom() => _crewChat(room),
-  };
+  );
 
   @override
-  Future<void> report(ChatRoom room, String messageId) => switch (room) {
-    EventChatRoom() => _call(
-      () => _client.rpc<String>(
-        'report_message',
-        params: {'message_id': messageId},
-      ),
+  Future<void> report(ChatRoom room, String messageId) => _call(
+    () => _client.rpc<String>(
+      _ChatNames.of(room).report,
+      params: {'message_id': messageId},
     ),
-    GroupChatRoom() => _crewChat(room),
-  };
+  );
 
   @override
-  Future<bool> setMuted(ChatRoom room, {required bool muted}) => switch (room) {
-    EventChatRoom(:final eventId) => _call(
-      () => _client.rpc<bool>(
-        'set_chat_muted',
-        params: {'event_id': eventId, 'muted': muted},
-      ),
+  Future<bool> setMuted(ChatRoom room, {required bool muted}) => _call(
+    () => _client.rpc<bool>(
+      _ChatNames.of(room).setMuted,
+      params: {...room.toRow(), 'muted': muted},
     ),
-    GroupChatRoom() => _crewChat(room),
-  };
+  );
 
   @override
-  Future<DateTime?> markRead(ChatRoom room) => switch (room) {
-    EventChatRoom(:final eventId) => _call(() async {
-      final before = await _client.rpc<String?>(
-        'mark_chat_read',
-        params: {'event_id': eventId},
-      );
-      return before == null ? null : DateTime.parse(before).toUtc();
-    }),
-    GroupChatRoom() => _crewChat(room),
-  };
+  Future<DateTime?> markRead(ChatRoom room) => _call(() async {
+    final before = await _client.rpc<String?>(
+      _ChatNames.of(room).markRead,
+      params: room.toRow(),
+    );
+    return before == null ? null : DateTime.parse(before).toUtc();
+  });
 
+  /// The chat's one summary row. An event's chat the caller can't see
+  /// gives none, and reads as empty; a crew chat refuses a non-member
+  /// (RD006, `notMember`).
   @override
-  Future<ChatSummary> summary(ChatRoom room) => switch (room) {
-    EventChatRoom(:final eventId) => _call(() async {
-      final rows = await _client.rpc<List<dynamic>>(
-        'chat_summary',
-        params: {'event_id': eventId},
-      );
-      if (rows.isEmpty) return const ChatSummary.empty();
-      return ChatSummary.fromRow(
-        rows.first as Map<String, dynamic>,
-        room: room,
-      );
-    }),
-    GroupChatRoom() => _crewChat(room),
-  };
+  Future<ChatSummary> summary(ChatRoom room) => _call(() async {
+    final rows = await _client.rpc<List<dynamic>>(
+      _ChatNames.of(room).summary,
+      params: room.toRow(),
+    );
+    if (rows.isEmpty) return const ChatSummary.empty();
+    return ChatSummary.fromRow(rows.first as Map<String, dynamic>, room: room);
+  });
 
   @override
   Stream<void> changes(ChatRoom room) => switch (room) {
     EventChatRoom(:final eventId) => _changes.forEvent(eventId),
-    GroupChatRoom() => _crewChat(room),
+    GroupChatRoom(:final groupId) => _changes.forGroup(groupId),
   };
 
   @override
   Stream<ChatReactionChange> reactionChanges(ChatRoom room) => switch (room) {
     EventChatRoom(:final eventId) => _changes.reactionsFor(eventId),
-    GroupChatRoom() => _crewChat(room),
+    GroupChatRoom(:final groupId) => _changes.reactionsForGroup(groupId),
   };
 
-  /// Where a crew chat's calls go (Chat piece 2, Part C): `group_messages`
-  /// and `group_message_reactions` read as the event chat's are, and
-  /// `send_group_message`, `delete_group_message`, `report_group_message`,
-  /// `react_to_group_message`, `take_back_group_reaction`,
-  /// `set_group_chat_muted`, `mark_group_chat_read` and
-  /// `group_chat_summary` in place of the event chat's functions. Until
-  /// then nothing opens a crew chat, and a call for one is a mistake.
-  static Never _crewChat(GroupChatRoom room) =>
-      throw UnimplementedError('The crew chat calls arrive in Part C: $room');
+  /// The room's own id: its event's, or its group's.
+  static String _idOf(ChatRoom room) => switch (room) {
+    EventChatRoom(:final eventId) => eventId,
+    GroupChatRoom(:final groupId) => groupId,
+  };
 
   static Future<T> _call<T>(Future<T> Function() request) async {
     try {
@@ -317,4 +259,75 @@ class SupabaseChatRepository implements ChatRepository {
       throw const ChatFailure(ChatFailureKind.offline);
     }
   }
+}
+
+/// The names one kind of chat goes by on the server: its two tables, the
+/// column naming its room, and its server functions. The repository is the
+/// only code that knows them.
+class _ChatNames {
+  const _ChatNames({
+    required this.messages,
+    required this.reactions,
+    required this.roomColumn,
+    required this.send,
+    required this.delete,
+    required this.report,
+    required this.react,
+    required this.takeBack,
+    required this.setMuted,
+    required this.markRead,
+    required this.summary,
+  });
+
+  /// An event's chat (Sprint 9, chat piece 1).
+  static const event = _ChatNames(
+    messages: 'event_messages',
+    reactions: 'message_reactions',
+    roomColumn: 'event_id',
+    send: 'send_message',
+    delete: 'delete_message',
+    report: 'report_message',
+    react: 'react_to_message',
+    takeBack: 'take_back_reaction',
+    setMuted: 'set_chat_muted',
+    markRead: 'mark_chat_read',
+    summary: 'chat_summary',
+  );
+
+  /// A group's crew chat (Chat piece 2).
+  static const group = _ChatNames(
+    messages: 'group_messages',
+    reactions: 'group_message_reactions',
+    roomColumn: 'group_id',
+    send: 'send_group_message',
+    delete: 'delete_group_message',
+    report: 'report_group_message',
+    react: 'react_to_group_message',
+    takeBack: 'take_back_group_reaction',
+    setMuted: 'set_group_chat_muted',
+    markRead: 'mark_group_chat_read',
+    summary: 'group_chat_summary',
+  );
+
+  static _ChatNames of(ChatRoom room) => switch (room) {
+    EventChatRoom() => event,
+    GroupChatRoom() => group,
+  };
+
+  final String messages;
+  final String reactions;
+  final String roomColumn;
+  final String send;
+  final String delete;
+  final String report;
+  final String react;
+  final String takeBack;
+  final String setMuted;
+  final String markRead;
+  final String summary;
+
+  /// A message's columns, its room's among them.
+  String get messageColumns =>
+      'id, $roomColumn, user_id, kind, body, client_id, reply_to_id, data, '
+      'created_at';
 }

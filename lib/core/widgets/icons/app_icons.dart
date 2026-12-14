@@ -105,7 +105,11 @@ enum AppIcons {
 
   /// The chat's "3 new" and "Back to newest" pills, an arrow down
   /// (V2ChatNewBelow, Motion 41; chat piece 1).
-  arrowDown('arrow_down');
+  arrowDown('arrow_down'),
+
+  /// The crew chat card's speech bubble, on its plum tile (V2CrewChatCard;
+  /// Chat piece 2).
+  chat('chat');
 
   const AppIcons(this._file, {this.hasGround = false});
 

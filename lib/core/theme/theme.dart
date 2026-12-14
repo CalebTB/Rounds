@@ -14,6 +14,7 @@ export 'bold_text.dart';
 export 'chat_reaction_amounts.dart';
 export 'chat_reply_amounts.dart';
 export 'component_amounts.dart';
+export 'crew_chat_amounts.dart';
 export 'gesture_amounts.dart';
 export 'hairlines.dart';
 export 'motion_amounts.dart';

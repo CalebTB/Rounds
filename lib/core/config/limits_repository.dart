@@ -19,6 +19,10 @@ abstract interface class LimitsRepository {
 
   Future<ChatLimits> chatLimits();
 
+  /// How many days a crew chat's message is kept after it was sent
+  /// (`crew_chat_keep_days`, Chat piece 2): a nightly job clears it then.
+  Future<int> crewChatKeepDays();
+
   Future<MoneyLimits> moneyLimits();
 
   Future<BringLimits> bringLimits();

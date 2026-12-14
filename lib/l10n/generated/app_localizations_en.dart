@@ -4356,6 +4356,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String inboxCrewMessage(int others, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: '$name and $others others wrote in the crew chat.',
+      one: '$name and 1 other wrote in the crew chat.',
+      zero: '$name wrote in the crew chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crewChatTitle => 'Crew chat';
+
+  @override
+  String get crewChatNotice => 'Messages clear after a year';
+
+  @override
+  String crewChatSayHi(String groupName) {
+    return 'Say hi to $groupName';
+  }
+
+  @override
+  String get crewChatEmptyMessage =>
+      'Everyone in the group can read this chat. Messages clear after a year.';
+
+  @override
+  String get crewChatAskWhosFree => 'Ask who’s free';
+
+  @override
+  String crewChatCardSender(String name) {
+    return '$name:';
+  }
+
+  @override
+  String crewChatCardLabel(int count) {
+    return 'Crew chat, $count new';
+  }
+
+  @override
   String get chatTitle => 'Chat';
 
   @override

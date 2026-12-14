@@ -10,8 +10,9 @@ import '../events/events_providers.dart';
 import '../events/rsvp_response.dart';
 import 'chat_room.dart';
 
-/// Someone in an event's chat, as the @ list shows them (V2ChatMention):
-/// their name, their face's colour, and their answer to the event.
+/// Someone in a chat, as the @ list shows them (V2ChatMention): their
+/// name, their face's colour, and in an event's chat their answer to the
+/// event. A crew chat has no event, so no answer line ([inEvent] false).
 @immutable
 class ChatPerson {
   const ChatPerson({
@@ -19,6 +20,7 @@ class ChatPerson {
     required this.name,
     required this.color,
     this.answer,
+    this.inEvent = true,
   });
 
   final String id;
@@ -28,16 +30,20 @@ class ChatPerson {
   /// Their answer, or null when they haven't given one.
   final RsvpResponse? answer;
 
+  /// Whether the chat is an event's, whose @ list says each answer.
+  final bool inEvent;
+
   @override
   bool operator ==(Object other) =>
       other is ChatPerson &&
       other.id == id &&
       other.name == name &&
       other.color == color &&
-      other.answer == answer;
+      other.answer == answer &&
+      other.inEvent == inEvent;
 
   @override
-  int get hashCode => Object.hash(id, name, color, answer);
+  int get hashCode => Object.hash(id, name, color, answer, inEvent);
 }
 
 /// The people in an event's chat besides the signed-in person, as the @
@@ -51,15 +57,33 @@ class ChatPerson {
 /// circle is gone from them, everyone who answered, who are sure to be
 /// among its people.
 ///
-/// Keyed by the chat's room. A crew chat offers no one yet: Part C of Chat
-/// piece 2 fills its branch, from the group's active members.
+/// Keyed by the chat's room. A crew chat (Chat piece 2) offers the group's
+/// active members, in the group's order, with no answers: it has no event.
 final chatPeopleProvider = Provider.autoDispose
     .family<List<ChatPerson>, ChatRoom>(
       (ref, room) => switch (room) {
         EventChatRoom(:final eventId) => _eventPeople(ref, eventId),
-        GroupChatRoom() => const [],
+        GroupChatRoom(:final groupId) => _crewPeople(ref, groupId),
       },
     );
+
+/// The people in a group's crew chat besides the signed-in person: its
+/// active members, as the group has them. Empty while the group is read.
+List<ChatPerson> _crewPeople(Ref ref, String groupId) {
+  final viewerId = ref.watch(currentPersonProvider)?.id;
+  final crew = ref.watch(crewGroupProvider(groupId)).value;
+  if (crew == null) return const [];
+  return [
+    for (final member in crew.members)
+      if (member.id != viewerId)
+        ChatPerson(
+          id: member.id,
+          name: member.firstName,
+          color: AvatarColor.forPerson(member.id),
+          inEvent: false,
+        ),
+  ];
+}
 
 /// The people in the event's chat, as [chatPeopleProvider] offers them.
 List<ChatPerson> _eventPeople(Ref ref, String eventId) {

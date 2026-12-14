@@ -47,3 +47,12 @@ final chatLimitsProvider = FutureProvider<ChatLimits>(
   (ref) => ref.watch(limitsRepositoryProvider).chatLimits(),
   retry: noAutomaticRetry,
 );
+
+/// How many days a crew chat keeps a message after it was sent
+/// (`crew_chat_keep_days`, a year), read once, for when the phone's copy
+/// of a crew chat clears (`ChatThreadController`). While it loads, or if
+/// it couldn't be read, the copy says no clearing moment.
+final crewChatKeepDaysProvider = FutureProvider<int>(
+  (ref) => ref.watch(limitsRepositoryProvider).crewChatKeepDays(),
+  retry: noAutomaticRetry,
+);

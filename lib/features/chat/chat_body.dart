@@ -41,6 +41,7 @@ import 'chat_thread_controller.dart';
 import 'chat_thread_view.dart';
 import 'chat_top_bar.dart';
 import 'chat_words.dart';
+import 'crew_chat_empty.dart';
 import 'live_chat.dart';
 
 /// Event chat's screen under its toasts (MvpChat and its states): the top
@@ -65,9 +66,12 @@ import 'live_chat.dart';
 /// (`ChatJump`). Typing @ offers the chat's people (`chatPeopleProvider`).
 ///
 /// Chat piece 2: it shows the chat in [room]. What only an event's chat
-/// has (its event, the push banner's chat on screen, the way back to its
-/// event page) is read from the room's event, and a crew chat has none of
-/// it yet: Part C gives a crew chat its own.
+/// has (its event, its notice, the way back to its event page) is read
+/// from the room's event. A group's crew chat (V2CrewChat) has its own:
+/// "Crew chat" over the group's name, back to "Crew", "Messages clear
+/// after a year", and with nothing yet the group's drifting faces
+/// (V2CrewChatEmpty). Either is the chat on screen while it shows, so a
+/// push about it shows no banner.
 class ChatBody extends ConsumerStatefulWidget {
   const ChatBody({super.key, required this.room});
 
@@ -110,7 +114,10 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     final detail = eventId == null
         ? null
         : ref.watch(eventDetailProvider(eventId));
-    final groupId = ref.watch(currentGroupIdProvider);
+    // A crew chat is its own group's; an event's chat is the selected one's.
+    final groupId = _room.groupId ?? ref.watch(currentGroupIdProvider);
+    // When the phone's copy of a crew chat clears (`ChatThreadController`).
+    if (_room is GroupChatRoom) ref.watch(crewChatKeepDaysProvider);
     final crew = groupId == null ? null : ref.watch(crewGroupProvider(groupId));
     final limits = ref.watch(chatLimitsProvider).value;
     final online = ref.watch(isOnlineProvider).value ?? true;
@@ -129,13 +136,14 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     return WhileShown(
       listen: liveChatProvider(_room),
       child: _onScreen(
-        eventId,
         child: LayoutBuilder(
           builder: (context, room) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ChatTopBar(
-                eventTitle: event?.title,
+                eventTitle: eventId == null ? words.tabCrew : event?.title,
+                title: eventId == null ? words.crewChatTitle : null,
+                subtitle: eventId == null ? crew?.value?.name : null,
                 muted: thread?.muted ?? false,
                 onBack: _back,
                 onMute: thread == null ? null : () => _mute(!thread.muted),
@@ -165,7 +173,16 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                           ),
                         ),
                       ),
-                      if (event != null && (thread != null || limits != null))
+                      if (eventId == null)
+                        ChatNoticeRow(
+                          notice: (
+                            words: words.crewChatNotice,
+                            countingDown: false,
+                          ),
+                          muted: thread?.muted ?? false,
+                        )
+                      else if (event != null &&
+                          (thread != null || limits != null))
                         ChatNoticeRow(
                           notice: limits == null || event.isCancelled
                               ? null
@@ -243,10 +260,14 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   }
 
   /// [child] as the chat on screen, so a push about it shows no banner
-  /// (`showingChatProvider`): an event's chat only, for now.
-  Widget _onScreen(String? eventId, {required Widget child}) => eventId == null
-      ? child
-      : WhileShown(listen: showingChatProvider(eventId), child: child);
+  /// (`showingChatProvider`, `showingCrewChatProvider`).
+  Widget _onScreen({required Widget child}) => WhileShown(
+    listen: switch (_room) {
+      EventChatRoom(:final eventId) => showingChatProvider(eventId),
+      GroupChatRoom(:final groupId) => showingCrewChatProvider(groupId),
+    },
+    child: child,
+  );
 
   Widget _thread(
     BuildContext context, {
@@ -283,10 +304,25 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
       zone: zone,
       today: zone.dayOf(now),
       empty: AppCenteredBody(
-        child: EmptyState(
-          title: words.chatEmptyTitle,
-          message: words.chatEmptyMessage(crew.name),
-        ),
+        child: _eventId == null
+            ? CrewChatEmpty(
+                groupName: crew.name,
+                faces: [
+                  for (final member in crew.members)
+                    if (member.id != viewerId)
+                      (
+                        name: member.firstName,
+                        color: AvatarColor.forPerson(member.id),
+                        photo: null,
+                        id: member.id,
+                      ),
+                ],
+                onAskWhosFree: askWhosFree,
+              )
+            : EmptyState(
+                title: words.chatEmptyTitle,
+                message: words.chatEmptyMessage(crew.name),
+              ),
       ),
       wrap: (row, bubble) {
         final message = row.message;
@@ -434,16 +470,25 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     }
   }
 
-  /// Back to the event page under the chat, or, opened from a push with
-  /// nothing under it, to the event page in its tab.
+  /// Back to the page under the chat, or, opened from a push with nothing
+  /// under it, to the event page in its tab, or for a crew chat the Crew
+  /// tab.
   void _back() {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
       navigator.pop();
     } else if (_eventId case final eventId?) {
       context.go(AppRoutes.eventOn(_tabRoot(), eventId));
+    } else {
+      context.go(AppRoutes.crew);
     }
   }
+
+  /// "Ask who's free" under an empty crew chat (V2CrewChatEmpty, With
+  /// headcount): the hook Chat piece 2's Part D fills, to open the
+  /// headcount's Ask who's free sheet (V2HeadcountAsk). Null until then,
+  /// so the button is left out rather than shown doing nothing.
+  VoidCallback? get askWhosFree => null;
 
   /// Reads the chat's event again, when it has one.
   void _readEventAgain() {

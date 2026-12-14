@@ -37,6 +37,10 @@ const fakePollLimits = PollLimits(minDays: 2, maxDays: 5);
 /// cleared 7 days after the event.
 const fakeChatLimits = ChatLimits(messageMaxLength: 1000, keepDays: 7);
 
+/// How long a crew chat's message is kept, as `app_config` has it (Chat
+/// piece 2): a year.
+const fakeCrewChatKeepDays = 365;
+
 /// Money's limits as `app_config` has them (Sprint 10): $10,000, what it
 /// was for 60 characters, a pay link 100.
 const fakeMoneyLimits = MoneyLimits(
@@ -54,11 +58,16 @@ const fakeBringLimits = BringLimits(labelMaxLength: 40, maxPerEvent: 30);
 /// fails; while [hold] is set it waits on it.
 class FakeLimitsRepository implements LimitsRepository {
   FakeLimitsRepository({
-    this.limits = const NameLimits(firstName: 40, groupName: 40, circleName: 40),
+    this.limits = const NameLimits(
+      firstName: 40,
+      groupName: 40,
+      circleName: 40,
+    ),
     this.events = fakeEventLimits,
     this.santa = fakeSantaLimits,
     this.polls = fakePollLimits,
     this.chat = fakeChatLimits,
+    this.crewChatKeep = fakeCrewChatKeepDays,
     this.money = fakeMoneyLimits,
     this.bring = fakeBringLimits,
   });
@@ -68,6 +77,7 @@ class FakeLimitsRepository implements LimitsRepository {
   SantaLimits santa;
   PollLimits polls;
   ChatLimits chat;
+  int crewChatKeep;
   MoneyLimits money;
   BringLimits bring;
   Object? error;
@@ -77,6 +87,7 @@ class FakeLimitsRepository implements LimitsRepository {
   int santaReads = 0;
   int pollReads = 0;
   int chatReads = 0;
+  int crewChatReads = 0;
   int moneyReads = 0;
 
   @override
@@ -122,6 +133,15 @@ class FakeLimitsRepository implements LimitsRepository {
     final failure = error;
     if (failure != null) throw failure;
     return chat;
+  }
+
+  @override
+  Future<int> crewChatKeepDays() async {
+    crewChatReads++;
+    await hold?.future;
+    final failure = error;
+    if (failure != null) throw failure;
+    return crewChatKeep;
   }
 
   @override

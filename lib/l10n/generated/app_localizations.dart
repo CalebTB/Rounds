@@ -6080,6 +6080,54 @@ abstract class AppLocalizations {
   /// **'{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}'**
   String inboxChatMessage(int others, String name, String title);
 
+  /// Notifications: new messages in a group's crew chat since you last read it (crew_message), one row per crew chat (V2CrewChatBell: Jordan and 2 others wrote in the crew chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one). The group's name starts the meta line under it. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{others, plural, =0{{name} wrote in the crew chat.} =1{{name} and 1 other wrote in the crew chat.} other{{name} and {others} others wrote in the crew chat.}}'**
+  String inboxCrewMessage(int others, String name);
+
+  /// Crew chat: the top bar's title, over the group's name (V2CrewChat), and the heading of its card on the Crew tab (V2CrewChatCard). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat'**
+  String get crewChatTitle;
+
+  /// Crew chat: the notice under the top bar, with the clock (V2CrewChat). A crew message is cleared 365 days after it was sent (crew_chat_keep_days). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages clear after a year'**
+  String get crewChatNotice;
+
+  /// Crew chat with no messages yet: the empty state's heading (V2CrewChatEmpty), and the card's line on the Crew tab (V2CrewChatCard). groupName is the group's name. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi to {groupName}'**
+  String crewChatSayHi(String groupName);
+
+  /// Crew chat with no messages yet: the line under the heading, on who can read it (V2CrewChatEmpty). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group can read this chat. Messages clear after a year.'**
+  String get crewChatEmptyMessage;
+
+  /// Crew chat with no messages yet: the button under the empty state that opens Ask who's free (V2CrewChatEmpty, With headcount). Shown once the headcount is built (Chat piece 2, Part D).
+  ///
+  /// In en, this message translates to:
+  /// **'Ask who’s free'**
+  String get crewChatAskWhosFree;
+
+  /// Crew tab, the crew chat card: who sent the last message, before its words (V2CrewChatCard: Jordan: Saturday works for me.). name is their first name, or You. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}:'**
+  String crewChatCardSender(String name);
+
+  /// Crew tab, the crew chat card: what a screen reader says for the card's heading with new messages (V2CrewChatCard, aria-label). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat, {count} new'**
+  String crewChatCardLabel(int count);
+
   /// Event chat: the top bar's title, between the back button (the event's title) and the mute bell (MvpChat). Sprint 9.
   ///
   /// In en, this message translates to:

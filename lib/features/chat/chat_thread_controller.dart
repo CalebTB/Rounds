@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/clock/clock_provider.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../events/events_providers.dart';
 import 'chat_clearing.dart';
@@ -360,22 +361,31 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       await copies.keep(
         personId: personId,
         room: room,
-        copy: ChatThreadCopy.of(thread, clearsAt: _clearsAt()),
+        copy: ChatThreadCopy.of(thread, clearsAt: _clearsAt(thread)),
       );
     } on Exception {
       return;
     }
   }
 
-  /// When the server clears this chat, from the event and the chat's
-  /// limits as the screen has them already, or null while either isn't.
-  /// A crew chat's copy doesn't say yet: its messages clear one by one,
-  /// a year after each was sent, which Part C of Chat piece 2 decides how
-  /// to keep.
-  DateTime? _clearsAt() => switch (room) {
+  /// When the server clears this chat, from what the screen has already,
+  /// or null while it doesn't have it. An event's chat clears all at once,
+  /// from the event and the chat's limits. A crew chat's messages clear
+  /// one by one, `crew_chat_keep_days` after each was sent, so its copy
+  /// holds nothing once its newest message has cleared: [thread]'s newest
+  /// message plus the year, or for a chat with none, now plus the year.
+  DateTime? _clearsAt(ChatThread thread) => switch (room) {
     EventChatRoom(:final eventId) => _eventClearsAt(eventId),
-    GroupChatRoom() => null,
+    GroupChatRoom() => _crewClearsAt(thread),
   };
+
+  DateTime? _crewClearsAt(ChatThread thread) {
+    final keepDays = ref.read(crewChatKeepDaysProvider).value;
+    if (keepDays == null) return null;
+    final newest =
+        thread.messages.lastOrNull?.sentAt ?? ref.read(clockProvider).now();
+    return newest.toUtc().add(Duration(days: keepDays));
+  }
 
   DateTime? _eventClearsAt(String eventId) {
     final ends = ref.read(eventDetailProvider(eventId)).value?.event.endsAt;

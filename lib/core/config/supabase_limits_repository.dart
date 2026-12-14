@@ -35,6 +35,7 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _pollMaxDaysKey = 'poll_max_days';
   static const _chatMessageKey = 'chat_message_max_length';
   static const _chatKeepDaysKey = 'chat_keep_days';
+  static const _crewChatKeepDaysKey = 'crew_chat_keep_days';
   static const _expenseAmountKey = 'expense_amount_max_cents';
   static const _expenseNoteKey = 'expense_note_max_length';
   static const _payLinkKey = 'pay_link_max_length';
@@ -111,6 +112,12 @@ class SupabaseLimitsRepository implements LimitsRepository {
       messageMaxLength: _count(values, _chatMessageKey),
       keepDays: _count(values, _chatKeepDaysKey),
     );
+  }
+
+  @override
+  Future<int> crewChatKeepDays() async {
+    final values = await _read(const [_crewChatKeepDaysKey]);
+    return _count(values, _crewChatKeepDaysKey);
   }
 
   @override
