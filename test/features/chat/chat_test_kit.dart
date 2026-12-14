@@ -22,6 +22,7 @@ import '../../support/fake_chat_thread_copies.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
+import '../../support/fake_headcount_repository.dart';
 import '../../support/fake_id_maker.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_online_status.dart';
@@ -66,6 +67,12 @@ class ChatWorld {
       caller: () => auth.current?.id,
       now: () => clock.now().toUtc(),
     );
+    headcounts = FakeHeadcountRepository(
+      chat: chat,
+      events: events,
+      caller: () => auth.current?.id,
+      now: () => clock.now().toUtc(),
+    );
   }
 
   final FakeAuth auth;
@@ -75,6 +82,9 @@ class ChatWorld {
   late final String groupId;
   late final FakeEventsRepository events;
   late final FakeChatRepository chat;
+
+  /// The crew chat's headcounts (Chat piece 2, Part D).
+  late final FakeHeadcountRepository headcounts;
   final outbox = FakeChatOutbox();
   final online = FakeOnlineStatus();
   final copies = FakeChatThreadCopies();
@@ -131,6 +141,7 @@ class ChatWorld {
     events: events,
     limits: limits,
     chat: chat,
+    headcounts: headcounts,
     chatOutbox: outbox,
     chatCopies: copies,
     online: online,

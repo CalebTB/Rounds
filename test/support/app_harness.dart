@@ -30,6 +30,7 @@ import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
+import 'package:rounds/features/headcount/headcount_providers.dart';
 import 'package:rounds/features/circles/circles_providers.dart';
 import 'package:rounds/features/settings/settings_providers.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
@@ -54,6 +55,7 @@ import 'fake_auth.dart';
 import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
+import 'fake_headcount_repository.dart';
 import 'fake_clock.dart';
 import 'fake_circles_repository.dart';
 import 'fake_crew_repository.dart';
@@ -227,6 +229,7 @@ Future<void> pumpApp(
   Map<String, String>? profilePhotos,
   ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
+  FakeHeadcountRepository? headcounts,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
@@ -291,6 +294,7 @@ Future<void> pumpApp(
       profilePhotos: profilePhotos,
       profilePhotoStore: profilePhotoStore,
       chat: chat,
+      headcounts: headcounts,
       chatOutbox: chatOutbox,
       chatCopies: chatCopies,
       online: online,
@@ -373,6 +377,7 @@ Widget appOnFakes({
   Map<String, String>? profilePhotos,
   ProfilePhotoStore? profilePhotoStore,
   FakeChatRepository? chat,
+  FakeHeadcountRepository? headcounts,
   FakeChatOutbox? chatOutbox,
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
@@ -397,6 +402,12 @@ Widget appOnFakes({
   List<Override> overrides = const [],
 }) {
   final now = clock ?? FakeClock(testToday);
+  final theChat =
+      chat ??
+      FakeChatRepository(
+        caller: () => auth.current?.id,
+        now: () => now.now().toUtc(),
+      );
   final theCrew =
       crew ??
       FakeCrewRepository.allInOneGroup(
@@ -479,9 +490,12 @@ Widget appOnFakes({
         (ref) async => {...?profilePhotos},
       ),
       photoImageMakerProvider.overrideWithValue(TestPhoto.new),
-      chatRepositoryProvider.overrideWithValue(
-        chat ??
-            FakeChatRepository(
+      chatRepositoryProvider.overrideWithValue(theChat),
+      headcountRepositoryProvider.overrideWithValue(
+        headcounts ??
+            FakeHeadcountRepository(
+              chat: theChat,
+              events: theEvents,
               caller: () => auth.current?.id,
               now: () => now.now().toUtc(),
             ),
@@ -538,9 +552,7 @@ Widget appOnFakes({
       // No phone preferences in a test: the seen invite stays in memory.
       seenInviteStoreProvider.overrideWithValue(MemoryInviteStore()),
       // So does a guest link waiting to be claimed (Sprint 17).
-      pendingGuestClaimStoreProvider.overrideWithValue(
-        MemoryGuestClaimStore(),
-      ),
+      pendingGuestClaimStoreProvider.overrideWithValue(MemoryGuestClaimStore()),
       if (invitePreviews != null)
         inviteRepositoryProvider.overrideWithValue(invitePreviews),
       // Anything else a test tells, as the launch's checks (Sprint 15).

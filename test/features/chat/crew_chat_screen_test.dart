@@ -92,7 +92,7 @@ void main() {
 
   group('with nothing yet (V2CrewChatEmpty)', () {
     testWidgets('says hi to the group, says who can read it, and shows the '
-        'group\'s faces but yours, with no Ask who\'s free yet', (
+        'group\'s faces but yours, and its Ask who\'s free', (
       tester,
     ) async {
       reduceMotion(tester);
@@ -103,8 +103,8 @@ void main() {
       expect(inChat(find.text(strings.crewChatSayHi('The Usuals'))), findsOne);
       expect(inChat(find.text(strings.crewChatEmptyMessage)), findsOneWidget);
       expect(inChat(find.text(strings.chatEmptyTitle)), findsNothing);
-      // Part D's headcount opens from it; until then it isn't there.
-      expect(inChat(find.text(strings.crewChatAskWhosFree)), findsNothing);
+      // Part D's headcount opens from it.
+      expect(inChat(find.text(strings.crewChatAskWhosFree)), findsOneWidget);
       final faces = find.descendant(
         of: inChat(find.byType(CrewChatFaces)),
         matching: find.byType(AppAvatar),
