@@ -64,6 +64,9 @@ void main() {
     await CircleWorld().pump(tester);
     await openCrew(tester);
 
+    // The crew chat card (Chat piece 2) sits above the circles.
+    await tester.ensureVisible(onCrew(find.text('Climbers')));
+    await tester.pumpAndSettle();
     await tester.tap(onCrew(find.text('Climbers')));
     await tester.pumpAndSettle();
 
