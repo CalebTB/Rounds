@@ -2,6 +2,18 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Chat piece 2 (Caleb, Dec 13 and 14, and decisions A1 to E15 in `docs/sprints/chat-2.md`):
+
+- **The crew chat has its own tables** (`group_messages` and the rest), never `event_messages`, and the chat code takes a `ChatRoom` (an event's or a group's), so a later piece adds to both rooms at once.
+- **A new card in an event chat is a grey line** (`kind system`, `data.line`), as the poll is, so 1.5 phones leave it out; the crew chat's cards have kinds of their own.
+- **Pushes a 1.5 phone can't open are gated by version:** `device_tokens.app_version`, and `crew_pushes_min_app_version` (1.6.0) in `app_config`. A later kind that 1.5 can't open goes behind the same check.
+- **Whoever makes an event from a headcount hosts it** (Caleb, Dec 13), not whoever asked.
+- **Closing a headcount or poll writes no grey line** (Caleb, Dec 13).
+- **A blocked person's mention is dropped without an error** (A7), in both chats.
+- **The crew chat's event card opens the event in the Crew tab**, not over the chat: the event page's links are tab routes (Dec 14).
+- **The Crew tab's circle tiles are New circle's height**, name over count, faces only on the circle's page (Caleb, Dec 14).
+- **Error codes:** piece 2 used RD065 to RD070; the next free is RD071.
+
 From Chat piece 1 (Caleb, Dec 12 and 13, and decisions A1 to E6 in `docs/sprints/chat-1.md`):
 
 - **Chat is one feature, shipped in pieces** (`chat-<k>`), each with its own plan, part notes, note and phone steps, and no `sprint-<n>` tag. Each piece ships its light and dark boards together (rule 8).
