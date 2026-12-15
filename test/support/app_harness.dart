@@ -28,6 +28,8 @@ import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/split/split_providers.dart';
+import 'package:rounds/features/waiting/waiting_providers.dart';
+import 'package:rounds/features/waiting/auto/auto_nudges_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
@@ -87,6 +89,8 @@ import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
 import 'fake_split_repository.dart';
+import 'fake_waiting_repository.dart';
+import 'fake_auto_nudges_repository.dart';
 import 'fake_you_repository.dart';
 import 'fake_online_status.dart';
 import 'fake_profile_photos.dart';
@@ -166,7 +170,10 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
 /// costs by default, for whoever [auth] signs in; Sprint 10), and the
 /// host's split offers are [splits] (`FakeSplitRepository`, none by
-/// default; money-1). Calendar
+/// default; money-1), Who hasn't is [waiting] (`FakeWaitingRepository`,
+/// nobody waiting by default; nudges-1), and an event's automatic nudges
+/// are [autoNudges] (`FakeAutoNudgesRepository`, off by default;
+/// nudges-1). Calendar
 /// feed reads [calendarFeed] (`FakeCalendarFeedRepository`, the board's
 /// link by default) and subscribes through [calendarSubscriber]
 /// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
@@ -246,6 +253,8 @@ Future<void> pumpApp(
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
+  FakeWaitingRepository? waiting,
+  FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
   FakeSettingsRepository? settings,
@@ -314,6 +323,8 @@ Future<void> pumpApp(
       online: online,
       money: money,
       splits: splits,
+      waiting: waiting,
+      autoNudges: autoNudges,
       calendarFeed: calendarFeed,
       calendarSubscriber: calendarSubscriber,
       settings: settings,
@@ -400,6 +411,8 @@ Widget appOnFakes({
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
+  FakeWaitingRepository? waiting,
+  FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
   FakeSettingsRepository? settings,
@@ -563,6 +576,12 @@ Widget appOnFakes({
       ),
       splitRepositoryProvider.overrideWithValue(
         splits ?? FakeSplitRepository(),
+      ),
+      waitingRepositoryProvider.overrideWithValue(
+        waiting ?? FakeWaitingRepository(now: now.now),
+      ),
+      autoNudgesRepositoryProvider.overrideWithValue(
+        autoNudges ?? FakeAutoNudgesRepository(),
       ),
       calendarFeedRepositoryProvider.overrideWithValue(
         calendarFeed ?? FakeCalendarFeedRepository(),

@@ -14,16 +14,19 @@
 // message's words, and not at all when the message has gone. A crew_message
 // row (chat-2) is a chat_message row for a group's crew chat.
 //
-// A crew chat's push, a headcount's and a poll's (chat-2) go only to the
-// phones on an app version that opens them (versions.ts).
+// A crew chat's push, a headcount's and a poll's (chat-2), and an
+// event_nudge (nudges-1), go only to the phones on an app version that opens
+// them (versions.ts); an older phone gets an event_nudge that asks only for
+// an answer as rsvp_nudge. A nudge from a group the person turned nudges
+// down for sends nothing (membership.ts).
 
 import { aboutMessageId, chatPushes, isAboutOneMessage, isChatRow, messagePushes, sendingIds } from "./chat.ts";
-import { inEventCircle, mutedFor, stillMember } from "./membership.ts";
+import { inEventCircle, mutedFor, nudgesOffFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
 import type { PushStore } from "./store.ts";
 import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
-import { phonesFor } from "./versions.ts";
+import { legacyKind, olderPhones, phonesFor } from "./versions.ts";
 import { wordsFor } from "./words.ts";
 
 export type Summary = {
@@ -56,9 +59,12 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   if (rows.length === 0) return;
   const people = unique(rows.map((row) => row.user_id));
   // A birthday's mute is read across the groups shared with the birthday
-  // person, so their memberships are read too.
+  // person, so their memberships are read too; and a balance nudge's
+  // nudges_off across the groups shared with the sender (nudges-1).
   const birthdayPeople = unique(
-    rows.flatMap((row) => (row.kind === "birthday" && row.actor_id ? [row.actor_id] : [])),
+    rows.flatMap((row) =>
+      (row.kind === "birthday" || row.kind === "balance_nudge") && row.actor_id ? [row.actor_id] : []
+    ),
   );
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
   const messages = unique(rows.flatMap((row) => {
@@ -86,7 +92,8 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       !stillMember(row, eventGroups, memberships, reach) ||
       !inEventCircle(row, eventCircles, circleMembers, reach) ||
       mutedFor(row, eventGroups, memberships, reach) ||
-      !allowsPush(row.kind, settings.get(row.user_id))
+      nudgesOffFor(row, eventGroups, memberships) ||
+      !allowsPush(row.kind, settings.get(row.user_id), row)
     ) {
       summary.skipped++;
       continue;
@@ -101,18 +108,26 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       continue;
     }
     for (const push of pushes) {
-      const able = phonesFor(push, phones.get(row.user_id) ?? [], minVersion);
-      await sendToPhones(push, able, dead, store, sender, summary);
+      const mine = phones.get(row.user_id) ?? [];
+      await sendToPhones(push, phonesFor(push, mine, minVersion), dead, store, sender, summary);
+      const asKind = legacyKind(push);
+      if (asKind !== null) {
+        await sendToPhones(push, olderPhones(push, mine, minVersion), dead, store, sender, summary, asKind);
+      }
     }
   }
 }
 
-/** Whether a row's pushes may need a newer app (versions.ts): the chat kinds. */
+/** Whether a row's pushes may need a newer app (versions.ts): the chat kinds and event_nudge. */
 function mayNeedNewApp(row: Notification): boolean {
-  return isChatRow(row) || isAboutOneMessage(row);
+  return isChatRow(row) || isAboutOneMessage(row) || row.kind === "event_nudge";
 }
 
-/** One push to each of a person's phones, in that phone's zone. */
+/**
+ * One push to each of a person's phones, in that phone's zone. [asKind],
+ * when given, is the kind the push's data names in place of the row's: an
+ * older phone's (versions.ts).
+ */
 async function sendToPhones(
   row: Notification,
   phones: Device[],
@@ -120,6 +135,7 @@ async function sendToPhones(
   store: PushStore,
   sender: PushSender,
   summary: Summary,
+  asKind?: string,
 ) {
   for (const phone of phones) {
     if (dead.has(phone.token)) continue;
@@ -128,7 +144,7 @@ async function sendToPhones(
       summary.skipped++;
       return;
     }
-    const data = pushData(row);
+    const data = { ...pushData(row), ...(asKind === undefined ? {} : { kind: asKind }) };
     const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
     summary[result]++;
     if (result === "gone") {

@@ -105,10 +105,17 @@ class EventScreen extends ConsumerStatefulWidget {
     required this.eventId,
     this.opening = false,
     this.asTab = false,
+    this.crewChatGroupId,
   });
 
   final String eventId;
   final bool opening;
+
+  /// The group whose crew chat opened the page from its event card (Chat
+  /// piece 2, `AppRoutes.eventFromCrewChat`): its back names the crew chat
+  /// and goes back to it rather than to the tab's root (Caleb, Dec 15).
+  /// Null otherwise.
+  final String? crewChatGroupId;
 
   /// Whether it is a one-off's Event tab rather than a page pushed in a
   /// tab.
@@ -202,7 +209,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                   rises: false,
                   play: widget.opening,
                   child: AppTopBar.pushed(
-                    parentTitle: tab.title(strings),
+                    parentTitle: _backTitle(tab, strings),
                     onBack: () => _back(tab),
                     actions: [?more],
                   ),
@@ -297,7 +304,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
                           title: strings.eventNotFoundTitle,
                           message: strings.eventNotFoundMessage,
                           backLabel: strings.eventNotFoundBack(
-                            tab.title(strings),
+                            _backTitle(tab, strings),
                           ),
                           onBack: () => _back(tab),
                         )
@@ -436,11 +443,21 @@ class _EventScreenState extends ConsumerState<EventScreen>
     ]);
   }
 
+  /// What the back button names: the crew chat the page was opened from,
+  /// else the tab.
+  String _backTitle(EventTab tab, AppLocalizations strings) =>
+      widget.crewChatGroupId == null
+      ? tab.title(strings)
+      : strings.crewChatTitle;
+
   /// Back to the tab: the screen under this one, or the tab's root when
-  /// nothing is under it.
+  /// nothing is under it. Opened from a crew chat's event card, back to
+  /// that crew chat, over the tab (`AppRoutes.crewChatOn`).
   void _back(EventTab tab) {
     final navigator = Navigator.of(context);
-    if (navigator.canPop()) {
+    if (widget.crewChatGroupId case final groupId?) {
+      context.go(AppRoutes.crewChatOn(AppRoutes.crew, groupId));
+    } else if (navigator.canPop()) {
       navigator.pop();
     } else {
       context.go(tab.root);

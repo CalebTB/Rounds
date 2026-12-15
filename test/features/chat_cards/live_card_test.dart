@@ -7,8 +7,11 @@
 // can't see, keeps the grey line.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
+import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/chat/chat_line.dart';
+import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat_cards/event_live_card.dart';
 import 'package:rounds/features/chat_cards/gone_live_card.dart';
 import 'package:rounds/features/chat_cards/live_card.dart';
@@ -18,6 +21,7 @@ import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/events/events_failure.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 
+import '../../support/router_path.dart';
 import '../chat/chat_test_kit.dart';
 import '../chat/crew_chat_kit.dart';
 import '../headcount/headcount_kit.dart' show casey;
@@ -108,7 +112,8 @@ void main() {
       );
     });
 
-    testWidgets('Open opens the event from the crew chat', (tester) async {
+    testWidgets('Open opens the event from the crew chat, its Back going '
+        'to the crew chat (Caleb, Dec 15)', (tester) async {
       final world = cardWorld()..makeLakeDay();
       await world.openCrewChat(tester);
 
@@ -117,6 +122,22 @@ void main() {
       await tester.tap(inChat(find.text('Open')));
       await tester.pumpAndSettle();
       expect(find.byType(EventScreen), findsOneWidget);
+      final back = find.descendant(
+        of: find.byType(EventScreen),
+        matching: find.byType(TopBarBack),
+      );
+      expect(
+        find.descendant(of: back, matching: find.text('Crew chat')),
+        findsOneWidget,
+      );
+
+      await tester.tap(back);
+      await tester.pumpAndSettle();
+      expect(find.byType(ChatScreen), findsOneWidget);
+      expect(
+        routerPath(tester),
+        AppRoutes.crewChatOn(AppRoutes.crew, world.groupId),
+      );
     });
 
     testWidgets('a cancel dims the card, with nothing to tap (Done when 6)', (

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -257,10 +258,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$count friends have paid, so this expense can’t be changed or deleted any more.',
-      two:
-          'Two friends have paid, so this expense can’t be changed or deleted any more.',
-      one:
-          'One friend has paid, so this expense can’t be changed or deleted any more.',
+      two: 'Two friends have paid, so this expense can’t be changed or deleted any more.',
+      one: 'One friend has paid, so this expense can’t be changed or deleted any more.',
     );
     return '$_temp0';
   }
@@ -3132,6 +3131,115 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String inboxEventNudge(String name, String title, String when) {
+    return '$name nudged you about $title, $when.';
+  }
+
+  @override
+  String inboxEventNudgeAuto(String title, String when) {
+    return 'A reminder about $title, $when.';
+  }
+
+  @override
+  String waitingButton(int count) {
+    return 'Waiting on $count';
+  }
+
+  @override
+  String get waitingTitle => 'Still waiting on';
+
+  @override
+  String waitingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people. One push each, even for someone on two lists.',
+      one: '1 person. One push each, even for someone on two lists.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingNobody =>
+      'Nobody right now. Everyone has answered, paid and claimed something.';
+
+  @override
+  String waitingAnswerSection(int count) {
+    return 'No answer yet · $count';
+  }
+
+  @override
+  String waitingPaySection(int count) {
+    return 'Haven’t paid · $count';
+  }
+
+  @override
+  String waitingBringSection(int count) {
+    return 'Bringing nothing yet · $count';
+  }
+
+  @override
+  String waitingAsked(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Asked $days days ago',
+      one: 'Asked yesterday',
+      zero: 'Asked today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingNothingClaimed => 'Nothing claimed';
+
+  @override
+  String waitingTileLabel(String name, String line) {
+    return '$name, $line';
+  }
+
+  @override
+  String get waitingLoadingLabel => 'Loading who hasn’t answered';
+
+  @override
+  String nudgeAllButton(int count) {
+    return 'Nudge all $count';
+  }
+
+  @override
+  String get nudgeAllSending => 'Nudging everyone';
+
+  @override
+  String get nudgeAllDone => 'Nudged today';
+
+  @override
+  String nudgeAllDoneLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people got one push each. You can nudge again tomorrow.',
+      one: '1 person got one push. You can nudge again tomorrow.',
+      zero: 'You can nudge again tomorrow.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nudgeAllTooSoon =>
+      'You nudged everyone today. You can nudge again tomorrow.';
+
+  @override
+  String get nudgeAllNobody => 'Nobody to nudge now. Everyone’s caught up.';
+
+  @override
+  String get nudgeAllFailed =>
+      'Couldn’t nudge everyone. Check your connection and try again.';
+
+  @override
+  String get nudgeAllOutOfDate =>
+      'Couldn’t nudge everyone. Something changed since this loaded.';
+
+  @override
   String get eventsViewLabel => 'Which events';
 
   @override
@@ -5094,6 +5202,82 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushNudgeSoonTitle(String title, String days) {
+    return '$title is in $days days';
+  }
+
+  @override
+  String pushNudgeTomorrowTitle(String title) {
+    return '$title is tomorrow';
+  }
+
+  @override
+  String pushNudgeTodayTitle(String title) {
+    return '$title is today';
+  }
+
+  @override
+  String pushNudgeAnswerBody(String name) {
+    return '$name is checking who’s in. Are you going?';
+  }
+
+  @override
+  String pushNudgePayNoteBody(String name, String note) {
+    return '$name sent a reminder about $note. Open Rounds to see your share.';
+  }
+
+  @override
+  String pushNudgePayBody(String name) {
+    return '$name sent a reminder about your share. Open Rounds to see it.';
+  }
+
+  @override
+  String pushNudgeAnswerAndPayBody(String name) {
+    return '$name is checking who’s in and about your share. Are you going?';
+  }
+
+  @override
+  String pushNudgePayAndBringBody(String name) {
+    return '$name is checking in about your share and the bring list.';
+  }
+
+  @override
+  String pushNudgeBringOneBody(String label) {
+    return '$label still needs someone. Can you bring it?';
+  }
+
+  @override
+  String pushNudgeBringTwoBody(String label, String label2) {
+    return '$label and $label2 still need someone. Can you bring one?';
+  }
+
+  @override
+  String pushNudgeBringMoreBody(String label, String label2) {
+    return '$label, $label2 and more still need someone. Can you bring one?';
+  }
+
+  @override
+  String get pushNudgeAutoAnswerBody =>
+      'You haven’t answered yet. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayBody =>
+      'Your share is still open. Open Rounds to see it.';
+
+  @override
+  String get pushNudgeAutoAnswerAndPayBody =>
+      'You haven’t answered yet, and your share is still open. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayAndBringBody =>
+      'Your share and the bring list are waiting on you. Open Rounds to see them.';
+
+  @override
   String inboxExpenseNew(
     String name,
     String amount,
@@ -5813,6 +5997,120 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get manageMuteFailed =>
       'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get manageNudgesTitle => 'Nudges';
+
+  @override
+  String get manageNudgesDetail =>
+      'Asks to answer, pay or bring something. Event reminders still come.';
+
+  @override
+  String get manageNudgesFailed =>
+      'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get autoNudgesTitle => 'Automatic nudges';
+
+  @override
+  String autoNudgesOff(String appName) {
+    return 'Off. $appName can ask for you.';
+  }
+
+  @override
+  String autoNudgesOn(String what, String pace) {
+    return 'On. $what, $pace at most.';
+  }
+
+  @override
+  String autoNudgesWhat(String asks) {
+    String _temp0 = intl.Intl.selectLogic(asks, {
+      'a': 'Answers',
+      'p': 'Payments',
+      'b': 'The bring list',
+      'ap': 'Answers and payments',
+      'ab': 'Answers and the bring list',
+      'pb': 'Payments and the bring list',
+      'other': 'Answers, payments and the bring list',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String autoNudgesPaceWords(String days) {
+    String _temp0 = intl.Intl.selectLogic(days, {
+      '1': 'once a day',
+      '7': 'once a week',
+      'other': 'every 2 days',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get autoNudgesLoadFailed => 'Couldn’t load this. Tap to try again.';
+
+  @override
+  String autoNudgesSheetNote(String appName, String title) {
+    return '$appName asks for you, for $title only.';
+  }
+
+  @override
+  String autoNudgesAsksLabel(String appName) {
+    return 'What $appName asks about';
+  }
+
+  @override
+  String get autoNudgesAnswers => 'Answers';
+
+  @override
+  String get autoNudgesAnswersNote =>
+      'People who haven’t said if they’re coming';
+
+  @override
+  String get autoNudgesPayments => 'Payments';
+
+  @override
+  String get autoNudgesPaymentsNote => 'People who still owe for this event';
+
+  @override
+  String get autoNudgesBring => 'The bring list';
+
+  @override
+  String get autoNudgesBringNote => 'While things still need someone';
+
+  @override
+  String get autoNudgesPaceHeading => 'How often at most';
+
+  @override
+  String get autoNudgesDaily => 'Once a day';
+
+  @override
+  String autoNudgesDailyNote(String appName) {
+    return 'The most $appName will ask';
+  }
+
+  @override
+  String get autoNudgesEveryTwoDays => 'Every 2 days';
+
+  @override
+  String get autoNudgesEveryTwoDaysNote => 'A gentler pace';
+
+  @override
+  String get autoNudgesWeekly => 'Once a week';
+
+  @override
+  String get autoNudgesWeeklyNote => 'For plans that are far off';
+
+  @override
+  String get autoNudgesPicked => 'Picked';
+
+  @override
+  String get autoNudgesLimits =>
+      'Three asks at most for each thing. Answers and the bring list stop when the event starts.';
+
+  @override
+  String get autoNudgesFailed =>
+      'Couldn’t change automatic nudges. Check your connection and try again.';
 
   @override
   String get yourGroupsTitle => 'Your groups';

@@ -13,6 +13,7 @@ abstract final class GroupSummaryJson {
     'photo_path': group.photoPath,
     'role': group.role.name,
     'muted': group.muted,
+    'nudges_off': group.nudgesOff,
     'joined_at': group.joinedAt.toIso8601String(),
     'member_count': group.memberCount,
     'owner_name': group.ownerName,
@@ -32,6 +33,8 @@ abstract final class GroupSummaryJson {
       photoPath: json['photo_path'] as String?,
       role: CrewRole.values.byName(json['role'] as String),
       muted: json['muted'] as bool,
+      // A copy saved on the phone before nudges-1 has none: nudges on.
+      nudgesOff: json['nudges_off'] as bool? ?? false,
       joinedAt: DateTime.parse(json['joined_at'] as String),
       memberCount: (json['member_count'] as num).toInt(),
       ownerName: json['owner_name'] as String? ?? '',

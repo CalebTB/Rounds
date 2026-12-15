@@ -24,9 +24,7 @@ import 'sprint_02_events_shots.dart';
 /// Sat, Nov 28 at 5 PM, about $15 each, at Jordan's place with the note,
 /// and the bring list on.
 Future<void> _costCreate(WidgetTester tester) async {
-  await BoardWorld(events: false, money: false, withCircles: true).pump(
-    tester,
-  );
+  await BoardWorld(events: false, money: false, withCircles: true).pump(tester);
   await openCreate(tester);
   await fillNewEvent(
     tester,
@@ -87,12 +85,7 @@ Future<void> _costPay(WidgetTester tester) async {
 }
 
 final money1CostShots = [
-  BoardShot(
-    board: 'V2CostCreate',
-    dark: 'DarkV2CostCreate',
-    open: _costCreate,
-  ),
+  BoardShot(board: 'V2CostCreate', dark: 'DarkV2CostCreate', open: _costCreate),
   BoardShot(board: 'V2CostEvent', dark: 'DarkV2CostEvent', open: _costEvent),
   BoardShot(board: 'V2CostPay', dark: 'DarkV2CostPay', open: _costPay),
 ];
-

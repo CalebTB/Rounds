@@ -39,8 +39,8 @@ abstract final class InboxRowReader {
   /// The row as an item, or null for a kind this build doesn't know (a
   /// later sprint's), a row with no event of a kind about one
   /// (`PushKind.aboutEvent`), a row with no start of a kind
-  /// that has a day (`InboxItem.hasDay`), a money row or a bring list row
-  /// missing what its sentence says, or one whose fields can't be read: the list leaves it
+  /// that has a day (`InboxItem.hasDay`), a money row, a bring list row or
+  /// an event nudge missing what its sentence says, or one whose fields can't be read: the list leaves it
   /// out rather than fail.
   static InboxItem? read(Map<String, dynamic> row) {
     try {
@@ -80,6 +80,9 @@ abstract final class InboxRowReader {
       PushKind.slotRemoved => label != null,
       // Its crew chat is its group's (Chat piece 2).
       PushKind.crewMessage => row['group_id'] is String,
+      // Read only with what it asks (nudges-1).
+      PushKind.eventNudge =>
+        InboxNudge.fromData(data['asks'], data['automatic']) != null,
       _ => true,
     };
     if (!complete) return null;
@@ -118,6 +121,9 @@ abstract final class InboxRowReader {
       note: kind == PushKind.expenseNew ? note : null,
       paidBy: kind == PushKind.balancePaid ? paidBy : null,
       label: kind == PushKind.slotRemoved ? label : null,
+      nudge: kind == PushKind.eventNudge
+          ? InboxNudge.fromData(data['asks'], data['automatic'])
+          : null,
       groupId: row['group_id'] as String?,
       groupName: switch (row['groups']) {
         {'name': final Object? name} => _text(name),
