@@ -214,6 +214,18 @@ abstract final class AppRoutes {
   static String eventOn(String tabRoot, String eventId) =>
       '$tabRoot/$eventSegment/$eventId';
 
+  /// The event page opened from a crew chat's event card (Chat piece 2):
+  /// [eventOn] in the Crew tab, as from a circle, keeping the tab bar, with
+  /// the crew chat's group in the query ([crewChatQuery]), so its back
+  /// names the crew chat and goes back to it (Caleb, Dec 15).
+  static String eventFromCrewChat(String groupId, String eventId) => Uri(
+    path: eventOn(crew, eventId),
+    queryParameters: {crewChatQuery: groupId},
+  ).toString();
+
+  /// The query name of the crew chat's group an event page goes back to.
+  static const crewChatQuery = 'crew-chat';
+
   /// Your profile (MvpYou), pushed inside the tab it was opened from,
   /// keeping the tab bar: your initial in the top bar, or your own row on
   /// Crew (Sprint 11).
@@ -275,6 +287,12 @@ abstract final class AppRoutes {
   /// back button reads the event's title.
   static String guestsOn(String tabRoot, String eventId) =>
       '$tabRoot/$guestsSegment/$eventId';
+
+  /// An event's Who hasn't (V2NudgeWho, nudges-1), pushed inside the tab its
+  /// event page is in, keeping the tab bar, from the host's "Waiting on 4"
+  /// in Who's coming. Its back button reads the event's title.
+  static String waitingOn(String tabRoot, String eventId) =>
+      '$tabRoot/$waitingSegment/$eventId';
 
   /// A date poll's Everyone's answers (MvpPollGrid), pushed inside the tab
   /// its event page is in, [home] or [events], keeping the tab bar ("the
@@ -354,6 +372,12 @@ abstract final class AppRoutes {
 
   /// [guestsOn]'s path under a tab, for the router.
   static const guestsPattern = '$guestsSegment/:$eventIdParameter';
+
+  /// The part of [waitingOn] after the tab, before the event's id.
+  static const waitingSegment = 'waiting';
+
+  /// [waitingOn]'s path under a tab, for the router.
+  static const waitingPattern = '$waitingSegment/:$eventIdParameter';
 
   /// The part of [answersOn] after the tab, before the event's id.
   static const answersSegment = 'answers';

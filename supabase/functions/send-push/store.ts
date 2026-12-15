@@ -6,8 +6,10 @@ import type { Device, Notification, Prefs } from "./types.ts";
 /**
  * An active membership: a memberships row with no left_at. muted: the
  * person muted the group (Sprint 16); missing reads as not muted.
+ * nudges_off: the person turned nudges down for the group (nudges-1);
+ * missing reads as on.
  */
-export type Membership = { user_id: string; group_id: string; muted?: boolean };
+export type Membership = { user_id: string; group_id: string; muted?: boolean; nudges_off?: boolean };
 
 /** One person in one circle: a circle_members row (Sprint 16.5). */
 export type CircleMember = { circle_id: string; user_id: string };

@@ -44,10 +44,10 @@ Deno.test("a legacy JWT key is the bearer too; a new secret key goes as apikey a
   );
 });
 
-Deno.test("only active memberships are read", async () => {
+Deno.test("only active memberships are read, with muted and nudges_off (nudges-1)", async () => {
   const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [])]);
   await new PostgrestStore(URL_, JWT_KEY, fetcher).memberships(["u1"]);
-  assertEquals(calls[0].url, 'http://127.0.0.1:54321/rest/v1/memberships?select=user_id,group_id,muted&left_at=is.null&user_id=in.("u1")');
+  assertEquals(calls[0].url, 'http://127.0.0.1:54321/rest/v1/memberships?select=user_id,group_id,muted,nudges_off&left_at=is.null&user_id=in.("u1")');
 });
 
 Deno.test("the settings read includes the chat switch", async () => {

@@ -1166,6 +1166,36 @@
       "board": "V2ChatCardWaiting",
       "dark": "DarkV2ChatCardWaiting",
       "sprint": "chat-6"
+    },
+    {
+      "board": "V2NudgeEvent",
+      "dark": "DarkV2NudgeEvent",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeWho",
+      "dark": "DarkV2NudgeWho",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeSent",
+      "dark": "DarkV2NudgeSent",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeDown",
+      "dark": "DarkV2NudgeDown",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeAuto",
+      "dark": "DarkV2NudgeAuto",
+      "sprint": "nudges-1",
+      "shipped": null
     }
   ]
 }

@@ -12,6 +12,44 @@ enum InboxChange { time, place }
 /// back the person behind it (Sprint 10).
 enum InboxAsk { rsvp, santa, poll, pay }
 
+/// What an `event_nudge` row (nudges-1) asks, and who sent it: the host by
+/// hand, or Rounds by itself ([autoAnswer], [autoOther]). Its words and
+/// whether it asks your RSVP follow from it.
+enum InboxNudge {
+  /// The host asked you to answer, and nothing else.
+  answer,
+
+  /// The host asked you to answer, and to pay or bring something too.
+  answerAndMore,
+
+  /// The host asked you to pay or bring something.
+  other,
+
+  /// Rounds asked by itself, to answer among other things.
+  autoAnswer,
+
+  /// Rounds asked by itself, to pay or bring something.
+  autoOther;
+
+  /// Read from an `event_nudge` row's `data.asks` and `data.automatic`;
+  /// null when it asks nothing this build knows.
+  static InboxNudge? fromData(Object? asks, Object? automatic) {
+    if (asks is! List<dynamic>) return null;
+    final known = asks.where(
+      (ask) => const ['answer', 'pay', 'bring'].contains(ask),
+    );
+    if (known.isEmpty) return null;
+    final answering = known.contains('answer');
+    if (automatic == true) return answering ? autoAnswer : autoOther;
+    if (!answering) return other;
+    return known.length == 1 ? answer : answerAndMore;
+  }
+
+  /// Whether it asks you to answer the event.
+  bool get asksToAnswer =>
+      this == answer || this == answerAndMore || this == autoAnswer;
+}
+
 /// Who marked a balance paid, told to the other side: the person who owed
 /// ("Jordan marked the $18 they owed you as paid.") or the person owed
 /// ("Sam marked the $12 you owed them as paid."). `data.side` on the
@@ -56,6 +94,7 @@ class InboxItem {
     this.label,
     this.groupId,
     this.groupName,
+    this.nudge,
   });
 
   final String id;
@@ -117,6 +156,10 @@ class InboxItem {
   /// was written ("Cranberry sauce").
   final String? label;
 
+  /// For [PushKind.eventNudge]: what it asks, and whether Rounds sent it
+  /// by itself. Null for every other kind.
+  final InboxNudge? nudge;
+
   /// The group the row is about (Sprint 16): tapping a row about another
   /// group switches to it first. Null on a row from before it was set.
   final String? groupId;
@@ -142,10 +185,11 @@ class InboxItem {
   /// What it asks of you until you answer: a new event or a nudge to reply
   /// asks your RSVP, a Secret Santa nudge your answer to it, a new date
   /// poll or a nudge to vote your vote, and a new cost you're in or a
-  /// balance nudge paying its actor back. Null for the rest, which only
-  /// tell.
+  /// balance nudge paying its actor back; an event nudge your RSVP when it
+  /// asks you to answer (nudges-1). Null for the rest, which only tell.
   InboxAsk? get asks => switch (kind) {
     PushKind.eventNew || PushKind.rsvpNudge => InboxAsk.rsvp,
+    PushKind.eventNudge when nudge?.asksToAnswer ?? false => InboxAsk.rsvp,
     PushKind.santaNudge => InboxAsk.santa,
     PushKind.pollNew || PushKind.pollNudge => InboxAsk.poll,
     PushKind.expenseNew || PushKind.balanceNudge => InboxAsk.pay,
@@ -197,10 +241,11 @@ class InboxItem {
       other.label == label &&
       other.groupId == groupId &&
       other.groupName == groupName &&
+      other.nudge == nudge &&
       other.createdAt == createdAt;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     kind,
     eventId,
@@ -220,8 +265,9 @@ class InboxItem {
     label,
     groupId,
     groupName,
+    nudge,
     createdAt,
-  );
+  ]);
 
   @override
   String toString() => 'InboxItem(${kind.serverName}, $title, $createdAt)';

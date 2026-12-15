@@ -12,7 +12,8 @@ import 'inbox_item.dart';
 ///
 /// A row with nobody behind it, a reminder, has the calendar on a `bg`
 /// tile instead, as MvpNotify draws its reminder row. No board draws a
-/// reminder in the list.
+/// reminder in the list. An automatic nudge (nudges-1) has nobody behind
+/// it either, and has the bell, as Who hasn't's Automatic nudges row does.
 class InboxPicture extends StatelessWidget {
   const InboxPicture({
     super.key,
@@ -31,6 +32,10 @@ class InboxPicture extends StatelessWidget {
   Widget build(BuildContext context) {
     if (item.kind == PushKind.reminder) {
       return const AppRowIcon(AppIcons.calendar);
+    }
+    if (item.nudge == InboxNudge.autoAnswer ||
+        item.nudge == InboxNudge.autoOther) {
+      return const AppRowIcon(AppIcons.bell);
     }
     final actorId = item.actorId;
     final member = actorId == null ? null : crew.member(actorId);

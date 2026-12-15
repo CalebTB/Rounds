@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -4573,6 +4570,132 @@ abstract class AppLocalizations {
   /// **'Couldn’t nudge {name}. Something changed since this loaded.'**
   String nudgeOutOfDate(String name);
 
+  /// Notifications: the host nudged you about an event with one push covering several things (event_nudge, nudges-1): to answer and pay, to pay, or to bring something. No board draws it; in the voice of inboxRsvpNudge. An answer-only nudge reads inboxRsvpNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you about {title}, {when}.'**
+  String inboxEventNudge(String name, String title, String when);
+
+  /// Notifications: Rounds nudged you by itself, for the host (an automatic event_nudge, nudges-1). It names nobody, as its push does (V2NudgePush). No board draws the row.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder about {title}, {when}.'**
+  String inboxEventNudgeAuto(String title, String when);
+
+  /// Event page, as the host: the button in Who’s coming that opens Who hasn’t (V2NudgeEvent, nudges-1). {count} is how many people the event is waiting on, someone on two lists counted once.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting on {count}'**
+  String waitingButton(int count);
+
+  /// Who hasn’t: the large title (V2NudgeWho, nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting on'**
+  String get waitingTitle;
+
+  /// Who hasn’t: under the title (V2NudgeWho), how many people the lists hold, someone on two counted once.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person. One push each, even for someone on two lists.} other{{count} people. One push each, even for someone on two lists.}}'**
+  String waitingCount(int count);
+
+  /// Who hasn’t: under the title when nobody is waiting any more, as after everyone answered while it was open. No board draws it (nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody right now. Everyone has answered, paid and claimed something.'**
+  String get waitingNobody;
+
+  /// Who hasn’t: the heading over those who haven’t answered (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet · {count}'**
+  String waitingAnswerSection(int count);
+
+  /// Who hasn’t: the heading over those who owe on the event’s costs (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Haven’t paid · {count}'**
+  String waitingPaySection(int count);
+
+  /// Who hasn’t: the heading over those going who have claimed nothing on the bring list (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing nothing yet · {count}'**
+  String waitingBringSection(int count);
+
+  /// Who hasn’t: under someone with no answer yet (V2NudgeWho, "Asked 5 days ago"). Counted in days on this phone’s calendar since they were last asked: the event made, them joining, or their last nudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Asked today} =1{Asked yesterday} other{Asked {days} days ago}}'**
+  String waitingAsked(int days);
+
+  /// Who hasn’t: under someone bringing nothing yet (V2NudgeWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing claimed'**
+  String get waitingNothingClaimed;
+
+  /// Who hasn’t: what a screen reader hears for one tile, the name and the line under it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {line}'**
+  String waitingTileLabel(String name, String line);
+
+  /// Who hasn’t: what a screen reader says once while the skeleton shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading who hasn’t answered'**
+  String get waitingLoadingLabel;
+
+  /// Who hasn’t: the button that nudges everyone on the lists, one push each (V2NudgeWho, nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge all {count}'**
+  String nudgeAllButton(int count);
+
+  /// Who hasn’t: Nudge all while it sends.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging everyone'**
+  String get nudgeAllSending;
+
+  /// Who hasn’t: Nudge all once pressed, until 24 hours have passed (V2NudgeSent, Motion 32).
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get nudgeAllDone;
+
+  /// Who hasn’t: under Nudged today (V2NudgeSent: "4 people got one push each. You can nudge again tomorrow."). {count} is how many were nudged; 0 when that can’t be told.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You can nudge again tomorrow.} =1{1 person got one push. You can nudge again tomorrow.} other{{count} people got one push each. You can nudge again tomorrow.}}'**
+  String nudgeAllDoneLine(int count);
+
+  /// Who hasn’t: the toast when Nudge all is refused because the host pressed it in the last 24 hours, as from an event card in the chat (nudges-1, Done when 3).
+  ///
+  /// In en, this message translates to:
+  /// **'You nudged everyone today. You can nudge again tomorrow.'**
+  String get nudgeAllTooSoon;
+
+  /// Who hasn’t: the toast when Nudge all finds nobody waiting any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody to nudge now. Everyone’s caught up.'**
+  String get nudgeAllNobody;
+
+  /// Who hasn’t: the problem toast when Nudge all didn’t reach the server; its Retry sends it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge everyone. Check your connection and try again.'**
+  String get nudgeAllFailed;
+
+  /// Who hasn’t: the problem toast when the server refused Nudge all for another reason; its Retry reads the lists again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge everyone. Something changed since this loaded.'**
+  String get nudgeAllOutOfDate;
+
   /// Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label).
   ///
   /// In en, this message translates to:
@@ -7135,6 +7258,102 @@ abstract class AppLocalizations {
   /// **'{name} took {label} off the bring list.'**
   String pushSlotRemovedBody(String name, String label);
 
+  /// Push, a nudge from the host (event_nudge, by hand: Nudge all on Who hasn't): the push's title, the event's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushNudgeTitle(String title);
+
+  /// Push, an automatic nudge (event_nudge sent by Rounds itself, before the event's day): the push's title, the event's title and the whole days to its day in its zone, 2 or more (V2NudgePush: “Friendsgiving is in 3 days”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is in {days} days'**
+  String pushNudgeSoonTitle(String title, String days);
+
+  /// Push, an automatic nudge the day before the event: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is tomorrow'**
+  String pushNudgeTomorrowTitle(String title);
+
+  /// Push, an automatic nudge on the event's day, before it starts: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is today'**
+  String pushNudgeTodayTitle(String title);
+
+  /// Push, the host's nudge to someone who hasn't answered: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking who’s in. Are you going?'**
+  String pushNudgeAnswerBody(String name);
+
+  /// Push, the host's nudge to someone with an unpaid share on one of the event's costs: the host's first name and what the cost was for, as written on it (V2NudgePush: “Caleb sent a reminder about the groceries.”). Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a reminder about {note}. Open Rounds to see your share.'**
+  String pushNudgePayNoteBody(String name, String note);
+
+  /// Push, the host's nudge to someone with unpaid shares on several of the event's costs: the host's first name. Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a reminder about your share. Open Rounds to see it.'**
+  String pushNudgePayBody(String name);
+
+  /// Push, the host's one nudge to someone who hasn't answered and has an unpaid share: the host's first name. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking who’s in and about your share. Are you going?'**
+  String pushNudgeAnswerAndPayBody(String name);
+
+  /// Push, the host's one nudge to someone with an unpaid share who is coming and bringing nothing: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking in about your share and the bring list.'**
+  String pushNudgePayAndBringBody(String name);
+
+  /// Push, a nudge to someone coming and bringing nothing, when one thing on the bring list is unclaimed: the thing, as written on the list. By hand or automatic: it names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} still needs someone. Can you bring it?'**
+  String pushNudgeBringOneBody(String label);
+
+  /// Push, the same with two things unclaimed: both, as written on the list (V2NudgePush: “Cranberry sauce and rolls still need someone.”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} and {label2} still need someone. Can you bring one?'**
+  String pushNudgeBringTwoBody(String label, String label2);
+
+  /// Push, the same with three or more things unclaimed: the first two added, as written on the list. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {label2} and more still need someone. Can you bring one?'**
+  String pushNudgeBringMoreBody(String label, String label2);
+
+  /// Push, an automatic nudge to someone who hasn't answered. Rounds sent it, so it names no one (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered yet. Are you going?'**
+  String get pushNudgeAutoAnswerBody;
+
+  /// Push, an automatic nudge to someone with an unpaid share on the event's costs. Names no one, and never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share is still open. Open Rounds to see it.'**
+  String get pushNudgeAutoPayBody;
+
+  /// Push, an automatic nudge to someone who hasn't answered and has an unpaid share. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered yet, and your share is still open. Are you going?'**
+  String get pushNudgeAutoAnswerAndPayBody;
+
+  /// Push, an automatic nudge to someone with an unpaid share who is coming and bringing nothing. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share and the bring list are waiting on you. Open Rounds to see them.'**
+  String get pushNudgeAutoPayAndBringBody;
+
   /// Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.
   ///
   /// In en, this message translates to:
@@ -8268,6 +8487,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t change that. Check your connection and try again.'**
   String get manageMuteFailed;
+
+  /// nudges-1 Part C. Group settings (V2NudgeDown). The switch row under Mute this group; on means nudges come.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudges'**
+  String get manageNudgesTitle;
+
+  /// nudges-1 Part C. Group settings (V2NudgeDown). Under Nudges.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks to answer, pay or bring something. Event reminders still come.'**
+  String get manageNudgesDetail;
+
+  /// nudges-1 Part C. Group settings. The problem toast when the Nudges switch didn't save; the switch has gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change that. Check your connection and try again.'**
+  String get manageNudgesFailed;
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The row's title and the sheet's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic nudges'**
+  String get autoNudgesTitle;
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeWho). The Automatic nudges row's line while nothing is switched on.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. {appName} can ask for you.'**
+  String autoNudgesOff(String appName);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The Automatic nudges row's line once something is on: what Rounds asks about (autoNudgesWhat) and its pace (autoNudgesPaceWords).
+  ///
+  /// In en, this message translates to:
+  /// **'On. {what}, {pace} at most.'**
+  String autoNudgesOn(String what, String pace);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). What is switched on, for autoNudgesOn: a answers, p payments, b the bring list, in that order.
+  ///
+  /// In en, this message translates to:
+  /// **'{asks, select, a{Answers} p{Payments} b{The bring list} ap{Answers and payments} ab{Answers and the bring list} pb{Payments and the bring list} other{Answers, payments and the bring list}}'**
+  String autoNudgesWhat(String asks);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The pace in the row's line, for autoNudgesOn, by its days: 1, 2 or 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, select, 1{once a day} 7{once a week} other{every 2 days}}'**
+  String autoNudgesPaceWords(String days);
+
+  /// nudges-1 Part C. Who hasn't. The Automatic nudges row's line when its choices couldn't be read. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this. Tap to try again.'**
+  String get autoNudgesLoadFailed;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under its title.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} asks for you, for {title} only.'**
+  String autoNudgesSheetNote(String appName, String title);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader calls the three switches together.
+  ///
+  /// In en, this message translates to:
+  /// **'What {appName} asks about'**
+  String autoNudgesAsksLabel(String appName);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get autoNudgesAnswers;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Answers.
+  ///
+  /// In en, this message translates to:
+  /// **'People who haven’t said if they’re coming'**
+  String get autoNudgesAnswersNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get autoNudgesPayments;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Payments.
+  ///
+  /// In en, this message translates to:
+  /// **'People who still owe for this event'**
+  String get autoNudgesPaymentsNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third switch.
+  ///
+  /// In en, this message translates to:
+  /// **'The bring list'**
+  String get autoNudgesBring;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under The bring list.
+  ///
+  /// In en, this message translates to:
+  /// **'While things still need someone'**
+  String get autoNudgesBringNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The heading over the three paces.
+  ///
+  /// In en, this message translates to:
+  /// **'How often at most'**
+  String get autoNudgesPaceHeading;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day'**
+  String get autoNudgesDaily;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a day.
+  ///
+  /// In en, this message translates to:
+  /// **'The most {appName} will ask'**
+  String autoNudgesDailyNote(String appName);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second pace, picked at first.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 days'**
+  String get autoNudgesEveryTwoDays;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Every 2 days.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentler pace'**
+  String get autoNudgesEveryTwoDaysNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week'**
+  String get autoNudgesWeekly;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a week.
+  ///
+  /// In en, this message translates to:
+  /// **'For plans that are far off'**
+  String get autoNudgesWeeklyNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader hears for the tick on the pace picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get autoNudgesPicked;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The last line.
+  ///
+  /// In en, this message translates to:
+  /// **'Three asks at most for each thing. Answers and the bring list stop when the event starts.'**
+  String get autoNudgesLimits;
+
+  /// nudges-1 Part C. Automatic nudges sheet. The problem toast when a change didn't save; the choices have gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change automatic nudges. Check your connection and try again.'**
+  String get autoNudgesFailed;
 
   /// Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it.
   ///

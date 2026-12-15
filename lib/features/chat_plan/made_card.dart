@@ -69,6 +69,10 @@ class MadeCard extends ConsumerWidget {
       crew: crew,
       viewerId: viewerId,
       fallback: line,
+      crewChatGroupId: switch (message.room) {
+        GroupChatRoom(:final groupId) => groupId,
+        EventChatRoom() => null,
+      },
     );
   }
 }

@@ -52,6 +52,7 @@ class LiveCard extends ConsumerWidget {
     required this.viewerId,
     required this.fallback,
     this.openIn,
+    this.crewChatGroupId,
     this.hostMade = false,
   });
 
@@ -72,6 +73,12 @@ class LiveCard extends ConsumerWidget {
 
   /// The tab to open the event in, or null for the chat's own.
   final String? openIn;
+
+  /// The group whose crew chat shows the card, or null in an event's chat.
+  /// From a crew chat, Open goes to the event in the Crew tab, and the
+  /// event page's back names the crew chat and goes back to it
+  /// (`AppRoutes.eventFromCrewChat`; Caleb, Dec 15).
+  final String? crewChatGroupId;
 
   /// True when the event's host made it, as from a headcount, whose card
   /// message doesn't say who: the card's own host is named.
@@ -233,8 +240,13 @@ class LiveCard extends ConsumerWidget {
   };
 
   /// The event's page, in [openIn] or the tab the chat was opened from:
-  /// Crew, Events, or else Home (Motion 14).
+  /// Crew, Events, or else Home (Motion 14). From a crew chat, in Crew,
+  /// with its back to that crew chat.
   void _open(BuildContext context) {
+    if (crewChatGroupId case final groupId?) {
+      context.go(AppRoutes.eventFromCrewChat(groupId, eventId));
+      return;
+    }
     final path = GoRouter.of(
       context,
     ).routerDelegate.currentConfiguration.uri.path;

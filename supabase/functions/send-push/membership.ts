@@ -15,6 +15,13 @@
 // has it. A birthday row is held back only when the person has muted every
 // group they share with the birthday person (actor_id) (Caleb, Dec 6).
 //
+// nudgesOffFor: a nudge (rsvp_nudge, santa_nudge, poll_nudge, event_nudge)
+// about an event of a group the person turned nudges down for sends no push
+// (nudges-1); the database already writes them no bell row, so this holds
+// back one sent before they turned them down. A balance nudge has no event:
+// it is held back when they turned nudges down in every group they share
+// with the sender (actor_id), as a birthday follows mutes.
+//
 // One-offs and guests (Sprint 17): a row about an event, with no group,
 // goes to someone who still reaches the event outside its group (reach,
 // from event_guest_reach: a one-off's host, a claimed guest), as
@@ -76,4 +83,26 @@ export function mutedFor(
 function reachOf(row: Notification, reach: GuestReach[]): GuestReach | undefined {
   if (row.event_id === null) return undefined;
   return reach.find((r) => r.event_id === row.event_id && r.user_id === row.user_id);
+}
+
+const EVENT_NUDGES = new Set(["rsvp_nudge", "santa_nudge", "poll_nudge", "event_nudge"]);
+
+export function nudgesOffFor(
+  row: Notification,
+  eventGroups: Map<string, string>,
+  memberships: Membership[],
+): boolean {
+  const mine = memberships.filter((m) => m.user_id === row.user_id);
+  if (row.kind === "balance_nudge") {
+    if (!row.actor_id) return false;
+    const theirs = new Set(
+      memberships.filter((m) => m.user_id === row.actor_id).map((m) => m.group_id),
+    );
+    const shared = mine.filter((m) => theirs.has(m.group_id));
+    return shared.length > 0 && shared.every((m) => m.nudges_off === true);
+  }
+  if (!EVENT_NUDGES.has(row.kind) || row.event_id === null) return false;
+  const group = eventGroups.get(row.event_id);
+  if (group === undefined) return false;
+  return mine.some((m) => m.group_id === group && m.nudges_off === true);
 }
