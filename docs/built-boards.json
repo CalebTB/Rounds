@@ -1025,6 +1025,26 @@
       "sprint": "chat-2"
     },
     {
+      "board": "V2ChatCardGone",
+      "dark": "DarkV2ChatCardGone",
+      "sprint": "chat-5"
+    },
+    {
+      "board": "V2ChatCardOld",
+      "dark": "DarkV2ChatCardOld",
+      "sprint": "chat-5"
+    },
+    {
+      "board": "V2ChatCardPoll",
+      "dark": "DarkV2ChatCardPoll",
+      "sprint": "chat-5"
+    },
+    {
+      "board": "V2ChatCardRsvp",
+      "dark": "DarkV2ChatCardRsvp",
+      "sprint": "chat-5"
+    },
+    {
       "board": "V2HomeError",
       "dark": "DarkV2HomeError",
       "sprint": "16",

@@ -483,6 +483,17 @@ Hold a message and turn it into part of the plan: a bring list item, a cost spli
 | --- | --- | --- |
 | Motion 45 · A plan lands in the chat (chat) | `design/motion/MotionChatPlanLands.dc.html` | Approved Dec 14. The form slides away, the grey line unfolds under the message it came from, and the message glows once (Motion 41’s glow). A grey line only, no card (Caleb, Dec 14). |
 
+## Chat piece 5 · Live cards
+
+An event or a date poll made in the chat shows as a live card where its grey line was. Cards only for things to answer: bring list items and costs stay grey lines (Caleb, Dec 14). No new motion: it reuses Motions 5, 14, 21, 42 and 45.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| RSVP card | `design/screens/light/V2ChatCardRsvp.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardRsvp.dc.html` |
+| Date poll card | `design/screens/light/V2ChatCardPoll.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardPoll.dc.html` |
+| A card whose plan is gone | `design/screens/light/V2ChatCardGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardGone.dc.html` |
+| A card on an older version | `design/screens/light/V2ChatCardOld.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardOld.dc.html` |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

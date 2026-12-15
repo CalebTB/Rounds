@@ -9756,6 +9756,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minDays, plural, =1{Add a day or more to send it.} =2{Add two days or more to send it.} other{Add {minDays} days or more to send it.}}'**
   String pollFormNoDaysFromMessage(int minDays);
+
+  /// A date poll's card in the chat: who started it, beside the time (V2ChatCardPoll: Dana started a date poll). {name} is "You" for your own. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a date poll'**
+  String chatCardStartedDatePoll(String name);
+
+  /// An event's card in the chat: the line beside the faces of those going (V2ChatCardRsvp: 4 going · 1 maybe). With nobody maybe, eventGoingCount is used. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} going · {maybe} maybe'**
+  String chatCardGoingMaybe(int going, int maybe);
+
+  /// An event's card in the chat: the line in place of the counts while nobody has said Going or Maybe. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'No answers yet'**
+  String get chatCardNoAnswers;
+
+  /// A date poll's card in the chat: the line under its name when its days have a time (V2ChatCardPoll: Which days work for you? · 7 PM). Without a time, pollVoteHeading is used. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Which days work for you? · {time}'**
+  String chatCardPollAskAt(String time);
+
+  /// A date poll's card in the chat, once you've voted on every day it shows: the line beside Open (V2ChatCardPoll, Answered: 7 of 9 answered · Dana picks the day). {name} is the host's. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered · {name} picks the day'**
+  String chatCardAnsweredHostPicks(int answered, int total, String name);
+
+  /// A date poll's card in the chat: under the first four days when it offers more; Open shows them all (chat-5 plan: and 2 more days). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more day} other{and {count} more days}}'**
+  String chatCardMoreDays(int count);
+
+  /// A card in the chat: the link at its end that opens the event or the date poll (V2ChatCardRsvp, V2ChatCardPoll). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get chatCardOpen;
+
+  /// A card in the chat: what a screen reader hears for Open. {title} is the event's name. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {title}'**
+  String chatCardOpenLabel(String title);
+
+  /// A card in the chat whose event was cancelled: the line under its struck-through name (V2ChatCardGone, Event cancelled). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Nothing to answer any more.'**
+  String get chatCardCancelled;
+
+  /// A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted. Nothing to vote on any more.'**
+  String get chatCardPollGone;
+
+  /// An event's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardRsvp, aria-label Event). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get chatCardEventLabel;
+
+  /// A date poll's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardPoll, aria-label Date poll). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Date poll'**
+  String get chatCardPollLabel;
 }
 
 class _AppLocalizationsDelegate
