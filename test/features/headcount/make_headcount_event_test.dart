@@ -3,11 +3,14 @@
 // banner; sending calls headcount_to_event, marks the In people Going and
 // closes the headcount; the form closes back to the crew chat with the
 // toast, the grey line and the event's card, the headcount folded away;
-// the card opens the event, and shows a cancelled one as cancelled; and a
+// the card opens the event, whose Back goes to the crew chat, and shows a
+// cancelled one as cancelled; and a
 // second press after another phone made it reads "already an event".
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
@@ -19,6 +22,7 @@ import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/headcount/headcount.dart';
 
+import '../../support/router_path.dart';
 import '../chat/chat_test_kit.dart';
 import '../chat/crew_chat_kit.dart';
 import 'headcount_kit.dart';
@@ -50,6 +54,16 @@ Future<void> send(WidgetTester tester) async {
   await tester.tap(inForm(find.text('Send to The Usuals')));
   for (var step = 0; step < 4; step++) {
     await tester.pump(AppDurations.durationSlow);
+  }
+}
+
+/// No words on screen in Flutter's underlined fallback style.
+void expectNoUnderlines() {
+  for (final text in find.byType(Text).evaluate()) {
+    expect(
+      DefaultTextStyle.of(text).style.decoration,
+      isNot(TextDecoration.underline),
+    );
   }
 }
 
@@ -108,7 +122,9 @@ void main() {
   });
 
   testWidgets('tapping the event card opens the event in the Crew tab, '
-      'where Who\'s coming opens too', (tester) async {
+      'where Who\'s coming opens too, and its Back goes to the crew chat', (
+    tester,
+  ) async {
     final world = twoIn();
     await openHeadcountChat(tester, world);
     await openForm(tester);
@@ -119,23 +135,48 @@ void main() {
     await tester.tap(inChat(find.byType(EventCard)));
     await tester.pumpAndSettle();
 
-    // The event page, in the Crew tab: the tab bar under it, back to Crew,
-    // and its words in the app's style (no fallback underlines).
+    // The event page, in the Crew tab: the tab bar under it, and its words
+    // in the app's style (no fallback underlines). Its back names the
+    // crew chat it came from (Caleb, Dec 15).
     expect(find.byType(EventScreen), findsOneWidget);
     expect(find.byType(ChatScreen), findsNothing);
     expect(find.byType(AppTabBar), findsOneWidget);
-    for (final text in find.byType(Text).evaluate()) {
-      expect(
-        DefaultTextStyle.of(text).style.decoration,
-        isNot(TextDecoration.underline),
-      );
-    }
+    expectNoUnderlines();
+    Finder backOn(Type screen) => find.descendant(
+      of: find.byType(screen),
+      matching: find.byType(TopBarBack),
+    );
+    expect(
+      find.descendant(
+        of: backOn(EventScreen),
+        matching: find.text('Crew chat'),
+      ),
+      findsOneWidget,
+    );
 
-    // What the page opens works from here (Caleb's simulator test, Dec 14).
+    // What the page opens works from here (Caleb's simulator test, Dec 14),
+    // and its back returns to the event page.
     await tester.ensureVisible(find.text('See all').first);
     await tester.tap(find.text('See all').first);
     await tester.pumpAndSettle();
     expect(find.byType(GuestsScreen), findsOneWidget);
+    await tester.tap(backOn(GuestsScreen));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventScreen), findsOneWidget);
+
+    // Back from the event goes to the crew chat it was opened from, over
+    // the Crew tab the page is in, with its event card, rather than to
+    // Crew.
+    await tester.tap(backOn(EventScreen));
+    await tester.pumpAndSettle();
+    expect(find.byType(EventScreen), findsNothing);
+    expect(find.byType(ChatScreen), findsOneWidget);
+    expect(
+      routerPath(tester),
+      AppRoutes.crewChatOn(AppRoutes.crew, world.groupId),
+    );
+    expect(inChat(find.byType(EventCard)), findsOneWidget);
+    expectNoUnderlines();
   });
 
   testWidgets('a cancelled event shows as cancelled on its card, the '
