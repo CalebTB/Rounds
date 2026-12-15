@@ -89,7 +89,9 @@ class SplitShareTile extends StatelessWidget {
                           ComponentAmounts.personTileNameRoom,
                       child: OneLineText(
                         name,
-                        style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+                        style: AppTextStyles.bodyStrong.copyWith(
+                          color: c.text,
+                        ),
                       ),
                     ),
                     ShareSwap(

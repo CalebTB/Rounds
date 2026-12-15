@@ -76,7 +76,10 @@ void main() {
     say(r'$15.00');
     await tester.pump();
     await tester.pump(AppDurations.durationBase ~/ 4);
-    expect(tester.getTopLeft(find.text(r'$15.00')).dy, greaterThan(rest.dy));
+    expect(
+      tester.getTopLeft(find.text(r'$15.00')).dy,
+      greaterThan(rest.dy),
+    );
 
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(find.text(r'$15.00')).dy, rest.dy);

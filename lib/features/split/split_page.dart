@@ -107,12 +107,15 @@ class _SplitPageState extends ConsumerState<SplitPage> {
         widget.onSent(expense);
       case SplitNotSent(:final kind):
         _toasts?.show(
-          AppToastMessage.problem(switch (kind) {
-            MoneyFailureKind.cancelled ||
-            MoneyFailureKind.polling ||
-            MoneyFailureKind.notFound => strings.splitEventClosed,
-            _ => strings.splitFailed,
-          }, onRetry: _send),
+          AppToastMessage.problem(
+            switch (kind) {
+              MoneyFailureKind.cancelled ||
+              MoneyFailureKind.polling ||
+              MoneyFailureKind.notFound => strings.splitEventClosed,
+              _ => strings.splitFailed,
+            },
+            onRetry: _send,
+          ),
         );
       case SplitSkipped():
         break;

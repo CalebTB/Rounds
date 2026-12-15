@@ -46,14 +46,7 @@ void main() {
     await typeSplitTotal(tester, '120');
 
     expect(shareOf(strings.splitYou, strings.splitPaid(r'$15.00')), findsOne);
-    for (final name in [
-      'Jordan',
-      'Alex',
-      'Riley',
-      'Casey',
-      'Morgan',
-      'Robin',
-    ]) {
+    for (final name in ['Jordan', 'Alex', 'Riley', 'Casey', 'Morgan', 'Robin']) {
       expect(shareOf(name, r'$15.00'), findsOneWidget, reason: name);
     }
   });
@@ -144,9 +137,10 @@ void main() {
     expect(expense.payerId, sam.id);
     expect(expense.amountCents, 12000);
     expect(expense.note, 'Turkey and groceries');
-    expect({
-      for (final share in expense.shares) share.personId,
-    }, {for (final person in cameWith(sam)) person.id}..remove(robin.id));
+    expect(
+      {for (final share in expense.shares) share.personId},
+      {for (final person in cameWith(sam)) person.id}..remove(robin.id),
+    );
     expect(
       expense.shares.fold<int>(0, (sum, share) => sum + share.amountCents),
       12000,
@@ -185,9 +179,9 @@ void main() {
     await world.pump(tester);
 
     unawaited(
-      GoRouter.of(
-        tester.element(find.byType(AppTabBar)),
-      ).push(AppRoutes.split('taco-night', amountCents: 12000, note: 'Tacos')),
+      GoRouter.of(tester.element(find.byType(AppTabBar))).push(
+        AppRoutes.split('taco-night', amountCents: 12000, note: 'Tacos'),
+      ),
     );
     await tester.pumpAndSettle();
 

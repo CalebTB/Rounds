@@ -57,9 +57,7 @@ class SplitPeople extends StatelessWidget {
               SplitShareTile(
                 key: ValueKey(person.id),
                 personId: person.id,
-                name: person.id == form.payerId
-                    ? strings.splitYou
-                    : person.name,
+                name: person.id == form.payerId ? strings.splitYou : person.name,
                 faceName: person.name,
                 share: _share(strings, person.id),
                 inSplit: form.isIn(person.id),
