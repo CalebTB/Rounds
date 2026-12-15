@@ -6272,6 +6272,30 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get chatDelete;
 
+  /// Chat hold menu, plan group: puts what the message names on the event's bring list (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to bring list'**
+  String get chatPlanBring;
+
+  /// Chat hold menu, plan group, on your own message only: splits the cost the message names (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it'**
+  String get chatPlanSplit;
+
+  /// Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Make an event'**
+  String get chatPlanEvent;
+
+  /// Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a date poll'**
+  String get chatPlanPoll;
+
   /// Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9.
   ///
   /// In en, this message translates to:

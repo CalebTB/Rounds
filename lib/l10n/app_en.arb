@@ -7017,6 +7017,22 @@
   "@chatDelete": {
     "description": "Event chat: the menu's action on your own message, which asks first (MvpChatMenuOwn). Sprint 9."
   },
+  "chatPlanBring": "Add to bring list",
+  "@chatPlanBring": {
+    "description": "Chat hold menu, plan group: puts what the message names on the event's bring list (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
+  "chatPlanSplit": "Split it",
+  "@chatPlanSplit": {
+    "description": "Chat hold menu, plan group, on your own message only: splits the cost the message names (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
+  "chatPlanEvent": "Make an event",
+  "@chatPlanEvent": {
+    "description": "Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B."
+  },
+  "chatPlanPoll": "Start a date poll",
+  "@chatPlanPoll": {
+    "description": "Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
   "chatCopied": "Message copied",
   "@chatCopied": {
     "description": "Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9."

@@ -4491,6 +4491,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatDelete => 'Delete';
 
   @override
+  String get chatPlanBring => 'Add to bring list';
+
+  @override
+  String get chatPlanSplit => 'Split it';
+
+  @override
+  String get chatPlanEvent => 'Make an event';
+
+  @override
+  String get chatPlanPoll => 'Start a date poll';
+
+  @override
   String get chatCopied => 'Message copied';
 
   @override
