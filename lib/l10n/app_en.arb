@@ -10074,5 +10074,101 @@
         "example": "Dana"
       }
     }
+  },
+  "chatCardStartedDatePoll": "{name} started a date poll",
+  "@chatCardStartedDatePoll": {
+    "description": "A date poll's card in the chat: who started it, beside the time (V2ChatCardPoll: Dana started a date poll). {name} is \"You\" for your own. Chat piece 5, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "chatCardGoingMaybe": "{going} going · {maybe} maybe",
+  "@chatCardGoingMaybe": {
+    "description": "An event's card in the chat: the line beside the faces of those going (V2ChatCardRsvp: 4 going · 1 maybe). With nobody maybe, eventGoingCount is used. Chat piece 5, Part B.",
+    "placeholders": {
+      "going": {
+        "type": "int",
+        "example": "4"
+      },
+      "maybe": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardNoAnswers": "No answers yet",
+  "@chatCardNoAnswers": {
+    "description": "An event's card in the chat: the line in place of the counts while nobody has said Going or Maybe. Chat piece 5, Part B."
+  },
+  "chatCardPollAskAt": "Which days work for you? · {time}",
+  "@chatCardPollAskAt": {
+    "description": "A date poll's card in the chat: the line under its name when its days have a time (V2ChatCardPoll: Which days work for you? · 7 PM). Without a time, pollVoteHeading is used. Chat piece 5, Part B.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "7 PM"
+      }
+    }
+  },
+  "chatCardAnsweredHostPicks": "{answered} of {total} answered · {name} picks the day",
+  "@chatCardAnsweredHostPicks": {
+    "description": "A date poll's card in the chat, once you've voted on every day it shows: the line beside Open (V2ChatCardPoll, Answered: 7 of 9 answered · Dana picks the day). {name} is the host's. Chat piece 5, Part B.",
+    "placeholders": {
+      "answered": {
+        "type": "int",
+        "example": "7"
+      },
+      "total": {
+        "type": "int",
+        "example": "9"
+      },
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "chatCardMoreDays": "{count, plural, =1{and 1 more day} other{and {count} more days}}",
+  "@chatCardMoreDays": {
+    "description": "A date poll's card in the chat: under the first four days when it offers more; Open shows them all (chat-5 plan: and 2 more days). Chat piece 5, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "chatCardOpen": "Open",
+  "@chatCardOpen": {
+    "description": "A card in the chat: the link at its end that opens the event or the date poll (V2ChatCardRsvp, V2ChatCardPoll). Chat piece 5, Part B."
+  },
+  "chatCardOpenLabel": "Open {title}",
+  "@chatCardOpenLabel": {
+    "description": "A card in the chat: what a screen reader hears for Open. {title} is the event's name. Chat piece 5, Part B.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Leftovers lunch"
+      }
+    }
+  },
+  "chatCardCancelled": "Cancelled. Nothing to answer any more.",
+  "@chatCardCancelled": {
+    "description": "A card in the chat whose event was cancelled: the line under its struck-through name (V2ChatCardGone, Event cancelled). Chat piece 5, Part B."
+  },
+  "chatCardPollGone": "Deleted. Nothing to vote on any more.",
+  "@chatCardPollGone": {
+    "description": "A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Chat piece 5, Part B."
+  },
+  "chatCardEventLabel": "Event",
+  "@chatCardEventLabel": {
+    "description": "An event's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardRsvp, aria-label Event). Chat piece 5, Part B."
+  },
+  "chatCardPollLabel": "Date poll",
+  "@chatCardPollLabel": {
+    "description": "A date poll's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardPoll, aria-label Date poll). Chat piece 5, Part B."
   }
 }

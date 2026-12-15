@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:rounds/features/chat_cards/chat_card_event.dart';
 import 'package:rounds/features/chat_cards/chat_cards_repository.dart';
 
@@ -35,4 +37,14 @@ class FakeChatCardsRepository implements ChatCardsRepository {
         if (!unseen.contains(id) && events[id] != null) events[id]!,
     ];
   }
+
+  final _changed = StreamController<String>.broadcast();
+
+  /// Tells a card listening to [eventId] that it changed, as Realtime does
+  /// after a friend answers or votes.
+  void announce(String eventId) => _changed.add(eventId);
+
+  @override
+  Stream<void> changes(String eventId, {List<String> optionIds = const []}) =>
+      _changed.stream.where((id) => id == eventId);
 }

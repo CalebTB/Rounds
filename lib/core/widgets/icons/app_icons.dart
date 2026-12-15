@@ -122,7 +122,19 @@ enum AppIcons {
   /// The quote mark on the banner over a form filled in from a chat
   /// message (V2ExpenseFromChat and the other "from a message" boards;
   /// Chat piece 4).
-  quote('quote');
+  quote('quote'),
+
+  /// A calendar with a plus: the event card's coral tile (V2ChatCardRsvp;
+  /// Chat piece 5).
+  calendarAdd('calendar_add'),
+
+  /// A calendar with its days dotted: the date poll card's mint tile
+  /// (V2ChatCardPoll; Chat piece 5).
+  calendarDays('calendar_days'),
+
+  /// A calendar struck through: a card whose plan is gone
+  /// (V2ChatCardGone; Chat piece 5).
+  calendarOff('calendar_off');
 
   const AppIcons(this._file, {this.hasGround = false});
 

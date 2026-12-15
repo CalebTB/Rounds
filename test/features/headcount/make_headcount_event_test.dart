@@ -14,7 +14,8 @@ import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/event/event_screen.dart';
 import 'package:rounds/features/event/guests_screen.dart';
 import 'package:rounds/features/event_form/new_event_screen.dart';
-import 'package:rounds/features/events/event_card.dart';
+import 'package:rounds/features/chat_cards/event_live_card.dart';
+import 'package:rounds/features/chat_cards/gone_live_card.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
 import 'package:rounds/features/headcount/headcount.dart';
@@ -101,13 +102,15 @@ void main() {
     expect(find.byType(NewEventScreen), findsNothing);
     expect(find.text('$lakeDay is made. 2 people are Going.'), findsOneWidget);
     expect(inChat(find.text('You made $lakeDay an event')), findsOneWidget);
-    expect(inChat(find.byType(EventCard)), findsOneWidget);
+    // The chat's one event card (Chat piece 5, Builds 5).
+    expect(inChat(find.byType(EventLiveCard)), findsOneWidget);
+    expect(inChat(find.text('You made an event')), findsOneWidget);
     // The headcount folded away in the event card's place.
     expect(inChat(find.text('Make it an event')), findsNothing);
     expect(inChat(find.byType(ChatCardChoice)), findsNothing);
   });
 
-  testWidgets('tapping the event card opens the event in the Crew tab, '
+  testWidgets('Open on the event card opens the event in the Crew tab, '
       'where Who\'s coming opens too', (tester) async {
     final world = twoIn();
     await openHeadcountChat(tester, world);
@@ -116,7 +119,9 @@ void main() {
     // The toast, over the card's middle, goes first.
     await tester.pumpAndSettle();
 
-    await tester.tap(inChat(find.byType(EventCard)));
+    await tester.ensureVisible(inChat(find.text('Open')));
+    await tester.pumpAndSettle();
+    await tester.tap(inChat(find.text('Open')));
     await tester.pumpAndSettle();
 
     // The event page, in the Crew tab: the tab bar under it, back to Crew,
@@ -138,8 +143,9 @@ void main() {
     expect(find.byType(GuestsScreen), findsOneWidget);
   });
 
-  testWidgets('a cancelled event shows as cancelled on its card, the '
-      'headcount it was made from folded away', (tester) async {
+  testWidgets('a cancelled event dims its card, struck through with '
+      'nothing to answer, the headcount it was made from folded away '
+      '(Chat piece 5, Builds 6)', (tester) async {
     final world = headcountWorld()
       ..askLakeDay(
         answered: {jordan: HeadcountAnswer.yes},
@@ -168,9 +174,14 @@ void main() {
     );
     await openHeadcountChat(tester, world);
 
-    expect(inChat(find.byType(EventCard)), findsOneWidget);
-    expect(inChat(find.text('Cancelled')), findsOneWidget);
-    expect(inChat(find.text(lakeDay)), findsNothing);
+    expect(inChat(find.byType(GoneLiveCard)), findsOneWidget);
+    expect(inChat(find.text('Riley made an event')), findsOneWidget);
+    expect(
+      inChat(find.text('Cancelled. Nothing to answer any more.')),
+      findsOneWidget,
+    );
+    expect(inChat(find.text('Going')), findsNothing);
+    expect(inChat(find.text('Make it an event')), findsNothing);
   });
 
   testWidgets('pressed again after another phone made it: no second event, '
