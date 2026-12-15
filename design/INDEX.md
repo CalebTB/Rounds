@@ -466,6 +466,20 @@ Pieces 2 and 3 of the deep dive, with chat polls, planned and built together (Ca
 | Motion 42 · The headcount fills (chat) | `design/motion/MotionHeadcountFill.dc.html` | Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too. |
 | Motion 43 · Headcount becomes the event (chat) | `design/motion/MotionHeadcountEvent.dc.html` | Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22. |
 
+## Chat piece 6 · Suggestions
+
+The last piece of the Chat feature. Pieces 4 to 6 are built side by side (Caleb, Dec 14).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| A suggestion under your message | `design/screens/light/V2ChatSuggest.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggest.dc.html` |
+| More than one suggestion | `design/screens/light/V2ChatSuggestMore.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggestMore.dc.html` |
+| A card with people waiting | `design/screens/light/V2ChatCardWaiting.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardWaiting.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 44 · A suggestion appears (chat) | `design/motion/MotionChatSuggest.dc.html` | Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10). |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.
