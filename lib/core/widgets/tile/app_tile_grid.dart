@@ -20,9 +20,6 @@ import '../../theme/theme.dart';
 /// [tiles] are pick tiles (`AppPersonTile`) or plain ones (`AppLinkTile`).
 /// With [columns] 3 it is a row of three, as the Crew tab's Birthdays strip
 /// is (MvpCrew, `repeat(3, minmax(0, 1fr))`), and stacks the same way.
-/// With [matchHeights] off, a tile keeps its own height instead of taking
-/// its row's, at the top of the row: the Crew tab's New circle tile beside
-/// a taller circle (Caleb, Dec 14).
 /// A screen reader hears the grid as one group named [semanticLabel]
 /// ("People who are in"); with [exclusive], as a radio group, for tiles
 /// where only one can be picked, such as Repeats or Transfer ownership.
@@ -33,13 +30,9 @@ class AppTileGrid extends StatelessWidget {
     this.semanticLabel,
     this.exclusive = false,
     this.columns = 2,
-    this.matchHeights = true,
   });
 
   final List<Widget> tiles;
-
-  /// Whether the tiles of a row are as tall as its tallest.
-  final bool matchHeights;
   final String? semanticLabel;
   final bool exclusive;
 
@@ -56,7 +49,6 @@ class AppTileGrid extends StatelessWidget {
       child: TileGridLayout(
         gap: AppSpacing.space2,
         columns: columns,
-        matchHeights: matchHeights,
         tiles: tiles,
       ),
     );
@@ -71,19 +63,16 @@ class TileGridLayout extends MultiChildRenderObjectWidget {
     required this.gap,
     required List<Widget> tiles,
     this.columns = 2,
-    this.matchHeights = true,
   }) : assert(columns > 1),
        super(children: tiles);
 
   final double gap;
   final int columns;
-  final bool matchHeights;
 
   @override
   RenderTileGrid createRenderObject(BuildContext context) => RenderTileGrid(
     gap: gap,
     columns: columns,
-    matchHeights: matchHeights,
     textDirection: Directionality.of(context),
   );
 
@@ -92,7 +81,6 @@ class TileGridLayout extends MultiChildRenderObjectWidget {
     renderObject
       ..gap = gap
       ..columns = columns
-      ..matchHeights = matchHeights
       ..textDirection = Directionality.of(context);
   }
 }
@@ -108,10 +96,8 @@ class RenderTileGrid extends RenderBox
     required double gap,
     required TextDirection textDirection,
     int columns = 2,
-    bool matchHeights = true,
   }) : _gap = gap,
        _columns = columns,
-       _matchHeights = matchHeights,
        _textDirection = textDirection;
 
   /// How many tiles sit side by side while they fit.
@@ -119,14 +105,6 @@ class RenderTileGrid extends RenderBox
   set columns(int value) {
     if (value == _columns) return;
     _columns = value;
-    markNeedsLayout();
-  }
-
-  /// Whether the tiles of a row take its tallest's height.
-  bool _matchHeights;
-  set matchHeights(bool value) {
-    if (value == _matchHeights) return;
-    _matchHeights = value;
     markNeedsLayout();
   }
 
@@ -251,7 +229,7 @@ class RenderTileGrid extends RenderBox
       final tallest = row.map((tile) => tile.size.height).reduce(math.max);
       for (var i = 0; i < row.length; i++) {
         final tile = row[i];
-        if (_matchHeights && tile.size.height != tallest) {
+        if (tile.size.height != tallest) {
           tile.layout(
             BoxConstraints.tightFor(width: share, height: tallest),
             parentUsesSize: true,

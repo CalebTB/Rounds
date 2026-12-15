@@ -113,8 +113,6 @@ class CrewList extends StatelessWidget {
                   if (!justYou)
                     CrewCircles(
                       circles: circles,
-                      group: group,
-                      personId: personId,
                       onOpen: onOpenCircle,
                       onNew: onNewCircle,
                     ),

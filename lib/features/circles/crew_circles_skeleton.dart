@@ -45,7 +45,6 @@ class CrewCirclesSkeleton extends StatelessWidget {
                     child: CircleTile(
                       name: strings.circlesHeading,
                       count: 0,
-                      people: const [],
                       onTap: _opensNothing,
                     ),
                   ),
