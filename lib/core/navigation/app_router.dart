@@ -29,6 +29,8 @@ import '../../features/sign_in/sign_in_kind.dart';
 import '../../features/sign_in/sign_in_link.dart';
 import '../../features/sign_in/signed_out_screen.dart';
 import '../../features/sign_in/welcome_screen.dart';
+import '../../features/split/came_person.dart';
+import '../../features/split/split_screen.dart';
 import '../../features/system/no_connection_screen.dart';
 import '../../features/system/update_required_screen.dart';
 import '../../features/you/edit_profile_screen.dart';
@@ -342,6 +344,25 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           ExpenseFormScreen(
             expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
+          ),
+        ),
+      ),
+      // Split the cost rises as Add expense does (money-1, Motion 10). Who
+      // came comes with the push; a total and a note may come in the query.
+      GoRoute(
+        path: AppRoutes.splitPattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          SplitScreen(
+            eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+            amountCents: int.tryParse(
+              state.uri.queryParameters[AppRoutes.amountQuery] ?? '',
+            ),
+            note: state.uri.queryParameters[AppRoutes.noteQuery],
+            came: switch (state.extra) {
+              final List<CamePerson> came => came,
+              _ => null,
+            },
           ),
         ),
       ),

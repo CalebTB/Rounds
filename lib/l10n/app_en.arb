@@ -10338,5 +10338,169 @@
   "chatPollCancelled": "This event was cancelled, so its chat takes no polls.",
   "@chatPollCancelled": {
     "description": "New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E."
+  },
+  "splitOfferWhen": "{title} · {when}",
+  "@splitOfferWhen": {
+    "description": "Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "last night"
+      }
+    }
+  },
+  "splitOfferLastNight": "last night",
+  "@splitOfferLastNight": {
+    "description": "Home, the split offer card: when the event's day was, the day before today on this phone (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferToday": "today",
+  "@splitOfferToday": {
+    "description": "Home, the split offer card: when the event's day was, today on this phone, as when its time zone is ahead of the phone's. Money piece 1, Part C."
+  },
+  "splitOfferWeekday": "{day}",
+  "@splitOfferWeekday": {
+    "description": "Home, the split offer card: when the event's day was, 2 or more days ago on this phone: the weekday, as Notifications words its days (Saturday). Money piece 1, Part C.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Saturday"
+      }
+    }
+  },
+  "splitOfferTitle": "Split the cost?",
+  "@splitOfferTitle": {
+    "description": "Home, the split offer card: its title (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferMessage": "{count, plural, =1{1 person came.} other{{count} people came.}} Add what you spent and it’s split evenly among them.",
+  "@splitOfferMessage": {
+    "description": "Home, the split offer card: under the title. count is everyone who came, the host included (V2CostOffer: 8 people came.). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitOfferSplit": "Split it",
+  "@splitOfferSplit": {
+    "description": "Home, the split offer card: the main button, which opens Split the cost (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferNotThisTime": "Not this time",
+  "@splitOfferNotThisTime": {
+    "description": "Home, the split offer card: the second button, which takes the offer away for good (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferCloseFailed": "Couldn’t close the offer.",
+  "@splitOfferCloseFailed": {
+    "description": "Home: the problem toast, with Retry, when Not this time didn't reach the server; the card comes back. Money piece 1, Part C."
+  },
+  "splitTitle": "Split the cost",
+  "@splitTitle": {
+    "description": "Split the cost: the top bar's title (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitNoteLabel": "What it was for",
+  "@splitNoteLabel": {
+    "description": "Split the cost: the label of the field for what the cost was for (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitTotalLabel": "Total",
+  "@splitTotalLabel": {
+    "description": "Split the cost: the label of the amount field (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitWhoCame": "Who came · {count}",
+  "@splitWhoCame": {
+    "description": "Split the cost: the heading over the people, shown in capitals, with everyone in (V2CostSplit: Who came · 8). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitWhoCameAmong": "Who came · {count}, splitting among {among}",
+  "@splitWhoCameAmong": {
+    "description": "Split the cost: the heading over the people, shown in capitals, once someone is left out (MotionSplit: Who came · 8, splitting among 7). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "among": {
+        "type": "int"
+      }
+    }
+  },
+  "splitPeopleLabel": "Who came",
+  "@splitPeopleLabel": {
+    "description": "Split the cost: what a screen reader calls the group of people's tiles. Money piece 1, Part C."
+  },
+  "splitYou": "You",
+  "@splitYou": {
+    "description": "Split the cost: the host's own tile (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitPaid": "Paid · {amount}",
+  "@splitPaid": {
+    "description": "Split the cost: under You, the host's share, born paid (V2CostSplit: Paid · $15.00). Money piece 1, Part C.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "splitLeftOut": "Left out",
+  "@splitLeftOut": {
+    "description": "Split the cost: under someone tapped out of the split (MotionSplit). Money piece 1, Part C."
+  },
+  "splitNote": "Split evenly among the people who came. Tap someone to leave them out. {appName} never moves the money.",
+  "@splitNote": {
+    "description": "Split the cost: the line under the people (V2CostSplit). {appName} is the app config's name. Money piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "splitButton": "Split {amount} among {count}",
+  "@splitButton": {
+    "description": "Split the cost: the main button (V2CostSplit: Split $120 among 8). count is everyone in, the host included. Money piece 1, Part C.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$120"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitButtonNoAmount": "Split among {count}",
+  "@splitButtonNoAmount": {
+    "description": "Split the cost: the main button, grey, before there is a total. Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitWorking": "Splitting",
+  "@splitWorking": {
+    "description": "Split the cost: the main button while the cost is being added. Money piece 1, Part C."
+  },
+  "splitFailed": "Couldn’t split the cost.",
+  "@splitFailed": {
+    "description": "Split the cost: the problem toast, with Retry, when the cost didn't get through. Everything typed stays. Money piece 1, Part C."
+  },
+  "splitEventClosed": "This event can’t take costs now.",
+  "@splitEventClosed": {
+    "description": "Split the cost: the problem toast when the event was cancelled or can no longer be seen. Money piece 1, Part C."
+  },
+  "splitLoadFailedTitle": "Couldn’t load who came",
+  "@splitLoadFailedTitle": {
+    "description": "Split the cost: the error state's title when who came couldn't be read. Money piece 1, Part C."
+  },
+  "splitLoadFailedMessage": "Check your connection and try again.",
+  "@splitLoadFailedMessage": {
+    "description": "Split the cost: the error state's message under its title. Money piece 1, Part C."
   }
 }
