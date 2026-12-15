@@ -214,6 +214,18 @@ abstract final class AppRoutes {
   static String eventOn(String tabRoot, String eventId) =>
       '$tabRoot/$eventSegment/$eventId';
 
+  /// The event page opened from a crew chat's event card (Chat piece 2):
+  /// [eventOn] in the Crew tab, as from a circle, keeping the tab bar, with
+  /// the crew chat's group in the query ([crewChatQuery]), so its back
+  /// names the crew chat and goes back to it (Caleb, Dec 15).
+  static String eventFromCrewChat(String groupId, String eventId) => Uri(
+    path: eventOn(crew, eventId),
+    queryParameters: {crewChatQuery: groupId},
+  ).toString();
+
+  /// The query name of the crew chat's group an event page goes back to.
+  static const crewChatQuery = 'crew-chat';
+
   /// Your profile (MvpYou), pushed inside the tab it was opened from,
   /// keeping the tab bar: your initial in the top bar, or your own row on
   /// Crew (Sprint 11).

@@ -18,11 +18,12 @@ import '../events/going_members.dart';
 /// The event a headcount became, in the crew chat (V2HeadcountDone; Chat
 /// piece 2, Builds 14): the Events tab's own card (`EventCard`), with its
 /// date tile, its name, "Sat, Dec 19 · 4 going" and your answer. Tapping
-/// it opens the event inside the Crew tab (`AppRoutes.eventOn`), where the
-/// event page and everything it opens (who's coming, the bring list, its
-/// chat) live, with the tab bar and back to Crew: the crew chat covers the
-/// tab bar, so the page can't open over it as Motion 14 opens it in a tab
-/// (Caleb's simulator test, Dec 14). A
+/// it opens the event inside the Crew tab (`AppRoutes.eventFromCrewChat`),
+/// where the event page and everything it opens (who's coming, the bring
+/// list, its chat) live, with the tab bar: the crew chat covers the tab
+/// bar, so the page can't open over it as Motion 14 opens it in a tab
+/// (Caleb's simulator test, Dec 14). Its back names the crew chat and goes
+/// back to it (Caleb, Dec 15). A
 /// cancelled event shows as cancelled, as on the Events tab: its tile
 /// grey, its name struck through, who cancelled it and Cancelled.
 ///
@@ -79,7 +80,7 @@ class HeadcountEventCard extends ConsumerWidget {
                         )
                       : null,
                   onOpen: () =>
-                      context.go(AppRoutes.eventOn(AppRoutes.crew, eventId)),
+                      context.go(AppRoutes.eventFromCrewChat(crew.id, eventId)),
                 );
               },
             ),
