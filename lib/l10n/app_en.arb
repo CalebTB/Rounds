@@ -7627,6 +7627,158 @@
       }
     }
   },
+  "pushNudgeTitle": "{title}",
+  "@pushNudgeTitle": {
+    "description": "Push, a nudge from the host (event_nudge, by hand: Nudge all on Who hasn't): the push's title, the event's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeSoonTitle": "{title} is in {days} days",
+  "@pushNudgeSoonTitle": {
+    "description": "Push, an automatic nudge (event_nudge sent by Rounds itself, before the event's day): the push's title, the event's title and the whole days to its day in its zone, 2 or more (V2NudgePush: “Friendsgiving is in 3 days”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "days": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
+  "pushNudgeTomorrowTitle": "{title} is tomorrow",
+  "@pushNudgeTomorrowTitle": {
+    "description": "Push, an automatic nudge the day before the event: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeTodayTitle": "{title} is today",
+  "@pushNudgeTodayTitle": {
+    "description": "Push, an automatic nudge on the event's day, before it starts: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeAnswerBody": "{name} is checking who’s in. Are you going?",
+  "@pushNudgeAnswerBody": {
+    "description": "Push, the host's nudge to someone who hasn't answered: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgePayNoteBody": "{name} sent a reminder about {note}. Open Rounds to see your share.",
+  "@pushNudgePayNoteBody": {
+    "description": "Push, the host's nudge to someone with an unpaid share on one of the event's costs: the host's first name and what the cost was for, as written on it (V2NudgePush: “Caleb sent a reminder about the groceries.”). Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      },
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "pushNudgePayBody": "{name} sent a reminder about your share. Open Rounds to see it.",
+  "@pushNudgePayBody": {
+    "description": "Push, the host's nudge to someone with unpaid shares on several of the event's costs: the host's first name. Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgeAnswerAndPayBody": "{name} is checking who’s in and about your share. Are you going?",
+  "@pushNudgeAnswerAndPayBody": {
+    "description": "Push, the host's one nudge to someone who hasn't answered and has an unpaid share: the host's first name. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgePayAndBringBody": "{name} is checking in about your share and the bring list.",
+  "@pushNudgePayAndBringBody": {
+    "description": "Push, the host's one nudge to someone with an unpaid share who is coming and bringing nothing: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgeBringOneBody": "{label} still needs someone. Can you bring it?",
+  "@pushNudgeBringOneBody": {
+    "description": "Push, a nudge to someone coming and bringing nothing, when one thing on the bring list is unclaimed: the thing, as written on the list. By hand or automatic: it names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      }
+    }
+  },
+  "pushNudgeBringTwoBody": "{label} and {label2} still need someone. Can you bring one?",
+  "@pushNudgeBringTwoBody": {
+    "description": "Push, the same with two things unclaimed: both, as written on the list (V2NudgePush: “Cranberry sauce and rolls still need someone.”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      },
+      "label2": {
+        "type": "String",
+        "example": "Rolls"
+      }
+    }
+  },
+  "pushNudgeBringMoreBody": "{label}, {label2} and more still need someone. Can you bring one?",
+  "@pushNudgeBringMoreBody": {
+    "description": "Push, the same with three or more things unclaimed: the first two added, as written on the list. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      },
+      "label2": {
+        "type": "String",
+        "example": "Rolls"
+      }
+    }
+  },
+  "pushNudgeAutoAnswerBody": "You haven’t answered yet. Are you going?",
+  "@pushNudgeAutoAnswerBody": {
+    "description": "Push, an automatic nudge to someone who hasn't answered. Rounds sent it, so it names no one (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoPayBody": "Your share is still open. Open Rounds to see it.",
+  "@pushNudgeAutoPayBody": {
+    "description": "Push, an automatic nudge to someone with an unpaid share on the event's costs. Names no one, and never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoAnswerAndPayBody": "You haven’t answered yet, and your share is still open. Are you going?",
+  "@pushNudgeAutoAnswerAndPayBody": {
+    "description": "Push, an automatic nudge to someone who hasn't answered and has an unpaid share. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoPayAndBringBody": "Your share and the bring list are waiting on you. Open Rounds to see them.",
+  "@pushNudgeAutoPayAndBringBody": {
+    "description": "Push, an automatic nudge to someone with an unpaid share who is coming and bringing nothing. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
   "inboxExpenseNew": "{name} added {amount} for {note} at {title}. Your share is {share}.",
   "@inboxExpenseNew": {
     "description": "Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.",

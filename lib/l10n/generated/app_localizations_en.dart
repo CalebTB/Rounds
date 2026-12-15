@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -257,10 +258,8 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$count friends have paid, so this expense can’t be changed or deleted any more.',
-      two:
-          'Two friends have paid, so this expense can’t be changed or deleted any more.',
-      one:
-          'One friend has paid, so this expense can’t be changed or deleted any more.',
+      two: 'Two friends have paid, so this expense can’t be changed or deleted any more.',
+      one: 'One friend has paid, so this expense can’t be changed or deleted any more.',
     );
     return '$_temp0';
   }
@@ -4815,6 +4814,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String pushSlotRemovedBody(String name, String label) {
     return '$name took $label off the bring list.';
   }
+
+  @override
+  String pushNudgeTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushNudgeSoonTitle(String title, String days) {
+    return '$title is in $days days';
+  }
+
+  @override
+  String pushNudgeTomorrowTitle(String title) {
+    return '$title is tomorrow';
+  }
+
+  @override
+  String pushNudgeTodayTitle(String title) {
+    return '$title is today';
+  }
+
+  @override
+  String pushNudgeAnswerBody(String name) {
+    return '$name is checking who’s in. Are you going?';
+  }
+
+  @override
+  String pushNudgePayNoteBody(String name, String note) {
+    return '$name sent a reminder about $note. Open Rounds to see your share.';
+  }
+
+  @override
+  String pushNudgePayBody(String name) {
+    return '$name sent a reminder about your share. Open Rounds to see it.';
+  }
+
+  @override
+  String pushNudgeAnswerAndPayBody(String name) {
+    return '$name is checking who’s in and about your share. Are you going?';
+  }
+
+  @override
+  String pushNudgePayAndBringBody(String name) {
+    return '$name is checking in about your share and the bring list.';
+  }
+
+  @override
+  String pushNudgeBringOneBody(String label) {
+    return '$label still needs someone. Can you bring it?';
+  }
+
+  @override
+  String pushNudgeBringTwoBody(String label, String label2) {
+    return '$label and $label2 still need someone. Can you bring one?';
+  }
+
+  @override
+  String pushNudgeBringMoreBody(String label, String label2) {
+    return '$label, $label2 and more still need someone. Can you bring one?';
+  }
+
+  @override
+  String get pushNudgeAutoAnswerBody =>
+      'You haven’t answered yet. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayBody =>
+      'Your share is still open. Open Rounds to see it.';
+
+  @override
+  String get pushNudgeAutoAnswerAndPayBody =>
+      'You haven’t answered yet, and your share is still open. Are you going?';
+
+  @override
+  String get pushNudgeAutoPayAndBringBody =>
+      'Your share and the bring list are waiting on you. Open Rounds to see them.';
 
   @override
   String inboxExpenseNew(

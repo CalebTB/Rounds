@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -6750,6 +6747,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} took {label} off the bring list.'**
   String pushSlotRemovedBody(String name, String label);
+
+  /// Push, a nudge from the host (event_nudge, by hand: Nudge all on Who hasn't): the push's title, the event's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushNudgeTitle(String title);
+
+  /// Push, an automatic nudge (event_nudge sent by Rounds itself, before the event's day): the push's title, the event's title and the whole days to its day in its zone, 2 or more (V2NudgePush: “Friendsgiving is in 3 days”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is in {days} days'**
+  String pushNudgeSoonTitle(String title, String days);
+
+  /// Push, an automatic nudge the day before the event: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is tomorrow'**
+  String pushNudgeTomorrowTitle(String title);
+
+  /// Push, an automatic nudge on the event's day, before it starts: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is today'**
+  String pushNudgeTodayTitle(String title);
+
+  /// Push, the host's nudge to someone who hasn't answered: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking who’s in. Are you going?'**
+  String pushNudgeAnswerBody(String name);
+
+  /// Push, the host's nudge to someone with an unpaid share on one of the event's costs: the host's first name and what the cost was for, as written on it (V2NudgePush: “Caleb sent a reminder about the groceries.”). Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a reminder about {note}. Open Rounds to see your share.'**
+  String pushNudgePayNoteBody(String name, String note);
+
+  /// Push, the host's nudge to someone with unpaid shares on several of the event's costs: the host's first name. Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a reminder about your share. Open Rounds to see it.'**
+  String pushNudgePayBody(String name);
+
+  /// Push, the host's one nudge to someone who hasn't answered and has an unpaid share: the host's first name. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking who’s in and about your share. Are you going?'**
+  String pushNudgeAnswerAndPayBody(String name);
+
+  /// Push, the host's one nudge to someone with an unpaid share who is coming and bringing nothing: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking in about your share and the bring list.'**
+  String pushNudgePayAndBringBody(String name);
+
+  /// Push, a nudge to someone coming and bringing nothing, when one thing on the bring list is unclaimed: the thing, as written on the list. By hand or automatic: it names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} still needs someone. Can you bring it?'**
+  String pushNudgeBringOneBody(String label);
+
+  /// Push, the same with two things unclaimed: both, as written on the list (V2NudgePush: “Cranberry sauce and rolls still need someone.”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} and {label2} still need someone. Can you bring one?'**
+  String pushNudgeBringTwoBody(String label, String label2);
+
+  /// Push, the same with three or more things unclaimed: the first two added, as written on the list. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {label2} and more still need someone. Can you bring one?'**
+  String pushNudgeBringMoreBody(String label, String label2);
+
+  /// Push, an automatic nudge to someone who hasn't answered. Rounds sent it, so it names no one (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered yet. Are you going?'**
+  String get pushNudgeAutoAnswerBody;
+
+  /// Push, an automatic nudge to someone with an unpaid share on the event's costs. Names no one, and never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share is still open. Open Rounds to see it.'**
+  String get pushNudgeAutoPayBody;
+
+  /// Push, an automatic nudge to someone who hasn't answered and has an unpaid share. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered yet, and your share is still open. Are you going?'**
+  String get pushNudgeAutoAnswerAndPayBody;
+
+  /// Push, an automatic nudge to someone with an unpaid share who is coming and bringing nothing. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share and the bring list are waiting on you. Open Rounds to see them.'**
+  String get pushNudgeAutoPayAndBringBody;
 
   /// Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.
   ///

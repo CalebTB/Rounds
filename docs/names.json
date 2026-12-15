@@ -240,7 +240,15 @@
   "start_chat_poll",
   "vote_in_chat_poll",
   "close_chat_poll",
-  "chat_polls_take_line"
+  "chat_polls_take_line",
+  "event_waiting",
+  "nudge_all",
+  "set_auto_nudges",
+  "set_group_nudges_off",
+  "send_auto_nudges",
+  "event_waiting_people",
+  "nudges_off_for",
+  "event_nudge_data"
  ],
  "notification_kinds": [
   "event_new",
@@ -262,6 +270,7 @@
   "guest_answered",
   "chat_reaction",
   "chat_mention",
-  "crew_message"
+  "crew_message",
+  "event_nudge"
  ]
 }
