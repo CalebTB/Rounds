@@ -9145,6 +9145,164 @@
   "@manageMuteFailed": {
     "description": "Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it."
   },
+  "manageNudgesTitle": "Nudges",
+  "@manageNudgesTitle": {
+    "description": "nudges-1 Part C. Group settings (V2NudgeDown). The switch row under Mute this group; on means nudges come."
+  },
+  "manageNudgesDetail": "Asks to answer, pay or bring something. Event reminders still come.",
+  "@manageNudgesDetail": {
+    "description": "nudges-1 Part C. Group settings (V2NudgeDown). Under Nudges."
+  },
+  "manageNudgesFailed": "Couldn’t change that. Check your connection and try again.",
+  "@manageNudgesFailed": {
+    "description": "nudges-1 Part C. Group settings. The problem toast when the Nudges switch didn't save; the switch has gone back. No board words it."
+  },
+  "autoNudgesTitle": "Automatic nudges",
+  "@autoNudgesTitle": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The row's title and the sheet's title."
+  },
+  "autoNudgesOff": "Off. {appName} can ask for you.",
+  "@autoNudgesOff": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeWho). The Automatic nudges row's line while nothing is switched on.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesOn": "On. {what}, {pace} at most.",
+  "@autoNudgesOn": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The Automatic nudges row's line once something is on: what Rounds asks about (autoNudgesWhat) and its pace (autoNudgesPaceWords).",
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "Answers and payments"
+      },
+      "pace": {
+        "type": "String",
+        "example": "every 2 days"
+      }
+    }
+  },
+  "autoNudgesWhat": "{asks, select, a{Answers} p{Payments} b{The bring list} ap{Answers and payments} ab{Answers and the bring list} pb{Payments and the bring list} other{Answers, payments and the bring list}}",
+  "@autoNudgesWhat": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). What is switched on, for autoNudgesOn: a answers, p payments, b the bring list, in that order.",
+    "placeholders": {
+      "asks": {
+        "type": "String",
+        "example": "ap"
+      }
+    }
+  },
+  "autoNudgesPaceWords": "{days, select, 1{once a day} 7{once a week} other{every 2 days}}",
+  "@autoNudgesPaceWords": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The pace in the row's line, for autoNudgesOn, by its days: 1, 2 or 7.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "2"
+      }
+    }
+  },
+  "autoNudgesLoadFailed": "Couldn’t load this. Tap to try again.",
+  "@autoNudgesLoadFailed": {
+    "description": "nudges-1 Part C. Who hasn't. The Automatic nudges row's line when its choices couldn't be read. No board words it."
+  },
+  "autoNudgesSheetNote": "{appName} asks for you, for {title} only.",
+  "@autoNudgesSheetNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under its title.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "autoNudgesAsksLabel": "What {appName} asks about",
+  "@autoNudgesAsksLabel": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader calls the three switches together.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesAnswers": "Answers",
+  "@autoNudgesAnswers": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first switch."
+  },
+  "autoNudgesAnswersNote": "People who haven’t said if they’re coming",
+  "@autoNudgesAnswersNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Answers."
+  },
+  "autoNudgesPayments": "Payments",
+  "@autoNudgesPayments": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second switch."
+  },
+  "autoNudgesPaymentsNote": "People who still owe for this event",
+  "@autoNudgesPaymentsNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Payments."
+  },
+  "autoNudgesBring": "The bring list",
+  "@autoNudgesBring": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third switch."
+  },
+  "autoNudgesBringNote": "While things still need someone",
+  "@autoNudgesBringNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under The bring list."
+  },
+  "autoNudgesPaceHeading": "How often at most",
+  "@autoNudgesPaceHeading": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The heading over the three paces."
+  },
+  "autoNudgesDaily": "Once a day",
+  "@autoNudgesDaily": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first pace."
+  },
+  "autoNudgesDailyNote": "The most {appName} will ask",
+  "@autoNudgesDailyNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a day.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesEveryTwoDays": "Every 2 days",
+  "@autoNudgesEveryTwoDays": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second pace, picked at first."
+  },
+  "autoNudgesEveryTwoDaysNote": "A gentler pace",
+  "@autoNudgesEveryTwoDaysNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Every 2 days."
+  },
+  "autoNudgesWeekly": "Once a week",
+  "@autoNudgesWeekly": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third pace."
+  },
+  "autoNudgesWeeklyNote": "For plans that are far off",
+  "@autoNudgesWeeklyNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a week."
+  },
+  "autoNudgesPicked": "Picked",
+  "@autoNudgesPicked": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader hears for the tick on the pace picked."
+  },
+  "autoNudgesLimits": "Three asks at most for each thing. Answers and the bring list stop when the event starts.",
+  "@autoNudgesLimits": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The last line."
+  },
+  "autoNudgesFailed": "Couldn’t change automatic nudges. Check your connection and try again.",
+  "@autoNudgesFailed": {
+    "description": "nudges-1 Part C. Automatic nudges sheet. The problem toast when a change didn't save; the choices have gone back. No board words it."
+  },
   "yourGroupsTitle": "Your groups",
   "@yourGroupsTitle": {
     "description": "Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it."

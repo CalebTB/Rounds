@@ -1101,6 +1101,12 @@
       "dark": "DarkV2CostSplit",
       "sprint": "money-1",
       "shipped": null
+    },
+    {
+      "board": "V2NudgeDown",
+      "dark": "DarkV2NudgeDown",
+      "sprint": "nudges-1",
+      "shipped": null
     }
   ]
 }

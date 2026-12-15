@@ -28,8 +28,15 @@ class FakeGroupsRepository implements GroupsRepository {
   /// Each `setMuted`, in order.
   final mutes = <({String groupId, bool muted})>[];
 
+  /// The groups with nudges turned down, by person, then group.
+  final nudgesOff = <String, Set<String>>{};
+
+  /// Each `setNudgesOff`, in order.
+  final nudgesOffSent = <({String groupId, bool off})>[];
+
   Object? failure;
   Object? muteFailure;
+  Object? nudgesOffFailure;
   Completer<void>? hold;
   int reads = 0;
 
@@ -55,6 +62,17 @@ class FakeGroupsRepository implements GroupsRepository {
     muted ? mine.add(groupId) : mine.remove(groupId);
   }
 
+  @override
+  Future<void> setNudgesOff(String groupId, bool off) async {
+    nudgesOffSent.add((groupId: groupId, off: off));
+    await hold?.future;
+    final refused = nudgesOffFailure;
+    if (refused != null) throw refused;
+    final me = caller()!;
+    final mine = nudgesOff[me] ??= {};
+    off ? mine.add(groupId) : mine.remove(groupId);
+  }
+
   GroupSummary _row(String me, String groupId) {
     final owner = crew.ownerOf(groupId);
     final row = GroupSummary(
@@ -63,6 +81,7 @@ class FakeGroupsRepository implements GroupsRepository {
       photoPath: crew.photoOf(groupId),
       role: owner == me ? CrewRole.owner : CrewRole.member,
       muted: muted[me]?.contains(groupId) ?? false,
+      nudgesOff: nudgesOff[me]?.contains(groupId) ?? false,
       joinedAt: crew.joinedAtOf(groupId, me),
       memberCount: crew.membersOf(groupId).length,
       ownerName: crew.people[owner]?.firstName ?? '',

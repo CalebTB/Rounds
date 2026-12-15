@@ -5755,6 +5755,120 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn’t change that. Check your connection and try again.';
 
   @override
+  String get manageNudgesTitle => 'Nudges';
+
+  @override
+  String get manageNudgesDetail =>
+      'Asks to answer, pay or bring something. Event reminders still come.';
+
+  @override
+  String get manageNudgesFailed =>
+      'Couldn’t change that. Check your connection and try again.';
+
+  @override
+  String get autoNudgesTitle => 'Automatic nudges';
+
+  @override
+  String autoNudgesOff(String appName) {
+    return 'Off. $appName can ask for you.';
+  }
+
+  @override
+  String autoNudgesOn(String what, String pace) {
+    return 'On. $what, $pace at most.';
+  }
+
+  @override
+  String autoNudgesWhat(String asks) {
+    String _temp0 = intl.Intl.selectLogic(asks, {
+      'a': 'Answers',
+      'p': 'Payments',
+      'b': 'The bring list',
+      'ap': 'Answers and payments',
+      'ab': 'Answers and the bring list',
+      'pb': 'Payments and the bring list',
+      'other': 'Answers, payments and the bring list',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String autoNudgesPaceWords(String days) {
+    String _temp0 = intl.Intl.selectLogic(days, {
+      '1': 'once a day',
+      '7': 'once a week',
+      'other': 'every 2 days',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get autoNudgesLoadFailed => 'Couldn’t load this. Tap to try again.';
+
+  @override
+  String autoNudgesSheetNote(String appName, String title) {
+    return '$appName asks for you, for $title only.';
+  }
+
+  @override
+  String autoNudgesAsksLabel(String appName) {
+    return 'What $appName asks about';
+  }
+
+  @override
+  String get autoNudgesAnswers => 'Answers';
+
+  @override
+  String get autoNudgesAnswersNote =>
+      'People who haven’t said if they’re coming';
+
+  @override
+  String get autoNudgesPayments => 'Payments';
+
+  @override
+  String get autoNudgesPaymentsNote => 'People who still owe for this event';
+
+  @override
+  String get autoNudgesBring => 'The bring list';
+
+  @override
+  String get autoNudgesBringNote => 'While things still need someone';
+
+  @override
+  String get autoNudgesPaceHeading => 'How often at most';
+
+  @override
+  String get autoNudgesDaily => 'Once a day';
+
+  @override
+  String autoNudgesDailyNote(String appName) {
+    return 'The most $appName will ask';
+  }
+
+  @override
+  String get autoNudgesEveryTwoDays => 'Every 2 days';
+
+  @override
+  String get autoNudgesEveryTwoDaysNote => 'A gentler pace';
+
+  @override
+  String get autoNudgesWeekly => 'Once a week';
+
+  @override
+  String get autoNudgesWeeklyNote => 'For plans that are far off';
+
+  @override
+  String get autoNudgesPicked => 'Picked';
+
+  @override
+  String get autoNudgesLimits =>
+      'Three asks at most for each thing. Answers and the bring list stop when the event starts.';
+
+  @override
+  String get autoNudgesFailed =>
+      'Couldn’t change automatic nudges. Check your connection and try again.';
+
+  @override
   String get yourGroupsTitle => 'Your groups';
 
   @override

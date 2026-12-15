@@ -38,11 +38,12 @@ void main() {
       await openManage(tester);
 
       final titles = manageRowTitles(tester);
-      expect(titles.take(4), [
+      expect(titles.take(5), [
         strings.manageGroupName,
         strings.manageGroupPhoto,
         strings.manageTransfer,
         strings.manageMuteTitle,
+        strings.manageNudgesTitle,
       ]);
       expect(
         find.descendant(
@@ -75,7 +76,7 @@ void main() {
         onManage(find.text(strings.crewMembersHeading.toUpperCase())),
         findsOneWidget,
       );
-      final titles = manageRowTitles(tester).skip(4).toList();
+      final titles = manageRowTitles(tester).skip(5).toList();
       expect(titles, [
         strings.crewYou,
         'Alex',
@@ -159,6 +160,7 @@ void main() {
         strings.manageGroupName,
         strings.manageOwnerHeading,
         strings.manageMuteTitle,
+        strings.manageNudgesTitle,
       ]);
       expect(
         tester.widget<AppListRow>(manageRow(strings.manageGroupName)).onTap,

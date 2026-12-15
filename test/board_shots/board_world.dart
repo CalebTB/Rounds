@@ -234,6 +234,7 @@ class BoardWorld {
           name: row.name,
           role: row.role,
           muted: row.muted,
+          nudgesOff: row.nudgesOff,
           joinedAt: row.joinedAt,
           memberCount: row.memberCount,
           ownerName: row.ownerName,
