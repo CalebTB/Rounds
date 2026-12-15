@@ -240,7 +240,8 @@
   "start_chat_poll",
   "vote_in_chat_poll",
   "close_chat_poll",
-  "chat_polls_take_line"
+  "chat_polls_take_line",
+  "chat_card_events"
  ],
  "notification_kinds": [
   "event_new",
