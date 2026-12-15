@@ -13,6 +13,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../event/event_tab.dart';
 import '../events/events_providers.dart';
+import 'auto/auto_nudges_row.dart';
 import 'nudge_all_controller.dart';
 import 'waiting_failure.dart';
 import 'waiting_providers.dart';
@@ -88,6 +89,11 @@ class WhoHasntScreen extends ConsumerWidget {
             onNudgeAll: online
                 ? () => unawaited(_nudgeAll(context, ref))
                 : null,
+            // Part C's row, once the event's title, which its sheet names,
+            // is read.
+            autoRow: title == null
+                ? null
+                : AutoNudgesRow(eventId: eventId, eventTitle: title),
           );
         },
         loading: (context) => Padding(

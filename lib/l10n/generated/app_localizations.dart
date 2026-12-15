@@ -8290,6 +8290,168 @@ abstract class AppLocalizations {
   /// **'Couldn’t change that. Check your connection and try again.'**
   String get manageMuteFailed;
 
+  /// nudges-1 Part C. Group settings (V2NudgeDown). The switch row under Mute this group; on means nudges come.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudges'**
+  String get manageNudgesTitle;
+
+  /// nudges-1 Part C. Group settings (V2NudgeDown). Under Nudges.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks to answer, pay or bring something. Event reminders still come.'**
+  String get manageNudgesDetail;
+
+  /// nudges-1 Part C. Group settings. The problem toast when the Nudges switch didn't save; the switch has gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change that. Check your connection and try again.'**
+  String get manageNudgesFailed;
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The row's title and the sheet's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic nudges'**
+  String get autoNudgesTitle;
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeWho). The Automatic nudges row's line while nothing is switched on.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. {appName} can ask for you.'**
+  String autoNudgesOff(String appName);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The Automatic nudges row's line once something is on: what Rounds asks about (autoNudgesWhat) and its pace (autoNudgesPaceWords).
+  ///
+  /// In en, this message translates to:
+  /// **'On. {what}, {pace} at most.'**
+  String autoNudgesOn(String what, String pace);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). What is switched on, for autoNudgesOn: a answers, p payments, b the bring list, in that order.
+  ///
+  /// In en, this message translates to:
+  /// **'{asks, select, a{Answers} p{Payments} b{The bring list} ap{Answers and payments} ab{Answers and the bring list} pb{Payments and the bring list} other{Answers, payments and the bring list}}'**
+  String autoNudgesWhat(String asks);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The pace in the row's line, for autoNudgesOn, by its days: 1, 2 or 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, select, 1{once a day} 7{once a week} other{every 2 days}}'**
+  String autoNudgesPaceWords(String days);
+
+  /// nudges-1 Part C. Who hasn't. The Automatic nudges row's line when its choices couldn't be read. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this. Tap to try again.'**
+  String get autoNudgesLoadFailed;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under its title.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} asks for you, for {title} only.'**
+  String autoNudgesSheetNote(String appName, String title);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader calls the three switches together.
+  ///
+  /// In en, this message translates to:
+  /// **'What {appName} asks about'**
+  String autoNudgesAsksLabel(String appName);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get autoNudgesAnswers;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Answers.
+  ///
+  /// In en, this message translates to:
+  /// **'People who haven’t said if they’re coming'**
+  String get autoNudgesAnswersNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get autoNudgesPayments;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Payments.
+  ///
+  /// In en, this message translates to:
+  /// **'People who still owe for this event'**
+  String get autoNudgesPaymentsNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third switch.
+  ///
+  /// In en, this message translates to:
+  /// **'The bring list'**
+  String get autoNudgesBring;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under The bring list.
+  ///
+  /// In en, this message translates to:
+  /// **'While things still need someone'**
+  String get autoNudgesBringNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The heading over the three paces.
+  ///
+  /// In en, this message translates to:
+  /// **'How often at most'**
+  String get autoNudgesPaceHeading;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day'**
+  String get autoNudgesDaily;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a day.
+  ///
+  /// In en, this message translates to:
+  /// **'The most {appName} will ask'**
+  String autoNudgesDailyNote(String appName);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second pace, picked at first.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 days'**
+  String get autoNudgesEveryTwoDays;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Every 2 days.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentler pace'**
+  String get autoNudgesEveryTwoDaysNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week'**
+  String get autoNudgesWeekly;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a week.
+  ///
+  /// In en, this message translates to:
+  /// **'For plans that are far off'**
+  String get autoNudgesWeeklyNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader hears for the tick on the pace picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get autoNudgesPicked;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The last line.
+  ///
+  /// In en, this message translates to:
+  /// **'Three asks at most for each thing. Answers and the bring list stop when the event starts.'**
+  String get autoNudgesLimits;
+
+  /// nudges-1 Part C. Automatic nudges sheet. The problem toast when a change didn't save; the choices have gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change automatic nudges. Check your connection and try again.'**
+  String get autoNudgesFailed;
+
   /// Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it.
   ///
   /// In en, this message translates to:

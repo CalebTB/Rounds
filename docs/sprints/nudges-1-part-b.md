@@ -11,7 +11,7 @@ Builds lines 1, 2 and 3.
 - **The way in** (`V2NudgeEvent`): in Who's coming, a "Waiting on 4" pill beside the faces, only for the event's host, only on an event that isn't cancelled, and only while someone is waiting. It opens Who hasn't inside the tab (Motion 10, as every pushed page). A new count crossfades over the last (Motion 13 tile 6). `lib/features/waiting/waiting_button.dart`, placed by `lib/features/event/whos_coming_card.dart`.
 - **Who hasn't** (`V2NudgeWho`): "Still waiting on", "4 people. One push each, even for someone on two lists.", then No answer yet, Haven't paid and Bringing nothing yet, each with its count, as two-per-row tiles: a face, the name, and "Asked 5 days ago", the amount owed or "Nothing claimed". A list with nobody on it is left out; with nobody at all it says so and has no button. `who_hasnt_screen.dart` (state) and `who_hasnt_page.dart` (layout), with `waiting_tile.dart` and `waiting_words.dart`.
 - **Nudge all** (`V2NudgeSent`, Motion 32): "Nudge all 4" calls `nudge_all` once. The button gives way to a disabled "Nudged today" with "4 people got one push each. You can nudge again tomorrow.", and each tile's mint tick pops in, one after another (`nudge_all_bar.dart`, `nudged_tick.dart`). With Reduce Motion they all crossfade. Reopened inside the 24 hours it reads Nudged today straight away. A second Nudge all inside 24 hours (pressed on another phone) says so and shows Nudged today; one that can't be sent says so with Retry; offline the button can't be pressed.
-- **The slot for Part C:** `WhoHasntPage.autoRow`, under the lists with `space-5` above, before the pinned Nudge all.
+- **The slot for Part C:** `WhoHasntPage.autoRow`, under the lists with `space-5` above, before the pinned Nudge all. After Part C's branch merged in, `WhoHasntScreen` fills it with `AutoNudgesRow` once the event's title is read, and the `V2NudgeAuto` shot (the sheet opened from that row, answers and payments on, every 2 days) and its goldens were added in `nudges_1_who_shots.dart`.
 - **The bell and the push tap:** `event_nudge` is a `PushKind`; tapping one, or its bell row, opens the event page in Home. Its bell row reads as today's nudge to reply when it only asks to answer, "Jordan nudged you about Friendsgiving, Sat, Nov 28." otherwise, and "A reminder about Friendsgiving, Sat, Nov 28." with the bell when Rounds sent it. Asking to answer, it asks your RSVP like `rsvp_nudge`.
 - **Repository:** `WaitingRepository` with `SupabaseWaitingRepository` (`event_waiting`, `nudge_all`), errors read by SQLSTATE alone (`waiting_failure.dart`).
 
@@ -44,7 +44,6 @@ None new in `docs/names.json` (Part A added `event_waiting`, `nudge_all` and `ev
 ## For the other parts
 
 - **Outside `lib/features/waiting/`**, this part touched: `app_routes.dart` and `app_tabs.dart` (the route), `push_kind.dart` and `push_target.dart` (the push tap), `lib/features/inbox/` (the bell row: `inbox_item.dart`, `inbox_row_reader.dart`, `inbox_words.dart`, `inbox_picture.dart`), `lib/core/theme/theme.dart` (exports `nudge_amounts.dart`), and in tests `app_harness.dart` (a `waiting` fake, nobody waiting by default) and `event_board.dart` (`FriendsgivingBoard.waiting` and `.online`).
-- **Part C** fills `WhoHasntPage.autoRow` with its row.
 - **Chat piece 6** can reuse `WaitingButton` with `waitingCount(ref, eventId)`, and `nudgeAllProvider` / `NudgeAllBar` for Nudge all.
 
 ## Known bugs and rough edges
@@ -75,4 +74,6 @@ Run on this branch on Dec 15, 2026:
 - `flutter analyze`: no issues.
 - `flutter test test/features/waiting test/features/inbox/inbox_event_nudge_test.dart`: 30 passed.
 - `flutter test test/features/inbox test/core/pushes test/features/event`: 667 passed.
-- `flutter test test/board_shots/board_shots_test.dart`: see below; the six new goldens (`V2NudgeEvent`, `V2NudgeWho`, `V2NudgeSent` and their dark twins) were made with `--update-goldens` on those shots only.
+- `flutter test test/board_shots/board_shots_test.dart`: 334 passed before Part C merged, every existing golden unchanged. The new goldens (`V2NudgeEvent`, `V2NudgeWho`, `V2NudgeSent`, and after the merge `V2NudgeAuto`, with their dark twins) were made with `--update-goldens --name V2Nudge` only; `V2NudgeWho` and `V2NudgeSent` were made again after the merge, with the Automatic nudges row in place.
+- After the merge with Part C: `flutter test test/features/waiting test/features/manage test/features/your_groups test/features/groups test/features/inbox/inbox_event_nudge_test.dart`, 230 passed; the board-shot suite, 338 passed.
+- Flutter 3.50.3, as CI.

@@ -16,6 +16,7 @@ class GroupSummary {
     required this.memberCount,
     required this.ownerName,
     required this.waitingCount,
+    this.nudgesOff = false,
     this.photoPath,
     this.nextEventId,
     this.nextEventTitle,
@@ -34,6 +35,10 @@ class GroupSummary {
 
   /// Whether they have muted its pushes. The bell still gets them.
   final bool muted;
+
+  /// Whether they have turned nudges down for it: no asks to answer, pay
+  /// or bring something from it (nudges-1). Event reminders still come.
+  final bool nudgesOff;
 
   /// When they joined it. The list is oldest joined first.
   final DateTime joinedAt;
@@ -58,12 +63,17 @@ class GroupSummary {
 
   bool get isOwner => role == CrewRole.owner;
 
-  GroupSummary withMuted(bool value) => GroupSummary(
+  GroupSummary withMuted(bool value) => _with(muted: value);
+
+  GroupSummary withNudgesOff(bool value) => _with(nudgesOff: value);
+
+  GroupSummary _with({bool? muted, bool? nudgesOff}) => GroupSummary(
     groupId: groupId,
     name: name,
     photoPath: photoPath,
     role: role,
-    muted: value,
+    muted: muted ?? this.muted,
+    nudgesOff: nudgesOff ?? this.nudgesOff,
     joinedAt: joinedAt,
     memberCount: memberCount,
     ownerName: ownerName,
@@ -82,6 +92,7 @@ class GroupSummary {
       other.photoPath == photoPath &&
       other.role == role &&
       other.muted == muted &&
+      other.nudgesOff == nudgesOff &&
       other.joinedAt == joinedAt &&
       other.memberCount == memberCount &&
       other.ownerName == ownerName &&
@@ -98,6 +109,7 @@ class GroupSummary {
     photoPath,
     role,
     muted,
+    nudgesOff,
     joinedAt,
     memberCount,
     ownerName,

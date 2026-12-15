@@ -13,6 +13,7 @@ import 'package:rounds/features/events/rsvp_response.dart';
 import '../features/bring/bring_screen_kit.dart' show HeldBringRepository;
 import '../features/event/event_test_kit.dart';
 import '../support/app_harness.dart';
+import '../support/fake_auto_nudges_repository.dart';
 import '../support/fake_online_status.dart';
 import '../support/fake_waiting_repository.dart';
 
@@ -104,6 +105,10 @@ class FriendsgivingBoard {
   /// Who hasn't: nobody waiting until a test puts its lists (nudges-1).
   late final waiting = FakeWaitingRepository(now: world.clock.now);
 
+  /// Automatic nudges: off on every event until a test puts some
+  /// (nudges-1).
+  final autoNudges = FakeAutoNudgesRepository();
+
   /// Whether the phone is online: it is, until a test says not.
   final online = FakeOnlineStatus();
 
@@ -120,6 +125,7 @@ class FriendsgivingBoard {
     money: world.money,
     limits: world.limits,
     waiting: waiting,
+    autoNudges: autoNudges,
     online: online,
     clock: world.clock,
     timeZone: zone,
