@@ -12,6 +12,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
+import '../events/event_card_opener.dart';
 import '../events/events_failure.dart';
 import '../events/rsvp_response.dart';
 import 'chat_card_event.dart';
@@ -75,9 +76,9 @@ class LiveCard extends ConsumerWidget {
   final String? openIn;
 
   /// The group whose crew chat shows the card, or null in an event's chat.
-  /// From a crew chat, Open goes to the event in the Crew tab, and the
-  /// event page's back names the crew chat and goes back to it
-  /// (`AppRoutes.eventFromCrewChat`; Caleb, Dec 15).
+  /// From a crew chat, Open grows the card into its event's page over the
+  /// chat, with no tab bar, and Back shrinks it into the card again
+  /// (`EventCardOpener.overCrewChat`, Motion 14; Caleb, Dec 15).
   final String? crewChatGroupId;
 
   /// True when the event's host made it, as from a headcount, whose card
@@ -118,7 +119,18 @@ class LiveCard extends ConsumerWidget {
         ? _name(words, card.hostId, null)
         : _name(words, makerId, makerName);
     final wasPoll = kind == LiveCardKind.poll;
-    void open() => _open(context);
+    final groupId = crewChatGroupId;
+
+    /// The card with its Open: on a crew chat it grows into its event's
+    /// page over the chat (`EventCardOpener.overCrewChat`).
+    Widget opening(Widget Function(VoidCallback open) build) => groupId == null
+        ? build(() => _open(context))
+        : EventCardOpener.overCrewChat(
+            groupId: groupId,
+            eventId: eventId,
+            radius: AppRadii.radiusLg,
+            card: (context, open) => build(open),
+          );
     switch (card.state) {
       case ChatCardState.cancelled:
         final pollGone = wasPoll && card.start == null;
@@ -135,41 +147,46 @@ class LiveCard extends ConsumerWidget {
       case ChatCardState.polling:
         return (
           'poll',
-          PollLiveCard(
-            card: card,
-            maker: words.chatCardStartedDatePoll(name),
-            time: time,
-            zone: zone,
-            today: today,
-            hostName: card.hostId == viewerId
-                ? null
-                : _name(words, card.hostId, null),
-            onVote: (optionId, available) =>
-                unawaited(_vote(context, ref, optionId, available)),
-            onOpen: open,
+          opening(
+            (open) => PollLiveCard(
+              card: card,
+              maker: words.chatCardStartedDatePoll(name),
+              time: time,
+              zone: zone,
+              today: today,
+              hostName: card.hostId == viewerId
+                  ? null
+                  : _name(words, card.hostId, null),
+              onVote: (optionId, available) =>
+                  unawaited(_vote(context, ref, optionId, available)),
+              onOpen: open,
+            ),
           ),
         );
       case ChatCardState.open:
         return (
           'event',
-          EventLiveCard(
-            card: card,
-            // A date poll that became its event still says who started it.
-            maker: wasPoll
-                ? words.chatCardStartedDatePoll(name)
-                : words.chatCardMadeEvent(name),
-            time: time,
-            zone: zone,
-            // A face shows the person's own initial, yours too.
-            faceOf: (id) => (
-              name: crew?.member(id)?.firstName ?? words.santaSomeoneWhoLeft,
-              color: AvatarColor.forPerson(id),
-              photo: null,
-              id: id,
+          opening(
+            (open) => EventLiveCard(
+              card: card,
+              // A date poll that became its event still says who started it.
+              maker: wasPoll
+                  ? words.chatCardStartedDatePoll(name)
+                  : words.chatCardMadeEvent(name),
+              time: time,
+              zone: zone,
+              // A face shows the person's own initial, yours too.
+              faceOf: (id) => (
+                name: crew?.member(id)?.firstName ?? words.santaSomeoneWhoLeft,
+                color: AvatarColor.forPerson(id),
+                photo: null,
+                id: id,
+              ),
+              onAnswer: (response) =>
+                  unawaited(_answer(context, ref, response)),
+              onOpen: open,
+              below: HostRow(event: card, viewerId: viewerId),
             ),
-            onAnswer: (response) => unawaited(_answer(context, ref, response)),
-            onOpen: open,
-            below: HostRow(event: card, viewerId: viewerId),
           ),
         );
     }
@@ -240,13 +257,8 @@ class LiveCard extends ConsumerWidget {
   };
 
   /// The event's page, in [openIn] or the tab the chat was opened from:
-  /// Crew, Events, or else Home (Motion 14). From a crew chat, in Crew,
-  /// with its back to that crew chat.
+  /// Crew, Events, or else Home (Motion 14).
   void _open(BuildContext context) {
-    if (crewChatGroupId case final groupId?) {
-      context.go(AppRoutes.eventFromCrewChat(groupId, eventId));
-      return;
-    }
     final path = GoRouter.of(
       context,
     ).routerDelegate.currentConfiguration.uri.path;

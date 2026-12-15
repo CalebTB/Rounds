@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
-import '../../core/navigation/app_routes.dart';
 import '../chat_cards/live_card.dart';
 import '../crew/crew_group.dart';
 
@@ -13,12 +12,12 @@ import '../crew/crew_group.dart';
 /// on it, the faces of those going and Open. A cancelled event dims
 /// (V2ChatCardGone).
 ///
-/// Open goes to the event inside the Crew tab
-/// (`AppRoutes.eventFromCrewChat`), where the event page and everything it
-/// opens live, with the tab bar: the crew chat covers the tab bar, so the
-/// page can't open over it as Motion 14 opens it in a tab (Caleb's
-/// simulator test, Dec 14). Its back names the crew chat and goes back to
-/// it (Caleb, Dec 15). An event the reader can't read shows nothing.
+/// Open opens the event as an event card on Home does, the card growing
+/// into its page (Motion 14), over the crew chat with no tab bar; what the
+/// page opens opens over the crew chat too, and Back, or a swipe in from
+/// the edge, shrinks the page into its card, in the crew chat as it was
+/// left (`EventCardOpener.overCrewChat`, Caleb, Dec 15). An event the
+/// reader can't read shows nothing.
 class HeadcountEventCard extends StatelessWidget {
   const HeadcountEventCard({
     super.key,
@@ -45,7 +44,6 @@ class HeadcountEventCard extends StatelessWidget {
     crew: crew,
     viewerId: viewerId,
     fallback: const SizedBox.shrink(),
-    openIn: AppRoutes.crew,
     crewChatGroupId: crew.id,
     hostMade: true,
   );

@@ -8,6 +8,7 @@ import '../../features/circles/circle_screen.dart';
 import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
 import '../../features/event/event_screen.dart';
+import '../../features/event/over_crew_chat.dart';
 import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
@@ -266,9 +267,11 @@ GoRoute _groupSettingsPage({
 );
 
 /// A cost's Expense screen (`AppRoutes.expenseOn`).
-GoRoute _expensePage() => GoRoute(
+GoRoute _expensePage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.expensePattern,
-  pageBuilder: (context, state) => pushPage(
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
     state,
     ExpenseScreen(
       expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
@@ -300,16 +303,14 @@ GoRoute _owedPage() => GoRoute(
 /// The event page, pushed inside Home or Events, keeping the tab bar
 /// ("event detail … keep[s] it"), its back reading that tab
 /// (`AppRoutes.eventOn`). One for each tab, since a route sits in one
-/// place. Opened from a crew chat's event card, its back goes to that crew
-/// chat instead (`AppRoutes.eventFromCrewChat`).
-GoRoute _eventPage() => GoRoute(
+/// place, and one [over] a crew chat ([_overCrewChat]).
+GoRoute _eventPage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.eventPattern,
-  pageBuilder: (context, state) => pushPage(
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
     state,
-    EventScreen(
-      eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
-      crewChatGroupId: state.uri.queryParameters[AppRoutes.crewChatQuery],
-    ),
+    EventScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
 );
 
@@ -317,9 +318,11 @@ GoRoute _eventPage() => GoRoute(
 /// page it opens from, keeping the tab bar (`AppRoutes.guestsOn`). A
 /// sibling of the event page, as the Secret Santa is, so an event page a
 /// card opened (Motion 14) stays under it.
-GoRoute _guestsPage() => GoRoute(
+GoRoute _guestsPage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.guestsPattern,
-  pageBuilder: (context, state) => pushPage(
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
     state,
     GuestsScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
@@ -341,9 +344,11 @@ GoRoute _waitingPage() => GoRoute(
 /// the event page it opens from, keeping the tab bar
 /// (`AppRoutes.answersOn`): a sibling of the event page, as the guest list
 /// is, so an event page a card opened (Motion 14) stays under it.
-GoRoute _answersPage() => GoRoute(
+GoRoute _answersPage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.answersPattern,
-  pageBuilder: (context, state) => pushPage(
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
     state,
     AnswersScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
@@ -358,16 +363,7 @@ GoRoute _answersPage() => GoRoute(
 /// same way, from the Crew tab's card or from a crew push or bell row
 /// over Home.
 List<RouteBase> _chatPage(GlobalKey<NavigatorState> root) => [
-  GoRoute(
-    path: AppRoutes.chatPattern,
-    parentNavigatorKey: root,
-    pageBuilder: (context, state) => pushPage(
-      state,
-      ChatScreen(
-        room: ChatRoom.event(state.pathParameters[AppRoutes.eventIdParameter]!),
-      ),
-    ),
-  ),
+  _eventChatPage(root),
   GoRoute(
     path: AppRoutes.crewChatPattern,
     parentNavigatorKey: root,
@@ -377,15 +373,65 @@ List<RouteBase> _chatPage(GlobalKey<NavigatorState> root) => [
         room: ChatRoom.group(state.pathParameters[AppRoutes.groupIdParameter]!),
       ),
     ),
+    routes: _overCrewChat(root),
   ),
 ];
+
+/// An event's chat (`AppRoutes.chatOn`), on the router's [root] navigator.
+GoRoute _eventChatPage(GlobalKey<NavigatorState> root) => GoRoute(
+  path: AppRoutes.chatPattern,
+  parentNavigatorKey: root,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    ChatScreen(
+      room: ChatRoom.event(state.pathParameters[AppRoutes.eventIdParameter]!),
+    ),
+  ),
+);
+
+/// The event page a crew chat's event card opens, and what that page
+/// opens, over the crew chat on the router's [root] navigator, with no tab
+/// bar, as the chat has none (`EventTab.overCrewChat`, Caleb, Dec 15): its
+/// guest list, poll answers, bring list, Secret Santa, a cost and its
+/// chat, under the crew chat's path, so Back from each comes back down to
+/// the crew chat as it was left. The card opens the event page itself by
+/// growing into it (Motion 14); this one is for the router.
+List<RouteBase> _overCrewChat(GlobalKey<NavigatorState> root) => [
+  _eventPage(root),
+  _guestsPage(root),
+  _answersPage(root),
+  _bringPage(root),
+  _santaPage(root),
+  _expensePage(root),
+  _eventChatPage(root),
+];
+
+/// [child] pushed (Motion 10) in its tab, or [over] a crew chat on the
+/// root navigator, where it brings its own page behind it and names the
+/// crew chat as where it sits (`overCrewChat`).
+Page<void> _pushOn(
+  GlobalKey<NavigatorState>? over,
+  GoRouterState state,
+  Widget child,
+) => pushPage(
+  state,
+  over == null
+      ? child
+      : overCrewChat(
+          tabRoot: AppRoutes.crewChatTabOf(state.matchedLocation),
+          groupId: state.pathParameters[AppRoutes.groupIdParameter]!,
+          child: child,
+        ),
+);
 
 /// An event's bring list, pushed inside Home or Events beside the event
 /// page it opens from, keeping the tab bar (`AppRoutes.bringOn`): a
 /// sibling of the event page, as the Secret Santa is.
-GoRoute _bringPage() => GoRoute(
+GoRoute _bringPage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.bringPattern,
-  pageBuilder: (context, state) => pushPage(
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
     state,
     BringScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
@@ -396,16 +442,20 @@ GoRoute _bringPage() => GoRoute(
 /// your wish list after the draw pushed over it. A sibling of the event
 /// page rather than under it, so an event page a card opened (Motion 14)
 /// stays under it instead of a second one.
-GoRoute _santaPage() => GoRoute(
+GoRoute _santaPage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.santaPattern,
-  pageBuilder: (context, state) => pushPage(
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
     state,
     SantaScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
   routes: [
     GoRoute(
       path: AppRoutes.santaWishSegment,
-      pageBuilder: (context, state) => pushPage(
+      parentNavigatorKey: over,
+      pageBuilder: (context, state) => _pushOn(
+        over,
         state,
         SantaWishScreen(
           eventId: state.pathParameters[AppRoutes.eventIdParameter]!,

@@ -7,7 +7,6 @@
 // can't see, keeps the grey line.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
-import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/chat/chat_line.dart';
@@ -112,16 +111,21 @@ void main() {
       );
     });
 
-    testWidgets('Open opens the event from the crew chat, its Back going '
-        'to the crew chat (Caleb, Dec 15)', (tester) async {
+    testWidgets('Open grows the card into the event over the crew chat, '
+        'with no tab bar, and Back returns to the chat (Caleb, Dec 15)', (
+      tester,
+    ) async {
       final world = cardWorld()..makeLakeDay();
       await world.openCrewChat(tester);
+      final chat = routerPath(tester);
 
       await tester.ensureVisible(inChat(find.text('Open')));
       await tester.pumpAndSettle();
       await tester.tap(inChat(find.text('Open')));
       await tester.pumpAndSettle();
       expect(find.byType(EventScreen), findsOneWidget);
+      expect(find.byType(AppTabBar), findsNothing);
+      expect(find.byType(ChatScreen, skipOffstage: false), findsOneWidget);
       final back = find.descendant(
         of: find.byType(EventScreen),
         matching: find.byType(TopBarBack),
@@ -133,11 +137,10 @@ void main() {
 
       await tester.tap(back);
       await tester.pumpAndSettle();
+      expect(find.byType(EventScreen), findsNothing);
       expect(find.byType(ChatScreen), findsOneWidget);
-      expect(
-        routerPath(tester),
-        AppRoutes.crewChatOn(AppRoutes.crew, world.groupId),
-      );
+      expect(routerPath(tester), chat);
+      expect(inChat(find.byType(EventLiveCard)), findsOneWidget);
     });
 
     testWidgets('a cancel dims the card, with nothing to tap (Done when 6)', (

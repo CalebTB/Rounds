@@ -2,6 +2,13 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Nudges piece 1 (each is in `docs/sprints/nudges-1.md` and its part notes):
+
+- **The defaults A1 to A16, B1 to B7 and C1 to C9** wait on Caleb. The ones a person sees: after a nudge, No answer yet reads "Asked today" (B2); the pay push names the cost as typed, "about Groceries" (A8); Waiting on shows on past events too (B4); the going counts move under the faces (B5); the automatic nudges sheet saves as you go, with no Done (C4); the Nudges switch sits in Group settings under Mute, not the retired Settings tab the board draws (C1). Keep them?
+- **The Nudges switch quiets every nudge kind from the group,** Secret Santa and date poll nudges included (A5), while its line says "Asks to answer, pay or bring something". Keep it broad, or narrow it to the event nudges?
+- **Members can read an event's automatic-nudge choices** (A4, the access audit's note): the four `events.auto_nudge_*` columns come with the event row. They say only how often the host asks. Fine, or hide them from everyone but the host?
+- **A balance nudge to someone with nudges off** still writes their bell row; only its push is held back (A5). Hold the row back too?
+
 From Money piece 1 (each is in `docs/sprints/money-1.md` and its part notes):
 
 - **The defaults A1 to A7, B1 to B11 and C1 to C10** wait on Caleb. The ones a person sees: an edit from a phone on 1.5 keeps an estimate set on a newer phone (A1); who came is who is Going when the host opens the offer (A4); a repeat's next event and an event made from a headcount start with no estimate (A5, A6); a one-off's offer shows on every group's Home (C2); the split's card folds away without the mint an approved request turns (C10). Keep them?
