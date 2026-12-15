@@ -240,7 +240,11 @@
   "start_chat_poll",
   "vote_in_chat_poll",
   "close_chat_poll",
-  "chat_polls_take_line"
+  "chat_polls_take_line",
+  "events_estimate_by_functions",
+  "close_split_offer_on_cost",
+  "my_split_offers",
+  "close_split_offer"
  ],
  "notification_kinds": [
   "event_new",

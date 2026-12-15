@@ -2,6 +2,13 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Money piece 1 (each is in `docs/sprints/money-1.md` and its part notes):
+
+- **The defaults A1 to A7, B1 to B11 and C1 to C10** wait on Caleb. The ones a person sees: an edit from a phone on 1.5 keeps an estimate set on a newer phone (A1); who came is who is Going when the host opens the offer (A4); a repeat's next event and an event made from a headcount start with no estimate (A5, A6); a one-off's offer shows on every group's Home (C2); the split's card folds away without the mint an approved request turns (C10). Keep them?
+- **One amount field or two** (B10): the cost per person sheet has its own copy of the cost form's amount field, since the plan kept `lib/features/expense_form/` out of Part B. Make it one field with an optional heading?
+- **Found on the simulator, Dec 14:** pull to refresh on Home doesn't read the split offers again; a cost split $15.01 and $15.00 reads "$15 each" on its line; Home's Up next card doesn't show the estimate. Change any of them?
+- **`split_offer_closed_at` is readable with the event** (A3, the access audit's low): a member can tell the host split or said Not this time, and when, but not who or how much. Fine, or move it to a host-only table in a later piece?
+
 From Chat piece 2 (each is in `docs/sprints/chat-2.md` and its part notes):
 
 - **The defaults A1 to E15:** each part note lists its decisions as defaults waiting on Caleb. The ones that change what a person sees: Make it an event shows under every open card, dimmed until someone is In (D1); the headcount folds away once it's an event, as the motion board has it, where `V2HeadcountDone` keeps it Closed (D2); the event's card is the Events tab's, without the board's faces row (D3); the Ask and New poll sheets close with an X, not Cancel (D10, E5); a choice shows four faces at most (E14). Keep them?

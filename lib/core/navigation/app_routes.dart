@@ -431,6 +431,36 @@ abstract final class AppRoutes {
   /// [editExpense]'s path, for the router.
   static const editExpensePattern = '/edit-expense/:$expenseIdParameter';
 
+  /// Split the cost (V2CostSplit, money-1): full screen, outside the tabs,
+  /// with no tab bar, rising as Add expense does (Motion 10). [eventId] is
+  /// the event whose cost is split; [amountCents] and [note], when given,
+  /// fill in the total and what it was for, as a chat message's Split it
+  /// will (Chat piece 4). Who came goes with the push as its `extra` (a
+  /// `List<CamePerson>`); without it, it is read from the host's offers.
+  static String split(String eventId, {int? amountCents, String? note}) {
+    final query = {
+      if (amountCents != null) amountQuery: '$amountCents',
+      noteQuery: ?note,
+    };
+    return Uri(
+      path: '$splitRoot/$eventId',
+      queryParameters: query.isEmpty ? null : query,
+    ).toString();
+  }
+
+  /// The start of [split]'s path.
+  static const splitRoot = '/split';
+
+  /// [split]'s path, for the router.
+  static const splitPattern = '$splitRoot/:$eventIdParameter';
+
+  /// The query name of the total, in whole cents, Split the cost opens
+  /// with.
+  static const amountQuery = 'amount';
+
+  /// The query name of what it was for, Split the cost opens with.
+  static const noteQuery = 'note';
+
   /// A cost's Expense screen (MvpExpense), pushed inside the tab it was
   /// opened from: [money] (Activity), or [home] or [events] (the event
   /// page's Costs card), keeping the tab bar. [back], when given, says
