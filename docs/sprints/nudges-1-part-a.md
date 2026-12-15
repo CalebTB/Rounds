@@ -71,11 +71,11 @@ All are defaults, waiting on Caleb.
 - **B** calls `event_waiting(event_id)` and `nudge_all(event_id)` (no `asks`). It leaves one empty slot on Who hasn't for C's Automatic nudges row (A16). The button shows when `people_count > 0`. After Nudge all, `nudge_all_back_at` says when it comes back; RD016's detail carries the same moment. `bring` needs adding to `nudge_kind.dart`. The push tap opens the event from `data.event_id`.
 - **Chat piece 6 (6B)** calls `nudge_all(event_id, array['answer'])` and reads `event_waiting(event_id)` for the answer list and `nudge_all_back_at`.
 - **C** runs beside B, with its row in a file of its own, and calls `set_auto_nudges(...)` with all five arguments, reading the current values from `event_waiting(...).auto`, and `set_group_nudges_off(group_id, off)` with `nudges_off` from `my_groups()`.
-- **After `money-1` merges**, before the pull request:
-  - give both migrations timestamps after `money-1`'s, if `money-1`'s is later;
-  - whichever migration is later rewrites the `app_config` table comment with both pieces' keys;
-  - merge `docs/names.json`, the spec rows and the definer list in `crew_access_test.sql` by hand (both pieces add lines);
-  - error codes don't clash: this piece adds none.
+- **`money-1` merged into `dev` (PR 96) on Dec 15, and `dev` was merged into this branch the same day:**
+  - no new timestamps needed: `money-1`'s migration (`20261215010000`) already comes before both of this piece's;
+  - `money-1` didn't rewrite the `app_config` table comment, so this piece's comment stays as written; it doesn't name `money-1`'s `split_offer_days` (a committed migration isn't edited for a comment);
+  - `docs/names.json`, the `events` spec row and the definer list in `crew_access_test.sql` were merged by hand, keeping both pieces' lines;
+  - error codes don't clash: neither piece adds one. The next free code is still RD071.
 - **PR 90** (held): its migrations take timestamps after this piece's (Decided 12). This piece adds no rate kind.
 
 ## Known bugs and rough edges
@@ -96,7 +96,7 @@ None for Part A on its own. The close writes them for the whole piece.
 
 ## Checks
 
-- `supabase test db` on the local stack: 91 files, 4,015 tests, all passed (after A15).
+- `supabase test db` on the local stack, after merging `dev` with `money-1`: 92 files, 4,073 tests, all passed.
 - `supabase db lint --fail-on error`: no errors. Security advisors: none.
 - `/rls-audit` (the `rls-auditor` subagent): nothing to fix; the two rough edges above are its notes.
 - send-push `deno test`: 134 passed. `deno check`: clean.

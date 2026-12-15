@@ -858,6 +858,12 @@ abstract class AppLocalizations {
   /// **'{name} paid {amount} · {each} each'**
   String costsPastPaidBy(String name, String amount, String each);
 
+  /// A past event's cost while the signed-in person still owes their share, in place of costsPastPaidBy (money-1; Caleb, Dec 14, 2026: "Sam paid $48 · you owe $12"). Tapping the card opens the pay sheet. {amount} and {owe} are written through MoneyWords.amount; {owe} is what they still owe on it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid {amount} · you owe {owe}'**
+  String costsPastYouOwe(String name, String amount, String owe);
+
   /// A past event's cost you paid, under what it was for: as "Sam paid $64 · $8 each" (MvpEventPast), said to you. Sprint 10.
   ///
   /// In en, this message translates to:
@@ -869,6 +875,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Someone'**
   String get costsSomeone;
+
+  /// Create and Edit event: the optional Cost per person row's label, under Repeats in the same group (V2CostCreate). It opens the Cost per person sheet. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per person'**
+  String get eventFormCostLabel;
+
+  /// Create and Edit event: the Cost per person row's value once the host set one (V2CostCreate: "About $15"). {amount} is written through MoneyWords.amount. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount}'**
+  String eventFormCostValue(String amount);
+
+  /// Create and Edit event: the Cost per person row's value while there is none, as Repeats reads "Never". No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get eventFormCostNone;
+
+  /// Cost per person sheet: the line under its title ("Cost per person", eventFormCostLabel). No board draws the sheet: it holds the amount field Add expense uses. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About what each person will pay. Everyone sees it before they answer.'**
+  String get eventCostSheetNote;
+
+  /// Cost per person sheet: the small heading over the amount, in place of Add expense's "You paid". money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person'**
+  String get eventCostSheetAmountLabel;
+
+  /// Cost per person sheet: its main button. It sets the amount typed, or takes the cost away when the amount is $0.00. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventCostSheetDone;
+
+  /// Cost per person sheet: the quiet button under Done once there is a cost per person. It takes it away. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get eventCostSheetRemove;
+
+  /// Event page: the host line once the host set a cost per person (V2CostEvent: "Hosted by Jordan · about $15 each"). {amount} is written through MoneyWords.amount. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosting} · about {amount} each'**
+  String eventHostLineWithCost(String hosting, String amount);
+
+  /// The event page's Costs card while the event has no cost yet but the host set a cost per person (V2CostEvent). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · {name}’s estimate'**
+  String costsEstimateLine(String amount, String name);
+
+  /// The event page's Costs card, as the host sees it, while the event has no cost yet but they set a cost per person. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · your estimate'**
+  String costsEstimateYours(String amount);
+
+  /// The event page's Costs card while the event has no cost but an estimate, and its host has left so their name can't be read. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · the host’s estimate'**
+  String costsEstimateNoHost(String amount);
+
+  /// The event page's Costs card: a cost you still owe a share of (V2CostPay: "Turkey and groceries $120 · you owe Jordan $15"). Tapping it opens the pay sheet. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · you owe {name} {share}'**
+  String costsYouOweLine(String note, String amount, String name, String share);
+
+  /// The event page's Costs card: a cost whose share of yours is marked paid. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · Paid'**
+  String costsPaidRow(String note, String amount);
+
+  /// The event page's Costs card as the person who paid the cost sees it: how many shares other than their own are still owed (V2NudgeEvent: "Groceries $96 · 2 haven’t paid"). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · {count, plural, =1{1 hasn’t paid} other{{count} haven’t paid}}'**
+  String costsUnpaidLine(String note, String amount, int count);
+
+  /// The event page's Costs card as the person who paid the cost sees it, once every other share is paid. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · everyone’s paid'**
+  String costsEveryonePaid(String note, String amount);
+
+  /// The event page's Costs card with several costs you owe shares of: the line over them, the total still owed on the event. Tapping it opens the pay sheet, which lists each. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount} in all'**
+  String costsYouOweTotal(String amount);
+
+  /// Pay sheet: its title when you owe one person on the event (V2CostPay: "You owe Jordan $15.00"). {amount} has its cents. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}'**
+  String eventPayTitle(String name, String amount);
+
+  /// Pay sheet: its title when you owe more than one person on the event; each has their own part under it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String eventPayTitleTotal(String amount);
+
+  /// Pay sheet: the line under its title, the event and what the cost was for (V2CostPay: "Friendsgiving · turkey and groceries"). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · {note}'**
+  String eventPaySubtitle(String event, String note);
+
+  /// Pay sheet with more than one person to pay: the heading of each one's part. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {amount}'**
+  String eventPayPersonHeading(String name, String amount);
+
+  /// Pay sheet: one cost in a part with more than one, what it was for and your share of it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} · {share}'**
+  String eventPayCostLine(String note, String share);
+
+  /// Pay sheet: what a screen reader calls the pay rows together. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to pay'**
+  String get eventPayWays;
+
+  /// Pay sheet: the Venmo row (V2CostPay). It opens Venmo with the amount filled in. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with Venmo'**
+  String get eventPayVenmo;
+
+  /// Pay sheet: the Cash App row (V2CostPay). It opens Cash App with the amount filled in. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with Cash App'**
+  String get eventPayCashApp;
+
+  /// Pay sheet: the Zelle row (V2CostPay). It copies the handle. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}’s Zelle'**
+  String eventPayZelle(String name);
+
+  /// Pay sheet: the line under Pay with Venmo and Pay with Cash App (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {payApp} with {amount} filled in'**
+  String eventPayOpensWith(String payApp, String amount);
+
+  /// Pay sheet: the line under the Zelle row (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Zelle has no pay link, so the handle is copied'**
+  String get eventPayZelleNote;
+
+  /// Pay sheet: Venmo's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'V'**
+  String get eventPayVenmoMark;
+
+  /// Pay sheet: Cash App's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'C'**
+  String get eventPayCashAppMark;
+
+  /// Pay sheet: Zelle's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Z'**
+  String get eventPayZelleMark;
 
   /// Notifications: the button on a balance nudge's row (MvpInbox: "Jordan nudged you about $18 for Cabin weekend." with Pay), and on a new cost's, while you still owe its payer. It opens Settle up with them, and is off while offline. Sprint 10.
   ///
@@ -9285,6 +9471,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This event was cancelled, so its chat takes no polls.'**
   String get chatPollCancelled;
+
+  /// Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {when}'**
+  String splitOfferWhen(String title, String when);
+
+  /// Home, the split offer card: when the event's day was, the day before today on this phone (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'last night'**
+  String get splitOfferLastNight;
+
+  /// Home, the split offer card: when the event's day was, today on this phone, as when its time zone is ahead of the phone's. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get splitOfferToday;
+
+  /// Home, the split offer card: when the event's day was, 2 or more days ago on this phone: the weekday, as Notifications words its days (Saturday). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String splitOfferWeekday(DateTime day);
+
+  /// Home, the split offer card: its title (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost?'**
+  String get splitOfferTitle;
+
+  /// Home, the split offer card: under the title. count is everyone who came, the host included (V2CostOffer: 8 people came.). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person came.} other{{count} people came.}} Add what you spent and it’s split evenly among them.'**
+  String splitOfferMessage(int count);
+
+  /// Home, the split offer card: the main button, which opens Split the cost (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it'**
+  String get splitOfferSplit;
+
+  /// Home, the split offer card: the second button, which takes the offer away for good (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get splitOfferNotThisTime;
+
+  /// Home: the problem toast, with Retry, when Not this time didn't reach the server; the card comes back. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the offer.'**
+  String get splitOfferCloseFailed;
+
+  /// Split the cost: the top bar's title (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost'**
+  String get splitTitle;
+
+  /// Split the cost: the label of the field for what the cost was for (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'What it was for'**
+  String get splitNoteLabel;
+
+  /// Split the cost: the label of the amount field (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get splitTotalLabel;
+
+  /// Split the cost: the heading over the people, shown in capitals, with everyone in (V2CostSplit: Who came · 8). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came · {count}'**
+  String splitWhoCame(int count);
+
+  /// Split the cost: the heading over the people, shown in capitals, once someone is left out (MotionSplit: Who came · 8, splitting among 7). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came · {count}, splitting among {among}'**
+  String splitWhoCameAmong(int count, int among);
+
+  /// Split the cost: what a screen reader calls the group of people's tiles. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came'**
+  String get splitPeopleLabel;
+
+  /// Split the cost: the host's own tile (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get splitYou;
+
+  /// Split the cost: under You, the host's share, born paid (V2CostSplit: Paid · $15.00). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {amount}'**
+  String splitPaid(String amount);
+
+  /// Split the cost: under someone tapped out of the split (MotionSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get splitLeftOut;
+
+  /// Split the cost: the line under the people (V2CostSplit). {appName} is the app config's name. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly among the people who came. Tap someone to leave them out. {appName} never moves the money.'**
+  String splitNote(String appName);
+
+  /// Split the cost: the main button (V2CostSplit: Split $120 among 8). count is everyone in, the host included. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split {amount} among {count}'**
+  String splitButton(String amount, int count);
+
+  /// Split the cost: the main button, grey, before there is a total. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split among {count}'**
+  String splitButtonNoAmount(int count);
+
+  /// Split the cost: the main button while the cost is being added. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Splitting'**
+  String get splitWorking;
+
+  /// Split the cost: the problem toast, with Retry, when the cost didn't get through. Everything typed stays. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t split the cost.'**
+  String get splitFailed;
+
+  /// Split the cost: the problem toast when the event was cancelled or can no longer be seen. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can’t take costs now.'**
+  String get splitEventClosed;
+
+  /// Split the cost: the error state's title when who came couldn't be read. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load who came'**
+  String get splitLoadFailedTitle;
+
+  /// Split the cost: the error state's message under its title. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get splitLoadFailedMessage;
 }
 
 class _AppLocalizationsDelegate

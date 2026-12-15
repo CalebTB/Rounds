@@ -16,6 +16,7 @@ import '../events/event_summary.dart';
 import '../events/going_members.dart';
 import '../events/no_plans_state.dart';
 import '../money/balance.dart';
+import '../split/split_offers_slot.dart';
 import 'coming_up.dart';
 import 'coming_up_section.dart';
 import 'home_balances.dart';
@@ -35,9 +36,11 @@ import 'up_next_card.dart';
 ///   is within 30 days (`birthdaysSoon`, Caleb, Dec 2). With
 ///   only polls there is no Up next, and Coming up holds them (Sprint 7,
 ///   decision 2). Then Balances, while anything is owed either way
-///   (`HomeBalances`, Sprint 10);
+///   (`HomeBalances`, Sprint 10). The host's split offers sit above
+///   Coming up (`SplitOffersSlot`, money-1);
 /// - and once every event is over, the Events tab's "No plans yet" with
-///   Start an event (Sprint 2, decision 9), centred under the title; with
+///   Start an event (Sprint 2, decision 9), centred under the title, the
+///   host's split offers above it; with
 ///   something still owed from a past event, Balances under it, and the
 ///   screen starts under the title instead.
 ///
@@ -107,6 +110,12 @@ class HomePlans extends ConsumerWidget {
                   ),
                 ),
               ),
+            SplitOffersSlot(
+              groupId: group.id,
+              padding: EdgeInsets.only(
+                top: soonest == null ? 0 : AppSpacing.space3,
+              ),
+            ),
             if (comingUp.isNotEmpty || birthday != null)
               RiseIn(
                 order: soonest == null ? 0 : 1,
@@ -136,6 +145,10 @@ class HomePlans extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              SplitOffersSlot(
+                groupId: group.id,
+                padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+              ),
               NoPlansState(
                 groupName: group.name,
                 onStart: () => openNewEvent(context),

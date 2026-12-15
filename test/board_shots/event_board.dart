@@ -17,6 +17,8 @@ import '../support/app_harness.dart';
 /// Friendsgiving as [me] sees it (Sam unless said), hosted by [host]
 /// (Jordan unless said), cancelled when [cancelled]. Its bring list is
 /// empty when [emptyBring]; its cranberry sauce claimed by [cranberryBy].
+/// With [costPerHeadCents], the host's estimate (money-1); without
+/// [groceries], no cost yet.
 class FriendsgivingBoard {
   FriendsgivingBoard({
     TestPerson? me,
@@ -24,6 +26,8 @@ class FriendsgivingBoard {
     bool cancelled = false,
     bool emptyBring = false,
     TestPerson? cranberryBy,
+    int? costPerHeadCents,
+    bool groceries = true,
   }) : world = EventWorld(me ?? sam) {
     final hostedBy = host ?? jordan;
     id = world.friendsgiving(
@@ -31,6 +35,7 @@ class FriendsgivingBoard {
       bringListOn: true,
       cancelled: cancelled,
       createdAt: noonInCentral.subtract(const Duration(days: 5)).toUtc(),
+      costPerHeadCents: costPerHeadCents,
     );
     world.answers(id, {
       jordan: RsvpResponse.going,
@@ -70,6 +75,7 @@ class FriendsgivingBoard {
         body: 'anyone doing green beans?',
         sentAt: morning.add(const Duration(minutes: 45)),
       );
+    if (!groceries) return;
     world.money.split(
       id: 'groceries',
       eventId: id,

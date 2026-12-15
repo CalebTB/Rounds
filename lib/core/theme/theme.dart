@@ -21,6 +21,7 @@ export 'hairlines.dart';
 export 'motion_amounts.dart';
 export 'one_off_amounts.dart';
 export 'selector_amounts.dart';
+export 'split_amounts.dart';
 export 'system_bars.dart';
 export 'timing.dart';
 // Generated from design/tokens.json.

@@ -30,6 +30,7 @@ import '../support/fake_groups_repository.dart';
 import '../support/fake_online_status.dart';
 import '../support/fake_saved_groups_store.dart';
 import '../support/fake_saved_plans_store.dart';
+import '../support/fake_split_repository.dart';
 import '../support/fake_time_zone.dart';
 
 final casey = testPeople[4];
@@ -109,6 +110,9 @@ class BoardWorld {
   final blocks = FakeBlocksRepository();
   final links = FakeLinkOpener();
   late final inbox = FakeInboxRepository(clock: clock);
+
+  /// Sam's split offers: none unless a shot puts one in (money-1).
+  final splits = FakeSplitRepository();
   String? climbers;
   final savedGroups = FakeSavedGroupsStore();
   final savedPlans = FakeSavedPlansStore();
@@ -340,6 +344,7 @@ class BoardWorld {
     blocks: blocks,
     links: links,
     inbox: inbox,
+    splits: splits,
     savedGroups: withGroups ? savedGroups : null,
     pushPermission: pushes == null ? null : FakePushPermission(state: pushes),
     settle: settle,

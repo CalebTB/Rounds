@@ -248,7 +248,11 @@
   "send_auto_nudges",
   "event_waiting_people",
   "nudges_off_for",
-  "event_nudge_data"
+  "event_nudge_data",
+  "events_estimate_by_functions",
+  "close_split_offer_on_cost",
+  "my_split_offers",
+  "close_split_offer"
  ],
  "notification_kinds": [
   "event_new",

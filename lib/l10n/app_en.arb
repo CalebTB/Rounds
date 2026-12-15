@@ -950,6 +950,24 @@
       }
     }
   },
+  "costsPastYouOwe": "{name} paid {amount} · you owe {owe}",
+  "@costsPastYouOwe": {
+    "description": "A past event's cost while the signed-in person still owes their share, in place of costsPastPaidBy (money-1; Caleb, Dec 14, 2026: \"Sam paid $48 · you owe $12\"). Tapping the card opens the pay sheet. {amount} and {owe} are written through MoneyWords.amount; {owe} is what they still owe on it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$48"
+      },
+      "owe": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
   "costsPastYouPaid": "You paid {amount} · {each} each",
   "@costsPastYouPaid": {
     "description": "A past event's cost you paid, under what it was for: as \"Sam paid $64 · $8 each\" (MvpEventPast), said to you. Sprint 10.",
@@ -967,6 +985,284 @@
   "costsSomeone": "Someone",
   "@costsSomeone": {
     "description": "A past event's cost whose payer has left the group, so their name can't be read: \"Someone paid $64 · $8 each\". Sprint 10."
+  },
+  "eventFormCostLabel": "Cost per person",
+  "@eventFormCostLabel": {
+    "description": "Create and Edit event: the optional Cost per person row's label, under Repeats in the same group (V2CostCreate). It opens the Cost per person sheet. money-1."
+  },
+  "eventFormCostValue": "About {amount}",
+  "@eventFormCostValue": {
+    "description": "Create and Edit event: the Cost per person row's value once the host set one (V2CostCreate: \"About $15\"). {amount} is written through MoneyWords.amount. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "eventFormCostNone": "None",
+  "@eventFormCostNone": {
+    "description": "Create and Edit event: the Cost per person row's value while there is none, as Repeats reads \"Never\". No board draws it. money-1."
+  },
+  "eventCostSheetNote": "About what each person will pay. Everyone sees it before they answer.",
+  "@eventCostSheetNote": {
+    "description": "Cost per person sheet: the line under its title (\"Cost per person\", eventFormCostLabel). No board draws the sheet: it holds the amount field Add expense uses. money-1."
+  },
+  "eventCostSheetAmountLabel": "Each person",
+  "@eventCostSheetAmountLabel": {
+    "description": "Cost per person sheet: the small heading over the amount, in place of Add expense's \"You paid\". money-1."
+  },
+  "eventCostSheetDone": "Done",
+  "@eventCostSheetDone": {
+    "description": "Cost per person sheet: its main button. It sets the amount typed, or takes the cost away when the amount is $0.00. money-1."
+  },
+  "eventCostSheetRemove": "Remove",
+  "@eventCostSheetRemove": {
+    "description": "Cost per person sheet: the quiet button under Done once there is a cost per person. It takes it away. money-1."
+  },
+  "eventHostLineWithCost": "{hosting} · about {amount} each",
+  "@eventHostLineWithCost": {
+    "description": "Event page: the host line once the host set a cost per person (V2CostEvent: \"Hosted by Jordan · about $15 each\"). {amount} is written through MoneyWords.amount. money-1.",
+    "placeholders": {
+      "hosting": {
+        "type": "String",
+        "example": "Hosted by Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsEstimateLine": "About {amount} each · {name}’s estimate",
+  "@costsEstimateLine": {
+    "description": "The event page's Costs card while the event has no cost yet but the host set a cost per person (V2CostEvent). money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "costsEstimateYours": "About {amount} each · your estimate",
+  "@costsEstimateYours": {
+    "description": "The event page's Costs card, as the host sees it, while the event has no cost yet but they set a cost per person. No board draws it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsEstimateNoHost": "About {amount} each · the host’s estimate",
+  "@costsEstimateNoHost": {
+    "description": "The event page's Costs card while the event has no cost but an estimate, and its host has left so their name can't be read. No board draws it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsYouOweLine": "{note} {amount} · you owe {name} {share}",
+  "@costsYouOweLine": {
+    "description": "The event page's Costs card: a cost you still owe a share of (V2CostPay: \"Turkey and groceries $120 · you owe Jordan $15\"). Tapping it opens the pay sheet. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Turkey and groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$120"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "share": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsPaidRow": "{note} {amount} · Paid",
+  "@costsPaidRow": {
+    "description": "The event page's Costs card: a cost whose share of yours is marked paid. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "costsUnpaidLine": "{note} {amount} · {count, plural, =1{1 hasn’t paid} other{{count} haven’t paid}}",
+  "@costsUnpaidLine": {
+    "description": "The event page's Costs card as the person who paid the cost sees it: how many shares other than their own are still owed (V2NudgeEvent: \"Groceries $96 · 2 haven’t paid\"). money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "costsEveryonePaid": "{note} {amount} · everyone’s paid",
+  "@costsEveryonePaid": {
+    "description": "The event page's Costs card as the person who paid the cost sees it, once every other share is paid. No board draws it. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "costsYouOweTotal": "You owe {amount} in all",
+  "@costsYouOweTotal": {
+    "description": "The event page's Costs card with several costs you owe shares of: the line over them, the total still owed on the event. Tapping it opens the pay sheet, which lists each. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$27"
+      }
+    }
+  },
+  "eventPayTitle": "You owe {name} {amount}",
+  "@eventPayTitle": {
+    "description": "Pay sheet: its title when you owe one person on the event (V2CostPay: \"You owe Jordan $15.00\"). {amount} has its cents. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayTitleTotal": "You owe {amount}",
+  "@eventPayTitleTotal": {
+    "description": "Pay sheet: its title when you owe more than one person on the event; each has their own part under it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$27.00"
+      }
+    }
+  },
+  "eventPaySubtitle": "{event} · {note}",
+  "@eventPaySubtitle": {
+    "description": "Pay sheet: the line under its title, the event and what the cost was for (V2CostPay: \"Friendsgiving · turkey and groceries\"). money-1.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "note": {
+        "type": "String",
+        "example": "Turkey and groceries"
+      }
+    }
+  },
+  "eventPayPersonHeading": "{name} · {amount}",
+  "@eventPayPersonHeading": {
+    "description": "Pay sheet with more than one person to pay: the heading of each one's part. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayCostLine": "{note} · {share}",
+  "@eventPayCostLine": {
+    "description": "Pay sheet: one cost in a part with more than one, what it was for and your share of it. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Turkey"
+      },
+      "share": {
+        "type": "String",
+        "example": "$10.00"
+      }
+    }
+  },
+  "eventPayWays": "Ways to pay",
+  "@eventPayWays": {
+    "description": "Pay sheet: what a screen reader calls the pay rows together. money-1."
+  },
+  "eventPayVenmo": "Pay with Venmo",
+  "@eventPayVenmo": {
+    "description": "Pay sheet: the Venmo row (V2CostPay). It opens Venmo with the amount filled in. money-1."
+  },
+  "eventPayCashApp": "Pay with Cash App",
+  "@eventPayCashApp": {
+    "description": "Pay sheet: the Cash App row (V2CostPay). It opens Cash App with the amount filled in. money-1."
+  },
+  "eventPayZelle": "Copy {name}’s Zelle",
+  "@eventPayZelle": {
+    "description": "Pay sheet: the Zelle row (V2CostPay). It copies the handle. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "eventPayOpensWith": "Opens {payApp} with {amount} filled in",
+  "@eventPayOpensWith": {
+    "description": "Pay sheet: the line under Pay with Venmo and Pay with Cash App (V2CostPay). money-1.",
+    "placeholders": {
+      "payApp": {
+        "type": "String",
+        "example": "Venmo"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayZelleNote": "Zelle has no pay link, so the handle is copied",
+  "@eventPayZelleNote": {
+    "description": "Pay sheet: the line under the Zelle row (V2CostPay). money-1."
+  },
+  "eventPayVenmoMark": "V",
+  "@eventPayVenmoMark": {
+    "description": "Pay sheet: Venmo's letter on its row's tile (V2CostPay). money-1."
+  },
+  "eventPayCashAppMark": "C",
+  "@eventPayCashAppMark": {
+    "description": "Pay sheet: Cash App's letter on its row's tile (V2CostPay). money-1."
+  },
+  "eventPayZelleMark": "Z",
+  "@eventPayZelleMark": {
+    "description": "Pay sheet: Zelle's letter on its row's tile (V2CostPay). money-1."
   },
   "inboxPay": "Pay",
   "@inboxPay": {
@@ -10212,5 +10508,169 @@
   "chatPollCancelled": "This event was cancelled, so its chat takes no polls.",
   "@chatPollCancelled": {
     "description": "New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E."
+  },
+  "splitOfferWhen": "{title} · {when}",
+  "@splitOfferWhen": {
+    "description": "Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "last night"
+      }
+    }
+  },
+  "splitOfferLastNight": "last night",
+  "@splitOfferLastNight": {
+    "description": "Home, the split offer card: when the event's day was, the day before today on this phone (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferToday": "today",
+  "@splitOfferToday": {
+    "description": "Home, the split offer card: when the event's day was, today on this phone, as when its time zone is ahead of the phone's. Money piece 1, Part C."
+  },
+  "splitOfferWeekday": "{day}",
+  "@splitOfferWeekday": {
+    "description": "Home, the split offer card: when the event's day was, 2 or more days ago on this phone: the weekday, as Notifications words its days (Saturday). Money piece 1, Part C.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Saturday"
+      }
+    }
+  },
+  "splitOfferTitle": "Split the cost?",
+  "@splitOfferTitle": {
+    "description": "Home, the split offer card: its title (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferMessage": "{count, plural, =1{1 person came.} other{{count} people came.}} Add what you spent and it’s split evenly among them.",
+  "@splitOfferMessage": {
+    "description": "Home, the split offer card: under the title. count is everyone who came, the host included (V2CostOffer: 8 people came.). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitOfferSplit": "Split it",
+  "@splitOfferSplit": {
+    "description": "Home, the split offer card: the main button, which opens Split the cost (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferNotThisTime": "Not this time",
+  "@splitOfferNotThisTime": {
+    "description": "Home, the split offer card: the second button, which takes the offer away for good (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferCloseFailed": "Couldn’t close the offer.",
+  "@splitOfferCloseFailed": {
+    "description": "Home: the problem toast, with Retry, when Not this time didn't reach the server; the card comes back. Money piece 1, Part C."
+  },
+  "splitTitle": "Split the cost",
+  "@splitTitle": {
+    "description": "Split the cost: the top bar's title (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitNoteLabel": "What it was for",
+  "@splitNoteLabel": {
+    "description": "Split the cost: the label of the field for what the cost was for (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitTotalLabel": "Total",
+  "@splitTotalLabel": {
+    "description": "Split the cost: the label of the amount field (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitWhoCame": "Who came · {count}",
+  "@splitWhoCame": {
+    "description": "Split the cost: the heading over the people, shown in capitals, with everyone in (V2CostSplit: Who came · 8). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitWhoCameAmong": "Who came · {count}, splitting among {among}",
+  "@splitWhoCameAmong": {
+    "description": "Split the cost: the heading over the people, shown in capitals, once someone is left out (MotionSplit: Who came · 8, splitting among 7). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "among": {
+        "type": "int"
+      }
+    }
+  },
+  "splitPeopleLabel": "Who came",
+  "@splitPeopleLabel": {
+    "description": "Split the cost: what a screen reader calls the group of people's tiles. Money piece 1, Part C."
+  },
+  "splitYou": "You",
+  "@splitYou": {
+    "description": "Split the cost: the host's own tile (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitPaid": "Paid · {amount}",
+  "@splitPaid": {
+    "description": "Split the cost: under You, the host's share, born paid (V2CostSplit: Paid · $15.00). Money piece 1, Part C.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "splitLeftOut": "Left out",
+  "@splitLeftOut": {
+    "description": "Split the cost: under someone tapped out of the split (MotionSplit). Money piece 1, Part C."
+  },
+  "splitNote": "Split evenly among the people who came. Tap someone to leave them out. {appName} never moves the money.",
+  "@splitNote": {
+    "description": "Split the cost: the line under the people (V2CostSplit). {appName} is the app config's name. Money piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "splitButton": "Split {amount} among {count}",
+  "@splitButton": {
+    "description": "Split the cost: the main button (V2CostSplit: Split $120 among 8). count is everyone in, the host included. Money piece 1, Part C.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$120"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitButtonNoAmount": "Split among {count}",
+  "@splitButtonNoAmount": {
+    "description": "Split the cost: the main button, grey, before there is a total. Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitWorking": "Splitting",
+  "@splitWorking": {
+    "description": "Split the cost: the main button while the cost is being added. Money piece 1, Part C."
+  },
+  "splitFailed": "Couldn’t split the cost.",
+  "@splitFailed": {
+    "description": "Split the cost: the problem toast, with Retry, when the cost didn't get through. Everything typed stays. Money piece 1, Part C."
+  },
+  "splitEventClosed": "This event can’t take costs now.",
+  "@splitEventClosed": {
+    "description": "Split the cost: the problem toast when the event was cancelled or can no longer be seen. Money piece 1, Part C."
+  },
+  "splitLoadFailedTitle": "Couldn’t load who came",
+  "@splitLoadFailedTitle": {
+    "description": "Split the cost: the error state's title when who came couldn't be read. Money piece 1, Part C."
+  },
+  "splitLoadFailedMessage": "Check your connection and try again.",
+  "@splitLoadFailedMessage": {
+    "description": "Split the cost: the error state's message under its title. Money piece 1, Part C."
   }
 }
