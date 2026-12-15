@@ -861,6 +861,12 @@ abstract class AppLocalizations {
   /// **'{name} paid {amount} · {each} each'**
   String costsPastPaidBy(String name, String amount, String each);
 
+  /// A past event's cost while the signed-in person still owes their share, in place of costsPastPaidBy (money-1; Caleb, Dec 14, 2026: "Sam paid $48 · you owe $12"). Tapping the card opens the pay sheet. {amount} and {owe} are written through MoneyWords.amount; {owe} is what they still owe on it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid {amount} · you owe {owe}'**
+  String costsPastYouOwe(String name, String amount, String owe);
+
   /// A past event's cost you paid, under what it was for: as "Sam paid $64 · $8 each" (MvpEventPast), said to you. Sprint 10.
   ///
   /// In en, this message translates to:

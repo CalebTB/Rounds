@@ -36,6 +36,7 @@ Defaults, waiting on Caleb, unless named.
 - **B9.** Inside a one-off, the Costs card still goes to its Money tab, and shows the estimate before any cost.
 - **B10.** The Cost per person sheet has its own copy of the cost form's amount field (`cost_amount_field.dart`): the same look, typing rules (`ExpenseAmount`), caret and limit, with the heading "Each person" in place of "You paid". The plan keeps `lib/features/expense_form/` out of this part, so the shared field didn't gain a heading. If Caleb prefers one field, the cost form's field takes an optional heading and the copy goes.
 - **B11.** The pay sheet's subtitle keeps what the cost was for as typed ("Turkey and groceries"); the board writes it lower-case.
+- **B12.** A past event's cost card says what you still owe: "Sam paid $48 · you owe $12" in place of "· $12 each" until your share is paid, then back to "$12 each" (Caleb, Dec 14, 2026, after the simulator run; string `costsPastYouOwe`). No golden draws a past cost the viewer owes, so no golden changed. Every unpaid share also stays in the Money tab until it's paid, whatever the event's age (`money_balances` has no date limit); only the split offer card has a time limit (3 days).
 
 ## Names added or changed
 

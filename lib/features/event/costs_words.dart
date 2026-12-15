@@ -60,16 +60,22 @@ extension CostsWords on AppLocalizations {
 
   /// Who paid a past event's cost and each share (MvpEventPast: "Sam paid
   /// $64 · $8 each"), "You paid …" for [personId]'s own, and "Someone
-  /// paid …" when [payerName] can't be read, the payer having left.
+  /// paid …" when [payerName] can't be read, the payer having left. While
+  /// [personId] still owes their share it says so instead: "Sam paid $48 ·
+  /// you owe $12" (money-1; Caleb, Dec 14, 2026).
   String costsPaidLine(
     Expense cost, {
     required String? personId,
     required String? payerName,
   }) {
     final whole = amount(cost.amountCents);
+    final payer = payerName ?? costsSomeone;
+    if (CostStanding.of(cost, personId) case YouOwe(:final cents)) {
+      return costsPastYouOwe(payer, whole, amount(cents));
+    }
     final each = amount(cost.eachCents);
     return cost.payerId == personId
         ? costsPastYouPaid(whole, each)
-        : costsPastPaidBy(payerName ?? costsSomeone, whole, each);
+        : costsPastPaidBy(payer, whole, each);
   }
 }

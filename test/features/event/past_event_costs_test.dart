@@ -144,7 +144,11 @@ void main() {
     await openEvent(tester, id);
 
     expect(inCosts(find.text('You paid \$56 · \$8 each')), findsOneWidget);
-    expect(inCosts(find.text('Someone paid \$56 · \$8 each')), findsOneWidget);
+    // Alex still owes the one who left an $8 share (money-1).
+    expect(
+      inCosts(find.text('Someone paid \$56 · you owe \$8')),
+      findsOneWidget,
+    );
     // Both costs add up.
     expect(inStats(find.text('\$112')), findsOneWidget);
   });

@@ -537,6 +537,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String costsPastYouOwe(String name, String amount, String owe) {
+    return '$name paid $amount · you owe $owe';
+  }
+
+  @override
   String costsPastYouPaid(String amount, String each) {
     return 'You paid $amount · $each each';
   }
