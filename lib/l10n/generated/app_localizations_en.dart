@@ -4503,6 +4503,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatPlanPoll => 'Start a date poll';
 
   @override
+  String get chatSuggestEvent => 'Make it an event';
+
+  @override
+  String get chatSuggestNotNow => 'Not now';
+
+  @override
+  String get chatSuggestOnlyYou => 'Suggestions, only you see these';
+
+  @override
   String get chatCopied => 'Message copied';
 
   @override

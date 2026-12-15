@@ -1071,6 +1071,16 @@
       "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2ChatSuggest",
+      "dark": "DarkV2ChatSuggest",
+      "sprint": "chat-6"
+    },
+    {
+      "board": "V2ChatSuggestMore",
+      "dark": "DarkV2ChatSuggestMore",
+      "sprint": "chat-6"
     }
   ]
 }

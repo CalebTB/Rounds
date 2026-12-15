@@ -6296,6 +6296,24 @@ abstract class AppLocalizations {
   /// **'Start a date poll'**
   String get chatPlanPoll;
 
+  /// Chat, the chip under your own message that names one day: makes an event from it (V2ChatSuggest). The hold menu says Make an event. Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it an event'**
+  String get chatSuggestEvent;
+
+  /// Chat, the × beside the chips under your own message, for screen readers: clears the suggestions (V2ChatSuggest). Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get chatSuggestNotNow;
+
+  /// Chat, for screen readers: the group of chips under your own message, which only the sender sees (V2ChatSuggest). Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions, only you see these'**
+  String get chatSuggestOnlyYou;
+
   /// Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9.
   ///
   /// In en, this message translates to:
