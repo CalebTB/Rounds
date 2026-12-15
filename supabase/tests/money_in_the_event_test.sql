@@ -20,7 +20,7 @@
 --   jordans   ended yesterday; Sam Going.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(56);
+select plan(58);
 
 create function pg_temp.p(n integer)
 returns uuid
@@ -380,6 +380,23 @@ select is(
 set local role authenticated;
 select is(pg_temp.offers(1), array[]::text[], 'and the split took the last offer away');
 reset role;
+
+
+-- A repeat's next event starts with no estimate ------------------------------------------------
+
+set local role authenticated;
+select pg_temp.act_as(1);
+select set_config('test.weekly', public.create_event(pg_temp.t('usuals'), 'Weekly',
+  event_starts_on => '2030-11-28', event_time_zone => 'UTC', event_repeat_unit => 'week',
+  event_repeat_every => 1, event_cost_per_head_cents => 800)::text, true);
+reset role;
+update public.events set starts_on = pg_temp.day(-1) where id = pg_temp.t('weekly');
+select is(public.make_next_repeats(), 1, 'the weekly event makes its next one');
+select results_eq(
+  $$ select e.cost_per_head_cents from public.events e
+      where e.series_id = pg_temp.t('weekly') order by e.ends_at $$,
+  array[800, null::integer],
+  'which starts with no estimate: the host sets one on it if they want');
 
 
 -- The functions' rules --------------------------------------------------------------------------
