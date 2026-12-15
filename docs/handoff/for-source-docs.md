@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Chat piece 2:
+
+- **Spec:** the crew chat, headcount and poll tables and `device_tokens.app_version` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 13); copy them to the claude.ai spec.
+- **The chat-2 plan's Done when 9** says "its asker as host"; whoever makes the event hosts it (Caleb, Dec 13). The plan is committed, so the fix lives here and in `docs/sprints/chat-2.md`.
+- **The Chat deep dive doc and Notion:** whoever makes the event hosts; no grey line on close; the headcount folds away once it's an event; the crew chat's event card opens the event in the Crew tab.
+- **Build notes, the Crew tab (`V2CircleCrew`):** circle tiles are New circle's height, the name over "3 people", with no faces (Caleb, Dec 14). The board still draws the faces.
+
 From Chat piece 1:
 
 - **Spec:** the `message_reactions` row and `event_messages.reply_to_id` are in `docs/spec/v1-feature-spec.md` (Caleb's yes, Dec 13); copy them to the claude.ai spec.

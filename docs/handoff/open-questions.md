@@ -2,12 +2,18 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Chat piece 2 (each is in `docs/sprints/chat-2.md` and its part notes):
+
+- **The defaults A1 to E15:** each part note lists its decisions as defaults waiting on Caleb. The ones that change what a person sees: Make it an event shows under every open card, dimmed until someone is In (D1); the headcount folds away once it's an event, as the motion board has it, where `V2HeadcountDone` keeps it Closed (D2); the event's card is the Events tab's, without the board's faces row (D3); the Ask and New poll sheets close with an X, not Cancel (D10, E5); a choice shows four faces at most (E14). Keep them?
+- **Spec rows** (A3): `group_message_reactions`, `headcount_answers` and `chat_poll_votes` have their own `id`, and copies of their chat's id for Realtime. The repo's spec has them; copy them to the claude.ai spec.
+- **A golden per board state** (E11): the event chat's `V2ChatAddMenu` state has none, because the check names one golden per board. Teach the check about states, or leave it to widget tests?
+- **The circle tile's faces** (Caleb, Dec 14): the faces left the Crew tab's circle tiles so they match New circle's height. If they should come back, the one-line form puts them right of the name.
+
 From Chat piece 1 (each is in `docs/sprints/chat-1.md` and its part notes):
 
 - **The old menu boards:** `MvpChatMenu`, `MvpChatMenuOwn` and their dark twins shipped in 1.5.0 and now draw the hold menu in their goldens. Keep their rows in `docs/built-boards.json`, or retire them now that `V2ChatHold` and `V2ChatHoldOwn` show the same screen?
 - **Where the build differs from a board** (Parts D and E): "9+" past 9, Who reacted as the app's shared sheet with "Like" and "Love", the hold lifting in place, no "No one by that name" state for @. Fine as built, or redraw the boards?
 - **Reaction deletes heard live** (`/rls-audit`): Realtime sends a deleted `message_reactions` row to anyone listening, without the read policy, as two ids. Nothing readable leaks. Fix in `chat-2` by hearing deletes as "read again" on a per-chat channel, or leave it?
-- **A mention of someone blocked either way** is accepted (`/rls-audit`). Drop such mentions in `send_message`?
 - **Should-fix from the review:** the reaction art's stroke and bar widths (`chat_reaction_art.dart`) are numbers in the painter rather than in `chat_reaction_amounts.dart`. Move them with the next chat piece?
 
 From Sprint 17.6 (each is in `docs/sprints/sprint-17.6.md`):
