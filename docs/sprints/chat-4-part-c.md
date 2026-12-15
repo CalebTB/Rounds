@@ -111,7 +111,7 @@ On this branch, with Flutter 3.50.3 (CI's):
 - `flutter analyze`: no issues.
 - `flutter test test/features/chat_plan`: 101 passed.
 - `flutter test test/features/event_form test/features/poll_form test/features/split test/features/headcount`: 472 passed.
-- `flutter test test/features/chat test/core/navigation`: see the push report.
+- `flutter test test/features/chat test/core/navigation`: 407 passed.
 - `flutter test test/board_shots/board_shots_test.dart`: 334 passed. That's 6 new goldens; every existing one is unchanged.
 - `python3 scripts/check_all.py`: names, refs, Dart, release guards and push words are clean. `check_board_shots` reports only the six boards not yet in `design/`, which Part B's "Design:" commit brings at the join.
 - The full suite runs on GitHub CI once the join opens its pull request.
