@@ -7593,6 +7593,18 @@
       }
     }
   },
+  "chatSuggestEvent": "Make it an event",
+  "@chatSuggestEvent": {
+    "description": "Chat, the chip under your own message that names one day: makes an event from it (V2ChatSuggest). The hold menu says Make an event. Chat piece 6, Part A."
+  },
+  "chatSuggestNotNow": "Not now",
+  "@chatSuggestNotNow": {
+    "description": "Chat, the × beside the chips under your own message, for screen readers: clears the suggestions (V2ChatSuggest). Chat piece 6, Part A."
+  },
+  "chatSuggestOnlyYou": "Suggestions, only you see these",
+  "@chatSuggestOnlyYou": {
+    "description": "Chat, for screen readers: the group of chips under your own message, which only the sender sees (V2ChatSuggest). Chat piece 6, Part A."
+  },
   "chatCopied": "Message copied",
   "@chatCopied": {
     "description": "Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9."

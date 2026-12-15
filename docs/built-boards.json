@@ -1151,6 +1151,16 @@
       "dark": "DarkV2CostSplit",
       "sprint": "money-1",
       "shipped": null
+    },
+    {
+      "board": "V2ChatSuggest",
+      "dark": "DarkV2ChatSuggest",
+      "sprint": "chat-6"
+    },
+    {
+      "board": "V2ChatSuggestMore",
+      "dark": "DarkV2ChatSuggestMore",
+      "sprint": "chat-6"
     }
   ]
 }
