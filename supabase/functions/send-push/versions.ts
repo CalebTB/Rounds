@@ -4,7 +4,13 @@
 // crew_pushes_min_app_version. A phone tells its version when it registers
 // (register_device); a 1.5 phone never does, so its version is null and it
 // gets none of them. Every other push goes to every phone.
+//
+// An event_nudge (nudges-1) also needs a newer app. A phone below the
+// minimum gets an event_nudge that asks only for an answer as rsvp_nudge,
+// the kind 1.5 knows, so its tap opens the event; it gets no other
+// event_nudge (legacyKind).
 
+import { asksOnlyAnswer } from "./nudge_words.ts";
 import type { Device, Notification } from "./types.ts";
 
 /** The app_config key of the first version that opens crew, headcount and poll pushes. */
@@ -12,11 +18,12 @@ export const CREW_PUSHES_MIN_VERSION_KEY = "crew_pushes_min_app_version";
 
 /**
  * Whether [push] needs a newer app: a crew message or card (crew_message),
+ * a nudge for one event's lists (event_nudge, nudges-1),
  * a reaction or mention on a crew message (no event), or a poll in an
  * event chat (a chat_message push whose card is poll).
  */
 export function needsNewApp(push: Notification): boolean {
-  if (push.kind === "crew_message") return true;
+  if (push.kind === "crew_message" || push.kind === "event_nudge") return true;
   if ((push.kind === "chat_reaction" || push.kind === "chat_mention") && push.event_id === null) return true;
   return push.kind === "chat_message" && push.data["card"] !== undefined;
 }
@@ -29,6 +36,25 @@ export function needsNewApp(push: Notification): boolean {
 export function phonesFor(push: Notification, phones: Device[], minVersion: string | null): Device[] {
   if (!needsNewApp(push)) return phones;
   return phones.filter((phone) => atLeast(phone.app_version ?? null, minVersion));
+}
+
+/**
+ * The kind a phone below the minimum can open [push] as, or null when it
+ * gets nothing: an event_nudge asking only for an answer goes as rsvp_nudge
+ * (nudges-1), with the same words. Every other push that needs a newer app
+ * has none.
+ */
+export function legacyKind(push: Notification): string | null {
+  return push.kind === "event_nudge" && asksOnlyAnswer(push) ? "rsvp_nudge" : null;
+}
+
+/**
+ * The phones of [phones] that can't open [push] themselves: those
+ * [phonesFor] leaves out.
+ */
+export function olderPhones(push: Notification, phones: Device[], minVersion: string | null): Device[] {
+  const able = new Set(phonesFor(push, phones, minVersion).map((phone) => phone.token));
+  return phones.filter((phone) => !able.has(phone.token));
 }
 
 /**

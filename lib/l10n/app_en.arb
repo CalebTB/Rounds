@@ -4785,6 +4785,172 @@
       }
     }
   },
+  "inboxEventNudge": "{name} nudged you about {title}, {when}.",
+  "@inboxEventNudge": {
+    "description": "Notifications: the host nudged you about an event with one push covering several things (event_nudge, nudges-1): to answer and pay, to pay, or to bring something. No board draws it; in the voice of inboxRsvpNudge. An answer-only nudge reads inboxRsvpNudge.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "inboxEventNudgeAuto": "A reminder about {title}, {when}.",
+  "@inboxEventNudgeAuto": {
+    "description": "Notifications: Rounds nudged you by itself, for the host (an automatic event_nudge, nudges-1). It names nobody, as its push does (V2NudgePush). No board draws the row.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "waitingButton": "Waiting on {count}",
+  "@waitingButton": {
+    "description": "Event page, as the host: the button in Who’s coming that opens Who hasn’t (V2NudgeEvent, nudges-1). {count} is how many people the event is waiting on, someone on two lists counted once.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "waitingTitle": "Still waiting on",
+  "@waitingTitle": {
+    "description": "Who hasn’t: the large title (V2NudgeWho, nudges-1)."
+  },
+  "waitingCount": "{count, plural, =1{1 person. One push each, even for someone on two lists.} other{{count} people. One push each, even for someone on two lists.}}",
+  "@waitingCount": {
+    "description": "Who hasn’t: under the title (V2NudgeWho), how many people the lists hold, someone on two counted once.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "waitingNobody": "Nobody right now. Everyone has answered, paid and claimed something.",
+  "@waitingNobody": {
+    "description": "Who hasn’t: under the title when nobody is waiting any more, as after everyone answered while it was open. No board draws it (nudges-1)."
+  },
+  "waitingAnswerSection": "No answer yet · {count}",
+  "@waitingAnswerSection": {
+    "description": "Who hasn’t: the heading over those who haven’t answered (V2NudgeWho), with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "waitingPaySection": "Haven’t paid · {count}",
+  "@waitingPaySection": {
+    "description": "Who hasn’t: the heading over those who owe on the event’s costs (V2NudgeWho), with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "waitingBringSection": "Bringing nothing yet · {count}",
+  "@waitingBringSection": {
+    "description": "Who hasn’t: the heading over those going who have claimed nothing on the bring list (V2NudgeWho), with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "waitingAsked": "{days, plural, =0{Asked today} =1{Asked yesterday} other{Asked {days} days ago}}",
+  "@waitingAsked": {
+    "description": "Who hasn’t: under someone with no answer yet (V2NudgeWho, \"Asked 5 days ago\"). Counted in days on this phone’s calendar since they were last asked: the event made, them joining, or their last nudge.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "waitingNothingClaimed": "Nothing claimed",
+  "@waitingNothingClaimed": {
+    "description": "Who hasn’t: under someone bringing nothing yet (V2NudgeWho)."
+  },
+  "waitingTileLabel": "{name}, {line}",
+  "@waitingTileLabel": {
+    "description": "Who hasn’t: what a screen reader hears for one tile, the name and the line under it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "line": {
+        "type": "String",
+        "example": "Asked 5 days ago"
+      }
+    }
+  },
+  "waitingLoadingLabel": "Loading who hasn’t answered",
+  "@waitingLoadingLabel": {
+    "description": "Who hasn’t: what a screen reader says once while the skeleton shows."
+  },
+  "nudgeAllButton": "Nudge all {count}",
+  "@nudgeAllButton": {
+    "description": "Who hasn’t: the button that nudges everyone on the lists, one push each (V2NudgeWho, nudges-1).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "nudgeAllSending": "Nudging everyone",
+  "@nudgeAllSending": {
+    "description": "Who hasn’t: Nudge all while it sends."
+  },
+  "nudgeAllDone": "Nudged today",
+  "@nudgeAllDone": {
+    "description": "Who hasn’t: Nudge all once pressed, until 24 hours have passed (V2NudgeSent, Motion 32)."
+  },
+  "nudgeAllDoneLine": "{count, plural, =0{You can nudge again tomorrow.} =1{1 person got one push. You can nudge again tomorrow.} other{{count} people got one push each. You can nudge again tomorrow.}}",
+  "@nudgeAllDoneLine": {
+    "description": "Who hasn’t: under Nudged today (V2NudgeSent: \"4 people got one push each. You can nudge again tomorrow.\"). {count} is how many were nudged; 0 when that can’t be told.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "nudgeAllTooSoon": "You nudged everyone today. You can nudge again tomorrow.",
+  "@nudgeAllTooSoon": {
+    "description": "Who hasn’t: the toast when Nudge all is refused because the host pressed it in the last 24 hours, as from an event card in the chat (nudges-1, Done when 3)."
+  },
+  "nudgeAllNobody": "Nobody to nudge now. Everyone’s caught up.",
+  "@nudgeAllNobody": {
+    "description": "Who hasn’t: the toast when Nudge all finds nobody waiting any more."
+  },
+  "nudgeAllFailed": "Couldn’t nudge everyone. Check your connection and try again.",
+  "@nudgeAllFailed": {
+    "description": "Who hasn’t: the problem toast when Nudge all didn’t reach the server; its Retry sends it again."
+  },
+  "nudgeAllOutOfDate": "Couldn’t nudge everyone. Something changed since this loaded.",
+  "@nudgeAllOutOfDate": {
+    "description": "Who hasn’t: the problem toast when the server refused Nudge all for another reason; its Retry reads the lists again."
+  },
   "eventsViewLabel": "Which events",
   "@eventsViewLabel": {
     "description": "Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label)."
@@ -7923,6 +8089,158 @@
       }
     }
   },
+  "pushNudgeTitle": "{title}",
+  "@pushNudgeTitle": {
+    "description": "Push, a nudge from the host (event_nudge, by hand: Nudge all on Who hasn't): the push's title, the event's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeSoonTitle": "{title} is in {days} days",
+  "@pushNudgeSoonTitle": {
+    "description": "Push, an automatic nudge (event_nudge sent by Rounds itself, before the event's day): the push's title, the event's title and the whole days to its day in its zone, 2 or more (V2NudgePush: “Friendsgiving is in 3 days”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "days": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
+  "pushNudgeTomorrowTitle": "{title} is tomorrow",
+  "@pushNudgeTomorrowTitle": {
+    "description": "Push, an automatic nudge the day before the event: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeTodayTitle": "{title} is today",
+  "@pushNudgeTodayTitle": {
+    "description": "Push, an automatic nudge on the event's day, before it starts: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeAnswerBody": "{name} is checking who’s in. Are you going?",
+  "@pushNudgeAnswerBody": {
+    "description": "Push, the host's nudge to someone who hasn't answered: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgePayNoteBody": "{name} sent a reminder about {note}. Open Rounds to see your share.",
+  "@pushNudgePayNoteBody": {
+    "description": "Push, the host's nudge to someone with an unpaid share on one of the event's costs: the host's first name and what the cost was for, as written on it (V2NudgePush: “Caleb sent a reminder about the groceries.”). Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      },
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "pushNudgePayBody": "{name} sent a reminder about your share. Open Rounds to see it.",
+  "@pushNudgePayBody": {
+    "description": "Push, the host's nudge to someone with unpaid shares on several of the event's costs: the host's first name. Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgeAnswerAndPayBody": "{name} is checking who’s in and about your share. Are you going?",
+  "@pushNudgeAnswerAndPayBody": {
+    "description": "Push, the host's one nudge to someone who hasn't answered and has an unpaid share: the host's first name. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgePayAndBringBody": "{name} is checking in about your share and the bring list.",
+  "@pushNudgePayAndBringBody": {
+    "description": "Push, the host's one nudge to someone with an unpaid share who is coming and bringing nothing: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgeBringOneBody": "{label} still needs someone. Can you bring it?",
+  "@pushNudgeBringOneBody": {
+    "description": "Push, a nudge to someone coming and bringing nothing, when one thing on the bring list is unclaimed: the thing, as written on the list. By hand or automatic: it names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      }
+    }
+  },
+  "pushNudgeBringTwoBody": "{label} and {label2} still need someone. Can you bring one?",
+  "@pushNudgeBringTwoBody": {
+    "description": "Push, the same with two things unclaimed: both, as written on the list (V2NudgePush: “Cranberry sauce and rolls still need someone.”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      },
+      "label2": {
+        "type": "String",
+        "example": "Rolls"
+      }
+    }
+  },
+  "pushNudgeBringMoreBody": "{label}, {label2} and more still need someone. Can you bring one?",
+  "@pushNudgeBringMoreBody": {
+    "description": "Push, the same with three or more things unclaimed: the first two added, as written on the list. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      },
+      "label2": {
+        "type": "String",
+        "example": "Rolls"
+      }
+    }
+  },
+  "pushNudgeAutoAnswerBody": "You haven’t answered yet. Are you going?",
+  "@pushNudgeAutoAnswerBody": {
+    "description": "Push, an automatic nudge to someone who hasn't answered. Rounds sent it, so it names no one (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoPayBody": "Your share is still open. Open Rounds to see it.",
+  "@pushNudgeAutoPayBody": {
+    "description": "Push, an automatic nudge to someone with an unpaid share on the event's costs. Names no one, and never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoAnswerAndPayBody": "You haven’t answered yet, and your share is still open. Are you going?",
+  "@pushNudgeAutoAnswerAndPayBody": {
+    "description": "Push, an automatic nudge to someone who hasn't answered and has an unpaid share. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoPayAndBringBody": "Your share and the bring list are waiting on you. Open Rounds to see them.",
+  "@pushNudgeAutoPayAndBringBody": {
+    "description": "Push, an automatic nudge to someone with an unpaid share who is coming and bringing nothing. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
   "inboxExpenseNew": "{name} added {amount} for {note} at {title}. Your share is {share}.",
   "@inboxExpenseNew": {
     "description": "Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.",
@@ -8992,6 +9310,164 @@
   "manageMuteFailed": "Couldn’t change that. Check your connection and try again.",
   "@manageMuteFailed": {
     "description": "Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it."
+  },
+  "manageNudgesTitle": "Nudges",
+  "@manageNudgesTitle": {
+    "description": "nudges-1 Part C. Group settings (V2NudgeDown). The switch row under Mute this group; on means nudges come."
+  },
+  "manageNudgesDetail": "Asks to answer, pay or bring something. Event reminders still come.",
+  "@manageNudgesDetail": {
+    "description": "nudges-1 Part C. Group settings (V2NudgeDown). Under Nudges."
+  },
+  "manageNudgesFailed": "Couldn’t change that. Check your connection and try again.",
+  "@manageNudgesFailed": {
+    "description": "nudges-1 Part C. Group settings. The problem toast when the Nudges switch didn't save; the switch has gone back. No board words it."
+  },
+  "autoNudgesTitle": "Automatic nudges",
+  "@autoNudgesTitle": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The row's title and the sheet's title."
+  },
+  "autoNudgesOff": "Off. {appName} can ask for you.",
+  "@autoNudgesOff": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeWho). The Automatic nudges row's line while nothing is switched on.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesOn": "On. {what}, {pace} at most.",
+  "@autoNudgesOn": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The Automatic nudges row's line once something is on: what Rounds asks about (autoNudgesWhat) and its pace (autoNudgesPaceWords).",
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "Answers and payments"
+      },
+      "pace": {
+        "type": "String",
+        "example": "every 2 days"
+      }
+    }
+  },
+  "autoNudgesWhat": "{asks, select, a{Answers} p{Payments} b{The bring list} ap{Answers and payments} ab{Answers and the bring list} pb{Payments and the bring list} other{Answers, payments and the bring list}}",
+  "@autoNudgesWhat": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). What is switched on, for autoNudgesOn: a answers, p payments, b the bring list, in that order.",
+    "placeholders": {
+      "asks": {
+        "type": "String",
+        "example": "ap"
+      }
+    }
+  },
+  "autoNudgesPaceWords": "{days, select, 1{once a day} 7{once a week} other{every 2 days}}",
+  "@autoNudgesPaceWords": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The pace in the row's line, for autoNudgesOn, by its days: 1, 2 or 7.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "2"
+      }
+    }
+  },
+  "autoNudgesLoadFailed": "Couldn’t load this. Tap to try again.",
+  "@autoNudgesLoadFailed": {
+    "description": "nudges-1 Part C. Who hasn't. The Automatic nudges row's line when its choices couldn't be read. No board words it."
+  },
+  "autoNudgesSheetNote": "{appName} asks for you, for {title} only.",
+  "@autoNudgesSheetNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under its title.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "autoNudgesAsksLabel": "What {appName} asks about",
+  "@autoNudgesAsksLabel": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader calls the three switches together.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesAnswers": "Answers",
+  "@autoNudgesAnswers": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first switch."
+  },
+  "autoNudgesAnswersNote": "People who haven’t said if they’re coming",
+  "@autoNudgesAnswersNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Answers."
+  },
+  "autoNudgesPayments": "Payments",
+  "@autoNudgesPayments": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second switch."
+  },
+  "autoNudgesPaymentsNote": "People who still owe for this event",
+  "@autoNudgesPaymentsNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Payments."
+  },
+  "autoNudgesBring": "The bring list",
+  "@autoNudgesBring": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third switch."
+  },
+  "autoNudgesBringNote": "While things still need someone",
+  "@autoNudgesBringNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under The bring list."
+  },
+  "autoNudgesPaceHeading": "How often at most",
+  "@autoNudgesPaceHeading": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The heading over the three paces."
+  },
+  "autoNudgesDaily": "Once a day",
+  "@autoNudgesDaily": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first pace."
+  },
+  "autoNudgesDailyNote": "The most {appName} will ask",
+  "@autoNudgesDailyNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a day.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesEveryTwoDays": "Every 2 days",
+  "@autoNudgesEveryTwoDays": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second pace, picked at first."
+  },
+  "autoNudgesEveryTwoDaysNote": "A gentler pace",
+  "@autoNudgesEveryTwoDaysNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Every 2 days."
+  },
+  "autoNudgesWeekly": "Once a week",
+  "@autoNudgesWeekly": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third pace."
+  },
+  "autoNudgesWeeklyNote": "For plans that are far off",
+  "@autoNudgesWeeklyNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a week."
+  },
+  "autoNudgesPicked": "Picked",
+  "@autoNudgesPicked": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader hears for the tick on the pace picked."
+  },
+  "autoNudgesLimits": "Three asks at most for each thing. Answers and the bring list stop when the event starts.",
+  "@autoNudgesLimits": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The last line."
+  },
+  "autoNudgesFailed": "Couldn’t change automatic nudges. Check your connection and try again.",
+  "@autoNudgesFailed": {
+    "description": "nudges-1 Part C. Automatic nudges sheet. The problem toast when a change didn't save; the choices have gone back. No board words it."
   },
   "yourGroupsTitle": "Your groups",
   "@yourGroupsTitle": {

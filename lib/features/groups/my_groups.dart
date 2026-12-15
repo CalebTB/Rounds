@@ -9,6 +9,7 @@ import '../../core/state/no_retry.dart';
 import '../../core/theme/timing.dart';
 import 'group_summary.dart';
 import 'groups_providers.dart';
+import 'groups_repository.dart';
 import 'saved_groups_store.dart';
 
 /// The signed-in person's groups, oldest joined first, for the group
@@ -49,19 +50,36 @@ class MyGroups extends AsyncNotifier<List<GroupSummary>> {
   /// Mutes or unmutes [groupId]'s pushes. The switch moves at once and
   /// moves back if the server refuses or can't be reached, which throws;
   /// after it lands the list is read again.
-  Future<void> setMuted(String groupId, bool muted) async {
+  Future<void> setMuted(String groupId, bool muted) => _change(
+    groupId,
+    (group) => group.withMuted(muted),
+    (repository) => repository.setMuted(groupId, muted),
+  );
+
+  /// Turns nudges down for [groupId], or back on (nudges-1), as [setMuted]
+  /// does.
+  Future<void> setNudgesOff(String groupId, bool off) => _change(
+    groupId,
+    (group) => group.withNudgesOff(off),
+    (repository) => repository.setNudgesOff(groupId, off),
+  );
+
+  Future<void> _change(
+    String groupId,
+    GroupSummary Function(GroupSummary group) changed,
+    Future<void> Function(GroupsRepository repository) send,
+  ) async {
     final before = state.value;
     if (before != null) {
       state = AsyncData([
         for (final group in before)
-          group.groupId == groupId ? group.withMuted(muted) : group,
+          group.groupId == groupId ? changed(group) : group,
       ]);
     }
     try {
-      await ref
-          .read(groupsRepositoryProvider)
-          .setMuted(groupId, muted)
-          .timeout(LoadingTiming.giveUpAfter);
+      await send(
+        ref.read(groupsRepositoryProvider),
+      ).timeout(LoadingTiming.giveUpAfter);
     } catch (_) {
       if (ref.mounted && before != null) state = AsyncData(before);
       rethrow;

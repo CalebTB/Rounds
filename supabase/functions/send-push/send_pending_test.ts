@@ -542,3 +542,89 @@ Deno.test("with no chat rows, the batch doesn't read the app version setting", a
   await sendPending(store, new FakeSender());
   assertEquals(store.askedForVersion, 0);
 });
+
+// Nudges (nudges-1) ------------------------------------------------------------
+
+function nudgeRow(id: string, user: string, asks: string[], extra: Record<string, unknown> = {}): Notification {
+  return {
+    id,
+    user_id: user,
+    kind: "event_nudge",
+    event_id: "e1",
+    actor_id: "sam",
+    group_id: "g1",
+    data: { title: "Friendsgiving", actor_name: "Caleb", asks, automatic: false, ...extra },
+  };
+}
+
+Deno.test("Done when 8: a 1.5 phone gets an answer-only nudge as rsvp_nudge, and nothing else (nudges-1)", async () => {
+  const store = new FakeStore(
+    [nudgeRow("u1", "ana", ["answer"]), nudgeRow("u2", "ana", ["pay"], { note: "Groceries" })],
+    [ANA_NEW, ANA_OLD],
+  );
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.data.kind, m.body]), [
+    ["token-ana-new", "event_nudge", "Caleb is checking who’s in. Are you going?"],
+    ["token-ana-old", "rsvp_nudge", "Caleb is checking who’s in. Are you going?"],
+    ["token-ana-new", "event_nudge", "Caleb sent a reminder about Groceries. Open Rounds to see your share."],
+  ]);
+  assertEquals(sender.sent[1].data, { kind: "rsvp_nudge", notification_id: "u1", event_id: "e1", group_id: "g1" });
+});
+
+Deno.test("Done when 5: a nudge from a group the person turned nudges down for sends nothing; a reminder still goes (nudges-1)", async () => {
+  const store = new FakeStore(
+    [
+      nudgeRow("u1", "ana", ["answer"]),
+      row("u2", "ana", "rsvp_nudge"),
+      row("u3", "ana", "reminder", { lead: "day" }),
+    ],
+    [ANA_NEW],
+  );
+  store.members = [{ user_id: "ana", group_id: "g1", nudges_off: true }];
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.data.kind), ["reminder"]);
+  assertEquals(summary.skipped, 2);
+});
+
+Deno.test("a balance nudge is held back only when every group shared with the sender has nudges down (nudges-1)", async () => {
+  const balance = (id: string): Notification => ({
+    id, user_id: "ana", kind: "balance_nudge", event_id: null, actor_id: "ben", group_id: "g1",
+    data: { actor_name: "Ben", amount_cents: 1800 },
+  });
+  const store = new FakeStore([balance("b1")], [ANA_NEW]);
+  store.members = [
+    { user_id: "ana", group_id: "g1", nudges_off: true },
+    { user_id: "ana", group_id: "g2" },
+    { user_id: "ben", group_id: "g1" },
+    { user_id: "ben", group_id: "g2" },
+  ];
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.length, 1, "nudges are still on in g2, which Ana shares with Ben");
+
+  const held = new FakeStore([balance("b2")], [ANA_NEW]);
+  held.members = [
+    { user_id: "ana", group_id: "g1", nudges_off: true },
+    { user_id: "ana", group_id: "g2", nudges_off: true },
+    { user_id: "ben", group_id: "g1" },
+    { user_id: "ben", group_id: "g2" },
+  ];
+  const quiet = new FakeSender();
+  await sendPending(held, quiet);
+  assertEquals(quiet.sent.length, 0);
+});
+
+Deno.test("a nudge only about a payment follows balance reminders; the rest follow RSVP nudges (nudges-1)", async () => {
+  const off = (over: Partial<Prefs>): Prefs => ({
+    user_id: "ana", event_reminders: true, rsvp_nudges: true, chat_messages: true, balance_reminders: true, ...over,
+  });
+  const rows = [nudgeRow("p1", "ana", ["pay"]), nudgeRow("p2", "ana", ["pay", "bring"], { labels: ["Rolls"], open_count: 1 })];
+  const noBalance = new FakeSender();
+  await sendPending(new FakeStore(rows, [ANA_NEW], [off({ balance_reminders: false })]), noBalance);
+  assertEquals(noBalance.sent.map((m) => m.data.notification_id), ["p2"]);
+  const noRsvp = new FakeSender();
+  await sendPending(new FakeStore(rows, [ANA_NEW], [off({ rsvp_nudges: false })]), noRsvp);
+  assertEquals(noRsvp.sent.map((m) => m.data.notification_id), ["p1"]);
+});

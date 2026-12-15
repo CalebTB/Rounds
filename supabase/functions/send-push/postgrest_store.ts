@@ -85,7 +85,7 @@ export class PostgrestStore implements PushStore {
   }
 
   memberships(userIds: string[]): Promise<Membership[]> {
-    return this.inList<Membership>("memberships?select=user_id,group_id,muted&left_at=is.null", "user_id", userIds);
+    return this.inList<Membership>("memberships?select=user_id,group_id,muted,nudges_off&left_at=is.null", "user_id", userIds);
   }
 
   /** From the SQL function push_message_texts, which reads both chats and the cards (chat-2). */

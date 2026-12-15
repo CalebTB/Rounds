@@ -23,6 +23,7 @@ import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../features/settle/owed_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/settle/settle_screen.dart';
+import '../../features/waiting/who_hasnt_screen.dart';
 import '../../features/you/you_screen.dart';
 import '../../features/your_groups/your_groups_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -80,6 +81,7 @@ final appTabs = <AppTab>[
       _santaPage(),
       _bringPage(),
       _guestsPage(),
+      _waitingPage(),
       _answersPage(),
       // Notifications, pushed by the bell, keeping the tab bar
       // (`AppRoutes.notifications`).
@@ -104,6 +106,7 @@ final appTabs = <AppTab>[
       _santaPage(),
       _bringPage(),
       _guestsPage(),
+      _waitingPage(),
       _answersPage(),
       _expensePage(),
       // A cost's Nudge opens Owed to you in the tab it is in.
@@ -148,6 +151,7 @@ final appTabs = <AppTab>[
       _santaPage(),
       _bringPage(),
       _guestsPage(),
+      _waitingPage(),
       _answersPage(),
       _expensePage(),
       _settlePage(),
@@ -167,12 +171,14 @@ final appTabs = <AppTab>[
 ];
 
 /// The pages an event page opens inside its tab, for a one-off's Event
-/// tab (Sprint 17, `oneOffTabs`): its Secret Santa, bring list, poll
+/// tab (Sprint 17, `oneOffTabs`): its Secret Santa, the host's Who hasn't
+/// (nudges-1), bring list, poll
 /// answers, a cost's pages, Your profile and, from the bell,
 /// Notifications. Its chat covers the tab bar
 /// ([eventCoveringPages]).
 List<RouteBase> eventTabPages() => [
   _santaPage(),
+  _waitingPage(),
   _bringPage(),
   _answersPage(),
   ..._moneyPages(),
@@ -316,6 +322,18 @@ GoRoute _guestsPage() => GoRoute(
   pageBuilder: (context, state) => pushPage(
     state,
     GuestsScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+);
+
+/// An event's Who hasn't, for its host (nudges-1), pushed inside the tab
+/// beside the event page it opens from, keeping the tab bar
+/// (`AppRoutes.waitingOn`): a sibling of the event page, as the guest list
+/// is.
+GoRoute _waitingPage() => GoRoute(
+  path: AppRoutes.waitingPattern,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    WhoHasntScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
   ),
 );
 

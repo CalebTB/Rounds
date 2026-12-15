@@ -9,6 +9,8 @@ import 'chat_2_headcount_shots.dart';
 import 'chat_2_poll_shots.dart';
 import 'money_1_cost_shots.dart';
 import 'money_1_split_shots.dart';
+import 'nudges_1_who_shots.dart';
+import 'nudges_1_auto_shots.dart';
 import 'sprint_01_crew_shots.dart';
 import 'sprint_02_events_shots.dart';
 import 'sprint_02_home_shots.dart';
@@ -56,4 +58,6 @@ final List<BoardShot> boardShots = [
   ...chat2PollShots,
   ...money1CostShots,
   ...money1SplitShots,
+  ...nudges1WhoShots,
+  ...nudges1AutoShots,
 ];
