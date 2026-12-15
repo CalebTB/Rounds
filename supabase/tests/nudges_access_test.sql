@@ -41,7 +41,7 @@ reset role;
 
 select function_privs_are('public', 'event_waiting', array['uuid'], 'authenticated', array['EXECUTE'],
   'signed in: can run event_waiting, which checks for the host itself');
-select function_privs_are('public', 'nudge_all', array['uuid'], 'authenticated', array['EXECUTE'],
+select function_privs_are('public', 'nudge_all', array['uuid', 'text[]'], 'authenticated', array['EXECUTE'],
   'signed in: can run nudge_all');
 select function_privs_are('public', 'set_auto_nudges', array['uuid', 'boolean', 'boolean', 'boolean', 'integer'],
   'authenticated', array['EXECUTE'], 'signed in: can run set_auto_nudges');
@@ -61,7 +61,7 @@ select function_privs_are('public', 'event_nudge_data', array['uuid', 'uuid', 't
   'authenticated', array[]::text[], 'signed in: cannot run the internal event_nudge_data');
 select function_privs_are('public', 'event_waiting', array['uuid'], 'anon', array[]::text[],
   'signed out: cannot run event_waiting');
-select function_privs_are('public', 'nudge_all', array['uuid'], 'anon', array[]::text[],
+select function_privs_are('public', 'nudge_all', array['uuid', 'text[]'], 'anon', array[]::text[],
   'signed out: cannot run nudge_all');
 select function_privs_are('public', 'set_auto_nudges', array['uuid', 'boolean', 'boolean', 'boolean', 'integer'],
   'anon', array[]::text[], 'signed out: cannot run set_auto_nudges');

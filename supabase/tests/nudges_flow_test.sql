@@ -29,7 +29,7 @@
 -- The push itself, and a phone on 1.5, are send-push's (deno tests).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(62);
+select plan(70);
 
 -- Setup -----------------------------------------------------------------------
 
@@ -289,6 +289,44 @@ select is(
   1, 'and the row is written, so Sam''s button reads Nudged');
 insert into public.rsvps (event_id, user_id, response)
 values (current_setting('test.party')::uuid, '00000000-0000-4000-8000-000000000006', 'maybe');
+delete from public.nudges;
+delete from public.notifications;
+
+-- Nudge all for some lists only (asks; Caleb's change of Dec 14, for Chat's
+-- event card). On Brunch Alex hasn't answered and Jordan hasn't paid.
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+select throws_ok(
+  format($$ select public.nudge_all(%L, '{}') $$, current_setting('test.brunch')),
+  '23514', 'bad_asks', 'asks can''t be empty');
+select throws_ok(
+  format($$ select public.nudge_all(%L, array['answer', 'dance']) $$, current_setting('test.brunch')),
+  '23514', 'bad_asks', 'nor ask for anything but answer, pay and bring');
+select throws_ok(
+  format($$ select public.nudge_all(%L, array[null]::text[]) $$, current_setting('test.brunch')),
+  '23514', 'bad_asks', 'nor hold a null');
+select throws_ok(
+  format($$ select public.nudge_all(%L, array['bring']) $$, current_setting('test.brunch')),
+  'RD017', 'nothing_to_nudge', 'nobody waiting on the lists asked for: Brunch has no bring list');
+select results_eq(
+  format($$ select nudged, back_at from public.nudge_all(%L, array['answer']) $$, current_setting('test.brunch')),
+  $$ values (1, now() + interval '24 hours') $$,
+  'asking for answers only nudges Alex alone');
+reset role;
+select results_eq(
+  $$ select user_id::text, data -> 'asks' from public.notifications where kind = 'event_nudge' $$,
+  $$ values ('00000000-0000-4000-8000-000000000003', '["answer"]'::jsonb) $$,
+  'his push asks him to answer, and Jordan, who only owes, gets nothing');
+select results_eq(
+  $$ select to_user::text, kind, via from public.nudges $$,
+  $$ values ('00000000-0000-4000-8000-000000000003', 'rsvp', 'all') $$,
+  'one nudges row, for the answer');
+set local role authenticated;
+select throws_ok(
+  format($$ select public.nudge_all(%L, array['pay']) $$, current_setting('test.brunch')),
+  'RD016', 'nudge_too_soon', 'the 24 hours count per host and event, whatever was asked: no pay nudge today');
+reset role;
 delete from public.nudges;
 delete from public.notifications;
 

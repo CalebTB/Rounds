@@ -15,7 +15,7 @@ The server side of Builds lines 2 to 8.
   - `app_config` gains `auto_nudge_max_count` (3) and `auto_nudge_hour` (9).
   - Notification kind `event_nudge`: one bell row per person per nudge, from the host (or from nobody when automatic). `data` carries `asks` (any of `answer`, `pay`, `bring`), `automatic`, and what the words need: `note` (the cost, when only one is unpaid), `labels` (the first two unclaimed items), `open_count`, and for an automatic nudge `days_to_go`. Never an amount.
   - `event_waiting(event_id)`: the host's Who hasn't. Three lists (`answer`, `pay` with `amount_cents`, `bring`), each person with `display_name`, `avatar_path`, `asked_at` and `nudged_at`, plus `people_count`, `nudge_all_back_at` and the event's `auto` settings. Only the host; anyone else gets RD007.
-  - `nudge_all(event_id)`: one `event_nudge` per waiting person covering every list they are on. Returns `nudged` and `back_at`. Refuses with RD016 (`nudge_too_soon`, detail = when it comes back) inside 24 hours of the host's last Nudge all on the event, and RD017 when nobody is waiting.
+  - `nudge_all(event_id, asks)`: one `event_nudge` per waiting person covering every list they are on, or only the lists in `asks` (any of `answer`, `pay`, `bring`; left out, all three). Added in `20261215050000_nudge_all_asks.sql` (A15). Returns `nudged` and `back_at`. Refuses with RD016 (`nudge_too_soon`, detail = when it comes back) inside 24 hours of the host's last Nudge all on the event, and RD017 when nobody is waiting.
   - `set_auto_nudges(event_id, answers, payments, bring, every_days)`: host only; refused for a cancelled event (RD015) or one still polling (RD018).
   - `set_group_nudges_off(group_id, off)`: the caller's own switch; RD006 if not an active member.
   - `send_auto_nudges(at)`: pg_cron, hourly (`0 * * * *`). Sends at `auto_nudge_hour` in the event's zone, at most at the host's pace per person, at most `auto_nudge_max_count` times per kind per person, answers and bring only before the event starts, and only while the host still reaches the event.
@@ -23,7 +23,7 @@ The server side of Builds lines 2 to 8.
   - Internal helpers, owner only: `event_waiting_people`, `nudges_off_for`, `event_nudge_data`.
 - **send-push**: `nudge_words.ts` (the `event_nudge` words, as `V2NudgePush`), the version gate and the 1.5 fallback (`versions.ts`, `send_pending.ts`), prefs (`prefs.ts`), and nudges off for every nudge kind (`membership.ts`, `store.ts`, `postgrest_store.ts`).
 - **Push words** in `lib/l10n/app_en.arb`: the 16 `pushNudge*` keys, exported to `push_words.json`, with `lib/l10n/generated/` remade by `flutter gen-l10n`.
-- **Tests**: `supabase/tests/nudges_flow_test.sql` (62) and `supabase/tests/nudges_access_test.sql` (42), with the definer list in `crew_access_test.sql` updated. send-push has `nudge_words_test.ts` and new cases in `send_pending_test.ts` and `postgrest_store_test.ts`.
+- **Tests**: `supabase/tests/nudges_flow_test.sql` (70) and `supabase/tests/nudges_access_test.sql` (42), with the definer list in `crew_access_test.sql` updated. send-push has `nudge_words_test.ts` and new cases in `send_pending_test.ts` and `postgrest_store_test.ts`.
 
 ## What was left out, and why
 
@@ -34,11 +34,12 @@ The server side of Builds lines 2 to 8.
 
 | Migration | Adds | Changes |
 | --- | --- | --- |
+| `20261215050000_nudge_all_asks.sql` | `nudge_all(event_id uuid, asks text[] default null)` | drops the one-argument `nudge_all(uuid)`; a call with only the event still works through the default |
 | `20261215014500_nudges.sql` | Functions `event_waiting`, `nudge_all`, `set_auto_nudges`, `set_group_nudges_off`, `send_auto_nudges`, `event_waiting_people`, `nudges_off_for`, `event_nudge_data`. Columns `nudges.via`, `events.auto_nudge_*`, `memberships.nudges_off`. Kind `event_nudge`. Cron job `send_auto_nudges`. Config `auto_nudge_max_count`, `auto_nudge_hour`. Index `nudges_from_user_via_idx`, `events_auto_nudge_idx` | `nudges_kind_check` (`bring`), `notifications_kind_known`, `send_nudge`, `my_groups()` (dropped and remade with `nudges_off`) |
 
 ### Errors
 
-No new codes (A12). Reused: RD001 not_signed_in, RD006 not_a_member, RD007 event_not_found, RD015 event_cancelled, RD016 nudge_too_soon, RD017 nothing_to_nudge, RD018 event_polling. 23502 is a missing argument, 23514 a pace other than 1, 2 or 7. The next free code is still **RD071**.
+No new codes (A12). Reused: RD001 not_signed_in, RD006 not_a_member, RD007 event_not_found, RD015 event_cancelled, RD016 nudge_too_soon, RD017 nothing_to_nudge, RD018 event_polling. 23502 is a missing argument, 23514 a pace other than 1, 2 or 7, or a bad `asks` (`bad_asks`: empty, a null, or anything but `answer`, `pay` and `bring`). The next free code is still **RD071**.
 
 ## Decisions made along the way
 
@@ -58,6 +59,8 @@ All are defaults, waiting on Caleb.
 - **A12.** No new error codes: the existing ones say each refusal (RD016 for Nudge all inside 24 hours, RD017 for nobody waiting).
 - **A13.** The push words live in `lib/l10n/app_en.arb` (`check_push_words.py` requires it), a file outside what Part A owns. Only the 16 `pushNudge*` keys were added.
 - **A14.** The hourly job reaches a half-hour zone such as India at 9:30, not 9:00.
+- **A15.** Caleb, Dec 14 (11:00 PM Central, "Approve all, with Nudges changes", `chat-4-6-together.md`, "Changes to nudges-1", 1): `nudge_all` takes an optional `asks`, so Chat piece 6's event card can nudge for answers only. Defaults, waiting on Caleb: Nudge all's once a day still counts per host and event whatever was asked, so after the card's Nudge, Who hasn't reads "Nudged today" too (as `chat-6-plan.md` assumes); people on none of the lists asked for are neither nudged nor counted; nobody waiting on those lists is RD017. It is a second migration, because the first was already committed on this branch and a committed migration is never edited.
+- **A16.** Caleb, same card, change 2: Parts B and C run at the same time. C's Automatic nudges row goes in a file of its own and B leaves one empty slot for it on Who hasn't, so they share no files. Nothing in Part A changes for it.
 
 ## Names added or changed
 
@@ -65,10 +68,11 @@ All are defaults, waiting on Caleb.
 
 ## For the other parts
 
-- **B** calls `event_waiting(event_id)` and `nudge_all(event_id)`. The button shows when `people_count > 0`. After Nudge all, `nudge_all_back_at` says when it comes back; RD016's detail carries the same moment. `bring` needs adding to `nudge_kind.dart`. The push tap opens the event from `data.event_id`.
-- **C** calls `set_auto_nudges(...)` with all five arguments, reading the current values from `event_waiting(...).auto`, and `set_group_nudges_off(group_id, off)` with `nudges_off` from `my_groups()`.
+- **B** calls `event_waiting(event_id)` and `nudge_all(event_id)` (no `asks`). It leaves one empty slot on Who hasn't for C's Automatic nudges row (A16). The button shows when `people_count > 0`. After Nudge all, `nudge_all_back_at` says when it comes back; RD016's detail carries the same moment. `bring` needs adding to `nudge_kind.dart`. The push tap opens the event from `data.event_id`.
+- **Chat piece 6 (6B)** calls `nudge_all(event_id, array['answer'])` and reads `event_waiting(event_id)` for the answer list and `nudge_all_back_at`.
+- **C** runs beside B, with its row in a file of its own, and calls `set_auto_nudges(...)` with all five arguments, reading the current values from `event_waiting(...).auto`, and `set_group_nudges_off(group_id, off)` with `nudges_off` from `my_groups()`.
 - **After `money-1` merges**, before the pull request:
-  - give this migration a timestamp after `money-1`'s, if `money-1`'s is later;
+  - give both migrations timestamps after `money-1`'s, if `money-1`'s is later;
   - whichever migration is later rewrites the `app_config` table comment with both pieces' keys;
   - merge `docs/names.json`, the spec rows and the definer list in `crew_access_test.sql` by hand (both pieces add lines);
   - error codes don't clash: this piece adds none.
@@ -92,7 +96,7 @@ None for Part A on its own. The close writes them for the whole piece.
 
 ## Checks
 
-- `supabase test db` on the local stack: every file passed, including the two new ones.
+- `supabase test db` on the local stack: 91 files, 4,015 tests, all passed (after A15).
 - `supabase db lint --fail-on error`: no errors. Security advisors: none.
 - `/rls-audit` (the `rls-auditor` subagent): nothing to fix; the two rough edges above are its notes.
 - send-push `deno test`: 134 passed. `deno check`: clean.
