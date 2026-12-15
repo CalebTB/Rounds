@@ -300,12 +300,16 @@ GoRoute _owedPage() => GoRoute(
 /// The event page, pushed inside Home or Events, keeping the tab bar
 /// ("event detail … keep[s] it"), its back reading that tab
 /// (`AppRoutes.eventOn`). One for each tab, since a route sits in one
-/// place.
+/// place. Opened from a crew chat's event card, its back goes to that crew
+/// chat instead (`AppRoutes.eventFromCrewChat`).
 GoRoute _eventPage() => GoRoute(
   path: AppRoutes.eventPattern,
   pageBuilder: (context, state) => pushPage(
     state,
-    EventScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+    EventScreen(
+      eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+      crewChatGroupId: state.uri.queryParameters[AppRoutes.crewChatQuery],
+    ),
   ),
 );
 
