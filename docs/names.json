@@ -248,7 +248,8 @@
   "chat_made_source",
   "chat_made_line_data",
   "bring_from_message",
-  "mark_made_from_message"
+  "mark_made_from_message",
+  "chat_card_events"
  ],
  "notification_kinds": [
   "event_new",
