@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/no_retry.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'chat_message.dart';
 import 'chat_providers.dart';
 import 'chat_thread_controller.dart';
@@ -28,6 +29,15 @@ final class ChatQuoteShown extends ChatQuote {
           .where((line) => line.isNotEmpty)
           .firstOrNull ??
       '';
+
+  /// What the quote shows under the name: [firstLine], or for a headcount,
+  /// which has no words of its own, "Ask who's free", and for a poll
+  /// "Poll" (Chat piece 2).
+  String lineIn(AppLocalizations words) => switch (original.card) {
+    ChatHeadcountCard() => words.crewChatAskWhosFree,
+    ChatPollCard() => words.chatAddPoll,
+    _ => firstLine,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -62,20 +72,22 @@ final class ChatQuoteHidden extends ChatQuote {
 
 /// What of a message says which quote it shows: its chat, the original
 /// while it is there, and the original's id as sent.
-typedef ChatReplyOf = ({String eventId, String? replyToId, String? quotedId});
+typedef ChatReplyOf = ({ChatRoom room, String? replyToId, String? quotedId});
 
 extension ChatMessageReplyOf on ChatMessage {
   /// What [chatQuoteProvider] takes for this message.
   ChatReplyOf get replyOf =>
-      (eventId: eventId, replyToId: replyToId, quotedId: quotedId);
+      (room: room, replyToId: replyToId, quotedId: quotedId);
 }
 
-/// A message read by its id, for a quote whose original isn't in the
-/// thread read: null when the caller can't see it. Read once while its
+/// A message read by its room and id, for a quote whose original isn't in
+/// the thread read: null when the caller can't see it. Read once while its
 /// quote shows; a failed read isn't tried again by itself.
 final chatOriginalProvider = FutureProvider.autoDispose
-    .family<ChatMessage?, String>(
-      (ref, messageId) => ref.watch(chatRepositoryProvider).message(messageId),
+    .family<ChatMessage?, ({ChatRoom room, String messageId})>(
+      (ref, original) => ref
+          .watch(chatRepositoryProvider)
+          .message(original.room, original.messageId),
       retry: noAutomaticRetry,
     );
 
@@ -97,7 +109,7 @@ final chatQuoteProvider = Provider.autoDispose.family<ChatQuote?, ChatReplyOf>((
     return reply.quotedId == null ? null : const ChatQuoteDeleted();
   }
   final (shown, reported) = ref.watch(
-    chatThreadProvider(reply.eventId).select((state) {
+    chatThreadProvider(reply.room).select((state) {
       final thread = state.thread;
       return (
         thread?.messages
@@ -109,7 +121,9 @@ final chatQuoteProvider = Provider.autoDispose.family<ChatQuote?, ChatReplyOf>((
   );
   if (reported) return const ChatQuoteHidden();
   if (shown != null) return ChatQuoteShown(shown);
-  return switch (ref.watch(chatOriginalProvider(originalId))) {
+  return switch (ref.watch(
+    chatOriginalProvider((room: reply.room, messageId: originalId)),
+  )) {
     AsyncData(value: final original?) => ChatQuoteShown(original),
     AsyncData() => const ChatQuoteHidden(),
     _ => null,

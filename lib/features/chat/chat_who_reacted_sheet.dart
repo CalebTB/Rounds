@@ -27,14 +27,14 @@ import 'chat_thread_view.dart';
 /// knows ([senderOf]). Once nobody's reaction is left, the sheet closes.
 Future<void> showChatWhoReacted(
   BuildContext context, {
-  required String eventId,
+  required ChatRoom room,
   required ChatMessage message,
   required bool own,
   required String? viewerId,
   required ChatSender Function(String personId) senderOf,
 }) {
   final words = AppLocalizations.of(context);
-  final line = ChatQuoteShown(message).firstLine;
+  final line = ChatQuoteShown(message).lineIn(words);
   return showAppSheet<void>(
     context: context,
     title: words.chatWhoReactedTitle,
@@ -42,25 +42,25 @@ Future<void> showChatWhoReacted(
         ? words.chatWhoReactedOnYours(line)
         : words.chatWhoReactedOn(senderOf(message.authorId ?? '').name, line),
     builder: (_) => _WhoReacted(
-      eventId: eventId,
+      room: room,
       message: message,
       viewerId: viewerId,
       senderOf: senderOf,
-      reacting: ChatReacting.of(context, eventId),
+      reacting: ChatReacting.of(context, room),
     ),
   );
 }
 
 class _WhoReacted extends ConsumerStatefulWidget {
   const _WhoReacted({
-    required this.eventId,
+    required this.room,
     required this.message,
     required this.viewerId,
     required this.senderOf,
     required this.reacting,
   });
 
-  final String eventId;
+  final ChatRoom room;
   final ChatMessage message;
   final String? viewerId;
   final ChatSender Function(String personId) senderOf;
@@ -80,7 +80,7 @@ class _WhoReactedState extends ConsumerState<_WhoReacted> {
     final words = AppLocalizations.of(context);
     final message =
         ref
-            .watch(chatThreadProvider(widget.eventId))
+            .watch(chatThreadProvider(widget.room))
             .thread
             ?.messages
             .where((shown) => shown.id == widget.message.id)

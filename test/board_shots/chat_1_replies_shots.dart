@@ -46,7 +46,7 @@ void _replyToGone(ChatWorld world, String eventId) {
   world.chat.addMessage(
     ChatMessage(
       id: 'reply-to-gone',
-      eventId: eventId,
+      room: ChatRoom.event(eventId),
       authorId: sam.id,
       kind: ChatMessageKind.text,
       body: 'Ha, no worries. I’ll leave at 4:30 either way.',
@@ -126,7 +126,11 @@ final chat1RepliesShots = [
     dark: 'DarkV2ChatNewBelow',
     open: (tester) async {
       final world = await openBoardChat(tester, before: _longer);
-      final eventId = world.chat.messagesIn('friendsgiving').first.eventId;
+      final eventId = world.chat
+          .messagesIn('friendsgiving')
+          .first
+          .room
+          .eventId!;
       final position = threadPosition(tester);
       position.jumpTo(position.maxScrollExtent);
       await tester.pumpAndSettle();

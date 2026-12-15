@@ -156,6 +156,9 @@ abstract final class AppRoutes {
   /// [editCirclePattern].
   static const circleIdParameter = 'circleId';
 
+  /// The group's id in [crewChatPattern].
+  static const groupIdParameter = 'groupId';
+
   /// [crewCircle] for the router, inside the Crew tab.
   static const circlePattern = '$circleSegment/:$circleIdParameter';
 
@@ -288,6 +291,14 @@ abstract final class AppRoutes {
   static String chatOn(String tabRoot, String eventId) =>
       '$tabRoot/$chatSegment/$eventId';
 
+  /// A group's crew chat (V2CrewChat, Chat piece 2), opened from the Crew
+  /// tab's crew chat card in [crew], or from a crew chat's push or bell
+  /// row over [home]. Like [chatOn], its path is under that tab but it
+  /// covers the tab bar, sitting over the tabs. Its back button reads
+  /// "Crew".
+  static String crewChatOn(String tabRoot, String groupId) =>
+      '$tabRoot/$crewChatSegment/$groupId';
+
   /// An event's bring list (MvpBring), pushed inside the tab its event page
   /// is in, [home] or [events], keeping the tab bar, from the Bring list
   /// card on the event page or a `slot_removed` push.
@@ -361,6 +372,12 @@ abstract final class AppRoutes {
 
   /// [chatOn]'s path under a tab, for the router.
   static const chatPattern = '$chatSegment/:$eventIdParameter';
+
+  /// The part of [crewChatOn] after the tab, before the group's id.
+  static const crewChatSegment = 'crew-chat';
+
+  /// [crewChatOn]'s path under a tab, for the router.
+  static const crewChatPattern = '$crewChatSegment/:$groupIdParameter';
 
   /// The last part of [santaWishOn], for the router.
   static const santaWishSegment = 'wish';

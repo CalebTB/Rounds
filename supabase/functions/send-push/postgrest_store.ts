@@ -8,6 +8,7 @@
 
 import type { CircleMember, GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs } from "./types.ts";
+import { CREW_PUSHES_MIN_VERSION_KEY } from "./versions.ts";
 
 export class PostgrestStore implements PushStore {
   private readonly rest: string;
@@ -45,7 +46,7 @@ export class PostgrestStore implements PushStore {
   }
 
   devices(userIds: string[]): Promise<Device[]> {
-    return this.inList<Device>("device_tokens?select=token,user_id,platform,time_zone", "user_id", userIds);
+    return this.inList<Device>("device_tokens?select=token,user_id,platform,time_zone,app_version", "user_id", userIds);
   }
 
   prefs(userIds: string[]): Promise<Prefs[]> {
@@ -87,13 +88,24 @@ export class PostgrestStore implements PushStore {
     return this.inList<Membership>("memberships?select=user_id,group_id,muted&left_at=is.null", "user_id", userIds);
   }
 
+  /** From the SQL function push_message_texts, which reads both chats and the cards (chat-2). */
   async messageBodies(messageIds: string[]): Promise<Map<string, string>> {
-    const rows = await this.inList<{ id: string; body: string }>(
-      "event_messages?select=id,body&kind=eq.text",
-      "id",
-      messageIds,
+    if (messageIds.length === 0) return new Map();
+    const rows = await this.request<{ id: string; body: string }[]>(
+      "POST",
+      "rpc/push_message_texts",
+      { message_ids: [...new Set(messageIds)] },
     );
     return new Map(rows.map((row) => [row.id, row.body]));
+  }
+
+  async crewPushesMinVersion(): Promise<string | null> {
+    const rows = await this.request<{ value: unknown }[]>(
+      "GET",
+      `app_config?select=value&key=eq.${CREW_PUSHES_MIN_VERSION_KEY}`,
+    );
+    const value = rows[0]?.value;
+    return typeof value === "string" ? value : null;
   }
 
   async forgetToken(token: string): Promise<void> {

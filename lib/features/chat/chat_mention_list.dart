@@ -9,7 +9,8 @@ import 'chat_people.dart';
 /// The people that lift over the message box when @ is typed
 /// (V2ChatMention): each at least `row-min` tall, their face
 /// (`avatar-sm`), their name in `body-strong` and their answer in
-/// `footnote` `text-muted`, `border` between them, on `surface` with
+/// `footnote` `text-muted` (none in a crew chat, which has no event),
+/// `border` between them, on `surface` with
 /// `shadow-float` and `radius-md`. Picking one calls [onPick].
 ///
 /// It is never taller than [maxHeight], and scrolls past it.
@@ -88,12 +89,13 @@ class ChatMentionList extends StatelessWidget {
                         person.name,
                         style: AppTextStyles.bodyStrong.copyWith(color: c.text),
                       ),
-                      Text(
-                        _answer(person.answer, words),
-                        style: AppTextStyles.footnote.copyWith(
-                          color: c.textMuted,
+                      if (person.inEvent)
+                        Text(
+                          _answer(person.answer, words),
+                          style: AppTextStyles.footnote.copyWith(
+                            color: c.textMuted,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),

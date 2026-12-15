@@ -15,12 +15,15 @@ import '../../core/navigation/tab_scroll.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../chat/chat_providers.dart';
+import '../chat/chat_room.dart';
 import '../circles/circle_counts.dart';
 import '../circles/circles_providers.dart';
 import 'crew_list.dart';
 import 'crew_providers.dart';
 import 'crew_skeleton.dart';
 import 'group_left_check.dart';
+import '../groups/my_groups.dart';
 import '../groups/selector/group_selector.dart';
 
 /// The Crew tab (MvpCrew, MvpCrewSolo): "Crew" pinned in the top bar with
@@ -104,6 +107,11 @@ class _CrewBody extends ConsumerWidget {
       onRefresh: () => Future.wait([
         ref.refresh(crewGroupProvider(groupId).future),
         ref.refresh(groupCirclesProvider(groupId).future),
+        // The crew chat's card reads again too; its failure keeps what
+        // showed and never fails the tab's refresh.
+        ref
+            .refresh(chatSummaryProvider(ChatRoom.group(groupId)).future)
+            .then<void>((_) {}, onError: (Object _) {}),
       ]),
       content: (context) => CrewList(
         group: crew.requireValue,
@@ -117,7 +125,8 @@ class _CrewBody extends ConsumerWidget {
         onOpenCircle: (id) => context.go(AppRoutes.crewCircle(id)),
         onNewCircle: () => unawaited(context.push(AppRoutes.newCircle)),
       ),
-      loading: (context) => CrewSkeleton(circles: heldCircles),
+      loading: (context) =>
+          CrewSkeleton(circles: heldCircles, groupName: _nameOf(ref, groupId)),
       failure: (context, {required onRetry, required retrying}) =>
           AppCenteredBody(
             child: ErrorState(
@@ -137,4 +146,13 @@ class _CrewBody extends ConsumerWidget {
       },
     );
   }
+}
+
+/// The group's name as the group selector's list has it, or null while it
+/// isn't read.
+String? _nameOf(WidgetRef ref, String groupId) {
+  for (final group in ref.watch(myGroupsProvider).value ?? const []) {
+    if (group.groupId == groupId) return group.name;
+  }
+  return null;
 }

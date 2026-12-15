@@ -18,7 +18,7 @@ import 'chat_test_kit.dart';
 ChatMessage text(String id, String authorId, DateTime at, {String? client}) =>
     ChatMessage(
       id: id,
-      eventId: 'e1',
+      room: ChatRoom.event('e1'),
       authorId: authorId,
       kind: ChatMessageKind.text,
       body: id,
@@ -158,7 +158,7 @@ void main() {
       ChatOutboxEntry entry(String id, {bool failed = false}) =>
           ChatOutboxEntry(
             clientId: id,
-            eventId: 'e1',
+            room: ChatRoom.event('e1'),
             authorId: sam.id,
             body: id,
             createdAt: central(11, 28, 8),

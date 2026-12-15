@@ -34,6 +34,7 @@ class EventFormView extends StatelessWidget {
     required this.onOpenRepeats,
     this.onCancelEvent,
     this.who,
+    this.banner,
     this.whenKey,
     this.dayRowKey,
     this.timeRowKey,
@@ -64,6 +65,9 @@ class EventFormView extends StatelessWidget {
   /// Create only, with circles to pick from: the Who's it for field.
   final Widget? who;
 
+  /// Over everything, as Make it an event's banner (V2CreateFromHeadcount).
+  final Widget? banner;
+
   /// On the Date and Time rows together and on each, which the iPhone
   /// wheels keep above them as they fill them in.
   final Key? whenKey;
@@ -76,6 +80,11 @@ class EventFormView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (banner case final banner?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.space3),
+            child: banner,
+          ),
         if (who case final who?)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.space3),

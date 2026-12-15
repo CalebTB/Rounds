@@ -835,6 +835,11 @@
       "canvas": "Rounds · You and notifications"
     },
     {
+      "board": "V2ChatAddMenu",
+      "dark": "DarkV2ChatAddMenu",
+      "sprint": "chat-2"
+    },
+    {
       "board": "V2ChatHold",
       "dark": "DarkV2ChatHold",
       "sprint": "chat-1"
@@ -915,11 +920,66 @@
       "canvas": "Rounds · Crew"
     },
     {
+      "board": "V2CreateFromHeadcount",
+      "dark": "DarkV2CreateFromHeadcount",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChat",
+      "dark": "DarkV2CrewChat",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatBell",
+      "dark": "DarkV2CrewChatBell",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatCard",
+      "dark": "DarkV2CrewChatCard",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatEmpty",
+      "dark": "DarkV2CrewChatEmpty",
+      "sprint": "chat-2"
+    },
+    {
       "board": "V2GroupAdd",
       "dark": "DarkV2GroupAdd",
       "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2HeadcountAsk",
+      "dark": "DarkV2HeadcountAsk",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2HeadcountCard",
+      "dark": "DarkV2HeadcountCard",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2HeadcountDone",
+      "dark": "DarkV2HeadcountDone",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2HeadcountHost",
+      "dark": "DarkV2HeadcountHost",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2PollAsk",
+      "dark": "DarkV2PollAsk",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2PollCard",
+      "dark": "DarkV2PollCard",
+      "sprint": "chat-2"
     },
     {
       "board": "V2HomeError",

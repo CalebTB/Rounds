@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/calendar_feed/calendar_feed_screen.dart';
+import '../../features/chat/chat_room.dart';
 import '../../features/chat/chat_screen.dart';
 import '../../features/circles/circle_screen.dart';
 import '../../features/crew/crew_screen.dart';
@@ -330,13 +331,29 @@ GoRoute _answersPage() => GoRoute(
 /// opens from (`AppRoutes.chatOn`), on the router's [root] navigator, so it
 /// covers the tab bar as the event form does. The event page, and one a
 /// card opened (Motion 14), stays under it in its tab.
+///
+/// A group's crew chat (`AppRoutes.crewChatOn`, Chat piece 2) opens the
+/// same way, from the Crew tab's card or from a crew push or bell row
+/// over Home.
 List<RouteBase> _chatPage(GlobalKey<NavigatorState> root) => [
   GoRoute(
     path: AppRoutes.chatPattern,
     parentNavigatorKey: root,
     pageBuilder: (context, state) => pushPage(
       state,
-      ChatScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+      ChatScreen(
+        room: ChatRoom.event(state.pathParameters[AppRoutes.eventIdParameter]!),
+      ),
+    ),
+  ),
+  GoRoute(
+    path: AppRoutes.crewChatPattern,
+    parentNavigatorKey: root,
+    pageBuilder: (context, state) => pushPage(
+      state,
+      ChatScreen(
+        room: ChatRoom.group(state.pathParameters[AppRoutes.groupIdParameter]!),
+      ),
     ),
   ),
 ];

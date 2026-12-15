@@ -63,6 +63,12 @@ class FakeStore implements PushStore {
     this.askedForBodies.push(messageIds);
     return Promise.resolve(new Map([...this.bodies].filter(([id]) => messageIds.includes(id))));
   }
+  minVersion: string | null = "1.6.0";
+  askedForVersion = 0;
+  crewPushesMinVersion() {
+    this.askedForVersion++;
+    return Promise.resolve(this.minVersion);
+  }
   forgetToken(token: string) {
     this.forgotten.push(token);
     this.phones = this.phones.filter((d) => d.token !== token);
@@ -442,4 +448,97 @@ Deno.test("a guest on a group event is told, even outside the group and its circ
   const summary = await sendPending(store, sender);
   assertEquals(sender.sent.map((m) => m.token), ["token-ana-eastern"]);
   assertEquals(summary.skipped, 1);
+});
+
+// chat-2: the crew chat ----------------------------------------------------------------
+
+function crewRow(id: string, user: string, sending: Array<Record<string, string>>): Notification {
+  return {
+    id,
+    user_id: user,
+    kind: "crew_message",
+    event_id: null,
+    group_id: "g1",
+    data: { group_name: "The Usuals", actor_name: "Priya", message_count: sending.length, sender_ids: [], sending },
+  };
+}
+
+const ANA_NEW: Device = { ...ANA_EASTERN, token: "token-ana-new", app_version: "1.6.0" };
+const ANA_OLD: Device = { ...ANA_CENTRAL, token: "token-ana-old", app_version: null };
+
+Deno.test("a crew row sends one push per message and card, titled with the group, to the phones that open it", async () => {
+  const store = new FakeStore(
+    [crewRow("c1", "ana", [
+      { message_id: "m1", actor_name: "Priya" },
+      { message_id: "m2", actor_name: "Jordan", card: "headcount" },
+      { message_id: "m3", actor_name: "Jordan", card: "poll" },
+    ])],
+    [ANA_NEW, ANA_OLD],
+  );
+  store.bodies = new Map([["m1", "Lake?"], ["m2", "Lake day Saturday?"], ["m3", "Which pie?"]]);
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.title, m.body]), [
+    ["token-ana-new", "The Usuals", "Priya: Lake?"],
+    ["token-ana-new", "The Usuals", "Jordan asked who’s free: Lake day Saturday?"],
+    ["token-ana-new", "The Usuals", "Jordan started a poll: Which pie?"],
+  ]);
+  assertEquals(sender.sent[0].data, { kind: "crew_message", notification_id: "c1", group_id: "g1" });
+  assertEquals(summary, { claimed: 1, sent: 3, skipped: 0, gone: 0, failed: 0 });
+  assertEquals(store.askedForBodies, [["m1", "m2", "m3"]]);
+});
+
+Deno.test("Done when (chat-2, 7): a poll in an event chat skips a 1.5 phone; its other messages reach it", async () => {
+  const row1 = chatRow("c1", "ana", [["m1", "Priya"], ["m2", "Jordan"]]);
+  (row1.data.sending as Array<Record<string, string>>)[1].card = "poll";
+  const store = new FakeStore([row1], [ANA_NEW, ANA_OLD]);
+  store.bodies = new Map([["m1", "Pie?"], ["m2", "Which pie?"]]);
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.body]), [
+    ["token-ana-new", "Priya: Pie?"],
+    ["token-ana-old", "Priya: Pie?"],
+    ["token-ana-new", "Jordan started a poll: Which pie?"],
+  ]);
+});
+
+Deno.test("a reaction on a crew message goes to the new phone only, with the group and the message", async () => {
+  const reaction: Notification = {
+    id: "r1", user_id: "ana", kind: "chat_reaction", event_id: null, group_id: "g1",
+    data: { group_name: "The Usuals", actor_name: "Priya", reaction: "love", message_id: "m1" },
+  };
+  const store = new FakeStore([reaction], [ANA_NEW, ANA_OLD]);
+  store.bodies = new Map([["m1", "Lake?"]]);
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.title, m.body]), [["token-ana-new", "The Usuals", "Priya loved: Lake?"]]);
+  assertEquals(sender.sent[0].data, { kind: "chat_reaction", notification_id: "r1", group_id: "g1", message_id: "m1" });
+});
+
+Deno.test("a crew row of a muted group, or of a group left, sends nothing; crew pushes follow the chat switch", async () => {
+  const sending = [{ message_id: "m1", actor_name: "Priya" }];
+  const muted = new FakeStore([crewRow("c1", "ana", sending)], [ANA_NEW]);
+  muted.members = [{ user_id: "ana", group_id: "g1", muted: true }];
+  muted.bodies = new Map([["m1", "Lake?"]]);
+  const left = new FakeStore([crewRow("c1", "ana", sending)], [ANA_NEW]);
+  left.members = [{ user_id: "ana", group_id: "other" }];
+  left.bodies = new Map([["m1", "Lake?"]]);
+  const off = new FakeStore(
+    [crewRow("c1", "ana", sending)],
+    [ANA_NEW],
+    [{ user_id: "ana", event_reminders: true, rsvp_nudges: true, chat_messages: false, balance_reminders: true }],
+  );
+  off.bodies = new Map([["m1", "Lake?"]]);
+  for (const store of [muted, left, off]) {
+    const sender = new FakeSender();
+    const summary = await sendPending(store, sender);
+    assertEquals(sender.sent, []);
+    assertEquals(summary.skipped, 1);
+  }
+});
+
+Deno.test("with no chat rows, the batch doesn't read the app version setting", async () => {
+  const store = new FakeStore([row("n1", "ana", "event_new")], [ANA_EASTERN]);
+  await sendPending(store, new FakeSender());
+  assertEquals(store.askedForVersion, 0);
 });

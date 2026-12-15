@@ -16,6 +16,7 @@ import 'package:rounds/core/widgets/top_bar/top_bar_back_arrow.dart';
 import 'package:rounds/features/chat/chat_line.dart';
 import 'package:rounds/features/chat/chat_outbox.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat/chat_send_button.dart';
 import 'package:rounds/features/chat/chat_skeleton.dart';
@@ -63,14 +64,14 @@ String busyChat(ChatWorld world) {
   world.outbox.entries.addAll([
     ChatOutboxEntry(
       clientId: 'waiting',
-      eventId: id,
+      room: ChatRoom.event(id),
       authorId: sam.id,
       body: 'Save me a seat.',
       createdAt: central(11, 28, 11, 50),
     ),
     ChatOutboxEntry(
       clientId: 'failed',
-      eventId: id,
+      room: ChatRoom.event(id),
       authorId: sam.id,
       body: 'Running late.',
       createdAt: central(11, 28, 11, 55),

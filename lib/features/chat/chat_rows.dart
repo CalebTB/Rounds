@@ -57,6 +57,25 @@ final class ChatUnknownRow extends ChatRow {
   String get key => 'unknown ${message.id}';
 }
 
+/// A card in a crew chat (Chat piece 2): a headcount, or the event one
+/// became. A headcount that became an event the thread also shows is
+/// [folded]: it folds away as the event's card rises in its place (Motion
+/// 43), and stays folded.
+final class ChatCardRow extends ChatRow {
+  const ChatCardRow(this.message, {required this.own, this.folded = false});
+
+  final ChatMessage message;
+
+  /// Whether the signed-in person asked it, or made the event.
+  final bool own;
+  final bool folded;
+
+  ChatCard get card => message.card!;
+
+  @override
+  String get key => 'card ${message.id}';
+}
+
 /// What shows under your own message: its time, "Waiting to send", or
 /// "Not sent. Tap to retry." (Motion 21).
 enum ChatOwnStatus { time, waiting, failed }
@@ -128,7 +147,8 @@ final class ChatTextRow extends ChatRow {
 /// ones, with a day row wherever the day changes on this phone, and the
 /// New line above [firstUnreadId]. A grey line this build can't word is
 /// left out; a message of a kind it can't show reads "Update Rounds to see
-/// this" ([ChatUnknownRow]). A waiting message the server already has (the same client
+/// this" ([ChatUnknownRow]). A card is a [ChatCardRow], a headcount that
+/// became an event in the thread folded. A waiting message the server already has (the same client
 /// id) shows once, as sent.
 ///
 /// A message joins the run before it when it comes from the same person
@@ -144,6 +164,11 @@ List<ChatRow> chatRows({
   required PhoneTimeZone zone,
 }) {
   final sentIds = {for (final message in messages) ?message.clientId};
+  // The headcounts whose event's card is in the thread.
+  final madeEvents = {
+    for (final message in messages)
+      if (message.card case ChatEventCard(:final headcountId?)) headcountId,
+  };
   final rows = <ChatRow>[];
   CalendarDay? lastDay;
   void dayOf(DateTime at) {
@@ -154,6 +179,13 @@ List<ChatRow> chatRows({
 
   for (final message in messages) {
     if (message.isSystem && message.line == null) continue;
+    // A folded headcount takes no room, so it brings no day of its own.
+    if (message.card case ChatHeadcountCard(
+      :final headcountId,
+    ) when madeEvents.contains(headcountId)) {
+      rows.add(ChatCardRow(message, own: false, folded: true));
+      continue;
+    }
     dayOf(message.sentAt);
     if (message.id == firstUnreadId) rows.add(const ChatNewRow());
     if (message.isSystem) {
@@ -162,6 +194,15 @@ List<ChatRow> chatRows({
     }
     if (message.isUnknown) {
       rows.add(ChatUnknownRow(message));
+      continue;
+    }
+    if (message.card != null) {
+      rows.add(
+        ChatCardRow(
+          message,
+          own: message.authorId != null && message.authorId == viewerId,
+        ),
+      );
       continue;
     }
     rows.add(

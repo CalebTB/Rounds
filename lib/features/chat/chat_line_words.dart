@@ -43,6 +43,7 @@ extension ChatLineWords on AppLocalizations {
       ChatLineEdited(:final start) => chatLineMovedTime(name, when(start)),
       ChatLinePicked(:final start) => chatLinePicked(name, when(start)),
       ChatLineCancelled() => chatLineCancelled(name),
+      ChatLineMadeEvent(:final title) => chatLineMadeEvent(name, title),
     };
   }
 

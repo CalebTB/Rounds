@@ -59,14 +59,36 @@ Deno.test("the settings read includes the chat switch", async () => {
   );
 });
 
-Deno.test("a chat message's words are read by id, text messages only", async () => {
+Deno.test("a chat message's words are asked of the SQL, for either chat and the cards (chat-2)", async () => {
   const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [{ id: "m1", body: "Hi" }])]);
-  const bodies = await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies(["m1", "m2"]);
+  const bodies = await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies(["m1", "m2", "m1"]);
   assertEquals([...bodies], [["m1", "Hi"]]);
+  assertEquals(calls[0].url, "http://127.0.0.1:54321/rest/v1/rpc/push_message_texts");
+  assertEquals(calls[0].init?.method, "POST");
+  assertEquals(JSON.parse(String(calls[0].init?.body)), { message_ids: ["m1", "m2"] });
+});
+
+Deno.test("phones are read with their app version (chat-2)", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [])]);
+  await new PostgrestStore(URL_, JWT_KEY, fetcher).devices(["u1"]);
   assertEquals(
     calls[0].url,
-    'http://127.0.0.1:54321/rest/v1/event_messages?select=id,body&kind=eq.text&id=in.("m1","m2")',
+    'http://127.0.0.1:54321/rest/v1/device_tokens?select=token,user_id,platform,time_zone,app_version&user_id=in.("u1")',
   );
+});
+
+Deno.test("the first app version with crew pushes is read from app_config (chat-2)", async () => {
+  const { fetcher, calls } = scriptedFetch([
+    () => jsonResponse(200, [{ value: "1.6.0" }]),
+    () => jsonResponse(200, []),
+  ]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.crewPushesMinVersion(), "1.6.0");
+  assertEquals(
+    calls[0].url,
+    "http://127.0.0.1:54321/rest/v1/app_config?select=value&key=eq.crew_pushes_min_app_version",
+  );
+  assertEquals(await store.crewPushesMinVersion(), null, "not set");
 });
 
 Deno.test("no message ids asks nothing", async () => {

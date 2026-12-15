@@ -105,7 +105,19 @@ enum AppIcons {
 
   /// The chat's "3 new" and "Back to newest" pills, an arrow down
   /// (V2ChatNewBelow, Motion 41; chat piece 1).
-  arrowDown('arrow_down');
+  arrowDown('arrow_down'),
+
+  /// The crew chat card's speech bubble, on its plum tile (V2CrewChatCard;
+  /// Chat piece 2).
+  chat('chat'),
+
+  /// A raised hand: the headcount card's sunny tile and Ask who's free in
+  /// the chat's Add menu (V2HeadcountCard, V2ChatAddMenu; Chat piece 2).
+  hand('hand'),
+
+  /// Three lines of different lengths: Poll in the chat's Add menu and the
+  /// poll card's coral tile (V2ChatAddMenu, V2PollCard; Chat piece 2).
+  chatPoll('chat_poll');
 
   const AppIcons(this._file, {this.hasGround = false});
 

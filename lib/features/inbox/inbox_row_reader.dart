@@ -26,6 +26,11 @@ import 'inbox_item.dart';
 ///
 /// Each row names its group (Sprint 16): `group_id`, and the group's name
 /// through the embedded `groups(name)`.
+///
+/// A crew chat's row (`crew_message`, Chat piece 2) is a chat row about
+/// its group, with no event: `actor_name`, `sender_ids` and, should the
+/// embedded name be missing, `group_name`. One with no `group_id` is left
+/// out.
 abstract final class InboxRowReader {
   /// The columns it reads, with the name of the row's group (Sprint 16).
   static const columns =
@@ -73,6 +78,8 @@ abstract final class InboxRowReader {
       PushKind.balancePaid => amount != null && paidBy != null,
       PushKind.balanceNudge => amount != null,
       PushKind.slotRemoved => label != null,
+      // Its crew chat is its group's (Chat piece 2).
+      PushKind.crewMessage => row['group_id'] is String,
       _ => true,
     };
     if (!complete) return null;
@@ -114,7 +121,7 @@ abstract final class InboxRowReader {
       groupId: row['group_id'] as String?,
       groupName: switch (row['groups']) {
         {'name': final Object? name} => _text(name),
-        _ => null,
+        _ => _text(data['group_name']),
       },
       createdAt: DateTime.parse(row['created_at'] as String).toUtc(),
     );

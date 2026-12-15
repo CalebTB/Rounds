@@ -7,15 +7,17 @@ import '../circles/crew_circles_skeleton.dart';
 import 'crew_birthdays_skeleton.dart';
 import 'crew_invite_button.dart';
 import 'crew_group.dart';
+import 'crew_chat_card_frame.dart';
 import 'crew_member_row.dart';
 
 /// The Crew tab while its first load runs (Loading README, Skeleton): the
-/// group card's shape, the Birthdays strip's (`CrewBirthdaysSkeleton`),
+/// group card's shape, the crew chat card's (`CrewChatCardSkeleton`, Chat
+/// piece 2), the Birthdays strip's (`CrewBirthdaysSkeleton`),
 /// the Circles section's (`CrewCirclesSkeleton`, Sprint 16.5), the
 /// "Members" heading as a block, as MvpHomeLoading draws its headings,
 /// and skeleton rows, shown only once the wait passes the quiet start.
 /// Screen readers hear "Loading" once. A group of just you lands without
-/// the strip and the circles, shorter than its skeleton: the skeleton holds the taller
+/// the crew chat, the strip and the circles, shorter than its skeleton: the skeleton holds the taller
 /// shape.
 ///
 /// Each row holds the size of a row (`CrewMemberRow`), with the chevron
@@ -35,11 +37,15 @@ import 'crew_member_row.dart';
 ///
 /// Its blocks pulse together, as MvpHomeLoading's do (`SkeletonPulse`).
 class CrewSkeleton extends StatelessWidget {
-  const CrewSkeleton({super.key, this.circles = 0});
+  const CrewSkeleton({super.key, this.circles = 0, this.groupName});
 
   /// How many circles the tab last showed for the group, held by the
   /// Circles section (`CrewCirclesSkeleton`).
   final int circles;
+
+  /// The group's name, when the group selector's list has it already, so
+  /// the crew chat card's line holds its "Say hi" (`CrewChatCardSkeleton`).
+  final String? groupName;
 
   /// Enough rows to fill a phone, so the list doesn't grow when it lands.
   static const _rows = 4;
@@ -78,6 +84,11 @@ class CrewSkeleton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const QuietStart(child: ExcludeSemantics(child: _Card())),
+                  QuietStart(
+                    child: ExcludeSemantics(
+                      child: CrewChatCardSkeleton(groupName: groupName),
+                    ),
+                  ),
                   const CrewBirthdaysSkeleton(),
                   CrewCirclesSkeleton(circles: circles),
                   QuietStart(

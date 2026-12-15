@@ -86,6 +86,9 @@ Future<void> _send(
         EventsProblem.idTaken ||
         EventsProblem.alreadyDrawn ||
         EventsProblem.polling ||
+        EventsProblem.alreadyAnEvent ||
+        EventsProblem.headcountClosed ||
+        EventsProblem.nobodyIn ||
         EventsProblem.unreachable:
       toasts?.show(
         AppToastMessage.problem(

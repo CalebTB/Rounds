@@ -1,10 +1,14 @@
 import 'package:flutter/foundation.dart';
 
+import 'chat_card.dart';
 import 'chat_line.dart';
 import 'chat_reaction.dart';
+import 'chat_room.dart';
 
+export 'chat_card.dart';
 export 'chat_line.dart';
 export 'chat_reaction.dart';
+export 'chat_room.dart';
 
 /// What a chat message is: a person's text, or a grey system line for a
 /// plan change. The same names as `event_messages.kind`, and [unknown] for
@@ -12,6 +16,18 @@ export 'chat_reaction.dart';
 enum ChatMessageKind {
   text('text'),
   system('system'),
+
+  /// A headcount card in a crew chat (Chat piece 2): [ChatHeadcountCard].
+  headcount('headcount'),
+
+  /// The event a headcount became, in a crew chat (Chat piece 2):
+  /// [ChatEventCard].
+  event('event'),
+
+  /// A poll (Chat piece 2): [ChatPollCard]. In a crew chat its own kind;
+  /// in an event chat a grey line the server writes as `system` with
+  /// `data.line` `poll`, read as this kind.
+  poll('poll'),
 
   /// A kind this build doesn't know: the thread reads "Update Rounds to
   /// see this" in its place, never failing the whole chat.
@@ -45,7 +61,7 @@ enum ChatMessageKind {
 class ChatMessage {
   const ChatMessage({
     required this.id,
-    required this.eventId,
+    required this.room,
     required this.kind,
     required this.body,
     required this.sentAt,
@@ -56,10 +72,13 @@ class ChatMessage {
     this.quotedId,
     this.mentions = const [],
     this.reactions = ChatReactions.none,
+    this.card,
   });
 
   final String id;
-  final String eventId;
+
+  /// The chat it was sent in: an event's, or a group's crew chat.
+  final ChatRoom room;
 
   /// Who sent it; null for a system line.
   final String? authorId;
@@ -103,6 +122,10 @@ class ChatMessage {
   /// (`ChatRepository.messages`), and changed in place as heard live.
   final ChatReactions reactions;
 
+  /// For a card ([ChatMessageKind.headcount], [ChatMessageKind.event] or
+  /// [ChatMessageKind.poll]), what it holds; null for any other kind.
+  final ChatCard? card;
+
   /// Whether it is a grey system line rather than a person's message.
   bool get isSystem => kind == ChatMessageKind.system;
 
@@ -120,7 +143,7 @@ class ChatMessage {
   /// The same message with [reactions].
   ChatMessage withReactions(ChatReactions reactions) => ChatMessage(
     id: id,
-    eventId: eventId,
+    room: room,
     kind: kind,
     body: body,
     sentAt: sentAt,
@@ -131,25 +154,37 @@ class ChatMessage {
     quotedId: quotedId,
     mentions: mentions,
     reactions: reactions,
+    card: card,
   );
 
   /// Reads one `event_messages` row, as PostgREST returns it, or as
   /// `send_message` returns it: `id`, `event_id`, `user_id`, `kind`,
   /// `body`, `client_id`, `reply_to_id`, `data` and `created_at`; and the
-  /// phone's copy ([toRow]), which adds `reactions`. A kind it doesn't
+  /// phone's copy ([toRow]), which adds `reactions`. A crew chat's row
+  /// names its `group_id` in place of `event_id` ([ChatRoom.fromRow]). A kind it doesn't
   /// know reads as [ChatMessageKind.unknown], and a reply, mention or
   /// reaction it can't read is left out.
   ///
   /// Throws a [FormatException] or a [TypeError] for a row without its
-  /// id, event or moment.
+  /// id, room or moment.
   factory ChatMessage.fromRow(Map<String, dynamic> row) {
-    final kind = ChatMessageKind.fromWire(row['kind']);
     final data = row['data'];
+    final pollLine = _isPollLine(row['kind'], data);
+    final read = pollLine
+        ? ChatMessageKind.poll
+        : ChatMessageKind.fromWire(row['kind']);
+    final card = ChatCard.fromData(read.wireName, data);
+    // A card whose ids can't be read is shown as a kind this build can't.
+    final kind = _isCard(read) && card == null ? ChatMessageKind.unknown : read;
     final text = kind == ChatMessageKind.text && data is Map<String, dynamic>;
     return ChatMessage(
       id: row['id'] as String,
-      eventId: row['event_id'] as String,
-      authorId: row['user_id'] as String?,
+      room: ChatRoom.fromRow(row),
+      // An event chat's poll line has no writer: whoever asked is its
+      // author here, as a crew chat's poll card has its asker.
+      authorId: pollLine
+          ? _id((data as Map<String, dynamic>)['actor_id'])
+          : row['user_id'] as String?,
       kind: kind,
       body: row['body'] as String? ?? '',
       clientId: row['client_id'] as String?,
@@ -159,8 +194,24 @@ class ChatMessage {
       quotedId: text ? _id(data['reply_to']) : null,
       mentions: text ? _ids(data['mentions']) : const [],
       reactions: ChatReactions.fromJson(row['reactions']),
+      card: card,
     );
   }
+
+  static bool _isCard(ChatMessageKind kind) =>
+      kind == ChatMessageKind.headcount ||
+      kind == ChatMessageKind.event ||
+      kind == ChatMessageKind.poll;
+
+  /// Whether a row is an event chat's poll line (`system`, `data`
+  /// `{line: 'poll', poll_id, actor_id}`, Part A), read as a poll card. A
+  /// poll line without its poll's id stays a grey line this build can't
+  /// read, which the thread leaves out.
+  static bool _isPollLine(Object? kind, Object? data) =>
+      kind == ChatMessageKind.system.wireName &&
+      data is Map<String, dynamic> &&
+      data['line'] == 'poll' &&
+      _id(data['poll_id']) != null;
 
   /// The message as the row [ChatMessage.fromRow] reads, for the copy
   /// kept on the phone (`ChatThreadCopy`), with its reactions. A system
@@ -168,13 +219,13 @@ class ChatMessage {
   /// same: left out.
   Map<String, Object?> toRow() => {
     'id': id,
-    'event_id': eventId,
+    ...room.toRow(),
     'user_id': authorId,
     'kind': kind.wireName,
     'body': body,
     'client_id': clientId,
     'reply_to_id': replyToId,
-    'data': line?.toData() ?? _textData(),
+    'data': line?.toData() ?? card?.toData() ?? _textData(),
     'created_at': sentAt.toUtc().toIso8601String(),
     if (!reactions.isEmpty) 'reactions': reactions.toJson(),
   };
@@ -201,7 +252,7 @@ class ChatMessage {
   bool operator ==(Object other) =>
       other is ChatMessage &&
       other.id == id &&
-      other.eventId == eventId &&
+      other.room == room &&
       other.authorId == authorId &&
       other.kind == kind &&
       other.body == body &&
@@ -211,12 +262,13 @@ class ChatMessage {
       other.replyToId == replyToId &&
       other.quotedId == quotedId &&
       listEquals(other.mentions, mentions) &&
-      other.reactions == reactions;
+      other.reactions == reactions &&
+      other.card == card;
 
   @override
   int get hashCode => Object.hash(
     id,
-    eventId,
+    room,
     authorId,
     kind,
     body,
@@ -227,6 +279,7 @@ class ChatMessage {
     quotedId,
     Object.hashAll(mentions),
     reactions,
+    card,
   );
 
   @override

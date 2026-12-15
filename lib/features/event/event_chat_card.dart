@@ -12,6 +12,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../chat/chat_card_words.dart';
 import '../chat/chat_providers.dart';
+import '../chat/chat_room.dart';
 import '../crew/crew_providers.dart';
 import 'event_tab.dart';
 import 'live_chat_card.dart';
@@ -46,7 +47,7 @@ class EventChatCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
-    final summary = ref.watch(chatSummaryProvider(eventId));
+    final summary = ref.watch(chatSummaryProvider(ChatRoom.event(eventId)));
     final groupId = ref.watch(currentGroupIdProvider);
     final crew = groupId == null
         ? null
@@ -120,7 +121,7 @@ class EventChatCard extends ConsumerWidget {
     await GoRouter.of(
       context,
     ).push<void>(AppRoutes.chatOn(EventTab.of(context).root, eventId));
-    container.invalidate(chatSummaryProvider(eventId));
+    container.invalidate(chatSummaryProvider(ChatRoom.event(eventId)));
   }
 }
 

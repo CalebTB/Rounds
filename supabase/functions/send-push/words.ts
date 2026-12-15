@@ -39,7 +39,9 @@ export function wordsKey(row: Notification): string | null {
     case "birthday":
       return "pushBirthday";
     case "chat_message":
-      return "pushChatMessage";
+      return cardKey(row.data["card"], "pushChatMessage");
+    case "crew_message":
+      return cardKey(row.data["card"], "pushCrewMessage");
     case "chat_reaction":
       return reactionKey(row.data["reaction"]);
     case "chat_mention":
@@ -54,6 +56,23 @@ export function wordsKey(row: Notification): string | null {
       return "pushSlotRemoved";
     case "guest_answered":
       return guestKey(row.data["answer"]);
+    default:
+      return null;
+  }
+}
+
+/**
+ * A chat push (chat-2): a message's own key, or a card's: a headcount
+ * (crew chat only) or a poll (either chat). An unknown card has none.
+ */
+function cardKey(card: unknown, message: string): string | null {
+  switch (card) {
+    case undefined:
+      return message;
+    case "headcount":
+      return message === "pushCrewMessage" ? "pushCrewHeadcount" : null;
+    case "poll":
+      return "pushChatPoll";
     default:
       return null;
   }
@@ -137,7 +156,8 @@ export function wordsFor(row: Notification, timeZone: string, words: WordList = 
   const key = wordsKey(row);
   if (!key) return null;
   const values: Record<string, string | null> = {
-    title: text(row.data["title"]),
+    // A crew chat's row (chat-2) has no event: its title is the group's name.
+    title: text(row.data["title"]) ?? (row.event_id === null ? text(row.data["group_name"]) : null),
     name: text(row.data["actor_name"]),
     message: text(row.data["message"]),
     note: text(row.data["note"]),

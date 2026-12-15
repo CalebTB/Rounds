@@ -15,6 +15,20 @@ import '../events/events_failure.dart';
 import '../events/events_repository.dart';
 import 'whos_it_for.dart';
 
+/// Makes a new event from the form in place of `create_event`, with the
+/// same fields, returning its id, and failing with an `EventsFailure` as
+/// `EventsRepository.create` does: Make it an event's `headcount_to_event`
+/// (Chat piece 2).
+typedef EventMaker =
+    Future<String> Function(
+      EventDraft draft, {
+      required PhoneTimeZone zone,
+      String? zoneName,
+      required String eventId,
+      String? circleId,
+      required bool guestsOn,
+    });
+
 /// What the form saves: a new event in a group, or changes to one.
 sealed class EventFormTarget {
   const EventFormTarget();
@@ -85,7 +99,10 @@ class EventForm extends ChangeNotifier {
     EventDraft? from,
     EventCopy? copyOf,
     String? circleId,
+    CalendarDay? day,
+    EventMaker? maker,
   }) : assert(from == null || copyOf == null, 'Edit or Do it again'),
+       assert(day == null || from == null, 'Edit keeps its day'),
        assert(circleId == null || from == null, 'Edit keeps its audience'),
        _target = target,
        _events = events,
@@ -97,7 +114,9 @@ class EventForm extends ChangeNotifier {
        _circleId = circleId,
        _openedCircleId = circleId,
        _newEventId = target is NewEventIn ? ids.newId() : null,
-       _day = from?.day,
+       _day = from?.day ?? day,
+       _openedDay = day,
+       _maker = maker,
        _time = from?.time,
        _repeat = from?.repeat,
        _secretSanta = from?.secretSanta ?? false,
@@ -153,6 +172,14 @@ class EventForm extends ChangeNotifier {
 
   CalendarDay? _day;
   ClockTime? _time;
+
+  /// The day a new event opened on, from a headcount (Chat piece 2): not
+  /// something typed or changed.
+  final CalendarDay? _openedDay;
+
+  /// Makes the new event in place of `create_event`, as Make it an event
+  /// does with `headcount_to_event` (Chat piece 2); null for the usual.
+  final EventMaker? _maker;
 
   /// The circle it is for, or null for the whole group; and the one the
   /// form opened on, which Cancel doesn't ask about.
@@ -239,7 +266,7 @@ class EventForm extends ChangeNotifier {
           (placeName, copy?.placeName),
           (address, copy?.address),
         ].any((typed) => typed.$1.text.trim() != (typed.$2?.trim() ?? '')) ||
-        _day != null ||
+        _day != _openedDay ||
         _time != null ||
         _repeat != null ||
         _secretSanta ||
@@ -347,15 +374,25 @@ class EventForm extends ChangeNotifier {
         if (groupId == null && !oneOff) {
           throw const EventsFailure(EventsProblem.notAMember);
         }
-        Future<String> create() => _events.create(
-          oneOff ? null : groupId,
-          sending,
-          zone: zone,
-          zoneName: zoneName,
-          eventId: _newEventId!,
-          circleId: _circleId,
-          guestsOn: whoFor != WhoFor.group,
-        );
+        final maker = _maker;
+        Future<String> create() => maker != null
+            ? maker(
+                sending,
+                zone: zone,
+                zoneName: zoneName,
+                eventId: _newEventId!,
+                circleId: _circleId,
+                guestsOn: whoFor != WhoFor.group,
+              )
+            : _events.create(
+                oneOff ? null : groupId,
+                sending,
+                zone: zone,
+                zoneName: zoneName,
+                eventId: _newEventId!,
+                circleId: _circleId,
+                guestsOn: whoFor != WhoFor.group,
+              );
         try {
           return await create();
         } on EventsFailure catch (failure) {

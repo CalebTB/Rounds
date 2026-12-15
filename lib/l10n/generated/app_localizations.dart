@@ -6038,11 +6038,89 @@ abstract class AppLocalizations {
   /// **'{name} mentioned you: {message}'**
   String pushChatMentionBody(String name, String message);
 
+  /// Push, a new message in a group's crew chat (crew_message): the push's title, the group's name (data.group_name). One push per message, never to its sender, never across a block, nor for a muted crew chat or a muted group, nor to a phone older than crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushCrewMessageTitle(String title);
+
+  /// Push, a new message in a group's crew chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String pushCrewMessageBody(String name, String message);
+
+  /// Push, someone asked who's free in a group's crew chat (crew_message, card headcount): the push's title, the group's name. Sent as a crew message is. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushCrewHeadcountTitle(String title);
+
+  /// Push, someone asked who's free in a group's crew chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked who’s free: {message}'**
+  String pushCrewHeadcountBody(String name, String message);
+
+  /// Push, someone started a poll in a chat (chat_message or crew_message, card poll): the push's title, the event's title, or for a crew chat the group's name. Sent as a message is, and only to a phone at or above crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatPollTitle(String title);
+
+  /// Push, someone started a poll in a chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a poll: {message}'**
+  String pushChatPollBody(String name, String message);
+
   /// Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.
   ///
   /// In en, this message translates to:
   /// **'{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}'**
   String inboxChatMessage(int others, String name, String title);
+
+  /// Notifications: new messages in a group's crew chat since you last read it (crew_message), one row per crew chat (V2CrewChatBell: Jordan and 2 others wrote in the crew chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one). The group's name starts the meta line under it. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{others, plural, =0{{name} wrote in the crew chat.} =1{{name} and 1 other wrote in the crew chat.} other{{name} and {others} others wrote in the crew chat.}}'**
+  String inboxCrewMessage(int others, String name);
+
+  /// Crew chat: the top bar's title, over the group's name (V2CrewChat), and the heading of its card on the Crew tab (V2CrewChatCard). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat'**
+  String get crewChatTitle;
+
+  /// Crew chat: the notice under the top bar, with the clock (V2CrewChat). A crew message is cleared 365 days after it was sent (crew_chat_keep_days). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages clear after a year'**
+  String get crewChatNotice;
+
+  /// Crew chat with no messages yet: the empty state's heading (V2CrewChatEmpty), and the card's line on the Crew tab (V2CrewChatCard). groupName is the group's name. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi to {groupName}'**
+  String crewChatSayHi(String groupName);
+
+  /// Crew chat with no messages yet: the line under the heading, on who can read it (V2CrewChatEmpty). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group can read this chat. Messages clear after a year.'**
+  String get crewChatEmptyMessage;
+
+  /// Crew chat with no messages yet: the button under the empty state that opens Ask who's free (V2CrewChatEmpty, With headcount). Shown once the headcount is built (Chat piece 2, Part D).
+  ///
+  /// In en, this message translates to:
+  /// **'Ask who’s free'**
+  String get crewChatAskWhosFree;
+
+  /// Crew tab, the crew chat card: who sent the last message, before its words (V2CrewChatCard: Jordan: Saturday works for me.). name is their first name, or You. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}:'**
+  String crewChatCardSender(String name);
 
   /// Event chat: the top bar's title, between the back button (the event's title) and the mute bell (MvpChat). Sprint 9.
   ///
@@ -8694,6 +8772,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t open that event.'**
   String get eventLinkCantOpen;
+
+  /// Chat: the + button's label beside the message box, which opens the Add menu (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get chatAdd;
+
+  /// Chat: the + button's label while the Add menu is open, when it shows an X and closes the menu (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get chatAddClose;
+
+  /// Chat: what a screen reader hears for the small Add menu over the message box (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chat'**
+  String get chatAddMenuLabel;
+
+  /// Crew chat's Add menu: the line under Ask who’s free (V2ChatAddMenu, Crew chat). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'In, Maybe or Out'**
+  String get chatAddAskWhosFreeLine;
+
+  /// Chat hold menu on a headcount (and from Part E a poll): closes it, so it takes no more answers. Only whoever asked sees it, while it is open. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get chatHoldClose;
+
+  /// Ask who’s free sheet: the question field's label (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get headcountQuestionLabel;
+
+  /// Ask who’s free sheet: the day row's name (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get headcountDayLabel;
+
+  /// Ask who’s free sheet: the line under Day (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get headcountDayOptional;
+
+  /// Ask who’s free sheet: the day row's value before a day is picked; tapping the row opens the phone's own date picker. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a day'**
+  String get headcountDayAdd;
+
+  /// Ask who’s free sheet: the X beside the picked day, for a screen reader (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the day'**
+  String get headcountDayClear;
+
+  /// Ask who’s free sheet: the note above Ask (V2HeadcountAsk). groupName is the group's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in {groupName} can answer In, Maybe or Out.'**
+  String headcountAskNote(String groupName);
+
+  /// Ask who’s free sheet: the main button (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get headcountAsk;
+
+  /// Ask who’s free sheet: the main button while the headcount is sent. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking…'**
+  String get headcountAsking;
+
+  /// Ask who’s free sheet: under the field when the headcount didn't reach the server. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t ask. Check your connection and try again.'**
+  String get headcountAskFailed;
+
+  /// Ask who’s free sheet: under the field when the server refused the question's text. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'That question can’t be asked. Try different words.'**
+  String get headcountAskRefused;
+
+  /// Headcount card: who asked it, over the question (V2HeadcountCard: Priya asked). name is their first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked'**
+  String headcountAsked(String name);
+
+  /// Headcount card: the In row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get headcountIn;
+
+  /// Headcount card: the Maybe row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get headcountMaybe;
+
+  /// Headcount card: the Out row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get headcountOut;
+
+  /// Headcount card: what a screen reader hears for a row (V2HeadcountCard: In, 4). answer is headcountIn, headcountMaybe or headcountOut. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answer}, {count}'**
+  String headcountRow(String answer, int count);
+
+  /// Headcount card: what a screen reader hears for the row you picked (V2HeadcountCard: In, 5, your answer). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answer}, {count}, your answer'**
+  String headcountRowYours(String answer, int count);
+
+  /// Headcount card: the line under the rows (V2HeadcountCard: 6 of 9 answered). total is the group's members. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered'**
+  String headcountAnswered(int answered, int total);
+
+  /// Headcount card: the line under the rows once it is closed or became an event the reader can't see (V2HeadcountDone, Closed without one). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get headcountClosed;
+
+  /// Headcount card: the button that opens New event filled in from the headcount (V2HeadcountHost). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it an event'**
+  String get headcountMakeEvent;
+
+  /// Headcount card: the line under Make it an event (V2HeadcountHost). groupName is the group's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone in {groupName} can do this.'**
+  String headcountMakeEventAnyone(String groupName);
+
+  /// Headcount card: the line under the dimmed Make it an event while nobody has said In (V2HeadcountHost, Nobody In yet). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Once someone says In, anyone can make it an event.'**
+  String get headcountMakeEventNobody;
+
+  /// Headcount card: the problem toast when an answer didn't reach the server; the row goes back as it was. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your answer.'**
+  String get headcountAnswerFailed;
+
+  /// Headcount card: the problem toast when Close in the hold menu didn't reach the server. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the headcount.'**
+  String get headcountCloseFailed;
+
+  /// Headcount card: in place of the rows when the headcount couldn't be read; Try again under it. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this.'**
+  String get headcountLoadFailed;
+
+  /// Make it an event: the problem toast in the crew chat when someone else made it an event first (RD065). The form closes back to the chat. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s already an event.'**
+  String get headcountAlreadyEvent;
+
+  /// Make it an event: the problem toast in the crew chat when whoever asked closed it while the form was open (RD067). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'This headcount was closed.'**
+  String get headcountNowClosed;
+
+  /// Make it an event: the problem toast in the crew chat when everyone took back their In while the form was open (RD070). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody’s In anymore.'**
+  String get headcountNobodyInNow;
+
+  /// Crew chat: the toast after Make it an event made the event (Motion 43: Lake day is made. 4 people are Going.). title is the event's name; count is how many said In. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is made. {count, plural, =1{1 person is Going.} other{{count} people are Going.}}'**
+  String headcountEventMade(String title, int count);
+
+  /// New event from a headcount: the banner's first line (V2CreateFromHeadcount: 4 people said In.). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person said In.} other{{count} people said In.}}'**
+  String eventFromHeadcountSaidIn(int count);
+
+  /// New event from a headcount: the banner's second line (V2CreateFromHeadcount). count is the group's other members, who get the invite as for any event. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{They’ll be marked Going.} =1{They’ll be marked Going. The other 1 gets the invite.} other{They’ll be marked Going. The other {count} get the invite.}}'**
+  String eventFromHeadcountInvite(int count);
+
+  /// Crew chat: the grey line when a headcount became an event (V2HeadcountDone: Priya made Lake day an event). name is their first name, or chatYou; title is the event's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made {title} an event'**
+  String chatLineMadeEvent(String name, String title);
+
+  /// Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a headcount. name is the asker's first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked who’s free'**
+  String chatCardAsked(String name);
+
+  /// Crew chat card on the Crew tab: the last line when the last message is the event card a headcount became. name is the maker's first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made an event'**
+  String chatCardMadeEvent(String name);
+
+  /// Chat's Add menu: the Poll item, in an event chat and a crew chat (V2ChatAddMenu); also a reply's quote of a poll. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Poll'**
+  String get chatAddPoll;
+
+  /// Chat's Add menu: the line under Poll (V2ChatAddMenu). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question with choices'**
+  String get chatAddPollLine;
+
+  /// Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a poll. name is the asker's first name, or chatYou. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a poll'**
+  String chatCardStartedPoll(String name);
+
+  /// Poll card: who asked it, over the question (V2PollCard: You asked). name is their first name, or chatYou. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked'**
+  String chatPollAsked(String name);
+
+  /// Poll card: under the question when each person picks one choice (V2PollCard). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get chatPollPickOne;
+
+  /// Poll card: under the question when people can pick more than one (V2PollCard, More than one allowed). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any'**
+  String get chatPollPickAny;
+
+  /// Poll card: what a screen reader hears for a choice (V2PollCard: Pecan, 2). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice}, {count}'**
+  String chatPollRow(String choice, int count);
+
+  /// Poll card: what a screen reader hears for a choice you picked (V2PollCard: Pumpkin, 5, your answer). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice}, {count}, your answer'**
+  String chatPollRowYours(String choice, int count);
+
+  /// Poll card: the line under the choices while it is open (V2PollCard: 6 of 12 voted). total is everyone who can read the chat. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{voted} of {total} voted'**
+  String chatPollVoted(int voted, int total);
+
+  /// Poll card: the line under a closed poll's choices when one choice had the most votes (V2PollCard, Closed). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. {choice} won.'**
+  String chatPollClosedWon(String choice);
+
+  /// Poll card: the line under a closed poll's choices when choices tied for the most votes. choices is each that tied, joined with chatPollListComma and chatPollListAnd. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. {choices} tied.'**
+  String chatPollClosedTied(String choices);
+
+  /// Poll card: the line under a closed poll's choices when nobody voted. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. No votes.'**
+  String get chatPollClosedNoVotes;
+
+  /// Poll card: joins the last choice that tied to the ones before it (Pumpkin and Apple). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String chatPollListAnd(String before, String last);
+
+  /// Poll card: joins choices that tied before the last (Pumpkin, Pecan). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String chatPollListComma(String before, String next);
+
+  /// Poll card: toast when a vote didn't reach the server; it has Retry. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your vote.'**
+  String get chatPollVoteFailed;
+
+  /// Poll card: toast when Close from the hold menu didn't reach the server; it has Retry. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the poll.'**
+  String get chatPollCloseFailed;
+
+  /// Poll card: in place of the choices when the poll couldn't be read, over Try again. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this.'**
+  String get chatPollLoadFailed;
+
+  /// New poll sheet: its title (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'New poll'**
+  String get chatPollNew;
+
+  /// New poll sheet: the question field's label (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get chatPollQuestionLabel;
+
+  /// New poll sheet: the heading over the choices, shown in capitals (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get chatPollChoices;
+
+  /// New poll sheet: the hint in an empty choice's field (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get chatPollChoiceHint;
+
+  /// New poll sheet: what a screen reader hears for the X that removes a choice (V2PollAsk: Remove Pumpkin). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {choice}'**
+  String chatPollRemove(String choice);
+
+  /// New poll sheet: what a screen reader hears for the X on a choice with nothing typed yet. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this choice'**
+  String get chatPollRemoveEmpty;
+
+  /// New poll sheet: the row under the choices that adds one (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a choice'**
+  String get chatPollAddChoice;
+
+  /// New poll sheet: the switch's row (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'People can pick more than one'**
+  String get chatPollMany;
+
+  /// New poll sheet: the note over Send poll (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in this chat can vote, and change their vote until you close it.'**
+  String get chatPollNote;
+
+  /// New poll sheet: the button that starts the poll (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Send poll'**
+  String get chatPollSend;
+
+  /// New poll sheet: Send poll while it is working. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get chatPollSending;
+
+  /// New poll sheet: under the question when the poll didn't reach the server. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the poll. Check your connection and try again.'**
+  String get chatPollFailed;
+
+  /// New poll sheet: under the question when the server refused the question's or a choice's text (23514). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'That poll can’t be sent. Try different words.'**
+  String get chatPollRefused;
+
+  /// New poll sheet: under the question when the server refused the choices (RD069). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the choices and try again.'**
+  String get chatPollBadChoices;
+
+  /// New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled, so its chat takes no polls.'**
+  String get chatPollCancelled;
 }
 
 class _AppLocalizationsDelegate

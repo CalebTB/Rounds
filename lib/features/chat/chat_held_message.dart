@@ -26,8 +26,14 @@ import 'chat_who_reacted_sheet.dart';
 /// words on the phone's clipboard and says so. Reply hands the message to
 /// [onReply].
 ///
-/// A double tap gives it Like (Motion 39); offline it does nothing.
+/// A double tap gives it Like (Motion 39); offline it does nothing. A
+/// card takes no double tap: its rows take taps.
 /// Tapping a badge opens Who reacted.
+///
+/// A crew chat's headcount (Chat piece 2, Builds 19) is held the same way,
+/// with [card] lifted in place of a bubble: reactions and Reply, Close for
+/// whoever asked while it is open ([onCloseCard]), Delete for whoever
+/// asked, Report for everyone else, and no Copy.
 ///
 /// Grey lines, a kind this build can't show, reported messages, and
 /// waiting and failed ones are never wrapped: the thread passes only sent
@@ -35,7 +41,7 @@ import 'chat_who_reacted_sheet.dart';
 class ChatHeldMessage extends StatelessWidget {
   const ChatHeldMessage({
     super.key,
-    required this.eventId,
+    required this.room,
     required this.message,
     required this.own,
     required this.tail,
@@ -45,9 +51,12 @@ class ChatHeldMessage extends StatelessWidget {
     required this.onReported,
     required this.onReply,
     required this.child,
+    this.card,
+    this.onCloseCard,
   });
 
-  final String eventId;
+  /// The chat the message is in.
+  final ChatRoom room;
 
   /// The sent text message the bubble shows.
   final ChatMessage message;
@@ -74,30 +83,47 @@ class ChatHeldMessage extends StatelessWidget {
   /// The bubble.
   final Widget child;
 
+  /// For a card: what the hold menu lifts, in place of a bubble.
+  final Widget? card;
+
+  /// For a card its asker holds while it is open: Close.
+  final VoidCallback? onCloseCard;
+
+  /// Whether it sits at the end of the thread: your own bubble. A card
+  /// spans the thread.
+  bool get _atEnd => own && card == null;
+
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: own
+      crossAxisAlignment: _atEnd
           ? CrossAxisAlignment.end
           : CrossAxisAlignment.start,
       children: [
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onLongPress: () => unawaited(_hold(context)),
-          onDoubleTap: () => unawaited(
-            ChatReacting.of(context, eventId).like(context, message, viewerId),
-          ),
+          // Not on a card: its rows take taps, which a double tap would
+          // hold back.
+          onDoubleTap: card != null
+              ? null
+              : () => unawaited(
+                  ChatReacting.of(
+                    context,
+                    room,
+                  ).like(context, message, viewerId),
+                ),
           child: child,
         ),
         ChatReactionBadges(
           reactions: message.reactions,
           viewerId: viewerId,
-          end: own,
+          end: _atEnd,
           onTap: (_) => unawaited(
             showChatWhoReacted(
               context,
-              eventId: eventId,
+              room: room,
               message: message,
               own: own,
               viewerId: viewerId,
@@ -111,7 +137,7 @@ class ChatHeldMessage extends StatelessWidget {
 
   Future<void> _hold(BuildContext context) {
     final sender = senderOf(message.authorId ?? '');
-    final reacting = ChatReacting.of(context, eventId);
+    final reacting = ChatReacting.of(context, room);
     final box = context.findRenderObject();
     final messageTop = box is RenderBox && box.hasSize
         ? box.localToGlobal(Offset.zero).dy
@@ -130,10 +156,13 @@ class ChatHeldMessage extends StatelessWidget {
         onReact: (reaction) =>
             unawaited(reacting.pick(context, message, reaction, viewerId)),
         onReply: () => onReply(message),
-        onCopy: () => unawaited(_copy(context)),
+        onCopy: card == null ? () => unawaited(_copy(context)) : null,
+        card: card,
+        onCloseCard: onCloseCard,
         onDelete: () => unawaited(
           askAndDeleteChatMessage(
             context,
+            room: room,
             messageId: message.id,
             onDeleted: onDeleted,
           ),
@@ -141,6 +170,7 @@ class ChatHeldMessage extends StatelessWidget {
         onReport: () => unawaited(
           askAndReportChatMessage(
             context,
+            room: room,
             messageId: message.id,
             senderName: sender.name,
             onReported: onReported,

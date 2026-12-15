@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/auth/auth_providers.dart';
+import '../../core/clock/clock_provider.dart';
 import '../../core/connectivity/connectivity_providers.dart';
 import '../events/events_providers.dart';
 import 'chat_clearing.dart';
@@ -38,9 +39,9 @@ final chatCanReactProvider = Provider.autoDispose<bool>(
   (ref) => ref.watch(isOnlineProvider).value ?? true,
 );
 
-/// One event's chat while its screen is open, by the event's id (MvpChat).
+/// One chat while its screen is open, by its room (MvpChat).
 final chatThreadProvider = NotifierProvider.autoDispose
-    .family<ChatThreadController, ChatThreadState, String>(
+    .family<ChatThreadController, ChatThreadState, ChatRoom>(
       ChatThreadController.new,
     );
 
@@ -73,9 +74,10 @@ final chatThreadProvider = NotifierProvider.autoDispose
 /// [takeBack]), put back if the server doesn't take it, and a friend's as
 /// it is heard ([heardReaction]).
 class ChatThreadController extends Notifier<ChatThreadState> {
-  ChatThreadController(this.eventId);
+  ChatThreadController(this.room);
 
-  final String eventId;
+  /// The chat it holds: an event's, or a group's crew chat.
+  final ChatRoom room;
 
   int _reads = 0;
   bool _opened = false;
@@ -114,7 +116,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       unawaited(
         _markRead(
           repository,
-        ).then((_) => container.invalidate(chatSummaryProvider(eventId))),
+        ).then((_) => container.invalidate(chatSummaryProvider(room))),
       );
     });
     unawaited(_show());
@@ -146,7 +148,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     try {
       final older = await ref
           .read(chatRepositoryProvider)
-          .messages(eventId, before: oldest);
+          .messages(room, before: oldest);
       final thread = state.thread;
       // A read of the newest page since may have started the thread over.
       if (!ref.mounted || thread?.messages.firstOrNull?.id != oldest.id) {
@@ -172,7 +174,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     await refresh();
     if (!ref.mounted || !_opened) return;
     await _markRead(ref.read(chatRepositoryProvider));
-    if (ref.mounted) ref.invalidate(chatSummaryProvider(eventId));
+    if (ref.mounted) ref.invalidate(chatSummaryProvider(room));
   }
 
   /// Mutes or unmutes the chat's pushes, showing it at once. False when
@@ -184,11 +186,11 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     try {
       final saved = await ref
           .read(chatRepositoryProvider)
-          .setMuted(eventId, muted: muted);
+          .setMuted(room, muted: muted);
       final now = state.thread;
       if (ref.mounted && now != null) {
         state = ChatThreadState(thread: now.copyWith(muted: saved));
-        ref.invalidate(chatSummaryProvider(eventId));
+        ref.invalidate(chatSummaryProvider(room));
       }
       return true;
     } on ChatFailure {
@@ -263,9 +265,9 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     final repository = ref.read(chatRepositoryProvider);
     try {
       if (reaction == null) {
-        await repository.takeBack(messageId);
+        await repository.takeBack(room, messageId);
       } else {
-        await repository.react(messageId, reaction);
+        await repository.react(room, messageId, reaction);
       }
       if (_reactCalls[messageId] == call) _settle(messageId);
       return true;
@@ -343,7 +345,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     if (personId == null) return null;
     final copies = ref.read(chatThreadCopiesProvider);
     try {
-      return await copies.read(personId: personId, eventId: eventId);
+      return await copies.read(personId: personId, room: room);
     } on Exception {
       return null;
     }
@@ -358,17 +360,34 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     try {
       await copies.keep(
         personId: personId,
-        eventId: eventId,
-        copy: ChatThreadCopy.of(thread, clearsAt: _clearsAt()),
+        room: room,
+        copy: ChatThreadCopy.of(thread, clearsAt: _clearsAt(thread)),
       );
     } on Exception {
       return;
     }
   }
 
-  /// When the server clears this chat, from the event and the chat's
-  /// limits as the screen has them already, or null while either isn't.
-  DateTime? _clearsAt() {
+  /// When the server clears this chat, from what the screen has already,
+  /// or null while it doesn't have it. An event's chat clears all at once,
+  /// from the event and the chat's limits. A crew chat's messages clear
+  /// one by one, `crew_chat_keep_days` after each was sent, so its copy
+  /// holds nothing once its newest message has cleared: [thread]'s newest
+  /// message plus the year, or for a chat with none, now plus the year.
+  DateTime? _clearsAt(ChatThread thread) => switch (room) {
+    EventChatRoom(:final eventId) => _eventClearsAt(eventId),
+    GroupChatRoom() => _crewClearsAt(thread),
+  };
+
+  DateTime? _crewClearsAt(ChatThread thread) {
+    final keepDays = ref.read(crewChatKeepDaysProvider).value;
+    if (keepDays == null) return null;
+    final newest =
+        thread.messages.lastOrNull?.sentAt ?? ref.read(clockProvider).now();
+    return newest.toUtc().add(Duration(days: keepDays));
+  }
+
+  DateTime? _eventClearsAt(String eventId) {
     final ends = ref.read(eventDetailProvider(eventId)).value?.event.endsAt;
     final keepDays = ref.read(chatLimitsProvider).value?.keepDays;
     if (ends == null || keepDays == null) return null;
@@ -379,7 +398,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   /// bubble's place at once, then the chat is read again.
   void _landed(ChatMessage message) {
     final thread = state.thread;
-    if (message.eventId != eventId || thread == null || !ref.mounted) return;
+    if (message.room != room || thread == null || !ref.mounted) return;
     if (!thread.messages.any((shown) => shown.id == message.id)) {
       final messages = [...thread.messages, message]..sort(compareChatOrder);
       state = ChatThreadState(thread: thread.copyWith(messages: messages));
@@ -396,10 +415,10 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     // Until the first read lands; read before the state is set, in build.
     final opening = !_opened;
     final (page, reported, muted, readBefore) = await (
-      repository.messages(eventId),
+      repository.messages(room),
       repository.reportedMessageIds(),
       opening
-          ? repository.summary(eventId).then((summary) => summary.muted)
+          ? repository.summary(room).then((summary) => summary.muted)
           : Future.value(state.thread!.muted),
       _opening ??= _markOpening(repository),
     ).wait;
@@ -433,7 +452,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
               viewerId: viewerId,
             )
           : null;
-      ref.invalidate(chatSummaryProvider(eventId));
+      ref.invalidate(chatSummaryProvider(room));
     }
     return ChatThread(
       messages: messages,
@@ -449,7 +468,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     ChatRepository repository,
   ) async {
     try {
-      return (known: true, at: await repository.markRead(eventId));
+      return (known: true, at: await repository.markRead(room));
     } on ChatFailure {
       return (known: false, at: null);
     }
@@ -457,7 +476,7 @@ class ChatThreadController extends Notifier<ChatThreadState> {
 
   Future<void> _markRead(ChatRepository repository) async {
     try {
-      await repository.markRead(eventId);
+      await repository.markRead(room);
     } on ChatFailure {
       return;
     }

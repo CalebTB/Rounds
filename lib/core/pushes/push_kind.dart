@@ -63,7 +63,12 @@ enum PushKind {
   /// The host took off the bring list the thing you'd claimed
   /// (`slot_removed`, Sprint 12): about the event; the actor is the host.
   /// Its data names the thing (`label`). It only tells.
-  slotRemoved('slot_removed');
+  slotRemoved('slot_removed'),
+
+  /// A friend wrote in a group's crew chat (`crew_message`, Chat piece 2):
+  /// as [chatMessage], one push per message and one bell row per crew chat
+  /// until it is read, but about the group, not an event. It only tells.
+  crewMessage('crew_message');
 
   const PushKind(this.serverName);
 
@@ -85,17 +90,24 @@ enum PushKind {
 
   /// Whether it is about an event, and so carries the event's id. A
   /// birthday isn't, and nor is a balance marked paid or a balance nudge,
-  /// which can span events.
+  /// which can span events, or a crew chat's message, which is the
+  /// group's.
   bool get aboutEvent =>
-      this != birthday && this != balancePaid && this != balanceNudge;
+      this != birthday &&
+      this != balancePaid &&
+      this != balanceNudge &&
+      this != crewMessage;
 
   /// Whether it is something that needs you, so its push rings the bell
   /// (Motion 9). A chat message, a balance marked paid and a thing taken
   /// off the bring list only tell, and get the bell's dot alone (Sprint 9;
   /// MotionNav: "The bell rings only for things that need you. Chat
-  /// messages just get the dot.").
+  /// messages just get the dot."), as does a crew chat's message.
   bool get needsYou =>
-      this != chatMessage && this != balancePaid && this != slotRemoved;
+      this != chatMessage &&
+      this != crewMessage &&
+      this != balancePaid &&
+      this != slotRemoved;
 }
 
 /// How far ahead of an event a reminder goes: `reminders.kind` and a

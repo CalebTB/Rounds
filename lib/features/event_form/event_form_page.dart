@@ -73,6 +73,10 @@ class EventFormPage extends ConsumerStatefulWidget {
     this.onCircleGone,
     this.onOneOffSaved,
     this.closeTo = AppRoutes.home,
+    this.day,
+    this.maker,
+    this.banner,
+    this.onCantMake,
   });
 
   final EventFormTarget target;
@@ -123,6 +127,22 @@ class EventFormPage extends ConsumerStatefulWidget {
   /// under it.
   final String closeTo;
 
+  /// Create only: the day it opens on, as Make it an event gives the
+  /// headcount's (Chat piece 2). Not counted as a change. Read once.
+  final CalendarDay? day;
+
+  /// Create only: makes the event in place of `create_event`
+  /// (`headcount_to_event`). Read once.
+  final EventMaker? maker;
+
+  /// Create only: over the fields, as V2CreateFromHeadcount's "4 people
+  /// said In" banner.
+  final Widget? banner;
+
+  /// Create only, with [maker]: the event can't be made any more (it is
+  /// already an event, closed, or nobody is In), with why.
+  final ValueChanged<EventsProblem>? onCantMake;
+
   @override
   ConsumerState<EventFormPage> createState() => EventFormPageState();
 }
@@ -157,6 +177,8 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       from: widget.from,
       copyOf: widget.copyOf,
       circleId: widget.circleId,
+      day: widget.day,
+      maker: widget.maker,
     );
     _forgetGoneCircle();
   }
@@ -190,6 +212,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     _form.dispose();
     super.dispose();
   }
+
+  /// The name as it was sent, trimmed.
+  String get title => _form.title.text.trim();
 
   /// The form's own toasts, above its button.
   ToastController? get toasts => _toasts;
@@ -326,6 +351,14 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
             onRetry: _openWho,
           ),
         );
+      case EventNotSaved(
+            problem: final problem &&
+                (EventsProblem.alreadyAnEvent ||
+                    EventsProblem.headcountClosed ||
+                    EventsProblem.nobodyIn),
+          )
+          when widget.onCantMake != null:
+        widget.onCantMake!(problem);
       case EventNotSaved(problem: EventsProblem.cancelled)
           when widget.onCancelledMeanwhile != null:
         widget.onCancelledMeanwhile!();
@@ -383,6 +416,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
               noteFocus: _noteFocus,
               // Do it again's name is filled in: the day is what's left.
               nameKeyboardFirst: _form.isNew && widget.copyOf == null,
+              banner: widget.banner,
               onNameNext: _openDay,
               onOpenDay: _openDay,
               onOpenTime: _openTime,

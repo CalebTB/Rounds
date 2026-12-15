@@ -51,11 +51,11 @@ DateTime _momentOf(int i, int count, DateTime start, Map<int, DateTime> at) {
 List<ChatMessage> shownIn(WidgetTester tester, String eventId) =>
     ProviderScope.containerOf(
       tester.element(find.byType(ChatScreen)),
-    ).read(chatThreadProvider(eventId)).thread!.messages;
+    ).read(chatThreadProvider(ChatRoom.event(eventId))).thread!.messages;
 
 ChatMessage message(int i, {int? minute}) => ChatMessage(
   id: idOf(i),
-  eventId: 'e1',
+  room: ChatRoom.event('e1'),
   authorId: 'jordan',
   kind: ChatMessageKind.text,
   body: 'Message $i',
@@ -196,7 +196,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(shownIn(tester, id), hasLength(2 * chatPageSize));
 
-    await world.chat.delete(all[200].id);
+    await world.chat.delete(all[200].room, all[200].id);
     world.say(id, riley, 'Leaving now.', central(11, 28, 11, 30), id: 'z1');
     world.chat.announce(id);
     await tester.pumpAndSettle();

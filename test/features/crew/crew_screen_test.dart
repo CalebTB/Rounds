@@ -12,6 +12,7 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/crew/crew_birthdays.dart';
+import 'package:rounds/features/crew/crew_chat_card.dart';
 import 'package:rounds/features/crew/crew_screen.dart';
 import 'package:rounds/features/crew/invite_screen.dart';
 import 'package:rounds/features/manage/manage_screen.dart';
@@ -235,8 +236,8 @@ void main() {
       expect(routerPath(tester), AppRoutes.crewManage);
     });
 
-    testWidgets('the sections in order: the card, Birthdays, Circles, then '
-        'Members (V2CircleCrew)', (tester) async {
+    testWidgets('the sections in order: the card, the crew chat, Birthdays, '
+        'Circles, then Members (V2CircleCrew, V2CrewChatCard)', (tester) async {
       await pumpApp(tester, auth: FakeAuth.signedInAs(jordan));
       await openCrew(tester);
 
@@ -252,9 +253,15 @@ void main() {
           strings.crewMembersHeading,
         ],
       );
+      // The crew chat's card sits between the group's card and Birthdays
+      // (V2CrewChatCard, chat piece 2).
+      expect(
+        tester.getTopLeft(onCrew(find.byType(CrewChatCard))).dy,
+        tester.getBottomLeft(onCrew(find.byType(GroupCard))).dy,
+      );
       expect(
         tester.getTopLeft(headings.first).dy,
-        tester.getBottomLeft(onCrew(find.byType(GroupCard))).dy,
+        tester.getBottomLeft(onCrew(find.byType(CrewChatCard))).dy,
       );
       expect(
         tester.getBottomLeft(onCrew(find.byType(CrewBirthdays))).dy,

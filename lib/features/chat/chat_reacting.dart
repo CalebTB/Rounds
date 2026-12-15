@@ -16,16 +16,18 @@ import 'chat_thread_controller.dart';
 /// It works on the app's own container, not a widget's, so a toast's
 /// Retry still works once the message has scrolled away.
 class ChatReacting {
-  ChatReacting.of(BuildContext context, this.eventId)
+  ChatReacting.of(BuildContext context, this.room)
     : _app = ProviderScope.containerOf(context, listen: false);
 
   final ProviderContainer _app;
-  final String eventId;
+
+  /// The chat the reactions are in.
+  final ChatRoom room;
 
   bool get _can => _app.read(chatCanReactProvider);
 
   ChatThreadController get _thread =>
-      _app.read(chatThreadProvider(eventId).notifier);
+      _app.read(chatThreadProvider(room).notifier);
 
   /// Picks [reaction] on [message] from the hold row: gives it, swaps
   /// yours for it, or, when it is yours ([viewerId]'s), takes it back.

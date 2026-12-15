@@ -4314,6 +4314,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String pushCrewMessageTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushCrewMessageBody(String name, String message) {
+    return '$name: $message';
+  }
+
+  @override
+  String pushCrewHeadcountTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushCrewHeadcountBody(String name, String message) {
+    return '$name asked who’s free: $message';
+  }
+
+  @override
+  String pushChatPollTitle(String title) {
+    return '$title';
+  }
+
+  @override
+  String pushChatPollBody(String name, String message) {
+    return '$name started a poll: $message';
+  }
+
+  @override
   String inboxChatMessage(int others, String name, String title) {
     String _temp0 = intl.Intl.pluralLogic(
       others,
@@ -4323,6 +4353,41 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: '$name wrote in the $title chat.',
     );
     return '$_temp0';
+  }
+
+  @override
+  String inboxCrewMessage(int others, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      others,
+      locale: localeName,
+      other: '$name and $others others wrote in the crew chat.',
+      one: '$name and 1 other wrote in the crew chat.',
+      zero: '$name wrote in the crew chat.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crewChatTitle => 'Crew chat';
+
+  @override
+  String get crewChatNotice => 'Messages clear after a year';
+
+  @override
+  String crewChatSayHi(String groupName) {
+    return 'Say hi to $groupName';
+  }
+
+  @override
+  String get crewChatEmptyMessage =>
+      'Everyone in the group can read this chat. Messages clear after a year.';
+
+  @override
+  String get crewChatAskWhosFree => 'Ask who’s free';
+
+  @override
+  String crewChatCardSender(String name) {
+    return '$name:';
   }
 
   @override
@@ -6062,4 +6127,283 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventLinkCantOpen => 'Couldn’t open that event.';
+
+  @override
+  String get chatAdd => 'Add';
+
+  @override
+  String get chatAddClose => 'Close';
+
+  @override
+  String get chatAddMenuLabel => 'Add to the chat';
+
+  @override
+  String get chatAddAskWhosFreeLine => 'In, Maybe or Out';
+
+  @override
+  String get chatHoldClose => 'Close';
+
+  @override
+  String get headcountQuestionLabel => 'Question';
+
+  @override
+  String get headcountDayLabel => 'Day';
+
+  @override
+  String get headcountDayOptional => 'Optional';
+
+  @override
+  String get headcountDayAdd => 'Add a day';
+
+  @override
+  String get headcountDayClear => 'Clear the day';
+
+  @override
+  String headcountAskNote(String groupName) {
+    return 'Everyone in $groupName can answer In, Maybe or Out.';
+  }
+
+  @override
+  String get headcountAsk => 'Ask';
+
+  @override
+  String get headcountAsking => 'Asking…';
+
+  @override
+  String get headcountAskFailed =>
+      'Couldn’t ask. Check your connection and try again.';
+
+  @override
+  String get headcountAskRefused =>
+      'That question can’t be asked. Try different words.';
+
+  @override
+  String headcountAsked(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get headcountIn => 'In';
+
+  @override
+  String get headcountMaybe => 'Maybe';
+
+  @override
+  String get headcountOut => 'Out';
+
+  @override
+  String headcountRow(String answer, int count) {
+    return '$answer, $count';
+  }
+
+  @override
+  String headcountRowYours(String answer, int count) {
+    return '$answer, $count, your answer';
+  }
+
+  @override
+  String headcountAnswered(int answered, int total) {
+    return '$answered of $total answered';
+  }
+
+  @override
+  String get headcountClosed => 'Closed';
+
+  @override
+  String get headcountMakeEvent => 'Make it an event';
+
+  @override
+  String headcountMakeEventAnyone(String groupName) {
+    return 'Anyone in $groupName can do this.';
+  }
+
+  @override
+  String get headcountMakeEventNobody =>
+      'Once someone says In, anyone can make it an event.';
+
+  @override
+  String get headcountAnswerFailed => 'Couldn’t save your answer.';
+
+  @override
+  String get headcountCloseFailed => 'Couldn’t close the headcount.';
+
+  @override
+  String get headcountLoadFailed => 'Couldn’t load this.';
+
+  @override
+  String get headcountAlreadyEvent => 'It’s already an event.';
+
+  @override
+  String get headcountNowClosed => 'This headcount was closed.';
+
+  @override
+  String get headcountNobodyInNow => 'Nobody’s In anymore.';
+
+  @override
+  String headcountEventMade(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are Going.',
+      one: '1 person is Going.',
+    );
+    return '$title is made. $_temp0';
+  }
+
+  @override
+  String eventFromHeadcountSaidIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people said In.',
+      one: '1 person said In.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventFromHeadcountInvite(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'They’ll be marked Going. The other $count get the invite.',
+      one: 'They’ll be marked Going. The other 1 gets the invite.',
+      zero: 'They’ll be marked Going.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatLineMadeEvent(String name, String title) {
+    return '$name made $title an event';
+  }
+
+  @override
+  String chatCardAsked(String name) {
+    return '$name asked who’s free';
+  }
+
+  @override
+  String chatCardMadeEvent(String name) {
+    return '$name made an event';
+  }
+
+  @override
+  String get chatAddPoll => 'Poll';
+
+  @override
+  String get chatAddPollLine => 'Ask a question with choices';
+
+  @override
+  String chatCardStartedPoll(String name) {
+    return '$name started a poll';
+  }
+
+  @override
+  String chatPollAsked(String name) {
+    return '$name asked';
+  }
+
+  @override
+  String get chatPollPickOne => 'Pick one';
+
+  @override
+  String get chatPollPickAny => 'Pick any';
+
+  @override
+  String chatPollRow(String choice, int count) {
+    return '$choice, $count';
+  }
+
+  @override
+  String chatPollRowYours(String choice, int count) {
+    return '$choice, $count, your answer';
+  }
+
+  @override
+  String chatPollVoted(int voted, int total) {
+    return '$voted of $total voted';
+  }
+
+  @override
+  String chatPollClosedWon(String choice) {
+    return 'Closed. $choice won.';
+  }
+
+  @override
+  String chatPollClosedTied(String choices) {
+    return 'Closed. $choices tied.';
+  }
+
+  @override
+  String get chatPollClosedNoVotes => 'Closed. No votes.';
+
+  @override
+  String chatPollListAnd(String before, String last) {
+    return '$before and $last';
+  }
+
+  @override
+  String chatPollListComma(String before, String next) {
+    return '$before, $next';
+  }
+
+  @override
+  String get chatPollVoteFailed => 'Couldn’t save your vote.';
+
+  @override
+  String get chatPollCloseFailed => 'Couldn’t close the poll.';
+
+  @override
+  String get chatPollLoadFailed => 'Couldn’t load this.';
+
+  @override
+  String get chatPollNew => 'New poll';
+
+  @override
+  String get chatPollQuestionLabel => 'Question';
+
+  @override
+  String get chatPollChoices => 'Choices';
+
+  @override
+  String get chatPollChoiceHint => 'Choice';
+
+  @override
+  String chatPollRemove(String choice) {
+    return 'Remove $choice';
+  }
+
+  @override
+  String get chatPollRemoveEmpty => 'Remove this choice';
+
+  @override
+  String get chatPollAddChoice => 'Add a choice';
+
+  @override
+  String get chatPollMany => 'People can pick more than one';
+
+  @override
+  String get chatPollNote =>
+      'Everyone in this chat can vote, and change their vote until you close it.';
+
+  @override
+  String get chatPollSend => 'Send poll';
+
+  @override
+  String get chatPollSending => 'Sending…';
+
+  @override
+  String get chatPollFailed =>
+      'Couldn’t send the poll. Check your connection and try again.';
+
+  @override
+  String get chatPollRefused => 'That poll can’t be sent. Try different words.';
+
+  @override
+  String get chatPollBadChoices => 'Check the choices and try again.';
+
+  @override
+  String get chatPollCancelled =>
+      'This event was cancelled, so its chat takes no polls.';
 }

@@ -25,7 +25,9 @@ enum InboxPaidBy { debtor, creditor }
 /// is the latest sender (Sprint 9). A new cost is about its event, its
 /// actor the payer; a balance marked paid or nudged is about no event, its
 /// actor who marked or nudged (Sprint 10). A thing taken off the bring
-/// list is about its event, its actor the host (Sprint 12).
+/// list is about its event, its actor the host (Sprint 12). A crew chat's
+/// row is about its group, not an event, and stands for every message
+/// since the crew chat was last read (Chat piece 2).
 ///
 /// Its words are snapshots taken when it was written (`notifications.data`),
 /// so it reads the same later: the event's [title] and [start] as they
@@ -60,7 +62,8 @@ class InboxItem {
   final PushKind kind;
 
   /// The event it is about. Tapping the row opens it, or its Secret Santa.
-  /// Null for a birthday, whose row opens the Crew tab.
+  /// Null for a birthday, whose row opens the Crew tab, and a crew chat's,
+  /// whose row opens the crew chat.
   final String? eventId;
 
   /// Who did it: the host for an event, a nudge or a draw, or the friend
@@ -87,7 +90,8 @@ class InboxItem {
   /// For [PushKind.reminder]: how far ahead it came.
   final ReminderLead? lead;
 
-  /// For [PushKind.chatMessage]: how many people wrote in the chat since
+  /// For [PushKind.chatMessage] and [PushKind.crewMessage]: how many
+  /// people wrote in the chat since
   /// it was last read, the latest sender ([actorName]) included
   /// (`data.sender_ids`). 0 for every other kind.
   final int senderCount;
@@ -158,6 +162,7 @@ class InboxItem {
     PushKind.pollNudge ||
     PushKind.birthday ||
     PushKind.chatMessage ||
+    PushKind.crewMessage ||
     PushKind.expenseNew ||
     PushKind.balancePaid ||
     PushKind.balanceNudge ||

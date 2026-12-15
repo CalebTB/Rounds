@@ -27,10 +27,10 @@ class ChatOutboxState {
   /// The client ids of those on their way to the server now.
   final Set<String> sending;
 
-  /// [authorId]'s waiting messages in the event's chat, oldest first.
-  List<ChatOutboxEntry> inChat(String eventId, String? authorId) => [
+  /// [authorId]'s waiting messages in the room's chat, oldest first.
+  List<ChatOutboxEntry> inChat(ChatRoom room, String? authorId) => [
     for (final entry in entries)
-      if (entry.eventId == eventId && entry.authorId == authorId) entry,
+      if (entry.room == room && entry.authorId == authorId) entry,
   ];
 }
 
@@ -94,10 +94,10 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
   }
 
   /// Puts [body] in the outbox as the signed-in person's message in the
-  /// event's chat, answering [replyToId] and naming [mentions] when given,
+  /// room's chat, answering [replyToId] and naming [mentions] when given,
   /// then sends it. Null when nobody is signed in.
   Future<ChatSendResult?> write(
-    String eventId,
+    ChatRoom room,
     String body, {
     String? replyToId,
     List<String> mentions = const [],
@@ -106,7 +106,7 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
     if (authorId == null) return null;
     final entry = ChatOutboxEntry(
       clientId: ref.read(idMakerProvider).newId(),
-      eventId: eventId,
+      room: room,
       authorId: authorId,
       body: body,
       createdAt: ref.read(clockProvider).now().toUtc(),
@@ -178,7 +178,7 @@ class ChatOutboxController extends Notifier<ChatOutboxState> {
       final message = await ref
           .read(chatRepositoryProvider)
           .send(
-            eventId: entry.eventId,
+            room: entry.room,
             clientId: clientId,
             body: entry.body,
             replyToId: entry.replyToId,

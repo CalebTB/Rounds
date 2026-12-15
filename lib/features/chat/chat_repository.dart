@@ -9,10 +9,14 @@ export 'chat_failure.dart';
 /// thousands opens as fast as a short one.
 const chatPageSize = 100;
 
-/// Events' chats: the messages, the signed-in person's reports, mute and
+/// The chats: the messages, the signed-in person's reports, mute and
 /// read state, the reactions, and the messages and reactions as they come.
 /// Only this knows `event_messages`, `message_reactions`, `reports` and the
 /// chat's server functions (Sprint 9, chat piece 1).
+///
+/// Every method but [reportedMessageIds] takes the [ChatRoom] it is for:
+/// an event's chat, or a group's crew chat (Chat piece 2), whose messages
+/// and functions are its own.
 ///
 /// The access rules do the hiding: a person reads only their group's
 /// chats, and never a message from someone they blocked. A message they
@@ -22,7 +26,7 @@ const chatPageSize = 100;
 /// Every method throws a `ChatFailure` when it doesn't work, told apart by
 /// the server's SQLSTATE alone; no answer at all is `offline`.
 abstract interface class ChatRepository {
-  /// The newest [limit] messages of the event's chat the caller can see that
+  /// The newest [limit] messages of the room's chat the caller can see that
   /// were sent before [before] (by sentAt, then id), oldest first. With no
   /// [before], the newest [limit]. Fewer than [limit] means there are no older.
   /// Each carries its reactions, read for the whole page at once.
@@ -30,7 +34,7 @@ abstract interface class ChatRepository {
   /// Throws a `ChatFailure`: offline, notMember or refused. An event the
   /// caller can't see reads as no messages.
   Future<List<ChatMessage>> messages(
-    String eventId, {
+    ChatRoom room, {
     ChatMessage? before,
     int limit = chatPageSize,
   });
@@ -41,7 +45,7 @@ abstract interface class ChatRepository {
   /// when it isn't in the thread read.
   ///
   /// Throws a `ChatFailure`: offline, notMember or refused.
-  Future<ChatMessage?> message(String messageId);
+  Future<ChatMessage?> message(ChatRoom room, String messageId);
 
   /// The ids of every message the caller has reported and that still
   /// exists, in any chat.
@@ -49,7 +53,7 @@ abstract interface class ChatRepository {
   /// Throws a `ChatFailure`: offline, notMember or refused.
   Future<Set<String>> reportedMessageIds();
 
-  /// Posts [body] in the event's chat as the caller, and returns the
+  /// Posts [body] in the room's chat as the caller, and returns the
   /// message as the server saved it, trimmed. [clientId] is the phone's own
   /// id for the send (`IdMaker`): sending again with the same one returns
   /// the first message and never posts twice.
@@ -64,7 +68,7 @@ abstract interface class ChatRepository {
   /// [replyToId] that isn't a person's message in this chat, or a mention
   /// of someone outside it).
   Future<ChatMessage> send({
-    required String eventId,
+    required ChatRoom room,
     required String clientId,
     required String body,
     String? replyToId,
@@ -77,24 +81,24 @@ abstract interface class ChatRepository {
   /// Throws a `ChatFailure`: offline, notFound (gone already, or the
   /// caller can't see it), cancelled, or refused (a grey line, or too
   /// many at once).
-  Future<void> react(String messageId, ChatReaction reaction);
+  Future<void> react(ChatRoom room, String messageId, ChatReaction reaction);
 
   /// Takes the caller's reaction to the message back; nothing happens
   /// when they gave none.
   ///
   /// Throws a `ChatFailure`: offline, notFound or refused.
-  Future<void> takeBack(String messageId);
+  Future<void> takeBack(ChatRoom room, String messageId);
 
   /// Who reacted to the message and with what, oldest first: Who reacted.
   /// A blocked person's are never among them.
   ///
   /// Throws a `ChatFailure`: offline, notMember or refused.
-  Future<List<ChatReactionBy>> whoReacted(String messageId);
+  Future<List<ChatReactionBy>> whoReacted(ChatRoom room, String messageId);
 
   /// Deletes the caller's own text message, for everyone.
   ///
   /// Throws a `ChatFailure`: offline, notFound (gone already) or notYours.
-  Future<void> delete(String messageId);
+  Future<void> delete(ChatRoom room, String messageId);
 
   /// Reports a friend's text message to the Rounds team. It is hidden for
   /// the caller from then on ([reportedMessageIds]); the sender isn't told.
@@ -102,28 +106,29 @@ abstract interface class ChatRepository {
   ///
   /// Throws a `ChatFailure`: offline, notFound (gone already) or
   /// notReportable (the caller's own, or a grey line).
-  Future<void> report(String messageId);
+  Future<void> report(ChatRoom room, String messageId);
 
-  /// Mutes ([muted] true) or unmutes the caller's pushes for the event's
+  /// Mutes ([muted] true) or unmutes the caller's pushes for the room's
   /// chat, and returns the value saved. The bell's list still fills.
   ///
   /// Throws a `ChatFailure`: offline or notFound.
-  Future<bool> setMuted(String eventId, {required bool muted});
+  Future<bool> setMuted(ChatRoom room, {required bool muted});
 
-  /// Marks the event's chat read now, and returns when the caller last
+  /// Marks the room's chat read now, and returns when the caller last
   /// read it before this, in UTC, or null if never: where the New line
   /// starts.
   ///
   /// Throws a `ChatFailure`: offline or notFound.
-  Future<DateTime?> markRead(String eventId);
+  Future<DateTime?> markRead(ChatRoom room);
 
-  /// The event page's Chat card: the last message, how many are unread,
-  /// and the mute and read state.
+  /// The room's chat seen from outside, as the event page's Chat card
+  /// shows it: the last message, how many are unread, and the mute and
+  /// read state.
   ///
   /// Throws a `ChatFailure`: offline or notFound.
-  Future<ChatSummary> summary(String eventId);
+  Future<ChatSummary> summary(ChatRoom room);
 
-  /// Fires when the event's chat may have changed: a message posted in it,
+  /// Fires when the room's chat may have changed: a message posted in it,
   /// or a message deleted anywhere the caller can see (a delete carries
   /// only its id, so it can't be told apart by event). It also fires each
   /// time it joins, the first time and after a lost connection, since
@@ -131,15 +136,15 @@ abstract interface class ChatRepository {
   ///
   /// A change carries nothing: read again. It never fails; while it can't
   /// join it is quiet. Listen inside `WhileShown`.
-  Stream<void> changes(String eventId);
+  Stream<void> changes(ChatRoom room);
 
   /// Each reaction given, swapped or taken back on a message in the
-  /// event's chat, as it happens, so the thread changes that one message
+  /// room's chat, as it happens, so the thread changes that one message
   /// in place. A taken-back reaction carries no event, so it may be for
   /// a message in another chat: the thread leaves out any for a message
   /// it doesn't hold.
   ///
   /// It never fails; while it can't join it is quiet, and [changes] says
   /// when it joins again, so the newest page is read again.
-  Stream<ChatReactionChange> reactionChanges(String eventId);
+  Stream<ChatReactionChange> reactionChanges(ChatRoom room);
 }

@@ -442,6 +442,30 @@ Chat ships as one feature in pieces, not numbered sprints (Caleb, Dec 12). Each 
 | Motion 40 · Swipe to reply (chat) | `design/motion/MotionChatSwipe.dc.html` | Approved Dec 12. The message follows your finger, the reply arrow pops in past the line, and the reply bar grows over the box. |
 | Motion 41 · Jump to the original (chat) | `design/motion/MotionChatJump.dc.html` | Approved Dec 12. The chat glides to the original, which glows lavender, then a pill takes you back. |
 
+## Chat piece 2 · Crew chat, headcount and polls
+
+Pieces 2 and 3 of the deep dive, with chat polls, planned and built together (Caleb, Dec 13).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Crew tab with the crew chat | `design/screens/light/V2CrewChatCard.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatCard.dc.html` |
+| Crew chat | `design/screens/light/V2CrewChat.dc.html` | Dark: `design/screens/dark/DarkV2CrewChat.dc.html` |
+| Crew chat, nothing yet | `design/screens/light/V2CrewChatEmpty.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatEmpty.dc.html` |
+| Notifications, crew chat | `design/screens/light/V2CrewChatBell.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatBell.dc.html` |
+| Ask who’s free | `design/screens/light/V2HeadcountAsk.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountAsk.dc.html` |
+| Headcount in the crew chat | `design/screens/light/V2HeadcountCard.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountCard.dc.html` |
+| Headcount, ready to make an event | `design/screens/light/V2HeadcountHost.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountHost.dc.html` |
+| New event from a headcount | `design/screens/light/V2CreateFromHeadcount.dc.html` | Dark: `design/screens/dark/DarkV2CreateFromHeadcount.dc.html` |
+| Headcount became an event | `design/screens/light/V2HeadcountDone.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountDone.dc.html` |
+| Add to the chat | `design/screens/light/V2ChatAddMenu.dc.html` | Dark: `design/screens/dark/DarkV2ChatAddMenu.dc.html` |
+| New poll | `design/screens/light/V2PollAsk.dc.html` | Dark: `design/screens/dark/DarkV2PollAsk.dc.html` |
+| Poll in the chat | `design/screens/light/V2PollCard.dc.html` | Dark: `design/screens/dark/DarkV2PollCard.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 42 · The headcount fills (chat) | `design/motion/MotionHeadcountFill.dc.html` | Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too. |
+| Motion 43 · Headcount becomes the event (chat) | `design/motion/MotionHeadcountEvent.dc.html` | Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22. |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

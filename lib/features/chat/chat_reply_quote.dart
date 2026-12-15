@@ -50,7 +50,7 @@ class ChatReplyQuote extends ConsumerWidget {
     final knownAuthor = originalId == null
         ? null
         : ref.watch(
-            chatThreadProvider(replyOf.eventId).select(
+            chatThreadProvider(replyOf.room).select(
               (state) => state.thread?.messages
                   .where((message) => message.id == originalId)
                   .firstOrNull
@@ -66,7 +66,9 @@ class ChatReplyQuote extends ConsumerWidget {
     switch (quote) {
       case null:
         return const SizedBox.shrink();
-      case ChatQuoteShown(:final original, :final firstLine):
+      case final ChatQuoteShown shown:
+        final original = shown.original;
+        final firstLine = shown.lineIn(words);
         final name = senderName(original.authorId) ?? '';
         final yours =
             original.authorId != null && original.authorId == viewerId;

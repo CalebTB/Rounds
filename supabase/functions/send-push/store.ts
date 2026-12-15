@@ -51,10 +51,17 @@ export interface PushStore {
   memberships(userIds: string[]): Promise<Membership[]>;
 
   /**
-   * The words of those of [messageIds] still in event_messages: message id
-   * to body. A deleted message isn't there.
+   * The words of those of [messageIds] still there, in an event chat or a
+   * crew chat (chat-2): message id to its body, or for a headcount's or
+   * poll's card its question. A deleted message isn't there.
    */
   messageBodies(messageIds: string[]): Promise<Map<string, string>>;
+
+  /**
+   * app_config's crew_pushes_min_app_version (chat-2): the first app version
+   * that opens crew, headcount and poll pushes. Null when it isn't set.
+   */
+  crewPushesMinVersion(): Promise<string | null>;
 
   /** Deletes a phone's token that FCM says is dead. */
   forgetToken(token: string): Promise<void>;

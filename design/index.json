@@ -1337,6 +1337,78 @@
    "file": "design/screens/light/V2ReactionPack.dc.html",
    "piece": "chat-1",
    "note": "The six reactions’ art, not a screen. The same in light and dark. Sizes: 30 in the hold row, 24 in Who reacted, 16 on badges."
+  },
+  {
+   "title": "Crew tab with the crew chat",
+   "file": "design/screens/light/V2CrewChatCard.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChatCard.dc.html"
+  },
+  {
+   "title": "Crew chat",
+   "file": "design/screens/light/V2CrewChat.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChat.dc.html"
+  },
+  {
+   "title": "Crew chat, nothing yet",
+   "file": "design/screens/light/V2CrewChatEmpty.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChatEmpty.dc.html"
+  },
+  {
+   "title": "Notifications, crew chat",
+   "file": "design/screens/light/V2CrewChatBell.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChatBell.dc.html"
+  },
+  {
+   "title": "Ask who’s free",
+   "file": "design/screens/light/V2HeadcountAsk.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountAsk.dc.html"
+  },
+  {
+   "title": "Headcount in the crew chat",
+   "file": "design/screens/light/V2HeadcountCard.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountCard.dc.html"
+  },
+  {
+   "title": "Headcount, ready to make an event",
+   "file": "design/screens/light/V2HeadcountHost.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountHost.dc.html"
+  },
+  {
+   "title": "New event from a headcount",
+   "file": "design/screens/light/V2CreateFromHeadcount.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CreateFromHeadcount.dc.html"
+  },
+  {
+   "title": "Headcount became an event",
+   "file": "design/screens/light/V2HeadcountDone.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountDone.dc.html"
+  },
+  {
+   "title": "Add to the chat",
+   "file": "design/screens/light/V2ChatAddMenu.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2ChatAddMenu.dc.html"
+  },
+  {
+   "title": "New poll",
+   "file": "design/screens/light/V2PollAsk.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2PollAsk.dc.html"
+  },
+  {
+   "title": "Poll in the chat",
+   "file": "design/screens/light/V2PollCard.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2PollCard.dc.html"
   }
  ],
  "motion": [
@@ -1663,12 +1735,31 @@
     "chat-1"
    ],
    "note": "Approved Dec 12. The chat glides to the original, which glows lavender, then a pill takes you back."
+  },
+  {
+   "number": 42,
+   "title": "The headcount fills (chat)",
+   "file": "design/motion/MotionHeadcountFill.dc.html",
+   "pieces": [
+    "chat-2"
+   ],
+   "note": "Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too."
+  },
+  {
+   "number": 43,
+   "title": "Headcount becomes the event (chat)",
+   "file": "design/motion/MotionHeadcountEvent.dc.html",
+   "pieces": [
+    "chat-2"
+   ],
+   "note": "Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22."
   }
  ],
  "dark_only": [
   "design/screens/dark/DarkPalette.dc.html"
  ],
  "pieces": {
-  "chat-1": "Chat piece 1: reactions and replies"
+  "chat-1": "Chat piece 1: reactions and replies",
+  "chat-2": "Chat piece 2: crew chat, headcount and polls"
  }
 }

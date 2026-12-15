@@ -43,7 +43,7 @@ void main() {
     server.answer = (request) => request.target == 'message_reactions'
         ? (status: 200, body: <Object>[])
         : (status: 200, body: [newer, messageRow]);
-    final messages = await chat.messages('e1');
+    final messages = await chat.messages(ChatRoom.event('e1'));
 
     expect([for (final message in messages) message.id], ['m1', 'm2']);
     expect(messages.first.body, 'I can. Pick you up at 4:30.');
@@ -73,7 +73,7 @@ void main() {
       'id': 'm9',
       'created_at': '2026-11-28T17:58:00.123456+00:00',
     });
-    await chat.messages('e1', before: before, limit: 30);
+    await chat.messages(ChatRoom.event('e1'), before: before, limit: 30);
 
     final request = server.seen.first;
     expect(request.query['event_id'], 'eq.e1');
@@ -109,7 +109,7 @@ void main() {
       'row back', () async {
     server.answer = (_) => (status: 200, body: messageRow);
     final sent = await chat.send(
-      eventId: 'e1',
+      room: ChatRoom.event('e1'),
       clientId: 'c1',
       body: 'I can. Pick you up at 4:30.',
     );
@@ -131,10 +131,13 @@ void main() {
       'rpc/mark_chat_read' => (status: 200, body: '2026-11-28T18:00:00+00:00'),
       _ => (status: 204, body: null),
     };
-    await chat.delete('m1');
-    await chat.report('m2');
-    expect(await chat.setMuted('e1', muted: true), isTrue);
-    expect(await chat.markRead('e1'), DateTime.utc(2026, 11, 28, 18));
+    await chat.delete(const ChatRoom.event('e1'), 'm1');
+    await chat.report(const ChatRoom.event('e1'), 'm2');
+    expect(await chat.setMuted(ChatRoom.event('e1'), muted: true), isTrue);
+    expect(
+      await chat.markRead(ChatRoom.event('e1')),
+      DateTime.utc(2026, 11, 28, 18),
+    );
 
     expect(
       [for (final request in server.seen) request.target],
@@ -158,7 +161,7 @@ void main() {
 
   test('markRead returns null for a chat never read', () async {
     server.answer = (_) => (status: 200, body: null);
-    expect(await chat.markRead('e1'), isNull);
+    expect(await chat.markRead(ChatRoom.event('e1')), isNull);
   });
 
   test('summary reads chat_summary\'s one row', () async {
@@ -178,7 +181,7 @@ void main() {
         },
       ],
     );
-    final summary = await chat.summary('e1');
+    final summary = await chat.summary(ChatRoom.event('e1'));
     expect(summary.last, isNull);
     expect(summary.muted, isTrue);
     expect(server.seen.single.target, 'rpc/chat_summary');
@@ -194,15 +197,18 @@ void main() {
     ]) {
       server.answer = (_) => postgrestError(code, message: 'event_cancelled');
       await expectLater(
-        chat.send(eventId: 'e1', clientId: 'c1', body: 'Hi'),
+        chat.send(room: ChatRoom.event('e1'), clientId: 'c1', body: 'Hi'),
         failsWith(kind),
       );
     }
     server.answer = (_) => postgrestError('RD028');
-    await expectLater(chat.delete('m1'), failsWith(ChatFailureKind.notYours));
+    await expectLater(
+      chat.delete(const ChatRoom.event('e1'), 'm1'),
+      failsWith(ChatFailureKind.notYours),
+    );
     server.answer = (_) => postgrestError('RD029');
     await expectLater(
-      chat.report('m1'),
+      chat.report(const ChatRoom.event('e1'), 'm1'),
       failsWith(ChatFailureKind.notReportable),
     );
   });
@@ -210,7 +216,7 @@ void main() {
   test('no answer at all is offline', () async {
     await server.goOffline();
     await expectLater(
-      chat.send(eventId: 'e1', clientId: 'c1', body: 'Hi'),
+      chat.send(room: ChatRoom.event('e1'), clientId: 'c1', body: 'Hi'),
       failsWith(ChatFailureKind.offline),
     );
   });

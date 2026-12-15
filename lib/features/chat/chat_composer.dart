@@ -45,6 +45,7 @@ class ChatComposer extends StatefulWidget {
     this.replyTo,
     this.onStopReply,
     this.people = const [],
+    this.leading,
   });
 
   /// The most characters a message takes, or null while it isn't known,
@@ -61,6 +62,10 @@ class ChatComposer extends StatefulWidget {
 
   /// Everyone the @ list can offer.
   final List<ChatPerson> people;
+
+  /// Before the box: the + that opens the Add menu (Chat piece 2,
+  /// V2ChatAddMenu), or null for none.
+  final Widget? leading;
 
   @override
   State<ChatComposer> createState() => _ChatComposerState();
@@ -177,9 +182,15 @@ class _ChatComposerState extends State<ChatComposer> {
                   textCapitalization: TextCapitalization.sentences,
                   cursorColor: c.plum,
                   style: AppTextStyles.body.copyWith(color: c.text),
+                  // "Message" is one word: beside the + at the largest
+                  // text on a small phone it shrinks to fit rather than
+                  // break inside itself (`OneWordFits`).
                   decoration: InputDecoration.collapsed(
-                    hintText: words.chatComposerPlaceholder,
-                    hintStyle: AppTextStyles.body.copyWith(color: c.textSubtle),
+                    hintText: null,
+                    hint: OneWordFits(
+                      words.chatComposerPlaceholder,
+                      style: AppTextStyles.body.copyWith(color: c.textSubtle),
+                    ),
                   ),
                 ),
               ),
@@ -236,6 +247,7 @@ class _ChatComposerState extends State<ChatComposer> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 spacing: AppSpacing.space2,
                 children: [
+                  ?widget.leading,
                   Expanded(child: box),
                   ChatSendButton(
                     onSend: canSend

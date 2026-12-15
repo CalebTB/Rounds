@@ -11,14 +11,19 @@
 // message in its data.sending (chat.ts): none for a muted chat, whose row
 // has nothing to send, and none for a message deleted since. A
 // chat_reaction or chat_mention row (chat-1) pushes once, with its
-// message's words, and not at all when the message has gone.
+// message's words, and not at all when the message has gone. A crew_message
+// row (chat-2) is a chat_message row for a group's crew chat.
+//
+// A crew chat's push, a headcount's and a poll's (chat-2) go only to the
+// phones on an app version that opens them (versions.ts).
 
-import { aboutMessageId, chatPushes, isAboutOneMessage, messagePushes, sendingIds } from "./chat.ts";
+import { aboutMessageId, chatPushes, isAboutOneMessage, isChatRow, messagePushes, sendingIds } from "./chat.ts";
 import { inEventCircle, mutedFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
 import type { PushStore } from "./store.ts";
 import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
+import { phonesFor } from "./versions.ts";
 import { wordsFor } from "./words.ts";
 
 export type Summary = {
@@ -57,11 +62,11 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   );
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
   const messages = unique(rows.flatMap((row) => {
-    if (row.kind === "chat_message") return sendingIds(row);
+    if (isChatRow(row)) return sendingIds(row);
     const id = aboutMessageId(row);
     return id === null ? [] : [id];
   }));
-  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach] = await Promise.all([
+  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach, minVersion] = await Promise.all([
     store.devices(people),
     store.prefs(people),
     store.eventGroups(events),
@@ -69,6 +74,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     store.memberships(unique([...people, ...birthdayPeople])),
     store.messageBodies(messages),
     store.guestReach(events),
+    rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
   ]);
   const circleMembers = await store.circleMembers(unique([...eventCircles.values()]));
   const phones = byUser(devices);
@@ -85,7 +91,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       summary.skipped++;
       continue;
     }
-    const pushes = row.kind === "chat_message"
+    const pushes = isChatRow(row)
       ? chatPushes(row, bodies)
       : isAboutOneMessage(row)
       ? messagePushes(row, bodies)
@@ -95,9 +101,15 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
       continue;
     }
     for (const push of pushes) {
-      await sendToPhones(push, phones.get(row.user_id) ?? [], dead, store, sender, summary);
+      const able = phonesFor(push, phones.get(row.user_id) ?? [], minVersion);
+      await sendToPhones(push, able, dead, store, sender, summary);
     }
   }
+}
+
+/** Whether a row's pushes may need a newer app (versions.ts): the chat kinds. */
+function mayNeedNewApp(row: Notification): boolean {
+  return isChatRow(row) || isAboutOneMessage(row);
 }
 
 /** One push to each of a person's phones, in that phone's zone. */
