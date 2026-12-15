@@ -9192,6 +9192,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This event was cancelled, so its chat takes no polls.'**
   String get chatPollCancelled;
+
+  /// Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {when}'**
+  String splitOfferWhen(String title, String when);
+
+  /// Home, the split offer card: when the event's day was, the day before today on this phone (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'last night'**
+  String get splitOfferLastNight;
+
+  /// Home, the split offer card: when the event's day was, today on this phone, as when its time zone is ahead of the phone's. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get splitOfferToday;
+
+  /// Home, the split offer card: when the event's day was, 2 or more days ago on this phone: the weekday, as Notifications words its days (Saturday). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String splitOfferWeekday(DateTime day);
+
+  /// Home, the split offer card: its title (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost?'**
+  String get splitOfferTitle;
+
+  /// Home, the split offer card: under the title. count is everyone who came, the host included (V2CostOffer: 8 people came.). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person came.} other{{count} people came.}} Add what you spent and it’s split evenly among them.'**
+  String splitOfferMessage(int count);
+
+  /// Home, the split offer card: the main button, which opens Split the cost (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it'**
+  String get splitOfferSplit;
+
+  /// Home, the split offer card: the second button, which takes the offer away for good (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get splitOfferNotThisTime;
+
+  /// Home: the problem toast, with Retry, when Not this time didn't reach the server; the card comes back. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the offer.'**
+  String get splitOfferCloseFailed;
+
+  /// Split the cost: the top bar's title (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost'**
+  String get splitTitle;
+
+  /// Split the cost: the label of the field for what the cost was for (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'What it was for'**
+  String get splitNoteLabel;
+
+  /// Split the cost: the label of the amount field (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get splitTotalLabel;
+
+  /// Split the cost: the heading over the people, shown in capitals, with everyone in (V2CostSplit: Who came · 8). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came · {count}'**
+  String splitWhoCame(int count);
+
+  /// Split the cost: the heading over the people, shown in capitals, once someone is left out (MotionSplit: Who came · 8, splitting among 7). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came · {count}, splitting among {among}'**
+  String splitWhoCameAmong(int count, int among);
+
+  /// Split the cost: what a screen reader calls the group of people's tiles. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came'**
+  String get splitPeopleLabel;
+
+  /// Split the cost: the host's own tile (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get splitYou;
+
+  /// Split the cost: under You, the host's share, born paid (V2CostSplit: Paid · $15.00). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {amount}'**
+  String splitPaid(String amount);
+
+  /// Split the cost: under someone tapped out of the split (MotionSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get splitLeftOut;
+
+  /// Split the cost: the line under the people (V2CostSplit). {appName} is the app config's name. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly among the people who came. Tap someone to leave them out. {appName} never moves the money.'**
+  String splitNote(String appName);
+
+  /// Split the cost: the main button (V2CostSplit: Split $120 among 8). count is everyone in, the host included. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split {amount} among {count}'**
+  String splitButton(String amount, int count);
+
+  /// Split the cost: the main button, grey, before there is a total. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split among {count}'**
+  String splitButtonNoAmount(int count);
+
+  /// Split the cost: the main button while the cost is being added. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Splitting'**
+  String get splitWorking;
+
+  /// Split the cost: the problem toast, with Retry, when the cost didn't get through. Everything typed stays. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t split the cost.'**
+  String get splitFailed;
+
+  /// Split the cost: the problem toast when the event was cancelled or can no longer be seen. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can’t take costs now.'**
+  String get splitEventClosed;
+
+  /// Split the cost: the error state's title when who came couldn't be read. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load who came'**
+  String get splitLoadFailedTitle;
+
+  /// Split the cost: the error state's message under its title. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get splitLoadFailedMessage;
 }
 
 class _AppLocalizationsDelegate

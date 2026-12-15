@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart' show TextEditingController;
 import '../../core/ids/id_maker.dart';
 import '../../core/theme/theme.dart';
 import '../circles/circle.dart';
+import '../money/even_split.dart';
 import '../money/expense.dart';
 import '../money/money_repository.dart';
 import 'circle_split.dart';
@@ -186,7 +187,7 @@ class ExpenseForm extends ChangeNotifier {
 
   /// What each person in owes: the amount split evenly, rounded down. A
   /// leftover cent stays with the payer.
-  int get eachCents => count == 0 ? 0 : cents ~/ count;
+  int get eachCents => EvenSplit(totalCents: cents, count: count).each;
 
   /// Whether the amount, what it was for and the event are there.
   bool get complete =>

@@ -6406,4 +6406,109 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chatPollCancelled =>
       'This event was cancelled, so its chat takes no polls.';
+
+  @override
+  String splitOfferWhen(String title, String when) {
+    return '$title · $when';
+  }
+
+  @override
+  String get splitOfferLastNight => 'last night';
+
+  @override
+  String get splitOfferToday => 'today';
+
+  @override
+  String splitOfferWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get splitOfferTitle => 'Split the cost?';
+
+  @override
+  String splitOfferMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people came.',
+      one: '1 person came.',
+    );
+    return '$_temp0 Add what you spent and it’s split evenly among them.';
+  }
+
+  @override
+  String get splitOfferSplit => 'Split it';
+
+  @override
+  String get splitOfferNotThisTime => 'Not this time';
+
+  @override
+  String get splitOfferCloseFailed => 'Couldn’t close the offer.';
+
+  @override
+  String get splitTitle => 'Split the cost';
+
+  @override
+  String get splitNoteLabel => 'What it was for';
+
+  @override
+  String get splitTotalLabel => 'Total';
+
+  @override
+  String splitWhoCame(int count) {
+    return 'Who came · $count';
+  }
+
+  @override
+  String splitWhoCameAmong(int count, int among) {
+    return 'Who came · $count, splitting among $among';
+  }
+
+  @override
+  String get splitPeopleLabel => 'Who came';
+
+  @override
+  String get splitYou => 'You';
+
+  @override
+  String splitPaid(String amount) {
+    return 'Paid · $amount';
+  }
+
+  @override
+  String get splitLeftOut => 'Left out';
+
+  @override
+  String splitNote(String appName) {
+    return 'Split evenly among the people who came. Tap someone to leave them out. $appName never moves the money.';
+  }
+
+  @override
+  String splitButton(String amount, int count) {
+    return 'Split $amount among $count';
+  }
+
+  @override
+  String splitButtonNoAmount(int count) {
+    return 'Split among $count';
+  }
+
+  @override
+  String get splitWorking => 'Splitting';
+
+  @override
+  String get splitFailed => 'Couldn’t split the cost.';
+
+  @override
+  String get splitEventClosed => 'This event can’t take costs now.';
+
+  @override
+  String get splitLoadFailedTitle => 'Couldn’t load who came';
+
+  @override
+  String get splitLoadFailedMessage => 'Check your connection and try again.';
 }
