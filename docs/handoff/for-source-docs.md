@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Nudges piece 1:
+
+- **Spec:** `events.auto_nudge_*`, `memberships.nudges_off`, `nudges.via` and the `bring` kind, and `app_config`'s `auto_nudge_max_count` and `auto_nudge_hour` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.
+- **The nudges-1 plan's tables line** says `nudges` gains an `automatic` mark; it is `via` (`one`, `all`, `auto`, A1). And `nudge_all` takes `asks` (Caleb, Dec 14). The plan is committed, so both live here and in `docs/sprints/nudges-1.md`.
+- **Build notes, set 6 (`V2NudgeDown`):** the Nudges switch is on Group settings under Mute this group; the board draws the Settings tab retired on Dec 8. `V2NudgeSent`: No answer yet reads "Asked today" after a nudge.
+- **Notion:** the Nudges row and its Decisions row can say it's built and merged (PR 99, Dec 15), with these decisions.
+
 From Money piece 1:
 
 - **Spec:** `events.cost_per_head_cents` and `events.split_offer_closed_at` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.
