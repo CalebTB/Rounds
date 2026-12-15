@@ -10,7 +10,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/chat/chat_message.dart';
+import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/event/event_screen.dart';
+import 'package:rounds/features/event/guests_screen.dart';
 import 'package:rounds/features/event_form/new_event_screen.dart';
 import 'package:rounds/features/events/event_card.dart';
 import 'package:rounds/features/events/event_start.dart';
@@ -105,9 +107,8 @@ void main() {
     expect(inChat(find.byType(ChatCardChoice)), findsNothing);
   });
 
-  testWidgets('tapping the event card opens the event (Motion 14)', (
-    tester,
-  ) async {
+  testWidgets('tapping the event card opens the event in the Crew tab, '
+      'where Who\'s coming opens too', (tester) async {
     final world = twoIn();
     await openHeadcountChat(tester, world);
     await openForm(tester);
@@ -118,44 +119,23 @@ void main() {
     await tester.tap(inChat(find.byType(EventCard)));
     await tester.pumpAndSettle();
 
+    // The event page, in the Crew tab: the tab bar under it, back to Crew,
+    // and its words in the app's style (no fallback underlines).
     expect(find.byType(EventScreen), findsOneWidget);
-    // Over the tab bar, the page brings its own page behind it, so its
-    // words are drawn as a tab's page draws them (no Material fallback
-    // underlines), and its back names the crew chat.
-    expect(
-      find.ancestor(
-        of: find.byType(EventScreen),
-        matching: find.byType(Scaffold),
-      ),
-      findsWidgets,
-    );
-    final onPage = find.descendant(
-      of: find.byType(EventScreen),
-      matching: find.byType(Text),
-    );
-    final style = DefaultTextStyle.of(tester.element(onPage.first));
-    expect(style.style.decoration, isNot(TextDecoration.underline));
-    expect(find.text('Crew chat'), findsWidgets);
+    expect(find.byType(ChatScreen), findsNothing);
+    expect(find.byType(AppTabBar), findsOneWidget);
+    for (final text in find.byType(Text).evaluate()) {
+      expect(
+        DefaultTextStyle.of(text).style.decoration,
+        isNot(TextDecoration.underline),
+      );
+    }
 
-    // Back shrinks the page into its card (Motion 14): part way, the
-    // card's words are drawn in the app's style too, not underlined.
-    await tester.tap(find.text('Crew chat').last);
-    await tester.pump();
-    await tester.pump(AppDurations.durationFast);
-    for (final text in find.byType(Text).evaluate()) {
-      expect(
-        DefaultTextStyle.of(text).style.decoration,
-        isNot(TextDecoration.underline),
-      );
-    }
+    // What the page opens works from here (Caleb's simulator test, Dec 14).
+    await tester.ensureVisible(find.text('See all').first);
+    await tester.tap(find.text('See all').first);
     await tester.pumpAndSettle();
-    expect(find.byType(EventScreen), findsNothing);
-    for (final text in find.byType(Text).evaluate()) {
-      expect(
-        DefaultTextStyle.of(text).style.decoration,
-        isNot(TextDecoration.underline),
-      );
-    }
+    expect(find.byType(GuestsScreen), findsOneWidget);
   });
 
   testWidgets('a cancelled event shows as cancelled on its card, the '

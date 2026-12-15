@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
@@ -9,7 +10,6 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
 import '../events/event_card.dart';
-import '../events/event_card_opener.dart';
 import '../events/event_summary.dart';
 import '../events/event_words.dart';
 import '../events/events_providers.dart';
@@ -18,7 +18,11 @@ import '../events/going_members.dart';
 /// The event a headcount became, in the crew chat (V2HeadcountDone; Chat
 /// piece 2, Builds 14): the Events tab's own card (`EventCard`), with its
 /// date tile, its name, "Sat, Dec 19 · 4 going" and your answer. Tapping
-/// it opens the event, the card growing into its page (Motion 14). A
+/// it opens the event inside the Crew tab (`AppRoutes.eventOn`), where the
+/// event page and everything it opens (who's coming, the bring list, its
+/// chat) live, with the tab bar and back to Crew: the crew chat covers the
+/// tab bar, so the page can't open over it as Motion 14 opens it in a tab
+/// (Caleb's simulator test, Dec 14). A
 /// cancelled event shows as cancelled, as on the Events tab: its tile
 /// grey, its name struck through, who cancelled it and Cancelled.
 ///
@@ -56,11 +60,9 @@ class HeadcountEventCard extends ConsumerWidget {
       switchOutCurve: fade.curve,
       child: detail == null || event == null || event.hasNoDay
           ? const SizedBox.shrink()
-          : EventCardOpener(
-              tabRoot: AppRoutes.crew,
-              eventId: eventId,
-              overTabs: words.crewChatTitle,
-              card: (context, open) {
+          : Builder(
+              key: ValueKey(eventId),
+              builder: (context) {
                 final summary = EventSummary.of(detail, viewerId);
                 return EventCard(
                   summary: summary,
@@ -76,7 +78,8 @@ class HeadcountEventCard extends ConsumerWidget {
                           personId: viewerId,
                         )
                       : null,
-                  onOpen: open,
+                  onOpen: () =>
+                      context.go(AppRoutes.eventOn(AppRoutes.crew, eventId)),
                 );
               },
             ),

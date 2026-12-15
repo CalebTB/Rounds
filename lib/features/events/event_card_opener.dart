@@ -19,7 +19,6 @@ class EventCardOpener extends StatelessWidget {
     required this.eventId,
     required this.card,
     this.radius = AppRadii.radiusMd,
-    this.overTabs,
   }) : super(key: ValueKey(eventId));
 
   /// `AppRoutes.home` or `AppRoutes.events`, for the page's name.
@@ -28,22 +27,11 @@ class EventCardOpener extends StatelessWidget {
   final Widget Function(BuildContext context, VoidCallback open) card;
   final double radius;
 
-  /// The title of the screen the card sits on, when that screen covers the
-  /// tab bar (the crew chat, Chat piece 2). The page then opens on that
-  /// screen's navigator with a page of its own behind it, as a tab's page
-  /// has, and its back names that screen. Null for a card in a tab.
-  final String? overTabs;
-
   @override
   Widget build(BuildContext context) {
     return CardOpener(
       settings: RouteSettings(name: AppRoutes.eventOn(tabRoot, eventId)),
-      page: (context) => switch (overTabs) {
-        null => EventScreen(eventId: eventId, opening: true),
-        final from => Scaffold(
-          body: EventScreen(eventId: eventId, opening: true, backTitle: from),
-        ),
-      },
+      page: (context) => EventScreen(eventId: eventId, opening: true),
       radius: radius,
       card: card,
     );
