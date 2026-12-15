@@ -9204,6 +9204,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {name}’s message'**
   String fromTheirMessage(String name);
+
+  /// The host's row on an event's chat card: how many haven't answered (V2ChatCardWaiting: 3 haven’t answered). Tapping it opens Who hasn't. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hasn’t answered} other{{count} haven’t answered}}'**
+  String hostRowWaiting(int count);
+
+  /// The host's row on an event's chat card, under how many haven't answered, before nudging (V2ChatCardWaiting). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'One push each. Rounds asks politely.'**
+  String get hostRowAsk;
+
+  /// The host's row on an event's chat card: the button that sends each person who hasn't answered one answer nudge (V2ChatCardWaiting: Nudge 3). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge {count}'**
+  String hostRowNudge(int count);
+
+  /// The host row's Nudge button while the nudges are on their way. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging'**
+  String get hostRowNudging;
+
+  /// The host's row on an event's chat card once nudged, in place of the button (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get hostRowNudgedToday;
+
+  /// The host's row on an event's chat card once nudged, when Nudge comes back tomorrow (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You can nudge again tomorrow.'**
+  String get hostRowAgainTomorrow;
+
+  /// The host's row on an event's chat card once nudged, when Nudge comes back later today. {time} is a time on the phone's clock, such as 9:40 PM. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You can nudge again at {time}.'**
+  String hostRowAgainAt(String time);
+
+  /// The problem toast when the host row's Nudge didn't get through; Retry sends it again. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the nudges. Check your connection and try again.'**
+  String get hostRowFailed;
+
+  /// The toast when the host row's Nudge found nobody still to answer (RD017). No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has answered, so there’s no need to nudge'**
+  String get hostRowAllAnswered;
+
+  /// The problem toast when the host row's Nudge was refused because the event changed (cancelled, or no longer theirs); Retry reads it again. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge. Something changed since this loaded.'**
+  String get hostRowOutOfDate;
 }
 
 class _AppLocalizationsDelegate

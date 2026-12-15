@@ -10074,5 +10074,64 @@
         "example": "Dana"
       }
     }
+  },
+
+  "hostRowWaiting": "{count, plural, =1{1 hasn’t answered} other{{count} haven’t answered}}",
+  "@hostRowWaiting": {
+    "description": "The host's row on an event's chat card: how many haven't answered (V2ChatCardWaiting: 3 haven’t answered). Tapping it opens Who hasn't. Chat piece 6, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "hostRowAsk": "One push each. Rounds asks politely.",
+  "@hostRowAsk": {
+    "description": "The host's row on an event's chat card, under how many haven't answered, before nudging (V2ChatCardWaiting). Chat piece 6, Part B."
+  },
+  "hostRowNudge": "Nudge {count}",
+  "@hostRowNudge": {
+    "description": "The host's row on an event's chat card: the button that sends each person who hasn't answered one answer nudge (V2ChatCardWaiting: Nudge 3). Chat piece 6, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "hostRowNudging": "Nudging",
+  "@hostRowNudging": {
+    "description": "The host row's Nudge button while the nudges are on their way. No board words it. Chat piece 6, Part B."
+  },
+  "hostRowNudgedToday": "Nudged today",
+  "@hostRowNudgedToday": {
+    "description": "The host's row on an event's chat card once nudged, in place of the button (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B."
+  },
+  "hostRowAgainTomorrow": "You can nudge again tomorrow.",
+  "@hostRowAgainTomorrow": {
+    "description": "The host's row on an event's chat card once nudged, when Nudge comes back tomorrow (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B."
+  },
+  "hostRowAgainAt": "You can nudge again at {time}.",
+  "@hostRowAgainAt": {
+    "description": "The host's row on an event's chat card once nudged, when Nudge comes back later today. {time} is a time on the phone's clock, such as 9:40 PM. No board words it. Chat piece 6, Part B.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "9:40 PM"
+      }
+    }
+  },
+  "hostRowFailed": "Couldn’t send the nudges. Check your connection and try again.",
+  "@hostRowFailed": {
+    "description": "The problem toast when the host row's Nudge didn't get through; Retry sends it again. No board words it. Chat piece 6, Part B."
+  },
+  "hostRowAllAnswered": "Everyone has answered, so there’s no need to nudge",
+  "@hostRowAllAnswered": {
+    "description": "The toast when the host row's Nudge found nobody still to answer (RD017). No board words it. Chat piece 6, Part B."
+  },
+  "hostRowOutOfDate": "Couldn’t nudge. Something changed since this loaded.",
+  "@hostRowOutOfDate": {
+    "description": "The problem toast when the host row's Nudge was refused because the event changed (cancelled, or no longer theirs); Retry reads it again. No board words it. Chat piece 6, Part B."
   }
 }
