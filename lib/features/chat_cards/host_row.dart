@@ -150,10 +150,9 @@ class _HostRowState extends ConsumerState<HostRow> {
     }
   }
 
-  /// Tapping the words opens Who hasn't (nudges-1, Part B). Until that
-  /// screen is in `dev`, it opens the event page, where nudges-1 puts its
-  /// way in ("Waiting on 4"), in the tab the chat is in. The chat-6 join
-  /// points it at Who hasn't once nudges-1 has merged.
+  /// Tapping the words opens Who hasn't (nudges-1, Part B), pushed over
+  /// the chat in the tab the chat is in, as the event page's "Waiting on
+  /// 4" pushes it, so Back returns to the chat.
   void _openWhoHasnt() {
     final path = GoRouter.of(
       context,
@@ -163,6 +162,6 @@ class _HostRowState extends ConsumerState<HostRow> {
         : path.startsWith(AppRoutes.crew)
         ? AppRoutes.crew
         : AppRoutes.home;
-    context.go(AppRoutes.eventOn(tab, widget.event.eventId));
+    unawaited(context.push(AppRoutes.waitingOn(tab, widget.event.eventId)));
   }
 }

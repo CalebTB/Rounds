@@ -80,7 +80,7 @@ ChatCardEvent lunchCard({
 
 /// The row on the light or dark theme, under a card-like `surface`, in
 /// the crew chat's tab, with a fake server and clock. Tapping its words
-/// goes to the event page, which reads "Event page".
+/// opens Who hasn't, which reads "Who hasn't".
 class HostRowKit {
   HostRowKit({DateTime? now, CardWaiting waiting = waitingThree})
     : clock = FakeClock(now ?? saturdayNoon) {
@@ -132,9 +132,9 @@ class HostRowKit {
           ),
           routes: [
             GoRoute(
-              path: '${AppRoutes.eventSegment}/:id',
+              path: '${AppRoutes.waitingSegment}/:id',
               builder: (context, state) => Scaffold(
-                body: Text('Event page ${state.pathParameters['id']}'),
+                body: Text('Who hasn’t ${state.pathParameters['id']}'),
               ),
             ),
           ],

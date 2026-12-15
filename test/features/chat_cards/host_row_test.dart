@@ -141,14 +141,14 @@ void main() {
       expect(find.text('Nudge 1'), findsOneWidget);
     });
 
-    testWidgets('tapping the words opens the event in the chat’s tab', (
+    testWidgets('tapping the words opens Who hasn’t in the chat’s tab', (
       tester,
     ) async {
       final kit = HostRowKit();
       await kit.pump(tester);
       await tester.tap(find.text('3 haven’t answered'));
       await tester.pumpAndSettle();
-      expect(find.text('Event page $lunch'), findsOneWidget);
+      expect(find.text('Who hasn’t $lunch'), findsOneWidget);
     });
   });
 
