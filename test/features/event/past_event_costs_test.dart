@@ -149,11 +149,12 @@ void main() {
     expect(inStats(find.text('\$112')), findsOneWidget);
   });
 
-  testWidgets('a cost\'s card opens its Expense screen inside the tab', (
+  testWidgets('your own cost\'s card opens its Expense screen inside the '
+      'tab (one you owe on opens the pay sheet: event_cost_lines_test.dart)', (
     tester,
   ) async {
     final (world, id) = bonfire();
-    smores(world, id);
+    smores(world, id, payerId: alex.id);
     await world.pump(tester);
     await openEvent(tester, id);
 

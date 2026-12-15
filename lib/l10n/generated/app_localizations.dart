@@ -873,6 +873,186 @@ abstract class AppLocalizations {
   /// **'Someone'**
   String get costsSomeone;
 
+  /// Create and Edit event: the optional Cost per person row's label, under Repeats in the same group (V2CostCreate). It opens the Cost per person sheet. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per person'**
+  String get eventFormCostLabel;
+
+  /// Create and Edit event: the Cost per person row's value once the host set one (V2CostCreate: "About $15"). {amount} is written through MoneyWords.amount. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount}'**
+  String eventFormCostValue(String amount);
+
+  /// Create and Edit event: the Cost per person row's value while there is none, as Repeats reads "Never". No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get eventFormCostNone;
+
+  /// Cost per person sheet: the line under its title ("Cost per person", eventFormCostLabel). No board draws the sheet: it holds the amount field Add expense uses. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About what each person will pay. Everyone sees it before they answer.'**
+  String get eventCostSheetNote;
+
+  /// Cost per person sheet: the small heading over the amount, in place of Add expense's "You paid". money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person'**
+  String get eventCostSheetAmountLabel;
+
+  /// Cost per person sheet: its main button. It sets the amount typed, or takes the cost away when the amount is $0.00. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventCostSheetDone;
+
+  /// Cost per person sheet: the quiet button under Done once there is a cost per person. It takes it away. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get eventCostSheetRemove;
+
+  /// Event page: the host line once the host set a cost per person (V2CostEvent: "Hosted by Jordan · about $15 each"). {amount} is written through MoneyWords.amount. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosting} · about {amount} each'**
+  String eventHostLineWithCost(String hosting, String amount);
+
+  /// The event page's Costs card while the event has no cost yet but the host set a cost per person (V2CostEvent). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · {name}’s estimate'**
+  String costsEstimateLine(String amount, String name);
+
+  /// The event page's Costs card, as the host sees it, while the event has no cost yet but they set a cost per person. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · your estimate'**
+  String costsEstimateYours(String amount);
+
+  /// The event page's Costs card while the event has no cost but an estimate, and its host has left so their name can't be read. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · the host’s estimate'**
+  String costsEstimateNoHost(String amount);
+
+  /// The event page's Costs card: a cost you still owe a share of (V2CostPay: "Turkey and groceries $120 · you owe Jordan $15"). Tapping it opens the pay sheet. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · you owe {name} {share}'**
+  String costsYouOweLine(String note, String amount, String name, String share);
+
+  /// The event page's Costs card: a cost whose share of yours is marked paid. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · Paid'**
+  String costsPaidRow(String note, String amount);
+
+  /// The event page's Costs card as the person who paid the cost sees it: how many shares other than their own are still owed (V2NudgeEvent: "Groceries $96 · 2 haven’t paid"). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · {count, plural, =1{1 hasn’t paid} other{{count} haven’t paid}}'**
+  String costsUnpaidLine(String note, String amount, int count);
+
+  /// The event page's Costs card as the person who paid the cost sees it, once every other share is paid. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · everyone’s paid'**
+  String costsEveryonePaid(String note, String amount);
+
+  /// The event page's Costs card with several costs you owe shares of: the line over them, the total still owed on the event. Tapping it opens the pay sheet, which lists each. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount} in all'**
+  String costsYouOweTotal(String amount);
+
+  /// Pay sheet: its title when you owe one person on the event (V2CostPay: "You owe Jordan $15.00"). {amount} has its cents. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}'**
+  String eventPayTitle(String name, String amount);
+
+  /// Pay sheet: its title when you owe more than one person on the event; each has their own part under it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String eventPayTitleTotal(String amount);
+
+  /// Pay sheet: the line under its title, the event and what the cost was for (V2CostPay: "Friendsgiving · turkey and groceries"). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · {note}'**
+  String eventPaySubtitle(String event, String note);
+
+  /// Pay sheet with more than one person to pay: the heading of each one's part. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {amount}'**
+  String eventPayPersonHeading(String name, String amount);
+
+  /// Pay sheet: one cost in a part with more than one, what it was for and your share of it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} · {share}'**
+  String eventPayCostLine(String note, String share);
+
+  /// Pay sheet: what a screen reader calls the pay rows together. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to pay'**
+  String get eventPayWays;
+
+  /// Pay sheet: the Venmo row (V2CostPay). It opens Venmo with the amount filled in. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with Venmo'**
+  String get eventPayVenmo;
+
+  /// Pay sheet: the Cash App row (V2CostPay). It opens Cash App with the amount filled in. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with Cash App'**
+  String get eventPayCashApp;
+
+  /// Pay sheet: the Zelle row (V2CostPay). It copies the handle. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}’s Zelle'**
+  String eventPayZelle(String name);
+
+  /// Pay sheet: the line under Pay with Venmo and Pay with Cash App (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {payApp} with {amount} filled in'**
+  String eventPayOpensWith(String payApp, String amount);
+
+  /// Pay sheet: the line under the Zelle row (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Zelle has no pay link, so the handle is copied'**
+  String get eventPayZelleNote;
+
+  /// Pay sheet: Venmo's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'V'**
+  String get eventPayVenmoMark;
+
+  /// Pay sheet: Cash App's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'C'**
+  String get eventPayCashAppMark;
+
+  /// Pay sheet: Zelle's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Z'**
+  String get eventPayZelleMark;
+
   /// Notifications: the button on a balance nudge's row (MvpInbox: "Jordan nudged you about $18 for Cabin weekend." with Pay), and on a new cost's, while you still owe its payer. It opens Settle up with them, and is off while offline. Sprint 10.
   ///
   /// In en, this message translates to:

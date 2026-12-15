@@ -17,6 +17,7 @@ import '../events/event_draft.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
 import 'close_event_form.dart';
+import 'cost_per_person_sheet.dart';
 import 'discard_sheet.dart';
 import 'event_form.dart';
 import 'event_form_action.dart';
@@ -310,6 +311,12 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
     );
   }
 
+  /// The Cost per person sheet (money-1).
+  Future<void> _openCost() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await showCostPerPersonSheet(context, _form);
+  }
+
   /// Cancel: closes the form, asking first when that would throw away
   /// something typed or changed. Keep editing leaves it as it was.
   Future<void> cancel() async {
@@ -422,6 +429,9 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
               onOpenTime: _openTime,
               onOpenWhere: _openWhere,
               onOpenRepeats: _openRepeats,
+              // Make it an event's server function takes no estimate: the
+              // host adds one on Edit event.
+              onOpenCost: widget.maker == null ? _openCost : null,
               onCancelEvent: widget.onCancelEvent,
               who: switch (widget.whosItFor) {
                 final choices? when _form.isNew && choices.offersChoice =>

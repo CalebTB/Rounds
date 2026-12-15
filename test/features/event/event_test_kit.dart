@@ -22,6 +22,7 @@ import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
 import '../../support/fake_limits_repository.dart';
+import '../../support/fake_link_opener.dart';
 import '../../support/fake_maps_opener.dart';
 import '../../support/fake_money_repository.dart';
 import '../../support/fake_nudge_repository.dart';
@@ -109,6 +110,9 @@ class EventWorld {
     now: () => clock.now().toUtc(),
   );
 
+  /// Where pay links open (money-1's pay sheet).
+  final links = FakeLinkOpener();
+
   /// Friendsgiving as MvpEvent has it: Jordan's, Sat, Nov 28 at 5 PM in
   /// Central, at Jordan's place, with the note.
   String friendsgiving({
@@ -122,6 +126,7 @@ class EventWorld {
     bool cancelled = false,
     bool bringListOn = false,
     bool secretSanta = false,
+    int? costPerHeadCents,
   }) => events.addEvent(
     groupId: groupId,
     creatorId: (host ?? jordan).id,
@@ -141,6 +146,7 @@ class EventWorld {
     cancelled: cancelled,
     bringListOn: bringListOn,
     secretSanta: secretSanta,
+    costPerHeadCents: costPerHeadCents,
   );
 
   /// [people]'s answers, given on their own phones, in this order.
@@ -174,6 +180,7 @@ class EventWorld {
     timeZone: timeZone,
     phone: phone,
     textScale: textScale,
+    links: links,
   );
 }
 
