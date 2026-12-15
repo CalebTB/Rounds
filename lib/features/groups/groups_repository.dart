@@ -10,4 +10,9 @@ abstract interface class GroupsRepository {
   /// (`set_group_muted(target_group_id, mute)`). Throws when the server
   /// can't be reached or refuses.
   Future<void> setMuted(String groupId, bool muted);
+
+  /// Turns nudges down for them in [groupId], or back on
+  /// (`set_group_nudges_off(target_group_id, off)`, nudges-1). Throws when the
+  /// server can't be reached or refuses.
+  Future<void> setNudgesOff(String groupId, bool off);
 }

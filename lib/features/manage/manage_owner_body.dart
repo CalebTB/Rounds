@@ -10,6 +10,7 @@ import 'manage_header.dart';
 import 'manage_leave_row.dart';
 import 'manage_member_row.dart';
 import 'manage_mute_row.dart';
+import 'manage_nudges_row.dart';
 import 'manage_off_row.dart';
 import 'manage_working.dart';
 
@@ -17,6 +18,7 @@ import 'manage_working.dart';
 /// whose mark opens the photo's action sheet; Group name, which opens the
 /// rename sheet; Group photo with Add, or Change once there is one;
 /// Transfer ownership; Mute this group (`ManageMuteRow`, V2ManageMute);
+/// Nudges (`ManageNudgesRow`, V2NudgeDown);
 /// Leave group turned off with "Transfer ownership first."; and Delete
 /// group (Caleb, Dec 10), turned off with "Settle up first." while anything
 /// in the group is still owed on ([owed]). Then "Members", `space-5` under
@@ -119,6 +121,7 @@ class ManageOwnerBody extends StatelessWidget {
                           inPlaceOfChevron: working(ManageJob.transfer),
                         ),
                       ManageMuteRow(groupId: group.id, groupName: group.name),
+                      ManageNudgesRow(groupId: group.id),
                       ManageOffRow(
                         title: strings.manageLeave,
                         detail: strings.manageLeaveOwnerDetail,

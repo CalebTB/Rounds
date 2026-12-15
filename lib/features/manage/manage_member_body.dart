@@ -7,13 +7,15 @@ import '../crew/crew_group.dart';
 import 'manage_header.dart';
 import 'manage_leave_row.dart';
 import 'manage_mute_row.dart';
+import 'manage_nudges_row.dart';
 
 /// Group settings for a member (MvpManageMember): the header, "Jordan owns
 /// this group · 8 members"; the group's name, to read only; the Owner row
 /// with their face at `avatar-xs` and first name; under them, `space-2`
 /// down and `space-4` in, "Only the owner can rename the group, change its
 /// photo or remove members."; then, `space-5` under it, Mute this group
-/// (`ManageMuteRow`, V2ManageMute) and Leave group in
+/// (`ManageMuteRow`, V2ManageMute), Nudges (`ManageNudgesRow`,
+/// V2NudgeDown) and Leave group in
 /// `danger` with its icon (`ManageLeaveRow`), which asks first.
 class ManageMemberBody extends StatelessWidget {
   const ManageMemberBody({
@@ -87,6 +89,7 @@ class ManageMemberBody extends StatelessWidget {
                     child: AppListGroup(
                       children: [
                         ManageMuteRow(groupId: group.id, groupName: group.name),
+                        ManageNudgesRow(groupId: group.id),
                         ManageLeaveRow(onTap: onLeave, leaving: leaving),
                       ],
                     ),

@@ -68,7 +68,13 @@ enum PushKind {
   /// A friend wrote in a group's crew chat (`crew_message`, Chat piece 2):
   /// as [chatMessage], one push per message and one bell row per crew chat
   /// until it is read, but about the group, not an event. It only tells.
-  crewMessage('crew_message');
+  crewMessage('crew_message'),
+
+  /// The host, or Rounds by itself, nudged you about an event
+  /// (`event_nudge`, nudges-1): to answer, to pay your share, to bring
+  /// something, or several at once in one push. Its data says which
+  /// (`asks`) and whether it was automatic.
+  eventNudge('event_nudge');
 
   const PushKind(this.serverName);
 
