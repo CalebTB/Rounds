@@ -1,16 +1,28 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/clock/clock_provider.dart';
+import '../../core/clock/phone_time_zone.dart';
+import '../../core/clock/time_zone_provider.dart';
+import '../../core/navigation/app_routes.dart';
+import '../../core/theme/theme.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../chat/chat_rows.dart';
+import 'made_line_land.dart';
+import 'made_line_reading.dart';
+import 'made_line_words.dart';
 
 /// The grey line for a plan made from a message (Chat piece 4, Builds 7;
 /// V2ChatMadeLines): "You added **chips** to the bring list", with what
-/// was made underlined as a link that opens it, under the message it came
-/// from. It reads the name from the thing itself, under its own access
-/// rules; someone who can't see it reads the line with no name and no
-/// link. Motion 45 lands it on your phone.
+/// was made in `caption-strong`, underlined in `lavender`, as the link
+/// that opens it, under the message it came from. It reads the name from
+/// the thing itself, under its own access rules (`madeLineReadingProvider`);
+/// someone who can't see it reads the line with no name and no link
+/// ("Sam made an event"), as it does while the name is read.
 ///
-/// Part B's. Part G's stand-in draws nothing.
-class MadeLineText extends StatelessWidget {
+/// On the phone that made it, it lands with Motion 45 (`MadeLineLand`).
+class MadeLineText extends ConsumerWidget {
   const MadeLineText({super.key, required this.row, required this.viewerId});
 
   final ChatMadeRow row;
@@ -19,5 +31,73 @@ class MadeLineText extends StatelessWidget {
   final String? viewerId;
 
   @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = AppLocalizations.of(context);
+    final c = context.colors;
+    final line = row.line;
+    final reading = ref
+        .watch(madeLineReadingProvider(MadeLineKey.of(row)))
+        .value;
+    final zone = ref.watch(phoneTimeZoneProvider);
+    final shown = madeLineWords(
+      words,
+      line,
+      reading,
+      viewerId: viewerId,
+      zone: zone,
+      today: zone.dayOf(ref.watch(clockProvider).now()),
+      twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+    final style = AppTextStyles.footnote.copyWith(color: c.textMuted);
+    final link = shown.link;
+    final text = link == null
+        ? Text(shown.before, textAlign: TextAlign.center, style: style)
+        : Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: shown.before),
+                TextSpan(
+                  text: link,
+                  style: style.copyWith(
+                    fontWeight: AppTextStyles.captionStrong.fontWeight,
+                    color: c.text,
+                    decoration: TextDecoration.underline,
+                    decorationColor: c.lavender,
+                  ),
+                ),
+                TextSpan(text: shown.after),
+              ],
+            ),
+            textAlign: TextAlign.center,
+            style: style,
+          );
+    final open = reading?.opens;
+    return MadeLineLand(
+      sourceId: line.sourceId,
+      own: line.actorId != null && line.actorId == viewerId,
+      child: open == null
+          ? text
+          : Semantics(
+              link: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => context.go(open(_tabRoot(context))),
+                child: text,
+              ),
+            ),
+    );
+  }
+
+  /// The tab the chat sits over: its path up to the chat's own part, so
+  /// what the line opens goes in that tab. Home when it can't tell.
+  static String _tabRoot(BuildContext context) {
+    final path = GoRouter.of(
+      context,
+    ).routerDelegate.currentConfiguration.uri.path;
+    for (final segment in [AppRoutes.chatSegment, AppRoutes.crewChatSegment]) {
+      final at = path.indexOf('/$segment/');
+      if (at > 0) return path.substring(0, at);
+    }
+    return AppRoutes.home;
+  }
 }

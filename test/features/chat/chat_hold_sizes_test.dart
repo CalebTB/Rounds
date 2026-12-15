@@ -58,6 +58,10 @@ void main() {
           for (final label in [
             strings.chatReply,
             strings.chatCopy,
+            // The plan group (Chat piece 4); this chat's bring list is off.
+            if (own) strings.chatPlanSplit,
+            strings.chatPlanEvent,
+            strings.chatPlanPoll,
             own ? strings.chatDelete : strings.chatReport,
           ]) {
             await expectReachable(tester, holdItem(label), whole: true);

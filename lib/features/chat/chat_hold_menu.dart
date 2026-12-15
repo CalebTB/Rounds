@@ -34,6 +34,7 @@ class ChatHeld {
     this.messageTop,
     this.card,
     this.onCloseCard,
+    this.plan = const [],
   });
 
   final String body;
@@ -69,6 +70,10 @@ class ChatHeld {
   /// Close, for a card whose asker holds it while it is open: a headcount,
   /// and from Part E a poll. Null leaves it out.
   final VoidCallback? onCloseCard;
+
+  /// The message's plan actions (Chat piece 4, V2ChatHoldPlan), in a
+  /// group of their own; none leaves the menu as it was.
+  final List<ChatHoldItem> plan;
 
   /// Whether the menu sits at the end of the screen: your own message's
   /// side. A card spans the thread, so its menu sits at the start.
@@ -290,7 +295,7 @@ class ChatHoldMenu extends ConsumerWidget {
     );
   }
 
-  /// Reply, Copy, and Report or Delete, rising into place.
+  /// Reply, Copy, the plan group, and Report or Delete, rising into place.
   Widget _actions() => _rises(
     ChatHoldActions(
       own: held.own,
@@ -299,6 +304,7 @@ class ChatHoldMenu extends ConsumerWidget {
       onCloseCard: held.onCloseCard,
       onDelete: held.onDelete,
       onReport: held.onReport,
+      plan: held.plan,
     ),
   );
 

@@ -130,12 +130,8 @@ void main() {
   });
 
   group('the plan starters', () {
-    test('Part C\'s three forms are ready; the bring sheet is Part B\'s', () {
-      for (final action in [
-        PlanAction.split,
-        PlanAction.event,
-        PlanAction.poll,
-      ]) {
+    test('all four actions are ready once Parts B and C are joined', () {
+      for (final action in PlanAction.values) {
         expect(PlanStarter.ready(action), isTrue, reason: action.name);
       }
     });
