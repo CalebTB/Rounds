@@ -240,7 +240,11 @@
   "start_chat_poll",
   "vote_in_chat_poll",
   "close_chat_poll",
-  "chat_polls_take_line"
+  "chat_polls_take_line",
+  "chat_made_source",
+  "chat_made_line_data",
+  "bring_from_message",
+  "mark_made_from_message"
  ],
  "notification_kinds": [
   "event_new",

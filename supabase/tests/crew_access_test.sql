@@ -178,8 +178,8 @@ select results_eq(
       where pronamespace = 'public'::regnamespace and prosecdef
       order by proname $$,
   $$ values ('add_expense'::name), ('add_slot'::name), ('add_ss_exclusion'::name), ('answer_headcount'::name), ('ask_headcount'::name),
-            ('balance_items'::name), ('balance_items'::name), ('birthday_reminders_on'::name), ('calendar_feed'::name), ('can_see_event'::name),
-            ('cancel_event'::name), ('chat_follows_event'::name), ('chat_polls_take_line'::name), ('check_event_circle'::name), ('check_rate'::name),
+            ('balance_items'::name), ('balance_items'::name), ('birthday_reminders_on'::name), ('bring_from_message'::name), ('calendar_feed'::name), ('can_see_event'::name),
+            ('cancel_event'::name), ('chat_follows_event'::name), ('chat_made_line_data'::name), ('chat_made_source'::name), ('chat_polls_take_line'::name), ('check_event_circle'::name), ('check_rate'::name),
             ('check_rate_on_insert'::name), ('claim_guest'::name), ('claim_slot'::name), ('clear_slots_on_cancel'::name), ('close_chat_poll'::name),
             ('close_headcount'::name), ('create_circle'::name), ('create_poll'::name), ('create_poll'::name), ('delete_account'::name),
             ('delete_circle'::name), ('delete_expense'::name), ('delete_group'::name), ('delete_group_message'::name), ('delete_message'::name),
@@ -189,7 +189,7 @@ select results_eq(
             ('guest_count_miss'::name), ('guest_event'::name), ('guest_unclaim_slot'::name), ('headcount_to_event'::name), ('inbox_seen_at'::name),
             ('invite_preview'::name), ('is_circle_member'::name), ('is_group_member'::name), ('is_group_owner'::name), ('join_group'::name),
             ('leave_circles'::name), ('leave_event'::name), ('leave_group'::name), ('make_notification_prefs'::name), ('make_round'::name),
-            ('mark_chat_read'::name), ('mark_group_chat_read'::name), ('mark_inbox_seen'::name), ('mark_paid'::name), ('mark_paid'::name),
+            ('mark_chat_read'::name), ('mark_group_chat_read'::name), ('mark_inbox_seen'::name), ('mark_made_from_message'::name), ('mark_paid'::name), ('mark_paid'::name),
             ('money_activity'::name), ('money_activity'::name), ('money_balances'::name), ('money_balances'::name), ('my_birth_year'::name),
             ('my_calendar_feed'::name), ('my_event_ids'::name), ('my_groups'::name), ('my_notification_prefs'::name), ('my_one_offs'::name),
             ('notify_people'::name), ('photo_folder_has_room'::name), ('pick_poll_day'::name), ('react_to_group_message'::name), ('react_to_message'::name),
@@ -204,7 +204,7 @@ select results_eq(
             ('tell_about_event'::name), ('tell_names_drawn'::name), ('transfer_ownership'::name), ('unclaim_slot'::name), ('undo_mark_paid'::name),
             ('undo_mark_paid'::name), ('update_circle'::name), ('update_expense'::name), ('vote_in_chat_poll'::name), ('vote_on_poll'::name),
             ('wake_send_push'::name) $$,
-  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, Sprint 8''s two helpers and seven server functions, Sprint 9''s five chat functions and its system-line trigger, and Sprint 10''s seven money functions, four money reads and its event delete guard, Sprint 11''s nine You functions and its deleted-account guard, Sprint 12''s four bring list functions and its two bring list triggers, Sprint 13''s invite_preview, and Sprint 14.5''s check_rate, its insert trigger and the photo folder check, and Sprint 16''s my_groups, set_group_muted and the group overloads of create_poll and the six money functions, and Sprint 16.5''s three circle helpers, four circle functions and three circle triggers, and Sprint 17''s my_event_ids, event_people, eight guest and one-off functions, four web guest functions, their two address helpers, two guest triggers, shares_event_with and event_guest_reach, and delete_group and group_has_unpaid_shares (Dec 10), and chat-1''s react_to_message and take_back_reaction, and chat-2''s seven crew chat functions, its report trigger, its seven headcount and poll functions and its poll line trigger are security definer'
+  'exactly the helper, Sprint 1''s three server functions, Sprint 3''s four Secret Santa functions, Sprint 5''s cancel_event, Sprint 6''s five server functions, notify_people and seven trigger functions, Sprint 7''s three poll functions, Sprint 8''s two helpers and seven server functions, Sprint 9''s five chat functions and its system-line trigger, and Sprint 10''s seven money functions, four money reads and its event delete guard, Sprint 11''s nine You functions and its deleted-account guard, Sprint 12''s four bring list functions and its two bring list triggers, Sprint 13''s invite_preview, and Sprint 14.5''s check_rate, its insert trigger and the photo folder check, and Sprint 16''s my_groups, set_group_muted and the group overloads of create_poll and the six money functions, and Sprint 16.5''s three circle helpers, four circle functions and three circle triggers, and Sprint 17''s my_event_ids, event_people, eight guest and one-off functions, four web guest functions, their two address helpers, two guest triggers, shares_event_with and event_guest_reach, and delete_group and group_has_unpaid_shares (Dec 10), and chat-1''s react_to_message and take_back_reaction, and chat-2''s seven crew chat functions, its report trigger, its seven headcount and poll functions and its poll line trigger, and chat-4''s bring_from_message, mark_made_from_message and their two helpers are security definer'
 );
 select is(
   (select count(*)::int from pg_proc
