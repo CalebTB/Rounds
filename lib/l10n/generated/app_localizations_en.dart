@@ -6890,4 +6890,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatCardPollLabel => 'Date poll';
+
+  @override
+  String hostRowWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haven’t answered',
+      one: '1 hasn’t answered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hostRowAsk => 'One push each. Rounds asks politely.';
+
+  @override
+  String hostRowNudge(int count) {
+    return 'Nudge $count';
+  }
+
+  @override
+  String get hostRowNudging => 'Nudging';
+
+  @override
+  String get hostRowNudgedToday => 'Nudged today';
+
+  @override
+  String get hostRowAgainTomorrow => 'You can nudge again tomorrow.';
+
+  @override
+  String hostRowAgainAt(String time) {
+    return 'You can nudge again at $time.';
+  }
+
+  @override
+  String get hostRowFailed =>
+      'Couldn’t send the nudges. Check your connection and try again.';
+
+  @override
+  String get hostRowAllAnswered =>
+      'Everyone has answered, so there’s no need to nudge';
+
+  @override
+  String get hostRowOutOfDate =>
+      'Couldn’t nudge. Something changed since this loaded.';
 }
