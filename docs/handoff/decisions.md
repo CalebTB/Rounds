@@ -2,6 +2,17 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Money piece 1 (Caleb, Dec 14, and decisions A1 to C10 in `docs/sprints/money-1.md`):
+
+- **The estimate is written only by `create_event` and `update_event`** (a guard trigger refuses any other write). `update_event` reads null as keep, 0 as clear; `headcount_to_event` and the repeats take no estimate, and `eventFields()` never carries it.
+- **The split offer is closed for good** by `events.split_offer_closed_at`: Not this time, a split, or any cost on the event. It lasts `split_offer_days` (3) in `app_config`.
+- **Unpaid shares stay in Money until paid, whatever the event's age** (Caleb, Dec 14). Only the split offer card has a time limit.
+- **A past event's cost you still owe** opens the pay sheet and reads "Sam paid $48 · you owe $12" (Caleb, Dec 14).
+- **The offer card leaves as a join request does** (Motion 12 · Approve a request; Caleb, Dec 14): Not this time slides off and folds, a split folds.
+- **An event's day on another phone** is its own day where it is (`splitOfferDay`), not the phone's.
+- **For Chat:** piece 4 opens Split the cost with `AppRoutes.split(...)`; piece 5 opens the pay sheet with `showEventPaySheet(context, eventId:)`. Even shares come from `lib/features/money/even_split.dart`, which Add expense now reads too.
+- **Error codes:** none new; the next free is still RD071.
+
 From Chat piece 2 (Caleb, Dec 13 and 14, and decisions A1 to E15 in `docs/sprints/chat-2.md`):
 
 - **The crew chat has its own tables** (`group_messages` and the rest), never `event_messages`, and the chat code takes a `ChatRoom` (an event's or a group's), so a later piece adds to both rooms at once.

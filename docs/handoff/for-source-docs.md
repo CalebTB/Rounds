@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Money piece 1:
+
+- **Spec:** `events.cost_per_head_cents` and `events.split_offer_closed_at` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.
+- **The money-1 plan's motions line** says Not this time and a split take the card away with the fast crossfade; it is Motion 12 · Approve a request (Caleb, Dec 14). The plan is committed, so the change lives here and in `docs/sprints/money-1.md`.
+- **Build notes, the past event (`MvpEventPast`):** a cost you still owe reads "Sam paid $48 · you owe $12" and opens the pay sheet (Caleb, Dec 14). The board still draws "$8 each".
+- **Notion:** the Money in the event row and the Decisions row can say it's built and merged (PR 96, Dec 15), with these decisions.
+
 From Chat piece 2:
 
 - **Spec:** the crew chat, headcount and poll tables and `device_tokens.app_version` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 13); copy them to the claude.ai spec.
