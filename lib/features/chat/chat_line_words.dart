@@ -1,4 +1,5 @@
 import '../../core/clock/phone_time_zone.dart';
+import '../../core/config/app_config.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../event/event_when_words.dart';
 import '../events/event_start.dart';
@@ -44,6 +45,10 @@ extension ChatLineWords on AppLocalizations {
       ChatLinePicked(:final start) => chatLinePicked(name, when(start)),
       ChatLineCancelled() => chatLineCancelled(name),
       ChatLineMadeEvent(:final title) => chatLineMadeEvent(name, title),
+      // Chat piece 4's line. Its words name what was made, which the line
+      // doesn't carry; Part B words it here. Until then it reads as a
+      // kind this build can't show (Part G's stand-in).
+      ChatLineMade() => chatUnknownKind(AppConfig.appName),
     };
   }
 

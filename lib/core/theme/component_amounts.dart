@@ -245,6 +245,10 @@ abstract final class ComponentAmounts {
   /// between `icon-sm` and `icon-md`.
   static const double chatSendIcon = 20;
 
+  /// The quote mark on the banner over a form filled in from a chat
+  /// message, in points (V2ExpenseFromChat, `width="20"`; Chat piece 4).
+  static const double fromMessageIcon = 20;
+
   /// Chat's message box grows with what is typed to this many lines, then
   /// scrolls ("a few lines"; no board draws a long draft)…
   static const int chatBoxMaxLines = 5;

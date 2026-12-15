@@ -117,7 +117,12 @@ enum AppIcons {
 
   /// Three lines of different lengths: Poll in the chat's Add menu and the
   /// poll card's coral tile (V2ChatAddMenu, V2PollCard; Chat piece 2).
-  chatPoll('chat_poll');
+  chatPoll('chat_poll'),
+
+  /// The quote mark on the banner over a form filled in from a chat
+  /// message (V2ExpenseFromChat and the other "from a message" boards;
+  /// Chat piece 4).
+  quote('quote');
 
   const AppIcons(this._file, {this.hasGround = false});
 

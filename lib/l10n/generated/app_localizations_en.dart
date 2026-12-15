@@ -6406,4 +6406,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chatPollCancelled =>
       'This event was cancelled, so its chat takes no polls.';
+
+  @override
+  String get fromYourMessage => 'From your message';
+
+  @override
+  String fromTheirMessage(String name) {
+    return 'From $name’s message';
+  }
 }

@@ -9192,6 +9192,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This event was cancelled, so its chat takes no polls.'**
   String get chatPollCancelled;
+
+  /// The banner over a form filled in from a chat message, when the message is your own (V2BringFromChat, V2ExpenseFromChat, V2CreateFromChat, V2PollFromChat: From your message). The message's words go under it. Chat piece 4, Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'From your message'**
+  String get fromYourMessage;
+
+  /// The banner over a form filled in from a friend's chat message (V2BringFromChat: From Dana’s message). {name} is the friend's name. Chat piece 4, Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}’s message'**
+  String fromTheirMessage(String name);
 }
 
 class _AppLocalizationsDelegate

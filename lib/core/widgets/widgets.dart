@@ -5,6 +5,7 @@ library;
 export 'avatar/app_avatar.dart';
 export 'avatar/app_avatar_stack.dart';
 export 'avatar/avatar_color.dart';
+export 'banner/from_message_banner.dart';
 export 'brand/brand_lockup.dart';
 export 'brand/circles_mark.dart';
 export 'brand/mark_colors.dart';

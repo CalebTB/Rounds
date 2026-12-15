@@ -10,10 +10,13 @@ import '../events/event_start.dart';
 ///
 /// A screen tells the kinds apart with a switch:
 /// `switch (line) { ChatLineEdited() => …, ChatLinePicked() => …,
-/// ChatLineCancelled() => …, ChatLineMadeEvent() => … }`.
+/// ChatLineCancelled() => …, ChatLineMadeEvent() => …,
+/// ChatLineMade() => … }`.
 ///
 /// From Chat piece 2 a crew chat has a line of its own: a headcount became
-/// an event ([ChatLineMadeEvent]).
+/// an event ([ChatLineMadeEvent]). From Chat piece 4 either chat has a line
+/// for a plan made from a message ([ChatLineMade]), which the thread places
+/// under that message.
 @immutable
 sealed class ChatLine {
   const ChatLine({required this.actorId, required this.actorName});
@@ -76,6 +79,11 @@ sealed class ChatLine {
         'event_id': eventId,
         'headcount_id': headcountId,
       },
+      ChatLineMade(:final made, :final sourceId, :final madeId) => {
+        'line': made.lineName,
+        'source_id': sourceId,
+        'made_id': madeId,
+      },
     },
   };
 
@@ -87,6 +95,16 @@ sealed class ChatLine {
   static ChatLine? _read(Map<String, dynamic> data) {
     final actorId = _text(data['actor_id']);
     final actorName = _text(data['actor_name']);
+    final made = ChatMade.fromLine(data['line']);
+    if (made != null) {
+      return ChatLineMade(
+        actorId: actorId,
+        actorName: actorName,
+        made: made,
+        sourceId: data['source_id'] as String,
+        madeId: data['made_id'] as String,
+      );
+    }
     if (data['line'] == 'headcount_event') {
       return ChatLineMadeEvent(
         actorId: actorId,
@@ -244,4 +262,77 @@ final class ChatLineMadeEvent extends ChatLine {
   @override
   int get hashCode =>
       Object.hash(actorId, actorName, title, eventId, headcountId);
+}
+
+/// What a plan made from a message is (Chat piece 4): its line's
+/// `data.line`, and for all but [bring] the `made_kind` that
+/// `mark_made_from_message` takes.
+enum ChatMade {
+  /// An item on the event's bring list (`bring_from_message`).
+  bring('bring_added', null),
+
+  /// A cost split, money-1's (`expense_id` is its [ChatLineMade.madeId]).
+  cost('cost_split', 'cost'),
+
+  /// An event (`create_event`).
+  event('event_made', 'event'),
+
+  /// A date poll: the event `create_poll` made.
+  poll('poll_started', 'poll');
+
+  const ChatMade(this.lineName, this.madeKind);
+
+  /// Its line's `data.line`.
+  final String lineName;
+
+  /// Its `made_kind` in `mark_made_from_message`; null for [bring], which
+  /// `bring_from_message` writes the line for itself.
+  final String? madeKind;
+
+  /// The kind whose [lineName] is [line], or null for none.
+  static ChatMade? fromLine(Object? line) {
+    for (final made in values) {
+      if (made.lineName == line) return made;
+    }
+    return null;
+  }
+}
+
+/// A plan made from a message (Chat piece 4, Builds 7): "You added chips
+/// to the bring list", "Sam made Leftovers lunch". The server writes
+/// `data {line, actor_id, actor_name, source_id, made_id}`: ids only, so
+/// nothing about what was made reaches someone who can't see it. The phone
+/// reads its name from the thing itself (`made_line_text.dart`), and the
+/// thread places the line right under [sourceId]'s message.
+///
+/// An `event_made` or `poll_started` line becomes piece 5's card where the
+/// reader can see the event (`made_card.dart`).
+final class ChatLineMade extends ChatLine {
+  const ChatLineMade({
+    required super.actorId,
+    required super.actorName,
+    required this.made,
+    required this.sourceId,
+    required this.madeId,
+  });
+
+  final ChatMade made;
+
+  /// The message it was made from.
+  final String sourceId;
+
+  /// What was made: the bring item's, the cost's or the event's id.
+  final String madeId;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatLineMade &&
+      other.actorId == actorId &&
+      other.actorName == actorName &&
+      other.made == made &&
+      other.sourceId == sourceId &&
+      other.madeId == madeId;
+
+  @override
+  int get hashCode => Object.hash(actorId, actorName, made, sourceId, madeId);
 }
