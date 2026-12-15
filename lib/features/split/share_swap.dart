@@ -155,7 +155,8 @@ class _Swap {
 
   /// How much of the old words show at [t].
   double going(double t) =>
-      1 - AppEasing.easeSettle.transform(
+      1 -
+      AppEasing.easeSettle.transform(
         _part(t, outStart, AppDurations.durationFast),
       );
 

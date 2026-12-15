@@ -136,11 +136,9 @@ void main() {
     });
 
     test('RD001 is notMember, by the code alone', () async {
-      server.answer = (_) => postgrestError('RD001', message: 'event_not_found');
-      await expectLater(
-        splits.offers(),
-        failsWith(MoneyFailureKind.notMember),
-      );
+      server.answer = (_) =>
+          postgrestError('RD001', message: 'event_not_found');
+      await expectLater(splits.offers(), failsWith(MoneyFailureKind.notMember));
     });
 
     test('no connection is offline', () async {

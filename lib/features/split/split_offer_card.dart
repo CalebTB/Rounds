@@ -111,8 +111,7 @@ class SplitOfferPop extends InheritedWidget {
       context.dependOnInheritedWidgetOfExactType<SplitOfferPop>()?.scale;
 
   @override
-  bool updateShouldNotify(SplitOfferPop oldWidget) =>
-      scale != oldWidget.scale;
+  bool updateShouldNotify(SplitOfferPop oldWidget) => scale != oldWidget.scale;
 }
 
 /// The coin on its `coral-tint` square. It holds no words, so it may grow.

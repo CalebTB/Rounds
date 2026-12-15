@@ -7,20 +7,33 @@ import '../../core/theme/theme.dart';
 import 'split_providers.dart';
 import 'split_repository.dart';
 
-/// The offers taken away on this phone since they were read: by Not this
-/// time, or by a split. Each goes from Home at once, before the server
-/// answers.
+/// How an offer was taken away on this phone, which says how its card
+/// leaves Home (Motion 12 · Approve a request, Caleb, Dec 14, 2026).
+enum SplitOfferExit {
+  /// Not this time: the card slides off, then its room folds shut, as a
+  /// declined request does.
+  notThisTime,
+
+  /// Split: the card folds away, as an approved request does, once Split
+  /// the cost has closed and Home is back in view.
+  split,
+}
+
+/// The offers taken away on this phone since they were read, by Not this
+/// time or by a split, and how. Each goes from Home at once, before the
+/// server answers.
 final closedSplitOffersProvider =
-    NotifierProvider<SplitOffersController, Set<String>>(
+    NotifierProvider<SplitOffersController, Map<String, SplitOfferExit>>(
       SplitOffersController.new,
     );
 
 /// Takes offers away: Not this time closes one on the server
 /// (`SplitRepository.closeOffer`); a split needs no call, since the cost
-/// closes it there. Holds the event ids taken away, for Home to leave out.
-class SplitOffersController extends Notifier<Set<String>> {
+/// closes it there. Holds the event ids taken away, and how, for Home to
+/// take their cards away.
+class SplitOffersController extends Notifier<Map<String, SplitOfferExit>> {
   @override
-  Set<String> build() {
+  Map<String, SplitOfferExit> build() {
     // A new read of the offers has the server's word on them.
     ref.listen(splitOffersProvider, (_, next) {
       if (next.hasValue && !next.isLoading) state = const {};
@@ -32,8 +45,8 @@ class SplitOffersController extends Notifier<Set<String>> {
   /// why it didn't, and then the offer comes back. Gives up after
   /// `LoadingTiming.giveUpAfter`, as `offline`.
   Future<MoneyFailureKind?> notThisTime(String eventId) async {
-    if (state.contains(eventId)) return null;
-    state = {...state, eventId};
+    if (state.containsKey(eventId)) return null;
+    state = {...state, eventId: SplitOfferExit.notThisTime};
     try {
       await ref
           .read(splitRepositoryProvider)
@@ -55,7 +68,7 @@ class SplitOffersController extends Notifier<Set<String>> {
 
   /// The event was split: its offer goes, and the offers are read again.
   void split(String eventId) {
-    state = {...state, eventId};
+    state = {...state, eventId: SplitOfferExit.split};
     ref.invalidate(splitOffersProvider);
   }
 }

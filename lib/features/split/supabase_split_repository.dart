@@ -24,10 +24,7 @@ class SupabaseSplitRepository implements SplitRepository {
 
   @override
   Future<void> closeOffer(String eventId) => _call(
-    () => _client.rpc<void>(
-      'close_split_offer',
-      params: {'event_id': eventId},
-    ),
+    () => _client.rpc<void>('close_split_offer', params: {'event_id': eventId}),
   );
 
   static Future<T> _call<T>(Future<T> Function() request) async {
