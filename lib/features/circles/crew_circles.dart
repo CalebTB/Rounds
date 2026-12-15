@@ -40,6 +40,8 @@ class CrewCircles extends StatelessWidget {
       children: [
         AppSectionHeading(strings.circlesHeading),
         AppTileGrid(
+          // New circle keeps its own height beside a taller circle.
+          matchHeights: false,
           tiles: [
             for (final circle in circles)
               CircleTile(

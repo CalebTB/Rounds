@@ -118,6 +118,35 @@ void main() {
     );
   });
 
+  testWidgets('with matchHeights off, a short tile keeps its height at '
+      'the top of its row beside a tall one (the Crew tab\'s New circle)', (
+    tester,
+  ) async {
+    Widget grid({required bool match}) => AppTileGrid(
+      matchHeights: match,
+      tiles: [
+        const AppCard(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [Text('Climbers'), Text('3 people'), Text('S A P')],
+          ),
+        ),
+        AppAddTile(label: 'New circle', onTap: () {}),
+      ],
+    );
+    await pumpComponent(tester, grid(match: false), width: smallPhone);
+    final circle = tester.getRect(find.byType(AppCard));
+    final add = tester.getRect(find.byType(AppAddTile));
+    expect(add.top, circle.top);
+    expect(add.height, lessThan(circle.height));
+
+    await pumpComponent(tester, grid(match: true), width: smallPhone);
+    expect(
+      tester.getRect(find.byType(AppAddTile)).height,
+      tester.getRect(find.byType(AppCard)).height,
+    );
+  });
+
   group('three across (the Crew tab\'s Birthdays strip)', () {
     Widget three(List<String> words) => AppTileGrid(
       columns: 3,
