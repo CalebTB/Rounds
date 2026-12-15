@@ -466,6 +466,17 @@ Pieces 2 and 3 of the deep dive, with chat polls, planned and built together (Ca
 | Motion 42 · The headcount fills (chat) | `design/motion/MotionHeadcountFill.dc.html` | Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too. |
 | Motion 43 · Headcount becomes the event (chat) | `design/motion/MotionHeadcountEvent.dc.html` | Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22. |
 
+## Chat piece 5 · Live cards
+
+An event or a date poll made in the chat shows as a live card where its grey line was. Cards only for things to answer: bring list items and costs stay grey lines (Caleb, Dec 14). No new motion: it reuses Motions 5, 14, 21, 42 and 45.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| RSVP card | `design/screens/light/V2ChatCardRsvp.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardRsvp.dc.html` |
+| Date poll card | `design/screens/light/V2ChatCardPoll.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardPoll.dc.html` |
+| A card whose plan is gone | `design/screens/light/V2ChatCardGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardGone.dc.html` |
+| A card on an older version | `design/screens/light/V2ChatCardOld.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardOld.dc.html` |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

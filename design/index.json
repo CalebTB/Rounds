@@ -1409,6 +1409,30 @@
    "file": "design/screens/light/V2PollCard.dc.html",
    "piece": "chat-2",
    "dark": "design/screens/dark/DarkV2PollCard.dc.html"
+  },
+  {
+   "title": "RSVP card",
+   "file": "design/screens/light/V2ChatCardRsvp.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardRsvp.dc.html"
+  },
+  {
+   "title": "Date poll card",
+   "file": "design/screens/light/V2ChatCardPoll.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardPoll.dc.html"
+  },
+  {
+   "title": "A card whose plan is gone",
+   "file": "design/screens/light/V2ChatCardGone.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardGone.dc.html"
+  },
+  {
+   "title": "A card on an older version",
+   "file": "design/screens/light/V2ChatCardOld.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardOld.dc.html"
   }
  ],
  "motion": [
@@ -1760,6 +1784,7 @@
  ],
  "pieces": {
   "chat-1": "Chat piece 1: reactions and replies",
-  "chat-2": "Chat piece 2: crew chat, headcount and polls"
+  "chat-2": "Chat piece 2: crew chat, headcount and polls",
+  "chat-5": "Chat piece 5: live cards"
  }
 }
