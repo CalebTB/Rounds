@@ -151,7 +151,12 @@ class EventPage extends StatelessWidget {
                       padding: const EdgeInsets.only(top: AppSpacing.space3),
                       child: EventChatCard(eventId: view.event.id),
                     ),
-                    EventCostsCard(eventId: view.event.id),
+                    EventCostsCard(
+                      eventId: view.event.id,
+                      costPerHeadCents: view.event.costPerHeadCents,
+                      hosting: view.hosting,
+                      hostName: view.host?.firstName,
+                    ),
                   ],
                 ),
               ),

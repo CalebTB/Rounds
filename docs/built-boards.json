@@ -920,6 +920,24 @@
       "canvas": "Rounds · Crew"
     },
     {
+      "board": "V2CostCreate",
+      "dark": "DarkV2CostCreate",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
+      "board": "V2CostEvent",
+      "dark": "DarkV2CostEvent",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
+      "board": "V2CostPay",
+      "dark": "DarkV2CostPay",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
       "board": "V2CreateFromHeadcount",
       "dark": "DarkV2CreateFromHeadcount",
       "sprint": "chat-2"

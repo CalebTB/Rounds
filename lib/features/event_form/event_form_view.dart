@@ -9,10 +9,12 @@ import 'event_when_group.dart';
 
 /// Create event's and Edit event's one form (MvpCreate, MvpEdit): on
 /// Create, when there is a choice, Who's it for first ([who],
-/// V2CircleCreate), `space-3` above the name; then the name, the day, time and repeats, where, the note to guests, and under
-/// "Add to this event" the Secret Santa switch, spaced as the boards space
-/// them. Edit ends with the Cancel event row ([onCancelEvent], MvpEdit,
-/// MvpEditCancel; Sprint 5, decision 9).
+/// V2CircleCreate), `space-3` above the name; then the name, the day, time
+/// and repeats with the cost per person under them (V2CostCreate,
+/// money-1), where, the note to guests, and under "Add to this event" the
+/// Secret Santa switch, spaced as the boards space them. Edit ends with
+/// the Cancel event row ([onCancelEvent], MvpEdit, MvpEditCancel; Sprint
+/// 5, decision 9).
 /// The screen's `PinnedActionBody` scrolls it, so it scrolls instead of
 /// clipping at large text sizes and under the keyboard.
 ///
@@ -32,6 +34,7 @@ class EventFormView extends StatelessWidget {
     required this.onOpenTime,
     required this.onOpenWhere,
     required this.onOpenRepeats,
+    this.onOpenCost,
     this.onCancelEvent,
     this.who,
     this.banner,
@@ -58,6 +61,9 @@ class EventFormView extends StatelessWidget {
   final VoidCallback onOpenTime;
   final VoidCallback onOpenWhere;
   final VoidCallback onOpenRepeats;
+
+  /// Opens the Cost per person sheet, or null for a form with no such row.
+  final VoidCallback? onOpenCost;
 
   /// Edit only: asks, then cancels the event.
   final VoidCallback? onCancelEvent;
@@ -111,6 +117,7 @@ class EventFormView extends StatelessWidget {
               onOpenDay: onOpenDay,
               onOpenTime: onOpenTime,
               onOpenRepeats: onOpenRepeats,
+              onOpenCost: onOpenCost,
               dayRowKey: dayRowKey,
               timeRowKey: timeRowKey,
             ),

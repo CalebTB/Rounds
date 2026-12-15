@@ -545,6 +545,143 @@ class AppLocalizationsEn extends AppLocalizations {
   String get costsSomeone => 'Someone';
 
   @override
+  String get eventFormCostLabel => 'Cost per person';
+
+  @override
+  String eventFormCostValue(String amount) {
+    return 'About $amount';
+  }
+
+  @override
+  String get eventFormCostNone => 'None';
+
+  @override
+  String get eventCostSheetNote =>
+      'About what each person will pay. Everyone sees it before they answer.';
+
+  @override
+  String get eventCostSheetAmountLabel => 'Each person';
+
+  @override
+  String get eventCostSheetDone => 'Done';
+
+  @override
+  String get eventCostSheetRemove => 'Remove';
+
+  @override
+  String eventHostLineWithCost(String hosting, String amount) {
+    return '$hosting · about $amount each';
+  }
+
+  @override
+  String costsEstimateLine(String amount, String name) {
+    return 'About $amount each · $name’s estimate';
+  }
+
+  @override
+  String costsEstimateYours(String amount) {
+    return 'About $amount each · your estimate';
+  }
+
+  @override
+  String costsEstimateNoHost(String amount) {
+    return 'About $amount each · the host’s estimate';
+  }
+
+  @override
+  String costsYouOweLine(
+    String note,
+    String amount,
+    String name,
+    String share,
+  ) {
+    return '$note $amount · you owe $name $share';
+  }
+
+  @override
+  String costsPaidRow(String note, String amount) {
+    return '$note $amount · Paid';
+  }
+
+  @override
+  String costsUnpaidLine(String note, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haven’t paid',
+      one: '1 hasn’t paid',
+    );
+    return '$note $amount · $_temp0';
+  }
+
+  @override
+  String costsEveryonePaid(String note, String amount) {
+    return '$note $amount · everyone’s paid';
+  }
+
+  @override
+  String costsYouOweTotal(String amount) {
+    return 'You owe $amount in all';
+  }
+
+  @override
+  String eventPayTitle(String name, String amount) {
+    return 'You owe $name $amount';
+  }
+
+  @override
+  String eventPayTitleTotal(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String eventPaySubtitle(String event, String note) {
+    return '$event · $note';
+  }
+
+  @override
+  String eventPayPersonHeading(String name, String amount) {
+    return '$name · $amount';
+  }
+
+  @override
+  String eventPayCostLine(String note, String share) {
+    return '$note · $share';
+  }
+
+  @override
+  String get eventPayWays => 'Ways to pay';
+
+  @override
+  String get eventPayVenmo => 'Pay with Venmo';
+
+  @override
+  String get eventPayCashApp => 'Pay with Cash App';
+
+  @override
+  String eventPayZelle(String name) {
+    return 'Copy $name’s Zelle';
+  }
+
+  @override
+  String eventPayOpensWith(String payApp, String amount) {
+    return 'Opens $payApp with $amount filled in';
+  }
+
+  @override
+  String get eventPayZelleNote =>
+      'Zelle has no pay link, so the handle is copied';
+
+  @override
+  String get eventPayVenmoMark => 'V';
+
+  @override
+  String get eventPayCashAppMark => 'C';
+
+  @override
+  String get eventPayZelleMark => 'Z';
+
+  @override
   String get inboxPay => 'Pay';
 
   @override

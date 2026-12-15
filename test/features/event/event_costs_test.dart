@@ -1,7 +1,9 @@
 // The event page's Costs card (MvpEvent, MvpEventCancelled; Sprint 10):
-// "Costs" over "Groceries $96 · your share $16", opening the cost's
-// Expense screen in the tab the page is in; one line each for several
-// costs; nothing with none; heard live; kept on a cancelled event. And Add
+// "Costs" over the cost as you stand on it (money-1: "Groceries $96 · you
+// owe Jordan $16", or for its payer "· 5 haven't paid"), the payer's
+// opening the cost's Expense screen in the tab the page is in (what you
+// owe opens the pay sheet: event_cost_lines_test.dart); one line each for
+// several costs; nothing with none; heard live; kept on a cancelled event. And Add
 // expense in the event's More menu, opening the form with the event
 // filled in.
 import 'dart:async';
@@ -77,9 +79,11 @@ void main() {
     expect(onEvent(find.text(strings.costsCardTitle)), findsNothing);
   });
 
-  testWidgets('one cost reads as MvpEvent draws it, and opens its Expense '
-      'screen inside Events, keeping the tab bar', (tester) async {
-    final world = EventWorld(alex);
+  testWidgets('one cost reads as V2NudgeEvent draws it for its payer, and '
+      'opens its Expense screen inside Events, keeping the tab bar', (
+    tester,
+  ) async {
+    final world = EventWorld(jordan);
     final id = world.friendsgiving();
     groceries(world, id);
     await world.pump(tester);
@@ -87,7 +91,7 @@ void main() {
 
     expect(inCard(find.text(strings.costsCardTitle)), findsOneWidget);
     expect(
-      inCard(find.text('Groceries \$96 · your share \$16')),
+      inCard(find.text('Groceries \$96 · 5 haven’t paid')),
       findsOneWidget,
     );
     expect(inCard(find.byType(AppRowChevron)), findsOneWidget);
@@ -106,7 +110,7 @@ void main() {
   });
 
   testWidgets('opened from Home, the cost opens inside Home', (tester) async {
-    final world = EventWorld(alex);
+    final world = EventWorld(jordan);
     final id = world.friendsgiving();
     groceries(world, id);
     await world.pump(tester);
@@ -144,7 +148,7 @@ void main() {
 
   testWidgets('several costs: one line each, newest first, each opening its '
       'own', (tester) async {
-    final world = EventWorld(alex);
+    final world = EventWorld(jordan);
     final id = world.friendsgiving();
     groceries(world, id, ago: const Duration(days: 1));
     groceries(
@@ -163,13 +167,13 @@ void main() {
         .map((line) => line.text)
         .toList();
     expect(lines, [
-      'Wine \$30 · your share \$10',
-      'Groceries \$96 · your share \$16',
+      'Wine \$30 · 2 haven’t paid',
+      'Groceries \$96 · 5 haven’t paid',
     ]);
     expect(inCard(find.text(strings.costsCardTitle)), findsOneWidget);
     expect(inCard(find.byType(AppRowChevron)), findsNWidgets(2));
 
-    final second = inCard(find.text('Groceries \$96 · your share \$16'));
+    final second = inCard(find.text('Groceries \$96 · 5 haven’t paid'));
     await tester.ensureVisible(second);
     await tester.pumpAndSettle();
     await tester.tap(second);
@@ -194,7 +198,7 @@ void main() {
     world.money.emitChange();
     await tester.pumpAndSettle();
     expect(
-      inCard(find.text('Groceries \$96 · your share \$16')),
+      inCard(find.text('Groceries \$96 · you owe Jordan \$16')),
       findsOneWidget,
     );
   });
@@ -214,7 +218,7 @@ void main() {
   testWidgets('back from the Expense screen, the card reads again', (
     tester,
   ) async {
-    final world = EventWorld(alex);
+    final world = EventWorld(jordan);
     final id = world.friendsgiving();
     groceries(world, id);
     await world.pump(tester);
@@ -227,7 +231,7 @@ void main() {
     GoRouter.of(tester.element(find.byType(ExpenseScreen))).pop();
     await tester.pumpAndSettle();
     expect(
-      inCard(find.text('Groceries \$120 · your share \$20')),
+      inCard(find.text('Groceries \$120 · 5 haven’t paid')),
       findsOneWidget,
     );
   });
@@ -275,7 +279,7 @@ void main() {
     await openEvent(tester, id);
 
     expect(
-      inCard(find.text('Groceries \$96 · your share \$16')),
+      inCard(find.text('Groceries \$96 · you owe Jordan \$16')),
       findsOneWidget,
     );
     expect(moreButton, findsNothing);

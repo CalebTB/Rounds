@@ -968,6 +968,284 @@
   "@costsSomeone": {
     "description": "A past event's cost whose payer has left the group, so their name can't be read: \"Someone paid $64 · $8 each\". Sprint 10."
   },
+  "eventFormCostLabel": "Cost per person",
+  "@eventFormCostLabel": {
+    "description": "Create and Edit event: the optional Cost per person row's label, under Repeats in the same group (V2CostCreate). It opens the Cost per person sheet. money-1."
+  },
+  "eventFormCostValue": "About {amount}",
+  "@eventFormCostValue": {
+    "description": "Create and Edit event: the Cost per person row's value once the host set one (V2CostCreate: \"About $15\"). {amount} is written through MoneyWords.amount. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "eventFormCostNone": "None",
+  "@eventFormCostNone": {
+    "description": "Create and Edit event: the Cost per person row's value while there is none, as Repeats reads \"Never\". No board draws it. money-1."
+  },
+  "eventCostSheetNote": "About what each person will pay. Everyone sees it before they answer.",
+  "@eventCostSheetNote": {
+    "description": "Cost per person sheet: the line under its title (\"Cost per person\", eventFormCostLabel). No board draws the sheet: it holds the amount field Add expense uses. money-1."
+  },
+  "eventCostSheetAmountLabel": "Each person",
+  "@eventCostSheetAmountLabel": {
+    "description": "Cost per person sheet: the small heading over the amount, in place of Add expense's \"You paid\". money-1."
+  },
+  "eventCostSheetDone": "Done",
+  "@eventCostSheetDone": {
+    "description": "Cost per person sheet: its main button. It sets the amount typed, or takes the cost away when the amount is $0.00. money-1."
+  },
+  "eventCostSheetRemove": "Remove",
+  "@eventCostSheetRemove": {
+    "description": "Cost per person sheet: the quiet button under Done once there is a cost per person. It takes it away. money-1."
+  },
+  "eventHostLineWithCost": "{hosting} · about {amount} each",
+  "@eventHostLineWithCost": {
+    "description": "Event page: the host line once the host set a cost per person (V2CostEvent: \"Hosted by Jordan · about $15 each\"). {amount} is written through MoneyWords.amount. money-1.",
+    "placeholders": {
+      "hosting": {
+        "type": "String",
+        "example": "Hosted by Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsEstimateLine": "About {amount} each · {name}’s estimate",
+  "@costsEstimateLine": {
+    "description": "The event page's Costs card while the event has no cost yet but the host set a cost per person (V2CostEvent). money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "costsEstimateYours": "About {amount} each · your estimate",
+  "@costsEstimateYours": {
+    "description": "The event page's Costs card, as the host sees it, while the event has no cost yet but they set a cost per person. No board draws it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsEstimateNoHost": "About {amount} each · the host’s estimate",
+  "@costsEstimateNoHost": {
+    "description": "The event page's Costs card while the event has no cost but an estimate, and its host has left so their name can't be read. No board draws it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsYouOweLine": "{note} {amount} · you owe {name} {share}",
+  "@costsYouOweLine": {
+    "description": "The event page's Costs card: a cost you still owe a share of (V2CostPay: \"Turkey and groceries $120 · you owe Jordan $15\"). Tapping it opens the pay sheet. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Turkey and groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$120"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "share": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsPaidRow": "{note} {amount} · Paid",
+  "@costsPaidRow": {
+    "description": "The event page's Costs card: a cost whose share of yours is marked paid. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "costsUnpaidLine": "{note} {amount} · {count, plural, =1{1 hasn’t paid} other{{count} haven’t paid}}",
+  "@costsUnpaidLine": {
+    "description": "The event page's Costs card as the person who paid the cost sees it: how many shares other than their own are still owed (V2NudgeEvent: \"Groceries $96 · 2 haven’t paid\"). money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "costsEveryonePaid": "{note} {amount} · everyone’s paid",
+  "@costsEveryonePaid": {
+    "description": "The event page's Costs card as the person who paid the cost sees it, once every other share is paid. No board draws it. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "costsYouOweTotal": "You owe {amount} in all",
+  "@costsYouOweTotal": {
+    "description": "The event page's Costs card with several costs you owe shares of: the line over them, the total still owed on the event. Tapping it opens the pay sheet, which lists each. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$27"
+      }
+    }
+  },
+  "eventPayTitle": "You owe {name} {amount}",
+  "@eventPayTitle": {
+    "description": "Pay sheet: its title when you owe one person on the event (V2CostPay: \"You owe Jordan $15.00\"). {amount} has its cents. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayTitleTotal": "You owe {amount}",
+  "@eventPayTitleTotal": {
+    "description": "Pay sheet: its title when you owe more than one person on the event; each has their own part under it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$27.00"
+      }
+    }
+  },
+  "eventPaySubtitle": "{event} · {note}",
+  "@eventPaySubtitle": {
+    "description": "Pay sheet: the line under its title, the event and what the cost was for (V2CostPay: \"Friendsgiving · turkey and groceries\"). money-1.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "note": {
+        "type": "String",
+        "example": "Turkey and groceries"
+      }
+    }
+  },
+  "eventPayPersonHeading": "{name} · {amount}",
+  "@eventPayPersonHeading": {
+    "description": "Pay sheet with more than one person to pay: the heading of each one's part. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayCostLine": "{note} · {share}",
+  "@eventPayCostLine": {
+    "description": "Pay sheet: one cost in a part with more than one, what it was for and your share of it. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Turkey"
+      },
+      "share": {
+        "type": "String",
+        "example": "$10.00"
+      }
+    }
+  },
+  "eventPayWays": "Ways to pay",
+  "@eventPayWays": {
+    "description": "Pay sheet: what a screen reader calls the pay rows together. money-1."
+  },
+  "eventPayVenmo": "Pay with Venmo",
+  "@eventPayVenmo": {
+    "description": "Pay sheet: the Venmo row (V2CostPay). It opens Venmo with the amount filled in. money-1."
+  },
+  "eventPayCashApp": "Pay with Cash App",
+  "@eventPayCashApp": {
+    "description": "Pay sheet: the Cash App row (V2CostPay). It opens Cash App with the amount filled in. money-1."
+  },
+  "eventPayZelle": "Copy {name}’s Zelle",
+  "@eventPayZelle": {
+    "description": "Pay sheet: the Zelle row (V2CostPay). It copies the handle. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "eventPayOpensWith": "Opens {payApp} with {amount} filled in",
+  "@eventPayOpensWith": {
+    "description": "Pay sheet: the line under Pay with Venmo and Pay with Cash App (V2CostPay). money-1.",
+    "placeholders": {
+      "payApp": {
+        "type": "String",
+        "example": "Venmo"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayZelleNote": "Zelle has no pay link, so the handle is copied",
+  "@eventPayZelleNote": {
+    "description": "Pay sheet: the line under the Zelle row (V2CostPay). money-1."
+  },
+  "eventPayVenmoMark": "V",
+  "@eventPayVenmoMark": {
+    "description": "Pay sheet: Venmo's letter on its row's tile (V2CostPay). money-1."
+  },
+  "eventPayCashAppMark": "C",
+  "@eventPayCashAppMark": {
+    "description": "Pay sheet: Cash App's letter on its row's tile (V2CostPay). money-1."
+  },
+  "eventPayZelleMark": "Z",
+  "@eventPayZelleMark": {
+    "description": "Pay sheet: Zelle's letter on its row's tile (V2CostPay). money-1."
+  },
   "inboxPay": "Pay",
   "@inboxPay": {
     "description": "Notifications: the button on a balance nudge's row (MvpInbox: \"Jordan nudged you about $18 for Cabin weekend.\" with Pay), and on a new cost's, while you still owe its payer. It opens Settle up with them, and is off while offline. Sprint 10."
