@@ -3,6 +3,7 @@ import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat_plan/chat_plan_failure.dart';
 import 'package:rounds/features/chat_plan/chat_plan_repository.dart';
 
+import 'fake_bring_repository.dart';
 import 'fake_chat_repository.dart';
 
 /// Chat piece 4's server functions on fakes, as Part A builds them (Part
@@ -13,18 +14,23 @@ import 'fake_chat_repository.dart';
 ///
 /// It keeps Part A's refusals that a phone test can reach: no such
 /// message, a line or card, a bring item or cost from a crew chat, Split
-/// it on someone else's message, and a second line for one thing. It
-/// doesn't keep the bring list itself: a test that needs it pairs this
-/// with `FakeBringRepository`.
+/// it on someone else's message, and a second line for one thing. Given a
+/// [bring] list (Part B), `bring_from_message` adds the item to it, and
+/// with `bring_it` gives up the caller's claim there and claims the new
+/// item, as the server does in one go; without one it keeps no list.
 class FakeChatPlanRepository implements ChatPlanRepository {
   FakeChatPlanRepository({
     required this.chat,
     required String? Function() caller,
     required DateTime Function() now,
+    this.bring,
   }) : _caller = caller,
        _now = now;
 
   final FakeChatRepository chat;
+
+  /// The event's bring list, when a test keeps one.
+  final FakeBringRepository? bring;
   final String? Function() _caller;
   final DateTime Function() _now;
 
@@ -54,7 +60,20 @@ class FakeChatPlanRepository implements ChatPlanRepository {
     if (source.room is! EventChatRoom) {
       throw const ChatPlanFailure(ChatPlanProblem.noEventHere);
     }
-    final itemId = 'bring-${++_made}';
+    final list = bring;
+    var itemId = 'bring-${++_made}';
+    if (list != null) {
+      final eventId = (source.room as EventChatRoom).eventId;
+      final mine = list.slots.where((slot) => slot.claimedBy == _me).toList();
+      final item = await list.add(eventId, label);
+      itemId = item.id;
+      if (bringIt) {
+        for (final slot in mine) {
+          await list.undo(slot.id);
+        }
+        await list.claim(itemId);
+      }
+    }
     _line(source, ChatMade.bring, itemId);
     return itemId;
   }

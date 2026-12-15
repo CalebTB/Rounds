@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/theme.dart';
+
 /// The pieces of the hold menu, as `ChatHoldLayout` places them.
 enum ChatHoldPiece { reactions, message, actions }
 
@@ -30,11 +32,18 @@ class ChatHoldLayout extends MultiChildLayoutDelegate {
   void performLayout(Size size) {
     final loose = BoxConstraints.loose(size);
     final reactions = layoutChild(ChatHoldPiece.reactions, loose);
-    final actions = layoutChild(ChatHoldPiece.actions, loose);
-    final room = math.max(
-      0.0,
-      size.height - reactions.height - actions.height - gap * 2,
+    final open = math.max(0.0, size.height - reactions.height - gap * 2);
+    // The actions scroll when taller than the room, keeping a row of the
+    // message in sight (the plan group makes them long at the largest
+    // text, Chat piece 4).
+    final actions = layoutChild(
+      ChatHoldPiece.actions,
+      BoxConstraints(
+        maxWidth: size.width,
+        maxHeight: math.max(0.0, open - AppSizes.rowMin),
+      ),
     );
+    final room = math.max(0.0, open - actions.height);
     final message = layoutChild(
       ChatHoldPiece.message,
       BoxConstraints(maxWidth: size.width, maxHeight: room),

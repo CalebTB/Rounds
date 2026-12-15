@@ -4503,6 +4503,129 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatPlanPoll => 'Start a date poll';
 
   @override
+  String get chatBringTitle => 'Add to the bring list';
+
+  @override
+  String chatBringFromYours(String text) {
+    return 'From your message “$text”';
+  }
+
+  @override
+  String chatBringFromTheirs(String name, String text) {
+    return 'From $name’s message “$text”';
+  }
+
+  @override
+  String get chatBringNeeded => 'What’s needed';
+
+  @override
+  String get chatBringIt => 'I’m bringing it';
+
+  @override
+  String chatBringWillShow(String item) {
+    return 'You’ll show as bringing $item.';
+  }
+
+  @override
+  String chatBringSwapOn(String item, String mine) {
+    return 'You’ll bring $item instead of $mine.';
+  }
+
+  @override
+  String chatBringSwap(String mine) {
+    return 'You’re bringing $mine. Turn this on to swap.';
+  }
+
+  @override
+  String get chatBringLeaveOpen => 'It goes on the list as open.';
+
+  @override
+  String get chatBringOpenNote =>
+      'It goes on the list as open, so anyone can claim it in one tap.';
+
+  @override
+  String chatBringAdd(String item) {
+    return 'Add $item';
+  }
+
+  @override
+  String get chatBringAdding => 'Adding…';
+
+  @override
+  String chatBringFoot(String event) {
+    return 'It goes on $event’s list, and the chat shows a line.';
+  }
+
+  @override
+  String get chatPlanGone => 'That message is gone, so nothing was added.';
+
+  @override
+  String chatMadeBring(String name, String item) {
+    return '$name added $item to the bring list';
+  }
+
+  @override
+  String chatMadeBringNone(String name) {
+    return '$name added something to the bring list';
+  }
+
+  @override
+  String chatMadeCost(String name, String cost, int count) {
+    return '$name split $cost among $count';
+  }
+
+  @override
+  String chatMadeCostWhat(String amount, String note) {
+    return '$amount for $note';
+  }
+
+  @override
+  String chatMadeCostNone(String name) {
+    return '$name split a cost';
+  }
+
+  @override
+  String chatMadeEvent(String name, String title, String when) {
+    return '$name made $title, $when';
+  }
+
+  @override
+  String chatMadeEventNoDay(String name, String title) {
+    return '$name made $title';
+  }
+
+  @override
+  String chatMadeEventNone(String name) {
+    return '$name made an event';
+  }
+
+  @override
+  String chatMadeWhenSoon(DateTime day, String time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString at $time';
+  }
+
+  @override
+  String chatMadeDaySoon(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String chatMadePoll(String name, String title) {
+    return '$name started a date poll for $title';
+  }
+
+  @override
+  String chatMadePollNone(String name) {
+    return '$name started a date poll';
+  }
+
+  @override
   String get chatCopied => 'Message copied';
 
   @override

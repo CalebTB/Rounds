@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../chat_plan/plan_hold.dart';
+import '../chat_plan/plan_land_glow.dart';
+import '../chat_plan/plan_source.dart';
 import 'chat_delete_flow.dart';
 import 'chat_hold_menu.dart';
 import 'chat_hold_route.dart';
@@ -34,6 +37,10 @@ import 'chat_who_reacted_sheet.dart';
 /// with [card] lifted in place of a bubble: reactions and Reply, Close for
 /// whoever asked while it is open ([onCloseCard]), Delete for whoever
 /// asked, Report for everyone else, and no Copy.
+///
+/// Chat piece 4: a text message's menu adds its plan group (`PlanHold`,
+/// V2ChatHoldPlan), and once a plan made from it lands, it glows once
+/// (Motion 45, `PlanLandGlow`).
 ///
 /// Grey lines, a kind this build can't show, reported messages, and
 /// waiting and failed ones are never wrapped: the thread passes only sent
@@ -114,7 +121,14 @@ class ChatHeldMessage extends StatelessWidget {
                     room,
                   ).like(context, message, viewerId),
                 ),
-          child: child,
+          child: card != null
+              ? child
+              : PlanLandGlow(
+                  messageId: message.id,
+                  own: own,
+                  tail: tail,
+                  child: child,
+                ),
         ),
         ChatReactionBadges(
           reactions: message.reactions,
@@ -159,6 +173,16 @@ class ChatHeldMessage extends StatelessWidget {
         onCopy: card == null ? () => unawaited(_copy(context)) : null,
         card: card,
         onCloseCard: onCloseCard,
+        plan: card != null
+            ? const []
+            : PlanHold.items(
+                context,
+                PlanSource.of(
+                  message,
+                  viewerId: viewerId,
+                  authorName: sender.name,
+                ),
+              ),
         onDelete: () => unawaited(
           askAndDeleteChatMessage(
             context,

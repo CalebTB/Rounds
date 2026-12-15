@@ -835,6 +835,11 @@
       "canvas": "Rounds · You and notifications"
     },
     {
+      "board": "V2BringFromChat",
+      "dark": "DarkV2BringFromChat",
+      "sprint": "chat-4"
+    },
+    {
       "board": "V2ChatAddMenu",
       "dark": "DarkV2ChatAddMenu",
       "sprint": "chat-2"
@@ -848,6 +853,16 @@
       "board": "V2ChatHoldOwn",
       "dark": "DarkV2ChatHoldOwn",
       "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatHoldPlan",
+      "dark": "DarkV2ChatHoldPlan",
+      "sprint": "chat-4"
+    },
+    {
+      "board": "V2ChatMadeLines",
+      "dark": "DarkV2ChatMadeLines",
+      "sprint": "chat-4"
     },
     {
       "board": "V2ChatMention",

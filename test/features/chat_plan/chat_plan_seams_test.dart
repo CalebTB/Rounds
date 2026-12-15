@@ -130,8 +130,11 @@ void main() {
   });
 
   group('the plan starters', () {
-    test('every action is Part G\'s stand-in: not ready yet', () {
+    test('every action but Add to bring list (Part B) is Part G\'s '
+        'stand-in: not ready yet', () {
+      expect(PlanStarter.ready(PlanAction.bring), isTrue);
       for (final action in PlanAction.values) {
+        if (action == PlanAction.bring) continue;
         expect(PlanStarter.ready(action), isFalse, reason: action.name);
       }
     });
