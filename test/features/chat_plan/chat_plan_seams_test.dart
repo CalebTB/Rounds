@@ -130,9 +130,13 @@ void main() {
   });
 
   group('the plan starters', () {
-    test('every action is Part G\'s stand-in: not ready yet', () {
-      for (final action in PlanAction.values) {
-        expect(PlanStarter.ready(action), isFalse, reason: action.name);
+    test('Part C\'s three forms are ready; the bring sheet is Part B\'s', () {
+      for (final action in [
+        PlanAction.split,
+        PlanAction.event,
+        PlanAction.poll,
+      ]) {
+        expect(PlanStarter.ready(action), isTrue, reason: action.name);
       }
     });
 

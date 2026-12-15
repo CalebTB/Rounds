@@ -78,6 +78,8 @@ class EventFormPage extends ConsumerStatefulWidget {
     this.maker,
     this.banner,
     this.onCantMake,
+    this.time,
+    this.contentTop = AppSpacing.space3,
   });
 
   final EventFormTarget target;
@@ -144,6 +146,15 @@ class EventFormPage extends ConsumerStatefulWidget {
   /// already an event, closed, or nobody is In), with why.
   final ValueChanged<EventsProblem>? onCantMake;
 
+  /// Create only: the time it opens on, as a chat message's Make an event
+  /// gives the one it read (Chat piece 4). Not counted as a change. Read
+  /// once.
+  final ClockTime? time;
+
+  /// Above the fields, under the top bar: `space-2` over a chat message's
+  /// banner, as V2CreateFromChat has it.
+  final double contentTop;
+
   @override
   ConsumerState<EventFormPage> createState() => EventFormPageState();
 }
@@ -179,6 +190,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       copyOf: widget.copyOf,
       circleId: widget.circleId,
       day: widget.day,
+      time: widget.time,
       maker: widget.maker,
     );
     _forgetGoneCircle();
@@ -404,6 +416,7 @@ class EventFormPageState extends ConsumerState<EventFormPage> {
       child: PinnedActionBody(
         margin: AppSpacing.space4,
         actionGap: AppSpacing.space3,
+        contentTop: widget.contentTop,
         // Inside the body's toast host, so toasts rise above the button.
         content: ListenableBuilder(
           listenable: _form,

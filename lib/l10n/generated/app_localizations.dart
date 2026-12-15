@@ -9546,6 +9546,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get splitLoadFailedMessage;
+
+  /// Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, with everyone in (V2ExpenseFromChat: Going · 8). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Going · {count}'**
+  String splitGoing(int count);
+
+  /// Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, once someone is left out (Going · 8, splitting among 7). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Going · {count}, splitting among {among}'**
+  String splitGoingAmong(int count, int among);
+
+  /// Split the cost from a chat message before the event's day ends: the line under the people (V2ExpenseFromChat). {appName} is the app's name. Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly among the people going. Tap someone to leave them out. {appName} never moves the money.'**
+  String splitNoteGoing(String appName);
+
+  /// Find a date opened from a chat message that names days: the line under the days to offer (V2PollFromChat, days found). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The days in the message are filled in. Add more if you like.'**
+  String get pollFormDaysFromMessage;
+
+  /// Find a date opened from a chat message that names no days: the line under the empty days (V2PollFromChat, no days in the message: Add two days or more to send it.). {minDays} is the fewest days a poll offers. Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{minDays, plural, =1{Add a day or more to send it.} =2{Add two days or more to send it.} other{Add {minDays} days or more to send it.}}'**
+  String pollFormNoDaysFromMessage(int minDays);
 }
 
 class _AppLocalizationsDelegate

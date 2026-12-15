@@ -10534,5 +10534,49 @@
   "splitLoadFailedMessage": "Check your connection and try again.",
   "@splitLoadFailedMessage": {
     "description": "Split the cost: the error state's message under its title. Money piece 1, Part C."
+  },
+  "splitGoing": "Going · {count}",
+  "@splitGoing": {
+    "description": "Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, with everyone in (V2ExpenseFromChat: Going · 8). Chat piece 4, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitGoingAmong": "Going · {count}, splitting among {among}",
+  "@splitGoingAmong": {
+    "description": "Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, once someone is left out (Going · 8, splitting among 7). Chat piece 4, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "among": {
+        "type": "int"
+      }
+    }
+  },
+  "splitNoteGoing": "Split evenly among the people going. Tap someone to leave them out. {appName} never moves the money.",
+  "@splitNoteGoing": {
+    "description": "Split the cost from a chat message before the event's day ends: the line under the people (V2ExpenseFromChat). {appName} is the app's name. Chat piece 4, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "pollFormDaysFromMessage": "The days in the message are filled in. Add more if you like.",
+  "@pollFormDaysFromMessage": {
+    "description": "Find a date opened from a chat message that names days: the line under the days to offer (V2PollFromChat, days found). Chat piece 4, Part C."
+  },
+  "pollFormNoDaysFromMessage": "{minDays, plural, =1{Add a day or more to send it.} =2{Add two days or more to send it.} other{Add {minDays} days or more to send it.}}",
+  "@pollFormNoDaysFromMessage": {
+    "description": "Find a date opened from a chat message that names no days: the line under the empty days (V2PollFromChat, no days in the message: Add two days or more to send it.). {minDays} is the fewest days a poll offers. Chat piece 4, Part C.",
+    "placeholders": {
+      "minDays": {
+        "type": "int"
+      }
+    }
   }
 }

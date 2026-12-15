@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -6662,4 +6661,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splitLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String splitGoing(int count) {
+    return 'Going · $count';
+  }
+
+  @override
+  String splitGoingAmong(int count, int among) {
+    return 'Going · $count, splitting among $among';
+  }
+
+  @override
+  String splitNoteGoing(String appName) {
+    return 'Split evenly among the people going. Tap someone to leave them out. $appName never moves the money.';
+  }
+
+  @override
+  String get pollFormDaysFromMessage =>
+      'The days in the message are filled in. Add more if you like.';
+
+  @override
+  String pollFormNoDaysFromMessage(int minDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minDays,
+      locale: localeName,
+      other: 'Add $minDays days or more to send it.',
+      two: 'Add two days or more to send it.',
+      one: 'Add a day or more to send it.',
+    );
+    return '$_temp0';
+  }
 }

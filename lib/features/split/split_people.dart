@@ -16,19 +16,29 @@ import 'split_share_tile.dart';
 ///
 /// Once someone is left out the heading reads "Who came · 8, splitting
 /// among 7", swapping as the shares do (Motion 31).
+///
+/// Split it from a chat message before the event's day ends ([going],
+/// V2ExpenseFromChat; Chat piece 4) reads "Going · 8" and "Split evenly
+/// among the people going." instead.
 class SplitPeople extends StatelessWidget {
-  const SplitPeople({super.key, required this.form});
+  const SplitPeople({super.key, required this.form, this.going = false});
 
   final SplitForm form;
+
+  /// Whether they are the people Going, not who came.
+  final bool going;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final all = form.came.length;
-    final heading = form.count == all
-        ? strings.splitWhoCame(all)
-        : strings.splitWhoCameAmong(all, form.count);
+    final heading = switch ((going, form.count == all)) {
+      (false, true) => strings.splitWhoCame(all),
+      (false, false) => strings.splitWhoCameAmong(all, form.count),
+      (true, true) => strings.splitGoing(all),
+      (true, false) => strings.splitGoingAmong(all, form.count),
+    };
     final muted = AppTextStyles.footnote.copyWith(color: c.textMuted);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,7 +67,9 @@ class SplitPeople extends StatelessWidget {
               SplitShareTile(
                 key: ValueKey(person.id),
                 personId: person.id,
-                name: person.id == form.payerId ? strings.splitYou : person.name,
+                name: person.id == form.payerId
+                    ? strings.splitYou
+                    : person.name,
                 faceName: person.name,
                 share: _share(strings, person.id),
                 inSplit: form.isIn(person.id),
@@ -75,7 +87,12 @@ class SplitPeople extends StatelessWidget {
             AppSpacing.space1,
             0,
           ),
-          child: Text(strings.splitNote(AppConfig.appName), style: muted),
+          child: Text(
+            going
+                ? strings.splitNoteGoing(AppConfig.appName)
+                : strings.splitNote(AppConfig.appName),
+            style: muted,
+          ),
         ),
       ],
     );

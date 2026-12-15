@@ -22,6 +22,7 @@ import '../event_form/where_sheet.dart';
 import '../poll/poll_providers.dart';
 import 'poll_form.dart';
 import 'poll_form_view.dart';
+import 'poll_from_message.dart';
 import 'poll_form_words.dart';
 
 /// The form under Start a poll's top bar: the fields scroll, at
@@ -48,6 +49,7 @@ class PollFormPage extends ConsumerStatefulWidget {
     required this.limits,
     required this.label,
     required this.onSent,
+    this.fromMessage,
   });
 
   /// The selected group, the poll's group; null until it is known, when a
@@ -62,6 +64,12 @@ class PollFormPage extends ConsumerStatefulWidget {
 
   /// After a send, with the new poll's id.
   final ValueChanged<String> onSent;
+
+  /// The chat message Start a date poll opened it from (V2PollFromChat;
+  /// Chat piece 4), or null. Its banner goes over the fields, `space-2`
+  /// under the top bar, and its name, days (up to the most) and time fill
+  /// them in, with a line under the days. Read once.
+  final PollFromMessage? fromMessage;
 
   @override
   ConsumerState<PollFormPage> createState() => PollFormPageState();
@@ -92,6 +100,9 @@ class PollFormPageState extends ConsumerState<PollFormPage> {
       groupId: () => widget.groupId,
       zoneName: () => ref.read(phoneZoneNameProvider).read(),
       ids: ref.read(idMakerProvider),
+      title: widget.fromMessage?.name,
+      days: [...?widget.fromMessage?.days.take(widget.limits.maxDays)],
+      time: widget.fromMessage?.time,
     );
   }
 
@@ -225,6 +236,9 @@ class PollFormPageState extends ConsumerState<PollFormPage> {
       child: PinnedActionBody(
         margin: AppSpacing.space4,
         actionGap: AppSpacing.space3,
+        contentTop: widget.fromMessage == null
+            ? AppSpacing.space3
+            : AppSpacing.space2,
         content: ListenableBuilder(
           listenable: _form,
           builder: (context, fields) => AbsorbPointer(
@@ -246,6 +260,7 @@ class PollFormPageState extends ConsumerState<PollFormPage> {
               daysKey: _days,
               addKey: _add,
               timeRowKey: _timeRow,
+              fromMessage: widget.fromMessage,
             ),
           ),
         ),

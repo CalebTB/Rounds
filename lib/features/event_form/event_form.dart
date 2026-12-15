@@ -100,9 +100,11 @@ class EventForm extends ChangeNotifier {
     EventCopy? copyOf,
     String? circleId,
     CalendarDay? day,
+    ClockTime? time,
     EventMaker? maker,
   }) : assert(from == null || copyOf == null, 'Edit or Do it again'),
        assert(day == null || from == null, 'Edit keeps its day'),
+       assert(time == null || from == null, 'Edit keeps its time'),
        assert(circleId == null || from == null, 'Edit keeps its audience'),
        _target = target,
        _events = events,
@@ -117,7 +119,8 @@ class EventForm extends ChangeNotifier {
        _day = from?.day ?? day,
        _openedDay = day,
        _maker = maker,
-       _time = from?.time,
+       _time = from?.time ?? time,
+       _openedTime = time,
        _repeat = from?.repeat,
        _costPerHeadCents = from?.costPerHeadCents,
        _secretSanta = from?.secretSanta ?? false,
@@ -177,6 +180,10 @@ class EventForm extends ChangeNotifier {
   /// The day a new event opened on, from a headcount (Chat piece 2): not
   /// something typed or changed.
   final CalendarDay? _openedDay;
+
+  /// The time a new event opened on, from a chat message (Chat piece 4):
+  /// not something typed or changed either.
+  final ClockTime? _openedTime;
 
   /// Makes the new event in place of `create_event`, as Make it an event
   /// does with `headcount_to_event` (Chat piece 2); null for the usual.
@@ -274,7 +281,7 @@ class EventForm extends ChangeNotifier {
           (address, copy?.address),
         ].any((typed) => typed.$1.text.trim() != (typed.$2?.trim() ?? '')) ||
         _day != _openedDay ||
-        _time != null ||
+        _time != _openedTime ||
         _repeat != null ||
         _costPerHeadCents != null ||
         _secretSanta ||
