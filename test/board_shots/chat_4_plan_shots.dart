@@ -12,6 +12,7 @@ import 'package:rounds/features/events/event_start.dart';
 import '../features/chat/chat_hold_kit.dart' show holdItem, holdOn;
 import '../features/chat_plan/plan_hold_kit.dart';
 import '../support/app_harness.dart' show strings;
+import '../support/fake_chat_cards_repository.dart';
 import 'board_shot.dart';
 
 final _casey = testPeople[4];
@@ -29,9 +30,12 @@ Future<PlanWorld> _openHeld(WidgetTester tester) async {
 }
 
 /// V2ChatMadeLines' chat: a line under each message that made something.
+/// No card is read, so the event and the poll keep their grey lines as
+/// the board draws them; piece 5's cards have boards of their own.
 Future<void> _openLines(WidgetTester tester) async {
   final plans = PlanWorld();
   final world = plans.world;
+  world.chatCards = FakeChatCardsRepository();
   world.clock.current = central(11, 28, 12, 40);
 
   final chipsSaid = plans.say(sam, chips, 11, 42);

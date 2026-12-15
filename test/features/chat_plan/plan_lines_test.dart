@@ -13,6 +13,7 @@ import 'package:rounds/features/event/event_when_words.dart';
 import 'package:rounds/features/money/money_words.dart';
 
 import '../../support/app_harness.dart';
+import '../../support/fake_chat_cards_repository.dart';
 import '../chat/chat_hold_kit.dart' show holdItem, holdOn;
 import 'plan_hold_kit.dart';
 
@@ -20,10 +21,13 @@ import 'plan_hold_kit.dart';
 Finder _line(String words) => find.text(words, findRichText: true);
 
 /// Friendsgiving's chat with a line under each message that made
-/// something, as V2ChatMadeLines has them.
+/// something, as V2ChatMadeLines has them. No card is read, so the event
+/// and the poll keep their grey lines, as when piece 5's card can't be
+/// read; their cards are piece 5's (`live_card_test.dart`).
 PlanWorld _madeLines() {
   final plans = PlanWorld();
   final world = plans.world;
+  world.chatCards = FakeChatCardsRepository();
   final chipsSaid = plans.say(sam, chips, 11, 40);
   plans.bring.slots.add(
     plans.bring.slot('bring-chips', 'Chips', minute: 1, claimedBy: sam.id),
