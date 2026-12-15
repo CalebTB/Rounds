@@ -27,6 +27,7 @@ import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/money/money_providers.dart';
+import 'package:rounds/features/split/split_providers.dart';
 import 'package:rounds/features/calendar_feed/calendar_feed_providers.dart';
 import 'package:rounds/features/you/you_providers.dart';
 import 'package:rounds/features/chat/chat_providers.dart';
@@ -82,6 +83,7 @@ import 'fake_member_actions.dart';
 import 'fake_photos.dart';
 import 'fake_nudge_repository.dart';
 import 'fake_money_repository.dart';
+import 'fake_split_repository.dart';
 import 'fake_you_repository.dart';
 import 'fake_online_status.dart';
 import 'fake_profile_photos.dart';
@@ -159,7 +161,9 @@ final AppLocalizations strings = lookupAppLocalizations(const Locale('en'));
 /// [nudges] (`FakeNudgeRepository`), the bell's list is [inbox] (an
 /// empty one by default), and links open in [links]
 /// (`FakeLinkOpener`). Money is [money] (`FakeMoneyRepository`, with no
-/// costs by default, for whoever [auth] signs in; Sprint 10). Calendar
+/// costs by default, for whoever [auth] signs in; Sprint 10), and the
+/// host's split offers are [splits] (`FakeSplitRepository`, none by
+/// default; money-1). Calendar
 /// feed reads [calendarFeed] (`FakeCalendarFeedRepository`, the board's
 /// link by default) and subscribes through [calendarSubscriber]
 /// (`FakeCalendarSubscriber`; Sprint 11). Your own profile is [you]
@@ -237,6 +241,7 @@ Future<void> pumpApp(
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeSplitRepository? splits,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
   FakeSettingsRepository? settings,
@@ -303,6 +308,7 @@ Future<void> pumpApp(
       chatCopies: chatCopies,
       online: online,
       money: money,
+      splits: splits,
       calendarFeed: calendarFeed,
       calendarSubscriber: calendarSubscriber,
       settings: settings,
@@ -387,6 +393,7 @@ Widget appOnFakes({
   FakeChatThreadCopies? chatCopies,
   FakeOnlineStatus? online,
   FakeMoneyRepository? money,
+  FakeSplitRepository? splits,
   FakeCalendarFeedRepository? calendarFeed,
   FakeCalendarSubscriber? calendarSubscriber,
   FakeSettingsRepository? settings,
@@ -539,6 +546,9 @@ Widget appOnFakes({
       onlineStatusProvider.overrideWithValue(online ?? FakeOnlineStatus()),
       moneyRepositoryProvider.overrideWithValue(
         money ?? FakeMoneyRepository(me: () => auth.current?.id, now: now.now),
+      ),
+      splitRepositoryProvider.overrideWithValue(
+        splits ?? FakeSplitRepository(),
       ),
       calendarFeedRepositoryProvider.overrideWithValue(
         calendarFeed ?? FakeCalendarFeedRepository(),

@@ -52,6 +52,7 @@ class Event {
     this.seriesId,
     this.circleId,
     this.guestsOn = false,
+    this.costPerHeadCents,
   });
 
   final String id;
@@ -118,6 +119,11 @@ class Event {
   /// it first gets a repeat.
   final String? seriesId;
 
+  /// The host's estimate of what each person will pay, in whole cents
+  /// (`events.cost_per_head_cents`, money-1), or null for none. It is
+  /// "about": never a cost or a share, and the split uses what was spent.
+  final int? costPerHeadCents;
+
   /// Whether [personId] made it.
   bool isHostedBy(String? personId) => personId == creatorId;
 
@@ -165,7 +171,8 @@ class Event {
       other.timeZone == timeZone &&
       other.seriesId == seriesId &&
       other.circleId == circleId &&
-      other.guestsOn == guestsOn;
+      other.guestsOn == guestsOn &&
+      other.costPerHeadCents == costPerHeadCents;
 
   @override
   int get hashCode => Object.hash(
@@ -188,6 +195,7 @@ class Event {
     seriesId,
     circleId,
     guestsOn,
+    costPerHeadCents,
   );
 
   @override
