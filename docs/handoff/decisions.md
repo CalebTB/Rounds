@@ -2,6 +2,16 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Nudges piece 1 (Caleb, Dec 14 and 15, and decisions A1 to C9 in `docs/sprints/nudges-1.md`):
+
+- **`nudge_all(event_id, asks)`** takes an optional list of `answer`, `pay`, `bring` (Caleb, Dec 14); its once a day counts per host and event whatever was asked. Chat piece 6's card calls it with `array['answer']`.
+- **Waiting on shows from the moment the event is made** (Caleb, Dec 15), while anyone is on a list, host only, never on a cancelled event.
+- **`nudges.via`** (`one`, `all`, `auto`) records how a nudge was sent; a pay nudge is kind `balance` with the event set.
+- **Nudges off** (`memberships.nudges_off`, private like `muted`) keeps the `nudges` row but sends no bell row and no push, for every nudge kind; the host's screen never shows who turned them down.
+- **A later push kind a 1.5 phone can't open** goes behind `crew_pushes_min_app_version`, as `event_nudge` does; a 1.5 phone gets an answer-only nudge as `rsvp_nudge`.
+- **Automatic nudges** run hourly and send at `auto_nudge_hour` (9) in the event's zone, at most `auto_nudge_max_count` (3) per kind per person; `send_auto_nudges(at)` takes a moment so a test, or staging's SQL editor, can run it at any time.
+- **Error codes:** none new; the next free is still RD071.
+
 From Money piece 1 (Caleb, Dec 14, and decisions A1 to C10 in `docs/sprints/money-1.md`):
 
 - **The estimate is written only by `create_event` and `update_event`** (a guard trigger refuses any other write). `update_event` reads null as keep, 0 as clear; `headcount_to_event` and the repeats take no estimate, and `eventFields()` never carries it.
