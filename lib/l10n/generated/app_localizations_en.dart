@@ -3131,6 +3131,115 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String inboxEventNudge(String name, String title, String when) {
+    return '$name nudged you about $title, $when.';
+  }
+
+  @override
+  String inboxEventNudgeAuto(String title, String when) {
+    return 'A reminder about $title, $when.';
+  }
+
+  @override
+  String waitingButton(int count) {
+    return 'Waiting on $count';
+  }
+
+  @override
+  String get waitingTitle => 'Still waiting on';
+
+  @override
+  String waitingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people. One push each, even for someone on two lists.',
+      one: '1 person. One push each, even for someone on two lists.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingNobody =>
+      'Nobody right now. Everyone has answered, paid and claimed something.';
+
+  @override
+  String waitingAnswerSection(int count) {
+    return 'No answer yet · $count';
+  }
+
+  @override
+  String waitingPaySection(int count) {
+    return 'Haven’t paid · $count';
+  }
+
+  @override
+  String waitingBringSection(int count) {
+    return 'Bringing nothing yet · $count';
+  }
+
+  @override
+  String waitingAsked(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Asked $days days ago',
+      one: 'Asked yesterday',
+      zero: 'Asked today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waitingNothingClaimed => 'Nothing claimed';
+
+  @override
+  String waitingTileLabel(String name, String line) {
+    return '$name, $line';
+  }
+
+  @override
+  String get waitingLoadingLabel => 'Loading who hasn’t answered';
+
+  @override
+  String nudgeAllButton(int count) {
+    return 'Nudge all $count';
+  }
+
+  @override
+  String get nudgeAllSending => 'Nudging everyone';
+
+  @override
+  String get nudgeAllDone => 'Nudged today';
+
+  @override
+  String nudgeAllDoneLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people got one push each. You can nudge again tomorrow.',
+      one: '1 person got one push. You can nudge again tomorrow.',
+      zero: 'You can nudge again tomorrow.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nudgeAllTooSoon =>
+      'You nudged everyone today. You can nudge again tomorrow.';
+
+  @override
+  String get nudgeAllNobody => 'Nobody to nudge now. Everyone’s caught up.';
+
+  @override
+  String get nudgeAllFailed =>
+      'Couldn’t nudge everyone. Check your connection and try again.';
+
+  @override
+  String get nudgeAllOutOfDate =>
+      'Couldn’t nudge everyone. Something changed since this loaded.';
+
+  @override
   String get eventsViewLabel => 'Which events';
 
   @override

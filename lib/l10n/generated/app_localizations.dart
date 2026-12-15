@@ -4570,6 +4570,132 @@ abstract class AppLocalizations {
   /// **'Couldn’t nudge {name}. Something changed since this loaded.'**
   String nudgeOutOfDate(String name);
 
+  /// Notifications: the host nudged you about an event with one push covering several things (event_nudge, nudges-1): to answer and pay, to pay, or to bring something. No board draws it; in the voice of inboxRsvpNudge. An answer-only nudge reads inboxRsvpNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you about {title}, {when}.'**
+  String inboxEventNudge(String name, String title, String when);
+
+  /// Notifications: Rounds nudged you by itself, for the host (an automatic event_nudge, nudges-1). It names nobody, as its push does (V2NudgePush). No board draws the row.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder about {title}, {when}.'**
+  String inboxEventNudgeAuto(String title, String when);
+
+  /// Event page, as the host: the button in Who’s coming that opens Who hasn’t (V2NudgeEvent, nudges-1). {count} is how many people the event is waiting on, someone on two lists counted once.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting on {count}'**
+  String waitingButton(int count);
+
+  /// Who hasn’t: the large title (V2NudgeWho, nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting on'**
+  String get waitingTitle;
+
+  /// Who hasn’t: under the title (V2NudgeWho), how many people the lists hold, someone on two counted once.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person. One push each, even for someone on two lists.} other{{count} people. One push each, even for someone on two lists.}}'**
+  String waitingCount(int count);
+
+  /// Who hasn’t: under the title when nobody is waiting any more, as after everyone answered while it was open. No board draws it (nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody right now. Everyone has answered, paid and claimed something.'**
+  String get waitingNobody;
+
+  /// Who hasn’t: the heading over those who haven’t answered (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet · {count}'**
+  String waitingAnswerSection(int count);
+
+  /// Who hasn’t: the heading over those who owe on the event’s costs (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Haven’t paid · {count}'**
+  String waitingPaySection(int count);
+
+  /// Who hasn’t: the heading over those going who have claimed nothing on the bring list (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing nothing yet · {count}'**
+  String waitingBringSection(int count);
+
+  /// Who hasn’t: under someone with no answer yet (V2NudgeWho, "Asked 5 days ago"). Counted in days on this phone’s calendar since they were last asked: the event made, them joining, or their last nudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Asked today} =1{Asked yesterday} other{Asked {days} days ago}}'**
+  String waitingAsked(int days);
+
+  /// Who hasn’t: under someone bringing nothing yet (V2NudgeWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing claimed'**
+  String get waitingNothingClaimed;
+
+  /// Who hasn’t: what a screen reader hears for one tile, the name and the line under it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {line}'**
+  String waitingTileLabel(String name, String line);
+
+  /// Who hasn’t: what a screen reader says once while the skeleton shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading who hasn’t answered'**
+  String get waitingLoadingLabel;
+
+  /// Who hasn’t: the button that nudges everyone on the lists, one push each (V2NudgeWho, nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge all {count}'**
+  String nudgeAllButton(int count);
+
+  /// Who hasn’t: Nudge all while it sends.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging everyone'**
+  String get nudgeAllSending;
+
+  /// Who hasn’t: Nudge all once pressed, until 24 hours have passed (V2NudgeSent, Motion 32).
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get nudgeAllDone;
+
+  /// Who hasn’t: under Nudged today (V2NudgeSent: "4 people got one push each. You can nudge again tomorrow."). {count} is how many were nudged; 0 when that can’t be told.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You can nudge again tomorrow.} =1{1 person got one push. You can nudge again tomorrow.} other{{count} people got one push each. You can nudge again tomorrow.}}'**
+  String nudgeAllDoneLine(int count);
+
+  /// Who hasn’t: the toast when Nudge all is refused because the host pressed it in the last 24 hours, as from an event card in the chat (nudges-1, Done when 3).
+  ///
+  /// In en, this message translates to:
+  /// **'You nudged everyone today. You can nudge again tomorrow.'**
+  String get nudgeAllTooSoon;
+
+  /// Who hasn’t: the toast when Nudge all finds nobody waiting any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody to nudge now. Everyone’s caught up.'**
+  String get nudgeAllNobody;
+
+  /// Who hasn’t: the problem toast when Nudge all didn’t reach the server; its Retry sends it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge everyone. Check your connection and try again.'**
+  String get nudgeAllFailed;
+
+  /// Who hasn’t: the problem toast when the server refused Nudge all for another reason; its Retry reads the lists again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge everyone. Something changed since this loaded.'**
+  String get nudgeAllOutOfDate;
+
   /// Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label).
   ///
   /// In en, this message translates to:

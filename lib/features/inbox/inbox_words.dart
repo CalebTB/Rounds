@@ -64,6 +64,14 @@ extension InboxWords on AppLocalizations {
         (n) => inboxEventCancelled(n, title, day()),
       ),
       PushKind.rsvpNudge => about((n) => inboxRsvpNudge(n, title, day())),
+      // Read only with what it asks (`InboxRowReader`).
+      PushKind.eventNudge => switch (item.nudge!) {
+        InboxNudge.answer => about((n) => inboxRsvpNudge(n, title, day())),
+        InboxNudge.answerAndMore ||
+        InboxNudge.other => about((n) => inboxEventNudge(n, title, day())),
+        InboxNudge.autoAnswer ||
+        InboxNudge.autoOther => inboxEventNudgeAuto(title, day()),
+      },
       PushKind.santaNudge => about((n) => inboxSantaNudge(n, title)),
       PushKind.santaDrawn => about((n) => inboxSantaDrawn(n, title)),
       PushKind.reminder => switch (item.lead) {

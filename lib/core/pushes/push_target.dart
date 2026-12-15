@@ -112,7 +112,9 @@ class PushTarget {
   /// inside the Home tab (Sprint 12); otherwise, inside the Home tab,
   /// keeping the tab bar, the event's Secret Santa once names are drawn,
   /// or the event page, which is also where a Secret Santa nudge is
-  /// answered, under the RSVP (Sprint 16.6, decision 10).
+  /// answered, under the RSVP (Sprint 16.6, decision 10), and where a
+  /// nudge about answering, paying or bringing something is acted on
+  /// (`event_nudge`, nudges-1).
   String get location {
     // Only the kinds about no event read no event (`PushKind.aboutEvent`).
     String event() => eventId!;
@@ -138,6 +140,7 @@ class PushTarget {
       PushKind.eventChanged ||
       PushKind.eventCancelled ||
       PushKind.rsvpNudge ||
+      PushKind.eventNudge ||
       PushKind.santaNudge ||
       PushKind.reminder ||
       PushKind.pollNew ||
