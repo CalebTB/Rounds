@@ -45,7 +45,7 @@ class SupabaseEventsRepository implements EventsRepository {
       'id, group_id, circle_id, creator_id, title, note, starts_at, starts_on, '
       'place_name, address, created_at, status, cancelled_at, ends_at, '
       'time_zone, repeat_unit, repeat_every, series_id, bring_list_on, '
-      'guests_on, '
+      'guests_on, cost_per_head_cents, '
       'rsvps(user_id, response, plus_ones, updated_at), '
       'secret_santa(event_id), '
       'date_poll_options(id, starts_at, starts_on, '
@@ -129,6 +129,8 @@ class SupabaseEventsRepository implements EventsRepository {
         'new_event_id': eventId,
         'event_circle_id': circleId,
         'event_guests_on': guestsOn,
+        // Here, not in eventFields: headcount_to_event takes no estimate.
+        'event_cost_per_head_cents': draft.costPerHeadCents,
       },
     ),
   );
@@ -145,6 +147,9 @@ class SupabaseEventsRepository implements EventsRepository {
       params: {
         'target_event_id': eventId,
         ...eventFields(draft, zone, zoneName),
+        // Null keeps the estimate and 0 clears it: Edit always sends the
+        // form's, 0 once the host took it away.
+        'event_cost_per_head_cents': draft.costPerHeadCents ?? 0,
       },
     ),
   );
@@ -283,6 +288,7 @@ class SupabaseEventsRepository implements EventsRepository {
     ),
     timeZone: row['time_zone'] as String?,
     seriesId: row['series_id'] as String?,
+    costPerHeadCents: (row['cost_per_head_cents'] as num?)?.toInt(),
   );
 
   /// The start a row stores, or null for an event with no day: a date

@@ -75,8 +75,8 @@ final class EventSaveSkipped extends EventSaveOutcome {
 }
 
 /// Create event's and Edit event's form: the name, the day, the time, how
-/// often it repeats, where, the note and the Secret Santa switch, and the
-/// save.
+/// often it repeats, the cost per person (money-1), where, the note and
+/// the Secret Santa switch, and the save.
 ///
 /// It needs a name and a day to send ([complete]); nothing else is
 /// checked here, since the fields stop at their limits as they are typed
@@ -119,6 +119,7 @@ class EventForm extends ChangeNotifier {
        _maker = maker,
        _time = from?.time,
        _repeat = from?.repeat,
+       _costPerHeadCents = from?.costPerHeadCents,
        _secretSanta = from?.secretSanta ?? false,
        _bringList = from?.bringList ?? false {
     title.text = from?.title ?? copyOf?.title ?? '';
@@ -187,6 +188,7 @@ class EventForm extends ChangeNotifier {
   String? _openedCircleId;
   WhoFor _whoFor = WhoFor.group;
   EventRepeat? _repeat;
+  int? _costPerHeadCents;
   bool _secretSanta;
   bool _bringList;
   bool _saving = false;
@@ -212,6 +214,10 @@ class EventForm extends ChangeNotifier {
 
   /// How often it repeats, or null for Never.
   EventRepeat? get repeat => _repeat;
+
+  /// The host's estimate per person in whole cents (money-1), or null for
+  /// none.
+  int? get costPerHeadCents => _costPerHeadCents;
   bool get secretSanta => _secretSanta;
 
   /// Whether the Bring list switch is on. Off on Edit only hides the list:
@@ -244,6 +250,7 @@ class EventForm extends ChangeNotifier {
       address: address.text,
       secretSanta: _secretSanta,
       bringList: _bringList,
+      costPerHeadCents: _costPerHeadCents,
     );
   }
 
@@ -269,6 +276,7 @@ class EventForm extends ChangeNotifier {
         _day != _openedDay ||
         _time != null ||
         _repeat != null ||
+        _costPerHeadCents != null ||
         _secretSanta ||
         _bringList ||
         _circleId != _openedCircleId ||
@@ -326,6 +334,14 @@ class EventForm extends ChangeNotifier {
   void pickRepeat(EventRepeat? picked) {
     if (picked == _repeat) return;
     _repeat = picked;
+    notifyListeners();
+  }
+
+  /// Sets the cost per person in whole cents; null or 0 takes it away.
+  void pickCostPerHead(int? cents) {
+    final picked = cents == 0 ? null : cents;
+    if (picked == _costPerHeadCents) return;
+    _costPerHeadCents = picked;
     notifyListeners();
   }
 

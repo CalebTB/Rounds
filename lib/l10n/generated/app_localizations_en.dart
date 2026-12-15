@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -537,12 +538,154 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String costsPastYouOwe(String name, String amount, String owe) {
+    return '$name paid $amount · you owe $owe';
+  }
+
+  @override
   String costsPastYouPaid(String amount, String each) {
     return 'You paid $amount · $each each';
   }
 
   @override
   String get costsSomeone => 'Someone';
+
+  @override
+  String get eventFormCostLabel => 'Cost per person';
+
+  @override
+  String eventFormCostValue(String amount) {
+    return 'About $amount';
+  }
+
+  @override
+  String get eventFormCostNone => 'None';
+
+  @override
+  String get eventCostSheetNote =>
+      'About what each person will pay. Everyone sees it before they answer.';
+
+  @override
+  String get eventCostSheetAmountLabel => 'Each person';
+
+  @override
+  String get eventCostSheetDone => 'Done';
+
+  @override
+  String get eventCostSheetRemove => 'Remove';
+
+  @override
+  String eventHostLineWithCost(String hosting, String amount) {
+    return '$hosting · about $amount each';
+  }
+
+  @override
+  String costsEstimateLine(String amount, String name) {
+    return 'About $amount each · $name’s estimate';
+  }
+
+  @override
+  String costsEstimateYours(String amount) {
+    return 'About $amount each · your estimate';
+  }
+
+  @override
+  String costsEstimateNoHost(String amount) {
+    return 'About $amount each · the host’s estimate';
+  }
+
+  @override
+  String costsYouOweLine(
+    String note,
+    String amount,
+    String name,
+    String share,
+  ) {
+    return '$note $amount · you owe $name $share';
+  }
+
+  @override
+  String costsPaidRow(String note, String amount) {
+    return '$note $amount · Paid';
+  }
+
+  @override
+  String costsUnpaidLine(String note, String amount, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haven’t paid',
+      one: '1 hasn’t paid',
+    );
+    return '$note $amount · $_temp0';
+  }
+
+  @override
+  String costsEveryonePaid(String note, String amount) {
+    return '$note $amount · everyone’s paid';
+  }
+
+  @override
+  String costsYouOweTotal(String amount) {
+    return 'You owe $amount in all';
+  }
+
+  @override
+  String eventPayTitle(String name, String amount) {
+    return 'You owe $name $amount';
+  }
+
+  @override
+  String eventPayTitleTotal(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String eventPaySubtitle(String event, String note) {
+    return '$event · $note';
+  }
+
+  @override
+  String eventPayPersonHeading(String name, String amount) {
+    return '$name · $amount';
+  }
+
+  @override
+  String eventPayCostLine(String note, String share) {
+    return '$note · $share';
+  }
+
+  @override
+  String get eventPayWays => 'Ways to pay';
+
+  @override
+  String get eventPayVenmo => 'Pay with Venmo';
+
+  @override
+  String get eventPayCashApp => 'Pay with Cash App';
+
+  @override
+  String eventPayZelle(String name) {
+    return 'Copy $name’s Zelle';
+  }
+
+  @override
+  String eventPayOpensWith(String payApp, String amount) {
+    return 'Opens $payApp with $amount filled in';
+  }
+
+  @override
+  String get eventPayZelleNote =>
+      'Zelle has no pay link, so the handle is copied';
+
+  @override
+  String get eventPayVenmoMark => 'V';
+
+  @override
+  String get eventPayCashAppMark => 'C';
+
+  @override
+  String get eventPayZelleMark => 'Z';
 
   @override
   String get inboxPay => 'Pay';
@@ -6414,4 +6557,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String fromTheirMessage(String name) {
     return 'From $name’s message';
   }
+
+  @override
+  String splitOfferWhen(String title, String when) {
+    return '$title · $when';
+  }
+
+  @override
+  String get splitOfferLastNight => 'last night';
+
+  @override
+  String get splitOfferToday => 'today';
+
+  @override
+  String splitOfferWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String get splitOfferTitle => 'Split the cost?';
+
+  @override
+  String splitOfferMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people came.',
+      one: '1 person came.',
+    );
+    return '$_temp0 Add what you spent and it’s split evenly among them.';
+  }
+
+  @override
+  String get splitOfferSplit => 'Split it';
+
+  @override
+  String get splitOfferNotThisTime => 'Not this time';
+
+  @override
+  String get splitOfferCloseFailed => 'Couldn’t close the offer.';
+
+  @override
+  String get splitTitle => 'Split the cost';
+
+  @override
+  String get splitNoteLabel => 'What it was for';
+
+  @override
+  String get splitTotalLabel => 'Total';
+
+  @override
+  String splitWhoCame(int count) {
+    return 'Who came · $count';
+  }
+
+  @override
+  String splitWhoCameAmong(int count, int among) {
+    return 'Who came · $count, splitting among $among';
+  }
+
+  @override
+  String get splitPeopleLabel => 'Who came';
+
+  @override
+  String get splitYou => 'You';
+
+  @override
+  String splitPaid(String amount) {
+    return 'Paid · $amount';
+  }
+
+  @override
+  String get splitLeftOut => 'Left out';
+
+  @override
+  String splitNote(String appName) {
+    return 'Split evenly among the people who came. Tap someone to leave them out. $appName never moves the money.';
+  }
+
+  @override
+  String splitButton(String amount, int count) {
+    return 'Split $amount among $count';
+  }
+
+  @override
+  String splitButtonNoAmount(int count) {
+    return 'Split among $count';
+  }
+
+  @override
+  String get splitWorking => 'Splitting';
+
+  @override
+  String get splitFailed => 'Couldn’t split the cost.';
+
+  @override
+  String get splitEventClosed => 'This event can’t take costs now.';
+
+  @override
+  String get splitLoadFailedTitle => 'Couldn’t load who came';
+
+  @override
+  String get splitLoadFailedMessage => 'Check your connection and try again.';
 }
