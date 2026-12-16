@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/after_home/after_home_providers.dart';
 import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/freshness.dart';
@@ -134,9 +137,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     _switched = ref.read(groupSwitchMotionProvider).takeHomeRise();
     _arriving = _welcomed || _startUp != null || _switched;
     final cue = _startUp;
+    // A cold start: the after-Home gate watches it from here on.
+    if (cue != null) ref.read(afterHomeGateProvider);
     if (!_arriving) return;
-    if (cue == null || cue.value) {
+    if (cue == null) {
       _sinceOpened.forward();
+    } else if (cue.value) {
+      _sinceOpened.forward().whenComplete(_arrived);
     } else {
       cue.addListener(_cued);
     }
@@ -145,7 +152,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   void _cued() {
     if (!(_startUp?.value ?? true)) return;
     _startUp?.removeListener(_cued);
-    if (mounted) _sinceOpened.forward();
+    if (mounted) _sinceOpened.forward().whenComplete(_arrived);
+  }
+
+  /// Motion 25's arrival on a cold start has ended: the after-Home gate
+  /// may show something (whats-new-1, Builds 3).
+  void _arrived() {
+    if (mounted) unawaited(ref.read(afterHomeGateProvider).arrived(context));
   }
 
   /// Once the first read has landed, with content or not, the launch
