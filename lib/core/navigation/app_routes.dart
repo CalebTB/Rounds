@@ -282,6 +282,13 @@ abstract final class AppRoutes {
   static String waitingOn(String tabRoot, String eventId) =>
       '$tabRoot/$waitingSegment/$eventId';
 
+  /// An event's Who hasn't over the chat at [chatLocation] ([chatOn] or
+  /// [crewChatOn]'s path), from the host's row on that event's card in the
+  /// chat (Chat piece 6). Like the chat, it covers the tab bar, and Back
+  /// returns to the chat.
+  static String waitingOverChat(String chatLocation, String eventId) =>
+      '$chatLocation/$waitingSegment/$eventId';
+
   /// A date poll's Everyone's answers (MvpPollGrid), pushed inside the tab
   /// its event page is in, [home] or [events], keeping the tab bar ("the
   /// vote, answers and host screens keep it"), from See everyone's

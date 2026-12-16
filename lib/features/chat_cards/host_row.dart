@@ -150,18 +150,18 @@ class _HostRowState extends ConsumerState<HostRow> {
     }
   }
 
-  /// Tapping the words opens Who hasn't (nudges-1, Part B), pushed over
-  /// the chat in the tab the chat is in, as the event page's "Waiting on
-  /// 4" pushes it, so Back returns to the chat.
+  /// Tapping the words opens Who hasn't (nudges-1, Part B) over the chat,
+  /// under the chat's own path (`AppRoutes.waitingOverChat`), so Back
+  /// returns to the chat. A path in the tab would build the tab's pages a
+  /// second time under the chat.
   void _openWhoHasnt() {
-    final path = GoRouter.of(
+    // The chat is the router's top screen; a push leaves the router's
+    // `uri` on the location under it.
+    final chat = GoRouter.of(
       context,
-    ).routerDelegate.currentConfiguration.uri.path;
-    final tab = path.startsWith(AppRoutes.events)
-        ? AppRoutes.events
-        : path.startsWith(AppRoutes.crew)
-        ? AppRoutes.crew
-        : AppRoutes.home;
-    unawaited(context.push(AppRoutes.waitingOn(tab, widget.event.eventId)));
+    ).routerDelegate.currentConfiguration.last.matchedLocation;
+    unawaited(
+      context.push(AppRoutes.waitingOverChat(chat, widget.event.eventId)),
+    );
   }
 }
