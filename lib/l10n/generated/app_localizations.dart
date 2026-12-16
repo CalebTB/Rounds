@@ -10210,10 +10210,10 @@ abstract class AppLocalizations {
   /// **'Cancelled. Nothing to answer any more.'**
   String get chatCardCancelled;
 
-  /// A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Chat piece 5, Part B.
+  /// A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Says Cancelled, as the poll's own menu does (Caleb, Dec 15). Chat piece 5, Part B.
   ///
   /// In en, this message translates to:
-  /// **'Deleted. Nothing to vote on any more.'**
+  /// **'Cancelled. Nothing to vote on any more.'**
   String get chatCardPollGone;
 
   /// An event's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardRsvp, aria-label Event). Chat piece 5, Part B.

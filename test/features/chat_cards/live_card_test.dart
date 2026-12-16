@@ -256,7 +256,7 @@ void main() {
       await land(tester);
       expect(inChat(find.byType(GoneLiveCard)), findsOneWidget);
       expect(
-        inChat(find.text('Deleted. Nothing to vote on any more.')),
+        inChat(find.text('Cancelled. Nothing to vote on any more.')),
         findsOneWidget,
       );
       expect(inChat(find.text('Can')), findsNothing);

@@ -10,7 +10,9 @@ import 'plan_span.dart';
 ///   one to come; today counts unless [time] is given and has passed
 ///   (Decided). "this", "next" and "on" before it are read with it.
 ///   "Sat", "Sun" and "Wed" count only with a capital, since "sat",
-///   "sun" and "wed" are words;
+///   "sun" and "wed" are words. With "next week" anywhere in the
+///   message, a weekday is the one in next week, Monday to Sunday
+///   ("Bowling next week? Thursday or Friday"; Caleb, Dec 15);
 /// - a date ("Dec 20", "December 20th", "20 Dec", "12/20") is the next one
 ///   to come, this year or next, unless the year is written.
 ///
@@ -41,12 +43,25 @@ import 'plan_span.dart';
           : _plus(today, 1),
     );
   }
+  final nextWeek = _nextWeek.firstMatch(text);
+  var weekdays = 0;
   for (final match in _weekday.allMatches(text)) {
     final written = match[2]!;
     final short = written.toLowerCase();
     if (_wordsToo.contains(short) && written[0] == short[0]) continue;
     final weekday = _weekdays[short.substring(0, 3)]!;
-    add(match, _nextWeekday(today, weekday, now: now, time: time));
+    weekdays++;
+    add(
+      match,
+      nextWeek != null
+          ? _inNextWeek(today, weekday)
+          : _nextWeekday(today, weekday, now: now, time: time),
+    );
+  }
+  // "next week" was read with its weekdays, so the name leaves it out.
+  if (nextWeek != null && weekdays > 0) {
+    final span = spanOf(nextWeek);
+    if (!taken.any((t) => spansOverlap(t, span))) spans.add(span);
   }
   for (final match in _monthFirst.allMatches(text)) {
     add(match, _nextDate(today, _monthOf(match[1]!), int.parse(match[2]!)));
@@ -82,6 +97,9 @@ final _weekday = RegExp(
   r'mon|tues|tue|weds|wed|thurs|thur|thu|fri|sat|sun)\b\.?',
   caseSensitive: false,
 );
+
+/// "next week", which moves every weekday in the message into it.
+final _nextWeek = RegExp(r'\bnext\s+week\b', caseSensitive: false);
 
 /// Short weekdays that are also words, read only with a capital.
 const _wordsToo = {'sat', 'sun', 'wed'};
@@ -147,6 +165,15 @@ CalendarDay _nextWeekday(
   var ahead = (weekday - today.toDateTime().weekday) % 7;
   if (ahead == 0 && time != null && !_after(time, now)) ahead = 7;
   return _plus(today, ahead);
+}
+
+/// [weekday] in the week after [today]'s, weeks running Monday to Sunday.
+CalendarDay _inNextWeek(CalendarDay today, int weekday) {
+  final monday = _plus(
+    today,
+    DateTime.daysPerWeek - today.toDateTime().weekday + 1,
+  );
+  return _plus(monday, weekday - DateTime.monday);
 }
 
 bool _after(ClockTime a, ClockTime b) =>
