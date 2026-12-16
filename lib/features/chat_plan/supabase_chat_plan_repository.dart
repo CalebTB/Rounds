@@ -6,7 +6,7 @@ import 'chat_plan_repository.dart';
 
 /// Part A's server functions `bring_from_message` and
 /// `mark_made_from_message` (Chat piece 4), with the arguments Part G's
-/// note agrees.
+/// note agrees, and `mark_made_in_crew_chat` for the crew chat's +.
 class SupabaseChatPlanRepository implements ChatPlanRepository {
   SupabaseChatPlanRepository(this._client);
 
@@ -38,6 +38,24 @@ class SupabaseChatPlanRepository implements ChatPlanRepository {
       () => _client.rpc<String>(
         'mark_made_from_message',
         params: {'message_id': messageId, 'made_kind': kind, 'made_id': madeId},
+      ),
+    );
+  }
+
+  @override
+  Future<String> markMadeInCrewChat({
+    required String groupId,
+    required ChatMade made,
+    required String madeId,
+  }) {
+    final kind = made.madeKind;
+    if (made != ChatMade.event && made != ChatMade.poll || kind == null) {
+      throw ArgumentError.value(made, 'made', 'only an event or a date poll');
+    }
+    return _call(
+      () => _client.rpc<String>(
+        'mark_made_in_crew_chat',
+        params: {'group_id': groupId, 'made_kind': kind, 'made_id': madeId},
       ),
     );
   }

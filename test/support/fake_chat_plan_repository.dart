@@ -14,7 +14,9 @@ import 'fake_chat_repository.dart';
 ///
 /// It keeps Part A's refusals that a phone test can reach: no such
 /// message, a line or card, a bring item or cost from a crew chat, Split
-/// it on someone else's message, and a second line for one thing. Given a
+/// it on someone else's message, and a second line for one thing. The
+/// crew chat's + (`mark_made_in_crew_chat`) writes the same line with no
+/// source, in the group's crew chat. Given a
 /// [bring] list (Part B), `bring_from_message` adds the item to it, and
 /// with `bring_it` gives up the caller's claim there and claims the new
 /// item, as the server does in one go; without one it keeps no list.
@@ -42,6 +44,7 @@ class FakeChatPlanRepository implements ChatPlanRepository {
   /// Every call, in order.
   final brings = <({String messageId, String label, bool bringIt})>[];
   final marks = <({String messageId, ChatMade made, String madeId})>[];
+  final crewMarks = <({String groupId, ChatMade made, String madeId})>[];
 
   /// The lines written, in order.
   final lines = <ChatMessage>[];
@@ -103,6 +106,24 @@ class FakeChatPlanRepository implements ChatPlanRepository {
     return _line(source, made, madeId).id;
   }
 
+  @override
+  Future<String> markMadeInCrewChat({
+    required String groupId,
+    required ChatMade made,
+    required String madeId,
+  }) async {
+    crewMarks.add((groupId: groupId, made: made, madeId: madeId));
+    final fail = failure;
+    if (fail != null) throw fail;
+    if (made != ChatMade.event && made != ChatMade.poll) {
+      throw const ChatPlanFailure(ChatPlanProblem.unreachable);
+    }
+    if (!_marked.add('${made.name} $madeId')) {
+      throw const ChatPlanFailure(ChatPlanProblem.alreadyMarked);
+    }
+    return _write(ChatRoom.group(groupId), made, madeId, sourceId: null).id;
+  }
+
   ChatMessage _source(String messageId) {
     final fail = failure;
     if (fail != null) throw fail;
@@ -116,12 +137,20 @@ class FakeChatPlanRepository implements ChatPlanRepository {
     return source;
   }
 
-  ChatMessage _line(ChatMessage source, ChatMade made, String madeId) {
+  ChatMessage _line(ChatMessage source, ChatMade made, String madeId) =>
+      _write(source.room, made, madeId, sourceId: source.id);
+
+  ChatMessage _write(
+    ChatRoom room,
+    ChatMade made,
+    String madeId, {
+    required String? sourceId,
+  }) {
     final me = _me;
     final line = chat.addMessage(
       ChatMessage.fromRow({
         'id': 'made-line-${++_made}',
-        ...source.room.toRow(),
+        ...room.toRow(),
         'user_id': null,
         'kind': 'system',
         'body': '',
@@ -131,14 +160,14 @@ class FakeChatPlanRepository implements ChatPlanRepository {
           'line': made.lineName,
           'actor_id': me,
           'actor_name': _nameOf(me),
-          'source_id': source.id,
+          'source_id': ?sourceId,
           'made_id': madeId,
         },
         'created_at': _now().toUtc().toIso8601String(),
       }),
     );
     lines.add(line);
-    chat.announce(source.room.storageKey);
+    chat.announce(room.storageKey);
     return line;
   }
 

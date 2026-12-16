@@ -21,6 +21,7 @@ import '../crew/crew_group.dart';
 import '../crew/crew_providers.dart';
 import '../events/events_failure.dart';
 import '../events/events_providers.dart';
+import '../chat_plan/start_in_crew_chat.dart';
 import '../chat_poll/chat_poll_sheet.dart';
 import '../headcount/ask_headcount_sheet.dart';
 import 'chat_add_button.dart';
@@ -538,14 +539,39 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
     await ref.read(chatThreadProvider(_room).notifier).heard();
   }
 
+  /// Make an event or Start a date poll, in a crew chat's + (V2ChatAddMenu,
+  /// Crew chat; Caleb, Dec 16, 2026): opens its form for the crew. Once it
+  /// is made the thread reads again and goes to the newest, where its card
+  /// lands.
+  Future<void> _startInCrew(String groupId, ChatMade made) async {
+    final started = await startInCrewChat(
+      context,
+      groupId: groupId,
+      made: made,
+    );
+    if (!started || !mounted) return;
+    unawaited(_scroll.toNewest(context));
+    await ref.read(chatThreadProvider(_room).notifier).heard();
+  }
+
   /// The + beside the message box (V2ChatAddMenu), dimmed offline; none
   /// while the room offers nothing to add.
   Widget? _addButton(AppLocalizations words, {required bool online}) {
+    final crew = switch (_room) {
+      GroupChatRoom(:final groupId) => groupId,
+      EventChatRoom() => null,
+    };
     final items = chatAddItems(
       words,
       room: _room,
       onPoll: () => unawaited(_startPoll()),
       onAskWhosFree: askWhosFree,
+      onMakeEvent: crew == null
+          ? null
+          : () => unawaited(_startInCrew(crew, ChatMade.event)),
+      onStartDatePoll: crew == null
+          ? null
+          : () => unawaited(_startInCrew(crew, ChatMade.poll)),
     );
     if (items.isEmpty) return null;
     return ChatAddButton(items: items, enabled: online);

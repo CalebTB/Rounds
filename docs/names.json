@@ -257,7 +257,8 @@
   "chat_made_line_data",
   "bring_from_message",
   "mark_made_from_message",
-  "chat_card_events"
+  "chat_card_events",
+  "mark_made_in_crew_chat"
  ],
  "notification_kinds": [
   "event_new",

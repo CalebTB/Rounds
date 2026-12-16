@@ -6593,13 +6593,13 @@ abstract class AppLocalizations {
   /// **'Split it'**
   String get chatPlanSplit;
 
-  /// Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B.
+  /// Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B. The crew chat's Add menu says the same (V2ChatAddMenu, Crew chat).
   ///
   /// In en, this message translates to:
   /// **'Make an event'**
   String get chatPlanEvent;
 
-  /// Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  /// Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip and the crew chat's Add menu (V2ChatAddMenu, Crew chat) say the same. Chat piece 4, Part B.
   ///
   /// In en, this message translates to:
   /// **'Start a date poll'**
@@ -9555,6 +9555,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add to the chat'**
   String get chatAddMenuLabel;
+
+  /// Crew chat's Add menu: the line under Make an event, which opens New event for the crew; the event's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Lands in the chat for RSVPs'**
+  String get chatAddMakeEventLine;
+
+  /// Crew chat's Add menu: the line under Start a date poll, which opens Start a poll for the crew; the poll's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends vote on the day'**
+  String get chatAddDatePollLine;
 
   /// Crew chat's Add menu: the line under Ask who’s free (V2ChatAddMenu, Crew chat). Chat piece 2, Part D.
   ///

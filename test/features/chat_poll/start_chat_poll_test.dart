@@ -1,6 +1,7 @@
 // Poll in the + menu and New poll (Chat piece 2, Part E; Builds 10 and
 // 16, Done when 11): an event chat's + offers Poll alone, a crew chat's
-// Poll and Ask who's free; New poll sends 2 to 6 choices, one pick or
+// Ask who's free then Poll (under Make an event and Start a date poll,
+// from Dec 16); New poll sends 2 to 6 choices, one pick or
 // many, to the chat it was opened in, and the card lands in the thread.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -30,9 +31,8 @@ void main() {
     expect(find.bySemanticsLabel('Ask who’s free'), findsNothing);
   });
 
-  testWidgets('a crew chat\'s menu has Poll first, then Ask who\'s free', (
-    tester,
-  ) async {
+  testWidgets('a crew chat\'s menu has Ask who\'s free, then Poll last '
+      '(Caleb, Dec 16)', (tester) async {
     final world = pollWorld();
     world.sayInCrew(jordan, 'Saturday works for me.', central(11, 28, 11));
     await world.openCrewChat(tester);
@@ -42,7 +42,7 @@ void main() {
 
     final poll = tester.getTopLeft(find.text('Poll'));
     final ask = tester.getTopLeft(find.text('Ask who’s free').last);
-    expect(poll.dy, lessThan(ask.dy));
+    expect(ask.dy, lessThan(poll.dy));
   });
 
   testWidgets('offline the event chat\'s + is dimmed and opens nothing', (

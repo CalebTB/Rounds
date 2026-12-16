@@ -6723,6 +6723,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAddMenuLabel => 'Add to the chat';
 
   @override
+  String get chatAddMakeEventLine => 'Lands in the chat for RSVPs';
+
+  @override
+  String get chatAddDatePollLine => 'Friends vote on the day';
+
+  @override
   String get chatAddAskWhosFreeLine => 'In, Maybe or Out';
 
   @override
