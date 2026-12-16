@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Chat pieces 4, 5 and 6:
+
+- **The committed plans** (`chat-4-plan.md`, `chat-5-plan.md`, `chat-6-plan.md`) predate Caleb's Dec 15 and 16 calls: event chats offer only Add to bring list and Split it; Make an event and Start a date poll are crew chat only, also from its +; a called-off poll's card says Cancelled. The project's copies of the plans have the Decided lines; the repo's committed plans stay as approved, so the changes live in the piece notes.
+- **The Chat canvas** has the redrawn boards (Dec 16); `design/` waits for a "Design:" commit (open questions).
+- **Spec:** the made line's `data` shape and `chat_card_events` belong in the chat section of `docs/spec/v1-feature-spec.md` and the claude.ai spec; `date_poll_votes` is in Realtime; `events_host_going` makes the host Going.
+- **Notion:** the Chat deep dive and the Features and Sprints rows can say pieces 4 to 6 are built and merged (PRs 100, 101, 102, 107, Dec 15), waiting on phones.
+
 From Nudges piece 1:
 
 - **Spec:** `events.auto_nudge_*`, `memberships.nudges_off`, `nudges.via` and the `bring` kind, and `app_config`'s `auto_nudge_max_count` and `auto_nudge_hour` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.

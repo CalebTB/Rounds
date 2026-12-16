@@ -2,6 +2,17 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Chat pieces 4, 5 and 6 (Caleb, Dec 14 to 16, and the decisions in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md`):
+
+- **Event chats stay about their event** (Caleb, Dec 15): an event's chat offers only Add to bring list and Split it, in the hold menu and the chips; Make an event and Start a date poll are the crew chat's, by holding a message, a chip, or its + (Caleb, Dec 16). An event's chat + offers Poll alone. The committed plans still say otherwise; this wins.
+- **A plan made in a chat is a `system` row** with `data {line, actor_id, actor_name, source_id, made_id}`, `line` one of `bring_added`, `cost_split`, `event_made`, `poll_started`, ids only (no title, label or amount), one per thing made. The crew chat's + writes it with no `source_id` (`mark_made_in_crew_chat`). Only the server writes these lines.
+- **Cards only for things you answer:** an `event_made` or `poll_started` line becomes a live card where the reader can see the event (`chat_card_events`, at most 50 ids a call); bring list items and costs stay grey lines. No new message kind, so an older phone shows the line.
+- **A called-off date poll's card reads "Cancelled. Nothing to vote on any more."** (Caleb, Dec 15).
+- **The host is Going on every scheduled event they make,** however it's made, repeats included (Caleb, Dec 15; trigger `events_host_going`). A test that inserts the host's own reply after `create_event` must upsert. A date poll's host has no answer until the day is picked.
+- **Reduce Motion** reads both the iPhone's flag and Android's (`ReduceMotion.isOn`, PR 105).
+- **The Events list doesn't update live** when a friend makes something; it shows on the next load (Caleb, Dec 15: fine for now).
+- **Error codes:** RD072 to RD077 (piece 4) and RD080 (piece 5); RD078, RD079 and RD081 to RD084 are free but were set aside. The next free code is **RD085**.
+
 From Nudges piece 1 (Caleb, Dec 14 and 15, and decisions A1 to C9 in `docs/sprints/nudges-1.md`):
 
 - **`nudge_all(event_id, asks)`** takes an optional list of `answer`, `pay`, `bring` (Caleb, Dec 14); its once a day counts per host and event whatever was asked. Chat piece 6's card calls it with `array['answer']`.
