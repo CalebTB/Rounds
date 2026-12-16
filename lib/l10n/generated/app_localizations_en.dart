@@ -7276,4 +7276,114 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsWhatsNewDetail(String appName, String version) {
     return 'See what came in $appName $version.';
   }
+
+  @override
+  String get whatsNewReactReplyTitle => 'React and reply';
+
+  @override
+  String get whatsNewReactReplyLine =>
+      'Answer any message with a reaction, or reply right under it.';
+
+  @override
+  String get whatsNewReactReplyWhere => 'In every chat';
+
+  @override
+  String get whatsNewReactReplyPictureLabel =>
+      'A message in a chat with the reaction row open above it';
+
+  @override
+  String get whatsNewReactReplyPictureMessage =>
+      'Turkey’s handled. Who’s doing snacks?';
+
+  @override
+  String get whatsNewCrewChatTitle => 'Crew chat';
+
+  @override
+  String get whatsNewCrewChatLine =>
+      'Talk with your whole group, not just about one event.';
+
+  @override
+  String get whatsNewCrewChatWhere => 'Crew tab, under your group';
+
+  @override
+  String get whatsNewCrewChatPictureLabel =>
+      'The Crew tab with the crew chat card';
+
+  @override
+  String whatsNewCrewChatPictureLast(String name) {
+    return '$name: Anyone up for bowling Friday?';
+  }
+
+  @override
+  String whatsNewCrewChatPictureFaces(int count, String groupName) {
+    return '$count in $groupName';
+  }
+
+  @override
+  String get whatsNewPlansTitle => 'Plans from a message';
+
+  @override
+  String get whatsNewPlansLine =>
+      'Turn a message into a bring list item or a cost. In the crew chat, an event or date poll.';
+
+  @override
+  String get whatsNewPlansWhere => 'In every chat, under your message';
+
+  @override
+  String get whatsNewPlansPictureLabel =>
+      'Your message I’ll bring chips, with a suggestion under it to add it to the bring list';
+
+  @override
+  String get whatsNewPlansPictureAsk => 'Who’s doing snacks?';
+
+  @override
+  String get whatsNewPlansPictureAnswer => 'I’ll bring chips';
+
+  @override
+  String get whatsNewNudgeTitle => 'Nudge who hasn’t answered';
+
+  @override
+  String get whatsNewNudgeLine =>
+      'Hosts can nudge everyone who hasn’t answered, all at once.';
+
+  @override
+  String get whatsNewNudgeWhere => 'Your event, Waiting on';
+
+  @override
+  String get whatsNewNudgePictureLabel =>
+      'Still waiting on, with people who haven’t answered and a Nudge all button';
+
+  @override
+  String get whatsNewAlsoOneOffs =>
+      'One-off plans with people outside your group';
+
+  @override
+  String get whatsNewAlsoPolls => 'Date polls and headcounts in the crew chat';
+
+  @override
+  String get whatsNewAlsoMention => 'Mention a friend with @';
+
+  @override
+  String get whatsNewAlsoCost => 'Add a cost inside an event and split it';
+
+  @override
+  String get whatsNewAlsoMute => 'Mute the crew chat on its own';
+
+  @override
+  String get whatsNewPictureJordan => 'Jordan';
+
+  @override
+  String get whatsNewPicturePriya => 'Priya';
+
+  @override
+  String get whatsNewPictureSam => 'Sam';
+
+  @override
+  String get whatsNewPictureAlex => 'Alex';
+
+  @override
+  String get whatsNewPictureMorgan => 'Morgan';
+
+  @override
+  String get whatsNewPictureGroup => 'The Usuals';
 }
