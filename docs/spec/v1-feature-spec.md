@@ -100,6 +100,8 @@ Updated Dec 13, 2026 for Chat piece 2 (`docs/sprints/chat-2-plan.md`): the crew 
 
 Updated Dec 15, 2026 for Nudges piece 1 (`docs/sprints/nudges-1-plan.md`): `events` gains the host's automatic nudge settings (`auto_nudge_answers`, `auto_nudge_payments`, `auto_nudge_bring`, `auto_nudge_every_days`), `memberships` gains `nudges_off`, `nudges` gains the `bring` kind and `via` (one / all / auto), `notifications` gains the `event_nudge` kind, and `app_config` gains `auto_nudge_max_count` and `auto_nudge_hour`.
 
+Updated Dec 16, 2026 for Notifications piece 1 (`docs/sprints/notify-1-plan.md`): `app_config` gains `mention_breakthrough_minutes`. No new table or column.
+
 | Table | Key columns | Notes |
 | --- | --- | --- |
 | `profiles` | `id` (= auth user), `display_name`, `birth_month`, `birth_day`, `birth_year?`, `birthday_reminders`, `venmo?`, `cashapp?`, `zelle?`, `avatar_url?`, `ics_token`, `ics_birthdays`, `inbox_seen_at?`, `deleted_at?` | One row per auth user. A birthday is a month and a day with no time zone; each phone counts down to it on its own calendar. `ics_token` is the private calendar link and can be replaced. `inbox_seen_at` splits the bell's list into New and Earlier. Deleting the account scrubs the row down to the first name and `deleted_at`, so old balances still read. |
@@ -142,7 +144,7 @@ Updated Dec 15, 2026 for Nudges piece 1 (`docs/sprints/nudges-1-plan.md`): `even
 | `ss_exclusions` | `event_id`, `a`, `b` | Pairs who can't draw each other. |
 | `ss_assignments` | `event_id`, `giver`, `receiver` | Written only by the draw, a `SECURITY DEFINER` function. RLS: a giver reads their own row and nobody else can, the host included. |
 | `ss_wishes` | `event_id`, `user_id`, `note?`, `links` (each a URL and an optional name) | Readable by its owner and, after the draw, by their Santa only. |
-| `app_config` | `key`, `value` | Shared values: the oldest supported app version per platform, `poll_max_days`, and the automatic nudges' `auto_nudge_max_count` and `auto_nudge_hour` (the event's local hour they go out). Readable without signing in, so the update screen works. |
+| `app_config` | `key`, `value` | Shared values: the oldest supported app version per platform, `poll_max_days`, the automatic nudges' `auto_nudge_max_count` and `auto_nudge_hour` (the event's local hour they go out), and `mention_breakthrough_minutes` (how long after a mention has broken through someone's mute or switch the same sender's next mentions of them in the same chat don't push). Readable without signing in, so the update screen works. |
 | `rate_counts` | `id`, `kind`, `user_id`, `address_hash`, `counted_at` | One row per counted write (messages, events, expenses, devices, reports) by person, and per wrong join_group code by a sha256 of the network address. Since Sprint 17 also per address for guests on the web: wrong event-link codes (guest_misses) and answers (guest_answers). Nobody reads or writes it but check_rate, join_group and the guest functions. |
 
 Profile and group photos live in Supabase Storage; the row holds the URL.
