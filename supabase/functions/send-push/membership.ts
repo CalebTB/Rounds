@@ -22,6 +22,12 @@
 // it is held back when they turned nudges down in every group they share
 // with the sender (actor_id), as a birthday follows mutes.
 //
+// The always list (notify-1, always.ts) is checked between the two pairs:
+// stillMember and inEventCircle hold back every row, a row on the list
+// included; mutedFor and nudgesOffFor only hold back a row not on it. A
+// mention, and a change or cancel of a plan the person said Going or Maybe
+// to, get past the group's mute and the one-off's.
+//
 // One-offs and guests (Sprint 17): a row about an event, with no group,
 // goes to someone who still reaches the event outside its group (reach,
 // from event_guest_reach: a one-off's host, a claimed guest), as

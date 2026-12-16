@@ -121,3 +121,17 @@ Deno.test("guest reach is asked of the SQL, and one-offs are left out of the eve
   assertEquals(calls[1].url, 'http://127.0.0.1:54321/rest/v1/events?select=id,group_id&group_id=not.is.null&id=in.("e1")');
   assertEquals((await store.guestReach([])).length, 0);
 });
+
+Deno.test("the answers of a change's or a cancel's people are read from rsvps (notify-1)", async () => {
+  const answer = { event_id: "e1", user_id: "u1", response: "maybe" };
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [answer])]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.answers(["e1", "e1"], ["u1", "u2"]), [answer]);
+  assertEquals(
+    calls[0].url,
+    'http://127.0.0.1:54321/rest/v1/rsvps?select=event_id,user_id,response&event_id=in.("e1")&user_id=in.("u1","u2")',
+  );
+  assertEquals(await store.answers([], ["u1"]), []);
+  assertEquals(await store.answers(["e1"], []), []);
+  assertEquals(calls.length, 1);
+});

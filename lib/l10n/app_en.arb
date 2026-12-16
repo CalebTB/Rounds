@@ -9589,9 +9589,9 @@
   "@manageMuteTitle": {
     "description": "Group settings (V2ManageMute). Sprint 16. The switch row above Leave group."
   },
-  "manageMuteDetail": "No pushes from {groupName}. It still shows in the bell.",
+  "manageMuteDetail": "From {groupName}, only mentions and changes to plans you’re going to. It all shows in the bell.",
   "@manageMuteDetail": {
-    "description": "Group settings (V2ManageMute). Sprint 16. Under Mute this group.",
+    "description": "Group settings (V2ManageMute). Sprint 16. Under Mute this group. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel of a plan the person said Going or Maybe to).",
     "placeholders": {
       "groupName": {
         "type": "String",
@@ -10181,9 +10181,9 @@
   "@oneOffMuteTitle": {
     "description": "A one-off's Settings tab: the mute switch (V2OneOffSettings). Sprint 17."
   },
-  "oneOffMuteDetail": "No pushes about it. It still shows in the bell.",
+  "oneOffMuteDetail": "Only mentions, and changes if you’re going. It all shows in the bell.",
   "@oneOffMuteDetail": {
-    "description": "A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17."
+    "description": "A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel if the person said Going or Maybe)."
   },
   "oneOffMuteFailed": "Couldn’t change Mute. Check your connection and try again.",
   "@oneOffMuteFailed": {
