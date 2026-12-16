@@ -7125,4 +7125,58 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String chatCardStartedDatePoll(String name) {
+    return '$name started a date poll';
+  }
+
+  @override
+  String chatCardGoingMaybe(int going, int maybe) {
+    return '$going going · $maybe maybe';
+  }
+
+  @override
+  String get chatCardNoAnswers => 'No answers yet';
+
+  @override
+  String chatCardPollAskAt(String time) {
+    return 'Which days work for you? · $time';
+  }
+
+  @override
+  String chatCardAnsweredHostPicks(int answered, int total, String name) {
+    return '$answered of $total answered · $name picks the day';
+  }
+
+  @override
+  String chatCardMoreDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more days',
+      one: 'and 1 more day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get chatCardOpen => 'Open';
+
+  @override
+  String chatCardOpenLabel(String title) {
+    return 'Open $title';
+  }
+
+  @override
+  String get chatCardCancelled => 'Cancelled. Nothing to answer any more.';
+
+  @override
+  String get chatCardPollGone => 'Deleted. Nothing to vote on any more.';
+
+  @override
+  String get chatCardEventLabel => 'Event';
+
+  @override
+  String get chatCardPollLabel => 'Date poll';
 }

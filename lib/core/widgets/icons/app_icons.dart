@@ -139,7 +139,19 @@ enum AppIcons {
   /// A calendar with its days dotted: the chat hold menu's Start a date
   /// poll, and piece 6's chip (V2ChatHoldPlan, V2ChatSuggest; Chat piece
   /// 4).
-  planPoll('plan_poll');
+  planPoll('plan_poll'),
+
+  /// A calendar with a plus: the event card's coral tile (V2ChatCardRsvp;
+  /// Chat piece 5).
+  calendarAdd('calendar_add'),
+
+  /// A calendar with its days dotted: the date poll card's mint tile
+  /// (V2ChatCardPoll; Chat piece 5).
+  calendarDays('calendar_days'),
+
+  /// A calendar struck through: a card whose plan is gone
+  /// (V2ChatCardGone; Chat piece 5).
+  calendarOff('calendar_off');
 
   const AppIcons(this._file, {this.hasGround = false});
 
