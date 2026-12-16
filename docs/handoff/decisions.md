@@ -2,6 +2,12 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Notifications piece 1 (the plan's Decided list, Caleb's yes on Dec 16):
+
+- **The always list** (`supabase/functions/send-push/always.ts`) is the one place a push gets past a Rounds mute or switch: a mention, and a change or cancel of a plan the person said Going or Maybe to, read as the push is sent. A later always item is one entry there; `notify-2` and `notify-3` call `isAlways` before their switches and levels. Leaving the group or circle, a block, the phone's settings and the crew chat's app version still win.
+- **A one-off's mute counts as a group mute** for its host and a claimed guest. Maybe counts as going.
+- **The mention limit lives in `notify_people`,** because only the database knows a chat's mute: `mention_breakthrough_minutes` in `app_config`.
+
 From Chat pieces 4, 5 and 6 (Caleb, Dec 14 to 16, and the decisions in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md`):
 
 - **Event chats stay about their event** (Caleb, Dec 15): an event's chat offers only Add to bring list and Split it, in the hold menu and the chips; Make an event and Start a date poll are the crew chat's, by holding a message, a chip, or its + (Caleb, Dec 16). An event's chat + offers Poll alone. The committed plans still say otherwise; this wins.
