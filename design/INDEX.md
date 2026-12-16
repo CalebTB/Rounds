@@ -466,6 +466,23 @@ Pieces 2 and 3 of the deep dive, with chat polls, planned and built together (Ca
 | Motion 42 · The headcount fills (chat) | `design/motion/MotionHeadcountFill.dc.html` | Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too. |
 | Motion 43 · Headcount becomes the event (chat) | `design/motion/MotionHeadcountEvent.dc.html` | Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22. |
 
+## Chat piece 4 · Messages that do things
+
+Hold a message and turn it into part of the plan: a bring list item, a cost split, an event or a date poll, from the usual form filled in from the message. What was made lands as a grey line under it. Drawn and approved with their dark twins on Dec 14 (Caleb).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a message, with plan actions | `design/screens/light/V2ChatHoldPlan.dc.html` | Dark: `design/screens/dark/DarkV2ChatHoldPlan.dc.html` |
+| Add to bring list, filled from a message | `design/screens/light/V2BringFromChat.dc.html` | Dark: `design/screens/dark/DarkV2BringFromChat.dc.html` |
+| Split the cost, filled from a message | `design/screens/light/V2ExpenseFromChat.dc.html` | Dark: `design/screens/dark/DarkV2ExpenseFromChat.dc.html` |
+| New event, filled from a message | `design/screens/light/V2CreateFromChat.dc.html` | Dark: `design/screens/dark/DarkV2CreateFromChat.dc.html` |
+| Find a date, filled from a message | `design/screens/light/V2PollFromChat.dc.html` | Dark: `design/screens/dark/DarkV2PollFromChat.dc.html` |
+| What was made, as grey lines | `design/screens/light/V2ChatMadeLines.dc.html` | Dark: `design/screens/dark/DarkV2ChatMadeLines.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 45 · A plan lands in the chat (chat) | `design/motion/MotionChatPlanLands.dc.html` | Approved Dec 14. The form slides away, the grey line unfolds under the message it came from, and the message glows once (Motion 41’s glow). A grey line only, no card (Caleb, Dec 14). |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

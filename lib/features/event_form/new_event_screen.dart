@@ -7,6 +7,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/navigation/group_landing.dart';
 import '../../core/navigation/under_the_form.dart';
 import '../../core/setup/setup_gate.dart';
+import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../circles/circles_providers.dart';
@@ -23,6 +24,7 @@ import '../one_offs/share_one_off_link.dart';
 import 'close_event_form.dart';
 import 'event_form.dart';
 import 'event_form_page.dart';
+import 'event_from_message.dart';
 import 'whos_it_for.dart';
 
 /// Create event (MvpCreate): Cancel and "New event" in the top bar, the
@@ -58,18 +60,33 @@ import 'whos_it_for.dart';
 /// it hosts; then the form closes back to the crew chat with the event
 /// made (Motion 43). Already an event, closed or nobody In closes it back
 /// with why.
+///
+/// Make an event opens it from a chat message ([fromMessage],
+/// V2CreateFromChat; Chat piece 4, Builds 5): the "From Sam's message"
+/// banner over the fields, then the name, day and time the message names,
+/// for the chat's group, and in an event's chat its circle. Who's it for
+/// offers the group, its circles and the group plus guests, never just a
+/// guest list, since the line goes in the group's chat. Sending makes the
+/// event as usual, so whoever sends it hosts; then the form closes back to
+/// the chat with the new event's id, for its line.
 class NewEventScreen extends ConsumerStatefulWidget {
   const NewEventScreen({
     super.key,
     this.copyOf,
     this.circleId,
     this.fromHeadcount,
-  }) : assert(copyOf == null || fromHeadcount == null, 'One or the other');
+    this.fromMessage,
+  }) : assert(copyOf == null || fromHeadcount == null, 'One or the other'),
+       assert(fromMessage == null || copyOf == null, 'One or the other'),
+       assert(fromMessage == null || fromHeadcount == null, 'One or other');
 
   final EventCopy? copyOf;
 
   /// The headcount Make it an event opened it from, or null.
   final EventFromHeadcount? fromHeadcount;
+
+  /// The chat message Make an event opened it from, or null.
+  final EventFromMessage? fromMessage;
 
   /// The circle it opens on, or null for the group.
   final String? circleId;
@@ -91,7 +108,11 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final headcount = widget.fromHeadcount;
-    final groupId = headcount?.groupId ?? ref.watch(currentGroupIdProvider);
+    final message = widget.fromMessage;
+    final groupId =
+        headcount?.groupId ??
+        message?.groupId ??
+        ref.watch(currentGroupIdProvider);
     final groupName = groupId == null
         ? null
         : ref.watch(crewGroupProvider(groupId)).value?.name;
@@ -109,15 +130,24 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
         body: EventFormPage(
           key: _page,
           target: NewEventIn(groupId),
-          copyOf: headcount == null
-              ? widget.copyOf
-              : EventCopy(title: headcount.question),
-          circleId: widget.circleId,
-          day: headcount?.day,
+          copyOf: switch ((headcount, message)) {
+            (final headcount?, _) => EventCopy(title: headcount.question),
+            (_, EventFromMessage(:final name?)) => EventCopy(title: name),
+            _ => widget.copyOf,
+          },
+          circleId: message == null ? widget.circleId : message.circleId,
+          day: headcount?.day ?? message?.day,
+          time: message?.time,
           maker: headcount == null ? null : _maker(headcount),
-          banner: headcount == null
-              ? null
-              : HeadcountGoingBanner(from: headcount),
+          banner: switch ((headcount, message)) {
+            (final headcount?, _) => HeadcountGoingBanner(from: headcount),
+            (_, final message?) => FromMessageBanner(
+              text: message.text,
+              authorName: message.authorName,
+            ),
+            _ => null,
+          },
+          contentTop: message == null ? AppSpacing.space3 : AppSpacing.space2,
           onCantMake: headcount == null ? null : _cantMake,
           whosItFor: groupName == null || circles == null
               ? null
@@ -125,7 +155,7 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
                   groupName: groupName,
                   groupPlace: place < 0 ? 0 : place,
                   circles: circles,
-                  offersGuestList: headcount == null,
+                  offersGuestList: headcount == null && message == null,
                 ),
           onCircleGone: () {
             if (groupId != null) ref.invalidate(groupCirclesProvider(groupId));
@@ -135,9 +165,11 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
               : strings.eventFormSendTo(groupName),
           workingLabel: strings.eventFormSending,
           hint: strings.eventFormSendHint,
-          onSaved: (eventId) => headcount == null
-              ? _opened(groupId, eventId)
-              : _made(groupId, headcount, eventId),
+          onSaved: (eventId) => switch ((headcount, message)) {
+            (final headcount?, _) => _made(groupId, headcount, eventId),
+            (_, _?) => _madeFromMessage(groupId, eventId),
+            _ => _opened(groupId, eventId),
+          },
           onOneOffSaved: _oneOffMade,
         ),
       ),
@@ -207,6 +239,14 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
         going: headcount.saidIn.length,
       ),
     );
+  }
+
+  /// The event is made from a chat message: back to the chat with its
+  /// id, which writes the line under the message (Motion 45).
+  void _madeFromMessage(String? groupId, String eventId) {
+    _readEventsAgain(groupId);
+    // Past the form's own back, which asks first: it is sent.
+    Navigator.of(context).pop<String>(eventId);
   }
 
   /// It can't be made any more: back to the crew chat, which says why.

@@ -8,6 +8,9 @@ import '../../core/clock/phone_time_zone.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../chat_plan/made_card.dart';
+import '../chat_plan/made_line_text.dart';
+import '../chat_suggest/suggest_slot.dart';
 import '../event/event_when_words.dart';
 import 'chat_arrival.dart';
 import 'chat_friend_message.dart';
@@ -117,6 +120,10 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   /// Every row's key seen so far, and the ones that came in later, each
   /// with whether its room grows.
   final _seen = <String>{};
+
+  /// Your newest sent message in the thread, which piece 6's chips may
+  /// rise under (`SuggestSlot`); set on each build.
+  String? _newestOwnId;
   final _arrived = <String, bool>{};
 
   /// The rows that came in while the reader was further up: the list
@@ -176,6 +183,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       (row is ChatTextRow && !row.own) ||
       (row is ChatCardRow && !row.own && !row.folded) ||
       row is ChatLineRow ||
+      row is ChatMadeRow ||
       row is ChatUnknownRow;
 
   @override
@@ -234,6 +242,12 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       split--;
     }
     final at = {for (var i = 0; i < rows.length; i++) rows[i].key: i};
+    _newestOwnId = rows.reversed
+        .whereType<ChatTextRow>()
+        .where((row) => row.own && row.message != null)
+        .firstOrNull
+        ?.message
+        ?.id;
     int? indexOf(Key key) => key is ValueKey<String> ? at[key.value] : null;
     final thread = NotificationListener<ScrollNotification>(
       onNotification: (note) {
@@ -391,6 +405,12 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       ChatUnknownRow() => ChatLineMark(
         words: words.chatUnknownKind(AppConfig.appName),
       ),
+      // Chat piece 4's line, or piece 5's card in its place.
+      final ChatMadeRow made => MadeCard(
+        row: made,
+        viewerId: widget.viewerId,
+        line: MadeLineText(row: made, viewerId: widget.viewerId),
+      ),
       final ChatTextRow text => _text(text, words, twentyFourHour),
       final ChatCardRow card => widget.card(card),
     };
@@ -417,14 +437,26 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       child: child,
     );
     if (row.own) {
-      return ChatOwnMessage(
-        row: row,
-        time: time,
-        wrap: wrap,
-        onRetry: () => widget.onRetry(row),
-        quote: quote,
-        mentions: mentions,
-        swipe: swipe,
+      // Piece 6's chips rise in the slot under it: one under every message
+      // of yours, so the row keeps its place in the tree as it sends.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ChatOwnMessage(
+            row: row,
+            time: time,
+            wrap: wrap,
+            onRetry: () => widget.onRetry(row),
+            quote: quote,
+            mentions: mentions,
+            swipe: swipe,
+          ),
+          SuggestSlot(
+            row: row,
+            newest: message != null && message.id == _newestOwnId,
+          ),
+        ],
       );
     }
     final sender = widget.senderOf(row.authorId);

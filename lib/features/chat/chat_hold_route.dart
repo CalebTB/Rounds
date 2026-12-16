@@ -104,6 +104,10 @@ class _ChatHoldRoute extends PopupRoute<void> with KeepsMotionLength<void> {
                 final close? => then(close),
                 null => null,
               },
+              plan: [
+                for (final item in held.plan)
+                  (label: item.label, icon: item.icon, onTap: then(item.onTap)),
+              ],
             ),
             opening: opens ? animation : kAlwaysCompleteAnimation,
             moves: !reduceMotion,

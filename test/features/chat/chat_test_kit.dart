@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +12,8 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat/chat_send_button.dart';
+import 'package:rounds/features/chat_plan/plan_hold.dart';
+import 'package:rounds/features/chat_plan/plan_starter.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/home/home_screen.dart';
 
@@ -99,6 +102,14 @@ class ChatWorld {
   final copies = FakeChatThreadCopies();
   final limits = FakeLimitsRepository();
 
+  /// Which of the hold menu's plan actions are offered (Chat piece 4):
+  /// all four, as once every part of the piece is in, so the menus look
+  /// the same before and after the piece's parts are joined.
+  bool Function(PlanAction action) planReady = (_) => true;
+
+  /// More of the app's parts on fakes, for a test that needs them.
+  List<Override> overrides = [];
+
   /// The phone's push service, when a test needs pushes to arrive; none
   /// otherwise, as before Firebase.
   FakePushMessages? pushes;
@@ -161,6 +172,10 @@ class ChatWorld {
     pushMessages: pushes,
     phone: phone,
     textScale: textScale,
+    overrides: [
+      planReadyProvider.overrideWithValue(planReady),
+      ...overrides,
+    ],
   );
 
   /// Opens the app, then [eventId]'s chat from Home, as the event page's

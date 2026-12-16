@@ -11,6 +11,7 @@ import '../money/expense.dart';
 import '../money/money_providers.dart';
 import 'came_person.dart';
 import 'split_form.dart';
+import 'split_from_message.dart';
 import 'split_offers_controller.dart';
 import 'split_page.dart';
 import 'split_providers.dart';
@@ -27,6 +28,12 @@ import 'split_providers.dart';
 /// fails or the event has no offer, the error state with Try again.
 /// [amountCents] and [note] fill in the total and what it was for.
 ///
+/// Split it opens it from your own chat message ([fromMessage],
+/// V2ExpenseFromChat; Chat piece 4, Builds 4): the "From your message"
+/// banner over the fields, and the message's people, "Going · 8" before
+/// the event's day ends. A split that lands closes it back to the chat
+/// with the cost's id, for its line.
+///
 /// A split that lands closes it, back where it was opened: the offer is
 /// gone (the cost closed it on the server), and the Money tab and the
 /// event's costs read again. Cancel closes it at once: nothing was sent.
@@ -37,6 +44,7 @@ class SplitScreen extends ConsumerStatefulWidget {
     this.amountCents,
     this.note,
     this.came,
+    this.fromMessage,
   });
 
   final String eventId;
@@ -45,6 +53,10 @@ class SplitScreen extends ConsumerStatefulWidget {
 
   /// Who came, the host first; null to read it from the host's offers.
   final List<CamePerson>? came;
+
+  /// The chat message Split it opened it from, or null. Its people stand
+  /// in for [came].
+  final SplitFromMessage? fromMessage;
 
   @override
   ConsumerState<SplitScreen> createState() => _SplitScreenState();
@@ -78,12 +90,13 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
       ..invalidate(moneyOverviewProvider)
       ..invalidate(eventCostsProvider(expense.eventId));
     ref.read(closedSplitOffersProvider.notifier).split(expense.eventId);
-    _close();
+    _close(expense.id);
   }
 
-  void _close() {
+  /// Closes it: with the new cost's id once one is split.
+  void _close([String? expenseId]) {
     if (context.canPop()) {
-      context.pop();
+      context.pop(expenseId);
     } else {
       context.go(AppRoutes.home);
     }
@@ -93,7 +106,8 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final me = ref.watch(currentPersonProvider)?.id;
-    final given = widget.came;
+    final message = widget.fromMessage;
+    final given = message?.people ?? widget.came;
     final offers = given == null ? ref.watch(splitOffersProvider) : null;
     final came =
         given ??
@@ -112,7 +126,8 @@ class _SplitScreenState extends ConsumerState<SplitScreen> {
               ((offers?.hasError ?? false) ||
                   (offers?.hasValue ?? false) && !(offers?.isLoading ?? false)),
           working: offers?.isLoading ?? false,
-          content: (context) => SplitPage(form: form!, onSent: _sent),
+          content: (context) =>
+              SplitPage(form: form!, onSent: _sent, fromMessage: message),
           loading: (_) => const Padding(
             padding: EdgeInsets.all(AppSpacing.space4),
             child: SkeletonList(rows: 4),

@@ -117,7 +117,29 @@ enum AppIcons {
 
   /// Three lines of different lengths: Poll in the chat's Add menu and the
   /// poll card's coral tile (V2ChatAddMenu, V2PollCard; Chat piece 2).
-  chatPoll('chat_poll');
+  chatPoll('chat_poll'),
+
+  /// The quote mark on the banner over a form filled in from a chat
+  /// message (V2ExpenseFromChat and the other "from a message" boards;
+  /// Chat piece 4).
+  quote('quote'),
+
+  /// A bag: the chat hold menu's Add to bring list, and piece 6's chip
+  /// (V2ChatHoldPlan, V2ChatSuggest; Chat piece 4).
+  planBring('plan_bring'),
+
+  /// A receipt: the chat hold menu's Split it, and piece 6's chip
+  /// (V2ChatHoldPlan, V2ChatSuggest; Chat piece 4).
+  planSplit('plan_split'),
+
+  /// A calendar with a plus: the chat hold menu's Make an event, and piece
+  /// 6's chip (V2ChatHoldPlan, V2ChatSuggest; Chat piece 4).
+  planEvent('plan_event'),
+
+  /// A calendar with its days dotted: the chat hold menu's Start a date
+  /// poll, and piece 6's chip (V2ChatHoldPlan, V2ChatSuggest; Chat piece
+  /// 4).
+  planPoll('plan_poll');
 
   const AppIcons(this._file, {this.hasGround = false});
 

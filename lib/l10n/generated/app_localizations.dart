@@ -6581,6 +6581,186 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get chatDelete;
 
+  /// Chat hold menu, plan group: puts what the message names on the event's bring list (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to bring list'**
+  String get chatPlanBring;
+
+  /// Chat hold menu, plan group, on your own message only: splits the cost the message names (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it'**
+  String get chatPlanSplit;
+
+  /// Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Make an event'**
+  String get chatPlanEvent;
+
+  /// Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a date poll'**
+  String get chatPlanPoll;
+
+  /// Add to bring list's sheet from a chat message: its title (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the bring list'**
+  String get chatBringTitle;
+
+  /// Add to bring list's sheet: the line under its title, quoting your own message (V2BringFromChat: From your message “I’ll bring chips”). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'From your message “{text}”'**
+  String chatBringFromYours(String text);
+
+  /// Add to bring list's sheet: the line under its title, quoting a friend's message (V2BringFromChat: From Priya’s message “Can someone grab ice?”). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}’s message “{text}”'**
+  String chatBringFromTheirs(String name, String text);
+
+  /// Add to bring list's sheet: the field's label, filled in from the message (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s needed'**
+  String get chatBringNeeded;
+
+  /// Add to bring list's sheet: the switch that claims the thing for you as it goes on the list (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m bringing it'**
+  String get chatBringIt;
+
+  /// Add to bring list's sheet: under I’m bringing it while it is on (V2BringFromChat: You’ll show as bringing chips.). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll show as bringing {item}.'**
+  String chatBringWillShow(String item);
+
+  /// Add to bring list's sheet: under I’m bringing it while it is on and you were already bringing something, which goes back to open (one each). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll bring {item} instead of {mine}.'**
+  String chatBringSwapOn(String item, String mine);
+
+  /// Add to bring list's sheet: under I’m bringing it, off, when you already bring something (V2BringFromChat, Already bringing something). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re bringing {mine}. Turn this on to swap.'**
+  String chatBringSwap(String mine);
+
+  /// Add to bring list's sheet: under I’m bringing it after you turned it off. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on the list as open.'**
+  String get chatBringLeaveOpen;
+
+  /// Add to bring list's sheet from a friend's message: the note in place of the switch (V2BringFromChat, A friend’s message). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on the list as open, so anyone can claim it in one tap.'**
+  String get chatBringOpenNote;
+
+  /// Add to bring list's sheet: its button, naming the thing (V2BringFromChat: Add chips). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {item}'**
+  String chatBringAdd(String item);
+
+  /// Add to bring list's sheet: its button while the thing is being added. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding…'**
+  String get chatBringAdding;
+
+  /// Add to bring list's sheet: the note under its button (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on {event}’s list, and the chat shows a line.'**
+  String chatBringFoot(String event);
+
+  /// A plan from a chat message: the message was deleted, or can't be read any more. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That message is gone, so nothing was added.'**
+  String get chatPlanGone;
+
+  /// Chat's grey line for a bring list item made from the message above it (V2ChatMadeLines: You added chips to the bring list). {item} is underlined and opens the bring list. {name} is You or a first name. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added {item} to the bring list'**
+  String chatMadeBring(String name, String item);
+
+  /// Chat's grey line for a bring list item made from a message, when the reader can't see the item (it was removed, or the list is off). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added something to the bring list'**
+  String chatMadeBringNone(String name);
+
+  /// Chat's grey line for a cost split from the message above it (V2ChatMadeLines: Dana split $40 for ice and drinks among 8). {cost} is underlined and opens the cost. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} split {cost} among {count}'**
+  String chatMadeCost(String name, String cost, int count);
+
+  /// Chat's grey line for a cost split: the cost, its amount and what it was for (V2ChatMadeLines: $40 for ice and drinks). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for {note}'**
+  String chatMadeCostWhat(String amount, String note);
+
+  /// Chat's grey line for a cost split from a message, when the reader can't see the cost. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} split a cost'**
+  String chatMadeCostNone(String name);
+
+  /// Chat's grey line for an event made from the message above it (V2ChatMadeLines: Sam made Leftovers lunch, Sun at 1 PM). {title} is underlined and opens the event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made {title}, {when}'**
+  String chatMadeEvent(String name, String title, String when);
+
+  /// Chat's grey line for an event made from a message, when the event has no day yet. {title} is underlined and opens the event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made {title}'**
+  String chatMadeEventNoDay(String name, String title);
+
+  /// Chat's grey line for an event made from a message, when the reader can't see the event (one for a circle they aren't in). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made an event'**
+  String chatMadeEventNone(String name);
+
+  /// Chat's grey line for an event made from a message: its day this coming week, and its time, on this phone (Sun at 1 PM). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} at {time}'**
+  String chatMadeWhenSoon(DateTime day, String time);
+
+  /// Chat's grey line for an event made from a message: its day this coming week, when it has no time (Sun). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String chatMadeDaySoon(DateTime day);
+
+  /// Chat's grey line for a date poll started from the message above it (V2ChatMadeLines: Priya started a date poll for Game night). {title} is underlined and opens the event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a date poll for {title}'**
+  String chatMadePoll(String name, String title);
+
+  /// Chat's grey line for a date poll started from a message, when the reader can't see its event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a date poll'**
+  String chatMadePollNone(String name);
+
   /// Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9.
   ///
   /// In en, this message translates to:
@@ -9760,6 +9940,18 @@ abstract class AppLocalizations {
   /// **'This event was cancelled, so its chat takes no polls.'**
   String get chatPollCancelled;
 
+  /// The banner over a form filled in from a chat message, when the message is your own (V2BringFromChat, V2ExpenseFromChat, V2CreateFromChat, V2PollFromChat: From your message). The message's words go under it. Chat piece 4, Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'From your message'**
+  String get fromYourMessage;
+
+  /// The banner over a form filled in from a friend's chat message (V2BringFromChat: From Dana’s message). {name} is the friend's name. Chat piece 4, Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}’s message'**
+  String fromTheirMessage(String name);
+
   /// Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.
   ///
   /// In en, this message translates to:
@@ -9915,6 +10107,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get splitLoadFailedMessage;
+
+  /// Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, with everyone in (V2ExpenseFromChat: Going · 8). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Going · {count}'**
+  String splitGoing(int count);
+
+  /// Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, once someone is left out (Going · 8, splitting among 7). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Going · {count}, splitting among {among}'**
+  String splitGoingAmong(int count, int among);
+
+  /// Split the cost from a chat message before the event's day ends: the line under the people (V2ExpenseFromChat). {appName} is the app's name. Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly among the people going. Tap someone to leave them out. {appName} never moves the money.'**
+  String splitNoteGoing(String appName);
+
+  /// Find a date opened from a chat message that names days: the line under the days to offer (V2PollFromChat, days found). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The days in the message are filled in. Add more if you like.'**
+  String get pollFormDaysFromMessage;
+
+  /// Find a date opened from a chat message that names no days: the line under the empty days (V2PollFromChat, no days in the message: Add two days or more to send it.). {minDays} is the fewest days a poll offers. Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{minDays, plural, =1{Add a day or more to send it.} =2{Add two days or more to send it.} other{Add {minDays} days or more to send it.}}'**
+  String pollFormNoDaysFromMessage(int minDays);
 }
 
 class _AppLocalizationsDelegate

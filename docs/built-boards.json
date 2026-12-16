@@ -835,6 +835,11 @@
       "canvas": "Rounds · You and notifications"
     },
     {
+      "board": "V2BringFromChat",
+      "dark": "DarkV2BringFromChat",
+      "sprint": "chat-4"
+    },
+    {
       "board": "V2ChatAddMenu",
       "dark": "DarkV2ChatAddMenu",
       "sprint": "chat-2"
@@ -848,6 +853,16 @@
       "board": "V2ChatHoldOwn",
       "dark": "DarkV2ChatHoldOwn",
       "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatHoldPlan",
+      "dark": "DarkV2ChatHoldPlan",
+      "sprint": "chat-4"
+    },
+    {
+      "board": "V2ChatMadeLines",
+      "dark": "DarkV2ChatMadeLines",
+      "sprint": "chat-4"
     },
     {
       "board": "V2ChatMention",
@@ -938,6 +953,11 @@
       "shipped": null
     },
     {
+      "board": "V2CreateFromChat",
+      "dark": "DarkV2CreateFromChat",
+      "sprint": "chat-4"
+    },
+    {
       "board": "V2CreateFromHeadcount",
       "dark": "DarkV2CreateFromHeadcount",
       "sprint": "chat-2"
@@ -961,6 +981,11 @@
       "board": "V2CrewChatEmpty",
       "dark": "DarkV2CrewChatEmpty",
       "sprint": "chat-2"
+    },
+    {
+      "board": "V2ExpenseFromChat",
+      "dark": "DarkV2ExpenseFromChat",
+      "sprint": "chat-4"
     },
     {
       "board": "V2GroupAdd",
@@ -1040,6 +1065,11 @@
       "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2PollFromChat",
+      "dark": "DarkV2PollFromChat",
+      "sprint": "chat-4"
     },
     {
       "board": "V2SelectorHome",

@@ -7479,6 +7479,286 @@
   "@chatDelete": {
     "description": "Event chat: the menu's action on your own message, which asks first (MvpChatMenuOwn). Sprint 9."
   },
+  "chatPlanBring": "Add to bring list",
+  "@chatPlanBring": {
+    "description": "Chat hold menu, plan group: puts what the message names on the event's bring list (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
+  "chatPlanSplit": "Split it",
+  "@chatPlanSplit": {
+    "description": "Chat hold menu, plan group, on your own message only: splits the cost the message names (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
+  "chatPlanEvent": "Make an event",
+  "@chatPlanEvent": {
+    "description": "Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B."
+  },
+  "chatPlanPoll": "Start a date poll",
+  "@chatPlanPoll": {
+    "description": "Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
+  "chatBringTitle": "Add to the bring list",
+  "@chatBringTitle": {
+    "description": "Add to bring list's sheet from a chat message: its title (V2BringFromChat). Chat piece 4, Part B."
+  },
+  "chatBringFromYours": "From your message “{text}”",
+  "@chatBringFromYours": {
+    "description": "Add to bring list's sheet: the line under its title, quoting your own message (V2BringFromChat: From your message “I’ll bring chips”). Chat piece 4, Part B.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "I’ll bring chips"
+      }
+    }
+  },
+  "chatBringFromTheirs": "From {name}’s message “{text}”",
+  "@chatBringFromTheirs": {
+    "description": "Add to bring list's sheet: the line under its title, quoting a friend's message (V2BringFromChat: From Priya’s message “Can someone grab ice?”). Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "text": {
+        "type": "String",
+        "example": "Can someone grab ice?"
+      }
+    }
+  },
+  "chatBringNeeded": "What’s needed",
+  "@chatBringNeeded": {
+    "description": "Add to bring list's sheet: the field's label, filled in from the message (V2BringFromChat). Chat piece 4, Part B."
+  },
+  "chatBringIt": "I’m bringing it",
+  "@chatBringIt": {
+    "description": "Add to bring list's sheet: the switch that claims the thing for you as it goes on the list (V2BringFromChat). Chat piece 4, Part B."
+  },
+  "chatBringWillShow": "You’ll show as bringing {item}.",
+  "@chatBringWillShow": {
+    "description": "Add to bring list's sheet: under I’m bringing it while it is on (V2BringFromChat: You’ll show as bringing chips.). Chat piece 4, Part B.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "chips"
+      }
+    }
+  },
+  "chatBringSwapOn": "You’ll bring {item} instead of {mine}.",
+  "@chatBringSwapOn": {
+    "description": "Add to bring list's sheet: under I’m bringing it while it is on and you were already bringing something, which goes back to open (one each). Chat piece 4, Part B.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "chips"
+      },
+      "mine": {
+        "type": "String",
+        "example": "rolls"
+      }
+    }
+  },
+  "chatBringSwap": "You’re bringing {mine}. Turn this on to swap.",
+  "@chatBringSwap": {
+    "description": "Add to bring list's sheet: under I’m bringing it, off, when you already bring something (V2BringFromChat, Already bringing something). Chat piece 4, Part B.",
+    "placeholders": {
+      "mine": {
+        "type": "String",
+        "example": "rolls"
+      }
+    }
+  },
+  "chatBringLeaveOpen": "It goes on the list as open.",
+  "@chatBringLeaveOpen": {
+    "description": "Add to bring list's sheet: under I’m bringing it after you turned it off. Chat piece 4, Part B."
+  },
+  "chatBringOpenNote": "It goes on the list as open, so anyone can claim it in one tap.",
+  "@chatBringOpenNote": {
+    "description": "Add to bring list's sheet from a friend's message: the note in place of the switch (V2BringFromChat, A friend’s message). Chat piece 4, Part B."
+  },
+  "chatBringAdd": "Add {item}",
+  "@chatBringAdd": {
+    "description": "Add to bring list's sheet: its button, naming the thing (V2BringFromChat: Add chips). Chat piece 4, Part B.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "chips"
+      }
+    }
+  },
+  "chatBringAdding": "Adding…",
+  "@chatBringAdding": {
+    "description": "Add to bring list's sheet: its button while the thing is being added. Chat piece 4, Part B."
+  },
+  "chatBringFoot": "It goes on {event}’s list, and the chat shows a line.",
+  "@chatBringFoot": {
+    "description": "Add to bring list's sheet: the note under its button (V2BringFromChat). Chat piece 4, Part B.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "chatPlanGone": "That message is gone, so nothing was added.",
+  "@chatPlanGone": {
+    "description": "A plan from a chat message: the message was deleted, or can't be read any more. Chat piece 4, Part B."
+  },
+  "chatMadeBring": "{name} added {item} to the bring list",
+  "@chatMadeBring": {
+    "description": "Chat's grey line for a bring list item made from the message above it (V2ChatMadeLines: You added chips to the bring list). {item} is underlined and opens the bring list. {name} is You or a first name. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "You"
+      },
+      "item": {
+        "type": "String",
+        "example": "chips"
+      }
+    }
+  },
+  "chatMadeBringNone": "{name} added something to the bring list",
+  "@chatMadeBringNone": {
+    "description": "Chat's grey line for a bring list item made from a message, when the reader can't see the item (it was removed, or the list is off). Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "You"
+      }
+    }
+  },
+  "chatMadeCost": "{name} split {cost} among {count}",
+  "@chatMadeCost": {
+    "description": "Chat's grey line for a cost split from the message above it (V2ChatMadeLines: Dana split $40 for ice and drinks among 8). {cost} is underlined and opens the cost. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      },
+      "cost": {
+        "type": "String",
+        "example": "$40 for ice and drinks"
+      },
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "chatMadeCostWhat": "{amount} for {note}",
+  "@chatMadeCostWhat": {
+    "description": "Chat's grey line for a cost split: the cost, its amount and what it was for (V2ChatMadeLines: $40 for ice and drinks). Chat piece 4, Part B.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$40"
+      },
+      "note": {
+        "type": "String",
+        "example": "ice and drinks"
+      }
+    }
+  },
+  "chatMadeCostNone": "{name} split a cost",
+  "@chatMadeCostNone": {
+    "description": "Chat's grey line for a cost split from a message, when the reader can't see the cost. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "chatMadeEvent": "{name} made {title}, {when}",
+  "@chatMadeEvent": {
+    "description": "Chat's grey line for an event made from the message above it (V2ChatMadeLines: Sam made Leftovers lunch, Sun at 1 PM). {title} is underlined and opens the event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "title": {
+        "type": "String",
+        "example": "Leftovers lunch"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sun at 1 PM"
+      }
+    }
+  },
+  "chatMadeEventNoDay": "{name} made {title}",
+  "@chatMadeEventNoDay": {
+    "description": "Chat's grey line for an event made from a message, when the event has no day yet. {title} is underlined and opens the event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "title": {
+        "type": "String",
+        "example": "Leftovers lunch"
+      }
+    }
+  },
+  "chatMadeEventNone": "{name} made an event",
+  "@chatMadeEventNone": {
+    "description": "Chat's grey line for an event made from a message, when the reader can't see the event (one for a circle they aren't in). Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "chatMadeWhenSoon": "{day} at {time}",
+  "@chatMadeWhenSoon": {
+    "description": "Chat's grey line for an event made from a message: its day this coming week, and its time, on this phone (Sun at 1 PM). Chat piece 4, Part B.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "E",
+        "example": "Sun"
+      },
+      "time": {
+        "type": "String",
+        "example": "1 PM"
+      }
+    }
+  },
+  "chatMadeDaySoon": "{day}",
+  "@chatMadeDaySoon": {
+    "description": "Chat's grey line for an event made from a message: its day this coming week, when it has no time (Sun). Chat piece 4, Part B.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "E",
+        "example": "Sun"
+      }
+    }
+  },
+  "chatMadePoll": "{name} started a date poll for {title}",
+  "@chatMadePoll": {
+    "description": "Chat's grey line for a date poll started from the message above it (V2ChatMadeLines: Priya started a date poll for Game night). {title} is underlined and opens the event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "chatMadePollNone": "{name} started a date poll",
+  "@chatMadePollNone": {
+    "description": "Chat's grey line for a date poll started from a message, when the reader can't see its event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
   "chatCopied": "Message copied",
   "@chatCopied": {
     "description": "Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9."
@@ -10833,6 +11113,20 @@
   "@chatPollCancelled": {
     "description": "New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E."
   },
+  "fromYourMessage": "From your message",
+  "@fromYourMessage": {
+    "description": "The banner over a form filled in from a chat message, when the message is your own (V2BringFromChat, V2ExpenseFromChat, V2CreateFromChat, V2PollFromChat: From your message). The message's words go under it. Chat piece 4, Part G."
+  },
+  "fromTheirMessage": "From {name}’s message",
+  "@fromTheirMessage": {
+    "description": "The banner over a form filled in from a friend's chat message (V2BringFromChat: From Dana’s message). {name} is the friend's name. Chat piece 4, Part G.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
   "splitOfferWhen": "{title} · {when}",
   "@splitOfferWhen": {
     "description": "Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.",
@@ -10996,5 +11290,49 @@
   "splitLoadFailedMessage": "Check your connection and try again.",
   "@splitLoadFailedMessage": {
     "description": "Split the cost: the error state's message under its title. Money piece 1, Part C."
+  },
+  "splitGoing": "Going · {count}",
+  "@splitGoing": {
+    "description": "Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, with everyone in (V2ExpenseFromChat: Going · 8). Chat piece 4, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitGoingAmong": "Going · {count}, splitting among {among}",
+  "@splitGoingAmong": {
+    "description": "Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, once someone is left out (Going · 8, splitting among 7). Chat piece 4, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "among": {
+        "type": "int"
+      }
+    }
+  },
+  "splitNoteGoing": "Split evenly among the people going. Tap someone to leave them out. {appName} never moves the money.",
+  "@splitNoteGoing": {
+    "description": "Split the cost from a chat message before the event's day ends: the line under the people (V2ExpenseFromChat). {appName} is the app's name. Chat piece 4, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "pollFormDaysFromMessage": "The days in the message are filled in. Add more if you like.",
+  "@pollFormDaysFromMessage": {
+    "description": "Find a date opened from a chat message that names days: the line under the days to offer (V2PollFromChat, days found). Chat piece 4, Part C."
+  },
+  "pollFormNoDaysFromMessage": "{minDays, plural, =1{Add a day or more to send it.} =2{Add two days or more to send it.} other{Add {minDays} days or more to send it.}}",
+  "@pollFormNoDaysFromMessage": {
+    "description": "Find a date opened from a chat message that names no days: the line under the empty days (V2PollFromChat, no days in the message: Add two days or more to send it.). {minDays} is the fewest days a poll offers. Chat piece 4, Part C.",
+    "placeholders": {
+      "minDays": {
+        "type": "int"
+      }
+    }
   }
 }

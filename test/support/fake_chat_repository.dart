@@ -178,6 +178,11 @@ class FakeChatRepository implements ChatRepository {
     ),
   );
 
+  /// The message with [id] as stored, in any chat, or null: what a fake
+  /// server function reads a message by (Chat piece 4's
+  /// `FakeChatPlanRepository`).
+  ChatMessage? messageWith(String id) => _find(id);
+
   /// Puts [message] in its event's chat as it is: one of a kind this build
   /// doesn't know, say. Returns it.
   ChatMessage addMessage(ChatMessage message) => _put(message);
