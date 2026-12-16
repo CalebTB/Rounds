@@ -257,8 +257,10 @@ select is(
 reset role;
 select results_eq(
   $$ select user_id, response, plus_ones from public.rsvps
-      where event_id = current_setting('test.game_night')::uuid $$,
-  $$ values ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 1) $$,
+      where event_id = current_setting('test.game_night')::uuid
+      order by user_id $$,
+  $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 'going'::text, 0),
+            ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 1) $$,
   'the replies to a cancelled event stay as they were'
 );
 
@@ -338,8 +340,10 @@ select throws_ok(
 reset role;
 select results_eq(
   $$ select user_id, response, plus_ones from public.rsvps
-      where event_id = current_setting('test.game_night')::uuid $$,
-  $$ values ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 1) $$,
+      where event_id = current_setting('test.game_night')::uuid
+      order by user_id $$,
+  $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 'going'::text, 0),
+            ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 1) $$,
   'no answer to the cancelled event landed'
 );
 

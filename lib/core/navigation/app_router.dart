@@ -7,9 +7,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/circles/circle_form_screen.dart';
 import '../../features/event_form/edit_event_screen.dart';
+import '../../features/event_form/event_from_crew_chat.dart';
+import '../../features/event_form/event_from_message.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
 import '../../features/expense_form/expense_form_screen.dart';
+import '../../features/headcount/event_from_headcount.dart';
 import '../../features/invite/invite_joining_screen.dart';
 import '../../features/invite/invite_link_screen.dart';
 import '../../features/join/group_add_screen.dart';
@@ -19,6 +22,8 @@ import '../../features/one_offs/claim/guest_claim_screen.dart';
 import '../../features/one_offs/round/make_round_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
+import '../../features/poll_form/poll_from_crew_chat.dart';
+import '../../features/poll_form/poll_from_message.dart';
 import '../../features/poll_form/start_poll_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
 import '../../features/sign_in/code_screen.dart';
@@ -28,6 +33,9 @@ import '../../features/sign_in/sign_in_kind.dart';
 import '../../features/sign_in/sign_in_link.dart';
 import '../../features/sign_in/signed_out_screen.dart';
 import '../../features/sign_in/welcome_screen.dart';
+import '../../features/split/came_person.dart';
+import '../../features/split/split_from_message.dart';
+import '../../features/split/split_screen.dart';
 import '../../features/system/no_connection_screen.dart';
 import '../../features/system/update_required_screen.dart';
 import '../../features/you/edit_profile_screen.dart';
@@ -265,7 +273,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Create and Edit rise over the tab they were opened from, with no
       // tab bar (set 3's build notes), as a form opened with Cancel does.
       // Do it again passes the past event's copy along (Sprint 5); New
-      // event for a circle names it in `?circle=` (Sprint 16.5).
+      // event for a circle names it in `?circle=` (Sprint 16.5); Make it
+      // an event passes its headcount (Chat piece 2), Make an event its
+      // chat message (Chat piece 4), and the crew chat's + its group.
       GoRoute(
         path: AppRoutes.newEvent,
         pageBuilder: (context, state) => risePage(
@@ -276,6 +286,18 @@ final routerProvider = Provider<GoRouter>((ref) {
               _ => null,
             },
             circleId: state.uri.queryParameters['circle'],
+            fromHeadcount: switch (state.extra) {
+              final EventFromHeadcount headcount => headcount,
+              _ => null,
+            },
+            fromMessage: switch (state.extra) {
+              final EventFromMessage message => message,
+              _ => null,
+            },
+            fromCrewChat: switch (state.extra) {
+              final EventFromCrewChat crewChat => crewChat,
+              _ => null,
+            },
           ),
         ),
       ),
@@ -296,11 +318,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       // Start a poll rises as Create does, with no tab bar ("The poll form
-      // hides the tab bar", Sprint 7).
+      // hides the tab bar", Sprint 7). Start a date poll passes its chat
+      // message (Chat piece 4), or from the crew chat's + its group.
       GoRoute(
         path: AppRoutes.newPoll,
-        pageBuilder: (context, state) =>
-            risePage(state, const StartPollScreen()),
+        pageBuilder: (context, state) => risePage(
+          state,
+          StartPollScreen(
+            fromMessage: switch (state.extra) {
+              final PollFromMessage message => message,
+              _ => null,
+            },
+            fromCrewChat: switch (state.extra) {
+              final PollFromCrewChat crewChat => crewChat,
+              _ => null,
+            },
+          ),
+        ),
       ),
       // Edit profile rises over Your profile with no tab bar, as Create
       // does (Sprint 11).
@@ -336,6 +370,30 @@ final routerProvider = Provider<GoRouter>((ref) {
           state,
           ExpenseFormScreen(
             expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
+          ),
+        ),
+      ),
+      // Split the cost rises as Add expense does (money-1, Motion 10). Who
+      // came comes with the push; a total and a note may come in the query.
+      // Split it passes its chat message and its people (Chat piece 4).
+      GoRoute(
+        path: AppRoutes.splitPattern,
+        pageBuilder: (context, state) => risePage(
+          state,
+          SplitScreen(
+            eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+            amountCents: int.tryParse(
+              state.uri.queryParameters[AppRoutes.amountQuery] ?? '',
+            ),
+            note: state.uri.queryParameters[AppRoutes.noteQuery],
+            came: switch (state.extra) {
+              final List<CamePerson> came => came,
+              _ => null,
+            },
+            fromMessage: switch (state.extra) {
+              final SplitFromMessage message => message,
+              _ => null,
+            },
           ),
         ),
       ),

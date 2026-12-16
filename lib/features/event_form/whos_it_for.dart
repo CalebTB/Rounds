@@ -13,11 +13,16 @@ class WhosItFor {
     required this.groupName,
     required this.groupPlace,
     required this.circles,
+    this.offersGuestList = true,
   });
 
   final String groupName;
   final int groupPlace;
   final List<Circle> circles;
+
+  /// Whether just a guest list is offered: not for an event made from a
+  /// headcount, which is always its group's (Chat piece 2).
+  final bool offersGuestList;
 
   /// Whether there is anything to choose: always, since Sprint 17 offers
   /// the group plus guests and a guest list beside the group.
@@ -44,11 +49,16 @@ class WhosItFor {
       other is WhosItFor &&
       other.groupName == groupName &&
       other.groupPlace == groupPlace &&
+      other.offersGuestList == offersGuestList &&
       listEquals(other.circles, circles);
 
   @override
-  int get hashCode =>
-      Object.hash(groupName, groupPlace, Object.hashAll(circles));
+  int get hashCode => Object.hash(
+    groupName,
+    groupPlace,
+    offersGuestList,
+    Object.hashAll(circles),
+  );
 }
 
 /// Who an event outside a circle is for (Sprint 17): the group, the group

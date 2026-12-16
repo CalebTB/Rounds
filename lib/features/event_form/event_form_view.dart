@@ -9,10 +9,12 @@ import 'event_when_group.dart';
 
 /// Create event's and Edit event's one form (MvpCreate, MvpEdit): on
 /// Create, when there is a choice, Who's it for first ([who],
-/// V2CircleCreate), `space-3` above the name; then the name, the day, time and repeats, where, the note to guests, and under
-/// "Add to this event" the Secret Santa switch, spaced as the boards space
-/// them. Edit ends with the Cancel event row ([onCancelEvent], MvpEdit,
-/// MvpEditCancel; Sprint 5, decision 9).
+/// V2CircleCreate), `space-3` above the name; then the name, the day, time
+/// and repeats with the cost per person under them (V2CostCreate,
+/// money-1), where, the note to guests, and under "Add to this event" the
+/// Secret Santa switch, spaced as the boards space them. Edit ends with
+/// the Cancel event row ([onCancelEvent], MvpEdit, MvpEditCancel; Sprint
+/// 5, decision 9).
 /// The screen's `PinnedActionBody` scrolls it, so it scrolls instead of
 /// clipping at large text sizes and under the keyboard.
 ///
@@ -32,8 +34,10 @@ class EventFormView extends StatelessWidget {
     required this.onOpenTime,
     required this.onOpenWhere,
     required this.onOpenRepeats,
+    this.onOpenCost,
     this.onCancelEvent,
     this.who,
+    this.banner,
     this.whenKey,
     this.dayRowKey,
     this.timeRowKey,
@@ -58,11 +62,17 @@ class EventFormView extends StatelessWidget {
   final VoidCallback onOpenWhere;
   final VoidCallback onOpenRepeats;
 
+  /// Opens the Cost per person sheet, or null for a form with no such row.
+  final VoidCallback? onOpenCost;
+
   /// Edit only: asks, then cancels the event.
   final VoidCallback? onCancelEvent;
 
   /// Create only, with circles to pick from: the Who's it for field.
   final Widget? who;
+
+  /// Over everything, as Make it an event's banner (V2CreateFromHeadcount).
+  final Widget? banner;
 
   /// On the Date and Time rows together and on each, which the iPhone
   /// wheels keep above them as they fill them in.
@@ -76,6 +86,11 @@ class EventFormView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (banner case final banner?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.space3),
+            child: banner,
+          ),
         if (who case final who?)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.space3),
@@ -102,6 +117,7 @@ class EventFormView extends StatelessWidget {
               onOpenDay: onOpenDay,
               onOpenTime: onOpenTime,
               onOpenRepeats: onOpenRepeats,
+              onOpenCost: onOpenCost,
               dayRowKey: dayRowKey,
               timeRowKey: timeRowKey,
             ),

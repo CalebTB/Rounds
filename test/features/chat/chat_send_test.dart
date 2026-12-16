@@ -12,6 +12,7 @@ import 'package:rounds/core/config/chat_limits.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/chat/chat_outbox.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/home/home_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -56,7 +57,7 @@ void main() {
     // Kept on the phone first, then sent with the same client id.
     expect(world.outbox.entries.single.clientId, 'client-a');
     expect(world.outbox.entries.single.authorId, sam.id);
-    expect(world.outbox.entries.single.eventId, id);
+    expect(world.outbox.entries.single.room, ChatRoom.event(id));
     await tester.pump();
     expect(world.chat.sends.single.clientId, 'client-a');
     await tester.pump(AppDurations.durationBase);
@@ -136,14 +137,14 @@ void main() {
     world.outbox.entries.addAll([
       ChatOutboxEntry(
         clientId: 'kept-sam',
-        eventId: id,
+        room: ChatRoom.event(id),
         authorId: sam.id,
         body: 'Typed in the tunnel',
         createdAt: central(11, 28, 11),
       ),
       ChatOutboxEntry(
         clientId: 'kept-jordan',
-        eventId: id,
+        room: ChatRoom.event(id),
         authorId: jordan.id,
         body: 'Jordan’s, on this phone before',
         createdAt: central(11, 28, 10),

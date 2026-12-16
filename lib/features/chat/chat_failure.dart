@@ -25,8 +25,15 @@ enum ChatFailureKind {
 
   /// The server refused it: a message empty once trimmed, too long, or
   /// with characters that can't be shown (23514), a client id used in
-  /// another event (RD030), or anything else.
+  /// another event (RD030), too many writes at once (RD047), a mention of
+  /// someone outside the chat (RD063), a reaction to a grey line (RD064),
+  /// or anything else.
   refused,
+
+  /// A reply to a message that can't be answered (RD062): most often one
+  /// deleted while the reply waited to send. The outbox sends it again
+  /// without the reply (chat piece 1).
+  replyGone,
 }
 
 /// A chat read or write that didn't work.
@@ -49,5 +56,6 @@ ChatFailureKind chatFailureKindForCode(String? code) => switch (code) {
   'RD015' => ChatFailureKind.cancelled,
   'RD028' => ChatFailureKind.notYours,
   'RD029' => ChatFailureKind.notReportable,
+  'RD062' => ChatFailureKind.replyGone,
   _ => ChatFailureKind.refused,
 };

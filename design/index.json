@@ -1277,6 +1277,252 @@
    "file": "design/screens/light/V2CircleCreate.dc.html",
    "sprint": 24,
    "dark": "design/screens/dark/DarkV2CircleCreate.dc.html"
+  },
+  {
+   "title": "Hold a friend’s message",
+   "file": "design/screens/light/V2ChatHold.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatHold.dc.html"
+  },
+  {
+   "title": "Hold your own message",
+   "file": "design/screens/light/V2ChatHoldOwn.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatHoldOwn.dc.html"
+  },
+  {
+   "title": "Reactions on messages",
+   "file": "design/screens/light/V2ChatReactions.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReactions.dc.html"
+  },
+  {
+   "title": "Who reacted",
+   "file": "design/screens/light/V2ChatWhoReacted.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatWhoReacted.dc.html"
+  },
+  {
+   "title": "Replying to a message",
+   "file": "design/screens/light/V2ChatReplying.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReplying.dc.html"
+  },
+  {
+   "title": "Replies in the chat",
+   "file": "design/screens/light/V2ChatReply.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReply.dc.html"
+  },
+  {
+   "title": "Reply to a message that’s gone",
+   "file": "design/screens/light/V2ChatReplyGone.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatReplyGone.dc.html"
+  },
+  {
+   "title": "Mention someone",
+   "file": "design/screens/light/V2ChatMention.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatMention.dc.html"
+  },
+  {
+   "title": "New messages below",
+   "file": "design/screens/light/V2ChatNewBelow.dc.html",
+   "piece": "chat-1",
+   "dark": "design/screens/dark/DarkV2ChatNewBelow.dc.html"
+  },
+  {
+   "title": "Rounds reactions",
+   "file": "design/screens/light/V2ReactionPack.dc.html",
+   "piece": "chat-1",
+   "note": "The six reactions’ art, not a screen. The same in light and dark. Sizes: 30 in the hold row, 24 in Who reacted, 16 on badges."
+  },
+  {
+   "title": "Crew tab with the crew chat",
+   "file": "design/screens/light/V2CrewChatCard.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChatCard.dc.html"
+  },
+  {
+   "title": "Crew chat",
+   "file": "design/screens/light/V2CrewChat.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChat.dc.html"
+  },
+  {
+   "title": "Crew chat, nothing yet",
+   "file": "design/screens/light/V2CrewChatEmpty.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChatEmpty.dc.html"
+  },
+  {
+   "title": "Notifications, crew chat",
+   "file": "design/screens/light/V2CrewChatBell.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CrewChatBell.dc.html"
+  },
+  {
+   "title": "Ask who’s free",
+   "file": "design/screens/light/V2HeadcountAsk.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountAsk.dc.html"
+  },
+  {
+   "title": "Headcount in the crew chat",
+   "file": "design/screens/light/V2HeadcountCard.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountCard.dc.html"
+  },
+  {
+   "title": "Headcount, ready to make an event",
+   "file": "design/screens/light/V2HeadcountHost.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountHost.dc.html"
+  },
+  {
+   "title": "New event from a headcount",
+   "file": "design/screens/light/V2CreateFromHeadcount.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2CreateFromHeadcount.dc.html"
+  },
+  {
+   "title": "Headcount became an event",
+   "file": "design/screens/light/V2HeadcountDone.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2HeadcountDone.dc.html"
+  },
+  {
+   "title": "Add to the chat",
+   "file": "design/screens/light/V2ChatAddMenu.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2ChatAddMenu.dc.html"
+  },
+  {
+   "title": "New poll",
+   "file": "design/screens/light/V2PollAsk.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2PollAsk.dc.html"
+  },
+  {
+   "title": "Poll in the chat",
+   "file": "design/screens/light/V2PollCard.dc.html",
+   "piece": "chat-2",
+   "dark": "design/screens/dark/DarkV2PollCard.dc.html"
+  },
+  {
+   "title": "Hold a message, with plan actions",
+   "file": "design/screens/light/V2ChatHoldPlan.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2ChatHoldPlan.dc.html"
+  },
+  {
+   "title": "Add to bring list, filled from a message",
+   "file": "design/screens/light/V2BringFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2BringFromChat.dc.html"
+  },
+  {
+   "title": "Split the cost, filled from a message",
+   "file": "design/screens/light/V2ExpenseFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2ExpenseFromChat.dc.html"
+  },
+  {
+   "title": "New event, filled from a message",
+   "file": "design/screens/light/V2CreateFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2CreateFromChat.dc.html"
+  },
+  {
+   "title": "Find a date, filled from a message",
+   "file": "design/screens/light/V2PollFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2PollFromChat.dc.html"
+  },
+  {
+   "title": "What was made, as grey lines",
+   "file": "design/screens/light/V2ChatMadeLines.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2ChatMadeLines.dc.html"
+  },
+  {
+   "title": "RSVP card",
+   "file": "design/screens/light/V2ChatCardRsvp.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardRsvp.dc.html"
+  },
+  {
+   "title": "Date poll card",
+   "file": "design/screens/light/V2ChatCardPoll.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardPoll.dc.html"
+  },
+  {
+   "title": "A card whose plan is gone",
+   "file": "design/screens/light/V2ChatCardGone.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardGone.dc.html"
+  },
+  {
+   "title": "A card on an older version",
+   "file": "design/screens/light/V2ChatCardOld.dc.html",
+   "piece": "chat-5",
+   "dark": "design/screens/dark/DarkV2ChatCardOld.dc.html"
+  },
+  {
+   "title": "A suggestion under your message",
+   "file": "design/screens/light/V2ChatSuggest.dc.html",
+   "piece": "chat-6",
+   "dark": "design/screens/dark/DarkV2ChatSuggest.dc.html"
+  },
+  {
+   "title": "More than one suggestion",
+   "file": "design/screens/light/V2ChatSuggestMore.dc.html",
+   "piece": "chat-6",
+   "dark": "design/screens/dark/DarkV2ChatSuggestMore.dc.html"
+  },
+  {
+   "title": "A card with people waiting",
+   "file": "design/screens/light/V2ChatCardWaiting.dc.html",
+   "piece": "chat-6",
+   "dark": "design/screens/dark/DarkV2ChatCardWaiting.dc.html"
+  },
+  {
+   "title": "What’s new · The deck, first card",
+   "file": "design/screens/light/V2WhatsNew.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNew.dc.html"
+  },
+  {
+   "title": "What’s new · A card, with both neighbours peeking",
+   "file": "design/screens/light/V2WhatsNewCard.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewCard.dc.html"
+  },
+  {
+   "title": "What’s new · Also new, the last card, with Done",
+   "file": "design/screens/light/V2WhatsNewAlso.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewAlso.dc.html"
+  },
+  {
+   "title": "What’s new · A release with one card",
+   "file": "design/screens/light/V2WhatsNewOne.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewOne.dc.html"
+  },
+  {
+   "title": "What’s new · Largest text size",
+   "file": "design/screens/light/V2WhatsNewLarge.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewLarge.dc.html"
+  },
+  {
+   "title": "Settings · What’s new row",
+   "file": "design/screens/light/V2SettingsWhatsNew.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2SettingsWhatsNew.dc.html"
   }
  ],
  "motion": [
@@ -1567,9 +1813,98 @@
     17
    ],
    "note": "Approved Dec 7. The question folds away and the Secret Santa card comes back as it was."
+  },
+  {
+   "number": 38,
+   "title": "Hold a message (chat)",
+   "file": "design/motion/MotionChatHold.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. The message lifts, the chat dims, the reaction row pops out and the menu rises under it."
+  },
+  {
+   "number": 39,
+   "title": "React (chat)",
+   "file": "design/motion/MotionChatReact.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. A reaction pops onto the bubble, yours turns lavender, and the count rolls. Double tap is thumbs up."
+  },
+  {
+   "number": 40,
+   "title": "Swipe to reply (chat)",
+   "file": "design/motion/MotionChatSwipe.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. The message follows your finger, the reply arrow pops in past the line, and the reply bar grows over the box."
+  },
+  {
+   "number": 41,
+   "title": "Jump to the original (chat)",
+   "file": "design/motion/MotionChatJump.dc.html",
+   "pieces": [
+    "chat-1"
+   ],
+   "note": "Approved Dec 12. The chat glides to the original, which glows lavender, then a pill takes you back."
+  },
+  {
+   "number": 42,
+   "title": "The headcount fills (chat)",
+   "file": "design/motion/MotionHeadcountFill.dc.html",
+   "pieces": [
+    "chat-2"
+   ],
+   "note": "Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too."
+  },
+  {
+   "number": 43,
+   "title": "Headcount becomes the event (chat)",
+   "file": "design/motion/MotionHeadcountEvent.dc.html",
+   "pieces": [
+    "chat-2"
+   ],
+   "note": "Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22."
+  },
+  {
+   "number": 44,
+   "title": "A suggestion appears (chat)",
+   "file": "design/motion/MotionChatSuggest.dc.html",
+   "pieces": [
+    "chat-6"
+   ],
+   "note": "Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10)."
+  },
+  {
+   "number": 45,
+   "title": "A plan lands in the chat (chat)",
+   "file": "design/motion/MotionChatPlanLands.dc.html",
+   "pieces": [
+    "chat-4"
+   ],
+   "note": "Approved Dec 14. The form slides away, the grey line unfolds under the message it came from, and the message glows once (Motion 41’s glow). A grey line only, no card (Caleb, Dec 14)."
+  },
+  {
+   "number": 46,
+   "title": "What’s new, card to card",
+   "file": "design/motion/MotionWhatsNew.dc.html",
+   "pieces": [
+    "whats-new-1"
+   ],
+   "note": "Approved Dec 16. A beat after Home’s arrival, Home blurs and frosts over, the heading fades in and the deck rises (duration-base, ease-settle). Next slides the deck one window as the next grows from 94% (duration-base, ease-glide); closing drops it and clears the blur (duration-fast). Reduce Motion fades only."
   }
  ],
  "dark_only": [
   "design/screens/dark/DarkPalette.dc.html"
- ]
+ ],
+ "pieces": {
+  "chat-1": "Chat piece 1: reactions and replies",
+  "chat-2": "Chat piece 2: crew chat, headcount and polls",
+  "chat-4": "Chat piece 4: messages that do things",
+  "chat-5": "Chat piece 5: live cards",
+  "chat-6": "Chat piece 6: suggestions",
+  "whats-new-1": "What’s new piece 1: the preview after an update"
+ }
 }

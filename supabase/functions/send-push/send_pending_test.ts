@@ -1,95 +1,8 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import { sendPending } from "./send_pending.ts";
-import type { PushSender, SendResult } from "./sender.ts";
-import type { GuestReach, Membership, PushStore } from "./store.ts";
-import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
-
-const EVENT_DATA = {
-  title: "Holiday party",
-  actor_name: "Marcus",
-  starts_at: "2026-11-29T02:00:00Z",
-  time_zone: "America/Chicago",
-};
-
-/** An in-memory database: the rows, who has which phones, who is in which group. */
-class FakeStore implements PushStore {
-  pushed = new Set<string>();
-  forgotten: string[] = [];
-  groups = new Map([["e1", "g1"]]);
-  members: Membership[] = [{ user_id: "ana", group_id: "g1" }, { user_id: "ben", group_id: "g1" }];
-  rows: Notification[];
-  phones: Device[];
-  settings: Prefs[];
-  constructor(rows: Notification[], phones: Device[], settings: Prefs[] = []) {
-    this.rows = rows;
-    this.phones = phones;
-    this.settings = settings;
-  }
-  unpushedIds(limit: number) {
-    return Promise.resolve(this.rows.filter((r) => !this.pushed.has(r.id)).slice(0, limit).map((r) => r.id));
-  }
-  claim(ids: string[]) {
-    const won = this.rows.filter((r) => ids.includes(r.id) && !this.pushed.has(r.id));
-    won.forEach((r) => this.pushed.add(r.id));
-    return Promise.resolve(won);
-  }
-  devices(userIds: string[]) {
-    return Promise.resolve(this.phones.filter((d) => userIds.includes(d.user_id)));
-  }
-  prefs(userIds: string[]) {
-    return Promise.resolve(this.settings.filter((p) => userIds.includes(p.user_id)));
-  }
-  eventGroups(eventIds: string[]) {
-    return Promise.resolve(new Map([...this.groups].filter(([id]) => eventIds.includes(id))));
-  }
-  circles = new Map<string, string>();
-  circlePeople: { circle_id: string; user_id: string }[] = [];
-  eventCircles(eventIds: string[]) {
-    return Promise.resolve(new Map([...this.circles].filter(([id]) => eventIds.includes(id))));
-  }
-  circleMembers(circleIds: string[]) {
-    return Promise.resolve(this.circlePeople.filter((m) => circleIds.includes(m.circle_id)));
-  }
-  memberships(userIds: string[]) {
-    return Promise.resolve(this.members.filter((m) => userIds.includes(m.user_id)));
-  }
-  reach: GuestReach[] = [];
-  guestReach(eventIds: string[]) {
-    return Promise.resolve(this.reach.filter((r) => eventIds.includes(r.event_id)));
-  }
-  bodies = new Map<string, string>();
-  askedForBodies: string[][] = [];
-  messageBodies(messageIds: string[]) {
-    this.askedForBodies.push(messageIds);
-    return Promise.resolve(new Map([...this.bodies].filter(([id]) => messageIds.includes(id))));
-  }
-  forgetToken(token: string) {
-    this.forgotten.push(token);
-    this.phones = this.phones.filter((d) => d.token !== token);
-    return Promise.resolve();
-  }
-}
-
-class FakeSender implements PushSender {
-  readonly name = "fake";
-  sent: PushMessage[] = [];
-  answer: (m: PushMessage) => SendResult;
-  constructor(answer: (m: PushMessage) => SendResult = () => "sent") {
-    this.answer = answer;
-  }
-  send(message: PushMessage) {
-    this.sent.push(message);
-    return Promise.resolve(this.answer(message));
-  }
-}
-
-function row(id: string, user: string, kind: string, extra: Record<string, unknown> = {}): Notification {
-  return { id, user_id: user, kind, event_id: "e1", data: { ...EVENT_DATA, ...extra } };
-}
-
-const ANA_EASTERN: Device = { token: "token-ana-eastern", user_id: "ana", platform: "ios", time_zone: "America/New_York" };
-const ANA_CENTRAL: Device = { token: "token-ana-central", user_id: "ana", platform: "android", time_zone: "America/Chicago" };
-const BEN: Device = { token: "token-ben", user_id: "ben", platform: "android", time_zone: "America/Chicago" };
+import { ANA_CENTRAL, ANA_EASTERN, BEN, EVENT_DATA, FakeSender, FakeStore, row } from "./send_pending_fakes.ts";
+import type { Membership } from "./store.ts";
+import type { Device, Notification, Prefs } from "./types.ts";
 
 Deno.test("each row goes to every phone of its person, in that phone's zone, with the app's data keys", async () => {
   const store = new FakeStore([row("n1", "ana", "reminder", { lead: "day" })], [ANA_EASTERN, ANA_CENTRAL, BEN]);
@@ -442,4 +355,183 @@ Deno.test("a guest on a group event is told, even outside the group and its circ
   const summary = await sendPending(store, sender);
   assertEquals(sender.sent.map((m) => m.token), ["token-ana-eastern"]);
   assertEquals(summary.skipped, 1);
+});
+
+// chat-2: the crew chat ----------------------------------------------------------------
+
+function crewRow(id: string, user: string, sending: Array<Record<string, string>>): Notification {
+  return {
+    id,
+    user_id: user,
+    kind: "crew_message",
+    event_id: null,
+    group_id: "g1",
+    data: { group_name: "The Usuals", actor_name: "Priya", message_count: sending.length, sender_ids: [], sending },
+  };
+}
+
+const ANA_NEW: Device = { ...ANA_EASTERN, token: "token-ana-new", app_version: "1.6.0" };
+const ANA_OLD: Device = { ...ANA_CENTRAL, token: "token-ana-old", app_version: null };
+
+Deno.test("a crew row sends one push per message and card, titled with the group, to the phones that open it", async () => {
+  const store = new FakeStore(
+    [crewRow("c1", "ana", [
+      { message_id: "m1", actor_name: "Priya" },
+      { message_id: "m2", actor_name: "Jordan", card: "headcount" },
+      { message_id: "m3", actor_name: "Jordan", card: "poll" },
+    ])],
+    [ANA_NEW, ANA_OLD],
+  );
+  store.bodies = new Map([["m1", "Lake?"], ["m2", "Lake day Saturday?"], ["m3", "Which pie?"]]);
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.title, m.body]), [
+    ["token-ana-new", "The Usuals", "Priya: Lake?"],
+    ["token-ana-new", "The Usuals", "Jordan asked who’s free: Lake day Saturday?"],
+    ["token-ana-new", "The Usuals", "Jordan started a poll: Which pie?"],
+  ]);
+  assertEquals(sender.sent[0].data, { kind: "crew_message", notification_id: "c1", group_id: "g1" });
+  assertEquals(summary, { claimed: 1, sent: 3, skipped: 0, gone: 0, failed: 0 });
+  assertEquals(store.askedForBodies, [["m1", "m2", "m3"]]);
+});
+
+Deno.test("Done when (chat-2, 7): a poll in an event chat skips a 1.5 phone; its other messages reach it", async () => {
+  const row1 = chatRow("c1", "ana", [["m1", "Priya"], ["m2", "Jordan"]]);
+  (row1.data.sending as Array<Record<string, string>>)[1].card = "poll";
+  const store = new FakeStore([row1], [ANA_NEW, ANA_OLD]);
+  store.bodies = new Map([["m1", "Pie?"], ["m2", "Which pie?"]]);
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.body]), [
+    ["token-ana-new", "Priya: Pie?"],
+    ["token-ana-old", "Priya: Pie?"],
+    ["token-ana-new", "Jordan started a poll: Which pie?"],
+  ]);
+});
+
+Deno.test("a reaction on a crew message goes to the new phone only, with the group and the message", async () => {
+  const reaction: Notification = {
+    id: "r1", user_id: "ana", kind: "chat_reaction", event_id: null, group_id: "g1",
+    data: { group_name: "The Usuals", actor_name: "Priya", reaction: "love", message_id: "m1" },
+  };
+  const store = new FakeStore([reaction], [ANA_NEW, ANA_OLD]);
+  store.bodies = new Map([["m1", "Lake?"]]);
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.title, m.body]), [["token-ana-new", "The Usuals", "Priya loved: Lake?"]]);
+  assertEquals(sender.sent[0].data, { kind: "chat_reaction", notification_id: "r1", group_id: "g1", message_id: "m1" });
+});
+
+Deno.test("a crew row of a muted group, or of a group left, sends nothing; crew pushes follow the chat switch", async () => {
+  const sending = [{ message_id: "m1", actor_name: "Priya" }];
+  const muted = new FakeStore([crewRow("c1", "ana", sending)], [ANA_NEW]);
+  muted.members = [{ user_id: "ana", group_id: "g1", muted: true }];
+  muted.bodies = new Map([["m1", "Lake?"]]);
+  const left = new FakeStore([crewRow("c1", "ana", sending)], [ANA_NEW]);
+  left.members = [{ user_id: "ana", group_id: "other" }];
+  left.bodies = new Map([["m1", "Lake?"]]);
+  const off = new FakeStore(
+    [crewRow("c1", "ana", sending)],
+    [ANA_NEW],
+    [{ user_id: "ana", event_reminders: true, rsvp_nudges: true, chat_messages: false, balance_reminders: true }],
+  );
+  off.bodies = new Map([["m1", "Lake?"]]);
+  for (const store of [muted, left, off]) {
+    const sender = new FakeSender();
+    const summary = await sendPending(store, sender);
+    assertEquals(sender.sent, []);
+    assertEquals(summary.skipped, 1);
+  }
+});
+
+Deno.test("with no chat rows, the batch doesn't read the app version setting", async () => {
+  const store = new FakeStore([row("n1", "ana", "event_new")], [ANA_EASTERN]);
+  await sendPending(store, new FakeSender());
+  assertEquals(store.askedForVersion, 0);
+});
+
+// Nudges (nudges-1) ------------------------------------------------------------
+
+function nudgeRow(id: string, user: string, asks: string[], extra: Record<string, unknown> = {}): Notification {
+  return {
+    id,
+    user_id: user,
+    kind: "event_nudge",
+    event_id: "e1",
+    actor_id: "sam",
+    group_id: "g1",
+    data: { title: "Friendsgiving", actor_name: "Caleb", asks, automatic: false, ...extra },
+  };
+}
+
+Deno.test("Done when 8: a 1.5 phone gets an answer-only nudge as rsvp_nudge, and nothing else (nudges-1)", async () => {
+  const store = new FakeStore(
+    [nudgeRow("u1", "ana", ["answer"]), nudgeRow("u2", "ana", ["pay"], { note: "Groceries" })],
+    [ANA_NEW, ANA_OLD],
+  );
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => [m.token, m.data.kind, m.body]), [
+    ["token-ana-new", "event_nudge", "Caleb is checking who’s in. Are you going?"],
+    ["token-ana-old", "rsvp_nudge", "Caleb is checking who’s in. Are you going?"],
+    ["token-ana-new", "event_nudge", "Caleb sent a reminder about Groceries. Open Rounds to see your share."],
+  ]);
+  assertEquals(sender.sent[1].data, { kind: "rsvp_nudge", notification_id: "u1", event_id: "e1", group_id: "g1" });
+});
+
+Deno.test("Done when 5: a nudge from a group the person turned nudges down for sends nothing; a reminder still goes (nudges-1)", async () => {
+  const store = new FakeStore(
+    [
+      nudgeRow("u1", "ana", ["answer"]),
+      row("u2", "ana", "rsvp_nudge"),
+      row("u3", "ana", "reminder", { lead: "day" }),
+    ],
+    [ANA_NEW],
+  );
+  store.members = [{ user_id: "ana", group_id: "g1", nudges_off: true }];
+  const sender = new FakeSender();
+  const summary = await sendPending(store, sender);
+  assertEquals(sender.sent.map((m) => m.data.kind), ["reminder"]);
+  assertEquals(summary.skipped, 2);
+});
+
+Deno.test("a balance nudge is held back only when every group shared with the sender has nudges down (nudges-1)", async () => {
+  const balance = (id: string): Notification => ({
+    id, user_id: "ana", kind: "balance_nudge", event_id: null, actor_id: "ben", group_id: "g1",
+    data: { actor_name: "Ben", amount_cents: 1800 },
+  });
+  const store = new FakeStore([balance("b1")], [ANA_NEW]);
+  store.members = [
+    { user_id: "ana", group_id: "g1", nudges_off: true },
+    { user_id: "ana", group_id: "g2" },
+    { user_id: "ben", group_id: "g1" },
+    { user_id: "ben", group_id: "g2" },
+  ];
+  const sender = new FakeSender();
+  await sendPending(store, sender);
+  assertEquals(sender.sent.length, 1, "nudges are still on in g2, which Ana shares with Ben");
+
+  const held = new FakeStore([balance("b2")], [ANA_NEW]);
+  held.members = [
+    { user_id: "ana", group_id: "g1", nudges_off: true },
+    { user_id: "ana", group_id: "g2", nudges_off: true },
+    { user_id: "ben", group_id: "g1" },
+    { user_id: "ben", group_id: "g2" },
+  ];
+  const quiet = new FakeSender();
+  await sendPending(held, quiet);
+  assertEquals(quiet.sent.length, 0);
+});
+
+Deno.test("a nudge only about a payment follows balance reminders; the rest follow RSVP nudges (nudges-1)", async () => {
+  const off = (over: Partial<Prefs>): Prefs => ({
+    user_id: "ana", event_reminders: true, rsvp_nudges: true, chat_messages: true, balance_reminders: true, ...over,
+  });
+  const rows = [nudgeRow("p1", "ana", ["pay"]), nudgeRow("p2", "ana", ["pay", "bring"], { labels: ["Rolls"], open_count: 1 })];
+  const noBalance = new FakeSender();
+  await sendPending(new FakeStore(rows, [ANA_NEW], [off({ balance_reminders: false })]), noBalance);
+  assertEquals(noBalance.sent.map((m) => m.data.notification_id), ["p2"]);
+  const noRsvp = new FakeSender();
+  await sendPending(new FakeStore(rows, [ANA_NEW], [off({ rsvp_nudges: false })]), noRsvp);
+  assertEquals(noRsvp.sent.map((m) => m.data.notification_id), ["p1"]);
 });

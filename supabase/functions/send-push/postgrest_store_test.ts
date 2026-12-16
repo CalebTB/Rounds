@@ -44,10 +44,10 @@ Deno.test("a legacy JWT key is the bearer too; a new secret key goes as apikey a
   );
 });
 
-Deno.test("only active memberships are read", async () => {
+Deno.test("only active memberships are read, with muted and nudges_off (nudges-1)", async () => {
   const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [])]);
   await new PostgrestStore(URL_, JWT_KEY, fetcher).memberships(["u1"]);
-  assertEquals(calls[0].url, 'http://127.0.0.1:54321/rest/v1/memberships?select=user_id,group_id,muted&left_at=is.null&user_id=in.("u1")');
+  assertEquals(calls[0].url, 'http://127.0.0.1:54321/rest/v1/memberships?select=user_id,group_id,muted,nudges_off&left_at=is.null&user_id=in.("u1")');
 });
 
 Deno.test("the settings read includes the chat switch", async () => {
@@ -59,14 +59,36 @@ Deno.test("the settings read includes the chat switch", async () => {
   );
 });
 
-Deno.test("a chat message's words are read by id, text messages only", async () => {
+Deno.test("a chat message's words are asked of the SQL, for either chat and the cards (chat-2)", async () => {
   const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [{ id: "m1", body: "Hi" }])]);
-  const bodies = await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies(["m1", "m2"]);
+  const bodies = await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies(["m1", "m2", "m1"]);
   assertEquals([...bodies], [["m1", "Hi"]]);
+  assertEquals(calls[0].url, "http://127.0.0.1:54321/rest/v1/rpc/push_message_texts");
+  assertEquals(calls[0].init?.method, "POST");
+  assertEquals(JSON.parse(String(calls[0].init?.body)), { message_ids: ["m1", "m2"] });
+});
+
+Deno.test("phones are read with their app version (chat-2)", async () => {
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [])]);
+  await new PostgrestStore(URL_, JWT_KEY, fetcher).devices(["u1"]);
   assertEquals(
     calls[0].url,
-    'http://127.0.0.1:54321/rest/v1/event_messages?select=id,body&kind=eq.text&id=in.("m1","m2")',
+    'http://127.0.0.1:54321/rest/v1/device_tokens?select=token,user_id,platform,time_zone,app_version&user_id=in.("u1")',
   );
+});
+
+Deno.test("the first app version with crew pushes is read from app_config (chat-2)", async () => {
+  const { fetcher, calls } = scriptedFetch([
+    () => jsonResponse(200, [{ value: "1.6.0" }]),
+    () => jsonResponse(200, []),
+  ]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.crewPushesMinVersion(), "1.6.0");
+  assertEquals(
+    calls[0].url,
+    "http://127.0.0.1:54321/rest/v1/app_config?select=value&key=eq.crew_pushes_min_app_version",
+  );
+  assertEquals(await store.crewPushesMinVersion(), null, "not set");
 });
 
 Deno.test("no message ids asks nothing", async () => {
@@ -98,4 +120,18 @@ Deno.test("guest reach is asked of the SQL, and one-offs are left out of the eve
   await store.eventGroups(["e1"]);
   assertEquals(calls[1].url, 'http://127.0.0.1:54321/rest/v1/events?select=id,group_id&group_id=not.is.null&id=in.("e1")');
   assertEquals((await store.guestReach([])).length, 0);
+});
+
+Deno.test("the answers of a change's or a cancel's people are read from rsvps (notify-1)", async () => {
+  const answer = { event_id: "e1", user_id: "u1", response: "maybe" };
+  const { fetcher, calls } = scriptedFetch([() => jsonResponse(200, [answer])]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.answers(["e1", "e1"], ["u1", "u2"]), [answer]);
+  assertEquals(
+    calls[0].url,
+    'http://127.0.0.1:54321/rest/v1/rsvps?select=event_id,user_id,response&event_id=in.("e1")&user_id=in.("u1","u2")',
+  );
+  assertEquals(await store.answers([], ["u1"]), []);
+  assertEquals(await store.answers(["e1"], []), []);
+  assertEquals(calls.length, 1);
 });

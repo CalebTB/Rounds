@@ -65,17 +65,21 @@ List<String> decemberGaps({
     }
   }
 
-  // Every December board sits under its own sprint in INDEX.md.
+  // Every December board sits under its own sprint in INDEX.md. A feature
+  // built in pieces (Chat, from Dec 12, 2026) names its piece instead of a
+  // sprint, so its boards are never December's.
   final boards = [
     for (final s in index['screens'] as List)
-      (s['title'] as String, s['file'] as String, [s['sprint'] as int], true),
+      if (s['sprint'] is int)
+        (s['title'] as String, s['file'] as String, [s['sprint'] as int], true),
     for (final m in index['motion'] as List)
-      (
-        'Motion ${m['number']} · ${m['title']}',
-        m['file'] as String,
-        [for (final n in m['sprints'] as List) n as int],
-        false,
-      ),
+      if (m['sprints'] is List && (m['sprints'] as List).isNotEmpty)
+        (
+          'Motion ${m['number']} · ${m['title']}',
+          m['file'] as String,
+          [for (final n in m['sprints'] as List) n as int],
+          false,
+        ),
   ];
   final notes = buildNotes.toLowerCase();
   for (final (title, file, sprints, isScreen) in boards) {

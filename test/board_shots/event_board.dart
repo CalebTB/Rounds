@@ -13,10 +13,15 @@ import 'package:rounds/features/events/rsvp_response.dart';
 import '../features/bring/bring_screen_kit.dart' show HeldBringRepository;
 import '../features/event/event_test_kit.dart';
 import '../support/app_harness.dart';
+import '../support/fake_auto_nudges_repository.dart';
+import '../support/fake_online_status.dart';
+import '../support/fake_waiting_repository.dart';
 
 /// Friendsgiving as [me] sees it (Sam unless said), hosted by [host]
 /// (Jordan unless said), cancelled when [cancelled]. Its bring list is
 /// empty when [emptyBring]; its cranberry sauce claimed by [cranberryBy].
+/// With [costPerHeadCents], the host's estimate (money-1); without
+/// [groceries], no cost yet.
 class FriendsgivingBoard {
   FriendsgivingBoard({
     TestPerson? me,
@@ -24,6 +29,8 @@ class FriendsgivingBoard {
     bool cancelled = false,
     bool emptyBring = false,
     TestPerson? cranberryBy,
+    int? costPerHeadCents,
+    bool groceries = true,
   }) : world = EventWorld(me ?? sam) {
     final hostedBy = host ?? jordan;
     id = world.friendsgiving(
@@ -31,6 +38,7 @@ class FriendsgivingBoard {
       bringListOn: true,
       cancelled: cancelled,
       createdAt: noonInCentral.subtract(const Duration(days: 5)).toUtc(),
+      costPerHeadCents: costPerHeadCents,
     );
     world.answers(id, {
       jordan: RsvpResponse.going,
@@ -70,6 +78,7 @@ class FriendsgivingBoard {
         body: 'anyone doing green beans?',
         sentAt: morning.add(const Duration(minutes: 45)),
       );
+    if (!groceries) return;
     world.money.split(
       id: 'groceries',
       eventId: id,
@@ -93,6 +102,16 @@ class FriendsgivingBoard {
   late final String id;
   late final HeldBringRepository bring;
 
+  /// Who hasn't: nobody waiting until a test puts its lists (nudges-1).
+  late final waiting = FakeWaitingRepository(now: world.clock.now);
+
+  /// Automatic nudges: off on every event until a test puts some
+  /// (nudges-1).
+  final autoNudges = FakeAutoNudgesRepository();
+
+  /// Whether the phone is online: it is, until a test says not.
+  final online = FakeOnlineStatus();
+
   /// Pumps the app on its fakes, this bring list in place of the server's.
   Future<void> pump(WidgetTester tester) => pumpApp(
     tester,
@@ -105,6 +124,9 @@ class FriendsgivingBoard {
     chat: world.chat,
     money: world.money,
     limits: world.limits,
+    waiting: waiting,
+    autoNudges: autoNudges,
+    online: online,
     clock: world.clock,
     timeZone: zone,
     overrides: [bringRepositoryProvider.overrideWithValue(bring)],

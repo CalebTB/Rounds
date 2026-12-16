@@ -44,6 +44,23 @@ void main() {
       },
     );
 
+    test('with the app\'s version, passes it as the fourth argument, so '
+        'crew pushes reach this phone (Chat piece 2)', () async {
+      server.answer = (_) => (status: 204, body: null);
+      await devices.register(
+        token: 'fcm-token',
+        platform: PushPlatform.ios,
+        timeZone: 'America/Chicago',
+        appVersion: '1.6.0',
+      );
+      expect(server.seen.single.body, {
+        'device_token': 'fcm-token',
+        'device_platform': 'ios',
+        'device_time_zone': 'America/Chicago',
+        'device_app_version': '1.6.0',
+      });
+    });
+
     test("an iPhone's platform is ios", () async {
       server.answer = (_) => (status: 204, body: null);
       await devices.register(

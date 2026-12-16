@@ -19,7 +19,7 @@ ChatThreadCopy copyClearing(DateTime? clearsAt) => ChatThreadCopy.of(
     messages: [
       ChatMessage(
         id: 'm1',
-        eventId: 'e1',
+        room: ChatRoom.event('e1'),
         authorId: 'sam',
         kind: ChatMessageKind.text,
         body: 'See you there.',
@@ -65,13 +65,17 @@ void main() {
         ('jordan', 'future'): copyClearing(now.add(const Duration(hours: 1))),
       };
       for (final MapEntry(key: (person, event), value: copy) in kept.entries) {
-        await store.keep(personId: person, eventId: event, copy: copy);
+        await store.keep(
+          personId: person,
+          room: ChatRoom.event(event),
+          copy: copy,
+        );
       }
 
       await store.dropCleared(now);
 
       Future<ChatThreadCopy?> read(String person, String event) =>
-          store.read(personId: person, eventId: event);
+          store.read(personId: person, room: ChatRoom.event(event));
       expect(await read('sam', 'past'), isNull);
       expect(await read('sam', 'now'), isNull);
       expect(await read('jordan', 'undated'), isNull);
@@ -88,7 +92,7 @@ void main() {
     test('drops a copy that can\'t be read', () async {
       final key = SharedPreferencesChatThreadCopies.keyFor(
         personId: 'sam',
-        eventId: 'friendsgiving',
+        room: ChatRoom.event('friendsgiving'),
       );
       SharedPreferences.setMockInitialValues({key: '{"messages": 3}'});
       await store.dropCleared(now);

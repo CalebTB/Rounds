@@ -2,6 +2,66 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Notifications piece 1 (the plan's Decided list, Caleb's yes on Dec 16):
+
+- **The always list** (`supabase/functions/send-push/always.ts`) is the one place a push gets past a Rounds mute or switch: a mention, and a change or cancel of a plan the person said Going or Maybe to, read as the push is sent. A later always item is one entry there; `notify-2` and `notify-3` call `isAlways` before their switches and levels. Leaving the group or circle, a block, the phone's settings and the crew chat's app version still win.
+- **A one-off's mute counts as a group mute** for its host and a claimed guest. Maybe counts as going.
+- **The build's defaults A1 to A7 stand** (Caleb, Dec 16, 5:22 PM Central, "approved"): the Mute lines say "going" though Maybe counts too, and the mention limit counts from the sender's last mention of you in that chat, pushed or held.
+- **The mention limit lives in `notify_people`,** because only the database knows a chat's mute: `mention_breakthrough_minutes` in `app_config`.
+
+From Chat pieces 4, 5 and 6 (Caleb, Dec 14 to 16, and the decisions in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md`):
+
+- **Event chats stay about their event** (Caleb, Dec 15): an event's chat offers only Add to bring list and Split it, in the hold menu and the chips; Make an event and Start a date poll are the crew chat's, by holding a message, a chip, or its + (Caleb, Dec 16). An event's chat + offers Poll alone. The committed plans still say otherwise; this wins.
+- **A plan made in a chat is a `system` row** with `data {line, actor_id, actor_name, source_id, made_id}`, `line` one of `bring_added`, `cost_split`, `event_made`, `poll_started`, ids only (no title, label or amount), one per thing made. The crew chat's + writes it with no `source_id` (`mark_made_in_crew_chat`). Only the server writes these lines.
+- **Cards only for things you answer:** an `event_made` or `poll_started` line becomes a live card where the reader can see the event (`chat_card_events`, at most 50 ids a call); bring list items and costs stay grey lines. No new message kind, so an older phone shows the line.
+- **A called-off date poll's card reads "Cancelled. Nothing to vote on any more."** (Caleb, Dec 15).
+- **The host is Going on every scheduled event they make,** however it's made, repeats included (Caleb, Dec 15; trigger `events_host_going`). A test that inserts the host's own reply after `create_event` must upsert. A date poll's host has no answer until the day is picked.
+- **Reduce Motion** reads both the iPhone's flag and Android's (`ReduceMotion.isOn`, PR 105).
+- **The Events list doesn't update live** when a friend makes something; it shows on the next load (Caleb, Dec 15: fine for now).
+- **Error codes:** RD072 to RD077 (piece 4) and RD080 (piece 5); RD078, RD079 and RD081 to RD084 are free but were set aside. The next free code is **RD085**.
+
+From Nudges piece 1 (Caleb, Dec 14 and 15, and decisions A1 to C9 in `docs/sprints/nudges-1.md`):
+
+- **`nudge_all(event_id, asks)`** takes an optional list of `answer`, `pay`, `bring` (Caleb, Dec 14); its once a day counts per host and event whatever was asked. Chat piece 6's card calls it with `array['answer']`.
+- **Waiting on shows from the moment the event is made** (Caleb, Dec 15), while anyone is on a list, host only, never on a cancelled event.
+- **`nudges.via`** (`one`, `all`, `auto`) records how a nudge was sent; a pay nudge is kind `balance` with the event set.
+- **Nudges off** (`memberships.nudges_off`, private like `muted`) keeps the `nudges` row but sends no bell row and no push, for every nudge kind; the host's screen never shows who turned them down.
+- **A later push kind a 1.5 phone can't open** goes behind `crew_pushes_min_app_version`, as `event_nudge` does; a 1.5 phone gets an answer-only nudge as `rsvp_nudge`.
+- **Automatic nudges** run hourly and send at `auto_nudge_hour` (9) in the event's zone, at most `auto_nudge_max_count` (3) per kind per person; `send_auto_nudges(at)` takes a moment so a test, or staging's SQL editor, can run it at any time.
+- **Error codes:** none new; the next free is still RD071.
+
+From Money piece 1 (Caleb, Dec 14, and decisions A1 to C10 in `docs/sprints/money-1.md`):
+
+- **The estimate is written only by `create_event` and `update_event`** (a guard trigger refuses any other write). `update_event` reads null as keep, 0 as clear; `headcount_to_event` and the repeats take no estimate, and `eventFields()` never carries it.
+- **The split offer is closed for good** by `events.split_offer_closed_at`: Not this time, a split, or any cost on the event. It lasts `split_offer_days` (3) in `app_config`.
+- **Unpaid shares stay in Money until paid, whatever the event's age** (Caleb, Dec 14). Only the split offer card has a time limit.
+- **A past event's cost you still owe** opens the pay sheet and reads "Sam paid $48 · you owe $12" (Caleb, Dec 14).
+- **The offer card leaves as a join request does** (Motion 12 · Approve a request; Caleb, Dec 14): Not this time slides off and folds, a split folds.
+- **An event's day on another phone** is its own day where it is (`splitOfferDay`), not the phone's.
+- **For Chat:** piece 4 opens Split the cost with `AppRoutes.split(...)`; piece 5 opens the pay sheet with `showEventPaySheet(context, eventId:)`. Even shares come from `lib/features/money/even_split.dart`, which Add expense now reads too.
+- **Error codes:** none new; the next free is still RD071.
+
+From Chat piece 2 (Caleb, Dec 13 and 14, and decisions A1 to E15 in `docs/sprints/chat-2.md`):
+
+- **The crew chat has its own tables** (`group_messages` and the rest), never `event_messages`, and the chat code takes a `ChatRoom` (an event's or a group's), so a later piece adds to both rooms at once.
+- **A new card in an event chat is a grey line** (`kind system`, `data.line`), as the poll is, so 1.5 phones leave it out; the crew chat's cards have kinds of their own.
+- **Pushes a 1.5 phone can't open are gated by version:** `device_tokens.app_version`, and `crew_pushes_min_app_version` (1.6.0) in `app_config`. A later kind that 1.5 can't open goes behind the same check.
+- **Whoever makes an event from a headcount hosts it** (Caleb, Dec 13), not whoever asked.
+- **Closing a headcount or poll writes no grey line** (Caleb, Dec 13).
+- **A blocked person's mention is dropped without an error** (A7), in both chats.
+- **The crew chat's event card opens the event in the Crew tab**, not over the chat: the event page's links are tab routes (Dec 14).
+- **The Crew tab's circle tiles are New circle's height**, name over count, faces only on the circle's page (Caleb, Dec 14).
+- **Error codes:** piece 2 used RD065 to RD070; the next free is RD071.
+
+From Chat piece 1 (Caleb, Dec 12 and 13, and decisions A1 to E6 in `docs/sprints/chat-1.md`):
+
+- **Chat is one feature, shipped in pieces** (`chat-<k>`), each with its own plan, part notes, note and phone steps, and no `sprint-<n>` tag. Each piece ships its light and dark boards together (rule 8).
+- **Rounds draws its own hold menu** (rule 5): six Rounds reactions (painted, never emoji), Reply, Copy, Report or Delete. The message lifts where it sits.
+- **Reactions:** `message_reactions`, one per person per text message, written only by `react_to_message` and `take_back_reaction`; a push to the writer only, the first time, never when muted or across a block, and no bell row.
+- **Replies and mentions** ride on `send_message` (`reply_to_id`, `mentions`), whose 1.5 call still works. `data.reply_to` keeps a quote's place after its original goes.
+- **A message kind the phone doesn't know** reads "Update Rounds to see this". Version 1.5 phones throw on an unknown kind in `event_messages`, so a later piece never adds one there; it uses a grey line (which 1.5 leaves out) or a table of its own.
+- **Testing** (Caleb, Dec 13): full suites on GitHub; locally only the tests for what changed, analyze, the checks and goldens.
+
 From Sprint 17.6 (Caleb, Dec 10):
 
 - **The website's pages:** the privacy policy has its own page, `roundsapp.net/privacy`; the minimum age is 18; no analytics and no Google Fonts, so no cookie banner; no governing law or mailing address in the terms.

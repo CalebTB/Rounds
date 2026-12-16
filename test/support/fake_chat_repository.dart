@@ -32,6 +32,14 @@ import 'fake_clock.dart';
 /// [markReadHold] and [messagesHold] hold just [markRead] or just
 /// [messages], so a test can land them in either order.
 ///
+/// Reactions (chat piece 1): seed with [addReaction]; [messages] gives
+/// each page its reactions in one read ([reactionReads] counts them), and
+/// [react] and [takeBack] record in [reacts] and are heard on
+/// [reactionChanges], as are [announceReaction]'s. A give or swap is heard
+/// by its event's listeners only, a take-back by every listener, as
+/// Realtime's unfiltered deletes are. [hidden] are messages [message]
+/// won't give by id, as a blocked sender's.
+///
 /// With [reachable] set, the server answers only while it says so: every
 /// call fails as a dropped connection does (`ChatFailure(offline)`), and
 /// [changes] hears nothing, as on a phone with no connection. Unset, the
@@ -65,6 +73,12 @@ class FakeChatRepository implements ChatRepository {
   /// A summary to give for an event, in place of the one worked out.
   final summaries = <String, ChatSummary>{};
 
+  /// Each message's reactions, by its id, each person's oldest first.
+  final _reactions = <String, ChatReactions>{};
+
+  /// Messages [message] won't give: a blocked sender's.
+  final hidden = <String>{};
+
   ChatFailure? messagesFailure;
   ChatFailure? reportedFailure;
   ChatFailure? sendFailure;
@@ -73,6 +87,12 @@ class FakeChatRepository implements ChatRepository {
   ChatFailure? muteFailure;
   ChatFailure? readFailure;
   ChatFailure? summaryFailure;
+  ChatFailure? messageFailure;
+  ChatFailure? reactFailure;
+  ChatFailure? whoReactedFailure;
+
+  /// While set, [react] and [takeBack] wait on it, after recording.
+  Completer<void>? reactHold;
   Completer<void>? hold;
   Completer<void>? markReadHold;
   Completer<void>? messagesHold;
@@ -87,8 +107,31 @@ class FakeChatRepository implements ChatRepository {
 
   bool get _reachable => reachable?.call() ?? true;
 
-  final sends = <({String eventId, String clientId, String body})>[];
+  final sends =
+      <
+        ({
+          String eventId,
+          String clientId,
+          String body,
+          String? replyToId,
+          List<String> mentions,
+        })
+      >[];
+
+  /// Each [react] and [takeBack], in order: the message, and the reaction
+  /// given (null for a take-back).
+  final reacts = <({String messageId, ChatReaction? reaction})>[];
+
+  /// Each message read by its id with [message].
+  final messageLookups = <String>[];
+
+  /// How many times a page's reactions were read: once a page.
+  int reactionReads = 0;
   final deletes = <String>[];
+
+  /// The ids of messages deleted with [delete]: a reply to one is refused
+  /// as the server does (RD062).
+  final deleted = <String>{};
   final reports = <String>[];
   final mutes = <({String eventId, bool muted})>[];
   final reads = <String>[];
@@ -99,6 +142,10 @@ class FakeChatRepository implements ChatRepository {
   final listening = <String>[];
 
   final _announced = StreamController<String?>.broadcast();
+  final _reactionsAnnounced =
+      StreamController<
+        ({String? eventId, ChatReactionChange change})
+      >.broadcast();
   var _made = 0;
 
   /// The event's messages as stored now, oldest first.
@@ -114,17 +161,31 @@ class FakeChatRepository implements ChatRepository {
     DateTime? sentAt,
     String? id,
     String? clientId,
+    String? replyToId,
+    List<String> mentions = const [],
   }) => _put(
     ChatMessage(
       id: id ?? _nextId(),
-      eventId: eventId,
+      room: roomOf(eventId),
       authorId: authorId,
       kind: ChatMessageKind.text,
       body: body,
       clientId: clientId ?? 'client-${_made + 1}',
       sentAt: (sentAt ?? _now()).toUtc(),
+      replyToId: replyToId,
+      quotedId: replyToId,
+      mentions: mentions,
     ),
   );
+
+  /// The message with [id] as stored, in any chat, or null: what a fake
+  /// server function reads a message by (Chat piece 4's
+  /// `FakeChatPlanRepository`).
+  ChatMessage? messageWith(String id) => _find(id);
+
+  /// Puts [message] in its event's chat as it is: one of a kind this build
+  /// doesn't know, say. Returns it.
+  ChatMessage addMessage(ChatMessage message) => _put(message);
 
   /// Puts a grey line in the event's chat, as the server writes one for a
   /// plan change. Returns it.
@@ -136,7 +197,7 @@ class FakeChatRepository implements ChatRepository {
   }) => _put(
     ChatMessage(
       id: id ?? _nextId(),
-      eventId: eventId,
+      room: roomOf(eventId),
       kind: ChatMessageKind.system,
       body: '',
       clientId: 'line-${_made + 1}',
@@ -158,6 +219,36 @@ class FakeChatRepository implements ChatRepository {
   /// Fires [changes] for every listener, as Realtime does for a delete.
   void announceDelete() => _announced.add(null);
 
+  /// Stores [personId]'s [reaction] on the message (null takes it back),
+  /// heard by nobody. A swap keeps its place.
+  void addReaction(String messageId, String personId, ChatReaction? reaction) {
+    final now = (_reactions[messageId] ?? ChatReactions.none).withReaction(
+      personId,
+      reaction,
+    );
+    if (now.isEmpty) {
+      _reactions.remove(messageId);
+    } else {
+      _reactions[messageId] = now;
+    }
+  }
+
+  /// The message's reactions as stored now.
+  ChatReactions reactionsOn(String messageId) =>
+      _reactions[messageId] ?? ChatReactions.none;
+
+  /// Stores [change] and fires [reactionChanges] with it: a give or swap
+  /// for the message's event's listeners, a take-back for every listener.
+  void announceReaction(ChatReactionChange change) {
+    addReaction(change.messageId, change.userId, change.reaction);
+    _reactionsAnnounced.add((
+      eventId: change.reaction == null
+          ? null
+          : _find(change.messageId)?.room.storageKey,
+      change: change,
+    ));
+  }
+
   /// Each page asked for, in order: the message it reads before (null for
   /// the newest), and how many.
   final pages = <({ChatMessage? before, int limit})>[];
@@ -166,10 +257,11 @@ class FakeChatRepository implements ChatRepository {
   /// the server's keyset reads them.
   @override
   Future<List<ChatMessage>> messages(
-    String eventId, {
+    ChatRoom room, {
     ChatMessage? before,
     int limit = chatPageSize,
   }) async {
+    final eventId = room.storageKey;
     messageReads++;
     pages.add((before: before, limit: limit));
     await messagesHold?.future;
@@ -178,9 +270,64 @@ class FakeChatRepository implements ChatRepository {
       for (final message in messagesIn(eventId))
         if (before == null || compareChatOrder(message, before) < 0) message,
     ];
-    return List.unmodifiable(
-      all.length > limit ? all.sublist(all.length - limit) : all,
+    final page = all.length > limit ? all.sublist(all.length - limit) : all;
+    if (page.isNotEmpty) reactionReads++;
+    return List.unmodifiable([
+      for (final message in page)
+        message.withReactions(reactionsOn(message.id)),
+    ]);
+  }
+
+  @override
+  Future<ChatMessage?> message(ChatRoom room, String messageId) async {
+    messageLookups.add(messageId);
+    await _check(messageFailure);
+    if (hidden.contains(messageId)) return null;
+    return _find(messageId);
+  }
+
+  @override
+  Future<void> react(ChatRoom room, String messageId, ChatReaction reaction) =>
+      _setReaction(messageId, reaction);
+
+  @override
+  Future<void> takeBack(ChatRoom room, String messageId) =>
+      _setReaction(messageId, null);
+
+  Future<void> _setReaction(String messageId, ChatReaction? reaction) async {
+    reacts.add((messageId: messageId, reaction: reaction));
+    await reactHold?.future;
+    await _check(reactFailure);
+    final message = _find(messageId);
+    if (message == null) {
+      if (reaction == null) return;
+      throw const ChatFailure(ChatFailureKind.notFound);
+    }
+    if (message.kind != ChatMessageKind.text) {
+      throw const ChatFailure(ChatFailureKind.refused);
+    }
+    if (reactionsOn(messageId).of(callerId) == reaction) return;
+    announceReaction(
+      ChatReactionChange(
+        messageId: messageId,
+        userId: callerId,
+        reaction: reaction,
+      ),
     );
+  }
+
+  @override
+  Future<List<ChatReactionBy>> whoReacted(
+    ChatRoom room,
+    String messageId,
+  ) async {
+    await _check(whoReactedFailure);
+    return [
+      for (final MapEntry(:key, :value) in reactionsOn(
+        messageId,
+      ).byPerson.entries)
+        (userId: key, reaction: value),
+    ];
   }
 
   @override
@@ -194,16 +341,35 @@ class FakeChatRepository implements ChatRepository {
 
   @override
   Future<ChatMessage> send({
-    required String eventId,
+    required ChatRoom room,
     required String clientId,
     required String body,
+    String? replyToId,
+    List<String> mentions = const [],
   }) async {
-    sends.add((eventId: eventId, clientId: clientId, body: body));
+    final eventId = room.storageKey;
+    sends.add((
+      eventId: eventId,
+      clientId: clientId,
+      body: body,
+      replyToId: replyToId,
+      mentions: mentions,
+    ));
     await _check(sendFailure);
+    // As the server does, a reply to a deleted message is refused (RD062),
+    // unless it is a repeat of one already taken.
+    final repeat = _messages.values.any(
+      (messages) => messages.any(
+        (sent) => sent.authorId == callerId && sent.clientId == clientId,
+      ),
+    );
+    if (!repeat && replyToId != null && deleted.contains(replyToId)) {
+      throw const ChatFailure(ChatFailureKind.replyGone);
+    }
     for (final messages in _messages.values) {
       for (final sent in messages) {
         if (sent.authorId != callerId || sent.clientId != clientId) continue;
-        if (sent.eventId != eventId) {
+        if (sent.room != room) {
           throw const ChatFailure(ChatFailureKind.refused);
         }
         return sent;
@@ -214,13 +380,15 @@ class FakeChatRepository implements ChatRepository {
       authorId: callerId,
       body: body.trim(),
       clientId: clientId,
+      replyToId: replyToId,
+      mentions: mentions,
     );
     announce(eventId);
     return message;
   }
 
   @override
-  Future<void> delete(String messageId) async {
+  Future<void> delete(ChatRoom room, String messageId) async {
     deletes.add(messageId);
     await _check(deleteFailure);
     final message = _find(messageId);
@@ -228,12 +396,13 @@ class FakeChatRepository implements ChatRepository {
     if (message.isSystem || message.authorId != callerId) {
       throw const ChatFailure(ChatFailureKind.notYours);
     }
-    _messages[message.eventId]!.remove(message);
+    _messages[message.room.storageKey]!.remove(message);
+    deleted.add(messageId);
     announceDelete();
   }
 
   @override
-  Future<void> report(String messageId) async {
+  Future<void> report(ChatRoom room, String messageId) async {
     reports.add(messageId);
     await _check(reportFailure);
     final message = _find(messageId);
@@ -245,7 +414,8 @@ class FakeChatRepository implements ChatRepository {
   }
 
   @override
-  Future<bool> setMuted(String eventId, {required bool muted}) async {
+  Future<bool> setMuted(ChatRoom room, {required bool muted}) async {
+    final eventId = room.storageKey;
     mutes.add((eventId: eventId, muted: muted));
     await _check(muteFailure);
     if (muted) {
@@ -257,7 +427,8 @@ class FakeChatRepository implements ChatRepository {
   }
 
   @override
-  Future<DateTime?> markRead(String eventId) async {
+  Future<DateTime?> markRead(ChatRoom room) async {
+    final eventId = room.storageKey;
     reads.add(eventId);
     await markReadHold?.future;
     await _check(readFailure);
@@ -267,7 +438,8 @@ class FakeChatRepository implements ChatRepository {
   }
 
   @override
-  Future<ChatSummary> summary(String eventId) async {
+  Future<ChatSummary> summary(ChatRoom room) async {
+    final eventId = room.storageKey;
     summaryReads++;
     await _check(summaryFailure);
     final given = summaries[eventId];
@@ -293,7 +465,8 @@ class FakeChatRepository implements ChatRepository {
   }
 
   @override
-  Stream<void> changes(String eventId) {
+  Stream<void> changes(ChatRoom room) {
+    final eventId = room.storageKey;
     StreamSubscription<String?>? heard;
     late final StreamController<void> out;
     out = StreamController<void>(
@@ -316,11 +489,21 @@ class FakeChatRepository implements ChatRepository {
     return out.stream;
   }
 
+  @override
+  Stream<ChatReactionChange> reactionChanges(ChatRoom room) =>
+      _reactionsAnnounced.stream
+          .where(
+            (heard) =>
+                _reachable &&
+                (heard.eventId == null || heard.eventId == room.storageKey),
+          )
+          .map((heard) => heard.change);
+
   /// Keeps each chat oldest first, a message sent at the same moment as
   /// another after it.
   ChatMessage _put(ChatMessage message) {
     _made++;
-    final messages = _messages[message.eventId] ??= [];
+    final messages = _messages[message.room.storageKey] ??= [];
     final at = messages.indexWhere(
       (kept) => kept.sentAt.isAfter(message.sentAt),
     );
@@ -329,6 +512,15 @@ class FakeChatRepository implements ChatRepository {
   }
 
   String _nextId() => 'message-${_made + 1}';
+
+  /// The chat a key names: the fake keeps each chat, and records each
+  /// call, by its room's `ChatRoom.storageKey`, which for an event's chat
+  /// is the event's id, so a test names an event's chat by its id alone.
+  static ChatRoom roomOf(String key) => key.startsWith(_groupKey)
+      ? ChatRoom.group(key.substring(_groupKey.length))
+      : ChatRoom.event(key);
+
+  static final _groupKey = const ChatRoom.group('').storageKey;
 
   ChatMessage? _find(String id) {
     for (final messages in _messages.values) {

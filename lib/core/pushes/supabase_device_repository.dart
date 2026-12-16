@@ -5,7 +5,8 @@ import 'device_repository.dart';
 import 'push_messages.dart';
 
 /// This phone's push token on the server, through the server functions
-/// `register_device` and `forget_device` (the `create_pushes` migration).
+/// `register_device` and `forget_device` (the `create_pushes` migration;
+/// `register_device` takes the app's version from the `crew_chat` one).
 /// The phone has no grant on `device_tokens` itself.
 ///
 /// Errors come back as a [DeviceFailure], read by SQLSTATE alone.
@@ -22,10 +23,12 @@ class SupabaseDeviceRepository implements DeviceRepository {
     required String token,
     required PushPlatform platform,
     required String timeZone,
+    String? appVersion,
   }) => _call(_register, {
     'device_token': token,
     'device_platform': platform.serverName,
     'device_time_zone': timeZone,
+    'device_app_version': ?appVersion,
   });
 
   @override

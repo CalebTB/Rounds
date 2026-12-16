@@ -53,6 +53,9 @@ String eventSaveProblemWords(
   EventsProblem.polling ||
   EventsProblem.pollClosed ||
   EventsProblem.dayPassed ||
+  EventsProblem.alreadyAnEvent ||
+  EventsProblem.headcountClosed ||
+  EventsProblem.nobodyIn ||
   EventsProblem.unreachable =>
     isNew ? strings.eventFormSendFailed : strings.eventFormSaveFailed,
 };

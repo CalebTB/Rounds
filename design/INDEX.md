@@ -418,6 +418,113 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 | Who’s it for, with circles | `design/screens/light/V2CircleWho.dc.html` |  |
 | New event, for a circle | `design/screens/light/V2CircleCreate.dc.html` |  |
 
+## Chat piece 1 · Reactions and replies
+
+Chat ships as one feature in pieces, not numbered sprints (Caleb, Dec 12). Each piece ships with its light and dark boards together.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a friend’s message | `design/screens/light/V2ChatHold.dc.html` | Dark: `design/screens/dark/DarkV2ChatHold.dc.html` |
+| Hold your own message | `design/screens/light/V2ChatHoldOwn.dc.html` | Dark: `design/screens/dark/DarkV2ChatHoldOwn.dc.html` |
+| Reactions on messages | `design/screens/light/V2ChatReactions.dc.html` | Dark: `design/screens/dark/DarkV2ChatReactions.dc.html` |
+| Who reacted | `design/screens/light/V2ChatWhoReacted.dc.html` | Dark: `design/screens/dark/DarkV2ChatWhoReacted.dc.html` |
+| Replying to a message | `design/screens/light/V2ChatReplying.dc.html` | Dark: `design/screens/dark/DarkV2ChatReplying.dc.html` |
+| Replies in the chat | `design/screens/light/V2ChatReply.dc.html` | Dark: `design/screens/dark/DarkV2ChatReply.dc.html` |
+| Reply to a message that’s gone | `design/screens/light/V2ChatReplyGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatReplyGone.dc.html` |
+| Mention someone | `design/screens/light/V2ChatMention.dc.html` | Dark: `design/screens/dark/DarkV2ChatMention.dc.html` |
+| New messages below | `design/screens/light/V2ChatNewBelow.dc.html` | Dark: `design/screens/dark/DarkV2ChatNewBelow.dc.html` |
+| Rounds reactions | `design/screens/light/V2ReactionPack.dc.html` | The six reactions’ art, not a screen. The same in light and dark. Sizes: 30 in the hold row, 24 in Who reacted, 16 on badges. |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 38 · Hold a message (chat) | `design/motion/MotionChatHold.dc.html` | Approved Dec 12. The message lifts, the chat dims, the reaction row pops out and the menu rises under it. |
+| Motion 39 · React (chat) | `design/motion/MotionChatReact.dc.html` | Approved Dec 12. A reaction pops onto the bubble, yours turns lavender, and the count rolls. Double tap is thumbs up. |
+| Motion 40 · Swipe to reply (chat) | `design/motion/MotionChatSwipe.dc.html` | Approved Dec 12. The message follows your finger, the reply arrow pops in past the line, and the reply bar grows over the box. |
+| Motion 41 · Jump to the original (chat) | `design/motion/MotionChatJump.dc.html` | Approved Dec 12. The chat glides to the original, which glows lavender, then a pill takes you back. |
+
+## Chat piece 2 · Crew chat, headcount and polls
+
+Pieces 2 and 3 of the deep dive, with chat polls, planned and built together (Caleb, Dec 13).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Crew tab with the crew chat | `design/screens/light/V2CrewChatCard.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatCard.dc.html` |
+| Crew chat | `design/screens/light/V2CrewChat.dc.html` | Dark: `design/screens/dark/DarkV2CrewChat.dc.html` |
+| Crew chat, nothing yet | `design/screens/light/V2CrewChatEmpty.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatEmpty.dc.html` |
+| Notifications, crew chat | `design/screens/light/V2CrewChatBell.dc.html` | Dark: `design/screens/dark/DarkV2CrewChatBell.dc.html` |
+| Ask who’s free | `design/screens/light/V2HeadcountAsk.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountAsk.dc.html` |
+| Headcount in the crew chat | `design/screens/light/V2HeadcountCard.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountCard.dc.html` |
+| Headcount, ready to make an event | `design/screens/light/V2HeadcountHost.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountHost.dc.html` |
+| New event from a headcount | `design/screens/light/V2CreateFromHeadcount.dc.html` | Dark: `design/screens/dark/DarkV2CreateFromHeadcount.dc.html` |
+| Headcount became an event | `design/screens/light/V2HeadcountDone.dc.html` | Dark: `design/screens/dark/DarkV2HeadcountDone.dc.html` |
+| Add to the chat | `design/screens/light/V2ChatAddMenu.dc.html` | Dark: `design/screens/dark/DarkV2ChatAddMenu.dc.html` |
+| New poll | `design/screens/light/V2PollAsk.dc.html` | Dark: `design/screens/dark/DarkV2PollAsk.dc.html` |
+| Poll in the chat | `design/screens/light/V2PollCard.dc.html` | Dark: `design/screens/dark/DarkV2PollCard.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 42 · The headcount fills (chat) | `design/motion/MotionHeadcountFill.dc.html` | Approved Dec 12. Asking: the card unfolds out of the message box. Answering live: the bar grows, a face drops into its row and the count rolls. Polls use it too. |
+| Motion 43 · Headcount becomes the event (chat) | `design/motion/MotionHeadcountEvent.dc.html` | Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22. |
+
+## Chat piece 4 · Messages that do things
+
+Hold a message and turn it into part of the plan: a bring list item, a cost split, an event or a date poll, from the usual form filled in from the message. What was made lands as a grey line under it. Drawn and approved with their dark twins on Dec 14 (Caleb).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Hold a message, with plan actions | `design/screens/light/V2ChatHoldPlan.dc.html` | Dark: `design/screens/dark/DarkV2ChatHoldPlan.dc.html` |
+| Add to bring list, filled from a message | `design/screens/light/V2BringFromChat.dc.html` | Dark: `design/screens/dark/DarkV2BringFromChat.dc.html` |
+| Split the cost, filled from a message | `design/screens/light/V2ExpenseFromChat.dc.html` | Dark: `design/screens/dark/DarkV2ExpenseFromChat.dc.html` |
+| New event, filled from a message | `design/screens/light/V2CreateFromChat.dc.html` | Dark: `design/screens/dark/DarkV2CreateFromChat.dc.html` |
+| Find a date, filled from a message | `design/screens/light/V2PollFromChat.dc.html` | Dark: `design/screens/dark/DarkV2PollFromChat.dc.html` |
+| What was made, as grey lines | `design/screens/light/V2ChatMadeLines.dc.html` | Dark: `design/screens/dark/DarkV2ChatMadeLines.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 45 · A plan lands in the chat (chat) | `design/motion/MotionChatPlanLands.dc.html` | Approved Dec 14. The form slides away, the grey line unfolds under the message it came from, and the message glows once (Motion 41’s glow). A grey line only, no card (Caleb, Dec 14). |
+
+## Chat piece 5 · Live cards
+
+An event or a date poll made in the chat shows as a live card where its grey line was. Cards only for things to answer: bring list items and costs stay grey lines (Caleb, Dec 14). No new motion: it reuses Motions 5, 14, 21, 42 and 45.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| RSVP card | `design/screens/light/V2ChatCardRsvp.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardRsvp.dc.html` |
+| Date poll card | `design/screens/light/V2ChatCardPoll.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardPoll.dc.html` |
+| A card whose plan is gone | `design/screens/light/V2ChatCardGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardGone.dc.html` |
+| A card on an older version | `design/screens/light/V2ChatCardOld.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardOld.dc.html` |
+
+## Chat piece 6 · Suggestions
+
+The last piece of the Chat feature. Pieces 4 to 6 are built side by side (Caleb, Dec 14).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| A suggestion under your message | `design/screens/light/V2ChatSuggest.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggest.dc.html` |
+| More than one suggestion | `design/screens/light/V2ChatSuggestMore.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggestMore.dc.html` |
+| A card with people waiting | `design/screens/light/V2ChatCardWaiting.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardWaiting.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 44 · A suggestion appears (chat) | `design/motion/MotionChatSuggest.dc.html` | Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10). |
+
+## What’s new piece 1 · The preview
+
+After every store update, Rounds shows a short deck of drawn cards once, over a blurred Home. A window floating over the app, not a sheet (Caleb, Dec 16), with the windows before and after peeking in. Every window is as tall as the release’s tallest card. The window is a design-system component: `design/system/components/Window/README.md`. The three options on the canvas’s “Window options” page are a record of the choice and are not copied.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| The deck, first card | `design/screens/light/V2WhatsNew.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNew.dc.html` |
+| A card, with both neighbours peeking | `design/screens/light/V2WhatsNewCard.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewCard.dc.html` |
+| Also new, the last card, with Done | `design/screens/light/V2WhatsNewAlso.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewAlso.dc.html` |
+| A release with one card (no peeks, no dots) | `design/screens/light/V2WhatsNewOne.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewOne.dc.html` |
+| Largest text size (no peeks, the window fills, the card scrolls) | `design/screens/light/V2WhatsNewLarge.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewLarge.dc.html` |
+| Settings, the What’s new row | `design/screens/light/V2SettingsWhatsNew.dc.html` | Dark: `design/screens/dark/DarkV2SettingsWhatsNew.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 46 · What’s new, card to card | `design/motion/MotionWhatsNew.dc.html` | Approved Dec 16. A beat after Home’s arrival (Motion 25), Home blurs and frosts over, the heading fades in and the deck rises. Next slides the deck one window as the next grows from 94%; closing drops it and clears the blur. Reduce Motion fades only. |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

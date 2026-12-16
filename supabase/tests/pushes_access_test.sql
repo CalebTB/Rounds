@@ -139,8 +139,8 @@ select column_privs_are('public', 'profiles', 'inbox_seen_at', 'anon', array[]::
 
 -- Functions ----------------------------------------------------------------------------
 
-select function_privs_are('public', 'register_device', array['text', 'text', 'text'],
-  'authenticated', array['EXECUTE'], 'signed in: can run register_device');
+select function_privs_are('public', 'register_device', array['text', 'text', 'text', 'text'],
+  'authenticated', array['EXECUTE'], 'signed in: can run register_device (chat-2: with the app version)');
 select function_privs_are('public', 'forget_device', array['text'],
   'authenticated', array['EXECUTE'], 'signed in: can run forget_device');
 select function_privs_are('public', 'inbox_seen_at', array[]::text[],

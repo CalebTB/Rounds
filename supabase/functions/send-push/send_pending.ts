@@ -7,16 +7,37 @@
 // birthday: every group shared with the birthday person), has the push
 // switched off, has no phone, or the row can't be written.
 //
+// One rule decides every push (notify-1), in this order:
+//   1. Does the person still reach the row: still in its group, or still
+//      reaching the one-off, and still in the plan's circle? If not, nothing.
+//   2. Is it on the always list (always.ts): a mention, or a change or
+//      cancel of a plan they said Going or Maybe to? Then it is sent.
+//   3. Otherwise it is sent only when the group or one-off isn't muted,
+//      nudges aren't turned down for it, and the Settings switch for its
+//      kind is on.
+// The app version gate (versions.ts) applies after, whatever the rule said.
+//
 // A chat_message row is one bell row per chat, and sends one push per
 // message in its data.sending (chat.ts): none for a muted chat, whose row
-// has nothing to send, and none for a message deleted since.
+// has nothing to send, and none for a message deleted since. A
+// chat_reaction or chat_mention row (chat-1) pushes once, with its
+// message's words, and not at all when the message has gone. A crew_message
+// row (chat-2) is a chat_message row for a group's crew chat.
+//
+// A crew chat's push, a headcount's and a poll's (chat-2), and an
+// event_nudge (nudges-1), go only to the phones on an app version that opens
+// them (versions.ts); an older phone gets an event_nudge that asks only for
+// an answer as rsvp_nudge. A nudge from a group the person turned nudges
+// down for sends nothing (membership.ts).
 
-import { chatPushes, sendingIds } from "./chat.ts";
-import { inEventCircle, mutedFor, stillMember } from "./membership.ts";
+import { isAlways, needsAnswer } from "./always.ts";
+import { aboutMessageId, chatPushes, isAboutOneMessage, isChatRow, messagePushes, sendingIds } from "./chat.ts";
+import { inEventCircle, mutedFor, nudgesOffFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
 import type { PushStore } from "./store.ts";
 import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
+import { legacyKind, olderPhones, phonesFor } from "./versions.ts";
 import { wordsFor } from "./words.ts";
 
 export type Summary = {
@@ -49,13 +70,24 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   if (rows.length === 0) return;
   const people = unique(rows.map((row) => row.user_id));
   // A birthday's mute is read across the groups shared with the birthday
-  // person, so their memberships are read too.
+  // person, so their memberships are read too; and a balance nudge's
+  // nudges_off across the groups shared with the sender (nudges-1).
   const birthdayPeople = unique(
-    rows.flatMap((row) => (row.kind === "birthday" && row.actor_id ? [row.actor_id] : [])),
+    rows.flatMap((row) =>
+      (row.kind === "birthday" || row.kind === "balance_nudge") && row.actor_id ? [row.actor_id] : []
+    ),
   );
   const events = unique(rows.flatMap((row) => (row.event_id === null ? [] : [row.event_id])));
-  const messages = unique(rows.flatMap((row) => (row.kind === "chat_message" ? sendingIds(row) : [])));
-  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach] = await Promise.all([
+  const messages = unique(rows.flatMap((row) => {
+    if (isChatRow(row)) return sendingIds(row);
+    const id = aboutMessageId(row);
+    return id === null ? [] : [id];
+  }));
+  // The answers are read as the batch is sent, and only when it has a change
+  // or a cancel in it (notify-1).
+  const answerEvents = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.event_id as string] : [])));
+  const answerPeople = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.user_id] : [])));
+  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach, minVersion, answers] = await Promise.all([
     store.devices(people),
     store.prefs(people),
     store.eventGroups(events),
@@ -63,6 +95,8 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     store.memberships(unique([...people, ...birthdayPeople])),
     store.messageBodies(messages),
     store.guestReach(events),
+    rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
+    answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
   ]);
   const circleMembers = await store.circleMembers(unique([...eventCircles.values()]));
   const phones = byUser(devices);
@@ -70,27 +104,47 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   const dead = new Set<string>();
 
   for (const row of rows) {
-    if (
-      !stillMember(row, eventGroups, memberships, reach) ||
-      !inEventCircle(row, eventCircles, circleMembers, reach) ||
+    const reaches = stillMember(row, eventGroups, memberships, reach) &&
+      inEventCircle(row, eventCircles, circleMembers, reach);
+    const heldBack = !isAlways(row, answers) && (
       mutedFor(row, eventGroups, memberships, reach) ||
-      !allowsPush(row.kind, settings.get(row.user_id))
-    ) {
+      nudgesOffFor(row, eventGroups, memberships) ||
+      !allowsPush(row.kind, settings.get(row.user_id), row)
+    );
+    if (!reaches || heldBack) {
       summary.skipped++;
       continue;
     }
-    const pushes = row.kind === "chat_message" ? chatPushes(row, bodies) : [row];
+    const pushes = isChatRow(row)
+      ? chatPushes(row, bodies)
+      : isAboutOneMessage(row)
+      ? messagePushes(row, bodies)
+      : [row];
     if (pushes.length === 0) {
       summary.skipped++;
       continue;
     }
     for (const push of pushes) {
-      await sendToPhones(push, phones.get(row.user_id) ?? [], dead, store, sender, summary);
+      const mine = phones.get(row.user_id) ?? [];
+      await sendToPhones(push, phonesFor(push, mine, minVersion), dead, store, sender, summary);
+      const asKind = legacyKind(push);
+      if (asKind !== null) {
+        await sendToPhones(push, olderPhones(push, mine, minVersion), dead, store, sender, summary, asKind);
+      }
     }
   }
 }
 
-/** One push to each of a person's phones, in that phone's zone. */
+/** Whether a row's pushes may need a newer app (versions.ts): the chat kinds and event_nudge. */
+function mayNeedNewApp(row: Notification): boolean {
+  return isChatRow(row) || isAboutOneMessage(row) || row.kind === "event_nudge";
+}
+
+/**
+ * One push to each of a person's phones, in that phone's zone. [asKind],
+ * when given, is the kind the push's data names in place of the row's: an
+ * older phone's (versions.ts).
+ */
 async function sendToPhones(
   row: Notification,
   phones: Device[],
@@ -98,6 +152,7 @@ async function sendToPhones(
   store: PushStore,
   sender: PushSender,
   summary: Summary,
+  asKind?: string,
 ) {
   for (const phone of phones) {
     if (dead.has(phone.token)) continue;
@@ -106,7 +161,7 @@ async function sendToPhones(
       summary.skipped++;
       return;
     }
-    const data = pushData(row);
+    const data = { ...pushData(row), ...(asKind === undefined ? {} : { kind: asKind }) };
     const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
     summary[result]++;
     if (result === "gone") {
@@ -120,7 +175,8 @@ async function sendToPhones(
  * The push's data, what the app's PushTarget opens: the kind, the row and
  * its event; a new cost's expense_id, and a balance nudge's actor_id, so
  * the tap opens the cost, or Settle up with whoever nudged (Sprint 10);
- * and the row's group_id, so it opens in that group (Sprint 16).
+ * and the row's group_id, so it opens in that group (Sprint 16); a
+ * reaction's or mention's message_id, so it opens at that message (chat-1).
  */
 function pushData(row: Notification): PushMessage["data"] {
   const data: PushMessage["data"] = { kind: row.kind, notification_id: row.id };
@@ -129,6 +185,8 @@ function pushData(row: Notification): PushMessage["data"] {
   const expense = row.data.expense_id;
   if (row.kind === "expense_new" && typeof expense === "string") data.expense_id = expense;
   if (row.kind === "balance_nudge" && row.actor_id) data.actor_id = row.actor_id;
+  const message = aboutMessageId(row);
+  if (message !== null) data.message_id = message;
   return data;
 }
 

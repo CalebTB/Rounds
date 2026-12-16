@@ -13,6 +13,10 @@ import 'chat_rows.dart';
 ///
 /// [wrap] puts the bubble in the message's menu; a reported message's
 /// placeholder isn't wrapped.
+///
+/// A reply carries its [quote] in the bubble (V2ChatReply), and the
+/// people it mentions show by name ([mentions], V2ChatMention). [swipe]
+/// lets the whole row, face and all, be swiped to reply (Motion 40).
 class ChatFriendMessage extends StatelessWidget {
   const ChatFriendMessage({
     super.key,
@@ -21,6 +25,9 @@ class ChatFriendMessage extends StatelessWidget {
     required this.color,
     required this.time,
     required this.wrap,
+    this.quote,
+    this.mentions = const [],
+    this.swipe = _asIs,
   });
 
   final ChatTextRow row;
@@ -30,6 +37,13 @@ class ChatFriendMessage extends StatelessWidget {
   /// When it was sent, on this phone's clock.
   final String time;
   final Widget Function(Widget bubble) wrap;
+  final Widget? quote;
+
+  /// The first names of the people it mentions.
+  final List<String> mentions;
+  final Widget Function(Widget message) swipe;
+
+  static Widget _asIs(Widget message) => message;
 
   /// Stands in for the name while the line is made, so the name can be
   /// found again in the words. A private-use character, never typed.
@@ -40,35 +54,50 @@ class ChatFriendMessage extends StatelessWidget {
     final c = context.colors;
     final bubble = row.reported
         ? ChatBubble.reported(tail: row.endsRun)
-        : wrap(ChatBubble(body: row.body, own: false, tail: row.endsRun));
+        : wrap(
+            ChatBubble(
+              body: row.body,
+              own: false,
+              tail: row.endsRun,
+              quote: quote,
+              mentions: mentions,
+            ),
+          );
     return LayoutBuilder(
-      builder: (context, constraints) => Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        spacing: AppSpacing.space2,
-        children: [
-          // Over the rest of a run, the face's room is kept, empty.
-          Visibility(
-            visible: row.endsRun,
-            maintainSize: true,
-            maintainAnimation: true,
-            maintainState: true,
-            child: AppAvatar(name: name, color: color, personId: row.authorId),
-          ),
-          Flexible(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth:
-                    constraints.maxWidth * ComponentAmounts.chatBubbleMaxShare,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                spacing: AppSpacing.space1 / 2,
-                children: [if (row.startsRun) _nameLine(context, c), bubble],
+      builder: (context, constraints) => swipe(
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          spacing: AppSpacing.space2,
+          children: [
+            // Over the rest of a run, the face's room is kept, empty.
+            Visibility(
+              visible: row.endsRun,
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: AppAvatar(
+                name: name,
+                color: color,
+                personId: row.authorId,
               ),
             ),
-          ),
-        ],
+            Flexible(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth:
+                      constraints.maxWidth *
+                      ComponentAmounts.chatBubbleMaxShare,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: AppSpacing.space1 / 2,
+                  children: [if (row.startsRun) _nameLine(context, c), bubble],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

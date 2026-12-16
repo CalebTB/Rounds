@@ -87,3 +87,18 @@ abstract final class NudgeTiming {
 abstract final class OfflineBannerTiming {
   static const Duration backOnlineFor = Duration(seconds: 2);
 }
+
+/// When the phone tries again to write the grey line for a thing just made
+/// from a chat message, after the server couldn't be reached (Chat piece
+/// 4, Decided: "the phone retries it"). About 8 minutes in all, inside the
+/// 10 minutes `mark_made_from_message` allows after the thing was made.
+abstract final class MadeLineTiming {
+  static const List<Duration> retryAfter = [
+    Duration(seconds: 3),
+    Duration(seconds: 10),
+    Duration(seconds: 30),
+    Duration(minutes: 1),
+    Duration(minutes: 2),
+    Duration(minutes: 4),
+  ];
+}

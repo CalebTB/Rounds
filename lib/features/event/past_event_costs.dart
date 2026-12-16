@@ -9,6 +9,8 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_providers.dart';
+import '../event_pay/event_dues.dart';
+import '../event_pay/event_pay_sheet.dart';
 import '../money/expense.dart';
 import '../money/money_providers.dart';
 import 'costs_words.dart';
@@ -20,7 +22,9 @@ import 'open_event_cost.dart';
 /// `text-muted` ("Sam paid $64 · $8 each"), and, once every share is paid,
 /// the compact `positive` Settled chip with its check at the end, going
 /// under the words when they would crowd it (`TextAndEnd`). Each card
-/// opens its cost's Expense screen in the tab the page is in.
+/// opens its cost's Expense screen in the tab the page is in; one the
+/// signed-in person still owes a share of opens the pay sheet instead
+/// (`showEventPaySheet`, money-1), the card looking the same.
 ///
 /// The payer is named from the group's members, as the rest of the page
 /// names them; "You" for your own, and "Someone" for a payer who left. The
@@ -101,7 +105,9 @@ class _PastCost extends StatelessWidget {
     return AppCard(
       kind: AppCardKind.section,
       onTap: () => unawaited(
-        openEventCost(context, eventId: cost.eventId, expenseId: cost.id),
+        CostStanding.of(cost, personId) is YouOwe
+            ? showEventPaySheet(context, eventId: cost.eventId)
+            : openEventCost(context, eventId: cost.eventId, expenseId: cost.id),
       ),
       child: cost.settled
           ? TextAndEnd(

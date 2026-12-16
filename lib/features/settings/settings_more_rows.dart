@@ -9,14 +9,18 @@ import '../../core/links/link_providers.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../whats_new/whats_new_card.dart';
+import '../whats_new/whats_new_providers.dart';
 import 'settings_action_row.dart';
 import 'settings_providers.dart';
 
 /// Settings under the reminder times (MvpSettings, MvpSettingsEnd), each
-/// group `space-5` under the one before: Calendar feed; Help and contact,
-/// Privacy policy and Terms, each hidden until the app config has its
-/// value (Sprint 11, decisions 1 and 8; Sprint 17.6, which split the
-/// privacy policy from the terms); Sign out and the red Delete account;
+/// group `space-5` under the one before: Calendar feed; What's new, while
+/// the app has cards for its version (V2SettingsWhatsNew, whats-new-1),
+/// then Help and contact, Privacy policy and Terms, each hidden until the
+/// app config has its value (Sprint 11, decisions 1 and 8; Sprint 17.6,
+/// which split the privacy policy from the terms); Sign out and the red
+/// Delete account;
 /// then, `space-4` down, "Rounds 1.0 · signed in as …" in `caption` and
 /// `text-subtle`, centred.
 class SettingsMoreRows extends ConsumerWidget {
@@ -39,7 +43,19 @@ class SettingsMoreRows extends ConsumerWidget {
     final privacy = links.privacyPage;
     final terms = links.termsPage;
     final email = ref.watch(currentPersonProvider)?.email;
+    final whatsNew = ref.watch(whatsNewReleaseProvider);
     final help = [
+      if (whatsNew != null)
+        AppListRow(
+          leading: const ExcludeSemantics(child: AppRowIcon(AppIcons.sparkle)),
+          title: strings.settingsWhatsNew,
+          subtitle: strings.settingsWhatsNewDetail(
+            AppConfig.appName,
+            whatsNew.shownVersion,
+          ),
+          kind: AppListRowKind.setting,
+          onTap: () => _openWhatsNew(context, ref, whatsNew),
+        ),
       if (links.helpEmail.isNotEmpty)
         AppListRow(
           leading: const ExcludeSemantics(child: AppRowIcon(AppIcons.help)),
@@ -132,6 +148,22 @@ class SettingsMoreRows extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+
+  /// Opens the What's new deck from its first window, over Settings, and
+  /// records it as seen, so the next plain open doesn't show it again
+  /// (whats-new-1, Builds 4 and 11).
+  static void _openWhatsNew(
+    BuildContext context,
+    WidgetRef ref,
+    WhatsNewRelease release,
+  ) {
+    ref.read(whatsNewSeenProvider).mark(release.version);
+    unawaited(
+      ref
+          .read(whatsNewOpenerProvider)
+          .open(context, release, fromSettings: true),
     );
   }
 

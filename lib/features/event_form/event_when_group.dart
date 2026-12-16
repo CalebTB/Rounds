@@ -6,6 +6,7 @@ import '../../core/clock/phone_today.dart';
 import '../../core/clock/time_zone_provider.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../money/money_words.dart';
 import 'event_form.dart';
 import 'event_form_words.dart';
 import 'repeat_words.dart';
@@ -21,6 +22,12 @@ import 'repeat_words.dart';
 /// cleared (decision 10): an × takes the chevron's place at the end of its
 /// row, as iPhone ends a field with its clear button, and takes the time
 /// away, so the event is a day only. No board draws it.
+///
+/// Under Repeats, in the same group, Cost per person (V2CostCreate,
+/// money-1): "About $15" once the host set one, "None" until then; it
+/// opens the Cost per person sheet and ticks as the sheet changes it. It
+/// is left out with no [onOpenCost], as Make it an event's form, whose
+/// server function takes no estimate, has it.
 class EventWhenGroup extends ConsumerWidget {
   const EventWhenGroup({
     super.key,
@@ -28,6 +35,7 @@ class EventWhenGroup extends ConsumerWidget {
     required this.onOpenDay,
     required this.onOpenTime,
     required this.onOpenRepeats,
+    this.onOpenCost,
     this.wheelRowsKey,
     this.dayRowKey,
     this.timeRowKey,
@@ -37,6 +45,9 @@ class EventWhenGroup extends ConsumerWidget {
   final VoidCallback onOpenDay;
   final VoidCallback onOpenTime;
   final VoidCallback onOpenRepeats;
+
+  /// Opens the Cost per person sheet, or null to leave the row out.
+  final VoidCallback? onOpenCost;
 
   /// On the Date and Time rows together, which an iPhone wheel fills and
   /// keeps above itself when both fit (`WheelRoom`).
@@ -106,6 +117,23 @@ class EventWhenGroup extends ConsumerWidget {
           ),
           onTap: onOpenRepeats,
         ),
+        if (onOpenCost case final openCost?)
+          AppListRow(
+            kind: AppListRowKind.setting,
+            title: strings.eventFormCostLabel,
+            trailing: TickIn(
+              value: form.costPerHeadCents,
+              child: AppRowValue(
+                switch (form.costPerHeadCents) {
+                  final cents? => strings.eventFormCostValue(
+                    strings.amount(cents),
+                  ),
+                  null => strings.eventFormCostNone,
+                },
+              ),
+            ),
+            onTap: openCost,
+          ),
       ],
     );
   }

@@ -18,6 +18,9 @@ The plan is committed as docs/sprints/sprint-N-plan.md, unchanged, by the first 
 request. After that nobody edits it: a change goes in a part note as a decision, and a change to what
 the sprint builds goes back to Caleb.
 
+A feature built in pieces (Chat, from Dec 12, 2026) uses the same shape with the piece's name in
+place of sprint-N: docs/sprints/chat-1-plan.md, branches chat-1/<topic>, `/sprint chat-1 <part>`.
+
 Delete this comment in the real plan.
 -->
 

@@ -2,6 +2,48 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Notifications piece 1 (each is in `docs/sprints/notify-1.md` and its part note):
+
+- **Settings' Chat messages line** still reads "New messages in an event’s chat." With it off, a mention now still comes. It waits for `notify-2`, which rewords Settings, unless Caleb wants it sooner.
+
+From Chat pieces 4, 5 and 6 (each is in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md` and their part notes):
+
+- **The defaults** G1 to G9, A1 to A5, B and C1 to C7 (piece 4), 5A1 to 5A7 and 5B1 to 5B9 (piece 5), A1 to A9 and B1 to B11 (piece 6), and PR 107's and PR 106's, wait on Caleb. The ones a person sees: the grey line opens the tab under the chat (B); Split it's people are the group's members Going (C1); a message with several days makes an event on the earliest (C2); the "From your message" banner moves a form's fields down 4 points (C5); faces stop at 4 on a card (5B1); a poll that became an event keeps "started a date poll" (5B5); chips only for a message sent from this phone while the chat is open (A1); a Nudge that comes back later today names the time (B4); the crew chat's + lands its card with no glow. Keep them?
+- **A cancel isn't live on a card outside the event's own chat.** Since Caleb's Dec 15 call every card is in the crew chat, where a cancelled event's card dims only the next time it's read, and the `V2ChatCardGone` board draws a "Sam cancelled Leftovers lunch" line in the crew chat that the app doesn't post. Have the server post that line in the crew chat (it would dim the card live, and needs a small migration), or leave it?
+- **A message can make more than one thing** (found on the simulator, Dec 15; the review agrees). The server guards one line per thing made, not per message, so holding the same message again makes a second event or poll with its own line. Hide an action once its message has made one, or keep it?
+- **The "Design:" commit.** `V2ChatHoldPlan`, `V2ChatSuggest`, `V2ChatCardGone`, `V2ChatMadeLines` and `V2ChatAddMenu` (and their dark twins) were redrawn on the Chat canvas on Dec 16 after Caleb's calls, but `design/` still has the old ones. Copy them in now? With it, `V2ChatMadeLines`' golden is remade with no event or poll line in an event's chat (today it still draws both).
+- **Two icons drawn twice:** `plan_event` / `calendar_add` and `plan_poll` / `calendar_days` are the same calendars at stroke 2 (hold menu, chips) and 2.2 (card tiles), as their boards draw them. Fold each pair into one through `/prune`, or keep both?
+- **From the access audit, neither new in kind:** Realtime sends a deleted `date_poll_votes` row to any listener as its two ids (no answer), as `rsvps` and reactions already do; and a direct read of `date_poll_votes` or `rsvps` still shows a blocked person's answer, where the cards hide it. Fix both tables' way together in a later piece, or leave them?
+- **Sending on the simulator** once went out with half a message and sometimes needed two taps. These pieces didn't change sending; phone step 10.6 checks it on a real keyboard.
+
+From Nudges piece 1 (each is in `docs/sprints/nudges-1.md` and its part notes):
+
+- **The defaults A1 to A16, B1 to B7 and C1 to C9** wait on Caleb. The ones a person sees: after a nudge, No answer yet reads "Asked today" (B2); the pay push names the cost as typed, "about Groceries" (A8); Waiting on shows on past events too (B4); the going counts move under the faces (B5); the automatic nudges sheet saves as you go, with no Done (C4); the Nudges switch sits in Group settings under Mute, not the retired Settings tab the board draws (C1). Keep them?
+- **The Nudges switch quiets every nudge kind from the group,** Secret Santa and date poll nudges included (A5), while its line says "Asks to answer, pay or bring something". Keep it broad, or narrow it to the event nudges?
+- **Members can read an event's automatic-nudge choices** (A4, the access audit's note): the four `events.auto_nudge_*` columns come with the event row. They say only how often the host asks. Fine, or hide them from everyone but the host?
+- **A balance nudge to someone with nudges off** still writes their bell row; only its push is held back (A5). Hold the row back too?
+
+From Money piece 1 (each is in `docs/sprints/money-1.md` and its part notes):
+
+- **The defaults A1 to A7, B1 to B11 and C1 to C10** wait on Caleb. The ones a person sees: an edit from a phone on 1.5 keeps an estimate set on a newer phone (A1); who came is who is Going when the host opens the offer (A4); a repeat's next event and an event made from a headcount start with no estimate (A5, A6); a one-off's offer shows on every group's Home (C2); the split's card folds away without the mint an approved request turns (C10). Keep them?
+- **One amount field or two** (B10): the cost per person sheet has its own copy of the cost form's amount field, since the plan kept `lib/features/expense_form/` out of Part B. Make it one field with an optional heading?
+- **Found on the simulator, Dec 14:** pull to refresh on Home doesn't read the split offers again; a cost split $15.01 and $15.00 reads "$15 each" on its line; Home's Up next card doesn't show the estimate. Change any of them?
+- **`split_offer_closed_at` is readable with the event** (A3, the access audit's low): a member can tell the host split or said Not this time, and when, but not who or how much. Fine, or move it to a host-only table in a later piece?
+
+From Chat piece 2 (each is in `docs/sprints/chat-2.md` and its part notes):
+
+- **The defaults A1 to E15:** each part note lists its decisions as defaults waiting on Caleb. The ones that change what a person sees: Make it an event shows under every open card, dimmed until someone is In (D1); the headcount folds away once it's an event, as the motion board has it, where `V2HeadcountDone` keeps it Closed (D2); the event's card is the Events tab's, without the board's faces row (D3); the Ask and New poll sheets close with an X, not Cancel (D10, E5); a choice shows four faces at most (E14). Keep them?
+- **Spec rows** (A3): `group_message_reactions`, `headcount_answers` and `chat_poll_votes` have their own `id`, and copies of their chat's id for Realtime. The repo's spec has them; copy them to the claude.ai spec.
+- **A golden per board state** (E11): the event chat's `V2ChatAddMenu` state has none, because the check names one golden per board. Teach the check about states, or leave it to widget tests?
+- **The circle tile's faces** (Caleb, Dec 14): the faces left the Crew tab's circle tiles so they match New circle's height. If they should come back, the one-line form puts them right of the name.
+
+From Chat piece 1 (each is in `docs/sprints/chat-1.md` and its part notes):
+
+- **The old menu boards:** `MvpChatMenu`, `MvpChatMenuOwn` and their dark twins shipped in 1.5.0 and now draw the hold menu in their goldens. Keep their rows in `docs/built-boards.json`, or retire them now that `V2ChatHold` and `V2ChatHoldOwn` show the same screen?
+- **Where the build differs from a board** (Parts D and E): "9+" past 9, Who reacted as the app's shared sheet with "Like" and "Love", the hold lifting in place, no "No one by that name" state for @. Fine as built, or redraw the boards?
+- **Reaction deletes heard live** (`/rls-audit`): Realtime sends a deleted `message_reactions` row to anyone listening, without the read policy, as two ids. Nothing readable leaks. Fix in `chat-2` by hearing deletes as "read again" on a per-chat channel, or leave it?
+- **Should-fix from the review:** the reaction art's stroke and bar widths (`chat_reaction_art.dart`) are numbers in the painter rather than in `chat_reaction_amounts.dart`. Move them with the next chat piece?
+
 From Sprint 17.6 (each is in `docs/sprints/sprint-17.6.md`):
 
 - **The store badge files:** the cloud containers can't download Apple's or Google's badges. Add each from the Mac when its link goes public, or allow those two hosts in the cloud environment's network settings so a thread can?

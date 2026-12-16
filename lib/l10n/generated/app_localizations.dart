@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -861,6 +858,12 @@ abstract class AppLocalizations {
   /// **'{name} paid {amount} · {each} each'**
   String costsPastPaidBy(String name, String amount, String each);
 
+  /// A past event's cost while the signed-in person still owes their share, in place of costsPastPaidBy (money-1; Caleb, Dec 14, 2026: "Sam paid $48 · you owe $12"). Tapping the card opens the pay sheet. {amount} and {owe} are written through MoneyWords.amount; {owe} is what they still owe on it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid {amount} · you owe {owe}'**
+  String costsPastYouOwe(String name, String amount, String owe);
+
   /// A past event's cost you paid, under what it was for: as "Sam paid $64 · $8 each" (MvpEventPast), said to you. Sprint 10.
   ///
   /// In en, this message translates to:
@@ -872,6 +875,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Someone'**
   String get costsSomeone;
+
+  /// Create and Edit event: the optional Cost per person row's label, under Repeats in the same group (V2CostCreate). It opens the Cost per person sheet. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per person'**
+  String get eventFormCostLabel;
+
+  /// Create and Edit event: the Cost per person row's value once the host set one (V2CostCreate: "About $15"). {amount} is written through MoneyWords.amount. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount}'**
+  String eventFormCostValue(String amount);
+
+  /// Create and Edit event: the Cost per person row's value while there is none, as Repeats reads "Never". No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get eventFormCostNone;
+
+  /// Cost per person sheet: the line under its title ("Cost per person", eventFormCostLabel). No board draws the sheet: it holds the amount field Add expense uses. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About what each person will pay. Everyone sees it before they answer.'**
+  String get eventCostSheetNote;
+
+  /// Cost per person sheet: the small heading over the amount, in place of Add expense's "You paid". money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person'**
+  String get eventCostSheetAmountLabel;
+
+  /// Cost per person sheet: its main button. It sets the amount typed, or takes the cost away when the amount is $0.00. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get eventCostSheetDone;
+
+  /// Cost per person sheet: the quiet button under Done once there is a cost per person. It takes it away. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get eventCostSheetRemove;
+
+  /// Event page: the host line once the host set a cost per person (V2CostEvent: "Hosted by Jordan · about $15 each"). {amount} is written through MoneyWords.amount. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{hosting} · about {amount} each'**
+  String eventHostLineWithCost(String hosting, String amount);
+
+  /// The event page's Costs card while the event has no cost yet but the host set a cost per person (V2CostEvent). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · {name}’s estimate'**
+  String costsEstimateLine(String amount, String name);
+
+  /// The event page's Costs card, as the host sees it, while the event has no cost yet but they set a cost per person. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · your estimate'**
+  String costsEstimateYours(String amount);
+
+  /// The event page's Costs card while the event has no cost but an estimate, and its host has left so their name can't be read. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'About {amount} each · the host’s estimate'**
+  String costsEstimateNoHost(String amount);
+
+  /// The event page's Costs card: a cost you still owe a share of (V2CostPay: "Turkey and groceries $120 · you owe Jordan $15"). Tapping it opens the pay sheet. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · you owe {name} {share}'**
+  String costsYouOweLine(String note, String amount, String name, String share);
+
+  /// The event page's Costs card: a cost whose share of yours is marked paid. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · Paid'**
+  String costsPaidRow(String note, String amount);
+
+  /// The event page's Costs card as the person who paid the cost sees it: how many shares other than their own are still owed (V2NudgeEvent: "Groceries $96 · 2 haven’t paid"). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · {count, plural, =1{1 hasn’t paid} other{{count} haven’t paid}}'**
+  String costsUnpaidLine(String note, String amount, int count);
+
+  /// The event page's Costs card as the person who paid the cost sees it, once every other share is paid. No board draws it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} {amount} · everyone’s paid'**
+  String costsEveryonePaid(String note, String amount);
+
+  /// The event page's Costs card with several costs you owe shares of: the line over them, the total still owed on the event. Tapping it opens the pay sheet, which lists each. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount} in all'**
+  String costsYouOweTotal(String amount);
+
+  /// Pay sheet: its title when you owe one person on the event (V2CostPay: "You owe Jordan $15.00"). {amount} has its cents. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {name} {amount}'**
+  String eventPayTitle(String name, String amount);
+
+  /// Pay sheet: its title when you owe more than one person on the event; each has their own part under it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String eventPayTitleTotal(String amount);
+
+  /// Pay sheet: the line under its title, the event and what the cost was for (V2CostPay: "Friendsgiving · turkey and groceries"). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{event} · {note}'**
+  String eventPaySubtitle(String event, String note);
+
+  /// Pay sheet with more than one person to pay: the heading of each one's part. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {amount}'**
+  String eventPayPersonHeading(String name, String amount);
+
+  /// Pay sheet: one cost in a part with more than one, what it was for and your share of it. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{note} · {share}'**
+  String eventPayCostLine(String note, String share);
+
+  /// Pay sheet: what a screen reader calls the pay rows together. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to pay'**
+  String get eventPayWays;
+
+  /// Pay sheet: the Venmo row (V2CostPay). It opens Venmo with the amount filled in. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with Venmo'**
+  String get eventPayVenmo;
+
+  /// Pay sheet: the Cash App row (V2CostPay). It opens Cash App with the amount filled in. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with Cash App'**
+  String get eventPayCashApp;
+
+  /// Pay sheet: the Zelle row (V2CostPay). It copies the handle. money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}’s Zelle'**
+  String eventPayZelle(String name);
+
+  /// Pay sheet: the line under Pay with Venmo and Pay with Cash App (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {payApp} with {amount} filled in'**
+  String eventPayOpensWith(String payApp, String amount);
+
+  /// Pay sheet: the line under the Zelle row (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Zelle has no pay link, so the handle is copied'**
+  String get eventPayZelleNote;
+
+  /// Pay sheet: Venmo's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'V'**
+  String get eventPayVenmoMark;
+
+  /// Pay sheet: Cash App's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'C'**
+  String get eventPayCashAppMark;
+
+  /// Pay sheet: Zelle's letter on its row's tile (V2CostPay). money-1.
+  ///
+  /// In en, this message translates to:
+  /// **'Z'**
+  String get eventPayZelleMark;
 
   /// Notifications: the button on a balance nudge's row (MvpInbox: "Jordan nudged you about $18 for Cabin weekend." with Pay), and on a new cost's, while you still owe its payer. It opens Settle up with them, and is off while offline. Sprint 10.
   ///
@@ -4387,6 +4570,132 @@ abstract class AppLocalizations {
   /// **'Couldn’t nudge {name}. Something changed since this loaded.'**
   String nudgeOutOfDate(String name);
 
+  /// Notifications: the host nudged you about an event with one push covering several things (event_nudge, nudges-1): to answer and pay, to pay, or to bring something. No board draws it; in the voice of inboxRsvpNudge. An answer-only nudge reads inboxRsvpNudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} nudged you about {title}, {when}.'**
+  String inboxEventNudge(String name, String title, String when);
+
+  /// Notifications: Rounds nudged you by itself, for the host (an automatic event_nudge, nudges-1). It names nobody, as its push does (V2NudgePush). No board draws the row.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder about {title}, {when}.'**
+  String inboxEventNudgeAuto(String title, String when);
+
+  /// Event page, as the host: the button in Who’s coming that opens Who hasn’t (V2NudgeEvent, nudges-1). {count} is how many people the event is waiting on, someone on two lists counted once.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting on {count}'**
+  String waitingButton(int count);
+
+  /// Who hasn’t: the large title (V2NudgeWho, nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting on'**
+  String get waitingTitle;
+
+  /// Who hasn’t: under the title (V2NudgeWho), how many people the lists hold, someone on two counted once.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person. One push each, even for someone on two lists.} other{{count} people. One push each, even for someone on two lists.}}'**
+  String waitingCount(int count);
+
+  /// Who hasn’t: under the title when nobody is waiting any more, as after everyone answered while it was open. No board draws it (nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody right now. Everyone has answered, paid and claimed something.'**
+  String get waitingNobody;
+
+  /// Who hasn’t: the heading over those who haven’t answered (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet · {count}'**
+  String waitingAnswerSection(int count);
+
+  /// Who hasn’t: the heading over those who owe on the event’s costs (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Haven’t paid · {count}'**
+  String waitingPaySection(int count);
+
+  /// Who hasn’t: the heading over those going who have claimed nothing on the bring list (V2NudgeWho), with how many.
+  ///
+  /// In en, this message translates to:
+  /// **'Bringing nothing yet · {count}'**
+  String waitingBringSection(int count);
+
+  /// Who hasn’t: under someone with no answer yet (V2NudgeWho, "Asked 5 days ago"). Counted in days on this phone’s calendar since they were last asked: the event made, them joining, or their last nudge.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Asked today} =1{Asked yesterday} other{Asked {days} days ago}}'**
+  String waitingAsked(int days);
+
+  /// Who hasn’t: under someone bringing nothing yet (V2NudgeWho).
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing claimed'**
+  String get waitingNothingClaimed;
+
+  /// Who hasn’t: what a screen reader hears for one tile, the name and the line under it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {line}'**
+  String waitingTileLabel(String name, String line);
+
+  /// Who hasn’t: what a screen reader says once while the skeleton shows.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading who hasn’t answered'**
+  String get waitingLoadingLabel;
+
+  /// Who hasn’t: the button that nudges everyone on the lists, one push each (V2NudgeWho, nudges-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge all {count}'**
+  String nudgeAllButton(int count);
+
+  /// Who hasn’t: Nudge all while it sends.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging everyone'**
+  String get nudgeAllSending;
+
+  /// Who hasn’t: Nudge all once pressed, until 24 hours have passed (V2NudgeSent, Motion 32).
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get nudgeAllDone;
+
+  /// Who hasn’t: under Nudged today (V2NudgeSent: "4 people got one push each. You can nudge again tomorrow."). {count} is how many were nudged; 0 when that can’t be told.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{You can nudge again tomorrow.} =1{1 person got one push. You can nudge again tomorrow.} other{{count} people got one push each. You can nudge again tomorrow.}}'**
+  String nudgeAllDoneLine(int count);
+
+  /// Who hasn’t: the toast when Nudge all is refused because the host pressed it in the last 24 hours, as from an event card in the chat (nudges-1, Done when 3).
+  ///
+  /// In en, this message translates to:
+  /// **'You nudged everyone today. You can nudge again tomorrow.'**
+  String get nudgeAllTooSoon;
+
+  /// Who hasn’t: the toast when Nudge all finds nobody waiting any more.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody to nudge now. Everyone’s caught up.'**
+  String get nudgeAllNobody;
+
+  /// Who hasn’t: the problem toast when Nudge all didn’t reach the server; its Retry sends it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge everyone. Check your connection and try again.'**
+  String get nudgeAllFailed;
+
+  /// Who hasn’t: the problem toast when the server refused Nudge all for another reason; its Retry reads the lists again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge everyone. Something changed since this loaded.'**
+  String get nudgeAllOutOfDate;
+
   /// Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label).
   ///
   /// In en, this message translates to:
@@ -5954,11 +6263,173 @@ abstract class AppLocalizations {
   /// **'{name}: {message}'**
   String pushChatMessageBody(String name, String message);
 
+  /// Push, a like reaction to your message in an event's chat (chat_reaction, reaction like): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionLikeTitle(String title);
+
+  /// Push, a like reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} liked: {message}'**
+  String pushChatReactionLikeBody(String name, String message);
+
+  /// Push, a love reaction to your message in an event's chat (chat_reaction, reaction love): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionLoveTitle(String title);
+
+  /// Push, a love reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loved: {message}'**
+  String pushChatReactionLoveBody(String name, String message);
+
+  /// Push, a dislike reaction to your message in an event's chat (chat_reaction, reaction dislike): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionDislikeTitle(String title);
+
+  /// Push, a dislike reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} disliked: {message}'**
+  String pushChatReactionDislikeBody(String name, String message);
+
+  /// Push, a haha reaction to your message in an event's chat (chat_reaction, reaction haha): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionHahaTitle(String title);
+
+  /// Push, a haha reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} laughed at: {message}'**
+  String pushChatReactionHahaBody(String name, String message);
+
+  /// Push, a wow reaction to your message in an event's chat (chat_reaction, reaction wow): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionWowTitle(String title);
+
+  /// Push, a wow reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was amazed by: {message}'**
+  String pushChatReactionWowBody(String name, String message);
+
+  /// Push, a question reaction to your message in an event's chat (chat_reaction, reaction question): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatReactionQuestionTitle(String title);
+
+  /// Push, a question reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} questioned: {message}'**
+  String pushChatReactionQuestionBody(String name, String message);
+
+  /// Push, someone mentioned you in an event's chat (chat_mention): the push's title, the event's title. Sent even when you muted the chat, in place of that message's chat_message push; never across a block. No bell row of its own. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatMentionTitle(String title);
+
+  /// Push, someone mentioned you in an event's chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} mentioned you: {message}'**
+  String pushChatMentionBody(String name, String message);
+
+  /// Push, a new message in a group's crew chat (crew_message): the push's title, the group's name (data.group_name). One push per message, never to its sender, never across a block, nor for a muted crew chat or a muted group, nor to a phone older than crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushCrewMessageTitle(String title);
+
+  /// Push, a new message in a group's crew chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {message}'**
+  String pushCrewMessageBody(String name, String message);
+
+  /// Push, someone asked who's free in a group's crew chat (crew_message, card headcount): the push's title, the group's name. Sent as a crew message is. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushCrewHeadcountTitle(String title);
+
+  /// Push, someone asked who's free in a group's crew chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked who’s free: {message}'**
+  String pushCrewHeadcountBody(String name, String message);
+
+  /// Push, someone started a poll in a chat (chat_message or crew_message, card poll): the push's title, the event's title, or for a crew chat the group's name. Sent as a message is, and only to a phone at or above crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushChatPollTitle(String title);
+
+  /// Push, someone started a poll in a chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a poll: {message}'**
+  String pushChatPollBody(String name, String message);
+
   /// Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.
   ///
   /// In en, this message translates to:
   /// **'{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}'**
   String inboxChatMessage(int others, String name, String title);
+
+  /// Notifications: new messages in a group's crew chat since you last read it (crew_message), one row per crew chat (V2CrewChatBell: Jordan and 2 others wrote in the crew chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one). The group's name starts the meta line under it. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{others, plural, =0{{name} wrote in the crew chat.} =1{{name} and 1 other wrote in the crew chat.} other{{name} and {others} others wrote in the crew chat.}}'**
+  String inboxCrewMessage(int others, String name);
+
+  /// Crew chat: the top bar's title, over the group's name (V2CrewChat), and the heading of its card on the Crew tab (V2CrewChatCard). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat'**
+  String get crewChatTitle;
+
+  /// Crew chat: the notice under the top bar, with the clock (V2CrewChat). A crew message is cleared 365 days after it was sent (crew_chat_keep_days). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages clear after a year'**
+  String get crewChatNotice;
+
+  /// Crew chat with no messages yet: the empty state's heading (V2CrewChatEmpty), and the card's line on the Crew tab (V2CrewChatCard). groupName is the group's name. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi to {groupName}'**
+  String crewChatSayHi(String groupName);
+
+  /// Crew chat with no messages yet: the line under the heading, on who can read it (V2CrewChatEmpty). Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group can read this chat. Messages clear after a year.'**
+  String get crewChatEmptyMessage;
+
+  /// Crew chat with no messages yet: the button under the empty state that opens Ask who's free (V2CrewChatEmpty, With headcount). Shown once the headcount is built (Chat piece 2, Part D).
+  ///
+  /// In en, this message translates to:
+  /// **'Ask who’s free'**
+  String get crewChatAskWhosFree;
+
+  /// Crew tab, the crew chat card: who sent the last message, before its words (V2CrewChatCard: Jordan: Saturday works for me.). name is their first name, or You. Chat piece 2.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}:'**
+  String crewChatCardSender(String name);
 
   /// Event chat: the top bar's title, between the back button (the event's title) and the mute bell (MvpChat). Sprint 9.
   ///
@@ -6044,6 +6515,12 @@ abstract class AppLocalizations {
   /// **'You reported this message'**
   String get chatReportedMessage;
 
+  /// Event chat: in place of a message of a kind this build can't show, which a newer build sent; also the Chat card's line when it is the last. {appName} is the app config's name. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {appName} to see this'**
+  String chatUnknownKind(String appName);
+
   /// Event chat: the message box's placeholder, and what a screen reader hears for the box (MvpChat, Motion 21). Sprint 9.
   ///
   /// In en, this message translates to:
@@ -6080,7 +6557,7 @@ abstract class AppLocalizations {
   /// **'Messages send later'**
   String get chatOfflineDetail;
 
-  /// Event chat: what a screen reader hears for the phone's own small menu over a tapped message (MvpChatMenu). Sprint 9.
+  /// Event chat: what a screen reader hears for the hold menu's actions under a held message (V2ChatHold, V2ChatHoldOwn). Sprint 9; Rounds' own menu from chat piece 1.
   ///
   /// In en, this message translates to:
   /// **'Message actions'**
@@ -6104,11 +6581,413 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get chatDelete;
 
+  /// Chat hold menu, plan group: puts what the message names on the event's bring list (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to bring list'**
+  String get chatPlanBring;
+
+  /// Chat hold menu, plan group, on your own message only: splits the cost the message names (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it'**
+  String get chatPlanSplit;
+
+  /// Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B. The crew chat's Add menu says the same (V2ChatAddMenu, Crew chat).
+  ///
+  /// In en, this message translates to:
+  /// **'Make an event'**
+  String get chatPlanEvent;
+
+  /// Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip and the crew chat's Add menu (V2ChatAddMenu, Crew chat) say the same. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a date poll'**
+  String get chatPlanPoll;
+
+  /// Add to bring list's sheet from a chat message: its title (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the bring list'**
+  String get chatBringTitle;
+
+  /// Add to bring list's sheet: the line under its title, quoting your own message (V2BringFromChat: From your message “I’ll bring chips”). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'From your message “{text}”'**
+  String chatBringFromYours(String text);
+
+  /// Add to bring list's sheet: the line under its title, quoting a friend's message (V2BringFromChat: From Priya’s message “Can someone grab ice?”). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}’s message “{text}”'**
+  String chatBringFromTheirs(String name, String text);
+
+  /// Add to bring list's sheet: the field's label, filled in from the message (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s needed'**
+  String get chatBringNeeded;
+
+  /// Add to bring list's sheet: the switch that claims the thing for you as it goes on the list (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m bringing it'**
+  String get chatBringIt;
+
+  /// Add to bring list's sheet: under I’m bringing it while it is on (V2BringFromChat: You’ll show as bringing chips.). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll show as bringing {item}.'**
+  String chatBringWillShow(String item);
+
+  /// Add to bring list's sheet: under I’m bringing it while it is on and you were already bringing something, which goes back to open (one each). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll bring {item} instead of {mine}.'**
+  String chatBringSwapOn(String item, String mine);
+
+  /// Add to bring list's sheet: under I’m bringing it, off, when you already bring something (V2BringFromChat, Already bringing something). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re bringing {mine}. Turn this on to swap.'**
+  String chatBringSwap(String mine);
+
+  /// Add to bring list's sheet: under I’m bringing it after you turned it off. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on the list as open.'**
+  String get chatBringLeaveOpen;
+
+  /// Add to bring list's sheet from a friend's message: the note in place of the switch (V2BringFromChat, A friend’s message). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on the list as open, so anyone can claim it in one tap.'**
+  String get chatBringOpenNote;
+
+  /// Add to bring list's sheet: its button, naming the thing (V2BringFromChat: Add chips). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {item}'**
+  String chatBringAdd(String item);
+
+  /// Add to bring list's sheet: its button while the thing is being added. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding…'**
+  String get chatBringAdding;
+
+  /// Add to bring list's sheet: the note under its button (V2BringFromChat). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes on {event}’s list, and the chat shows a line.'**
+  String chatBringFoot(String event);
+
+  /// A plan from a chat message: the message was deleted, or can't be read any more. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That message is gone, so nothing was added.'**
+  String get chatPlanGone;
+
+  /// Chat's grey line for a bring list item made from the message above it (V2ChatMadeLines: You added chips to the bring list). {item} is underlined and opens the bring list. {name} is You or a first name. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added {item} to the bring list'**
+  String chatMadeBring(String name, String item);
+
+  /// Chat's grey line for a bring list item made from a message, when the reader can't see the item (it was removed, or the list is off). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added something to the bring list'**
+  String chatMadeBringNone(String name);
+
+  /// Chat's grey line for a cost split from the message above it (V2ChatMadeLines: Dana split $40 for ice and drinks among 8). {cost} is underlined and opens the cost. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} split {cost} among {count}'**
+  String chatMadeCost(String name, String cost, int count);
+
+  /// Chat's grey line for a cost split: the cost, its amount and what it was for (V2ChatMadeLines: $40 for ice and drinks). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for {note}'**
+  String chatMadeCostWhat(String amount, String note);
+
+  /// Chat's grey line for a cost split from a message, when the reader can't see the cost. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} split a cost'**
+  String chatMadeCostNone(String name);
+
+  /// Chat's grey line for an event made from the message above it (V2ChatMadeLines: Sam made Leftovers lunch, Sun at 1 PM). {title} is underlined and opens the event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made {title}, {when}'**
+  String chatMadeEvent(String name, String title, String when);
+
+  /// Chat's grey line for an event made from a message, when the event has no day yet. {title} is underlined and opens the event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made {title}'**
+  String chatMadeEventNoDay(String name, String title);
+
+  /// Chat's grey line for an event made from a message, when the reader can't see the event (one for a circle they aren't in). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made an event'**
+  String chatMadeEventNone(String name);
+
+  /// Chat's grey line for an event made from a message: its day this coming week, and its time, on this phone (Sun at 1 PM). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} at {time}'**
+  String chatMadeWhenSoon(DateTime day, String time);
+
+  /// Chat's grey line for an event made from a message: its day this coming week, when it has no time (Sun). Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String chatMadeDaySoon(DateTime day);
+
+  /// Chat's grey line for a date poll started from the message above it (V2ChatMadeLines: Priya started a date poll for Game night). {title} is underlined and opens the event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a date poll for {title}'**
+  String chatMadePoll(String name, String title);
+
+  /// Chat's grey line for a date poll started from a message, when the reader can't see its event. Chat piece 4, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a date poll'**
+  String chatMadePollNone(String name);
+
+  /// Chat, the chip under your own message that names one day: makes an event from it (V2ChatSuggest). The hold menu says Make an event. Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it an event'**
+  String get chatSuggestEvent;
+
+  /// Chat, the × beside the chips under your own message, for screen readers: clears the suggestions (V2ChatSuggest). Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get chatSuggestNotNow;
+
+  /// Chat, for screen readers: the group of chips under your own message, which only the sender sees (V2ChatSuggest). Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions, only you see these'**
+  String get chatSuggestOnlyYou;
+
   /// Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9.
   ///
   /// In en, this message translates to:
   /// **'Message copied'**
   String get chatCopied;
+
+  /// Event chat: the hold menu's first action on a message, which starts a reply to it (V2ChatHold, V2ChatHoldOwn). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get chatReply;
+
+  /// Event chat: the reply bar over the message box, naming whose message the reply answers (V2ChatReplying). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String chatReplyingTo(String name);
+
+  /// Event chat: the reply bar over the message box when the reply answers your own message (V2ChatReplying draws a friend's). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to yourself'**
+  String get chatReplyingToYourself;
+
+  /// Event chat: what a screen reader hears for the reply bar's X, which takes the reply away and keeps what was typed (V2ChatReplying's aria-label). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop replying'**
+  String get chatStopReplying;
+
+  /// Event chat: what a screen reader hears for a reply's quote, which glides to the original (V2ChatReply's aria-label, Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {name}’s message'**
+  String chatQuoteGoTo(String name);
+
+  /// Event chat: what a screen reader hears for a reply's quote of your own message, which glides to it (V2ChatReply, Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to your message'**
+  String get chatQuoteGoToYours;
+
+  /// Event chat: a reply's quote when the message it answered was deleted (V2ChatReplyGone). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted'**
+  String get chatQuoteDeleted;
+
+  /// Event chat: a reply's quote when the message it answered is hidden from you: its sender is blocked, or you reported it (V2ChatReplyGone). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Message hidden'**
+  String get chatQuoteHidden;
+
+  /// Event chat: what a screen reader hears for the list of people that lifts over the message box when @ is typed (V2ChatMention's aria-label). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'People in this chat'**
+  String get chatMentionListLabel;
+
+  /// Event chat: under a name in the @ list, when that person is going (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Going'**
+  String get chatMentionGoing;
+
+  /// Event chat: under a name in the @ list, when that person answered Maybe (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get chatMentionMaybe;
+
+  /// Event chat: under a name in the @ list, when that person can't go (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t go'**
+  String get chatMentionCantGo;
+
+  /// Event chat: under a name in the @ list, when that person hasn't answered (V2ChatMention). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet'**
+  String get chatMentionNoReply;
+
+  /// Event chat: the pill above the message box when you're scrolled up and messages land, counting them; tapping it goes down to them (V2ChatNewBelow). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String chatNewBelow(int count);
+
+  /// Event chat: the pill above the message box after a reply's quote glided you to its original; tapping it glides back down (Motion 41). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to newest'**
+  String get chatBackToNewest;
+
+  /// Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get chatReactLabel;
+
+  /// Event chat: the thumbs-up reaction's name, read for its button in the hold menu and its badge (V2ReactionPack). A double tap gives it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Like'**
+  String get chatReactionLike;
+
+  /// Event chat: the heart reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Love'**
+  String get chatReactionLove;
+
+  /// Event chat: the thumbs-down reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Dislike'**
+  String get chatReactionDislike;
+
+  /// Event chat: the laughing reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ha ha'**
+  String get chatReactionHaha;
+
+  /// Event chat: the amazed reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wow'**
+  String get chatReactionWow;
+
+  /// Event chat: the question reaction's name (V2ReactionPack). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get chatReactionQuestion;
+
+  /// Event chat: under the hold menu's dimmed reaction row while offline (V2ChatHold, Offline). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline. Reactions come back when you are.'**
+  String get chatReactOffline;
+
+  /// Event chat: the problem toast when a reaction, or taking one back, didn't reach the server; the message is back as it was. No board draws it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your reaction. Check your connection and try again.'**
+  String get chatReactFailed;
+
+  /// Event chat: the count on a reaction's badge, shown from 2 (V2ChatReactions: 2, 3). Past 9 it reads chatReactionCountMore. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String chatReactionCount(int count);
+
+  /// Event chat: a reaction's badge past 9 (chat piece 1's plan, Builds 4: 9+). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{max}+'**
+  String chatReactionCountMore(int max);
+
+  /// Event chat: what a screen reader hears for a reaction's badge under a message, and its filter in Who reacted (V2ChatReactions: Love, 2). reaction is one of chatReactionLike to chatReactionQuestion. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{reaction}, {count}'**
+  String chatReactionBadgeLabel(String reaction, int count);
+
+  /// Event chat: the same for the badge of the reaction you gave, which is tinted (V2ChatReactions: Like, 3, including you). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'{reaction}, {count}, including you'**
+  String chatReactionBadgeLabelYours(String reaction, int count);
+
+  /// Event chat: the title of the Who reacted sheet (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions'**
+  String get chatWhoReactedTitle;
+
+  /// Event chat: under Who reacted's title, the friend's message it is about: their first name and the message's first line (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'On {name}’s “{message}”'**
+  String chatWhoReactedOn(String name, String message);
+
+  /// Event chat: the same, for your own message. No board draws it. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'On your “{message}”'**
+  String chatWhoReactedOnYours(String message);
+
+  /// Event chat: Who reacted's first filter, everyone who reacted (V2ChatWhoReacted: All 4). Shown when more than one reaction was given. Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String chatWhoReactedAll(int count);
+
+  /// Event chat: what a screen reader hears for that filter (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'All, {count}'**
+  String chatWhoReactedAllLabel(int count);
+
+  /// Event chat: under You in Who reacted; tapping the row takes your reaction back (V2ChatWhoReacted). Chat piece 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to take back'**
+  String get chatWhoReactedTakeBack;
 
   /// Event chat: the Delete confirmation sheet's title (MvpChatDelete). Sprint 9.
   ///
@@ -6378,6 +7257,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} took {label} off the bring list.'**
   String pushSlotRemovedBody(String name, String label);
+
+  /// Push, a nudge from the host (event_nudge, by hand: Nudge all on Who hasn't): the push's title, the event's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}'**
+  String pushNudgeTitle(String title);
+
+  /// Push, an automatic nudge (event_nudge sent by Rounds itself, before the event's day): the push's title, the event's title and the whole days to its day in its zone, 2 or more (V2NudgePush: “Friendsgiving is in 3 days”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is in {days} days'**
+  String pushNudgeSoonTitle(String title, String days);
+
+  /// Push, an automatic nudge the day before the event: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is tomorrow'**
+  String pushNudgeTomorrowTitle(String title);
+
+  /// Push, an automatic nudge on the event's day, before it starts: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is today'**
+  String pushNudgeTodayTitle(String title);
+
+  /// Push, the host's nudge to someone who hasn't answered: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking who’s in. Are you going?'**
+  String pushNudgeAnswerBody(String name);
+
+  /// Push, the host's nudge to someone with an unpaid share on one of the event's costs: the host's first name and what the cost was for, as written on it (V2NudgePush: “Caleb sent a reminder about the groceries.”). Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a reminder about {note}. Open Rounds to see your share.'**
+  String pushNudgePayNoteBody(String name, String note);
+
+  /// Push, the host's nudge to someone with unpaid shares on several of the event's costs: the host's first name. Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a reminder about your share. Open Rounds to see it.'**
+  String pushNudgePayBody(String name);
+
+  /// Push, the host's one nudge to someone who hasn't answered and has an unpaid share: the host's first name. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking who’s in and about your share. Are you going?'**
+  String pushNudgeAnswerAndPayBody(String name);
+
+  /// Push, the host's one nudge to someone with an unpaid share who is coming and bringing nothing: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is checking in about your share and the bring list.'**
+  String pushNudgePayAndBringBody(String name);
+
+  /// Push, a nudge to someone coming and bringing nothing, when one thing on the bring list is unclaimed: the thing, as written on the list. By hand or automatic: it names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} still needs someone. Can you bring it?'**
+  String pushNudgeBringOneBody(String label);
+
+  /// Push, the same with two things unclaimed: both, as written on the list (V2NudgePush: “Cranberry sauce and rolls still need someone.”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} and {label2} still need someone. Can you bring one?'**
+  String pushNudgeBringTwoBody(String label, String label2);
+
+  /// Push, the same with three or more things unclaimed: the first two added, as written on the list. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {label2} and more still need someone. Can you bring one?'**
+  String pushNudgeBringMoreBody(String label, String label2);
+
+  /// Push, an automatic nudge to someone who hasn't answered. Rounds sent it, so it names no one (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered yet. Are you going?'**
+  String get pushNudgeAutoAnswerBody;
+
+  /// Push, an automatic nudge to someone with an unpaid share on the event's costs. Names no one, and never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share is still open. Open Rounds to see it.'**
+  String get pushNudgeAutoPayBody;
+
+  /// Push, an automatic nudge to someone who hasn't answered and has an unpaid share. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t answered yet, and your share is still open. Are you going?'**
+  String get pushNudgeAutoAnswerAndPayBody;
+
+  /// Push, an automatic nudge to someone with an unpaid share who is coming and bringing nothing. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share and the bring list are waiting on you. Open Rounds to see them.'**
+  String get pushNudgeAutoPayAndBringBody;
 
   /// Notifications: a new cost you're in (expense_new), the payer's first name in bold. {amount} and {share} are written from the row's amount_cents and share_cents as the money screens write amounts. No board draws it. Sprint 10.
   ///
@@ -7501,10 +8476,10 @@ abstract class AppLocalizations {
   /// **'Mute this group'**
   String get manageMuteTitle;
 
-  /// Group settings (V2ManageMute). Sprint 16. Under Mute this group.
+  /// Group settings (V2ManageMute). Sprint 16. Under Mute this group. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel of a plan the person said Going or Maybe to).
   ///
   /// In en, this message translates to:
-  /// **'No pushes from {groupName}. It still shows in the bell.'**
+  /// **'From {groupName}, only mentions and changes to plans you’re going to. It all shows in the bell.'**
   String manageMuteDetail(String groupName);
 
   /// Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it.
@@ -7512,6 +8487,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t change that. Check your connection and try again.'**
   String get manageMuteFailed;
+
+  /// nudges-1 Part C. Group settings (V2NudgeDown). The switch row under Mute this group; on means nudges come.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudges'**
+  String get manageNudgesTitle;
+
+  /// nudges-1 Part C. Group settings (V2NudgeDown). Under Nudges.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks to answer, pay or bring something. Event reminders still come.'**
+  String get manageNudgesDetail;
+
+  /// nudges-1 Part C. Group settings. The problem toast when the Nudges switch didn't save; the switch has gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change that. Check your connection and try again.'**
+  String get manageNudgesFailed;
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The row's title and the sheet's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic nudges'**
+  String get autoNudgesTitle;
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeWho). The Automatic nudges row's line while nothing is switched on.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. {appName} can ask for you.'**
+  String autoNudgesOff(String appName);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The Automatic nudges row's line once something is on: what Rounds asks about (autoNudgesWhat) and its pace (autoNudgesPaceWords).
+  ///
+  /// In en, this message translates to:
+  /// **'On. {what}, {pace} at most.'**
+  String autoNudgesOn(String what, String pace);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). What is switched on, for autoNudgesOn: a answers, p payments, b the bring list, in that order.
+  ///
+  /// In en, this message translates to:
+  /// **'{asks, select, a{Answers} p{Payments} b{The bring list} ap{Answers and payments} ab{Answers and the bring list} pb{Payments and the bring list} other{Answers, payments and the bring list}}'**
+  String autoNudgesWhat(String asks);
+
+  /// nudges-1 Part C. Who hasn't (V2NudgeAuto). The pace in the row's line, for autoNudgesOn, by its days: 1, 2 or 7.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, select, 1{once a day} 7{once a week} other{every 2 days}}'**
+  String autoNudgesPaceWords(String days);
+
+  /// nudges-1 Part C. Who hasn't. The Automatic nudges row's line when its choices couldn't be read. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this. Tap to try again.'**
+  String get autoNudgesLoadFailed;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under its title.
+  ///
+  /// In en, this message translates to:
+  /// **'{appName} asks for you, for {title} only.'**
+  String autoNudgesSheetNote(String appName, String title);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader calls the three switches together.
+  ///
+  /// In en, this message translates to:
+  /// **'What {appName} asks about'**
+  String autoNudgesAsksLabel(String appName);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get autoNudgesAnswers;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Answers.
+  ///
+  /// In en, this message translates to:
+  /// **'People who haven’t said if they’re coming'**
+  String get autoNudgesAnswersNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get autoNudgesPayments;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Payments.
+  ///
+  /// In en, this message translates to:
+  /// **'People who still owe for this event'**
+  String get autoNudgesPaymentsNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third switch.
+  ///
+  /// In en, this message translates to:
+  /// **'The bring list'**
+  String get autoNudgesBring;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under The bring list.
+  ///
+  /// In en, this message translates to:
+  /// **'While things still need someone'**
+  String get autoNudgesBringNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The heading over the three paces.
+  ///
+  /// In en, this message translates to:
+  /// **'How often at most'**
+  String get autoNudgesPaceHeading;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day'**
+  String get autoNudgesDaily;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a day.
+  ///
+  /// In en, this message translates to:
+  /// **'The most {appName} will ask'**
+  String autoNudgesDailyNote(String appName);
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second pace, picked at first.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 days'**
+  String get autoNudgesEveryTwoDays;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Every 2 days.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentler pace'**
+  String get autoNudgesEveryTwoDaysNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week'**
+  String get autoNudgesWeekly;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a week.
+  ///
+  /// In en, this message translates to:
+  /// **'For plans that are far off'**
+  String get autoNudgesWeeklyNote;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader hears for the tick on the pace picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked'**
+  String get autoNudgesPicked;
+
+  /// nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The last line.
+  ///
+  /// In en, this message translates to:
+  /// **'Three asks at most for each thing. Answers and the bring list stop when the event starts.'**
+  String get autoNudgesLimits;
+
+  /// nudges-1 Part C. Automatic nudges sheet. The problem toast when a change didn't save; the choices have gone back. No board words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t change automatic nudges. Check your connection and try again.'**
+  String get autoNudgesFailed;
 
   /// Your groups (V2YouGroups). Sprint 16. Its title, and the row on Your profile that opens it.
   ///
@@ -7963,10 +9100,10 @@ abstract class AppLocalizations {
   /// **'Mute this one-off'**
   String get oneOffMuteTitle;
 
-  /// A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17.
+  /// A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel if the person said Going or Maybe).
   ///
   /// In en, this message translates to:
-  /// **'No pushes about it. It still shows in the bell.'**
+  /// **'Only mentions, and changes if you’re going. It all shows in the bell.'**
   String get oneOffMuteDetail;
 
   /// A one-off's Settings tab: the problem toast when Mute didn't save; the switch has gone back. Sprint 17.
@@ -8400,6 +9537,1020 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t open that event.'**
   String get eventLinkCantOpen;
+
+  /// Chat: the + button's label beside the message box, which opens the Add menu (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get chatAdd;
+
+  /// Chat: the + button's label while the Add menu is open, when it shows an X and closes the menu (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get chatAddClose;
+
+  /// Chat: what a screen reader hears for the small Add menu over the message box (V2ChatAddMenu). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chat'**
+  String get chatAddMenuLabel;
+
+  /// Crew chat's Add menu: the line under Make an event, which opens New event for the crew; the event's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Lands in the chat for RSVPs'**
+  String get chatAddMakeEventLine;
+
+  /// Crew chat's Add menu: the line under Start a date poll, which opens Start a poll for the crew; the poll's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends vote on the day'**
+  String get chatAddDatePollLine;
+
+  /// Crew chat's Add menu: the line under Ask who’s free (V2ChatAddMenu, Crew chat). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'In, Maybe or Out'**
+  String get chatAddAskWhosFreeLine;
+
+  /// Chat hold menu on a headcount (and from Part E a poll): closes it, so it takes no more answers. Only whoever asked sees it, while it is open. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get chatHoldClose;
+
+  /// Ask who’s free sheet: the question field's label (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get headcountQuestionLabel;
+
+  /// Ask who’s free sheet: the day row's name (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get headcountDayLabel;
+
+  /// Ask who’s free sheet: the line under Day (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get headcountDayOptional;
+
+  /// Ask who’s free sheet: the day row's value before a day is picked; tapping the row opens the phone's own date picker. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a day'**
+  String get headcountDayAdd;
+
+  /// Ask who’s free sheet: the X beside the picked day, for a screen reader (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the day'**
+  String get headcountDayClear;
+
+  /// Ask who’s free sheet: the note above Ask (V2HeadcountAsk). groupName is the group's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in {groupName} can answer In, Maybe or Out.'**
+  String headcountAskNote(String groupName);
+
+  /// Ask who’s free sheet: the main button (V2HeadcountAsk). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get headcountAsk;
+
+  /// Ask who’s free sheet: the main button while the headcount is sent. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking…'**
+  String get headcountAsking;
+
+  /// Ask who’s free sheet: under the field when the headcount didn't reach the server. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t ask. Check your connection and try again.'**
+  String get headcountAskFailed;
+
+  /// Ask who’s free sheet: under the field when the server refused the question's text. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'That question can’t be asked. Try different words.'**
+  String get headcountAskRefused;
+
+  /// Headcount card: who asked it, over the question (V2HeadcountCard: Priya asked). name is their first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked'**
+  String headcountAsked(String name);
+
+  /// Headcount card: the In row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get headcountIn;
+
+  /// Headcount card: the Maybe row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe'**
+  String get headcountMaybe;
+
+  /// Headcount card: the Out row (V2HeadcountCard). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get headcountOut;
+
+  /// Headcount card: what a screen reader hears for a row (V2HeadcountCard: In, 4). answer is headcountIn, headcountMaybe or headcountOut. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answer}, {count}'**
+  String headcountRow(String answer, int count);
+
+  /// Headcount card: what a screen reader hears for the row you picked (V2HeadcountCard: In, 5, your answer). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answer}, {count}, your answer'**
+  String headcountRowYours(String answer, int count);
+
+  /// Headcount card: the line under the rows (V2HeadcountCard: 6 of 9 answered). total is the group's members. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered'**
+  String headcountAnswered(int answered, int total);
+
+  /// Headcount card: the line under the rows once it is closed or became an event the reader can't see (V2HeadcountDone, Closed without one). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get headcountClosed;
+
+  /// Headcount card: the button that opens New event filled in from the headcount (V2HeadcountHost). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it an event'**
+  String get headcountMakeEvent;
+
+  /// Headcount card: the line under Make it an event (V2HeadcountHost). groupName is the group's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone in {groupName} can do this.'**
+  String headcountMakeEventAnyone(String groupName);
+
+  /// Headcount card: the line under the dimmed Make it an event while nobody has said In (V2HeadcountHost, Nobody In yet). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Once someone says In, anyone can make it an event.'**
+  String get headcountMakeEventNobody;
+
+  /// Headcount card: the problem toast when an answer didn't reach the server; the row goes back as it was. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your answer.'**
+  String get headcountAnswerFailed;
+
+  /// Headcount card: the problem toast when Close in the hold menu didn't reach the server. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the headcount.'**
+  String get headcountCloseFailed;
+
+  /// Headcount card: in place of the rows when the headcount couldn't be read; Try again under it. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this.'**
+  String get headcountLoadFailed;
+
+  /// Make it an event: the problem toast in the crew chat when someone else made it an event first (RD065). The form closes back to the chat. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s already an event.'**
+  String get headcountAlreadyEvent;
+
+  /// Make it an event: the problem toast in the crew chat when whoever asked closed it while the form was open (RD067). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'This headcount was closed.'**
+  String get headcountNowClosed;
+
+  /// Make it an event: the problem toast in the crew chat when everyone took back their In while the form was open (RD070). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody’s In anymore.'**
+  String get headcountNobodyInNow;
+
+  /// Crew chat: the toast after Make it an event made the event (Motion 43: Lake day is made. 4 people are Going.). title is the event's name; count is how many said In. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is made. {count, plural, =1{1 person is Going.} other{{count} people are Going.}}'**
+  String headcountEventMade(String title, int count);
+
+  /// New event from a headcount: the banner's first line (V2CreateFromHeadcount: 4 people said In.). Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person said In.} other{{count} people said In.}}'**
+  String eventFromHeadcountSaidIn(int count);
+
+  /// New event from a headcount: the banner's second line (V2CreateFromHeadcount). count is the group's other members, who get the invite as for any event. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{They’ll be marked Going.} =1{They’ll be marked Going. The other 1 gets the invite.} other{They’ll be marked Going. The other {count} get the invite.}}'**
+  String eventFromHeadcountInvite(int count);
+
+  /// Crew chat: the grey line when a headcount became an event (V2HeadcountDone: Priya made Lake day an event). name is their first name, or chatYou; title is the event's name. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made {title} an event'**
+  String chatLineMadeEvent(String name, String title);
+
+  /// Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a headcount. name is the asker's first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked who’s free'**
+  String chatCardAsked(String name);
+
+  /// Crew chat card on the Crew tab: the last line when the last message is the event card a headcount became. name is the maker's first name, or chatYou. Chat piece 2, Part D.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made an event'**
+  String chatCardMadeEvent(String name);
+
+  /// Chat's Add menu: the Poll item, in an event chat and a crew chat (V2ChatAddMenu); also a reply's quote of a poll. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Poll'**
+  String get chatAddPoll;
+
+  /// Chat's Add menu: the line under Poll (V2ChatAddMenu). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question with choices'**
+  String get chatAddPollLine;
+
+  /// Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a poll. name is the asker's first name, or chatYou. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a poll'**
+  String chatCardStartedPoll(String name);
+
+  /// Poll card: who asked it, over the question (V2PollCard: You asked). name is their first name, or chatYou. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked'**
+  String chatPollAsked(String name);
+
+  /// Poll card: under the question when each person picks one choice (V2PollCard). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get chatPollPickOne;
+
+  /// Poll card: under the question when people can pick more than one (V2PollCard, More than one allowed). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any'**
+  String get chatPollPickAny;
+
+  /// Poll card: what a screen reader hears for a choice (V2PollCard: Pecan, 2). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice}, {count}'**
+  String chatPollRow(String choice, int count);
+
+  /// Poll card: what a screen reader hears for a choice you picked (V2PollCard: Pumpkin, 5, your answer). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice}, {count}, your answer'**
+  String chatPollRowYours(String choice, int count);
+
+  /// Poll card: the line under the choices while it is open (V2PollCard: 6 of 12 voted). total is everyone who can read the chat. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{voted} of {total} voted'**
+  String chatPollVoted(int voted, int total);
+
+  /// Poll card: the line under a closed poll's choices when one choice had the most votes (V2PollCard, Closed). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. {choice} won.'**
+  String chatPollClosedWon(String choice);
+
+  /// Poll card: the line under a closed poll's choices when choices tied for the most votes. choices is each that tied, joined with chatPollListComma and chatPollListAnd. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. {choices} tied.'**
+  String chatPollClosedTied(String choices);
+
+  /// Poll card: the line under a closed poll's choices when nobody voted. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed. No votes.'**
+  String get chatPollClosedNoVotes;
+
+  /// Poll card: joins the last choice that tied to the ones before it (Pumpkin and Apple). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} and {last}'**
+  String chatPollListAnd(String before, String last);
+
+  /// Poll card: joins choices that tied before the last (Pumpkin, Pecan). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{before}, {next}'**
+  String chatPollListComma(String before, String next);
+
+  /// Poll card: toast when a vote didn't reach the server; it has Retry. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your vote.'**
+  String get chatPollVoteFailed;
+
+  /// Poll card: toast when Close from the hold menu didn't reach the server; it has Retry. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the poll.'**
+  String get chatPollCloseFailed;
+
+  /// Poll card: in place of the choices when the poll couldn't be read, over Try again. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this.'**
+  String get chatPollLoadFailed;
+
+  /// New poll sheet: its title (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'New poll'**
+  String get chatPollNew;
+
+  /// New poll sheet: the question field's label (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get chatPollQuestionLabel;
+
+  /// New poll sheet: the heading over the choices, shown in capitals (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get chatPollChoices;
+
+  /// New poll sheet: the hint in an empty choice's field (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Choice'**
+  String get chatPollChoiceHint;
+
+  /// New poll sheet: what a screen reader hears for the X that removes a choice (V2PollAsk: Remove Pumpkin). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {choice}'**
+  String chatPollRemove(String choice);
+
+  /// New poll sheet: what a screen reader hears for the X on a choice with nothing typed yet. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this choice'**
+  String get chatPollRemoveEmpty;
+
+  /// New poll sheet: the row under the choices that adds one (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a choice'**
+  String get chatPollAddChoice;
+
+  /// New poll sheet: the switch's row (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'People can pick more than one'**
+  String get chatPollMany;
+
+  /// New poll sheet: the note over Send poll (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in this chat can vote, and change their vote until you close it.'**
+  String get chatPollNote;
+
+  /// New poll sheet: the button that starts the poll (V2PollAsk). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Send poll'**
+  String get chatPollSend;
+
+  /// New poll sheet: Send poll while it is working. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get chatPollSending;
+
+  /// New poll sheet: under the question when the poll didn't reach the server. Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the poll. Check your connection and try again.'**
+  String get chatPollFailed;
+
+  /// New poll sheet: under the question when the server refused the question's or a choice's text (23514). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'That poll can’t be sent. Try different words.'**
+  String get chatPollRefused;
+
+  /// New poll sheet: under the question when the server refused the choices (RD069). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the choices and try again.'**
+  String get chatPollBadChoices;
+
+  /// New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'This event was cancelled, so its chat takes no polls.'**
+  String get chatPollCancelled;
+
+  /// The banner over a form filled in from a chat message, when the message is your own (V2BringFromChat, V2ExpenseFromChat, V2CreateFromChat, V2PollFromChat: From your message). The message's words go under it. Chat piece 4, Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'From your message'**
+  String get fromYourMessage;
+
+  /// The banner over a form filled in from a friend's chat message (V2BringFromChat: From Dana’s message). {name} is the friend's name. Chat piece 4, Part G.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}’s message'**
+  String fromTheirMessage(String name);
+
+  /// Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {when}'**
+  String splitOfferWhen(String title, String when);
+
+  /// Home, the split offer card: when the event's day was, the day before today on this phone (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'last night'**
+  String get splitOfferLastNight;
+
+  /// Home, the split offer card: when the event's day was, today on this phone, as when its time zone is ahead of the phone's. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get splitOfferToday;
+
+  /// Home, the split offer card: when the event's day was, 2 or more days ago on this phone: the weekday, as Notifications words its days (Saturday). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String splitOfferWeekday(DateTime day);
+
+  /// Home, the split offer card: its title (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost?'**
+  String get splitOfferTitle;
+
+  /// Home, the split offer card: under the title. count is everyone who came, the host included (V2CostOffer: 8 people came.). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person came.} other{{count} people came.}} Add what you spent and it’s split evenly among them.'**
+  String splitOfferMessage(int count);
+
+  /// Home, the split offer card: the main button, which opens Split the cost (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split it'**
+  String get splitOfferSplit;
+
+  /// Home, the split offer card: the second button, which takes the offer away for good (V2CostOffer). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get splitOfferNotThisTime;
+
+  /// Home: the problem toast, with Retry, when Not this time didn't reach the server; the card comes back. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t close the offer.'**
+  String get splitOfferCloseFailed;
+
+  /// Split the cost: the top bar's title (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the cost'**
+  String get splitTitle;
+
+  /// Split the cost: the label of the field for what the cost was for (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'What it was for'**
+  String get splitNoteLabel;
+
+  /// Split the cost: the label of the amount field (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get splitTotalLabel;
+
+  /// Split the cost: the heading over the people, shown in capitals, with everyone in (V2CostSplit: Who came · 8). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came · {count}'**
+  String splitWhoCame(int count);
+
+  /// Split the cost: the heading over the people, shown in capitals, once someone is left out (MotionSplit: Who came · 8, splitting among 7). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came · {count}, splitting among {among}'**
+  String splitWhoCameAmong(int count, int among);
+
+  /// Split the cost: what a screen reader calls the group of people's tiles. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Who came'**
+  String get splitPeopleLabel;
+
+  /// Split the cost: the host's own tile (V2CostSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get splitYou;
+
+  /// Split the cost: under You, the host's share, born paid (V2CostSplit: Paid · $15.00). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · {amount}'**
+  String splitPaid(String amount);
+
+  /// Split the cost: under someone tapped out of the split (MotionSplit). Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out'**
+  String get splitLeftOut;
+
+  /// Split the cost: the line under the people (V2CostSplit). {appName} is the app config's name. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly among the people who came. Tap someone to leave them out. {appName} never moves the money.'**
+  String splitNote(String appName);
+
+  /// Split the cost: the main button (V2CostSplit: Split $120 among 8). count is everyone in, the host included. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split {amount} among {count}'**
+  String splitButton(String amount, int count);
+
+  /// Split the cost: the main button, grey, before there is a total. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split among {count}'**
+  String splitButtonNoAmount(int count);
+
+  /// Split the cost: the main button while the cost is being added. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Splitting'**
+  String get splitWorking;
+
+  /// Split the cost: the problem toast, with Retry, when the cost didn't get through. Everything typed stays. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t split the cost.'**
+  String get splitFailed;
+
+  /// Split the cost: the problem toast when the event was cancelled or can no longer be seen. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'This event can’t take costs now.'**
+  String get splitEventClosed;
+
+  /// Split the cost: the error state's title when who came couldn't be read. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load who came'**
+  String get splitLoadFailedTitle;
+
+  /// Split the cost: the error state's message under its title. Money piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get splitLoadFailedMessage;
+
+  /// Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, with everyone in (V2ExpenseFromChat: Going · 8). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Going · {count}'**
+  String splitGoing(int count);
+
+  /// Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, once someone is left out (Going · 8, splitting among 7). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Going · {count}, splitting among {among}'**
+  String splitGoingAmong(int count, int among);
+
+  /// Split the cost from a chat message before the event's day ends: the line under the people (V2ExpenseFromChat). {appName} is the app's name. Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Split evenly among the people going. Tap someone to leave them out. {appName} never moves the money.'**
+  String splitNoteGoing(String appName);
+
+  /// Find a date opened from a chat message that names days: the line under the days to offer (V2PollFromChat, days found). Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The days in the message are filled in. Add more if you like.'**
+  String get pollFormDaysFromMessage;
+
+  /// Find a date opened from a chat message that names no days: the line under the empty days (V2PollFromChat, no days in the message: Add two days or more to send it.). {minDays} is the fewest days a poll offers. Chat piece 4, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'{minDays, plural, =1{Add a day or more to send it.} =2{Add two days or more to send it.} other{Add {minDays} days or more to send it.}}'**
+  String pollFormNoDaysFromMessage(int minDays);
+
+  /// A date poll's card in the chat: who started it, beside the time (V2ChatCardPoll: Dana started a date poll). {name} is "You" for your own. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started a date poll'**
+  String chatCardStartedDatePoll(String name);
+
+  /// An event's card in the chat: the line beside the faces of those going (V2ChatCardRsvp: 4 going · 1 maybe). With nobody maybe, eventGoingCount is used. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{going} going · {maybe} maybe'**
+  String chatCardGoingMaybe(int going, int maybe);
+
+  /// An event's card in the chat: the line in place of the counts while nobody has said Going or Maybe. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'No answers yet'**
+  String get chatCardNoAnswers;
+
+  /// A date poll's card in the chat: the line under its name when its days have a time (V2ChatCardPoll: Which days work for you? · 7 PM). Without a time, pollVoteHeading is used. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Which days work for you? · {time}'**
+  String chatCardPollAskAt(String time);
+
+  /// A date poll's card in the chat, once you've voted on every day it shows: the line beside Open (V2ChatCardPoll, Answered: 7 of 9 answered · Dana picks the day). {name} is the host's. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{answered} of {total} answered · {name} picks the day'**
+  String chatCardAnsweredHostPicks(int answered, int total, String name);
+
+  /// A date poll's card in the chat: under the first four days when it offers more; Open shows them all (chat-5 plan: and 2 more days). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more day} other{and {count} more days}}'**
+  String chatCardMoreDays(int count);
+
+  /// A card in the chat: the link at its end that opens the event or the date poll (V2ChatCardRsvp, V2ChatCardPoll). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get chatCardOpen;
+
+  /// A card in the chat: what a screen reader hears for Open. {title} is the event's name. Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {title}'**
+  String chatCardOpenLabel(String title);
+
+  /// A card in the chat whose event was cancelled: the line under its struck-through name (V2ChatCardGone, Event cancelled). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Nothing to answer any more.'**
+  String get chatCardCancelled;
+
+  /// A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Says Cancelled, as the poll's own menu does (Caleb, Dec 15). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Nothing to vote on any more.'**
+  String get chatCardPollGone;
+
+  /// An event's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardRsvp, aria-label Event). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get chatCardEventLabel;
+
+  /// A date poll's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardPoll, aria-label Date poll). Chat piece 5, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Date poll'**
+  String get chatCardPollLabel;
+
+  /// The host's row on an event's chat card: how many haven't answered (V2ChatCardWaiting: 3 haven’t answered). Tapping it opens Who hasn't. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hasn’t answered} other{{count} haven’t answered}}'**
+  String hostRowWaiting(int count);
+
+  /// The host's row on an event's chat card, under how many haven't answered, before nudging (V2ChatCardWaiting). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'One push each. Rounds asks politely.'**
+  String get hostRowAsk;
+
+  /// The host's row on an event's chat card: the button that sends each person who hasn't answered one answer nudge (V2ChatCardWaiting: Nudge 3). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge {count}'**
+  String hostRowNudge(int count);
+
+  /// The host row's Nudge button while the nudges are on their way. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging'**
+  String get hostRowNudging;
+
+  /// The host's row on an event's chat card once nudged, in place of the button (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get hostRowNudgedToday;
+
+  /// The host's row on an event's chat card once nudged, when Nudge comes back tomorrow (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You can nudge again tomorrow.'**
+  String get hostRowAgainTomorrow;
+
+  /// The host's row on an event's chat card once nudged, when Nudge comes back later today. {time} is a time on the phone's clock, such as 9:40 PM. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You can nudge again at {time}.'**
+  String hostRowAgainAt(String time);
+
+  /// The problem toast when the host row's Nudge didn't get through; Retry sends it again. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the nudges. Check your connection and try again.'**
+  String get hostRowFailed;
+
+  /// The toast when the host row's Nudge found nobody still to answer (RD017). No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has answered, so there’s no need to nudge'**
+  String get hostRowAllAnswered;
+
+  /// The problem toast when the host row's Nudge was refused because the event changed (cancelled, or no longer theirs); Retry reads it again. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge. Something changed since this loaded.'**
+  String get hostRowOutOfDate;
+
+  /// What’s new: the heading over the deck, and the name a screen reader hears for its dialog (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new'**
+  String get whatsNewTitle;
+
+  /// What’s new: the coral overline over the heading (V2WhatsNew, “WHAT’S NEW IN 1.6”). Shown in upper case. {version} is the cards’ version as the stores write it: 1.6 for 1.6.0, 1.6.1 for a fixes release. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new in {version}'**
+  String whatsNewOverline(String version);
+
+  /// What’s new: the X beside the heading, for screen readers (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get whatsNewClose;
+
+  /// What’s new: the button under every window but the last (V2WhatsNew, V2WhatsNewCard). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get whatsNewNext;
+
+  /// What’s new: the button under the last window, and the only one in a one-card release (V2WhatsNewAlso, V2WhatsNewOne). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get whatsNewDone;
+
+  /// What’s new: what a screen reader hears for a window and for the dots under the deck (V2WhatsNewCard, “Card 2 of 5”). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Card {n} of {count}'**
+  String whatsNewCardOf(int n, int count);
+
+  /// What’s new: the title of the last window, the smaller things (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Also new'**
+  String get whatsNewAlsoTitle;
+
+  /// What’s new: the line under Also new (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller things in this update.'**
+  String get whatsNewAlsoLine;
+
+  /// Settings: the first row of the group with Help and contact, which opens the What’s new deck (V2SettingsWhatsNew). Hidden when the app has no cards for its version. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new'**
+  String get settingsWhatsNew;
+
+  /// Settings: the line under What’s new (V2SettingsWhatsNew, “See what came in Rounds 1.6.”). {appName} is the app config’s name; {version} is the cards’ version as the stores write it. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'See what came in {appName} {version}.'**
+  String settingsWhatsNewDetail(String appName, String version);
+
+  /// What’s new 1.6, card 1: its title (V2WhatsNew). At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'React and reply'**
+  String get whatsNewReactReplyTitle;
+
+  /// What’s new 1.6, card 1: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Answer any message with a reaction, or reply right under it.'**
+  String get whatsNewReactReplyLine;
+
+  /// What’s new 1.6, card 1: where the feature is, beside the pin. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'In every chat'**
+  String get whatsNewReactReplyWhere;
+
+  /// What’s new 1.6, card 1: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'A message in a chat with the reaction row open above it'**
+  String get whatsNewReactReplyPictureLabel;
+
+  /// What’s new 1.6, card 1’s picture: the friend’s message the reaction row is open over. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Turkey’s handled. Who’s doing snacks?'**
+  String get whatsNewReactReplyPictureMessage;
+
+  /// What’s new 1.6, card 2: its title (V2WhatsNewCard). At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat'**
+  String get whatsNewCrewChatTitle;
+
+  /// What’s new 1.6, card 2: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Talk with your whole group, not just about one event.'**
+  String get whatsNewCrewChatLine;
+
+  /// What’s new 1.6, card 2: where the feature is, beside the pin. The crew chat card sits under the group’s own card on the Crew tab. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Crew tab, under your group'**
+  String get whatsNewCrewChatWhere;
+
+  /// What’s new 1.6, card 2: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'The Crew tab with the crew chat card'**
+  String get whatsNewCrewChatPictureLabel;
+
+  /// What’s new 1.6, card 2’s picture: the last message on the drawn crew chat card. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: Anyone up for bowling Friday?'**
+  String whatsNewCrewChatPictureLast(String name);
+
+  /// What’s new 1.6, card 2’s picture: beside the faces under the drawn crew chat card (“8 in The Usuals”). What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in {groupName}'**
+  String whatsNewCrewChatPictureFaces(int count, String groupName);
+
+  /// What’s new 1.6, card 3: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Plans from a message'**
+  String get whatsNewPlansTitle;
+
+  /// What’s new 1.6, card 3: its line. At most 90 characters. An event’s chat offers a bring list item and a cost; only the crew chat makes an event or a date poll (Caleb, Dec 15). What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn a message into a bring list item or a cost. In the crew chat, an event or date poll.'**
+  String get whatsNewPlansLine;
+
+  /// What’s new 1.6, card 3: where the feature is, beside the pin. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'In every chat, under your message'**
+  String get whatsNewPlansWhere;
+
+  /// What’s new 1.6, card 3: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Your message I’ll bring chips, with a suggestion under it to add it to the bring list'**
+  String get whatsNewPlansPictureLabel;
+
+  /// What’s new 1.6, card 3’s picture: the friend’s message. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s doing snacks?'**
+  String get whatsNewPlansPictureAsk;
+
+  /// What’s new 1.6, card 3’s picture: your message, with the suggestion under it. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'I’ll bring chips'**
+  String get whatsNewPlansPictureAnswer;
+
+  /// What’s new 1.6, card 4: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge who hasn’t answered'**
+  String get whatsNewNudgeTitle;
+
+  /// What’s new 1.6, card 4: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts can nudge everyone who hasn’t answered, all at once.'**
+  String get whatsNewNudgeLine;
+
+  /// What’s new 1.6, card 4: where the feature is, beside the pin: the host’s Waiting on button on the event page. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Your event, Waiting on'**
+  String get whatsNewNudgeWhere;
+
+  /// What’s new 1.6, card 4: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Still waiting on, with people who haven’t answered and a Nudge all button'**
+  String get whatsNewNudgePictureLabel;
+
+  /// What’s new 1.6, Also new: a line (V2WhatsNewAlso). At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'One-off plans with people outside your group'**
+  String get whatsNewAlsoOneOffs;
+
+  /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Date polls and headcounts in the crew chat'**
+  String get whatsNewAlsoPolls;
+
+  /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Mention a friend with @'**
+  String get whatsNewAlsoMention;
+
+  /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Add a cost inside an event and split it'**
+  String get whatsNewAlsoCost;
+
+  /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Mute the crew chat on its own'**
+  String get whatsNewAlsoMute;
+
+  /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Jordan'**
+  String get whatsNewPictureJordan;
+
+  /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Priya'**
+  String get whatsNewPicturePriya;
+
+  /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Sam'**
+  String get whatsNewPictureSam;
+
+  /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Alex'**
+  String get whatsNewPictureAlex;
+
+  /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Morgan'**
+  String get whatsNewPictureMorgan;
+
+  /// What’s new 1.6 pictures: a made-up group drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'The Usuals'**
+  String get whatsNewPictureGroup;
 }
 
 class _AppLocalizationsDelegate

@@ -205,7 +205,8 @@ select is(current_setting('test.in_update_event'), '',
   'update_event with a zone and a repeat ran none of the caller''s code as another role');
 
 select results_eq(
-  $$ select response, plus_ones from public.rsvps $$,
+  $$ select response, plus_ones from public.rsvps
+      where user_id = '00000000-0000-4000-8000-000000000002' $$,
   $$ values ('maybe'::text, 0) $$,
   'with the trap set, Jordan answered going with guests, then maybe, and the guests reset'
 );

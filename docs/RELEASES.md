@@ -59,17 +59,21 @@ It is **not** a release when it only changes the website (`web/`, which publishe
    - It refuses if the tag exists, the commit isn't on `dev`, or the sprint's note isn't in that commit.
    - The tag's message is the note's title, such as "Sprint 16 · Multiple groups".
 
+A feature built in pieces instead of sprints (Chat, from Dec 12, 2026) goes through steps 1 to 4 under the piece's name: branches `chat-1/<topic>`, `/sprint chat-1 close`, the note `docs/sprints/chat-1.md`. Step 5 doesn't apply: a piece gets no tag. It reaches people in the next release, and that release's `v<X.Y.Z>` tag marks it.
+
 ## A release, step by step
 
 1. **Prepare it on a branch into `dev`.** Ask Claude for "release prep for vX.Y.Z". On `sprint-<n>/release-<X.Y.Z>` it:
    - raises the version and build in `pubspec.yaml`;
-   - copies `docs/releases/TEMPLATE.md` to `docs/releases/v<X.Y.Z>.md` and fills it in: "What's new" in plain words for the store, plus fixes and live steps;
+   - copies `docs/releases/TEMPLATE.md` to `docs/releases/v<X.Y.Z>.md` and fills it in: "What's new" in plain words for the store, "Preview cards", plus fixes and live steps;
+   - writes the preview cards in `lib/features/whats_new/` next to What's new, from the features' boards: up to four cards and an Also new list, their words in the strings file, `whatsNewVersion` set to `X.Y.Z`. It removes the last release's card strings and pictures as it goes, so only this release's cards stay in the app. See "Preview cards" below;
    - opens the pull request into `dev`. You merge it.
 2. **Open the release pull request**, from `dev` into `main`, titled "Release vX.Y.Z". Claude opens it only when you ask.
 3. **"Release check" runs on it.** It fails, and says why, if the app changed and:
    - the version isn't higher than the last release, or the build number isn't;
    - the version is already tagged;
-   - `docs/releases/v<X.Y.Z>.md` is missing, has no "What's new", or "What's new" is over the App Store's 4,000 characters.
+   - `docs/releases/v<X.Y.Z>.md` is missing, has no "What's new", or "What's new" is over the App Store's 4,000 characters;
+   - the notes have no "Preview cards" with at least one card, or the app's cards (`whatsNewVersion` in `lib/features/whats_new/release_cards.dart`) are for another version.
 4. **Merge it with "Create a merge commit"**, not squash, so `dev` and `main` share their history.
 5. **GitHub tags it.** The "Release" workflow tags the merge commit `vX.Y.Z` and publishes the release page with your notes and the list of pull requests since the last release.
 6. **Supabase deploys it.** The same merge applies the release's migrations and functions to production. Check that Supabase's check on the merge commit is green before building.
@@ -79,9 +83,19 @@ It is **not** a release when it only changes the website (`web/`, which publishe
 
 For a fix the live app can't wait for.
 
-1. Claude cuts `hotfix/<topic>` from `main`, fixes it, raises the **patch** and the build, writes `docs/releases/v<X.Y.Z>.md`, and opens a pull request into `main` when you ask.
+1. Claude cuts `hotfix/<topic>` from `main`, fixes it, raises the **patch** and the build, writes `docs/releases/v<X.Y.Z>.md` and its preview cards (at least one card, `whatsNewVersion` set to the new version), and opens a pull request into `main` when you ask.
 2. "Release check" runs as for any release. You merge.
 3. GitHub tags and publishes it, then opens "Bring vX.Y.Z back into dev": a pull request from `main` into `dev`. Merge it, so the next release from `dev` keeps the fix. If it conflicts, Claude resolves it on a branch cut from `dev`.
+
+## Preview cards
+
+Every release shows a What's new preview once after people update, a fixes-only release and a hotfix too, with no opt-out (Caleb, Dec 16, 2026). It is a short deck of drawn cards over a blurred Home, and Settings' What's new row opens it again.
+
+- **Written at release prep,** next to "What's new", for every release and every hotfix: the cards in `lib/features/whats_new/`, and their words under "Preview cards" in the release notes for review.
+- **Up to four cards and an Also new list.** A card is a picture of the place the feature lives with a coral ring on the new thing, a title of about 30 characters, a line of about 90, and an optional "where". Also new has up to five smaller lines, each with an icon. A card can be marked iPhone only or Android only.
+- **A fixes-only release gets at least one card,** such as one that says what got fixed or smoother: a picture of the place that changed, or of Home when the fixes are all over the app. It shows as the one-card window.
+- **Only the newest release's cards are in the app.** Release prep replaces the last release's cards, strings and pictures with the new set. Someone who skipped versions sees only the newest.
+- **The release check holds a release** whose notes have no card, or whose app cards are for another version than `pubspec.yaml`'s.
 
 ## The database: staging and production
 
@@ -106,7 +120,7 @@ Supabase branching follows the same two git branches (Caleb, Dec 7). Nobody push
 | --- | --- |
 | `.github/workflows/release.yml` | "Release check" on every pull request into `main`; on a merge into `main`, the tag, the release page, and the pull request back into `dev` after a hotfix |
 | `.github/workflows/sprint-tag.yml` | "Tag a sprint", run by hand from the Actions tab |
-| `scripts/release.py` | Decides whether a change is a release and checks it is ready. Run it locally with `python3 scripts/release.py check` |
+| `scripts/release.py` | Decides whether a change is a release and checks it is ready, its preview cards included. Run it locally with `python3 scripts/release.py check` |
 | `docs/releases/` | One notes file per release, from `docs/releases/TEMPLATE.md` |
 
 ## One-time settings on GitHub

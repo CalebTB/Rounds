@@ -3,6 +3,7 @@
 // and one phone.
 
 import pushWords from "./push_words.json" with { type: "json" };
+import { nudgeKeys, nudgeValues } from "./nudge_words.ts";
 import type { Notification, Words } from "./types.ts";
 import { eventWhen } from "./when.ts";
 
@@ -39,7 +40,13 @@ export function wordsKey(row: Notification): string | null {
     case "birthday":
       return "pushBirthday";
     case "chat_message":
-      return "pushChatMessage";
+      return cardKey(row.data["card"], "pushChatMessage");
+    case "crew_message":
+      return cardKey(row.data["card"], "pushCrewMessage");
+    case "chat_reaction":
+      return reactionKey(row.data["reaction"]);
+    case "chat_mention":
+      return "pushChatMention";
     case "expense_new":
       return "pushExpenseNew";
     case "balance_paid":
@@ -50,6 +57,26 @@ export function wordsKey(row: Notification): string | null {
       return "pushSlotRemoved";
     case "guest_answered":
       return guestKey(row.data["answer"]);
+    // An event_nudge picks its title and body apart (nudge_words.ts).
+    case "event_nudge":
+      return null;
+    default:
+      return null;
+  }
+}
+
+/**
+ * A chat push (chat-2): a message's own key, or a card's: a headcount
+ * (crew chat only) or a poll (either chat). An unknown card has none.
+ */
+function cardKey(card: unknown, message: string): string | null {
+  switch (card) {
+    case undefined:
+      return message;
+    case "headcount":
+      return message === "pushCrewMessage" ? "pushCrewHeadcount" : null;
+    case "poll":
+      return "pushChatPoll";
     default:
       return null;
   }
@@ -64,6 +91,26 @@ function guestKey(answer: unknown): string | null {
       return "pushGuestMaybe";
     case "no":
       return "pushGuestCantGo";
+    default:
+      return null;
+  }
+}
+
+/** A reaction to your message (chat-1): one of the six Rounds reactions. */
+function reactionKey(reaction: unknown): string | null {
+  switch (reaction) {
+    case "like":
+      return "pushChatReactionLike";
+    case "love":
+      return "pushChatReactionLove";
+    case "dislike":
+      return "pushChatReactionDislike";
+    case "haha":
+      return "pushChatReactionHaha";
+    case "wow":
+      return "pushChatReactionWow";
+    case "question":
+      return "pushChatReactionQuestion";
     default:
       return null;
   }
@@ -110,10 +157,11 @@ function reminderKey(lead: unknown): string | null {
  * A time is written in the phone's zone, then the event's.
  */
 export function wordsFor(row: Notification, timeZone: string, words: WordList = WORDS): Words | null {
-  const key = wordsKey(row);
-  if (!key) return null;
+  const keys = keysFor(row);
+  if (!keys) return null;
   const values: Record<string, string | null> = {
-    title: text(row.data["title"]),
+    // A crew chat's row (chat-2) has no event: its title is the group's name.
+    title: text(row.data["title"]) ?? (row.event_id === null ? text(row.data["group_name"]) : null),
     name: text(row.data["actor_name"]),
     message: text(row.data["message"]),
     note: text(row.data["note"]),
@@ -121,10 +169,18 @@ export function wordsFor(row: Notification, timeZone: string, words: WordList = 
     amount: dollars(row.data["amount_cents"]),
     share: dollars(row.data["share_cents"]),
     when: eventWhen(row.data, zones(timeZone, row.data["time_zone"])),
+    ...(row.kind === "event_nudge" ? nudgeValues(row) : {}),
   };
-  const title = fill(words[`${key}Title`], values);
-  const body = fill(words[`${key}Body`], values);
+  const title = fill(words[keys.title], values);
+  const body = fill(words[keys.body], values);
   return title === null || body === null ? null : { title, body };
+}
+
+/** The keys of a row's title and body: its wordsKey's Title and Body, or an event_nudge's own. */
+function keysFor(row: Notification): { title: string; body: string } | null {
+  if (row.kind === "event_nudge") return nudgeKeys(row);
+  const key = wordsKey(row);
+  return key ? { title: `${key}Title`, body: `${key}Body` } : null;
 }
 
 /** [template] with each {placeholder} filled, or null when one has no value. */

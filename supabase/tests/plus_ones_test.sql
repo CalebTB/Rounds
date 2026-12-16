@@ -2,7 +2,8 @@
 -- going reply has guests: maybe or no is 0, and changing to either resets
 -- them to 0 rather than refusing the change.
 --
--- The Usuals: Sam (owner), Jordan and Alex. Event: Holiday swap, Sam's.
+-- The Usuals: Sam (owner), Jordan and Alex. Event: Holiday swap, Sam's, so
+-- Sam is Going from the start, with no guests.
 -- Done when: "Going with 2 guests counts as 3." Showing on a second phone
 -- without a pull down is Realtime's, checked on real phones; the
 -- publication is checked in events_finish_access_test.sql.
@@ -57,8 +58,8 @@ select lives_ok(
 select is(
   (select sum(1 + plus_ones)::int from public.rsvps
     where event_id = current_setting('test.swap')::uuid and response = 'going'),
-  3,
-  'Done when: going with 2 guests counts as 3'
+  4,
+  'Done when: going with 2 guests counts as 3, so with Sam Going as host, 4 are coming'
 );
 select lives_ok(
   $$ update public.rsvps set plus_ones = 5
@@ -185,8 +186,8 @@ select throws_ok(
 select is(
   (select sum(1 + plus_ones)::int from public.rsvps
     where event_id = current_setting('test.swap')::uuid and response = 'going'),
-  6,
-  'Jordan and Alex going, Alex with 4 guests: 6 coming'
+  7,
+  'Sam, Jordan and Alex going, Alex with 4 guests: 7 coming'
 );
 
 -- Even the owner can't store guests on a maybe ------------------------------------------------------
@@ -203,9 +204,10 @@ alter table public.rsvps enable trigger rsvps_plus_ones_going_only;
 
 select results_eq(
   $$ select user_id, response, plus_ones from public.rsvps order by user_id $$,
-  $$ values ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 0),
+  $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 'going'::text, 0),
+            ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 0),
             ('00000000-0000-4000-8000-000000000003'::uuid, 'going'::text, 4) $$,
-  'the replies are as the last saved change left them'
+  'the replies are as the last saved change left them, Sam''s Going as host among them'
 );
 
 select * from finish();

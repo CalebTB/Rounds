@@ -2,6 +2,20 @@
 // docs/built-boards.json lists the same boards; scripts/check_board_shots.py
 // checks the two agree, and that each board has its pictures.
 import 'board_shot.dart';
+import 'chat_1_reactions_shots.dart';
+import 'chat_1_replies_shots.dart';
+import 'chat_2_crew_shots.dart';
+import 'chat_2_headcount_shots.dart';
+import 'chat_2_poll_shots.dart';
+import 'chat_4_forms_shots.dart';
+import 'chat_4_plan_shots.dart';
+import 'chat_5_cards_shots.dart';
+import 'chat_6_suggest_shots.dart';
+import 'chat_6_waiting_shots.dart';
+import 'money_1_cost_shots.dart';
+import 'money_1_split_shots.dart';
+import 'nudges_1_who_shots.dart';
+import 'nudges_1_auto_shots.dart';
 import 'sprint_01_crew_shots.dart';
 import 'sprint_02_events_shots.dart';
 import 'sprint_02_home_shots.dart';
@@ -21,6 +35,7 @@ import 'sprint_16_circles_shots.dart';
 import 'sprint_16_home_shots.dart';
 import 'sprint_16_santa_shots.dart';
 import 'sprint_16_tabs_shots.dart';
+import 'whats_new_1_shots.dart';
 
 final List<BoardShot> boardShots = [
   ...sprint01Shots,
@@ -42,4 +57,19 @@ final List<BoardShot> boardShots = [
   ...sprint16TabsShots,
   ...sprint16CirclesShots,
   ...sprint16SantaShots,
+  ...chat1ReactionsShots,
+  ...chat1RepliesShots,
+  ...chat2CrewShots,
+  ...chat2HeadcountShots,
+  ...chat2PollShots,
+  ...chat4FormsShots,
+  ...chat4PlanShots,
+  ...chat5CardsShots,
+  ...chat6SuggestShots,
+  ...chat6WaitingShots,
+  ...money1CostShots,
+  ...money1SplitShots,
+  ...nudges1WhoShots,
+  ...nudges1AutoShots,
+  ...whatsNew1Shots,
 ];

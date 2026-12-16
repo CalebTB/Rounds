@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
 import 'package:rounds/core/config/chat_limits.dart';
+import 'package:rounds/features/chat/chat_room.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/event/event_chat_card.dart';
 import 'package:rounds/features/event/past_event_page.dart';
@@ -50,7 +51,10 @@ void main() {
     await tester.ensureVisible(onEvent(find.byType(EventChatCard)));
     await tester.tap(onEvent(find.byType(EventChatCard)));
     await tester.pumpAndSettle();
-    expect(tester.widget<ChatScreen>(find.byType(ChatScreen)).eventId, id);
+    expect(
+      tester.widget<ChatScreen>(find.byType(ChatScreen)).room,
+      ChatRoom.event(id),
+    );
   });
 
   testWidgets('on its last day the card still shows alone', (tester) async {

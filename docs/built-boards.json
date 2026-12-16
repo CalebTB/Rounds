@@ -835,6 +835,71 @@
       "canvas": "Rounds · You and notifications"
     },
     {
+      "board": "V2BringFromChat",
+      "dark": "DarkV2BringFromChat",
+      "sprint": "chat-4"
+    },
+    {
+      "board": "V2ChatAddMenu",
+      "dark": "DarkV2ChatAddMenu",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2ChatHold",
+      "dark": "DarkV2ChatHold",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatHoldOwn",
+      "dark": "DarkV2ChatHoldOwn",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatHoldPlan",
+      "dark": "DarkV2ChatHoldPlan",
+      "sprint": "chat-4"
+    },
+    {
+      "board": "V2ChatMadeLines",
+      "dark": "DarkV2ChatMadeLines",
+      "sprint": "chat-4"
+    },
+    {
+      "board": "V2ChatMention",
+      "dark": "DarkV2ChatMention",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatNewBelow",
+      "dark": "DarkV2ChatNewBelow",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReactions",
+      "dark": "DarkV2ChatReactions",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReply",
+      "dark": "DarkV2ChatReply",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReplyGone",
+      "dark": "DarkV2ChatReplyGone",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatReplying",
+      "dark": "DarkV2ChatReplying",
+      "sprint": "chat-1"
+    },
+    {
+      "board": "V2ChatWhoReacted",
+      "dark": "DarkV2ChatWhoReacted",
+      "sprint": "chat-1"
+    },
+    {
       "board": "V2Circle",
       "dark": "DarkV2Circle",
       "sprint": "16.5",
@@ -870,11 +935,114 @@
       "canvas": "Rounds · Crew"
     },
     {
+      "board": "V2CostCreate",
+      "dark": "DarkV2CostCreate",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
+      "board": "V2CostEvent",
+      "dark": "DarkV2CostEvent",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
+      "board": "V2CostPay",
+      "dark": "DarkV2CostPay",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
+      "board": "V2CreateFromChat",
+      "dark": "DarkV2CreateFromChat",
+      "sprint": "chat-4"
+    },
+    {
+      "board": "V2CreateFromHeadcount",
+      "dark": "DarkV2CreateFromHeadcount",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChat",
+      "dark": "DarkV2CrewChat",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatBell",
+      "dark": "DarkV2CrewChatBell",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatCard",
+      "dark": "DarkV2CrewChatCard",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2CrewChatEmpty",
+      "dark": "DarkV2CrewChatEmpty",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2ExpenseFromChat",
+      "dark": "DarkV2ExpenseFromChat",
+      "sprint": "chat-4"
+    },
+    {
       "board": "V2GroupAdd",
       "dark": "DarkV2GroupAdd",
       "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2HeadcountAsk",
+      "dark": "DarkV2HeadcountAsk",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2HeadcountCard",
+      "dark": "DarkV2HeadcountCard",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2HeadcountDone",
+      "dark": "DarkV2HeadcountDone",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2HeadcountHost",
+      "dark": "DarkV2HeadcountHost",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2PollAsk",
+      "dark": "DarkV2PollAsk",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2PollCard",
+      "dark": "DarkV2PollCard",
+      "sprint": "chat-2"
+    },
+    {
+      "board": "V2ChatCardGone",
+      "dark": "DarkV2ChatCardGone",
+      "sprint": "chat-5"
+    },
+    {
+      "board": "V2ChatCardOld",
+      "dark": "DarkV2ChatCardOld",
+      "sprint": "chat-5"
+    },
+    {
+      "board": "V2ChatCardPoll",
+      "dark": "DarkV2ChatCardPoll",
+      "sprint": "chat-5"
+    },
+    {
+      "board": "V2ChatCardRsvp",
+      "dark": "DarkV2ChatCardRsvp",
+      "sprint": "chat-5"
     },
     {
       "board": "V2HomeError",
@@ -917,6 +1085,11 @@
       "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Crew"
+    },
+    {
+      "board": "V2PollFromChat",
+      "dark": "DarkV2PollFromChat",
+      "sprint": "chat-4"
     },
     {
       "board": "V2SelectorHome",
@@ -966,6 +1139,99 @@
       "sprint": "16",
       "shipped": "v1.5.0",
       "canvas": "Rounds · Home and groups"
+    },
+    {
+      "board": "V2CostOffer",
+      "dark": "DarkV2CostOffer",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
+      "board": "V2CostSplit",
+      "dark": "DarkV2CostSplit",
+      "sprint": "money-1",
+      "shipped": null
+    },
+    {
+      "board": "V2ChatSuggest",
+      "dark": "DarkV2ChatSuggest",
+      "sprint": "chat-6"
+    },
+    {
+      "board": "V2ChatSuggestMore",
+      "dark": "DarkV2ChatSuggestMore",
+      "sprint": "chat-6"
+    },
+    {
+      "board": "V2ChatCardWaiting",
+      "dark": "DarkV2ChatCardWaiting",
+      "sprint": "chat-6"
+    },
+    {
+      "board": "V2NudgeEvent",
+      "dark": "DarkV2NudgeEvent",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeWho",
+      "dark": "DarkV2NudgeWho",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeSent",
+      "dark": "DarkV2NudgeSent",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeDown",
+      "dark": "DarkV2NudgeDown",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2NudgeAuto",
+      "dark": "DarkV2NudgeAuto",
+      "sprint": "nudges-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNew",
+      "dark": "DarkV2WhatsNew",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewCard",
+      "dark": "DarkV2WhatsNewCard",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewAlso",
+      "dark": "DarkV2WhatsNewAlso",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewOne",
+      "dark": "DarkV2WhatsNewOne",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewLarge",
+      "dark": "DarkV2WhatsNewLarge",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2SettingsWhatsNew",
+      "dark": "DarkV2SettingsWhatsNew",
+      "sprint": "whats-new-1",
+      "shipped": null
     }
   ]
 }

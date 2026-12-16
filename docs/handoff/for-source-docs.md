@@ -2,6 +2,45 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Notifications piece 1:
+
+- **Spec:** `app_config`'s `mention_breakthrough_minutes` is in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 16); copy it to the claude.ai spec.
+- **Notion:** the Notification settings deep dive can say piece A is `notify-1`, built and merged (PR 111, Dec 16), waiting on phones; B to D are `notify-2` to `notify-4`.
+
+From Chat pieces 4, 5 and 6:
+
+- **The committed plans** (`chat-4-plan.md`, `chat-5-plan.md`, `chat-6-plan.md`) predate Caleb's Dec 15 and 16 calls: event chats offer only Add to bring list and Split it; Make an event and Start a date poll are crew chat only, also from its +; a called-off poll's card says Cancelled. The project's copies of the plans have the Decided lines; the repo's committed plans stay as approved, so the changes live in the piece notes.
+- **The Chat canvas** has the redrawn boards (Dec 16); `design/` waits for a "Design:" commit (open questions).
+- **Spec:** the made line's `data` shape and `chat_card_events` belong in the chat section of `docs/spec/v1-feature-spec.md` and the claude.ai spec; `date_poll_votes` is in Realtime; `events_host_going` makes the host Going.
+- **Notion:** the Chat deep dive and the Features and Sprints rows can say pieces 4 to 6 are built and merged (PRs 100, 101, 102, 107, Dec 15), waiting on phones.
+
+From Nudges piece 1:
+
+- **Spec:** `events.auto_nudge_*`, `memberships.nudges_off`, `nudges.via` and the `bring` kind, and `app_config`'s `auto_nudge_max_count` and `auto_nudge_hour` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.
+- **The nudges-1 plan's tables line** says `nudges` gains an `automatic` mark; it is `via` (`one`, `all`, `auto`, A1). And `nudge_all` takes `asks` (Caleb, Dec 14). The plan is committed, so both live here and in `docs/sprints/nudges-1.md`.
+- **Build notes, set 6 (`V2NudgeDown`):** the Nudges switch is on Group settings under Mute this group; the board draws the Settings tab retired on Dec 8. `V2NudgeSent`: No answer yet reads "Asked today" after a nudge.
+- **Notion:** the Nudges row and its Decisions row can say it's built and merged (PR 99, Dec 15), with these decisions.
+
+From Money piece 1:
+
+- **Spec:** `events.cost_per_head_cents` and `events.split_offer_closed_at` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 14); copy them to the claude.ai spec.
+- **The money-1 plan's motions line** says Not this time and a split take the card away with the fast crossfade; it is Motion 12 · Approve a request (Caleb, Dec 14). The plan is committed, so the change lives here and in `docs/sprints/money-1.md`.
+- **Build notes, the past event (`MvpEventPast`):** a cost you still owe reads "Sam paid $48 · you owe $12" and opens the pay sheet (Caleb, Dec 14). The board still draws "$8 each".
+- **Notion:** the Money in the event row and the Decisions row can say it's built and merged (PR 96, Dec 15), with these decisions.
+
+From Chat piece 2:
+
+- **Spec:** the crew chat, headcount and poll tables and `device_tokens.app_version` are in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 13); copy them to the claude.ai spec.
+- **The chat-2 plan's Done when 9** says "its asker as host"; whoever makes the event hosts it (Caleb, Dec 13). The plan is committed, so the fix lives here and in `docs/sprints/chat-2.md`.
+- **The Chat deep dive doc and Notion:** whoever makes the event hosts; no grey line on close; the headcount folds away once it's an event; the crew chat's event card opens the event in the Crew tab.
+- **Build notes, the Crew tab (`V2CircleCrew`):** circle tiles are New circle's height, the name over "3 people", with no faces (Caleb, Dec 14). The board still draws the faces.
+
+From Chat piece 1:
+
+- **Spec:** the `message_reactions` row and `event_messages.reply_to_id` are in `docs/spec/v1-feature-spec.md` (Caleb's yes, Dec 13); copy them to the claude.ai spec.
+- **The Chat deep dive doc and Notion:** the hold lifts the message in place (Caleb, Dec 13); a mentioned name is `coral-ink` and the reply bar's edge `outline`, as the boards draw them; piece 2 now also carries piece 3 and polls (`chat-2`).
+- **Build notes, set 5 (chat):** the phone's message menu is replaced by Rounds' hold menu.
+
 Decisions to carry back, so the docs and the repo agree:
 
 - **Sprint plan, Sprint 18 · The website:** its home page was built in Sprint 17.6 (`docs/sprints/sprint-17.6-plan.md`); Sprint 18 keeps the create flow, the host's page, Your events, the One-offs band and confetti. Add a 17.6 row to the plan's table.

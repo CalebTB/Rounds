@@ -1,13 +1,12 @@
 // Sprint 9 · Event chat: Friendsgiving's chat as Sam reads it, with its
-// menus and their sheets, muted, offline, a message not sent, after the
+// menus (the hold menu since chat piece 1) and their sheets, muted, offline, a message not sent, after the
 // event, and an empty chat.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/features/chat/chat_line.dart';
 import 'package:rounds/features/chat/chat_repository.dart';
 import 'package:rounds/features/events/event_start.dart';
 
-import '../features/chat/chat_menu_kit.dart'
-    show menuItem, openMenu, sheetButton;
+import '../features/chat/chat_hold_kit.dart' show holdItem, holdOn, sheetButton;
 import '../features/chat/chat_test_kit.dart'
     show ChatWorld, central, tapSend, type;
 import '../support/app_harness.dart';
@@ -63,8 +62,9 @@ const _own = 'I can. Pick you up at 4:30.';
   return (world: world, id: id);
 }
 
-/// The boards' chat open, as [before] leaves its world.
-Future<ChatWorld> _chat(
+/// The boards' chat open, as [before] leaves its world. Chat piece 1's
+/// shots open it too.
+Future<ChatWorld> openBoardChat(
   WidgetTester tester, {
   bool upToAsk = false,
   void Function(ChatWorld world, String id)? before,
@@ -75,11 +75,12 @@ Future<ChatWorld> _chat(
   return world;
 }
 
-/// The chat with [words]' menu open and its [item] tapped, its sheet up.
+/// The chat with [words]' hold menu open and its [item] tapped, its sheet
+/// up.
 Future<void> _sheet(WidgetTester tester, String words, String item) async {
-  await _chat(tester);
-  await openMenu(tester, words);
-  await tester.tap(menuItem(item));
+  await openBoardChat(tester);
+  await holdOn(tester, words);
+  await tester.tap(holdItem(item));
   await tester.pumpAndSettle();
 }
 
@@ -91,21 +92,21 @@ Future<void> _answer(WidgetTester tester) async {
 }
 
 final sprint09ChatShots = [
-  BoardShot(board: 'MvpChat', dark: 'DarkChat', open: _chat),
+  BoardShot(board: 'MvpChat', dark: 'DarkChat', open: openBoardChat),
   BoardShot(
     board: 'MvpChatMenu',
     dark: 'DarkChatMenu',
     open: (tester) async {
-      await _chat(tester);
-      await openMenu(tester, _friends);
+      await openBoardChat(tester);
+      await holdOn(tester, _friends);
     },
   ),
   BoardShot(
     board: 'MvpChatMenuOwn',
     dark: 'DarkChatMenuOwn',
     open: (tester) async {
-      await _chat(tester);
-      await openMenu(tester, _own);
+      await openBoardChat(tester);
+      await holdOn(tester, _own);
     },
   ),
   BoardShot(
@@ -131,13 +132,13 @@ final sprint09ChatShots = [
     board: 'MvpChatMuted',
     dark: 'DarkChatMuted',
     open: (tester) =>
-        _chat(tester, before: (world, id) => world.chat.muted.add(id)),
+        openBoardChat(tester, before: (world, id) => world.chat.muted.add(id)),
   ),
   BoardShot(
     board: 'MvpChatOffline',
     dark: 'DarkChatOffline',
     open: (tester) async {
-      final world = await _chat(tester, upToAsk: true);
+      final world = await openBoardChat(tester, upToAsk: true);
       world.serverFollowsConnection();
       world.online.online = false;
       await tester.pumpAndSettle();
@@ -148,7 +149,7 @@ final sprint09ChatShots = [
     board: 'MvpChatFailed',
     dark: 'DarkChatFailed',
     open: (tester) async {
-      final world = await _chat(tester, upToAsk: true);
+      final world = await openBoardChat(tester, upToAsk: true);
       world.chat.sendFailure = const ChatFailure(ChatFailureKind.offline);
       await _answer(tester);
     },
@@ -156,7 +157,7 @@ final sprint09ChatShots = [
   BoardShot(
     board: 'MvpChatAfter',
     dark: 'DarkChatAfter',
-    open: (tester) => _chat(
+    open: (tester) => openBoardChat(
       tester,
       before: (world, id) => world.clock.current = central(11, 30, 12),
     ),

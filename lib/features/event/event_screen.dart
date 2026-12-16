@@ -18,6 +18,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../chat/chat_providers.dart';
+import '../chat/chat_room.dart';
 import '../crew/crew_group.dart';
 import '../events/event.dart';
 import '../events/events_failure.dart';
@@ -414,7 +415,7 @@ class _EventScreenState extends ConsumerState<EventScreen>
     }
     // The Chat card reads its own too, and keeps its line while it does;
     // so do the event's costs.
-    ref.invalidate(chatSummaryProvider(widget.eventId));
+    ref.invalidate(chatSummaryProvider(ChatRoom.event(widget.eventId)));
     ref.invalidate(eventCostsProvider(widget.eventId));
     final event = ref.read(eventDetailProvider(widget.eventId)).value?.event;
     if (event != null && event.isPolling) {
@@ -436,7 +437,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
   }
 
   /// Back to the tab: the screen under this one, or the tab's root when
-  /// nothing is under it.
+  /// nothing is under it. Over a crew chat (`EventTab.overCrewChat`), the
+  /// crew chat is the screen under it, as it was left.
   void _back(EventTab tab) {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {

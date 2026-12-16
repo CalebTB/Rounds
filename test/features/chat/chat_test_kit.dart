@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +12,9 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat/chat_send_button.dart';
+import 'package:rounds/features/chat_cards/chat_cards_repository.dart';
+import 'package:rounds/features/chat_plan/plan_hold.dart';
+import 'package:rounds/features/chat_plan/plan_starter.dart';
 import 'package:rounds/features/events/event_start.dart';
 import 'package:rounds/features/home/home_screen.dart';
 
@@ -22,6 +26,8 @@ import '../../support/fake_chat_thread_copies.dart';
 import '../../support/fake_clock.dart';
 import '../../support/fake_crew_repository.dart';
 import '../../support/fake_events_repository.dart';
+import '../../support/fake_chat_poll_repository.dart';
+import '../../support/fake_headcount_repository.dart';
 import '../../support/fake_id_maker.dart';
 import '../../support/fake_limits_repository.dart';
 import '../../support/fake_online_status.dart';
@@ -66,6 +72,17 @@ class ChatWorld {
       caller: () => auth.current?.id,
       now: () => clock.now().toUtc(),
     );
+    chatPolls = FakeChatPollRepository(
+      chat: chat,
+      caller: () => auth.current?.id,
+      now: () => clock.now().toUtc(),
+    );
+    headcounts = FakeHeadcountRepository(
+      chat: chat,
+      events: events,
+      caller: () => auth.current?.id,
+      now: () => clock.now().toUtc(),
+    );
   }
 
   final FakeAuth auth;
@@ -75,10 +92,28 @@ class ChatWorld {
   late final String groupId;
   late final FakeEventsRepository events;
   late final FakeChatRepository chat;
+
+  /// The crew chat's headcounts (Chat piece 2, Part D).
+  late final FakeHeadcountRepository headcounts;
+
+  /// The chats' polls (Chat piece 2, Part E).
+  late final FakeChatPollRepository chatPolls;
   final outbox = FakeChatOutbox();
   final online = FakeOnlineStatus();
   final copies = FakeChatThreadCopies();
   final limits = FakeLimitsRepository();
+
+  /// Which of the hold menu's plan actions are offered (Chat piece 4):
+  /// all four, as once every part of the piece is in, so the menus look
+  /// the same before and after the piece's parts are joined.
+  bool Function(PlanAction action) planReady = (_) => true;
+
+  /// Chat piece 5's card read, when a test needs its own; otherwise the
+  /// harness's, which reads the cards from [events].
+  ChatCardsRepository? chatCards;
+
+  /// More of the app's parts on fakes, for a test that needs them.
+  List<Override> overrides = [];
 
   /// The phone's push service, when a test needs pushes to arrive; none
   /// otherwise, as before Firebase.
@@ -131,8 +166,11 @@ class ChatWorld {
     events: events,
     limits: limits,
     chat: chat,
+    headcounts: headcounts,
+    chatPolls: chatPolls,
     chatOutbox: outbox,
     chatCopies: copies,
+    chatCards: chatCards,
     online: online,
     clock: clock,
     timeZone: zone,
@@ -140,6 +178,10 @@ class ChatWorld {
     pushMessages: pushes,
     phone: phone,
     textScale: textScale,
+    overrides: [
+      planReadyProvider.overrideWithValue(planReady),
+      ...overrides,
+    ],
   );
 
   /// Opens the app, then [eventId]'s chat from Home, as the event page's

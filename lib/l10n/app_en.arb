@@ -950,6 +950,24 @@
       }
     }
   },
+  "costsPastYouOwe": "{name} paid {amount} · you owe {owe}",
+  "@costsPastYouOwe": {
+    "description": "A past event's cost while the signed-in person still owes their share, in place of costsPastPaidBy (money-1; Caleb, Dec 14, 2026: \"Sam paid $48 · you owe $12\"). Tapping the card opens the pay sheet. {amount} and {owe} are written through MoneyWords.amount; {owe} is what they still owe on it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$48"
+      },
+      "owe": {
+        "type": "String",
+        "example": "$12"
+      }
+    }
+  },
   "costsPastYouPaid": "You paid {amount} · {each} each",
   "@costsPastYouPaid": {
     "description": "A past event's cost you paid, under what it was for: as \"Sam paid $64 · $8 each\" (MvpEventPast), said to you. Sprint 10.",
@@ -967,6 +985,284 @@
   "costsSomeone": "Someone",
   "@costsSomeone": {
     "description": "A past event's cost whose payer has left the group, so their name can't be read: \"Someone paid $64 · $8 each\". Sprint 10."
+  },
+  "eventFormCostLabel": "Cost per person",
+  "@eventFormCostLabel": {
+    "description": "Create and Edit event: the optional Cost per person row's label, under Repeats in the same group (V2CostCreate). It opens the Cost per person sheet. money-1."
+  },
+  "eventFormCostValue": "About {amount}",
+  "@eventFormCostValue": {
+    "description": "Create and Edit event: the Cost per person row's value once the host set one (V2CostCreate: \"About $15\"). {amount} is written through MoneyWords.amount. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "eventFormCostNone": "None",
+  "@eventFormCostNone": {
+    "description": "Create and Edit event: the Cost per person row's value while there is none, as Repeats reads \"Never\". No board draws it. money-1."
+  },
+  "eventCostSheetNote": "About what each person will pay. Everyone sees it before they answer.",
+  "@eventCostSheetNote": {
+    "description": "Cost per person sheet: the line under its title (\"Cost per person\", eventFormCostLabel). No board draws the sheet: it holds the amount field Add expense uses. money-1."
+  },
+  "eventCostSheetAmountLabel": "Each person",
+  "@eventCostSheetAmountLabel": {
+    "description": "Cost per person sheet: the small heading over the amount, in place of Add expense's \"You paid\". money-1."
+  },
+  "eventCostSheetDone": "Done",
+  "@eventCostSheetDone": {
+    "description": "Cost per person sheet: its main button. It sets the amount typed, or takes the cost away when the amount is $0.00. money-1."
+  },
+  "eventCostSheetRemove": "Remove",
+  "@eventCostSheetRemove": {
+    "description": "Cost per person sheet: the quiet button under Done once there is a cost per person. It takes it away. money-1."
+  },
+  "eventHostLineWithCost": "{hosting} · about {amount} each",
+  "@eventHostLineWithCost": {
+    "description": "Event page: the host line once the host set a cost per person (V2CostEvent: \"Hosted by Jordan · about $15 each\"). {amount} is written through MoneyWords.amount. money-1.",
+    "placeholders": {
+      "hosting": {
+        "type": "String",
+        "example": "Hosted by Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsEstimateLine": "About {amount} each · {name}’s estimate",
+  "@costsEstimateLine": {
+    "description": "The event page's Costs card while the event has no cost yet but the host set a cost per person (V2CostEvent). money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "costsEstimateYours": "About {amount} each · your estimate",
+  "@costsEstimateYours": {
+    "description": "The event page's Costs card, as the host sees it, while the event has no cost yet but they set a cost per person. No board draws it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsEstimateNoHost": "About {amount} each · the host’s estimate",
+  "@costsEstimateNoHost": {
+    "description": "The event page's Costs card while the event has no cost but an estimate, and its host has left so their name can't be read. No board draws it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsYouOweLine": "{note} {amount} · you owe {name} {share}",
+  "@costsYouOweLine": {
+    "description": "The event page's Costs card: a cost you still owe a share of (V2CostPay: \"Turkey and groceries $120 · you owe Jordan $15\"). Tapping it opens the pay sheet. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Turkey and groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$120"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "share": {
+        "type": "String",
+        "example": "$15"
+      }
+    }
+  },
+  "costsPaidRow": "{note} {amount} · Paid",
+  "@costsPaidRow": {
+    "description": "The event page's Costs card: a cost whose share of yours is marked paid. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "costsUnpaidLine": "{note} {amount} · {count, plural, =1{1 hasn’t paid} other{{count} haven’t paid}}",
+  "@costsUnpaidLine": {
+    "description": "The event page's Costs card as the person who paid the cost sees it: how many shares other than their own are still owed (V2NudgeEvent: \"Groceries $96 · 2 haven’t paid\"). money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "costsEveryonePaid": "{note} {amount} · everyone’s paid",
+  "@costsEveryonePaid": {
+    "description": "The event page's Costs card as the person who paid the cost sees it, once every other share is paid. No board draws it. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$96"
+      }
+    }
+  },
+  "costsYouOweTotal": "You owe {amount} in all",
+  "@costsYouOweTotal": {
+    "description": "The event page's Costs card with several costs you owe shares of: the line over them, the total still owed on the event. Tapping it opens the pay sheet, which lists each. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$27"
+      }
+    }
+  },
+  "eventPayTitle": "You owe {name} {amount}",
+  "@eventPayTitle": {
+    "description": "Pay sheet: its title when you owe one person on the event (V2CostPay: \"You owe Jordan $15.00\"). {amount} has its cents. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayTitleTotal": "You owe {amount}",
+  "@eventPayTitleTotal": {
+    "description": "Pay sheet: its title when you owe more than one person on the event; each has their own part under it. money-1.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$27.00"
+      }
+    }
+  },
+  "eventPaySubtitle": "{event} · {note}",
+  "@eventPaySubtitle": {
+    "description": "Pay sheet: the line under its title, the event and what the cost was for (V2CostPay: \"Friendsgiving · turkey and groceries\"). money-1.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "note": {
+        "type": "String",
+        "example": "Turkey and groceries"
+      }
+    }
+  },
+  "eventPayPersonHeading": "{name} · {amount}",
+  "@eventPayPersonHeading": {
+    "description": "Pay sheet with more than one person to pay: the heading of each one's part. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayCostLine": "{note} · {share}",
+  "@eventPayCostLine": {
+    "description": "Pay sheet: one cost in a part with more than one, what it was for and your share of it. money-1.",
+    "placeholders": {
+      "note": {
+        "type": "String",
+        "example": "Turkey"
+      },
+      "share": {
+        "type": "String",
+        "example": "$10.00"
+      }
+    }
+  },
+  "eventPayWays": "Ways to pay",
+  "@eventPayWays": {
+    "description": "Pay sheet: what a screen reader calls the pay rows together. money-1."
+  },
+  "eventPayVenmo": "Pay with Venmo",
+  "@eventPayVenmo": {
+    "description": "Pay sheet: the Venmo row (V2CostPay). It opens Venmo with the amount filled in. money-1."
+  },
+  "eventPayCashApp": "Pay with Cash App",
+  "@eventPayCashApp": {
+    "description": "Pay sheet: the Cash App row (V2CostPay). It opens Cash App with the amount filled in. money-1."
+  },
+  "eventPayZelle": "Copy {name}’s Zelle",
+  "@eventPayZelle": {
+    "description": "Pay sheet: the Zelle row (V2CostPay). It copies the handle. money-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "eventPayOpensWith": "Opens {payApp} with {amount} filled in",
+  "@eventPayOpensWith": {
+    "description": "Pay sheet: the line under Pay with Venmo and Pay with Cash App (V2CostPay). money-1.",
+    "placeholders": {
+      "payApp": {
+        "type": "String",
+        "example": "Venmo"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "eventPayZelleNote": "Zelle has no pay link, so the handle is copied",
+  "@eventPayZelleNote": {
+    "description": "Pay sheet: the line under the Zelle row (V2CostPay). money-1."
+  },
+  "eventPayVenmoMark": "V",
+  "@eventPayVenmoMark": {
+    "description": "Pay sheet: Venmo's letter on its row's tile (V2CostPay). money-1."
+  },
+  "eventPayCashAppMark": "C",
+  "@eventPayCashAppMark": {
+    "description": "Pay sheet: Cash App's letter on its row's tile (V2CostPay). money-1."
+  },
+  "eventPayZelleMark": "Z",
+  "@eventPayZelleMark": {
+    "description": "Pay sheet: Zelle's letter on its row's tile (V2CostPay). money-1."
   },
   "inboxPay": "Pay",
   "@inboxPay": {
@@ -4489,6 +4785,172 @@
       }
     }
   },
+  "inboxEventNudge": "{name} nudged you about {title}, {when}.",
+  "@inboxEventNudge": {
+    "description": "Notifications: the host nudged you about an event with one push covering several things (event_nudge, nudges-1): to answer and pay, to pay, or to bring something. No board draws it; in the voice of inboxRsvpNudge. An answer-only nudge reads inboxRsvpNudge.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "inboxEventNudgeAuto": "A reminder about {title}, {when}.",
+  "@inboxEventNudgeAuto": {
+    "description": "Notifications: Rounds nudged you by itself, for the host (an automatic event_nudge, nudges-1). It names nobody, as its push does (V2NudgePush). No board draws the row.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sat, Nov 28"
+      }
+    }
+  },
+  "waitingButton": "Waiting on {count}",
+  "@waitingButton": {
+    "description": "Event page, as the host: the button in Who’s coming that opens Who hasn’t (V2NudgeEvent, nudges-1). {count} is how many people the event is waiting on, someone on two lists counted once.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "waitingTitle": "Still waiting on",
+  "@waitingTitle": {
+    "description": "Who hasn’t: the large title (V2NudgeWho, nudges-1)."
+  },
+  "waitingCount": "{count, plural, =1{1 person. One push each, even for someone on two lists.} other{{count} people. One push each, even for someone on two lists.}}",
+  "@waitingCount": {
+    "description": "Who hasn’t: under the title (V2NudgeWho), how many people the lists hold, someone on two counted once.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "waitingNobody": "Nobody right now. Everyone has answered, paid and claimed something.",
+  "@waitingNobody": {
+    "description": "Who hasn’t: under the title when nobody is waiting any more, as after everyone answered while it was open. No board draws it (nudges-1)."
+  },
+  "waitingAnswerSection": "No answer yet · {count}",
+  "@waitingAnswerSection": {
+    "description": "Who hasn’t: the heading over those who haven’t answered (V2NudgeWho), with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "waitingPaySection": "Haven’t paid · {count}",
+  "@waitingPaySection": {
+    "description": "Who hasn’t: the heading over those who owe on the event’s costs (V2NudgeWho), with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "waitingBringSection": "Bringing nothing yet · {count}",
+  "@waitingBringSection": {
+    "description": "Who hasn’t: the heading over those going who have claimed nothing on the bring list (V2NudgeWho), with how many.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "waitingAsked": "{days, plural, =0{Asked today} =1{Asked yesterday} other{Asked {days} days ago}}",
+  "@waitingAsked": {
+    "description": "Who hasn’t: under someone with no answer yet (V2NudgeWho, \"Asked 5 days ago\"). Counted in days on this phone’s calendar since they were last asked: the event made, them joining, or their last nudge.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "waitingNothingClaimed": "Nothing claimed",
+  "@waitingNothingClaimed": {
+    "description": "Who hasn’t: under someone bringing nothing yet (V2NudgeWho)."
+  },
+  "waitingTileLabel": "{name}, {line}",
+  "@waitingTileLabel": {
+    "description": "Who hasn’t: what a screen reader hears for one tile, the name and the line under it.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "line": {
+        "type": "String",
+        "example": "Asked 5 days ago"
+      }
+    }
+  },
+  "waitingLoadingLabel": "Loading who hasn’t answered",
+  "@waitingLoadingLabel": {
+    "description": "Who hasn’t: what a screen reader says once while the skeleton shows."
+  },
+  "nudgeAllButton": "Nudge all {count}",
+  "@nudgeAllButton": {
+    "description": "Who hasn’t: the button that nudges everyone on the lists, one push each (V2NudgeWho, nudges-1).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "nudgeAllSending": "Nudging everyone",
+  "@nudgeAllSending": {
+    "description": "Who hasn’t: Nudge all while it sends."
+  },
+  "nudgeAllDone": "Nudged today",
+  "@nudgeAllDone": {
+    "description": "Who hasn’t: Nudge all once pressed, until 24 hours have passed (V2NudgeSent, Motion 32)."
+  },
+  "nudgeAllDoneLine": "{count, plural, =0{You can nudge again tomorrow.} =1{1 person got one push. You can nudge again tomorrow.} other{{count} people got one push each. You can nudge again tomorrow.}}",
+  "@nudgeAllDoneLine": {
+    "description": "Who hasn’t: under Nudged today (V2NudgeSent: \"4 people got one push each. You can nudge again tomorrow.\"). {count} is how many were nudged; 0 when that can’t be told.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "nudgeAllTooSoon": "You nudged everyone today. You can nudge again tomorrow.",
+  "@nudgeAllTooSoon": {
+    "description": "Who hasn’t: the toast when Nudge all is refused because the host pressed it in the last 24 hours, as from an event card in the chat (nudges-1, Done when 3)."
+  },
+  "nudgeAllNobody": "Nobody to nudge now. Everyone’s caught up.",
+  "@nudgeAllNobody": {
+    "description": "Who hasn’t: the toast when Nudge all finds nobody waiting any more."
+  },
+  "nudgeAllFailed": "Couldn’t nudge everyone. Check your connection and try again.",
+  "@nudgeAllFailed": {
+    "description": "Who hasn’t: the problem toast when Nudge all didn’t reach the server; its Retry sends it again."
+  },
+  "nudgeAllOutOfDate": "Couldn’t nudge everyone. Something changed since this loaded.",
+  "@nudgeAllOutOfDate": {
+    "description": "Who hasn’t: the problem toast when the server refused Nudge all for another reason; its Retry reads the lists again."
+  },
   "eventsViewLabel": "Which events",
   "@eventsViewLabel": {
     "description": "Events tab: what a screen reader calls the Upcoming | Past switch (MvpEvents' aria-label)."
@@ -6570,6 +7032,246 @@
       }
     }
   },
+  "pushChatReactionLikeTitle": "{title}",
+  "@pushChatReactionLikeTitle": {
+    "description": "Push, a like reaction to your message in an event's chat (chat_reaction, reaction like): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionLikeBody": "{name} liked: {message}",
+  "@pushChatReactionLikeBody": {
+    "description": "Push, a like reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionLoveTitle": "{title}",
+  "@pushChatReactionLoveTitle": {
+    "description": "Push, a love reaction to your message in an event's chat (chat_reaction, reaction love): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionLoveBody": "{name} loved: {message}",
+  "@pushChatReactionLoveBody": {
+    "description": "Push, a love reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionDislikeTitle": "{title}",
+  "@pushChatReactionDislikeTitle": {
+    "description": "Push, a dislike reaction to your message in an event's chat (chat_reaction, reaction dislike): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionDislikeBody": "{name} disliked: {message}",
+  "@pushChatReactionDislikeBody": {
+    "description": "Push, a dislike reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionHahaTitle": "{title}",
+  "@pushChatReactionHahaTitle": {
+    "description": "Push, a haha reaction to your message in an event's chat (chat_reaction, reaction haha): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionHahaBody": "{name} laughed at: {message}",
+  "@pushChatReactionHahaBody": {
+    "description": "Push, a haha reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionWowTitle": "{title}",
+  "@pushChatReactionWowTitle": {
+    "description": "Push, a wow reaction to your message in an event's chat (chat_reaction, reaction wow): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionWowBody": "{name} was amazed by: {message}",
+  "@pushChatReactionWowBody": {
+    "description": "Push, a wow reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatReactionQuestionTitle": "{title}",
+  "@pushChatReactionQuestionTitle": {
+    "description": "Push, a question reaction to your message in an event's chat (chat_reaction, reaction question): the push's title, the event's title. Only to the message's writer, only for a new reaction, never for a muted chat, nor across a block. No bell row. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatReactionQuestionBody": "{name} questioned: {message}",
+  "@pushChatReactionQuestionBody": {
+    "description": "Push, a question reaction to your message: the reactor's first name and the start of your message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushChatMentionTitle": "{title}",
+  "@pushChatMentionTitle": {
+    "description": "Push, someone mentioned you in an event's chat (chat_mention): the push's title, the event's title. Sent even when you muted the chat, in place of that message's chat_message push; never across a block. No bell row of its own. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatMentionBody": "{name} mentioned you: {message}",
+  "@pushChatMentionBody": {
+    "description": "Push, someone mentioned you in an event's chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens the event's chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Who's bringing pie?"
+      }
+    }
+  },
+  "pushCrewMessageTitle": "{title}",
+  "@pushCrewMessageTitle": {
+    "description": "Push, a new message in a group's crew chat (crew_message): the push's title, the group's name (data.group_name). One push per message, never to its sender, never across a block, nor for a muted crew chat or a muted group, nor to a phone older than crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "pushCrewMessageBody": "{name}: {message}",
+  "@pushCrewMessageBody": {
+    "description": "Push, a new message in a group's crew chat: the sender's first name and the message, cut to 200 characters with an ellipsis. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Lake this weekend?"
+      }
+    }
+  },
+  "pushCrewHeadcountTitle": "{title}",
+  "@pushCrewHeadcountTitle": {
+    "description": "Push, someone asked who's free in a group's crew chat (crew_message, card headcount): the push's title, the group's name. Sent as a crew message is. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "pushCrewHeadcountBody": "{name} asked who’s free: {message}",
+  "@pushCrewHeadcountBody": {
+    "description": "Push, someone asked who's free in a group's crew chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that group's crew chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Lake day Saturday?"
+      }
+    }
+  },
+  "pushChatPollTitle": "{title}",
+  "@pushChatPollTitle": {
+    "description": "Push, someone started a poll in a chat (chat_message or crew_message, card poll): the push's title, the event's title, or for a crew chat the group's name. Sent as a message is, and only to a phone at or above crew_pushes_min_app_version. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushChatPollBody": "{name} started a poll: {message}",
+  "@pushChatPollBody": {
+    "description": "Push, someone started a poll in a chat: the asker's first name and the question, cut to 200 characters. No board draws it. Tapping it opens that chat. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. chat-2.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "Which pie?"
+      }
+    }
+  },
   "inboxChatMessage": "{others, plural, =0{{name} wrote in the {title} chat.} =1{{name} and 1 other wrote in the {title} chat.} other{{name} and {others} others wrote in the {title} chat.}}",
   "@inboxChatMessage": {
     "description": "Notifications: new messages in an event's chat since you last read it (chat_message), one row per chat (MvpInbox: Priya and 2 others wrote in the Friendsgiving chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one); title is the event's title. Sprint 9.",
@@ -6585,6 +7287,56 @@
       "title": {
         "type": "String",
         "example": "Friendsgiving"
+      }
+    }
+  },
+  "inboxCrewMessage": "{others, plural, =0{{name} wrote in the crew chat.} =1{{name} and 1 other wrote in the crew chat.} other{{name} and {others} others wrote in the crew chat.}}",
+  "@inboxCrewMessage": {
+    "description": "Notifications: new messages in a group's crew chat since you last read it (crew_message), one row per crew chat (V2CrewChatBell: Jordan and 2 others wrote in the crew chat.). name is the latest sender's first name, in bold (data.actor_name); others is how many other people wrote in the row (data.sender_ids less one). The group's name starts the meta line under it. Chat piece 2.",
+    "placeholders": {
+      "others": {
+        "type": "int",
+        "example": "2"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "crewChatTitle": "Crew chat",
+  "@crewChatTitle": {
+    "description": "Crew chat: the top bar's title, over the group's name (V2CrewChat), and the heading of its card on the Crew tab (V2CrewChatCard). Chat piece 2."
+  },
+  "crewChatNotice": "Messages clear after a year",
+  "@crewChatNotice": {
+    "description": "Crew chat: the notice under the top bar, with the clock (V2CrewChat). A crew message is cleared 365 days after it was sent (crew_chat_keep_days). Chat piece 2."
+  },
+  "crewChatSayHi": "Say hi to {groupName}",
+  "@crewChatSayHi": {
+    "description": "Crew chat with no messages yet: the empty state's heading (V2CrewChatEmpty), and the card's line on the Crew tab (V2CrewChatCard). groupName is the group's name. Chat piece 2.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "crewChatEmptyMessage": "Everyone in the group can read this chat. Messages clear after a year.",
+  "@crewChatEmptyMessage": {
+    "description": "Crew chat with no messages yet: the line under the heading, on who can read it (V2CrewChatEmpty). Chat piece 2."
+  },
+  "crewChatAskWhosFree": "Ask who’s free",
+  "@crewChatAskWhosFree": {
+    "description": "Crew chat with no messages yet: the button under the empty state that opens Ask who's free (V2CrewChatEmpty, With headcount). Shown once the headcount is built (Chat piece 2, Part D)."
+  },
+  "crewChatCardSender": "{name}:",
+  "@crewChatCardSender": {
+    "description": "Crew tab, the crew chat card: who sent the last message, before its words (V2CrewChatCard: Jordan: Saturday works for me.). name is their first name, or You. Chat piece 2.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
       }
     }
   },
@@ -6666,6 +7418,15 @@
   "@chatReportedMessage": {
     "description": "Event chat: in place of a message you reported, for you alone; the sender isn't told (MvpChatReported). Sprint 9."
   },
+  "chatUnknownKind": "Update {appName} to see this",
+  "@chatUnknownKind": {
+    "description": "Event chat: in place of a message of a kind this build can't show, which a newer build sent; also the Chat card's line when it is the last. {appName} is the app config's name. Chat piece 1.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
   "chatComposerPlaceholder": "Message",
   "@chatComposerPlaceholder": {
     "description": "Event chat: the message box's placeholder, and what a screen reader hears for the box (MvpChat, Motion 21). Sprint 9."
@@ -6704,7 +7465,7 @@
   },
   "chatMenuLabel": "Message actions",
   "@chatMenuLabel": {
-    "description": "Event chat: what a screen reader hears for the phone's own small menu over a tapped message (MvpChatMenu). Sprint 9."
+    "description": "Event chat: what a screen reader hears for the hold menu's actions under a held message (V2ChatHold, V2ChatHoldOwn). Sprint 9; Rounds' own menu from chat piece 1."
   },
   "chatCopy": "Copy",
   "@chatCopy": {
@@ -6718,9 +7479,515 @@
   "@chatDelete": {
     "description": "Event chat: the menu's action on your own message, which asks first (MvpChatMenuOwn). Sprint 9."
   },
+  "chatPlanBring": "Add to bring list",
+  "@chatPlanBring": {
+    "description": "Chat hold menu, plan group: puts what the message names on the event's bring list (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
+  "chatPlanSplit": "Split it",
+  "@chatPlanSplit": {
+    "description": "Chat hold menu, plan group, on your own message only: splits the cost the message names (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+  },
+  "chatPlanEvent": "Make an event",
+  "@chatPlanEvent": {
+    "description": "Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B. The crew chat's Add menu says the same (V2ChatAddMenu, Crew chat)."
+  },
+  "chatPlanPoll": "Start a date poll",
+  "@chatPlanPoll": {
+    "description": "Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip and the crew chat's Add menu (V2ChatAddMenu, Crew chat) say the same. Chat piece 4, Part B."
+  },
+  "chatBringTitle": "Add to the bring list",
+  "@chatBringTitle": {
+    "description": "Add to bring list's sheet from a chat message: its title (V2BringFromChat). Chat piece 4, Part B."
+  },
+  "chatBringFromYours": "From your message “{text}”",
+  "@chatBringFromYours": {
+    "description": "Add to bring list's sheet: the line under its title, quoting your own message (V2BringFromChat: From your message “I’ll bring chips”). Chat piece 4, Part B.",
+    "placeholders": {
+      "text": {
+        "type": "String",
+        "example": "I’ll bring chips"
+      }
+    }
+  },
+  "chatBringFromTheirs": "From {name}’s message “{text}”",
+  "@chatBringFromTheirs": {
+    "description": "Add to bring list's sheet: the line under its title, quoting a friend's message (V2BringFromChat: From Priya’s message “Can someone grab ice?”). Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "text": {
+        "type": "String",
+        "example": "Can someone grab ice?"
+      }
+    }
+  },
+  "chatBringNeeded": "What’s needed",
+  "@chatBringNeeded": {
+    "description": "Add to bring list's sheet: the field's label, filled in from the message (V2BringFromChat). Chat piece 4, Part B."
+  },
+  "chatBringIt": "I’m bringing it",
+  "@chatBringIt": {
+    "description": "Add to bring list's sheet: the switch that claims the thing for you as it goes on the list (V2BringFromChat). Chat piece 4, Part B."
+  },
+  "chatBringWillShow": "You’ll show as bringing {item}.",
+  "@chatBringWillShow": {
+    "description": "Add to bring list's sheet: under I’m bringing it while it is on (V2BringFromChat: You’ll show as bringing chips.). Chat piece 4, Part B.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "chips"
+      }
+    }
+  },
+  "chatBringSwapOn": "You’ll bring {item} instead of {mine}.",
+  "@chatBringSwapOn": {
+    "description": "Add to bring list's sheet: under I’m bringing it while it is on and you were already bringing something, which goes back to open (one each). Chat piece 4, Part B.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "chips"
+      },
+      "mine": {
+        "type": "String",
+        "example": "rolls"
+      }
+    }
+  },
+  "chatBringSwap": "You’re bringing {mine}. Turn this on to swap.",
+  "@chatBringSwap": {
+    "description": "Add to bring list's sheet: under I’m bringing it, off, when you already bring something (V2BringFromChat, Already bringing something). Chat piece 4, Part B.",
+    "placeholders": {
+      "mine": {
+        "type": "String",
+        "example": "rolls"
+      }
+    }
+  },
+  "chatBringLeaveOpen": "It goes on the list as open.",
+  "@chatBringLeaveOpen": {
+    "description": "Add to bring list's sheet: under I’m bringing it after you turned it off. Chat piece 4, Part B."
+  },
+  "chatBringOpenNote": "It goes on the list as open, so anyone can claim it in one tap.",
+  "@chatBringOpenNote": {
+    "description": "Add to bring list's sheet from a friend's message: the note in place of the switch (V2BringFromChat, A friend’s message). Chat piece 4, Part B."
+  },
+  "chatBringAdd": "Add {item}",
+  "@chatBringAdd": {
+    "description": "Add to bring list's sheet: its button, naming the thing (V2BringFromChat: Add chips). Chat piece 4, Part B.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "chips"
+      }
+    }
+  },
+  "chatBringAdding": "Adding…",
+  "@chatBringAdding": {
+    "description": "Add to bring list's sheet: its button while the thing is being added. Chat piece 4, Part B."
+  },
+  "chatBringFoot": "It goes on {event}’s list, and the chat shows a line.",
+  "@chatBringFoot": {
+    "description": "Add to bring list's sheet: the note under its button (V2BringFromChat). Chat piece 4, Part B.",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "chatPlanGone": "That message is gone, so nothing was added.",
+  "@chatPlanGone": {
+    "description": "A plan from a chat message: the message was deleted, or can't be read any more. Chat piece 4, Part B."
+  },
+  "chatMadeBring": "{name} added {item} to the bring list",
+  "@chatMadeBring": {
+    "description": "Chat's grey line for a bring list item made from the message above it (V2ChatMadeLines: You added chips to the bring list). {item} is underlined and opens the bring list. {name} is You or a first name. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "You"
+      },
+      "item": {
+        "type": "String",
+        "example": "chips"
+      }
+    }
+  },
+  "chatMadeBringNone": "{name} added something to the bring list",
+  "@chatMadeBringNone": {
+    "description": "Chat's grey line for a bring list item made from a message, when the reader can't see the item (it was removed, or the list is off). Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "You"
+      }
+    }
+  },
+  "chatMadeCost": "{name} split {cost} among {count}",
+  "@chatMadeCost": {
+    "description": "Chat's grey line for a cost split from the message above it (V2ChatMadeLines: Dana split $40 for ice and drinks among 8). {cost} is underlined and opens the cost. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      },
+      "cost": {
+        "type": "String",
+        "example": "$40 for ice and drinks"
+      },
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "chatMadeCostWhat": "{amount} for {note}",
+  "@chatMadeCostWhat": {
+    "description": "Chat's grey line for a cost split: the cost, its amount and what it was for (V2ChatMadeLines: $40 for ice and drinks). Chat piece 4, Part B.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$40"
+      },
+      "note": {
+        "type": "String",
+        "example": "ice and drinks"
+      }
+    }
+  },
+  "chatMadeCostNone": "{name} split a cost",
+  "@chatMadeCostNone": {
+    "description": "Chat's grey line for a cost split from a message, when the reader can't see the cost. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "chatMadeEvent": "{name} made {title}, {when}",
+  "@chatMadeEvent": {
+    "description": "Chat's grey line for an event made from the message above it (V2ChatMadeLines: Sam made Leftovers lunch, Sun at 1 PM). {title} is underlined and opens the event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "title": {
+        "type": "String",
+        "example": "Leftovers lunch"
+      },
+      "when": {
+        "type": "String",
+        "example": "Sun at 1 PM"
+      }
+    }
+  },
+  "chatMadeEventNoDay": "{name} made {title}",
+  "@chatMadeEventNoDay": {
+    "description": "Chat's grey line for an event made from a message, when the event has no day yet. {title} is underlined and opens the event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "title": {
+        "type": "String",
+        "example": "Leftovers lunch"
+      }
+    }
+  },
+  "chatMadeEventNone": "{name} made an event",
+  "@chatMadeEventNone": {
+    "description": "Chat's grey line for an event made from a message, when the reader can't see the event (one for a circle they aren't in). Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "chatMadeWhenSoon": "{day} at {time}",
+  "@chatMadeWhenSoon": {
+    "description": "Chat's grey line for an event made from a message: its day this coming week, and its time, on this phone (Sun at 1 PM). Chat piece 4, Part B.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "E",
+        "example": "Sun"
+      },
+      "time": {
+        "type": "String",
+        "example": "1 PM"
+      }
+    }
+  },
+  "chatMadeDaySoon": "{day}",
+  "@chatMadeDaySoon": {
+    "description": "Chat's grey line for an event made from a message: its day this coming week, when it has no time (Sun). Chat piece 4, Part B.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "E",
+        "example": "Sun"
+      }
+    }
+  },
+  "chatMadePoll": "{name} started a date poll for {title}",
+  "@chatMadePoll": {
+    "description": "Chat's grey line for a date poll started from the message above it (V2ChatMadeLines: Priya started a date poll for Game night). {title} is underlined and opens the event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "title": {
+        "type": "String",
+        "example": "Game night"
+      }
+    }
+  },
+  "chatMadePollNone": "{name} started a date poll",
+  "@chatMadePollNone": {
+    "description": "Chat's grey line for a date poll started from a message, when the reader can't see its event. Chat piece 4, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatSuggestEvent": "Make it an event",
+  "@chatSuggestEvent": {
+    "description": "Chat, the chip under your own message that names one day: makes an event from it (V2ChatSuggest). The hold menu says Make an event. Chat piece 6, Part A."
+  },
+  "chatSuggestNotNow": "Not now",
+  "@chatSuggestNotNow": {
+    "description": "Chat, the × beside the chips under your own message, for screen readers: clears the suggestions (V2ChatSuggest). Chat piece 6, Part A."
+  },
+  "chatSuggestOnlyYou": "Suggestions, only you see these",
+  "@chatSuggestOnlyYou": {
+    "description": "Chat, for screen readers: the group of chips under your own message, which only the sender sees (V2ChatSuggest). Chat piece 6, Part A."
+  },
   "chatCopied": "Message copied",
   "@chatCopied": {
     "description": "Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9."
+  },
+  "chatReply": "Reply",
+  "@chatReply": {
+    "description": "Event chat: the hold menu's first action on a message, which starts a reply to it (V2ChatHold, V2ChatHoldOwn). Chat piece 1."
+  },
+  "chatReplyingTo": "Replying to {name}",
+  "@chatReplyingTo": {
+    "description": "Event chat: the reply bar over the message box, naming whose message the reply answers (V2ChatReplying). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatReplyingToYourself": "Replying to yourself",
+  "@chatReplyingToYourself": {
+    "description": "Event chat: the reply bar over the message box when the reply answers your own message (V2ChatReplying draws a friend's). Chat piece 1."
+  },
+  "chatStopReplying": "Stop replying",
+  "@chatStopReplying": {
+    "description": "Event chat: what a screen reader hears for the reply bar's X, which takes the reply away and keeps what was typed (V2ChatReplying's aria-label). Chat piece 1."
+  },
+  "chatQuoteGoTo": "Go to {name}’s message",
+  "@chatQuoteGoTo": {
+    "description": "Event chat: what a screen reader hears for a reply's quote, which glides to the original (V2ChatReply's aria-label, Motion 41). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatQuoteGoToYours": "Go to your message",
+  "@chatQuoteGoToYours": {
+    "description": "Event chat: what a screen reader hears for a reply's quote of your own message, which glides to it (V2ChatReply, Motion 41). Chat piece 1."
+  },
+  "chatQuoteDeleted": "Message deleted",
+  "@chatQuoteDeleted": {
+    "description": "Event chat: a reply's quote when the message it answered was deleted (V2ChatReplyGone). Chat piece 1."
+  },
+  "chatQuoteHidden": "Message hidden",
+  "@chatQuoteHidden": {
+    "description": "Event chat: a reply's quote when the message it answered is hidden from you: its sender is blocked, or you reported it (V2ChatReplyGone). Chat piece 1."
+  },
+  "chatMentionListLabel": "People in this chat",
+  "@chatMentionListLabel": {
+    "description": "Event chat: what a screen reader hears for the list of people that lifts over the message box when @ is typed (V2ChatMention's aria-label). Chat piece 1."
+  },
+  "chatMentionGoing": "Going",
+  "@chatMentionGoing": {
+    "description": "Event chat: under a name in the @ list, when that person is going (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionMaybe": "Maybe",
+  "@chatMentionMaybe": {
+    "description": "Event chat: under a name in the @ list, when that person answered Maybe (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionCantGo": "Can’t go",
+  "@chatMentionCantGo": {
+    "description": "Event chat: under a name in the @ list, when that person can't go (V2ChatMention). Chat piece 1."
+  },
+  "chatMentionNoReply": "No reply yet",
+  "@chatMentionNoReply": {
+    "description": "Event chat: under a name in the @ list, when that person hasn't answered (V2ChatMention). Chat piece 1."
+  },
+  "chatNewBelow": "{count} new",
+  "@chatNewBelow": {
+    "description": "Event chat: the pill above the message box when you're scrolled up and messages land, counting them; tapping it goes down to them (V2ChatNewBelow). Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatBackToNewest": "Back to newest",
+  "@chatBackToNewest": {
+    "description": "Event chat: the pill above the message box after a reply's quote glided you to its original; tapping it glides back down (Motion 41). Chat piece 1."
+  },
+  "chatReactLabel": "React",
+  "@chatReactLabel": {
+    "description": "Event chat: what a screen reader hears for the hold menu's row of six reactions (V2ChatHold). Chat piece 1."
+  },
+  "chatReactionLike": "Like",
+  "@chatReactionLike": {
+    "description": "Event chat: the thumbs-up reaction's name, read for its button in the hold menu and its badge (V2ReactionPack). A double tap gives it. Chat piece 1."
+  },
+  "chatReactionLove": "Love",
+  "@chatReactionLove": {
+    "description": "Event chat: the heart reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionDislike": "Dislike",
+  "@chatReactionDislike": {
+    "description": "Event chat: the thumbs-down reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionHaha": "Ha ha",
+  "@chatReactionHaha": {
+    "description": "Event chat: the laughing reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionWow": "Wow",
+  "@chatReactionWow": {
+    "description": "Event chat: the amazed reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactionQuestion": "Question",
+  "@chatReactionQuestion": {
+    "description": "Event chat: the question reaction's name (V2ReactionPack). Chat piece 1."
+  },
+  "chatReactOffline": "You’re offline. Reactions come back when you are.",
+  "@chatReactOffline": {
+    "description": "Event chat: under the hold menu's dimmed reaction row while offline (V2ChatHold, Offline). Chat piece 1."
+  },
+  "chatReactFailed": "Couldn’t save your reaction. Check your connection and try again.",
+  "@chatReactFailed": {
+    "description": "Event chat: the problem toast when a reaction, or taking one back, didn't reach the server; the message is back as it was. No board draws it. Chat piece 1."
+  },
+  "chatReactionCount": "{count}",
+  "@chatReactionCount": {
+    "description": "Event chat: the count on a reaction's badge, shown from 2 (V2ChatReactions: 2, 3). Past 9 it reads chatReactionCountMore. Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatReactionCountMore": "{max}+",
+  "@chatReactionCountMore": {
+    "description": "Event chat: a reaction's badge past 9 (chat piece 1's plan, Builds 4: 9+). Chat piece 1.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "example": "9"
+      }
+    }
+  },
+  "chatReactionBadgeLabel": "{reaction}, {count}",
+  "@chatReactionBadgeLabel": {
+    "description": "Event chat: what a screen reader hears for a reaction's badge under a message, and its filter in Who reacted (V2ChatReactions: Love, 2). reaction is one of chatReactionLike to chatReactionQuestion. Chat piece 1.",
+    "placeholders": {
+      "reaction": {
+        "type": "String",
+        "example": "Love"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "chatReactionBadgeLabelYours": "{reaction}, {count}, including you",
+  "@chatReactionBadgeLabelYours": {
+    "description": "Event chat: the same for the badge of the reaction you gave, which is tinted (V2ChatReactions: Like, 3, including you). Chat piece 1.",
+    "placeholders": {
+      "reaction": {
+        "type": "String",
+        "example": "Like"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "chatWhoReactedTitle": "Reactions",
+  "@chatWhoReactedTitle": {
+    "description": "Event chat: the title of the Who reacted sheet (V2ChatWhoReacted). Chat piece 1."
+  },
+  "chatWhoReactedOn": "On {name}’s “{message}”",
+  "@chatWhoReactedOn": {
+    "description": "Event chat: under Who reacted's title, the friend's message it is about: their first name and the message's first line (V2ChatWhoReacted). Chat piece 1.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "message": {
+        "type": "String",
+        "example": "anyone doing green beans?"
+      }
+    }
+  },
+  "chatWhoReactedOnYours": "On your “{message}”",
+  "@chatWhoReactedOnYours": {
+    "description": "Event chat: the same, for your own message. No board draws it. Chat piece 1.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "I can. Pick you up at 4:30."
+      }
+    }
+  },
+  "chatWhoReactedAll": "All {count}",
+  "@chatWhoReactedAll": {
+    "description": "Event chat: Who reacted's first filter, everyone who reacted (V2ChatWhoReacted: All 4). Shown when more than one reaction was given. Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "chatWhoReactedAllLabel": "All, {count}",
+  "@chatWhoReactedAllLabel": {
+    "description": "Event chat: what a screen reader hears for that filter (V2ChatWhoReacted). Chat piece 1.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "chatWhoReactedTakeBack": "Tap to take back",
+  "@chatWhoReactedTakeBack": {
+    "description": "Event chat: under You in Who reacted; tapping the row takes your reaction back (V2ChatWhoReacted). Chat piece 1."
   },
   "chatDeleteTitle": "Delete this message?",
   "@chatDeleteTitle": {
@@ -7113,6 +8380,158 @@
         "example": "Turkey"
       }
     }
+  },
+  "pushNudgeTitle": "{title}",
+  "@pushNudgeTitle": {
+    "description": "Push, a nudge from the host (event_nudge, by hand: Nudge all on Who hasn't): the push's title, the event's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeSoonTitle": "{title} is in {days} days",
+  "@pushNudgeSoonTitle": {
+    "description": "Push, an automatic nudge (event_nudge sent by Rounds itself, before the event's day): the push's title, the event's title and the whole days to its day in its zone, 2 or more (V2NudgePush: “Friendsgiving is in 3 days”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "days": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
+  "pushNudgeTomorrowTitle": "{title} is tomorrow",
+  "@pushNudgeTomorrowTitle": {
+    "description": "Push, an automatic nudge the day before the event: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeTodayTitle": "{title} is today",
+  "@pushNudgeTodayTitle": {
+    "description": "Push, an automatic nudge on the event's day, before it starts: the push's title. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "pushNudgeAnswerBody": "{name} is checking who’s in. Are you going?",
+  "@pushNudgeAnswerBody": {
+    "description": "Push, the host's nudge to someone who hasn't answered: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgePayNoteBody": "{name} sent a reminder about {note}. Open Rounds to see your share.",
+  "@pushNudgePayNoteBody": {
+    "description": "Push, the host's nudge to someone with an unpaid share on one of the event's costs: the host's first name and what the cost was for, as written on it (V2NudgePush: “Caleb sent a reminder about the groceries.”). Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      },
+      "note": {
+        "type": "String",
+        "example": "Groceries"
+      }
+    }
+  },
+  "pushNudgePayBody": "{name} sent a reminder about your share. Open Rounds to see it.",
+  "@pushNudgePayBody": {
+    "description": "Push, the host's nudge to someone with unpaid shares on several of the event's costs: the host's first name. Never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgeAnswerAndPayBody": "{name} is checking who’s in and about your share. Are you going?",
+  "@pushNudgeAnswerAndPayBody": {
+    "description": "Push, the host's one nudge to someone who hasn't answered and has an unpaid share: the host's first name. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgePayAndBringBody": "{name} is checking in about your share and the bring list.",
+  "@pushNudgePayAndBringBody": {
+    "description": "Push, the host's one nudge to someone with an unpaid share who is coming and bringing nothing: the host's first name (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Caleb"
+      }
+    }
+  },
+  "pushNudgeBringOneBody": "{label} still needs someone. Can you bring it?",
+  "@pushNudgeBringOneBody": {
+    "description": "Push, a nudge to someone coming and bringing nothing, when one thing on the bring list is unclaimed: the thing, as written on the list. By hand or automatic: it names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      }
+    }
+  },
+  "pushNudgeBringTwoBody": "{label} and {label2} still need someone. Can you bring one?",
+  "@pushNudgeBringTwoBody": {
+    "description": "Push, the same with two things unclaimed: both, as written on the list (V2NudgePush: “Cranberry sauce and rolls still need someone.”). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      },
+      "label2": {
+        "type": "String",
+        "example": "Rolls"
+      }
+    }
+  },
+  "pushNudgeBringMoreBody": "{label}, {label2} and more still need someone. Can you bring one?",
+  "@pushNudgeBringMoreBody": {
+    "description": "Push, the same with three or more things unclaimed: the first two added, as written on the list. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Cranberry sauce"
+      },
+      "label2": {
+        "type": "String",
+        "example": "Rolls"
+      }
+    }
+  },
+  "pushNudgeAutoAnswerBody": "You haven’t answered yet. Are you going?",
+  "@pushNudgeAutoAnswerBody": {
+    "description": "Push, an automatic nudge to someone who hasn't answered. Rounds sent it, so it names no one (V2NudgePush). Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoPayBody": "Your share is still open. Open Rounds to see it.",
+  "@pushNudgeAutoPayBody": {
+    "description": "Push, an automatic nudge to someone with an unpaid share on the event's costs. Names no one, and never the amount. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoAnswerAndPayBody": "You haven’t answered yet, and your share is still open. Are you going?",
+  "@pushNudgeAutoAnswerAndPayBody": {
+    "description": "Push, an automatic nudge to someone who hasn't answered and has an unpaid share. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
+  },
+  "pushNudgeAutoPayAndBringBody": "Your share and the bring list are waiting on you. Open Rounds to see them.",
+  "@pushNudgeAutoPayAndBringBody": {
+    "description": "Push, an automatic nudge to someone with an unpaid share who is coming and bringing nothing. Names no one. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals. Never an amount: it shows on the lock screen. nudges-1, drawn on V2NudgePush."
   },
   "inboxExpenseNew": "{name} added {amount} for {note} at {title}. Your share is {share}.",
   "@inboxExpenseNew": {
@@ -8170,9 +9589,9 @@
   "@manageMuteTitle": {
     "description": "Group settings (V2ManageMute). Sprint 16. The switch row above Leave group."
   },
-  "manageMuteDetail": "No pushes from {groupName}. It still shows in the bell.",
+  "manageMuteDetail": "From {groupName}, only mentions and changes to plans you’re going to. It all shows in the bell.",
   "@manageMuteDetail": {
-    "description": "Group settings (V2ManageMute). Sprint 16. Under Mute this group.",
+    "description": "Group settings (V2ManageMute). Sprint 16. Under Mute this group. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel of a plan the person said Going or Maybe to).",
     "placeholders": {
       "groupName": {
         "type": "String",
@@ -8183,6 +9602,164 @@
   "manageMuteFailed": "Couldn’t change that. Check your connection and try again.",
   "@manageMuteFailed": {
     "description": "Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it."
+  },
+  "manageNudgesTitle": "Nudges",
+  "@manageNudgesTitle": {
+    "description": "nudges-1 Part C. Group settings (V2NudgeDown). The switch row under Mute this group; on means nudges come."
+  },
+  "manageNudgesDetail": "Asks to answer, pay or bring something. Event reminders still come.",
+  "@manageNudgesDetail": {
+    "description": "nudges-1 Part C. Group settings (V2NudgeDown). Under Nudges."
+  },
+  "manageNudgesFailed": "Couldn’t change that. Check your connection and try again.",
+  "@manageNudgesFailed": {
+    "description": "nudges-1 Part C. Group settings. The problem toast when the Nudges switch didn't save; the switch has gone back. No board words it."
+  },
+  "autoNudgesTitle": "Automatic nudges",
+  "@autoNudgesTitle": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The row's title and the sheet's title."
+  },
+  "autoNudgesOff": "Off. {appName} can ask for you.",
+  "@autoNudgesOff": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeWho). The Automatic nudges row's line while nothing is switched on.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesOn": "On. {what}, {pace} at most.",
+  "@autoNudgesOn": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The Automatic nudges row's line once something is on: what Rounds asks about (autoNudgesWhat) and its pace (autoNudgesPaceWords).",
+    "placeholders": {
+      "what": {
+        "type": "String",
+        "example": "Answers and payments"
+      },
+      "pace": {
+        "type": "String",
+        "example": "every 2 days"
+      }
+    }
+  },
+  "autoNudgesWhat": "{asks, select, a{Answers} p{Payments} b{The bring list} ap{Answers and payments} ab{Answers and the bring list} pb{Payments and the bring list} other{Answers, payments and the bring list}}",
+  "@autoNudgesWhat": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). What is switched on, for autoNudgesOn: a answers, p payments, b the bring list, in that order.",
+    "placeholders": {
+      "asks": {
+        "type": "String",
+        "example": "ap"
+      }
+    }
+  },
+  "autoNudgesPaceWords": "{days, select, 1{once a day} 7{once a week} other{every 2 days}}",
+  "@autoNudgesPaceWords": {
+    "description": "nudges-1 Part C. Who hasn't (V2NudgeAuto). The pace in the row's line, for autoNudgesOn, by its days: 1, 2 or 7.",
+    "placeholders": {
+      "days": {
+        "type": "String",
+        "example": "2"
+      }
+    }
+  },
+  "autoNudgesLoadFailed": "Couldn’t load this. Tap to try again.",
+  "@autoNudgesLoadFailed": {
+    "description": "nudges-1 Part C. Who hasn't. The Automatic nudges row's line when its choices couldn't be read. No board words it."
+  },
+  "autoNudgesSheetNote": "{appName} asks for you, for {title} only.",
+  "@autoNudgesSheetNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under its title.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      }
+    }
+  },
+  "autoNudgesAsksLabel": "What {appName} asks about",
+  "@autoNudgesAsksLabel": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader calls the three switches together.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesAnswers": "Answers",
+  "@autoNudgesAnswers": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first switch."
+  },
+  "autoNudgesAnswersNote": "People who haven’t said if they’re coming",
+  "@autoNudgesAnswersNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Answers."
+  },
+  "autoNudgesPayments": "Payments",
+  "@autoNudgesPayments": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second switch."
+  },
+  "autoNudgesPaymentsNote": "People who still owe for this event",
+  "@autoNudgesPaymentsNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Payments."
+  },
+  "autoNudgesBring": "The bring list",
+  "@autoNudgesBring": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third switch."
+  },
+  "autoNudgesBringNote": "While things still need someone",
+  "@autoNudgesBringNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under The bring list."
+  },
+  "autoNudgesPaceHeading": "How often at most",
+  "@autoNudgesPaceHeading": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The heading over the three paces."
+  },
+  "autoNudgesDaily": "Once a day",
+  "@autoNudgesDaily": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The first pace."
+  },
+  "autoNudgesDailyNote": "The most {appName} will ask",
+  "@autoNudgesDailyNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a day.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "autoNudgesEveryTwoDays": "Every 2 days",
+  "@autoNudgesEveryTwoDays": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The second pace, picked at first."
+  },
+  "autoNudgesEveryTwoDaysNote": "A gentler pace",
+  "@autoNudgesEveryTwoDaysNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Every 2 days."
+  },
+  "autoNudgesWeekly": "Once a week",
+  "@autoNudgesWeekly": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The third pace."
+  },
+  "autoNudgesWeeklyNote": "For plans that are far off",
+  "@autoNudgesWeeklyNote": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). Under Once a week."
+  },
+  "autoNudgesPicked": "Picked",
+  "@autoNudgesPicked": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). What a screen reader hears for the tick on the pace picked."
+  },
+  "autoNudgesLimits": "Three asks at most for each thing. Answers and the bring list stop when the event starts.",
+  "@autoNudgesLimits": {
+    "description": "nudges-1 Part C. Automatic nudges sheet (V2NudgeAuto). The last line."
+  },
+  "autoNudgesFailed": "Couldn’t change automatic nudges. Check your connection and try again.",
+  "@autoNudgesFailed": {
+    "description": "nudges-1 Part C. Automatic nudges sheet. The problem toast when a change didn't save; the choices have gone back. No board words it."
   },
   "yourGroupsTitle": "Your groups",
   "@yourGroupsTitle": {
@@ -8604,9 +10181,9 @@
   "@oneOffMuteTitle": {
     "description": "A one-off's Settings tab: the mute switch (V2OneOffSettings). Sprint 17."
   },
-  "oneOffMuteDetail": "No pushes about it. It still shows in the bell.",
+  "oneOffMuteDetail": "Only mentions, and changes if you’re going. It all shows in the bell.",
   "@oneOffMuteDetail": {
-    "description": "A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17."
+    "description": "A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel if the person said Going or Maybe)."
   },
   "oneOffMuteFailed": "Couldn’t change Mute. Check your connection and try again.",
   "@oneOffMuteFailed": {
@@ -9095,5 +10672,1051 @@
   "eventLinkCantOpen": "Couldn’t open that event.",
   "@eventLinkCantOpen": {
     "description": "Toast when a guest link without a token can't be opened in the app or on the web. Sprint 17."
+  },
+  "chatAdd": "Add",
+  "@chatAdd": {
+    "description": "Chat: the + button's label beside the message box, which opens the Add menu (V2ChatAddMenu). Chat piece 2, Part D."
+  },
+  "chatAddClose": "Close",
+  "@chatAddClose": {
+    "description": "Chat: the + button's label while the Add menu is open, when it shows an X and closes the menu (V2ChatAddMenu). Chat piece 2, Part D."
+  },
+  "chatAddMenuLabel": "Add to the chat",
+  "@chatAddMenuLabel": {
+    "description": "Chat: what a screen reader hears for the small Add menu over the message box (V2ChatAddMenu). Chat piece 2, Part D."
+  },
+  "chatAddMakeEventLine": "Lands in the chat for RSVPs",
+  "@chatAddMakeEventLine": {
+    "description": "Crew chat's Add menu: the line under Make an event, which opens New event for the crew; the event's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026."
+  },
+  "chatAddDatePollLine": "Friends vote on the day",
+  "@chatAddDatePollLine": {
+    "description": "Crew chat's Add menu: the line under Start a date poll, which opens Start a poll for the crew; the poll's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026."
+  },
+  "chatAddAskWhosFreeLine": "In, Maybe or Out",
+  "@chatAddAskWhosFreeLine": {
+    "description": "Crew chat's Add menu: the line under Ask who’s free (V2ChatAddMenu, Crew chat). Chat piece 2, Part D."
+  },
+  "chatHoldClose": "Close",
+  "@chatHoldClose": {
+    "description": "Chat hold menu on a headcount (and from Part E a poll): closes it, so it takes no more answers. Only whoever asked sees it, while it is open. Chat piece 2, Part D."
+  },
+  "headcountQuestionLabel": "Question",
+  "@headcountQuestionLabel": {
+    "description": "Ask who’s free sheet: the question field's label (V2HeadcountAsk). Chat piece 2, Part D."
+  },
+  "headcountDayLabel": "Day",
+  "@headcountDayLabel": {
+    "description": "Ask who’s free sheet: the day row's name (V2HeadcountAsk). Chat piece 2, Part D."
+  },
+  "headcountDayOptional": "Optional",
+  "@headcountDayOptional": {
+    "description": "Ask who’s free sheet: the line under Day (V2HeadcountAsk). Chat piece 2, Part D."
+  },
+  "headcountDayAdd": "Add a day",
+  "@headcountDayAdd": {
+    "description": "Ask who’s free sheet: the day row's value before a day is picked; tapping the row opens the phone's own date picker. Chat piece 2, Part D."
+  },
+  "headcountDayClear": "Clear the day",
+  "@headcountDayClear": {
+    "description": "Ask who’s free sheet: the X beside the picked day, for a screen reader (V2HeadcountAsk). Chat piece 2, Part D."
+  },
+  "headcountAskNote": "Everyone in {groupName} can answer In, Maybe or Out.",
+  "@headcountAskNote": {
+    "description": "Ask who’s free sheet: the note above Ask (V2HeadcountAsk). groupName is the group's name. Chat piece 2, Part D.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "headcountAsk": "Ask",
+  "@headcountAsk": {
+    "description": "Ask who’s free sheet: the main button (V2HeadcountAsk). Chat piece 2, Part D."
+  },
+  "headcountAsking": "Asking…",
+  "@headcountAsking": {
+    "description": "Ask who’s free sheet: the main button while the headcount is sent. Chat piece 2, Part D."
+  },
+  "headcountAskFailed": "Couldn’t ask. Check your connection and try again.",
+  "@headcountAskFailed": {
+    "description": "Ask who’s free sheet: under the field when the headcount didn't reach the server. Chat piece 2, Part D."
+  },
+  "headcountAskRefused": "That question can’t be asked. Try different words.",
+  "@headcountAskRefused": {
+    "description": "Ask who’s free sheet: under the field when the server refused the question's text. Chat piece 2, Part D."
+  },
+  "headcountAsked": "{name} asked",
+  "@headcountAsked": {
+    "description": "Headcount card: who asked it, over the question (V2HeadcountCard: Priya asked). name is their first name, or chatYou. Chat piece 2, Part D.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "headcountIn": "In",
+  "@headcountIn": {
+    "description": "Headcount card: the In row (V2HeadcountCard). Chat piece 2, Part D."
+  },
+  "headcountMaybe": "Maybe",
+  "@headcountMaybe": {
+    "description": "Headcount card: the Maybe row (V2HeadcountCard). Chat piece 2, Part D."
+  },
+  "headcountOut": "Out",
+  "@headcountOut": {
+    "description": "Headcount card: the Out row (V2HeadcountCard). Chat piece 2, Part D."
+  },
+  "headcountRow": "{answer}, {count}",
+  "@headcountRow": {
+    "description": "Headcount card: what a screen reader hears for a row (V2HeadcountCard: In, 4). answer is headcountIn, headcountMaybe or headcountOut. Chat piece 2, Part D.",
+    "placeholders": {
+      "answer": {
+        "type": "String",
+        "example": "In"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "headcountRowYours": "{answer}, {count}, your answer",
+  "@headcountRowYours": {
+    "description": "Headcount card: what a screen reader hears for the row you picked (V2HeadcountCard: In, 5, your answer). Chat piece 2, Part D.",
+    "placeholders": {
+      "answer": {
+        "type": "String",
+        "example": "In"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "headcountAnswered": "{answered} of {total} answered",
+  "@headcountAnswered": {
+    "description": "Headcount card: the line under the rows (V2HeadcountCard: 6 of 9 answered). total is the group's members. Chat piece 2, Part D.",
+    "placeholders": {
+      "answered": {
+        "type": "int",
+        "example": "6"
+      },
+      "total": {
+        "type": "int",
+        "example": "9"
+      }
+    }
+  },
+  "headcountClosed": "Closed",
+  "@headcountClosed": {
+    "description": "Headcount card: the line under the rows once it is closed or became an event the reader can't see (V2HeadcountDone, Closed without one). Chat piece 2, Part D."
+  },
+  "headcountMakeEvent": "Make it an event",
+  "@headcountMakeEvent": {
+    "description": "Headcount card: the button that opens New event filled in from the headcount (V2HeadcountHost). Chat piece 2, Part D."
+  },
+  "headcountMakeEventAnyone": "Anyone in {groupName} can do this.",
+  "@headcountMakeEventAnyone": {
+    "description": "Headcount card: the line under Make it an event (V2HeadcountHost). groupName is the group's name. Chat piece 2, Part D.",
+    "placeholders": {
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "headcountMakeEventNobody": "Once someone says In, anyone can make it an event.",
+  "@headcountMakeEventNobody": {
+    "description": "Headcount card: the line under the dimmed Make it an event while nobody has said In (V2HeadcountHost, Nobody In yet). Chat piece 2, Part D."
+  },
+  "headcountAnswerFailed": "Couldn’t save your answer.",
+  "@headcountAnswerFailed": {
+    "description": "Headcount card: the problem toast when an answer didn't reach the server; the row goes back as it was. Chat piece 2, Part D."
+  },
+  "headcountCloseFailed": "Couldn’t close the headcount.",
+  "@headcountCloseFailed": {
+    "description": "Headcount card: the problem toast when Close in the hold menu didn't reach the server. Chat piece 2, Part D."
+  },
+  "headcountLoadFailed": "Couldn’t load this.",
+  "@headcountLoadFailed": {
+    "description": "Headcount card: in place of the rows when the headcount couldn't be read; Try again under it. Chat piece 2, Part D."
+  },
+  "headcountAlreadyEvent": "It’s already an event.",
+  "@headcountAlreadyEvent": {
+    "description": "Make it an event: the problem toast in the crew chat when someone else made it an event first (RD065). The form closes back to the chat. Chat piece 2, Part D."
+  },
+  "headcountNowClosed": "This headcount was closed.",
+  "@headcountNowClosed": {
+    "description": "Make it an event: the problem toast in the crew chat when whoever asked closed it while the form was open (RD067). Chat piece 2, Part D."
+  },
+  "headcountNobodyInNow": "Nobody’s In anymore.",
+  "@headcountNobodyInNow": {
+    "description": "Make it an event: the problem toast in the crew chat when everyone took back their In while the form was open (RD070). Chat piece 2, Part D."
+  },
+  "headcountEventMade": "{title} is made. {count, plural, =1{1 person is Going.} other{{count} people are Going.}}",
+  "@headcountEventMade": {
+    "description": "Crew chat: the toast after Make it an event made the event (Motion 43: Lake day is made. 4 people are Going.). title is the event's name; count is how many said In. Chat piece 2, Part D.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Lake day"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "eventFromHeadcountSaidIn": "{count, plural, =1{1 person said In.} other{{count} people said In.}}",
+  "@eventFromHeadcountSaidIn": {
+    "description": "New event from a headcount: the banner's first line (V2CreateFromHeadcount: 4 people said In.). Chat piece 2, Part D.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "eventFromHeadcountInvite": "{count, plural, =0{They’ll be marked Going.} =1{They’ll be marked Going. The other 1 gets the invite.} other{They’ll be marked Going. The other {count} get the invite.}}",
+  "@eventFromHeadcountInvite": {
+    "description": "New event from a headcount: the banner's second line (V2CreateFromHeadcount). count is the group's other members, who get the invite as for any event. Chat piece 2, Part D.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "chatLineMadeEvent": "{name} made {title} an event",
+  "@chatLineMadeEvent": {
+    "description": "Crew chat: the grey line when a headcount became an event (V2HeadcountDone: Priya made Lake day an event). name is their first name, or chatYou; title is the event's name. Chat piece 2, Part D.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "title": {
+        "type": "String",
+        "example": "Lake day"
+      }
+    }
+  },
+  "chatCardAsked": "{name} asked who’s free",
+  "@chatCardAsked": {
+    "description": "Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a headcount. name is the asker's first name, or chatYou. Chat piece 2, Part D.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatCardMadeEvent": "{name} made an event",
+  "@chatCardMadeEvent": {
+    "description": "Crew chat card on the Crew tab: the last line when the last message is the event card a headcount became. name is the maker's first name, or chatYou. Chat piece 2, Part D.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatAddPoll": "Poll",
+  "@chatAddPoll": {
+    "description": "Chat's Add menu: the Poll item, in an event chat and a crew chat (V2ChatAddMenu); also a reply's quote of a poll. Chat piece 2, Part E."
+  },
+  "chatAddPollLine": "Ask a question with choices",
+  "@chatAddPollLine": {
+    "description": "Chat's Add menu: the line under Poll (V2ChatAddMenu). Chat piece 2, Part E."
+  },
+  "chatCardStartedPoll": "{name} started a poll",
+  "@chatCardStartedPoll": {
+    "description": "Crew chat card on the Crew tab, and the event page's Chat card: the last line when the last message is a poll. name is the asker's first name, or chatYou. Chat piece 2, Part E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatPollAsked": "{name} asked",
+  "@chatPollAsked": {
+    "description": "Poll card: who asked it, over the question (V2PollCard: You asked). name is their first name, or chatYou. Chat piece 2, Part E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chatPollPickOne": "Pick one",
+  "@chatPollPickOne": {
+    "description": "Poll card: under the question when each person picks one choice (V2PollCard). Chat piece 2, Part E."
+  },
+  "chatPollPickAny": "Pick any",
+  "@chatPollPickAny": {
+    "description": "Poll card: under the question when people can pick more than one (V2PollCard, More than one allowed). Chat piece 2, Part E."
+  },
+  "chatPollRow": "{choice}, {count}",
+  "@chatPollRow": {
+    "description": "Poll card: what a screen reader hears for a choice (V2PollCard: Pecan, 2). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pecan"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "chatPollRowYours": "{choice}, {count}, your answer",
+  "@chatPollRowYours": {
+    "description": "Poll card: what a screen reader hears for a choice you picked (V2PollCard: Pumpkin, 5, your answer). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pumpkin"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "chatPollVoted": "{voted} of {total} voted",
+  "@chatPollVoted": {
+    "description": "Poll card: the line under the choices while it is open (V2PollCard: 6 of 12 voted). total is everyone who can read the chat. Chat piece 2, Part E.",
+    "placeholders": {
+      "voted": {
+        "type": "int",
+        "example": "6"
+      },
+      "total": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "chatPollClosedWon": "Closed. {choice} won.",
+  "@chatPollClosedWon": {
+    "description": "Poll card: the line under a closed poll's choices when one choice had the most votes (V2PollCard, Closed). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "chatPollClosedTied": "Closed. {choices} tied.",
+  "@chatPollClosedTied": {
+    "description": "Poll card: the line under a closed poll's choices when choices tied for the most votes. choices is each that tied, joined with chatPollListComma and chatPollListAnd. Chat piece 2, Part E.",
+    "placeholders": {
+      "choices": {
+        "type": "String",
+        "example": "Pumpkin and Apple"
+      }
+    }
+  },
+  "chatPollClosedNoVotes": "Closed. No votes.",
+  "@chatPollClosedNoVotes": {
+    "description": "Poll card: the line under a closed poll's choices when nobody voted. Chat piece 2, Part E."
+  },
+  "chatPollListAnd": "{before} and {last}",
+  "@chatPollListAnd": {
+    "description": "Poll card: joins the last choice that tied to the ones before it (Pumpkin and Apple). Chat piece 2, Part E.",
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "Pumpkin"
+      },
+      "last": {
+        "type": "String",
+        "example": "Apple"
+      }
+    }
+  },
+  "chatPollListComma": "{before}, {next}",
+  "@chatPollListComma": {
+    "description": "Poll card: joins choices that tied before the last (Pumpkin, Pecan). Chat piece 2, Part E.",
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "Pumpkin"
+      },
+      "next": {
+        "type": "String",
+        "example": "Pecan"
+      }
+    }
+  },
+  "chatPollVoteFailed": "Couldn’t save your vote.",
+  "@chatPollVoteFailed": {
+    "description": "Poll card: toast when a vote didn't reach the server; it has Retry. Chat piece 2, Part E."
+  },
+  "chatPollCloseFailed": "Couldn’t close the poll.",
+  "@chatPollCloseFailed": {
+    "description": "Poll card: toast when Close from the hold menu didn't reach the server; it has Retry. Chat piece 2, Part E."
+  },
+  "chatPollLoadFailed": "Couldn’t load this.",
+  "@chatPollLoadFailed": {
+    "description": "Poll card: in place of the choices when the poll couldn't be read, over Try again. Chat piece 2, Part E."
+  },
+  "chatPollNew": "New poll",
+  "@chatPollNew": {
+    "description": "New poll sheet: its title (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollQuestionLabel": "Question",
+  "@chatPollQuestionLabel": {
+    "description": "New poll sheet: the question field's label (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollChoices": "Choices",
+  "@chatPollChoices": {
+    "description": "New poll sheet: the heading over the choices, shown in capitals (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollChoiceHint": "Choice",
+  "@chatPollChoiceHint": {
+    "description": "New poll sheet: the hint in an empty choice's field (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollRemove": "Remove {choice}",
+  "@chatPollRemove": {
+    "description": "New poll sheet: what a screen reader hears for the X that removes a choice (V2PollAsk: Remove Pumpkin). Chat piece 2, Part E.",
+    "placeholders": {
+      "choice": {
+        "type": "String",
+        "example": "Pumpkin"
+      }
+    }
+  },
+  "chatPollRemoveEmpty": "Remove this choice",
+  "@chatPollRemoveEmpty": {
+    "description": "New poll sheet: what a screen reader hears for the X on a choice with nothing typed yet. Chat piece 2, Part E."
+  },
+  "chatPollAddChoice": "Add a choice",
+  "@chatPollAddChoice": {
+    "description": "New poll sheet: the row under the choices that adds one (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollMany": "People can pick more than one",
+  "@chatPollMany": {
+    "description": "New poll sheet: the switch's row (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollNote": "Everyone in this chat can vote, and change their vote until you close it.",
+  "@chatPollNote": {
+    "description": "New poll sheet: the note over Send poll (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollSend": "Send poll",
+  "@chatPollSend": {
+    "description": "New poll sheet: the button that starts the poll (V2PollAsk). Chat piece 2, Part E."
+  },
+  "chatPollSending": "Sending…",
+  "@chatPollSending": {
+    "description": "New poll sheet: Send poll while it is working. Chat piece 2, Part E."
+  },
+  "chatPollFailed": "Couldn’t send the poll. Check your connection and try again.",
+  "@chatPollFailed": {
+    "description": "New poll sheet: under the question when the poll didn't reach the server. Chat piece 2, Part E."
+  },
+  "chatPollRefused": "That poll can’t be sent. Try different words.",
+  "@chatPollRefused": {
+    "description": "New poll sheet: under the question when the server refused the question's or a choice's text (23514). Chat piece 2, Part E."
+  },
+  "chatPollBadChoices": "Check the choices and try again.",
+  "@chatPollBadChoices": {
+    "description": "New poll sheet: under the question when the server refused the choices (RD069). Chat piece 2, Part E."
+  },
+  "chatPollCancelled": "This event was cancelled, so its chat takes no polls.",
+  "@chatPollCancelled": {
+    "description": "New poll sheet: under the question when the event was cancelled meanwhile (RD015). Chat piece 2, Part E."
+  },
+  "fromYourMessage": "From your message",
+  "@fromYourMessage": {
+    "description": "The banner over a form filled in from a chat message, when the message is your own (V2BringFromChat, V2ExpenseFromChat, V2CreateFromChat, V2PollFromChat: From your message). The message's words go under it. Chat piece 4, Part G."
+  },
+  "fromTheirMessage": "From {name}’s message",
+  "@fromTheirMessage": {
+    "description": "The banner over a form filled in from a friend's chat message (V2BringFromChat: From Dana’s message). {name} is the friend's name. Chat piece 4, Part G.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "splitOfferWhen": "{title} · {when}",
+  "@splitOfferWhen": {
+    "description": "Home, the split offer card: its eyebrow, shown in capitals: the event's title and when its day was (V2CostOffer: Friendsgiving · last night). Money piece 1, Part C.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Friendsgiving"
+      },
+      "when": {
+        "type": "String",
+        "example": "last night"
+      }
+    }
+  },
+  "splitOfferLastNight": "last night",
+  "@splitOfferLastNight": {
+    "description": "Home, the split offer card: when the event's day was, the day before today on this phone (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferToday": "today",
+  "@splitOfferToday": {
+    "description": "Home, the split offer card: when the event's day was, today on this phone, as when its time zone is ahead of the phone's. Money piece 1, Part C."
+  },
+  "splitOfferWeekday": "{day}",
+  "@splitOfferWeekday": {
+    "description": "Home, the split offer card: when the event's day was, 2 or more days ago on this phone: the weekday, as Notifications words its days (Saturday). Money piece 1, Part C.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Saturday"
+      }
+    }
+  },
+  "splitOfferTitle": "Split the cost?",
+  "@splitOfferTitle": {
+    "description": "Home, the split offer card: its title (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferMessage": "{count, plural, =1{1 person came.} other{{count} people came.}} Add what you spent and it’s split evenly among them.",
+  "@splitOfferMessage": {
+    "description": "Home, the split offer card: under the title. count is everyone who came, the host included (V2CostOffer: 8 people came.). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitOfferSplit": "Split it",
+  "@splitOfferSplit": {
+    "description": "Home, the split offer card: the main button, which opens Split the cost (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferNotThisTime": "Not this time",
+  "@splitOfferNotThisTime": {
+    "description": "Home, the split offer card: the second button, which takes the offer away for good (V2CostOffer). Money piece 1, Part C."
+  },
+  "splitOfferCloseFailed": "Couldn’t close the offer.",
+  "@splitOfferCloseFailed": {
+    "description": "Home: the problem toast, with Retry, when Not this time didn't reach the server; the card comes back. Money piece 1, Part C."
+  },
+  "splitTitle": "Split the cost",
+  "@splitTitle": {
+    "description": "Split the cost: the top bar's title (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitNoteLabel": "What it was for",
+  "@splitNoteLabel": {
+    "description": "Split the cost: the label of the field for what the cost was for (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitTotalLabel": "Total",
+  "@splitTotalLabel": {
+    "description": "Split the cost: the label of the amount field (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitWhoCame": "Who came · {count}",
+  "@splitWhoCame": {
+    "description": "Split the cost: the heading over the people, shown in capitals, with everyone in (V2CostSplit: Who came · 8). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitWhoCameAmong": "Who came · {count}, splitting among {among}",
+  "@splitWhoCameAmong": {
+    "description": "Split the cost: the heading over the people, shown in capitals, once someone is left out (MotionSplit: Who came · 8, splitting among 7). Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "among": {
+        "type": "int"
+      }
+    }
+  },
+  "splitPeopleLabel": "Who came",
+  "@splitPeopleLabel": {
+    "description": "Split the cost: what a screen reader calls the group of people's tiles. Money piece 1, Part C."
+  },
+  "splitYou": "You",
+  "@splitYou": {
+    "description": "Split the cost: the host's own tile (V2CostSplit). Money piece 1, Part C."
+  },
+  "splitPaid": "Paid · {amount}",
+  "@splitPaid": {
+    "description": "Split the cost: under You, the host's share, born paid (V2CostSplit: Paid · $15.00). Money piece 1, Part C.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$15.00"
+      }
+    }
+  },
+  "splitLeftOut": "Left out",
+  "@splitLeftOut": {
+    "description": "Split the cost: under someone tapped out of the split (MotionSplit). Money piece 1, Part C."
+  },
+  "splitNote": "Split evenly among the people who came. Tap someone to leave them out. {appName} never moves the money.",
+  "@splitNote": {
+    "description": "Split the cost: the line under the people (V2CostSplit). {appName} is the app config's name. Money piece 1, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "splitButton": "Split {amount} among {count}",
+  "@splitButton": {
+    "description": "Split the cost: the main button (V2CostSplit: Split $120 among 8). count is everyone in, the host included. Money piece 1, Part C.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$120"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitButtonNoAmount": "Split among {count}",
+  "@splitButtonNoAmount": {
+    "description": "Split the cost: the main button, grey, before there is a total. Money piece 1, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitWorking": "Splitting",
+  "@splitWorking": {
+    "description": "Split the cost: the main button while the cost is being added. Money piece 1, Part C."
+  },
+  "splitFailed": "Couldn’t split the cost.",
+  "@splitFailed": {
+    "description": "Split the cost: the problem toast, with Retry, when the cost didn't get through. Everything typed stays. Money piece 1, Part C."
+  },
+  "splitEventClosed": "This event can’t take costs now.",
+  "@splitEventClosed": {
+    "description": "Split the cost: the problem toast when the event was cancelled or can no longer be seen. Money piece 1, Part C."
+  },
+  "splitLoadFailedTitle": "Couldn’t load who came",
+  "@splitLoadFailedTitle": {
+    "description": "Split the cost: the error state's title when who came couldn't be read. Money piece 1, Part C."
+  },
+  "splitLoadFailedMessage": "Check your connection and try again.",
+  "@splitLoadFailedMessage": {
+    "description": "Split the cost: the error state's message under its title. Money piece 1, Part C."
+  },
+  "splitGoing": "Going · {count}",
+  "@splitGoing": {
+    "description": "Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, with everyone in (V2ExpenseFromChat: Going · 8). Chat piece 4, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitGoingAmong": "Going · {count}, splitting among {among}",
+  "@splitGoingAmong": {
+    "description": "Split the cost from a chat message before the event's day ends: the heading over the people, shown in capitals, once someone is left out (Going · 8, splitting among 7). Chat piece 4, Part C.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "among": {
+        "type": "int"
+      }
+    }
+  },
+  "splitNoteGoing": "Split evenly among the people going. Tap someone to leave them out. {appName} never moves the money.",
+  "@splitNoteGoing": {
+    "description": "Split the cost from a chat message before the event's day ends: the line under the people (V2ExpenseFromChat). {appName} is the app's name. Chat piece 4, Part C.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "pollFormDaysFromMessage": "The days in the message are filled in. Add more if you like.",
+  "@pollFormDaysFromMessage": {
+    "description": "Find a date opened from a chat message that names days: the line under the days to offer (V2PollFromChat, days found). Chat piece 4, Part C."
+  },
+  "pollFormNoDaysFromMessage": "{minDays, plural, =1{Add a day or more to send it.} =2{Add two days or more to send it.} other{Add {minDays} days or more to send it.}}",
+  "@pollFormNoDaysFromMessage": {
+    "description": "Find a date opened from a chat message that names no days: the line under the empty days (V2PollFromChat, no days in the message: Add two days or more to send it.). {minDays} is the fewest days a poll offers. Chat piece 4, Part C.",
+    "placeholders": {
+      "minDays": {
+        "type": "int"
+      }
+    }
+  },
+  "chatCardStartedDatePoll": "{name} started a date poll",
+  "@chatCardStartedDatePoll": {
+    "description": "A date poll's card in the chat: who started it, beside the time (V2ChatCardPoll: Dana started a date poll). {name} is \"You\" for your own. Chat piece 5, Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "chatCardGoingMaybe": "{going} going · {maybe} maybe",
+  "@chatCardGoingMaybe": {
+    "description": "An event's card in the chat: the line beside the faces of those going (V2ChatCardRsvp: 4 going · 1 maybe). With nobody maybe, eventGoingCount is used. Chat piece 5, Part B.",
+    "placeholders": {
+      "going": {
+        "type": "int",
+        "example": "4"
+      },
+      "maybe": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "chatCardNoAnswers": "No answers yet",
+  "@chatCardNoAnswers": {
+    "description": "An event's card in the chat: the line in place of the counts while nobody has said Going or Maybe. Chat piece 5, Part B."
+  },
+  "chatCardPollAskAt": "Which days work for you? · {time}",
+  "@chatCardPollAskAt": {
+    "description": "A date poll's card in the chat: the line under its name when its days have a time (V2ChatCardPoll: Which days work for you? · 7 PM). Without a time, pollVoteHeading is used. Chat piece 5, Part B.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "7 PM"
+      }
+    }
+  },
+  "chatCardAnsweredHostPicks": "{answered} of {total} answered · {name} picks the day",
+  "@chatCardAnsweredHostPicks": {
+    "description": "A date poll's card in the chat, once you've voted on every day it shows: the line beside Open (V2ChatCardPoll, Answered: 7 of 9 answered · Dana picks the day). {name} is the host's. Chat piece 5, Part B.",
+    "placeholders": {
+      "answered": {
+        "type": "int",
+        "example": "7"
+      },
+      "total": {
+        "type": "int",
+        "example": "9"
+      },
+      "name": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "chatCardMoreDays": "{count, plural, =1{and 1 more day} other{and {count} more days}}",
+  "@chatCardMoreDays": {
+    "description": "A date poll's card in the chat: under the first four days when it offers more; Open shows them all (chat-5 plan: and 2 more days). Chat piece 5, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "chatCardOpen": "Open",
+  "@chatCardOpen": {
+    "description": "A card in the chat: the link at its end that opens the event or the date poll (V2ChatCardRsvp, V2ChatCardPoll). Chat piece 5, Part B."
+  },
+  "chatCardOpenLabel": "Open {title}",
+  "@chatCardOpenLabel": {
+    "description": "A card in the chat: what a screen reader hears for Open. {title} is the event's name. Chat piece 5, Part B.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Leftovers lunch"
+      }
+    }
+  },
+  "chatCardCancelled": "Cancelled. Nothing to answer any more.",
+  "@chatCardCancelled": {
+    "description": "A card in the chat whose event was cancelled: the line under its struck-through name (V2ChatCardGone, Event cancelled). Chat piece 5, Part B."
+  },
+  "chatCardPollGone": "Cancelled. Nothing to vote on any more.",
+  "@chatCardPollGone": {
+    "description": "A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Says Cancelled, as the poll's own menu does (Caleb, Dec 15). Chat piece 5, Part B."
+  },
+  "chatCardEventLabel": "Event",
+  "@chatCardEventLabel": {
+    "description": "An event's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardRsvp, aria-label Event). Chat piece 5, Part B."
+  },
+  "chatCardPollLabel": "Date poll",
+  "@chatCardPollLabel": {
+    "description": "A date poll's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardPoll, aria-label Date poll). Chat piece 5, Part B."
+  },
+  "hostRowWaiting": "{count, plural, =1{1 hasn’t answered} other{{count} haven’t answered}}",
+  "@hostRowWaiting": {
+    "description": "The host's row on an event's chat card: how many haven't answered (V2ChatCardWaiting: 3 haven’t answered). Tapping it opens Who hasn't. Chat piece 6, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "hostRowAsk": "One push each. Rounds asks politely.",
+  "@hostRowAsk": {
+    "description": "The host's row on an event's chat card, under how many haven't answered, before nudging (V2ChatCardWaiting). Chat piece 6, Part B."
+  },
+  "hostRowNudge": "Nudge {count}",
+  "@hostRowNudge": {
+    "description": "The host's row on an event's chat card: the button that sends each person who hasn't answered one answer nudge (V2ChatCardWaiting: Nudge 3). Chat piece 6, Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "hostRowNudging": "Nudging",
+  "@hostRowNudging": {
+    "description": "The host row's Nudge button while the nudges are on their way. No board words it. Chat piece 6, Part B."
+  },
+  "hostRowNudgedToday": "Nudged today",
+  "@hostRowNudgedToday": {
+    "description": "The host's row on an event's chat card once nudged, in place of the button (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B."
+  },
+  "hostRowAgainTomorrow": "You can nudge again tomorrow.",
+  "@hostRowAgainTomorrow": {
+    "description": "The host's row on an event's chat card once nudged, when Nudge comes back tomorrow (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B."
+  },
+  "hostRowAgainAt": "You can nudge again at {time}.",
+  "@hostRowAgainAt": {
+    "description": "The host's row on an event's chat card once nudged, when Nudge comes back later today. {time} is a time on the phone's clock, such as 9:40 PM. No board words it. Chat piece 6, Part B.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "9:40 PM"
+      }
+    }
+  },
+  "hostRowFailed": "Couldn’t send the nudges. Check your connection and try again.",
+  "@hostRowFailed": {
+    "description": "The problem toast when the host row's Nudge didn't get through; Retry sends it again. No board words it. Chat piece 6, Part B."
+  },
+  "hostRowAllAnswered": "Everyone has answered, so there’s no need to nudge",
+  "@hostRowAllAnswered": {
+    "description": "The toast when the host row's Nudge found nobody still to answer (RD017). No board words it. Chat piece 6, Part B."
+  },
+  "hostRowOutOfDate": "Couldn’t nudge. Something changed since this loaded.",
+  "@hostRowOutOfDate": {
+    "description": "The problem toast when the host row's Nudge was refused because the event changed (cancelled, or no longer theirs); Retry reads it again. No board words it. Chat piece 6, Part B."
+  },
+  "whatsNewTitle": "What’s new",
+  "@whatsNewTitle": {
+    "description": "What’s new: the heading over the deck, and the name a screen reader hears for its dialog (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewOverline": "What’s new in {version}",
+  "@whatsNewOverline": {
+    "description": "What’s new: the coral overline over the heading (V2WhatsNew, “WHAT’S NEW IN 1.6”). Shown in upper case. {version} is the cards’ version as the stores write it: 1.6 for 1.6.0, 1.6.1 for a fixes release. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.6"
+      }
+    }
+  },
+  "whatsNewClose": "Close",
+  "@whatsNewClose": {
+    "description": "What’s new: the X beside the heading, for screen readers (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewNext": "Next",
+  "@whatsNewNext": {
+    "description": "What’s new: the button under every window but the last (V2WhatsNew, V2WhatsNewCard). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewDone": "Done",
+  "@whatsNewDone": {
+    "description": "What’s new: the button under the last window, and the only one in a one-card release (V2WhatsNewAlso, V2WhatsNewOne). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewCardOf": "Card {n} of {count}",
+  "@whatsNewCardOf": {
+    "description": "What’s new: what a screen reader hears for a window and for the dots under the deck (V2WhatsNewCard, “Card 2 of 5”). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "2"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "whatsNewAlsoTitle": "Also new",
+  "@whatsNewAlsoTitle": {
+    "description": "What’s new: the title of the last window, the smaller things (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewAlsoLine": "Smaller things in this update.",
+  "@whatsNewAlsoLine": {
+    "description": "What’s new: the line under Also new (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "settingsWhatsNew": "What’s new",
+  "@settingsWhatsNew": {
+    "description": "Settings: the first row of the group with Help and contact, which opens the What’s new deck (V2SettingsWhatsNew). Hidden when the app has no cards for its version. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "settingsWhatsNewDetail": "See what came in {appName} {version}.",
+  "@settingsWhatsNewDetail": {
+    "description": "Settings: the line under What’s new (V2SettingsWhatsNew, “See what came in Rounds 1.6.”). {appName} is the app config’s name; {version} is the cards’ version as the stores write it. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "version": {
+        "type": "String",
+        "example": "1.6"
+      }
+    }
+  },
+  "whatsNewReactReplyTitle": "React and reply",
+  "@whatsNewReactReplyTitle": {
+    "description": "What’s new 1.6, card 1: its title (V2WhatsNew). At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyLine": "Answer any message with a reaction, or reply right under it.",
+  "@whatsNewReactReplyLine": {
+    "description": "What’s new 1.6, card 1: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyWhere": "In every chat",
+  "@whatsNewReactReplyWhere": {
+    "description": "What’s new 1.6, card 1: where the feature is, beside the pin. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyPictureLabel": "A message in a chat with the reaction row open above it",
+  "@whatsNewReactReplyPictureLabel": {
+    "description": "What’s new 1.6, card 1: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyPictureMessage": "Turkey’s handled. Who’s doing snacks?",
+  "@whatsNewReactReplyPictureMessage": {
+    "description": "What’s new 1.6, card 1’s picture: the friend’s message the reaction row is open over. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatTitle": "Crew chat",
+  "@whatsNewCrewChatTitle": {
+    "description": "What’s new 1.6, card 2: its title (V2WhatsNewCard). At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatLine": "Talk with your whole group, not just about one event.",
+  "@whatsNewCrewChatLine": {
+    "description": "What’s new 1.6, card 2: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatWhere": "Crew tab, under your group",
+  "@whatsNewCrewChatWhere": {
+    "description": "What’s new 1.6, card 2: where the feature is, beside the pin. The crew chat card sits under the group’s own card on the Crew tab. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatPictureLabel": "The Crew tab with the crew chat card",
+  "@whatsNewCrewChatPictureLabel": {
+    "description": "What’s new 1.6, card 2: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatPictureLast": "{name}: Anyone up for bowling Friday?",
+  "@whatsNewCrewChatPictureLast": {
+    "description": "What’s new 1.6, card 2’s picture: the last message on the drawn crew chat card. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "whatsNewCrewChatPictureFaces": "{count} in {groupName}",
+  "@whatsNewCrewChatPictureFaces": {
+    "description": "What’s new 1.6, card 2’s picture: beside the faces under the drawn crew chat card (“8 in The Usuals”). What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      },
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "whatsNewPlansTitle": "Plans from a message",
+  "@whatsNewPlansTitle": {
+    "description": "What’s new 1.6, card 3: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansLine": "Turn a message into a bring list item or a cost. In the crew chat, an event or date poll.",
+  "@whatsNewPlansLine": {
+    "description": "What’s new 1.6, card 3: its line. At most 90 characters. An event’s chat offers a bring list item and a cost; only the crew chat makes an event or a date poll (Caleb, Dec 15). What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansWhere": "In every chat, under your message",
+  "@whatsNewPlansWhere": {
+    "description": "What’s new 1.6, card 3: where the feature is, beside the pin. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansPictureLabel": "Your message I’ll bring chips, with a suggestion under it to add it to the bring list",
+  "@whatsNewPlansPictureLabel": {
+    "description": "What’s new 1.6, card 3: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansPictureAsk": "Who’s doing snacks?",
+  "@whatsNewPlansPictureAsk": {
+    "description": "What’s new 1.6, card 3’s picture: the friend’s message. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansPictureAnswer": "I’ll bring chips",
+  "@whatsNewPlansPictureAnswer": {
+    "description": "What’s new 1.6, card 3’s picture: your message, with the suggestion under it. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgeTitle": "Nudge who hasn’t answered",
+  "@whatsNewNudgeTitle": {
+    "description": "What’s new 1.6, card 4: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgeLine": "Hosts can nudge everyone who hasn’t answered, all at once.",
+  "@whatsNewNudgeLine": {
+    "description": "What’s new 1.6, card 4: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgeWhere": "Your event, Waiting on",
+  "@whatsNewNudgeWhere": {
+    "description": "What’s new 1.6, card 4: where the feature is, beside the pin: the host’s Waiting on button on the event page. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgePictureLabel": "Still waiting on, with people who haven’t answered and a Nudge all button",
+  "@whatsNewNudgePictureLabel": {
+    "description": "What’s new 1.6, card 4: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoOneOffs": "One-off plans with people outside your group",
+  "@whatsNewAlsoOneOffs": {
+    "description": "What’s new 1.6, Also new: a line (V2WhatsNewAlso). At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoPolls": "Date polls and headcounts in the crew chat",
+  "@whatsNewAlsoPolls": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoMention": "Mention a friend with @",
+  "@whatsNewAlsoMention": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoCost": "Add a cost inside an event and split it",
+  "@whatsNewAlsoCost": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoMute": "Mute the crew chat on its own",
+  "@whatsNewAlsoMute": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureJordan": "Jordan",
+  "@whatsNewPictureJordan": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPicturePriya": "Priya",
+  "@whatsNewPicturePriya": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureSam": "Sam",
+  "@whatsNewPictureSam": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureAlex": "Alex",
+  "@whatsNewPictureAlex": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureMorgan": "Morgan",
+  "@whatsNewPictureMorgan": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureGroup": "The Usuals",
+  "@whatsNewPictureGroup": {
+    "description": "What’s new 1.6 pictures: a made-up group drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
   }
 }

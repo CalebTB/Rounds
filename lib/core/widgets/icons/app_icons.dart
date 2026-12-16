@@ -51,7 +51,8 @@ enum AppIcons {
   /// banner (MvpMemberMenu, MvpMemberBlocked; Sprint 8).
   block('block'),
 
-  /// Report's flag, on a member's More menu (MvpMemberMenu; Sprint 8).
+  /// Report's flag, on a member's More menu (MvpMemberMenu; Sprint 8), and
+  /// the chat hold menu's Report (V2ChatHold; chat piece 1).
   flag('flag'),
 
   /// The camera on the owner's group mark (MvpManage; Sprint 8).
@@ -91,8 +92,74 @@ enum AppIcons {
   /// privacy, Sprint 11; split in two in Sprint 17.6).
   document('document'),
 
-  /// Settings' Delete account, a bin (MvpSettings; Sprint 11).
-  trash('trash');
+  /// Settings' Delete account, a bin (MvpSettings; Sprint 11), and the
+  /// chat hold menu's Delete (V2ChatHoldOwn; chat piece 1).
+  trash('trash'),
+
+  /// The chat hold menu's Reply, a curved arrow back (V2ChatHold; chat
+  /// piece 1).
+  reply('reply'),
+
+  /// The chat hold menu's Copy, two sheets (V2ChatHold; chat piece 1).
+  copy('copy'),
+
+  /// The chat's "3 new" and "Back to newest" pills, an arrow down
+  /// (V2ChatNewBelow, Motion 41; chat piece 1).
+  arrowDown('arrow_down'),
+
+  /// The crew chat card's speech bubble, on its plum tile (V2CrewChatCard;
+  /// Chat piece 2).
+  chat('chat'),
+
+  /// A raised hand: the headcount card's sunny tile and Ask who's free in
+  /// the chat's Add menu (V2HeadcountCard, V2ChatAddMenu; Chat piece 2).
+  hand('hand'),
+
+  /// Three lines of different lengths: Poll in the chat's Add menu and the
+  /// poll card's coral tile (V2ChatAddMenu, V2PollCard; Chat piece 2).
+  chatPoll('chat_poll'),
+
+  /// The quote mark on the banner over a form filled in from a chat
+  /// message (V2ExpenseFromChat and the other "from a message" boards;
+  /// Chat piece 4).
+  quote('quote'),
+
+  /// A bag: the chat hold menu's Add to bring list, and piece 6's chip
+  /// (V2ChatHoldPlan, V2ChatSuggest; Chat piece 4).
+  planBring('plan_bring'),
+
+  /// A receipt: the chat hold menu's Split it, and piece 6's chip
+  /// (V2ChatHoldPlan, V2ChatSuggest; Chat piece 4).
+  planSplit('plan_split'),
+
+  /// A calendar with a plus: the chat hold menu's Make an event, and piece
+  /// 6's chip (V2ChatHoldPlan, V2ChatSuggest; Chat piece 4).
+  planEvent('plan_event'),
+
+  /// A calendar with its days dotted: the chat hold menu's Start a date
+  /// poll, and piece 6's chip (V2ChatHoldPlan, V2ChatSuggest; Chat piece
+  /// 4).
+  planPoll('plan_poll'),
+
+  /// A calendar with a plus: the event card's coral tile (V2ChatCardRsvp;
+  /// Chat piece 5).
+  calendarAdd('calendar_add'),
+
+  /// A calendar with its days dotted: the date poll card's mint tile
+  /// (V2ChatCardPoll; Chat piece 5).
+  calendarDays('calendar_days'),
+
+  /// A calendar struck through: a card whose plan is gone
+  /// (V2ChatCardGone; Chat piece 5).
+  calendarOff('calendar_off'),
+
+  /// A sparkle: What's new's overline and its Settings row (V2WhatsNew,
+  /// V2SettingsWhatsNew; What's new piece 1).
+  sparkle('sparkle'),
+
+  /// An at sign: Also new's "Mention a friend with @" (V2WhatsNewAlso;
+  /// What's new piece 1, Part C).
+  at('at');
 
   const AppIcons(this._file, {this.hasGround = false});
 

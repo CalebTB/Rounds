@@ -125,7 +125,8 @@ begin
       '{"sub": "00000000-0000-4000-8000-%s", "role": "authenticated"}',
       lpad(reply.n::text, 12, '0')), true);
     insert into public.rsvps (event_id, user_id, response)
-    values (current_setting('test.game')::uuid, auth.uid(), reply.response);
+    values (current_setting('test.game')::uuid, auth.uid(), reply.response)
+    on conflict (event_id, user_id) do update set response = excluded.response;
   end loop;
 end $$;
 reset role;

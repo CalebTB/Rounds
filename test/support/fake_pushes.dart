@@ -84,6 +84,10 @@ class FakeDeviceRepository implements DeviceRepository {
   /// Called as each forget arrives, before it answers.
   void Function()? onForget;
 
+  /// The app version each register sent, in order (Chat piece 2): null
+  /// for one sent without it.
+  final appVersions = <String?>[];
+
   List<DeviceCall> get registers =>
       calls.where((call) => call.action == 'register').toList();
 
@@ -95,7 +99,9 @@ class FakeDeviceRepository implements DeviceRepository {
     required String token,
     required PushPlatform platform,
     required String timeZone,
+    String? appVersion,
   }) async {
+    appVersions.add(appVersion);
     calls.add((
       action: 'register',
       token: token,

@@ -159,6 +159,7 @@ class FakeEventsRepository implements EventsRepository {
     PhoneTimeZone? dayZone,
     String? circleId,
     bool guestsOn = false,
+    int? costPerHeadCents,
   }) {
     id ??= 'event-${++_made}';
     final madeIn = dayZone ?? zone;
@@ -183,6 +184,7 @@ class FakeEventsRepository implements EventsRepository {
         status: cancelled ? EventStatus.cancelled : EventStatus.scheduled,
         cancelledAt: cancelled ? clock.now().toUtc() : null,
         guestsOn: guestsOn || groupId == null,
+        costPerHeadCents: costPerHeadCents,
       ),
     );
     return id;
@@ -442,6 +444,7 @@ class FakeEventsRepository implements EventsRepository {
       bringListOn: was.bringListOn,
       createdAt: was.createdAt,
       timeZone: was.timeZone,
+      costPerHeadCents: was.costPerHeadCents,
     );
     final can = stored.votes[optionId] ?? const {};
     for (final person in {
@@ -468,6 +471,10 @@ class FakeEventsRepository implements EventsRepository {
 
   /// The event with [id] as stored now, whoever asks, or null.
   Event? eventWith(String id) => _events[id]?.event;
+
+  /// The event with [id] with its answers and poll as stored now, whoever
+  /// asks, or null, without counting as a read (Chat piece 5's card fake).
+  EventDetail? detailOf(String id) => _events[id]?.detail;
 
   /// Every answer to the event with [id] as stored now, in the order they
   /// were last given.
@@ -568,7 +575,7 @@ class FakeEventsRepository implements EventsRepository {
       throw const EventsFailure(EventsProblem.idTaken);
     }
     _check(draft);
-    return addEvent(
+    final id = addEvent(
       id: eventId,
       groupId: groupId,
       creatorId: me,
@@ -584,7 +591,12 @@ class FakeEventsRepository implements EventsRepository {
       dayZone: zone,
       circleId: circleId,
       guestsOn: guestsOn,
+      costPerHeadCents: draft.costPerHeadCents,
     );
+    // The host is Going on the event they make, as the server's
+    // events_host_going trigger sets it.
+    putAnswer(id, me, RsvpResponse.going);
+    return id;
   }
 
   @override
@@ -627,6 +639,7 @@ class FakeEventsRepository implements EventsRepository {
       timeZone: zoneName ?? was.timeZone,
       seriesId: was.seriesId,
       guestsOn: was.guestsOn,
+      costPerHeadCents: draft.costPerHeadCents,
     );
   }
 
@@ -665,6 +678,7 @@ class FakeEventsRepository implements EventsRepository {
       seriesId: was.seriesId,
       status: EventStatus.cancelled,
       cancelledAt: clock.now().toUtc(),
+      costPerHeadCents: was.costPerHeadCents,
     );
   }
 

@@ -30,7 +30,7 @@ No screens: Part A has no boards.
 
 ## Schema changes
 
-`20261213072106_web_events_and_email_codes.sql`, and `20261213074800_profiles_birthday_optional.sql` (A2). The
+`20261216235000_web_events_and_email_codes.sql`, and `20261216235100_profiles_birthday_optional.sql` (A2). The
 plan gives Part A one migration. The second came from Caleb's answer after the first was committed, and a committed
 migration isn't edited.
 

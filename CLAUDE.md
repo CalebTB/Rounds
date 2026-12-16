@@ -18,6 +18,8 @@ From Sprint 18 (Caleb, Dec 9, 2026), planning and building are separate. Sprint 
 4. **Close.** Once every part is merged, one thread runs `/sprint <n> close`: the checks on everything together, the phone steps, the sprint note and the hand-off.
 5. **Done.** Caleb runs the "Done when" list on real phones and marks the sprint done.
 
+A feature can ship in pieces instead of numbered sprints: Chat does, from Dec 12, 2026. A piece runs the same five steps under its name: `/sprint chat-1 B`, its plan `docs/sprints/chat-1-plan.md`, its branches `chat-1/<topic>`. It gets no `sprint-<n>` tag; it ships in the next release once Caleb has checked it on phones.
+
 ## Where things live
 
 | Path | What it is |
@@ -50,10 +52,10 @@ Which doc wins when two disagree: the sprint plan for what is built when (and a 
 2. **No hardcoded values.** Every colour, text style, space, radius, size, curve and duration comes from the theme generated from `design/tokens.json`. Words come from the strings file; the app name from the app config.
 3. **No fixed widths or heights.** Every screen holds on a small and a large phone and at the largest text size.
 4. **Simple and SOLID.** One job per file, files well under the line limit, widgets never call Supabase, anything that will change sits behind an interface.
-5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts, the keyboard and the chat message menu.
+5. **The phone's own screens** for date, time, photo, camera, files, sharing, permission prompts and the keyboard. The chat's hold menu is Rounds' own, with its reaction row (Caleb, Dec 12, 2026).
 6. **Motion from tokens only.** Text never changes size in a motion. Reduce Motion gets the fast crossfade.
 7. **Modern, simple, iOS-like.** Follow the board. If a board looks wrong, stop and say so. A screen that has shipped follows its goldens instead, and a pull request that changes them lists each under "Look changes".
-8. **Light first.** A screen is built against its light board. The dark sprint walks it against its dark board: Sprint 14 for version 1, Sprint 25 for v2.
+8. **Light first.** A screen is built against its light board. The dark sprint walks it against its dark board: Sprint 14 for version 1, Sprint 25 for v2. A feature built in pieces, such as Chat, ships each piece with its light and dark boards together (Caleb, Dec 12, 2026).
 9. **Test people for building.** Sign-in is built. Debug builds keep the "Sign in as" list of seven test people, each seeded on the local stack as a different case, from empty to full. A release build can't reach it. Features reach sign-in only through the auth interface.
 10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
 11. **Ask before removing or renaming.** Unused code goes through `/prune`. A name changes through `/change-name`.
@@ -115,7 +117,7 @@ The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design f
 ## Never
 
 - Edit anything under `design/`, `docs/plan/` or `docs/spec/`.
-- Push to `main` or `dev`, commit on either, or merge a pull request. `main` is the release branch: every merge into it is a new build for users. Work goes on its own branch (`sprint-<n>/<topic>`), cut from `dev`, is pushed there, and reaches `dev` through a pull request that Caleb merges. Open it with the base named: `--base dev`.
+- Push to `main` or `dev`, commit on either, or merge a pull request. `main` is the release branch: every merge into it is a new build for users. Work goes on its own branch (`sprint-<n>/<topic>`, or `chat-1/<topic>` for a piece), cut from `dev`, is pushed there, and reaches `dev` through a pull request that Caleb merges. Open it with the base named: `--base dev`.
 - Open a pull request into `main` unless Caleb asks for one. A release is a pull request from `dev` into `main`. A fix for the live app goes on `hotfix/<topic>`, cut from `main`, and is merged into `main` and then into `dev`. A hook blocks the rest.
 - Edit a committed migration, or deploy to or reset the live Supabase project. A committed migration goes to staging (`staging-dev`) when it merges into `dev`, and to live only with a release merged into `main` (`docs/RELEASES.md`). Never `supabase db push` to either.
 - Put a secret, or a key that bypasses row-level security, in the app or the repo.

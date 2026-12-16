@@ -53,7 +53,8 @@ begin
       perform public.join_group(current_setting('test.code'));
     end if;
     insert into public.rsvps (event_id, user_id, response)
-    values (current_setting('test.swap')::uuid, auth.uid(), 'going');
+    values (current_setting('test.swap')::uuid, auth.uid(), 'going')
+    on conflict (event_id, user_id) do update set response = excluded.response;
     insert into public.ss_participants (event_id, user_id, joined)
     values (current_setting('test.swap')::uuid, auth.uid(), true);
     insert into public.ss_wishes (event_id, user_id, note, links)

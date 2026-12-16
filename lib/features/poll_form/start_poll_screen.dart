@@ -13,6 +13,8 @@ import '../event_form/close_event_form.dart';
 import '../events/events_providers.dart';
 import 'poll_form_page.dart';
 import 'poll_form_skeleton.dart';
+import 'poll_from_crew_chat.dart';
+import 'poll_from_message.dart';
 
 /// Start a poll (MvpPollNew, MvpPollNewEmpty), from the New event sheet's
 /// Poll the group: Cancel and "Find a date" in the top bar, the one form,
@@ -27,8 +29,25 @@ import 'poll_form_skeleton.dart';
 /// with Try again. Sending makes the poll for everyone in the group; then
 /// the form closes and the new poll's page opens on the tab it was opened
 /// from, Home or Events, as Create event's new event does.
+///
+/// Start a date poll opens it from a chat message ([fromMessage],
+/// V2PollFromChat; Chat piece 4, Builds 6): the "From Dana's message"
+/// banner, the name and the days the message names, for the chat's group.
+/// Sending makes the poll as usual; then the form closes back to the chat
+/// with the poll's id, for its line.
+///
+/// Start a date poll in the crew chat's + opens it for that crew
+/// ([fromCrewChat]; Caleb, Dec 16, 2026): empty, with no banner. Sending
+/// closes it back to the chat with the poll's id, for its card.
 class StartPollScreen extends ConsumerStatefulWidget {
-  const StartPollScreen({super.key});
+  const StartPollScreen({super.key, this.fromMessage, this.fromCrewChat})
+    : assert(fromMessage == null || fromCrewChat == null, 'One or other');
+
+  /// The chat message Start a date poll opened it from, or null.
+  final PollFromMessage? fromMessage;
+
+  /// The crew chat whose + opened it, or null.
+  final PollFromCrewChat? fromCrewChat;
 
   @override
   ConsumerState<StartPollScreen> createState() => _StartPollScreenState();
@@ -46,7 +65,12 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final groupId = ref.watch(currentGroupIdProvider);
+    final message = widget.fromMessage;
+    final crewChat = widget.fromCrewChat;
+    final groupId =
+        message?.groupId ??
+        crewChat?.groupId ??
+        ref.watch(currentGroupIdProvider);
     final groupName = groupId == null
         ? null
         : ref.watch(crewGroupProvider(groupId)).value?.name;
@@ -66,7 +90,10 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
             label: groupName == null
                 ? strings.pollFormSend
                 : strings.pollFormSendTo(groupName),
-            onSent: (eventId) => _opened(groupId, eventId),
+            fromMessage: message,
+            onSent: (eventId) => message == null && crewChat == null
+                ? _opened(groupId, eventId)
+                : _madeInChat(groupId, eventId),
           ),
           loading: (_) => const PollFormSkeleton(),
           failure: (context, {required onRetry, required retrying}) =>
@@ -84,14 +111,26 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
     );
   }
 
-  /// The new poll's page, in place of the form, on the tab under it. The
-  /// tab's lists read the group's events again the next time they show.
-  void _opened(String? groupId, String eventId) {
+  /// The poll is made from a chat message, or the crew chat's +: back to
+  /// the chat with its id, which writes its line (Motion 45) or card.
+  void _madeInChat(String? groupId, String eventId) {
+    _readEventsAgain(groupId);
+    // Past the form's own back, which asks first: it is sent.
+    Navigator.of(context).pop<String>(eventId);
+  }
+
+  void _readEventsAgain(String? groupId) {
     if (groupId != null) {
       ref
         ..invalidate(upcomingEventsProvider(groupId))
         ..invalidate(hasAnyEventProvider(groupId));
     }
+  }
+
+  /// The new poll's page, in place of the form, on the tab under it. The
+  /// tab's lists read the group's events again the next time they show.
+  void _opened(String? groupId, String eventId) {
+    _readEventsAgain(groupId);
     final router = GoRouter.of(context);
     final tab = UnderTheForm.tabRoot(router) == AppRoutes.events
         ? AppRoutes.events

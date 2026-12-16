@@ -14,7 +14,7 @@ Deno.test("everything goes out with every switch on, or with no settings row", (
   for (const kind of [
     "event_new", "event_changed", "event_cancelled", "rsvp_nudge", "santa_nudge", "santa_drawn", "reminder",
     "poll_new", "poll_nudge", "poll_picked", "birthday", "chat_message",
-    "expense_new", "balance_paid", "balance_nudge", "slot_removed",
+    "expense_new", "balance_paid", "balance_nudge", "slot_removed", "chat_reaction", "chat_mention",
   ]) {
     assertEquals(allowsPush(kind, ALL_ON), true, kind);
     assertEquals(allowsPush(kind, undefined), true, kind);
@@ -42,6 +42,8 @@ Deno.test("RSVP nudges off stops the three nudges only", () => {
 Deno.test("chat messages off stops the chat push only", () => {
   const prefs = { ...ALL_ON, chat_messages: false };
   assertEquals(allowsPush("chat_message", prefs), false);
+  assertEquals(allowsPush("chat_reaction", prefs), false);
+  assertEquals(allowsPush("chat_mention", prefs), false);
   assertEquals(allowsPush("event_new", prefs), true);
   assertEquals(allowsPush("reminder", prefs), true);
   assertEquals(allowsPush("rsvp_nudge", prefs), true);

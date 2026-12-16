@@ -219,13 +219,6 @@ abstract final class ComponentAmounts {
   /// `Hairlines.ring`, 2.
   static const double cameraBadgeRing = 3;
 
-  /// The phone's own small menu over a chat message grows with the phone's
-  /// text size up to this much and no further, as iPhone's own edit menu
-  /// stops growing: the same limit as the wheels, xxxLarge (Sprint 9).
-  /// Past it, at about 3.1x, "Report" alone with the menu's page arrows
-  /// is wider than the smallest phone, and the phone's menu cuts it short.
-  static const double phoneMenuTextScaleMax = wheelTextScaleMax;
-
   /// The side padding of the event page's coral count of new chat
   /// messages (MvpEvent, `padding: 0 calc(var(--space-1) * 1.5)`), Sprint 9.
   static const double chatCountInset = AppSpacing.space1 * 1.5;
@@ -251,6 +244,10 @@ abstract final class ComponentAmounts {
   /// The arrow on chat's Send button, in points (MvpChat, `width="20"`),
   /// between `icon-sm` and `icon-md`.
   static const double chatSendIcon = 20;
+
+  /// The quote mark on the banner over a form filled in from a chat
+  /// message, in points (V2ExpenseFromChat, `width="20"`; Chat piece 4).
+  static const double fromMessageIcon = 20;
 
   /// Chat's message box grows with what is typed to this many lines, then
   /// scrolls ("a few lines"; no board draws a long draft)…

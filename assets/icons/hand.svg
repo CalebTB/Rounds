@@ -1,0 +1,2 @@
+<!-- design/screens/light/V2HeadcountCard.dc.html (the headcount card's sunny tile); the same in V2ChatAddMenu.dc.html (Ask who's free) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12 V6 A1.5 1.5 0 0 1 11 6 V11 M11 10 V4.5 A1.5 1.5 0 0 1 14 4.5 V11 M14 10 V5.5 A1.5 1.5 0 0 1 17 5.5 V14 C17 18 14.8 20.5 11.5 20.5 C9 20.5 7.6 19.3 6.4 17.4 L4.2 13.8 A1.5 1.5 0 0 1 6.8 12.3 L8 14"/></svg>

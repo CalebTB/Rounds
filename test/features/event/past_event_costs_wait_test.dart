@@ -48,7 +48,8 @@ void main() {
 
     world.crew.hold!.complete();
     await tester.pumpAndSettle();
-    expect(find.text('Sam paid \$56 · \$8 each'), findsOneWidget);
+    // Alex still owes an $8 share, so it says so (money-1).
+    expect(find.text('Sam paid \$56 · you owe \$8'), findsOneWidget);
     expect(find.textContaining('Someone'), findsNothing);
   });
 
