@@ -23,6 +23,14 @@ export type CircleMember = { circle_id: string; user_id: string };
  */
 export type GuestReach = { event_id: string; user_id: string; muted: boolean };
 
+/**
+ * One person's answer to one event: an rsvps row (going, maybe or no). No
+ * row means no answer. A one-off's host and a claimed guest answer in rsvps
+ * too (Sprint 17). Read as a change or cancel is sent (notify-1), so the
+ * always list (always.ts) goes by the answer at that moment.
+ */
+export type Answer = { event_id: string; user_id: string; response: string };
+
 export interface PushStore {
   /** The ids of up to [limit] rows with no pushed_at, oldest first. */
   unpushedIds(limit: number): Promise<string[]>;
@@ -48,6 +56,12 @@ export interface PushStore {
 
   /** Who reaches each of [eventIds] outside its group: a one-off's host, its claimed guests. */
   guestReach(eventIds: string[]): Promise<GuestReach[]>;
+
+  /**
+   * The answers in rsvps of [userIds] to [eventIds] (notify-1). Asked only
+   * for a batch with a change or a cancel in it.
+   */
+  answers(eventIds: string[], userIds: string[]): Promise<Answer[]>;
 
   /** The active memberships of [userIds], with muted. */
   memberships(userIds: string[]): Promise<Membership[]>;

@@ -3,15 +3,18 @@
 //   rsvp_nudges      gates rsvp_nudge, santa_nudge and poll_nudge
 //   event_reminders  gates reminder
 //   chat_messages    gates chat_message (Sprint 9), and chat_reaction and
-//                    chat_mention (chat-1): a mention gets past a muted
-//                    chat, not past chat pushes switched off; and the crew
-//                    chat's crew_message (chat-2)
+//                    chat_mention (chat-1); and the crew chat's
+//                    crew_message (chat-2). A mention gets past a muted
+//                    chat, and from notify-1 past this switch too
 //   event_nudge      (nudges-1) follows rsvp_nudges, unless it asks only
 //                    for a payment: then balance_reminders
 //   balance_reminders  gates balance_nudge (Sprint 10) and balance_paid,
 //                    "paid you back" (Sprint 11). A new cost (expense_new)
 //                    always goes, as a new event does.
 // Every other kind goes out. The bell's row is written either way.
+// A row on the always list (notify-1, always.ts) isn't asked: a mention
+// goes out with chat_messages off. allowsPush still says what the switch
+// alone would do.
 
 import { asksOnlyPay } from "./nudge_words.ts";
 import type { Notification, Prefs } from "./types.ts";
