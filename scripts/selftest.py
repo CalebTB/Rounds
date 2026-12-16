@@ -225,6 +225,97 @@ def release_guards(tmp):
         shutil.rmtree(folder, ignore_errors=True)
 
 
+RELEASE_NOTES = """# Rounds {version}
+
+## What's new
+
+Plan things right from the chat.
+
+## Preview cards
+{cards}
+## Before submitting
+
+- [ ] Build uploaded
+"""
+A_CARD = "\n### Crew chat\n\n- **Line:** One chat for the whole group.\n"
+ALSO_NEW = "\n### Also new\n\n- @ Mention a friend\n"
+TEMPLATE_CARD = "\n### <Card title>\n\n- **Line:** <one line>\n"
+
+
+def release_check(tmp):
+    """scripts/release.py: a release needs its notes and its preview cards (docs/RELEASES.md)."""
+    repo = tmp / "release-repo"
+    (repo / "lib/features/whats_new").mkdir(parents=True)
+    env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_ACTIONS", "GITHUB_OUTPUT")}
+    env["ROUNDS_ROOT"] = str(repo)
+
+    def check():
+        r = subprocess.run([sys.executable, str(tmp / "scripts/release.py"), "check"], cwd=repo, env=env,
+                           capture_output=True, text=True)
+        return r.returncode
+
+    def commit(message):
+        git_in(repo, "add", "-A")
+        git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", message)
+
+    def write(path, text):
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_text(text, encoding="utf-8")
+
+    def cards_for(version):
+        write("lib/features/whats_new/release_cards.dart", f"const whatsNewVersion = '{version}';\n")
+
+    def notes(version, cards):
+        write(f"docs/releases/v{version}.md", RELEASE_NOTES.format(version=version, cards=cards))
+
+    git_in(repo, "init", "-q", "-b", "main")
+    write("pubspec.yaml", "name: rounds\nversion: 1.5.1+2\n")
+    write("lib/main.dart", "void main() {}\n")
+    commit("1.5.1")
+    git_in(repo, "tag", "v1.5.1")  # a tag in this throwaway repo only
+
+    git_in(repo, "switch", "-q", "-c", "docs-only")
+    write("docs/guide.md", "A change to the docs.\n")
+    commit("docs")
+    expect("a change that isn't the app needs no preview cards", check(), 0)
+    git_in(repo, "switch", "-q", "main")
+
+    write("pubspec.yaml", "name: rounds\nversion: 1.6.0+3\n")
+    write("lib/main.dart", "void main() { runApp(); }\n")
+    commit("1.6.0")
+    cards_for("1.6.0")
+    notes("1.6.0", A_CARD + ALSO_NEW)
+    expect("a release with its notes and its cards passes", check(), 0)
+    notes("1.6.0", "")
+    expect("a release whose notes' Preview cards has no card is rejected", check(), 1)
+    notes("1.6.0", ALSO_NEW)
+    expect("a release with only Also new is rejected", check(), 1)
+    notes("1.6.0", TEMPLATE_CARD + ALSO_NEW)
+    expect("a release with the template's card left as it was is rejected", check(), 1)
+    write("docs/releases/v1.6.0.md", "# Rounds 1.6.0\n\n## What's new\n\nPlan things in the chat.\n")
+    expect("a release whose notes have no Preview cards is rejected", check(), 1)
+    notes("1.6.0", A_CARD + ALSO_NEW)
+    cards_for("1.5.1")
+    expect("a release whose app cards are for another version is rejected", check(), 1)
+    write("lib/features/whats_new/release_cards.dart", "// no version line\n")
+    expect("app cards that don't say their version are rejected", check(), 1)
+    (repo / "lib/features/whats_new/release_cards.dart").unlink()
+    expect("a release with no app cards is rejected", check(), 1)
+
+    write("pubspec.yaml", "name: rounds\nversion: 1.6.1+4\n")
+    write("lib/main.dart", "void main() { runApp(fixed: true); }\n")
+    commit("1.6.1, a hotfix")
+    cards_for("1.6.0")
+    notes("1.6.1", "\n### Steadier everywhere\n\n- **Line:** Fixes all over the app.\n")
+    expect("a hotfix still showing the last release's cards is rejected", check(), 1)
+    cards_for("1.6.1")
+    notes("1.6.1", "")
+    expect("a hotfix with no card in its notes is rejected", check(), 1)
+    notes("1.6.1", "\n### Steadier everywhere\n\n- **Line:** Fixes all over the app.\n")
+    expect("a hotfix with one card for its own version passes", check(), 0)
+    shutil.rmtree(repo)
+
+
 PUSH_ARB = {
     "@@locale": "en",
     "homeSeeAll": "See all",
@@ -422,6 +513,9 @@ def main():
 
         print("Release guards")
         release_guards(tmp)
+
+        print("Release check")
+        release_check(tmp)
 
         print("Push words")
         push_words(tmp)
