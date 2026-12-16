@@ -508,6 +508,23 @@ The last piece of the Chat feature. Pieces 4 to 6 are built side by side (Caleb,
 | --- | --- | --- |
 | Motion 44 · A suggestion appears (chat) | `design/motion/MotionChatSuggest.dc.html` | Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10). |
 
+## What’s new piece 1 · The preview
+
+After every store update, Rounds shows a short deck of drawn cards once, over a blurred Home. A window floating over the app, not a sheet (Caleb, Dec 16), with the windows before and after peeking in. Every window is as tall as the release’s tallest card. The window is a design-system component: `design/system/components/Window/README.md`. The three options on the canvas’s “Window options” page are a record of the choice and are not copied.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| The deck, first card | `design/screens/light/V2WhatsNew.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNew.dc.html` |
+| A card, with both neighbours peeking | `design/screens/light/V2WhatsNewCard.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewCard.dc.html` |
+| Also new, the last card, with Done | `design/screens/light/V2WhatsNewAlso.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewAlso.dc.html` |
+| A release with one card (no peeks, no dots) | `design/screens/light/V2WhatsNewOne.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewOne.dc.html` |
+| Largest text size (no peeks, the window fills, the card scrolls) | `design/screens/light/V2WhatsNewLarge.dc.html` | Dark: `design/screens/dark/DarkV2WhatsNewLarge.dc.html` |
+| Settings, the What’s new row | `design/screens/light/V2SettingsWhatsNew.dc.html` | Dark: `design/screens/dark/DarkV2SettingsWhatsNew.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 46 · What’s new, card to card | `design/motion/MotionWhatsNew.dc.html` | Approved Dec 16. A beat after Home’s arrival (Motion 25), Home blurs and frosts over, the heading fades in and the deck rises. Next slides the deck one window as the next grows from 94%; closing drops it and clears the blur. Reduce Motion fades only. |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.
