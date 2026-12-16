@@ -312,7 +312,12 @@ void main() {
         expect(onEvents(strings.eventsEmptyTitle), findsOneWidget, reason: who);
         await pullDown(tester, onEvents(strings.eventsEmptyTitle));
         expect(cardTitles(tester), [swap], reason: who);
-        expect(onEvents('8 PM · $samsPlace'), findsOneWidget, reason: who);
+        // Sam is Going on the swap he made, so it counts him.
+        expect(
+          onEvents('8 PM · $samsPlace · ${strings.eventGoingCount(1)}'),
+          findsOneWidget,
+          reason: who,
+        );
         expect(cardChip(tester, swap).label, strings.eventChipReply);
         await tester.tap(cardOf(swap));
         await tester.pumpAndSettle();
@@ -332,7 +337,10 @@ void main() {
       expect(upNextChip(tester).label, strings.eventChipReply);
       await openTab(tester, strings.tabEvents);
       expect(cardTitles(tester), [swap]);
-      expect(onEvents('9 PM · $samsPlace'), findsOneWidget);
+      expect(
+        onEvents('9 PM · $samsPlace · ${strings.eventGoingCount(1)}'),
+        findsOneWidget,
+      );
 
       // Line 3: nothing is picked until he answers; Going saves at once.
       await openTab(tester, strings.tabHome);
@@ -370,7 +378,10 @@ void main() {
         RsvpResponse.no,
         strings.eventChipCantGo,
       );
-      expect(server.events.answersTo(swapId), {jordan.id: RsvpResponse.no});
+      expect(server.events.answersTo(swapId), {
+        sam.id: RsvpResponse.going,
+        jordan.id: RsvpResponse.no,
+      });
       expect(
         [for (final saved in server.events.answered) saved.response],
         [RsvpResponse.going, RsvpResponse.no],

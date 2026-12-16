@@ -258,7 +258,8 @@
   "bring_from_message",
   "mark_made_from_message",
   "chat_card_events",
-  "mark_made_in_crew_chat"
+  "mark_made_in_crew_chat",
+  "host_is_going"
  ],
  "notification_kinds": [
   "event_new",

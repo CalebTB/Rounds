@@ -251,15 +251,16 @@ void main() {
     );
     final hold = events.answerHold = Completer<void>();
 
+    // Sam made it, so he is Going; the held answer changes that to maybe.
     var saved = false;
     final answering = events
-        .answer(id, personId: sam, response: RsvpResponse.going)
+        .answer(id, personId: sam, response: RsvpResponse.maybe)
         .then((_) => saved = true);
-    expect((await events.event(id)).answers, isEmpty);
+    expect((await events.event(id)).answers, {sam: RsvpResponse.going});
     expect(saved, isFalse);
 
     hold.complete();
     await answering;
-    expect(events.answersTo(id), {sam: RsvpResponse.going});
+    expect(events.answersTo(id), {sam: RsvpResponse.maybe});
   });
 }

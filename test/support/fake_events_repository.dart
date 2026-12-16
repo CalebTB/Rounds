@@ -575,7 +575,7 @@ class FakeEventsRepository implements EventsRepository {
       throw const EventsFailure(EventsProblem.idTaken);
     }
     _check(draft);
-    return addEvent(
+    final id = addEvent(
       id: eventId,
       groupId: groupId,
       creatorId: me,
@@ -593,6 +593,10 @@ class FakeEventsRepository implements EventsRepository {
       guestsOn: guestsOn,
       costPerHeadCents: draft.costPerHeadCents,
     );
+    // The host is Going on the event they make, as the server's
+    // events_host_going trigger sets it.
+    putAnswer(id, me, RsvpResponse.going);
+    return id;
   }
 
   @override

@@ -133,7 +133,8 @@ do $$ begin
   perform pg_catalog.set_config('test.read',
     pg_catalog.concat_ws(' ',
       (select pg_catalog.count(*) from public.events e),
-      (select r.response from public.rsvps r),
+      (select r.response from public.rsvps r
+        where r.user_id = '00000000-0000-4000-8000-000000000002'::pg_catalog.uuid),
       (select pg_catalog.count(*) from public.secret_santa s)), true);
   perform pg_catalog.set_config('test.in_reads',
     pg_catalog.current_setting('test.ran_as'), true);

@@ -322,8 +322,8 @@ select results_eq(
             (select count(*)::int from public.group_invites),
             (select count(*)::int from public.profiles),
             (select count(*)::int from public.reminders) $$,
-  $$ values (1, 1, 2, 3, 5, 3) $$,
-  'remove: before, Alex reads the group, Game night, its replies, the invites, five profiles and his three reminders');
+  $$ values (1, 1, 3, 3, 5, 3) $$,
+  'remove: before, Alex reads the group, Game night, its three replies (Sam''s Going as its host), the invites, five profiles and his three reminders');
 
 select throws_ok(
   $$ select public.remove_member(current_setting('test.usuals')::uuid,
@@ -452,8 +452,8 @@ select results_eq(
   $$ select (select count(*)::int from public.events),
             (select count(*)::int from public.rsvps),
             (select count(*)::int from public.reminders) $$,
-  $$ values (1, 2, 3) $$,
-  'rejoin: Alex reads Game night and its replies again, and his reminders are back');
+  $$ values (1, 3, 3) $$,
+  'rejoin: Alex reads Game night and its three replies again, and his reminders are back');
 
 
 -- leave_group --------------------------------------------------------------------------

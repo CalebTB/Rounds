@@ -199,11 +199,17 @@ select current_setting(x.setting)::uuid, pg_temp.person(x.host), x.title, x.plac
     ('cases.roommates', 205, 'Move-in pizza',  'Home',          230, time '19:00')
   ) x(setting, host, title, place, days_ago, at);
 
--- Each member who had joined a week before an event answered it.
+-- Each member who had joined a week before an event answered it. The host
+-- was Going from the moment they made it (events_host_going); that reply is
+-- taken back here and given again with the rest, dated like theirs.
+delete from public.rsvps r
+ using public.events e
+ where r.event_id = e.id and r.user_id = e.creator_id and e.starts_at < now();
 insert into public.rsvps (event_id, user_id, response, updated_at)
 select e.id, m.user_id,
-       case abs(hashtext(e.id::text || m.user_id::text)) % 7
-         when 0 then 'no' when 1 then 'maybe' else 'going' end,
+       case when m.user_id = e.creator_id then 'going'
+            else case abs(hashtext(e.id::text || m.user_id::text)) % 7
+                   when 0 then 'no' when 1 then 'maybe' else 'going' end end,
        e.created_at + interval '1 day'
   from public.events e
   join public.memberships m
