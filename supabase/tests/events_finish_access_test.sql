@@ -222,9 +222,9 @@ select is(
 select results_eq(
   $$ select tablename::text collate "default" from pg_publication_tables
       where pubname = 'supabase_realtime' and schemaname = 'public' order by tablename $$,
-  $$ values ('chat_poll_votes'), ('chat_polls'), ('event_messages'), ('expense_shares'), ('expenses'), ('group_message_reactions'),
-            ('group_messages'), ('headcount_answers'), ('headcounts'), ('memberships'), ('message_reactions'), ('rsvps') $$,
-  'Done when: rsvps is published to Realtime, so counts update live; memberships joins it in Sprint 8, event_messages in Sprint 9, expenses and expense_shares in Sprint 10, message_reactions in chat-1, the crew chat''s, headcounts'' and chat polls'' six tables in chat-2, and nothing else is'
+  $$ values ('chat_poll_votes'), ('chat_polls'), ('date_poll_votes'), ('event_messages'), ('expense_shares'), ('expenses'),
+            ('group_message_reactions'), ('group_messages'), ('headcount_answers'), ('headcounts'), ('memberships'), ('message_reactions'), ('rsvps') $$,
+  'Done when: rsvps is published to Realtime, so counts update live; memberships joins it in Sprint 8, event_messages in Sprint 9, expenses and expense_shares in Sprint 10, message_reactions in chat-1, the crew chat''s, headcounts'' and chat polls'' six tables in chat-2, date_poll_votes in chat-5, and nothing else is'
 );
 select is(
   (select relreplident::text from pg_class where oid = 'public.rsvps'::regclass),

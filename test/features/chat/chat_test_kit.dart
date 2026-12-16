@@ -12,6 +12,7 @@ import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/features/chat/chat_message.dart';
 import 'package:rounds/features/chat/chat_screen.dart';
 import 'package:rounds/features/chat/chat_send_button.dart';
+import 'package:rounds/features/chat_cards/chat_cards_repository.dart';
 import 'package:rounds/features/chat_plan/plan_hold.dart';
 import 'package:rounds/features/chat_plan/plan_starter.dart';
 import 'package:rounds/features/events/event_start.dart';
@@ -107,6 +108,10 @@ class ChatWorld {
   /// the same before and after the piece's parts are joined.
   bool Function(PlanAction action) planReady = (_) => true;
 
+  /// Chat piece 5's card read, when a test needs its own; otherwise the
+  /// harness's, which reads the cards from [events].
+  ChatCardsRepository? chatCards;
+
   /// More of the app's parts on fakes, for a test that needs them.
   List<Override> overrides = [];
 
@@ -165,6 +170,7 @@ class ChatWorld {
     chatPolls: chatPolls,
     chatOutbox: outbox,
     chatCopies: copies,
+    chatCards: chatCards,
     online: online,
     clock: clock,
     timeZone: zone,

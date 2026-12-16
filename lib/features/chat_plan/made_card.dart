@@ -1,14 +1,27 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/clock/time_zone_provider.dart';
+import '../../core/setup/setup_gate.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../chat/chat_line.dart';
+import '../chat/chat_room.dart';
 import '../chat/chat_rows.dart';
+import '../chat_cards/live_card.dart';
+import '../crew/crew_providers.dart';
+import '../event/event_when_words.dart';
+import '../events/events_providers.dart';
 
 /// What the thread shows for a plan made from a message (Chat pieces 4
 /// and 5). From piece 5, an `event_made` or `poll_started` line the reader
-/// can see the event of shows as its live card (V2ChatCardRsvp,
-/// V2ChatCardPoll) in place of the line; anything else shows [line].
+/// can see the event of shows as its live card (`LiveCard`:
+/// V2ChatCardRsvp, V2ChatCardPoll, V2ChatCardGone) in place of the line,
+/// under the message it came from; anything else shows [line]. While the
+/// card is read, and for an event the reader can't see (a circle's they
+/// aren't in), the line stays, with no name and no link.
 ///
-/// Piece 5 Part B's. Part G's stand-in always shows [line].
-class MadeCard extends StatelessWidget {
+/// Bring list items and costs stay grey lines (Caleb, Dec 14).
+class MadeCard extends ConsumerWidget {
   const MadeCard({
     super.key,
     required this.row,
@@ -25,5 +38,41 @@ class MadeCard extends StatelessWidget {
   final Widget line;
 
   @override
-  Widget build(BuildContext context) => line;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final made = row.line;
+    final kind = switch (made.made) {
+      ChatMade.event => LiveCardKind.event,
+      ChatMade.poll => LiveCardKind.poll,
+      ChatMade.bring || ChatMade.cost => null,
+    };
+    if (kind == null) return line;
+    final message = row.message;
+    final zone = ref.watch(phoneTimeZoneProvider);
+    final groupId = switch (message.room) {
+      GroupChatRoom(:final groupId) => groupId,
+      EventChatRoom(:final eventId) =>
+        ref.watch(eventDetailProvider(eventId)).value?.event.groupId ??
+            ref.watch(currentGroupIdProvider),
+    };
+    final crew = groupId == null
+        ? null
+        : ref.watch(crewGroupProvider(groupId)).value;
+    return LiveCard(
+      eventId: made.madeId,
+      kind: kind,
+      makerId: made.actorId,
+      makerName: made.actorName,
+      time: AppLocalizations.of(context).eventClockTime(
+        zone.wallClock(message.sentAt),
+        twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
+      ),
+      crew: crew,
+      viewerId: viewerId,
+      fallback: line,
+      crewChatGroupId: switch (message.room) {
+        GroupChatRoom(:final groupId) => groupId,
+        EventChatRoom() => null,
+      },
+    );
+  }
 }

@@ -472,6 +472,10 @@ class FakeEventsRepository implements EventsRepository {
   /// The event with [id] as stored now, whoever asks, or null.
   Event? eventWith(String id) => _events[id]?.event;
 
+  /// The event with [id] with its answers and poll as stored now, whoever
+  /// asks, or null, without counting as a read (Chat piece 5's card fake).
+  EventDetail? detailOf(String id) => _events[id]?.detail;
+
   /// Every answer to the event with [id] as stored now, in the order they
   /// were last given.
   Map<String, RsvpResponse> answersTo(String id) =>
