@@ -7,6 +7,16 @@
 // birthday: every group shared with the birthday person), has the push
 // switched off, has no phone, or the row can't be written.
 //
+// One rule decides every push (notify-1), in this order:
+//   1. Does the person still reach the row: still in its group, or still
+//      reaching the one-off, and still in the plan's circle? If not, nothing.
+//   2. Is it on the always list (always.ts): a mention, or a change or
+//      cancel of a plan they said Going or Maybe to? Then it is sent.
+//   3. Otherwise it is sent only when the group or one-off isn't muted,
+//      nudges aren't turned down for it, and the Settings switch for its
+//      kind is on.
+// The app version gate (versions.ts) applies after, whatever the rule said.
+//
 // A chat_message row is one bell row per chat, and sends one push per
 // message in its data.sending (chat.ts): none for a muted chat, whose row
 // has nothing to send, and none for a message deleted since. A
@@ -20,6 +30,7 @@
 // an answer as rsvp_nudge. A nudge from a group the person turned nudges
 // down for sends nothing (membership.ts).
 
+import { isAlways, needsAnswer } from "./always.ts";
 import { aboutMessageId, chatPushes, isAboutOneMessage, isChatRow, messagePushes, sendingIds } from "./chat.ts";
 import { inEventCircle, mutedFor, nudgesOffFor, stillMember } from "./membership.ts";
 import { allowsPush } from "./prefs.ts";
@@ -72,7 +83,11 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     const id = aboutMessageId(row);
     return id === null ? [] : [id];
   }));
-  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach, minVersion] = await Promise.all([
+  // The answers are read as the batch is sent, and only when it has a change
+  // or a cancel in it (notify-1).
+  const answerEvents = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.event_id as string] : [])));
+  const answerPeople = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.user_id] : [])));
+  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach, minVersion, answers] = await Promise.all([
     store.devices(people),
     store.prefs(people),
     store.eventGroups(events),
@@ -81,6 +96,7 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     store.messageBodies(messages),
     store.guestReach(events),
     rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
+    answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
   ]);
   const circleMembers = await store.circleMembers(unique([...eventCircles.values()]));
   const phones = byUser(devices);
@@ -88,13 +104,14 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   const dead = new Set<string>();
 
   for (const row of rows) {
-    if (
-      !stillMember(row, eventGroups, memberships, reach) ||
-      !inEventCircle(row, eventCircles, circleMembers, reach) ||
+    const reaches = stillMember(row, eventGroups, memberships, reach) &&
+      inEventCircle(row, eventCircles, circleMembers, reach);
+    const heldBack = !isAlways(row, answers) && (
       mutedFor(row, eventGroups, memberships, reach) ||
       nudgesOffFor(row, eventGroups, memberships) ||
       !allowsPush(row.kind, settings.get(row.user_id), row)
-    ) {
+    );
+    if (!reaches || heldBack) {
       summary.skipped++;
       continue;
     }
