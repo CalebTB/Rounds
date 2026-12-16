@@ -4741,6 +4741,141 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatDelete => 'Delete';
 
   @override
+  String get chatPlanBring => 'Add to bring list';
+
+  @override
+  String get chatPlanSplit => 'Split it';
+
+  @override
+  String get chatPlanEvent => 'Make an event';
+
+  @override
+  String get chatPlanPoll => 'Start a date poll';
+
+  @override
+  String get chatBringTitle => 'Add to the bring list';
+
+  @override
+  String chatBringFromYours(String text) {
+    return 'From your message “$text”';
+  }
+
+  @override
+  String chatBringFromTheirs(String name, String text) {
+    return 'From $name’s message “$text”';
+  }
+
+  @override
+  String get chatBringNeeded => 'What’s needed';
+
+  @override
+  String get chatBringIt => 'I’m bringing it';
+
+  @override
+  String chatBringWillShow(String item) {
+    return 'You’ll show as bringing $item.';
+  }
+
+  @override
+  String chatBringSwapOn(String item, String mine) {
+    return 'You’ll bring $item instead of $mine.';
+  }
+
+  @override
+  String chatBringSwap(String mine) {
+    return 'You’re bringing $mine. Turn this on to swap.';
+  }
+
+  @override
+  String get chatBringLeaveOpen => 'It goes on the list as open.';
+
+  @override
+  String get chatBringOpenNote =>
+      'It goes on the list as open, so anyone can claim it in one tap.';
+
+  @override
+  String chatBringAdd(String item) {
+    return 'Add $item';
+  }
+
+  @override
+  String get chatBringAdding => 'Adding…';
+
+  @override
+  String chatBringFoot(String event) {
+    return 'It goes on $event’s list, and the chat shows a line.';
+  }
+
+  @override
+  String get chatPlanGone => 'That message is gone, so nothing was added.';
+
+  @override
+  String chatMadeBring(String name, String item) {
+    return '$name added $item to the bring list';
+  }
+
+  @override
+  String chatMadeBringNone(String name) {
+    return '$name added something to the bring list';
+  }
+
+  @override
+  String chatMadeCost(String name, String cost, int count) {
+    return '$name split $cost among $count';
+  }
+
+  @override
+  String chatMadeCostWhat(String amount, String note) {
+    return '$amount for $note';
+  }
+
+  @override
+  String chatMadeCostNone(String name) {
+    return '$name split a cost';
+  }
+
+  @override
+  String chatMadeEvent(String name, String title, String when) {
+    return '$name made $title, $when';
+  }
+
+  @override
+  String chatMadeEventNoDay(String name, String title) {
+    return '$name made $title';
+  }
+
+  @override
+  String chatMadeEventNone(String name) {
+    return '$name made an event';
+  }
+
+  @override
+  String chatMadeWhenSoon(DateTime day, String time) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString at $time';
+  }
+
+  @override
+  String chatMadeDaySoon(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.E(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String chatMadePoll(String name, String title) {
+    return '$name started a date poll for $title';
+  }
+
+  @override
+  String chatMadePollNone(String name) {
+    return '$name started a date poll';
+  }
+
+  @override
   String get chatCopied => 'Message copied';
 
   @override
@@ -6848,6 +6983,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This event was cancelled, so its chat takes no polls.';
 
   @override
+  String get fromYourMessage => 'From your message';
+
+  @override
+  String fromTheirMessage(String name) {
+    return 'From $name’s message';
+  }
+
+  @override
   String splitOfferWhen(String title, String when) {
     return '$title · $when';
   }
@@ -6951,4 +7094,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splitLoadFailedMessage => 'Check your connection and try again.';
+
+  @override
+  String splitGoing(int count) {
+    return 'Going · $count';
+  }
+
+  @override
+  String splitGoingAmong(int count, int among) {
+    return 'Going · $count, splitting among $among';
+  }
+
+  @override
+  String splitNoteGoing(String appName) {
+    return 'Split evenly among the people going. Tap someone to leave them out. $appName never moves the money.';
+  }
+
+  @override
+  String get pollFormDaysFromMessage =>
+      'The days in the message are filled in. Add more if you like.';
+
+  @override
+  String pollFormNoDaysFromMessage(int minDays) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minDays,
+      locale: localeName,
+      other: 'Add $minDays days or more to send it.',
+      two: 'Add two days or more to send it.',
+      one: 'Add a day or more to send it.',
+    );
+    return '$_temp0';
+  }
 }

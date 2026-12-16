@@ -13,6 +13,7 @@ import '../event_form/close_event_form.dart';
 import '../events/events_providers.dart';
 import 'poll_form_page.dart';
 import 'poll_form_skeleton.dart';
+import 'poll_from_message.dart';
 
 /// Start a poll (MvpPollNew, MvpPollNewEmpty), from the New event sheet's
 /// Poll the group: Cancel and "Find a date" in the top bar, the one form,
@@ -27,8 +28,17 @@ import 'poll_form_skeleton.dart';
 /// with Try again. Sending makes the poll for everyone in the group; then
 /// the form closes and the new poll's page opens on the tab it was opened
 /// from, Home or Events, as Create event's new event does.
+///
+/// Start a date poll opens it from a chat message ([fromMessage],
+/// V2PollFromChat; Chat piece 4, Builds 6): the "From Dana's message"
+/// banner, the name and the days the message names, for the chat's group.
+/// Sending makes the poll as usual; then the form closes back to the chat
+/// with the poll's id, for its line.
 class StartPollScreen extends ConsumerStatefulWidget {
-  const StartPollScreen({super.key});
+  const StartPollScreen({super.key, this.fromMessage});
+
+  /// The chat message Start a date poll opened it from, or null.
+  final PollFromMessage? fromMessage;
 
   @override
   ConsumerState<StartPollScreen> createState() => _StartPollScreenState();
@@ -46,7 +56,8 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final groupId = ref.watch(currentGroupIdProvider);
+    final message = widget.fromMessage;
+    final groupId = message?.groupId ?? ref.watch(currentGroupIdProvider);
     final groupName = groupId == null
         ? null
         : ref.watch(crewGroupProvider(groupId)).value?.name;
@@ -66,7 +77,10 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
             label: groupName == null
                 ? strings.pollFormSend
                 : strings.pollFormSendTo(groupName),
-            onSent: (eventId) => _opened(groupId, eventId),
+            fromMessage: message,
+            onSent: (eventId) => message == null
+                ? _opened(groupId, eventId)
+                : _madeFromMessage(groupId, eventId),
           ),
           loading: (_) => const PollFormSkeleton(),
           failure: (context, {required onRetry, required retrying}) =>
@@ -84,14 +98,26 @@ class _StartPollScreenState extends ConsumerState<StartPollScreen> {
     );
   }
 
-  /// The new poll's page, in place of the form, on the tab under it. The
-  /// tab's lists read the group's events again the next time they show.
-  void _opened(String? groupId, String eventId) {
+  /// The poll is made from a chat message: back to the chat with its id,
+  /// which writes the line under the message (Motion 45).
+  void _madeFromMessage(String? groupId, String eventId) {
+    _readEventsAgain(groupId);
+    // Past the form's own back, which asks first: it is sent.
+    Navigator.of(context).pop<String>(eventId);
+  }
+
+  void _readEventsAgain(String? groupId) {
     if (groupId != null) {
       ref
         ..invalidate(upcomingEventsProvider(groupId))
         ..invalidate(hasAnyEventProvider(groupId));
     }
+  }
+
+  /// The new poll's page, in place of the form, on the tab under it. The
+  /// tab's lists read the group's events again the next time they show.
+  void _opened(String? groupId, String eventId) {
+    _readEventsAgain(groupId);
     final router = GoRouter.of(context);
     final tab = UnderTheForm.tabRoot(router) == AppRoutes.events
         ? AppRoutes.events

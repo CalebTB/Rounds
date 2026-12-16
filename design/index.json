@@ -1409,6 +1409,42 @@
    "file": "design/screens/light/V2PollCard.dc.html",
    "piece": "chat-2",
    "dark": "design/screens/dark/DarkV2PollCard.dc.html"
+  },
+  {
+   "title": "Hold a message, with plan actions",
+   "file": "design/screens/light/V2ChatHoldPlan.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2ChatHoldPlan.dc.html"
+  },
+  {
+   "title": "Add to bring list, filled from a message",
+   "file": "design/screens/light/V2BringFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2BringFromChat.dc.html"
+  },
+  {
+   "title": "Split the cost, filled from a message",
+   "file": "design/screens/light/V2ExpenseFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2ExpenseFromChat.dc.html"
+  },
+  {
+   "title": "New event, filled from a message",
+   "file": "design/screens/light/V2CreateFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2CreateFromChat.dc.html"
+  },
+  {
+   "title": "Find a date, filled from a message",
+   "file": "design/screens/light/V2PollFromChat.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2PollFromChat.dc.html"
+  },
+  {
+   "title": "What was made, as grey lines",
+   "file": "design/screens/light/V2ChatMadeLines.dc.html",
+   "piece": "chat-4",
+   "dark": "design/screens/dark/DarkV2ChatMadeLines.dc.html"
   }
  ],
  "motion": [
@@ -1753,6 +1789,15 @@
     "chat-2"
    ],
    "note": "Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22."
+  },
+  {
+   "number": 45,
+   "title": "A plan lands in the chat (chat)",
+   "file": "design/motion/MotionChatPlanLands.dc.html",
+   "pieces": [
+    "chat-4"
+   ],
+   "note": "Approved Dec 14. The form slides away, the grey line unfolds under the message it came from, and the message glows once (Motion 41’s glow). A grey line only, no card (Caleb, Dec 14)."
   }
  ],
  "dark_only": [
@@ -1760,6 +1805,7 @@
  ],
  "pieces": {
   "chat-1": "Chat piece 1: reactions and replies",
-  "chat-2": "Chat piece 2: crew chat, headcount and polls"
+  "chat-2": "Chat piece 2: crew chat, headcount and polls",
+  "chat-4": "Chat piece 4: messages that do things"
  }
 }

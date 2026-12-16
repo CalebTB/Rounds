@@ -18,6 +18,7 @@ import '../money/money_repository.dart';
 import '../money/money_words.dart';
 import '../pay_links/pay_links_form.dart';
 import 'split_form.dart';
+import 'split_from_message.dart';
 import 'split_people.dart';
 import 'split_total_field.dart';
 
@@ -35,11 +36,24 @@ import 'split_total_field.dart';
 /// get through says so in a problem toast with Retry, above the button,
 /// and everything stays. Offline, the offline banner opens above the
 /// fields.
+///
+/// From a chat message ([fromMessage], V2ExpenseFromChat), the "From your
+/// message" banner goes first, `space-2` under the top bar and `space-3`
+/// over the fields, and the people read "Going" before the event's day
+/// ends.
 class SplitPage extends ConsumerStatefulWidget {
-  const SplitPage({super.key, required this.form, required this.onSent});
+  const SplitPage({
+    super.key,
+    required this.form,
+    required this.onSent,
+    this.fromMessage,
+  });
 
   final SplitForm form;
   final ValueChanged<Expense> onSent;
+
+  /// The chat message Split it opened it from (Chat piece 4), or null.
+  final SplitFromMessage? fromMessage;
 
   @override
   ConsumerState<SplitPage> createState() => _SplitPageState();
@@ -107,15 +121,12 @@ class _SplitPageState extends ConsumerState<SplitPage> {
         widget.onSent(expense);
       case SplitNotSent(:final kind):
         _toasts?.show(
-          AppToastMessage.problem(
-            switch (kind) {
-              MoneyFailureKind.cancelled ||
-              MoneyFailureKind.polling ||
-              MoneyFailureKind.notFound => strings.splitEventClosed,
-              _ => strings.splitFailed,
-            },
-            onRetry: _send,
-          ),
+          AppToastMessage.problem(switch (kind) {
+            MoneyFailureKind.cancelled ||
+            MoneyFailureKind.polling ||
+            MoneyFailureKind.notFound => strings.splitEventClosed,
+            _ => strings.splitFailed,
+          }, onRetry: _send),
         );
       case SplitSkipped():
         break;
@@ -128,9 +139,11 @@ class _SplitPageState extends ConsumerState<SplitPage> {
     final limits = ref.watch(moneyLimitsProvider).value;
     final online = ref.watch(isOnlineProvider).value ?? true;
     final busy = Listenable.merge([_form, _links]);
+    final message = widget.fromMessage;
     return PinnedActionBody(
       margin: AppSpacing.space4,
       actionGap: AppSpacing.space3,
+      contentTop: message == null ? AppSpacing.space3 : AppSpacing.space2,
       content: ListenableBuilder(
         listenable: busy,
         builder: (context, fields) =>
@@ -145,6 +158,11 @@ class _SplitPageState extends ConsumerState<SplitPage> {
                 child: OfflineBanner.offline(),
               ),
             ),
+            if (message != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.space3),
+                child: FromMessageBanner(text: message.text),
+              ),
             AppTextField(
               label: strings.splitNoteLabel,
               controller: _form.note,
@@ -164,7 +182,8 @@ class _SplitPageState extends ConsumerState<SplitPage> {
             ),
             ListenableBuilder(
               listenable: _form,
-              builder: (context, _) => SplitPeople(form: _form),
+              builder: (context, _) =>
+                  SplitPeople(form: _form, going: message?.going ?? false),
             ),
           ],
         ),

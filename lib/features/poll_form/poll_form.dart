@@ -21,18 +21,31 @@ import '../poll/polls_repository.dart';
 /// ([canAddDay]). A day picked twice is offered once, and the days stay in
 /// order, earliest first. A send ends as Create event's does
 /// ([EventSaveOutcome]), with the new poll's id.
+///
+/// Opened from a chat message's Start a date poll (Chat piece 4), it
+/// starts with the [title], [days] and [time] read from it, which Cancel
+/// doesn't count as something typed or picked.
 class PollForm extends ChangeNotifier {
   PollForm({
     required PollsRepository polls,
     required String? Function() groupId,
     required Future<String?> Function() zoneName,
     required IdMaker ids,
+    String? title,
+    List<CalendarDay> days = const [],
+    ClockTime? time,
   }) : _polls = polls,
        _groupId = groupId,
        _zoneName = zoneName,
        _ids = ids,
-       _newEventId = ids.newId() {
-    for (final typed in [title, note, placeName, address]) {
+       _newEventId = ids.newId(),
+       _openedTitle = title ?? '',
+       _openedDays = days.toSet().toList()..sort(),
+       _openedTime = time,
+       _time = time {
+    this.title.text = _openedTitle;
+    _days.addAll(_openedDays);
+    for (final typed in [this.title, note, placeName, address]) {
       typed.addListener(notifyListeners);
     }
   }
@@ -60,6 +73,11 @@ class PollForm extends ChangeNotifier {
 
   final _days = <CalendarDay>[];
   ClockTime? _time;
+
+  /// What it opened with, from a chat message: not edits.
+  final String _openedTitle;
+  final List<CalendarDay> _openedDays;
+  final ClockTime? _openedTime;
   bool _saving = false;
   bool _disposed = false;
 
@@ -95,14 +113,10 @@ class PollForm extends ChangeNotifier {
 
   /// Whether Cancel would throw something away, so it asks first.
   bool get hasEdits =>
-      [
-        title,
-        note,
-        placeName,
-        address,
-      ].any((typed) => typed.text.trim() != '') ||
-      _days.isNotEmpty ||
-      _time != null;
+      title.text.trim() != _openedTitle.trim() ||
+      [note, placeName, address].any((typed) => typed.text.trim() != '') ||
+      !listEquals(_days, _openedDays) ||
+      _time != _openedTime;
 
   /// Offers [day], in its place among the others. A day already offered,
   /// or one past [limits]' most, changes nothing.
