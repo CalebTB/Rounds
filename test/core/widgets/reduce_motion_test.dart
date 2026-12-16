@@ -38,6 +38,61 @@ void main() {
       expect(plan.curve, AppEasing.easeSettle);
     });
 
+    /// The plan on a phone whose own setting is [features], as Flutter
+    /// reports it: the iPhone's Reduce Motion sets only `reduceMotion`,
+    /// Android's Remove animations only `disableAnimations`.
+    Future<MotionPlan> planOnPhone(
+      WidgetTester tester,
+      FakeAccessibilityFeatures features,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue = features;
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      late MotionPlan plan;
+      await tester.pumpWidget(
+        MediaQuery.fromView(
+          view: tester.view,
+          child: Builder(
+            builder: (context) {
+              plan = ReduceMotion.plan(
+                context,
+                duration: AppDurations.durationBase,
+                curve: AppEasing.easeGlide,
+              );
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+      return plan;
+    }
+
+    testWidgets("the iPhone's Reduce Motion picks the crossfade", (
+      tester,
+    ) async {
+      final plan = await planOnPhone(
+        tester,
+        const FakeAccessibilityFeatures(reduceMotion: true),
+      );
+      expect(plan.crossfade, isTrue);
+    });
+
+    testWidgets("Android's Remove animations picks the crossfade", (
+      tester,
+    ) async {
+      final plan = await planOnPhone(
+        tester,
+        const FakeAccessibilityFeatures(disableAnimations: true),
+      );
+      expect(plan.crossfade, isTrue);
+    });
+
+    testWidgets('neither setting keeps the motion as drawn', (tester) async {
+      final plan = await planOnPhone(tester, const FakeAccessibilityFeatures());
+      expect(plan.crossfade, isFalse);
+    });
+
     testWidgets('keeps the motion as drawn when it is off', (tester) async {
       final plan = await planWith(tester, false);
       expect(plan.crossfade, isFalse);

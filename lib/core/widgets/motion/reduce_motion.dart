@@ -33,8 +33,11 @@ class MotionPlan {
 /// each one for the fast crossfade (design/motion/MotionSystem.dc.html,
 /// "Reduce Motion").
 abstract final class ReduceMotion {
-  /// Whether the phone asks for less motion.
+  /// Whether the phone asks for less motion: the iPhone's Reduce Motion,
+  /// or Android's Remove animations. Flutter reports the two as separate
+  /// flags, and the iPhone's sets only `reduceMotion`.
   static bool isOn(BuildContext context) =>
+      MediaQuery.reduceMotionOf(context) ||
       MediaQuery.disableAnimationsOf(context);
 
   /// How every animation the app runs behaves with the phone's own Reduce
