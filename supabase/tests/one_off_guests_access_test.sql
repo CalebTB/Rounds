@@ -265,10 +265,10 @@ select results_eq(
             pg_temp.seen(n, 'expenses', 'event_id', pg_temp.t('game')),
             pg_temp.seen(n, 'secret_santa', 'event_id', pg_temp.t('game'))
        from generate_series(1, 7) n $$,
-  $$ values (1, 2, 1, 3, 1, 1, 1), (2, 0, 0, 0, 0, 0, 0), (3, 0, 0, 0, 0, 0, 0),
-            (4, 2, 1, 3, 1, 1, 1), (5, 0, 0, 0, 0, 0, 0), (6, 0, 0, 0, 0, 0, 0),
-            (7, 2, 1, 3, 1, 1, 1) $$,
-  'Game night''s replies, bring list, guests, chat, costs and Secret Santa: the same three only'
+  $$ values (1, 3, 1, 3, 1, 1, 1), (2, 0, 0, 0, 0, 0, 0), (3, 0, 0, 0, 0, 0, 0),
+            (4, 3, 1, 3, 1, 1, 1), (5, 0, 0, 0, 0, 0, 0), (6, 0, 0, 0, 0, 0, 0),
+            (7, 3, 1, 3, 1, 1, 1) $$,
+  'Game night''s replies (Sam''s Going as host, Taylor''s and Riley''s), bring list, guests, chat, costs and Secret Santa: the same three only'
 );
 select results_eq(
   $$ select n, pg_temp.seen(n, 'event_links', 'event_id', pg_temp.t('game')),
@@ -359,11 +359,11 @@ select is(
 select results_eq(
   $$ select kind, display_name, answer, plus_ones, answered_by_link, is_host
        from public.event_people(pg_temp.t('game')) $$,
-  $$ values ('member'::text, 'Sam'::text, null::text, 0, false, true),
+  $$ values ('member'::text, 'Sam'::text, 'going'::text, 0, false, true),
             ('guest', 'Pat', 'going', 2, true, false),
             ('guest', 'Riley', 'maybe', 0, false, false),
             ('guest', 'Taylor', 'going', 1, false, false) $$,
-  'event_people: the host, then the guests, web and claimed, with their answers'
+  'event_people: the host, Going on his own one-off, then the guests, web and claimed, with their answers'
 );
 select is(
   (select venmo from public.event_people(pg_temp.t('game')) where is_host),

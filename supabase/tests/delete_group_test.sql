@@ -72,11 +72,13 @@ do $$ begin
   perform public.add_expense(gen_random_uuid(), pg_temp.t('cabin'), 3000, 'Groceries',
     array[pg_temp.p(1), pg_temp.p(2), pg_temp.p(3)]);
   insert into public.rsvps (event_id, user_id, response)
-  values (pg_temp.t('cabin'), pg_temp.p(1), 'going');
+  values (pg_temp.t('cabin'), pg_temp.p(1), 'going')
+  on conflict (event_id, user_id) do update set response = excluded.response;
 
   perform pg_temp.act_as(2);
   insert into public.rsvps (event_id, user_id, response)
-  values (pg_temp.t('cabin'), pg_temp.p(2), 'going');
+  values (pg_temp.t('cabin'), pg_temp.p(2), 'going')
+  on conflict (event_id, user_id) do update set response = excluded.response;
   perform set_config('test.climbers',
     public.create_circle(pg_temp.t('lake'), 'Climbers', array[pg_temp.p(3)])::text, true);
   perform set_config('test.bouldering', public.create_event(

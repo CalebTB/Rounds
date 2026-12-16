@@ -11,7 +11,8 @@
 -- Events:
 --   Friendsgiving  Sam's, The Usuals. Sam going, Jordan going, Alex maybe,
 --                  Morgan can't go, Casey going before she left
---   Planning       Jordan's, the Planners circle. Alex going
+--   Planning       Jordan's, the Planners circle. Jordan (its host) and Alex
+--                  going
 --   Game night     Sam's date poll, The Usuals, three days at 7 PM Chicago.
 --                  Sam, its host, can make every day (create_poll); Jordan
 --                  and Alex can make the first; Jordan can't make the
@@ -20,6 +21,7 @@
 --   Movie night    Sam's date poll, its day picked
 --   Book swap      Riley's, Book Club. Seven going
 --   Brunch         Alex's one-off, Riley a guest who claimed her row
+-- Each host is Going on the event they made, as create_event leaves it.
 --
 -- Done when 7: "Someone outside an event's circle, reading the same chat,
 -- sees only the grey line with no name, and chat_card_events returns nothing
@@ -199,6 +201,11 @@ select set_config('test.movie1', (select o.id::text from public.date_poll_option
 
 -- Answers, each a minute apart so the faces have an order: the newest first.
 -- They are given in 2020, so an answer changed now is newer than all of them.
+-- Each host is Going from the moment they make the event; Sam's Going on
+-- Friendsgiving and Riley's on Book swap are given again here, with a time.
+delete from public.rsvps
+ where (event_id, user_id) in ((pg_temp.t('party'), pg_temp.person(1)),
+                               (pg_temp.t('swap'), pg_temp.person(4)));
 insert into public.rsvps (event_id, user_id, response, updated_at) values
   (pg_temp.t('party'), pg_temp.person(1), 'going', '2020-01-01 10:01Z'),
   (pg_temp.t('party'), pg_temp.person(5), 'going', '2020-01-01 10:02Z'),
@@ -340,8 +347,8 @@ select is(
   (select jsonb_build_object('title', c -> 'title', 'going', c -> 'going', 'asked', c -> 'asked',
                              'host_id', c -> 'host_id')
      from jsonb_array_elements(pg_temp.cards(3, array['planning'])) c),
-  jsonb_build_object('title', 'Planning', 'going', 1, 'asked', 2, 'host_id', pg_temp.person(2)),
-  'Alex, in the circle, reads its card: only the circle is asked');
+  jsonb_build_object('title', 'Planning', 'going', 2, 'asked', 2, 'host_id', pg_temp.person(2)),
+  'Alex, in the circle, reads its card: only the circle is asked, Jordan Going as its host and Alex');
 select is(pg_temp.how_many(4, array[pg_temp.t('party')]), 0,
   'Riley, in another group, gets nothing for Friendsgiving');
 select is(pg_temp.how_many(5, array[pg_temp.t('party')]), 0,

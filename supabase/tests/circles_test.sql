@@ -221,8 +221,8 @@ select results_eq(
 select pg_temp.act_as(3);
 select is((select count(*)::int from public.events where id = any (pg_temp.circle_events())), 3,
   'Alex reads all three circle events');
-select is((select count(*)::int from public.rsvps where event_id = pg_temp.t('bouldering')), 2,
-  'and Bouldering''s replies');
+select is((select count(*)::int from public.rsvps where event_id = pg_temp.t('bouldering')), 3,
+  'and Bouldering''s replies: Alex''s, Casey''s and Sam''s Going as its host');
 select is((select count(*)::int from public.slots where event_id = pg_temp.t('bouldering')), 1,
   'its bring list');
 select is((select count(*)::int from public.expenses where event_id = pg_temp.t('bouldering')), 1,

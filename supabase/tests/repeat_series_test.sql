@@ -123,7 +123,8 @@ do $$ begin
     event_repeat_unit => 'week', event_repeat_every => 1)::text, true);
 end $$;
 insert into public.rsvps (event_id, user_id, response)
-values (current_setting('test.game_night')::uuid, '00000000-0000-4000-8000-000000000001', 'going');
+values (current_setting('test.game_night')::uuid, '00000000-0000-4000-8000-000000000001', 'going')
+on conflict (event_id, user_id) do update set response = excluded.response;
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
 insert into public.rsvps (event_id, user_id, response, plus_ones)
@@ -145,9 +146,10 @@ select is(
   (select count(*)::int from public.secret_santa where event_id = current_setting('test.n1')::uuid), 0,
   'the next event has no Secret Santa, though the first has it on'
 );
-select is(
-  (select count(*)::int from public.rsvps where event_id = current_setting('test.n1')::uuid), 0,
-  'the next event has no replies: everyone answers afresh'
+select results_eq(
+  $$ select user_id, response from public.rsvps where event_id = current_setting('test.n1')::uuid $$,
+  $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 'going'::text) $$,
+  'the next event has only its host''s Going: everyone else answers afresh'
 );
 select results_eq(
   $$ select (select count(*)::int from public.secret_santa s where s.event_id = e.id),
