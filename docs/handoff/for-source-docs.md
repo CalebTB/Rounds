@@ -2,6 +2,11 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Notifications piece 1:
+
+- **Spec:** `app_config`'s `mention_breakthrough_minutes` is in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 16); copy it to the claude.ai spec.
+- **Notion:** the Notification settings deep dive can say piece A is `notify-1`, built and merged (PR 111, Dec 16), waiting on phones; B to D are `notify-2` to `notify-4`.
+
 From Chat pieces 4, 5 and 6:
 
 - **The committed plans** (`chat-4-plan.md`, `chat-5-plan.md`, `chat-6-plan.md`) predate Caleb's Dec 15 and 16 calls: event chats offer only Add to bring list and Split it; Make an event and Start a date poll are crew chat only, also from its +; a called-off poll's card says Cancelled. The project's copies of the plans have the Decided lines; the repo's committed plans stay as approved, so the changes live in the piece notes.

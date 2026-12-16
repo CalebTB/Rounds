@@ -2,6 +2,11 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Notifications piece 1 (each is in `docs/sprints/notify-1.md` and its part note):
+
+- **The defaults A1 to A7** wait on Caleb. The ones a person sees: the Mute lines say "plans you’re going to" and "if you’re going", though Maybe counts too (A2); the 10-minute limit counts from the sender's last mention of you in that chat, pushed or held (A3). Keep them?
+- **Settings' Chat messages line** still reads "New messages in an event’s chat." With it off, a mention now still comes. Reword it now, or with `notify-2`'s Settings switches?
+
 From Chat pieces 4, 5 and 6 (each is in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md` and their part notes):
 
 - **The defaults** G1 to G9, A1 to A5, B and C1 to C7 (piece 4), 5A1 to 5A7 and 5B1 to 5B9 (piece 5), A1 to A9 and B1 to B11 (piece 6), and PR 107's and PR 106's, wait on Caleb. The ones a person sees: the grey line opens the tab under the chat (B); Split it's people are the group's members Going (C1); a message with several days makes an event on the earliest (C2); the "From your message" banner moves a form's fields down 4 points (C5); faces stop at 4 on a card (5B1); a poll that became an event keeps "started a date poll" (5B5); chips only for a message sent from this phone while the chat is open (A1); a Nudge that comes back later today names the time (B4); the crew chat's + lands its card with no glow. Keep them?
