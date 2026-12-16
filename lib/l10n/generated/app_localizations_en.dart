@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -258,8 +257,10 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$count friends have paid, so this expense can’t be changed or deleted any more.',
-      two: 'Two friends have paid, so this expense can’t be changed or deleted any more.',
-      one: 'One friend has paid, so this expense can’t be changed or deleted any more.',
+      two:
+          'Two friends have paid, so this expense can’t be changed or deleted any more.',
+      one:
+          'One friend has paid, so this expense can’t be changed or deleted any more.',
     );
     return '$_temp0';
   }
