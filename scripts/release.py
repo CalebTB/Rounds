@@ -3,7 +3,10 @@
 
 A merge into `main` that changes the app is a release: it needs a version in
 pubspec.yaml that has never been tagged, a build number higher than the last
-release's, and its notes in docs/releases/v<version>.md. A merge that only
+release's, its notes in docs/releases/v<version>.md with "What's new" and
+"Preview cards", and the app's preview cards (lib/features/whats_new/) for
+that same version. Every release has preview cards, a hotfix too (Caleb,
+Dec 16, 2026). A merge that only
 changes things the app doesn't ship (the website, docs, design, tests, the
 checks, CI) is not a release and needs none of that. docs/RELEASES.md has
 the whole process.
@@ -31,6 +34,14 @@ NOT_THE_APP_FILES = {".gitignore", "LICENSE", "analysis_options.yaml"}
 NOTES_DIR = "docs/releases"
 WHATS_NEW = "## What's new"
 WHATS_NEW_LIMIT = 4000  # App Store Connect's limit for "What's New in This Version"
+PREVIEW_CARDS = "## Preview cards"
+ALSO_NEW = "Also new"  # the last window's heading in "Preview cards"; not a card of its own
+# The app's cards for one release, and the version they are for, written as
+# `const whatsNewVersion = '1.6.0';` (whats-new-1, Part G's note).
+CARDS_FILE = "lib/features/whats_new/release_cards.dart"
+CARDS_VERSION = re.compile(r"^const\s+whatsNewVersion\s*=\s*'([^']*)'\s*;", re.M)
+CARD = re.compile(r"^###\s+(.+?)\s*$", re.M)
+PLACEHOLDER = re.compile(r"^<.*>$")  # a heading still as the template wrote it
 
 VERSION_LINE = re.compile(r"^version:\s*(\d+)\.(\d+)\.(\d+)\+(\d+)\s*$", re.M)
 TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
@@ -65,13 +76,45 @@ def is_app_path(path):
     return not (path.endswith(".md") and "/" not in path)  # README.md, CLAUDE.md
 
 
-def whats_new(notes_text):
-    """The text under '## What's new', up to the next heading of that level."""
-    if WHATS_NEW not in notes_text:
+def section(notes_text, heading):
+    """The text under a '## ' heading, up to the next heading of that level."""
+    match = re.search(rf"^{re.escape(heading)}\s*$", notes_text, flags=re.M)
+    if not match:
         return None
-    part = notes_text.split(WHATS_NEW, 1)[1]
+    part = notes_text[match.end():]
     part = re.split(r"^## ", part, maxsplit=1, flags=re.M)[0]
     return re.sub(r"<!--.*?-->", "", part, flags=re.S).strip()  # the template's guidance doesn't count
+
+
+def whats_new(notes_text):
+    """The words for the store, under '## What's new'."""
+    return section(notes_text, WHATS_NEW)
+
+
+def preview_cards(notes_text):
+    """The titles of the cards under '## Preview cards', or None with no such section.
+
+    Each card is a '### ' heading. 'Also new' is the last window's list, not a
+    card, and a heading still in the template's <angle brackets> isn't one either.
+    """
+    text = section(notes_text, PREVIEW_CARDS)
+    if text is None:
+        return None
+    titles = CARD.findall(text)
+    return [t for t in titles if t.strip().lower() != ALSO_NEW.lower() and not PLACEHOLDER.match(t.strip())]
+
+
+def cards_version():
+    """(version, problem): the version the app's preview cards are for."""
+    path = ROOT / CARDS_FILE
+    if not path.exists():
+        return None, (f"{CARDS_FILE} is missing, so the app has no preview cards. Every release has them, "
+                      f"a hotfix too: write them at release prep (docs/RELEASES.md, step 1).")
+    match = CARDS_VERSION.search(path.read_text(encoding="utf-8"))
+    if not match:
+        return None, (f"{CARDS_FILE} has no `const whatsNewVersion = 'X.Y.Z';` line, so the release check "
+                      f"can't tell which release its cards are for.")
+    return match.group(1), None
 
 
 def decide():
@@ -130,6 +173,22 @@ def decide():
         elif len(text) > WHATS_NEW_LIMIT:
             problems.append(f"{facts['notes']}: \"What's new\" is {len(text)} characters; "
                             f"the App Store takes up to {WHATS_NEW_LIMIT}.")
+        cards = preview_cards(notes.read_text(encoding="utf-8"))
+        if cards is None:
+            problems.append(f"{facts['notes']} needs a \"{PREVIEW_CARDS}\" section. Every release shows a "
+                            f"What's new preview, a fixes-only one too.")
+        elif not cards:
+            problems.append(f"{facts['notes']}: \"Preview cards\" needs at least one card (a \"### \" title "
+                            f"other than \"{ALSO_NEW}\"). A fixes-only release gets one, such as what got "
+                            f"fixed or smoother.")
+
+    shown, problem = cards_version()
+    if problem:
+        problems.append(problem)
+    elif shown != name:
+        problems.append(f"The app's preview cards are for {shown or 'no version'}, but this release is {name}. "
+                        f"Write this release's cards in lib/features/whats_new/ and set whatsNewVersion "
+                        f"to '{name}'.")
     return problems, facts
 
 
