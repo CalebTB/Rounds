@@ -29,8 +29,9 @@ abstract final class PlanHold {
   /// The actions a sent text message offers, in the menu's order.
   ///
   /// - An event's chat offers Add to bring list (while its bring list is
-  ///   on), Split it (on your [own] message only), Make an event and Start
-  ///   a date poll. With its [event] not read yet, it offers nothing.
+  ///   on) and Split it (on your [own] message only): it stays about its
+  ///   own event, so a new plan starts in the crew chat (Caleb, Dec 15).
+  ///   With its [event] not read yet, it offers nothing.
   /// - A crew chat offers Make an event and Start a date poll: it has no
   ///   event for a bring list or a cost.
   /// - A cancelled event's chat, or a phone that is offline, offers none.
@@ -53,8 +54,6 @@ abstract final class PlanHold {
         all = [
           if (event.bringListOn) PlanAction.bring,
           if (own) PlanAction.split,
-          PlanAction.event,
-          PlanAction.poll,
         ];
     }
     return [

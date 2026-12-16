@@ -6761,6 +6761,24 @@ abstract class AppLocalizations {
   /// **'{name} started a date poll'**
   String chatMadePollNone(String name);
 
+  /// Chat, the chip under your own message that names one day: makes an event from it (V2ChatSuggest). The hold menu says Make an event. Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it an event'**
+  String get chatSuggestEvent;
+
+  /// Chat, the × beside the chips under your own message, for screen readers: clears the suggestions (V2ChatSuggest). Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get chatSuggestNotNow;
+
+  /// Chat, for screen readers: the group of chips under your own message, which only the sender sees (V2ChatSuggest). Chat piece 6, Part A.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions, only you see these'**
+  String get chatSuggestOnlyYou;
+
   /// Event chat: the toast after Copy. No board draws it; it follows eventAddressCopied. Sprint 9.
   ///
   /// In en, this message translates to:
@@ -10192,10 +10210,10 @@ abstract class AppLocalizations {
   /// **'Cancelled. Nothing to answer any more.'**
   String get chatCardCancelled;
 
-  /// A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Chat piece 5, Part B.
+  /// A date poll's card in the chat once the poll was called off: the line under its struck-through name (V2ChatCardGone, Date poll deleted). Says Cancelled, as the poll's own menu does (Caleb, Dec 15). Chat piece 5, Part B.
   ///
   /// In en, this message translates to:
-  /// **'Deleted. Nothing to vote on any more.'**
+  /// **'Cancelled. Nothing to vote on any more.'**
   String get chatCardPollGone;
 
   /// An event's card in the chat: what a screen reader hears for the card as a whole (V2ChatCardRsvp, aria-label Event). Chat piece 5, Part B.
@@ -10209,6 +10227,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Date poll'**
   String get chatCardPollLabel;
+
+  /// The host's row on an event's chat card: how many haven't answered (V2ChatCardWaiting: 3 haven’t answered). Tapping it opens Who hasn't. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hasn’t answered} other{{count} haven’t answered}}'**
+  String hostRowWaiting(int count);
+
+  /// The host's row on an event's chat card, under how many haven't answered, before nudging (V2ChatCardWaiting). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'One push each. Rounds asks politely.'**
+  String get hostRowAsk;
+
+  /// The host's row on an event's chat card: the button that sends each person who hasn't answered one answer nudge (V2ChatCardWaiting: Nudge 3). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge {count}'**
+  String hostRowNudge(int count);
+
+  /// The host row's Nudge button while the nudges are on their way. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudging'**
+  String get hostRowNudging;
+
+  /// The host's row on an event's chat card once nudged, in place of the button (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudged today'**
+  String get hostRowNudgedToday;
+
+  /// The host's row on an event's chat card once nudged, when Nudge comes back tomorrow (V2ChatCardWaiting, Host, nudged today). Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You can nudge again tomorrow.'**
+  String get hostRowAgainTomorrow;
+
+  /// The host's row on an event's chat card once nudged, when Nudge comes back later today. {time} is a time on the phone's clock, such as 9:40 PM. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You can nudge again at {time}.'**
+  String hostRowAgainAt(String time);
+
+  /// The problem toast when the host row's Nudge didn't get through; Retry sends it again. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t send the nudges. Check your connection and try again.'**
+  String get hostRowFailed;
+
+  /// The toast when the host row's Nudge found nobody still to answer (RD017). No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone has answered, so there’s no need to nudge'**
+  String get hostRowAllAnswered;
+
+  /// The problem toast when the host row's Nudge was refused because the event changed (cancelled, or no longer theirs); Retry reads it again. No board words it. Chat piece 6, Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t nudge. Something changed since this loaded.'**
+  String get hostRowOutOfDate;
 }
 
 class _AppLocalizationsDelegate

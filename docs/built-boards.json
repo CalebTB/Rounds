@@ -1153,6 +1153,21 @@
       "shipped": null
     },
     {
+      "board": "V2ChatSuggest",
+      "dark": "DarkV2ChatSuggest",
+      "sprint": "chat-6"
+    },
+    {
+      "board": "V2ChatSuggestMore",
+      "dark": "DarkV2ChatSuggestMore",
+      "sprint": "chat-6"
+    },
+    {
+      "board": "V2ChatCardWaiting",
+      "dark": "DarkV2ChatCardWaiting",
+      "sprint": "chat-6"
+    },
+    {
       "board": "V2NudgeEvent",
       "dark": "DarkV2NudgeEvent",
       "sprint": "nudges-1",
