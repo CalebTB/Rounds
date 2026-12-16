@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/after_home/after_home_providers.dart';
 import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/freshness.dart';
@@ -134,8 +137,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     _switched = ref.read(groupSwitchMotionProvider).takeHomeRise();
     _arriving = _welcomed || _startUp != null || _switched;
     final cue = _startUp;
+    // A cold start: the after-Home gate watches it from here on.
+    if (cue != null) ref.read(afterHomeGateProvider);
     if (!_arriving) return;
-    if (cue == null || cue.value) {
+    if (cue == null) {
+      _sinceOpened.forward();
+    } else if (cue.value) {
       _sinceOpened.forward();
     } else {
       cue.addListener(_cued);
@@ -148,6 +155,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     if (mounted) _sinceOpened.forward();
   }
 
+  /// Home's first read is in on a cold start, while the launch still
+  /// covers it: the after-Home gate may show something now, so it is
+  /// already there when Motion 25's overlap opens, with Home arriving
+  /// under it (whats-new-1, Builds 3; Caleb, Dec 16).
+  void _arrived() {
+    if (mounted) unawaited(ref.read(afterHomeGateProvider).arrived(context));
+  }
+
   /// Once the first read has landed, with content or not, the launch
   /// cover may finish (Motion 25 waits for it).
   void _tellReady(HomeLoad? load) {
@@ -156,7 +171,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     }
     _toldReady = true;
     final arrival = ref.read(startUpArrivalProvider);
-    SchedulerBinding.instance.addPostFrameCallback((_) => arrival.homeReady());
+    final coldStart = _startUp != null;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      arrival.homeReady();
+      if (coldStart) _arrived();
+    });
   }
 
   @override

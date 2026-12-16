@@ -1196,6 +1196,42 @@
       "dark": "DarkV2NudgeAuto",
       "sprint": "nudges-1",
       "shipped": null
+    },
+    {
+      "board": "V2WhatsNew",
+      "dark": "DarkV2WhatsNew",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewCard",
+      "dark": "DarkV2WhatsNewCard",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewAlso",
+      "dark": "DarkV2WhatsNewAlso",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewOne",
+      "dark": "DarkV2WhatsNewOne",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2WhatsNewLarge",
+      "dark": "DarkV2WhatsNewLarge",
+      "sprint": "whats-new-1",
+      "shipped": null
+    },
+    {
+      "board": "V2SettingsWhatsNew",
+      "dark": "DarkV2SettingsWhatsNew",
+      "sprint": "whats-new-1",
+      "shipped": null
     }
   ]
 }

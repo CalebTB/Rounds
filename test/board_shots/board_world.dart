@@ -324,12 +324,13 @@ class BoardWorld {
   }
 
   /// Pumps the app on Home, settled unless [settle] is false, with the
-  /// phone's pushes as [pushes] says.
+  /// phone's pushes as [pushes] says, at [textScale] times the text size.
   Future<void> pump(
     WidgetTester tester, {
     bool settle = true,
     bool withGroups = false,
     PushPermissionState? pushes,
+    double textScale = 1,
   }) => pumpApp(
     tester,
     auth: auth,
@@ -348,6 +349,7 @@ class BoardWorld {
     splits: splits,
     savedGroups: withGroups ? savedGroups : null,
     pushPermission: pushes == null ? null : FakePushPermission(state: pushes),
+    textScale: textScale,
     settle: settle,
   );
 }

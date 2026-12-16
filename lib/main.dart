@@ -33,6 +33,10 @@ import 'features/invite/pending_invite.dart';
 import 'features/invite/prefs_pending_invite_store.dart';
 import 'features/one_offs/claim/pending_guest_claim.dart';
 import 'features/one_offs/claim/prefs_pending_guest_claim_store.dart';
+import 'features/whats_new/release_cards.dart';
+import 'features/whats_new/seen/prefs_whats_new_seen_store.dart';
+import 'features/whats_new/seen/whats_new_seen.dart';
+import 'features/whats_new/whats_new_providers.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
 import 'features/invite/seen_invite.dart';
 
@@ -57,6 +61,15 @@ Future<void> main() async {
   final seenInvite = await _seenInvite();
   // Motion 1 plays on the first open only: read before the first frame.
   final firstOpen = await const PrefsLaunchSeenStore().takeFirstOpen();
+  // What's new (whats-new-1): the last release shown and the version on
+  // the phone, read before the first frame; a new install remembers its
+  // own version at once.
+  final whatsNew = await readWhatsNewAtStart(
+    firstOpen: firstOpen,
+    installed: const PackageInfoInstalledVersion(),
+    store: const PrefsWhatsNewSeenStore(),
+    cardsVersion: currentRelease()?.version,
+  );
   // Settings' Appearance choice: read before the first frame, so the app
   // opens in it.
   final themeChoice = await const PrefsThemeChoiceStore().read();
@@ -78,6 +91,9 @@ Future<void> main() async {
         pendingGuestClaimAtStartProvider.overrideWithValue(pendingGuestClaim),
         seenInviteAtStartProvider.overrideWithValue(seenInvite),
         firstOpenProvider.overrideWithValue(firstOpen),
+        // What's new shows once Home has arrived, when due.
+        whatsNewOnProvider.overrideWithValue(true),
+        whatsNewSeenProvider.overrideWithValue(whatsNew),
         // A real start plays Motion 25 when someone is signed in.
         startUpMotionProvider.overrideWithValue(true),
         themeChoiceAtStartProvider.overrideWithValue(themeChoice),
