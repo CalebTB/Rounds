@@ -1,6 +1,6 @@
 # Notifications piece 1 · Part A · What always gets through
 
-Built Dec 16, 2026 on `notify-1/always-list`, pull request into `dev` (number in the pull request). From `docs/sprints/notify-1-plan.md`, Part A, its only part.
+Built Dec 16, 2026 on `notify-1/always-list`, pull request 111 into `dev`. From `docs/sprints/notify-1-plan.md`, Part A, its only part.
 
 The close folds this note into `docs/sprints/notify-1.md`.
 
