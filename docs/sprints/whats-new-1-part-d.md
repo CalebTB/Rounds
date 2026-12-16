@@ -1,6 +1,6 @@
 # What's new piece 1 · Part D · Release steps
 
-Built Dec 16, 2026 on `whats-new-1/release-steps`, pull request into `dev`. From the approved plan for What's new piece 1 (`whats-new-1-plan.md`, which Part G commits to `docs/sprints/`), Part D.
+Built Dec 16, 2026 on `whats-new-1/release-steps`, pull request 110 into `dev`. From the approved plan for What's new piece 1 (`whats-new-1-plan.md`, which Part G commits to `docs/sprints/`), Part D.
 
 The close folds this note into `docs/sprints/whats-new-1.md`.
 
