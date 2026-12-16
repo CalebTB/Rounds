@@ -34,8 +34,12 @@ void main() {
     test('the four kinds on V2ChatSuggest', () {
       expect(_offers('I’ll bring chips'), [PlanAction.bring]);
       expect(_offers('I paid \$40 for ice and drinks'), [PlanAction.split]);
-      expect(_offers('Game night, Fri or Sat?'), [PlanAction.poll]);
-      expect(_offers('Leftovers lunch Sunday at 1?'), [PlanAction.event]);
+      expect(_offers('Game night, Fri or Sat?', room: _crew), [
+        PlanAction.poll,
+      ]);
+      expect(_offers('Leftovers lunch Sunday at 1?', room: _crew), [
+        PlanAction.event,
+      ]);
     });
 
     test('two, in the order the message says them', () {
@@ -49,7 +53,7 @@ void main() {
       ]);
       expect(_offers('I’ll bring pie Friday, paid \$12 for it'), [
         PlanAction.bring,
-        PlanAction.event,
+        PlanAction.split,
       ]);
     });
 
@@ -75,6 +79,12 @@ void main() {
       ]);
     });
 
+    test('an event’s chat never starts a new plan (Caleb, Dec 15)', () {
+      expect(_offers('Game night, Fri or Sat?'), isEmpty);
+      expect(_offers('Leftovers lunch Sunday at 1?'), isEmpty);
+      expect(_offers('I’ll bring pie Friday'), [PlanAction.bring]);
+    });
+
     test('no Add to bring list while the bring list is off', () {
       expect(_offers('I’ll bring chips', bringListOn: false), isEmpty);
     });
@@ -87,7 +97,10 @@ void main() {
         ),
         [PlanAction.bring],
       );
-      expect(_offers('Game night, Fri or Sat?', ready: {}), isEmpty);
+      expect(
+        _offers('Game night, Fri or Sat?', room: _crew, ready: {}),
+        isEmpty,
+      );
     });
   });
 

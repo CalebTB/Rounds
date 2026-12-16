@@ -14,13 +14,19 @@ import 'package:material_ui/material_ui.dart';
 class PlanLandings extends ChangeNotifier {
   final _lines = <String>{};
   final _glows = <String>{};
+  final _made = <String>{};
 
   /// A plan was just made from [sourceId]'s message, on this phone.
   void land(String sourceId) {
     _lines.add(sourceId);
     _glows.add(sourceId);
+    _made.add(sourceId);
     notifyListeners();
   }
+
+  /// Whether this phone has made a plan from [sourceId]'s message since
+  /// the app opened, so piece 6's chips under it can go.
+  bool made(String sourceId) => _made.contains(sourceId);
 
   /// Whether the line under [sourceId] should land now: true once per
   /// landing.

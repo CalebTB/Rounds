@@ -3,14 +3,18 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/chat_plan/plan_starter.dart';
 import 'package:rounds/features/chat_suggest/suggest_starts.dart';
 import 'package:rounds/features/events/event_start.dart';
+import 'package:rounds/features/home/home_screen.dart';
 
 import '../../support/app_harness.dart';
 import '../chat/chat_test_kit.dart';
+import '../chat/crew_chat_kit.dart' show settleFor;
 
 /// The plan actions as a test wants them: [ready] ones are offered, and
 /// [start] records what was opened and answers [made] (true: something
@@ -61,6 +65,31 @@ Future<void> openWithStarts(
   Phone phone = everydayPhone,
   double textScale = 1,
 }) async {
+  await _pumpWithStarts(tester, world, starts, phone, textScale);
+  await openChat(tester, eventId);
+}
+
+/// Opens the app with [starts] in place of piece 4's forms, then the
+/// crew chat, where a new plan starts (Caleb, Dec 15).
+Future<void> openCrewWithStarts(
+  WidgetTester tester,
+  ChatWorld world,
+  SuggestStarts starts,
+) async {
+  await _pumpWithStarts(tester, world, starts, everydayPhone, 1);
+  final router = GoRouter.of(tester.element(find.byType(HomeScreen)));
+  unawaited(router.push(AppRoutes.crewChatOn(AppRoutes.home, world.groupId)));
+  // An empty crew chat's faces drift on and never settle.
+  await settleFor(tester);
+}
+
+Future<void> _pumpWithStarts(
+  WidgetTester tester,
+  ChatWorld world,
+  SuggestStarts starts,
+  Phone phone,
+  double textScale,
+) async {
   await pumpApp(
     tester,
     auth: world.auth,
@@ -80,7 +109,6 @@ Future<void> openWithStarts(
     textScale: textScale,
     overrides: [suggestStartsProvider.overrideWithValue(starts)],
   );
-  await openChat(tester, eventId);
 }
 
 /// Types [text] and sends it as a phone does: it shows waiting for a

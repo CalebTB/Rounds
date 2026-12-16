@@ -16,20 +16,25 @@ import 'package:rounds/features/chat_suggest/suggest_slot.dart';
 
 import '../../support/app_harness.dart';
 import '../chat/chat_test_kit.dart';
+import '../chat/crew_chat_kit.dart';
 import 'suggest_kit.dart';
 
 void main() {
   group('Done when 1: each kind of plan offers its chip', () {
-    for (final (words, label) in [
-      ('I’ll bring chips', strings.chatPlanBring),
-      ('I paid \$40 for ice and drinks', strings.chatPlanSplit),
-      ('Game night, Fri or Sat?', strings.chatPlanPoll),
-      ('Leftovers lunch Sunday at 1?', strings.chatSuggestEvent),
+    for (final (words, label, crew) in [
+      ('I’ll bring chips', strings.chatPlanBring, false),
+      ('I paid \$40 for ice and drinks', strings.chatPlanSplit, false),
+      ('Game night, Fri or Sat?', strings.chatPlanPoll, true),
+      ('Leftovers lunch Sunday at 1?', strings.chatSuggestEvent, true),
     ]) {
       testWidgets('"$words" offers $label, with Not now', (tester) async {
         final world = ChatWorld(sam);
         final id = friendsgivingWithBring(world);
-        await openWithStarts(tester, world, id, FakeSuggestStarts());
+        if (crew) {
+          await openCrewWithStarts(tester, world, FakeSuggestStarts());
+        } else {
+          await openWithStarts(tester, world, id, FakeSuggestStarts());
+        }
 
         await send(tester, world, words);
         expect(chip(label), findsOneWidget);
@@ -129,6 +134,24 @@ void main() {
       expect(notNow(), findsNothing);
     });
 
+    testWidgets('a plan made from the message through the hold menu clears '
+        'them (Caleb, Dec 15)', (tester) async {
+      final world = ChatWorld(sam);
+      final id = friendsgivingWithBring(world);
+      await openWithStarts(tester, world, id, FakeSuggestStarts());
+      await send(tester, world, both);
+      expect(chip(strings.chatPlanSplit), findsOneWidget);
+
+      // What the hold menu does once its form makes the plan.
+      ProviderScope.containerOf(
+        tester.element(find.byType(SuggestSlot).last),
+      ).read(planLandingsProvider).land(world.chat.messagesIn(id).last.id);
+      await tester.pumpAndSettle();
+      expect(chip(strings.chatPlanSplit), findsNothing);
+      expect(chip(strings.chatPlanBring), findsNothing);
+      expect(notNow(), findsNothing);
+    });
+
     testWidgets('another message clears them, and offers its own', (
       tester,
     ) async {
@@ -142,25 +165,27 @@ void main() {
       expect(chip(strings.chatPlanBring), findsNothing);
       expect(notNow(), findsNothing);
 
-      await send(tester, world, 'Leftovers lunch Sunday at 1?');
-      expect(chip(strings.chatSuggestEvent), findsOneWidget);
+      await send(tester, world, 'I paid \$12 for pie');
+      expect(chip(strings.chatPlanSplit), findsOneWidget);
     });
   });
 
   group('Done when 3: a chip opens the hold menu\'s form', () {
     testWidgets('with the message and what the reader found', (tester) async {
       final world = ChatWorld(sam);
-      final id = friendsgivingWithBring(world);
       final starts = FakeSuggestStarts();
-      await openWithStarts(tester, world, id, starts);
+      await openCrewWithStarts(tester, world, starts);
       await send(tester, world, 'Leftovers lunch Sunday at 1?');
 
       await tester.tap(chip(strings.chatSuggestEvent));
       await tester.pumpAndSettle();
       final (action, source, reading) = starts.opened.single;
       expect(action, PlanAction.event);
-      expect(source.messageId, world.chat.messagesIn(id).last.id);
-      expect(source.room, ChatRoom.event(id));
+      expect(
+        source.messageId,
+        world.chat.messagesIn(world.crewChatKey).last.id,
+      );
+      expect(source.room, ChatRoom.group(world.groupId));
       expect(source.own, isTrue);
       expect(reading.name, 'Leftovers lunch');
       expect(reading.days, hasLength(1));
@@ -187,6 +212,20 @@ void main() {
   });
 
   group('Done when 4: no chip', () {
+    testWidgets('for a new plan in an event’s chat (Caleb, Dec 15)', (
+      tester,
+    ) async {
+      final world = ChatWorld(sam);
+      final id = friendsgivingWithBring(world);
+      await openWithStarts(tester, world, id, FakeSuggestStarts());
+      await send(tester, world, 'Leftovers lunch Sunday at 1?');
+      expect(chip(strings.chatSuggestEvent), findsNothing);
+      expect(notNow(), findsNothing);
+      await send(tester, world, 'Game night, Fri or Sat?');
+      expect(chip(strings.chatPlanPoll), findsNothing);
+      expect(notNow(), findsNothing);
+    });
+
     testWidgets('for a message with no plan in it', (tester) async {
       final world = ChatWorld(sam);
       final id = friendsgivingWithBring(world);

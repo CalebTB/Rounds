@@ -27,6 +27,10 @@ import 'suggest_starts.dart';
 /// open. Nothing is stored or sent anywhere to make a chip. Once it has
 /// sent, the plan reader reads it, and the chips for what it found rise
 /// `durationFast` after, as its row opens (Motion 44).
+///
+/// A plan made from the message through the hold menu clears its chips,
+/// as Not now does (Caleb, Dec 15); one made through a chip leaves the
+/// other chip.
 class SuggestSlot extends ConsumerStatefulWidget {
   const SuggestSlot({super.key, required this.row, required this.newest});
 
@@ -45,6 +49,30 @@ class _SuggestSlotState extends ConsumerState<SuggestSlot> {
 
   /// Whether a chip's form is open, so a second tap opens nothing.
   bool _busy = false;
+
+  late final PlanLandings _landings = ref.read(planLandingsProvider);
+
+  @override
+  void initState() {
+    super.initState();
+    _landings.addListener(_landed);
+  }
+
+  @override
+  void dispose() {
+    _landings.removeListener(_landed);
+    super.dispose();
+  }
+
+  /// A plan was made from a message on this phone: through the hold menu
+  /// when no chip of this slot's is busy, which clears the chips.
+  void _landed() {
+    final message = widget.row.message;
+    if (_busy || message == null || !_offer.shows) return;
+    if (_landings.made(message.id)) {
+      setState(() => _offer = _offer.cleared());
+    }
+  }
 
   @override
   void didUpdateWidget(SuggestSlot oldWidget) {
@@ -114,9 +142,12 @@ class _SuggestSlotState extends ConsumerState<SuggestSlot> {
     final made = await ref
         .read(suggestStartsProvider)
         .start(context, action, source, reading);
+    if (!mounted || !made) {
+      _busy = false;
+      return;
+    }
+    _landings.land(message.id);
     _busy = false;
-    if (!mounted || !made) return;
-    ref.read(planLandingsProvider).land(message.id);
     setState(() => _offer = _offer.used(action));
   }
 }
