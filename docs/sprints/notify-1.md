@@ -27,7 +27,7 @@ Everything on the plan's "Not yet" line: the new Settings switches (`notify-2`),
 
 ## Decisions made along the way
 
-From the part note, waiting on Caleb unless said:
+From the part note. Caleb approved all of them on Dec 16, 5:22 PM Central ("approved"):
 
 - A1. The one-off's Mute row is in Your profile inside the one-off (`OneOffSettingsThis`).
 - A2. The words say "going" for brevity; Maybe counts too. "Going or Maybe" is one string change.
