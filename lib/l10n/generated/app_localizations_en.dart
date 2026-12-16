@@ -7240,4 +7240,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hostRowOutOfDate =>
       'Couldn’t nudge. Something changed since this loaded.';
+
+  @override
+  String get whatsNewTitle => 'What’s new';
+
+  @override
+  String whatsNewOverline(String version) {
+    return 'What’s new in $version';
+  }
+
+  @override
+  String get whatsNewClose => 'Close';
+
+  @override
+  String get whatsNewNext => 'Next';
+
+  @override
+  String get whatsNewDone => 'Done';
+
+  @override
+  String whatsNewCardOf(int n, int count) {
+    return 'Card $n of $count';
+  }
+
+  @override
+  String get whatsNewAlsoTitle => 'Also new';
+
+  @override
+  String get whatsNewAlsoLine => 'Smaller things in this update.';
+
+  @override
+  String get settingsWhatsNew => 'What’s new';
+
+  @override
+  String settingsWhatsNewDetail(String appName, String version) {
+    return 'See what came in $appName $version.';
+  }
 }

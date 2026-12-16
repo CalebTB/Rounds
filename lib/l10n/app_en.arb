@@ -11508,5 +11508,71 @@
   "hostRowOutOfDate": "Couldn’t nudge. Something changed since this loaded.",
   "@hostRowOutOfDate": {
     "description": "The problem toast when the host row's Nudge was refused because the event changed (cancelled, or no longer theirs); Retry reads it again. No board words it. Chat piece 6, Part B."
+  },
+  "whatsNewTitle": "What’s new",
+  "@whatsNewTitle": {
+    "description": "What’s new: the heading over the deck, and the name a screen reader hears for its dialog (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewOverline": "What’s new in {version}",
+  "@whatsNewOverline": {
+    "description": "What’s new: the coral overline over the heading (V2WhatsNew, “WHAT’S NEW IN 1.6”). Shown in upper case. {version} is the cards’ version as the stores write it: 1.6 for 1.6.0, 1.6.1 for a fixes release. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.6"
+      }
+    }
+  },
+  "whatsNewClose": "Close",
+  "@whatsNewClose": {
+    "description": "What’s new: the X beside the heading, for screen readers (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewNext": "Next",
+  "@whatsNewNext": {
+    "description": "What’s new: the button under every window but the last (V2WhatsNew, V2WhatsNewCard). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewDone": "Done",
+  "@whatsNewDone": {
+    "description": "What’s new: the button under the last window, and the only one in a one-card release (V2WhatsNewAlso, V2WhatsNewOne). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewCardOf": "Card {n} of {count}",
+  "@whatsNewCardOf": {
+    "description": "What’s new: what a screen reader hears for a window and for the dots under the deck (V2WhatsNewCard, “Card 2 of 5”). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).",
+    "placeholders": {
+      "n": {
+        "type": "int",
+        "example": "2"
+      },
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "whatsNewAlsoTitle": "Also new",
+  "@whatsNewAlsoTitle": {
+    "description": "What’s new: the title of the last window, the smaller things (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "whatsNewAlsoLine": "Smaller things in this update.",
+  "@whatsNewAlsoLine": {
+    "description": "What’s new: the line under Also new (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "settingsWhatsNew": "What’s new",
+  "@settingsWhatsNew": {
+    "description": "Settings: the first row of the group with Help and contact, which opens the What’s new deck (V2SettingsWhatsNew). Hidden when the app has no cards for its version. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C)."
+  },
+  "settingsWhatsNewDetail": "See what came in {appName} {version}.",
+  "@settingsWhatsNewDetail": {
+    "description": "Settings: the line under What’s new (V2SettingsWhatsNew, “See what came in Rounds 1.6.”). {appName} is the app config’s name; {version} is the cards’ version as the stores write it. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "version": {
+        "type": "String",
+        "example": "1.6"
+      }
+    }
   }
 }
