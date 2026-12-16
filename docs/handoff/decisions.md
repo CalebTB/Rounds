@@ -14,6 +14,7 @@ From Notifications piece 1 (the plan's Decided list, Caleb's yes on Dec 16):
 
 - **The always list** (`supabase/functions/send-push/always.ts`) is the one place a push gets past a Rounds mute or switch: a mention, and a change or cancel of a plan the person said Going or Maybe to, read as the push is sent. A later always item is one entry there; `notify-2` and `notify-3` call `isAlways` before their switches and levels. Leaving the group or circle, a block, the phone's settings and the crew chat's app version still win.
 - **A one-off's mute counts as a group mute** for its host and a claimed guest. Maybe counts as going.
+- **The build's defaults A1 to A7 stand** (Caleb, Dec 16, 5:22 PM Central, "approved"): the Mute lines say "going" though Maybe counts too, and the mention limit counts from the sender's last mention of you in that chat, pushed or held.
 - **The mention limit lives in `notify_people`,** because only the database knows a chat's mute: `mention_breakthrough_minutes` in `app_config`.
 
 From Chat pieces 4, 5 and 6 (Caleb, Dec 14 to 16, and the decisions in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md`):

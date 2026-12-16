@@ -11,8 +11,7 @@ From What's new piece 1 (each is in `docs/sprints/whats-new-1.md` and its part n
 
 From Notifications piece 1 (each is in `docs/sprints/notify-1.md` and its part note):
 
-- **The defaults A1 to A7** wait on Caleb. The ones a person sees: the Mute lines say "plans you’re going to" and "if you’re going", though Maybe counts too (A2); the 10-minute limit counts from the sender's last mention of you in that chat, pushed or held (A3). Keep them?
-- **Settings' Chat messages line** still reads "New messages in an event’s chat." With it off, a mention now still comes. Reword it now, or with `notify-2`'s Settings switches?
+- **Settings' Chat messages line** still reads "New messages in an event’s chat." With it off, a mention now still comes. It waits for `notify-2`, which rewords Settings, unless Caleb wants it sooner.
 
 From Chat pieces 4, 5 and 6 (each is in `docs/sprints/chat-4.md`, `chat-5.md`, `chat-6.md` and their part notes):
 
