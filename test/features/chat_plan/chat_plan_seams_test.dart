@@ -91,11 +91,33 @@ void main() {
       },
     );
 
-    test('a line without its message\'s id is left out, not a failure', () {
-      final message = ChatMessage.fromRow(lineRow(sourceId: null));
-      expect(message.isSystem, isTrue);
-      expect(message.line, isNull);
-      expect(rowsOf([message]).whereType<ChatMadeRow>(), isEmpty);
+    test('one made from the crew chat\'s +, with no message, reads with no '
+        'source, keeps it so in the copy, and sits at its own time '
+        '(Caleb, Dec 16)', () {
+      final row = lineRow(sourceId: null)
+        ..remove('event_id')
+        ..['group_id'] = 'g1';
+      final message = ChatMessage.fromRow(row);
+      expect(message.room, const ChatRoom.group('g1'));
+      expect(
+        message.line,
+        ChatLineMade(
+          actorId: sam.id,
+          actorName: 'Sam',
+          made: ChatMade.event,
+          sourceId: null,
+          madeId: 'made-1',
+        ),
+      );
+      expect(message.toRow()['data'], isNot(contains('source_id')));
+      expect(ChatMessage.fromRow(message.toRow()), message);
+
+      final before = text('m2', jordan.id, '2026-12-16T18:05:00Z');
+      final after = text('m3', jordan.id, '2026-12-16T18:20:00Z');
+      final keys = [
+        for (final row in rowsOf([before, message, after])) row.key,
+      ];
+      expect(keys, ['day 2026-12-16', 'text m2', 'made l1', 'text m3']);
     });
 
     test('sits right under its message, with messages in between', () {

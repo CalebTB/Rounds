@@ -1,7 +1,8 @@
 // The + beside the message box and Ask who's free (Chat piece 2, Part D;
 // Builds 10 and 11, Done when 8): the crew chat's + opens the Add menu
-// with Poll and Ask who's free, and an event chat's offers no Ask who's
-// free (Part E's tests cover its Poll); the
+// with Ask who's free and Poll (and from Dec 16 Make an event and Start a
+// date poll above them, crew_plus_test.dart), and an event chat's offers
+// no Ask who's free (Part E's tests cover its Poll); the
 // sheet asks with a question and an optional day on the phone's own date
 // picker, and the card arrives in the thread. The empty crew chat's
 // button opens the same sheet.

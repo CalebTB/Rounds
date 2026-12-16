@@ -81,7 +81,7 @@ sealed class ChatLine {
       },
       ChatLineMade(:final made, :final sourceId, :final madeId) => {
         'line': made.lineName,
-        'source_id': sourceId,
+        'source_id': ?sourceId,
         'made_id': madeId,
       },
     },
@@ -101,7 +101,7 @@ sealed class ChatLine {
         actorId: actorId,
         actorName: actorName,
         made: made,
-        sourceId: data['source_id'] as String,
+        sourceId: _text(data['source_id']),
         madeId: data['made_id'] as String,
       );
     }
@@ -303,7 +303,8 @@ enum ChatMade {
 /// `data {line, actor_id, actor_name, source_id, made_id}`: ids only, so
 /// nothing about what was made reaches someone who can't see it. The phone
 /// reads its name from the thing itself (`made_line_text.dart`), and the
-/// thread places the line right under [sourceId]'s message.
+/// thread places the line right under [sourceId]'s message. One made from
+/// the crew chat's + has no message, and sits at its own time.
 ///
 /// An `event_made` or `poll_started` line becomes piece 5's card where the
 /// reader can see the event (`made_card.dart`).
@@ -318,8 +319,9 @@ final class ChatLineMade extends ChatLine {
 
   final ChatMade made;
 
-  /// The message it was made from.
-  final String sourceId;
+  /// The message it was made from, or null for an event or a date poll
+  /// made from the crew chat's + (`mark_made_in_crew_chat`).
+  final String? sourceId;
 
   /// What was made: the bring item's, the cost's or the event's id.
   final String madeId;

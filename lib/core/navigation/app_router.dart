@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/circles/circle_form_screen.dart';
 import '../../features/event_form/edit_event_screen.dart';
+import '../../features/event_form/event_from_crew_chat.dart';
 import '../../features/event_form/event_from_message.dart';
 import '../../features/event_form/new_event_screen.dart';
 import '../../features/events/event_copy.dart';
@@ -21,6 +22,7 @@ import '../../features/one_offs/claim/guest_claim_screen.dart';
 import '../../features/one_offs/round/make_round_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
+import '../../features/poll_form/poll_from_crew_chat.dart';
 import '../../features/poll_form/poll_from_message.dart';
 import '../../features/poll_form/start_poll_screen.dart';
 import '../../features/profile/your_profile_screen.dart';
@@ -272,8 +274,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       // tab bar (set 3's build notes), as a form opened with Cancel does.
       // Do it again passes the past event's copy along (Sprint 5); New
       // event for a circle names it in `?circle=` (Sprint 16.5); Make it
-      // an event passes its headcount (Chat piece 2), and Make an event
-      // its chat message (Chat piece 4).
+      // an event passes its headcount (Chat piece 2), Make an event its
+      // chat message (Chat piece 4), and the crew chat's + its group.
       GoRoute(
         path: AppRoutes.newEvent,
         pageBuilder: (context, state) => risePage(
@@ -290,6 +292,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
             fromMessage: switch (state.extra) {
               final EventFromMessage message => message,
+              _ => null,
+            },
+            fromCrewChat: switch (state.extra) {
+              final EventFromCrewChat crewChat => crewChat,
               _ => null,
             },
           ),
@@ -313,7 +319,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Start a poll rises as Create does, with no tab bar ("The poll form
       // hides the tab bar", Sprint 7). Start a date poll passes its chat
-      // message (Chat piece 4).
+      // message (Chat piece 4), or from the crew chat's + its group.
       GoRoute(
         path: AppRoutes.newPoll,
         pageBuilder: (context, state) => risePage(
@@ -321,6 +327,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           StartPollScreen(
             fromMessage: switch (state.extra) {
               final PollFromMessage message => message,
+              _ => null,
+            },
+            fromCrewChat: switch (state.extra) {
+              final PollFromCrewChat crewChat => crewChat,
               _ => null,
             },
           ),

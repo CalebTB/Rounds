@@ -7,6 +7,7 @@ import 'plan_landings.dart';
 
 /// The grey line's part of Motion 45 · A plan lands in the chat, on the
 /// phone that made it ([own], once `PlanLandings.land` names [sourceId]).
+/// A line with no message ([sourceId] null) shows as any arriving row.
 /// While the thread opens its room under the message (Motion 21's growth,
 /// `ChatArrival`, Settle in `durationBase`), the line waits; then it rises
 /// `space-2` into its row as it fades in (Settle, `durationFast`). Its
@@ -22,7 +23,7 @@ class MadeLineLand extends ConsumerStatefulWidget {
     required this.child,
   });
 
-  final String sourceId;
+  final String? sourceId;
   final bool own;
   final Widget child;
 
@@ -74,7 +75,10 @@ class _MadeLineLandState extends ConsumerState<MadeLineLand>
 
   /// A landing was heard: this line lands, once.
   void _heard() {
-    if (!widget.own || !_landings.takeLine(widget.sourceId)) return;
+    final sourceId = widget.sourceId;
+    if (!widget.own || sourceId == null || !_landings.takeLine(sourceId)) {
+      return;
+    }
     _run.forward(from: 0);
   }
 

@@ -24,6 +24,7 @@ import '../one_offs/share_one_off_link.dart';
 import 'close_event_form.dart';
 import 'event_form.dart';
 import 'event_form_page.dart';
+import 'event_from_crew_chat.dart';
 import 'event_from_message.dart';
 import 'whos_it_for.dart';
 
@@ -69,6 +70,11 @@ import 'whos_it_for.dart';
 /// guest list, since the line goes in the group's chat. Sending makes the
 /// event as usual, so whoever sends it hosts; then the form closes back to
 /// the chat with the new event's id, for its line.
+///
+/// Make an event in the crew chat's + opens it for that crew
+/// ([fromCrewChat]; Caleb, Dec 16, 2026): as usual, with no banner, and
+/// Who's it for never offers just a guest list, since its card goes in the
+/// group's chat. Sending closes it back to the chat with the event's id.
 class NewEventScreen extends ConsumerStatefulWidget {
   const NewEventScreen({
     super.key,
@@ -76,9 +82,15 @@ class NewEventScreen extends ConsumerStatefulWidget {
     this.circleId,
     this.fromHeadcount,
     this.fromMessage,
+    this.fromCrewChat,
   }) : assert(copyOf == null || fromHeadcount == null, 'One or the other'),
        assert(fromMessage == null || copyOf == null, 'One or the other'),
-       assert(fromMessage == null || fromHeadcount == null, 'One or other');
+       assert(fromMessage == null || fromHeadcount == null, 'One or other'),
+       assert(
+         fromCrewChat == null ||
+             (copyOf == null && fromHeadcount == null && fromMessage == null),
+         'The crew chat\'s + opens it on its own',
+       );
 
   final EventCopy? copyOf;
 
@@ -87,6 +99,9 @@ class NewEventScreen extends ConsumerStatefulWidget {
 
   /// The chat message Make an event opened it from, or null.
   final EventFromMessage? fromMessage;
+
+  /// The crew chat whose + opened it, or null.
+  final EventFromCrewChat? fromCrewChat;
 
   /// The circle it opens on, or null for the group.
   final String? circleId;
@@ -109,9 +124,11 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
     final strings = AppLocalizations.of(context);
     final headcount = widget.fromHeadcount;
     final message = widget.fromMessage;
+    final crewChat = widget.fromCrewChat;
     final groupId =
         headcount?.groupId ??
         message?.groupId ??
+        crewChat?.groupId ??
         ref.watch(currentGroupIdProvider);
     final groupName = groupId == null
         ? null
@@ -155,7 +172,8 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
                   groupName: groupName,
                   groupPlace: place < 0 ? 0 : place,
                   circles: circles,
-                  offersGuestList: headcount == null && message == null,
+                  offersGuestList:
+                      headcount == null && message == null && crewChat == null,
                 ),
           onCircleGone: () {
             if (groupId != null) ref.invalidate(groupCirclesProvider(groupId));
@@ -165,9 +183,9 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
               : strings.eventFormSendTo(groupName),
           workingLabel: strings.eventFormSending,
           hint: strings.eventFormSendHint,
-          onSaved: (eventId) => switch ((headcount, message)) {
-            (final headcount?, _) => _made(groupId, headcount, eventId),
-            (_, _?) => _madeFromMessage(groupId, eventId),
+          onSaved: (eventId) => switch ((headcount, message, crewChat)) {
+            (final headcount?, _, _) => _made(groupId, headcount, eventId),
+            (_, _?, _) || (_, _, _?) => _madeInChat(groupId, eventId),
             _ => _opened(groupId, eventId),
           },
           onOneOffSaved: _oneOffMade,
@@ -241,9 +259,9 @@ class _NewEventScreenState extends ConsumerState<NewEventScreen> {
     );
   }
 
-  /// The event is made from a chat message: back to the chat with its
-  /// id, which writes the line under the message (Motion 45).
-  void _madeFromMessage(String? groupId, String eventId) {
+  /// The event is made from a chat message, or the crew chat's +: back to
+  /// the chat with its id, which writes its line (Motion 45) or card.
+  void _madeInChat(String? groupId, String eventId) {
     _readEventsAgain(groupId);
     // Past the form's own back, which asks first: it is sent.
     Navigator.of(context).pop<String>(eventId);

@@ -20,8 +20,9 @@ import '../../support/app_harness.dart';
 import '../../support/fake_polls_repository.dart';
 import '../../support/fake_time_zone.dart';
 
-/// `mark_made_from_message` as a list: each call kept, the line's id
-/// given back, or [failures] thrown first, one a call.
+/// `mark_made_from_message` and `mark_made_in_crew_chat` as lists: each
+/// call kept, the line's id given back, or [failures] thrown first, one a
+/// call.
 class MarkedLines implements ChatPlanRepository {
   final marks = <({String messageId, ChatMade made, String madeId})>[];
 
@@ -39,6 +40,22 @@ class MarkedLines implements ChatPlanRepository {
     }
     marks.add((messageId: messageId, made: made, madeId: madeId));
     return 'line-${marks.length}';
+  }
+
+  /// `mark_made_in_crew_chat`'s calls, from the crew chat's +.
+  final crewMarks = <({String groupId, ChatMade made, String madeId})>[];
+
+  @override
+  Future<String> markMadeInCrewChat({
+    required String groupId,
+    required ChatMade made,
+    required String madeId,
+  }) async {
+    if (failures.isNotEmpty) {
+      throw ChatPlanFailure(failures.removeAt(0));
+    }
+    crewMarks.add((groupId: groupId, made: made, madeId: madeId));
+    return 'crew-line-${crewMarks.length}';
   }
 
   @override

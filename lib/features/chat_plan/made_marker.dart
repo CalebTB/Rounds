@@ -7,7 +7,8 @@ import 'chat_plan_repository.dart';
 
 /// Writes the grey line for a thing just made from a chat message (Chat
 /// piece 4, Decided: two calls, making it and then
-/// `mark_made_from_message`).
+/// `mark_made_from_message`), or from the crew chat's +
+/// (`mark_made_in_crew_chat`).
 ///
 /// The first try is awaited. When the server can't be reached, it tries
 /// again on its own after each of [retryAfter], all within the server's 10
@@ -31,8 +32,36 @@ class MadeMarker {
     required ChatMade made,
     required String madeId,
     void Function(Future<bool> retried)? onRetrying,
-  }) async {
-    Future<_Try> once() => _try(messageId, made, madeId);
+  }) => _mark(
+    () => _plan.markMadeFromMessage(
+      messageId: messageId,
+      made: made,
+      madeId: madeId,
+    ),
+    onRetrying,
+  );
+
+  /// Marks [madeId], an event or a date poll as [made], in [groupId]'s
+  /// crew chat, made from its +. Tries as [mark] does.
+  Future<bool> markInCrewChat({
+    required String groupId,
+    required ChatMade made,
+    required String madeId,
+    void Function(Future<bool> retried)? onRetrying,
+  }) => _mark(
+    () => _plan.markMadeInCrewChat(
+      groupId: groupId,
+      made: made,
+      madeId: madeId,
+    ),
+    onRetrying,
+  );
+
+  Future<bool> _mark(
+    Future<String> Function() call,
+    void Function(Future<bool> retried)? onRetrying,
+  ) async {
+    Future<_Try> once() => _try(call);
     final first = await once();
     if (first != _Try.again) return first == _Try.done;
     final retried = _retry(once);
@@ -50,13 +79,9 @@ class MadeMarker {
     return false;
   }
 
-  Future<_Try> _try(String messageId, ChatMade made, String madeId) async {
+  Future<_Try> _try(Future<String> Function() call) async {
     try {
-      await _plan.markMadeFromMessage(
-        messageId: messageId,
-        made: made,
-        madeId: madeId,
-      );
+      await call();
       return _Try.done;
     } on ChatPlanFailure catch (failure) {
       return switch (failure.problem) {

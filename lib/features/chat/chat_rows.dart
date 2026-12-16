@@ -48,7 +48,8 @@ final class ChatLineRow extends ChatRow {
 /// A plan made from a message (Chat piece 4): its grey line, or piece 5's
 /// card in its place (`made_card.dart`), right under the message it came
 /// from ([ChatLineMade.sourceId]), even when messages came in between.
-/// Once that message is gone, it sits where its own time puts it.
+/// Once that message is gone, or with none (made from the crew chat's +),
+/// it sits where its own time puts it.
 final class ChatMadeRow extends ChatRow {
   const ChatMadeRow(this.message);
 
@@ -202,7 +203,7 @@ List<ChatRow> chatRows({
   final under = <String, List<ChatMessage>>{};
   for (final message in messages) {
     if (message.line case ChatLineMade(
-      :final sourceId,
+      :final sourceId?,
     ) when present.contains(sourceId)) {
       (under[sourceId] ??= []).add(message);
     }

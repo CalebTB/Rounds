@@ -7489,11 +7489,11 @@
   },
   "chatPlanEvent": "Make an event",
   "@chatPlanEvent": {
-    "description": "Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B."
+    "description": "Chat hold menu, plan group: makes an event from the message (V2ChatHoldPlan). Chat piece 4, Part B. The crew chat's Add menu says the same (V2ChatAddMenu, Crew chat)."
   },
   "chatPlanPoll": "Start a date poll",
   "@chatPlanPoll": {
-    "description": "Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip says the same (V2ChatSuggest). Chat piece 4, Part B."
+    "description": "Chat hold menu, plan group: starts a date poll from the message (V2ChatHoldPlan). Piece 6's chip and the crew chat's Add menu (V2ChatAddMenu, Crew chat) say the same. Chat piece 4, Part B."
   },
   "chatBringTitle": "Add to the bring list",
   "@chatBringTitle": {
@@ -10684,6 +10684,14 @@
   "chatAddMenuLabel": "Add to the chat",
   "@chatAddMenuLabel": {
     "description": "Chat: what a screen reader hears for the small Add menu over the message box (V2ChatAddMenu). Chat piece 2, Part D."
+  },
+  "chatAddMakeEventLine": "Lands in the chat for RSVPs",
+  "@chatAddMakeEventLine": {
+    "description": "Crew chat's Add menu: the line under Make an event, which opens New event for the crew; the event's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026."
+  },
+  "chatAddDatePollLine": "Friends vote on the day",
+  "@chatAddDatePollLine": {
+    "description": "Crew chat's Add menu: the line under Start a date poll, which opens Start a poll for the crew; the poll's card lands in the chat (V2ChatAddMenu, Crew chat). Caleb, Dec 16, 2026."
   },
   "chatAddAskWhosFreeLine": "In, Maybe or Out",
   "@chatAddAskWhosFreeLine": {
