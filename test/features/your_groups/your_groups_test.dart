@@ -28,14 +28,15 @@ Finder onManage(Finder finder) =>
 
 Finder card(String name) => find.widgetWithText(YourGroupCard, name);
 
-AppSwitch muteSwitch(WidgetTester tester) => tester.widget<AppSwitch>(
-  onManage(
-    find.descendant(
-      of: find.byType(ManageMuteRow),
-      matching: find.byType(AppSwitch),
-    ),
+Finder muteSwitchFinder() => onManage(
+  find.descendant(
+    of: find.byType(ManageMuteRow),
+    matching: find.byType(AppSwitch),
   ),
 );
+
+AppSwitch muteSwitch(WidgetTester tester) =>
+    tester.widget<AppSwitch>(muteSwitchFinder());
 
 void main() {
   group('Your profile', () {
@@ -204,7 +205,7 @@ void main() {
         tester.getTopLeft(onManage(find.byType(ManageMuteRow))).dy,
         lessThan(tester.getTopLeft(onManage(find.byType(ManageLeaveRow))).dy),
       );
-      await tapAndSettle(tester, onManage(find.byType(AppSwitch)));
+      await tapAndSettle(tester, muteSwitchFinder());
 
       expect(world.groups.mutes.last, (groupId: world.climbers, muted: true));
       expect(muteSwitch(tester).value, isTrue);
@@ -218,7 +219,7 @@ void main() {
       await goTo(tester, AppRoutes.groupSettingsOn(AppRoutes.home));
       world.groups.muteFailure = Exception('offline');
 
-      await tapAndSettle(tester, onManage(find.byType(AppSwitch)));
+      await tapAndSettle(tester, muteSwitchFinder());
 
       expect(muteSwitch(tester).value, isFalse);
       expect(find.text(strings.manageMuteFailed), findsOneWidget);

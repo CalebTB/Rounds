@@ -231,59 +231,65 @@ class CardOpenRoute<T> extends PageRoute<T> with KeepsMotionLength<T> {
               );
               final card = _copy;
               if (from != null) _announceCovered();
-              return Stack(
-                children: [
-                  Positioned.fromRect(
-                    rect: box,
-                    child: ClipRRect(
-                      borderRadius: corners,
-                      child: DecoratedBox(
-                        position: DecorationPosition.foreground,
-                        decoration: BoxDecoration(
-                          borderRadius: corners,
-                          border: Border.all(
-                            color: c.outline.withValues(alpha: 1 - grown),
+              // A Material, for the card's words: on a navigator over the
+              // tab bar (the crew chat's) nothing above gives them the
+              // app's text style, and Flutter would underline them.
+              return Material(
+                type: MaterialType.transparency,
+                child: Stack(
+                  children: [
+                    Positioned.fromRect(
+                      rect: box,
+                      child: ClipRRect(
+                        borderRadius: corners,
+                        child: DecoratedBox(
+                          position: DecorationPosition.foreground,
+                          decoration: BoxDecoration(
+                            borderRadius: corners,
+                            border: Border.all(
+                              color: c.outline.withValues(alpha: 1 - grown),
+                            ),
                           ),
-                        ),
-                        child: ColoredBox(
-                          color: from == null
-                              ? Colors.transparent
-                              : Color.lerp(c.surface, c.bg, grown)!,
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              // The page at its full size, where it will
-                              // be: the box reveals it.
-                              Positioned(
-                                left: -box.left,
-                                top: -box.top,
-                                width: whole.width,
-                                height: whole.height,
-                                child: page!,
-                              ),
-                              // The card's words, at their own size, going.
-                              if (from != null && card != null)
+                          child: ColoredBox(
+                            color: from == null
+                                ? Colors.transparent
+                                : Color.lerp(c.surface, c.bg, grown)!,
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                // The page at its full size, where it will
+                                // be: the box reveals it.
                                 Positioned(
-                                  left: 0,
-                                  top: 0,
-                                  width: from.width,
-                                  height: from.height,
-                                  child: IgnorePointer(
-                                    child: ExcludeSemantics(
-                                      child: FadeTransition(
-                                        opacity: ReverseAnimation(_fade),
-                                        child: card,
+                                  left: -box.left,
+                                  top: -box.top,
+                                  width: whole.width,
+                                  height: whole.height,
+                                  child: page!,
+                                ),
+                                // The card's words, at their own size, going.
+                                if (from != null && card != null)
+                                  Positioned(
+                                    left: 0,
+                                    top: 0,
+                                    width: from.width,
+                                    height: from.height,
+                                    child: IgnorePointer(
+                                      child: ExcludeSemantics(
+                                        child: FadeTransition(
+                                          opacity: ReverseAnimation(_fade),
+                                          child: card,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               );
             },
           );

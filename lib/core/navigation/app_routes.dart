@@ -276,6 +276,12 @@ abstract final class AppRoutes {
   static String guestsOn(String tabRoot, String eventId) =>
       '$tabRoot/$guestsSegment/$eventId';
 
+  /// An event's Who hasn't (V2NudgeWho, nudges-1), pushed inside the tab its
+  /// event page is in, keeping the tab bar, from the host's "Waiting on 4"
+  /// in Who's coming. Its back button reads the event's title.
+  static String waitingOn(String tabRoot, String eventId) =>
+      '$tabRoot/$waitingSegment/$eventId';
+
   /// A date poll's Everyone's answers (MvpPollGrid), pushed inside the tab
   /// its event page is in, [home] or [events], keeping the tab bar ("the
   /// vote, answers and host screens keep it"), from See everyone's
@@ -355,6 +361,12 @@ abstract final class AppRoutes {
   /// [guestsOn]'s path under a tab, for the router.
   static const guestsPattern = '$guestsSegment/:$eventIdParameter';
 
+  /// The part of [waitingOn] after the tab, before the event's id.
+  static const waitingSegment = 'waiting';
+
+  /// [waitingOn]'s path under a tab, for the router.
+  static const waitingPattern = '$waitingSegment/:$eventIdParameter';
+
   /// The part of [answersOn] after the tab, before the event's id.
   static const answersSegment = 'answers';
 
@@ -372,6 +384,14 @@ abstract final class AppRoutes {
 
   /// [chatOn]'s path under a tab, for the router.
   static const chatPattern = '$chatSegment/:$eventIdParameter';
+
+  /// The tab root that the crew chat in [location], [crewChatOn]'s path or
+  /// a page's over it, sits under: Crew or Home. Crew when [location] has
+  /// no crew chat.
+  static String crewChatTabOf(String location) {
+    final at = location.indexOf('/$crewChatSegment/');
+    return at < 0 ? crew : location.substring(0, at);
+  }
 
   /// The part of [crewChatOn] after the tab, before the group's id.
   static const crewChatSegment = 'crew-chat';

@@ -6,15 +6,22 @@
 //                    chat_mention (chat-1): a mention gets past a muted
 //                    chat, not past chat pushes switched off; and the crew
 //                    chat's crew_message (chat-2)
+//   event_nudge      (nudges-1) follows rsvp_nudges, unless it asks only
+//                    for a payment: then balance_reminders
 //   balance_reminders  gates balance_nudge (Sprint 10) and balance_paid,
 //                    "paid you back" (Sprint 11). A new cost (expense_new)
 //                    always goes, as a new event does.
 // Every other kind goes out. The bell's row is written either way.
 
-import type { Prefs } from "./types.ts";
+import { asksOnlyPay } from "./nudge_words.ts";
+import type { Notification, Prefs } from "./types.ts";
 
-export function allowsPush(kind: string, prefs: Prefs | undefined): boolean {
+export function allowsPush(kind: string, prefs: Prefs | undefined, row?: Notification): boolean {
   switch (kind) {
+    case "event_nudge":
+      return row !== undefined && asksOnlyPay(row)
+        ? prefs?.balance_reminders ?? true
+        : prefs?.rsvp_nudges ?? true;
     case "reminder":
       return prefs?.event_reminders ?? true;
     case "rsvp_nudge":

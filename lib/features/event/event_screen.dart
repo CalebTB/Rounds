@@ -437,7 +437,8 @@ class _EventScreenState extends ConsumerState<EventScreen>
   }
 
   /// Back to the tab: the screen under this one, or the tab's root when
-  /// nothing is under it.
+  /// nothing is under it. Over a crew chat (`EventTab.overCrewChat`), the
+  /// crew chat is the screen under it, as it was left.
   void _back(EventTab tab) {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
