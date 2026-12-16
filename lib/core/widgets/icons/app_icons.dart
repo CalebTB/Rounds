@@ -155,7 +155,11 @@ enum AppIcons {
 
   /// A sparkle: What's new's overline and its Settings row (V2WhatsNew,
   /// V2SettingsWhatsNew; What's new piece 1).
-  sparkle('sparkle');
+  sparkle('sparkle'),
+
+  /// An at sign: Also new's "Mention a friend with @" (V2WhatsNewAlso;
+  /// What's new piece 1, Part C).
+  at('at');
 
   const AppIcons(this._file, {this.hasGround = false});
 

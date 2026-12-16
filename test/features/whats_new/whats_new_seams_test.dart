@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/after_home/after_home_gate.dart';
 import 'package:rounds/core/after_home/after_home_show.dart';
 import 'package:rounds/core/widgets/icons/app_icons.dart';
-import 'package:rounds/features/whats_new/release_cards.dart';
 import 'package:rounds/features/whats_new/whats_new_card.dart';
 import 'package:rounds/features/whats_new/whats_new_providers.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
@@ -142,10 +141,6 @@ void main() {
   test('the gate keeps its shows lowest order first', () {
     final gate = AfterHomeGate([_Show(20), _Show(10)]);
     expect(gate.shows.map((s) => s.order), [10, 20]);
-  });
-
-  test('until Part C, the app has no cards', () {
-    expect(currentRelease(), isNull);
   });
 
   test('What\'s new is off until main.dart turns it on', () {

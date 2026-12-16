@@ -11574,5 +11574,149 @@
         "example": "1.6"
       }
     }
+  },
+  "whatsNewReactReplyTitle": "React and reply",
+  "@whatsNewReactReplyTitle": {
+    "description": "What’s new 1.6, card 1: its title (V2WhatsNew). At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyLine": "Answer any message with a reaction, or reply right under it.",
+  "@whatsNewReactReplyLine": {
+    "description": "What’s new 1.6, card 1: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyWhere": "In every chat",
+  "@whatsNewReactReplyWhere": {
+    "description": "What’s new 1.6, card 1: where the feature is, beside the pin. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyPictureLabel": "A message in a chat with the reaction row open above it",
+  "@whatsNewReactReplyPictureLabel": {
+    "description": "What’s new 1.6, card 1: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewReactReplyPictureMessage": "Turkey’s handled. Who’s doing snacks?",
+  "@whatsNewReactReplyPictureMessage": {
+    "description": "What’s new 1.6, card 1’s picture: the friend’s message the reaction row is open over. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatTitle": "Crew chat",
+  "@whatsNewCrewChatTitle": {
+    "description": "What’s new 1.6, card 2: its title (V2WhatsNewCard). At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatLine": "Talk with your whole group, not just about one event.",
+  "@whatsNewCrewChatLine": {
+    "description": "What’s new 1.6, card 2: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatWhere": "Crew tab, under your group",
+  "@whatsNewCrewChatWhere": {
+    "description": "What’s new 1.6, card 2: where the feature is, beside the pin. The crew chat card sits under the group’s own card on the Crew tab. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatPictureLabel": "The Crew tab with the crew chat card",
+  "@whatsNewCrewChatPictureLabel": {
+    "description": "What’s new 1.6, card 2: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewCrewChatPictureLast": "{name}: Anyone up for bowling Friday?",
+  "@whatsNewCrewChatPictureLast": {
+    "description": "What’s new 1.6, card 2’s picture: the last message on the drawn crew chat card. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      }
+    }
+  },
+  "whatsNewCrewChatPictureFaces": "{count} in {groupName}",
+  "@whatsNewCrewChatPictureFaces": {
+    "description": "What’s new 1.6, card 2’s picture: beside the faces under the drawn crew chat card (“8 in The Usuals”). What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      },
+      "groupName": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "whatsNewPlansTitle": "Plans from a message",
+  "@whatsNewPlansTitle": {
+    "description": "What’s new 1.6, card 3: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansLine": "Turn a message into a bring list item or a cost. In the crew chat, an event or date poll.",
+  "@whatsNewPlansLine": {
+    "description": "What’s new 1.6, card 3: its line. At most 90 characters. An event’s chat offers a bring list item and a cost; only the crew chat makes an event or a date poll (Caleb, Dec 15). What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansWhere": "In every chat, under your message",
+  "@whatsNewPlansWhere": {
+    "description": "What’s new 1.6, card 3: where the feature is, beside the pin. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansPictureLabel": "Your message I’ll bring chips, with a suggestion under it to add it to the bring list",
+  "@whatsNewPlansPictureLabel": {
+    "description": "What’s new 1.6, card 3: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansPictureAsk": "Who’s doing snacks?",
+  "@whatsNewPlansPictureAsk": {
+    "description": "What’s new 1.6, card 3’s picture: the friend’s message. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPlansPictureAnswer": "I’ll bring chips",
+  "@whatsNewPlansPictureAnswer": {
+    "description": "What’s new 1.6, card 3’s picture: your message, with the suggestion under it. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgeTitle": "Nudge who hasn’t answered",
+  "@whatsNewNudgeTitle": {
+    "description": "What’s new 1.6, card 4: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgeLine": "Hosts can nudge everyone who hasn’t answered, all at once.",
+  "@whatsNewNudgeLine": {
+    "description": "What’s new 1.6, card 4: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgeWhere": "Your event, Waiting on",
+  "@whatsNewNudgeWhere": {
+    "description": "What’s new 1.6, card 4: where the feature is, beside the pin: the host’s Waiting on button on the event page. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewNudgePictureLabel": "Still waiting on, with people who haven’t answered and a Nudge all button",
+  "@whatsNewNudgePictureLabel": {
+    "description": "What’s new 1.6, card 4: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoOneOffs": "One-off plans with people outside your group",
+  "@whatsNewAlsoOneOffs": {
+    "description": "What’s new 1.6, Also new: a line (V2WhatsNewAlso). At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoPolls": "Date polls and headcounts in the crew chat",
+  "@whatsNewAlsoPolls": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoMention": "Mention a friend with @",
+  "@whatsNewAlsoMention": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoCost": "Add a cost inside an event and split it",
+  "@whatsNewAlsoCost": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewAlsoMute": "Mute the crew chat on its own",
+  "@whatsNewAlsoMute": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureJordan": "Jordan",
+  "@whatsNewPictureJordan": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPicturePriya": "Priya",
+  "@whatsNewPicturePriya": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureSam": "Sam",
+  "@whatsNewPictureSam": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureAlex": "Alex",
+  "@whatsNewPictureAlex": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureMorgan": "Morgan",
+  "@whatsNewPictureMorgan": {
+    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
+  },
+  "whatsNewPictureGroup": "The Usuals",
+  "@whatsNewPictureGroup": {
+    "description": "What’s new 1.6 pictures: a made-up group drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
   }
 }
