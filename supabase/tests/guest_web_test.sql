@@ -5,7 +5,7 @@
 -- per-address limits (guest_misses, guest_answers).
 --
 -- The people: Sam hosts the one-off Picnic (Jun 6 2030, bring list on, Cups
--- and Plates, both added by Sam) and is in The Usuals with Jordan, who
+-- and Plates, both added by Sam), Going on it as its host, and is in The Usuals with Jordan, who
 -- doesn't reach the Picnic. Web guests Alex, Bo and others answer from
 -- addresses in the documentation ranges (RFC 5737).
 begin;
@@ -134,8 +134,8 @@ select results_eq(
             x -> 'event' ->> 'place_name', x -> 'counts', x -> 'guest', x -> 'people', x -> 'slots'
        from (select public.guest_event(lower(pg_temp.s('link')), null, '192.0.2.2') as x) y $$,
   $$ values ('"live"'::jsonb, 'Picnic'::text, 'Sam'::text, 'The park'::text,
-             '{"going": 0, "maybe": 0}'::jsonb, 'null'::jsonb, 'null'::jsonb, 'null'::jsonb) $$,
-  'a live code in any case: the event and the counts, no guest, no names, no bring list; the host by first name only'
+             '{"going": 1, "maybe": 0}'::jsonb, 'null'::jsonb, 'null'::jsonb, 'null'::jsonb) $$,
+  'a live code in any case: the event and the counts (Sam, Going as host), no guest, no names, no bring list; the host by first name only'
 );
 select ok(
   not (public.guest_event(pg_temp.s('link'), null, '192.0.2.2') -> 'event' ?| array['id', 'group_id', 'creator_id']),
@@ -168,7 +168,7 @@ select results_eq(
   'answering again with the token changes the same row and keeps the token'
 );
 select is(public.guest_event(pg_temp.s('link'), null, '192.0.2.2') -> 'counts',
-  '{"going": 3, "maybe": 0}'::jsonb, 'the count takes in plus-ones');
+  '{"going": 4, "maybe": 0}'::jsonb, 'the count takes in plus-ones: Sam, and Alex with 2');
 select throws_ok(
   $$ select public.guest_answer(pg_temp.s('link'), null, '   ', 'going', 0, '192.0.2.3') $$,
   '23514', null, 'an empty name is refused');
@@ -200,8 +200,8 @@ select results_eq(
             true
        from (select public.guest_event(pg_temp.s('link'), pg_temp.s('alex')::jsonb ->> 'token',
                                        '192.0.2.3') as x) y $$,
-  $$ values ('Alex Kim'::text, 'going'::text, 2, 'Alex'::text, true) $$,
-  'with a token: that guest (the full name they typed), and who''s coming, by first name'
+  $$ values ('Alex Kim'::text, 'going'::text, 3, 'Alex'::text, true) $$,
+  'with a token: that guest (the full name they typed), and who''s coming (Sam, Alex and Bo), by first name'
 );
 
 -- The bring list from the web ------------------------------------------------------------------

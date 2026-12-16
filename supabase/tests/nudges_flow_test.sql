@@ -97,7 +97,8 @@ insert into public.rsvps (event_id, user_id, response) values
   (current_setting('test.party')::uuid, '00000000-0000-4000-8000-000000000006', 'maybe'),
   (current_setting('test.brunch')::uuid, '00000000-0000-4000-8000-000000000002', 'going'),
   (current_setting('test.brunch')::uuid, '00000000-0000-4000-8000-000000000005', 'no'),
-  (current_setting('test.brunch')::uuid, '00000000-0000-4000-8000-000000000006', 'no');
+  (current_setting('test.brunch')::uuid, '00000000-0000-4000-8000-000000000006', 'no')
+on conflict (event_id, user_id) do update set response = excluded.response;
 update public.slots set claimed_by = '00000000-0000-4000-8000-000000000005', claimed_at = now()
  where id = current_setting('test.pie')::uuid;
 delete from public.notifications;

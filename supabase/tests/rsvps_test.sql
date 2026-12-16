@@ -6,7 +6,8 @@
 -- Book Club:  Riley (owner) and Casey.
 -- Alex has a profile and no group. Taylor has neither.
 -- Events: Holiday swap (Sam's) and Game night (Jordan's) in The Usuals,
--- Book swap (Riley's) in Book Club.
+-- Book swap (Riley's) in Book Club. Each host is Going on their own event
+-- from the moment it is made.
 -- Done when: "An RSVP saves at once, survives a restart, and can be changed."
 -- Surviving a restart of the app is a step on a real phone; here, a reply is
 -- saved by one write and read back.
@@ -34,7 +35,8 @@ do $$ begin
     event_starts_at => '2026-12-05 20:00:00-06', secret_santa_on => true)::text, true);
 end $$;
 insert into public.rsvps (event_id, user_id, response)
-values (current_setting('test.swap')::uuid, '00000000-0000-4000-8000-000000000001', 'going');
+values (current_setting('test.swap')::uuid, '00000000-0000-4000-8000-000000000001', 'going')
+on conflict (event_id, user_id) do update set response = excluded.response;
 
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
@@ -96,12 +98,14 @@ select results_eq(
 reset role;
 alter table public.rsvps disable trigger rsvps_set_updated_at;
 update public.rsvps set updated_at = now() - interval '1 day'
- where user_id = '00000000-0000-4000-8000-000000000002';
+ where event_id = current_setting('test.swap')::uuid
+   and user_id = '00000000-0000-4000-8000-000000000002';
 alter table public.rsvps enable trigger rsvps_set_updated_at;
 set local role authenticated;
 select results_eq(
   $$ select updated_at from public.rsvps
-      where user_id = '00000000-0000-4000-8000-000000000002' $$,
+      where event_id = current_setting('test.swap')::uuid
+        and user_id = '00000000-0000-4000-8000-000000000002' $$,
   $$ values (now() - interval '1 day') $$,
   'the answer is dated a day back'
 );
@@ -123,12 +127,14 @@ select results_eq(
 reset role;
 alter table public.rsvps disable trigger rsvps_set_updated_at;
 update public.rsvps set updated_at = now() - interval '2 hours'
- where user_id = '00000000-0000-4000-8000-000000000002';
+ where event_id = current_setting('test.swap')::uuid
+   and user_id = '00000000-0000-4000-8000-000000000002';
 alter table public.rsvps enable trigger rsvps_set_updated_at;
 set local role authenticated;
 select results_eq(
   $$ select updated_at from public.rsvps
-      where user_id = '00000000-0000-4000-8000-000000000002' $$,
+      where event_id = current_setting('test.swap')::uuid
+        and user_id = '00000000-0000-4000-8000-000000000002' $$,
   $$ values (now() - interval '2 hours') $$,
   'the answer is dated two hours back'
 );
@@ -232,10 +238,10 @@ select lives_ok(
   'setting the key to the value it has, as an upsert does, is fine'
 );
 select results_eq(
-  $$ select event_id, response from public.rsvps
-      where user_id = '00000000-0000-4000-8000-000000000002' $$,
-  $$ values (current_setting('test.swap')::uuid, 'going') $$,
-  'Jordan has one answer, still on Holiday swap'
+  $$ select e.title, r.response from public.rsvps r join public.events e on e.id = r.event_id
+      where r.user_id = '00000000-0000-4000-8000-000000000002' order by e.title $$,
+  $$ values ('Game night'::text, 'going'::text), ('Holiday swap', 'going') $$,
+  'Jordan''s answer is still on Holiday swap, beside his Going on his own Game night'
 );
 
 -- The upsert path: Casey, in Book Club ------------------------------------------------
@@ -270,10 +276,18 @@ select lives_ok(
 );
 select results_eq(
   $$ select user_id, response, updated_at = now() from public.rsvps
-      where event_id = current_setting('test.book_swap')::uuid $$,
-  $$ values ('00000000-0000-4000-8000-000000000005'::uuid, 'going', true) $$,
-  'upsert: one row, with the new answer'
+      where event_id = current_setting('test.book_swap')::uuid order by user_id $$,
+  $$ values ('00000000-0000-4000-8000-000000000004'::uuid, 'going', true),
+            ('00000000-0000-4000-8000-000000000005'::uuid, 'going', true) $$,
+  'upsert: one row for Casey, with the new answer, beside Riley''s Going as host'
 );
+-- Riley is Going on Book swap as its host; her reply is taken away, as the
+-- owner, so she hasn't answered, and put back below.
+reset role;
+delete from public.rsvps
+ where event_id = current_setting('test.book_swap')::uuid
+   and user_id = '00000000-0000-4000-8000-000000000004';
+set local role authenticated;
 select throws_ok(
   $$ insert into public.rsvps (event_id, user_id, response)
      values (current_setting('test.book_swap')::uuid, '00000000-0000-4000-8000-000000000004', 'no')
@@ -432,6 +446,7 @@ select results_eq(
   $$ values
        ('Book swap', '00000000-0000-4000-8000-000000000004'::uuid, 'going'),
        ('Book swap', '00000000-0000-4000-8000-000000000005'::uuid, 'going'),
+       ('Game night', '00000000-0000-4000-8000-000000000002'::uuid, 'going'),
        ('Holiday swap', '00000000-0000-4000-8000-000000000001'::uuid, 'going'),
        ('Holiday swap', '00000000-0000-4000-8000-000000000002'::uuid, 'going'),
        ('Holiday swap', '00000000-0000-4000-8000-000000000006'::uuid, 'going') $$,

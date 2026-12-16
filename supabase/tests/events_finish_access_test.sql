@@ -39,7 +39,8 @@ do $$ begin
     event_repeat_unit => 'week', event_repeat_every => 1)::text, true);
 end $$;
 insert into public.rsvps (event_id, user_id, response)
-values (current_setting('test.game_night')::uuid, '00000000-0000-4000-8000-000000000001', 'maybe');
+values (current_setting('test.game_night')::uuid, '00000000-0000-4000-8000-000000000001', 'maybe')
+on conflict (event_id, user_id) do update set response = excluded.response;
 
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
@@ -350,9 +351,9 @@ select is(
   0, 'outside the group: no replies or plus_ones from another group'
 );
 select results_eq(
-  $$ select plus_ones from public.rsvps $$,
-  $$ values (1) $$,
-  'outside the group: Riley reads her own group''s plus_ones only'
+  $$ select plus_ones from public.rsvps order by plus_ones $$,
+  $$ values (0), (1) $$,
+  'outside the group: Riley reads her own group''s plus_ones only: her Going as host, and Casey''s'
 );
 select lives_ok(
   $$ update public.events set time_zone = 'UTC', repeat_unit = 'week', repeat_every = 1
@@ -443,6 +444,7 @@ select results_eq(
   $$ select user_id, response, plus_ones from public.rsvps order by user_id $$,
   $$ values ('00000000-0000-4000-8000-000000000001'::uuid, 'maybe'::text, 0),
             ('00000000-0000-4000-8000-000000000002'::uuid, 'going'::text, 1),
+            ('00000000-0000-4000-8000-000000000004'::uuid, 'going'::text, 0),
             ('00000000-0000-4000-8000-000000000005'::uuid, 'going'::text, 1) $$,
   'only Jordan''s own change to his guests landed'
 );
