@@ -6,9 +6,10 @@ import '../../l10n/generated/app_localizations.dart';
 import '../groups/my_groups.dart';
 
 /// Mute this group (V2ManageMute), for the owner and a member alike: "Mute
-/// this group" in `body`, "No pushes from The Usuals. It still shows in
-/// the bell." under it in `footnote`, and the switch at its end, laid out
-/// as an `AppListRow` setting with a switch is.
+/// this group" in `body`, what still reaches you under it in `footnote`
+/// (`manageMuteDetail`: mentions, and changes to plans you're going to;
+/// notify-1), and the switch at its end, laid out as an `AppListRow`
+/// setting with a switch is.
 ///
 /// The switch moves at once (`MyGroups.setMuted`). When the change doesn't
 /// get through it moves back and a problem toast says so, its Retry trying
