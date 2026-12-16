@@ -1,0 +1,61 @@
+<!-- @dsCard group="Overlays" height=640 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-stage{position:relative;overflow:hidden;min-height:640px}
+.r-app{position:absolute;inset:0;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-6) var(--space-4);filter:blur(20px);transform:scale(1.08)}
+.r-app .blk{border-radius:var(--radius-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);min-height:72px}
+.r-app .blk.hi{background:var(--coral-tint)}
+.r-app .ttl{width:40%;min-height:32px;border-radius:var(--radius-xs);background:var(--text)}
+.r-veil{position:absolute;inset:0;background:var(--bg);opacity:.7}
+.r-win-wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:var(--space-6);padding:var(--space-6) 0}
+.r-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);padding:0 calc(var(--space-8) + var(--space-2))}
+.r-head .t{display:flex;flex-direction:column;gap:var(--space-1)}
+.r-head .over{display:inline-flex;align-items:center;gap:var(--space-1);color:var(--coral-ink)}
+.r-close{width:var(--icon-button);height:var(--icon-button);border-radius:var(--radius-pill);background:var(--fill);color:var(--text);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.r-win{margin:0 calc(var(--space-8) + var(--space-2));padding:var(--space-4);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow-float),inset 0 0 0 1px var(--outline);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-pic{aspect-ratio:16/9;border-radius:var(--radius-lg);background:var(--bg);box-shadow:inset 0 0 0 1px var(--outline);display:flex;align-items:center;justify-content:center}
+.r-pic .ring{min-height:var(--button-sm);padding:0 var(--space-3);border-radius:var(--radius-pill);background:var(--surface);display:inline-flex;align-items:center;box-shadow:0 0 0 2px var(--coral),0 0 0 6px var(--coral-tint)}
+.r-words{display:flex;flex-direction:column;gap:var(--space-1)}
+.r-words .line{color:var(--text-muted)}
+.r-foot{padding:0 calc(var(--space-8) + var(--space-2))}
+.r-btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:var(--button-lg);padding:0 var(--space-5);border-radius:var(--radius-md);background:var(--plum);color:var(--on-plum)}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-app" aria-hidden="true"><span class="ttl"></span><span class="blk hi"></span><span class="blk"></span><span class="blk"></span><span class="blk"></span></div>
+  <div class="r-veil" aria-hidden="true"></div>
+  <section class="r-win-wrap" role="dialog" aria-modal="true" aria-label="What’s new">
+    <div class="r-head">
+      <div class="t">
+        <span class="overline over"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5 L12.9 9.1 L18.5 11 L12.9 12.9 L11 18.5 L9.1 12.9 L3.5 11 L9.1 9.1 Z"/><path d="M18 15.5 V20.5 M15.5 18 H20.5"/></svg>WHAT’S NEW IN 1.6</span>
+        <h2 class="title-1">What’s new</h2>
+      </div>
+      <button type="button" class="r-close r-press" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
+    </div>
+    <article class="r-win">
+      <div class="r-pic" role="img" aria-label="A suggestion under your message, ringed"><span class="label ring">Add to bring list</span></div>
+      <div class="r-words">
+        <h3 class="title-2">Plans from a message</h3>
+        <p class="body line">Turn “I’ll bring chips” into a bring list item, a cost or a date poll.</p>
+      </div>
+    </article>
+    <div class="r-foot"><button type="button" class="headline r-btn r-press">Done</button></div>
+  </section>
+</div>
+</body>
+</html>

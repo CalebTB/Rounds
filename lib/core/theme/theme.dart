@@ -26,6 +26,7 @@ export 'selector_amounts.dart';
 export 'split_amounts.dart';
 export 'system_bars.dart';
 export 'timing.dart';
+export 'whats_new_amounts.dart';
 // Generated from design/tokens.json.
 export 'generated/app_colors.dart';
 export 'generated/app_motion.dart';

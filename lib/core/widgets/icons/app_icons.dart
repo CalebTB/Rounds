@@ -151,7 +151,11 @@ enum AppIcons {
 
   /// A calendar struck through: a card whose plan is gone
   /// (V2ChatCardGone; Chat piece 5).
-  calendarOff('calendar_off');
+  calendarOff('calendar_off'),
+
+  /// A sparkle: What's new's overline and its Settings row (V2WhatsNew,
+  /// V2SettingsWhatsNew; What's new piece 1).
+  sparkle('sparkle');
 
   const AppIcons(this._file, {this.hasGround = false});
 

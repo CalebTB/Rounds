@@ -10299,6 +10299,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t nudge. Something changed since this loaded.'**
   String get hostRowOutOfDate;
+
+  /// What’s new: the heading over the deck, and the name a screen reader hears for its dialog (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new'**
+  String get whatsNewTitle;
+
+  /// What’s new: the coral overline over the heading (V2WhatsNew, “WHAT’S NEW IN 1.6”). Shown in upper case. {version} is the cards’ version as the stores write it: 1.6 for 1.6.0, 1.6.1 for a fixes release. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new in {version}'**
+  String whatsNewOverline(String version);
+
+  /// What’s new: the X beside the heading, for screen readers (V2WhatsNew). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get whatsNewClose;
+
+  /// What’s new: the button under every window but the last (V2WhatsNew, V2WhatsNewCard). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get whatsNewNext;
+
+  /// What’s new: the button under the last window, and the only one in a one-card release (V2WhatsNewAlso, V2WhatsNewOne). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get whatsNewDone;
+
+  /// What’s new: what a screen reader hears for a window and for the dots under the deck (V2WhatsNewCard, “Card 2 of 5”). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Card {n} of {count}'**
+  String whatsNewCardOf(int n, int count);
+
+  /// What’s new: the title of the last window, the smaller things (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Also new'**
+  String get whatsNewAlsoTitle;
+
+  /// What’s new: the line under Also new (V2WhatsNewAlso). What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller things in this update.'**
+  String get whatsNewAlsoLine;
+
+  /// Settings: the first row of the group with Help and contact, which opens the What’s new deck (V2SettingsWhatsNew). Hidden when the app has no cards for its version. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new'**
+  String get settingsWhatsNew;
+
+  /// Settings: the line under What’s new (V2SettingsWhatsNew, “See what came in Rounds 1.6.”). {appName} is the app config’s name; {version} is the cards’ version as the stores write it. What’s new piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'See what came in {appName} {version}.'**
+  String settingsWhatsNewDetail(String appName, String version);
 }
 
 class _AppLocalizationsDelegate

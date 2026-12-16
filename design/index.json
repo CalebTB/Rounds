@@ -1487,6 +1487,42 @@
    "file": "design/screens/light/V2ChatCardWaiting.dc.html",
    "piece": "chat-6",
    "dark": "design/screens/dark/DarkV2ChatCardWaiting.dc.html"
+  },
+  {
+   "title": "What’s new · The deck, first card",
+   "file": "design/screens/light/V2WhatsNew.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNew.dc.html"
+  },
+  {
+   "title": "What’s new · A card, with both neighbours peeking",
+   "file": "design/screens/light/V2WhatsNewCard.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewCard.dc.html"
+  },
+  {
+   "title": "What’s new · Also new, the last card, with Done",
+   "file": "design/screens/light/V2WhatsNewAlso.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewAlso.dc.html"
+  },
+  {
+   "title": "What’s new · A release with one card",
+   "file": "design/screens/light/V2WhatsNewOne.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewOne.dc.html"
+  },
+  {
+   "title": "What’s new · Largest text size",
+   "file": "design/screens/light/V2WhatsNewLarge.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2WhatsNewLarge.dc.html"
+  },
+  {
+   "title": "Settings · What’s new row",
+   "file": "design/screens/light/V2SettingsWhatsNew.dc.html",
+   "piece": "whats-new-1",
+   "dark": "design/screens/dark/DarkV2SettingsWhatsNew.dc.html"
   }
  ],
  "motion": [
@@ -1849,6 +1885,15 @@
     "chat-4"
    ],
    "note": "Approved Dec 14. The form slides away, the grey line unfolds under the message it came from, and the message glows once (Motion 41’s glow). A grey line only, no card (Caleb, Dec 14)."
+  },
+  {
+   "number": 46,
+   "title": "What’s new, card to card",
+   "file": "design/motion/MotionWhatsNew.dc.html",
+   "pieces": [
+    "whats-new-1"
+   ],
+   "note": "Approved Dec 16. A beat after Home’s arrival, Home blurs and frosts over, the heading fades in and the deck rises (duration-base, ease-settle). Next slides the deck one window as the next grows from 94% (duration-base, ease-glide); closing drops it and clears the blur (duration-fast). Reduce Motion fades only."
   }
  ],
  "dark_only": [
@@ -1859,6 +1904,7 @@
   "chat-2": "Chat piece 2: crew chat, headcount and polls",
   "chat-4": "Chat piece 4: messages that do things",
   "chat-5": "Chat piece 5: live cards",
-  "chat-6": "Chat piece 6: suggestions"
+  "chat-6": "Chat piece 6: suggestions",
+  "whats-new-1": "What’s new piece 1: the preview after an update"
  }
 }

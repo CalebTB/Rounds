@@ -35,6 +35,7 @@ Since Dec 12, 2026 the boards live on one design canvas per feature, not on the 
 | Rounds · One-offs and guests | https://claude.ai/artifact/4wtpAbTuik5iSmzL2VJzjd |
 | Rounds · Find a date | https://claude.ai/artifact/2jBKhR5gGFsGfaB8qzsPrt |
 | Rounds · Chat | https://claude.ai/artifact/WCP23Azerp2ccZUAenej62 |
+| Rounds · What's new | https://claude.ai/artifact/9K6fDEjbjkzf516w3Y3uTo |
 | Rounds · Crew | https://claude.ai/artifact/87qzEuUrYER6BrVsyJZBq2 |
 | Rounds · Money | https://claude.ai/artifact/Qf1u4T4fuGuuMqJsUMpqvW |
 | Rounds · You and notifications | https://claude.ai/artifact/KgyZBJ18b7ExWoY4L24kwZ |
