@@ -59,21 +59,16 @@ Future<void> _tapItem(WidgetTester tester, String label) async {
 
 void main() {
   group('Done when 1: the plan group', () {
-    testWidgets('your own message shows all four in their own group', (
-      tester,
-    ) async {
+    testWidgets('your own message shows Add to bring list and Split it in '
+        'their own group, and no new plan (Caleb, Dec 15)', (tester) async {
       await _holding(tester, chips);
-      expect(_shown(), _all);
+      expect(_shown(), [strings.chatPlanBring, strings.chatPlanSplit]);
       expect(holdItem(strings.chatDelete), findsOneWidget);
     });
 
     testWidgets("a friend's message has no Split it", (tester) async {
       await _holding(tester, ice);
-      expect(_shown(), [
-        strings.chatPlanBring,
-        strings.chatPlanEvent,
-        strings.chatPlanPoll,
-      ]);
+      expect(_shown(), [strings.chatPlanBring]);
       expect(holdItem(strings.chatReport), findsOneWidget);
     });
 
@@ -81,11 +76,7 @@ void main() {
       tester,
     ) async {
       await _holding(tester, chips, bringListOn: false);
-      expect(_shown(), [
-        strings.chatPlanSplit,
-        strings.chatPlanEvent,
-        strings.chatPlanPoll,
-      ]);
+      expect(_shown(), [strings.chatPlanSplit]);
     });
 
     testWidgets("a cancelled event's chat shows none", (tester) async {

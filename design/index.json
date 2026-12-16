@@ -1469,6 +1469,24 @@
    "file": "design/screens/light/V2ChatCardOld.dc.html",
    "piece": "chat-5",
    "dark": "design/screens/dark/DarkV2ChatCardOld.dc.html"
+  },
+  {
+   "title": "A suggestion under your message",
+   "file": "design/screens/light/V2ChatSuggest.dc.html",
+   "piece": "chat-6",
+   "dark": "design/screens/dark/DarkV2ChatSuggest.dc.html"
+  },
+  {
+   "title": "More than one suggestion",
+   "file": "design/screens/light/V2ChatSuggestMore.dc.html",
+   "piece": "chat-6",
+   "dark": "design/screens/dark/DarkV2ChatSuggestMore.dc.html"
+  },
+  {
+   "title": "A card with people waiting",
+   "file": "design/screens/light/V2ChatCardWaiting.dc.html",
+   "piece": "chat-6",
+   "dark": "design/screens/dark/DarkV2ChatCardWaiting.dc.html"
   }
  ],
  "motion": [
@@ -1815,6 +1833,15 @@
    "note": "Approved Dec 12. The In row folds into Going, the card turns into an event card with its date tile, and a toast lands. Built on Motion 22."
   },
   {
+   "number": 44,
+   "title": "A suggestion appears (chat)",
+   "file": "design/motion/MotionChatSuggest.dc.html",
+   "pieces": [
+    "chat-6"
+   ],
+   "note": "Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10)."
+  },
+  {
    "number": 45,
    "title": "A plan lands in the chat (chat)",
    "file": "design/motion/MotionChatPlanLands.dc.html",
@@ -1831,6 +1858,7 @@
   "chat-1": "Chat piece 1: reactions and replies",
   "chat-2": "Chat piece 2: crew chat, headcount and polls",
   "chat-4": "Chat piece 4: messages that do things",
-  "chat-5": "Chat piece 5: live cards"
+  "chat-5": "Chat piece 5: live cards",
+  "chat-6": "Chat piece 6: suggestions"
  }
 }

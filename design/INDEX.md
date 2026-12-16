@@ -494,6 +494,20 @@ An event or a date poll made in the chat shows as a live card where its grey lin
 | A card whose plan is gone | `design/screens/light/V2ChatCardGone.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardGone.dc.html` |
 | A card on an older version | `design/screens/light/V2ChatCardOld.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardOld.dc.html` |
 
+## Chat piece 6 · Suggestions
+
+The last piece of the Chat feature. Pieces 4 to 6 are built side by side (Caleb, Dec 14).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| A suggestion under your message | `design/screens/light/V2ChatSuggest.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggest.dc.html` |
+| More than one suggestion | `design/screens/light/V2ChatSuggestMore.dc.html` | Dark: `design/screens/dark/DarkV2ChatSuggestMore.dc.html` |
+| A card with people waiting | `design/screens/light/V2ChatCardWaiting.dc.html` | Dark: `design/screens/dark/DarkV2ChatCardWaiting.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 44 · A suggestion appears (chat) | `design/motion/MotionChatSuggest.dc.html` | Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10). |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

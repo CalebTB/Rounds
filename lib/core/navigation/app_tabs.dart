@@ -331,12 +331,35 @@ GoRoute _guestsPage([GlobalKey<NavigatorState>? over]) => GoRoute(
 /// An event's Who hasn't, for its host (nudges-1), pushed inside the tab
 /// beside the event page it opens from, keeping the tab bar
 /// (`AppRoutes.waitingOn`): a sibling of the event page, as the guest list
-/// is.
-GoRoute _waitingPage() => GoRoute(
+/// is. [over] a crew chat, it sits on the root navigator under the chat's
+/// path, as the rest of [_overCrewChat] do.
+GoRoute _waitingPage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.waitingPattern,
-  pageBuilder: (context, state) => pushPage(
+  parentNavigatorKey: over,
+  pageBuilder: (context, state) => _pushOn(
+    over,
     state,
     WhoHasntScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+  ),
+);
+
+/// Who hasn't over an event's chat (`AppRoutes.waitingOverChat`), from
+/// the host's row on a card in it (Chat piece 6), on the router's [root]
+/// navigator under the chat's path, so it covers the tab bar as the chat
+/// does and Back returns to the chat. It brings its own page behind it, as
+/// a page over a crew chat does, so its words are drawn in the app's style;
+/// the card's event has a name of its own in the path, apart from the
+/// chat's (`AppRoutes.cardEventIdParameter`).
+GoRoute _waitingOverEventChat(GlobalKey<NavigatorState> root) => GoRoute(
+  path: AppRoutes.waitingOverEventChatPattern,
+  parentNavigatorKey: root,
+  pageBuilder: (context, state) => pushPage(
+    state,
+    Scaffold(
+      body: WhoHasntScreen(
+        eventId: state.pathParameters[AppRoutes.cardEventIdParameter]!,
+      ),
+    ),
   ),
 );
 
@@ -387,6 +410,7 @@ GoRoute _eventChatPage(GlobalKey<NavigatorState> root) => GoRoute(
       room: ChatRoom.event(state.pathParameters[AppRoutes.eventIdParameter]!),
     ),
   ),
+  routes: [_waitingOverEventChat(root)],
 );
 
 /// The event page a crew chat's event card opens, and what that page
@@ -404,6 +428,7 @@ List<RouteBase> _overCrewChat(GlobalKey<NavigatorState> root) => [
   _santaPage(root),
   _expensePage(root),
   _eventChatPage(root),
+  _waitingPage(root),
 ];
 
 /// [child] pushed (Motion 10) in its tab, or [over] a crew chat on the

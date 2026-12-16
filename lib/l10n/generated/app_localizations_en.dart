@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -258,8 +257,10 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other:
           '$count friends have paid, so this expense can’t be changed or deleted any more.',
-      two: 'Two friends have paid, so this expense can’t be changed or deleted any more.',
-      one: 'One friend has paid, so this expense can’t be changed or deleted any more.',
+      two:
+          'Two friends have paid, so this expense can’t be changed or deleted any more.',
+      one:
+          'One friend has paid, so this expense can’t be changed or deleted any more.',
     );
     return '$_temp0';
   }
@@ -4876,6 +4877,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get chatSuggestEvent => 'Make it an event';
+
+  @override
+  String get chatSuggestNotNow => 'Not now';
+
+  @override
+  String get chatSuggestOnlyYou => 'Suggestions, only you see these';
+
+  @override
   String get chatCopied => 'Message copied';
 
   @override
@@ -7172,11 +7182,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatCardCancelled => 'Cancelled. Nothing to answer any more.';
 
   @override
-  String get chatCardPollGone => 'Deleted. Nothing to vote on any more.';
+  String get chatCardPollGone => 'Cancelled. Nothing to vote on any more.';
 
   @override
   String get chatCardEventLabel => 'Event';
 
   @override
   String get chatCardPollLabel => 'Date poll';
+
+  @override
+  String hostRowWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haven’t answered',
+      one: '1 hasn’t answered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hostRowAsk => 'One push each. Rounds asks politely.';
+
+  @override
+  String hostRowNudge(int count) {
+    return 'Nudge $count';
+  }
+
+  @override
+  String get hostRowNudging => 'Nudging';
+
+  @override
+  String get hostRowNudgedToday => 'Nudged today';
+
+  @override
+  String get hostRowAgainTomorrow => 'You can nudge again tomorrow.';
+
+  @override
+  String hostRowAgainAt(String time) {
+    return 'You can nudge again at $time.';
+  }
+
+  @override
+  String get hostRowFailed =>
+      'Couldn’t send the nudges. Check your connection and try again.';
+
+  @override
+  String get hostRowAllAnswered =>
+      'Everyone has answered, so there’s no need to nudge';
+
+  @override
+  String get hostRowOutOfDate =>
+      'Couldn’t nudge. Something changed since this loaded.';
 }

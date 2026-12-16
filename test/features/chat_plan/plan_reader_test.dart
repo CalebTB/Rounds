@@ -69,6 +69,14 @@ void main() {
       name: 'Hike morning',
       days: [dec(20)],
     ),
+    // "next week" moves the weekdays into next week, Monday to Sunday
+    // (Caleb, Dec 15); on its own it names no day.
+    'Bowling next week? Thursday or Friday': PlanReading(
+      name: 'Bowling',
+      days: [dec(24), dec(25)],
+    ),
+    'Dinner Friday next week': PlanReading(name: 'Dinner', days: [dec(25)]),
+    'Lunch next week?': const PlanReading(name: 'Lunch next week'),
     'Mon, Tue or Wed for the gift swap?': PlanReading(
       name: 'Gift swap',
       days: [dec(16), dec(21), dec(22)],
