@@ -374,6 +374,15 @@ abstract final class AppRoutes {
   /// [waitingOn]'s path under a tab, for the router.
   static const waitingPattern = '$waitingSegment/:$eventIdParameter';
 
+  /// The name of a card's event's id in [waitingOverEventChatPattern]: not
+  /// [eventIdParameter], which the event's chat under it already uses for
+  /// its own event.
+  static const cardEventIdParameter = 'cardEventId';
+
+  /// [waitingOverChat]'s path under an event's chat, for the router.
+  static const waitingOverEventChatPattern =
+      '$waitingSegment/:$cardEventIdParameter';
+
   /// The part of [answersOn] after the tab, before the event's id.
   static const answersSegment = 'answers';
 

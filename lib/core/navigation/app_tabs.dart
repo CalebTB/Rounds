@@ -346,13 +346,20 @@ GoRoute _waitingPage([GlobalKey<NavigatorState>? over]) => GoRoute(
 /// Who hasn't over an event's chat (`AppRoutes.waitingOverChat`), from
 /// the host's row on a card in it (Chat piece 6), on the router's [root]
 /// navigator under the chat's path, so it covers the tab bar as the chat
-/// does and Back returns to the chat.
+/// does and Back returns to the chat. It brings its own page behind it, as
+/// a page over a crew chat does, so its words are drawn in the app's style;
+/// the card's event has a name of its own in the path, apart from the
+/// chat's (`AppRoutes.cardEventIdParameter`).
 GoRoute _waitingOverEventChat(GlobalKey<NavigatorState> root) => GoRoute(
-  path: AppRoutes.waitingPattern,
+  path: AppRoutes.waitingOverEventChatPattern,
   parentNavigatorKey: root,
   pageBuilder: (context, state) => pushPage(
     state,
-    WhoHasntScreen(eventId: state.pathParameters[AppRoutes.eventIdParameter]!),
+    Scaffold(
+      body: WhoHasntScreen(
+        eventId: state.pathParameters[AppRoutes.cardEventIdParameter]!,
+      ),
+    ),
   ),
 );
 

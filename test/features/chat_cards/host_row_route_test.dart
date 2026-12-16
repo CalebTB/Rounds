@@ -4,6 +4,7 @@
 // simulator, Dec 15: it pushed a path inside the tab, which built the
 // tab's pages twice under the chat).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/widgets/top_bar/top_bar_back.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -95,7 +96,25 @@ Future<void> _opensWhoHasntAndBack(WidgetTester tester) async {
   await tester.pumpAndSettle();
   expect(tester.takeException(), isNull);
   expect(find.byType(WhoHasntScreen), findsOneWidget);
+  // The card's event, not the chat's.
+  expect(
+    tester.widget<WhoHasntScreen>(find.byType(WhoHasntScreen)).eventId,
+    'leftovers',
+  );
   expect(find.byType(AppTabBar), findsNothing);
+  // Its words in the app's style, not Flutter's underlined fallback.
+  for (final text
+      in find
+          .descendant(
+            of: find.byType(WhoHasntScreen),
+            matching: find.byType(Text),
+          )
+          .evaluate()) {
+    expect(
+      DefaultTextStyle.of(text).style.decoration,
+      isNot(TextDecoration.underline),
+    );
+  }
 
   await tester.tap(
     find.descendant(
