@@ -2,6 +2,13 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From What's new piece 1 (each is in `docs/sprints/whats-new-1.md` and its part notes):
+
+- **The defaults G1 to G7, A2 to A6, B2 to B12, C1 to C7 and D1 to D5** wait on Caleb. The ones a person sees: the 1.6 words tuned to `dev` (C1: Plans' line says the crew chat makes events and date polls; Nudge's where line "Your event, Waiting on"); one-off plans as the first Also new line and "Tap a reply…" dropped (C2); leaving Home before the deck (a push's page, another tab) waits for the next plain open (A3); on the smallest phone at the largest text the heading, window and button scroll together, which no board draws (B3); a one-card release reads "What's new" with no count (B6). Keep them?
+- **The "Design:" commit for the cold start.** Motion 46 (`design/motion/MotionWhatsNew.dc.html`, the canvas board), its row in `design/INDEX.md` and the Window README's "It rises…" rule still draw a beat and a rise at a cold start; since Dec 16 the deck is in place under the launch. Redraw Motion 46's launch half and copy it in, or leave it until 1.6.0 ships and the boards become the app's screenshots?
+- **`notify-1`'s line on the Also new card.** Decided 14 let "Mentions get through a mute" replace the last Also new line if `notify-1` merged first; it merged after Part C, so the cards don't have it. Swap it in at 1.6.0's release prep (for "Mute the crew chat on its own"), or keep the five as they are?
+- **The picture's "Not now"** is a pill with words, as the What's new board draws it; the chat itself shows a small ×. Match the chat?
+
 From Notifications piece 1 (each is in `docs/sprints/notify-1.md` and its part note):
 
 - **The defaults A1 to A7** wait on Caleb. The ones a person sees: the Mute lines say "plans you’re going to" and "if you’re going", though Maybe counts too (A2); the 10-minute limit counts from the sender's last mention of you in that chat, pushed or held (A3). Keep them?

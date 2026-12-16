@@ -2,6 +2,14 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From What's new piece 1 (Caleb, Dec 16, and the decisions in `docs/sprints/whats-new-1.md`):
+
+- **Every store release, hotfixes included, gets preview cards, for good** (Caleb, Dec 16, 12:31 AM Central). The release check fails a release whose notes have no `###` card under "Preview cards" or whose `whatsNewVersion` in `lib/features/whats_new/release_cards.dart` isn't `pubspec.yaml`'s. Release prep removes the last release's card strings and pictures with the new set.
+- **At a cold start the deck is already in place as the launch lifts, with no beat and no rise** (Caleb, Dec 16, after the simulator walk); from Settings it rises. The plan's Decided 8, Done when 1 and Motion 46's launch half are replaced.
+- **The after-Home gate** (`lib/core/after_home/`) shows at most one thing per plain cold start, lowest `order` first; What's new is 20. `tour-1` joins ahead of it with one line in `afterHomeShowsProvider`.
+- **`whats_new_seen`** holds the last version shown, per phone, read before the first frame with `launch_seen`; a phone with `launch_seen` and nothing here counts as from before 1.6.
+- **`Window`** is a design-system component (`design/system/components/Window/`, `lib/core/widgets/window/`) for something to read over the blurred app; a task stays a Sheet.
+
 From Notifications piece 1 (the plan's Decided list, Caleb's yes on Dec 16):
 
 - **The always list** (`supabase/functions/send-push/always.ts`) is the one place a push gets past a Rounds mute or switch: a mention, and a change or cancel of a plan the person said Going or Maybe to, read as the push is sent. A later always item is one entry there; `notify-2` and `notify-3` call `isAlways` before their switches and levels. Leaving the group or circle, a block, the phone's settings and the crew chat's app version still win.
