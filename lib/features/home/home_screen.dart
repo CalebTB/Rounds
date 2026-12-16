@@ -143,7 +143,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     if (cue == null) {
       _sinceOpened.forward();
     } else if (cue.value) {
-      _sinceOpened.forward().whenComplete(_arrived);
+      _sinceOpened.forward();
     } else {
       cue.addListener(_cued);
     }
@@ -152,11 +152,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   void _cued() {
     if (!(_startUp?.value ?? true)) return;
     _startUp?.removeListener(_cued);
-    if (mounted) _sinceOpened.forward().whenComplete(_arrived);
+    if (mounted) _sinceOpened.forward();
   }
 
-  /// Motion 25's arrival on a cold start has ended: the after-Home gate
-  /// may show something (whats-new-1, Builds 3).
+  /// Home's first read is in on a cold start, while the launch still
+  /// covers it: the after-Home gate may show something now, so it is
+  /// already there when Motion 25's overlap opens, with Home arriving
+  /// under it (whats-new-1, Builds 3; Caleb, Dec 16).
   void _arrived() {
     if (mounted) unawaited(ref.read(afterHomeGateProvider).arrived(context));
   }
@@ -169,7 +171,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     }
     _toldReady = true;
     final arrival = ref.read(startUpArrivalProvider);
-    SchedulerBinding.instance.addPostFrameCallback((_) => arrival.homeReady());
+    final coldStart = _startUp != null;
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      arrival.homeReady();
+      if (coldStart) _arrived();
+    });
   }
 
   @override

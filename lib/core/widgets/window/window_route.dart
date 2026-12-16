@@ -15,11 +15,17 @@ import 'window_backdrop.dart';
 /// Motion on the blur and the window fade in and out in `duration-fast`.
 /// A tap on the blur closes it, and on Android the back gesture too.
 ///
+/// With [rise] false it is there at once, blur and all, with nothing
+/// coming in: for a window that is already up as the screen under it
+/// opens, as What's new is when the launch opens onto Home. It still
+/// leaves as above.
+///
 /// A screen reader hears it as a dialog named [label].
 Future<T?> showAppWindow<T>({
   required BuildContext context,
   required String label,
   required WidgetBuilder builder,
+  bool rise = true,
 }) async {
   // The root navigator, so the blur covers the tab bar too.
   final navigator = Navigator.of(context, rootNavigator: true);
@@ -27,6 +33,7 @@ Future<T?> showAppWindow<T>({
     label: label,
     builder: builder,
     reduceMotion: ReduceMotion.isOn(context),
+    rise: rise,
     themes: InheritedTheme.capture(from: context, to: navigator.context),
   );
   final result = await navigator.push(route);
@@ -40,12 +47,16 @@ class AppWindowRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
     required this.label,
     required this.builder,
     required this.reduceMotion,
+    this.rise = true,
     this.themes,
   });
 
   final String label;
   final WidgetBuilder builder;
   final bool reduceMotion;
+
+  /// False when the window is there at once, with nothing coming in.
+  final bool rise;
   final CapturedThemes? themes;
 
   @override
@@ -59,8 +70,11 @@ class AppWindowRoute<T> extends PopupRoute<T> with KeepsMotionLength<T> {
   String? get barrierLabel => null;
 
   @override
-  Duration get transitionDuration =>
-      reduceMotion ? MotionPlan.fade.duration : AppDurations.durationBase;
+  Duration get transitionDuration => !rise
+      ? Duration.zero
+      : reduceMotion
+      ? MotionPlan.fade.duration
+      : AppDurations.durationBase;
 
   @override
   Duration get reverseTransitionDuration => AppDurations.durationFast;

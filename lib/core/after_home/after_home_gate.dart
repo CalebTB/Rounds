@@ -5,18 +5,19 @@ import 'after_home_show.dart';
 /// The one place that decides what, if anything, shows once Home has
 /// arrived (whats-new-1, Builds 3).
 ///
-/// It opens on a plain cold start once the tabs are open, the launch cover
-/// is gone, Home's arrival motion has ended and no push or link opened the
-/// app, then shows at most one of its [shows]: the first due, by
-/// `AfterHomeShow.order`. Home tells it its arrival has ended
-/// ([arrived]) only after Motion 25 · Starting up, so only a cold start
-/// that lands on a group's Home reaches it; [plainStart] then says
-/// whether that start is still plain: the tabs open, Home on top, and no
-/// push or link having brought the app to the front.
+/// It opens on a plain cold start once the tabs are open and Home's
+/// first read is in, while Motion 25 · Starting up still covers Home,
+/// when no push or link opened the app, then shows at most one of its
+/// [shows]: the first due, by `AfterHomeShow.order`. Home tells it
+/// ([arrived]) then, so what shows is already there as the launch opens
+/// (Caleb, Dec 16), and only a cold start that lands on a group's Home
+/// reaches it; [plainStart] then says whether that start is still plain:
+/// the tabs open, Home on top, and no push or link having brought the app
+/// to the front.
 ///
 /// It opens once per open of the app, so coming back from the background
-/// never shows anything. A show's own motion carries its beat: What's new
-/// waits `duration-base` before it rises (Motion 46, Decided 8).
+/// never shows anything. A show's own motion is its own: What's new is
+/// simply there, with nothing rising.
 class AfterHomeGate {
   AfterHomeGate(List<AfterHomeShow> shows, {bool Function()? plainStart})
     : shows = List.unmodifiable(
@@ -32,7 +33,8 @@ class AfterHomeGate {
 
   static bool _always() => true;
 
-  /// Home's arrival has ended: told once per open by Home. Shows the
+  /// Home's first read is in under the launch: told once per open by
+  /// Home. Shows the
   /// first show that is due, if the start is still plain, and completes
   /// with it once it has closed; null when nothing showed. Any later call
   /// shows nothing.

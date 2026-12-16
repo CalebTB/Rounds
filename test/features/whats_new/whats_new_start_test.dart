@@ -25,8 +25,8 @@ import '../event/event_test_kit.dart';
 import 'whats_new_test_kit.dart';
 
 /// When What's new shows at start (whats-new-1, Builds 3, 4 and 14; Done
-/// when 1, 2, 4, 5 and 6): once Home has arrived on a plain cold start,
-/// and never otherwise. The rule's own rows are in
+/// when 1, 2, 4, 5 and 6): on a plain cold start, as soon as Home's first
+/// read is in under the launch, and never otherwise. The rule's own rows are in
 /// `whats_new_rule_test.dart`.
 void main() {
   late MemoryWhatsNewSeenStore store;
@@ -72,9 +72,7 @@ void main() {
   }
 
   testWidgets('Done when 1 and 6: due, a plain cold start opens the deck '
-      'once Home has arrived, and records it as seen as it opens', (
-    tester,
-  ) async {
+      'on Home, and records it as seen as it opens', (tester) async {
     await coldStart(tester, auth: FakeAuth.signedInAs(testPeople.first));
     await tester.pump();
     expect(opener.openings, isEmpty, reason: 'not under the launch cover');
@@ -86,6 +84,30 @@ void main() {
     expect(opener.openings.single.fromSettings, isFalse);
     expect(opener.openings.single.release.version, '1.6.0');
     expect(store.version, '1.6.0');
+  });
+
+  testWidgets('due, the deck is opened while the launch still covers Home, '
+      'so it is already there as the launch opens (Caleb, Dec 16)', (
+    tester,
+  ) async {
+    await coldStart(tester, auth: FakeAuth.signedInAs(testPeople.first));
+    final arrival = ProviderScope.containerOf(
+      tester.element(find.byType(Router<Object>)),
+    ).read(startUpArrivalProvider);
+    var frames = 0;
+    while (opener.openings.isEmpty && frames < 600) {
+      await tester.pump(const Duration(milliseconds: 16));
+      frames++;
+    }
+    expect(opener.openings, hasLength(1));
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(
+      arrival.cue?.value,
+      isFalse,
+      reason: 'the launch has not started to open onto Home yet',
+    );
+    await tester.pumpAndSettle();
+    expect(opener.openings, hasLength(1));
   });
 
   testWidgets('Done when 1 and 4: coming back from the background never '

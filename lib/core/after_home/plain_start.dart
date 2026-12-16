@@ -8,7 +8,7 @@ import '../navigation/route_gate.dart';
 
 /// Whether this open is still a plain start on a group's Home, for the
 /// after-Home gate, watched from the moment Home is built on a cold start
-/// until its arrival has ended.
+/// until its first read is in.
 ///
 /// Plain means the person is past every setup place and Allow
 /// notifications (`RouteGate.tabsOpen`), no push tap or link has brought

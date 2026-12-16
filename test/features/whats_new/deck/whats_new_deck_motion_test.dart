@@ -10,46 +10,36 @@ import 'deck_support.dart';
 /// (whats-new-1, Part B; Done when 9 to 11, on Part B's sample cards).
 void main() {
   group('Motion 46 · What’s new, card to card', () {
-    testWidgets('from the gate it waits a beat, then the blur comes in as '
-        'the deck rises', (tester) async {
+    testWidgets('from the gate it is simply there, blur and all, with '
+        'nothing rising (Caleb, Dec 16)', (tester) async {
       await openDeck(
         tester,
         sampleRelease(),
         fromSettings: false,
         settle: false,
       );
-      await tester.pump(
-        AppDurations.durationBase - const Duration(milliseconds: 1),
-      );
-      expect(deck, findsNothing, reason: 'the beat, Decided 8');
-      await tester.pump(const Duration(milliseconds: 1));
+      await tester.pump();
+      expect(deck, findsOneWidget, reason: 'no beat before it');
+      final there = currentWindow(tester);
+      expect(_veil(tester), closeTo(0.7, 0.001), reason: 'the blur is in');
+      await tester.pumpAndSettle();
+      expect(currentWindow(tester), there, reason: 'nothing rises');
+    });
+
+    testWidgets('from Settings it rises in duration-base as the blur comes '
+        'in', (tester) async {
+      await openDeck(tester, sampleRelease(), settle: false);
       await tester.pump();
       expect(deck, findsOneWidget);
       await tester.pump(AppDurations.durationBase ~/ 4);
       final rising = currentWindowOrNull(tester);
-      final veil = tester.widget<ColoredBox>(
-        find.descendant(
-          of: find.byType(WindowBackdrop),
-          matching: find.byType(ColoredBox),
-        ),
-      );
-      expect(veil.color.a, inExclusiveRange(0, 0.7));
-      await tester.pumpAndSettle();
-      final settled = currentWindow(tester);
-      expect(rising, isNotNull);
-      expect(rising!.top, greaterThan(settled.top), reason: 'it rises');
-    });
-
-    testWidgets('from Settings it opens at once, in duration-base', (
-      tester,
-    ) async {
-      await openDeck(tester, sampleRelease(), settle: false);
-      await tester.pump();
-      expect(deck, findsOneWidget);
+      expect(_veil(tester), inExclusiveRange(0, 0.7));
       await tester.pump(AppDurations.durationBase);
       final risen = currentWindow(tester);
       await tester.pumpAndSettle();
       expect(currentWindow(tester), risen);
+      expect(rising, isNotNull);
+      expect(rising!.top, greaterThan(risen.top), reason: 'it rises');
     });
 
     testWidgets('Next slides the deck one window as the next grows to full '
@@ -367,3 +357,14 @@ void main() {
     });
   });
 }
+
+/// How opaque the `bg` veil over the blurred app is.
+double _veil(WidgetTester tester) => tester
+    .widget<ColoredBox>(
+      find.descendant(
+        of: find.byType(WindowBackdrop),
+        matching: find.byType(ColoredBox),
+      ),
+    )
+    .color
+    .a;
