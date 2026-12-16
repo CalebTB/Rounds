@@ -6001,7 +6001,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String manageMuteDetail(String groupName) {
-    return 'No pushes from $groupName. It still shows in the bell.';
+    return 'From $groupName, only mentions and changes to plans you’re going to. It all shows in the bell.';
   }
 
   @override
@@ -6409,7 +6409,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oneOffMuteDetail =>
-      'No pushes about it. It still shows in the bell.';
+      'Only mentions, and changes if you’re going. It all shows in the bell.';
 
   @override
   String get oneOffMuteFailed =>

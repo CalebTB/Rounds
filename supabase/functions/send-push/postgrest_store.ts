@@ -6,7 +6,7 @@
 // checks the filter again and skips it. So two overlapping wakes never
 // both send a row, with no SQL function of our own.
 
-import type { CircleMember, GuestReach, Membership, PushStore } from "./store.ts";
+import type { Answer, CircleMember, GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs } from "./types.ts";
 import { CREW_PUSHES_MIN_VERSION_KEY } from "./versions.ts";
 
@@ -82,6 +82,14 @@ export class PostgrestStore implements PushStore {
   guestReach(eventIds: string[]): Promise<GuestReach[]> {
     if (eventIds.length === 0) return Promise.resolve([]);
     return this.request<GuestReach[]>("POST", "rpc/event_guest_reach", { event_ids: [...new Set(eventIds)] });
+  }
+
+  answers(eventIds: string[], userIds: string[]): Promise<Answer[]> {
+    if (eventIds.length === 0 || userIds.length === 0) return Promise.resolve([]);
+    return this.request<Answer[]>(
+      "GET",
+      `rsvps?select=event_id,user_id,response&event_id=in.(${list(eventIds)})&user_id=in.(${list(userIds)})`,
+    );
   }
 
   memberships(userIds: string[]): Promise<Membership[]> {

@@ -8476,10 +8476,10 @@ abstract class AppLocalizations {
   /// **'Mute this group'**
   String get manageMuteTitle;
 
-  /// Group settings (V2ManageMute). Sprint 16. Under Mute this group.
+  /// Group settings (V2ManageMute). Sprint 16. Under Mute this group. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel of a plan the person said Going or Maybe to).
   ///
   /// In en, this message translates to:
-  /// **'No pushes from {groupName}. It still shows in the bell.'**
+  /// **'From {groupName}, only mentions and changes to plans you’re going to. It all shows in the bell.'**
   String manageMuteDetail(String groupName);
 
   /// Group settings. Sprint 16. The problem toast when Mute this group didn't save; the switch has gone back. No board words it.
@@ -9100,10 +9100,10 @@ abstract class AppLocalizations {
   /// **'Mute this one-off'**
   String get oneOffMuteTitle;
 
-  /// A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17.
+  /// A one-off's Settings tab: the line under Mute this one-off (V2OneOffSettings). Sprint 17. Notifications 1 (notify-1): says what still gets through a mute, the always list (a mention, and a change or cancel if the person said Going or Maybe).
   ///
   /// In en, this message translates to:
-  /// **'No pushes about it. It still shows in the bell.'**
+  /// **'Only mentions, and changes if you’re going. It all shows in the bell.'**
   String get oneOffMuteDetail;
 
   /// A one-off's Settings tab: the problem toast when Mute didn't save; the switch has gone back. Sprint 17.
