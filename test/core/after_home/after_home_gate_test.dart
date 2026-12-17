@@ -6,7 +6,8 @@ import 'package:rounds/core/after_home/after_home_gate.dart';
 import 'package:rounds/core/after_home/after_home_show.dart';
 
 /// The after-Home gate (whats-new-1, Builds 3; Done when 14): one place,
-/// one show per open, in order, only on a plain start.
+/// one show per open, in order, only on a plain start; and its second
+/// door, Home's first arrival after setup (tour-1, Builds 3).
 void main() {
   late BuildContext context;
 
@@ -61,7 +62,7 @@ void main() {
   testWidgets('nothing shows when the start is not plain', (tester) async {
     await pumpHome(tester);
     final show = _Show(20);
-    final gate = AfterHomeGate([show], plainStart: () => false);
+    final gate = AfterHomeGate([show], plain: (_) => false);
 
     expect(await gate.arrived(context), isNull);
     expect(show.asked, 0);
@@ -74,7 +75,7 @@ void main() {
     var plain = true;
     final asking = Completer<bool>();
     final show = _Show(20, answer: asking);
-    final gate = AfterHomeGate([show], plainStart: () => plain);
+    final gate = AfterHomeGate([show], plain: (_) => plain);
 
     final shown = gate.arrived(context);
     plain = false;
@@ -97,6 +98,82 @@ void main() {
     final show = _Show(10);
     await AfterHomeGate([show]).arrived(context);
     expect(show.doors, [AfterHomeDoor.coldStart]);
+  });
+
+  group('the first arrival after setup (tour-1, Builds 3)', () {
+    /// Home inside a navigator, as the app's tabs are, with what is over
+    /// it to come.
+    Future<NavigatorState> pumpTabs(WidgetTester tester) async {
+      final navigator = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Navigator(
+            key: navigator,
+            onGenerateRoute: (_) => PageRouteBuilder<void>(
+              pageBuilder: (built, _, _) {
+                context = built;
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      );
+      return navigator.currentState!;
+    }
+
+    testWidgets('a show is told the after-setup door opened the gate', (
+      tester,
+    ) async {
+      await pumpTabs(tester);
+      final show = _Show(10);
+      expect(await AfterHomeGate([show]).settled(context), same(show));
+      expect(show.doors, [AfterHomeDoor.afterSetup]);
+    });
+
+    testWidgets('one show per open through either door', (tester) async {
+      await pumpTabs(tester);
+      final show = _Show(10);
+      final gate = AfterHomeGate([show]);
+      await gate.arrived(context);
+      expect(await gate.settled(context), isNull);
+      expect(show.shown, 1);
+
+      final later = AfterHomeGate([show]);
+      await later.settled(context);
+      expect(await later.arrived(context), isNull);
+      expect(show.shown, 2);
+    });
+
+    testWidgets('each door asks whether it is plain', (tester) async {
+      await pumpTabs(tester);
+      final show = _Show(10);
+      final asked = <AfterHomeDoor>[];
+      final gate = AfterHomeGate(
+        [show],
+        plain: (door) {
+          asked.add(door);
+          return door == AfterHomeDoor.coldStart;
+        },
+      );
+      expect(await gate.settled(context), isNull);
+      expect(asked, [AfterHomeDoor.afterSetup]);
+      expect(show.asked, 0);
+    });
+
+    testWidgets('Done when 5: nothing shows while something is open over '
+        'Home, such as a sheet', (tester) async {
+      final navigator = await pumpTabs(tester);
+      unawaited(
+        navigator.push(
+          PageRouteBuilder<void>(pageBuilder: (_, _, _) => const SizedBox()),
+        ),
+      );
+      await tester.pump();
+      final show = _Show(10);
+      expect(await AfterHomeGate([show]).settled(context), isNull);
+      expect(show.shown, 0);
+    });
   });
 
   testWidgets('nothing shows when no show is due', (tester) async {

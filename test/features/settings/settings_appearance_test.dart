@@ -21,7 +21,11 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await pumpApp(tester, auth: FakeAuth.signedInAs(sam));
     await openSettings(tester);
-    await tester.ensureVisible(onSettings(find.text('Dark')));
+    // Mid-screen, clear of the top bar, however long Settings grows.
+    await Scrollable.ensureVisible(
+      tester.element(onSettings(find.text('Dark'))),
+      alignment: 0.5,
+    );
     await tester.pumpAndSettle();
   }
 
