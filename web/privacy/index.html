@@ -33,7 +33,7 @@
 
 <main class="wrap doc">
 <h1>Privacy policy</h1>
-<p class="muted">Last changed: December 10, 2026.</p>
+<p class="muted">Last changed: December 17, 2026.</p>
 
 <p>This policy covers Rounds, the app for friend groups, also listed as “Rounds: Plans with Friends” on the App Store and Google Play, and its website, roundsapp.net. Rounds is made and run by Caleb Byers, one developer, not a company. It has no ads.</p>
 <p>Questions about your privacy, or requests about your information, go to <a href="mailto:help@roundsapp.net">help@roundsapp.net</a>. Caleb Byers reads them.</p>
@@ -56,6 +56,7 @@
   <li><strong>Visiting:</strong> roundsapp.net is hosted by Cloudflare. Like any website, Cloudflare receives your network (IP) address and your browser's details to deliver the page and protect it from attacks. The site has no analytics and sets no cookies.</li>
   <li><strong>Opening a group's invite link:</strong> the page shows anyone with the link the group's name and photo, the first name and photo of the person who invited you and of up to three members, how many people are in the group, and its next event.</li>
   <li><strong>Answering an event as a guest:</strong> some events take guests through a link, without the app. Then we keep the name you give, your answer (going, maybe or can't go), how many people you're bringing, and anything you take from the bring list. Your browser keeps a random code in its own storage (not a cookie), so you can change your answer later; we keep only a scrambled (hashed) form of it. Cloudflare Turnstile checks that you're a person and not a bot. Everyone on the event sees your name and answer. If you later get the app and claim your answer, it moves to your account.</li>
+  <li><strong>Keeping a guest's answer for the app:</strong> if you choose to, you give an email address on the event's page and we email it a 6-digit code. Once you type the code in, we keep that address with your answer, so the answer moves into the Rounds account you later sign in to with that address. No account is made until you sign in to the app. Nobody on the event sees the address. The code works for 10 minutes, and we keep only a scrambled (hashed) form of it.</li>
   <li><strong>Limits:</strong> to stop someone guessing invite codes or flooding an event with answers, we count requests by network address. We keep only a scrambled (hashed) form of the address, not the address itself, use it for nothing else, and clear old counts out as new ones come in.</li>
   <li><strong>Link previews:</strong> when an event's link is sent in a message, the preview shows the event's name to everyone it is sent to.</li>
 </ul>
@@ -77,7 +78,7 @@
 <ul>
   <li><strong>Supabase:</strong> the database, sign-in, photo storage and the server code.</li>
   <li><strong>Cloudflare:</strong> hosting the website, and Turnstile, which checks that a sign-in or a guest's answer comes from a person.</li>
-  <li><strong>Resend:</strong> sending sign-in emails.</li>
+  <li><strong>Resend:</strong> sending sign-in emails, and the codes that keep a guest's answer for the app.</li>
   <li><strong>Apple:</strong> Sign in with Apple, and notifications on iPhone.</li>
   <li><strong>Google:</strong> Firebase Cloud Messaging, for notifications on Android.</li>
 </ul>
@@ -95,6 +96,7 @@
   <li>Your account's information stays while you have the account.</li>
   <li>An event's chat is deleted a week after the event ends, and at once if the event is cancelled.</li>
   <li>A guest's name and answer stay with the event. The host can remove a guest, or a guest can email us to be removed.</li>
+  <li>An email address a guest proved with a code stays with their answer until the answer moves to their account or the event is deleted, and is then cleared.</li>
   <li>Reports are kept, so we can act on them and spot repeated abuse.</li>
   <li>When you delete your account, your profile, pay details, photo, RSVPs and chat messages are removed and you leave your groups. Costs you shared stay on the group's books under your first name, so your friends' balances still add up. <a href="/delete-account">Delete your account</a> says exactly what goes and what stays.</li>
   <li>The database is backed up every day, and each backup is kept for 7 days, so something deleted is gone from the backups within 7 days. The servers' logs, which include network addresses, are kept for 7 days.</li>

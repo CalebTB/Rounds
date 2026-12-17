@@ -20,9 +20,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- The home page (Sprint 17.6 Part B): the Rounds Website preview's home
      view (boards SiteHome and SiteHomePhone; the preview is the source).
-     Create an event, the One-offs band and confetti come with Sprint 18; the
-     store buttons stand in for them, shown by /js/site.js once each store's
-     link is public. Headlines use the app's type; Bricolage Grotesque is the
+     Sprint 18 Part B brought back Create an event, the One-offs band and its
+     nav link. The store buttons show once each store's link is public
+     (/js/site.js). Headlines use the app's type; Bricolage Grotesque is the
      wordmark's alone. -->
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/base.css">
@@ -46,6 +46,8 @@
     <circle class="mark-right" cx="74" cy="60" r="34"></circle>
     <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
   </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"></path><circle cx="12" cy="10" r="2"></circle></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
@@ -63,7 +65,10 @@
     </a>
     <nav class="site-nav" aria-label="Site">
       <a class="nav-link nav-optional" href="#inside">What’s inside</a>
-      <a class="nav-link" href="/help">Help</a>
+      <a class="nav-link nav-optional" href="#one-offs">One-offs</a>
+      <a class="nav-link nav-optional" href="/help">Help</a>
+      <a class="nav-link" href="/events" id="nav-your-events" hidden>Your events</a>
+      <a class="btn" href="/create" id="nav-create">Create an event</a>
     </nav>
   </div>
 </header>
@@ -75,11 +80,12 @@
       <h1 class="display display-xl words" id="hero-title"><span style="--i:0">The</span> <span style="--i:1">group</span> <span style="--i:2">chat</span> <span style="--i:3">on</span> <span style="--i:4">a</span> <span style="--i:5">good</span> <span style="--i:6">day.</span></h1>
       <p class="lede arrive" style="--i:6">Rounds is the app your friend group uses to make plans, remember birthdays and settle who owes who.</p>
       <div class="hero-actions arrive" style="--i:8">
+        <a class="btn btn-lg btn-coral" href="/create">Create an event</a>
         <div class="store-badges" data-store-badges hidden>
           <a class="store-badge store-badge-ios" data-store="ios" href="#" hidden><img data-src="/badges/app-store.svg" alt="Download on the App Store"></a>
           <a class="store-badge store-badge-play" data-store="android" href="#" hidden><img data-src="/badges/google-play.png" alt="Get it on Google Play"></a>
         </div>
-        <a class="btn btn-lg" href="#inside">See what’s inside</a>
+        <a class="btn btn-lg btn-quiet" href="#inside">See what’s inside</a>
       </div>
       <p class="footnote muted arrive" style="--i:10" data-store-soon>The app is on its way to iPhone and Android.</p>
     </div>
@@ -244,6 +250,37 @@
     </ul>
   </section>
 
+  <section class="band" id="one-offs" aria-labelledby="one-offs-title">
+    <div class="wrap band-in">
+      <div class="band-copy">
+        <h2 class="display display-lg" id="one-offs-title" data-reveal>Not everyone’s in the group.</h2>
+        <p class="lede" data-reveal style="--i:1">For a housewarming or a 30th, make the event here and share one link. Anyone with it can answer. No account, no app.</p>
+        <ol class="steps" data-stagger="3">
+          <li data-reveal="step"><span class="stack gap-1"><span class="headline">Make the event</span><span class="callout muted">Name, time, place and a note. Add a bring list if the night needs one.</span></span></li>
+          <li data-reveal="step"><span class="stack gap-1"><span class="headline">Share the link</span><span class="callout muted">Text it, post it or drop it in the group chat.</span></span></li>
+          <li data-reveal="step"><span class="stack gap-1"><span class="headline">See who’s coming</span><span class="callout muted">Answers land on your event page as they come in.</span></span></li>
+        </ol>
+        <div class="band-actions" data-reveal>
+          <a class="btn btn-lg btn-coral" href="/create">Create an event</a>
+        </div>
+      </div>
+
+      <div class="card invite-card" aria-label="A sample invite" data-reveal="tilt">
+        <div class="invite-top">
+          <span class="date-tile date-tile-lg date-tile-coral"><span id="band-month">Dec</span><b id="band-day">19</b></span>
+          <p class="callout muted">Maya invited you to</p>
+        </div>
+        <h3 class="title-1 invite-title">Maya’s housewarming</h3>
+        <p class="callout muted">“Come see the place. Shoes off.”</p>
+        <div class="invite-facts">
+          <div class="invite-fact"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg><span class="callout" id="band-when">Saturday, Dec 19 · 7 PM</span></div>
+          <div class="invite-fact"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-pin"></use></svg><span class="callout">Maya’s new place<br><span class="footnote muted">31 Orchard Lane, Springfield</span></span></div>
+        </div>
+        <div class="seg" aria-hidden="true"><span class="is-on">Going</span><span>Maybe</span><span>Can’t go</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section" id="next" aria-labelledby="next-title">
     <div class="section-head" data-reveal>
       <p class="overline">On the roadmap</p>
@@ -260,6 +297,7 @@
     <div class="closing-copy" data-reveal>
       <p class="closing-name" id="closing-name">rounds</p>
       <p class="lede">Plans, birthdays and who owes who, for your whole crew.</p>
+      <a class="btn btn-lg" href="/create">Create an event</a>
       <div class="store-badges" data-store-badges hidden>
         <a class="store-badge store-badge-ios" data-store="ios" href="#" hidden><img data-src="/badges/app-store.svg" alt="Download on the App Store"></a>
         <a class="store-badge store-badge-play" data-store="android" href="#" hidden><img data-src="/badges/google-play.png" alt="Get it on Google Play"></a>
@@ -303,6 +341,7 @@
 
 <script src="/js/site.js"></script>
 <script src="/js/dom.js"></script>
+<script src="/js/nav.js"></script>
 <script src="/js/motion.js"></script>
 <script src="/js/home.js"></script>
 </body>

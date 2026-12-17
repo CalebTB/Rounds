@@ -14,7 +14,14 @@
      guest token it hands back is kept in localStorage, one per code. One
      page for every code: the host rewrites /e/* to it, so the script and
      styles live here (a file beside it would be rewritten too).
-     Styles copied from join/index.html, which copies design/tokens.json. -->
+     Styles copied from join/index.html, which copies design/tokens.json.
+     Sprint 18 (Part C): the site's footer, "Keep this for the app" (an
+     email and a 6-digit code, under the answer), Google Play beside the
+     iPhone button, and the guest token sent in a header or a POST body,
+     never in a URL. -->
+<!-- The footer every page shares (Sprint 17.6). Before the styles below, so
+     this page's own rules win where they meet. -->
+<link rel="stylesheet" href="/css/footer.css">
 <style>
   /* The wordmark's face, the same file the app bundles (design/system/fonts). */
   @font-face {
@@ -109,9 +116,7 @@
   .lockup:hover { color: var(--text); }
   .lockup svg { flex-shrink: 0; width: 22px; height: 22px; }
   main { flex: 1; padding-top: var(--space-4); padding-bottom: var(--space-8); }
-  .site-foot { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
-  .site-foot-in { min-height: calc(var(--tap-min) + var(--space-4)); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; color: var(--text-muted); }
-  .site-foot a { color: var(--text-muted); }
+  .site-foot { padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom)); }
 
   /* The event: one column on a phone, the answer beside it on a computer. */
   .event-layout { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -231,6 +236,10 @@
   .chip-maybe { background: var(--sunny-tint); color: var(--sunny-ink); }
   .chip-no { background: var(--fill); color: var(--text-muted); }
   .divider { height: 1px; background: var(--border); }
+  .keep, .keep-step { display: flex; flex-direction: column; gap: var(--space-3); }
+  .keep-step > .chip { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; }
+  .keep-links { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
+  .keep-email { overflow-wrap: anywhere; color: var(--text); font-weight: 600; }
 
   /* Waiting, and the page's messages. */
   .skeleton { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -385,10 +394,55 @@
         </div>
         <p id="answer-line" class="callout muted"></p>
         <div class="divider" role="presentation"></div>
+
+        <!-- Keep this for the app (Sprint 18): no board; the page's own
+             field, button and chip. Three steps, one shown at a time. -->
+        <section id="keep-box" class="keep" aria-labelledby="keep-title">
+          <form id="keep-email" class="keep-step" novalidate>
+            <h2 id="keep-title" class="headline">Keep this for the app</h2>
+            <p class="callout muted">Add your email and we’ll send you a code. Sign in to Rounds with that email later, and this event comes with you, answer and all.</p>
+            <div class="stack">
+              <label id="email-field" class="field" for="keep-email-input">
+                <span class="field-label">Your email</span>
+                <input id="keep-email-input" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="254" aria-describedby="keep-email-error">
+              </label>
+              <p class="footnote error" id="keep-email-error" role="alert" hidden></p>
+            </div>
+            <button id="keep-send" type="submit" class="btn btn-secondary btn-block callout-strong">Send me a code</button>
+            <p id="keep-email-note" class="footnote muted"></p>
+            <button id="keep-cancel" type="button" class="linklike callout-strong" hidden>Keep the email I proved</button>
+          </form>
+
+          <form id="keep-code" class="keep-step" novalidate hidden>
+            <h2 class="headline">Check your email</h2>
+            <p id="keep-code-line" class="callout muted"></p>
+            <div class="stack">
+              <label id="code-field" class="field" for="keep-code-input">
+                <span class="field-label">6-digit code</span>
+                <input id="keep-code-input" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="7" enterkeyhint="done" aria-describedby="keep-code-error">
+              </label>
+              <p class="footnote error" id="keep-code-error" role="alert" hidden></p>
+            </div>
+            <button id="keep-check" type="submit" class="btn btn-secondary btn-block callout-strong">Check the code</button>
+            <div class="keep-links">
+              <button id="keep-resend" type="button" class="linklike callout-strong">Send a new code</button>
+              <button id="keep-other" type="button" class="linklike callout-strong">Use another email</button>
+            </div>
+          </form>
+
+          <div id="keep-kept" class="keep-step" hidden>
+            <span id="keep-chip" class="chip label chip-going" role="status"></span>
+            <p id="keep-kept-line" class="callout muted"></p>
+            <button id="keep-change" type="button" class="linklike callout-strong">Use another email</button>
+          </div>
+        </section>
+        <div id="keep-divider" class="divider" role="presentation"></div>
+
         <h2 class="headline">The chat is in the app</h2>
-        <p class="callout muted">Get Rounds to chat with the group, get a reminder before it starts and keep this event.</p>
-        <div class="actions">
+        <p id="app-line" class="callout muted">Get Rounds to chat with the group, get a reminder before it starts and keep this event.</p>
+        <div id="app-actions" class="actions">
           <a id="get-app" class="btn callout-strong" href="#">Get Rounds for iPhone</a>
+          <a id="get-android" class="btn btn-secondary callout-strong" href="#" hidden>Get Rounds for Android</a>
           <a id="open-app" class="btn btn-secondary callout-strong" href="#">Open in Rounds</a>
         </div>
       </div>
@@ -407,14 +461,25 @@
 </main>
 
 <footer class="site-foot">
-  <div class="wrap site-foot-in caption">
-    <span>© 2026 Rounds</span>
-    <a href="/terms">Terms · Privacy</a>
+  <div class="wrap site-foot-in">
+    <nav aria-label="About Rounds">
+      <ul class="site-foot-links">
+        <li><a href="/help">Help</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/child-safety">Child safety</a></li>
+        <li><a href="/delete-account">Delete your account</a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Caleb Byers</p>
+    <p data-store-trademark hidden>Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </div>
 </footer>
 
 <div id="toast" class="toast callout fade-in" role="status" aria-live="polite" hidden></div>
 
+<!-- The store links, named once for every page. -->
+<script src="/js/site.js"></script>
 <script>
 (function () {
   'use strict';
@@ -422,8 +487,13 @@
   // ---- Fill these in when hosting (see web/README.md) ----------------------
   var SUPABASE_URL = 'https://jyjgugcyfsbuqwtfzuqo.supabase.co';   // e.g. https://<ref>.supabase.co
   var TURNSTILE_SITE_KEY = 'TURNSTILE_SITE_KEY';                   // 0x4AAA…, the widget's site key; public
-  var APP_STORE_URL = 'APP_STORE_URL';                             // https://apps.apple.com/app/id…
   var APP_SCHEME_EVENT = 'rounds://e/';
+  // The store links are named once, for every page, in /js/site.js. Google
+  // Play shows only once Rounds is public there (PLAY_PUBLIC), not for the
+  // closed test's testers.
+  var SITE = window.RoundsSite || {};
+  var APP_STORE_URL = SITE.appStoreUrl || '';
+  var PLAY_STORE_URL = SITE.playPublic ? SITE.playStoreUrl || '' : '';
   // --------------------------------------------------------------------------
 
   // Over plain http (web/ served on this machine, or to a phone on the same
@@ -444,6 +514,11 @@
   var REQUEST_TIMEOUT_MS = 10000; // Loading: after 10 seconds, the error state
   var TURNSTILE_WAIT_MS = 10000;
   var TOAST_SHOWN_MS = 4000;
+  // As the guest function checks them (supabase/functions/guest/shapes.ts);
+  // the database has the real rules.
+  var EMAIL_SHAPE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  var EMAIL_MAX = 254;
+  var EMAIL_CODE_SHAPE = /^[0-9]{6}$/;
 
   // Words on the page. The HTML above carries the board's own.
   var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -489,7 +564,30 @@
     sendFailed: 'Couldn’t send your answer. Check your connection and try again.',
     saveFailed: 'Couldn’t save. Check your connection and try again.',
     takenBy: function (name) { return name + ' claimed it first.'; },
-    takenBySomeone: 'Someone claimed it first.'
+    takenBySomeone: 'Someone claimed it first.',
+    appLine: 'Get Rounds to chat with the group, get a reminder before it starts and keep this event.',
+    // Keep this for the app (Sprint 18).
+    keep: {
+      onlyYou: function (host) { return host ? 'Only you see it. ' + host + ' and the other guests don’t.' : 'Only you see it. The host and the other guests don’t.'; },
+      emailNeeded: 'Add your email to get a code.',
+      emailBad: 'That doesn’t look like an email. Check it and try again.',
+      sendingCode: 'Sending',
+      sendCode: 'Send me a code',
+      sentTo: ['We sent a 6-digit code to ', '. It works for 10 minutes.'],
+      codeNeeded: 'Type the 6 digits from the email.',
+      checking: 'Checking',
+      check: 'Check the code',
+      wrongCode: 'That code didn’t work. Check it, or send a new one.',
+      newCodeSent: 'New code sent.',
+      tooManyCodes: 'That’s a lot of codes. Wait an hour, then ask again.',
+      emailFailed: 'Couldn’t send the email. Try again in a minute.',
+      codesOff: 'Codes can’t be sent right now. Your answer is saved, so try again later.',
+      sendFailed: 'Couldn’t send. Check your connection and try again.',
+      checkFailed: 'Couldn’t check the code. Check your connection and try again.',
+      chip: 'Kept for the app',
+      keptWith: ['With ', '. Only you see it.'],
+      appLine: ['Get Rounds and sign in with ', '. This event and your answer will be there, and so will the chat.']
+    }
   };
 
   function el(id) { return document.getElementById(id); }
@@ -512,6 +610,25 @@
       node.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
     });
     return node;
+  }
+
+  function checkIcon() {
+    var check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    check.setAttribute('class', 'icon icon-sm');
+    check.setAttribute('viewBox', '0 0 24 24');
+    check.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5');
+    check.appendChild(path);
+    return check;
+  }
+
+  // A line of words with an email in the middle, set as text: [before, after].
+  function setLineWithEmail(node, words, email) {
+    node.textContent = '';
+    node.appendChild(document.createTextNode(words[0]));
+    node.appendChild(h('span', { class: 'keep-email', text: email }));
+    node.appendChild(document.createTextNode(words[1]));
   }
 
   function firstLetter(name) {
@@ -561,12 +678,16 @@
   // ---- Talking to the guest function ---------------------------------------
 
   // Resolves to {status, body}; rejects when the server can't be reached.
-  function call(method, query, payload) {
+  // The guest token never goes in a URL (Sprint 18): a POST carries it in its
+  // body, and a GET in the X-Guest-Token header.
+  function call(method, query, payload, token) {
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS);
-    var init = { method: method, signal: controller.signal };
+    var headers = {};
+    var init = { method: method, signal: controller.signal, headers: headers };
+    if (token) headers['X-Guest-Token'] = token;
     if (payload) {
-      init.headers = { 'Content-Type': 'application/json' };
+      headers['Content-Type'] = 'application/json';
       init.body = JSON.stringify(payload);
     }
     return fetch(API + (query || ''), init).then(function (response) {
@@ -583,7 +704,12 @@
     editing: false,  // Change was tapped
     over: false,     // the server said the event is over (guest_answer)
     plusOnes: 0,
-    announce: false  // the answer was just sent: the chip pops in
+    announce: false, // the answer was just sent: the chip pops in
+    keep: {
+      step: null,    // null: as the guest row says; 'email' or 'code' while proving one
+      email: '',     // the email the last code went to
+      announce: false
+    }
   };
 
   // ---- Views ----------------------------------------------------------------
@@ -785,22 +911,14 @@
     var answer = STRINGS.chip[guest.answer] ? guest.answer : 'no';
     chip.className = 'chip label chip-' + answer + (state.announce ? ' pop-in' : '');
     chip.textContent = '';
-    if (answer === 'going') {
-      // Your own Going carries a check (Chip).
-      var check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      check.setAttribute('class', 'icon icon-sm');
-      check.setAttribute('viewBox', '0 0 24 24');
-      check.setAttribute('aria-hidden', 'true');
-      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5');
-      check.appendChild(path);
-      chip.appendChild(check);
-    }
+    // Your own Going carries a check (Chip).
+    if (answer === 'going') chip.appendChild(checkIcon());
     chip.appendChild(document.createTextNode(STRINGS.chip[answer](name)));
     var when = eventWhen(page.event);
     el('answer-line').textContent = STRINGS.canSee(host) + (answer === 'going' && when && !isOver(page) ? STRINGS.seeYou(when.short) : '');
     var token = readToken();
     el('open-app').href = APP_SCHEME_EVENT + encodeURIComponent(code) + (token ? '?g=' + encodeURIComponent(token) : '');
+    renderKeep(page);
   }
 
   // Over once its end has passed: guest_answer turns answers away then, and
@@ -865,21 +983,33 @@
     el('more').disabled = n >= plusOnesMax();
   }
 
-  function setNameError(text) {
-    el('guest-name-error').textContent = text || '';
-    el('guest-name-error').hidden = !text;
-    el('name-field').classList.toggle('has-error', !!text);
-    if (text) el('guest-name').setAttribute('aria-invalid', 'true');
-    else el('guest-name').removeAttribute('aria-invalid');
+  // A text field (TextField): its label floats once it holds something, and
+  // an error shows under it in red.
+  var FIELDS = {
+    name: { field: 'name-field', input: 'guest-name', error: 'guest-name-error' },
+    email: { field: 'email-field', input: 'keep-email-input', error: 'keep-email-error' },
+    code: { field: 'code-field', input: 'keep-code-input', error: 'keep-code-error' }
+  };
+
+  function setFieldError(which, text) {
+    var parts = FIELDS[which];
+    el(parts.error).textContent = text || '';
+    el(parts.error).hidden = !text;
+    el(parts.field).classList.toggle('has-error', !!text);
+    if (text) el(parts.input).setAttribute('aria-invalid', 'true');
+    else el(parts.input).removeAttribute('aria-invalid');
   }
+
+  function setNameError(text) { setFieldError('name', text); }
 
   function setFormError(text) {
     el('form-error').textContent = text || '';
     el('form-error').hidden = !text;
   }
 
-  function markFilled() {
-    el('name-field').classList.toggle('filled', el('guest-name').value !== '');
+  function markFilled(which) {
+    var parts = FIELDS[which || 'name'];
+    el(parts.field).classList.toggle('filled', el(parts.input).value !== '');
   }
 
   var formFor = null; // the guest the form was last filled for
@@ -1024,15 +1154,7 @@
       if (reply.status === 200) return load(true);
       switch (reply.body.error) {
         case 'too_many_tries': return showTooMany();
-        case 'guest_not_found':
-          // The host removed this answer, or the link changed: forget the
-          // token and start over. A replaced link loads as ended.
-          forgetToken();
-          state.editing = false;
-          formFor = null;
-          return load(true).then(function () {
-            if (!el('form').hidden) toast(STRINGS.answerGone);
-          });
+        case 'guest_not_found': return guestGone();
         case 'slot_taken':
           return load(true).then(function () {
             var now = (state.page && state.page.slots || []).filter(function (s) { return s.id === slot.id; })[0];
@@ -1054,6 +1176,172 @@
     });
   }
 
+  // ---- Keep this for the app (Sprint 18) -------------------------------------
+  // An email and a 6-digit code, so the answer follows the guest into a new
+  // app account signed in with that email. No account is made here. The
+  // email is kept on the guest row as proven_email; only this guest's own
+  // page sees it (guest_event), never the host or other guests.
+
+  function resetKeep() {
+    state.keep = { step: null, email: '', announce: false };
+    el('keep-email-input').value = '';
+    el('keep-code-input').value = '';
+    setFieldError('email', '');
+    setFieldError('code', '');
+    markFilled('email');
+    markFilled('code');
+  }
+
+  function provenEmail(page) {
+    return (page.guest && page.guest.proven_email) || '';
+  }
+
+  function renderKeep(page) {
+    var proven = provenEmail(page);
+    var step = state.keep.step || (proven ? 'kept' : 'email');
+    el('keep-email').hidden = step !== 'email';
+    el('keep-code').hidden = step !== 'code';
+    el('keep-kept').hidden = step !== 'kept';
+    el('keep-email-note').textContent = STRINGS.keep.onlyYou(hostName(page));
+    el('keep-cancel').hidden = !proven;
+    if (step === 'code') setLineWithEmail(el('keep-code-line'), STRINGS.keep.sentTo, state.keep.email);
+    if (step === 'kept') {
+      var chip = el('keep-chip');
+      chip.className = 'chip label chip-going' + (state.keep.announce ? ' pop-in' : '');
+      chip.textContent = '';
+      chip.appendChild(checkIcon());
+      chip.appendChild(document.createTextNode(STRINGS.keep.chip));
+      setLineWithEmail(el('keep-kept-line'), STRINGS.keep.keptWith, proven);
+    }
+    // Beside Get Rounds: sign in with the email that was proven.
+    if (proven) setLineWithEmail(el('app-line'), STRINGS.keep.appLine, proven);
+    else el('app-line').textContent = STRINGS.appLine;
+    state.keep.announce = false;
+  }
+
+  function showKeepStep(step, focusId) {
+    state.keep.step = step;
+    renderKeep(state.page);
+    if (focusId) el(focusId).focus();
+  }
+
+  // A button that is waiting: disabled, and its words changed if it has any.
+  function setBusy(button, busyWords, restWords) {
+    var busy = busyWords !== null;
+    button.disabled = busy;
+    if (restWords) button.textContent = busy ? busyWords : restWords;
+  }
+
+  function keepSendError(error) {
+    switch (error) {
+      case 'invalid_email': return STRINGS.keep.emailBad;
+      case 'too_many_codes': return STRINGS.keep.tooManyCodes;
+      case 'email_unavailable': return STRINGS.keep.emailFailed;
+      case 'not_configured': return STRINGS.keep.codesOff;
+      default: return STRINGS.keep.sendFailed;
+    }
+  }
+
+  // Asks the guest function to email a code. onSent runs once it went out;
+  // a refusal shows under the field named by errorAt.
+  function requestCode(email, button, words, errorAt, onSent) {
+    setBusy(button, words ? STRINGS.keep.sendingCode : '', words);
+    return call('POST', '', { action: 'send_code', code: code, token: readToken(), email: email }).then(function (reply) {
+      setBusy(button, null, words);
+      if (reply.status === 200 && reply.body.status === 'sent') return onSent();
+      var error = reply.body.error;
+      if (error === 'too_many_tries') return showTooMany();
+      if (error === 'guest_not_found') return guestGone();
+      setFieldError(errorAt, keepSendError(error));
+    }, function () {
+      setBusy(button, null, words);
+      setFieldError(errorAt, STRINGS.keep.sendFailed);
+    });
+  }
+
+  function sendKeepCode(event) {
+    event.preventDefault();
+    var email = el('keep-email-input').value.trim();
+    if (!email || email.length > EMAIL_MAX || !EMAIL_SHAPE.test(email)) {
+      setFieldError('email', email ? STRINGS.keep.emailBad : STRINGS.keep.emailNeeded);
+      el('keep-email-input').focus();
+      return;
+    }
+    setFieldError('email', '');
+    requestCode(email, el('keep-send'), STRINGS.keep.sendCode, 'email', function () {
+      state.keep.email = email;
+      el('keep-code-input').value = '';
+      markFilled('code');
+      setFieldError('code', '');
+      showKeepStep('code', 'keep-code-input');
+    });
+  }
+
+  function resendKeepCode() {
+    setFieldError('code', '');
+    requestCode(state.keep.email, el('keep-resend'), null, 'code', function () {
+      el('keep-code-input').value = '';
+      markFilled('code');
+      toast(STRINGS.keep.newCodeSent);
+      el('keep-code-input').focus();
+    });
+  }
+
+  function checkKeepCode(event) {
+    event.preventDefault();
+    var typed = el('keep-code-input').value.replace(/\s+/g, '');
+    if (!EMAIL_CODE_SHAPE.test(typed)) {
+      setFieldError('code', STRINGS.keep.codeNeeded);
+      el('keep-code-input').focus();
+      return;
+    }
+    setFieldError('code', '');
+    var button = el('keep-check');
+    var email = state.keep.email;
+    setBusy(button, STRINGS.keep.checking, STRINGS.keep.check);
+    call('POST', '', { action: 'check_code', code: code, token: readToken(), email: email, email_code: typed }).then(function (reply) {
+      setBusy(button, null, STRINGS.keep.check);
+      var body = reply.body;
+      if (reply.status === 200 && body.status === 'proven') {
+        // Show it kept now, as the server keeps it (lowercase, trimmed),
+        // then read the page again.
+        state.page.guest.proven_email = email.trim().toLowerCase();
+        resetKeep();
+        state.keep.announce = true;
+        renderKeep(state.page);
+        return load(true);
+      }
+      if (reply.status === 200 && body.status === 'wrong_code') {
+        setFieldError('code', STRINGS.keep.wrongCode);
+        el('keep-code-input').select();
+        return;
+      }
+      switch (body.error) {
+        case 'too_many_tries': return showTooMany();
+        case 'guest_not_found': return guestGone();
+        case 'invalid_email':
+          showKeepStep('email', 'keep-email-input');
+          return setFieldError('email', STRINGS.keep.emailBad);
+        default: return setFieldError('code', STRINGS.keep.checkFailed);
+      }
+    }, function () {
+      setBusy(button, null, STRINGS.keep.check);
+      setFieldError('code', STRINGS.keep.checkFailed);
+    });
+  }
+
+  // The host removed this answer, or the link changed: forget the token and
+  // start over. A replaced link loads as ended.
+  function guestGone() {
+    forgetToken();
+    state.editing = false;
+    formFor = null;
+    resetKeep();
+    return load(true).then(function () {
+      if (!el('form').hidden) toast(STRINGS.answerGone);
+    });
+  }
+
   // ---- Loading --------------------------------------------------------------
 
   // quiet: the page already shows the event; keep it while this loads.
@@ -1063,8 +1351,7 @@
       skeletonTimer = setTimeout(function () { showOnly('view-loading'); }, SKELETON_AFTER_MS);
     }
     var token = readToken();
-    var query = '?code=' + encodeURIComponent(code) + (token ? '&token=' + encodeURIComponent(token) : '');
-    return call('GET', query).then(function (reply) {
+    return call('GET', '?code=' + encodeURIComponent(code), null, token).then(function (reply) {
       var body = reply.body;
       if (reply.status === 200 && body.status === 'live') {
         // A token that no longer names a guest (the host removed them) is
@@ -1119,14 +1406,52 @@
     });
     el('message-retry').addEventListener('click', function () { load(false); });
 
-    // Until the App Store link is filled in there is nowhere to send the
-    // button, so it stays hidden (as on the invite page).
-    if (APP_STORE_URL.indexOf('https://') === 0) el('get-app').href = APP_STORE_URL;
-    else el('get-app').hidden = true;
+    ['email', 'code'].forEach(function (which) {
+      el(FIELDS[which].input).addEventListener('input', function () {
+        markFilled(which);
+        setFieldError(which, '');
+      });
+    });
+    el('keep-email').addEventListener('submit', sendKeepCode);
+    el('keep-code').addEventListener('submit', checkKeepCode);
+    el('keep-resend').addEventListener('click', resendKeepCode);
+    // From the code step the email stays in its field, to fix a typo.
+    el('keep-other').addEventListener('click', function () { showKeepStep('email', 'keep-email-input'); });
+    el('keep-change').addEventListener('click', function () {
+      el('keep-email-input').value = '';
+      markFilled('email');
+      showKeepStep('email', 'keep-email-input');
+    });
+    el('keep-cancel').addEventListener('click', function () {
+      setFieldError('email', '');
+      showKeepStep(null, 'keep-change');
+    });
+
+    wireStores();
     // The app's own scheme opens nothing on a computer: offered on phones only.
     var phone = /iPhone|iPad|iPod|Android/.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     el('open-app').hidden = !phone;
+  }
+
+  // The store buttons, as on the invite page: until a store's link is
+  // public there is nowhere to send its button, so it stays hidden. On an
+  // Android phone, Google Play comes first.
+  function wireStores() {
+    var ios = el('get-app');
+    var android = el('get-android');
+    if (APP_STORE_URL.indexOf('https://') === 0) ios.href = APP_STORE_URL;
+    else ios.hidden = true;
+    var onAndroid = /Android/i.test(navigator.userAgent || '');
+    // Without the iPhone button, an iPhone would be offered only Android.
+    android.hidden = PLAY_STORE_URL.indexOf('https://') !== 0 || (ios.hidden && !onAndroid);
+    if (android.hidden) return;
+    android.href = PLAY_STORE_URL;
+    if (onAndroid) {
+      el('app-actions').insertBefore(android, ios);
+      android.className = 'btn callout-strong';
+      ios.className = 'btn btn-secondary callout-strong';
+    }
   }
 
   wire();

@@ -1,8 +1,11 @@
-/* roundsapp.net: small helpers for building the home page (Sprint 17.6), from the Rounds Website preview's dom.js.
+/* roundsapp.net: small helpers for building a page (Sprint 17.6; the icon and clear helpers came
+   back with Sprint 18's create flow), from the Rounds Website preview's dom.js.
    Text reaches the page as text (textContent), never as HTML. */
 window.Rounds = window.Rounds || {};
 (function (R) {
   'use strict';
+
+  var SVG = 'http://www.w3.org/2000/svg';
 
   function append(node, child) {
     if (child === null || child === undefined || child === false) { return; }
@@ -23,6 +26,22 @@ window.Rounds = window.Rounds || {};
       else { node.setAttribute(key, value); }
     });
     for (var i = 2; i < arguments.length; i++) { append(node, arguments[i]); }
+    return node;
+  };
+
+  // An icon from the page's sprite (<symbol id="i-<name>">).
+  R.icon = function (name, small) {
+    var svg = document.createElementNS(SVG, 'svg');
+    var use = document.createElementNS(SVG, 'use');
+    svg.setAttribute('class', small ? 'icon icon-sm' : 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', '#i-' + name);
+    svg.appendChild(use);
+    return svg;
+  };
+
+  R.clear = function (node) {
+    while (node.firstChild) { node.removeChild(node.firstChild); }
     return node;
   };
 

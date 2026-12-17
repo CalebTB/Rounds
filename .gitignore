@@ -60,3 +60,6 @@ __pycache__/
 
 # A release build's symbols, from --split-debug-info (docs/app-store/app-store-submission.md).
 /symbols/
+
+# Cloudflare wrangler, local runs of the Pages Function
+.wrangler/

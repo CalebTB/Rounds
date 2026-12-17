@@ -12,3 +12,7 @@
 # proxy to another domain, so this redirects; calendar apps follow it, and the
 # link people subscribe to stays on the domain.
 /ics/*  https://jyjgugcyfsbuqwtfzuqo.supabase.co/functions/v1/ics/:splat  302
+
+# The website's host pages (Sprint 18): every event's page shows the one
+# /events page, keeping /events/<CODE> in the address bar, as /e/* does.
+/events/*  /events/  200

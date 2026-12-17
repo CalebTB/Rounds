@@ -67,6 +67,12 @@
 [data-reveal="discs"] circle:nth-of-type(4) { transition-delay: calc(var(--duration-stagger) * 3); }
 [data-reveal="discs"].is-waiting circle { transform: scale(0); }
 
+/* The One-offs band (Sprint 18): the sample invite lands tilted, and each step's number pops as it lands. */
+:root { --tilt: -5deg; }
+[data-reveal="tilt"].is-waiting { transform: translateY(var(--rise)) rotate(var(--tilt)); }
+[data-reveal="step"]::before { transition: transform var(--duration-base) var(--ease-pop) calc(var(--duration-fast) + var(--duration-stagger) * var(--i, 0)); }
+[data-reveal="step"].is-waiting::before { transform: scale(0); }
+
 /* ---------- Small scenes inside the feature cards ---------- */
 .typing { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--space-5); }
 .typing i { width: calc(var(--space-1) * 1.5); height: calc(var(--space-1) * 1.5); border-radius: var(--radius-pill); background: currentColor; animation: typing var(--duration-loader) ease-in-out infinite; }
