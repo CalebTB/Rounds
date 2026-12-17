@@ -13,19 +13,31 @@ stand in for one:
 - **Turnstile** checks every answer before it reaches the database. Answers are also counted per address
   (`guest_answers_max_count`).
 
-The function calls the four SQL functions for the web, `guest_event`, `guest_answer`, `guest_claim_slot` and
-`guest_unclaim_slot`, through PostgREST with the service key. They are granted to the service role only. The key never
-leaves the server.
+The function calls the SQL functions for the web, `guest_event`, `guest_answer`, `guest_claim_slot` and
+`guest_unclaim_slot`, and from Sprint 18 `guest_preview`, `guest_send_code`, `guest_check_code` and `account_send_code`,
+through PostgREST with the service key. They are granted to the service role only. The key never leaves the server.
+
+From Sprint 18 it also sends the 6-digit codes that let a guest's web answer follow them into the app: "Keep this for the
+app" on the page, and "Answered an invite on the web?" in the app. The SQL makes each code and returns it; the function
+emails it (Resend, or Mailpit locally) and never sends it back. The guest token goes in the `X-Guest-Token` header or a
+POST body, never in a URL.
 
 ## Requests
 
 | Request                                                                                  | Does                                                                                                                                                                                                                                                                                                         |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET ?code=<CODE>&token=<token>`                                                         | The page: `guest_event`. For a live link, the event, the counts and, with a matching token, the guest, who's coming and the bring list, plus `limits` (`name_max_length`, `plus_ones_max` from `app_config`) for the form. `{"status": "unknown"}` or `{"status": "ended"}` otherwise. The token is optional |
+| `GET ?code=<CODE>`, header `X-Guest-Token: <token>`                                      | The page: `guest_event`. For a live link, the event, the counts and, with a matching token, the guest, who's coming and the bring list, plus `limits` (`name_max_length`, `plus_ones_max` from `app_config`) for the form. `{"status": "unknown"}` or `{"status": "ended"}` otherwise. The token is optional |
 | `POST {"action": "answer", "code", "token", "name", "answer", "plus_ones", "turnstile"}` | Checks the Turnstile token, then `guest_answer`. `{"status": "saved", "guest_id", "token"}`: the page keeps the token. `{"status": "over"}` once the event's end has passed, and `unknown` or `ended` for a bad code. `token` is null on a first answer. `answer` is `going`, `maybe` or `no`                |
 | `POST {"action": "claim", "code", "token", "slot_id"}`                                   | `guest_claim_slot`. `{"status": "claimed"}`                                                                                                                                                                                                                                                                  |
 | `POST {"action": "unclaim", "code", "token", "slot_id"}`                                 | `guest_unclaim_slot`. `{"status": "unclaimed"}`                                                                                                                                                                                                                                                              |
-| `OPTIONS`                                                                                | The CORS preflight from `WEB_BASE`                                                                                                                                                                                                                                                                           |
+| `GET ?preview=<CODE>`                                                                    | A link preview (the site's Pages Function for `/e/*`): `guest_preview`. `{"status": "live", "title"}` for a live link to an event that isn't cancelled or over, else `{"status": "plain"}`. The name only, nothing else about the event                                                                   |
+| `POST {"action": "send_code", "code", "token", "email"}`                                 | "Keep this for the app": `guest_send_code` makes a code for the browser's guest row, which is emailed with the event's name. `{"status": "sent"}`                                                                                                                                                            |
+| `POST {"action": "check_code", "code", "token", "email", "email_code"}`                  | `guest_check_code`. `{"status": "proven"}`: the row keeps the email, for the app account with it. `{"status": "wrong_code"}` for a wrong, expired or used code, alike. No account is made                                                                                                                    |
+| `POST {"action": "account_code", "email"}`, header `Authorization: Bearer <access token>` | The app's "Answered an invite on the web?": `account_send_code` makes a code for the signed-in account, emailed to that address. `{"status": "sent"}`. The app then calls `claim_web_answers_with_code` itself                                                                                               |
+| `OPTIONS`                                                                                | The CORS preflight from `WEB_BASE`. A page may send `Content-Type` and `X-Guest-Token`                                                                                                                                                                                                                       |
+
+Until the guest page sends the token in the header (Sprint 18, Part C), the GET still reads `?token=` when there is no
+header. A POST reads its body's `token`, else the header.
 
 A code is read as the database reads it: any case, spaces and hyphens ignored. A code that can't be one (8 characters
 from the invite code's alphabet) answers `unknown` without asking the database, and so costs no miss.
@@ -52,15 +64,24 @@ Every refusal is JSON, `{"error": "<code>"}`:
 | `too_many_answers`      | 429    | RD053: too many answers from the address                                                                                                                                                            |
 | `server_error`          | 500    | Anything else. Logged as the SQL function and its status only                                                                                                                                       |
 | `turnstile_unavailable` | 502    | Cloudflare couldn't be asked                                                                                                                                                                        |
-| `not_configured`        | 503    | No database settings, or, on an answer, no `TURNSTILE_SECRET_KEY`. An answer is never let through unchecked                                                                                         |
+| `not_configured`        | 503    | No database settings, or, on an answer, no `TURNSTILE_SECRET_KEY`. An answer is never let through unchecked. On a code, no mail set up (`RESEND_API_KEY` or `MAILPIT_URL`): no code is made              |
+| `not_signed_in`         | 401    | `account_code` with no access token, or one Auth turns down                                                                                                                                         |
+| `invalid_email`         | 422    | 23514 on a code action: the email can't be one                                                                                                                                                      |
+| `too_many_codes`        | 429    | RD047: 3 codes an hour to one email, or 10 asked for from one address (`email_codes_*` in `app_config`)                                                                                             |
+| `email_unavailable`     | 502    | Resend (or Mailpit) didn't take the email. The code was made; asking again replaces it                                                                                                              |
 
-It never logs a code, a token, a name or an address.
+It never logs a code, a token, a name, an email or an address.
 
 ## Environment
 
 - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`: set by the Edge runtime. Never put either in the repo.
 - `TURNSTILE_SECRET_KEY`: a function secret, the secret of the Turnstile widget whose site key is in `web/e/index.html`.
   It can be the same widget as sign-in's, whose list has `roundsapp.net`, or a widget of its own.
+- `RESEND_API_KEY` (Sprint 18): a function secret, the Resend key for `mail.roundsapp.net`, the same sender as sign-in.
+  Unset, `MAILPIT_URL` is tried, and with neither every code is refused.
+- `EMAIL_FROM`: the sender; `Rounds <no-reply@mail.roundsapp.net>` when unset.
+- `MAILPIT_URL`: the local stack's Mailpit (`http://supabase_inbucket_Rounds:8025` from the functions' container), for
+  trying codes locally. Never set on staging or live.
 - `WEB_BASE`: the site's address, `https://roundsapp.net`, the same setting the app reads. Only pages from it may call
   the function from a browser. Several may be given, separated by commas.
 
@@ -70,6 +91,7 @@ Agents are not allowed to deploy functions or set secrets.
 
 ```sh
 supabase secrets set TURNSTILE_SECRET_KEY=<the widget's secret> WEB_BASE=https://roundsapp.net
+supabase secrets set RESEND_API_KEY=<a Resend key that may send from mail.roundsapp.net>
 supabase functions deploy guest --no-verify-jwt
 ```
 
@@ -90,12 +112,16 @@ cd supabase/functions/guest && deno test
 ```
 
 `*_test.ts` cover the address, the origins, Turnstile's siteverify call, the PostgREST calls and their errors, the
-shapes checked before the database, and every route and refusal in the handler. Turnstile, the database and fetch are
+shapes checked before the database, Auth's user lookup, Resend's and Mailpit's calls, the code emails, and every route and
+refusal in the handler (`handler_test.ts`, and Sprint 18's in `codes_test.ts`). Turnstile, the database and fetch are
 fakes (`test_support.ts`); nothing calls out.
 
 ## Files
 
-- `handler.ts` turns a request into a response; `outcomes.ts` names the refusals.
+- `handler.ts` turns a request into a response; `codes.ts` the three code actions; `reply.ts` their shape;
+  `outcomes.ts` names the refusals.
+- `mailer.ts` sends an email through Resend or Mailpit; `email_words.ts` writes the two code emails.
+- `account.ts` finds a signed-in caller from their access token (also used by `../host/`).
 - `shapes.ts` checks codes, tokens, slot ids and answers before the database is asked.
 - `guest_store.ts` is the `GuestStore` interface and its PostgREST calls.
 - `turnstile.ts` is the `Turnstile` interface and Cloudflare's siteverify.

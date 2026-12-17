@@ -2,8 +2,10 @@
 // a script, a Turnstile that says yes or no, and a fetch that records each
 // call. Not imported by the function.
 
-import type { AnswerResult, GuestPage, GuestStore, Limits } from "./guest_store.ts";
+import type { AccountLookup } from "./account.ts";
+import type { AnswerResult, CheckedCode, GuestPage, GuestStore, Limits, Preview, SentCode } from "./guest_store.ts";
 import type { HandlerDeps } from "./handler.ts";
+import type { Email, Mailer } from "./mailer.ts";
 import type { Turnstile } from "./turnstile.ts";
 
 export const SITE = "https://roundsapp.net";
@@ -12,6 +14,9 @@ export const TOKEN = "0123456789abcdef".repeat(4);
 export const NEW_TOKEN = "fedcba9876543210".repeat(4);
 export const SLOT = "6f1c1a52-2f7e-4d5b-9a51-0c4f1e9b2d11";
 export const LIMITS: Limits = { name_max_length: 40, plus_ones_max: 5 };
+export const EMAIL = "alex@example.test";
+export const EMAIL_CODE = "042917";
+export const ACCOUNT = "0b6a3c1e-7d2f-4e8a-9c3b-5f1d2e4a6b7c";
 
 export const LIVE: GuestPage = {
   status: "live",
@@ -28,6 +33,9 @@ export class FakeStore implements GuestStore {
   calls: StoreCall[] = [];
   page: GuestPage = LIVE;
   saved: AnswerResult = { status: "saved", guest_id: "g-1", token: NEW_TOKEN };
+  previewed: Preview = { status: "live", title: "Maya’s housewarming" };
+  sent: SentCode = { status: "sent", email_code: EMAIL_CODE, event_title: "Maya’s housewarming" };
+  checked: CheckedCode = { status: "proven" };
   /** Thrown by every call when set. */
   failure: Error | null = null;
 
@@ -60,6 +68,48 @@ export class FakeStore implements GuestStore {
     this.record("limits", []);
     return Promise.resolve(LIMITS);
   }
+
+  preview(...args: [string]): Promise<Preview> {
+    this.record("preview", args);
+    return Promise.resolve(this.previewed);
+  }
+
+  sendCode(...args: [string, string, string, string]): Promise<SentCode> {
+    this.record("sendCode", args);
+    return Promise.resolve(this.sent);
+  }
+
+  checkCode(...args: [string, string, string, string, string]): Promise<CheckedCode> {
+    this.record("checkCode", args);
+    return Promise.resolve(this.checked);
+  }
+
+  accountCode(...args: [string, string, string]): Promise<SentCode> {
+    this.record("accountCode", args);
+    return Promise.resolve({ status: "sent", email_code: EMAIL_CODE });
+  }
+}
+
+/** A mailer that keeps what it was given, or fails. */
+export class FakeMailer implements Mailer {
+  sent: Email[] = [];
+  constructor(private readonly works = true) {}
+
+  send(email: Email): Promise<void> {
+    if (!this.works) return Promise.reject(new Error("resend answered 500"));
+    this.sent.push(email);
+    return Promise.resolve();
+  }
+}
+
+/** Accounts: "Bearer good" is ACCOUNT, anything else nobody. */
+export class FakeAccounts implements AccountLookup {
+  asked: Array<string | null> = [];
+
+  idFor(authorization: string | null): Promise<string | null> {
+    this.asked.push(authorization);
+    return Promise.resolve(authorization === "Bearer good" ? ACCOUNT : null);
+  }
 }
 
 export class FakeTurnstile implements Turnstile {
@@ -73,12 +123,28 @@ export class FakeTurnstile implements Turnstile {
   }
 }
 
-export function world(options: { store?: FakeStore | null; turnstile?: FakeTurnstile | null } = {}) {
+export function world(
+  options: {
+    store?: FakeStore | null;
+    turnstile?: FakeTurnstile | null;
+    mailer?: FakeMailer | null;
+    accounts?: FakeAccounts | null;
+  } = {},
+) {
   const store = options.store === undefined ? new FakeStore() : options.store;
   const turnstile = options.turnstile === undefined ? new FakeTurnstile() : options.turnstile;
+  const mailer = options.mailer === undefined ? new FakeMailer() : options.mailer;
+  const accounts = options.accounts === undefined ? new FakeAccounts() : options.accounts;
   const logs: string[] = [];
-  const deps: HandlerDeps = { store, turnstile, origins: new Set([SITE]), log: (line) => logs.push(line) };
-  return { store, turnstile, logs, deps };
+  const deps: HandlerDeps = {
+    store,
+    turnstile,
+    origins: new Set([SITE]),
+    mailer,
+    accounts,
+    log: (line) => logs.push(line),
+  };
+  return { store, turnstile, mailer, accounts, logs, deps };
 }
 
 export function get(query: string, headers: Record<string, string> = { Origin: SITE }): Request {

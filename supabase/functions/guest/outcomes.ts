@@ -19,6 +19,10 @@ export type ErrorCode =
   | "already_claimed"
   | "not_your_slot"
   | "invalid_answer"
+  | "not_signed_in"
+  | "invalid_email"
+  | "too_many_codes"
+  | "email_unavailable"
   | "server_error";
 
 export const STATUS: Record<ErrorCode, number> = {
@@ -38,10 +42,14 @@ export const STATUS: Record<ErrorCode, number> = {
   already_claimed: 409,
   not_your_slot: 409,
   invalid_answer: 422,
+  not_signed_in: 401,
+  invalid_email: 422,
+  too_many_codes: 429,
+  email_unavailable: 502,
   server_error: 500,
 };
 
-/** The SQLSTATEs the four guest functions raise, by the page's code. */
+/** The SQLSTATEs the guest functions raise, by the page's code. */
 const BY_SQLSTATE: Record<string, ErrorCode> = {
   RD052: "too_many_tries",
   RD053: "too_many_answers",
@@ -57,7 +65,15 @@ const BY_SQLSTATE: Record<string, ErrorCode> = {
   // A name that breaks a display-name rule or is too long, or plus-ones
   // over the limit.
   "23514": "invalid_answer",
+  // Sprint 18's code actions: no such account, and too many codes sent.
+  RD001: "not_signed_in",
+  RD047: "too_many_codes",
 };
+
+/** On the code actions a 23514 is the email, never a name. */
+export function codeErrorFor(sqlstate: string | null): ErrorCode {
+  return sqlstate === "23514" ? "invalid_email" : errorFor(sqlstate);
+}
 
 export function errorFor(sqlstate: string | null): ErrorCode {
   return (sqlstate && BY_SQLSTATE[sqlstate]) || "server_error";

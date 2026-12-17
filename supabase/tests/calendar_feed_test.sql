@@ -21,7 +21,7 @@
 -- phone's calendar, and replacing the link stops the old one."
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(38);
+select plan(39);
 
 insert into public.profiles (id, display_name, birth_month, birth_day, birth_year) values
   ('00000000-0000-4000-8000-000000000001', 'Sam', 3, 14, 1994),
@@ -238,6 +238,13 @@ select is(pg_temp.feed(current_setting('test.jordan_token')) -> 'birthdays',
   'birthdays: his active crewmates by date, not himself, not Morgan who left, not Book Club; never a birth year');
 select is(pg_temp.feed(current_setting('test.sam_token')) -> 'birthdays', '[]'::jsonb,
   'Sam''s switch is his own: still off');
+
+-- Sprint 18: a profile may have no birthday yet. Alex's is taken away for one check.
+update public.profiles set birth_month = null, birth_day = null where id = '00000000-0000-4000-8000-000000000003';
+select is(pg_temp.feed(current_setting('test.jordan_token')) -> 'birthdays',
+  '[{"person_id": "00000000-0000-4000-8000-000000000001", "display_name": "Sam", "birth_month": 3, "birth_day": 14}]'::jsonb,
+  'a crewmate with no birthday yet is left out of the birthdays');
+update public.profiles set birth_month = 11, birth_day = 30 where id = '00000000-0000-4000-8000-000000000003';
 
 set local role authenticated;
 set local request.jwt.claims to
