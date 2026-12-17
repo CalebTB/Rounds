@@ -1,0 +1,52 @@
+/* roundsapp.net: fields, switches and messages for the pages that make and show events
+   (Sprint 18 Part B). These came out of the Rounds Website preview's base.css when the
+   home page went live without the create flow (Sprint 17.6), and come back here unchanged.
+   Every value is a token from tokens.css, or one base.css names. */
+:root { --date-tile-xl: calc(var(--date-tile) * 1.5); }
+
+fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+input, textarea { font: inherit; color: inherit; }
+.error { color: var(--danger); }
+.gap-2 { gap: var(--space-2); } .gap-3 { gap: var(--space-3); } .gap-4 { gap: var(--space-4); } .gap-6 { gap: var(--space-6); }
+
+/* Buttons the home page doesn't use */
+.btn-block { display: flex; width: 100%; }
+.btn-danger, .btn-danger:hover { background: var(--danger); color: var(--on-danger); }
+.btn[disabled] { opacity: var(--dim); cursor: default; }
+.linklike { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0; border: 0; background: transparent; color: var(--text-muted); font: var(--text-callout); text-decoration: underline; }
+.linklike.danger { color: var(--danger); }
+.linklike[disabled] { text-decoration: none; cursor: default; }
+.divider { height: 1px; background: var(--border); }
+
+.date-tile-xl { width: var(--date-tile-xl); min-height: calc(var(--date-tile-xl) + var(--space-1)); border-radius: var(--radius-lg); }
+.date-tile-xl > span { font: var(--text-caption-strong); }
+.date-tile-xl > b { font: var(--text-title-1); }
+.av-coral { background: var(--coral); color: var(--on-coral); }
+.av-lavender { background: var(--lavender); color: var(--text); }
+
+/* Text field: the label lives inside the field */
+.field { display: flex; flex-direction: column; justify-content: center; min-height: var(--field-min); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--surface); box-shadow: inset 0 0 0 2px var(--fill); cursor: text; min-width: 0; }
+.field:focus-within { box-shadow: inset 0 0 0 2px var(--text); }
+.field.is-bad { box-shadow: inset 0 0 0 2px var(--danger); }
+.field > span { font: var(--text-label); color: var(--text-subtle); }
+.field input, .field textarea { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: var(--text-body-strong); }
+.field textarea { resize: none; }
+.field ::placeholder { color: var(--text-subtle); font-weight: 400; opacity: 1; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--space-2); }
+
+/* Switch: takes effect the moment it is flipped */
+.switch { position: relative; flex-shrink: 0; width: var(--switch-width); height: var(--switch-height); padding: 0; border: 0; border-radius: var(--radius-pill); background: var(--fill); transition: background var(--duration-fast) var(--ease-settle); }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - var(--space-1)); height: calc(var(--switch-height) - var(--space-1)); border-radius: var(--radius-pill); background: var(--on-plum); box-shadow: var(--shadow-control); transition: transform var(--duration-fast) var(--ease-pop); }
+.switch[aria-checked="true"] { background: var(--plum); }
+.switch[aria-checked="true"]::after { transform: translateX(calc(var(--switch-width) - var(--switch-height))); }
+
+/* Segmented control: two to four options, exactly one picked */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-sm); background: var(--bg); box-shadow: inset 0 0 0 1px var(--outline); }
+.seg > span { display: flex; align-items: center; justify-content: center; min-height: var(--button-md); padding: 0 var(--space-2); border-radius: var(--radius-xs); font: var(--text-callout-strong); text-align: center; }
+.seg > span.is-on { background: var(--plum); color: var(--on-plum); }
+
+/* Toast: floats above the content, confirms what just happened, then leaves by itself */
+.toast { position: fixed; left: 50%; bottom: var(--space-6); z-index: 20; display: flex; align-items: center; min-height: var(--toast-min); max-width: min(100% - var(--space-8), var(--content-max)); padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); background: var(--plum); color: var(--on-plum); font: var(--text-callout); box-shadow: var(--shadow-float); transform: translateX(-50%); animation: toast-in var(--duration-base) var(--ease-settle) both; }
+@keyframes toast-in { from { transform: translate(-50%, var(--space-6)); opacity: 0; } }
+.toast.is-leaving { animation: toast-out var(--duration-fast) ease-in forwards; }
+@keyframes toast-out { to { transform: translate(-50%, var(--space-6)); opacity: 0; } }

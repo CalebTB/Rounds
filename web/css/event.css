@@ -1,0 +1,125 @@
+/* roundsapp.net: making an event, the host's page and Your events (Sprint 18 Part B), from the
+   Rounds Website preview's event.css, with the sign-in step and the loading state added.
+   Layout idea: the event reads on the left in a wide column; the thing you act on stays in view on the right. */
+
+.view-page { padding-block: var(--space-6) 0; }
+.view-page[hidden] { display: none; }
+.page-head { display: flex; flex-direction: column; gap: var(--space-2); max-width: var(--measure); padding-bottom: var(--space-8); }
+.back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap-min); font: var(--text-callout-strong); text-decoration: none; }
+
+.notes { display: flex; flex-direction: column; gap: var(--space-2); max-width: var(--measure); padding-bottom: var(--space-6); }
+
+/* Two columns: content, and the card that stays in view */
+.event-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--side-col)); align-items: start; gap: var(--space-12); }
+.event-main { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.event-side { position: sticky; top: calc(var(--top-bar) + var(--space-8)); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+
+/* Create event */
+.create-form { display: flex; flex-direction: column; gap: var(--space-6); max-width: var(--content-max); }
+.form-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.form-group > .overline { padding-inline: var(--space-4); }
+.form-group > .footnote { padding-inline: var(--space-4); }
+.bring-box { display: flex; flex-direction: column; gap: var(--space-2); padding: 0 var(--space-4) var(--space-4); }
+.add-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: var(--space-2); }
+.add-line .field { background: var(--bg); }
+.add-line .btn { border-radius: var(--radius-md); }
+.slot-list { display: flex; flex-direction: column; }
+.slot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap-min); overflow-wrap: anywhere; }
+.slot + .slot { box-shadow: inset 0 1px 0 var(--border); }
+.form-foot { display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* The invite as guests see it */
+.invite-card { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-xl); box-shadow: inset 0 0 0 1px var(--outline), var(--shadow-float); }
+.invite-top { display: flex; align-items: center; gap: var(--space-3); }
+.invite-title { overflow-wrap: anywhere; }
+.invite-title.is-empty { color: var(--text-subtle); }
+.invite-facts { display: flex; flex-direction: column; gap: var(--space-3); }
+.invite-fact { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; overflow-wrap: anywhere; }
+.invite-fact .icon { color: var(--text-muted); margin-top: 1px; }
+
+/* Event header, shared by the host's page and the invite */
+.event-hero { display: flex; flex-direction: column; gap: var(--space-4); }
+.event-hero-top { display: flex; align-items: center; gap: var(--space-4); }
+.event-title { font: var(--text-title-1); font-size: clamp(2.125rem, 4.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.event-note { max-width: var(--measure); font: var(--text-headline); font-weight: 400; color: var(--text-muted); overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fact { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-5); min-width: 0; overflow-wrap: anywhere; }
+.fact + .fact { box-shadow: inset 1px 0 0 var(--border); }
+.fact .icon { color: var(--text-muted); margin-top: 1px; }
+
+/* Sections under the header */
+.block { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); min-width: 0; }
+.block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.block .rows .row { padding-inline: 0; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--space-3) var(--space-4); }
+.person { display: flex; align-items: center; gap: var(--space-3); min-width: 0; overflow-wrap: anywhere; }
+.group-label { padding-top: var(--space-2); }
+.locked { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-5); }
+
+/* The card you act on: your answer, or the invite link */
+.answer { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-xl); box-shadow: inset 0 0 0 1px var(--outline), var(--shadow-float); }
+.answer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.stepper-controls { display: flex; align-items: center; gap: var(--space-3); }
+.stepper-controls .icon-btn { background: var(--raised); box-shadow: inset 0 0 0 1px var(--fill); }
+.stepper-value { min-width: 2ch; text-align: center; font: var(--text-body-strong); font-variant-numeric: tabular-nums; }
+.link-line { display: flex; align-items: center; min-height: var(--button-md); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--bg); box-shadow: inset 0 0 0 1px var(--outline); }
+.link-text { font: var(--text-callout-strong); overflow-wrap: anywhere; user-select: all; }
+.confirm { display: flex; flex-direction: column; gap: var(--space-3); }
+.confirm-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+
+/* Empty and not-found states */
+.empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); max-width: var(--content-max); padding: var(--space-8) 0; }
+.empty-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Your events */
+.event-list { max-width: var(--content-max); }
+.event-list .row { text-decoration: none; }
+.event-list .row .icon { color: var(--text-subtle); }
+
+/* Signing in: the step that takes the button's place, and on Your events the whole page */
+.signin { max-width: var(--content-max); }
+.signin-page { max-width: var(--content-max); padding-block: var(--space-6); }
+.signin-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); }
+.or-line { text-align: center; }
+.btn-apple, .btn-apple:hover { background: var(--text); color: var(--bg); }
+.turnstile:empty { display: none; }
+.signed-in-as { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); max-width: var(--content-max); padding-top: var(--space-6); }
+
+/* Loading: the page's shape, shown only when it takes a moment */
+.loading { display: flex; flex-direction: column; gap: var(--space-4); max-width: var(--content-max); padding: var(--space-8) 0; }
+.loading-bar { display: block; height: var(--space-4); width: 70%; border-radius: var(--radius-pill); background: var(--fill); }
+.loading-bar-lg { height: var(--space-8); width: 45%; }
+
+@media (max-width: 900px) {
+  .event-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .event-side { position: static; }
+  .answer, .invite-card { padding: var(--space-5); }
+}
+@media (max-width: 560px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .fact + .fact { box-shadow: inset 0 1px 0 var(--border); }
+}
+
+/* Motion: what answers a tap here. Reduce Motion stops it all (base.css). */
+@keyframes shake {
+  20% { transform: translateX(calc(var(--space-2) * -1)); }
+  40% { transform: translateX(var(--space-2)); }
+  60% { transform: translateX(calc(var(--space-1) * -1)); }
+  80% { transform: translateX(var(--space-1)); }
+}
+.view-page { animation: settle-in var(--duration-base) var(--ease-settle); }
+.field.is-bad { animation: shake var(--duration-base) var(--ease-settle); }
+.bring-box:not([hidden]) { animation: settle-in var(--duration-base) var(--ease-settle); }
+.slot.is-new { animation: settle-in var(--duration-base) var(--ease-settle); }
+.cascade-in .person { animation: settle-in var(--duration-base) var(--ease-settle) backwards; animation-delay: calc(var(--duration-stagger) * var(--i, 0)); }
+.cascade-in .person .avatar { animation: pop-in var(--duration-base) var(--ease-pop) backwards; animation-delay: calc(var(--duration-stagger) * var(--i, 0)); }
+.loading { animation: settle-in var(--duration-base) var(--ease-settle) backwards; }
+
+/* A burst of dots and lenses in the brand colours, once, when the link is made. */
+.confetti { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; pointer-events: none; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .event-list .row .icon { transition: transform var(--duration-fast) var(--ease-settle); }
+  .event-list .row:hover .icon { transform: translateX(var(--space-1)); }
+}
