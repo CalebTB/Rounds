@@ -5,12 +5,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import 'memory/tour_offer_rule.dart';
 import 'run/tour_player.dart';
 import 'run/tour_route.dart';
 import 'run/tour_stage.dart';
 import 'tour_anchor.dart';
 import 'tour_stop.dart';
-import 'tour_stops.dart';
 
 /// What started the tour.
 enum TourStart {
@@ -25,9 +25,9 @@ enum TourStart {
 /// first (tour-1, Builds 10). Read through `tourRunnerProvider`, so the
 /// offer's and Settings' tests can put a fake in its place.
 class TourRunner {
-  const TourRunner({this.stops = tourStops, this.stageOf = ShellTourStage.of});
+  const TourRunner({required this.stops, this.stageOf = ShellTourStage.of});
 
-  /// Every stop, in order: `tourStops`, or a test's own.
+  /// Every stop, in order: `tourStopsProvider`'s, or a test's own.
   final List<TourStop> stops;
 
   /// The tabs the tour walks, read from the context it starts from.
@@ -43,7 +43,7 @@ class TourRunner {
   /// kind of phone; with none, nothing shows.
   Future<void> start(BuildContext context, {required TourStart from}) async {
     final container = ProviderScope.containerOf(context, listen: false);
-    final shown = _stopsThatShow(stops, container.read, defaultTargetPlatform);
+    final shown = stopsThatShow(stops, container.read);
     assert(() {
       final over = overLimits(shown, AppLocalizations.of(context));
       if (over.isNotEmpty) {
@@ -82,19 +82,6 @@ class TourRunner {
     ends.dispose();
   }
 }
-
-/// The stops of [stops] that show now, in order: those whose `showsWhen`
-/// is true, read with [read], and whose `onlyOn` is null or [platform].
-List<TourStop> _stopsThatShow(
-  List<TourStop> stops,
-  TourRead read,
-  TargetPlatform platform,
-) => [
-  for (final stop in stops)
-    if ((stop.onlyOn == null || stop.onlyOn == platform) &&
-        stop.showsWhen(read))
-      stop,
-];
 
 /// Android's back gesture, passed from the route to the tour.
 class _Ends extends ChangeNotifier {

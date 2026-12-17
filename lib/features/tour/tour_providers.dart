@@ -17,7 +17,9 @@ final tourOfferOnProvider = Provider<bool>((ref) => false);
 final tourMemoryProvider = Provider<TourMemory>((ref) => MemoryTourMemory());
 
 /// What plays the tour. A test puts a fake in its place.
-final tourRunnerProvider = Provider<TourRunner>((ref) => const TourRunner());
+final tourRunnerProvider = Provider<TourRunner>(
+  (ref) => TourRunner(stops: ref.watch(tourStopsProvider)),
+);
 
 /// What opens the offer. A test puts a fake in its place.
 final tourOfferOpenerProvider = Provider<TourOfferOpener>(
