@@ -39,6 +39,8 @@ import 'features/whats_new/seen/whats_new_seen.dart';
 import 'features/whats_new/whats_new_providers.dart';
 import 'features/invite/prefs_seen_invite_store.dart';
 import 'features/invite/seen_invite.dart';
+import 'features/tour/memory/prefs_tour_memory.dart';
+import 'features/tour/tour_providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -94,6 +96,10 @@ Future<void> main() async {
         // What's new shows once Home has arrived, when due.
         whatsNewOnProvider.overrideWithValue(true),
         whatsNewSeenProvider.overrideWithValue(whatsNew),
+        // The tour's offer shows once Home has arrived, when owed; where
+        // it stands for each person lives in the phone's preferences.
+        tourOfferOnProvider.overrideWithValue(true),
+        tourMemoryProvider.overrideWithValue(const PrefsTourMemory()),
         // A real start plays Motion 25 when someone is signed in.
         startUpMotionProvider.overrideWithValue(true),
         themeChoiceAtStartProvider.overrideWithValue(themeChoice),

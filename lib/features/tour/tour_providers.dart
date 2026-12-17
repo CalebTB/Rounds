@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'tour_memory.dart';
 import 'tour_offer.dart';
 import 'tour_runner.dart';
+import 'tour_stop.dart';
+import 'tour_stops.dart';
 
 /// Whether the tour's offer may show after Home arrives: told by
 /// `main.dart`. False until told, so an app started without it, as every
@@ -21,3 +23,7 @@ final tourRunnerProvider = Provider<TourRunner>((ref) => const TourRunner());
 final tourOfferOpenerProvider = Provider<TourOfferOpener>(
   (ref) => const TourOfferOpener(),
 );
+
+/// Every stop of the tour, in order (`tourStops`). A test puts stops of
+/// its own in its place.
+final tourStopsProvider = Provider<List<TourStop>>((ref) => tourStops);

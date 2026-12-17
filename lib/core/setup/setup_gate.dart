@@ -11,6 +11,8 @@ import '../../features/one_offs/one_offs_providers.dart';
 import '../../features/one_offs/one_off.dart';
 import '../../features/profile/profile_providers.dart';
 import '../../features/profile/profile_repository.dart';
+import '../../features/tour/memory/tour_due.dart';
+import '../../features/tour/tour_providers.dart';
 import '../auth/auth_providers.dart';
 import '../connectivity/connectivity_providers.dart';
 import '../state/no_retry.dart';
@@ -151,9 +153,21 @@ class SetupGate extends AsyncNotifier<SetupStatus?> {
 
   /// A group was started or joined: it is selected, the tabs are next, and
   /// the first Home plays Motion 23.
+  ///
+  /// A first group on this phone owes the tour's offer (tour-1, Builds 1).
   void groupEntered(String groupId) {
+    final before = state.value;
     _update((status) => status.withGroup(groupId));
     ref.read(firstArrivalProvider).arm();
+    final person = ref.read(currentPersonProvider);
+    if (person == null) return;
+    unawaited(
+      owesTourOnFirstGroup(
+        ref.read(tourMemoryProvider),
+        personId: person.id,
+        before: before,
+      ).catchError((Object _) {}),
+    );
   }
 
   /// [groupId] selected, from the group selector or a push about it: every

@@ -5,10 +5,12 @@ import '../launch/brought_back.dart';
 import '../navigation/app_router.dart';
 import '../navigation/app_routes.dart';
 import '../navigation/route_gate.dart';
+import 'after_home_show.dart';
 
 /// Whether this open is still a plain start on a group's Home, for the
 /// after-Home gate, watched from the moment Home is built on a cold start
-/// until its first read is in.
+/// until its first read is in, or on its first arrival after setup until
+/// the toast has gone (tour-1, Builds 3).
 ///
 /// Plain means the person is past every setup place and Allow
 /// notifications (`RouteGate.tabsOpen`), no push tap or link has brought
@@ -18,16 +20,29 @@ import '../navigation/route_gate.dart';
 /// is enough: coming back to it later in the same open shows nothing. So
 /// do No connection and Update required, and a start inside a one-off's
 /// tabs never lands on Home at all (Decided 6).
+///
+/// Through the after-setup door only a push or a link since the watch
+/// began counts: an invite link that brought the app up to join the
+/// group is how that Home was reached, and still owes the offer.
 class PlainStartWatch {
   PlainStartWatch(this._ref)
-    : _routes = _ref.read(routerProvider).routerDelegate {
+    : _routes = _ref.read(routerProvider).routerDelegate,
+      _broughtBack = _ref.read(broughtBackProvider) {
     _routes.addListener(_check);
+    _broughtBack.addListener(_brought);
     _check();
   }
 
   final Ref _ref;
   final GoRouterDelegate _routes;
+  final BroughtBack _broughtBack;
   bool _left = false;
+
+  /// Whether a push or a link brought the app to the front since the
+  /// watch began.
+  bool _broughtSince = false;
+
+  void _brought() => _broughtSince = true;
 
   bool get _tabsOpen => _ref.read(routeGateProvider).tabsOpen;
 
@@ -43,17 +58,19 @@ class PlainStartWatch {
     _routes.removeListener(_check);
   }
 
-  /// Whether the open is plain now.
-  bool get plain {
+  /// Whether the open is plain now, through [door].
+  bool plain(AfterHomeDoor door) {
     _check();
-    return !_left &&
-        _tabsOpen &&
-        _onHome &&
-        !_ref.read(broughtBackProvider).since(_anyTime);
+    final brought = switch (door) {
+      AfterHomeDoor.coldStart => _broughtBack.since(_anyTime),
+      AfterHomeDoor.afterSetup => _broughtSince,
+    };
+    return !_left && _tabsOpen && _onHome && !brought;
   }
 
   void dispose() {
     if (!_left) _routes.removeListener(_check);
+    _broughtBack.removeListener(_brought);
   }
 }
 
