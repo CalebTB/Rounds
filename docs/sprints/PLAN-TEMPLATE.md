@@ -47,6 +47,8 @@ Numbered, so a part can name the lines it takes.
 
 **Motions:** by number and name.
 
+**Tour:** the stops of the onboarding tour this sprint adds, moves or removes, by the pick's rules in `docs/tour-pick.md`, each with its anchor and the part that changes it; or "no change". A sprint that moves, renames or removes a control a stop points at says so here, and the part that changes the control moves its `TourAnchor` with it.
+
 **Not yet:** what stays out, even when a board shows it.
 
 **Done when**

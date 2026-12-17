@@ -386,6 +386,148 @@ def board_shots(tmp):
     expect("and the built boards pass again", run(tmp, "check_board_shots.py")[0], 0)
 
 
+# The tour's own files, copied from the real lib/ (tour-1), and a scratch
+# list, strings and wrappers of the check's own over them.
+TOUR_REAL = ["lib/features/tour/tour_stop.dart", "lib/features/tour/tour_anchor.dart",
+             "lib/core/navigation/app_tabs.dart"]
+TOUR_ARB = {
+    "@@locale": "en",
+    "stopBellTitle": "Notifications",
+    "stopBellLine": "New invites, replies and reminders land here.",
+    "stopEventsTitle": "Events",
+    "stopEventsLine": "Every plan in the group.",
+}
+TOUR_STOP = """  TourStop(
+    id: '{id}',
+    feature: 'Demo',
+    tab: AppRoutes.{tab},
+    anchor: TourAnchorId.{anchor},
+    title: {title},
+    line: (s) => s.{line},
+    showsWhen: (_) => true,
+    since: '{since}',
+  ),
+"""
+TOUR_WRAP = """import 'package:flutter/widgets.dart';
+
+import '../tour/tour_anchor.dart';
+
+class {name} extends StatelessWidget {{
+  const {name}({{super.key}});
+
+  @override
+  Widget build(BuildContext context) =>
+      const TourAnchor(id: TourAnchorId.{anchor}, child: SizedBox.shrink());
+}}
+"""
+# The tab bar's way: one map entry per tab, and one TourAnchor that reads it.
+TOUR_TAB_MAP = """import 'package:flutter/widgets.dart';
+
+import '../../core/navigation/app_routes.dart';
+import '../tour/tour_anchor.dart';
+
+const tabAnchors = {AppRoutes.events: TourAnchorId.tabEvents};
+
+Widget item(String path, Widget child) =>
+    TourAnchor(id: tabAnchors[path]!, child: child);
+"""
+
+
+def tour_stop(id, tab, anchor, line, title=None, since="1.6.0"):
+    title = title or f"(s) => s.{line.replace('Line', 'Title')}"
+    return TOUR_STOP.format(id=id, tab=tab, anchor=anchor, title=title, line=line, since=since)
+
+
+GOOD_STOPS = [("bell", "home", "bell", "stopBellLine"), ("events", "events", "tabEvents", "stopEventsLine")]
+
+
+def tour_check(tmp):
+    """scripts/check_tour.py: the tour's stops point at real things (tour-1, Done when 16)."""
+    if not all((HERE / path).exists() for path in TOUR_REAL):
+        print("  skip  lib/ has no tour to check")
+        return
+    expect("a repo with no tour list passes", run(tmp, "check_tour.py")[0], 0)
+    for path in TOUR_REAL:
+        (tmp / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(HERE / path, tmp / path)
+    stops = tmp / "lib/features/tour/tour_stops.dart"
+    arb = tmp / "lib/l10n/app_en.arb"
+    arb.parent.mkdir(parents=True, exist_ok=True)
+    demo = tmp / "lib/features/tour_demo"
+    demo.mkdir(parents=True)
+    bell = demo / "bell.dart"
+
+    def write_stops(entries):
+        head = "import '../../core/navigation/app_routes.dart';\nimport 'tour_anchor.dart';\nimport 'tour_stop.dart';\n\n"
+        stops.write_text(head + "const List<TourStop> tourStops = [\n" + "".join(entries) + "];\n")
+
+    def write_arb(strings):
+        arb.write_text(json.dumps(strings, indent=2) + "\n")
+
+    def fails(label, fragment):
+        code, out = run(tmp, "check_tour.py")
+        ok = code == 1 and fragment in out
+        expect(label + ("" if ok else "\n" + out), ok, True)
+
+    def good():
+        write_stops([tour_stop(*s) for s in GOOD_STOPS])
+        write_arb(TOUR_ARB)
+        bell.write_text(TOUR_WRAP.format(name="Bell", anchor="bell"))
+        (demo / "tab_bar.dart").write_text(TOUR_TAB_MAP)
+
+    write_stops([])
+    write_arb(TOUR_ARB)
+    expect("an empty list passes", run(tmp, "check_tour.py")[0], 0)
+    good()
+    code, out = run(tmp, "check_tour.py")
+    expect("a good list, wrapped straight and through a map, passes" + ("" if code == 0 else "\n" + out), code, 0)
+
+    bell.unlink()
+    fails("a stop whose anchor isn't wrapped is rejected", "wrapped 0 times")
+    good()
+    (demo / "bell_again.dart").write_text(TOUR_WRAP.format(name="BellAgain", anchor="bell"))
+    fails("a stop whose anchor is wrapped twice is rejected", "wrapped 2 times")
+    code, out = run(tmp, "check_all.py")
+    expect("the CI entry point rejects it too", code == 1 and "tour problem" in out, True)
+    (demo / "bell_again.dart").unlink()
+    (demo / "chat.dart").write_text(TOUR_WRAP.format(name="Chat", anchor="crewChat"))
+    fails("a wrapper no stop names is rejected", "which no stop")
+    (demo / "chat.dart").unlink()
+    write_stops([tour_stop(*GOOD_STOPS[0]), tour_stop("gone", "events", "nowhere", "stopEventsLine")])
+    fails("a stop naming an anchor that isn't in TourAnchorId is rejected", "isn't in the enum")
+    write_stops([tour_stop("bell", "notify", "bell", "stopBellLine"), tour_stop(*GOOD_STOPS[1])])
+    fails("a stop on a tab that isn't in app_tabs.dart is rejected", "isn't one of appTabs' paths")
+    write_stops([tour_stop("bell", "home", "bell", "stopBellMissing", title="(s) => s.stopBellTitle"),
+                 tour_stop(*GOOD_STOPS[1])])
+    fails("a stop whose line isn't in the strings file is rejected", "isn't a key")
+    write_stops([tour_stop(*s) for s in GOOD_STOPS])
+    write_arb(dict(TOUR_ARB, stopBellTitle="N" * 31))
+    fails("a title over 30 characters is rejected", "over 30")
+    write_arb(dict(TOUR_ARB, stopBellLine="L" * 91))
+    fails("a line over 90 characters is rejected", "over 90")
+    write_arb(TOUR_ARB)
+    write_stops([tour_stop(f"s{n}", "home", "bell", "stopBellLine") for n in range(10)])
+    fails("ten stops are rejected", "more than 9")
+    write_stops([tour_stop(*GOOD_STOPS[0]), tour_stop("bell", "events", "tabEvents", "stopEventsLine")])
+    fails("two stops with one id are rejected", "two stops have this id")
+    write_stops([tour_stop(*GOOD_STOPS[0], title="(s) {\n      return s.stopBellTitle;\n    }"),
+                 tour_stop(*GOOD_STOPS[1])])
+    fails("a stop the check can't read is rejected", "can't read its title")
+    write_stops([tour_stop(*GOOD_STOPS[0], since="soon"), tour_stop(*GOOD_STOPS[1])])
+    fails("a stop with no version it arrived in is rejected", "not a version")
+    good()
+    limits = tmp / "lib/features/tour/tour_stop.dart"
+    real = limits.read_text()
+    limits.write_text(real.replace("static const stops = 9;", "static const stops = 10;"))
+    fails("raising the cap in TourLimits alone is rejected", "TourLimits.stops is 10")
+    limits.write_text(real)
+    expect("and the tour passes again", run(tmp, "check_tour.py")[0], 0)
+    shutil.rmtree(demo)
+    shutil.rmtree(tmp / "lib/features/tour")
+    shutil.rmtree(tmp / "lib/core/navigation")
+    shutil.rmtree(tmp / "lib/l10n")
+
+
 def main():
     tmp = Path(tempfile.mkdtemp(prefix="rounds-selftest-"))
     try:
@@ -522,6 +664,9 @@ def main():
 
         print("Built boards")
         board_shots(tmp)
+
+        print("Tour")
+        tour_check(tmp)
 
         print("Rename")
         (lib / "rounds_title.dart").write_text("class RoundsTitle {}\nconst roundsKey = 'rounds_key';\nconst bg = 'backgrounds';\n")
