@@ -2,8 +2,9 @@
 // on its first window, its second, and Also new; the one-card window of
 // a fixes release; the deck at the largest text size; and Settings with
 // the What's new row. The deck is opened as the Settings row opens it,
-// at once, since the gate's beat and Home's arrival play no part in how
-// it looks once it has risen. Settings is Sam's, as the board's is,
+// at once, since how the deck reaches the screen (in place under the
+// launch at a cold start, rising from Settings) plays no part in how it
+// looks once it is there. Settings is Sam's, as the board's is,
 // scrolled to its end.
 import 'dart:async';
 
