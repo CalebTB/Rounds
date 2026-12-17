@@ -17,7 +17,7 @@ The pages on roundsapp.net, served by Cloudflare Pages from `main`. A change her
 
 ## The site's look (Sprint 17.6)
 
-Every page shares one header (the wordmark, back to `/`) and one footer: Help, Privacy, Terms, Child safety, Delete your account, © Caleb Byers. `/join` and `/auth` keep their own look and take the footer. The home page is built from the Rounds Website preview (boards `SiteHome` and `SiteHomePhone`; the preview is the source). Create an event, the One-offs band and confetti come with Sprint 18.
+Every page shares one header (the wordmark, back to `/`) and one footer: Help, Privacy, Terms, Child safety, Delete your account, © Caleb Byers. `/join`, `/auth` and `/e` keep their own look and take the footer (`/e` from Sprint 18). The home page is built from the Rounds Website preview (boards `SiteHome` and `SiteHomePhone`; the preview is the source). Create an event, the One-offs band and confetti come with Sprint 18.
 
 | File | What it is |
 | --- | --- |
@@ -26,15 +26,15 @@ Every page shares one header (the wordmark, back to `/`) and one footer: Help, P
 | `css/footer.css` | The one footer, on every page, `/join` and `/auth` included |
 | `css/doc.css` | The pages that are mostly words: privacy, terms, help, delete your account, child safety, the 404 |
 | `css/home.css`, `css/motion.css` | The home page and its motion. The hero plays once a visit. With Reduce Motion, nothing moves |
-| `js/site.js` | On every page: the store links, named once (`APP_STORE_URL`, `PLAY_STORE_URL`, `PLAY_PUBLIC`), and the top bar's line on scroll. `/join` reads its store links from here |
+| `js/site.js` | On every page: the store links, named once (`APP_STORE_URL`, `PLAY_STORE_URL`, `PLAY_PUBLIC`), and the top bar's line on scroll. `/join` and `/e` read their store links from here |
 | `js/dom.js`, `js/motion.js`, `js/home.js` | The home page's scenes, scroll motion and live demos |
 
 ### Store buttons
 
 Apple's "Download on the App Store" and Google's "Get it on Google Play" badges, official and unaltered, each shown only once its link is public:
 
-- **App Store:** once Rounds is on the App Store, add Apple's badge (black, US English, SVG, from Apple's marketing tools) as `badges/app-store.svg`, and put `https://apps.apple.com/app/id<the Apple ID>` in `APP_STORE_URL` in `js/site.js`. The invite page's iPhone button turns on with it.
-- **Google Play:** once Rounds reaches production, add Google's badge (English, PNG, from Google's badge page) as `badges/google-play.png`, and set `PLAY_PUBLIC` to `true` in `js/site.js`. Google's trademark line shows in the footer with it.
+- **App Store:** once Rounds is on the App Store, add Apple's badge (black, US English, SVG, from Apple's marketing tools) as `badges/app-store.svg`, and put `https://apps.apple.com/app/id<the Apple ID>` in `APP_STORE_URL` in `js/site.js`. The invite page's and the guest page's iPhone buttons turn on with it.
+- **Google Play:** once Rounds reaches production, add Google's badge (English, PNG, from Google's badge page) as `badges/google-play.png`, and set `PLAY_PUBLIC` to `true` in `js/site.js`. Google's trademark line shows in the footer with it, and the guest page's "Get Rounds for Android" turns on (Sprint 18).
 
 A badge whose file isn't there stays hidden, link or not.
 
@@ -71,16 +71,19 @@ To try the invite page without a host, open `web/join/index.html?code=ABCDEF` in
 Built from the boards `V2GuestWebRsvp`, `V2GuestWebEvent` and their Wide twins. Before answering, a guest sees the event, how many are going and the form: a name, Going, Maybe or Can't go, and Bringing anyone while going. After answering, who's coming, the bring list (Claim, and Undo on their own thing), their answer with Change, "The chat is in the app" with Get Rounds for iPhone and, on a phone, Open in Rounds (`rounds://e/<CODE>?g=<token>`). There is no "Answer as someone else": it left the old answer with no way to change or remove it (Caleb, Dec 11). It shows no cost share yet (Sprint 21) and nothing else from the group. Dates and times are in the event's time zone, with the zone's short name when the browser is in another one.
 
 - **The server** is the `guest` Edge Function (`supabase/functions/guest/README.md`). The page never talks to the database itself.
-- **The guest token** the function hands back on the first answer is kept in localStorage under `rounds.guest.<CODE>`. The page forgets it when the token no longer names a guest (the host removed them).
+- **The guest token** the function hands back on the first answer is kept in localStorage under `rounds.guest.<CODE>`. The page forgets it when the token no longer names a guest (the host removed them). From Sprint 18 it goes in no URL the page requests: the page's GET sends it in the `X-Guest-Token` header, and every POST in its body. The one place it still rides in an address is Open in Rounds (`rounds://e/<CODE>?g=<token>`), which hands it to the app on the same phone and never reaches a server.
 - **Turnstile** checks each answer, with the widget in interaction-only mode: it shows only when Cloudflare wants a tick.
+- **Keep this for the app** (Sprint 18, no board: the page's own field, button and chip). Under the answer, a guest can type an email, get a 6-digit code (`send_code`) and type it (`check_code`). Once it checks out, the guest row keeps that email as `proven_email`, no account is made, and the page says to sign in to Rounds with that email beside the store buttons. The app then claims the answer at sign-in (Sprint 18, Part D). Another email can be proven in place of it. Only this guest's own page sees the email; the host and other guests never do. A guest who skips it loses nothing: Open in Rounds and the answer work as before.
+- **Get Rounds for Android** shows beside Get Rounds for iPhone once `PLAY_PUBLIC` is true in `js/site.js`, first on an Android phone. Until then it stays hidden, testers included.
+- **The footer** is the site's own (`css/footer.css`), as on every page.
 - **States:** loading (the page's shape, after 300ms), the form, answered, a cancelled event, an event that's over (no form, and no Change: "This one's over"), a link that has ended or doesn't work, couldn't load (with Try again, also after 10 seconds), and too many tries. A bring-list claim the server answers with guest_not_found (the host removed the answer, or the link changed) forgets the token and reloads.
 
 To try it without a host, serve `web/` (`cd web && python3 -m http.server 8000`) and open `http://localhost:8000/e/?code=<CODE>`. Over plain http the page calls the local stack's functions at port 54321 of the same host and uses Cloudflare's always-pass test site key, `1x00000000000000000000AA`, which pairs with the test secret in `supabase/functions/.env.example`. Serve the `guest` function as its README says.
 
 ### Fill in before hosting
 
-- `e/index.html`, the constants at the top of the script: `SUPABASE_URL` (filled in), `TURNSTILE_SITE_KEY` (the widget's site key, public; the widget's list needs `roundsapp.net`) and `APP_STORE_URL` (until then Get Rounds for iPhone is hidden).
-- The function's secrets, `TURNSTILE_SECRET_KEY` and `WEB_BASE`.
+- `e/index.html`, the constants at the top of the script: `SUPABASE_URL` (filled in) and `TURNSTILE_SITE_KEY` (the widget's site key, public; the widget's list needs `roundsapp.net`). The store links come from `js/site.js` (until `APP_STORE_URL` is set there, Get Rounds for iPhone is hidden).
+- The function's secrets, `TURNSTILE_SECRET_KEY` and `WEB_BASE`, and from Sprint 18 `RESEND_API_KEY`: without it every "Keep this for the app" code is refused, and the page says codes can't be sent right now.
 
 ### Android
 
