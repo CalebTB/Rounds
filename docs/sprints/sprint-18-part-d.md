@@ -123,5 +123,8 @@ On staging, with Parts A to C merged and the `guest` function deployed with its 
 
 - `python3 scripts/check_all.py`: clean.
 - `flutter analyze`: no issues.
-- Tests: CHECKS_LINE
+- Tests: the new and changed tests, then `test/core`, `test/done_when`, and the one-offs, Home, Join, Invite, groups, You,
+  profile, sign-in, member, Manage, Crew and Your groups tests with the app and phone-size tests: 2,793 passed, 10
+  skipped, none failed. The board shots: 376 passed, after `MvpYou`, `DarkYou`, `V2You` and `DarkV2You` were made again.
+  CI runs the full suite on the pull request.
 - Database tests: not run, no migration in this part.
