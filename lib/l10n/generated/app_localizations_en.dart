@@ -7386,4 +7386,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsNewPictureGroup => 'The Usuals';
+
+  @override
+  String tourOfferOverline(String appName) {
+    return 'New to $appName';
+  }
+
+  @override
+  String get tourOfferTitle => 'Take the tour';
+
+  @override
+  String get tourOfferHeading => 'A quick look around';
+
+  @override
+  String tourOfferLine(String group) {
+    return 'A few short stops show where things are in $group. Skip any time, or take it later from Settings.';
+  }
+
+  @override
+  String get tourOfferShowMe => 'Show me';
+
+  @override
+  String get tourOfferNotNow => 'Not now';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourDone => 'Done';
+
+  @override
+  String tourTipOf(int n, int count) {
+    return 'Tip $n of $count';
+  }
+
+  @override
+  String get settingsTour => 'Take the tour';
+
+  @override
+  String settingsTourDetail(String appName) {
+    return 'A quick look around $appName.';
+  }
 }

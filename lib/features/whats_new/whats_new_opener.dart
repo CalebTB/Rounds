@@ -25,17 +25,19 @@ class WhatsNewOpener {
   /// is ready to read as the launch opens, with Home arriving under the
   /// blur (Caleb, Dec 16, in place of Decided 8's beat and Motion 46's
   /// rise).
-  /// From Settings it rises as Motion 46 draws. Recording the release as
-  /// seen is the caller's.
+  /// From Settings it rises as Motion 46 draws. [rise] makes it rise
+  /// without being from Settings, as the gate's after-setup door would
+  /// (tour-1, Part G). Recording the release as seen is the caller's.
   Future<void> open(
     BuildContext context,
     WhatsNewRelease release, {
     bool fromSettings = false,
+    bool rise = false,
   }) async {
     await showAppWindow<void>(
       context: context,
       label: AppLocalizations.of(context).whatsNewTitle,
-      rise: fromSettings,
+      rise: fromSettings || rise,
       builder: (context) => WhatsNewDeck(
         release: release,
         onClose: () {

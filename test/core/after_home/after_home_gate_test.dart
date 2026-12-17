@@ -92,6 +92,13 @@ void main() {
     expect(await gate.arrived(context), same(next));
   });
 
+  testWidgets('a show is told the cold start opened the gate', (tester) async {
+    await pumpHome(tester);
+    final show = _Show(10);
+    await AfterHomeGate([show]).arrived(context);
+    expect(show.doors, [AfterHomeDoor.coldStart]);
+  });
+
   testWidgets('nothing shows when no show is due', (tester) async {
     await pumpHome(tester);
     final gate = AfterHomeGate([_Show(10, due: false), _Show(20, due: false)]);
@@ -109,6 +116,7 @@ class _Show implements AfterHomeShow {
   final Completer<bool>? answer;
   int asked = 0;
   int shown = 0;
+  final doors = <AfterHomeDoor>[];
 
   @override
   Future<bool> isDue() async {
@@ -120,5 +128,8 @@ class _Show implements AfterHomeShow {
   }
 
   @override
-  Future<void> show(BuildContext context) async => shown++;
+  Future<void> show(BuildContext context, AfterHomeDoor door) async {
+    shown++;
+    doors.add(door);
+  }
 }

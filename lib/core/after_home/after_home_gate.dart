@@ -44,7 +44,7 @@ class AfterHomeGate {
     if (!_plainStart()) return null;
     final show = await _firstDue();
     if (show == null || !context.mounted || !_plainStart()) return null;
-    await show.show(context);
+    await show.show(context, AfterHomeDoor.coldStart);
     return show;
   }
 

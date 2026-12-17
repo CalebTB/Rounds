@@ -10551,6 +10551,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Usuals'**
   String get whatsNewPictureGroup;
+
+  /// The tour’s offer: the coral overline over its title (V2TourOffer, “NEW TO ROUNDS”). Shown in upper case. {appName} is the app config’s name. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'New to {appName}'**
+  String tourOfferOverline(String appName);
+
+  /// The tour’s offer: the title on the blur over the window, and the name a screen reader hears for its dialog (V2TourOffer). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tour'**
+  String get tourOfferTitle;
+
+  /// The tour’s offer: the heading inside the window, under its drawing of a tip (V2TourOffer). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'A quick look around'**
+  String get tourOfferHeading;
+
+  /// The tour’s offer: the line under the heading (V2TourOffer). {group} is the selected group’s name. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'A few short stops show where things are in {group}. Skip any time, or take it later from Settings.'**
+  String tourOfferLine(String group);
+
+  /// The tour’s offer: the primary button, which starts the tour (V2TourOffer). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get tourOfferShowMe;
+
+  /// The tour’s offer: the plain second button under Show me, and what a screen reader hears for the X beside the title (V2TourOffer). Both end the offer for good. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get tourOfferNotNow;
+
+  /// The tour: the plain button on every tip but the last, which ends the tour (V2TourStop). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tourSkip;
+
+  /// The tour: the primary button on every tip but the last (V2TourStop). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// The tour: the primary button on the last tip, which has no Skip (V2TourStopLast). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tourDone;
+
+  /// The tour: what a screen reader hears for a tip and for its dots (V2TourStop, “Tip 3 of 9”). {count} counts only the stops that will show. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Tip {n} of {count}'**
+  String tourTipOf(int n, int count);
+
+  /// Settings: the row right under What’s new, which closes Settings and plays the tour from its first stop (V2SettingsTour). Hidden inside a one-off. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tour'**
+  String get settingsTour;
+
+  /// Settings: the line under Take the tour (V2SettingsTour, “A quick look around Rounds.”). {appName} is the app config’s name. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'A quick look around {appName}.'**
+  String settingsTourDetail(String appName);
 }
 
 class _AppLocalizationsDelegate

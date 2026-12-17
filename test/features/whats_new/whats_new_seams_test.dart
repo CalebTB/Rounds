@@ -170,5 +170,5 @@ class _Show implements AfterHomeShow {
   Future<bool> isDue() async => false;
 
   @override
-  Future<void> show(BuildContext context) async {}
+  Future<void> show(BuildContext context, AfterHomeDoor door) async {}
 }
