@@ -21,3 +21,9 @@
   X-Robots-Tag: noindex
 /ics/*
   X-Robots-Tag: noindex
+
+# Sprint 18: a host's events are theirs alone; keep their pages out of search.
+/events
+  X-Robots-Tag: noindex
+/events/*
+  X-Robots-Tag: noindex

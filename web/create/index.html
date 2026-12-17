@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rounds · New event</title>
+<meta name="description" content="Make an event on Rounds and share one link. Guests answer without an account or the app.">
+<meta property="og:title" content="Make an event on Rounds">
+<meta property="og:description" content="Make the event, then share one link. Guests answer without an account or the app.">
+<meta property="og:url" content="https://roundsapp.net/create">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://roundsapp.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f1f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140b22" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/footer.css">
+<link rel="stylesheet" href="/css/motion.css">
+<link rel="stylesheet" href="/css/forms.css">
+<link rel="stylesheet" href="/css/event.css">
+<!-- Create an event (Sprint 18 Part B): boards SiteCreate and SiteCreatePhone, from the Rounds
+     Website preview's create view (the preview is the source). Also Edit event, at
+     /create?edit=<CODE>. The host signs in at "Create and share the link". -->
+</head>
+<body>
+
+<!-- The logo and the icons these pages use, drawn once and reused -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 120 120">
+    <circle class="mark-left" cx="46" cy="60" r="34"></circle>
+    <circle class="mark-right" cx="74" cy="60" r="34"></circle>
+    <path class="mark-lens" d="M60 29.02 A34 34 0 0 1 60 90.98 A34 34 0 0 1 60 29.02 Z"></path>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z"></path><circle cx="12" cy="10" r="2"></circle></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"></path></symbol>
+</svg>
+
+<header class="site-top">
+  <div class="wrap site-top-in">
+    <a class="lockup" href="/" aria-label="Rounds home">
+      <svg class="mark" aria-hidden="true"><use href="#mark"></use></svg>
+      <span class="wordmark-sm" aria-hidden="true">rounds</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="nav-link" href="/events" id="nav-your-events" hidden>Your events</a>
+      <a class="btn" href="/create" id="nav-create">Create an event</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="view-page">
+  <div class="wrap" id="create-page">
+    <div class="page-head">
+      <h1 class="title-1" id="create-title" tabindex="-1">New event</h1>
+      <p class="callout muted">Make the event, then share one link. Guests answer without an account or the app.</p>
+    </div>
+
+    <div class="event-layout">
+      <form class="create-form" id="create-form" novalidate>
+        <div class="form-group">
+          <label class="field" for="ev-title"><span>Event name</span><input id="ev-title" type="text" maxlength="60" placeholder="Sam’s 30th" autocomplete="off" aria-describedby="ev-title-error"></label>
+          <p class="footnote error" id="ev-title-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-group">
+          <h2 class="overline">When</h2>
+          <div class="field-row">
+            <label class="field" for="ev-date"><span>Date</span><input id="ev-date" type="date" aria-describedby="ev-date-error"></label>
+            <label class="field" for="ev-start"><span>Starts</span><input id="ev-start" type="time" aria-describedby="ev-date-error"></label>
+          </div>
+          <p class="footnote error" id="ev-date-error" role="alert" hidden></p>
+          <p class="footnote muted">Guests see the time in their own time zone.</p>
+        </div>
+
+        <div class="form-group">
+          <h2 class="overline">Where</h2>
+          <label class="field" for="ev-place"><span>Place (optional)</span><input id="ev-place" type="text" maxlength="60" placeholder="The Alibi" autocomplete="off"></label>
+          <label class="field" for="ev-address"><span>Address (optional)</span><input id="ev-address" type="text" maxlength="200" placeholder="88 Canal Street, Springfield" autocomplete="off"></label>
+        </div>
+
+        <div class="form-group">
+          <label class="field" for="ev-note"><span>Note to guests (optional)</span><textarea id="ev-note" rows="3" maxlength="500" placeholder="It’s a surprise. Don’t tell Sam."></textarea></label>
+        </div>
+
+        <div class="form-group">
+          <h2 class="overline">Add to this event</h2>
+          <div class="card rows">
+            <div class="row">
+              <span class="row-text"><span class="body" id="ev-bring-label">Bring list</span><span class="footnote muted">Friends claim what they’re bringing.</span></span>
+              <button type="button" class="switch" id="ev-bring" role="switch" aria-checked="false" aria-labelledby="ev-bring-label"></button>
+            </div>
+            <div class="bring-box" id="ev-bring-box" hidden>
+              <div class="add-line">
+                <label class="field" for="ev-slot"><span>Something to bring</span><input id="ev-slot" type="text" maxlength="40" placeholder="A bag of ice" autocomplete="off"></label>
+                <button type="button" class="btn btn-quiet" id="ev-slot-add">Add</button>
+              </div>
+              <ul class="slot-list" id="ev-slots"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="host-group">
+          <h2 class="overline">Hosted by</h2>
+          <label class="field" for="ev-host"><span>Your first name</span><input id="ev-host" type="text" maxlength="40" autocomplete="given-name" aria-describedby="ev-host-error"></label>
+          <p class="footnote error" id="ev-host-error" role="alert" hidden></p>
+        </div>
+
+        <div class="form-foot" id="create-foot">
+          <p class="callout error" id="create-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-lg" id="create-submit">Create and share the link</button>
+          <a class="linklike" id="create-cancel" href="/events" hidden>Cancel</a>
+        </div>
+        <div id="create-signin" hidden></div>
+        <div id="turnstile-box" class="turnstile"></div>
+      </form>
+
+      <aside class="event-side" aria-label="What guests see">
+        <h2 class="overline">What guests see</h2>
+        <div id="create-preview"></div>
+      </aside>
+    </div>
+  </div>
+  <div class="wrap" id="create-missing" hidden></div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <nav aria-label="About Rounds">
+      <ul class="site-foot-links">
+        <li><a href="/help">Help</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/child-safety">Child safety</a></li>
+        <li><a href="/delete-account">Delete your account</a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Caleb Byers</p>
+    <p data-store-trademark hidden>Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<div id="toast-spot" role="status" aria-live="polite"></div>
+
+<script src="/js/site.js"></script>
+<script src="/js/dom.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/motion.js"></script>
+<script src="/js/format.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/nav.js"></script>
+<script src="/js/turnstile.js"></script>
+<script src="/js/store.js"></script>
+<script src="/js/confetti.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/signin.js"></script>
+<script src="/js/create.js"></script>
+<script>window.Rounds.create.init();</script>
+</body>
+</html>
