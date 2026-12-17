@@ -1,6 +1,6 @@
 # Sprint 18 · Part C · The guest page
 
-Built Dec 17, 2026 on `sprint-18/guest-page`, pull request into `dev` (number in the PR). From `docs/sprints/sprint-18-plan.md`, Part C.
+Built Dec 17, 2026 on `sprint-18/guest-page`, pull request 116 into `dev`. From `docs/sprints/sprint-18-plan.md`, Part C.
 
 The close folds this note into `docs/sprints/sprint-18.md`. Keep it short and factual.
 
