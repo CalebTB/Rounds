@@ -7434,4 +7434,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourOfferPictureLabel =>
       'Home’s top bar with New ringed in coral and a tip under it';
+
+  @override
+  String get tourStopGroupsTitle => 'Switch group';
+
+  @override
+  String get tourStopGroupsLine =>
+      'Move between your groups and one-offs, or start or join another group.';
+
+  @override
+  String get tourStopBellTitle => 'Notifications';
+
+  @override
+  String get tourStopBellLine =>
+      'New invites, replies and reminders from all your groups land here.';
+
+  @override
+  String get tourStopNewEventTitle => 'New event';
+
+  @override
+  String get tourStopNewEventLine =>
+      'Plan something for the whole group, or just a few of you, from here.';
+
+  @override
+  String get tourStopReplyTitle => 'Reply';
+
+  @override
+  String get tourStopReplyLine =>
+      'Say Going, Maybe or Can’t right here, without opening the plan.';
+
+  @override
+  String get tourStopEventsTitle => 'Events';
+
+  @override
+  String get tourStopEventsLine =>
+      'Every plan in the group, and the ones that already happened.';
+
+  @override
+  String get tourStopCrewTitle => 'Crew';
+
+  @override
+  String get tourStopCrewLine =>
+      'Everyone in the group, their birthdays, and the crew chat.';
+
+  @override
+  String get tourStopCrewChatTitle => 'Crew chat';
+
+  @override
+  String get tourStopCrewChatLine =>
+      'Talk with the whole group, not just about one plan.';
+
+  @override
+  String get tourStopCirclesTitle => 'Circles';
+
+  @override
+  String get tourStopCirclesLine =>
+      'Smaller groups inside the crew. Only the people in a circle see it and its plans.';
+
+  @override
+  String get tourStopMoneyTitle => 'Money';
+
+  @override
+  String get tourStopMoneyLine =>
+      'See who owes who across every plan, and settle up.';
 }

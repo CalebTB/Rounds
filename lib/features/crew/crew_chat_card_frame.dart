@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../tour/tour_anchor.dart';
 
 /// The crew chat card's shape (V2CrewChatCard), shared by the card and its
 /// skeleton so nothing moves when it lands: on `surface` with the
@@ -68,7 +69,14 @@ class CrewChatCardFrame extends StatelessWidget {
     final tap = onTap;
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.space3),
-      child: tap == null ? card : Pressable(onTap: tap, child: card),
+      // The live card, which opens the chat, is the tour's Crew chat stop
+      // (tour-1); its skeleton isn't.
+      child: tap == null
+          ? card
+          : TourAnchor(
+              id: TourAnchorId.crewChat,
+              child: Pressable(onTap: tap, child: card),
+            ),
     );
   }
 }

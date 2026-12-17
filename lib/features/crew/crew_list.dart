@@ -6,6 +6,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../circles/circle.dart';
 import '../circles/crew_circles.dart';
+import '../tour/tour_anchor.dart';
 import 'crew_birthdays.dart';
 import 'crew_chat_card.dart';
 import 'crew_group.dart';
@@ -111,10 +112,13 @@ class CrewList extends StatelessWidget {
                       onOpenMember: onOpenMember,
                     ),
                   if (!justYou)
-                    CrewCircles(
-                      circles: circles,
-                      onOpen: onOpenCircle,
-                      onNew: onNewCircle,
+                    TourAnchor(
+                      id: TourAnchorId.crewCircles,
+                      child: CrewCircles(
+                        circles: circles,
+                        onOpen: onOpenCircle,
+                        onNew: onNewCircle,
+                      ),
                     ),
                   AppSectionHeading(strings.crewMembersHeading),
                   AppListGroup(

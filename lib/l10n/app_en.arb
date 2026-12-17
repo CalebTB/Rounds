@@ -11798,5 +11798,77 @@
   "tourOfferPictureLabel": "Home’s top bar with New ringed in coral and a tip under it",
   "@tourOfferPictureLabel": {
     "description": "The tour’s offer: what a screen reader hears for the small drawing of a tip inside the window (V2TourOffer). Tour piece 1, Part C."
+  },
+  "tourStopGroupsTitle": "Switch group",
+  "@tourStopGroupsTitle": {
+    "description": "The tour: the title of stop 1, the group selector on the top bar (V2TourStopGroups). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopGroupsLine": "Move between your groups and one-offs, or start or join another group.",
+  "@tourStopGroupsLine": {
+    "description": "The tour: the line of stop 1, the group selector on the top bar (V2TourStopGroups). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopBellTitle": "Notifications",
+  "@tourStopBellTitle": {
+    "description": "The tour: the title of stop 2, the bell on the top bar (V2TourStopBell). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopBellLine": "New invites, replies and reminders from all your groups land here.",
+  "@tourStopBellLine": {
+    "description": "The tour: the line of stop 2, the bell on the top bar (V2TourStopBell). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopNewEventTitle": "New event",
+  "@tourStopNewEventTitle": {
+    "description": "The tour: the title of stop 3, the top bar’s New event (V2TourStop). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopNewEventLine": "Plan something for the whole group, or just a few of you, from here.",
+  "@tourStopNewEventLine": {
+    "description": "The tour: the line of stop 3, the top bar’s New event (V2TourStop). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopReplyTitle": "Reply",
+  "@tourStopReplyTitle": {
+    "description": "The tour: the title of stop 4, the choices on the first plan on Home still waiting on your answer (V2TourStopLow). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopReplyLine": "Say Going, Maybe or Can’t right here, without opening the plan.",
+  "@tourStopReplyLine": {
+    "description": "The tour: the line of stop 4, the choices on the first plan on Home still waiting on your answer (V2TourStopLow). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopEventsTitle": "Events",
+  "@tourStopEventsTitle": {
+    "description": "The tour: the title of stop 5, the tab bar’s Events (V2TourStopEvents). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopEventsLine": "Every plan in the group, and the ones that already happened.",
+  "@tourStopEventsLine": {
+    "description": "The tour: the line of stop 5, the tab bar’s Events (V2TourStopEvents). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopCrewTitle": "Crew",
+  "@tourStopCrewTitle": {
+    "description": "The tour: the title of stop 6, the tab bar’s Crew (V2TourStopTab). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopCrewLine": "Everyone in the group, their birthdays, and the crew chat.",
+  "@tourStopCrewLine": {
+    "description": "The tour: the line of stop 6, the tab bar’s Crew (V2TourStopTab). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopCrewChatTitle": "Crew chat",
+  "@tourStopCrewChatTitle": {
+    "description": "The tour: the title of stop 7, the crew chat card on the Crew tab (V2TourStopCrewChat). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopCrewChatLine": "Talk with the whole group, not just about one plan.",
+  "@tourStopCrewChatLine": {
+    "description": "The tour: the line of stop 7, the crew chat card on the Crew tab (V2TourStopCrewChat). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopCirclesTitle": "Circles",
+  "@tourStopCirclesTitle": {
+    "description": "The tour: the title of stop 8, the Circles section on the Crew tab (V2TourStopCircles). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopCirclesLine": "Smaller groups inside the crew. Only the people in a circle see it and its plans.",
+  "@tourStopCirclesLine": {
+    "description": "The tour: the line of stop 8, the Circles section on the Crew tab (V2TourStopCircles). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopMoneyTitle": "Money",
+  "@tourStopMoneyTitle": {
+    "description": "The tour: the title of stop 9, the tab bar’s Money, the last stop (V2TourStopLast). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "tourStopMoneyLine": "See who owes who across every plan, and settle up.",
+  "@tourStopMoneyLine": {
+    "description": "The tour: the line of stop 9, the tab bar’s Money, the last stop (V2TourStopLast). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
   }
 }

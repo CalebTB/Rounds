@@ -10,7 +10,6 @@ import 'package:rounds/features/tour/tour_offer.dart';
 import 'package:rounds/features/tour/tour_providers.dart';
 import 'package:rounds/features/tour/tour_runner.dart';
 import 'package:rounds/features/tour/tour_stop.dart';
-import 'package:rounds/features/tour/tour_stops.dart';
 import 'package:rounds/l10n/generated/app_localizations.dart';
 
 /// The shape Part G agrees for the tour (tour-1, Part G; Done when 17,
@@ -49,11 +48,6 @@ void main() {
         'long: title over 30 characters',
         'long: line over 90 characters',
       ]);
-    });
-
-    test('the list starts empty until Part D fills it', () {
-      expect(tourStops, isEmpty);
-      expect(overLimits(tourStops, strings), isEmpty);
     });
   });
 

@@ -24,6 +24,7 @@ import '../../features/santa/screen/santa_wish_screen.dart';
 import '../../features/settle/owed_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/settle/settle_screen.dart';
+import '../../features/tour/tour_anchor.dart';
 import '../../features/waiting/who_hasnt_screen.dart';
 import '../../features/you/you_screen.dart';
 import '../../features/your_groups/your_groups_screen.dart';
@@ -46,6 +47,7 @@ class AppTab {
     required this.root,
     this.routes = const [],
     this.coveringRoutes = _noRoutes,
+    this.around = _asItIs,
   });
 
   final String path;
@@ -62,7 +64,14 @@ class AppTab {
   /// bar, such as Event chat. Made for each router, since the root
   /// navigator is its own.
   final List<RouteBase> Function(GlobalKey<NavigatorState> root) coveringRoutes;
+
+  /// Wraps the tab bar's item for this tab: the tour's anchor on the tabs
+  /// it stops at (tour-1, "The pick"); as it is on the others.
+  final Widget Function(Widget item) around;
 }
+
+/// A tab bar item as it is.
+Widget _asItIs(Widget item) => item;
 
 /// No covering routes: the tabs that open none.
 List<RouteBase> _noRoutes(GlobalKey<NavigatorState> root) => const [];
@@ -101,6 +110,7 @@ final appTabs = <AppTab>[
     label: (s) => s.tabEvents,
     icon: AppIcons.tabEvents,
     currentIcon: AppIcons.tabEventsCurrent,
+    around: (item) => TourAnchor(id: TourAnchorId.tabEvents, child: item),
     root: (_) => const EventsScreen(),
     routes: [
       _eventPage(),
@@ -121,6 +131,7 @@ final appTabs = <AppTab>[
     label: (s) => s.tabCrew,
     icon: AppIcons.tabCrew,
     currentIcon: AppIcons.tabCrewCurrent,
+    around: (item) => TourAnchor(id: TourAnchorId.tabCrew, child: item),
     root: (_) => const CrewScreen(),
     routes: [
       _invitePage(),
@@ -166,6 +177,7 @@ final appTabs = <AppTab>[
     label: (s) => s.tabMoney,
     icon: AppIcons.tabMoney,
     currentIcon: AppIcons.tabMoneyCurrent,
+    around: (item) => TourAnchor(id: TourAnchorId.tabMoney, child: item),
     root: (_) => const MoneyScreen(),
     routes: [..._moneyPages(), _youPage()],
   ),
