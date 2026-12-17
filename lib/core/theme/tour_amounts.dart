@@ -38,4 +38,8 @@ abstract final class TourAmounts {
 
   /// …with its corners rounded this much (`border-radius: 3px`).
   static const double pointerRadius = 3;
+
+  /// The ring pops onto its control from this scale, as it fades in
+  /// (MotionTourStops, `tPopA`: `transform: scale(1.15)`). Part B.
+  static const double ringPopFrom = 1.15;
 }
