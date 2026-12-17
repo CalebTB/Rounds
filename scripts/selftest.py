@@ -8,6 +8,7 @@ Usage: python3 scripts/selftest.py
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -450,6 +451,10 @@ def tour_check(tmp):
     for path in TOUR_REAL:
         (tmp / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(HERE / path, tmp / path)
+    # The real tab bar's wrappers belong to the real list; the scratch list
+    # brings wrappers of its own, so the copy keeps the tabs and drops them.
+    tabs = tmp / "lib/core/navigation/app_tabs.dart"
+    tabs.write_text(re.sub(r"TourAnchor\(id: TourAnchorId\.\w+, child: (\w+)\)", r"\1", tabs.read_text()))
     stops = tmp / "lib/features/tour/tour_stops.dart"
     arb = tmp / "lib/l10n/app_en.arb"
     arb.parent.mkdir(parents=True, exist_ok=True)
