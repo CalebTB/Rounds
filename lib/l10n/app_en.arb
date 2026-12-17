@@ -10669,6 +10669,70 @@
   "@guestClaimBadLink": {
     "description": "Toast when a guest link's code or token isn't good any more (RD055). Sprint 17."
   },
+  "webAnswersCameOver": "{count, plural, =1{Your answer from the web came over.} other{{count} answers from the web came over.}}",
+  "@webAnswersCameOver": {
+    "description": "Toast after a sign-in, or after Answered an invite on the web?, when answers given on a guest page came over into the account: how many events. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "webAnswersNoneFound": "No answers from the web use that email.",
+  "@webAnswersNoneFound": {
+    "description": "Toast after Answered an invite on the web? when the code was right but no answer on the web was kept with that email. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersRow": "Answered an invite on the web?",
+  "@webAnswersRow": {
+    "description": "Your profile: the row that brings over answers given on a guest page with another email, such as with Apple's Hide My Email. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersRowDetail": "Bring it over with the email you used",
+  "@webAnswersRowDetail": {
+    "description": "Your profile: the line under Answered an invite on the web?. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersEmailTitle": "Answered on the web?",
+  "@webAnswersEmailTitle": {
+    "description": "Answered an invite on the web?: the heading on the email step (MvpEmail's layout). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersEmailNote": "Type the email you kept your answer with on the invite page. We’ll send it a 6-digit code.",
+  "@webAnswersEmailNote": {
+    "description": "Answered an invite on the web?: the line under the heading on the email step. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersSendCode": "Send code",
+  "@webAnswersSendCode": {
+    "description": "Answered an invite on the web?: the main button on the email step. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersSendingCode": "Sending code",
+  "@webAnswersSendingCode": {
+    "description": "Answered an invite on the web?: the main button while the code is being sent. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersSendFailed": "Couldn’t send the code. Check your connection and try again.",
+  "@webAnswersSendFailed": {
+    "description": "Answered an invite on the web?: the problem toast when the code couldn't be sent. Retry sends it again. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersTooManyCodes": "Too many codes for now. Wait a while, then try again.",
+  "@webAnswersTooManyCodes": {
+    "description": "Answered an invite on the web?: the error under the email, or on the code step, when too many codes were asked for (3 an hour to one email). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersCodeNote": "We sent a 6-digit code to {email}. Type it here to bring your answers over.",
+  "@webAnswersCodeNote": {
+    "description": "Answered an invite on the web?: the line under Check your email on the code step, the address in body-strong (MvpCode's layout). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "sam@example.com"
+      }
+    }
+  },
+  "webAnswersCodeWrong": "That code didn’t match, or it has run out. Try again or send a new one.",
+  "@webAnswersCodeWrong": {
+    "description": "Answered an invite on the web?: the error under a code that is wrong, expired or used (the server says the same for each). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
+  "webAnswersCodeAccepted": "That’s the one. Bringing your answers over.",
+  "@webAnswersCodeAccepted": {
+    "description": "Answered an invite on the web?: the line beside the tick once the code matches. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved."
+  },
   "eventLinkCantOpen": "Couldn’t open that event.",
   "@eventLinkCantOpen": {
     "description": "Toast when a guest link without a token can't be opened in the app or on the web. Sprint 17."

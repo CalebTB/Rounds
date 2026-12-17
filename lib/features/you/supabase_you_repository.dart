@@ -33,8 +33,8 @@ class SupabaseYouRepository implements YouRepository {
     final row = rows.first;
     return YouProfile(
       firstName: row['display_name'] as String,
-      birthMonth: row['birth_month'] as int,
-      birthDay: row['birth_day'] as int,
+      birthMonth: row['birth_month'] as int?,
+      birthDay: row['birth_day'] as int?,
       photoPath: row['avatar_url'] as String?,
     );
   });

@@ -183,14 +183,16 @@ class ProfileForm extends ChangeNotifier {
   }
 
   /// Fills the form with a profile already saved, as Edit profile opens
-  /// with yours. Nothing is marked wrong.
+  /// with yours. Nothing is marked wrong. A profile with no birthday yet
+  /// (Sprint 18) leaves the birthday empty.
   void fill({
     required String name,
-    required int month,
-    required int day,
+    required int? month,
+    required int? day,
     int? year,
   }) {
     this.name.text = name;
+    if (month == null || day == null) return notifyListeners();
     pickBirthday(month: month, day: day, year: year);
   }
 

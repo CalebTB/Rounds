@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/invite/pending_invite.dart';
 import '../../features/one_offs/claim/pending_guest_claim.dart';
+import '../../features/one_offs/claim/web_answers_claim.dart';
 import '../auth/session_lapse.dart';
 import '../launch/launch_check.dart';
 import '../launch/launch_check_notifier.dart';
@@ -94,7 +95,13 @@ class RouteGate {
 
 /// Allow notifications is looked up as soon as someone is signed in, so it
 /// is known by the time they are set up.
+///
+/// It also keeps the automatic claim of web answers listening (Sprint 18,
+/// `WebAnswersClaim`), which runs once each sign-in as the person lands.
+/// Listened to, not watched: what it claims reaches the router through
+/// the setup gate.
 final routeGateProvider = Provider<RouteGate>((ref) {
+  ref.listen(webAnswersClaimProvider, (_, _) {});
   final stage = ref.watch(setupStageProvider);
   return RouteGate(
     session: ref.watch(sessionStateProvider),
