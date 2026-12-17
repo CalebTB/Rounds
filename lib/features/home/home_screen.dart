@@ -31,6 +31,7 @@ import '../inbox/bell_button.dart';
 import '../inbox/inbox_providers.dart';
 import '../money/money_providers.dart';
 import '../money_tab/live_money_overview.dart';
+import '../tour/tour_anchor.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
 import 'coming_up_skeleton.dart';
@@ -260,8 +261,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         rises: false,
         play: _arriving && !_switched,
         child: AppTopBar.home(
-          actions: const [BellButton(), NewEventButton(), AccountButton()],
-          selector: groupSelectorOf(ref),
+          actions: const [
+            TourAnchor(id: TourAnchorId.bell, child: BellButton()),
+            TourAnchor(id: TourAnchorId.newEvent, child: NewEventButton()),
+            AccountButton(),
+          ],
+          selector: switch (groupSelectorOf(ref)) {
+            null => null,
+            final pill => TourAnchor(
+              id: TourAnchorId.groupSelector,
+              child: pill,
+            ),
+          },
         ),
       ),
       body: _live(
