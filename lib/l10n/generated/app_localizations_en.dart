@@ -7430,4 +7430,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsTourDetail(String appName) {
     return 'A quick look around $appName.';
   }
+
+  @override
+  String get tourOfferPictureLabel =>
+      'Home’s top bar with New ringed in coral and a tip under it';
 }

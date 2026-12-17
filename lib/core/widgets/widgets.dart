@@ -122,6 +122,7 @@ export 'wheels/wheel_platform.dart' show usesWheels;
 export 'wheels/wheel_room.dart' show WheelRoom;
 export 'window/app_window.dart';
 export 'window/window_backdrop.dart';
+export 'window/window_buttons.dart';
 export 'window/window_deck.dart';
 export 'window/window_dots.dart';
 export 'window/window_fit.dart';
