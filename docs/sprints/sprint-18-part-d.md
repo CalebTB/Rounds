@@ -1,6 +1,6 @@
 # Sprint 18 · Part D · The app: claiming web answers, Android's link, profiles with no birthday
 
-Built Dec 16, 2026 on `sprint-18/app-claim`, pull request PR_NUMBER into `dev`. From `docs/sprints/sprint-18-plan.md`, Part D.
+Built Dec 16, 2026 on `sprint-18/app-claim`, pull request [118](https://github.com/CalebTB/Rounds/pull/118) into `dev`. From `docs/sprints/sprint-18-plan.md`, Part D.
 
 The close folds this note into `docs/sprints/sprint-18.md`. Keep it short and factual.
 
