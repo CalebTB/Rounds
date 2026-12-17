@@ -94,7 +94,7 @@ None: no table or server function.
    If Supabase Auth's CAPTCHA is on, its secret must be the same widget's, since the sign-in code and the event
    share the page's one widget. Say if they're two widgets and the page will use two.
 2. **The host function** on staging: deploy `host` and `guest` with `--no-verify-jwt`, and give `WEB_BASE` the `dev`
-   preview's address (for example `https://dev.<project>.pages.dev`) beside roundsapp.net, after a comma.
+   preview's address (for example `https://dev.rounds-5v4.pages.dev`) beside roundsapp.net, after a comma.
 3. **Pages:** check Settings, Builds, that the Root directory is empty (the repository's) and preview deployments
    are on for `dev`. If the Root directory is `web`, tell me and `functions/` moves.
 
@@ -135,13 +135,13 @@ None: no table or server function.
 
 ## Phone steps
 
-On staging, once the steps above are done, with the `dev` preview's address (`https://dev.<project>.pages.dev`).
+On staging, once the steps above are done, with the `dev` preview's address (`https://dev.rounds-5v4.pages.dev`).
 
 1. On a laptop, open `/create`. Fill in a name, next Saturday at 7 PM, a place, and a bring list with two things.
    The invite on the right follows every change. Tap Create and share the link.
 2. Sign in with an email no account has. Type the code from the email. Expect your event's page, confetti once, "Your
    event is ready", the link `roundsapp.net/e/<CODE>` and the two things on the bring list. Copy link.
-3. On a phone without the app, open `https://dev.<project>.pages.dev/e/<CODE>` (the copied link is the live
+3. On a phone without the app, open `https://dev.rounds-5v4.pages.dev/e/<CODE>` (the copied link is the live
    domain's, which serves `main`). Answer Going with a name.
 4. Back on the laptop, come back to the tab. Expect the name under Going. Then sign in to the app (staging build) with
    the same email: expect the one-off in the selector, and the app asking for a birthday first (Part D).

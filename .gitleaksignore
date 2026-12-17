@@ -17,3 +17,12 @@ a24614afd332b42196c9fb4c7b9467110610bd1b:web/join/index.html:generic-api-key:172
 # "0123456789abcdef" and "fedcba9876543210" repeated four times.
 8911daead96ae8a5aa2671ab87d1a443b5543acb:supabase/functions/guest/test_support.ts:generic-api-key:11
 8911daead96ae8a5aa2671ab87d1a443b5543acb:supabase/functions/guest/test_support.ts:generic-api-key:12
+
+# The site's three Supabase publishable keys (sb_publishable_…) in
+# web/js/config.js (Sprint 18 Part B): live, staging-dev and the local stack's
+# default. The same kind of public value as the invite page's above
+# (decision 23): meant for browsers, row-level security decides what it reads.
+# Caleb chose these entries on Dec 17.
+459ab7e560d97da8930ea622c9d85894235029e5:web/js/config.js:generic-api-key:20
+459ab7e560d97da8930ea622c9d85894235029e5:web/js/config.js:generic-api-key:25
+459ab7e560d97da8930ea622c9d85894235029e5:web/js/config.js:generic-api-key:30
