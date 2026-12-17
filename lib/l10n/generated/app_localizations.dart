@@ -10623,6 +10623,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A quick look around {appName}.'**
   String settingsTourDetail(String appName);
+
+  /// The tour’s offer: what a screen reader hears for the small drawing of a tip inside the window (V2TourOffer). Tour piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Home’s top bar with New ringed in coral and a tip under it'**
+  String get tourOfferPictureLabel;
 }
 
 class _AppLocalizationsDelegate

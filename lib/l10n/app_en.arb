@@ -11794,5 +11794,9 @@
         "example": "Rounds"
       }
     }
+  },
+  "tourOfferPictureLabel": "Home’s top bar with New ringed in coral and a tip under it",
+  "@tourOfferPictureLabel": {
+    "description": "The tour’s offer: what a screen reader hears for the small drawing of a tip inside the window (V2TourOffer). Tour piece 1, Part C."
   }
 }
