@@ -19,12 +19,14 @@ typedef OpenTurnstile =
 /// screen, so nothing new shows (Sprint 14.5).
 ///
 /// Each [next] opens a challenge of its own and closes it once it answers,
-/// so every token is fresh and used once. A challenge that fails, or
-/// hasn't answered after [giveUpAfter], gives null.
+/// so every token is fresh and used once. A challenge that fails opens
+/// another, up to [tries] in all, and [giveUpAfter] covers every try
+/// together: then [next] gives null.
 class TurnstileCaptchaTokens implements CaptchaTokens {
   TurnstileCaptchaTokens({
     required this.siteKey,
     required this.giveUpAfter,
+    this.tries = 1,
     String pageAddress = '',
     OpenTurnstile? open,
   }) : _open = open ?? _invisible(pageAddress);
@@ -34,6 +36,9 @@ class TurnstileCaptchaTokens implements CaptchaTokens {
   final String siteKey;
 
   final Duration giveUpAfter;
+
+  /// How many challenges one token may take, a failed one opening the next.
+  final int tries;
 
   final OpenTurnstile _open;
 
@@ -54,21 +59,43 @@ class TurnstileCaptchaTokens implements CaptchaTokens {
 
   @override
   Future<String?> next() async {
+    TurnstileChallenge? current;
+    var givenUp = false;
+
+    Future<String?> everyTry() async {
+      for (var tried = 0; tried < tries && !givenUp; tried++) {
+        final token = await _once((challenge) => current = challenge);
+        if (token != null) return token;
+      }
+      return null;
+    }
+
+    try {
+      return await everyTry().timeout(giveUpAfter, onTimeout: () => null);
+    } finally {
+      givenUp = true;
+      current?.close().ignore();
+    }
+  }
+
+  /// One challenge: its token, or null when it fails. [track] is told of
+  /// the challenge while it is open, so a [next] that gives up can close
+  /// it.
+  Future<String?> _once(void Function(TurnstileChallenge?) track) async {
     TurnstileChallenge? challenge;
     final scriptGaveUp = Completer<String?>();
     try {
       challenge = _open(siteKey, () {
         if (!scriptGaveUp.isCompleted) scriptGaveUp.complete(null);
       });
-      final token = await Future.any([
-        challenge.token(),
-        scriptGaveUp.future,
-      ]).timeout(giveUpAfter, onTimeout: () => null);
+      track(challenge);
+      final token = await Future.any([challenge.token(), scriptGaveUp.future]);
       return (token == null || token.isEmpty) ? null : token;
     } on Object {
-      // No webview, no network, or a challenge error: send without one.
+      // No webview, no network, or a challenge error.
       return null;
     } finally {
+      track(null);
       challenge?.close().ignore();
     }
   }

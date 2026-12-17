@@ -1,6 +1,7 @@
 // Where the sign-in's CAPTCHA tokens come from (Sprint 14.5): none with
 // no site key, and from an invisible Turnstile challenge with one, a fresh
-// challenge for every token, given up on when it fails or takes too long.
+// challenge for every token, a failed one followed by another, given up on
+// when every try fails or the wait runs out.
 import 'dart:async';
 
 import 'package:cloudflare_turnstile/cloudflare_turnstile.dart';
@@ -44,10 +45,14 @@ void main() {
     final tokens = captchaTokensFor('1x00000000000000000000BB');
 
     expect(tokens, isA<TurnstileCaptchaTokens>());
-    expect(
-      (tokens as TurnstileCaptchaTokens).giveUpAfter,
-      LoadingTiming.giveUpAfter,
-    );
+    final turnstile = tokens as TurnstileCaptchaTokens;
+    expect(turnstile.giveUpAfter, CaptchaTiming.giveUpAfter);
+    expect(turnstile.tries, CaptchaTiming.tries);
+  });
+
+  test('a token waits longer than a load, and may take a second try', () {
+    expect(CaptchaTiming.giveUpAfter, greaterThan(LoadingTiming.giveUpAfter));
+    expect(CaptchaTiming.tries, greaterThan(1));
   });
 
   group('TurnstileCaptchaTokens', () {
@@ -56,9 +61,11 @@ void main() {
 
     TurnstileCaptchaTokens tokens({
       Duration giveUpAfter = const Duration(seconds: 1),
+      int tries = 1,
     }) => TurnstileCaptchaTokens(
       siteKey: 'site-key',
       giveUpAfter: giveUpAfter,
+      tries: tries,
       open: (siteKey, onTimeout) {
         expect(siteKey, 'site-key');
         late final FakeChallenge challenge;
@@ -107,6 +114,51 @@ void main() {
 
       final token = await tokens(
         giveUpAfter: const Duration(milliseconds: 10),
+      ).next();
+      expect(token, isNull);
+      expect(opened.single.closed, isTrue);
+    });
+
+    test('a challenge that fails opens another, whose token is used', () async {
+      answer = (challenge) async => opened.length == 1
+          ? throw const TurnstileException('failed')
+          : 'token-${opened.length}';
+
+      expect(await tokens(tries: 2).next(), 'token-2');
+      expect(opened, hasLength(2));
+      expect(opened.every((challenge) => challenge.closed), isTrue);
+    });
+
+    test('a script that fails to load opens another', () async {
+      answer = (challenge) {
+        if (opened.length == 1) {
+          challenge.onTimeout();
+          return Completer<String?>().future;
+        }
+        return Future.value('token-${opened.length}');
+      };
+
+      expect(await tokens(tries: 2).next(), 'token-2');
+      expect(opened.every((challenge) => challenge.closed), isTrue);
+    });
+
+    test(
+      'every try failing gives none, after no more than its tries',
+      () async {
+        answer = (challenge) async => throw const TurnstileException('failed');
+
+        expect(await tokens(tries: 2).next(), isNull);
+        expect(opened, hasLength(2));
+        expect(opened.every((challenge) => challenge.closed), isTrue);
+      },
+    );
+
+    test('the wait covers every try together', () async {
+      answer = (challenge) => Completer<String?>().future;
+
+      final token = await tokens(
+        giveUpAfter: const Duration(milliseconds: 10),
+        tries: 2,
       ).next();
       expect(token, isNull);
       expect(opened.single.closed, isTrue);

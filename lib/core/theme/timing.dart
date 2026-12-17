@@ -59,6 +59,18 @@ abstract final class SignInTiming {
   static const Duration countdownTick = Duration(seconds: 1);
 }
 
+/// How long a sign-in waits for its CAPTCHA token, and how many challenges
+/// it may open for one (Android fix, Dec 16, 2026). Turnstile's invisible
+/// check usually answers in 3 to 5 seconds, but on a slow Android phone it
+/// took 18 to 19 seconds, past the 10 a load gets, and once in a while
+/// Cloudflare fails a first challenge outright (600010). Either way the
+/// sign-in went without a token and Auth refused it. The wait covers every
+/// try together.
+abstract final class CaptchaTiming {
+  static const Duration giveUpAfter = Duration(seconds: 30);
+  static const int tries = 2;
+}
+
 /// How long the in-app push banner stays before it lifts away (Motion 9,
 /// "Banner drops in, leaves at 3 s"), counted from when it starts to drop
 /// in, and paused while touched, as a toast's is.
