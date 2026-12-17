@@ -11,7 +11,8 @@ CaptchaTokens captchaTokensFor(String siteKey) => siteKey.isEmpty
     ? const NoCaptchaTokens()
     : TurnstileCaptchaTokens(
         siteKey: siteKey,
-        giveUpAfter: LoadingTiming.giveUpAfter,
+        giveUpAfter: CaptchaTiming.giveUpAfter,
+        tries: CaptchaTiming.tries,
         pageAddress: AppConfig.webBase,
       );
 
