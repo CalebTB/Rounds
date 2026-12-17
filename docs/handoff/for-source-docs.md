@@ -2,6 +2,11 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From What's new piece 1:
+
+- **The committed plan** (`whats-new-1-plan.md`) still has the beat and rise at a cold start (Builds 3 and 9, Decided 8, Done when 1 and 10); Caleb changed it on Dec 16. The change lives in `docs/sprints/whats-new-1.md`. The canvas Rounds · What's new has a note on its Motion page; the board waits for a redraw or the screenshots.
+- **Notion:** the What's new preview deep dive can say piece 1 is built and merged (PRs 110 and 112, Dec 16) and closed, waiting on phones; every release gets cards.
+
 From Notifications piece 1:
 
 - **Spec:** `app_config`'s `mention_breakthrough_minutes` is in `docs/spec/v1-feature-spec.md` (Caleb's yes with the plan, Dec 16); copy it to the claude.ai spec.
