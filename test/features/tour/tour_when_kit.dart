@@ -25,7 +25,7 @@ class FakeTourOfferOpener extends TourOfferOpener {
 
 /// Plays nothing: records each start, standing in for Part B's tour.
 class FakeTourRunner extends TourRunner {
-  FakeTourRunner();
+  FakeTourRunner() : super(stops: const []);
 
   final starts = <TourStart>[];
 

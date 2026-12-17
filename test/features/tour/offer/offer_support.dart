@@ -15,7 +15,7 @@ import '../../../core/widgets/harness.dart';
 /// Plays nothing: records each start, and whether the offer had gone by
 /// then, standing in for Part B's tour.
 class FakeTourRunner extends TourRunner {
-  FakeTourRunner();
+  FakeTourRunner() : super(stops: const []);
 
   final starts = <TourStart>[];
 
