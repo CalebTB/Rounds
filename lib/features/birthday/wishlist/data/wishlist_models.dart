@@ -44,6 +44,11 @@ enum WishState {
 
   /// The reader has: "You're getting this", with Undo.
   yours,
+
+  /// Its link is the plan's gift chip-in's link (bday-3, Builds 8): "The
+  /// group's chip-in", which opens the chip-in, to every friend in the
+  /// plan, whoever had claimed it. It can't be claimed.
+  chipIn,
 }
 
 /// One wish as a friend sees it on a birthday plan (`plan_wishlist`): the

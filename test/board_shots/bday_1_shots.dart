@@ -6,6 +6,10 @@
 // fakes have only the seven test people. Six friends can sign, so the
 // counts are of six where the boards count seven.
 //
+// From bday-3 the plan has Jordan's gift chip-in, as the boards do
+// (V2BdayPlan's Gift chip-in row): the boards' Sam is Alex here, as Sam
+// is "You" and hasn't chipped in.
+//
 // The two push boards (V2BdayPush, V2BdayPushMore) draw the phone's own
 // lock screen, which a test can't draw; they keep their mocks
 // (docs/board-shots.md).
@@ -16,6 +20,7 @@ import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/clock/clock_time.dart';
 import 'package:rounds/features/birthday/birthday_models.dart';
 import 'package:rounds/features/birthday/card/birthday_card_page.dart';
+import 'package:rounds/features/birthday/chip_in/data/chip_in_repository.dart';
 import 'package:rounds/features/birthday/plan/group_card_row.dart';
 import 'package:rounds/features/chat/chat_line.dart';
 import 'package:rounds/features/you/you_profile.dart';
@@ -25,6 +30,7 @@ import '../features/chat/crew_chat_kit.dart';
 import '../features/crew/crew_test_kit.dart' show openCrew, rowFor;
 import '../features/you/you_test_kit.dart' show openYouFromHome;
 import '../support/app_harness.dart';
+import '../support/fake_chip_in_repository.dart' show jordanPayLinks;
 import '../support/fake_time_zone.dart';
 import '../support/fake_wishlist_repository.dart';
 import '../support/fake_you_repository.dart';
@@ -112,7 +118,39 @@ BoardWorld _samsWorld(
   world.birthdays.notesOf[it.id] = [...notes];
   world.birthdays.home[world.groupId] = [?home?.call(it)];
   _caseysWishes(world, planId: it.id);
+  _caseysChipIn(world, planId: it.id);
   return world;
+}
+
+/// Jordan's gift chip-in on [planId] (bday-3, V2BdayChipIn): the Stand
+/// mixer from Casey's wishlist, $140 of $220 from five, Sam not in. The
+/// boards' Sam, Marcus, Dana and Tess are Alex, Morgan, Riley and Taylor.
+void _caseysChipIn(BoardWorld world, {required String planId}) {
+  ChipInShare share(TestPerson person, int cents, int hour) => ChipInShare(
+    personId: person.id,
+    name: person.firstName,
+    amountCents: cents,
+    paidAt: _dec(1, hour),
+  );
+  world.chipIns.chipIns[planId] = ChipIn(
+    id: 'chip-in-$planId',
+    planId: planId,
+    organiserId: jordan.id,
+    organiserName: jordan.firstName,
+    gift: 'Stand mixer',
+    link: 'https://example.com/stand-mixer',
+    targetCents: 22000,
+    payLinks: jordanPayLinks,
+    shares: [
+      share(jordan, 4000, 8),
+      share(alex, 3000, 9),
+      share(morgan, 3000, 10),
+      share(riley, 2000, 10),
+      share(taylor, 2000, 11),
+    ],
+    youOrganise: false,
+  );
+  world.wishlists.chipInLinks[planId] = 'https://example.com/stand-mixer';
 }
 
 /// Casey's wishlist (the boards' Priya's, bday-2), and on [planId] the

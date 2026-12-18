@@ -27,6 +27,12 @@
 -- has claimed the Film camera and Marcus the Cookbook. Sam keeps three of
 -- his own.
 --
+-- Gift chip-in (bday-3): Sam is organising a stand mixer for Priya in her
+-- plan, $140 of $220 in from five (Sam, Marcus, Dana, Leo, Nina); Jordan and
+-- Alex haven't chipped in. Sam has pay links (Venmo, Cash App, Zelle), so
+-- Chip in shows them. Its link is Priya's Stand mixer wish's, so that wish
+-- reads "The group's chip-in" on her wishlist (Part C).
+--
 -- Circles (Sprint 16.5): Sam started Climbers in The Usuals with Alex and
 -- Priya, and made Climbing gym, coming up, just for them. Jordan, also in
 -- The Usuals, is in no circle and doesn't see Climbing gym.
@@ -427,6 +433,35 @@ begin
     from (values ('Film camera', 1), ('Cookbook', 202)) as x(name, n)
     join public.wishlist_items i
       on i.user_id = pg_temp.person(201) and i.name = x.name;
+end $$;
+
+-- Gift chip-in (bday-3), written straight to the tables: Sam organises a
+-- stand mixer in Priya's plan, $220, with five in for $140, first marked
+-- over the past week. Sam's pay links are set so Chip in has them.
+do $$
+declare
+  chip uuid;
+begin
+  update public.profiles
+     set venmo = 'sam-rounds', cashapp = 'samrounds', zelle = 'sam@example.com'
+   where id = pg_temp.person(1);
+
+  insert into public.birthday_chip_ins (plan_id, organiser_id, gift, link, target_cents, created_at, updated_at)
+  select p.id, pg_temp.person(1), 'Stand mixer', 'https://example.com/stand-mixer', 22000,
+         now() - interval '7 days', now() - interval '7 days'
+    from public.birthday_plans p
+   where p.person_id = pg_temp.person(201)
+     and p.group_id = current_setting('cases.usuals')::uuid
+  returning id into chip;
+
+  insert into public.birthday_chip_in_shares (chip_in_id, user_id, amount_cents, paid_at, updated_at)
+  select chip, pg_temp.person(x.n), x.cents, x.at, x.at
+    from (values (1,   4000, now() - interval '7 days'),
+                 (202, 3000, now() - interval '5 days'),
+                 (203, 3000, now() - interval '3 days'),
+                 (204, 2000, now() - interval '2 days'),
+                 (205, 2000, now() - interval '1 day'))
+         as x(n, cents, at);
 end $$;
 
 -- No pushes for seeded rows, and none for nights long past.

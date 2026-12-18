@@ -12967,5 +12967,419 @@
         "example": "Priya"
       }
     }
+  },
+  "chipInRowTitle": "Gift chip-in",
+  "@chipInRowTitle": {
+    "description": "The birthday plan's Gift chip-in row: its heading (V2BdayPlan, V2BdayPlanAfter). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInRowStart": "Start a chip-in",
+  "@chipInRowStart": {
+    "description": "The Gift chip-in row's line while nobody has started one; a tap opens Start a chip-in (Builds 1). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInRowLine": "{gift} · {paid} of {target} · {name}’s organising",
+  "@chipInRowLine": {
+    "description": "The Gift chip-in row's line (V2BdayPlan: Stand mixer · $140 of $220 · Jordan’s organising). Over the target it reads $240 of $220 (Decided 5). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "gift": {
+        "type": "String",
+        "example": "Stand mixer"
+      },
+      "paid": {
+        "type": "String",
+        "example": "$140"
+      },
+      "target": {
+        "type": "String",
+        "example": "$220"
+      },
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "chipInRowLineYours": "{gift} · {paid} of {target} · You’re organising",
+  "@chipInRowLineYours": {
+    "description": "The Gift chip-in row's line when you started the chip-in. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "gift": {
+        "type": "String",
+        "example": "Stand mixer"
+      },
+      "paid": {
+        "type": "String",
+        "example": "$140"
+      },
+      "target": {
+        "type": "String",
+        "example": "$220"
+      }
+    }
+  },
+  "chipInRowFailed": "Couldn’t load the chip-in. Tap to try again.",
+  "@chipInRowFailed": {
+    "description": "The Gift chip-in row's line when the chip-in couldn't be read; a tap reads it again. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInRowLabel": "Gift chip-in. {line}",
+  "@chipInRowLabel": {
+    "description": "What a screen reader says for the Gift chip-in row: its heading and its line. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Start a chip-in"
+      }
+    }
+  },
+  "chipInStartTitle": "Start a chip-in",
+  "@chipInStartTitle": {
+    "description": "Start a chip-in: the title in the middle of the top bar (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInChangeTitle": "Change the chip-in",
+  "@chipInChangeTitle": {
+    "description": "The organiser's form for changing the gift, link and target: its title (Decided 6). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInGiftLabel": "The gift",
+  "@chipInGiftLabel": {
+    "description": "Start a chip-in: the gift's field label (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInLinkLabel": "Link, if there is one",
+  "@chipInLinkLabel": {
+    "description": "Start a chip-in: the link's field label (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInTargetLabel": "Target",
+  "@chipInTargetLabel": {
+    "description": "Start a chip-in: the target amount's field label (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInStartNote": "You’re the organiser. Friends pay you with your pay links, and you buy the gift. {appName} never moves the money. {name} can’t see this.",
+  "@chipInStartNote": {
+    "description": "Start a chip-in: the footnote under the fields (V2BdayChipInNew). {appName} is the app config's name; {name} is the birthday person. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      },
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "chipInStartButton": "Start the chip-in",
+  "@chipInStartButton": {
+    "description": "Start a chip-in: the button pinned at the bottom (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInStarting": "Starting the chip-in",
+  "@chipInStarting": {
+    "description": "Start the chip-in while it is on its way. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInSave": "Save",
+  "@chipInSave": {
+    "description": "Change the chip-in: the button pinned at the bottom. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInSaving": "Saving",
+  "@chipInSaving": {
+    "description": "Save on Change the chip-in while it is on its way. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInCancelChipIn": "Cancel the chip-in",
+  "@chipInCancelChipIn": {
+    "description": "Change the chip-in: the button that removes it, while nobody else has marked paid (Decided 6). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInCancelling": "Cancelling the chip-in",
+  "@chipInCancelling": {
+    "description": "Cancel the chip-in while it is on its way. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInCantCancel": "Friends have chipped in, so it can’t be cancelled now.",
+  "@chipInCantCancel": {
+    "description": "Change the chip-in: the line in place of Cancel the chip-in once anyone else has marked paid (Decided 6). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInCancelAskTitle": "Cancel the chip-in?",
+  "@chipInCancelAskTitle": {
+    "description": "The sheet that asks before cancelling: its title. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInCancelAskMessage": "The plan goes back to Start a chip-in.",
+  "@chipInCancelAskMessage": {
+    "description": "The sheet that asks before cancelling: its line. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInCancelKeep": "Keep it",
+  "@chipInCancelKeep": {
+    "description": "The sheet that asks before cancelling: the button that keeps the chip-in. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInCancelled": "Chip-in cancelled",
+  "@chipInCancelled": {
+    "description": "The toast on the plan once the chip-in is cancelled. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInChange": "Change the chip-in",
+  "@chipInChange": {
+    "description": "The chip-in's top bar: the organiser's pencil, for a screen reader (Decided 6). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInOrganising": "{name}’s organising",
+  "@chipInOrganising": {
+    "description": "The chip-in: who started it, under the gift (V2BdayChipIn: Jordan’s organising). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "chipInYouOrganise": "You’re organising",
+  "@chipInYouOrganise": {
+    "description": "The chip-in: under the gift, when you started it. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInOrganisingWithLink": "{who} · {site}",
+  "@chipInOrganisingWithLink": {
+    "description": "The chip-in: who is organising, then the gift's site (V2BdayChipIn: Jordan’s organising · example.com). A tap opens the link. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "who": {
+        "type": "String",
+        "example": "Jordan’s organising"
+      },
+      "site": {
+        "type": "String",
+        "example": "example.com"
+      }
+    }
+  },
+  "chipInOpenLink": "Open {site}",
+  "@chipInOpenLink": {
+    "description": "What a screen reader says for the organiser's line when the gift has a link. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "site": {
+        "type": "String",
+        "example": "example.com"
+      }
+    }
+  },
+  "chipInOf": "of {target} · {left} to go",
+  "@chipInOf": {
+    "description": "The chip-in: under the amount in so far (V2BdayChipIn: of $220 · $80 to go). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "$220"
+      },
+      "left": {
+        "type": "String",
+        "example": "$80"
+      }
+    }
+  },
+  "chipInOfReached": "of {target}",
+  "@chipInOfReached": {
+    "description": "The chip-in: under the amount in so far once the target is reached or passed (Decided 5). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "target": {
+        "type": "String",
+        "example": "$220"
+      }
+    }
+  },
+  "chipInProgressLabel": "{paid} of {target} in",
+  "@chipInProgressLabel": {
+    "description": "What a screen reader says for the amount in so far and the bar. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "paid": {
+        "type": "String",
+        "example": "$140"
+      },
+      "target": {
+        "type": "String",
+        "example": "$220"
+      }
+    }
+  },
+  "chipInWhoIn": "Who’s in · {count}",
+  "@chipInWhoIn": {
+    "description": "The chip-in: the heading over who has marked paid (V2BdayChipIn: Who’s in · 5). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "chipInNobodyYet": "Nobody has chipped in yet.",
+  "@chipInNobodyYet": {
+    "description": "The chip-in: in place of the tiles while nobody has marked paid. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInYou": "You",
+  "@chipInYou": {
+    "description": "The chip-in: your own tile's name (Motion 33: You). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInShareLabel": "{name}, {amount}",
+  "@chipInShareLabel": {
+    "description": "What a screen reader says for one tile under Who’s in. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Sam"
+      },
+      "amount": {
+        "type": "String",
+        "example": "$30"
+      }
+    }
+  },
+  "chipInPrivate": "{name} can’t see this. {appName} never moves the money.",
+  "@chipInPrivate": {
+    "description": "The chip-in: the footnote under Who’s in (V2BdayChipIn). {appName} is the app config's name. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "chipInAddPayLinks": "Add your pay links so friends can pay you.",
+  "@chipInAddPayLinks": {
+    "description": "The chip-in, to the organiser with no pay links: a tap opens Edit profile, where they are (Decided 4). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInButton": "Chip in",
+  "@chipInButton": {
+    "description": "The chip-in: the button pinned at the bottom (V2BdayChipIn). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInChangeYours": "Change your part",
+  "@chipInChangeYours": {
+    "description": "The chip-in: the button pinned at the bottom once you have marked paid. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInPayTitle": "Chip in for the {gift}",
+  "@chipInPayTitle": {
+    "description": "Chip in: the sheet's title (V2BdayChipInPay: Chip in for the stand mixer). {gift} starts small unless it is a name such as iPad. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "gift": {
+        "type": "String",
+        "example": "stand mixer"
+      }
+    }
+  },
+  "chipInPaySubtitle": "Pay {name}, then mark it paid.",
+  "@chipInPaySubtitle": {
+    "description": "Chip in: the sheet's line (V2BdayChipInPay). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "chipInPaySubtitleOrganiser": "You’re the organiser, so there’s nobody to pay. Mark your part paid.",
+  "@chipInPaySubtitleOrganiser": {
+    "description": "Chip in: the sheet's line for the organiser, who has no pay links to use (Builds 5). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInPaySubtitleIn": "You’re in for {amount}. Change it or take it back.",
+  "@chipInPaySubtitleIn": {
+    "description": "Chip in: the sheet's line once you have marked paid. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$30"
+      }
+    }
+  },
+  "chipInYourAmount": "Your amount",
+  "@chipInYourAmount": {
+    "description": "Chip in: the amount field's label (V2BdayChipInPay). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInNoPayLinks": "{name} hasn’t added a way to be paid yet.",
+  "@chipInNoPayLinks": {
+    "description": "Chip in: in place of the ways to pay when the organiser has none (Decided 4). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      }
+    }
+  },
+  "chipInVenmoNote": "Gift chip-in",
+  "@chipInVenmoNote": {
+    "description": "The note Venmo opens with. Venmo notes can be public, so it names neither the gift nor the birthday person. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInPaidLine": "You’re in for {amount}.",
+  "@chipInPaidLine": {
+    "description": "Chip in: the line under the circles once you mark paid (Motion 6). Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$30"
+      }
+    }
+  },
+  "chipInTakeBack": "Take back your {amount}",
+  "@chipInTakeBack": {
+    "description": "Chip in: the ghost button that takes your part back, once you have marked paid. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "$30"
+      }
+    }
+  },
+  "chipInTakingBack": "Taking it back",
+  "@chipInTakingBack": {
+    "description": "Take back while it is on its way. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInLoading": "Loading the chip-in",
+  "@chipInLoading": {
+    "description": "What a screen reader says while the chip-in loads. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInLoadFailedTitle": "Couldn’t load the chip-in",
+  "@chipInLoadFailedTitle": {
+    "description": "The chip-in's error state: its heading. Try again is under it. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInGoneTitle": "This chip-in isn’t open",
+  "@chipInGoneTitle": {
+    "description": "The chip-in's way-back state, when it was cancelled or the plan has closed. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInGoneMessage": "It may have been cancelled, or the plan has closed.",
+  "@chipInGoneMessage": {
+    "description": "The line under This chip-in isn’t open. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInProblemStarted": "Someone has just started one. Here it is.",
+  "@chipInProblemStarted": {
+    "description": "The toast when a second chip-in is refused; the first opens (Done when 1). Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInProblemNotOrganiser": "Only the organiser can change this.",
+  "@chipInProblemNotOrganiser": {
+    "description": "The toast when someone who isn't the organiser tries to change or cancel the chip-in. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInProblemOthersPaid": "Friends have chipped in, so it can’t be cancelled now.",
+  "@chipInProblemOthersPaid": {
+    "description": "The toast when cancelling is refused because someone else marked paid. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInProblemRefused": "That didn’t go through. Check the gift and amounts and try again.",
+  "@chipInProblemRefused": {
+    "description": "The toast when the server refuses a gift, link or amount. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInProblemNotFound": "This chip-in isn’t open any more.",
+  "@chipInProblemNotFound": {
+    "description": "The toast when the chip-in or plan has gone. Birthday piece 3 (bday-3), Part B."
+  },
+  "chipInProblemUnreachable": "Couldn’t reach {appName}. Check your connection and try again.",
+  "@chipInProblemUnreachable": {
+    "description": "The toast when the server can't be reached. {appName} is the app config's name. Birthday piece 3 (bday-3), Part B.",
+    "placeholders": {
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "wishlistGroupChipIn": "The group’s chip-in",
+  "@wishlistGroupChipIn": {
+    "description": "A friend's wishlist: the end of the tile of the wish whose link is the plan's gift chip-in's, in place of Claim (V2BdayWish: The group’s chip-in). Tapping it opens the chip-in. Birthday piece 3 (bday-3), Part C."
+  },
+  "wishlistGroupChipInLabel": "The group’s chip-in for {wish}. Opens the chip-in.",
+  "@wishlistGroupChipInLabel": {
+    "description": "A friend's wishlist: what a screen reader hears for “The group’s chip-in” on a wish. Birthday piece 3 (bday-3), Part C.",
+    "placeholders": {
+      "wish": {
+        "type": "String",
+        "example": "Stand mixer"
+      }
+    }
   }
 }

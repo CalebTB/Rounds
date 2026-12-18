@@ -54,8 +54,8 @@ class FakeWishlistRepository implements WishlistRepository {
 
   /// The boards' case (V2BdayWish, V2BdayWishMine): Priya's five wishes on
   /// her plan in The Usuals, the Cookbook taken by Marcus and the Film
-  /// camera by Caleb (the Stand mixer's chip-in is bday-3's, so it is open
-  /// here); and Caleb's own three.
+  /// camera by Caleb (the Stand mixer is open here: [withChipIn] makes it
+  /// the group's chip-in, as the board draws it); and Caleb's own three.
   factory FakeWishlistRepository.boards({String? Function()? caller}) {
     final fake = FakeWishlistRepository(caller: caller);
     fake.lists[BdayPeople.priya] = [...priyaWishes];
@@ -67,6 +67,13 @@ class FakeWishlistRepository implements WishlistRepository {
         BdayPeople.caleb;
     return fake;
   }
+
+  /// [FakeWishlistRepository.boards] with the Stand mixer as the group's
+  /// chip-in on Priya's plan, as V2BdayWish draws it (bday-3, Part C): the
+  /// chip-in's link typed as people do, without https or www.
+  factory FakeWishlistRepository.withChipIn({String? Function()? caller}) =>
+      FakeWishlistRepository.boards(caller: caller)
+        ..chipInLinks[BdayPeople.priyaPlan] = 'example.com/stand-mixer';
 
   final String? Function() _caller;
   final int maxCount;
@@ -83,6 +90,11 @@ class FakeWishlistRepository implements WishlistRepository {
 
   /// Who claimed each wish in each plan.
   final claims = <(String planId, String wishId), String>{};
+
+  /// Each plan's gift chip-in's link, when it has one (bday-3, Part C): a
+  /// wish whose link matches it reads [WishState.chipIn] and can't be
+  /// claimed, as `plan_wishlist` and `claim_wish` do.
+  final chipInLinks = <String, String>{};
 
   /// Every write, in order: `add`, `change`, `remove`, `claim`, `unclaim`.
   final writes = <String>[];
@@ -162,7 +174,7 @@ class FakeWishlistRepository implements WishlistRepository {
     final person = _person(planId);
     return [
       for (final wish in lists[person] ?? const <Wish>[])
-        PlanWish(wish: wish, state: _stateOf(planId, wish.id)),
+        PlanWish(wish: wish, state: _stateOf(planId, wish)),
     ];
   }
 
@@ -170,8 +182,14 @@ class FakeWishlistRepository implements WishlistRepository {
   Future<void> claim(String planId, String wishId) async {
     await _write('claim');
     final person = _person(planId);
-    if (!(lists[person] ?? const <Wish>[]).any((wish) => wish.id == wishId)) {
+    final wish = (lists[person] ?? const <Wish>[])
+        .where((wish) => wish.id == wishId)
+        .firstOrNull;
+    if (wish == null) {
       throw const WishlistFailure(WishlistProblem.wishNotFound);
+    }
+    if (_isChipIn(planId, wish)) {
+      throw const WishlistFailure(WishlistProblem.taken);
     }
     final holder = claims[(planId, wishId)];
     if (holder != null && holder != _me) {
@@ -197,12 +215,24 @@ class FakeWishlistRepository implements WishlistRepository {
     return person;
   }
 
-  WishState _stateOf(String planId, String wishId) =>
-      switch (claims[(planId, wishId)]) {
-        null => WishState.open,
-        final holder when holder == _me => WishState.yours,
-        _ => WishState.taken,
-      };
+  WishState _stateOf(String planId, Wish wish) {
+    if (_isChipIn(planId, wish)) return WishState.chipIn;
+    return switch (claims[(planId, wish.id)]) {
+      null => WishState.open,
+      final holder when holder == _me => WishState.yours,
+      _ => WishState.taken,
+    };
+  }
+
+  /// Whether [wish] is [planId]'s chip-in's gift: the two links the same
+  /// without the scheme, a leading "www." or a trailing slash, trimmed and
+  /// lower-cased, as the server matches them (bday-3 Decided 8).
+  bool _isChipIn(String planId, Wish wish) {
+    final link = chipInLinks[planId];
+    if (link == null) return false;
+    final key = giftLinkKey(link);
+    return key.isNotEmpty && key == giftLinkKey(wish.url);
+  }
 
   void _check(String url, String? name) {
     final badName =
@@ -215,3 +245,12 @@ class FakeWishlistRepository implements WishlistRepository {
     }
   }
 }
+
+/// A link as the chip-in's mark matches it (bday-3 Decided 8): trimmed,
+/// lower-cased, without "http://" or "https://", a leading "www." or
+/// trailing slashes, as `plan_wishlist` does.
+String giftLinkKey(String link) => link
+    .trim()
+    .toLowerCase()
+    .replaceFirst(RegExp(r'^(https?://)?(www\.)?'), '')
+    .replaceFirst(RegExp(r'/+$'), '');

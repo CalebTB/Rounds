@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../santa/screen/wish_link_opening.dart';
+import '../../chip_in/chip_in_route.dart';
+import '../../sign/birthday_sign_route.dart';
 import '../data/wishlist_repository.dart';
 import '../state/plan_wishlist_controller.dart';
 import '../wishlist_problem_words.dart';
@@ -22,7 +25,9 @@ import 'friend_wish_tile.dart';
 /// A tile opens its link in the browser; Claim and Undo show at once and
 /// save behind (Motion 20). One that didn't save says so in a toast:
 /// Retry when it couldn't reach the server, or what happened when the
-/// list had moved on, a friend's claim getting there first.
+/// list had moved on, a friend's claim getting there first. The plan's
+/// chip-in's gift reads "The group's chip-in" (bday-3), which opens the
+/// chip-in over the plan in the same tab.
 class FriendWishlistPage extends ConsumerWidget {
   const FriendWishlistPage({
     super.key,
@@ -108,6 +113,16 @@ class FriendWishlistPage extends ConsumerWidget {
                           ),
                           onUndo: () => unawaited(
                             change(() => controller.unclaim(it.wish.id)),
+                          ),
+                          onOpenChipIn: () => unawaited(
+                            context.push(
+                              chipInLocation(
+                                birthdayTabRoot(
+                                  GoRouterState.of(context).matchedLocation,
+                                ),
+                                planId,
+                              ),
+                            ),
                           ),
                         ),
                     ],

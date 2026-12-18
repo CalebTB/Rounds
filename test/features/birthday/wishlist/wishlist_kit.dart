@@ -68,7 +68,8 @@ class PlanStandIn extends StatelessWidget {
 
 /// Opens [at] (Priya's wishlist by default, or her plan's stand-in) as
 /// [caller], with [wishlists] behind it, on a phone [width] wide at
-/// [textScale], in [brightness].
+/// [textScale], in [brightness]. [planRoutes] go under the plan beside the
+/// wishlist's, such as a stand-in for the chip-in (bday-3, Part C).
 Future<void> pumpWishlist(
   WidgetTester tester, {
   required FakeWishlistRepository wishlists,
@@ -81,6 +82,7 @@ Future<void> pumpWishlist(
   double textScale = 1,
   bool reduceMotion = false,
   bool settle = true,
+  List<RouteBase> planRoutes = const [],
 }) async {
   final router = GoRouter(
     initialLocation: at ?? wishlistPath,
@@ -92,7 +94,7 @@ Future<void> pumpWishlist(
           GoRoute(
             path: AppRoutes.birthdayPlanPattern,
             builder: (context, state) => const PlanStandIn(),
-            routes: [birthdayWishlistRoute()],
+            routes: [birthdayWishlistRoute(), ...planRoutes],
           ),
         ],
       ),

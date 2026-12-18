@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../birthday_models.dart';
+import '../chip_in/chip_in_row.dart';
 import '../wishlist/wishlist_row.dart';
 import 'group_card_row.dart';
 
@@ -15,4 +16,5 @@ typedef BirthdayPlanRow =
 final List<BirthdayPlanRow> birthdayPlanRows = [
   (context, plan) => GroupCardRow(plan: plan),
   (context, plan) => WishlistRow(plan: plan),
+  (context, plan) => ChipInRow(plan: plan),
 ];

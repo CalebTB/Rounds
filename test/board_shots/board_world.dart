@@ -20,6 +20,7 @@ import '../support/app_harness.dart';
 import '../support/fake_auth.dart';
 import '../support/fake_birthday_repository.dart';
 import '../support/fake_chat_repository.dart';
+import '../support/fake_chip_in_repository.dart';
 import '../support/fake_member_actions.dart';
 import '../support/fake_circles_repository.dart';
 import '../support/fake_clock.dart';
@@ -129,6 +130,15 @@ class BoardWorld {
   /// Wishlists and their claims: none unless a shot puts its own in
   /// (bday-2).
   late final wishlists = FakeWishlistRepository(caller: () => auth.current?.id);
+
+  /// Gift chip-ins: none unless a shot puts its own in (bday-3). Everyone
+  /// is named as the crew has them; Jordan has the boards' pay links.
+  late final chipIns = FakeChipInRepository(
+    caller: () => auth.current?.id,
+    now: clock.now,
+    names: {for (final person in testPeople) person.id: person.firstName},
+    payLinksOf: {jordan.id: jordanPayLinks},
+  );
 
   /// The group's chats: the app's own empty ones unless a shot puts its
   /// own here before [pump].
@@ -374,6 +384,7 @@ class BoardWorld {
     splits: splits,
     birthdays: birthdays,
     wishlists: wishlists,
+    chipIns: chipIns,
     you: you,
     savedGroups: withGroups ? savedGroups : null,
     pushPermission: pushes == null ? null : FakePushPermission(state: pushes),

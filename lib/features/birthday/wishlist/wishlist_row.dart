@@ -106,13 +106,16 @@ class WishlistRow extends ConsumerWidget {
 }
 
 /// The Wishlist row's line for [plan]'s [wishes] (Builds 6): how many, and
-/// how many are claimed by anyone, the reader included.
+/// how many are claimed by anyone, the reader included. The chip-in's gift
+/// isn't counted as taken, as V2BdayPlan reads (bday-3, Builds 8).
 String wishlistRowLine(
   AppLocalizations strings,
   BirthdayPlan plan,
   List<PlanWish> wishes,
 ) {
   if (wishes.isEmpty) return strings.wishlistNoneYet(plan.personName);
-  final taken = wishes.where((it) => it.state != WishState.open).length;
+  final taken = wishes
+      .where((it) => it.state == WishState.taken || it.state == WishState.yours)
+      .length;
   return strings.wishlistRowLine(wishes.length, taken);
 }
