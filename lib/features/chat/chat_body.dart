@@ -28,6 +28,7 @@ import 'chat_add_button.dart';
 import 'chat_add_items.dart';
 import 'chat_card_view.dart';
 import 'chat_composer.dart';
+import 'chat_draft_offers.dart';
 import 'chat_held_message.dart';
 import 'chat_jump.dart';
 import 'chat_jump_glow.dart';
@@ -100,6 +101,10 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
   bool _refusedAsCancelled = false;
 
   ChatRoom get _room => widget.room;
+
+  /// Words left for this chat's box from outside it, taken once as it
+  /// opens (`ChatDraftOffers`).
+  late final String? _offered = ref.read(chatDraftOffersProvider).take(_room);
 
   /// The event whose chat this is; null for a crew chat.
   String? get _eventId => _room.eventId;
@@ -257,6 +262,7 @@ class _ChatBodyState extends ConsumerState<ChatBody> {
                     onStopReply: () => setState(() => _replyTo = null),
                     people: ref.watch(chatPeopleProvider(_room)),
                     leading: _addButton(words, online: online),
+                    startWith: _offered,
                   ),
                 ),
             ],

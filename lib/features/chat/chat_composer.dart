@@ -46,6 +46,7 @@ class ChatComposer extends StatefulWidget {
     this.onStopReply,
     this.people = const [],
     this.leading,
+    this.startWith,
   });
 
   /// The most characters a message takes, or null while it isn't known,
@@ -67,6 +68,10 @@ class ChatComposer extends StatefulWidget {
   /// V2ChatAddMenu), or null for none.
   final Widget? leading;
 
+  /// Words the box starts with, unsent, as Say thanks leaves them at the
+  /// end of a birthday card (bday-1, `ChatDraftOffers`); null starts empty.
+  final String? startWith;
+
   @override
   State<ChatComposer> createState() => _ChatComposerState();
 }
@@ -84,6 +89,7 @@ class _ChatComposerState extends State<ChatComposer> {
   @override
   void initState() {
     super.initState();
+    _text.text = widget.startWith ?? '';
     _text.addListener(_changed);
     _shownReply = widget.replyTo;
   }
