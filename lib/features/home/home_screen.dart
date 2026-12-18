@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/after_home/after_home_providers.dart';
+import '../../core/after_home/after_setup_wait.dart';
 import '../../core/auth/account_button.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/freshness.dart';
@@ -31,6 +32,7 @@ import '../inbox/bell_button.dart';
 import '../inbox/inbox_providers.dart';
 import '../money/money_providers.dart';
 import '../money_tab/live_money_overview.dart';
+import '../tour/tour_anchor.dart';
 import 'arrival_schedule.dart';
 import 'arrival_welcome.dart';
 import 'coming_up_skeleton.dart';
@@ -84,7 +86,8 @@ import 'up_next_skeleton.dart';
 /// top bar fades in and the title and what is under it rise in, block by
 /// block, then "You're in" lands. Every later Home is the normal tab.
 /// When the first read is slow, the blocks rise as soon as they land
-/// (`ArrivalSchedule`).
+/// (`ArrivalSchedule`). Once the toast has gone and a beat has passed, it
+/// tells the after-Home gate, which may show the tour's offer (tour-1).
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -129,6 +132,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   /// When the content plays its part, fixed when it first shows.
   ArrivalSchedule? _schedule;
 
+  /// On the first arrival after setup, the wait for the after-Home gate's
+  /// second door.
+  Timer? _settling;
+
   @override
   void initState() {
     super.initState();
@@ -137,8 +144,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     _switched = ref.read(groupSwitchMotionProvider).takeHomeRise();
     _arriving = _welcomed || _startUp != null || _switched;
     final cue = _startUp;
-    // A cold start: the after-Home gate watches it from here on.
-    if (cue != null) ref.read(afterHomeGateProvider);
+    // A cold start, or the first arrival after setup: the after-Home gate
+    // watches it from here on.
+    if (cue != null || _welcomed) ref.read(afterHomeGateProvider);
     if (!_arriving) return;
     if (cue == null) {
       _sinceOpened.forward();
@@ -163,6 +171,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     if (mounted) unawaited(ref.read(afterHomeGateProvider).arrived(context));
   }
 
+  /// The first arrival after setup, its content shown: once "You're in"
+  /// has gone and a beat has passed, the after-Home gate's second door
+  /// opens, so the tour's offer can rise (tour-1, Builds 3; Motion 47).
+  void _settleAfter(ArrivalSchedule schedule) {
+    if (!_welcomed || _settling != null) return;
+    final wait = afterSetupWait(
+      toastWait: schedule.toastWait,
+      reduceMotion: ReduceMotion.isOn(context),
+    );
+    _settling = Timer(wait, () {
+      if (mounted) unawaited(ref.read(afterHomeGateProvider).settled(context));
+    });
+  }
+
   /// Once the first read has landed, with content or not, the launch
   /// cover may finish (Motion 25 waits for it).
   void _tellReady(HomeLoad? load) {
@@ -181,6 +203,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   @override
   void dispose() {
     _startUp?.removeListener(_cued);
+    _settling?.cancel();
     _sinceOpened.dispose();
     _switchCue.dispose();
     super.dispose();
@@ -260,8 +283,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
         rises: false,
         play: _arriving && !_switched,
         child: AppTopBar.home(
-          actions: const [BellButton(), NewEventButton(), AccountButton()],
-          selector: groupSelectorOf(ref),
+          actions: const [
+            TourAnchor(id: TourAnchorId.bell, child: BellButton()),
+            TourAnchor(id: TourAnchorId.newEvent, child: NewEventButton()),
+            AccountButton(),
+          ],
+          selector: switch (groupSelectorOf(ref)) {
+            null => null,
+            final pill => TourAnchor(
+              id: TourAnchorId.groupSelector,
+              child: pill,
+            ),
+          },
         ),
       ),
       body: _live(
@@ -276,6 +309,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             final schedule = _schedule ??= ArrivalSchedule.after(
               ArrivalSchedule.window * _sinceOpened.value,
             );
+            _settleAfter(schedule);
             final group = load!.group.requireValue;
             final shape = load.shape;
             final owing = HomeBalances.shows(

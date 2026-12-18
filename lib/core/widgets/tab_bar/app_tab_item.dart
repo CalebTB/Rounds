@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 import '../icons/app_icons.dart';
 
@@ -11,6 +11,7 @@ class AppTabItem {
     required this.currentIcon,
     this.showDot = false,
     this.semanticLabel,
+    this.around = _asItIs,
   }) : assert(
          !showDot || semanticLabel != null,
          'A dot needs a label that says it in words, such as "Money, 1 new".',
@@ -30,4 +31,10 @@ class AppTabItem {
 
   /// What a screen reader says for the tab. Defaults to [label].
   final String? semanticLabel;
+
+  /// Wraps the tab as the tab bar builds it, such as in the tour's anchor
+  /// (tour-1); as it is unless given.
+  final Widget Function(Widget tab) around;
 }
+
+Widget _asItIs(Widget tab) => tab;

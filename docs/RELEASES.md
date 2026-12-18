@@ -67,6 +67,7 @@ A feature built in pieces instead of sprints (Chat, from Dec 12, 2026) goes thro
    - raises the version and build in `pubspec.yaml`;
    - copies `docs/releases/TEMPLATE.md` to `docs/releases/v<X.Y.Z>.md` and fills it in: "What's new" in plain words for the store, "Preview cards", plus fixes and live steps;
    - writes the preview cards in `lib/features/whats_new/` next to What's new, from the features' boards: up to four cards and an Also new list, their words in the strings file, `whatsNewVersion` set to `X.Y.Z`. It removes the last release's card strings and pictures as it goes, so only this release's cards stay in the app. See "Preview cards" below;
+   - runs the tour's pick again on `dev`, as `docs/tour-pick.md` was made (the gates, the marks out of 10, at most nine stops), and replaces that file. If the stops change, it changes their entries in `lib/features/tour/tour_stops.dart`, their strings and their `TourAnchor`s together, and says so in the notes. A stop added doesn't bring the tour back to anyone who has seen it;
    - opens the pull request into `dev`. You merge it.
 2. **Open the release pull request**, from `dev` into `main`, titled "Release vX.Y.Z". Claude opens it only when you ask.
 3. **"Release check" runs on it.** It fails, and says why, if the app changed and:

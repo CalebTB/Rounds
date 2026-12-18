@@ -525,6 +525,30 @@ After every store update, Rounds shows a short deck of drawn cards once, over a 
 | --- | --- | --- |
 | Motion 46 · What’s new, card to card | `design/motion/MotionWhatsNew.dc.html` | Approved Dec 16. A beat after Home’s arrival (Motion 25), Home blurs and frosts over, the heading fades in and the deck rises. Next slides the deck one window as the next grows from 94%; closing drops it and clears the blur. Reduce Motion fades only. |
 
+## Tour piece 1 · A first look around
+
+Someone who has just started or joined their first group is offered a short tour, once. The offer is the What’s new window alone, with a second, plain Not now button (`design/system/components/Window/README.md`). Each stop dims the real screen, leaves one real control clear with a coral ring, and points a tip at it: the `Tip` component, `design/system/components/Tip/README.md`. Nine stops at most (Caleb, Dec 16). The boards show a joiner’s full tour; a starter alone sees six of the nine. The Circles stop follows `dev`’s circle tiles where the board’s differ (Caleb, Dec 16).
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| The offer, over a starter’s blurred Home | `design/screens/light/V2TourOffer.dc.html` | Dark: `design/screens/dark/DarkV2TourOffer.dc.html` |
+| Stop 1, the group selector (top bar, tip below) | `design/screens/light/V2TourStopGroups.dc.html` | Dark: `design/screens/dark/DarkV2TourStopGroups.dc.html` |
+| Stop 2, the bell (top bar, tip below) | `design/screens/light/V2TourStopBell.dc.html` | Dark: `design/screens/dark/DarkV2TourStopBell.dc.html` |
+| Stop 3, New event (top bar, tip below) | `design/screens/light/V2TourStop.dc.html` | Dark: `design/screens/dark/DarkV2TourStop.dc.html` |
+| Stop 4, Reply on Coming up (low on the screen, tip above) | `design/screens/light/V2TourStopLow.dc.html` | Dark: `design/screens/dark/DarkV2TourStopLow.dc.html` |
+| Stop 5, the Events tab (tab bar) | `design/screens/light/V2TourStopEvents.dc.html` | Dark: `design/screens/dark/DarkV2TourStopEvents.dc.html` |
+| Stop 6, the Crew tab (tab bar) | `design/screens/light/V2TourStopTab.dc.html` | Dark: `design/screens/dark/DarkV2TourStopTab.dc.html` |
+| Stop 7, Crew chat, on the Crew tab | `design/screens/light/V2TourStopCrewChat.dc.html` | Dark: `design/screens/dark/DarkV2TourStopCrewChat.dc.html` |
+| Stop 8, Circles, on the Crew tab (tip above) | `design/screens/light/V2TourStopCircles.dc.html` | Dark: `design/screens/dark/DarkV2TourStopCircles.dc.html` |
+| Stop 9, the Money tab, the last stop with Done | `design/screens/light/V2TourStopLast.dc.html` | Dark: `design/screens/dark/DarkV2TourStopLast.dc.html` |
+| Largest text size on a small phone (375 × 667), stop 3 | `design/screens/light/V2TourLarge.dc.html` | Dark: `design/screens/dark/DarkV2TourLarge.dc.html` |
+| Settings, the Take the tour row under What’s new | `design/screens/light/V2SettingsTour.dc.html` | Dark: `design/screens/dark/DarkV2SettingsTour.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 47 · The tour’s offer | `design/motion/MotionTourOffer.dc.html` | Approved Dec 16. After setup, once the “You’re in” toast has gone and a beat has passed, Home blurs and frosts over and the window rises; at a cold start it is already there as the launch lifts, nothing rising. Show me drops the window as the dim comes in, then the first ring pops in and the tip rises. Not now, the X, a tap on the blur or a swipe down drop it. Reduce Motion fades only. |
+| Motion 48 · Stop to stop | `design/motion/MotionTourStops.dc.html` | Approved Dec 16. On one screen the spot glides to the next control as the tip fades out and rises back in beside it. To another tab the spot and tip fade, the tab crossfades (Motion 9), the control scrolls into view, then the spot pops in and the tip rises. Done or Skip fade everything out. Reduce Motion crossfades each stop in place. |
+
 ## Dark
 
 Every light board has a twin in `design/screens/dark/` with the same name and a `Dark` prefix.

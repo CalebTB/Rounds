@@ -38,6 +38,7 @@ A feature can ship in pieces instead of numbered sprints: Chat does, from Dec 12
 | `docs/board-shots.md` | How a built, shipped screen's board becomes a screenshot of the app, and its goldens |
 | `docs/built-boards.json` | Every board the app has built, with its goldens, and whether it has shipped |
 | `docs/names.json` | The one list of names: the app, tabs, tables, server functions, retired names |
+| `docs/tour-pick.md` | The onboarding tour's pick: every candidate stop, its marks, in or out and why. Run again at every release prep |
 | `docs/SOURCES.md` | Where the copies come from, and which doc wins |
 | `design/` | Tokens, the design system, every screen and motion board. Read-only |
 | `design/INDEX.md` | Every board, grouped by the sprint that builds it |
@@ -60,6 +61,7 @@ Which doc wins when two disagree: the sprint plan for what is built when (and a 
 10. **Access rules from day one.** Every table has row-level security, policies and tests in the migration that creates it.
 11. **Ask before removing or renaming.** Unused code goes through `/prune`. A name changes through `/change-name`.
 12. **Every sprint ends with a hand-off note,** written by its close. Caleb marks a sprint done, after running its "Done when" list on real phones.
+13. **The tour stays current.** The onboarding tour is one list, `lib/features/tour/tour_stops.dart`: at most nine stops, each a list entry, two strings and one `TourAnchor` round a real control. Every plan has a "Tour:" line; a part that moves, renames or removes a wrapped control moves its stop with it; release prep runs the pick again (`docs/tour-pick.md`). Raising the cap of nine is Caleb's call.
 
 The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design files and tests.
 
@@ -108,7 +110,7 @@ The rule files in `.claude/rules/` carry the detail for Dart, Supabase, design f
 
 ## Checks
 
-- `python3 scripts/check_all.py` runs the name, reference and Dart checks, and checks every built board has its goldens and shot. CI runs it on every pull request.
+- `python3 scripts/check_all.py` runs the name, reference and Dart checks, checks every built board has its goldens and shot, and runs the tour check (`scripts/check_tour.py`): every stop's anchor wrapped once in `lib/`, its tab real, its words in the strings file and inside 30 and 90 characters, and no more than nine stops. CI runs it on every pull request.
 - `test/board_shots/board_shots_test.dart` compares every built screen with its goldens, on Linux. `flutter test --update-goldens test/board_shots/board_shots_test.dart` makes them again, on purpose only.
 - A hook runs the Dart check on every Dart file as it is written, and the name and reference checks before a turn ends.
 - A hook (`.claude/hooks/pre_bash.py`) blocks a push to `main` or `dev`, a commit on either, a pull request with no base named, a pull request into `main` from a sprint branch, merging a pull request, and making or pushing a tag, before the command runs. Another (`.claude/hooks/pre_edit.py`) blocks edits to `design/`, `docs/plan/`, `docs/spec/`, env files, committed migrations and a committed sprint plan.

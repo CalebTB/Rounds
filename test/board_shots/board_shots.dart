@@ -35,6 +35,7 @@ import 'sprint_16_circles_shots.dart';
 import 'sprint_16_home_shots.dart';
 import 'sprint_16_santa_shots.dart';
 import 'sprint_16_tabs_shots.dart';
+import 'tour_1_shots.dart';
 import 'whats_new_1_shots.dart';
 
 final List<BoardShot> boardShots = [
@@ -72,4 +73,5 @@ final List<BoardShot> boardShots = [
   ...nudges1WhoShots,
   ...nudges1AutoShots,
   ...whatsNew1Shots,
+  ...tour1Shots,
 ];

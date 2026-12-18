@@ -114,6 +114,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                 label: tab.label(strings),
                 icon: tab.icon,
                 currentIcon: tab.currentIcon,
+                around: tab.around,
               ),
           ],
           currentIndex: shell.currentIndex,
