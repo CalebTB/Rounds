@@ -143,6 +143,23 @@ void main() {
     expect(server.seen.single.query['key'], 'in.("crew_chat_keep_days")');
   });
 
+  test('reads a birthday note\'s most characters from app_config '
+      '(bday-1)', () async {
+    server.answer = (_) => (
+      status: 200,
+      body: [
+        {'key': 'birthday_note_max_length', 'value': 200},
+      ],
+    );
+
+    final most = await SupabaseLimitsRepository(
+      server.client,
+    ).birthdayNoteMaxLength();
+
+    expect(most, 200);
+    expect(server.seen.single.query['key'], 'in.("birthday_note_max_length")');
+  });
+
   test(
     'reads a chat poll\'s two limits from app_config (Chat piece 2)',
     () async {

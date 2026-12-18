@@ -36,6 +36,21 @@ abstract final class AppTextStyles {
     ],
   );
 
+  /// The greeting on the birthday card and the envelope: “Happy birthday,
+  /// Priya”. Never longer than three short lines.
+  static const TextStyle display = TextStyle(
+    fontFamily: 'Bricolage Grotesque',
+    fontSize: 56,
+    height: 1,
+    leadingDistribution: TextLeadingDistribution.even,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1.68,
+    fontVariations: [
+      FontVariation('wght', 800),
+      FontVariation('opsz', 56),
+    ],
+  );
+
   /// Title of a tab root: Home, Events, Crew, Money.
   static const TextStyle largeTitle = TextStyle(
     fontSize: 34,

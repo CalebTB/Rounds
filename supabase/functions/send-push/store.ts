@@ -79,6 +79,12 @@ export interface PushStore {
    */
   crewPushesMinVersion(): Promise<string | null>;
 
+  /**
+   * app_config's birthday_plan_min_app_version (bday-1): the first app
+   * version that opens the birthday plan's pushes. Null when it isn't set.
+   */
+  birthdayPlanMinVersion(): Promise<string | null>;
+
   /** Deletes a phone's token that FCM says is dead. */
   forgetToken(token: string): Promise<void>;
 }

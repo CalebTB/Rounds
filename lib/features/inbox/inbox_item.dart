@@ -199,8 +199,8 @@ class InboxItem {
   /// Whether its row has a day to say: every kind but a date poll's rows
   /// before its pick, a birthday, which is today, a chat row, whose event
   /// may be a poll with no day yet and which says none, and the money
-  /// rows, which say amounts instead, and a thing taken off the bring
-  /// list, which says the thing.
+  /// rows, which say amounts instead, a thing taken off the bring list,
+  /// which says the thing, and a birthday plan's rows (bday-1).
   static bool hasDay(PushKind kind) => switch (kind) {
     PushKind.pollNew ||
     PushKind.pollNudge ||
@@ -210,7 +210,11 @@ class InboxItem {
     PushKind.expenseNew ||
     PushKind.balancePaid ||
     PushKind.balanceNudge ||
-    PushKind.slotRemoved => false,
+    PushKind.slotRemoved ||
+    PushKind.birthdayHeadsUp ||
+    PushKind.birthdayLastCall ||
+    PushKind.birthdayCard ||
+    PushKind.birthdayToday => false,
     _ => true,
   };
 

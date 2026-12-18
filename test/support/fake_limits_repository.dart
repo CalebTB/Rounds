@@ -50,6 +50,10 @@ const fakeMoneyLimits = MoneyLimits(
   payLinkMaxLength: 100,
 );
 
+/// A birthday card note's most characters, as `app_config` has it
+/// (bday-1, Decided 5).
+const fakeBirthdayNoteMaxLength = 200;
+
 /// The bring list's limits as `app_config` has them (Sprint 12): a thing
 /// 40 characters, 30 things a list.
 const fakeBringLimits = BringLimits(labelMaxLength: 40, maxPerEvent: 30);
@@ -79,6 +83,7 @@ class FakeLimitsRepository implements LimitsRepository {
     this.money = fakeMoneyLimits,
     this.bring = fakeBringLimits,
     this.chatPolls = fakeChatPollLimits,
+    this.birthdayNote = fakeBirthdayNoteMaxLength,
   });
 
   NameLimits limits;
@@ -90,6 +95,7 @@ class FakeLimitsRepository implements LimitsRepository {
   MoneyLimits money;
   BringLimits bring;
   ChatPollLimits chatPolls;
+  int birthdayNote;
   Object? error;
   Completer<void>? hold;
   int reads = 0;
@@ -99,6 +105,7 @@ class FakeLimitsRepository implements LimitsRepository {
   int chatReads = 0;
   int crewChatReads = 0;
   int moneyReads = 0;
+  int birthdayNoteReads = 0;
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -143,6 +150,15 @@ class FakeLimitsRepository implements LimitsRepository {
     final failure = error;
     if (failure != null) throw failure;
     return chat;
+  }
+
+  @override
+  Future<int> birthdayNoteMaxLength() async {
+    birthdayNoteReads++;
+    await hold?.future;
+    final failure = error;
+    if (failure != null) throw failure;
+    return birthdayNote;
   }
 
   @override

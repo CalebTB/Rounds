@@ -29,6 +29,12 @@
 // them (versions.ts); an older phone gets an event_nudge that asks only for
 // an answer as rsvp_nudge. A nudge from a group the person turned nudges
 // down for sends nothing (membership.ts).
+//
+// The birthday plan's pushes (bday-1) go only to phones at or above its own
+// minimum (versions.ts); an older phone gets the birthday card's push with
+// words that ask for an update. The card's push is on the always list; the
+// friends' pushes follow the group's mute. The birthday person's switch is
+// the database's: it writes no friends' rows with it off.
 
 import { isAlways, needsAnswer } from "./always.ts";
 import { aboutMessageId, chatPushes, isAboutOneMessage, isChatRow, messagePushes, sendingIds } from "./chat.ts";
@@ -37,7 +43,7 @@ import { allowsPush } from "./prefs.ts";
 import type { PushSender, SendResult } from "./sender.ts";
 import type { PushStore } from "./store.ts";
 import type { Device, Notification, Prefs, PushMessage } from "./types.ts";
-import { legacyKind, olderPhones, phonesFor } from "./versions.ts";
+import { isBirthdayPlanKind, legacyKind, olderPhones, olderWordsKey, phonesFor } from "./versions.ts";
 import { wordsFor } from "./words.ts";
 
 export type Summary = {
@@ -87,17 +93,19 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
   // or a cancel in it (notify-1).
   const answerEvents = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.event_id as string] : [])));
   const answerPeople = unique(rows.flatMap((row) => (needsAnswer(row) ? [row.user_id] : [])));
-  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach, minVersion, answers] = await Promise.all([
-    store.devices(people),
-    store.prefs(people),
-    store.eventGroups(events),
-    store.eventCircles(events),
-    store.memberships(unique([...people, ...birthdayPeople])),
-    store.messageBodies(messages),
-    store.guestReach(events),
-    rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
-    answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
-  ]);
+  const [devices, prefs, eventGroups, eventCircles, memberships, bodies, reach, crewMin, birthdayMin, answers] =
+    await Promise.all([
+      store.devices(people),
+      store.prefs(people),
+      store.eventGroups(events),
+      store.eventCircles(events),
+      store.memberships(unique([...people, ...birthdayPeople])),
+      store.messageBodies(messages),
+      store.guestReach(events),
+      rows.some(mayNeedNewApp) ? store.crewPushesMinVersion() : Promise.resolve(null),
+      rows.some((row) => isBirthdayPlanKind(row.kind)) ? store.birthdayPlanMinVersion() : Promise.resolve(null),
+      answerEvents.length > 0 ? store.answers(answerEvents, answerPeople) : Promise.resolve([]),
+    ]);
   const circleMembers = await store.circleMembers(unique([...eventCircles.values()]));
   const phones = byUser(devices);
   const settings = new Map<string, Prefs>(prefs.map((p) => [p.user_id, p]));
@@ -126,10 +134,12 @@ async function sendBatch(rows: Notification[], store: PushStore, sender: PushSen
     }
     for (const push of pushes) {
       const mine = phones.get(row.user_id) ?? [];
+      const minVersion = isBirthdayPlanKind(push.kind) ? birthdayMin : crewMin;
       await sendToPhones(push, phonesFor(push, mine, minVersion), dead, store, sender, summary);
       const asKind = legacyKind(push);
       if (asKind !== null) {
-        await sendToPhones(push, olderPhones(push, mine, minVersion), dead, store, sender, summary, asKind);
+        const older = { asKind, wordsKey: olderWordsKey(push) ?? undefined };
+        await sendToPhones(push, olderPhones(push, mine, minVersion), dead, store, sender, summary, older);
       }
     }
   }
@@ -140,10 +150,13 @@ function mayNeedNewApp(row: Notification): boolean {
   return isChatRow(row) || isAboutOneMessage(row) || row.kind === "event_nudge";
 }
 
+/** How an older phone gets a push (versions.ts): the kind its data names, and its own words. */
+type Older = { asKind: string; wordsKey?: string };
+
 /**
- * One push to each of a person's phones, in that phone's zone. [asKind],
- * when given, is the kind the push's data names in place of the row's: an
- * older phone's (versions.ts).
+ * One push to each of a person's phones, in that phone's zone. [older],
+ * when given, is how an older phone gets it: the kind the push's data names
+ * in place of the row's, and the words key in place of its own.
  */
 async function sendToPhones(
   row: Notification,
@@ -152,16 +165,16 @@ async function sendToPhones(
   store: PushStore,
   sender: PushSender,
   summary: Summary,
-  asKind?: string,
+  older?: Older,
 ) {
   for (const phone of phones) {
     if (dead.has(phone.token)) continue;
-    const words = wordsFor(row, phone.time_zone);
+    const words = wordsFor(row, phone.time_zone, undefined, older?.wordsKey);
     if (!words) {
       summary.skipped++;
       return;
     }
-    const data = { ...pushData(row), ...(asKind === undefined ? {} : { kind: asKind }) };
+    const data = { ...pushData(row), ...(older === undefined ? {} : { kind: older.asKind }) };
     const result = await sendOne(sender, { token: phone.token, platform: phone.platform, ...words, data });
     summary[result]++;
     if (result === "gone") {
@@ -176,7 +189,8 @@ async function sendToPhones(
  * its event; a new cost's expense_id, and a balance nudge's actor_id, so
  * the tap opens the cost, or Settle up with whoever nudged (Sprint 10);
  * and the row's group_id, so it opens in that group (Sprint 16); a
- * reaction's or mention's message_id, so it opens at that message (chat-1).
+ * reaction's or mention's message_id, so it opens at that message (chat-1);
+ * a birthday plan's plan_id, so it opens that plan (bday-1).
  */
 function pushData(row: Notification): PushMessage["data"] {
   const data: PushMessage["data"] = { kind: row.kind, notification_id: row.id };
@@ -187,6 +201,8 @@ function pushData(row: Notification): PushMessage["data"] {
   if (row.kind === "balance_nudge" && row.actor_id) data.actor_id = row.actor_id;
   const message = aboutMessageId(row);
   if (message !== null) data.message_id = message;
+  const plan = row.data.plan_id;
+  if (isBirthdayPlanKind(row.kind) && typeof plan === "string") data.plan_id = plan;
   return data;
 }
 

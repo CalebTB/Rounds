@@ -42,6 +42,18 @@ void main() {
     },
   );
 
+  test('angles come out in radians, written as their degrees', () {
+    final out = generateThemeFiles(
+      tokensJson,
+    )['lib/core/theme/generated/app_angles.dart']!;
+    expect(out, contains('static const double tiltSm = 1 * math.pi / 180;'));
+    expect(out, contains('static const double tiltMd = 1.5 * math.pi / 180;'));
+    expect(
+      out,
+      contains('static const double confettiTurn = 45 * math.pi / 180;'),
+    );
+  });
+
   test('token names stay the same, in camelCase', () {
     expect(camel('space-4'), 'space4');
     expect(camel('duration-base'), 'durationBase');

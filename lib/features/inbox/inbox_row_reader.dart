@@ -83,6 +83,11 @@ abstract final class InboxRowReader {
       // Read only with what it asks (nudges-1).
       PushKind.eventNudge =>
         InboxNudge.fromData(data['asks'], data['automatic']) != null,
+      // A birthday plan's rows wait for their words (bday-1, Part B).
+      PushKind.birthdayHeadsUp ||
+      PushKind.birthdayLastCall ||
+      PushKind.birthdayCard ||
+      PushKind.birthdayToday => false,
       _ => true,
     };
     if (!complete) return null;

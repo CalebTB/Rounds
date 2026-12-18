@@ -1169,22 +1169,23 @@
    "dark": "design/screens/dark/DarkV2NudgeDown.dc.html"
   },
   {
-   "title": "Home, a birthday two weeks out",
+   "title": "Birthday · Home, a birthday two weeks out",
    "file": "design/screens/light/V2BdayHome.dc.html",
-   "sprint": 23,
+   "piece": "bday-1",
    "dark": "design/screens/dark/DarkV2BdayHome.dc.html"
   },
   {
-   "title": "What the birthday pushes say",
+   "title": "Birthday · The pushes: heads-up, and the card push",
    "file": "design/screens/light/V2BdayPush.dc.html",
-   "sprint": 23,
+   "piece": "bday-1",
    "dark": "design/screens/dark/DarkV2BdayPush.dc.html"
   },
   {
-   "title": "Birthday plan",
+   "title": "Birthday · The plan",
    "file": "design/screens/light/V2BdayPlan.dc.html",
-   "sprint": 23,
-   "dark": "design/screens/dark/DarkV2BdayPlan.dc.html"
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayPlan.dc.html",
+   "note": "`bday-1` builds the Group card row only; the wishlist and chip-in rows are `bday-2` and `bday-3`."
   },
   {
    "title": "A friend’s wishlist",
@@ -1217,18 +1218,18 @@
    "dark": "design/screens/dark/DarkV2BdayChipInPay.dc.html"
   },
   {
-   "title": "Sign the group card",
+   "title": "Birthday · Sign the group card",
    "file": "design/screens/light/V2BdayCard.dc.html",
-   "sprint": 23,
+   "piece": "bday-1",
    "dark": "design/screens/dark/DarkV2BdayCard.dc.html",
-   "note": "Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23."
+   "note": "Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18)."
   },
   {
-   "title": "The card, opened on the day",
+   "title": "Birthday · The card, opened on the day",
    "file": "design/screens/light/V2BdayCardOpen.dc.html",
-   "sprint": 23,
+   "piece": "bday-1",
    "dark": "design/screens/dark/DarkV2BdayCardOpen.dc.html",
-   "note": "Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23."
+   "note": "Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18)."
   },
   {
    "title": "Event page, with rides",
@@ -1595,6 +1596,80 @@
    "file": "design/screens/light/V2SettingsTour.dc.html",
    "piece": "tour-1",
    "dark": "design/screens/dark/DarkV2SettingsTour.dc.html"
+  },
+  {
+   "title": "Birthday · Crew tab, a birthday plan open",
+   "file": "design/screens/light/V2BdayCrew.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayCrew.dc.html"
+  },
+  {
+   "title": "Birthday · A friend’s profile, a birthday plan open",
+   "file": "design/screens/light/V2BdayMember.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayMember.dc.html"
+  },
+  {
+   "title": "Birthday · Sign the group card, signed",
+   "file": "design/screens/light/V2BdayCardSigned.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayCardSigned.dc.html"
+  },
+  {
+   "title": "Birthday · Home, the day before, not signed",
+   "file": "design/screens/light/V2BdayHomeLast.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayHomeLast.dc.html"
+  },
+  {
+   "title": "Birthday · More pushes: last call, friends on the day, an older Rounds",
+   "file": "design/screens/light/V2BdayPushMore.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayPushMore.dc.html"
+  },
+  {
+   "title": "Birthday · Your birthday, the card arrives",
+   "file": "design/screens/light/V2BdayEnvelope.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayEnvelope.dc.html"
+  },
+  {
+   "title": "Birthday · Home on your birthday",
+   "file": "design/screens/light/V2BdayHomeDay.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayHomeDay.dc.html"
+  },
+  {
+   "title": "Birthday · The card, at the end",
+   "file": "design/screens/light/V2BdayCardThanks.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayCardThanks.dc.html"
+  },
+  {
+   "title": "Birthday · Crew chat on your birthday",
+   "file": "design/screens/light/V2BdayCrewChatDay.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayCrewChatDay.dc.html"
+  },
+  {
+   "title": "Birthday · Home on a friend’s birthday",
+   "file": "design/screens/light/V2BdayHomeToday.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayHomeToday.dc.html"
+  },
+  {
+   "title": "Birthday · Your profile, the Birthday cards section",
+   "file": "design/screens/light/V2BdayYouCards.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayYouCards.dc.html",
+   "note": "`bday-1` builds the Birthday cards section only; Your wishlist is `bday-2`."
+  },
+  {
+   "title": "Birthday · The plan, after the day",
+   "file": "design/screens/light/V2BdayPlanAfter.dc.html",
+   "piece": "bday-1",
+   "dark": "design/screens/dark/DarkV2BdayPlanAfter.dc.html",
+   "note": "`bday-1` builds the Group card row only."
   }
  ],
  "motion": [
@@ -1800,7 +1875,7 @@
    "sprints": [
     23
    ],
-   "note": "Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23."
+   "note": "Replaced by Motion 49 (Caleb, Dec 16). Not built."
   },
   {
    "number": 28,
@@ -1854,10 +1929,10 @@
    "number": 34,
    "title": "Signing the card",
    "file": "design/motion/MotionSign.dc.html",
-   "sprints": [
-    23
-   ],
-   "note": "Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23."
+   "note": "Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18).",
+   "pieces": [
+    "bday-1"
+   ]
   },
   {
    "number": 35,
@@ -1984,6 +2059,15 @@
     "tour-1"
    ],
    "note": "Approved Dec 16. On one screen the spot glides to the next control (duration-base, ease-glide) as the tip fades out and rises back in beside it. To another tab the spot and tip fade, the tab crossfades (Motion 9), the control scrolls into view, then the spot pops in and the tip rises. Done or Skip fade everything out (duration-fast). Reduce Motion crossfades each stop in place."
+  },
+  {
+   "number": 49,
+   "title": "The card arrives and opens",
+   "file": "design/motion/MotionCardArrives.dc.html",
+   "pieces": [
+    "bday-1"
+   ],
+   "note": "Approved Dec 16; replaces Motion 27. On the first landing on Home that day it comes by itself over Home: the blur, the envelope rising in the window, the plum card. From Home’s card or a card on your profile a tap starts it at the window. It ends with the plum card, the greeting and confetti, the sheet and the notes landing. Reduce Motion gets the fast crossfade. Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18)."
   }
  ],
  "dark_only": [
@@ -1996,6 +2080,7 @@
   "chat-5": "Chat piece 5: live cards",
   "chat-6": "Chat piece 6: suggestions",
   "whats-new-1": "What’s new piece 1: the preview after an update",
-  "tour-1": "Tour piece 1: a first look around"
+  "tour-1": "Tour piece 1: a first look around",
+  "bday-1": "Birthday piece 1: the card"
  }
 }

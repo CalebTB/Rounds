@@ -31,4 +31,8 @@ abstract interface class LimitsRepository {
   Future<MoneyLimits> moneyLimits();
 
   Future<BringLimits> bringLimits();
+
+  /// A birthday card note's most characters (`birthday_note_max_length`,
+  /// bday-1, Decided 5), counted as the server counts them, in code points.
+  Future<int> birthdayNoteMaxLength();
 }

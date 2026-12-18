@@ -18,6 +18,11 @@
 -- Guests (Sprint 17): Sam hosts Game night at mine, a one-off with two web
 -- guests (Pat, Kim) and one claimed guest, Jordan.
 --
+-- Birthday plans (bday-1): Priya's birthday is six days off and her plan in
+-- The Usuals is open, three of seven signed (Jordan and Alex not yet); it's
+-- Jordan's birthday today, and his card from The Usuals is waiting. Both
+-- birthdays move to fit the day the seed runs.
+--
 -- Circles (Sprint 16.5): Sam started Climbers in The Usuals with Alex and
 -- Priya, and made Climbing gym, coming up, just for them. Jordan, also in
 -- The Usuals, is in no circle and doesn't see Climbing gym.
@@ -334,6 +339,64 @@ begin
 end $$;
 
 do $$ begin perform set_config('request.jwt.claims', '', true); end $$;
+
+-- Birthday plans (bday-1), in Central time, written straight to the tables
+-- as history is. Priya's birthday is moved to six days from the day the
+-- seed runs, so her plan in The Usuals is open: Sam, Marcus and Dana have
+-- signed; Jordan, Alex, Leo and Nina haven't. Jordan's is moved to today:
+-- his card from The Usuals went out at midnight with four notes, and he
+-- hasn't opened it. pg_cron's queue_birthday_plans then writes the day's
+-- pushes and the crew chat's birthday line from 9 AM.
+do $$
+declare
+  usuals constant uuid := current_setting('cases.usuals')::uuid;
+  zone constant text := 'America/Chicago';
+  today constant date := (now() at time zone 'America/Chicago')::date;
+  priya_day constant date := today + 6;
+  priya_plan uuid;
+  jordan_plan uuid;
+begin
+  update public.profiles
+     set birth_month = extract(month from priya_day), birth_day = extract(day from priya_day)
+   where id = pg_temp.person(201);
+  update public.profiles
+     set birth_month = extract(month from today), birth_day = extract(day from today)
+   where id = pg_temp.person(2);
+
+  insert into public.birthday_plans
+    (group_id, person_id, birthday, time_zone, opens_at, sends_at, closes_at, created_at)
+  values (usuals, pg_temp.person(201), priya_day, zone,
+          (priya_day - 14)::timestamp at time zone zone,
+          priya_day::timestamp at time zone zone,
+          (priya_day + 7)::timestamp at time zone zone,
+          (priya_day - 14)::timestamp at time zone zone)
+  returning id into priya_plan;
+  insert into public.birthday_card_notes (plan_id, user_id, body, created_at, updated_at)
+  select priya_plan, pg_temp.person(x.n), x.body, x.at, x.at
+    from (values (1,   'Another lap around the sun! Dinner’s on me.', now() - interval '6 days'),
+                 (202, 'To the best trivia partner.',                 now() - interval '4 days'),
+                 (203, 'Have the best day, P.',                       now() - interval '1 day'))
+         as x(n, body, at);
+
+  insert into public.birthday_plans
+    (group_id, person_id, birthday, time_zone, opens_at, sends_at, closes_at, sent_at,
+     group_name, created_at)
+  values (usuals, pg_temp.person(2), today, zone,
+          (today - 14)::timestamp at time zone zone,
+          today::timestamp at time zone zone,
+          (today + 7)::timestamp at time zone zone,
+          today::timestamp at time zone zone,
+          'The Usuals',
+          (today - 14)::timestamp at time zone zone)
+  returning id into jordan_plan;
+  insert into public.birthday_card_notes (plan_id, user_id, body, created_at, updated_at)
+  select jordan_plan, pg_temp.person(x.n), x.body, x.at, x.at
+    from (values (1,   'Happy birthday, J! Cake’s on us.', now() - interval '12 days'),
+                 (3,   'HBD! See you Saturday.',           now() - interval '9 days'),
+                 (201, 'So glad you’re in this crew.',     now() - interval '5 days'),
+                 (202, 'Next round’s on me.',              now() - interval '2 days'))
+         as x(n, body, at);
+end $$;
 
 -- No pushes for seeded rows, and none for nights long past.
 delete from public.notifications n

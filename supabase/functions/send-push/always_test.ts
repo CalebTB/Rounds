@@ -41,3 +41,13 @@ Deno.test("nothing else is on the list", () => {
     assertEquals(needsAnswer(row(kind)), false, kind);
   }
 });
+
+Deno.test("the birthday card's push is always on the list (bday-1); the friends' birthday pushes aren't", () => {
+  const birthday = (kind: string): Notification => ({ id: "n", user_id: "ana", kind, event_id: null, group_id: "g1", data: {} });
+  assertEquals(isAlways(birthday("birthday_card"), []), true);
+  assertEquals(isAlways(birthday("birthday_heads_up"), []), false);
+  assertEquals(isAlways(birthday("birthday_last_call"), []), false);
+  assertEquals(isAlways(birthday("birthday_today"), []), false);
+  assertEquals(isAlways(birthday("birthday"), []), false);
+  assertEquals(needsAnswer(birthday("birthday_card")), false);
+});

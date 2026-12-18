@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(29);
 
 \ir cases.sql
 
@@ -120,6 +120,33 @@ select results_eq(
   $$ values ('guest'::text, 'Jordan'::text, 'going'::text, false),
             ('guest', 'Kim', 'maybe', true), ('guest', 'Pat', 'going', true) $$,
   'Game night at mine has two web guests and Jordan, claimed');
+reset role;
+
+-- Birthday plans (bday-1): Priya's is open to her friends, Jordan's card is
+-- waiting for him.
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select results_eq(
+  $$ select person_name, stage, signed_count, group_size, you_signed
+       from public.seen_birthday_plans(current_setting('cases.usuals')::uuid) $$,
+  $$ values ('Priya'::text, 'open'::text, 3, 7, false) $$,
+  'Jordan sees Priya''s plan open, three of seven signed, not by him');
+select results_eq(
+  $$ select group_name, today, jsonb_array_length(notes), opened_at is null from public.birthday_cards() $$,
+  $$ values ('The Usuals'::text, true, 4, true) $$,
+  'and his own card from The Usuals is today''s, four notes, not opened');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+select results_eq(
+  $$ select person_name, you_signed from public.seen_birthday_plans() order by person_name $$,
+  $$ values ('Jordan'::text, true), ('Priya', true) $$,
+  'Sam has signed both, Jordan''s card and Priya''s');
+select is((select count(*)::int from public.birthday_cards()), 0, 'Sam has no card of his own');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
+select is((select count(*)::int from public.seen_birthday_plans() where person_name = 'Priya'), 0,
+  'Priya never sees her own plan');
 reset role;
 
 -- The crew: five fillers, nobody can sign in as them.
