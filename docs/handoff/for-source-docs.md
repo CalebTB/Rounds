@@ -2,6 +2,13 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Birthday piece 1:
+
+- **Sprint plan, Sprint 23 · Birthday autopilot** (`docs/plan/sprint-plan.md`): the deep dive (Dec 16) ships it as three pieces, `bday-1` to `bday-3`, with twelve new boards, Motion 49 in place of Motion 27, the tables `birthday_plans` and `birthday_card_notes`, four push kinds and the version gate. The approved plans are `docs/sprints/bday-1-plan.md` and the two beside it.
+- **Spec:** the rows for `birthday_plans` and `birthday_card_notes`, the four push kinds and the four `app_config` keys are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec, with `group_name` and `created_at` on the plan (A9).
+- **The canvas** Rounds · Birthdays: the boards were copied into `design/` at `1797482077-6c8d` (G1). "1 OF 2" on a second envelope (Decided 11) isn't drawn; draw it there, or leave it until the boards become screenshots.
+- **Notion:** the Birthday autopilot deep dive can say `bday-1` is built and merged (PRs 124 and 125, Dec 18) and closed, waiting on phones. It moves to "9 Archive" once `bday-2` and `bday-3` are closed too.
+
 From Sprint 18:
 
 - **Sprint plan, Sprint 18 · The website** (`docs/plan/sprint-plan.md`): the entry is still the Dec 6 one. The approved plan (`docs/sprints/sprint-18-plan.md`) adds "Keep this for the app", the app's claim, Android's link, Google Play behind a constant, the token out of URLs and profiles with no birthday, the tables `email_codes` and `event_guests.proven_email`, and Done when 5 to 9. Copy them in, with the link preview showing the event's name only.
