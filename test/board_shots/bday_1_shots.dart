@@ -18,6 +18,7 @@ import 'package:rounds/features/birthday/birthday_models.dart';
 import 'package:rounds/features/birthday/card/birthday_card_page.dart';
 import 'package:rounds/features/birthday/plan/group_card_row.dart';
 import 'package:rounds/features/chat/chat_line.dart';
+import 'package:rounds/features/you/you_profile.dart';
 
 import '../features/chat/chat_test_kit.dart' show ChatWorld;
 import '../features/chat/crew_chat_kit.dart';
@@ -25,6 +26,7 @@ import '../features/crew/crew_test_kit.dart' show openCrew, rowFor;
 import '../features/you/you_test_kit.dart' show openYouFromHome;
 import '../support/app_harness.dart';
 import '../support/fake_time_zone.dart';
+import '../support/fake_you_repository.dart';
 import 'board_shot.dart';
 import 'board_world.dart';
 
@@ -146,10 +148,22 @@ Future<void> _sign(WidgetTester tester, BoardWorld world) async {
   await tester.pumpAndSettle();
 }
 
+/// Casey signed in at noon on Dec [day], her own profile born Dec 15,
+/// as the crew has her.
+BoardWorld _caseysWorld(int day) {
+  final world = BoardWorld(me: casey)..clock.current = _dec(day, 12);
+  world.you = FakeYouRepository(caller: () => world.auth.current?.id)
+    ..put(
+      casey.id,
+      YouProfile(firstName: casey.firstName, birthMonth: 12, birthDay: 15),
+    );
+  return world;
+}
+
 /// Casey signed in at noon on her birthday, her card sent: a plain start
 /// brings the envelope up over Home.
 Future<void> _envelope(WidgetTester tester) async {
-  final world = BoardWorld(me: casey)..clock.current = _dec(15, 12);
+  final world = _caseysWorld(15);
   final card = _card(world);
   world.birthdays.today[casey.id] = [card];
   world.birthdays.cards[casey.id] = [card];
@@ -190,7 +204,7 @@ Future<void> _crewChatDay(WidgetTester tester) async {
 
 /// Casey's profile two days after, with her two cards.
 Future<void> _youCards(WidgetTester tester) async {
-  final world = BoardWorld(me: casey)..clock.current = _dec(17, 12);
+  final world = _caseysWorld(17);
   world.birthdays.cards[casey.id] = [
     _card(world, opened: true),
     BirthdayCard(
