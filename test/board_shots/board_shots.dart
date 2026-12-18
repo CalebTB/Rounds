@@ -3,6 +3,7 @@
 // checks the two agree, and that each board has its pictures.
 import 'bday_1_shots.dart';
 import 'bday_2_shots.dart';
+import 'bday_3_shots.dart';
 import 'board_shot.dart';
 import 'chat_1_reactions_shots.dart';
 import 'chat_1_replies_shots.dart';
@@ -78,4 +79,5 @@ final List<BoardShot> boardShots = [
   ...tour1Shots,
   ...bday1Shots,
   ...bday2Shots,
+  ...bday3Shots,
 ];

@@ -5,8 +5,8 @@
 // The plan's Wishlist row is in bday-1's V2BdayPlan and V2BdayPlanAfter
 // shots, and Your wishlist under Birthday cards in its V2BdayYouCards.
 //
-// The Stand mixer's "The group's chip-in" is bday-3's, so it reads Claim
-// here.
+// From bday-3 the Stand mixer is Jordan's gift chip-in (bday-1's shots put
+// it on the plan), so it reads "The group's chip-in", as the board does.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/features/birthday/wishlist/wishlist_row.dart';
 import 'package:rounds/features/money/pay_links.dart';

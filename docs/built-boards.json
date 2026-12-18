@@ -1423,6 +1423,27 @@
       "sprint": "bday-2",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2BdayChipInNew",
+      "dark": "DarkV2BdayChipInNew",
+      "sprint": "bday-3",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayChipIn",
+      "dark": "DarkV2BdayChipIn",
+      "sprint": "bday-3",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayChipInPay",
+      "dark": "DarkV2BdayChipInPay",
+      "sprint": "bday-3",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }
