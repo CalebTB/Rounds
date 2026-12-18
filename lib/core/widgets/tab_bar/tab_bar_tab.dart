@@ -10,7 +10,9 @@ import '../new_dot.dart';
 import 'app_tab_item.dart';
 
 /// One tab: its icon over its `micro` label, `text` and filled when
-/// current, `text-subtle` and outlined otherwise.
+/// current, `text-subtle` and outlined otherwise. The item's `around` wraps
+/// the icon and label alone, not the whole cell, so the tour's clear spot
+/// hugs them as the tab stop boards draw it (tour-1 close).
 ///
 /// Becoming current, the filled icon bounces in on `easePop` and the label
 /// colour fades in `durationFast` (Motion 9). With Reduce Motion on the two
@@ -99,44 +101,46 @@ class _TabBarTabState extends State<TabBarTab>
             constraints: const BoxConstraints(minHeight: AppSizes.tabBar),
             child: Center(
               heightFactor: 1,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                spacing: AppSpacing.space1,
-                children: [
-                  Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      shownIcon,
-                      if (item.showDot)
-                        PositionedDirectional(
-                          top: 0,
-                          end: -AppSpacing.space1,
-                          child: NewDot(ring: c.surface),
-                        ),
-                    ],
-                  ),
-                  KeptTween<TextStyle>(
-                    tween: TextStyleTween(
-                      end: DefaultTextStyle.of(
-                        context,
-                      ).style.merge(AppTextStyles.micro.copyWith(color: ink)),
+              child: item.around(
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: AppSpacing.space1,
+                  children: [
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        shownIcon,
+                        if (item.showDot)
+                          PositionedDirectional(
+                            top: 0,
+                            end: -AppSpacing.space1,
+                            child: NewDot(ring: c.surface),
+                          ),
+                      ],
                     ),
-                    duration: AppDurations.durationFast,
-                    curve: AppEasing.easeSettle,
-                    builder: (context, style, label) => DefaultTextStyle(
-                      style: style,
-                      textAlign: TextAlign.center,
-                      child: label!,
+                    KeptTween<TextStyle>(
+                      tween: TextStyleTween(
+                        end: DefaultTextStyle.of(
+                          context,
+                        ).style.merge(AppTextStyles.micro.copyWith(color: ink)),
+                      ),
+                      duration: AppDurations.durationFast,
+                      curve: AppEasing.easeSettle,
+                      builder: (context, style, label) => DefaultTextStyle(
+                        style: style,
+                        textAlign: TextAlign.center,
+                        child: label!,
+                      ),
+                      // One word on one line. At the largest text it is
+                      // wider than its tab, so it shrinks to fit rather than
+                      // break the word.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(item.label, maxLines: 1, softWrap: false),
+                      ),
                     ),
-                    // One word on one line. At the largest text it is
-                    // wider than its tab, so it shrinks to fit rather than
-                    // break the word.
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(item.label, maxLines: 1, softWrap: false),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
