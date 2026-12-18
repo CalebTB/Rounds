@@ -18,6 +18,7 @@ import '../features/home/home_support.dart';
 import '../features/money_tab/money_test_kit.dart' show HeldMoney, paidBy;
 import '../support/app_harness.dart';
 import '../support/fake_auth.dart';
+import '../support/fake_birthday_repository.dart';
 import '../support/fake_chat_repository.dart';
 import '../support/fake_member_actions.dart';
 import '../support/fake_circles_repository.dart';
@@ -111,6 +112,13 @@ class BoardWorld {
   final blocks = FakeBlocksRepository();
   final links = FakeLinkOpener();
   late final inbox = FakeInboxRepository(clock: clock);
+
+  /// Birthday plans, notes and cards: none unless a shot puts its own in
+  /// (bday-1).
+  late final birthdays = FakeBirthdayRepository(
+    caller: () => auth.current?.id,
+    now: clock.now,
+  );
 
   /// The group's chats: the app's own empty ones unless a shot puts its
   /// own here before [pump].
@@ -354,6 +362,7 @@ class BoardWorld {
     links: links,
     inbox: inbox,
     splits: splits,
+    birthdays: birthdays,
     savedGroups: withGroups ? savedGroups : null,
     pushPermission: pushes == null ? null : FakePushPermission(state: pushes),
     textScale: textScale,

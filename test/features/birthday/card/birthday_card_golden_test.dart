@@ -10,9 +10,7 @@
 library;
 
 import 'dart:async';
-import 'dart:io';
 
-import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,16 +23,6 @@ import '../../../support/fake_birthday_repository.dart';
 import '../../../support/real_font.dart';
 import 'card_kit.dart';
 
-/// Loads the app's own display font, Bricolage Grotesque, from the font
-/// file the app bundles: the greeting is drawn in it. Tests don't load the
-/// app's fonts by themselves, so without this it is drawn in squares.
-Future<void> _loadDisplayFont() async {
-  final file = File('design/system/fonts/BricolageGrotesque-Variable.ttf');
-  final loader = FontLoader('Bricolage Grotesque')
-    ..addFont(Future.value(ByteData.view(file.readAsBytesSync().buffer)));
-  await loader.load();
-}
-
 /// Where in the card a golden stops.
 enum _Stop { envelope, card, end }
 
@@ -42,7 +30,7 @@ void main() {
   setUpAll(() async {
     await loadRoboto();
     await loadRobotoAsIphoneFont();
-    await _loadDisplayFont();
+    await loadDisplayFont();
   });
 
   for (final (theme, brightness) in [

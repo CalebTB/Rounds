@@ -9,14 +9,16 @@
 // They are compared pixel for pixel. A new Flutter that draws an edge a
 // pixel differently fails them too: make them again in that pull request,
 // and say so under "Look changes".
+//
+// The few shots that draw the display style are checked apart, with the
+// app's display font loaded: board_shots_display_font_test.dart.
 @TestOn('linux')
 library;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/real_font.dart';
+import 'board_shot_goldens.dart';
 import 'board_shots.dart';
 
 void main() {
@@ -25,21 +27,5 @@ void main() {
     await loadRobotoAsIphoneFont();
   });
 
-  for (final shot in boardShots) {
-    for (final (theme, name, brightness) in [
-      ('light', shot.board, Brightness.light),
-      if (shot.dark case final dark?) ('dark', dark, Brightness.dark),
-    ]) {
-      testWidgets('$name looks as its golden', (tester) async {
-        SharedPreferences.setMockInitialValues({});
-        tester.platformDispatcher.platformBrightnessTestValue = brightness;
-        addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-        await shot.open(tester);
-        await expectLater(
-          find.byType(MaterialApp),
-          matchesGoldenFile('../goldens/$theme/$name.png'),
-        );
-      }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
-    }
-  }
+  testBoardShots(boardShots.where((shot) => !shot.displayFont));
 }
