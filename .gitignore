@@ -63,3 +63,6 @@ __pycache__/
 
 # Cloudflare wrangler, local runs of the Pages Function
 .wrangler/
+
+# Golden-test failure images (flutter writes them beside a failing test)
+**/failures/
