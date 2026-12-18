@@ -127,11 +127,13 @@ extension InboxWords on AppLocalizations {
       PushKind.slotRemoved => about(
         (n) => inboxSlotRemoved(n, item.label!, title),
       ),
-      // Never read yet (`InboxRowReader`): Part B gives them their words.
-      PushKind.birthdayHeadsUp ||
-      PushKind.birthdayLastCall ||
-      PushKind.birthdayCard ||
-      PushKind.birthdayToday => throw StateError(item.kind.serverName),
+      // A friend's birthday plan (bday-1): its push's words, the friend in
+      // bold.
+      PushKind.birthdayHeadsUp => about(inboxBirthdayHeadsUp),
+      PushKind.birthdayLastCall => about(inboxBirthdayLastCall),
+      PushKind.birthdayToday => about(inboxBirthdayToday),
+      // Never read (`InboxRowReader`): the card's push leaves no row.
+      PushKind.birthdayCard => throw StateError(item.kind.serverName),
     };
     final at = marked.indexOf(_nameMark);
     if (at < 0) return (before: marked, name: null, after: '');

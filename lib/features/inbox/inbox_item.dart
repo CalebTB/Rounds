@@ -95,6 +95,7 @@ class InboxItem {
     this.groupId,
     this.groupName,
     this.nudge,
+    this.planId,
   });
 
   final String id;
@@ -160,6 +161,11 @@ class InboxItem {
   /// by itself. Null for every other kind.
   final InboxNudge? nudge;
 
+  /// For a friend's birthday plan's rows (`PushKind.isBirthdayPlan`,
+  /// bday-1): the plan, which the heads-up's and the last call's rows
+  /// open (`data.plan_id`). Null for every other kind.
+  final String? planId;
+
   /// The group the row is about (Sprint 16): tapping a row about another
   /// group switches to it first. Null on a row from before it was set.
   final String? groupId;
@@ -172,14 +178,16 @@ class InboxItem {
   /// is New.
   final DateTime createdAt;
 
-  /// Where tapping it goes: a new cost's Expense screen, and a balance
-  /// nudge's Settle up with whoever nudged.
+  /// Where tapping it goes: a new cost's Expense screen, a balance
+  /// nudge's Settle up with whoever nudged, and a birthday plan's row its
+  /// plan.
   PushTarget get target => PushTarget(
     kind: kind,
     eventId: eventId,
     expenseId: kind == PushKind.expenseNew ? expenseId : null,
     personId: kind == PushKind.balanceNudge ? actorId : null,
     groupId: groupId,
+    planId: kind.isBirthdayPlan ? planId : null,
   );
 
   /// What it asks of you until you answer: a new event or a nudge to reply
@@ -246,6 +254,7 @@ class InboxItem {
       other.groupId == groupId &&
       other.groupName == groupName &&
       other.nudge == nudge &&
+      other.planId == planId &&
       other.createdAt == createdAt;
 
   @override
@@ -270,6 +279,7 @@ class InboxItem {
     groupId,
     groupName,
     nudge,
+    planId,
     createdAt,
   ]);
 
