@@ -12732,5 +12732,76 @@
   "birthdayCardThanksDraft": "Thank you, everyone! I loved the card.",
   "@birthdayCardThanksDraft": {
     "description": "What Say thanks puts in the crew chat's message box, for the birthday person to send or change (Builds 15, Decided 10). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayYourDayOverline": "Today · your birthday",
+  "@birthdayYourDayOverline": {
+    "description": "The overline on Home's card on your birthday (V2BdayHomeDay: TODAY · YOUR BIRTHDAY). Shown in upper case. Birthday piece 1 (bday-1), Part E."
+  },
+  "birthdayCardFromGroup": "A card from {group}",
+  "@birthdayCardFromGroup": {
+    "description": "The title of Home's card on your birthday (V2BdayHomeDay: A card from The Usuals). {group} is the group's name as the card keeps it. Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayMessageCount": "{count, plural, =1{1 message} other{{count} messages}}",
+  "@birthdayMessageCount": {
+    "description": "How many notes are on a birthday card, beside the signers' faces on Home's card on your birthday (V2BdayHomeDay: 7 messages). Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdaySignersLabel": "{count, plural, =1{1 friend signed it} other{{count} friends signed it}}",
+  "@birthdaySignersLabel": {
+    "description": "A screen reader's line for the signers' faces on Home's card on your birthday (V2BdayHomeDay). Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayOpenYourCard": "Open your card",
+  "@birthdayOpenYourCard": {
+    "description": "The button on Home's card on your birthday, which opens the card (V2BdayHomeDay: Open your card). Birthday piece 1 (bday-1), Part E."
+  },
+  "youBirthdayCardsHeading": "Birthday cards",
+  "@youBirthdayCardsHeading": {
+    "description": "The heading over your profile's birthday cards (V2BdayYouCards: BIRTHDAY CARDS). Shown in upper case. Birthday piece 1 (bday-1), Part E."
+  },
+  "youBirthdayCardLine": "{day} · {count, plural, =1{1 message} other{{count} messages}}",
+  "@youBirthdayCardLine": {
+    "description": "The line under a group's name in your profile's Birthday cards: the birthday it was for, with its year, and how many notes it has (V2BdayYouCards: Dec 15, 2026 · 7 messages). Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd",
+        "example": "2026-12-15"
+      },
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "youBirthdayCardsOnlyYou": "Only you see your cards.",
+  "@youBirthdayCardsOnlyYou": {
+    "description": "Under your profile's Birthday cards (V2BdayYouCards). Birthday piece 1 (bday-1), Part E."
+  },
+  "chatLineBirthdayToday": "{name}’s birthday is today",
+  "@chatLineBirthdayToday": {
+    "description": "The crew chat's line on someone's birthday, for everyone in the group, the birthday person too (V2BdayCrewChatDay: Priya’s birthday is today). The part that reads as birthdayPlanTitle is drawn bolder. Also the crew chat card's line while it is the last thing said. Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
   }
 }
