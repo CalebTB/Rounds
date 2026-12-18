@@ -29,6 +29,7 @@ export 'timing.dart';
 export 'tour_amounts.dart';
 export 'whats_new_amounts.dart';
 // Generated from design/tokens.json.
+export 'generated/app_angles.dart';
 export 'generated/app_colors.dart';
 export 'generated/app_motion.dart';
 export 'generated/app_radii.dart';
