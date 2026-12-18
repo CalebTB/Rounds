@@ -27,6 +27,7 @@ import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/birthday/birthday_providers.dart';
+import 'package:rounds/features/birthday/wishlist/data/wishlist_repository_provider.dart';
 import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/split/split_providers.dart';
 import 'package:rounds/features/waiting/waiting_providers.dart';
@@ -60,6 +61,7 @@ import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import 'fake_auth.dart';
 import 'fake_birthday_repository.dart';
+import 'fake_wishlist_repository.dart';
 import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
 import 'fake_chat_thread_copies.dart';
@@ -256,6 +258,7 @@ Future<void> pumpApp(
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
   FakeBirthdayRepository? birthdays,
+  FakeWishlistRepository? wishlists,
   FakeWaitingRepository? waiting,
   FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
@@ -327,6 +330,7 @@ Future<void> pumpApp(
       money: money,
       splits: splits,
       birthdays: birthdays,
+      wishlists: wishlists,
       waiting: waiting,
       autoNudges: autoNudges,
       calendarFeed: calendarFeed,
@@ -416,6 +420,7 @@ Widget appOnFakes({
   FakeMoneyRepository? money,
   FakeSplitRepository? splits,
   FakeBirthdayRepository? birthdays,
+  FakeWishlistRepository? wishlists,
   FakeWaitingRepository? waiting,
   FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
@@ -588,6 +593,9 @@ Widget appOnFakes({
               caller: () => auth.current?.id,
               now: now.now,
             ),
+      ),
+      wishlistRepositoryProvider.overrideWithValue(
+        wishlists ?? FakeWishlistRepository(caller: () => auth.current?.id),
       ),
       waitingRepositoryProvider.overrideWithValue(
         waiting ?? FakeWaitingRepository(now: now.now),
