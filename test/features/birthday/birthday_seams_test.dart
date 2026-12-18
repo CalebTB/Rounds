@@ -241,9 +241,8 @@ void main() {
       expect(birthdayPlanRows, hasLength(1));
     });
 
-    testWidgets('the Group card row and the opener are stubs until B and D', (
-      tester,
-    ) async {
+    testWidgets('the Group card row draws, and the opener shows nothing for a '
+        'card it can’t find', (tester) async {
       await pumpBirthday(tester, GroupCardRow(plan: priyaPlan()));
       final context = tester.element(
         find.byType(GroupCardRow, skipOffstage: false),
