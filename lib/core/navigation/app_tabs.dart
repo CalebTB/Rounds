@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/birthday/plan/birthday_plan_screen.dart';
 import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_room.dart';
 import '../../features/chat/chat_screen.dart';
@@ -102,6 +103,7 @@ final appTabs = <AppTab>[
       ..._moneyPages(),
       _youPage(),
       _invitePage(),
+      _birthdayPlanPage(),
     ],
     coveringRoutes: _chatPage,
   ),
@@ -147,7 +149,12 @@ final appTabs = <AppTab>[
             personId: state.pathParameters[AppRoutes.personIdParameter]!,
           ),
         ),
+        // Their birthday plan, from Open the birthday plan on their
+        // profile (bday-1), its back naming them.
+        routes: [_birthdayPlanPage(back: BirthdayPlanBack.person)],
       ),
+      // A friend's birthday plan, from their Birthdays tile (bday-1).
+      _birthdayPlanPage(),
       // A circle, from its tile, and its events' pages, from its Coming up
       // (Sprint 16.5).
       GoRoute(
@@ -269,6 +276,21 @@ GoRoute _youPage() => GoRoute(
     ),
   ],
 );
+
+/// A friend's birthday plan (`AppRoutes.birthdayPlan`, bday-1), pushed
+/// inside Home or Crew, keeping the tab bar (Motion 10), its back naming
+/// the tab, or the friend when [back] says their profile opened it.
+GoRoute _birthdayPlanPage({BirthdayPlanBack back = BirthdayPlanBack.tab}) =>
+    GoRoute(
+      path: AppRoutes.birthdayPlanPattern,
+      pageBuilder: (context, state) => pushPage(
+        state,
+        BirthdayPlanScreen(
+          planId: state.pathParameters[AppRoutes.planIdParameter]!,
+          back: back,
+        ),
+      ),
+    );
 
 /// Group settings pushed over the page under it, its back reading [back].
 GoRoute _groupSettingsPage({
