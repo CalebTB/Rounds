@@ -2,7 +2,12 @@ import 'profile_draft.dart';
 
 /// The signed-in person's own profile.
 abstract interface class ProfileRepository {
-  /// Whether [personId] has made their profile yet.
+  /// Whether [personId] has made their profile yet, birthday included.
+  ///
+  /// A profile made on the website has a name and no birthday (Sprint 18,
+  /// Builds line 14): it counts as not made, so setup sends them to Your
+  /// profile for their birthday before they land. Saving it there fills
+  /// the row in.
   ///
   /// A refused read throws the server's error with its SQLSTATE as its
   /// code.

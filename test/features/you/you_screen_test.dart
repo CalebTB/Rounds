@@ -112,6 +112,7 @@ void main() {
     await openYouFromHome(tester);
     final settings = onYou(find.text(strings.youSettings));
     await tester.ensureVisible(settings);
+    await tester.pumpAndSettle();
     await tester.tap(settings);
     await tester.pumpAndSettle();
     expect(path(tester), AppRoutes.settingsOn(AppRoutes.home));
@@ -199,6 +200,7 @@ void main() {
 
     final settings = onYou(find.text(strings.youSettings));
     await tester.ensureVisible(settings);
+    await tester.pumpAndSettle();
     await tester.tap(settings);
     await tester.pumpAndSettle();
     expect(path(tester), AppRoutes.settingsOn(AppRoutes.home));

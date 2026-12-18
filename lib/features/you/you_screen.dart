@@ -20,6 +20,7 @@ import '../groups/group_summary.dart';
 import '../groups/my_groups.dart';
 import '../member/member_skeleton.dart';
 import '../money/money_providers.dart';
+import '../one_offs/claim/open_web_answers.dart';
 import '../one_offs/screen/one_off_settings_this.dart';
 import 'you_page.dart';
 import 'you_providers.dart';
@@ -97,6 +98,7 @@ class YouScreen extends ConsumerWidget {
           onOpenGroup: () => context.go(AppRoutes.groupSettingsOn(tab.path)),
           onOpenGroups: () => context.go(AppRoutes.youGroupsOn(tab.path)),
           onOpenSettings: () => context.go(AppRoutes.settingsOn(tab.path)),
+          onWebAnswers: () => unawaited(openWebAnswers(context)),
           oneOff: oneOffId == null
               ? null
               : OneOffSettingsThis(key: ValueKey(oneOffId), eventId: oneOffId),
