@@ -2,6 +2,15 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Tour piece 1 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/tour-1.md`):
+
+- **The tour is one list,** `lib/features/tour/tour_stops.dart`, at most nine stops (Caleb, Dec 16), each an entry, two strings and one `TourAnchor` round a real control; `scripts/check_tour.py` holds it, and raising the cap is Caleb's call. Every plan has a "Tour:" line, and release prep runs the pick again (`docs/tour-pick.md`).
+- **The tour only points** at a tab's first screen, the top bar or the tab bar, never inside a pushed screen, a sheet or a chat. Adding a stop never brings the tour back to anyone.
+- **The memory is per person on the phone** (`tour_offer.<personId>`, `due` or `done`), owed only when a first group lands through `SetupGate.groupEntered`, done the moment the offer appears, forgotten on sign-out and delete account. No server table.
+- **The after-Home gate has two doors,** `AfterHomeDoor.coldStart` and `afterSetup` (Home's first arrival after setup, once the "You're in" toast's time and `duration-base` have passed, with nothing open over Home). One show per open; the tour's offer is `order` 10, What's new 20. A later show (bday-1's envelope, `order` 0) takes the door and decides whether to rise.
+- **`Tip`** is the 20th design-system component (`design/system/components/Tip/`, `lib/core/widgets/tip/`); the `Window` has an optional second, plain button (`WindowButtons`).
+- **A tab bar item's `around`** wraps its icon and label, not the whole cell (the close); a tab stop's spot reaches `space-3` past them.
+
 From What's new piece 1 (Caleb, Dec 16, and the decisions in `docs/sprints/whats-new-1.md`):
 
 - **Every store release, hotfixes included, gets preview cards, for good** (Caleb, Dec 16, 12:31 AM Central). The release check fails a release whose notes have no `###` card under "Preview cards" or whose `whatsNewVersion` in `lib/features/whats_new/release_cards.dart` isn't `pubspec.yaml`'s. Release prep removes the last release's card strings and pictures with the new set.

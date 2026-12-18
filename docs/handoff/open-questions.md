@@ -2,6 +2,14 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Tour piece 1 (each is in `docs/sprints/tour-1.md` and its part notes):
+
+- **The defaults G1 to G7, A1 to A6, B1 to B7, C1 to C5, D1 to D8, E1 to E6 and the close's** wait on Caleb. The ones a person sees: the Reply stop rings the first plan on Home still waiting on you, Up next included (D1, the one change from the plan); the after-setup wait is counted from the toast's own time, so a paused or swiped "You're in" isn't followed (A1); a sheet opened before the beat puts the offer off to the next plain open (A2); Settings closes to its own tab's root before the tour (A3); the tip sits 18 points from every spot, 4 lower than the board at the group selector (B3); stops are announced rather than focused (B4); Not now spans the window's width (C5); a tab stop's spot hugs the tab's icon and label plus `space-3` each side (the close). Keep them?
+- **PR 118's web answers toast and the offer.** Once both are in, a slow claim that lands within seconds of a first group's setup can put its toast up just as the offer rises on its timer. Fix it in PR 118 (hold the claim's toast until Home has told the after-Home gate, or let the toast host say when a toast is up so Home waits), or accept the rare overlap?
+- **Largest text on a small phone.** The Crew tab's Owner chip overflows by 22 points when a friend owns the group (from before the tour), and the crew chat card is taller than the room under the Crew title, so stop 7's ring can't be whole there. The tab bar's labels at that size shrink and read close together under the tip. Fix the chip in a small `fix/` branch, and leave the rest?
+- **A What's new line about the tour** for people already on Rounds: "Take the tour, in Settings" could replace one of 1.6's Also new lines at release prep (plan's Decided 16). Yes or no?
+- **Nobody has walked it yet.** The simulator walk (Decided 19) wasn't possible from the join or the close; the phone steps are the first walk.
+
 From What's new piece 1 (each is in `docs/sprints/whats-new-1.md` and its part notes):
 
 - **The defaults G1 to G7, A2 to A6, B2 to B12, C1 to C7 and D1 to D5** wait on Caleb. The ones a person sees: the 1.6 words tuned to `dev` (C1: Plans' line says the crew chat makes events and date polls; Nudge's where line "Your event, Waiting on"); one-off plans as the first Also new line and "Tap a reply…" dropped (C2); leaving Home before the deck (a push's page, another tab) waits for the next plain open (A3); on the smallest phone at the largest text the heading, window and button scroll together, which no board draws (B3); a one-card release reads "What's new" with no count (B6). Keep them?
