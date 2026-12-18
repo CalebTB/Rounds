@@ -11990,5 +11990,135 @@
         "example": "Happy birthday, P. Cake’s on us."
       }
     }
+  },
+  "birthdayCardDay": "{weekday}, {date}",
+  "@birthdayCardDay": {
+    "description": "The birthday the card is for, over the envelope's greeting (in upper case, with the cake) and over the card's greeting (V2BdayEnvelope, V2BdayCardOpen: Tuesday, Dec 15). Never the year. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "weekday": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Tuesday"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      }
+    }
+  },
+  "birthdayCardPlace": "{at} of {count}",
+  "@birthdayCardPlace": {
+    "description": "Over the envelope's greeting in place of the date, in upper case, when cards came from two groups or more: which envelope this is (Decided 11: 1 of 2, then 2 of 2). The date moves under the greeting. No board draws it. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "at": {
+        "type": "int",
+        "example": "1"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "birthdayGreeting": "Happy birthday, {name}",
+  "@birthdayGreeting": {
+    "description": "The greeting on the envelope and the card (V2BdayEnvelope, V2BdayCardOpen: Happy birthday, Priya). On the card the name starts its own line, in coral. {name} is the birthday person's first name. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayGreetingNoName": "Happy birthday",
+  "@birthdayGreetingNoName": {
+    "description": "The greeting on the envelope and the card when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardFrom": "A card from {group}",
+  "@birthdayCardFrom": {
+    "description": "The envelope's title in its window, and the name a screen reader hears for the envelope's dialog (V2BdayEnvelope; Builds 23). Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayCardSigners": "{word, select, one{One friend signed it for you.} two{Two friends signed it for you.} three{Three friends signed it for you.} four{Four friends signed it for you.} five{Five friends signed it for you.} six{Six friends signed it for you.} seven{Seven friends signed it for you.} eight{Eight friends signed it for you.} nine{Nine friends signed it for you.} ten{Ten friends signed it for you.} other{{count} friends signed it for you.}}",
+  "@birthdayCardSigners": {
+    "description": "The line under the envelope's title (V2BdayEnvelope: Seven friends signed it for you.). The count is the notes on the card, less any from people the birthday person blocked (Builds 14). {word} is the count as a word, one to ten (`birthdaySignerWord`), else other, when {count} is written in figures. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "seven"
+      },
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayEnvelopePicture": "A sealed envelope from {group}, addressed to {name}",
+  "@birthdayEnvelopePicture": {
+    "description": "What a screen reader hears for the envelope's picture (V2BdayEnvelope). Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayEnvelopePictureNoName": "A sealed envelope from {group}",
+  "@birthdayEnvelopePictureNoName": {
+    "description": "What a screen reader hears for the envelope's picture when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayEnvelopeOpen": "Open it",
+  "@birthdayEnvelopeOpen": {
+    "description": "The envelope's main button, which opens the card (V2BdayEnvelope, Motion 49). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayEnvelopeLater": "Later",
+  "@birthdayEnvelopeLater": {
+    "description": "The envelope's second button: the window goes and the card waits on Home for the day (V2BdayEnvelope, Builds 13). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardSigned": "{group} signed a card for you.",
+  "@birthdayCardSigned": {
+    "description": "The line under the card's greeting (V2BdayCardOpen: The Usuals signed a card for you.). Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayCardMessages": "Messages",
+  "@birthdayCardMessages": {
+    "description": "What a screen reader hears for the card's sheet of notes (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardClose": "Close",
+  "@birthdayCardClose": {
+    "description": "What a screen reader hears for the card's close button, the X at its top (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardEnd": "That’s everyone. The card stays on your profile.",
+  "@birthdayCardEnd": {
+    "description": "Under the last note on the card (V2BdayCardThanks). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardSayThanks": "Say thanks in crew chat",
+  "@birthdayCardSayThanks": {
+    "description": "The button at the card's end: it closes the card and opens the group's crew chat with the thanks in the message box (V2BdayCardThanks, Builds 15). Only on a card that came today. Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardThanksDraft": "Thank you, everyone! I loved the card.",
+  "@birthdayCardThanksDraft": {
+    "description": "What Say thanks puts in the crew chat's message box, for the birthday person to send or change (Builds 15, Decided 10). Birthday piece 1 (bday-1), Part D: the card."
   }
 }

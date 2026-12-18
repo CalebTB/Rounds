@@ -7577,4 +7577,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String birthdayNoteLabel(String name, String words) {
     return '$name: $words';
   }
+
+  @override
+  String birthdayCardDay(DateTime weekday, DateTime date) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$weekdayString, $dateString';
+  }
+
+  @override
+  String birthdayCardPlace(int at, int count) {
+    return '$at of $count';
+  }
+
+  @override
+  String birthdayGreeting(String name) {
+    return 'Happy birthday, $name';
+  }
+
+  @override
+  String get birthdayGreetingNoName => 'Happy birthday';
+
+  @override
+  String birthdayCardFrom(String group) {
+    return 'A card from $group';
+  }
+
+  @override
+  String birthdayCardSigners(String word, int count) {
+    String _temp0 = intl.Intl.selectLogic(word, {
+      'one': 'One friend signed it for you.',
+      'two': 'Two friends signed it for you.',
+      'three': 'Three friends signed it for you.',
+      'four': 'Four friends signed it for you.',
+      'five': 'Five friends signed it for you.',
+      'six': 'Six friends signed it for you.',
+      'seven': 'Seven friends signed it for you.',
+      'eight': 'Eight friends signed it for you.',
+      'nine': 'Nine friends signed it for you.',
+      'ten': 'Ten friends signed it for you.',
+      'other': '$count friends signed it for you.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayEnvelopePicture(String group, String name) {
+    return 'A sealed envelope from $group, addressed to $name';
+  }
+
+  @override
+  String birthdayEnvelopePictureNoName(String group) {
+    return 'A sealed envelope from $group';
+  }
+
+  @override
+  String get birthdayEnvelopeOpen => 'Open it';
+
+  @override
+  String get birthdayEnvelopeLater => 'Later';
+
+  @override
+  String birthdayCardSigned(String group) {
+    return '$group signed a card for you.';
+  }
+
+  @override
+  String get birthdayCardMessages => 'Messages';
+
+  @override
+  String get birthdayCardClose => 'Close';
+
+  @override
+  String get birthdayCardEnd =>
+      'That’s everyone. The card stays on your profile.';
+
+  @override
+  String get birthdayCardSayThanks => 'Say thanks in crew chat';
+
+  @override
+  String get birthdayCardThanksDraft =>
+      'Thank you, everyone! I loved the card.';
 }

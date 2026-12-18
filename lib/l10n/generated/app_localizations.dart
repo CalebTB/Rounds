@@ -10851,6 +10851,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {words}'**
   String birthdayNoteLabel(String name, String words);
+
+  /// The birthday the card is for, over the envelope's greeting (in upper case, with the cake) and over the card's greeting (V2BdayEnvelope, V2BdayCardOpen: Tuesday, Dec 15). Never the year. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {date}'**
+  String birthdayCardDay(DateTime weekday, DateTime date);
+
+  /// Over the envelope's greeting in place of the date, in upper case, when cards came from two groups or more: which envelope this is (Decided 11: 1 of 2, then 2 of 2). The date moves under the greeting. No board draws it. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{at} of {count}'**
+  String birthdayCardPlace(int at, int count);
+
+  /// The greeting on the envelope and the card (V2BdayEnvelope, V2BdayCardOpen: Happy birthday, Priya). On the card the name starts its own line, in coral. {name} is the birthday person's first name. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday, {name}'**
+  String birthdayGreeting(String name);
+
+  /// The greeting on the envelope and the card when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday'**
+  String get birthdayGreetingNoName;
+
+  /// The envelope's title in its window, and the name a screen reader hears for the envelope's dialog (V2BdayEnvelope; Builds 23). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'A card from {group}'**
+  String birthdayCardFrom(String group);
+
+  /// The line under the envelope's title (V2BdayEnvelope: Seven friends signed it for you.). The count is the notes on the card, less any from people the birthday person blocked (Builds 14). {word} is the count as a word, one to ten (`birthdaySignerWord`), else other, when {count} is written in figures. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{word, select, one{One friend signed it for you.} two{Two friends signed it for you.} three{Three friends signed it for you.} four{Four friends signed it for you.} five{Five friends signed it for you.} six{Six friends signed it for you.} seven{Seven friends signed it for you.} eight{Eight friends signed it for you.} nine{Nine friends signed it for you.} ten{Ten friends signed it for you.} other{{count} friends signed it for you.}}'**
+  String birthdayCardSigners(String word, int count);
+
+  /// What a screen reader hears for the envelope's picture (V2BdayEnvelope). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'A sealed envelope from {group}, addressed to {name}'**
+  String birthdayEnvelopePicture(String group, String name);
+
+  /// What a screen reader hears for the envelope's picture when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'A sealed envelope from {group}'**
+  String birthdayEnvelopePictureNoName(String group);
+
+  /// The envelope's main button, which opens the card (V2BdayEnvelope, Motion 49). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it'**
+  String get birthdayEnvelopeOpen;
+
+  /// The envelope's second button: the window goes and the card waits on Home for the day (V2BdayEnvelope, Builds 13). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get birthdayEnvelopeLater;
+
+  /// The line under the card's greeting (V2BdayCardOpen: The Usuals signed a card for you.). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} signed a card for you.'**
+  String birthdayCardSigned(String group);
+
+  /// What a screen reader hears for the card's sheet of notes (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get birthdayCardMessages;
+
+  /// What a screen reader hears for the card's close button, the X at its top (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get birthdayCardClose;
+
+  /// Under the last note on the card (V2BdayCardThanks). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s everyone. The card stays on your profile.'**
+  String get birthdayCardEnd;
+
+  /// The button at the card's end: it closes the card and opens the group's crew chat with the thanks in the message box (V2BdayCardThanks, Builds 15). Only on a card that came today. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Say thanks in crew chat'**
+  String get birthdayCardSayThanks;
+
+  /// What Say thanks puts in the crew chat's message box, for the birthday person to send or change (Builds 15, Decided 10). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, everyone! I loved the card.'**
+  String get birthdayCardThanksDraft;
 }
 
 class _AppLocalizationsDelegate
