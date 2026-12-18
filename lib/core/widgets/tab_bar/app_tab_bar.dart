@@ -39,12 +39,10 @@ class AppTabBar extends StatelessWidget {
           children: [
             for (var i = 0; i < items.length; i++)
               Expanded(
-                child: items[i].around(
-                  TabBarTab(
-                    item: items[i],
-                    current: i == currentIndex,
-                    onTap: () => onSelected(i),
-                  ),
+                child: TabBarTab(
+                  item: items[i],
+                  current: i == currentIndex,
+                  onTap: () => onSelected(i),
                 ),
               ),
           ],

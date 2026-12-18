@@ -7,6 +7,11 @@ From Sprint 18:
 - **Sprint plan, Sprint 18 · The website** (`docs/plan/sprint-plan.md`): the entry is still the Dec 6 one. The approved plan (`docs/sprints/sprint-18-plan.md`) adds "Keep this for the app", the app's claim, Android's link, Google Play behind a constant, the token out of URLs and profiles with no birthday, the tables `email_codes` and `event_guests.proven_email`, and Done when 5 to 9. Copy them in, with the link preview showing the event's name only.
 - **The committed plan** names Part A's second migration `20261213074800_profiles_birthday_optional.sql`; it merged as `20261216235100_profiles_birthday_optional.sql` (and the first as `20261216235000_…`).
 
+From Tour piece 1:
+
+- **The committed plan** (`tour-1-plan.md`) names the Reply stop's anchor as "the first Coming up row still showing Reply"; it is the first plan on Home still waiting on you, Up next included (D1). The change lives in `docs/sprints/tour-1.md`.
+- **The offer's timing** (PR 122, Caleb, Dec 18): Motion 47 (`MotionTourOffer`) and the plan's Builds 3 and A1 have the offer rise a beat after "You're in" has gone; it now rises 1.5 s after Home shows, over the toast, which slides away under the blur. Redraw Motion 47 on the Rounds · Onboarding tour canvas, or leave it until the boards become the app's screenshots.
+
 From What's new piece 1:
 
 - **The committed plan** (`whats-new-1-plan.md`) still has the beat and rise at a cold start (Builds 3 and 9, Decided 8, Done when 1 and 10); Caleb changed it on Dec 16. The change lives in `docs/sprints/whats-new-1.md`. The canvas Rounds · What's new has a note on its Motion page; the board waits for a redraw or the screenshots.
