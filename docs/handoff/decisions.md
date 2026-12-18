@@ -2,6 +2,16 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Birthday piece 1 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-1.md`):
+
+- **A birthday plan is the server's secret** (Builds 2): the birthday person never reads `birthday_plans` or `birthday_card_notes`, before or after the day, only their sent cards through `birthday_cards()`, less notes by people they blocked. Friends read through `sees_birthday_plan` (and `seen_birthday_plans`, which names authors who have since left). Nobody writes either table from the phone. `bday-2` and `bday-3` hang their rows off the same plan and the same rule.
+- **The day is the server's:** `queue_birthday_plans` works out each plan's stage in the plan's zone, fixed when it opens (Decided 4, A6, A10); Home's cards follow `stage`, not the phone's clock.
+- **The birthday pushes have their own version gate,** `birthday_plan_min_app_version` ("1.7.0" until release prep sets it): phones at or above get the heads-up, last call and day's pushes and lose the week-ahead `birthday` push; phones below keep the week-ahead push, get none of the new ones, and the card push says "Update Rounds to open it". The screens don't check the version.
+- **The Birthdays switch is the birthday person's own** (A2, as Sprint 11): with it off their plan still opens and the card still goes, but friends get no birthday pushes and the crew chat no line. The card push is on the always list.
+- **The envelope is the after-Home gate's first show** (`order` 0, ahead of the tour's 10 and What's new's 20), remembered per person and plan on the phone (`birthday_envelopes.<personId>`); a return to the app or a push tap brings it up once Home is on top (`BirthdayEnvelopeWatch`).
+- **Motion 49 is the one card motion;** Motion 27 stays in `design/` marked replaced, not built.
+- **The plan page's rows are one list** (`lib/features/birthday/plan/plan_rows.dart`): `bday-2` and `bday-3` add a row each. A crew chat draft can be offered to a room through `ChatDraftOffers`.
+
 From Sprint 18 (the plan's Decided list, and the decisions in `docs/sprints/sprint-18.md`):
 
 - **A profile may have no birthday** (Caleb, Dec 13): month and day both set or both empty (`profiles_birthday_whole`). Anything new that reads a birthday must allow none: birthday lists, tiles, reminders and the calendar feed skip that person, and the app sends them to Your profile before they land. A crew member with none reads month and day 0 with `CrewMember.hasBirthday` false.
