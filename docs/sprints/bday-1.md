@@ -1,6 +1,6 @@
 # Birthday piece 1 · The card
 
-Dates: Dec 18, 2026. Status: built and merged into `dev`; waiting on Caleb's phone steps. A piece has no sprint tag: it ships in a release once Caleb has checked it on phones. The plan aimed it after 1.6.0; see "Known bugs and rough edges" for why release prep has to decide that now.
+Dates: Dec 18, 2026. Status: built and merged into `dev`; waiting on Caleb's phone steps. A piece has no sprint tag: it ships in a release once Caleb has checked it on phones. The plan aimed it after 1.6.0; after the close, Caleb chose to ship it in 1.6.0 (Dec 18), with the push gate set to "1.6.0" at release prep.
 
 Plan: `docs/sprints/bday-1-plan.md`, approved by Caleb on Dec 17, 2026 ("approved", 12:09 AM Central), with its Decided list as written. The first of Birthday autopilot's three pieces (`bday-2` the wishlist and `bday-3` the gift chip-in are being built from their own plans). Parts: G (`bday-1/groundwork`) and A (`bday-1/server`) merged in [PR 124](https://github.com/CalebTB/Rounds/pull/124) "Birthday 1 · The server" (Dec 18, about 12:25 PM Central); B (`bday-1/plan`), C (`bday-1/sign`), D (`bday-1/card`) and E (`bday-1/day`) joined on `bday-1/card-join` and merged in [PR 125](https://github.com/CalebTB/Rounds/pull/125) "Birthday 1 · The card" (Dec 18, about 12:58 PM Central), after Caleb tried it on an iPhone 17e simulator against the seeded local stack ("works"). Part notes: [G](bday-1-part-g.md), [A](bday-1-part-a.md), [B](bday-1-part-b.md), [C](bday-1-part-c.md), [D](bday-1-part-d.md), [E](bday-1-part-e.md). The close is on `bday-1/close`. Phone steps: [`bday-1-phone-steps.md`](bday-1-phone-steps.md).
 
@@ -52,7 +52,7 @@ In `docs/names.json`: tables `birthday_plans`, `birthday_card_notes`; server fun
 
 ## Known bugs and rough edges
 
-- **The version gate and 1.6.0.** Both pull requests are in `dev`, and 1.6.0's release prep is next, from `dev`. Whatever release `main` takes from `dev` now carries the birthday card: the migration goes live with it, the job opens plans for real people, and every screen shows them (the app doesn't check the version). But the pushes follow `birthday_plan_min_app_version`, "1.7.0": on 1.6.0, friends would get the old week-ahead push and no heads-up, last call or day's push, and the birthday person's push would say "Update Rounds to open it" while their app opens it fine. So release prep has to either ship the card in 1.6.0 with the gate at "1.6.0" (a new migration, after Caleb's phone steps), or cut 1.6.0 from before PR 124 (`ffdbc49`, the tour's close). Open questions.
+- **The version gate and 1.6.0.** Both pull requests are in `dev`, and 1.6.0's release prep is next, from `dev`. Whatever release `main` takes from `dev` now carries the birthday card: the migration goes live with it, the job opens plans for real people, and every screen shows them (the app doesn't check the version). But the pushes follow `birthday_plan_min_app_version`, "1.7.0": on 1.6.0, friends would get the old week-ahead push and no heads-up, last call or day's push, and the birthday person's push would say "Update Rounds to open it" while their app opens it fine. Caleb chose on Dec 18, after the close: **it ships in 1.6.0**, and 1.6.0's release prep adds a migration setting the gate to "1.6.0", after his phone steps.
 - **A build of `dev` says 1.5.1,** below the gate, so on staging it is treated as an older Rounds. The phone steps lower staging's gate for the run and put it back (`bday-1-phone-steps.md`, "Before you start").
 - **The join's design check couldn't render the boards' token styles,** so spacing was judged by eye from the goldens, not measured. "1 OF 2" (Decided 11) isn't drawn on any board. Phone step 4.3.
 - **Real phones only:** the envelope after a return to the app and after a card push tapped from the background (the watch waits for the frame after the move to Home, Part E); where VoiceOver and TalkBack start; the pushes at each person's 9 AM.
@@ -91,5 +91,5 @@ From the plan. "Passed" means the tests or checks named ran green on `dev` at `4
 ## Where the next piece picks up
 
 1. `bday-1-phone-steps.md` on a real iPhone and Android phone against staging, with the gate lowered for the run.
-2. Release prep: decide whether 1.6.0 carries the birthday card (gate "1.6.0", a new migration) or is cut from before PR 124.
+2. 1.6.0's release prep: a migration setting `birthday_plan_min_app_version` to "1.6.0" (Caleb, Dec 18: the card ships in 1.6.0).
 3. `bday-2` (the wishlist) and `bday-3` (the gift chip-in) are being built; `bday-2` puts the board's words back in the heads-up and Home card (Decided 9). Once all three are closed, the Birthday autopilot deep dive moves to Notion's "9 Archive".
