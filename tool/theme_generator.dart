@@ -47,6 +47,7 @@ Map<String, String> generateThemeFiles(String tokensJson) {
           'grow with the text size instead of clipping.',
     ),
     '$outputDir/app_motion.dart': _motion(tokens),
+    '$outputDir/app_angles.dart': _angles(tokens),
   };
 }
 

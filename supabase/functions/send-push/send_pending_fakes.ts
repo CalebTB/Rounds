@@ -76,6 +76,12 @@ export class FakeStore implements PushStore {
     this.askedForVersion++;
     return Promise.resolve(this.minVersion);
   }
+  birthdayMinVersion: string | null = "1.7.0";
+  askedForBirthdayVersion = 0;
+  birthdayPlanMinVersion() {
+    this.askedForBirthdayVersion++;
+    return Promise.resolve(this.birthdayMinVersion);
+  }
   forgetToken(token: string) {
     this.forgotten.push(token);
     this.phones = this.phones.filter((d) => d.token !== token);

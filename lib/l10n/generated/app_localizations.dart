@@ -10815,6 +10815,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See who owes who across every plan, and settle up.'**
   String get tourStopMoneyLine;
+
+  /// A friend’s birthday plan: its title on the plan page and Home’s birthday cards (V2BdayPlan, V2BdayHome: Priya’s birthday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday'**
+  String birthdayPlanTitle(String name);
+
+  /// The button that opens a friend’s birthday plan: on their profile, Home’s birthday cards (V2BdayMember, V2BdayHome, V2BdayHomeLast, V2BdayHomeToday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the birthday plan'**
+  String get birthdayOpenPlan;
+
+  /// Signs the group card: the button on Sign the group card and Home’s last-call card, and a Crew tile’s line until you have signed (V2BdayCard, V2BdayHomeLast, V2BdayCrew). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign the card'**
+  String get birthdaySignCard;
+
+  /// Under Open the birthday plan on a friend’s profile (V2BdayMember: Priya can’t see the plan.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can’t see the plan.'**
+  String birthdayCantSeePlan(String name);
+
+  /// The heading over the notes once you have signed (V2BdayCardSigned: Signed so far · 5 of 7). {total} is everyone in the group but the birthday person (Decided 3). Shown in upper case. Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed so far · {count} of {total}'**
+  String birthdaySignedSoFar(int count, int total);
+
+  /// A screen reader’s line for one note on a birthday card (Builds 23: Jordan: Happy birthday, P. Cake’s on us.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {words}'**
+  String birthdayNoteLabel(String name, String words);
+
+  /// Push, a friend's birthday plan opened (birthday_heads_up, V2BdayPush; bday-1 Builds 10): at the first 9 AM in your zone after it opens, 14 days ahead. Its title. Never to the birthday person. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday is in 2 weeks'**
+  String pushBirthdayHeadsUpTitle(String name);
+
+  /// Push, a friend's birthday plan opened (birthday_heads_up): its words, saying only what is built (Decided 9; bday-2 brings back the board's "and a wishlist to look at"). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'There’s a card to sign. {name} can’t see any of it.'**
+  String pushBirthdayHeadsUpBody(String name);
+
+  /// Push, the last call (birthday_last_call, V2BdayPushMore; bday-1 Builds 10): at 9 AM in your zone the day before, once, only if you haven't signed. Its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s card goes out tomorrow'**
+  String pushBirthdayLastCallTitle(String name);
+
+  /// Push, the last call (birthday_last_call): its words. {total} is everyone in the group but the birthday person (Decided 3). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{signed} of {total} have signed. Add yours before it goes.'**
+  String pushBirthdayLastCallBody(String signed, String total);
+
+  /// Push, your card (birthday_card, V2BdayPush; bday-1 Builds 12): to the birthday person at 9 AM in their zone on the day, past the group's mute. {name} is their own first name. Its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday, {name}'**
+  String pushBirthdayCardTitle(String name);
+
+  /// Push, your card (birthday_card): its words, on a phone that can open the card. {group} is the group's name when the card went out. Tapping it opens Home with the envelope up. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} signed a card for you. Open it.'**
+  String pushBirthdayCardBody(String group);
+
+  /// Push, your card, on a phone below the version that opens it (birthday_card, V2BdayPushMore; bday-1 Builds 12): its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday, {name}'**
+  String pushBirthdayCardUpdateTitle(String name);
+
+  /// Push, your card, on a phone below birthday_plan_min_app_version (V2BdayPushMore): its words. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} signed a card for you. Update Rounds to open it.'**
+  String pushBirthdayCardUpdateBody(String group);
+
+  /// Push, a friend's birthday is today (birthday_today, V2BdayPushMore; bday-1 Builds 18): at 9 AM in your zone, when no card went out. Its title. Tapping it opens the crew chat. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s {name}’s birthday'**
+  String pushBirthdayTodayTitle(String name);
+
+  /// Push, a friend's birthday is today, when no card went out (birthday_today): its words, the card's sentence left out (Builds 18). Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'Say happy birthday in crew chat.'**
+  String get pushBirthdayTodayBody;
+
+  /// Push, a friend's birthday is today and the card went out (birthday_today): its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s {name}’s birthday'**
+  String pushBirthdayTodayCardTitle(String name);
+
+  /// Push, a friend's birthday is today and the card went out with more than one note (birthday_today, V2BdayPushMore): its words. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'The card went out with {count} messages. Say happy birthday in crew chat.'**
+  String pushBirthdayTodayCardBody(String count);
+
+  /// Push, a friend's birthday is today and the card went out with one note (birthday_today): its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s {name}’s birthday'**
+  String pushBirthdayTodayCardOneTitle(String name);
+
+  /// Push, a friend's birthday is today and the card went out with one note (birthday_today): its words, the one-note form (push words have no plurals). Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  ///
+  /// In en, this message translates to:
+  /// **'The card went out with 1 message. Say happy birthday in crew chat.'**
+  String get pushBirthdayTodayCardOneBody;
 }
 
 class _AppLocalizationsDelegate

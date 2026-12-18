@@ -388,22 +388,16 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 
 | Screen | Board | Note |
 | --- | --- | --- |
-| Home, a birthday two weeks out | `design/screens/light/V2BdayHome.dc.html` |  |
-| What the birthday pushes say | `design/screens/light/V2BdayPush.dc.html` |  |
-| Birthday plan | `design/screens/light/V2BdayPlan.dc.html` |  |
 | A friend’s wishlist | `design/screens/light/V2BdayWish.dc.html` |  |
 | Your profile, with a wishlist | `design/screens/light/V2BdayWishMine.dc.html` |  |
 | Start a chip-in | `design/screens/light/V2BdayChipInNew.dc.html` |  |
 | Gift chip-in | `design/screens/light/V2BdayChipIn.dc.html` |  |
 | Chip in | `design/screens/light/V2BdayChipInPay.dc.html` |  |
-| Sign the group card | `design/screens/light/V2BdayCard.dc.html` | Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23. |
-| The card, opened on the day | `design/screens/light/V2BdayCardOpen.dc.html` | Uses the tilt and confetti-turn angles and the display text style, added to the design system on Dec 6. They are copied into design/ with the regenerated theme at the start of Sprint 23. |
 
 | Motion | Board | Note |
 | --- | --- | --- |
-| Motion 27 · The birthday card opens | `design/motion/V2BdayCardMotion.dc.html` | Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23. |
+| Motion 27 · The birthday card opens | `design/motion/V2BdayCardMotion.dc.html` | Replaced by Motion 49 (Caleb, Dec 16). Not built. |
 | Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
-| Motion 34 · Signing the card | `design/motion/MotionSign.dc.html` | Uses the tilt and confetti-turn angles and the display text style, copied into design/ at the start of Sprint 23. |
 
 ## Sprint 24 · Supporting tools: carpools and circles
 
@@ -548,6 +542,35 @@ Someone who has just started or joined their first group is offered a short tour
 | --- | --- | --- |
 | Motion 47 · The tour’s offer | `design/motion/MotionTourOffer.dc.html` | Approved Dec 16. After setup, once the “You’re in” toast has gone and a beat has passed, Home blurs and frosts over and the window rises; at a cold start it is already there as the launch lifts, nothing rising. Show me drops the window as the dim comes in, then the first ring pops in and the tip rises. Not now, the X, a tap on the blur or a swipe down drop it. Reduce Motion fades only. |
 | Motion 48 · Stop to stop | `design/motion/MotionTourStops.dc.html` | Approved Dec 16. On one screen the spot glides to the next control as the tip fades out and rises back in beside it. To another tab the spot and tip fade, the tab crossfades (Motion 9), the control scrolls into view, then the spot pops in and the tip rises. Done or Skip fade everything out. Reduce Motion crossfades each stop in place. |
+
+## Birthday piece 1 · The card
+
+Two weeks before a friend’s birthday, Rounds opens a secret birthday plan for everyone in the group but them, and friends sign one group card. On the day the birthday person gets the card: an envelope over Home (What’s new’s window) that opens into the plum card with every note, a card that waits on Home all day, and a home for their cards on their profile. Approved by Caleb on Dec 16, 2026, with Motion 49 in place of Motion 27. The five Dec 6 boards this piece builds moved here from Sprint 23; the wishlist and the gift chip-in stay there for `bday-2` and `bday-3`.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Crew tab, a birthday plan open | `design/screens/light/V2BdayCrew.dc.html` | Dark: `design/screens/dark/DarkV2BdayCrew.dc.html` |
+| A friend’s profile, a birthday plan open | `design/screens/light/V2BdayMember.dc.html` | Dark: `design/screens/dark/DarkV2BdayMember.dc.html` |
+| Home, a birthday two weeks out (Dec 6) | `design/screens/light/V2BdayHome.dc.html` | Dark: `design/screens/dark/DarkV2BdayHome.dc.html` |
+| The pushes: heads-up, and the card push (Dec 6) | `design/screens/light/V2BdayPush.dc.html` | Dark: `design/screens/dark/DarkV2BdayPush.dc.html` |
+| Birthday plan (Dec 6) | `design/screens/light/V2BdayPlan.dc.html` | `bday-1` builds the Group card row only; the wishlist and chip-in rows are `bday-2` and `bday-3`. Dark: `design/screens/dark/DarkV2BdayPlan.dc.html` |
+| Sign the group card (Dec 6) | `design/screens/light/V2BdayCard.dc.html` | Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). Dark: `design/screens/dark/DarkV2BdayCard.dc.html` |
+| Sign the group card, signed | `design/screens/light/V2BdayCardSigned.dc.html` | Dark: `design/screens/dark/DarkV2BdayCardSigned.dc.html` |
+| Home, the day before, not signed | `design/screens/light/V2BdayHomeLast.dc.html` | Dark: `design/screens/dark/DarkV2BdayHomeLast.dc.html` |
+| More pushes: last call, friends on the day, an older Rounds | `design/screens/light/V2BdayPushMore.dc.html` | Dark: `design/screens/dark/DarkV2BdayPushMore.dc.html` |
+| Your birthday, the card arrives | `design/screens/light/V2BdayEnvelope.dc.html` | Dark: `design/screens/dark/DarkV2BdayEnvelope.dc.html` |
+| Home on your birthday | `design/screens/light/V2BdayHomeDay.dc.html` | Dark: `design/screens/dark/DarkV2BdayHomeDay.dc.html` |
+| The card, opened on the day (Dec 6) | `design/screens/light/V2BdayCardOpen.dc.html` | Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). Dark: `design/screens/dark/DarkV2BdayCardOpen.dc.html` |
+| The card, at the end | `design/screens/light/V2BdayCardThanks.dc.html` | Dark: `design/screens/dark/DarkV2BdayCardThanks.dc.html` |
+| Crew chat on your birthday | `design/screens/light/V2BdayCrewChatDay.dc.html` | Dark: `design/screens/dark/DarkV2BdayCrewChatDay.dc.html` |
+| Home on a friend’s birthday | `design/screens/light/V2BdayHomeToday.dc.html` | Dark: `design/screens/dark/DarkV2BdayHomeToday.dc.html` |
+| Your profile, the Birthday cards section | `design/screens/light/V2BdayYouCards.dc.html` | `bday-1` builds the Birthday cards section only; Your wishlist is `bday-2`. Dark: `design/screens/dark/DarkV2BdayYouCards.dc.html` |
+| Birthday plan, after the day | `design/screens/light/V2BdayPlanAfter.dc.html` | `bday-1` builds the Group card row only. Dark: `design/screens/dark/DarkV2BdayPlanAfter.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 34 · Signing the card | `design/motion/MotionSign.dc.html` | Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). |
+| Motion 49 · The card arrives and opens | `design/motion/MotionCardArrives.dc.html` | Approved Dec 16; replaces Motion 27 as the one card motion. On the first landing on Home that day it comes by itself: Home blurs, the envelope rises in the window and opens into the plum card. From Home’s card or a card on your profile a tap starts it at the window. It ends with the plum card, the greeting and confetti, the sheet, and the notes landing. Reduce Motion gets the fast crossfade. Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). |
 
 ## Dark
 

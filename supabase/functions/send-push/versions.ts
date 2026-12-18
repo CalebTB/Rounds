@@ -9,6 +9,14 @@
 // minimum gets an event_nudge that asks only for an answer as rsvp_nudge,
 // the kind 1.5 knows, so its tap opens the event; it gets no other
 // event_nudge (legacyKind).
+//
+// The birthday plan's pushes (bday-1: birthday_heads_up, birthday_last_call,
+// birthday_card, birthday_today) open screens only an app at or above
+// app_config's birthday_plan_min_app_version has, and are gated on it
+// instead. A phone below it gets the birthday card's push
+// with words that ask for an update (olderWordsKey), and none of the
+// friends' pushes: it still gets the week-ahead birthday push, which the
+// database writes for it.
 
 import { asksOnlyAnswer } from "./nudge_words.ts";
 import type { Device, Notification } from "./types.ts";
@@ -16,14 +24,25 @@ import type { Device, Notification } from "./types.ts";
 /** The app_config key of the first version that opens crew, headcount and poll pushes. */
 export const CREW_PUSHES_MIN_VERSION_KEY = "crew_pushes_min_app_version";
 
+/** The app_config key of the first version that opens the birthday plan's pushes (bday-1). */
+export const BIRTHDAY_PLAN_MIN_VERSION_KEY = "birthday_plan_min_app_version";
+
+const BIRTHDAY_PLAN_KINDS = new Set(["birthday_heads_up", "birthday_last_call", "birthday_card", "birthday_today"]);
+
+/** Whether [kind] is one of the birthday plan's pushes (bday-1). */
+export function isBirthdayPlanKind(kind: string): boolean {
+  return BIRTHDAY_PLAN_KINDS.has(kind);
+}
+
 /**
  * Whether [push] needs a newer app: a crew message or card (crew_message),
  * a nudge for one event's lists (event_nudge, nudges-1),
- * a reaction or mention on a crew message (no event), or a poll in an
- * event chat (a chat_message push whose card is poll).
+ * a reaction or mention on a crew message (no event), a poll in an
+ * event chat (a chat_message push whose card is poll), or one of the
+ * birthday plan's (bday-1).
  */
 export function needsNewApp(push: Notification): boolean {
-  if (push.kind === "crew_message" || push.kind === "event_nudge") return true;
+  if (push.kind === "crew_message" || push.kind === "event_nudge" || isBirthdayPlanKind(push.kind)) return true;
   if ((push.kind === "chat_reaction" || push.kind === "chat_mention") && push.event_id === null) return true;
   return push.kind === "chat_message" && push.data["card"] !== undefined;
 }
@@ -41,11 +60,21 @@ export function phonesFor(push: Notification, phones: Device[], minVersion: stri
 /**
  * The kind a phone below the minimum can open [push] as, or null when it
  * gets nothing: an event_nudge asking only for an answer goes as rsvp_nudge
- * (nudges-1), with the same words. Every other push that needs a newer app
- * has none.
+ * (nudges-1), with the same words; the birthday card's push (bday-1) goes as
+ * itself, with olderWordsKey's words, and its tap opens the app. Every other
+ * push that needs a newer app has none.
  */
 export function legacyKind(push: Notification): string | null {
+  if (push.kind === "birthday_card") return "birthday_card";
   return push.kind === "event_nudge" && asksOnlyAnswer(push) ? "rsvp_nudge" : null;
+}
+
+/**
+ * The words key a phone below the minimum gets [push] with, or null for
+ * its own: the birthday card's asks for an update (bday-1).
+ */
+export function olderWordsKey(push: Notification): string | null {
+  return push.kind === "birthday_card" ? "pushBirthdayCardUpdate" : null;
 }
 
 /**

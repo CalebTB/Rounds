@@ -11934,5 +11934,193 @@
   "tourStopMoneyLine": "See who owes who across every plan, and settle up.",
   "@tourStopMoneyLine": {
     "description": "The tour: the line of stop 9, the tab bar’s Money, the last stop (V2TourStopLast). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "birthdayPlanTitle": "{name}’s birthday",
+  "@birthdayPlanTitle": {
+    "description": "A friend’s birthday plan: its title on the plan page and Home’s birthday cards (V2BdayPlan, V2BdayHome: Priya’s birthday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayOpenPlan": "Open the birthday plan",
+  "@birthdayOpenPlan": {
+    "description": "The button that opens a friend’s birthday plan: on their profile, Home’s birthday cards (V2BdayMember, V2BdayHome, V2BdayHomeLast, V2BdayHomeToday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E."
+  },
+  "birthdaySignCard": "Sign the card",
+  "@birthdaySignCard": {
+    "description": "Signs the group card: the button on Sign the group card and Home’s last-call card, and a Crew tile’s line until you have signed (V2BdayCard, V2BdayHomeLast, V2BdayCrew). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E."
+  },
+  "birthdayCantSeePlan": "{name} can’t see the plan.",
+  "@birthdayCantSeePlan": {
+    "description": "Under Open the birthday plan on a friend’s profile (V2BdayMember: Priya can’t see the plan.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdaySignedSoFar": "Signed so far · {count} of {total}",
+  "@birthdaySignedSoFar": {
+    "description": "The heading over the notes once you have signed (V2BdayCardSigned: Signed so far · 5 of 7). {total} is everyone in the group but the birthday person (Decided 3). Shown in upper case. Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      },
+      "total": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayNoteLabel": "{name}: {words}",
+  "@birthdayNoteLabel": {
+    "description": "A screen reader’s line for one note on a birthday card (Builds 23: Jordan: Happy birthday, P. Cake’s on us.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "words": {
+        "type": "String",
+        "example": "Happy birthday, P. Cake’s on us."
+      }
+    }
+  },
+  "pushBirthdayHeadsUpTitle": "{name}’s birthday is in 2 weeks",
+  "@pushBirthdayHeadsUpTitle": {
+    "description": "Push, a friend's birthday plan opened (birthday_heads_up, V2BdayPush; bday-1 Builds 10): at the first 9 AM in your zone after it opens, 14 days ahead. Its title. Never to the birthday person. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayHeadsUpBody": "There’s a card to sign. {name} can’t see any of it.",
+  "@pushBirthdayHeadsUpBody": {
+    "description": "Push, a friend's birthday plan opened (birthday_heads_up): its words, saying only what is built (Decided 9; bday-2 brings back the board's \"and a wishlist to look at\"). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayLastCallTitle": "{name}’s card goes out tomorrow",
+  "@pushBirthdayLastCallTitle": {
+    "description": "Push, the last call (birthday_last_call, V2BdayPushMore; bday-1 Builds 10): at 9 AM in your zone the day before, once, only if you haven't signed. Its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayLastCallBody": "{signed} of {total} have signed. Add yours before it goes.",
+  "@pushBirthdayLastCallBody": {
+    "description": "Push, the last call (birthday_last_call): its words. {total} is everyone in the group but the birthday person (Decided 3). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "signed": {
+        "type": "String",
+        "example": "5"
+      },
+      "total": {
+        "type": "String",
+        "example": "7"
+      }
+    }
+  },
+  "pushBirthdayCardTitle": "Happy birthday, {name}",
+  "@pushBirthdayCardTitle": {
+    "description": "Push, your card (birthday_card, V2BdayPush; bday-1 Builds 12): to the birthday person at 9 AM in their zone on the day, past the group's mute. {name} is their own first name. Its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayCardBody": "{group} signed a card for you. Open it.",
+  "@pushBirthdayCardBody": {
+    "description": "Push, your card (birthday_card): its words, on a phone that can open the card. {group} is the group's name when the card went out. Tapping it opens Home with the envelope up. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "pushBirthdayCardUpdateTitle": "Happy birthday, {name}",
+  "@pushBirthdayCardUpdateTitle": {
+    "description": "Push, your card, on a phone below the version that opens it (birthday_card, V2BdayPushMore; bday-1 Builds 12): its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayCardUpdateBody": "{group} signed a card for you. Update Rounds to open it.",
+  "@pushBirthdayCardUpdateBody": {
+    "description": "Push, your card, on a phone below birthday_plan_min_app_version (V2BdayPushMore): its words. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "pushBirthdayTodayTitle": "It’s {name}’s birthday",
+  "@pushBirthdayTodayTitle": {
+    "description": "Push, a friend's birthday is today (birthday_today, V2BdayPushMore; bday-1 Builds 18): at 9 AM in your zone, when no card went out. Its title. Tapping it opens the crew chat. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayTodayBody": "Say happy birthday in crew chat.",
+  "@pushBirthdayTodayBody": {
+    "description": "Push, a friend's birthday is today, when no card went out (birthday_today): its words, the card's sentence left out (Builds 18). Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals."
+  },
+  "pushBirthdayTodayCardTitle": "It’s {name}’s birthday",
+  "@pushBirthdayTodayCardTitle": {
+    "description": "Push, a friend's birthday is today and the card went out (birthday_today): its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayTodayCardBody": "The card went out with {count} messages. Say happy birthday in crew chat.",
+  "@pushBirthdayTodayCardBody": {
+    "description": "Push, a friend's birthday is today and the card went out with more than one note (birthday_today, V2BdayPushMore): its words. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "count": {
+        "type": "String",
+        "example": "7"
+      }
+    }
+  },
+  "pushBirthdayTodayCardOneTitle": "It’s {name}’s birthday",
+  "@pushBirthdayTodayCardOneTitle": {
+    "description": "Push, a friend's birthday is today and the card went out with one note (birthday_today): its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "pushBirthdayTodayCardOneBody": "The card went out with 1 message. Say happy birthday in crew chat.",
+  "@pushBirthdayTodayCardOneBody": {
+    "description": "Push, a friend's birthday is today and the card went out with one note (birthday_today): its words, the one-note form (push words have no plurals). Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals."
   }
 }

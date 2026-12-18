@@ -39,6 +39,14 @@ export function wordsKey(row: Notification): string | null {
       return "pushPollPicked";
     case "birthday":
       return "pushBirthday";
+    case "birthday_heads_up":
+      return "pushBirthdayHeadsUp";
+    case "birthday_last_call":
+      return "pushBirthdayLastCall";
+    case "birthday_card":
+      return "pushBirthdayCard";
+    case "birthday_today":
+      return todayKey(row.data["sent"], row.data["note_count"]);
     case "chat_message":
       return cardKey(row.data["card"], "pushChatMessage");
     case "crew_message":
@@ -80,6 +88,19 @@ function cardKey(card: unknown, message: string): string | null {
     default:
       return null;
   }
+}
+
+/**
+ * A friend's birthday today (bday-1): with the card's sentence when the
+ * card went out, in its one-note form for one note, and without it when no
+ * card went (or the count is unreadable).
+ */
+function todayKey(sent: unknown, notes: unknown): string {
+  if (sent !== true) return "pushBirthdayToday";
+  if (notes === 1) return "pushBirthdayTodayCardOne";
+  return typeof notes === "number" && Number.isSafeInteger(notes) && notes > 1
+    ? "pushBirthdayTodayCard"
+    : "pushBirthdayToday";
 }
 
 /** A web guest's answer (Sprint 17): going, maybe or no. */
@@ -154,15 +175,28 @@ function reminderKey(lead: unknown): string | null {
 /**
  * The title and body of [row] for a phone in [timeZone], or null when the
  * row can't be written: an unknown kind, or a word it needs that it lacks.
- * A time is written in the phone's zone, then the event's.
+ * A time is written in the phone's zone, then the event's. [key], when
+ * given, is the key its words start with in place of its wordsKey: an older
+ * phone's (versions.ts olderWordsKey).
  */
-export function wordsFor(row: Notification, timeZone: string, words: WordList = WORDS): Words | null {
-  const keys = keysFor(row);
+export function wordsFor(
+  row: Notification,
+  timeZone: string,
+  words: WordList = WORDS,
+  key?: string,
+): Words | null {
+  const keys = key === undefined ? keysFor(row) : { title: `${key}Title`, body: `${key}Body` };
   if (!keys) return null;
   const values: Record<string, string | null> = {
     // A crew chat's row (chat-2) has no event: its title is the group's name.
     title: text(row.data["title"]) ?? (row.event_id === null ? text(row.data["group_name"]) : null),
-    name: text(row.data["actor_name"]),
+    // A birthday card's push (bday-1) has no actor: its name is the
+    // birthday person's own, person_name.
+    name: text(row.data["actor_name"]) ?? text(row.data["person_name"]),
+    group: text(row.data["group_name"]),
+    signed: count(row.data["signed_count"]),
+    total: count(row.data["group_size"]),
+    count: count(row.data["note_count"]),
     message: text(row.data["message"]),
     note: text(row.data["note"]),
     label: text(row.data["label"]),
@@ -209,6 +243,11 @@ export function dollars(cents: unknown): string | null {
   const whole = Math.floor(cents / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const part = cents % 100;
   return part === 0 ? `$${whole}` : `$${whole}.${part.toString().padStart(2, "0")}`;
+}
+
+/** A whole number, zero or more, as written; null for anything else. */
+function count(value: unknown): string | null {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? String(value) : null;
 }
 
 function text(value: unknown): string | null {

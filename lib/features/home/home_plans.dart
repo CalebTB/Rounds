@@ -7,6 +7,7 @@ import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../birthday/home/home_birthday_slot.dart';
 import '../crew/crew_group.dart';
 import '../crew/next_birthday.dart';
 import '../events/event_card_opener.dart';
@@ -37,10 +38,11 @@ import 'up_next_card.dart';
 ///   only polls there is no Up next, and Coming up holds them (Sprint 7,
 ///   decision 2). Then Balances, while anything is owed either way
 ///   (`HomeBalances`, Sprint 10). The host's split offers sit above
-///   Coming up (`SplitOffersSlot`, money-1);
+///   Coming up (`SplitOffersSlot`, money-1), and the birthday cards
+///   under them (`HomeBirthdaySlot`, bday-1);
 /// - and once every event is over, the Events tab's "No plans yet" with
 ///   Start an event (Sprint 2, decision 9), centred under the title, the
-///   host's split offers above it; with
+///   host's split offers and the birthday cards above it; with
 ///   something still owed from a past event, Balances under it, and the
 ///   screen starts under the title instead.
 ///
@@ -116,6 +118,12 @@ class HomePlans extends ConsumerWidget {
                 top: soonest == null ? 0 : AppSpacing.space3,
               ),
             ),
+            HomeBirthdaySlot(
+              groupId: group.id,
+              padding: EdgeInsets.only(
+                top: soonest == null ? 0 : AppSpacing.space3,
+              ),
+            ),
             if (comingUp.isNotEmpty || birthday != null)
               RiseIn(
                 order: soonest == null ? 0 : 1,
@@ -146,6 +154,10 @@ class HomePlans extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SplitOffersSlot(
+                groupId: group.id,
+                padding: const EdgeInsets.only(bottom: AppSpacing.space6),
+              ),
+              HomeBirthdaySlot(
                 groupId: group.id,
                 padding: const EdgeInsets.only(bottom: AppSpacing.space6),
               ),

@@ -13,6 +13,8 @@
 //                    one-off's. Can't, or no answer, keeps the usual rule.
 //                    A cancelled date poll goes to its voters, who have no
 //                    answer yet, so it never is on the list.
+//   birthday_card    the birthday person's card (bday-1): past the group's
+//                    mute. Only the birthday person ever gets one, once.
 //
 // What the list doesn't get past: the phone's own settings and Focus,
 // blocking (a blocked sender's mention is never written), leaving the group
@@ -39,6 +41,7 @@ const comingToIt: Rule = (row, answers) =>
 
 const ALWAYS = new Map<string, Rule>([
   ["chat_mention", () => true],
+  ["birthday_card", () => true],
   ["event_changed", comingToIt],
   ["event_cancelled", comingToIt],
 ]);

@@ -11,6 +11,7 @@ import 'system_bars.dart';
 export 'app_theme.dart';
 export 'bold_text.dart';
 // Hand-written: amounts the boards draw that no token names.
+export 'birthday_amounts.dart';
 export 'chat_card_amounts.dart';
 export 'chat_reaction_amounts.dart';
 export 'chat_reply_amounts.dart';
@@ -29,6 +30,7 @@ export 'timing.dart';
 export 'tour_amounts.dart';
 export 'whats_new_amounts.dart';
 // Generated from design/tokens.json.
+export 'generated/app_angles.dart';
 export 'generated/app_colors.dart';
 export 'generated/app_motion.dart';
 export 'generated/app_radii.dart';

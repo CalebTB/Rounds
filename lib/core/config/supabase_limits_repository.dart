@@ -44,6 +44,7 @@ class SupabaseLimitsRepository implements LimitsRepository {
   static const _payLinkKey = 'pay_link_max_length';
   static const _slotLabelKey = 'slot_label_max_length';
   static const _slotsMaxKey = 'slots_max_per_event';
+  static const _birthdayNoteKey = 'birthday_note_max_length';
 
   @override
   Future<NameLimits> nameLimits() async {
@@ -115,6 +116,12 @@ class SupabaseLimitsRepository implements LimitsRepository {
       messageMaxLength: _count(values, _chatMessageKey),
       keepDays: _count(values, _chatKeepDaysKey),
     );
+  }
+
+  @override
+  Future<int> birthdayNoteMaxLength() async {
+    final values = await _read(const [_birthdayNoteKey]);
+    return _count(values, _birthdayNoteKey);
   }
 
   @override
