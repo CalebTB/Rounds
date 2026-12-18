@@ -9532,79 +9532,79 @@ abstract class AppLocalizations {
   /// **'That link didn’t work. Ask the host to send it again.'**
   String get guestClaimBadLink;
 
-  /// Toast after a sign-in, or after Answered an invite on the web?, when answers given on a guest page came over into the account: how many events. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Toast after a sign-in, or after Answered an invite on the web?, when answers given on a guest page came over into the account: how many events. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{Your answer from the web came over.} other{{count} answers from the web came over.}}'**
   String webAnswersCameOver(int count);
 
-  /// Toast after Answered an invite on the web? when the code was right but no answer on the web was kept with that email. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Toast after Answered an invite on the web? when the code was right but no answer on the web was kept with that email. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'No answers from the web use that email.'**
   String get webAnswersNoneFound;
 
-  /// Your profile: the row that brings over answers given on a guest page with another email, such as with Apple's Hide My Email. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Your profile: the row that brings over answers given on a guest page with another email, such as with Apple's Hide My Email. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Answered an invite on the web?'**
   String get webAnswersRow;
 
-  /// Your profile: the line under Answered an invite on the web?. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Your profile: the line under Answered an invite on the web?. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Bring it over with the email you used'**
   String get webAnswersRowDetail;
 
-  /// Answered an invite on the web?: the heading on the email step (MvpEmail's layout). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the heading on the email step (MvpEmail's layout). Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Answered on the web?'**
   String get webAnswersEmailTitle;
 
-  /// Answered an invite on the web?: the line under the heading on the email step. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the line under the heading on the email step. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Type the email you kept your answer with on the invite page. We’ll send it a 6-digit code.'**
   String get webAnswersEmailNote;
 
-  /// Answered an invite on the web?: the main button on the email step. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the main button on the email step. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Send code'**
   String get webAnswersSendCode;
 
-  /// Answered an invite on the web?: the main button while the code is being sent. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the main button while the code is being sent. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Sending code'**
   String get webAnswersSendingCode;
 
-  /// Answered an invite on the web?: the problem toast when the code couldn't be sent. Retry sends it again. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the problem toast when the code couldn't be sent. Retry sends it again. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Couldn’t send the code. Check your connection and try again.'**
   String get webAnswersSendFailed;
 
-  /// Answered an invite on the web?: the error under the email, or on the code step, when too many codes were asked for (3 an hour to one email). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the error under the email, or on the code step, when too many codes were asked for (3 an hour to one email). Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'Too many codes for now. Wait a while, then try again.'**
   String get webAnswersTooManyCodes;
 
-  /// Answered an invite on the web?: the line under Check your email on the code step, the address in body-strong (MvpCode's layout). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the line under Check your email on the code step, the address in body-strong (MvpCode's layout). Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'We sent a 6-digit code to {email}. Type it here to bring your answers over.'**
   String webAnswersCodeNote(String email);
 
-  /// Answered an invite on the web?: the error under a code that is wrong, expired or used (the server says the same for each). Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the error under a code that is wrong, expired or used (the server says the same for each). Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'That code didn’t match, or it has run out. Try again or send a new one.'**
   String get webAnswersCodeWrong;
 
-  /// Answered an invite on the web?: the line beside the tick once the code matches. Sprint 18, Part D. No board draws it (plan, Decided Dec 12): wording not yet approved.
+  /// Answered an invite on the web?: the line beside the tick once the code matches. Sprint 18, Part D. No board draws it (plan, Decided Dec 12). Wording approved by Caleb, Dec 18, 2026.
   ///
   /// In en, this message translates to:
   /// **'That’s the one. Bringing your answers over.'**

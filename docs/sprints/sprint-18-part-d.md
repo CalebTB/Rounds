@@ -57,7 +57,7 @@ None. Part A's two migrations carry everything this part calls.
 - **D5.** The code step offers Send a new code at once (no one-minute wait as sign-in has): the server allows 3 codes
   an hour to one email and says so when it's over. A wrong, expired or used code reads the same, "That code didn't
   match, or it has run out." (Part A's A5). Default, waiting on Caleb.
-- **D6.** The new words are drafts (their descriptions say "wording not yet approved"). Default, waiting on Caleb.
+- **D6.** The new words: Caleb approved them as written on Dec 18, 2026, and their descriptions say so.
 - **D7.** A member with no birthday is held as month and day 0, the value `CrewMember.onEvent` already uses, with
   `hasBirthday` to read it. Your own profile's month and day are nullable. Default, waiting on Caleb.
 - **D8.** The manifest's new rule is `pathPrefix="/e/"`, with its slash, so the website's own `/events` pages (Part
