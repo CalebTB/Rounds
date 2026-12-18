@@ -272,7 +272,11 @@
   "mark_made_from_message",
   "chat_card_events",
   "mark_made_in_crew_chat",
-  "host_is_going"
+  "host_is_going",
+  "sign_birthday_card",
+  "open_birthday_card",
+  "birthday_cards",
+  "queue_birthday_plans"
  ],
  "notification_kinds": [
   "event_new",
@@ -295,6 +299,10 @@
   "chat_reaction",
   "chat_mention",
   "crew_message",
-  "event_nudge"
+  "event_nudge",
+  "birthday_heads_up",
+  "birthday_last_call",
+  "birthday_card",
+  "birthday_today"
  ]
 }
