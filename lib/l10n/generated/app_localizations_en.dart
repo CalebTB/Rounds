@@ -7577,4 +7577,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String birthdayNoteLabel(String name, String words) {
     return '$name: $words';
   }
+
+  @override
+  String pushBirthdayHeadsUpTitle(String name) {
+    return '$name’s birthday is in 2 weeks';
+  }
+
+  @override
+  String pushBirthdayHeadsUpBody(String name) {
+    return 'There’s a card to sign. $name can’t see any of it.';
+  }
+
+  @override
+  String pushBirthdayLastCallTitle(String name) {
+    return '$name’s card goes out tomorrow';
+  }
+
+  @override
+  String pushBirthdayLastCallBody(String signed, String total) {
+    return '$signed of $total have signed. Add yours before it goes.';
+  }
+
+  @override
+  String pushBirthdayCardTitle(String name) {
+    return 'Happy birthday, $name';
+  }
+
+  @override
+  String pushBirthdayCardBody(String group) {
+    return '$group signed a card for you. Open it.';
+  }
+
+  @override
+  String pushBirthdayCardUpdateTitle(String name) {
+    return 'Happy birthday, $name';
+  }
+
+  @override
+  String pushBirthdayCardUpdateBody(String group) {
+    return '$group signed a card for you. Update Rounds to open it.';
+  }
+
+  @override
+  String pushBirthdayTodayTitle(String name) {
+    return 'It’s $name’s birthday';
+  }
+
+  @override
+  String get pushBirthdayTodayBody => 'Say happy birthday in crew chat.';
+
+  @override
+  String pushBirthdayTodayCardTitle(String name) {
+    return 'It’s $name’s birthday';
+  }
+
+  @override
+  String pushBirthdayTodayCardBody(String count) {
+    return 'The card went out with $count messages. Say happy birthday in crew chat.';
+  }
+
+  @override
+  String pushBirthdayTodayCardOneTitle(String name) {
+    return 'It’s $name’s birthday';
+  }
+
+  @override
+  String get pushBirthdayTodayCardOneBody =>
+      'The card went out with 1 message. Say happy birthday in crew chat.';
 }

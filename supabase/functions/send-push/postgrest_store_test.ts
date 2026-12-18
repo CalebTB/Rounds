@@ -91,6 +91,20 @@ Deno.test("the first app version with crew pushes is read from app_config (chat-
   assertEquals(await store.crewPushesMinVersion(), null, "not set");
 });
 
+Deno.test("the first app version with the birthday plan's pushes is read from app_config (bday-1)", async () => {
+  const { fetcher, calls } = scriptedFetch([
+    () => jsonResponse(200, [{ value: "1.7.0" }]),
+    () => jsonResponse(200, [{ value: 7 }]),
+  ]);
+  const store = new PostgrestStore(URL_, JWT_KEY, fetcher);
+  assertEquals(await store.birthdayPlanMinVersion(), "1.7.0");
+  assertEquals(
+    calls[0].url,
+    "http://127.0.0.1:54321/rest/v1/app_config?select=value&key=eq.birthday_plan_min_app_version",
+  );
+  assertEquals(await store.birthdayPlanMinVersion(), null, "not a string");
+});
+
 Deno.test("no message ids asks nothing", async () => {
   const { fetcher, calls } = scriptedFetch([]);
   assertEquals((await new PostgrestStore(URL_, JWT_KEY, fetcher).messageBodies([])).size, 0);

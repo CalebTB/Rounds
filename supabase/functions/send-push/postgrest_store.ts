@@ -8,7 +8,7 @@
 
 import type { Answer, CircleMember, GuestReach, Membership, PushStore } from "./store.ts";
 import type { Device, Notification, Prefs } from "./types.ts";
-import { CREW_PUSHES_MIN_VERSION_KEY } from "./versions.ts";
+import { BIRTHDAY_PLAN_MIN_VERSION_KEY, CREW_PUSHES_MIN_VERSION_KEY } from "./versions.ts";
 
 export class PostgrestStore implements PushStore {
   private readonly rest: string;
@@ -107,11 +107,17 @@ export class PostgrestStore implements PushStore {
     return new Map(rows.map((row) => [row.id, row.body]));
   }
 
-  async crewPushesMinVersion(): Promise<string | null> {
-    const rows = await this.request<{ value: unknown }[]>(
-      "GET",
-      `app_config?select=value&key=eq.${CREW_PUSHES_MIN_VERSION_KEY}`,
-    );
+  crewPushesMinVersion(): Promise<string | null> {
+    return this.configVersion(CREW_PUSHES_MIN_VERSION_KEY);
+  }
+
+  birthdayPlanMinVersion(): Promise<string | null> {
+    return this.configVersion(BIRTHDAY_PLAN_MIN_VERSION_KEY);
+  }
+
+  /** An app_config version: its value when it is a string, else null. */
+  private async configVersion(key: string): Promise<string | null> {
+    const rows = await this.request<{ value: unknown }[]>("GET", `app_config?select=value&key=eq.${key}`);
     const value = rows[0]?.value;
     return typeof value === "string" ? value : null;
   }

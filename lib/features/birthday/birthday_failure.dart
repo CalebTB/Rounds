@@ -27,9 +27,12 @@ class BirthdayFailure implements Exception {
   String toString() => 'BirthdayFailure(${problem.name})';
 }
 
-/// The problem a server error [code] stands for. Part A adds its codes.
+/// The problem a server error [code] stands for: the codes of
+/// `20261218180000_birthday_card.sql` (Part A), RD086 birthday_plan_not_found
+/// and RD087 birthday_card_sent, with 23514 birthday_note_bad.
 BirthdayProblem birthdayProblemForCode(String? code) => switch (code) {
-  'RD006' || 'RD001' || '42501' => BirthdayProblem.notFound,
+  'RD086' || 'RD006' || 'RD001' || '42501' => BirthdayProblem.notFound,
+  'RD087' => BirthdayProblem.sent,
   '23514' => BirthdayProblem.refused,
   _ => BirthdayProblem.unreachable,
 };

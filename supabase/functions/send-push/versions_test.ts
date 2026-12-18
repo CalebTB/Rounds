@@ -1,6 +1,6 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import type { Device, Notification } from "./types.ts";
-import { atLeast, needsNewApp, phonesFor } from "./versions.ts";
+import { atLeast, isBirthdayPlanKind, legacyKind, needsNewApp, olderWordsKey, phonesFor } from "./versions.ts";
 
 function push(kind: string, event_id: string | null, data: Record<string, unknown> = {}): Notification {
   return { id: "n1", user_id: "ana", kind, event_id, group_id: "g1", data };
@@ -44,4 +44,24 @@ Deno.test("Done when (chat-2, 7): a phone on 1.5 gets no crew, headcount or poll
   assertEquals(tokens(push("chat_message", "e1", { card: "poll" })), ["1.6.0", "1.10.0"]);
   assertEquals(tokens(push("chat_message", "e1")), ["old", "null", "1.5.9", "1.6.0", "1.10.0"]);
   assertEquals(tokens(push("event_new", "e1")), ["old", "null", "1.5.9", "1.6.0", "1.10.0"]);
+});
+
+Deno.test("the birthday plan's four pushes need a newer app; the week-ahead birthday doesn't (bday-1)", () => {
+  for (const kind of ["birthday_heads_up", "birthday_last_call", "birthday_card", "birthday_today"]) {
+    assertEquals(needsNewApp(push(kind, null)), true, kind);
+    assertEquals(isBirthdayPlanKind(kind), true, kind);
+  }
+  assertEquals(needsNewApp(push("birthday", null)), false);
+  assertEquals(isBirthdayPlanKind("birthday"), false);
+});
+
+Deno.test("an older phone gets the card as itself with the update words, and no friends' push (bday-1)", () => {
+  assertEquals(legacyKind(push("birthday_card", null)), "birthday_card");
+  assertEquals(olderWordsKey(push("birthday_card", null)), "pushBirthdayCardUpdate");
+  for (const kind of ["birthday_heads_up", "birthday_last_call", "birthday_today"]) {
+    assertEquals(legacyKind(push(kind, null)), null, kind);
+    assertEquals(olderWordsKey(push(kind, null)), null, kind);
+  }
+  const tokens = phonesFor(push("birthday_card", null), ALL, "1.7.0").map((d) => d.token);
+  assertEquals(tokens, ["1.10.0"]);
 });

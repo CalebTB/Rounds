@@ -1,16 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/auth/auth_providers.dart';
 import 'birthday_models.dart';
 import 'birthday_repository.dart';
 import 'card/birthday_card_opener.dart';
-import 'no_birthday_repository.dart';
+import 'data/supabase_birthday_repository.dart';
 
-/// Where birthday plans, notes and cards come from. Nothing until Part A
-/// puts `SupabaseBirthdayRepository` here; tests override it with
-/// `FakeBirthdayRepository`.
+/// Where birthday plans, notes and cards come from: the server (Part A).
+/// Tests override it with `FakeBirthdayRepository`.
 final birthdayRepositoryProvider = Provider<BirthdayRepository>(
-  (ref) => const NoBirthdayRepository(),
+  (ref) => SupabaseBirthdayRepository(Supabase.instance.client),
 );
 
 /// What Home shows above Coming up in a group, read again for whoever

@@ -53,7 +53,9 @@ export type PushMessage = {
    * mention's message_id, so the tap opens at that message (chat-1). A crew
    * chat's push (crew_message, and a reaction or mention with no event_id)
    * carries group_id and no event_id: the tap opens that group's crew chat
-   * (chat-2).
+   * (chat-2). A birthday plan's push (bday-1) carries its plan_id and
+   * group_id, and no event_id: the tap opens the plan, or for the card
+   * Home with the envelope up.
    */
   data: {
     kind: string;
@@ -63,5 +65,6 @@ export type PushMessage = {
     actor_id?: string;
     group_id?: string;
     message_id?: string;
+    plan_id?: string;
   };
 };

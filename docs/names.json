@@ -75,7 +75,9 @@
   "headcount_answers",
   "chat_polls",
   "chat_poll_choices",
-  "chat_poll_votes"
+  "chat_poll_votes",
+  "birthday_plans",
+  "birthday_card_notes"
  ],
  "server_functions": [
   "is_group_member",
@@ -276,7 +278,15 @@
   "sign_birthday_card",
   "open_birthday_card",
   "birthday_cards",
-  "queue_birthday_plans"
+  "queue_birthday_plans",
+  "sees_birthday_plan",
+  "seen_birthday_plans",
+  "birthday_on",
+  "person_time_zone",
+  "app_version_at_least",
+  "push_birthday_card",
+  "drop_birthday_plans_on_leave",
+  "birthday_plans_follow_profile"
  ],
  "notification_kinds": [
   "event_new",

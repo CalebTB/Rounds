@@ -238,6 +238,8 @@ Deno.test("every key a row can need is in push_words.json", () => {
     "pushPollNew", "pushPollNudge", "pushPollPicked", "pushBirthday", "pushChatMessage",
     "pushExpenseNew", "pushBalancePaidByDebtor", "pushBalancePaidByCreditor", "pushBalanceNudge",
     "pushCrewMessage", "pushCrewHeadcount", "pushChatPoll",
+    "pushBirthdayHeadsUp", "pushBirthdayLastCall", "pushBirthdayCard", "pushBirthdayCardUpdate",
+    "pushBirthdayToday", "pushBirthdayTodayCard", "pushBirthdayTodayCardOne",
   ];
   const words: Record<string, string> = pushWords.words;
   for (const key of keys) {
@@ -271,4 +273,28 @@ Deno.test("a web guest's answer names the guest and the event (Sprint 17)", () =
   assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "no" }), EASTERN)?.body,
     "Pat can't make it.");
   assertEquals(wordsFor(row("guest_answered", { actor_name: "Pat", answer: "sure" }), EASTERN), null);
+});
+
+Deno.test("the birthday plan's pushes are written from their rows (bday-1)", () => {
+  const plan = (kind: string, data: Record<string, unknown>): Notification => ({
+    id: "p", user_id: "u1", kind, event_id: null, data: { actor_name: "Priya", plan_id: "p1", ...data },
+  });
+  assertEquals(wordsKey(plan("birthday_heads_up", {})), "pushBirthdayHeadsUp");
+  assertEquals(wordsKey(plan("birthday_last_call", {})), "pushBirthdayLastCall");
+  assertEquals(wordsKey(plan("birthday_card", {})), "pushBirthdayCard");
+  assertEquals(wordsKey(plan("birthday_today", {})), "pushBirthdayToday");
+  assertEquals(wordsKey(plan("birthday_today", { sent: true, note_count: 1 })), "pushBirthdayTodayCardOne");
+  assertEquals(wordsKey(plan("birthday_today", { sent: true, note_count: 3 })), "pushBirthdayTodayCard");
+  assertEquals(wordsKey(plan("birthday_today", { sent: true })), "pushBirthdayToday", "no readable count: no card sentence");
+  assertEquals(wordsFor(plan("birthday_last_call", { signed_count: 0, group_size: 4 }), EASTERN), {
+    title: "Priya’s card goes out tomorrow",
+    body: "0 of 4 have signed. Add yours before it goes.",
+  });
+  assertEquals(wordsFor(plan("birthday_last_call", { signed_count: "5", group_size: 7 }), EASTERN), null);
+  const card = { id: "c", user_id: "u1", kind: "birthday_card", event_id: null, data: { person_name: "Ana", group_name: "The Usuals" } };
+  assertEquals(wordsFor(card, EASTERN, undefined, "pushBirthdayCardUpdate"), {
+    title: "Happy birthday, Ana",
+    body: "The Usuals signed a card for you. Update Rounds to open it.",
+  });
+  assertEquals(wordsFor({ ...card, data: { person_name: "Ana" } }, EASTERN), null, "no group name: not written");
 });
