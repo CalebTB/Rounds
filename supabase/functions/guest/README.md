@@ -36,8 +36,8 @@ POST body, never in a URL.
 | `POST {"action": "account_code", "email"}`, header `Authorization: Bearer <access token>` | The app's "Answered an invite on the web?": `account_send_code` makes a code for the signed-in account, emailed to that address. `{"status": "sent"}`. The app then calls `claim_web_answers_with_code` itself                                                                                               |
 | `OPTIONS`                                                                                | The CORS preflight from `WEB_BASE`. A page may send `Content-Type` and `X-Guest-Token`                                                                                                                                                                                                                       |
 
-Until the guest page sends the token in the header (Sprint 18, Part C), the GET still reads `?token=` when there is no
-header. A POST reads its body's `token`, else the header.
+The GET reads the token only from the `X-Guest-Token` header (Sprint 18): a `?token=` in the query is ignored, so no URL
+carries it. A POST reads its body's `token`, else the header.
 
 A code is read as the database reads it: any case, spaces and hyphens ignored. A code that can't be one (8 characters
 from the invite code's alphabet) answers `unknown` without asking the database, and so costs no miss.
