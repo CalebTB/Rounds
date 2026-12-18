@@ -11206,10 +11206,10 @@ abstract class AppLocalizations {
   /// **'{date} · {countdown}'**
   String birthdayHomeHeadsUpEyebrow(DateTime date, String countdown);
 
-  /// Home’s heads-up card, before you sign (Decided 9: only what bday-1 builds; bday-2 puts back the board’s words). Birthday piece 1 (bday-1), Part B.
+  /// Home’s heads-up card, before you sign (V2BdayHome). bday-1 held it to the card (its Decided 9); bday-2 put back the board’s words, chip-in included (bday-3 Decided 7). Birthday piece 1 (bday-1), Part B; words from Birthday piece 2 (bday-2), join.
   ///
   /// In en, this message translates to:
-  /// **'Sign the card for {name}. {name} can’t see any of it.'**
+  /// **'Sign the card, look at the wishlist or chip in on a gift. {name} can’t see any of it.'**
   String birthdayHomeHeadsUpLine(String name);
 
   /// Home’s heads-up card once you have signed. Not drawn on a board. Birthday piece 1 (bday-1), Part B.
@@ -11266,10 +11266,10 @@ abstract class AppLocalizations {
   /// **'{tile}. Birthday plan open. You haven’t signed the card.'**
   String birthdayCrewPlanUnsignedLabel(String tile);
 
-  /// Notifications: the row the heads-up leaves (Decided 7). Not drawn on a board; the push’s words (V2BdayPush, Decided 9). Birthday piece 1 (bday-1), Part B.
+  /// Notifications: the row the heads-up leaves (Decided 7). Not drawn on a board; follows the push’s words (V2BdayPush), wishlist added by Birthday piece 2 (bday-2), join. Birthday piece 1 (bday-1), Part B.
   ///
   /// In en, this message translates to:
-  /// **'{name}’s birthday is in 2 weeks. There’s a card to sign.'**
+  /// **'{name}’s birthday is in 2 weeks. There’s a card to sign and a wishlist to look at.'**
   String inboxBirthdayHeadsUp(String name);
 
   /// Notifications: the row the last call leaves (Decided 7). Not drawn on a board; the push’s words (V2BdayPushMore). Birthday piece 1 (bday-1), Part B.

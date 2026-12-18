@@ -7873,7 +7873,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String birthdayHomeHeadsUpLine(String name) {
-    return 'Sign the card for $name. $name can’t see any of it.';
+    return 'Sign the card, look at the wishlist or chip in on a gift. $name can’t see any of it.';
   }
 
   @override
@@ -7928,7 +7928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inboxBirthdayHeadsUp(String name) {
-    return '$name’s birthday is in 2 weeks. There’s a card to sign.';
+    return '$name’s birthday is in 2 weeks. There’s a card to sign and a wishlist to look at.';
   }
 
   @override

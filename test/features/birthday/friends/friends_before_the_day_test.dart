@@ -94,7 +94,8 @@ void main() {
         find.descendant(
           of: card,
           matching: find.text(
-            'Sign the card for Jordan. Jordan can’t see any of it.',
+            'Sign the card, look at the wishlist or chip in on a gift. '
+            'Jordan can’t see any of it.',
           ),
         ),
         findsOneWidget,

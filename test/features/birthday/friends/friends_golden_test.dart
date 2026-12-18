@@ -1,6 +1,7 @@
 // bday-1, Part B: Home's three cards for friends (V2BdayHome,
 // V2BdayHomeLast, V2BdayHomeToday) and the birthday plan page before and
-// after the day (V2BdayPlan, V2BdayPlanAfter, the Group card row), light
+// after the day (V2BdayPlan, V2BdayPlanAfter, the Group card row, and
+// from bday-2's join the Wishlist row), light
 // and dark, at the usual and the largest text size, as iPhone draws them.
 // The full-screen board shots, and the Crew, member and Home screens with
 // a plan in them, come with the join (Decided 17).

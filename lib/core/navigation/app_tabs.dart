@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/birthday/plan/birthday_plan_screen.dart';
 import '../../features/birthday/sign/birthday_sign_route.dart';
+import '../../features/birthday/wishlist/wishlist_route.dart';
 import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_room.dart';
 import '../../features/chat/chat_screen.dart';
@@ -291,8 +292,9 @@ GoRoute _birthdayPlanPage({BirthdayPlanBack back = BirthdayPlanBack.tab}) =>
           back: back,
         ),
       ),
-      // Sign the group card (bday-1 Part C), pushed over the plan.
-      routes: [birthdaySignRoute()],
+      // Sign the group card (bday-1 Part C) and a friend's wishlist
+      // (bday-2), each pushed over the plan.
+      routes: [birthdaySignRoute(), birthdayWishlistRoute()],
     );
 
 /// Group settings pushed over the page under it, its back reading [back].

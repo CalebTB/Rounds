@@ -123,7 +123,8 @@ void main() {
       );
       expect(
         text('birthday_heads_up'),
-        'Jordan’s birthday is in 2 weeks. There’s a card to sign.',
+        'Jordan’s birthday is in 2 weeks. There’s a card to sign and a '
+        'wishlist to look at.',
       );
       expect(
         text('birthday_last_call'),

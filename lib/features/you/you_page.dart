@@ -21,7 +21,8 @@ import 'you_profile.dart';
 /// screen's margins, your photo or initial beside your name and your group;
 /// your birthday card `space-4` under it; your Birthday cards, once you
 /// have one (`YouBirthdayCards`, V2BdayYouCards); "How friends pay you"
-/// (`YouPayLinks`), then your group, Your groups, "Answered an invite on
+/// (`YouPayLinks`); Your wishlist (`YourWishlist`, V2BdayWishMine), then
+/// your group, Your groups, "Answered an invite on
 /// the web?" (Sprint 18) and Settings in one list group, each `space-5`
 /// under what is above it. In several groups, the
 /// line under your name counts them ("In 3 groups", V2You): one profile
