@@ -10815,6 +10815,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See who owes who across every plan, and settle up.'**
   String get tourStopMoneyLine;
+
+  /// A friend’s birthday plan: its title on the plan page and Home’s birthday cards (V2BdayPlan, V2BdayHome: Priya’s birthday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday'**
+  String birthdayPlanTitle(String name);
+
+  /// The button that opens a friend’s birthday plan: on their profile, Home’s birthday cards (V2BdayMember, V2BdayHome, V2BdayHomeLast, V2BdayHomeToday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the birthday plan'**
+  String get birthdayOpenPlan;
+
+  /// Signs the group card: the button on Sign the group card and Home’s last-call card, and a Crew tile’s line until you have signed (V2BdayCard, V2BdayHomeLast, V2BdayCrew). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign the card'**
+  String get birthdaySignCard;
+
+  /// Under Open the birthday plan on a friend’s profile (V2BdayMember: Priya can’t see the plan.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can’t see the plan.'**
+  String birthdayCantSeePlan(String name);
+
+  /// The heading over the notes once you have signed (V2BdayCardSigned: Signed so far · 5 of 7). {total} is everyone in the group but the birthday person (Decided 3). Shown in upper case. Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed so far · {count} of {total}'**
+  String birthdaySignedSoFar(int count, int total);
+
+  /// A screen reader’s line for one note on a birthday card (Builds 23: Jordan: Happy birthday, P. Cake’s on us.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {words}'**
+  String birthdayNoteLabel(String name, String words);
 }
 
 class _AppLocalizationsDelegate

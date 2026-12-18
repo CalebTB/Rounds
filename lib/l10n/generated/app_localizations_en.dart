@@ -7551,4 +7551,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourStopMoneyLine =>
       'See who owes who across every plan, and settle up.';
+
+  @override
+  String birthdayPlanTitle(String name) {
+    return '$name’s birthday';
+  }
+
+  @override
+  String get birthdayOpenPlan => 'Open the birthday plan';
+
+  @override
+  String get birthdaySignCard => 'Sign the card';
+
+  @override
+  String birthdayCantSeePlan(String name) {
+    return '$name can’t see the plan.';
+  }
+
+  @override
+  String birthdaySignedSoFar(int count, int total) {
+    return 'Signed so far · $count of $total';
+  }
+
+  @override
+  String birthdayNoteLabel(String name, String words) {
+    return '$name: $words';
+  }
 }

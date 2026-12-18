@@ -11934,5 +11934,61 @@
   "tourStopMoneyLine": "See who owes who across every plan, and settle up.",
   "@tourStopMoneyLine": {
     "description": "The tour: the line of stop 9, the tab bar’s Money, the last stop (V2TourStopLast). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md)."
+  },
+  "birthdayPlanTitle": "{name}’s birthday",
+  "@birthdayPlanTitle": {
+    "description": "A friend’s birthday plan: its title on the plan page and Home’s birthday cards (V2BdayPlan, V2BdayHome: Priya’s birthday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayOpenPlan": "Open the birthday plan",
+  "@birthdayOpenPlan": {
+    "description": "The button that opens a friend’s birthday plan: on their profile, Home’s birthday cards (V2BdayMember, V2BdayHome, V2BdayHomeLast, V2BdayHomeToday). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E."
+  },
+  "birthdaySignCard": "Sign the card",
+  "@birthdaySignCard": {
+    "description": "Signs the group card: the button on Sign the group card and Home’s last-call card, and a Crew tile’s line until you have signed (V2BdayCard, V2BdayHomeLast, V2BdayCrew). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E."
+  },
+  "birthdayCantSeePlan": "{name} can’t see the plan.",
+  "@birthdayCantSeePlan": {
+    "description": "Under Open the birthday plan on a friend’s profile (V2BdayMember: Priya can’t see the plan.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdaySignedSoFar": "Signed so far · {count} of {total}",
+  "@birthdaySignedSoFar": {
+    "description": "The heading over the notes once you have signed (V2BdayCardSigned: Signed so far · 5 of 7). {total} is everyone in the group but the birthday person (Decided 3). Shown in upper case. Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      },
+      "total": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayNoteLabel": "{name}: {words}",
+  "@birthdayNoteLabel": {
+    "description": "A screen reader’s line for one note on a birthday card (Builds 23: Jordan: Happy birthday, P. Cake’s on us.). Birthday piece 1 (bday-1), Part G: the frame's strings, shared by Parts B to E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Jordan"
+      },
+      "words": {
+        "type": "String",
+        "example": "Happy birthday, P. Cake’s on us."
+      }
+    }
   }
 }
