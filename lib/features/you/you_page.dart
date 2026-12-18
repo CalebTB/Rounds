@@ -4,6 +4,7 @@ import '../../core/clock/calendar_day.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../birthday/wishlist/yours/your_wishlist.dart';
 import '../crew/crew_group.dart';
 import '../crew/next_birthday.dart';
 import '../member/member_birthday_card.dart';
@@ -127,6 +128,11 @@ class YouPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
                 child: YouPayLinks(links: links, onAdd: onEdit),
+              ),
+              // Your wishlist (`YourWishlist`, V2BdayWishMine; bday-2,
+              // Builds 1), for every group, after How friends pay you.
+              const YourWishlist(
+                padding: EdgeInsets.only(top: AppSpacing.space5),
               ),
               if (oneOff case final oneOff?)
                 Padding(

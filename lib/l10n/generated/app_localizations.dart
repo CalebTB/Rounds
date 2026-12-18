@@ -3376,6 +3376,192 @@ abstract class AppLocalizations {
   /// **'Couldn’t open the link.'**
   String get santaLinkOpenFailed;
 
+  /// Your profile: the heading over your wishlist, shown in capitals (V2BdayWishMine, V2BdayYouCards). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wishlist'**
+  String get wishlistYoursHeading;
+
+  /// Your profile: the line under your wishlist (V2BdayWishMine). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends can claim one before your birthday. You never see who claimed what.'**
+  String get wishlistYoursFootnote;
+
+  /// Your profile: the tile at the end of your wishlist that adds a link (V2BdayWishMine). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get wishlistAddTile;
+
+  /// The sheet that adds a link to your wishlist: its title. Not drawn on a board; as Secret Santa's Add a link (MvpSantaInEdit). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a link'**
+  String get wishlistAddTitle;
+
+  /// The sheet that adds a link to your wishlist: the line under its title. Not drawn on a board. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy it from the store’s page. Friends tap the tile to open it.'**
+  String get wishlistAddSubtitle;
+
+  /// The sheet that adds a link to your wishlist: its button. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add link'**
+  String get wishlistAddButton;
+
+  /// The sheet a tap on one of your wishlist's tiles opens, to change its link or name. Not drawn on a board. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this link'**
+  String get wishlistChangeTitle;
+
+  /// The sheet that changes a link on your wishlist: its button. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wishlistChangeButton;
+
+  /// Your profile: the toast, with Retry, when adding, changing or removing a wishlist link didn't reach the server. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your wishlist.'**
+  String get wishlistSaveFailed;
+
+  /// Your profile: the toast when the server turned a link away (too long, not a web link, or the list already full). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That link can’t go on your wishlist.'**
+  String get wishlistRefused;
+
+  /// Your profile: what shows under Your wishlist, with Try again, when the list couldn't be read. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your wishlist.'**
+  String get wishlistLoadFailedLine;
+
+  /// A friend's wishlist, from their birthday plan: its title (V2BdayWish). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s wishlist'**
+  String wishlistFriendTitle(String name);
+
+  /// A friend's wishlist: the line under its title (V2BdayWish). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim one so nobody doubles up. {name} never sees who claimed what.'**
+  String wishlistFriendNote(String name);
+
+  /// A friend's wishlist: the button on a wish nobody has claimed (V2BdayWish). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get wishlistClaim;
+
+  /// A friend's wishlist: a wish someone else claimed, with no name on it (V2BdayWish). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get wishlistTaken;
+
+  /// A friend's wishlist: a wish you claimed, beside Undo (V2BdayWish). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re getting this'**
+  String get wishlistYours;
+
+  /// A friend's wishlist: gives back your claim on a wish (V2BdayWish). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wishlistUndo;
+
+  /// A friend's wishlist: what a screen reader hears for Undo. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo your claim on {wish}'**
+  String wishlistUndoLabel(String wish);
+
+  /// A friend's birthday plan: the Wishlist row's line, and their wishlist's page, when they have no wishes (Builds 6). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn’t added any yet.'**
+  String wishlistNoneYet(String name);
+
+  /// A friend's wishlist: the toast when a friend's claim got there first; the wish now reads Taken (Motion 20). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else claimed that one first.'**
+  String get wishlistTakenFirst;
+
+  /// A friend's wishlist: the toast when the wish was removed before your claim or Undo reached the server. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That one isn’t on the list any more.'**
+  String get wishlistWishGone;
+
+  /// A friend's wishlist: the toast, with Retry, when a claim or an Undo didn't reach the server. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save your claim.'**
+  String get wishlistClaimFailed;
+
+  /// A friend's wishlist: what a screen reader hears while it loads. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the wishlist'**
+  String get wishlistLoadingLabel;
+
+  /// A friend's wishlist when its first read fails. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the wishlist'**
+  String get wishlistLoadFailedTitle;
+
+  /// Under wishlistLoadFailedTitle. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get wishlistLoadFailedMessage;
+
+  /// A friend's wishlist when its birthday plan can't be read any more: closed, or the person left. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan has closed'**
+  String get wishlistGoneTitle;
+
+  /// Under wishlistGoneTitle. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'A birthday plan’s wishlist stays open for a week after the day.'**
+  String get wishlistGoneMessage;
+
+  /// The way back from a closed plan's wishlist. {place} is the birthday plan's title. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {place}'**
+  String wishlistGoneBack(String place);
+
+  /// A friend's birthday plan: the Wishlist row's title (V2BdayPlan, V2BdayPlanAfter). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get wishlistRowTitle;
+
+  /// A friend's birthday plan: the Wishlist row's line, how many wishes and how many are claimed, yours among them (V2BdayPlan: 5 things · 2 taken). Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing} other{{count} things}} · {taken} taken'**
+  String wishlistRowLine(int count, int taken);
+
+  /// A friend's birthday plan: the Wishlist row's line when the wishlist couldn't be read. Birthday piece 2 (bday-2), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load it. Open it to try again.'**
+  String get wishlistRowFailed;
+
   /// Secret Santa screen after the draw: the heading over your match's wish list while the match is hidden, shown in capitals (MvpSantaMatch).
   ///
   /// In en, this message translates to:
@@ -10858,10 +11044,10 @@ abstract class AppLocalizations {
   /// **'{name}’s birthday is in 2 weeks'**
   String pushBirthdayHeadsUpTitle(String name);
 
-  /// Push, a friend's birthday plan opened (birthday_heads_up): its words, saying only what is built (Decided 9; bday-2 brings back the board's "and a wishlist to look at"). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
+  /// Push, a friend's birthday plan opened (birthday_heads_up): its words, as V2BdayPush draws them once the wishlist is built (bday-1 Decided 9; bday-2 Builds 7). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A; words Birthday piece 2 (bday-2), Part B. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
   ///
   /// In en, this message translates to:
-  /// **'There’s a card to sign. {name} can’t see any of it.'**
+  /// **'There’s a card to sign and a wishlist to look at. {name} can’t see any of it.'**
   String pushBirthdayHeadsUpBody(String name);
 
   /// Push, the last call (birthday_last_call, V2BdayPushMore; bday-1 Builds 10): at 9 AM in your zone the day before, once, only if you haven't signed. Its title. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.
