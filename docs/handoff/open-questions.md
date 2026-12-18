@@ -2,6 +2,13 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Sprint 18 (each is in `docs/sprints/sprint-18.md` and its part notes):
+
+- **Staging setup before the phone steps** (`docs/sprints/sprint-18-phone-steps.md`, "Before you start"): the site's hostnames on the Turnstile widget (its site key is in `web/js/config.js` since Dec 18); `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` and `WEB_BASE` (with the `dev` preview's address) on staging's functions; Pages' Root directory and `dev` previews; `WEB_BASE` in `.env.android.json`. The functions themselves are already deployed on staging by the merges.
+- **The defaults A1, A3 to A10, B1 to B13, C1 to C5, C7, D1 to D5, D7, D8 and the close's Z1** wait on Caleb. The ones a person sees: the sign-in step on the website has no board (B3); "Hosted by" hides once the name is known (B5); Remove event says what guests see (B7); no sample invite link on the home page (B8); "Keep this for the app" sits in the answered card with quiet buttons (C1) and its words (C2); the claim also runs at each signed-in launch (D1); someone with no group lands inside the first one-off that came over (D3); "Answered an invite on the web?" between Your groups and Settings, for everyone (D4); Send a new code with no wait (D5). Keep them?
+- **Sign in with Apple on the website:** set up its Services ID now (steps in `docs/sprints/sprint-18-part-b.md`), or leave email only until v2?
+- **Your profile for a web-made account** asks for the name again, though the website already has it. Fill it in (one more read before the step)?
+
 From Tour piece 1 (each is in `docs/sprints/tour-1.md` and its part notes):
 
 - **The defaults G1 to G7, A1 to A6, B1 to B7, C1 to C5, D1 to D8, E1 to E6 and the close's** wait on Caleb. The ones a person sees: the Reply stop rings the first plan on Home still waiting on you, Up next included (D1, the one change from the plan); the after-setup wait is counted, since PR 122 a fixed 1.5 s after Home shows, over "You're in" (A1, Caleb's pick); a sheet opened before then puts the offer off to the next plain open (A2); Settings closes to its own tab's root before the tour (A3); the tip sits 18 points from every spot, 4 lower than the board at the group selector (B3); stops are announced rather than focused (B4); Not now spans the window's width (C5); a tab stop's spot hugs the tab's icon and label plus `space-3` each side (the close). Keep them?

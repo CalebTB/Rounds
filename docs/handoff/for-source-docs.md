@@ -2,6 +2,11 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Sprint 18:
+
+- **Sprint plan, Sprint 18 · The website** (`docs/plan/sprint-plan.md`): the entry is still the Dec 6 one. The approved plan (`docs/sprints/sprint-18-plan.md`) adds "Keep this for the app", the app's claim, Android's link, Google Play behind a constant, the token out of URLs and profiles with no birthday, the tables `email_codes` and `event_guests.proven_email`, and Done when 5 to 9. Copy them in, with the link preview showing the event's name only.
+- **The committed plan** names Part A's second migration `20261213074800_profiles_birthday_optional.sql`; it merged as `20261216235100_profiles_birthday_optional.sql` (and the first as `20261216235000_…`).
+
 From Tour piece 1:
 
 - **The committed plan** (`tour-1-plan.md`) names the Reply stop's anchor as "the first Coming up row still showing Reply"; it is the first plan on Home still waiting on you, Up next included (D1). The change lives in `docs/sprints/tour-1.md`.
