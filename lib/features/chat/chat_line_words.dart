@@ -53,6 +53,9 @@ extension ChatLineWords on AppLocalizations {
         ChatMade.event => chatMadeEventNone(name),
         ChatMade.poll => chatMadePollNone(name),
       },
+      ChatLineBirthdayToday(:final personName) => chatLineBirthdayToday(
+        personName,
+      ),
     };
   }
 

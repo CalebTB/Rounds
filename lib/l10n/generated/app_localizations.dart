@@ -10851,6 +10851,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {words}'**
   String birthdayNoteLabel(String name, String words);
+
+  /// The overline on Home's card on your birthday (V2BdayHomeDay: TODAY · YOUR BIRTHDAY). Shown in upper case. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · your birthday'**
+  String get birthdayYourDayOverline;
+
+  /// The title of Home's card on your birthday (V2BdayHomeDay: A card from The Usuals). {group} is the group's name as the card keeps it. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'A card from {group}'**
+  String birthdayCardFromGroup(String group);
+
+  /// How many notes are on a birthday card, beside the signers' faces on Home's card on your birthday (V2BdayHomeDay: 7 messages). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message} other{{count} messages}}'**
+  String birthdayMessageCount(int count);
+
+  /// A screen reader's line for the signers' faces on Home's card on your birthday (V2BdayHomeDay). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend signed it} other{{count} friends signed it}}'**
+  String birthdaySignersLabel(int count);
+
+  /// The button on Home's card on your birthday, which opens the card (V2BdayHomeDay: Open your card). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your card'**
+  String get birthdayOpenYourCard;
+
+  /// The heading over your profile's birthday cards (V2BdayYouCards: BIRTHDAY CARDS). Shown in upper case. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday cards'**
+  String get youBirthdayCardsHeading;
+
+  /// The line under a group's name in your profile's Birthday cards: the birthday it was for, with its year, and how many notes it has (V2BdayYouCards: Dec 15, 2026 · 7 messages). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {count, plural, =1{1 message} other{{count} messages}}'**
+  String youBirthdayCardLine(DateTime day, int count);
+
+  /// Under your profile's Birthday cards (V2BdayYouCards). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your cards.'**
+  String get youBirthdayCardsOnlyYou;
+
+  /// The crew chat's line on someone's birthday, for everyone in the group, the birthday person too (V2BdayCrewChatDay: Priya’s birthday is today). The part that reads as birthdayPlanTitle is drawn bolder. Also the crew chat card's line while it is the last thing said. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday is today'**
+  String chatLineBirthdayToday(String name);
 }
 
 class _AppLocalizationsDelegate

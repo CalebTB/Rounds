@@ -7577,4 +7577,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String birthdayNoteLabel(String name, String words) {
     return '$name: $words';
   }
+
+  @override
+  String get birthdayYourDayOverline => 'Today · your birthday';
+
+  @override
+  String birthdayCardFromGroup(String group) {
+    return 'A card from $group';
+  }
+
+  @override
+  String birthdayMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdaySignersLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends signed it',
+      one: '1 friend signed it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get birthdayOpenYourCard => 'Open your card';
+
+  @override
+  String get youBirthdayCardsHeading => 'Birthday cards';
+
+  @override
+  String youBirthdayCardLine(DateTime day, int count) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$dayString · $_temp0';
+  }
+
+  @override
+  String get youBirthdayCardsOnlyYou => 'Only you see your cards.';
+
+  @override
+  String chatLineBirthdayToday(String name) {
+    return '$name’s birthday is today';
+  }
 }
