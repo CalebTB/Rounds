@@ -10,7 +10,6 @@ import 'package:rounds/core/launch/brought_back.dart';
 import 'package:rounds/core/launch/launch_providers.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
 import 'package:rounds/core/setup/setup_gate.dart';
-import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/features/crew/crew_providers.dart';
 import 'package:rounds/features/home/arrival_welcome.dart';
 import 'package:rounds/features/home/home_screen.dart';
@@ -31,8 +30,8 @@ final sam = testPeople[0];
 final taylor = testPeople[6];
 
 /// When the tour's offer shows (tour-1, Builds 1 to 4; Done when 1 to 6):
-/// once, on the first Home after a first group, a beat after "You're in"
-/// has gone, rising; or, if that open passed, already there on the next
+/// once, on the first Home after a first group, rising 1.5 seconds after
+/// Home shows, over "You're in" (Caleb, Dec 18, 2026); or, if that open passed, already there on the next
 /// plain cold start; and never to anyone else. The rule's own rows are in
 /// `tour_offer_rule_test.dart`.
 void main() {
@@ -78,15 +77,9 @@ void main() {
     expect(find.byType(ArrivalWelcome), findsOneWidget);
   }
 
-  /// From Home's content showing to the door opening: the toast's rise,
-  /// its three seconds, its slide away and a beat (Motion 47).
-  final opensAfter = afterSetupWait(
-    toastWait:
-        AppDurations.durationFast +
-        AppDurations.durationStagger * 3 +
-        AppDurations.durationBase,
-    reduceMotion: false,
-  );
+  /// From Home's content showing to the door opening: 1.5 seconds, while
+  /// "You're in" is still up (Caleb, Dec 18, 2026).
+  final opensAfter = afterSetupWait();
   const aMoment = Duration(milliseconds: 1);
 
   /// Lets [time] pass a frame at a time, so each motion and timer on the
@@ -104,18 +97,25 @@ void main() {
   final youreIn = strings.homeNewYoureIn('The Usuals');
 
   group('after setup', () {
-    testWidgets('Done when 1: a first group owes the offer, and it rises a '
-        'beat after "You\'re in" has gone, once', (tester) async {
+    testWidgets('Done when 1: a first group owes the offer, and it rises '
+        '1.5 seconds after Home shows, over "You\'re in", once', (
+      tester,
+    ) async {
       await pumpOnJoin(tester);
       expect(await memory.state(taylor.id), TourOfferState.none);
       await startTheUsuals(tester);
       expect(await memory.state(taylor.id), TourOfferState.due);
 
       await pass(tester, opensAfter - aMoment);
-      expect(opener.doors, isEmpty, reason: 'not before the beat is over');
+      expect(opener.doors, isEmpty, reason: 'not before its time');
       await tester.pump(aMoment * 2);
       await tester.pump();
-      expect(find.text(youreIn), findsNothing, reason: 'the toast has gone');
+      expect(
+        find.text(youreIn),
+        findsOneWidget,
+        reason: 'it rises while the toast is still up',
+      );
+      expect(opensAfter, const Duration(milliseconds: 1500));
       expect(opener.doors, [AfterHomeDoor.afterSetup], reason: 'it rises');
       expect(
         await memory.state(taylor.id),
@@ -146,7 +146,7 @@ void main() {
       expect(opener.doors, [AfterHomeDoor.afterSetup]);
     });
 
-    testWidgets('Done when 4: a push tapped before the beat is over shows '
+    testWidgets('Done when 4: a push tapped before its time shows '
         'nothing, and it is still owed for the next plain open', (
       tester,
     ) async {
@@ -160,7 +160,7 @@ void main() {
       expect(await memory.state(taylor.id), TourOfferState.due);
     });
 
-    testWidgets('Home left before the beat is over: nothing on this open', (
+    testWidgets('Home left before its time: nothing on this open', (
       tester,
     ) async {
       await pumpOnJoin(tester);

@@ -39,6 +39,12 @@ abstract final class TourAmounts {
   /// …with its corners rounded this much (`border-radius: 3px`).
   static const double pointerRadius = 3;
 
+  /// A tab bar stop's clear spot reaches this far past the tab's icon and
+  /// label on each side, wider than tall as the tab stop boards draw it
+  /// (V2TourStopEvents, V2TourStopTab, V2TourStopLast: a 72 × 44 spot
+  /// round a tab's icon and label). Tour-1 close.
+  static const double tabSpotSide = AppSpacing.space3;
+
   /// The ring pops onto its control from this scale, as it fades in
   /// (MotionTourStops, `tPopA`: `transform: scale(1.15)`). Part B.
   static const double ringPopFrom = 1.15;

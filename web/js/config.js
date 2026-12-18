@@ -18,12 +18,12 @@ window.Rounds = window.Rounds || {};
   var LIVE = {
     url: 'https://jyjgugcyfsbuqwtfzuqo.supabase.co',
     key: 'sb_publishable_KPstWzoY2OqGozL_VGugjQ_EIZhd9Pz',
-    turnstileSiteKey: 'TURNSTILE_SITE_KEY'   // 0x4AAA…, the widget's site key; public (web/README.md)
+    turnstileSiteKey: '0x4AAAAAAGiaWk68PMjWeT64'   // the widget's site key; public (web/README.md)
   };
   var STAGING = {
     url: 'https://mzmephyzwvhkipmqjeql.supabase.co',
     key: 'sb_publishable_XkWySLaaIAwNfanzxOQLWA_5lTyV8Pq',
-    turnstileSiteKey: 'TURNSTILE_SITE_KEY'
+    turnstileSiteKey: '0x4AAAAAAGiaWk68PMjWeT64'
   };
   var LOCAL = {
     url: 'http://' + (window.location.hostname || '127.0.0.1') + ':54321',

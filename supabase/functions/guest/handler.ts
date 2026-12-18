@@ -1,8 +1,7 @@
 // The requests, from the guest page at <WEB_BASE>/e/<CODE>:
 //   GET  ?code=<CODE>, X-Guest-Token: <guest token>   the page (guest_event).
-//        The token goes in the header, never the URL (Sprint 18); ?token=
-//        is still read when there is no header, until the page stops
-//        sending it
+//        The token goes in the header, never the URL (Sprint 18): a
+//        ?token= in the query is ignored
 //   GET  ?preview=<CODE>                      a link preview's name (guest_preview)
 //   POST {"action": "answer", code, token, name, answer, plus_ones, turnstile}
 //   POST {"action": "claim" | "unclaim", code, token, slot_id}
@@ -89,7 +88,7 @@ async function page(request: Request, store: GuestStore): Promise<Reply> {
   const code = codeFrom(params.get("code"));
   // A code that can't be one is never in the database: no query, no miss.
   if (code === null) return ok({ status: "unknown" });
-  const token = request.headers.get("X-Guest-Token") ?? params.get("token");
+  const token = request.headers.get("X-Guest-Token");
   const [found, limits] = await Promise.all([
     store.event(code, isToken(token) ? token : null, clientAddress(request.headers)),
     store.limits(),

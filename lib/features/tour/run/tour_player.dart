@@ -9,6 +9,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../tour_anchor.dart';
 import '../tour_runner.dart';
 import '../tour_stop.dart';
+import 'tour_spot_control.dart';
 import 'tour_spot_corner.dart';
 import 'tour_stage.dart';
 
@@ -129,7 +130,7 @@ class _TourPlayerState extends State<TourPlayer> {
     final strings = AppLocalizations.of(context);
     final label = strings.tourTipOf(index + 1, _stops.length);
     final step = TipStep(
-      control: control,
+      control: tourSpotControl(stop.anchor, control),
       corner: tourSpotCorner(stop.anchor),
       title: stop.title(strings),
       line: stop.line(strings),

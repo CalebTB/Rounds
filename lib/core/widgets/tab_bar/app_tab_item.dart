@@ -32,8 +32,8 @@ class AppTabItem {
   /// What a screen reader says for the tab. Defaults to [label].
   final String? semanticLabel;
 
-  /// Wraps the tab as the tab bar builds it, such as in the tour's anchor
-  /// (tour-1); as it is unless given.
+  /// Wraps the tab's icon and label as the tab bar builds them, such as in
+  /// the tour's anchor (tour-1); as they are unless given.
   final Widget Function(Widget tab) around;
 }
 
