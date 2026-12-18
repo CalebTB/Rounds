@@ -13,8 +13,13 @@ class PushTarget {
     this.expenseId,
     this.personId,
     this.groupId,
+    this.planId,
   }) : assert(
          eventId != null ||
+             kind == PushKind.birthdayHeadsUp ||
+             kind == PushKind.birthdayLastCall ||
+             kind == PushKind.birthdayCard ||
+             kind == PushKind.birthdayToday ||
              kind == PushKind.birthday ||
              kind == PushKind.balancePaid ||
              kind == PushKind.balanceNudge ||
@@ -45,6 +50,10 @@ class PushTarget {
   /// whose crew chat it opens.
   final String? groupId;
 
+  /// For a birthday plan's kind (`PushKind.isBirthdayPlan`, bday-1): the
+  /// plan, from a push's `plan_id`. Null when the push didn't carry one.
+  final String? planId;
+
   /// The target in a push's data: `kind` and `event_id`, a new cost's
   /// `expense_id` or a balance nudge's `actor_id`, and `group_id`, as
   /// `send-push` writes them. Null when the kind is unknown, the event is
@@ -73,6 +82,9 @@ class PushTarget {
     final expenseId = kind == PushKind.expenseNew ? id(expenseIdKey) : null;
     final personId = kind == PushKind.balanceNudge ? id(actorIdKey) : null;
     final groupId = id(groupIdKey);
+    if (kind.isBirthdayPlan) {
+      return PushTarget(kind: kind, groupId: groupId, planId: id(planIdKey));
+    }
     if (kind == PushKind.crewMessage) {
       if (groupId == null) return null;
       return PushTarget(kind: kind, groupId: groupId);
@@ -100,6 +112,7 @@ class PushTarget {
   static const expenseIdKey = 'expense_id';
   static const actorIdKey = 'actor_id';
   static const groupIdKey = 'group_id';
+  static const planIdKey = 'plan_id';
 
   /// Where it opens: a birthday, the Crew tab, where the birthdays are
   /// (Sprint 8); a chat message, the event's chat over the Home tab, with
@@ -146,6 +159,12 @@ class PushTarget {
       PushKind.pollNew ||
       PushKind.pollNudge ||
       PushKind.pollPicked => AppRoutes.eventOn(AppRoutes.home, event()),
+      // Home until their parts give them their places: the plan (B) and
+      // the envelope over Home (D); a friend's birthday, the crew chat (B).
+      PushKind.birthdayHeadsUp ||
+      PushKind.birthdayLastCall ||
+      PushKind.birthdayCard ||
+      PushKind.birthdayToday => AppRoutes.home,
     };
   }
 
@@ -163,15 +182,17 @@ class PushTarget {
       other.eventId == eventId &&
       other.expenseId == expenseId &&
       other.personId == personId &&
-      other.groupId == groupId;
+      other.groupId == groupId &&
+      other.planId == planId;
 
   @override
-  int get hashCode => Object.hash(kind, eventId, expenseId, personId, groupId);
+  int get hashCode =>
+      Object.hash(kind, eventId, expenseId, personId, groupId, planId);
 
   @override
   String toString() =>
       'PushTarget(${kind.serverName}, $eventId, $expenseId, $personId, '
-      '$groupId)';
+      '$groupId, $planId)';
 }
 
 /// A push that came in while the app is open: what it is about, and the

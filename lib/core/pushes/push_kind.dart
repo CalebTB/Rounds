@@ -3,7 +3,8 @@
 /// (`create_pushes` migration) and the `kind` in a push's data.
 ///
 /// Sprint 6's kinds, Sprint 7's date polls, Sprint 8's birthdays,
-/// Sprint 9's chat, Sprint 10's money and Sprint 12's bring list.
+/// Sprint 9's chat, Sprint 10's money, Sprint 12's bring list, and the
+/// birthday plan's (bday-1).
 enum PushKind {
   /// A new event in your group (`event_new`).
   eventNew('event_new'),
@@ -74,7 +75,25 @@ enum PushKind {
   /// (`event_nudge`, nudges-1): to answer, to pay your share, to bring
   /// something, or several at once in one push. Its data says which
   /// (`asks`) and whether it was automatic.
-  eventNudge('event_nudge');
+  eventNudge('event_nudge'),
+
+  /// A friend's birthday plan opened (`birthday_heads_up`, bday-1): at 9 AM
+  /// in your zone, 14 days ahead. Its data names the plan (`plan_id`),
+  /// which tapping opens (Part B). The actor is the birthday person.
+  birthdayHeadsUp('birthday_heads_up'),
+
+  /// The day before a friend's card goes out, to you, who haven't signed
+  /// (`birthday_last_call`, bday-1). Opens the plan, as the heads-up does.
+  birthdayLastCall('birthday_last_call'),
+
+  /// Your card came (`birthday_card`, bday-1), to the birthday person: it
+  /// gets through the group's mute and the Birthdays switch. It leaves no
+  /// bell row; tapping it opens Home with the envelope up (Part D).
+  birthdayCard('birthday_card'),
+
+  /// It's a friend's birthday (`birthday_today`, bday-1): about the group,
+  /// whose crew chat it opens (Part B). It only tells.
+  birthdayToday('birthday_today');
 
   const PushKind(this.serverName);
 
@@ -102,18 +121,31 @@ enum PushKind {
       this != birthday &&
       this != balancePaid &&
       this != balanceNudge &&
-      this != crewMessage;
+      this != crewMessage &&
+      !isBirthdayPlan;
+
+  /// Whether it is about a birthday plan (bday-1), and so carries the
+  /// plan's id rather than an event's.
+  bool get isBirthdayPlan =>
+      this == birthdayHeadsUp ||
+      this == birthdayLastCall ||
+      this == birthdayCard ||
+      this == birthdayToday;
 
   /// Whether it is something that needs you, so its push rings the bell
   /// (Motion 9). A chat message, a balance marked paid and a thing taken
   /// off the bring list only tell, and get the bell's dot alone (Sprint 9;
   /// MotionNav: "The bell rings only for things that need you. Chat
   /// messages just get the dot."), as does a crew chat's message.
+  /// A friend's birthday today and your own card only tell too: the
+  /// heads-up and the last call ask you to sign (bday-1).
   bool get needsYou =>
       this != chatMessage &&
       this != crewMessage &&
       this != balancePaid &&
-      this != slotRemoved;
+      this != slotRemoved &&
+      this != birthdayCard &&
+      this != birthdayToday;
 }
 
 /// How far ahead of an event a reminder goes: `reminders.kind` and a

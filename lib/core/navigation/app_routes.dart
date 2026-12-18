@@ -406,6 +406,33 @@ abstract final class AppRoutes {
   /// [bringOn]'s path under a tab, for the router.
   static const bringPattern = '$bringSegment/:$eventIdParameter';
 
+  /// A birthday plan (V2BdayPlan, bday-1), pushed inside the tab it was
+  /// opened from, keeping the tab bar (Motion 10): [crew] from a Birthdays
+  /// tile or a friend's profile, [home] from Home's card, a push or the
+  /// bell. Its back button reads that tab's or screen's name. Part B builds
+  /// the page.
+  static String birthdayPlan(String tabRoot, String planId) =>
+      '$tabRoot/$birthdayPlanSegment/$planId';
+
+  /// The part of [birthdayPlan] after the tab, before the plan's id.
+  static const birthdayPlanSegment = 'birthday-plan';
+
+  /// The name of the plan's id in [birthdayPlanPattern].
+  static const planIdParameter = 'planId';
+
+  /// [birthdayPlan]'s path under a tab, for the router.
+  static const birthdayPlanPattern = '$birthdayPlanSegment/:$planIdParameter';
+
+  /// Sign the group card (V2BdayCard, V2BdayCardSigned, bday-1), pushed
+  /// over the birthday plan in [tabRoot] from its Group card row, or from
+  /// Home's last-call card's Sign the card, keeping the tab bar (Motion
+  /// 10). Its back button reads "Birthday plan". Part C builds the page.
+  static String birthdaySign(String tabRoot, String planId) =>
+      '${birthdayPlan(tabRoot, planId)}/$birthdaySignSegment';
+
+  /// [birthdaySign]'s path under [birthdayPlanPattern], for the router.
+  static const birthdaySignSegment = 'sign';
+
   /// The part of [chatOn] after the tab, before the event's id.
   static const chatSegment = 'chat';
 
