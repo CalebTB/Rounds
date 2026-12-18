@@ -2,6 +2,14 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Sprint 18 (each is in `docs/sprints/sprint-18.md` and its part notes):
+
+- **Staging setup before the phone steps** (`docs/sprints/sprint-18-phone-steps.md`, "Before you start"): the Turnstile site key in `web/js/config.js`; `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY` and `WEB_BASE` (with the `dev` preview's address) on staging's functions; Pages' Root directory and `dev` previews; `WEB_BASE` in `.env.android.json`. The functions themselves are already deployed on staging by the merges.
+- **The web answers toast and the tour's offer.** A slow claim that lands as someone sets up a first group can put "Your answer from the web came over." up as the offer rises (found by the tour-1 close). Hold the claim's toast until Home has arrived, fix it in the tour's follow-up, or accept the rare overlap?
+- **The defaults A1, A3 to A10, B1 to B13, C1 to C5, C7, D1 to D5, D7, D8 and the close's Z1** wait on Caleb. The ones a person sees: the sign-in step on the website has no board (B3); "Hosted by" hides once the name is known (B5); Remove event says what guests see (B7); no sample invite link on the home page (B8); "Keep this for the app" sits in the answered card with quiet buttons (C1) and its words (C2); the claim also runs at each signed-in launch (D1); someone with no group lands inside the first one-off that came over (D3); "Answered an invite on the web?" between Your groups and Settings, for everyone (D4); Send a new code with no wait (D5). Keep them?
+- **Sign in with Apple on the website:** set up its Services ID now (steps in `docs/sprints/sprint-18-part-b.md`), or leave email only until v2?
+- **Your profile for a web-made account** asks for the name again, though the website already has it. Fill it in (one more read before the step)?
+
 From What's new piece 1 (each is in `docs/sprints/whats-new-1.md` and its part notes):
 
 - **The defaults G1 to G7, A2 to A6, B2 to B12, C1 to C7 and D1 to D5** wait on Caleb. The ones a person sees: the 1.6 words tuned to `dev` (C1: Plans' line says the crew chat makes events and date polls; Nudge's where line "Your event, Waiting on"); one-off plans as the first Also new line and "Tap a reply…" dropped (C2); leaving Home before the deck (a push's page, another tab) waits for the next plain open (A3); on the smallest phone at the largest text the heading, window and button scroll together, which no board draws (B3); a one-card release reads "What's new" with no count (B6). Keep them?

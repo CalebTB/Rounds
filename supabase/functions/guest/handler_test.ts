@@ -26,7 +26,7 @@ async function json(response: Response): Promise<unknown> {
 Deno.test("GET asks guest_event with the code, the token and the address, and adds the limits", async () => {
   const { store, deps } = world();
   const response = await handle(
-    get(`?code=k7pq-2mxd&token=${TOKEN}`, { Origin: SITE, "x-forwarded-for": "10.0.0.1, 203.0.113.7" }),
+    get("?code=k7pq-2mxd", { Origin: SITE, "X-Guest-Token": TOKEN, "x-forwarded-for": "10.0.0.1, 203.0.113.7" }),
     deps,
   );
   assertEquals(response.status, 200);
@@ -39,7 +39,7 @@ Deno.test("GET asks guest_event with the code, the token and the address, and ad
 
 Deno.test("GET with a token of the wrong shape asks with no token", async () => {
   const { store, deps } = world();
-  await handle(get(`?code=${CODE}&token=nope`), deps);
+  await handle(get(`?code=${CODE}`, { "X-Guest-Token": "nope" }), deps);
   assertEquals(store!.calls[0].args[1], null);
 });
 
@@ -73,7 +73,7 @@ Deno.test("too many misses from an address is too_many_tries, 429", async () => 
 Deno.test("a database failure is server_error, 500, logged without the code or token", async () => {
   const { store, deps, logs } = world();
   store!.failure = new StoreError("guest_event", 503, null);
-  const response = await handle(get(`?code=${CODE}&token=${TOKEN}`), deps);
+  const response = await handle(get(`?code=${CODE}`, { "X-Guest-Token": TOKEN }), deps);
   assertEquals(response.status, 500);
   assertEquals(await json(response), { error: "server_error" });
   assertEquals(logs, ["guest: rpc guest_event answered 503"]);

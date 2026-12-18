@@ -17,7 +17,7 @@ The pages on roundsapp.net, served by Cloudflare Pages from `main`. A change her
 
 ## The site's look (Sprint 17.6)
 
-Every page shares one header (the wordmark, back to `/`) and one footer: Help, Privacy, Terms, Child safety, Delete your account, © Caleb Byers. `/join`, `/auth` and `/e` keep their own look and take the footer (`/e` from Sprint 18). The home page is built from the Rounds Website preview (boards `SiteHome` and `SiteHomePhone`; the preview is the source). Create an event, the One-offs band and confetti come with Sprint 18.
+Every page shares one header (the wordmark, back to `/`) and one footer: Help, Privacy, Terms, Child safety, Delete your account, © Caleb Byers. `/join`, `/auth` and `/e` keep their own look and take the footer (`/e` from Sprint 18). The home page is built from the Rounds Website preview (boards `SiteHome` and `SiteHomePhone`; the preview is the source). Create an event, the One-offs band and its nav link came back with Sprint 18 (below).
 
 | File | What it is |
 | --- | --- |
@@ -82,8 +82,35 @@ To try it without a host, serve `web/` (`cd web && python3 -m http.server 8000`)
 
 ### Fill in before hosting
 
-- `e/index.html`, the constants at the top of the script: `SUPABASE_URL` (filled in) and `TURNSTILE_SITE_KEY` (the widget's site key, public; the widget's list needs `roundsapp.net`). The store links come from `js/site.js` (until `APP_STORE_URL` is set there, Get Rounds for iPhone is hidden).
+- `js/config.js`: the Turnstile widget's site key (public), in `turnstileSiteKey` for the live and staging projects. The guest page reads its project and site key there too, since the Sprint 18 close, so they are named once with the create flow's: roundsapp.net asks the live project, Pages' preview of `dev` asks staging, and plain http the local stack. The widget's list of hostnames needs `roundsapp.net` and the `dev` preview's `*.pages.dev` address. The store links come from `js/site.js` (until `APP_STORE_URL` is set there, Get Rounds for iPhone is hidden).
 - The function's secrets, `TURNSTILE_SECRET_KEY` and `WEB_BASE`, and from Sprint 18 `RESEND_API_KEY`: without it every "Keep this for the app" code is refused, and the page says codes can't be sent right now.
+
+## Sprint 18: make an event on the website
+
+Someone without the app makes a one-off on the website, signs in and shares its `/e/` link (Sprint 18 Part B; plan `docs/sprints/sprint-18-plan.md`, note `docs/sprints/sprint-18.md`). Built from the Rounds Website preview (boards `SiteCreate`, `SiteCreatePhone`, `SiteHost`, `SiteHostPhone`, `SiteYourEvents`; the preview is the source). It goes live with the v2 release: until then roundsapp.net serves `main`, and the pages work on Pages' preview of `dev` against staging.
+
+| File | Served at | What it is |
+| --- | --- | --- |
+| `create/index.html` | `/create/` | Create an event: the form, the live invite beside it, then sign-in at "Create and share the link". `/create/?edit=<CODE>` is the same form for Edit event |
+| `events/index.html` | `/events/` and `/events/<CODE>` | Your events, and one event's host page (the link, Going, Maybe, Can't go, the bring list, Edit and Remove). `_redirects` rewrites `/events/*` to it; `_headers` marks both `noindex` |
+| `../functions/e/[code].js` | `/e/<CODE>` | A Pages Function at the repository's root (`functions/README.md`): the invite's link preview, the event's name only |
+
+| Script | What it does |
+| --- | --- |
+| `js/config.js` | Which Supabase project and Turnstile site key, by address: roundsapp.net the live project, any other https address (the `dev` preview) staging, plain http the local stack. The guest page reads it too. Every key here is publishable |
+| `js/api.js`, `js/store.js` | Supabase's REST endpoints with `fetch`, no library. `store.js` is the one data file: the `host` function to make an event, then the event, `event_people`, the bring list, `my_one_offs`, `update_event`, `cancel_event`, `add_slot` and `remove_slot` with the host's own token |
+| `js/auth.js`, `js/signin.js` | Sign-in with the app's email and its 6-digit code; the session is kept in the browser's storage. Sign in with Apple is built and hidden (`APPLE_SIGN_IN`) until its Services ID is set up (`docs/sprints/sprint-18-part-b.md`) |
+| `js/turnstile.js` | One Turnstile widget per page, spent by making an event and by sending a sign-in code |
+| `js/create.js`, `js/host.js`, `js/events.js`, `js/nav.js`, `js/confetti.js`, `js/format.js`, `js/ui.js` | The form, the host's page, Your events, the top bar, confetti once when the link is made, dates and small parts |
+| `css/forms.css`, `css/event.css` | The create flow's fields, switch, toast and the invite card |
+
+To try it locally: `node tool/serve_web.cjs` serves `web/` as Pages does, with the local stack and `supabase functions serve` running; `tool/create_flow_check.cjs` walks it end to end. Sign-in codes land in Mailpit.
+
+### Fill in before hosting (Sprint 18)
+
+- `js/config.js`: the Turnstile site key in `turnstileSiteKey`, for live and staging. Until it is filled in, making an event and answering on `/e/` can't pass Turnstile on an https address.
+- The `host` and `guest` functions' secrets on each project: `TURNSTILE_SECRET_KEY` (the same widget's), `WEB_BASE` (roundsapp.net, and on staging also the `dev` preview's address after a comma), and `RESEND_API_KEY` for the code emails. A merge into `dev` deploys the functions themselves to staging (`supabase/config.toml`, `verify_jwt = false`).
+- Supabase Auth, URL Configuration: `https://roundsapp.net/create/` and `https://roundsapp.net/events/` in the redirect URLs (staging: the `dev` preview's).
 
 ### Android
 

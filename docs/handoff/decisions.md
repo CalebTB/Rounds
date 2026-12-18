@@ -2,6 +2,14 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Sprint 18 (the plan's Decided list, and the decisions in `docs/sprints/sprint-18.md`):
+
+- **A profile may have no birthday** (Caleb, Dec 13): month and day both set or both empty (`profiles_birthday_whole`). Anything new that reads a birthday must allow none: birthday lists, tiles, reminders and the calendar feed skip that person, and the app sends them to Your profile before they land. A crew member with none reads month and day 0 with `CrewMember.hasBirthday` false.
+- **A web guest keeps an answer by proving an email,** never by an account made on the web (Caleb, Dec 11). `event_guests.proven_email` is read only by server functions and the guest's own page; the host never sees it. The app claims proven rows after every sign-in (a confirmed email only) and through "Answered an invite on the web?".
+- **The website's pages pick their Supabase project by address** (`web/js/config.js`): roundsapp.net the live project, any other https address (Pages' preview of `dev`) staging, plain http the local stack. The guest page and the `/e/*` Pages Function follow the same rule. Every page key there is a publishable one.
+- **The guest token never rides in a URL a page requests:** the `guest` function reads it from `X-Guest-Token` or the POST body, and ignores `?token=` (the close).
+- **Edge Functions reach staging with the merge into `dev`** (`supabase/config.toml` declares each, with `verify_jwt`); only their secrets are set by hand, per branch.
+
 From What's new piece 1 (Caleb, Dec 16, and the decisions in `docs/sprints/whats-new-1.md`):
 
 - **Every store release, hotfixes included, gets preview cards, for good** (Caleb, Dec 16, 12:31 AM Central). The release check fails a release whose notes have no `###` card under "Preview cards" or whose `whatsNewVersion` in `lib/features/whats_new/release_cards.dart` isn't `pubspec.yaml`'s. Release prep removes the last release's card strings and pictures with the new set.

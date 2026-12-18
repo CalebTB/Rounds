@@ -38,6 +38,12 @@ Deno.test("the header wins over a token still sent in the query", async () => {
   assertEquals(store!.calls[0].args[1], TOKEN);
 });
 
+Deno.test("a token sent only in the query is ignored: the page is read with no token", async () => {
+  const { store, deps } = world();
+  await handle(get(`?code=${CODE}&token=${TOKEN}`, { Origin: SITE }), deps);
+  assertEquals(store!.calls[0].args[1], null);
+});
+
 Deno.test("the preflight lets the page send X-Guest-Token", async () => {
   const { deps } = world();
   const response = await handle(
