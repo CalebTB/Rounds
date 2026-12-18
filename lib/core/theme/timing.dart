@@ -10,6 +10,15 @@ abstract final class ToastTiming {
   static const int actionSeconds = 5;
 }
 
+/// How long after Home's content first shows, on the first Home after a
+/// first group, the tour's offer rises (tour-1, Motion 47), while "You're
+/// in" is still up; the toast slides away under the offer's blur. Caleb,
+/// Dec 18, 2026, after trying it on the simulator: 1.5 seconds after Home
+/// shows, rather than once the whole toast and a beat had gone.
+abstract final class TourOfferTiming {
+  static const Duration afterHomeShows = Duration(milliseconds: 1500);
+}
+
 /// How long a screen waits before it shows that it is loading (Loading
 /// README, "Under 300ms, show nothing. A flash of loader is worse than a
 /// short wait.").

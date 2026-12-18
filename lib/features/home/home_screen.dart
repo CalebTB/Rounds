@@ -171,16 +171,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     if (mounted) unawaited(ref.read(afterHomeGateProvider).arrived(context));
   }
 
-  /// The first arrival after setup, its content shown: once "You're in"
-  /// has gone and a beat has passed, the after-Home gate's second door
-  /// opens, so the tour's offer can rise (tour-1, Builds 3; Motion 47).
-  void _settleAfter(ArrivalSchedule schedule) {
+  /// The first arrival after setup, its content shown: 1.5 seconds on
+  /// (`afterSetupWait`), while "You’re in" is still up, the after-Home
+  /// gate's second door opens, so the tour's offer can rise (tour-1,
+  /// Builds 3; Motion 47).
+  void _settleAfter() {
     if (!_welcomed || _settling != null) return;
-    final wait = afterSetupWait(
-      toastWait: schedule.toastWait,
-      reduceMotion: ReduceMotion.isOn(context),
-    );
-    _settling = Timer(wait, () {
+    _settling = Timer(afterSetupWait(), () {
       if (mounted) unawaited(ref.read(afterHomeGateProvider).settled(context));
     });
   }
@@ -309,7 +306,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             final schedule = _schedule ??= ArrivalSchedule.after(
               ArrivalSchedule.window * _sinceOpened.value,
             );
-            _settleAfter(schedule);
+            _settleAfter();
             final group = load!.group.requireValue;
             final shape = load.shape;
             final owing = HomeBalances.shows(
