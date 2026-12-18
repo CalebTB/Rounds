@@ -1,23 +1,10 @@
-import '../theme/theme.dart';
-import '../widgets/motion/reduce_motion.dart';
+import '../theme/timing.dart';
 
 /// How long after Home's content first shows, on its first arrival after
 /// setup, the after-Home gate's second door opens (tour-1, Builds 3 and
-/// Motion 47): once Motion 23's "You're in" toast has risen, stayed its
-/// three seconds and slid away, and a beat (`durationBase`) has passed.
-///
-/// [toastWait] is when the toast starts to rise (`ArrivalSchedule`). With
-/// [reduceMotion] the toast comes once Home's crossfade is over, as
-/// `ArrivalWelcome` shows it, and its timer runs from when it starts to
-/// come in. A toast touched to pause it, or swiped away, isn't followed:
-/// the door opens on the toast's own time.
-Duration afterSetupWait({
-  required Duration toastWait,
-  required bool reduceMotion,
-}) {
-  final comes = reduceMotion ? MotionPlan.fade.duration : toastWait;
-  return comes +
-      const Duration(seconds: ToastTiming.confirmSeconds) +
-      AppDurations.durationFast +
-      AppDurations.durationBase;
-}
+/// Motion 47): `TourOfferTiming.afterHomeShows`, 1.5 seconds, so the
+/// tour's offer rises while Motion 23's "You're in" toast is still up and
+/// the toast slides away under the offer's blur (Caleb, Dec 18, 2026,
+/// after trying it on the simulator: waiting for the whole toast and a
+/// beat, about 4.5 seconds, was too long). The same with Reduce Motion.
+Duration afterSetupWait() => TourOfferTiming.afterHomeShows;
