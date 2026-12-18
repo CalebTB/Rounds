@@ -12,6 +12,7 @@ import 'package:rounds/features/crew/crew_birthday_card.dart';
 import 'package:rounds/features/crew/crew_birthday_ground.dart';
 import 'package:rounds/features/crew/group_mark.dart';
 import 'package:rounds/features/home/home_screen.dart';
+import 'package:rounds/features/member/member_birthday_card.dart';
 import 'package:rounds/features/member/member_screen.dart';
 
 import '../../support/app_harness.dart';
@@ -361,5 +362,32 @@ void main() {
         findsOneWidget,
       );
     });
+  });
+
+  testWidgets('a friend with no birthday yet (Sprint 18, Done when 9) is '
+      'in no birthday tile and has no birthday line; their profile opens '
+      'with no birthday card', (tester) async {
+    final world = samWith({
+      'robin': (firstName: 'Robin', birthMonth: 0, birthDay: 0),
+      'cam': (firstName: 'Cam', birthMonth: 11, birthDay: 29),
+    });
+    await pumpApp(tester, auth: world.auth, crew: world.crew);
+    await openCrew(tester);
+
+    expect(tester.takeException(), isNull);
+    expect([
+      for (final card in cards(tester)) card.birthday.member.firstName,
+    ], isNot(contains('Robin')));
+    final robin = rowFor('Robin');
+    await tester.ensureVisible(robin);
+    await tester.pumpAndSettle();
+    expect(tester.widget<AppListRow>(robin).subtitle, isNull);
+    expect(tester.widget<AppListRow>(rowFor('Cam')).subtitle, isNotNull);
+
+    await tester.tap(robin);
+    await tester.pumpAndSettle();
+    expect(find.byType(MemberScreen), findsOneWidget);
+    expect(find.byType(MemberBirthdayCard), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

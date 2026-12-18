@@ -18,8 +18,9 @@ import 'you_profile.dart';
 /// your header, `space-3` under the top bar and `space-1` in from the
 /// screen's margins, your photo or initial beside your name and your group;
 /// your birthday card `space-4` under it; "How friends pay you"
-/// (`YouPayLinks`), then your group, Your groups and Settings in one list
-/// group, each `space-5` under what is above it. In several groups, the
+/// (`YouPayLinks`), then your group, Your groups, "Answered an invite on
+/// the web?" (Sprint 18) and Settings in one list group, each `space-5`
+/// under what is above it. In several groups, the
 /// line under your name counts them ("In 3 groups", V2You): one profile
 /// and one set of pay links cover them all.
 class YouPage extends StatelessWidget {
@@ -34,6 +35,7 @@ class YouPage extends StatelessWidget {
     required this.onOpenGroup,
     required this.onOpenGroups,
     required this.onOpenSettings,
+    required this.onWebAnswers,
     this.groupNames = const [],
     this.oneOff,
   });
@@ -61,6 +63,10 @@ class YouPage extends StatelessWidget {
   final VoidCallback onOpenGroups;
   final VoidCallback onOpenSettings;
 
+  /// "Answered an invite on the web?" (Sprint 18): brings over answers
+  /// kept on a guest page with another email than this account's.
+  final VoidCallback onWebAnswers;
+
   /// The names of every group you are in, oldest joined first (Sprint 16).
   /// With more than one, the line under your name counts them.
   final List<String> groupNames;
@@ -71,8 +77,8 @@ class YouPage extends StatelessWidget {
     final shown = CrewMember(
       id: me.id,
       firstName: profile.firstName,
-      birthMonth: profile.birthMonth,
-      birthDay: profile.birthDay,
+      birthMonth: profile.birthMonth ?? 0,
+      birthDay: profile.birthDay ?? 0,
       role: me.role,
       joinedAt: me.joinedAt,
       joinOrder: me.joinOrder,
@@ -106,17 +112,18 @@ class YouPage extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.space4),
-                child: MemberBirthdayCard(
-                  next: NextBirthday.of(
-                    month: profile.birthMonth,
-                    day: profile.birthDay,
+              // A profile with no birthday yet (Sprint 18) has no card.
+              if (profile case YouProfile(
+                birthMonth: final month?,
+                birthDay: final day?,
+              ))
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space4),
+                  child: MemberBirthdayCard(
+                    next: NextBirthday.of(month: month, day: day, today: today),
                     today: today,
                   ),
-                  today: today,
                 ),
-              ),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
                 child: YouPayLinks(links: links, onAdd: onEdit),
@@ -144,6 +151,13 @@ class YouPage extends StatelessWidget {
                       title: strings.yourGroupsTitle,
                       subtitle: names.isEmpty ? null : names,
                       onTap: onOpenGroups,
+                    ),
+                    AppListRow(
+                      kind: AppListRowKind.setting,
+                      leading: const AppRowIcon(AppIcons.link),
+                      title: strings.webAnswersRow,
+                      subtitle: strings.webAnswersRowDetail,
+                      onTap: onWebAnswers,
                     ),
                     AppListRow(
                       kind: AppListRowKind.setting,

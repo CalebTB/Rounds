@@ -49,13 +49,17 @@
             </intent-filter>
             <!-- Sprint 13: the domain's links, back on Dec 10 after 1.5.1. Android
                  verifies roundsapp.net against web/.well-known/assetlinks.json,
-                 which holds the Play app-signing key's SHA-256. -->
+                 which holds the Play app-signing key's SHA-256.
+                 Sprint 18: event links, roundsapp.net/e/<code>, open the app as
+                 they do on iPhone. "/e/" with its slash, so the website's own
+                 /events pages stay in the browser. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https" android:host="roundsapp.net" android:pathPrefix="/join"/>
                 <data android:scheme="https" android:host="roundsapp.net" android:path="/auth"/>
+                <data android:scheme="https" android:host="roundsapp.net" android:pathPrefix="/e/"/>
             </intent-filter>
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
         </activity>

@@ -19,6 +19,8 @@ import '../../features/join/group_add_screen.dart';
 import '../../features/join/join_or_start_screen.dart';
 import '../../features/one_offs/claim/follow_event_link.dart';
 import '../../features/one_offs/claim/guest_claim_screen.dart';
+import '../../features/one_offs/claim/web_answers_code_screen.dart';
+import '../../features/one_offs/claim/web_answers_email_screen.dart';
 import '../../features/one_offs/round/make_round_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
@@ -252,6 +254,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.guestClaiming,
         pageBuilder: (context, state) =>
             fadePage(state, const GuestClaimScreen()),
+      ),
+      // "Answered an invite on the web?" is pushed over Your profile, with
+      // no tab bar, as Sign in's email and code are (Sprint 18).
+      GoRoute(
+        path: AppRoutes.webAnswers,
+        pageBuilder: (context, state) =>
+            pushPage(state, const WebAnswersEmailScreen()),
+        routes: [
+          GoRoute(
+            path: AppRoutes.codeSegment,
+            pageBuilder: (context, state) => pushPage(
+              state,
+              WebAnswersCodeScreen(
+                email: state.uri.queryParameters[AppRoutes.emailQuery] ?? '',
+              ),
+            ),
+          ),
+        ],
       ),
       // Make it a round's New group rises over a finished one-off
       // (Sprint 17).

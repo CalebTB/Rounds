@@ -34,9 +34,12 @@ class CrewMember {
   final String id;
   final String firstName;
 
-  /// 1 to 12; 0 for someone known only from an event.
+  /// 1 to 12; 0 with [birthDay] when there is no birthday to show: for
+  /// someone known only from an event, or whose profile has none yet, made
+  /// on the website (Sprint 18).
   final int birthMonth;
   final int birthDay;
+
   final CrewRole role;
   final DateTime joinedAt;
 
@@ -46,6 +49,11 @@ class CrewMember {
   final int joinOrder;
 
   bool get isOwner => role == CrewRole.owner;
+
+  /// Whether they have a birthday to show. Without one they are left out
+  /// of every birthday list and tile (`upcomingBirthdays`), and their row
+  /// has no birthday line.
+  bool get hasBirthday => birthMonth != 0 && birthDay != 0;
 
   @override
   bool operator ==(Object other) =>

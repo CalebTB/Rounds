@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/chat/chat_outbox_sending.dart';
 import '../../features/crew/live_membership.dart';
+import '../../features/one_offs/claim/web_answers_toast.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../launch/launch_providers.dart';
 import '../setup/first_arrival.dart';
@@ -22,6 +23,8 @@ import 'tab_switch.dart';
 /// and the tab bar built from [appTabs]. While it shows, a removal on
 /// another phone is heard live (`LiveMembership`), and chat messages
 /// typed offline go out when the phone is back (`ChatOutboxSending`).
+/// Answers from the web that came over at sign-in are said in a toast
+/// (`WebAnswersToast`, Sprint 18).
 /// A screen inside the tabs that sends you to another tab, as Home's See
 /// all does, switches through the tab bar's own path (`TabSwitch`).
 ///
@@ -82,17 +85,20 @@ class _AppShellState extends ConsumerState<AppShell> {
       body: LiveMembership(
         child: ChatOutboxSending(
           child: ToastHost(
-            child: TabSwitch(
-              select: _select,
-              paths: [for (final tab in widget.tabs) tab.path],
-              child: GroupSwitchReset(
-                currentRoot: () => widget.tabs[widget.shell.currentIndex].path,
-                tabRoots: [for (final tab in widget.tabs) tab.path],
-                homeRoot: widget.tabs.first.path,
-                selected: widget.oneOff
-                    ? currentOneOffIdProvider
-                    : currentGroupIdProvider,
-                child: shell,
+            child: WebAnswersToast(
+              child: TabSwitch(
+                select: _select,
+                paths: [for (final tab in widget.tabs) tab.path],
+                child: GroupSwitchReset(
+                  currentRoot: () =>
+                      widget.tabs[widget.shell.currentIndex].path,
+                  tabRoots: [for (final tab in widget.tabs) tab.path],
+                  homeRoot: widget.tabs.first.path,
+                  selected: widget.oneOff
+                      ? currentOneOffIdProvider
+                      : currentGroupIdProvider,
+                  child: shell,
+                ),
               ),
             ),
           ),

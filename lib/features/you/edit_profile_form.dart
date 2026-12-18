@@ -140,7 +140,7 @@ class EditProfileForm extends ChangeNotifier {
     final saved = start.profile;
     return profile.name.text.trim() != saved.firstName ||
         profile.month != saved.birthMonth ||
-        profile.day.text != '${saved.birthDay}' ||
+        profile.day.text != (saved.birthDay?.toString() ?? '') ||
         profile.year.text != (start.birthYear?.toString() ?? '') ||
         _reminders != start.birthdayReminders;
   }

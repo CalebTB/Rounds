@@ -2,6 +2,8 @@
 
 Approved by Caleb on December 10, 2026, for Builds 1 to 8 and Done when 1 to 4. Builds 9 to 13 and Done when 5 to 8, added on December 12, 2026, were approved by Caleb on December 13, 2026.
 
+Builds line 14, Done when 9 and Part D's added work, written on December 13, 2026, were approved by Caleb on December 13, 2026 ("Approve as written" on the coordinator's card).
+
 Written in the "Plan the Rounds website launch" thread on Dec 10, 2026, from the entry in `docs/plan/sprint-plan.md`, Sprint 17's note and PR 66. Caleb made two changes on Dec 10:
 
 - The home page moves to Sprint 17.6 (`sprint-17.6-plan.md`), so this sprint adds the parts with data.
@@ -12,6 +14,8 @@ Amended on Dec 12, 2026, from the "One-off invites, end to end" plan of Dec 11 (
 - A web guest's answer follows them into a new app account.
 - They keep it by proving their email, with no account made on the web.
 - Android and Google Play are covered.
+
+Amended on Dec 13, 2026, from Part A's build (PR 90). Every event needs a host profile and the database made every profile have a birthday, but the website's form only asks for a name. Caleb chose "Let a profile have no birthday" on Part A's card. Part A made the database change; the app's half is Builds line 14.
 
 ## The sprint
 
@@ -56,8 +60,14 @@ Amended on Dec 12, 2026, from the "One-off invites, end to end" plan of Dec 11 (
 12. Google Play sits beside Get Rounds for iPhone on `/e/`, behind a `PLAY_STORE_URL` constant. It stays hidden until Play production is open.
 13. The guest token moves out of the `guest` function's URLs. The page sends `?code=…&token=…` today, which the automated security review flagged on Dec 11. The token goes in the POST body, or in a header that `handler.ts` and its CORS rules accept.
 
+14. A profile can have no birthday. Someone who signs up as a host on the website gives a name only.
+    - The app reads a profile with no birthday without failing (today `supabase_you_repository.dart` and `supabase_crew_repository.dart` expect one).
+    - That person is left out of birthday lists, tiles, reminders and the calendar feed until they have one.
+    - The first time they sign in to the app, setup sends them to the birthday step already built, before they land. Nobody who signed up in the app is asked again.
+
 **Tables:**
 
+- **Changed: `profiles`.** The birthday's month and day may both be empty, together (Part A's second migration, `20261213074800_profiles_birthday_optional.sql`). The spec's `profiles` row needs the same change, as Caleb's edit.
 - **New: `email_codes`.** A 6-digit code sent to an email, stored only as a hash, with an expiry, a count of tries and what it's for: a guest row (line 9) or a signed-in account (line 10).
 - **Changed: `event_guests` gains `proven_email`.** It is null until a code checks out, and readable only by the server functions.
 - **Changed: `rate_counts`** gains the kinds `web_events_account`, `web_events_address`, `email_codes_email` and `email_codes_address`.
@@ -79,6 +89,7 @@ Amended on Dec 12, 2026, from the "One-off invites, end to end" plan of Dec 11 (
 6. The same friend signs in to the app with Apple and Hide My Email instead. They use "Answered an invite on the web?" with the email from the page, and get the one-off and their answer.
 7. An Android build's shared link is `roundsapp.net/e/<CODE>`.
 8. The guest token appears in no URL the page requests.
+9. Someone who made their account on the website signs in to the app for the first time, is asked for their birthday on the step already built, and lands with their one-off in the selector. Before they give it, friends' birthday lists and Crew open as usual and simply don't show them.
 
 ## Decided
 
@@ -101,6 +112,9 @@ Amended on Dec 12, 2026, from the "One-off invites, end to end" plan of Dec 11 (
 - Dec 12 (default, Caleb to confirm or draw boards): the two new pieces have no board.
   - "Keep this for the app" uses the guest page's own field, button and chip styles, under the answer.
   - "Answered an invite on the web?" uses the app's sign-in email and code screens (`MvpEmail`, `MvpCode`) with their own words.
+- Dec 13 (Caleb, card on Part A): a profile may have no birthday, so a host can sign up on the website with a name only. Not chosen: asking for the birthday on the web, or letting only app users host.
+- Dec 13 (default): the app still asks everyone for a birthday. A web-made profile is sent to the existing birthday step at its first app sign-in, with no skip, so no new screen or board is needed. Say so if you'd rather it be skippable or asked later.
+- Dec 13 (default): this goes into Part D, not a part of its own, because both change what happens right after sign-in (`setup_redirect.dart`).
 
 ## Parts
 
@@ -109,7 +123,7 @@ Amended on Dec 12, 2026, from the "One-off invites, end to end" plan of Dec 11 (
 | A | Schema and server: limits, making a one-off from the web, email codes and the claims | `sprint-18/server` | PR 66 merged into `dev` | 4, 8 (server half) |
 | B | The site: create, host's page, Your events, sign-in, the `/e/` preview | `sprint-18/site` | A merged into `dev` | 1, 2 |
 | C | The guest page: footer, Keep this for the app, Google Play, the token out of URLs | `sprint-18/guest-page` | A merged into `dev` | 8 |
-| D | The app: claiming web answers, Android's link | `sprint-18/app-claim` | A merged into `dev` | 6, 7 |
+| D | The app: claiming web answers, Android's link, profiles with no birthday | `sprint-18/app-claim` | A merged into `dev` | 6, 7, 9 |
 | Close | Checks together, phone steps, note and hand-off | `sprint-18/close` | A, B, C and D merged | 3, 5, all on staging |
 
 B, C and D run at the same time once A is merged.
@@ -161,14 +175,16 @@ B, C and D run at the same time once A is merged.
 
 ### Part D · The app
 
-- **Builds:** line 10 and line 11.
+- **Builds:** line 10, line 11 and line 14.
 - **Owns:**
   - `lib/features/one_offs/claim/`, the profile's new row, and the strings for both.
   - The repository methods for the two claims, behind the one-offs repository's interface.
   - `.env.android.json`.
+  - For line 14: the profile model and the You and Crew repositories where they read a birthday, the birthday lists and tiles where they assume one, and the setup redirect's check that sends a profile with no birthday to the birthday step.
 - **Leaves alone:** sign-in itself (`lib/core/auth/`). It runs the claim after sign-in, where a pending invite and a pending guest claim are picked up today (`lib/core/navigation/setup_redirect.dart` and `route_gate.dart`).
-- **Done when:** 6 and 7.
+- **Done when:** 6, 7 and 9.
 - **Notes:**
+  - Line 14 changes no screen's look. If it turns out to need new words or a new screen, stop and say so.
   - The automatic claim must not slow sign-in or block it: it runs after the person lands, and a failure is silent and retried at the next sign-in.
   - Test it with the fake repository, with no Supabase.
 

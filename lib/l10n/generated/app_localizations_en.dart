@@ -6711,6 +6711,60 @@ class AppLocalizationsEn extends AppLocalizations {
       'That link didn’t work. Ask the host to send it again.';
 
   @override
+  String webAnswersCameOver(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers from the web came over.',
+      one: 'Your answer from the web came over.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get webAnswersNoneFound => 'No answers from the web use that email.';
+
+  @override
+  String get webAnswersRow => 'Answered an invite on the web?';
+
+  @override
+  String get webAnswersRowDetail => 'Bring it over with the email you used';
+
+  @override
+  String get webAnswersEmailTitle => 'Answered on the web?';
+
+  @override
+  String get webAnswersEmailNote =>
+      'Type the email you kept your answer with on the invite page. We’ll send it a 6-digit code.';
+
+  @override
+  String get webAnswersSendCode => 'Send code';
+
+  @override
+  String get webAnswersSendingCode => 'Sending code';
+
+  @override
+  String get webAnswersSendFailed =>
+      'Couldn’t send the code. Check your connection and try again.';
+
+  @override
+  String get webAnswersTooManyCodes =>
+      'Too many codes for now. Wait a while, then try again.';
+
+  @override
+  String webAnswersCodeNote(String email) {
+    return 'We sent a 6-digit code to $email. Type it here to bring your answers over.';
+  }
+
+  @override
+  String get webAnswersCodeWrong =>
+      'That code didn’t match, or it has run out. Try again or send a new one.';
+
+  @override
+  String get webAnswersCodeAccepted =>
+      'That’s the one. Bringing your answers over.';
+
+  @override
   String get eventLinkCantOpen => 'Couldn’t open that event.';
 
   @override

@@ -33,6 +33,31 @@ class FakeOneOffsRepository implements OneOffsRepository {
   /// The guest claims sent, as `code:token`.
   final claims = <String>[];
 
+  /// Web answers kept with an account's own email (Sprint 18), by person:
+  /// `claimWebAnswers` moves them into [oneOffs].
+  final webAnswers = <String, List<OneOff>>{};
+
+  /// Web answers kept with another email, by that email: a right code
+  /// ([webCode]) moves them into the caller's [oneOffs].
+  final webAnswersByEmail = <String, List<OneOff>>{};
+
+  /// The one right code for "Answered an invite on the web?".
+  String webCode = '123456';
+
+  /// How many times the automatic claim ran.
+  int webClaims = 0;
+
+  /// Each email a code was sent to, and each code checked.
+  final webCodesSent = <String>[];
+  final webCodesChecked = <({String email, String code})>[];
+
+  Object? webClaimFailure;
+  Object? webCodeFailure;
+  Object? webCheckFailure;
+
+  /// Holds the automatic claim alone until it completes.
+  Completer<void>? webClaimHold;
+
   /// Each Make it a round sent.
   final rounds = <({String eventId, String groupName})>[];
 
@@ -158,6 +183,43 @@ class FakeOneOffsRepository implements OneOffsRepository {
     _check(roundFailure);
     oneOffs[_me()]?.removeWhere((one) => one.eventId == eventId);
     return makeGroup?.call(eventId, groupName) ?? 'round-group';
+  }
+
+  @override
+  Future<List<String>> claimWebAnswers() async {
+    webClaims++;
+    await webClaimHold?.future;
+    _check(webClaimFailure);
+    return _bringOver(webAnswers.remove(_me()) ?? const []);
+  }
+
+  @override
+  Future<void> sendWebAnswersCode(String email) async {
+    webCodesSent.add(email);
+    await hold?.future;
+    _check(webCodeFailure);
+  }
+
+  @override
+  Future<List<String>> claimWebAnswersWithCode({
+    required String email,
+    required String code,
+  }) async {
+    webCodesChecked.add((email: email, code: code));
+    await hold?.future;
+    _check(webCheckFailure);
+    if (code != webCode) {
+      throw const OneOffsFailure(OneOffsProblem.wrongCode);
+    }
+    return _bringOver(webAnswersByEmail.remove(email) ?? const []);
+  }
+
+  List<String> _bringOver(List<OneOff> claimed) {
+    final mine = oneOffs[_me()] ??= [];
+    for (final one in claimed) {
+      if (!mine.any((had) => had.eventId == one.eventId)) mine.add(one);
+    }
+    return [for (final one in claimed) one.eventId];
   }
 
   String _me() {

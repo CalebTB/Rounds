@@ -22,14 +22,17 @@ class SupabaseProfileRepository implements ProfileRepository {
   /// replaces an error on such a read with one whose code is the HTTP
   /// status, so a refused read's SQLSTATE would be lost (Sprint 4,
   /// decision 12).
+  ///
+  /// A row with no birthday, made on the website (Sprint 18), isn't one
+  /// yet: the month and day are set together or both null.
   @override
   Future<bool> hasProfile(String personId) async {
     final rows = await _client
         .from(_table)
-        .select('id')
+        .select('id, birth_month')
         .eq('id', personId)
         .limit(1);
-    return rows.isNotEmpty;
+    return rows.isNotEmpty && rows.first['birth_month'] != null;
   }
 
   /// Inserts the row, and when it is already there, updates it. Both send

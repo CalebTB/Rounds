@@ -126,4 +126,126 @@ void main() {
       ),
     );
   });
+
+  group('web answers (Sprint 18)', () {
+    test('claim_web_answers: no arguments, the claimed events', () async {
+      server.answer = (_) => (status: 200, body: ['e1', 'e2']);
+      expect(await oneOffs.claimWebAnswers(), ['e1', 'e2']);
+      final request = server.seen.single;
+      expect(request.method, 'POST');
+      expect(request.target, 'rpc/claim_web_answers');
+    });
+
+    test('claim_web_answers: before Your profile is noProfile', () async {
+      server.answer = (_) => postgrestError('RD002', message: 'no_profile');
+      await expectLater(
+        oneOffs.claimWebAnswers(),
+        throwsA(
+          isA<OneOffsFailure>().having(
+            (f) => f.problem,
+            'problem',
+            OneOffsProblem.noProfile,
+          ),
+        ),
+      );
+    });
+
+    test('the code goes through the guest function, as account_code', () async {
+      server.answer = (_) => (status: 200, body: {'status': 'sent'});
+      await oneOffs.sendWebAnswersCode('sam@example.com');
+      final request = server.seen.single;
+      expect(request.method, 'POST');
+      expect(request.uri.path, '/functions/v1/guest');
+      expect(request.body, {
+        'action': 'account_code',
+        'email': 'sam@example.com',
+      });
+    });
+
+    test('the function\'s refusals, by their error code', () async {
+      Future<OneOffsProblem> refusal(int status, String error) async {
+        server.answer = (_) => (status: status, body: {'error': error});
+        try {
+          await oneOffs.sendWebAnswersCode('sam@example.com');
+        } on OneOffsFailure catch (failure) {
+          return failure.problem;
+        }
+        fail('$error was not refused');
+      }
+
+      expect(await refusal(422, 'invalid_email'), OneOffsProblem.refused);
+      expect(await refusal(429, 'too_many_codes'), OneOffsProblem.tooManyCodes);
+      expect(
+        await refusal(502, 'email_unavailable'),
+        OneOffsProblem.unreachable,
+      );
+      expect(await refusal(401, 'not_signed_in'), OneOffsProblem.notFound);
+    });
+
+    test('a function that can\'t be reached is unreachable', () async {
+      await server.goOffline();
+      await expectLater(
+        oneOffs.sendWebAnswersCode('sam@example.com'),
+        throwsA(
+          isA<OneOffsFailure>().having(
+            (f) => f.problem,
+            'problem',
+            OneOffsProblem.unreachable,
+          ),
+        ),
+      );
+    });
+
+    test(
+      'claim_web_answers_with_code: the email, the code, the events',
+      () async {
+        server.answer = (_) => (
+          status: 200,
+          body: {
+            'status': 'claimed',
+            'event_ids': ['e1'],
+          },
+        );
+        expect(
+          await oneOffs.claimWebAnswersWithCode(
+            email: 'sam@example.com',
+            code: '123456',
+          ),
+          ['e1'],
+        );
+        final request = server.seen.single;
+        expect(request.target, 'rpc/claim_web_answers_with_code');
+        expect(request.body, {'email': 'sam@example.com', 'code': '123456'});
+      },
+    );
+
+    test('a right code for an email with nothing is claimed, empty', () async {
+      server.answer = (_) =>
+          (status: 200, body: {'status': 'claimed', 'event_ids': <String>[]});
+      expect(
+        await oneOffs.claimWebAnswersWithCode(
+          email: 'sam@example.com',
+          code: '123456',
+        ),
+        isEmpty,
+      );
+    });
+
+    test('a wrong, expired or used code is wrongCode', () async {
+      server.answer = (_) => (status: 200, body: {'status': 'wrong_code'});
+      await expectLater(
+        oneOffs.claimWebAnswersWithCode(
+          email: 'sam@example.com',
+          code: '000000',
+        ),
+        throwsA(
+          isA<OneOffsFailure>().having(
+            (f) => f.problem,
+            'problem',
+            OneOffsProblem.wrongCode,
+          ),
+        ),
+      );
+    });
+  });
 }

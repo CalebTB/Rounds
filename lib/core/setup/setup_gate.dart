@@ -88,6 +88,11 @@ class SetupGate extends AsyncNotifier<SetupStatus?> {
 
   /// Where [personId] stands, with the group they last had selected and
   /// the one-off they were last inside.
+  ///
+  /// With no profile, their first one-off is still looked for: someone
+  /// who made their account on the website has the one-off they made and
+  /// a profile with no birthday yet (Sprint 18). Once Your profile has
+  /// their birthday they land inside it, not on Join or start a group.
   static Future<(SetupStatus, String?, String?)> _lookUp(
     String personId,
     ProfileRepository profiles,
@@ -96,7 +101,9 @@ class SetupGate extends AsyncNotifier<SetupStatus?> {
     LastGroupStore lastGroup,
   ) async {
     if (!await profiles.hasProfile(personId)) {
-      return (SetupStatus(personId: personId, hasProfile: false), null, null);
+      final status = SetupStatus(personId: personId, hasProfile: false);
+      final oneOff = await _oneOffToOpen(oneOffs, null, orFirst: true);
+      return (oneOff == null ? status : status.inOneOff(oneOff), null, null);
     }
     final ids = await crew.myGroupIds(personId);
     final last = await GroupMemory.lastOf(lastGroup, personId);

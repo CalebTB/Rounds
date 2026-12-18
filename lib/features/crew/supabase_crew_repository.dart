@@ -98,8 +98,10 @@ class SupabaseCrewRepository implements CrewRepository {
     return CrewMember(
       id: row['user_id'] as String,
       firstName: person['display_name'] as String,
-      birthMonth: (person['birth_month'] as num).toInt(),
-      birthDay: (person['birth_day'] as num).toInt(),
+      // Null for a profile made on the website with no birthday yet
+      // (Sprint 18): 0, as `CrewMember.hasBirthday` reads it.
+      birthMonth: (person['birth_month'] as num?)?.toInt() ?? 0,
+      birthDay: (person['birth_day'] as num?)?.toInt() ?? 0,
       role: row['role'] == 'owner' ? CrewRole.owner : CrewRole.member,
       joinedAt: DateTime.parse(row['joined_at'] as String),
       joinOrder: joinOrder,

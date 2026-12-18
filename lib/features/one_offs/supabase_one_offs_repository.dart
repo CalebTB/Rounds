@@ -9,9 +9,11 @@ import 'one_offs_repository.dart';
 
 /// [OneOffsRepository] on the server functions `my_one_offs`, `event_link`,
 /// `replace_event_link`, `set_event_muted`, `leave_event`, `event_people`,
-/// `remove_guest`, `claim_guest` and `make_round`, and the `event_links`
-/// table, which only an event's host reads. Every error is read by its
-/// SQLSTATE alone.
+/// `remove_guest`, `claim_guest`, `claim_web_answers`,
+/// `claim_web_answers_with_code` and `make_round`, the `event_links`
+/// table, which only an event's host reads, and the `guest` Edge
+/// Function's `account_code` (Sprint 18). Every database error is read by
+/// its SQLSTATE alone, and the function's by its error code.
 class SupabaseOneOffsRepository implements OneOffsRepository {
   SupabaseOneOffsRepository(this._client);
 
@@ -84,6 +86,42 @@ class SupabaseOneOffsRepository implements OneOffsRepository {
   });
 
   @override
+  Future<List<String>> claimWebAnswers() => _call(() async {
+    final ids = await _client.rpc<List<dynamic>>('claim_web_answers');
+    return [for (final id in ids) id as String];
+  });
+
+  /// The function finds the account from the access token the client
+  /// sends, and never passes the code back.
+  @override
+  Future<void> sendWebAnswersCode(String email) => _call(() async {
+    try {
+      await _client.functions.invoke(
+        _guestFunction,
+        body: {'action': 'account_code', 'email': email},
+      );
+    } on FunctionException catch (error) {
+      throw OneOffsFailure(webCodeProblem(error.details));
+    }
+  });
+
+  @override
+  Future<List<String>> claimWebAnswersWithCode({
+    required String email,
+    required String code,
+  }) => _call(() async {
+    final answer = await _client.rpc<Map<String, dynamic>>(
+      'claim_web_answers_with_code',
+      params: {'email': email, 'code': code},
+    );
+    if (answer['status'] != 'claimed') {
+      throw const OneOffsFailure(OneOffsProblem.wrongCode);
+    }
+    final ids = answer['event_ids'] as List<dynamic>? ?? const [];
+    return [for (final id in ids) id as String];
+  });
+
+  @override
   Future<String> makeRound({
     required String eventId,
     required String groupName,
@@ -130,6 +168,22 @@ class SupabaseOneOffsRepository implements OneOffsRepository {
     zelle: row['zelle'] as String?,
     invitedAt: _moment(row['invited_at']),
   );
+
+  /// The Edge Function behind the guest page, which also emails the
+  /// account codes (Sprint 18, Part A's decision A4).
+  static const _guestFunction = 'guest';
+
+  /// What the `guest` function's refusal [details] (`{"error": code}`)
+  /// mean for `account_code`.
+  static OneOffsProblem webCodeProblem(Object? details) {
+    final error = details is Map ? details['error'] : null;
+    return switch (error) {
+      'invalid_email' || 'bad_request' => OneOffsProblem.refused,
+      'too_many_codes' || 'too_many_tries' => OneOffsProblem.tooManyCodes,
+      'not_signed_in' => OneOffsProblem.notFound,
+      _ => OneOffsProblem.unreachable,
+    };
+  }
 
   static DateTime? _moment(Object? value) =>
       value is String ? DateTime.parse(value) : null;

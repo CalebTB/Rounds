@@ -127,6 +127,17 @@ abstract final class AppRoutes {
   /// (`PendingGuestClaim`).
   static const guestClaiming = '/guest-claiming';
 
+  /// "Answered an invite on the web?" (Sprint 18), pushed over Your
+  /// profile with no tab bar, as Sign in is: its email step, then its code
+  /// step ([webAnswersCode]) with the address in [emailQuery].
+  static const webAnswers = '/web-answers';
+
+  /// [webAnswers]' code step.
+  static const webAnswersCode = '$webAnswers/$codeSegment';
+
+  /// The address a code went to, on [webAnswersCode].
+  static const emailQuery = 'email';
+
   /// Invite to group, pushed inside the Crew tab and keeping the tab bar
   /// (decision 1), with back to Crew.
   static const crewInvite = '$crew/$inviteSegment';

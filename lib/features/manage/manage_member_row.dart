@@ -36,10 +36,15 @@ class ManageMemberRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final birthday = DateTime(_anyLeapYear, member.birthMonth, member.birthDay);
+    // No birthday line for someone with none yet (Sprint 18).
+    final birthday = member.hasBirthday
+        ? strings.crewBirthday(
+            DateTime(_anyLeapYear, member.birthMonth, member.birthDay),
+          )
+        : null;
     return AppListRow(
       title: isYou ? strings.crewYou : member.firstName,
-      subtitle: strings.crewBirthday(birthday),
+      subtitle: birthday,
       leading: AppAvatar(
         name: member.firstName,
         color: AvatarColor.forPerson(member.id),
