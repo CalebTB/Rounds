@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(33);
+select plan(36);
 
 \ir cases.sql
 
@@ -147,6 +147,24 @@ set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
 select is((select count(*)::int from public.seen_birthday_plans() where person_name = 'Priya'), 0,
   'Priya never sees her own plan');
+
+-- Gift chip-in (bday-3): Sam's stand mixer in Priya's plan, five in.
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select results_eq(
+  $$ select c.organiser_name, c.gift, c.target_cents, jsonb_array_length(c.shares),
+            (select sum((s ->> 'amount_cents')::int)::int from jsonb_array_elements(c.shares) s),
+            c.venmo is not null, c.your_cents
+       from public.seen_birthday_plans(current_setting('cases.usuals')::uuid) p,
+            public.plan_chip_in(p.id) c $$,
+  $$ values ('Sam'::text, 'Stand mixer'::text, 22000, 5, 14000, true, null::integer) $$,
+  'Jordan sees Sam''s chip-in for Priya: $140 of $220 from five, with pay links, not him yet');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
+select is((select count(*)::int from public.birthday_chip_ins), 0,
+  'Priya never sees the chip-in for her gift');
+select is((select count(*)::int from public.birthday_chip_in_shares), 0,
+  'or who is in');
 reset role;
 
 -- Wishlists (bday-2): Priya's on her plan, two taken; Sam keeps his own.

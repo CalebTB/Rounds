@@ -386,16 +386,9 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 
 ## Sprint 23 · Birthday autopilot
 
-| Screen | Board | Note |
-| --- | --- | --- |
-| Start a chip-in | `design/screens/light/V2BdayChipInNew.dc.html` |  |
-| Gift chip-in | `design/screens/light/V2BdayChipIn.dc.html` |  |
-| Chip in | `design/screens/light/V2BdayChipInPay.dc.html` |  |
-
 | Motion | Board | Note |
 | --- | --- | --- |
 | Motion 27 · The birthday card opens | `design/motion/V2BdayCardMotion.dc.html` | Replaced by Motion 49 (Caleb, Dec 16). Not built. |
-| Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
 
 ## Sprint 24 · Supporting tools: carpools and circles
 
@@ -582,6 +575,21 @@ Everyone can keep a short wishlist of links on their own profile. During a frien
 | Motion | Board | Note |
 | --- | --- | --- |
 | Motion 20 · Claim an item | `design/motion/MotionClaim.dc.html` | Built in Sprint 12 for the bring list; `bday-2` plays it when a friend claims a wish. |
+
+## Birthday piece 3 · The gift chip-in
+
+During a birthday plan one friend starts a chip-in for one gift with a target. Friends choose their own amount, pay the organiser through the organiser’s pay links and mark it paid; everyone in the plan sees who’s in and what’s left. Rounds never moves the money, and the birthday person never sees it. Approved by Caleb on Dec 17, 2026. The three Dec 6 chip-in boards and Motion 33 moved here from Sprint 23; Motion 6 was built in Sprint 10 and is listed here too, since Mark as paid plays it. The plan’s Gift chip-in row is on `V2BdayPlan` and `V2BdayPlanAfter` (Birthday piece 1), and a wish that is the chip-in’s gift on `V2BdayWish`.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Start a chip-in (Dec 6) | `design/screens/light/V2BdayChipInNew.dc.html` | Dark: `design/screens/dark/DarkV2BdayChipInNew.dc.html` |
+| Gift chip-in (Dec 6) | `design/screens/light/V2BdayChipIn.dc.html` | Dark: `design/screens/dark/DarkV2BdayChipIn.dc.html` |
+| Chip in (Dec 6) | `design/screens/light/V2BdayChipInPay.dc.html` | Dark: `design/screens/dark/DarkV2BdayChipInPay.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 6 · Mark as paid → All square | `design/motion/MotionPaid.dc.html` |  |
+| Motion 33 · The chip-in fills | `design/motion/MotionChip.dc.html` |  |
 
 ## Dark
 
