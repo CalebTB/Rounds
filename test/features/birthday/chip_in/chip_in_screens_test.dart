@@ -162,8 +162,8 @@ void main() {
       for (final words in [
         'Stand mixer',
         'Jordan’s organising · example.com',
-        '\$140',
-        'of \$220 · \$80 to go',
+        // The amount and its line, on one line (Caleb, Dec 18).
+        '\$140 of \$220 · \$80 to go',
         'WHO’S IN · 5',
         'Jordan',
         'Sam',
@@ -239,11 +239,13 @@ void main() {
       expect(world.chipIns.calls, ['chipIn $priyaChipInId 3000']);
       expect(find.text('You’re in for \$30.'), findsOneWidget);
       // Behind the sheet nothing has moved yet.
-      expect(find.text('\$140', skipOffstage: false), findsOneWidget);
+      expect(
+        find.text('\$140 of \$220 · \$80 to go', skipOffstage: false),
+        findsOneWidget,
+      );
 
       await tapText(tester, 'Done');
-      expect(find.text('\$170'), findsOneWidget);
-      expect(find.text('of \$220 · \$50 to go'), findsOneWidget);
+      expect(find.text('\$170 of \$220 · \$50 to go'), findsOneWidget);
       expect(find.text('WHO’S IN · 6'), findsOneWidget);
       expect(find.text('You'), findsOneWidget);
       expect(find.text('Change your part'), findsOneWidget);
@@ -257,7 +259,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tapAt(const Offset(195, 60));
       await tester.pumpAndSettle();
-      expect(find.text('\$140'), findsOneWidget);
+      expect(find.text('\$140 of \$220 · \$80 to go'), findsOneWidget);
       expect(world.chipIns.calls, isEmpty);
     });
 
@@ -383,7 +385,7 @@ void main() {
         'change $priyaChipInId Stand mixer https://example.com/stand-mixer '
             '25000',
       ]);
-      expect(find.text('of \$250 · \$110 to go'), findsOneWidget);
+      expect(find.text('\$140 of \$250 · \$110 to go'), findsOneWidget);
     });
 
     testWidgets('cancels it while nobody else is in, and the plan reads '

@@ -14,11 +14,26 @@ const Duration chipInFillsAfter = AppDurations.durationBase;
 ///
 /// With Reduce Motion on, or the first time it shows, the words are simply
 /// there; Reduce Motion gets one fast crossfade.
+///
+/// A [tail] goes on the same line in its own [tailStyle], sharing the
+/// baseline, and wraps under the words when the line runs out of room
+/// ("$220 of $220", Caleb on Dec 18).
 class ChipInSwapText extends StatefulWidget {
-  const ChipInSwapText(this.text, {super.key, required this.style});
+  const ChipInSwapText(
+    this.text, {
+    super.key,
+    required this.style,
+    this.tail,
+    this.tailStyle,
+  });
 
   final String text;
   final TextStyle style;
+  final String? tail;
+  final TextStyle? tailStyle;
+
+  /// What the words read, for telling when they change.
+  String get _reads => tail == null ? text : '$text $tail';
 
   @override
   State<ChipInSwapText> createState() => _ChipInSwapTextState();
@@ -32,7 +47,7 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
     duration: chipInFillsAfter + AppDurations.durationFast * 2,
   )..value = 1;
 
-  late String _old = widget.text;
+  late ChipInSwapText _old = widget;
 
   /// Where the old words have faded out and the new ones start in.
   double get _half =>
@@ -42,8 +57,8 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
   @override
   void didUpdateWidget(ChipInSwapText oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.text == widget.text) return;
-    _old = oldWidget.text;
+    if (oldWidget._reads == widget._reads) return;
+    _old = oldWidget;
     if (ReduceMotion.isOn(context)) {
       _swap.value = 1;
     } else {
@@ -65,11 +80,7 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
         duration: plan.duration,
         switchInCurve: plan.curve,
         switchOutCurve: plan.curve,
-        child: Text(
-          widget.text,
-          key: ValueKey(widget.text),
-          style: widget.style,
-        ),
+        child: _words(widget, key: ValueKey(widget._reads)),
       );
     }
     final start =
@@ -87,11 +98,24 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
                     _half,
                     curve: AppEasing.easeSettle,
                   ).transform(t);
-        return Opacity(
-          opacity: fade,
-          child: Text(second ? widget.text : _old, style: widget.style),
-        );
+        return Opacity(opacity: fade, child: _words(second ? widget : _old));
       },
+    );
+  }
+
+  static Widget _words(ChipInSwapText words, {Key? key}) {
+    final tail = words.tail;
+    if (tail == null) {
+      return Text(words.text, key: key, style: words.style);
+    }
+    return Text.rich(
+      key: key,
+      TextSpan(
+        children: [
+          TextSpan(text: words.text, style: words.style),
+          TextSpan(text: ' $tail', style: words.tailStyle),
+        ],
+      ),
     );
   }
 }
