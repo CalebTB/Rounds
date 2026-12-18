@@ -2,12 +2,20 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From Birthday piece 3 (each is in `docs/sprints/bday-3.md` and its part notes):
+
+- **The gift's link is capped at 100 characters** (`pay_link_max_length`, the plan's Decided 3), while wish links allow 2,000 (`wish_link_url_max_length`). Many shop links are longer, and a chip-in's link is what marks the matching wish. Raise it to the wish links' cap (a small migration replacing `chip_in_details`, and the fake), or keep 100? Best settled before 1.6.0. Phone step 1.4.
+- **The defaults A1 to A10, B1 to B13 and C1 to C5** wait on Caleb. The ones a person sees: a chip-in can be started in the 7 days after too (A2); a leaver keeps their share, counted and named (A5); a deleted organiser takes the chip-in and everyone's shares (A6); the seeded organiser is Sam with new pay links, which also show on Money (A8); Start a chip-in is a full screen, not a sheet (B1); "Add your pay links" opens Edit profile (B3); the Venmo note is "Gift chip-in" (B4); the organiser's pencil, and Cancel only until a friend has paid (B7); Done and Undo after Mark as paid, "Change your part" once in (B8, B9); the chip-in mark wins over an earlier claim, which comes back if the chip-in goes (C1); the link match also ignores case and `http://` (C2). Keep them?
+- **An organiser who leaves the group** can't change or cancel their chip-in any more, and nobody else can (the access audit's note); friends can still chip in, and it shows their name and pay links. Fine, or let any friend cancel one whose organiser has left?
+- **The plan's Gift chip-in row** shows the new total at once when you come back from the chip-in; only the chip-in screen grows its bar. Grow the row's bar too?
+- **Merge order:** the follow-up "Birthday 3 · The chip-in fills and pops" owns the chip-in's bar, amount line and goldens; the close (`bday-3/close`) is docs only, so either order works, but the chip-in's phone steps need both.
+
 From Birthday piece 2 (each is in `docs/sprints/bday-2.md` and its part notes):
 
 - **The defaults A1 to A11, B1 to B8 and the close's C1** wait on Caleb. The ones a person sees: a wish's name is optional, and a nameless one shows its site (A1); friends can claim in the 7 days after the birthday too (A3); a friend who leaves the group loses their claims there, quietly (A4); a tap on your own wish opens "Change this link", which no board draws (B1); no mint fill on a claimed wish, as the board draws (B2); "You're getting this" and Undo go on two lines when they don't fit (B3); the plan row counts your own claim as taken (B7). The close took the golden-failure images two joins had committed out of git and ignores `**/failures/` (C1). Keep them?
 - **Undo sits a few points right of "You're getting this"** when the two wrap (simulator, Dec 18). Its word is centred in a 44-point tap box (`friend/wish_tile_end.dart`). Left-align it in the box, keeping the tap area?
 - **Removing your own link** is at once, with no confirm and no Undo, and takes any claims on it with it, telling nobody (Builds 8). Add an Undo toast, or keep it?
-- **Home's heads-up line says "chip in on a gift"** before `bday-3` is in (bday-3's Decided 7). Fine as long as 1.6.0 takes `bday-3`; if it doesn't, the line becomes "Sign the card or look at the wishlist." Keep it?
+- **Home's heads-up line says "chip in on a gift":** settled by `bday-3` merging into `dev` (PR 130, Dec 18), so the line is true for 1.6.0.
 - **Settings says "See what came in Rounds 1.6."** (`whatsNewVersion`) while its footer reads 1.5.1 (`AppConfig.versionName`). Not from this piece; it is right once 1.6.0's release prep raises the version. Noted only.
 
 From Birthday piece 1 (each is in `docs/sprints/bday-1.md` and its part notes):

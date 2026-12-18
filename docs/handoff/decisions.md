@@ -2,6 +2,13 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Birthday piece 3 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-3.md`):
+
+- **A chip-in is the server's secret from the birthday person,** like the plan it hangs off: `birthday_chip_ins` and `birthday_chip_in_shares` are read only through `sees_birthday_plan`, and written only through `start_chip_in`, `chip_in`, `undo_chip_in`, `change_chip_in` and `cancel_chip_in`. One per plan; whoever starts it is the organiser, and only they change it, or cancel it while nobody else has marked paid (`RD090` to `RD093`; the next free code is `RD094`).
+- **Rounds never moves the money and the chip-in never touches Money:** nothing is written to `expenses`, `expense_shares`, balances or the bell. Friends pay the organiser through the organiser's current pay links (money-1's pay way tiles); a share is only ever marked paid, and the total is the sum of the shares. Over the target the bar stays full.
+- **A wish is the chip-in's gift when their links match** (Decided 8, C2: trimmed, lower-cased, without `http://`, `https://`, a leading `www.` or trailing slashes): `plan_wishlist` gives it the state `chip_in`, ahead of a claim, and `claim_wish` refuses it with `RD089`.
+- **The chip-in fills and pops** (Caleb, Dec 18, on the simulator; the follow-up pull request): the amount and its line share one line, the bar grows to every new total, and reaching the target plays a pop with the card's confetti, once, only on the open chip-in and never with Reduce Motion. Motion 33 on the canvas doesn't draw the pop.
+
 From Birthday piece 2 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-2.md`):
 
 - **All of Birthday autopilot ships in 1.6.0, with 1.6.1 for Android** (Caleb, Dec 18): it is the last thing 1.6.0 takes; then work turns to Rounds+ for 2.0.
