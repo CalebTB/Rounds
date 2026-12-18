@@ -1,6 +1,6 @@
 ### Steps on real phones · Tour piece 1
 
-Tour piece 1 ("A first look around") offers someone who has just started or joined their first group a short tour, once, and adds Take the tour to Settings. The tests prove the memory, the rule, the gate's two doors, the offer, the tip and the nine stops, and the board goldens guard the look. The join and the close had no Mac; Caleb began a simulator walk on Dec 18, and a follow-up fix gathers his notes (the first: the offer comes a little late after "You're in"). Run these on a build that has that fix, if it has merged; step 1.2's wait will read differently after it.
+Tour piece 1 ("A first look around") offers someone who has just started or joined their first group a short tour, once, and adds Take the tour to Settings. The tests prove the memory, the rule, the gate's two doors, the offer, the tip and the nine stops, and the board goldens guard the look. The join and the close had no Mac; Caleb walked it on an iPhone simulator on Dec 18, and his one note is fixed in PR 122 (merged): the offer now rises 1.5 seconds after Home shows, over "You're in". Run these on a build from `dev` after that merge.
 
 Nothing in this piece is on the server, so any build of `dev` works, against staging or the local stack. The tour reads only the phone: a fresh install, or signing out (which forgets the tour for that person), makes someone new again.
 
@@ -13,7 +13,7 @@ Nothing in this piece is on the server, so any build of `dev` works, against sta
 **1. Starting a first group (Done when 1, 7, 9).** On the iPhone, as a new person:
 
 1. Sign in, set up your profile, and start a group.
-2. Home arrives and "You're in" shows. Wait: once the toast has slid away, a beat later Home blurs and the offer rises. It reads "NEW TO ROUNDS" in coral with the compass, "Take the tour", the X, a small drawing of a tip, "A quick look around", a line naming your group and Settings, Show me, then a plain Not now. Check it in light and dark.
+2. Home arrives and "You're in" shows. About a second and a half after Home shows, while the toast is still up, Home blurs and the offer rises; the toast slides away under the blur. It reads "NEW TO ROUNDS" in coral with the compass, "Take the tour", the X, a small drawing of a tip, "A quick look around", a line naming your group and Settings, Show me, then a plain Not now. Check it in light and dark.
 3. Tap Show me. The window drops, the screen dims and the first spot's coral ring pops in round the group selector, with the tip rising below it.
 4. Tap Next through the stops. As a starter alone you get six: the group selector, the bell, New event, the Events tab, the Crew tab, the Money tab. The dots count six. The tour switches tabs by itself, with the tab bar's crossfade.
 5. The last stop, the Money tab, has Done and no Skip. Tap Done: the dim, ring and tip fade out together and you are left on the Money tab.
@@ -22,11 +22,11 @@ Nothing in this piece is on the server, so any build of `dev` works, against sta
 **2. Joining a first group by link, with the app closed (Done when 2, 9).** On the Android phone, as the other new person:
 
 1. With Rounds quit, open the group's invite link. Rounds opens, you sign in and set up, and join.
-2. After "You're in" has gone, the offer rises a beat later.
+2. The offer rises about a second and a half after Home shows, over "You're in".
 3. Show me: nine stops. Stop 4, Reply, rings the plan's Going, Maybe and Can't (on Up next, or the first Coming up plan waiting on you), with the tip above. Stops 7 and 8 are on the Crew tab: the crew chat card under the group card, then the Circles section.
 4. Use Android's back gesture mid tour: it ends where it is, with no tour coming back.
 
-**3. Joining by code (Done when 2).** Sign out on one phone (this forgets the tour for that person), sign up a third new person, and join the group with its code. The offer comes after the toast, as in step 1.
+**3. Joining by code (Done when 2).** Sign out on one phone (this forgets the tour for that person), sign up a third new person, and join the group with its code. The offer rises over the toast, as in step 1.
 
 **4. Every way to say no (Done when 1, 10).** Each needs the offer due again: sign out and in as a new person, or delete and reinstall Rounds, then start or join a first group. Close the offer one way each time: Not now; the X; a tap on the blur above or below the window; a swipe down on the window; Android's back gesture. Each ends it with no tour, and it never comes back by itself.
 
@@ -40,7 +40,7 @@ Nothing in this piece is on the server, so any build of `dev` works, against sta
 
 1. As a new person, start a first group and quit Rounds while "You're in" is still showing.
 2. Open Rounds from its icon: the launch lifts onto a blurred Home with the offer already in place, nothing rising.
-3. With the offer due again (a new person), quit before the toast goes, then open Rounds by tapping a push from another phone (a chat message in a plan you're in): no offer. Go back to Home: none. Send the app to the background and bring it back: none. Quit, open from the icon: the offer is there.
+3. With the offer due again (a new person), quit within a second of Home showing, before the offer rises, then open Rounds by tapping a push from another phone (a chat message in a plan you're in): no offer. Go back to Home: none. Send the app to the background and bring it back: none. Quit, open from the icon: the offer is there.
 
 **7. Nobody else gets it by itself (Done when 3).**
 
@@ -52,7 +52,7 @@ Nothing in this piece is on the server, so any build of `dev` works, against sta
 
 **8. Never over another screen, and before What's new (Done when 5, 6).**
 
-1. Start a first group and open a sheet (New event) before the toast has gone. Leave it open past the beat: no offer over it. Close the sheet; the offer waits for the next plain open from the icon.
+1. Start a first group and open a sheet (New event) quickly, within a second and a half of Home showing. Leave it open: no offer over it. Close the sheet; the offer waits for the next plain open from the icon.
 2. Both due at once: on a phone that has opened 1.5 signed in as someone with no group, install a build carrying version 1.6.0 (`--build-name 1.6.0`), then start a first group. The tour's offer shows first; What's new shows at the next plain open from the icon.
 
 **9. Take the tour in Settings (Done when 14).**

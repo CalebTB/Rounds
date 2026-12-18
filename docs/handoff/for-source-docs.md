@@ -5,6 +5,7 @@ What to carry back to the claude.ai docs so they and the repo agree. Part of the
 From Tour piece 1:
 
 - **The committed plan** (`tour-1-plan.md`) names the Reply stop's anchor as "the first Coming up row still showing Reply"; it is the first plan on Home still waiting on you, Up next included (D1). The change lives in `docs/sprints/tour-1.md`.
+- **The offer's timing** (PR 122, Caleb, Dec 18): Motion 47 (`MotionTourOffer`) and the plan's Builds 3 and A1 have the offer rise a beat after "You're in" has gone; it now rises 1.5 s after Home shows, over the toast, which slides away under the blur. Redraw Motion 47 on the Rounds · Onboarding tour canvas, or leave it until the boards become the app's screenshots.
 
 From What's new piece 1:
 
