@@ -12,7 +12,7 @@ Done already (checked by the close on Dec 18):
 
 Yours, once:
 
-1. **Turnstile site key.** Put the widget's site key (public, `0x4AAA…`) in `turnstileSiteKey` for live and staging in `web/js/config.js`, or paste it to a thread and it will commit it. The guest page reads it there too since the close. The widget's hostnames need `roundsapp.net` and `dev.rounds-5v4.pages.dev`.
+1. **Turnstile's hostnames.** The site key (the app's sign-in widget, Caleb, Dec 18) is in `web/js/config.js` for live and staging, and the guest page reads it there too. In Cloudflare, Turnstile, that widget's Settings, Hostname Management: add `roundsapp.net` and `rounds-5v4.pages.dev` (a root domain covers its subdomains, so the `dev` preview is included).
 2. **Staging's function secrets** (Supabase, the `staging-dev` branch, Edge Functions, Secrets): `TURNSTILE_SECRET_KEY` (the same widget's secret), `RESEND_API_KEY`, and `WEB_BASE` = `https://roundsapp.net,https://dev.rounds-5v4.pages.dev`. Without the preview's address in `WEB_BASE` the preview's pages are refused; without the Resend key every code is refused ("Codes can't be sent right now").
 3. **Pages:** Settings, Builds: the Root directory is empty (the repository's), and preview deployments are on for `dev`. If the Root directory is `web`, say so: `functions/` moves to `web/functions/`.
 4. **Android:** add `"WEB_BASE": "https://roundsapp.net"` to `.env.android.json` on the Mac.

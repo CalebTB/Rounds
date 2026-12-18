@@ -108,7 +108,7 @@ To try it locally: `node tool/serve_web.cjs` serves `web/` as Pages does, with t
 
 ### Fill in before hosting (Sprint 18)
 
-- `js/config.js`: the Turnstile site key in `turnstileSiteKey`, for live and staging. Until it is filled in, making an event and answering on `/e/` can't pass Turnstile on an https address.
+- `js/config.js`: the Turnstile site key in `turnstileSiteKey`, for live and staging: the app's own sign-in widget (Dec 18). The widget's hostnames need `roundsapp.net` and `rounds-5v4.pages.dev`, which covers the `dev` preview.
 - The `host` and `guest` functions' secrets on each project: `TURNSTILE_SECRET_KEY` (the same widget's), `WEB_BASE` (roundsapp.net, and on staging also the `dev` preview's address after a comma), and `RESEND_API_KEY` for the code emails. A merge into `dev` deploys the functions themselves to staging (`supabase/config.toml`, `verify_jwt = false`).
 - Supabase Auth, URL Configuration: `https://roundsapp.net/create/` and `https://roundsapp.net/events/` in the redirect URLs (staging: the `dev` preview's).
 

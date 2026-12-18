@@ -29,6 +29,7 @@ Each part note has the detail; this note keeps what a later sprint needs.
 
 - `supabase/functions/guest/handler.ts`: the GET reads the token only from `X-Guest-Token`; a `?token=` is ignored (Part A's and C's notes left this to the close). Tests and README follow.
 - `web/e/index.html`: the guest page reads its Supabase project and Turnstile key from `/js/config.js`, as the create flow does. Before, it always asked the live project over https, so on Pages' preview of `dev` it would have looked for staging's events on the live project and said the link doesn't work. A must-fix found here, where the parts meet.
+- `web/js/config.js`: the Turnstile site key for live and staging, the app's own sign-in widget (Caleb, Dec 18), in place of the placeholder.
 - `web/README.md`: the Sprint 18 pages, scripts, the Pages Function and what to fill in (Part B left it to the close).
 
 ## What was left out, and why
@@ -59,7 +60,6 @@ In `docs/names.json` (Part A): the table `email_codes`, and the server functions
 
 ## Known bugs and rough edges
 
-- The Turnstile site key is still a placeholder in `web/js/config.js`, so making an event and answering on `/e/` can't pass Turnstile on staging until Caleb fills it in.
 - "It works for 10 minutes" is in the words of the email and the page, not read from `email_code_minutes`.
 - A host who opens the guest page in their own browser can answer as a guest (Part B).
 - An all-day event made in the app gets a start time if edited on the web (Part B).
