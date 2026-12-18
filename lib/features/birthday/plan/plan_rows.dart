@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../birthday_models.dart';
+import '../chip_in/chip_in_row.dart';
 import 'group_card_row.dart';
 
 /// One row on the birthday plan page, for [plan].
@@ -13,4 +14,5 @@ typedef BirthdayPlanRow =
 /// is here, before and after the day.
 final List<BirthdayPlanRow> birthdayPlanRows = [
   (context, plan) => GroupCardRow(plan: plan),
+  (context, plan) => ChipInRow(plan: plan),
 ];

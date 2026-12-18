@@ -7644,4 +7644,227 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pushBirthdayTodayCardOneBody =>
       'The card went out with 1 message. Say happy birthday in crew chat.';
+
+  @override
+  String get chipInRowTitle => 'Gift chip-in';
+
+  @override
+  String get chipInRowStart => 'Start a chip-in';
+
+  @override
+  String chipInRowLine(String gift, String paid, String target, String name) {
+    return '$gift · $paid of $target · $name’s organising';
+  }
+
+  @override
+  String chipInRowLineYours(String gift, String paid, String target) {
+    return '$gift · $paid of $target · You’re organising';
+  }
+
+  @override
+  String get chipInRowFailed => 'Couldn’t load the chip-in. Tap to try again.';
+
+  @override
+  String chipInRowLabel(String line) {
+    return 'Gift chip-in. $line';
+  }
+
+  @override
+  String get chipInStartTitle => 'Start a chip-in';
+
+  @override
+  String get chipInChangeTitle => 'Change the chip-in';
+
+  @override
+  String get chipInGiftLabel => 'The gift';
+
+  @override
+  String get chipInLinkLabel => 'Link, if there is one';
+
+  @override
+  String get chipInTargetLabel => 'Target';
+
+  @override
+  String chipInStartNote(String appName, String name) {
+    return 'You’re the organiser. Friends pay you with your pay links, and you buy the gift. $appName never moves the money. $name can’t see this.';
+  }
+
+  @override
+  String get chipInStartButton => 'Start the chip-in';
+
+  @override
+  String get chipInStarting => 'Starting the chip-in';
+
+  @override
+  String get chipInSave => 'Save';
+
+  @override
+  String get chipInSaving => 'Saving';
+
+  @override
+  String get chipInCancelChipIn => 'Cancel the chip-in';
+
+  @override
+  String get chipInCancelling => 'Cancelling the chip-in';
+
+  @override
+  String get chipInCantCancel =>
+      'Friends have chipped in, so it can’t be cancelled now.';
+
+  @override
+  String get chipInCancelAskTitle => 'Cancel the chip-in?';
+
+  @override
+  String get chipInCancelAskMessage => 'The plan goes back to Start a chip-in.';
+
+  @override
+  String get chipInCancelKeep => 'Keep it';
+
+  @override
+  String get chipInCancelled => 'Chip-in cancelled';
+
+  @override
+  String get chipInChange => 'Change the chip-in';
+
+  @override
+  String chipInOrganising(String name) {
+    return '$name’s organising';
+  }
+
+  @override
+  String get chipInYouOrganise => 'You’re organising';
+
+  @override
+  String chipInOrganisingWithLink(String who, String site) {
+    return '$who · $site';
+  }
+
+  @override
+  String chipInOpenLink(String site) {
+    return 'Open $site';
+  }
+
+  @override
+  String chipInOf(String target, String left) {
+    return 'of $target · $left to go';
+  }
+
+  @override
+  String chipInOfReached(String target) {
+    return 'of $target';
+  }
+
+  @override
+  String chipInProgressLabel(String paid, String target) {
+    return '$paid of $target in';
+  }
+
+  @override
+  String chipInWhoIn(int count) {
+    return 'Who’s in · $count';
+  }
+
+  @override
+  String get chipInNobodyYet => 'Nobody has chipped in yet.';
+
+  @override
+  String get chipInYou => 'You';
+
+  @override
+  String chipInShareLabel(String name, String amount) {
+    return '$name, $amount';
+  }
+
+  @override
+  String chipInPrivate(String name, String appName) {
+    return '$name can’t see this. $appName never moves the money.';
+  }
+
+  @override
+  String get chipInAddPayLinks => 'Add your pay links so friends can pay you.';
+
+  @override
+  String get chipInButton => 'Chip in';
+
+  @override
+  String get chipInChangeYours => 'Change your part';
+
+  @override
+  String chipInPayTitle(String gift) {
+    return 'Chip in for the $gift';
+  }
+
+  @override
+  String chipInPaySubtitle(String name) {
+    return 'Pay $name, then mark it paid.';
+  }
+
+  @override
+  String get chipInPaySubtitleOrganiser =>
+      'You’re the organiser, so there’s nobody to pay. Mark your part paid.';
+
+  @override
+  String chipInPaySubtitleIn(String amount) {
+    return 'You’re in for $amount. Change it or take it back.';
+  }
+
+  @override
+  String get chipInYourAmount => 'Your amount';
+
+  @override
+  String chipInNoPayLinks(String name) {
+    return '$name hasn’t added a way to be paid yet.';
+  }
+
+  @override
+  String get chipInVenmoNote => 'Gift chip-in';
+
+  @override
+  String chipInPaidLine(String amount) {
+    return 'You’re in for $amount.';
+  }
+
+  @override
+  String chipInTakeBack(String amount) {
+    return 'Take back your $amount';
+  }
+
+  @override
+  String get chipInTakingBack => 'Taking it back';
+
+  @override
+  String get chipInLoading => 'Loading the chip-in';
+
+  @override
+  String get chipInLoadFailedTitle => 'Couldn’t load the chip-in';
+
+  @override
+  String get chipInGoneTitle => 'This chip-in isn’t open';
+
+  @override
+  String get chipInGoneMessage =>
+      'It may have been cancelled, or the plan has closed.';
+
+  @override
+  String get chipInProblemStarted =>
+      'Someone has just started one. Here it is.';
+
+  @override
+  String get chipInProblemNotOrganiser => 'Only the organiser can change this.';
+
+  @override
+  String get chipInProblemOthersPaid =>
+      'Friends have chipped in, so it can’t be cancelled now.';
+
+  @override
+  String get chipInProblemRefused =>
+      'That didn’t go through. Check the gift and amounts and try again.';
+
+  @override
+  String get chipInProblemNotFound => 'This chip-in isn’t open any more.';
+
+  @override
+  String chipInProblemUnreachable(String appName) {
+    return 'Couldn’t reach $appName. Check your connection and try again.';
+  }
 }
