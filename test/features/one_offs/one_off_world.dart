@@ -25,6 +25,7 @@ import '../../support/fake_money_repository.dart';
 import '../../support/fake_online_status.dart';
 import '../../support/fake_share_sheet.dart';
 import '../../support/fake_one_offs_repository.dart';
+import '../../support/fake_profile_repository.dart';
 
 final sam = testPeople[0];
 final jordan = testPeople[1];
@@ -140,10 +141,12 @@ class OneOffWorld {
     Phone phone = everydayPhone,
     double textScale = 1,
     IncomingLinks? incomingLinks,
+    FakeProfileRepository? profiles,
     List<Override> overrides = const [],
   }) => pumpApp(
     tester,
     auth: auth,
+    profiles: profiles,
     crew: crew,
     events: events,
     oneOffs: oneOffs,

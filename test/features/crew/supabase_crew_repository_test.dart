@@ -122,6 +122,33 @@ void main() {
       },
     );
 
+    test('a member whose profile has no birthday yet reads as none, '
+        'made on the website (Sprint 18)', () async {
+      server.answer = (request) => request.target == 'groups'
+          ? (
+              status: 200,
+              body: {'id': usuals, 'name': 'The Usuals', 'owner_id': sam},
+            )
+          : (
+              status: 200,
+              body: [
+                {
+                  'user_id': sam,
+                  'role': 'owner',
+                  'joined_at': '2026-11-28T17:35:20.949258+00:00',
+                  'person': {
+                    'display_name': 'Sam',
+                    'birth_month': null,
+                    'birth_day': null,
+                  },
+                },
+              ],
+            );
+      final group = await crew.group(usuals);
+      expect(group.members.single.firstName, 'Sam');
+      expect(group.members.single.hasBirthday, isFalse);
+    });
+
     test('reads the group photo\'s path (Sprint 8)', () async {
       final answer = server.answer;
       server.answer = (request) => request.target == 'groups'

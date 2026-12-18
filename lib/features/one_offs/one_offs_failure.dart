@@ -32,8 +32,20 @@ enum OneOffsProblem {
   cancelled,
 
   /// The server turned down what was sent, as a group name it can't take
-  /// (23514).
+  /// (23514), or an email that can't be one.
   refused,
+
+  /// Nobody's profile yet (RD002): a claim of web answers waits for Your
+  /// profile (Sprint 18).
+  noProfile,
+
+  /// A code for "Answered an invite on the web?" that is wrong, expired
+  /// or used, alike (Sprint 18).
+  wrongCode,
+
+  /// Too many codes asked for one email or from one address (RD047, the
+  /// `guest` function's `too_many_codes`; Sprint 18).
+  tooManyCodes,
 
   /// Anything else, no connection included.
   unreachable,
@@ -52,6 +64,8 @@ class OneOffsFailure implements Exception {
 /// The problem a server error code means: only the SQLSTATE is read.
 OneOffsProblem oneOffsProblemForCode(String? code) => switch (code) {
   'RD001' || 'RD007' || '42501' => OneOffsProblem.notFound,
+  'RD002' => OneOffsProblem.noProfile,
+  'RD047' => OneOffsProblem.tooManyCodes,
   'RD054' => OneOffsProblem.linkNotFound,
   'RD056' => OneOffsProblem.notHost,
   'RD057' => OneOffsProblem.guestsOff,

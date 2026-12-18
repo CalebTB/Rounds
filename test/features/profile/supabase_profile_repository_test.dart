@@ -22,28 +22,39 @@ void main() {
   tearDown(() => server.stop());
 
   group('hasProfile', () {
-    test('asks for the id alone, never select *', () async {
+    test('asks for the id and the birth month, never select *', () async {
       server.answer = (_) => (status: 200, body: []);
       expect(await profiles.hasProfile(taylor), isFalse);
 
       final request = server.seen.single;
       expect(request.method, 'GET');
       expect(request.target, 'profiles');
-      expect(request.query['select'], 'id');
+      expect(request.query['select'], 'id,birth_month');
       expect(request.query['id'], 'eq.$taylor');
       // A list of at most one, not `.maybeSingle()`, so an error keeps its
       // SQLSTATE.
       expect(request.query['limit'], '1');
     });
 
-    test('is true once the row is there', () async {
+    test('is true once the row is there, with its birthday', () async {
       server.answer = (_) => (
         status: 200,
         body: [
-          {'id': taylor},
+          {'id': taylor, 'birth_month': 3},
         ],
       );
       expect(await profiles.hasProfile(taylor), isTrue);
+    });
+
+    test('a row made on the website, with no birthday yet, is not one '
+        '(Sprint 18)', () async {
+      server.answer = (_) => (
+        status: 200,
+        body: [
+          {'id': taylor, 'birth_month': null},
+        ],
+      );
+      expect(await profiles.hasProfile(taylor), isFalse);
     });
 
     test('a refused read keeps its SQLSTATE, not its HTTP status', () async {

@@ -51,8 +51,9 @@ class NextBirthday {
 typedef UpcomingBirthday = ({CrewMember member, NextBirthday next});
 
 /// The [count] soonest birthdays among [members] from [today], soonest
-/// first; two on the same day go by name. Everyone counts, you included:
-/// leave someone out by not passing them.
+/// first; two on the same day go by name. Everyone with a birthday
+/// counts, you included: leave someone out by not passing them. Someone
+/// with none yet (`CrewMember.hasBirthday`, Sprint 18) is left out.
 List<UpcomingBirthday> upcomingBirthdays(
   Iterable<CrewMember> members, {
   required CalendarDay today,
@@ -60,14 +61,15 @@ List<UpcomingBirthday> upcomingBirthdays(
 }) {
   final all = [
     for (final member in members)
-      (
-        member: member,
-        next: NextBirthday.of(
-          month: member.birthMonth,
-          day: member.birthDay,
-          today: today,
+      if (member.hasBirthday)
+        (
+          member: member,
+          next: NextBirthday.of(
+            month: member.birthMonth,
+            day: member.birthDay,
+            today: today,
+          ),
         ),
-      ),
   ];
   all.sort((a, b) {
     final byDay = a.next.daysAway.compareTo(b.next.daysAway);

@@ -33,7 +33,10 @@ class MemberPage extends StatelessWidget {
 
   final CrewMember member;
   final String groupName;
-  final NextBirthday next;
+
+  /// Their next birthday; null while they have none yet (Sprint 18), and
+  /// then no birthday card shows.
+  final NextBirthday? next;
   final CalendarDay today;
   final bool blocked;
   final bool unblocking;
@@ -71,10 +74,11 @@ class MemberPage extends StatelessWidget {
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.space4),
-                child: MemberBirthdayCard(next: next, today: today),
-              ),
+              if (next case final next?)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.space4),
+                  child: MemberBirthdayCard(next: next, today: today),
+                ),
               ?money,
             ],
           ),
