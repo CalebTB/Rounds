@@ -77,7 +77,9 @@
   "chat_poll_choices",
   "chat_poll_votes",
   "birthday_plans",
-  "birthday_card_notes"
+  "birthday_card_notes",
+  "birthday_chip_ins",
+  "birthday_chip_in_shares"
  ],
  "server_functions": [
   "is_group_member",
@@ -286,7 +288,16 @@
   "app_version_at_least",
   "push_birthday_card",
   "drop_birthday_plans_on_leave",
-  "birthday_plans_follow_profile"
+  "birthday_plans_follow_profile",
+  "plan_chip_in",
+  "start_chip_in",
+  "chip_in",
+  "undo_chip_in",
+  "change_chip_in",
+  "cancel_chip_in",
+  "chip_in_details",
+  "chip_in_seen",
+  "chip_ins_follow_profile"
  ],
  "notification_kinds": [
   "event_new",
