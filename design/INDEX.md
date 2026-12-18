@@ -388,8 +388,6 @@ Sprint numbers and names are the ones in `docs/plan/sprint-plan.md`.
 
 | Screen | Board | Note |
 | --- | --- | --- |
-| A friend’s wishlist | `design/screens/light/V2BdayWish.dc.html` |  |
-| Your profile, with a wishlist | `design/screens/light/V2BdayWishMine.dc.html` |  |
 | Start a chip-in | `design/screens/light/V2BdayChipInNew.dc.html` |  |
 | Gift chip-in | `design/screens/light/V2BdayChipIn.dc.html` |  |
 | Chip in | `design/screens/light/V2BdayChipInPay.dc.html` |  |
@@ -571,6 +569,19 @@ Two weeks before a friend’s birthday, Rounds opens a secret birthday plan for 
 | --- | --- | --- |
 | Motion 34 · Signing the card | `design/motion/MotionSign.dc.html` | Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). |
 | Motion 49 · The card arrives and opens | `design/motion/MotionCardArrives.dc.html` | Approved Dec 16; replaces Motion 27 as the one card motion. On the first landing on Home that day it comes by itself: Home blurs, the envelope rises in the window and opens into the plum card. From Home’s card or a card on your profile a tap starts it at the window. It ends with the plum card, the greeting and confetti, the sheet, and the notes landing. Reduce Motion gets the fast crossfade. Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18). |
+
+## Birthday piece 2 · The wishlist
+
+Everyone can keep a short wishlist of links on their own profile. During a friend’s birthday plan, friends open it from the plan and claim one so nobody doubles up; a claimed wish reads Taken to friends, with no name on it, and never changes for its owner. Approved by Caleb on Dec 17, 2026, with the `bday-2` plan. The two Dec 6 boards moved here from Sprint 23; the plan’s Wishlist row is drawn on `V2BdayPlan` and `V2BdayPlanAfter`, under “Birthday piece 1 · The card”, and the Your wishlist section on `V2BdayYouCards` there too.
+
+| Screen | Board | Note |
+| --- | --- | --- |
+| Your profile, with a wishlist (Dec 6) | `design/screens/light/V2BdayWishMine.dc.html` | Dark: `design/screens/dark/DarkV2BdayWishMine.dc.html` |
+| A friend’s wishlist (Dec 6) | `design/screens/light/V2BdayWish.dc.html` | `bday-2` leaves out “The group’s chip-in” on a wish: that is `bday-3`. Dark: `design/screens/dark/DarkV2BdayWish.dc.html` |
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 20 · Claim an item | `design/motion/MotionClaim.dc.html` | Built in Sprint 12 for the bring list; `bday-2` plays it when a friend claims a wish. |
 
 ## Dark
 
