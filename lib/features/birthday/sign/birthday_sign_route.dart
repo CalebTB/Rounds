@@ -8,8 +8,8 @@ import 'birthday_sign_screen.dart';
 /// segment under the birthday plan's path (`AppRoutes.birthdayPlanPattern`)
 /// in the tab it was opened in, pushed keeping the tab bar (Motion 10).
 ///
-/// The plan page's route (Part B's) lists it among its `routes`; the join
-/// puts the two together.
+/// The plan page's route lists it among its `routes`
+/// (`lib/core/navigation/app_tabs.dart`).
 GoRoute birthdaySignRoute() => GoRoute(
   path: AppRoutes.birthdaySignSegment,
   pageBuilder: (context, state) => pushPage(

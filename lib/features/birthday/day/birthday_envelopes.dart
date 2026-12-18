@@ -59,22 +59,29 @@ class BirthdayEnvelopes {
   }
 
   /// Shows each due envelope over [context], one after the other, each
-  /// remembered as it rises (Decided 14). Completes once the last has
-  /// closed, with how many came up; at once with 0 when envelopes are
-  /// already showing.
-  Future<int> showDue(BuildContext context) async {
+  /// remembered as it rises (Decided 14). With two or more, each says
+  /// which it is ("1 OF 2", Decided 11). [rise] false has the first
+  /// already up as the launch lifts (a cold start); the next ones rise,
+  /// since the first has closed. Completes once the last has closed, with
+  /// how many came up; at once with 0 when envelopes are already showing.
+  Future<int> showDue(BuildContext context, {bool rise = true}) async {
     final me = personId;
     if (me == null || _showing) return 0;
     _showing = true;
     var shown = 0;
     try {
       final cards = await _unshown();
-      for (final card in cards) {
+      for (final (index, card) in cards.indexed) {
         if (!context.mounted) break;
         await _memory.remember(me, card.planId);
         if (!context.mounted) break;
         shown++;
-        await _opener.open(context, card.planId);
+        await _opener.open(
+          context,
+          card.planId,
+          place: cards.length > 1 ? (at: index + 1, of: cards.length) : null,
+          rise: rise || index > 0,
+        );
       }
     } finally {
       _showing = false;

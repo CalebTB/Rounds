@@ -23,7 +23,10 @@ import '../../../support/fake_birthday_repository.dart';
 class FakeCardOpener extends BirthdayCardOpener {
   FakeCardOpener();
 
-  final opens = <({String planId, bool fromWindow})>[];
+  final opens =
+      <
+        ({String planId, bool fromWindow, ({int at, int of})? place, bool rise})
+      >[];
 
   /// When set, each open waits for it.
   Completer<void>? hold;
@@ -33,8 +36,15 @@ class FakeCardOpener extends BirthdayCardOpener {
     BuildContext context,
     String planId, {
     bool fromWindow = false,
+    ({int at, int of})? place,
+    bool rise = true,
   }) async {
-    opens.add((planId: planId, fromWindow: fromWindow));
+    opens.add((
+      planId: planId,
+      fromWindow: fromWindow,
+      place: place,
+      rise: rise,
+    ));
     await hold?.future;
   }
 }

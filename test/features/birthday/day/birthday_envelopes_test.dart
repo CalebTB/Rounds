@@ -93,6 +93,7 @@ void main() {
       await tester.pump();
       expect(opener.opens.single.planId, BdayPeople.priyaPlan);
       expect(opener.opens.single.fromWindow, isFalse);
+      expect(opener.opens.single.place, isNull, reason: 'one card, no place');
       expect(await memory.shown(BdayPeople.priya), {BdayPeople.priyaPlan});
       expect(them.showing, isTrue);
       expect(await them.due(), isEmpty, reason: 'nothing while showing');
@@ -122,6 +123,23 @@ void main() {
         BdayPeople.priyaPlan,
         climbingCard.planId,
       ]);
+      expect(opener.opens.map((o) => o.place), [
+        (at: 1, of: 2),
+        (at: 2, of: 2),
+      ], reason: '"1 OF 2", then "2 OF 2"');
+    });
+
+    testWidgets('on a cold start the first envelope is already up and the '
+        'next rises; otherwise each rises', (tester) async {
+      await pumpHome(tester);
+      birthdays.today[BdayPeople.priya] = [priyaCard(), climbingCard];
+      expect(await envelopes().showDue(context, rise: false), 2);
+      expect(opener.opens.map((o) => o.rise), [false, true]);
+
+      opener.opens.clear();
+      memory = MemoryEnvelopeMemory();
+      expect(await envelopes().showDue(context), 2);
+      expect(opener.opens.map((o) => o.rise), [true, true]);
     });
 
     testWidgets('a second ask while they are up brings nothing up', (
@@ -158,8 +176,21 @@ void main() {
 
       expect(await gate.arrived(context), same(envelope));
       expect(opener.opens.single.planId, BdayPeople.priyaPlan);
+      expect(
+        opener.opens.single.rise,
+        isFalse,
+        reason: 'the gate opened by a cold start: already up',
+      );
       expect(whatsNew.shown, 0);
       expect(whatsNew.asked, 0);
+    });
+
+    testWidgets('after setup the envelope rises', (tester) async {
+      await pumpHome(tester);
+      await BirthdayEnvelopeShow(
+        envelopes(),
+      ).show(context, AfterHomeDoor.afterSetup);
+      expect(opener.opens.single.rise, isTrue);
     });
 
     testWidgets('with no card today, What’s new has the open', (tester) async {

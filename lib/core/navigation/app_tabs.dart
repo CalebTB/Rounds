@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/birthday/plan/birthday_plan_screen.dart';
+import '../../features/birthday/sign/birthday_sign_route.dart';
 import '../../features/calendar_feed/calendar_feed_screen.dart';
 import '../../features/chat/chat_room.dart';
 import '../../features/chat/chat_screen.dart';
@@ -290,6 +291,8 @@ GoRoute _birthdayPlanPage({BirthdayPlanBack back = BirthdayPlanBack.tab}) =>
           back: back,
         ),
       ),
+      // Sign the group card (bday-1 Part C), pushed over the plan.
+      routes: [birthdaySignRoute()],
     );
 
 /// Group settings pushed over the page under it, its back reading [back].
