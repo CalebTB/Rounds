@@ -21,15 +21,14 @@ class SupabaseWishlistRepository implements WishlistRepository {
   static const _table = 'wishlist_items';
   static const _columns = 'id, name, url';
 
+  /// Row-level security keeps the read to the caller's own rows, so no
+  /// owner is named.
   @override
   Future<List<Wish>> mine() => _call(() async {
-    final me = _client.auth.currentUser?.id;
-    if (me == null) throw const WishlistFailure(WishlistProblem.unreachable);
     final rows = await _client
         .from(_table)
         .select(_columns)
-        .eq('user_id', me)
-        .order('position');
+        .order('position', ascending: true);
     return [for (final row in rows) _wishFrom(row)];
   });
 
