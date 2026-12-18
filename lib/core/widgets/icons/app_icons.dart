@@ -172,7 +172,13 @@ enum AppIcons {
 
   /// A stack of cards: a row of your profile's Birthday cards
   /// (V2BdayYouCards; Birthday piece 1).
-  cards('cards');
+  cards('cards'),
+
+  /// A speech bubble on a button that opens the crew chat to say
+  /// something: Say happy birthday on Home on a friend's birthday, and Say
+  /// thanks at the end of the card (V2BdayHomeToday, V2BdayCardThanks;
+  /// Birthday piece 1).
+  chatSay('chat_say');
 
   const AppIcons(this._file, {this.hasGround = false});
 
