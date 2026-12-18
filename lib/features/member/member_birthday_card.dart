@@ -16,11 +16,17 @@ import '../crew/next_birthday.dart';
 /// Once a word of the line wouldn't fit beside the tile, as at the
 /// largest text on a small phone, the tile goes above the words
 /// (`TextAndEnd`), as an event card's does.
+///
+/// With [planned] (V2BdayMember, bday-1) the date tile is the birthday's,
+/// `sunny-tint`, and [footer], Open the birthday plan and its line, sits
+/// under the date in the same card, `space-3` below it.
 class MemberBirthdayCard extends StatelessWidget {
   const MemberBirthdayCard({
     super.key,
     required this.next,
     required this.today,
+    this.planned = false,
+    this.footer,
   });
 
   /// The next birthday, on this phone's calendar.
@@ -28,6 +34,12 @@ class MemberBirthdayCard extends StatelessWidget {
 
   /// Today on this phone's calendar (`PhoneToday.day`).
   final CalendarDay today;
+
+  /// Whether a birthday plan is open for them.
+  final bool planned;
+
+  /// What sits under the date in the card: the plan's button and line.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -39,34 +51,42 @@ class MemberBirthdayCard extends StatelessWidget {
       day,
       strings.birthdayCountdownAfter(next.daysAway),
     );
-    return AppCard(
-      child: MergeSemantics(
-        child: TextAndEnd(
-          endLeads: true,
-          endMaxShare: null,
-          beside: AppSpacing.space3,
-          underGap: AppSpacing.space3,
-          end: DateTile(
-            day: next.day,
-            today: today,
-            state: DateTileState.answered,
-          ),
-          text: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                strings.memberBirthdayLabel,
-                style: AppTextStyles.bodyStrong.copyWith(color: c.text),
-              ),
-              Text(
-                line,
-                style: AppTextStyles.footnote.copyWith(color: c.textMuted),
-              ),
-            ],
-          ),
+    final date = MergeSemantics(
+      child: TextAndEnd(
+        endLeads: true,
+        endMaxShare: null,
+        beside: AppSpacing.space3,
+        underGap: AppSpacing.space3,
+        end: DateTile(
+          day: next.day,
+          today: today,
+          state: planned ? DateTileState.birthday : DateTileState.answered,
+        ),
+        text: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              strings.memberBirthdayLabel,
+              style: AppTextStyles.bodyStrong.copyWith(color: c.text),
+            ),
+            Text(
+              line,
+              style: AppTextStyles.footnote.copyWith(color: c.textMuted),
+            ),
+          ],
         ),
       ),
+    );
+    final below = footer;
+    return AppCard(
+      child: below == null
+          ? date
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.space3,
+              children: [date, below],
+            ),
     );
   }
 }

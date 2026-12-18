@@ -10935,6 +10935,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The card went out with 1 message. Say happy birthday in crew chat.'**
   String get pushBirthdayTodayCardOneBody;
+
+  /// How long until a friend’s birthday on their plan page and Home’s heads-up card, when it isn’t a whole number of weeks (V2BdayMember: in 14 days reads birthdayPlanWeeks instead). Lower case: it follows the date. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{today} =1{tomorrow} other{in {count} days}}'**
+  String birthdayPlanCountdown(int count);
+
+  /// How long until a friend’s birthday on their plan page and Home’s heads-up card, a whole number of weeks away (V2BdayPlan, V2BdayHome: in 2 weeks). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in a week} other{in {count} weeks}}'**
+  String birthdayPlanWeeks(int count);
+
+  /// How long since a friend’s birthday on their plan page after the day (V2BdayPlanAfter: 2 days ago). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{yesterday} other{{count} days ago}}'**
+  String birthdayPlanAgo(int count);
+
+  /// The line under the plan page’s title (V2BdayPlan: Tuesday, Dec 15 · in 2 weeks; V2BdayPlanAfter: Tuesday, Dec 15 · 2 days ago). {when} is birthdayPlanCountdown or birthdayPlanAgo. Never the year. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {date} · {when}'**
+  String birthdayPlanDayLine(DateTime weekday, DateTime date, String when);
+
+  /// The plan page’s note under its title, before the card goes out (V2BdayPlan). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in {group} can see this page except {name}.'**
+  String birthdayPlanWhoSees(String group, String name);
+
+  /// The plan page’s note once the card has gone out (V2BdayPlanAfter). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'The card went out on the day. This plan stays open from {name}’s profile until {date}.'**
+  String birthdayPlanAfterSent(String name, DateTime date);
+
+  /// The plan page’s note after the day when nobody signed (Builds 11). Not drawn on a board. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody signed, so no card went out. This plan stays open from {name}’s profile until {date}.'**
+  String birthdayPlanAfterNone(String name, DateTime date);
+
+  /// The plan page’s Group card row’s title (V2BdayPlan). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Group card'**
+  String get birthdayGroupCardTitle;
+
+  /// The Group card row, and Home’s card the day before, while you haven’t signed (V2BdayPlan, V2BdayHomeLast). {total} is everyone in the group but the birthday person. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} have signed. You haven’t yet.'**
+  String birthdayGroupCardNotSigned(int count, int total);
+
+  /// The Group card row once you have signed. Not drawn on a board. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} have signed, you included.'**
+  String birthdayGroupCardSigned(int count, int total);
+
+  /// The Group card row once the card has gone out, before it is opened (V2BdayPlanAfter). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with {count, plural, =1{1 message} other{{count} messages}}'**
+  String birthdayGroupCardSent(int count);
+
+  /// The Group card row once the birthday person has opened the card (V2BdayPlanAfter: Sent with 7 messages · Priya opened it). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with {count, plural, =1{1 message} other{{count} messages}} · {name} opened it'**
+  String birthdayGroupCardSentOpened(int count, String name);
+
+  /// The Group card row after the day when nobody signed. Not drawn on a board. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody signed, so no card went out.'**
+  String get birthdayGroupCardNone;
+
+  /// Home’s heads-up card: the line over the title, shown in capitals (V2BdayHome: Tue, Dec 15 · in 2 weeks). {countdown} is birthdayPlanCountdown. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {countdown}'**
+  String birthdayHomeHeadsUpEyebrow(DateTime date, String countdown);
+
+  /// Home’s heads-up card, before you sign (Decided 9: only what bday-1 builds; bday-2 puts back the board’s words). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign the card for {name}. {name} can’t see any of it.'**
+  String birthdayHomeHeadsUpLine(String name);
+
+  /// Home’s heads-up card once you have signed. Not drawn on a board. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You signed the card. {name} can’t see any of it.'**
+  String birthdayHomeHeadsUpSignedLine(String name);
+
+  /// Home’s card the day before, the line over the title, shown in capitals (V2BdayHomeLast: Tomorrow · Tue, Dec 15). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow · {date}'**
+  String birthdayHomeLastEyebrow(DateTime date);
+
+  /// Home’s card the day before, for someone who hasn’t signed (V2BdayHomeLast). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s card goes out tomorrow'**
+  String birthdayHomeLastTitle(String name);
+
+  /// Home’s card on a friend’s birthday, the line over the title, shown in capitals (V2BdayHomeToday). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get birthdayHomeTodayEyebrow;
+
+  /// Home’s card on a friend’s birthday, once the card has gone out (V2BdayHomeToday). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'The card went out with {count, plural, =1{1 message} other{{count} messages}}.'**
+  String birthdayHomeTodaySent(int count);
+
+  /// Home’s card on a friend’s birthday, once the card is opened (V2BdayHomeToday: The card went out with 7 messages. Priya opened it at 9:14 AM.). {sent} is birthdayHomeTodaySent; {time} is on this phone’s clock. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{sent} {name} opened it at {time}.'**
+  String birthdayHomeTodayOpened(String sent, String name, String time);
+
+  /// Home’s card on a friend’s birthday: the button that opens the crew chat (V2BdayHomeToday). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Say happy birthday'**
+  String get birthdayHomeSayHappy;
+
+  /// Crew tab’s Birthdays strip: what a screen reader says for a tile with an open plan, once you have signed (Builds 23). {tile} is crewBirthdayCountdownLabel. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{tile}. Birthday plan open.'**
+  String birthdayCrewPlanLabel(String tile);
+
+  /// Crew tab’s Birthdays strip: what a screen reader says for a tile with an open plan you haven’t signed (V2BdayCrew). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{tile}. Birthday plan open. You haven’t signed the card.'**
+  String birthdayCrewPlanUnsignedLabel(String tile);
+
+  /// Notifications: the row the heads-up leaves (Decided 7). Not drawn on a board; the push’s words (V2BdayPush, Decided 9). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday is in 2 weeks. There’s a card to sign.'**
+  String inboxBirthdayHeadsUp(String name);
+
+  /// Notifications: the row the last call leaves (Decided 7). Not drawn on a board; the push’s words (V2BdayPushMore). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s card goes out tomorrow. Add yours before it goes.'**
+  String inboxBirthdayLastCall(String name);
+
+  /// Notifications: the row a friend’s birthday leaves on the day (Decided 7). Not drawn on a board; the push’s words (V2BdayPushMore). Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It’s {name}’s birthday. Say happy birthday in crew chat.'**
+  String inboxBirthdayToday(String name);
+
+  /// The plan page when the plan can’t be read: closed, or the person left. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan has closed'**
+  String get birthdayPlanGoneTitle;
+
+  /// Under birthdayPlanGoneTitle. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'A birthday plan stays open for a week after the day.'**
+  String get birthdayPlanGoneMessage;
+
+  /// The way back from a closed plan. {place} is the tab’s or person’s name. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {place}'**
+  String birthdayPlanGoneBack(String place);
+
+  /// The plan page when its first read fails. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load this plan'**
+  String get birthdayPlanLoadFailedTitle;
+
+  /// Under birthdayPlanLoadFailedTitle. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get birthdayPlanLoadFailedMessage;
+
+  /// What a screen reader says for the plan page’s skeleton. Birthday piece 1 (bday-1), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the birthday plan'**
+  String get birthdayPlanLoadingLabel;
+
+  /// Sign the group card: the title (V2BdayCard, V2BdayCardSigned: Sign Priya’s card). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign {name}’s card'**
+  String birthdaySignTitle(String name);
+
+  /// Sign the group card: the line under the title (V2BdayCard). {date} is the birthday, the month and day in the order of the phone’s region, never the year. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} opens it on the day, {date}, and not before.'**
+  String birthdaySignOpensOn(String name, DateTime date);
+
+  /// Sign the group card: the note field’s label (V2BdayCard). At most birthday_note_max_length characters, with no counter, as the chat box. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get birthdaySignField;
+
+  /// Sign the group card, before you sign: the heading over everyone’s notes so far (V2BdayCard: Signed so far · 4). Once you have signed it reads birthdaySignedSoFar (5 of 7). Shown in upper case. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed so far · {count}'**
+  String birthdaySignSoFar(int count);
+
+  /// Sign the group card, signed: the row that replaces the field (V2BdayCardSigned). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'You signed'**
+  String get birthdaySignYouSigned;
+
+  /// Sign the group card, signed: the line under You signed while the note can still change (V2BdayCardSigned). {date} is the birthday, month and day, never the year. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it until the card goes out on {date}.'**
+  String birthdaySignChangeUntil(DateTime date);
+
+  /// Sign the group card, signed, once the card has gone out and the note can no longer change: the line under You signed, with no Edit. No board draws it (Part C, decision C4). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your note went out with the card.'**
+  String get birthdaySignWentOut;
+
+  /// Sign the group card, signed: the small button that brings the field back with your note in it (V2BdayCardSigned). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get birthdaySignEdit;
+
+  /// Sign the group card, signed: what a screen reader says for Edit. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your message'**
+  String get birthdaySignEditLabel;
+
+  /// Sign the group card: the button once your note is in, with a check, greyed (Motion 34 · Signing the card). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get birthdaySignSigned;
+
+  /// Sign the group card: Sign the card while the note is on its way. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing'**
+  String get birthdaySignSigning;
+
+  /// Sign the group card: the name under your own note (V2BdayCardSigned). Your face keeps your initial. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get birthdaySignYou;
+
+  /// Sign the group card, signed: who hasn’t signed yet, in name order (V2BdayCardSigned: Still to sign: Alex and Tess. Rounds reminds them the day before.). {names} is birthdaySignNamesPair and birthdaySignNamesMore. {appName} is the app config’s name. From the day before on it reads birthdaySignStillToSignNow. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to sign: {names}. {appName} reminds them the day before.'**
+  String birthdaySignStillToSign(String names, String appName);
+
+  /// Sign the group card, from the day before on, when the reminder has gone or is going: who hasn’t signed yet, in name order. No board draws it (Part C, decision C5). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to sign: {names}.'**
+  String birthdaySignStillToSignNow(String names);
+
+  /// Sign the group card: the last two names in Still to sign (Alex and Tess). {first} may itself be a list from birthdaySignNamesMore. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String birthdaySignNamesPair(String first, String second);
+
+  /// Sign the group card: one more name in a longer Still to sign, before the last two are joined by birthdaySignNamesPair (Alex, Dana and Tess). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}, {next}'**
+  String birthdaySignNamesMore(String names, String next);
+
+  /// Sign the group card: the problem toast when signing or saving an edit fails, with Retry. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message didn’t go through. Check your connection and try again.'**
+  String get birthdaySignFailed;
+
+  /// Sign the group card: the toast when an edit reaches the server after the card went out (Builds 3). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'The card has gone out, so your message can’t change now.'**
+  String get birthdaySignTooLate;
+
+  /// Sign the group card: what a screen reader says while it loads. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the card'**
+  String get birthdaySignLoading;
+
+  /// Sign the group card: the error state’s title when it can’t load. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the card'**
+  String get birthdaySignLoadFailedTitle;
+
+  /// Sign the group card: the title when the plan can’t be read: closed, or you are no longer in the group. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan isn’t open'**
+  String get birthdaySignNotFoundTitle;
+
+  /// Sign the group card: the line under This plan isn’t open. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have closed, or you’re no longer in the group.'**
+  String get birthdaySignNotFoundMessage;
+
+  /// The birthday the card is for, over the envelope's greeting (in upper case, with the cake) and over the card's greeting (V2BdayEnvelope, V2BdayCardOpen: Tuesday, Dec 15). Never the year. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{weekday}, {date}'**
+  String birthdayCardDay(DateTime weekday, DateTime date);
+
+  /// Over the envelope's greeting in place of the date, in upper case, when cards came from two groups or more: which envelope this is (Decided 11: 1 of 2, then 2 of 2). The date moves under the greeting. No board draws it. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{at} of {count}'**
+  String birthdayCardPlace(int at, int count);
+
+  /// The greeting on the envelope and the card (V2BdayEnvelope, V2BdayCardOpen: Happy birthday, Priya). On the card the name starts its own line, in coral. {name} is the birthday person's first name. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday, {name}'**
+  String birthdayGreeting(String name);
+
+  /// The greeting on the envelope and the card when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy birthday'**
+  String get birthdayGreetingNoName;
+
+  /// The envelope's title in its window, and the name a screen reader hears for the envelope's dialog (V2BdayEnvelope; Builds 23). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'A card from {group}'**
+  String birthdayCardFrom(String group);
+
+  /// The line under the envelope's title (V2BdayEnvelope: Seven friends signed it for you.). The count is the notes on the card, less any from people the birthday person blocked (Builds 14). {word} is the count as a word, one to ten (`birthdaySignerWord`), else other, when {count} is written in figures. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{word, select, one{One friend signed it for you.} two{Two friends signed it for you.} three{Three friends signed it for you.} four{Four friends signed it for you.} five{Five friends signed it for you.} six{Six friends signed it for you.} seven{Seven friends signed it for you.} eight{Eight friends signed it for you.} nine{Nine friends signed it for you.} ten{Ten friends signed it for you.} other{{count} friends signed it for you.}}'**
+  String birthdayCardSigners(String word, int count);
+
+  /// What a screen reader hears for the envelope's picture (V2BdayEnvelope). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'A sealed envelope from {group}, addressed to {name}'**
+  String birthdayEnvelopePicture(String group, String name);
+
+  /// What a screen reader hears for the envelope's picture when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'A sealed envelope from {group}'**
+  String birthdayEnvelopePictureNoName(String group);
+
+  /// The envelope's main button, which opens the card (V2BdayEnvelope, Motion 49). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it'**
+  String get birthdayEnvelopeOpen;
+
+  /// The envelope's second button: the window goes and the card waits on Home for the day (V2BdayEnvelope, Builds 13). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get birthdayEnvelopeLater;
+
+  /// The line under the card's greeting (V2BdayCardOpen: The Usuals signed a card for you.). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} signed a card for you.'**
+  String birthdayCardSigned(String group);
+
+  /// What a screen reader hears for the card's sheet of notes (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get birthdayCardMessages;
+
+  /// What a screen reader hears for the card's close button, the X at its top (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get birthdayCardClose;
+
+  /// Under the last note on the card (V2BdayCardThanks). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s everyone. The card stays on your profile.'**
+  String get birthdayCardEnd;
+
+  /// The button at the card's end: it closes the card and opens the group's crew chat with the thanks in the message box (V2BdayCardThanks, Builds 15). Only on a card that came today. Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Say thanks in crew chat'**
+  String get birthdayCardSayThanks;
+
+  /// What Say thanks puts in the crew chat's message box, for the birthday person to send or change (Builds 15, Decided 10). Birthday piece 1 (bday-1), Part D: the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, everyone! I loved the card.'**
+  String get birthdayCardThanksDraft;
+
+  /// The overline on Home's card on your birthday (V2BdayHomeDay: TODAY · YOUR BIRTHDAY). Shown in upper case. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Today · your birthday'**
+  String get birthdayYourDayOverline;
+
+  /// The title of Home's card on your birthday (V2BdayHomeDay: A card from The Usuals). {group} is the group's name as the card keeps it. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'A card from {group}'**
+  String birthdayCardFromGroup(String group);
+
+  /// How many notes are on a birthday card, beside the signers' faces on Home's card on your birthday (V2BdayHomeDay: 7 messages). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 message} other{{count} messages}}'**
+  String birthdayMessageCount(int count);
+
+  /// A screen reader's line for the signers' faces on Home's card on your birthday (V2BdayHomeDay). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 friend signed it} other{{count} friends signed it}}'**
+  String birthdaySignersLabel(int count);
+
+  /// The button on Home's card on your birthday, which opens the card (V2BdayHomeDay: Open your card). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your card'**
+  String get birthdayOpenYourCard;
+
+  /// The heading over your profile's birthday cards (V2BdayYouCards: BIRTHDAY CARDS). Shown in upper case. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday cards'**
+  String get youBirthdayCardsHeading;
+
+  /// The line under a group's name in your profile's Birthday cards: the birthday it was for, with its year, and how many notes it has (V2BdayYouCards: Dec 15, 2026 · 7 messages). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {count, plural, =1{1 message} other{{count} messages}}'**
+  String youBirthdayCardLine(DateTime day, int count);
+
+  /// Under your profile's Birthday cards (V2BdayYouCards). Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see your cards.'**
+  String get youBirthdayCardsOnlyYou;
+
+  /// The crew chat's line on someone's birthday, for everyone in the group, the birthday person too (V2BdayCrewChatDay: Priya’s birthday is today). The part that reads as birthdayPlanTitle is drawn bolder. Also the crew chat card's line while it is the last thing said. Birthday piece 1 (bday-1), Part E.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s birthday is today'**
+  String chatLineBirthdayToday(String name);
 }
 
 class _AppLocalizationsDelegate

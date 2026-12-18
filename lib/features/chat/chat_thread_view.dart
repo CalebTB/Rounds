@@ -8,6 +8,7 @@ import '../../core/clock/phone_time_zone.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../birthday/day/birthday_today_mark.dart';
 import '../chat_plan/made_card.dart';
 import '../chat_plan/made_line_text.dart';
 import '../chat_suggest/suggest_slot.dart';
@@ -394,6 +395,11 @@ class _ChatThreadViewState extends State<ChatThreadView> {
         day: words.chatDay(day, today: widget.today),
       ),
       ChatNewRow() => const ChatNewMark(),
+      // Someone's birthday (Birthday piece 1): its own sunny line.
+      ChatLineRow(
+        message: ChatMessage(line: ChatLineBirthdayToday(:final personName)),
+      ) =>
+        BirthdayTodayMark(name: personName),
       ChatLineRow(:final message) => ChatLineMark(
         words: words.chatLineText(
           message.line!,

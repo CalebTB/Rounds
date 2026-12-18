@@ -17,6 +17,7 @@ One picture can't do both jobs. SF may only be used on Apple machines, so CI can
 
 - `test/board_shots/`: the shot list. One file per sprint (`sprint_<nn>_<feature>_shots.dart`), one `BoardShot` per board: its light board, its dark one, and the steps that open the app on fakes in the state the board draws, with the boards' sample content (The Usuals, Sam, $30).
 - `test/board_shots/board_shots_test.dart`: the golden test. It renders each shot as iPhone, light and dark, at 390x844, and compares it with `test/goldens/`. It runs on Linux only, since a Mac draws a few pixels differently. It compares pixel for pixel, so even a one-letter change fails it. A new Flutter that redraws an edge fails it too: make the goldens again in that pull request and say so under "Look changes".
+- `test/board_shots/board_shots_display_font_test.dart`: the same for the few shots marked `displayFont` (the birthday greeting, `bday-1`), made with the app's display font loaded. Loaded in the main test it would also draw the wordmark on every other shot, whose goldens draw it as squares, so those shots are checked apart.
 - `integration_test/board_shots_test.dart` and `test_driver/board_shots.dart`: the same shot list in the iPhone simulator. `scripts/board_shots.sh` runs it on a Mac and saves the pictures to `build/board_shots/light/` and `build/board_shots/dark/`.
 - `docs/built-boards.json`: every board with goldens. `shipped` is the first store release with the screen (`v1.5.0`), or null. `canvas` is the feature canvas whose board is now its screenshot, or null.
 - `scripts/check_board_shots.py`, in `check_all.py`: every listed board has its goldens and a shot, every golden and shot is listed, and no board is a screenshot before it shipped.
@@ -25,7 +26,7 @@ One picture can't do both jobs. SF may only be used on Apple machines, so CI can
 
 1. Build it from its board, as `/screen` says.
 2. Add its shots to the sprint's file in `test/board_shots/` (a new file goes in `board_shots.dart`), and its entry to `docs/built-boards.json` with `shipped` null.
-3. Make its goldens: `flutter test --update-goldens test/board_shots/board_shots_test.dart`. Look at each picture before committing it.
+3. Make its goldens: `flutter test --update-goldens test/board_shots/board_shots_test.dart` (and `board_shots_display_font_test.dart` for a shot marked `displayFont`). Look at each picture before committing it.
 
 ## When a built screen changes
 
