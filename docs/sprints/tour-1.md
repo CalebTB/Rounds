@@ -63,7 +63,7 @@ No tables, server functions or push kinds, so `docs/names.json` doesn't change. 
 
 ## Known bugs and rough edges
 
-- **Not seen by a person yet.** Neither the join nor the close could reach a Mac, so nobody has walked the tour on a simulator (Decided 19). The goldens were compared with their boards by eye at the join and by the close's design check (below). The phone steps are the first walk.
+- **The simulator walk** (Decided 19) wasn't possible from the join or the close, which had no Mac. Caleb began walking the tour on an iPhone simulator on Dec 18, after PR 120 merged, in the join's thread. His first note: the offer comes a little late after "You're in" (it waits for the toast's whole time, about five seconds, A1). His notes are gathered into one follow-up fix on its own branch, which will touch the tour's showing rule.
 - **Crew tab, smallest phone, largest text** (from before the tour, found by Part D): when a friend owns the group, the Owner chip in a member row runs 22 points past its room (`lib/features/crew/crew_member_row.dart`). At the same size the crew chat card is about 496 points tall, more than the Crew tab has under its title, so stop 7's ring can't be whole on screen there; the tour still lands on it and scrolls it in.
 - **The after-setup wait is counted** (A1): a "You're in" toast touched to pause it, or swiped away early, isn't followed. **With PR 118 (Sprint 18 Part D, still open):** its web answers toast shows whenever the claim lands, in the same toast host, and replaces whatever toast is up. If someone with web answers waiting starts or joins a first group within seconds of signing in and the claim is slow, the claim's toast can be up when the offer rises on its timer. Rare (all three at once) and not wrong in a lasting way; the smallest fix is on PR 118's side, which lands second: hold its toast until Home has told the gate, or have the toast host say when one is showing and let Home wait for it (open questions).
 - **Focus** is moved by announcement, not by hand (B4); each phone's screen reader may start somewhere else. Phone step 12.
@@ -92,10 +92,10 @@ From the plan. "Passed" means the tests or checks named ran green on `dev` at `f
 16. Passed: `python3 scripts/selftest.py`, 158 of 158, with the tour's 17 cases. The plan template has its "Tour:" line and `/sprint` reads it.
 17. Passed: no existing golden changed but Settings' eight (the close's review checked the diff), the twelve tour boards are in `docs/built-boards.json` with their goldens, and on `dev` at `f08e183` GitHub CI is green on every job (the full test suite in eight parts, analyze, the Android build, migrations and access tests). On this branch: `flutter analyze` clean, `scripts/check_all.py` clean, the tour, core widgets and navigation tests (908) and the board shots (400) pass with Flutter 3.50.3.
 
-Simulator walk (Decided 19): not run; no Mac was reachable from the join or the close.
+Simulator walk (Decided 19): not run by the join or the close (no Mac). Caleb began it himself on Dec 18 after the merge; his notes go to a follow-up fix (above).
 
 ## Where the next piece picks up
 
-1. Caleb walks `tour-1-phone-steps.md` on a real iPhone and Android phone (and a simulator first, if he likes).
+1. The follow-up fix from Caleb's simulator walk (the offer's timing and anything else he notes), then `tour-1-phone-steps.md` on a real iPhone and Android phone.
 2. Release prep for 1.6.0 runs the pick again (`docs/tour-pick.md`) and decides whether "Take the tour, in Settings" takes an Also new line.
 3. `tour-2` (tips at the point of use, from the same list) has no boards or plan yet.

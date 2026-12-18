@@ -5,7 +5,6 @@ What to carry back to the claude.ai docs so they and the repo agree. Part of the
 From Tour piece 1:
 
 - **The committed plan** (`tour-1-plan.md`) names the Reply stop's anchor as "the first Coming up row still showing Reply"; it is the first plan on Home still waiting on you, Up next included (D1). The change lives in `docs/sprints/tour-1.md`.
-- **Notion:** the Onboarding tutorial deep dive is built (PR 120, Dec 18) and closed, waiting on phones; it moves to 9 Archive with its calls in 5 Decisions and the Onboarding tour row in 3 Features "as built" (Caleb's Dec 17 rule).
 
 From What's new piece 1:
 

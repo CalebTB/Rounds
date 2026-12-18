@@ -8,7 +8,7 @@ From Tour piece 1 (each is in `docs/sprints/tour-1.md` and its part notes):
 - **PR 118's web answers toast and the offer.** Once both are in, a slow claim that lands within seconds of a first group's setup can put its toast up just as the offer rises on its timer. Fix it in PR 118 (hold the claim's toast until Home has told the after-Home gate, or let the toast host say when a toast is up so Home waits), or accept the rare overlap?
 - **Largest text on a small phone.** The Crew tab's Owner chip overflows by 22 points when a friend owns the group (from before the tour), and the crew chat card is taller than the room under the Crew title, so stop 7's ring can't be whole there. The tab bar's labels at that size shrink and read close together under the tip. Fix the chip in a small `fix/` branch, and leave the rest?
 - **A What's new line about the tour** for people already on Rounds: "Take the tour, in Settings" could replace one of 1.6's Also new lines at release prep (plan's Decided 16). Yes or no?
-- **Nobody has walked it yet.** The simulator walk (Decided 19) wasn't possible from the join or the close; the phone steps are the first walk.
+- **The simulator walk** (Decided 19) wasn't possible from the join or the close. Caleb began it on Dec 18; his notes (the first: the offer comes a little late) go to one follow-up fix, which may change A1's counted wait.
 
 From What's new piece 1 (each is in `docs/sprints/whats-new-1.md` and its part notes):
 

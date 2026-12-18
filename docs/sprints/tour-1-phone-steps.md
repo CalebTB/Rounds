@@ -1,6 +1,6 @@
 ### Steps on real phones · Tour piece 1
 
-Tour piece 1 ("A first look around") offers someone who has just started or joined their first group a short tour, once, and adds Take the tour to Settings. The tests prove the memory, the rule, the gate's two doors, the offer, the tip and the nine stops, and the board goldens guard the look. Nobody has walked it on a simulator or a phone yet: the join and the close had no Mac. These steps are the first time a person sees it, so they also cover what a simulator would.
+Tour piece 1 ("A first look around") offers someone who has just started or joined their first group a short tour, once, and adds Take the tour to Settings. The tests prove the memory, the rule, the gate's two doors, the offer, the tip and the nine stops, and the board goldens guard the look. The join and the close had no Mac; Caleb began a simulator walk on Dec 18, and a follow-up fix gathers his notes (the first: the offer comes a little late after "You're in"). Run these on a build that has that fix, if it has merged; step 1.2's wait will read differently after it.
 
 Nothing in this piece is on the server, so any build of `dev` works, against staging or the local stack. The tour reads only the phone: a fresh install, or signing out (which forgets the tour for that person), makes someone new again.
 
