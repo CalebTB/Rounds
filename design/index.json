@@ -1202,19 +1202,19 @@
   {
    "title": "Start a chip-in",
    "file": "design/screens/light/V2BdayChipInNew.dc.html",
-   "sprint": 23,
+   "piece": "bday-3",
    "dark": "design/screens/dark/DarkV2BdayChipInNew.dc.html"
   },
   {
    "title": "Gift chip-in",
    "file": "design/screens/light/V2BdayChipIn.dc.html",
-   "sprint": 23,
+   "piece": "bday-3",
    "dark": "design/screens/dark/DarkV2BdayChipIn.dc.html"
   },
   {
    "title": "Chip in",
    "file": "design/screens/light/V2BdayChipInPay.dc.html",
-   "sprint": 23,
+   "piece": "bday-3",
    "dark": "design/screens/dark/DarkV2BdayChipInPay.dc.html"
   },
   {
@@ -1714,6 +1714,9 @@
    "file": "design/motion/MotionPaid.dc.html",
    "sprints": [
     10
+   ],
+   "pieces": [
+    "bday-3"
    ]
   },
   {
@@ -1921,8 +1924,8 @@
    "number": 33,
    "title": "The chip-in fills",
    "file": "design/motion/MotionChip.dc.html",
-   "sprints": [
-    23
+   "pieces": [
+    "bday-3"
    ]
   },
   {
@@ -2081,6 +2084,7 @@
   "chat-6": "Chat piece 6: suggestions",
   "whats-new-1": "What’s new piece 1: the preview after an update",
   "tour-1": "Tour piece 1: a first look around",
-  "bday-1": "Birthday piece 1: the card"
+  "bday-1": "Birthday piece 1: the card",
+  "bday-3": "Birthday piece 3: the gift chip-in"
  }
 }
