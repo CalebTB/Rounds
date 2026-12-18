@@ -10851,6 +10851,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {words}'**
   String birthdayNoteLabel(String name, String words);
+
+  /// Sign the group card: the title (V2BdayCard, V2BdayCardSigned: Sign Priya’s card). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign {name}’s card'**
+  String birthdaySignTitle(String name);
+
+  /// Sign the group card: the line under the title (V2BdayCard). {date} is the birthday, the month and day in the order of the phone’s region, never the year. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} opens it on the day, {date}, and not before.'**
+  String birthdaySignOpensOn(String name, DateTime date);
+
+  /// Sign the group card: the note field’s label (V2BdayCard). At most birthday_note_max_length characters, with no counter, as the chat box. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get birthdaySignField;
+
+  /// Sign the group card, before you sign: the heading over everyone’s notes so far (V2BdayCard: Signed so far · 4). Once you have signed it reads birthdaySignedSoFar (5 of 7). Shown in upper case. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed so far · {count}'**
+  String birthdaySignSoFar(int count);
+
+  /// Sign the group card, signed: the row that replaces the field (V2BdayCardSigned). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'You signed'**
+  String get birthdaySignYouSigned;
+
+  /// Sign the group card, signed: the line under You signed while the note can still change (V2BdayCardSigned). {date} is the birthday, month and day, never the year. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it until the card goes out on {date}.'**
+  String birthdaySignChangeUntil(DateTime date);
+
+  /// Sign the group card, signed, once the card has gone out and the note can no longer change: the line under You signed, with no Edit. No board draws it (Part C, decision C4). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your note went out with the card.'**
+  String get birthdaySignWentOut;
+
+  /// Sign the group card, signed: the small button that brings the field back with your note in it (V2BdayCardSigned). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get birthdaySignEdit;
+
+  /// Sign the group card, signed: what a screen reader says for Edit. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your message'**
+  String get birthdaySignEditLabel;
+
+  /// Sign the group card: the button once your note is in, with a check, greyed (Motion 34 · Signing the card). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get birthdaySignSigned;
+
+  /// Sign the group card: Sign the card while the note is on its way. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing'**
+  String get birthdaySignSigning;
+
+  /// Sign the group card: the name under your own note (V2BdayCardSigned). Your face keeps your initial. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get birthdaySignYou;
+
+  /// Sign the group card, signed: who hasn’t signed yet, in name order (V2BdayCardSigned: Still to sign: Alex and Tess. Rounds reminds them the day before.). {names} is birthdaySignNamesPair and birthdaySignNamesMore. {appName} is the app config’s name. From the day before on it reads birthdaySignStillToSignNow. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to sign: {names}. {appName} reminds them the day before.'**
+  String birthdaySignStillToSign(String names, String appName);
+
+  /// Sign the group card, from the day before on, when the reminder has gone or is going: who hasn’t signed yet, in name order. No board draws it (Part C, decision C5). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to sign: {names}.'**
+  String birthdaySignStillToSignNow(String names);
+
+  /// Sign the group card: the last two names in Still to sign (Alex and Tess). {first} may itself be a list from birthdaySignNamesMore. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String birthdaySignNamesPair(String first, String second);
+
+  /// Sign the group card: one more name in a longer Still to sign, before the last two are joined by birthdaySignNamesPair (Alex, Dana and Tess). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}, {next}'**
+  String birthdaySignNamesMore(String names, String next);
+
+  /// Sign the group card: the problem toast when signing or saving an edit fails, with Retry. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message didn’t go through. Check your connection and try again.'**
+  String get birthdaySignFailed;
+
+  /// Sign the group card: the toast when an edit reaches the server after the card went out (Builds 3). Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'The card has gone out, so your message can’t change now.'**
+  String get birthdaySignTooLate;
+
+  /// Sign the group card: what a screen reader says while it loads. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the card'**
+  String get birthdaySignLoading;
+
+  /// Sign the group card: the error state’s title when it can’t load. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the card'**
+  String get birthdaySignLoadFailedTitle;
+
+  /// Sign the group card: the title when the plan can’t be read: closed, or you are no longer in the group. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan isn’t open'**
+  String get birthdaySignNotFoundTitle;
+
+  /// Sign the group card: the line under This plan isn’t open. Birthday piece 1 (bday-1), Part C: signing.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have closed, or you’re no longer in the group.'**
+  String get birthdaySignNotFoundMessage;
 }
 
 class _AppLocalizationsDelegate

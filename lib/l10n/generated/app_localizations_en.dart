@@ -7577,4 +7577,95 @@ class AppLocalizationsEn extends AppLocalizations {
   String birthdayNoteLabel(String name, String words) {
     return '$name: $words';
   }
+
+  @override
+  String birthdaySignTitle(String name) {
+    return 'Sign $name’s card';
+  }
+
+  @override
+  String birthdaySignOpensOn(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$name opens it on the day, $dateString, and not before.';
+  }
+
+  @override
+  String get birthdaySignField => 'Your message';
+
+  @override
+  String birthdaySignSoFar(int count) {
+    return 'Signed so far · $count';
+  }
+
+  @override
+  String get birthdaySignYouSigned => 'You signed';
+
+  @override
+  String birthdaySignChangeUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'You can change it until the card goes out on $dateString.';
+  }
+
+  @override
+  String get birthdaySignWentOut => 'Your note went out with the card.';
+
+  @override
+  String get birthdaySignEdit => 'Edit';
+
+  @override
+  String get birthdaySignEditLabel => 'Edit your message';
+
+  @override
+  String get birthdaySignSigned => 'Signed';
+
+  @override
+  String get birthdaySignSigning => 'Signing';
+
+  @override
+  String get birthdaySignYou => 'You';
+
+  @override
+  String birthdaySignStillToSign(String names, String appName) {
+    return 'Still to sign: $names. $appName reminds them the day before.';
+  }
+
+  @override
+  String birthdaySignStillToSignNow(String names) {
+    return 'Still to sign: $names.';
+  }
+
+  @override
+  String birthdaySignNamesPair(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String birthdaySignNamesMore(String names, String next) {
+    return '$names, $next';
+  }
+
+  @override
+  String get birthdaySignFailed =>
+      'Your message didn’t go through. Check your connection and try again.';
+
+  @override
+  String get birthdaySignTooLate =>
+      'The card has gone out, so your message can’t change now.';
+
+  @override
+  String get birthdaySignLoading => 'Loading the card';
+
+  @override
+  String get birthdaySignLoadFailedTitle => 'Couldn’t load the card';
+
+  @override
+  String get birthdaySignNotFoundTitle => 'This plan isn’t open';
+
+  @override
+  String get birthdaySignNotFoundMessage =>
+      'It may have closed, or you’re no longer in the group.';
 }
