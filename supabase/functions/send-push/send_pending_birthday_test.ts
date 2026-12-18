@@ -43,7 +43,7 @@ Deno.test("Done when 10: the heads-up and the last call read as the board's, and
   const sender = new FakeSender();
   await sendPending(store, sender);
   assertEquals(words(sender), [
-    ["Priya’s birthday is in 2 weeks", "There’s a card to sign. Priya can’t see any of it."],
+    ["Priya’s birthday is in 2 weeks", "There’s a card to sign and a wishlist to look at. Priya can’t see any of it."],
     ["Priya’s card goes out tomorrow", "5 of 7 have signed. Add yours before it goes."],
   ]);
   assertEquals(sender.sent[0].data, {
@@ -99,7 +99,7 @@ Deno.test("Done when 7: a phone below the gate gets the card's push asking for a
     ["token-ana-new", "birthday_card", "The Usuals signed a card for you. Open it."],
     ["token-ana-old", "birthday_card", "The Usuals signed a card for you. Update Rounds to open it."],
     ["token-ana-none", "birthday_card", "The Usuals signed a card for you. Update Rounds to open it."],
-    ["token-ana-new", "birthday_heads_up", "There’s a card to sign. Priya can’t see any of it."],
+    ["token-ana-new", "birthday_heads_up", "There’s a card to sign and a wishlist to look at. Priya can’t see any of it."],
     ["token-ana-new", "birthday_today", "Say happy birthday in crew chat."],
   ]);
   assertEquals(sender.sent[1].title, "Happy birthday, Ana");
