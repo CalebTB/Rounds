@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/birthday/card/card_confetti.dart';
+import 'package:rounds/features/birthday/chip_in/chip_in_motion.dart';
+import 'package:rounds/features/birthday/chip_in/chip_in_pop.dart';
 import 'package:rounds/features/birthday/chip_in/chip_in_providers.dart';
 import 'package:rounds/features/birthday/chip_in/chip_in_row.dart';
 import 'package:rounds/features/birthday/chip_in/data/chip_in_models.dart';
@@ -109,6 +111,35 @@ void main() {
     expect(find.byType(CardConfetti), findsNothing);
   });
 
+  testWidgets('the bar grows to full like a progress bar, not at once', (
+    tester,
+  ) async {
+    await pumpChipIn(tester, ChipInWorld.priya(), at: chipInPath);
+    double bar() => tester
+        .widget<FractionallySizedBox>(
+          find.descendant(
+            of: find.byType(ChipInPop),
+            matching: find.byType(FractionallySizedBox),
+          ),
+        )
+        .widthFactor!;
+    const before = 140 / 220;
+    expect(bar(), closeTo(before, 0.001));
+    await fillIt(tester);
+    // The new total is in, but the bar waits for the sheet to go…
+    await tester.pump();
+    await tester.pump(chipInFillsAfter ~/ 2);
+    expect(bar(), closeTo(before, 0.001));
+    // …then grows through the middle…
+    await tester.pump(chipInFillsAfter ~/ 2 + chipInBarGrows ~/ 2);
+    expect(bar(), greaterThan(before + 0.01));
+    expect(bar(), lessThan(0.95));
+    // …and ends full.
+    await tester.pump(chipInBarGrows);
+    expect(bar(), closeTo(1, 0.001));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('a chip-in that opens already full doesn\'t pop', (tester) async {
     await pumpChipIn(tester, fullWorld(), at: chipInPath);
     expect(find.byType(CardConfetti), findsNothing);
@@ -124,6 +155,28 @@ void main() {
     await tester.pumpAndSettle();
     await tapText(tester, 'Mark as paid');
     await tester.tap(find.text('Done'));
+    // It still grows to the new total rather than jumping (Caleb, Dec 18):
+    // frame by frame it passes through the totals in between.
+    final between = <double>{};
+    for (
+      var at = Duration.zero;
+      at < chipInFillsAfter * 2 + chipInBarGrows;
+      at += AppDurations.durationPress
+    ) {
+      await tester.pump(AppDurations.durationPress);
+      final shown = tester
+          .widget<FractionallySizedBox>(
+            find.descendant(
+              of: find.byType(ChipInPop),
+              matching: find.byType(FractionallySizedBox),
+            ),
+          )
+          .widthFactor!;
+      if (shown > 140 / 220 + 0.001 && shown < 170 / 220 - 0.001) {
+        between.add(shown);
+      }
+    }
+    expect(between.length, greaterThan(3));
     expect(await confettiShown(tester), 0);
     expect(find.text('\$170 of \$220 · \$50 to go'), findsOneWidget);
   });

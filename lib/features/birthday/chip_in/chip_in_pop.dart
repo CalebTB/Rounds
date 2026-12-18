@@ -12,8 +12,8 @@ import 'chip_in_motion.dart';
 /// chip-in reaches its target (Caleb, Dec 18: the bar fills to the end,
 /// then "a little celebration pop").
 ///
-/// Once the bar has grown to full (Motion 33: [chipInFillsAfter], then
-/// `durationBase`), over `durationSlow` the bar swells to
+/// Once the bar has grown to full ([chipInFillsAfter], then
+/// [chipInBarGrows]), over `durationSlow` the bar swells to
 /// [BirthdayPlanAmounts.chipInPopSwell] on `easePop` and settles back on
 /// `easeSettle`, the phone gives a tap, and the card's confetti bursts up
 /// out of the bar on `easeSettle`, behind the words, and fades. The words
@@ -42,7 +42,7 @@ class ChipInPop extends StatefulWidget {
 class _ChipInPopState extends State<ChipInPop>
     with SingleTickerProviderStateMixin {
   /// When the pop starts: once the bar has grown to full.
-  static final Duration _after = chipInFillsAfter + AppDurations.durationBase;
+  static final Duration _after = chipInFillsAfter + chipInBarGrows;
 
   late final AnimationController _pop = AnimationController(
     vsync: this,
