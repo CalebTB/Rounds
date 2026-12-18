@@ -11601,6 +11601,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}’s birthday is today'**
   String chatLineBirthdayToday(String name);
+
+  /// The birthday plan's Gift chip-in row: its heading (V2BdayPlan, V2BdayPlanAfter). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift chip-in'**
+  String get chipInRowTitle;
+
+  /// The Gift chip-in row's line while nobody has started one; a tap opens Start a chip-in (Builds 1). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a chip-in'**
+  String get chipInRowStart;
+
+  /// The Gift chip-in row's line (V2BdayPlan: Stand mixer · $140 of $220 · Jordan’s organising). Over the target it reads $240 of $220 (Decided 5). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{gift} · {paid} of {target} · {name}’s organising'**
+  String chipInRowLine(String gift, String paid, String target, String name);
+
+  /// The Gift chip-in row's line when you started the chip-in. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{gift} · {paid} of {target} · You’re organising'**
+  String chipInRowLineYours(String gift, String paid, String target);
+
+  /// The Gift chip-in row's line when the chip-in couldn't be read; a tap reads it again. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the chip-in. Tap to try again.'**
+  String get chipInRowFailed;
+
+  /// What a screen reader says for the Gift chip-in row: its heading and its line. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift chip-in. {line}'**
+  String chipInRowLabel(String line);
+
+  /// Start a chip-in: the title in the middle of the top bar (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a chip-in'**
+  String get chipInStartTitle;
+
+  /// The organiser's form for changing the gift, link and target: its title (Decided 6). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the chip-in'**
+  String get chipInChangeTitle;
+
+  /// Start a chip-in: the gift's field label (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'The gift'**
+  String get chipInGiftLabel;
+
+  /// Start a chip-in: the link's field label (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Link, if there is one'**
+  String get chipInLinkLabel;
+
+  /// Start a chip-in: the target amount's field label (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get chipInTargetLabel;
+
+  /// Start a chip-in: the footnote under the fields (V2BdayChipInNew). {appName} is the app config's name; {name} is the birthday person. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re the organiser. Friends pay you with your pay links, and you buy the gift. {appName} never moves the money. {name} can’t see this.'**
+  String chipInStartNote(String appName, String name);
+
+  /// Start a chip-in: the button pinned at the bottom (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the chip-in'**
+  String get chipInStartButton;
+
+  /// Start the chip-in while it is on its way. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the chip-in'**
+  String get chipInStarting;
+
+  /// Change the chip-in: the button pinned at the bottom. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get chipInSave;
+
+  /// Save on Change the chip-in while it is on its way. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get chipInSaving;
+
+  /// Change the chip-in: the button that removes it, while nobody else has marked paid (Decided 6). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the chip-in'**
+  String get chipInCancelChipIn;
+
+  /// Cancel the chip-in while it is on its way. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling the chip-in'**
+  String get chipInCancelling;
+
+  /// Change the chip-in: the line in place of Cancel the chip-in once anyone else has marked paid (Decided 6). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends have chipped in, so it can’t be cancelled now.'**
+  String get chipInCantCancel;
+
+  /// The sheet that asks before cancelling: its title. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the chip-in?'**
+  String get chipInCancelAskTitle;
+
+  /// The sheet that asks before cancelling: its line. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan goes back to Start a chip-in.'**
+  String get chipInCancelAskMessage;
+
+  /// The sheet that asks before cancelling: the button that keeps the chip-in. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get chipInCancelKeep;
+
+  /// The toast on the plan once the chip-in is cancelled. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Chip-in cancelled'**
+  String get chipInCancelled;
+
+  /// The chip-in's top bar: the organiser's pencil, for a screen reader (Decided 6). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the chip-in'**
+  String get chipInChange;
+
+  /// The chip-in: who started it, under the gift (V2BdayChipIn: Jordan’s organising). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s organising'**
+  String chipInOrganising(String name);
+
+  /// The chip-in: under the gift, when you started it. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re organising'**
+  String get chipInYouOrganise;
+
+  /// The chip-in: who is organising, then the gift's site (V2BdayChipIn: Jordan’s organising · example.com). A tap opens the link. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} · {site}'**
+  String chipInOrganisingWithLink(String who, String site);
+
+  /// What a screen reader says for the organiser's line when the gift has a link. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {site}'**
+  String chipInOpenLink(String site);
+
+  /// The chip-in: under the amount in so far (V2BdayChipIn: of $220 · $80 to go). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target} · {left} to go'**
+  String chipInOf(String target, String left);
+
+  /// The chip-in: under the amount in so far once the target is reached or passed (Decided 5). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target}'**
+  String chipInOfReached(String target);
+
+  /// What a screen reader says for the amount in so far and the bar. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {target} in'**
+  String chipInProgressLabel(String paid, String target);
+
+  /// The chip-in: the heading over who has marked paid (V2BdayChipIn: Who’s in · 5). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s in · {count}'**
+  String chipInWhoIn(int count);
+
+  /// The chip-in: in place of the tiles while nobody has marked paid. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has chipped in yet.'**
+  String get chipInNobodyYet;
+
+  /// The chip-in: your own tile's name (Motion 33: You). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chipInYou;
+
+  /// What a screen reader says for one tile under Who’s in. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {amount}'**
+  String chipInShareLabel(String name, String amount);
+
+  /// The chip-in: the footnote under Who’s in (V2BdayChipIn). {appName} is the app config's name. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can’t see this. {appName} never moves the money.'**
+  String chipInPrivate(String name, String appName);
+
+  /// The chip-in, to the organiser with no pay links: a tap opens Edit profile, where they are (Decided 4). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your pay links so friends can pay you.'**
+  String get chipInAddPayLinks;
+
+  /// The chip-in: the button pinned at the bottom (V2BdayChipIn). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Chip in'**
+  String get chipInButton;
+
+  /// The chip-in: the button pinned at the bottom once you have marked paid. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your part'**
+  String get chipInChangeYours;
+
+  /// Chip in: the sheet's title (V2BdayChipInPay: Chip in for the stand mixer). {gift} starts small unless it is a name such as iPad. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Chip in for the {gift}'**
+  String chipInPayTitle(String gift);
+
+  /// Chip in: the sheet's line (V2BdayChipInPay). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {name}, then mark it paid.'**
+  String chipInPaySubtitle(String name);
+
+  /// Chip in: the sheet's line for the organiser, who has no pay links to use (Builds 5). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re the organiser, so there’s nobody to pay. Mark your part paid.'**
+  String get chipInPaySubtitleOrganiser;
+
+  /// Chip in: the sheet's line once you have marked paid. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in for {amount}. Change it or take it back.'**
+  String chipInPaySubtitleIn(String amount);
+
+  /// Chip in: the amount field's label (V2BdayChipInPay). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Your amount'**
+  String get chipInYourAmount;
+
+  /// Chip in: in place of the ways to pay when the organiser has none (Decided 4). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} hasn’t added a way to be paid yet.'**
+  String chipInNoPayLinks(String name);
+
+  /// The note Venmo opens with. Venmo notes can be public, so it names neither the gift nor the birthday person. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift chip-in'**
+  String get chipInVenmoNote;
+
+  /// Chip in: the line under the circles once you mark paid (Motion 6). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in for {amount}.'**
+  String chipInPaidLine(String amount);
+
+  /// Chip in: the ghost button that takes your part back, once you have marked paid. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back your {amount}'**
+  String chipInTakeBack(String amount);
+
+  /// Take back while it is on its way. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking it back'**
+  String get chipInTakingBack;
+
+  /// What a screen reader says while the chip-in loads. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the chip-in'**
+  String get chipInLoading;
+
+  /// The chip-in's error state: its heading. Try again is under it. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the chip-in'**
+  String get chipInLoadFailedTitle;
+
+  /// The chip-in's way-back state, when it was cancelled or the plan has closed. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This chip-in isn’t open'**
+  String get chipInGoneTitle;
+
+  /// The line under This chip-in isn’t open. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been cancelled, or the plan has closed.'**
+  String get chipInGoneMessage;
+
+  /// The toast when a second chip-in is refused; the first opens (Done when 1). Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone has just started one. Here it is.'**
+  String get chipInProblemStarted;
+
+  /// The toast when someone who isn't the organiser tries to change or cancel the chip-in. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the organiser can change this.'**
+  String get chipInProblemNotOrganiser;
+
+  /// The toast when cancelling is refused because someone else marked paid. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends have chipped in, so it can’t be cancelled now.'**
+  String get chipInProblemOthersPaid;
+
+  /// The toast when the server refuses a gift, link or amount. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t go through. Check the gift and amounts and try again.'**
+  String get chipInProblemRefused;
+
+  /// The toast when the chip-in or plan has gone. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'This chip-in isn’t open any more.'**
+  String get chipInProblemNotFound;
+
+  /// The toast when the server can't be reached. {appName} is the app config's name. Birthday piece 3 (bday-3), Part B.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t reach {appName}. Check your connection and try again.'**
+  String chipInProblemUnreachable(String appName);
 }
 
 class _AppLocalizationsDelegate

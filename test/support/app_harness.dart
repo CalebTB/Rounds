@@ -27,6 +27,7 @@ import 'package:rounds/core/pushes/push_providers.dart';
 import 'package:rounds/core/share/share_providers.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/birthday/birthday_providers.dart';
+import 'package:rounds/features/birthday/chip_in/data/chip_in_repository_provider.dart';
 import 'package:rounds/features/birthday/wishlist/data/wishlist_repository_provider.dart';
 import 'package:rounds/features/money/money_providers.dart';
 import 'package:rounds/features/split/split_providers.dart';
@@ -61,6 +62,7 @@ import 'package:rounds/l10n/generated/app_localizations.dart';
 
 import 'fake_auth.dart';
 import 'fake_birthday_repository.dart';
+import 'fake_chip_in_repository.dart';
 import 'fake_wishlist_repository.dart';
 import 'fake_chat_outbox.dart';
 import 'fake_chat_repository.dart';
@@ -259,6 +261,7 @@ Future<void> pumpApp(
   FakeSplitRepository? splits,
   FakeBirthdayRepository? birthdays,
   FakeWishlistRepository? wishlists,
+  FakeChipInRepository? chipIns,
   FakeWaitingRepository? waiting,
   FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
@@ -331,6 +334,7 @@ Future<void> pumpApp(
       splits: splits,
       birthdays: birthdays,
       wishlists: wishlists,
+      chipIns: chipIns,
       waiting: waiting,
       autoNudges: autoNudges,
       calendarFeed: calendarFeed,
@@ -421,6 +425,7 @@ Widget appOnFakes({
   FakeSplitRepository? splits,
   FakeBirthdayRepository? birthdays,
   FakeWishlistRepository? wishlists,
+  FakeChipInRepository? chipIns,
   FakeWaitingRepository? waiting,
   FakeAutoNudgesRepository? autoNudges,
   FakeCalendarFeedRepository? calendarFeed,
@@ -596,6 +601,10 @@ Widget appOnFakes({
       ),
       wishlistRepositoryProvider.overrideWithValue(
         wishlists ?? FakeWishlistRepository(caller: () => auth.current?.id),
+      ),
+      chipInRepositoryProvider.overrideWithValue(
+        chipIns ??
+            FakeChipInRepository(caller: () => auth.current?.id, now: now.now),
       ),
       waitingRepositoryProvider.overrideWithValue(
         waiting ?? FakeWaitingRepository(now: now.now),

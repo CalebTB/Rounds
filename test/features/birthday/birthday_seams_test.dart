@@ -238,8 +238,8 @@ void main() {
     });
 
     test('the plan page has the Group card row, then bday-2’s Wishlist '
-        'row', () {
-      expect(birthdayPlanRows, hasLength(2));
+        'row, then bday-3’s Gift chip-in row', () {
+      expect(birthdayPlanRows, hasLength(3));
     });
 
     testWidgets('the Group card row draws, and the opener shows nothing for a '
