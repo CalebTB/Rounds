@@ -22,6 +22,8 @@ For a screen, compare the code with its sources, in this order:
 4. The motion boards the index lists for it: right curve and duration tokens, no text changing size, a crossfade under Reduce Motion.
 5. States: empty, loading, error, offline, long content, 320 and 430 wide, largest text size.
 
+For any change, also ask the tour question (tour-1). The onboarding tour points at real controls, listed in `lib/features/tour/tour_stops.dart` and each wrapped once in a `TourAnchor`. Did the change move, rename or remove a wrapped control, a tab in `lib/core/navigation/app_tabs.dart`, or the words a stop uses, without moving its stop, wrapper or strings with it? That is a must-fix, and `python3 scripts/check_tour.py` usually says so. Did it add a control that would beat a stop in `docs/tour-pick.md` by the pick's rules? That is a should-fix: name it for the next release prep's pick, and don't add a stop the plan's "Tour:" line doesn't list.
+
 For any change, also check the build rules in `CLAUDE.md`: no values outside the theme, no fixed sizes, short single-job files, the phone's own pickers, words from the strings file, sign-in only through the auth interface, no widget calling Supabase, no unused code left behind.
 
 Run `python3 scripts/check_all.py` and `flutter analyze` and include what they say.

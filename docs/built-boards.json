@@ -1232,6 +1232,78 @@
       "dark": "DarkV2SettingsWhatsNew",
       "sprint": "whats-new-1",
       "shipped": null
+    },
+    {
+      "board": "V2TourOffer",
+      "dark": "DarkV2TourOffer",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopGroups",
+      "dark": "DarkV2TourStopGroups",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopBell",
+      "dark": "DarkV2TourStopBell",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStop",
+      "dark": "DarkV2TourStop",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopLow",
+      "dark": "DarkV2TourStopLow",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopEvents",
+      "dark": "DarkV2TourStopEvents",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopTab",
+      "dark": "DarkV2TourStopTab",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopCrewChat",
+      "dark": "DarkV2TourStopCrewChat",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopCircles",
+      "dark": "DarkV2TourStopCircles",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourStopLast",
+      "dark": "DarkV2TourStopLast",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2TourLarge",
+      "dark": "DarkV2TourLarge",
+      "sprint": "tour-1",
+      "shipped": null
+    },
+    {
+      "board": "V2SettingsTour",
+      "dark": "DarkV2SettingsTour",
+      "sprint": "tour-1",
+      "shipped": null
     }
   ]
 }

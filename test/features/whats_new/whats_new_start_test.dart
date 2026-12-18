@@ -82,6 +82,7 @@ void main() {
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(opener.openings, hasLength(1));
     expect(opener.openings.single.fromSettings, isFalse);
+    expect(opener.openings.single.rise, isFalse, reason: 'a cold start');
     expect(opener.openings.single.release.version, '1.6.0');
     expect(store.version, '1.6.0');
   });

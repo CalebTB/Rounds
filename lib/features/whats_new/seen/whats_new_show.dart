@@ -35,11 +35,18 @@ class WhatsNewShow implements AfterHomeShow {
   @override
   Future<bool> isDue() async => _on && _seen.due && _release != null;
 
+  /// At a cold start the deck is already there as the launch lifts; after
+  /// setup it would rise, though What's new is never due there in practice
+  /// (tour-1, Part G).
   @override
-  Future<void> show(BuildContext context) async {
+  Future<void> show(BuildContext context, AfterHomeDoor door) async {
     final release = _release;
     if (release == null) return;
     _seen.mark(release.version);
-    await _opener.open(context, release);
+    await _opener.open(
+      context,
+      release,
+      rise: door == AfterHomeDoor.afterSetup,
+    );
   }
 }

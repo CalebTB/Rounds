@@ -17,7 +17,11 @@ WhatsNewRelease sampleRelease({String version = '1.6.0'}) => WhatsNewRelease(
 );
 
 /// One opening of the deck.
-typedef WhatsNewOpening = ({WhatsNewRelease release, bool fromSettings});
+typedef WhatsNewOpening = ({
+  WhatsNewRelease release,
+  bool fromSettings,
+  bool rise,
+});
 
 /// Opens nothing: records each opening, standing in for Part B's deck.
 class FakeWhatsNewOpener extends WhatsNewOpener {
@@ -30,5 +34,7 @@ class FakeWhatsNewOpener extends WhatsNewOpener {
     BuildContext context,
     WhatsNewRelease release, {
     bool fromSettings = false,
-  }) async => openings.add((release: release, fromSettings: fromSettings));
+    bool rise = false,
+  }) async =>
+      openings.add((release: release, fromSettings: fromSettings, rise: rise));
 }

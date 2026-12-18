@@ -10551,6 +10551,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Usuals'**
   String get whatsNewPictureGroup;
+
+  /// The tour’s offer: the coral overline over its title (V2TourOffer, “NEW TO ROUNDS”). Shown in upper case. {appName} is the app config’s name. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'New to {appName}'**
+  String tourOfferOverline(String appName);
+
+  /// The tour’s offer: the title on the blur over the window, and the name a screen reader hears for its dialog (V2TourOffer). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tour'**
+  String get tourOfferTitle;
+
+  /// The tour’s offer: the heading inside the window, under its drawing of a tip (V2TourOffer). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'A quick look around'**
+  String get tourOfferHeading;
+
+  /// The tour’s offer: the line under the heading (V2TourOffer). {group} is the selected group’s name. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'A few short stops show where things are in {group}. Skip any time, or take it later from Settings.'**
+  String tourOfferLine(String group);
+
+  /// The tour’s offer: the primary button, which starts the tour (V2TourOffer). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get tourOfferShowMe;
+
+  /// The tour’s offer: the plain second button under Show me, and what a screen reader hears for the X beside the title (V2TourOffer). Both end the offer for good. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get tourOfferNotNow;
+
+  /// The tour: the plain button on every tip but the last, which ends the tour (V2TourStop). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tourSkip;
+
+  /// The tour: the primary button on every tip but the last (V2TourStop). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// The tour: the primary button on the last tip, which has no Skip (V2TourStopLast). Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tourDone;
+
+  /// The tour: what a screen reader hears for a tip and for its dots (V2TourStop, “Tip 3 of 9”). {count} counts only the stops that will show. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Tip {n} of {count}'**
+  String tourTipOf(int n, int count);
+
+  /// Settings: the row right under What’s new, which closes Settings and plays the tour from its first stop (V2SettingsTour). Hidden inside a one-off. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'Take the tour'**
+  String get settingsTour;
+
+  /// Settings: the line under Take the tour (V2SettingsTour, “A quick look around Rounds.”). {appName} is the app config’s name. Tour piece 1, Part G (the frame’s words, shared by Parts A to C).
+  ///
+  /// In en, this message translates to:
+  /// **'A quick look around {appName}.'**
+  String settingsTourDetail(String appName);
+
+  /// The tour’s offer: what a screen reader hears for the small drawing of a tip inside the window (V2TourOffer). Tour piece 1, Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'Home’s top bar with New ringed in coral and a tip under it'**
+  String get tourOfferPictureLabel;
+
+  /// The tour: the title of stop 1, the group selector on the top bar (V2TourStopGroups). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Switch group'**
+  String get tourStopGroupsTitle;
+
+  /// The tour: the line of stop 1, the group selector on the top bar (V2TourStopGroups). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Move between your groups and one-offs, or start or join another group.'**
+  String get tourStopGroupsLine;
+
+  /// The tour: the title of stop 2, the bell on the top bar (V2TourStopBell). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get tourStopBellTitle;
+
+  /// The tour: the line of stop 2, the bell on the top bar (V2TourStopBell). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'New invites, replies and reminders from all your groups land here.'**
+  String get tourStopBellLine;
+
+  /// The tour: the title of stop 3, the top bar’s New event (V2TourStop). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'New event'**
+  String get tourStopNewEventTitle;
+
+  /// The tour: the line of stop 3, the top bar’s New event (V2TourStop). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Plan something for the whole group, or just a few of you, from here.'**
+  String get tourStopNewEventLine;
+
+  /// The tour: the title of stop 4, the choices on the first plan on Home still waiting on your answer (V2TourStopLow). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get tourStopReplyTitle;
+
+  /// The tour: the line of stop 4, the choices on the first plan on Home still waiting on your answer (V2TourStopLow). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Say Going, Maybe or Can’t right here, without opening the plan.'**
+  String get tourStopReplyLine;
+
+  /// The tour: the title of stop 5, the tab bar’s Events (V2TourStopEvents). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get tourStopEventsTitle;
+
+  /// The tour: the line of stop 5, the tab bar’s Events (V2TourStopEvents). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Every plan in the group, and the ones that already happened.'**
+  String get tourStopEventsLine;
+
+  /// The tour: the title of stop 6, the tab bar’s Crew (V2TourStopTab). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Crew'**
+  String get tourStopCrewTitle;
+
+  /// The tour: the line of stop 6, the tab bar’s Crew (V2TourStopTab). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in the group, their birthdays, and the crew chat.'**
+  String get tourStopCrewLine;
+
+  /// The tour: the title of stop 7, the crew chat card on the Crew tab (V2TourStopCrewChat). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Crew chat'**
+  String get tourStopCrewChatTitle;
+
+  /// The tour: the line of stop 7, the crew chat card on the Crew tab (V2TourStopCrewChat). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Talk with the whole group, not just about one plan.'**
+  String get tourStopCrewChatLine;
+
+  /// The tour: the title of stop 8, the Circles section on the Crew tab (V2TourStopCircles). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Circles'**
+  String get tourStopCirclesTitle;
+
+  /// The tour: the line of stop 8, the Circles section on the Crew tab (V2TourStopCircles). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller groups inside the crew. Only the people in a circle see it and its plans.'**
+  String get tourStopCirclesLine;
+
+  /// The tour: the title of stop 9, the tab bar’s Money, the last stop (V2TourStopLast). At most 30 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get tourStopMoneyTitle;
+
+  /// The tour: the line of stop 9, the tab bar’s Money, the last stop (V2TourStopLast). At most 90 characters (TourLimits). Tour piece 1, Part D (the pick, docs/tour-pick.md).
+  ///
+  /// In en, this message translates to:
+  /// **'See who owes who across every plan, and settle up.'**
+  String get tourStopMoneyLine;
 }
 
 class _AppLocalizationsDelegate

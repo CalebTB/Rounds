@@ -159,7 +159,11 @@ enum AppIcons {
 
   /// An at sign: Also new's "Mention a friend with @" (V2WhatsNewAlso;
   /// What's new piece 1, Part C).
-  at('at');
+  at('at'),
+
+  /// A compass: the tour's offer overline and its Settings row
+  /// (V2TourOffer, V2SettingsTour; Tour piece 1).
+  compass('compass');
 
   const AppIcons(this._file, {this.hasGround = false});
 

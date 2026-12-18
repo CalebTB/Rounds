@@ -1,0 +1,61 @@
+<!-- @dsCard group="Overlays" height=420 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip — preview</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+.r-press{transition:transform 350ms var(--ease-pop)}
+.r-press:active{transform:scale(.95);transition:transform var(--duration-press) ease-out}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.r-stage{position:relative;overflow:hidden;min-height:420px}
+.r-app{position:absolute;inset:0;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4)}
+.r-bar{display:flex;align-items:center;gap:var(--space-2);min-height:var(--top-bar)}
+.r-bar .pill{flex:1;max-width:160px;height:var(--tap-min);border-radius:var(--radius-pill);background:var(--fill)}
+.r-bar .sp{flex:1}
+.r-bar .ib{width:var(--icon-button);height:var(--icon-button);border-radius:var(--radius-pill);background:var(--fill);display:inline-flex;align-items:center;justify-content:center;color:var(--text)}
+.r-app .blk{border-radius:var(--radius-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline);min-height:96px}
+/* The clear spot: 4 points (space-1) round the control, the coral ring, the dim beyond it. */
+.r-spot{position:absolute;top:calc(var(--space-4) - var(--space-1));right:calc(var(--space-4) - var(--space-1));width:calc(var(--icon-button) + var(--space-2));height:calc(var(--icon-button) + var(--space-2));border-radius:var(--radius-pill);box-shadow:0 0 0 2px var(--coral),0 0 0 6px var(--coral-tint),0 0 0 2000px var(--scrim);pointer-events:none}
+.r-tip{position:absolute;left:var(--space-4);right:var(--space-4);top:calc(var(--space-4) + var(--icon-button) + var(--space-5));background:var(--raised);border-radius:var(--radius-lg);box-shadow:var(--shadow-float),inset 0 0 0 1px var(--outline);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}
+.r-tip .ptr{position:absolute;top:-7px;right:calc(var(--icon-button) / 2 - var(--space-2));width:var(--space-4);height:var(--space-4);background:var(--raised);transform:rotate(45deg);border-radius:3px}
+.r-words{display:flex;flex-direction:column;gap:var(--space-1)}
+.r-words .line{color:var(--text-muted)}
+.r-foot{display:flex;align-items:center;gap:var(--space-2)}
+.r-dots{display:flex;gap:6px;align-items:center}
+.r-dots span{width:6px;height:6px;border-radius:var(--radius-pill);background:var(--text-subtle)}
+.r-dots span.on{width:var(--space-6);background:var(--plum)}
+.r-skip{min-height:var(--button-md);padding:0 var(--space-3);color:var(--text-muted)}
+.r-next{min-height:var(--button-md);padding:0 var(--space-5);border-radius:var(--radius-pill);background:var(--plum);color:var(--on-plum)}
+</style>
+</head>
+<body>
+<div class="r-stage">
+  <div class="r-app" aria-hidden="true">
+    <div class="r-bar"><span class="pill"></span><span class="sp"></span><span class="ib"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V19 M5 12 H19"/></svg></span></div>
+    <span class="blk"></span><span class="blk"></span>
+  </div>
+  <div class="r-spot" aria-hidden="true"></div>
+  <section class="r-tip" role="dialog" aria-label="Tip 3 of 9. New event">
+    <span class="ptr" aria-hidden="true"></span>
+    <div class="r-words">
+      <h2 class="title-2">New event</h2>
+      <p class="callout line">Plan something for the whole group, or just a few of you, from here.</p>
+    </div>
+    <div class="r-foot">
+      <div class="r-dots" role="img" aria-label="Tip 3 of 9"><span></span><span></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <span style="flex:1"></span>
+      <button type="button" class="callout-strong r-skip">Skip</button>
+      <button type="button" class="callout-strong r-next r-press">Next</button>
+    </div>
+  </section>
+</div>
+</body>
+</html>

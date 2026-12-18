@@ -13,6 +13,8 @@ import '../groups/saved_groups_store.dart';
 import '../home/saved/saved_plans_store.dart';
 import '../pay_links/pay_links_ask_store.dart';
 import '../pay_links/pay_links_providers.dart';
+import '../tour/tour_memory.dart';
+import '../tour/tour_providers.dart';
 
 /// Signs the person out of this phone, Settings' Sign out and the end of
 /// Delete account: first what the phone keeps for them goes, then the
@@ -22,9 +24,10 @@ import '../pay_links/pay_links_providers.dart';
 /// The clean-up: this phone's push token comes off the person, so the next
 /// one signed in here gets none of their pushes (`DeviceRegistration
 /// .forget`, which gives up after the loading wait); their messages
-/// waiting to send, their saved chats, Home's saved plans (Sprint 15) and
-/// whether the pay links sheet asked them are forgotten. A step that
-/// fails is let go: it never stops the sign-out.
+/// waiting to send, their saved chats, Home's saved plans (Sprint 15),
+/// whether the pay links sheet asked them, and where the tour's offer
+/// stands for them (tour-1, Builds 1) are forgotten. A step that fails is
+/// let go: it never stops the sign-out.
 class SignOutFlow {
   SignOutFlow({
     required AuthService auth,
@@ -34,13 +37,15 @@ class SignOutFlow {
     required SavedPlansStore savedPlans,
     required SavedGroupsStore savedGroups,
     required PayLinksAskStore payLinksAsk,
+    required TourMemory tour,
   }) : _auth = auth,
        _devices = devices,
        _outbox = outbox,
        _chatCopies = chatCopies,
        _savedPlans = savedPlans,
        _savedGroups = savedGroups,
-       _payLinksAsk = payLinksAsk;
+       _payLinksAsk = payLinksAsk,
+       _tour = tour;
 
   final AuthService _auth;
   final DeviceRegistration _devices;
@@ -49,6 +54,7 @@ class SignOutFlow {
   final SavedPlansStore _savedPlans;
   final SavedGroupsStore _savedGroups;
   final PayLinksAskStore _payLinksAsk;
+  final TourMemory _tour;
 
   /// Cleans up, then signs out. With [forgetDevice] false the token is
   /// left, as after Delete account, whose server function took it already.
@@ -63,6 +69,7 @@ class SignOutFlow {
       await _letGo(() => _savedPlans.clear(personId));
       await _letGo(() => _savedGroups.clear(personId));
       await _letGo(() => _payLinksAsk.forget(personId));
+      await _letGo(() => _tour.forget(personId));
     }
     await _auth.signOut();
   }
@@ -96,5 +103,6 @@ final signOutFlowProvider = Provider<SignOutFlow>(
     savedPlans: ref.watch(savedPlansStoreProvider),
     savedGroups: ref.watch(savedGroupsStoreProvider),
     payLinksAsk: ref.watch(payLinksAskStoreProvider),
+    tour: ref.watch(tourMemoryProvider),
   ),
 );

@@ -18,6 +18,7 @@ import '../features/home/home_support.dart';
 import '../features/money_tab/money_test_kit.dart' show HeldMoney, paidBy;
 import '../support/app_harness.dart';
 import '../support/fake_auth.dart';
+import '../support/fake_chat_repository.dart';
 import '../support/fake_member_actions.dart';
 import '../support/fake_circles_repository.dart';
 import '../support/fake_clock.dart';
@@ -110,6 +111,10 @@ class BoardWorld {
   final blocks = FakeBlocksRepository();
   final links = FakeLinkOpener();
   late final inbox = FakeInboxRepository(clock: clock);
+
+  /// The group's chats: the app's own empty ones unless a shot puts its
+  /// own here before [pump].
+  FakeChatRepository? chat;
 
   /// Sam's split offers: none unless a shot puts one in (money-1).
   final splits = FakeSplitRepository();
@@ -324,13 +329,15 @@ class BoardWorld {
   }
 
   /// Pumps the app on Home, settled unless [settle] is false, with the
-  /// phone's pushes as [pushes] says, at [textScale] times the text size.
+  /// phone's pushes as [pushes] says, at [textScale] times the text size,
+  /// on [phone] (the boards' 390x844 unless said).
   Future<void> pump(
     WidgetTester tester, {
     bool settle = true,
     bool withGroups = false,
     PushPermissionState? pushes,
     double textScale = 1,
+    Phone phone = everydayPhone,
   }) => pumpApp(
     tester,
     auth: auth,
@@ -351,5 +358,7 @@ class BoardWorld {
     pushPermission: pushes == null ? null : FakePushPermission(state: pushes),
     textScale: textScale,
     settle: settle,
+    phone: phone,
+    chat: chat,
   );
 }
