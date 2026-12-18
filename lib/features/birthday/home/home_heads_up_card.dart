@@ -21,8 +21,9 @@ import 'home_birthday_card_frame.dart';
 /// line, and Open the birthday plan, which pushes the plan inside Home
 /// (Motion 10).
 ///
-/// Its line says only what `bday-1` builds (Decided 9): "Sign the card for
-/// Priya. Priya can't see any of it.", and once you have signed, "You
+/// Its line is the board's from `bday-2` on: "Sign the card, look at the
+/// wishlist or chip in on a gift. Priya can't see any of it." (`bday-3`'s
+/// Decided 7 keeps the chip-in in it), and once you have signed, "You
 /// signed the card. Priya can't see any of it."
 class HomeHeadsUpCard extends ConsumerWidget {
   const HomeHeadsUpCard({super.key, required this.birthday});

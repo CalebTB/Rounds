@@ -23,6 +23,10 @@
 -- Jordan's birthday today, and his card from The Usuals is waiting. Both
 -- birthdays move to fit the day the seed runs.
 --
+-- Wishlists (bday-2): Priya has five wishes; on her plan in The Usuals Sam
+-- has claimed the Film camera and Marcus the Cookbook. Sam keeps three of
+-- his own.
+--
 -- Circles (Sprint 16.5): Sam started Climbers in The Usuals with Alex and
 -- Priya, and made Climbing gym, coming up, just for them. Jordan, also in
 -- The Usuals, is in no circle and doesn't see Climbing gym.
@@ -396,6 +400,33 @@ begin
                  (201, 'So glad you’re in this crew.',     now() - interval '5 days'),
                  (202, 'Next round’s on me.',              now() - interval '2 days'))
          as x(n, body, at);
+end $$;
+
+-- Wishlists (bday-2), written straight to the tables: the server puts each
+-- at the end of its owner's list. Priya's five, two claimed on her plan in
+-- The Usuals (Sam the Film camera, Marcus the Cookbook), and Sam's three.
+do $$
+declare
+  priya_plan constant uuid := (select p.id from public.birthday_plans p
+                                where p.person_id = pg_temp.person(201));
+begin
+  insert into public.wishlist_items (user_id, name, url)
+  select pg_temp.person(x.n), x.name, x.url
+    from (values (1, 201, 'Stand mixer', 'https://example.com/stand-mixer'),
+                 (2, 201, 'Trail shoes', 'https://example.com/trail-shoes'),
+                 (3, 201, 'Cookbook',    'https://example.com/cookbook'),
+                 (4, 201, 'Film camera', 'https://example.com/film-camera'),
+                 (5, 201, 'Plant pot',   'https://example.com/plant-pot'),
+                 (6, 1,   'Wool socks',  'https://example.com/wool-socks'),
+                 (7, 1,   'Card game',   'https://example.com/card-game'),
+                 (8, 1,   'Grill set',   'https://example.com/grill-set'))
+         as x(ord, n, name, url)
+   order by x.ord;
+  insert into public.wishlist_claims (plan_id, item_id, user_id)
+  select priya_plan, i.id, pg_temp.person(x.n)
+    from (values ('Film camera', 1), ('Cookbook', 202)) as x(name, n)
+    join public.wishlist_items i
+      on i.user_id = pg_temp.person(201) and i.name = x.name;
 end $$;
 
 -- No pushes for seeded rows, and none for nights long past.

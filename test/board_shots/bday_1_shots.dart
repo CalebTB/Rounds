@@ -26,6 +26,7 @@ import '../features/crew/crew_test_kit.dart' show openCrew, rowFor;
 import '../features/you/you_test_kit.dart' show openYouFromHome;
 import '../support/app_harness.dart';
 import '../support/fake_time_zone.dart';
+import '../support/fake_wishlist_repository.dart';
 import '../support/fake_you_repository.dart';
 import 'board_shot.dart';
 import 'board_world.dart';
@@ -110,11 +111,24 @@ BoardWorld _samsWorld(
   world.birthdays.plans[it.id] = it;
   world.birthdays.notesOf[it.id] = [...notes];
   world.birthdays.home[world.groupId] = [?home?.call(it)];
+  _caseysWishes(world, planId: it.id);
   return world;
 }
 
-/// Two weeks out: the plan open, four of six signed, Sam not yet.
-BoardWorld _twoWeeksOut() => _samsWorld(1, _plan, home: HeadsUp.new);
+/// Casey's wishlist (the boards' Priya's, bday-2), and on [planId] the
+/// Cookbook claimed by Morgan (the boards' Marcus) and the Film camera by
+/// Sam, so the plan's Wishlist row reads "5 things · 2 taken".
+void _caseysWishes(BoardWorld world, {required String planId}) {
+  final wishes = world.wishlists;
+  wishes.lists[casey.id] = [...priyaWishes];
+  wishes.planPeople[planId] = casey.id;
+  wishes.claims[(planId, BdayWishes.cookbook)] = morgan.id;
+  wishes.claims[(planId, BdayWishes.filmCamera)] = sam.id;
+}
+
+/// Two weeks out: the plan open, four of six signed, Sam not yet; Casey's
+/// wishlist on it.
+BoardWorld caseysPlanTwoWeeksOut() => _samsWorld(1, _plan, home: HeadsUp.new);
 
 /// Sam's world on the Crew tab.
 Future<void> _crew(WidgetTester tester, BoardWorld world) async {
@@ -132,7 +146,7 @@ Future<void> _casey(WidgetTester tester, BoardWorld world) async {
 }
 
 /// Taps the first [label] that can be tapped, brought into view.
-Future<void> _tap(WidgetTester tester, String label) async {
+Future<void> tapShown(WidgetTester tester, String label) async {
   final target = find.text(label).hitTestable().first;
   await tester.ensureVisible(target);
   await tester.pumpAndSettle();
@@ -143,7 +157,7 @@ Future<void> _tap(WidgetTester tester, String label) async {
 /// From Home: Open the birthday plan, then its Group card row.
 Future<void> _sign(WidgetTester tester, BoardWorld world) async {
   await world.pump(tester);
-  await _tap(tester, strings.birthdayOpenPlan);
+  await tapShown(tester, strings.birthdayOpenPlan);
   await tester.tap(find.byType(GroupCardRow));
   await tester.pumpAndSettle();
 }
@@ -157,6 +171,8 @@ BoardWorld _caseysWorld(int day) {
       casey.id,
       YouProfile(firstName: casey.firstName, birthMonth: 12, birthDay: 15),
     );
+  // Her own wishlist (V2BdayYouCards draws the boards' three).
+  world.wishlists.lists[casey.id] = [...calebWishes];
   return world;
 }
 
@@ -174,7 +190,7 @@ Future<void> _envelope(WidgetTester tester) async {
 /// The card opened from the envelope.
 Future<void> _cardOpen(WidgetTester tester) async {
   await _envelope(tester);
-  await _tap(tester, strings.birthdayEnvelopeOpen);
+  await tapShown(tester, strings.birthdayEnvelopeOpen);
 }
 
 /// Casey's crew chat on her birthday: the line at 9, then her friends.
@@ -224,24 +240,24 @@ final bday1Shots = [
   BoardShot(
     board: 'V2BdayCrew',
     dark: 'DarkV2BdayCrew',
-    open: (tester) => _crew(tester, _twoWeeksOut()),
+    open: (tester) => _crew(tester, caseysPlanTwoWeeksOut()),
   ),
   BoardShot(
     board: 'V2BdayMember',
     dark: 'DarkV2BdayMember',
-    open: (tester) => _casey(tester, _twoWeeksOut()),
+    open: (tester) => _casey(tester, caseysPlanTwoWeeksOut()),
   ),
   BoardShot(
     board: 'V2BdayHome',
     dark: 'DarkV2BdayHome',
-    open: (tester) => _twoWeeksOut().pump(tester),
+    open: (tester) => caseysPlanTwoWeeksOut().pump(tester),
   ),
   BoardShot(
     board: 'V2BdayPlan',
     dark: 'DarkV2BdayPlan',
     open: (tester) async {
-      await _twoWeeksOut().pump(tester);
-      await _tap(tester, strings.birthdayOpenPlan);
+      await caseysPlanTwoWeeksOut().pump(tester);
+      await tapShown(tester, strings.birthdayOpenPlan);
     },
   ),
   BoardShot(
@@ -291,7 +307,7 @@ final bday1Shots = [
     dark: 'DarkV2BdayHomeDay',
     open: (tester) async {
       await _envelope(tester);
-      await _tap(tester, strings.birthdayEnvelopeLater);
+      await tapShown(tester, strings.birthdayEnvelopeLater);
     },
   ),
   BoardShot(
@@ -350,7 +366,7 @@ final bday1Shots = [
             _plan(world, signed: 6, youSigned: true, sent: true, opened: true),
       );
       await _casey(tester, world);
-      await _tap(tester, strings.birthdayOpenPlan);
+      await tapShown(tester, strings.birthdayOpenPlan);
     },
   ),
 ];

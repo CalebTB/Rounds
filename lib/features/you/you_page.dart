@@ -4,6 +4,7 @@ import '../../core/clock/calendar_day.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../birthday/wishlist/yours/your_wishlist.dart';
 import '../crew/crew_group.dart';
 import '../crew/next_birthday.dart';
 import '../member/member_birthday_card.dart';
@@ -20,7 +21,8 @@ import 'you_profile.dart';
 /// screen's margins, your photo or initial beside your name and your group;
 /// your birthday card `space-4` under it; your Birthday cards, once you
 /// have one (`YouBirthdayCards`, V2BdayYouCards); "How friends pay you"
-/// (`YouPayLinks`), then your group, Your groups, "Answered an invite on
+/// (`YouPayLinks`); Your wishlist (`YourWishlist`, V2BdayWishMine), then
+/// your group, Your groups, "Answered an invite on
 /// the web?" (Sprint 18) and Settings in one list group, each `space-5`
 /// under what is above it. In several groups, the
 /// line under your name counts them ("In 3 groups", V2You): one profile
@@ -134,6 +136,11 @@ class YouPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
                 child: YouPayLinks(links: links, onAdd: onEdit),
+              ),
+              // Your wishlist (`YourWishlist`, V2BdayWishMine; bday-2,
+              // Builds 1), for every group, after How friends pay you.
+              const YourWishlist(
+                padding: EdgeInsets.only(top: AppSpacing.space5),
               ),
               if (oneOff case final oneOff?)
                 Padding(

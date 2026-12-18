@@ -237,8 +237,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    test('the plan page starts with the Group card row', () {
-      expect(birthdayPlanRows, hasLength(1));
+    test('the plan page has the Group card row, then bday-2’s Wishlist '
+        'row', () {
+      expect(birthdayPlanRows, hasLength(2));
     });
 
     testWidgets('the Group card row draws, and the opener shows nothing for a '

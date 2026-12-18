@@ -34,6 +34,7 @@ import '../support/fake_saved_groups_store.dart';
 import '../support/fake_saved_plans_store.dart';
 import '../support/fake_split_repository.dart';
 import '../support/fake_time_zone.dart';
+import '../support/fake_wishlist_repository.dart';
 import '../support/fake_you_repository.dart';
 
 final casey = testPeople[4];
@@ -124,6 +125,10 @@ class BoardWorld {
     caller: () => auth.current?.id,
     now: clock.now,
   );
+
+  /// Wishlists and their claims: none unless a shot puts its own in
+  /// (bday-2).
+  late final wishlists = FakeWishlistRepository(caller: () => auth.current?.id);
 
   /// The group's chats: the app's own empty ones unless a shot puts its
   /// own here before [pump].
@@ -368,6 +373,7 @@ class BoardWorld {
     inbox: inbox,
     splits: splits,
     birthdays: birthdays,
+    wishlists: wishlists,
     you: you,
     savedGroups: withGroups ? savedGroups : null,
     pushPermission: pushes == null ? null : FakePushPermission(state: pushes),

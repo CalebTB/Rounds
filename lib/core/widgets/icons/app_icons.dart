@@ -141,6 +141,10 @@ enum AppIcons {
   /// 4).
   planPoll('plan_poll'),
 
+  /// A list with its dots: a birthday plan's Wishlist row (V2BdayPlan,
+  /// V2BdayPlanAfter; Birthday piece 2).
+  wishlist('wishlist'),
+
   /// A calendar with a plus: the event card's coral tile (V2ChatCardRsvp;
   /// Chat piece 5).
   calendarAdd('calendar_add'),

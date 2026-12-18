@@ -1188,16 +1188,17 @@
    "note": "`bday-1` builds the Group card row only; the wishlist and chip-in rows are `bday-2` and `bday-3`."
   },
   {
-   "title": "A friend’s wishlist",
+   "title": "Birthday · A friend’s wishlist",
    "file": "design/screens/light/V2BdayWish.dc.html",
-   "sprint": 23,
-   "dark": "design/screens/dark/DarkV2BdayWish.dc.html"
+   "dark": "design/screens/dark/DarkV2BdayWish.dc.html",
+   "piece": "bday-2",
+   "note": "`bday-2` leaves out “The group’s chip-in” on a wish: that is `bday-3`."
   },
   {
-   "title": "Your profile, with a wishlist",
+   "title": "Birthday · Your profile, with a wishlist",
    "file": "design/screens/light/V2BdayWishMine.dc.html",
-   "sprint": 23,
-   "dark": "design/screens/dark/DarkV2BdayWishMine.dc.html"
+   "dark": "design/screens/dark/DarkV2BdayWishMine.dc.html",
+   "piece": "bday-2"
   },
   {
    "title": "Start a chip-in",
@@ -1816,7 +1817,11 @@
    "file": "design/motion/MotionClaim.dc.html",
    "sprints": [
     12
-   ]
+   ],
+   "pieces": [
+    "bday-2"
+   ],
+   "note": "Built in Sprint 12 for the bring list; `bday-2` plays it when a friend claims a wish."
   },
   {
    "number": 21,
@@ -2081,6 +2086,7 @@
   "chat-6": "Chat piece 6: suggestions",
   "whats-new-1": "What’s new piece 1: the preview after an update",
   "tour-1": "Tour piece 1: a first look around",
-  "bday-1": "Birthday piece 1: the card"
+  "bday-1": "Birthday piece 1: the card",
+  "bday-2": "Birthday piece 2: the wishlist"
  }
 }

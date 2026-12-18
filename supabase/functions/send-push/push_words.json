@@ -12,7 +12,7 @@
     "pushBirthdayCardTitle": "Happy birthday, {name}",
     "pushBirthdayCardUpdateBody": "{group} signed a card for you. Update Rounds to open it.",
     "pushBirthdayCardUpdateTitle": "Happy birthday, {name}",
-    "pushBirthdayHeadsUpBody": "There’s a card to sign. {name} can’t see any of it.",
+    "pushBirthdayHeadsUpBody": "There’s a card to sign and a wishlist to look at. {name} can’t see any of it.",
     "pushBirthdayHeadsUpTitle": "{name}’s birthday is in 2 weeks",
     "pushBirthdayLastCallBody": "{signed} of {total} have signed. Add yours before it goes.",
     "pushBirthdayLastCallTitle": "{name}’s card goes out tomorrow",

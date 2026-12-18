@@ -1409,6 +1409,20 @@
       "sprint": "bday-1",
       "shipped": null,
       "canvas": null
+    },
+    {
+      "board": "V2BdayWish",
+      "dark": "DarkV2BdayWish",
+      "sprint": "bday-2",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayWishMine",
+      "dark": "DarkV2BdayWishMine",
+      "sprint": "bday-2",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }

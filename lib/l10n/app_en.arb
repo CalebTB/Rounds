@@ -3620,6 +3620,170 @@
   "@santaLinkOpenFailed": {
     "description": "Secret Santa screen: the toast when tapping a link tile couldn't open the phone's browser."
   },
+  "wishlistYoursHeading": "Your wishlist",
+  "@wishlistYoursHeading": {
+    "description": "Your profile: the heading over your wishlist, shown in capitals (V2BdayWishMine, V2BdayYouCards). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistYoursFootnote": "Friends can claim one before your birthday. You never see who claimed what.",
+  "@wishlistYoursFootnote": {
+    "description": "Your profile: the line under your wishlist (V2BdayWishMine). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistAddTile": "Add a link",
+  "@wishlistAddTile": {
+    "description": "Your profile: the tile at the end of your wishlist that adds a link (V2BdayWishMine). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistAddTitle": "Add a link",
+  "@wishlistAddTitle": {
+    "description": "The sheet that adds a link to your wishlist: its title. Not drawn on a board; as Secret Santa's Add a link (MvpSantaInEdit). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistAddSubtitle": "Copy it from the store’s page. Friends tap the tile to open it.",
+  "@wishlistAddSubtitle": {
+    "description": "The sheet that adds a link to your wishlist: the line under its title. Not drawn on a board. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistAddButton": "Add link",
+  "@wishlistAddButton": {
+    "description": "The sheet that adds a link to your wishlist: its button. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistChangeTitle": "Change this link",
+  "@wishlistChangeTitle": {
+    "description": "The sheet a tap on one of your wishlist's tiles opens, to change its link or name. Not drawn on a board. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistChangeButton": "Save",
+  "@wishlistChangeButton": {
+    "description": "The sheet that changes a link on your wishlist: its button. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistSaveFailed": "Couldn’t save your wishlist.",
+  "@wishlistSaveFailed": {
+    "description": "Your profile: the toast, with Retry, when adding, changing or removing a wishlist link didn't reach the server. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistRefused": "That link can’t go on your wishlist.",
+  "@wishlistRefused": {
+    "description": "Your profile: the toast when the server turned a link away (too long, not a web link, or the list already full). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistLoadFailedLine": "Couldn’t load your wishlist.",
+  "@wishlistLoadFailedLine": {
+    "description": "Your profile: what shows under Your wishlist, with Try again, when the list couldn't be read. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistFriendTitle": "{name}’s wishlist",
+  "@wishlistFriendTitle": {
+    "description": "A friend's wishlist, from their birthday plan: its title (V2BdayWish). Birthday piece 2 (bday-2), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "wishlistFriendNote": "Claim one so nobody doubles up. {name} never sees who claimed what.",
+  "@wishlistFriendNote": {
+    "description": "A friend's wishlist: the line under its title (V2BdayWish). Birthday piece 2 (bday-2), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "wishlistClaim": "Claim",
+  "@wishlistClaim": {
+    "description": "A friend's wishlist: the button on a wish nobody has claimed (V2BdayWish). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistTaken": "Taken",
+  "@wishlistTaken": {
+    "description": "A friend's wishlist: a wish someone else claimed, with no name on it (V2BdayWish). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistYours": "You’re getting this",
+  "@wishlistYours": {
+    "description": "A friend's wishlist: a wish you claimed, beside Undo (V2BdayWish). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistUndo": "Undo",
+  "@wishlistUndo": {
+    "description": "A friend's wishlist: gives back your claim on a wish (V2BdayWish). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistUndoLabel": "Undo your claim on {wish}",
+  "@wishlistUndoLabel": {
+    "description": "A friend's wishlist: what a screen reader hears for Undo. Birthday piece 2 (bday-2), Part B.",
+    "placeholders": {
+      "wish": {
+        "type": "String",
+        "example": "Film camera"
+      }
+    }
+  },
+  "wishlistNoneYet": "{name} hasn’t added any yet.",
+  "@wishlistNoneYet": {
+    "description": "A friend's birthday plan: the Wishlist row's line, and their wishlist's page, when they have no wishes (Builds 6). Birthday piece 2 (bday-2), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "wishlistTakenFirst": "Someone else claimed that one first.",
+  "@wishlistTakenFirst": {
+    "description": "A friend's wishlist: the toast when a friend's claim got there first; the wish now reads Taken (Motion 20). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistWishGone": "That one isn’t on the list any more.",
+  "@wishlistWishGone": {
+    "description": "A friend's wishlist: the toast when the wish was removed before your claim or Undo reached the server. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistClaimFailed": "Couldn’t save your claim.",
+  "@wishlistClaimFailed": {
+    "description": "A friend's wishlist: the toast, with Retry, when a claim or an Undo didn't reach the server. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistLoadingLabel": "Loading the wishlist",
+  "@wishlistLoadingLabel": {
+    "description": "A friend's wishlist: what a screen reader hears while it loads. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistLoadFailedTitle": "Couldn’t load the wishlist",
+  "@wishlistLoadFailedTitle": {
+    "description": "A friend's wishlist when its first read fails. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistLoadFailedMessage": "Check your connection and try again.",
+  "@wishlistLoadFailedMessage": {
+    "description": "Under wishlistLoadFailedTitle. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistGoneTitle": "This plan has closed",
+  "@wishlistGoneTitle": {
+    "description": "A friend's wishlist when its birthday plan can't be read any more: closed, or the person left. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistGoneMessage": "A birthday plan’s wishlist stays open for a week after the day.",
+  "@wishlistGoneMessage": {
+    "description": "Under wishlistGoneTitle. Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistGoneBack": "Back to {place}",
+  "@wishlistGoneBack": {
+    "description": "The way back from a closed plan's wishlist. {place} is the birthday plan's title. Birthday piece 2 (bday-2), Part B.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Priya’s birthday"
+      }
+    }
+  },
+  "wishlistRowTitle": "Wishlist",
+  "@wishlistRowTitle": {
+    "description": "A friend's birthday plan: the Wishlist row's title (V2BdayPlan, V2BdayPlanAfter). Birthday piece 2 (bday-2), Part B."
+  },
+  "wishlistRowLine": "{count, plural, =1{1 thing} other{{count} things}} · {taken} taken",
+  "@wishlistRowLine": {
+    "description": "A friend's birthday plan: the Wishlist row's line, how many wishes and how many are claimed, yours among them (V2BdayPlan: 5 things · 2 taken). Birthday piece 2 (bday-2), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      },
+      "taken": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "wishlistRowFailed": "Couldn’t load it. Open it to try again.",
+  "@wishlistRowFailed": {
+    "description": "A friend's birthday plan: the Wishlist row's line when the wishlist couldn't be read. Birthday piece 2 (bday-2), Part B."
+  },
   "santaTheirWishList": "Their wish list",
   "@santaTheirWishList": {
     "description": "Secret Santa screen after the draw: the heading over your match's wish list while the match is hidden, shown in capitals (MvpSantaMatch)."
@@ -12001,9 +12165,9 @@
       }
     }
   },
-  "pushBirthdayHeadsUpBody": "There’s a card to sign. {name} can’t see any of it.",
+  "pushBirthdayHeadsUpBody": "There’s a card to sign and a wishlist to look at. {name} can’t see any of it.",
   "@pushBirthdayHeadsUpBody": {
-    "description": "Push, a friend's birthday plan opened (birthday_heads_up): its words, saying only what is built (Decided 9; bday-2 brings back the board's \"and a wishlist to look at\"). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
+    "description": "Push, a friend's birthday plan opened (birthday_heads_up): its words, as V2BdayPush draws them once the wishlist is built (bday-1 Decided 9; bday-2 Builds 7). Tapping it opens the plan. Birthday piece 1 (bday-1), Part A; words Birthday piece 2 (bday-2), Part B. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -12292,9 +12456,9 @@
       }
     }
   },
-  "birthdayHomeHeadsUpLine": "Sign the card for {name}. {name} can’t see any of it.",
+  "birthdayHomeHeadsUpLine": "Sign the card, look at the wishlist or chip in on a gift. {name} can’t see any of it.",
   "@birthdayHomeHeadsUpLine": {
-    "description": "Home’s heads-up card, before you sign (Decided 9: only what bday-1 builds; bday-2 puts back the board’s words). Birthday piece 1 (bday-1), Part B.",
+    "description": "Home’s heads-up card, before you sign (V2BdayHome). bday-1 held it to the card (its Decided 9); bday-2 put back the board’s words, chip-in included (bday-3 Decided 7). Birthday piece 1 (bday-1), Part B; words from Birthday piece 2 (bday-2), join.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -12389,9 +12553,9 @@
       }
     }
   },
-  "inboxBirthdayHeadsUp": "{name}’s birthday is in 2 weeks. There’s a card to sign.",
+  "inboxBirthdayHeadsUp": "{name}’s birthday is in 2 weeks. There’s a card to sign and a wishlist to look at.",
   "@inboxBirthdayHeadsUp": {
-    "description": "Notifications: the row the heads-up leaves (Decided 7). Not drawn on a board; the push’s words (V2BdayPush, Decided 9). Birthday piece 1 (bday-1), Part B.",
+    "description": "Notifications: the row the heads-up leaves (Decided 7). Not drawn on a board; follows the push’s words (V2BdayPush), wishlist added by Birthday piece 2 (bday-2), join. Birthday piece 1 (bday-1), Part B.",
     "placeholders": {
       "name": {
         "type": "String",

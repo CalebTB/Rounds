@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(29);
+select plan(33);
 
 \ir cases.sql
 
@@ -147,6 +147,32 @@ set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
 select is((select count(*)::int from public.seen_birthday_plans() where person_name = 'Priya'), 0,
   'Priya never sees her own plan');
+reset role;
+
+-- Wishlists (bday-2): Priya's on her plan, two taken; Sam keeps his own.
+set local role authenticated;
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000002", "role": "authenticated"}';
+select is(
+  (select string_agg(w.name || ':' || w.state, ', ')
+     from public.plan_wishlist((select id from public.seen_birthday_plans()
+                                 where person_name = 'Priya')) w),
+  'Stand mixer:open, Trail shoes:open, Cookbook:taken, Film camera:taken, Plant pot:open',
+  'Jordan sees Priya''s five wishes on her plan, two taken');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
+select is(
+  (select string_agg(w.name || ':' || w.state, ', ')
+     from public.plan_wishlist((select id from public.seen_birthday_plans()
+                                 where person_name = 'Priya')) w),
+  'Stand mixer:open, Trail shoes:open, Cookbook:taken, Film camera:yours, Plant pot:open',
+  'Sam sees the Film camera as his');
+select is((select string_agg(name, ', ' order by position) from public.wishlist_items),
+  'Wool socks, Card game, Grill set', 'and reads his own three wishes');
+set local request.jwt.claims to
+  '{"sub": "00000000-0000-4000-8000-000000000201", "role": "authenticated"}';
+select is((select count(*)::int from public.wishlist_items), 5,
+  'Priya reads her own five, and never who claimed what');
 reset role;
 
 -- The crew: five fillers, nobody can sign in as them.

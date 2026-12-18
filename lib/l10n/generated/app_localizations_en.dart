@@ -2272,6 +2272,121 @@ class AppLocalizationsEn extends AppLocalizations {
   String get santaLinkOpenFailed => 'Couldn’t open the link.';
 
   @override
+  String get wishlistYoursHeading => 'Your wishlist';
+
+  @override
+  String get wishlistYoursFootnote =>
+      'Friends can claim one before your birthday. You never see who claimed what.';
+
+  @override
+  String get wishlistAddTile => 'Add a link';
+
+  @override
+  String get wishlistAddTitle => 'Add a link';
+
+  @override
+  String get wishlistAddSubtitle =>
+      'Copy it from the store’s page. Friends tap the tile to open it.';
+
+  @override
+  String get wishlistAddButton => 'Add link';
+
+  @override
+  String get wishlistChangeTitle => 'Change this link';
+
+  @override
+  String get wishlistChangeButton => 'Save';
+
+  @override
+  String get wishlistSaveFailed => 'Couldn’t save your wishlist.';
+
+  @override
+  String get wishlistRefused => 'That link can’t go on your wishlist.';
+
+  @override
+  String get wishlistLoadFailedLine => 'Couldn’t load your wishlist.';
+
+  @override
+  String wishlistFriendTitle(String name) {
+    return '$name’s wishlist';
+  }
+
+  @override
+  String wishlistFriendNote(String name) {
+    return 'Claim one so nobody doubles up. $name never sees who claimed what.';
+  }
+
+  @override
+  String get wishlistClaim => 'Claim';
+
+  @override
+  String get wishlistTaken => 'Taken';
+
+  @override
+  String get wishlistYours => 'You’re getting this';
+
+  @override
+  String get wishlistUndo => 'Undo';
+
+  @override
+  String wishlistUndoLabel(String wish) {
+    return 'Undo your claim on $wish';
+  }
+
+  @override
+  String wishlistNoneYet(String name) {
+    return '$name hasn’t added any yet.';
+  }
+
+  @override
+  String get wishlistTakenFirst => 'Someone else claimed that one first.';
+
+  @override
+  String get wishlistWishGone => 'That one isn’t on the list any more.';
+
+  @override
+  String get wishlistClaimFailed => 'Couldn’t save your claim.';
+
+  @override
+  String get wishlistLoadingLabel => 'Loading the wishlist';
+
+  @override
+  String get wishlistLoadFailedTitle => 'Couldn’t load the wishlist';
+
+  @override
+  String get wishlistLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get wishlistGoneTitle => 'This plan has closed';
+
+  @override
+  String get wishlistGoneMessage =>
+      'A birthday plan’s wishlist stays open for a week after the day.';
+
+  @override
+  String wishlistGoneBack(String place) {
+    return 'Back to $place';
+  }
+
+  @override
+  String get wishlistRowTitle => 'Wishlist';
+
+  @override
+  String wishlistRowLine(int count, int taken) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things',
+      one: '1 thing',
+    );
+    return '$_temp0 · $taken taken';
+  }
+
+  @override
+  String get wishlistRowFailed => 'Couldn’t load it. Open it to try again.';
+
+  @override
   String get santaTheirWishList => 'Their wish list';
 
   @override
@@ -7585,7 +7700,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pushBirthdayHeadsUpBody(String name) {
-    return 'There’s a card to sign. $name can’t see any of it.';
+    return 'There’s a card to sign and a wishlist to look at. $name can’t see any of it.';
   }
 
   @override
@@ -7758,7 +7873,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String birthdayHomeHeadsUpLine(String name) {
-    return 'Sign the card for $name. $name can’t see any of it.';
+    return 'Sign the card, look at the wishlist or chip in on a gift. $name can’t see any of it.';
   }
 
   @override
@@ -7813,7 +7928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String inboxBirthdayHeadsUp(String name) {
-    return '$name’s birthday is in 2 weeks. There’s a card to sign.';
+    return '$name’s birthday is in 2 weeks. There’s a card to sign and a wishlist to look at.';
   }
 
   @override
