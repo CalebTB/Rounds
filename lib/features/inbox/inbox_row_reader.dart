@@ -31,6 +31,12 @@ import 'inbox_item.dart';
 /// its group, with no event: `actor_name`, `sender_ids` and, should the
 /// embedded name be missing, `group_name`. One with no `group_id` is left
 /// out.
+///
+/// A friend's birthday plan's rows (bday-1) have no event: `actor_id` and
+/// `actor_name` are the friend, and `plan_id` the plan. The heads-up
+/// (`birthday_heads_up`) and the last call (`birthday_last_call`) are left
+/// out without the plan, and the day's (`birthday_today`) without its
+/// group. The card's (`birthday_card`) never reaches the bell.
 abstract final class InboxRowReader {
   /// The columns it reads, with the name of the row's group (Sprint 16).
   static const columns =
@@ -83,11 +89,15 @@ abstract final class InboxRowReader {
       // Read only with what it asks (nudges-1).
       PushKind.eventNudge =>
         InboxNudge.fromData(data['asks'], data['automatic']) != null,
-      // A birthday plan's rows wait for their words (bday-1, Part B).
-      PushKind.birthdayHeadsUp ||
-      PushKind.birthdayLastCall ||
-      PushKind.birthdayCard ||
-      PushKind.birthdayToday => false,
+      // A friend's birthday plan's rows name the friend, and the plan
+      // they open, or for the day, the group whose crew chat it opens
+      // (bday-1, Part B).
+      PushKind.birthdayHeadsUp || PushKind.birthdayLastCall =>
+        _text(data['actor_name']) != null && _text(data['plan_id']) != null,
+      PushKind.birthdayToday =>
+        _text(data['actor_name']) != null && row['group_id'] is String,
+      // The card's push leaves no row (Decided 7); Part D's if it ever does.
+      PushKind.birthdayCard => false,
       _ => true,
     };
     if (!complete) return null;
@@ -129,6 +139,7 @@ abstract final class InboxRowReader {
       nudge: kind == PushKind.eventNudge
           ? InboxNudge.fromData(data['asks'], data['automatic'])
           : null,
+      planId: kind.isBirthdayPlan ? _text(data['plan_id']) : null,
       groupId: row['group_id'] as String?,
       groupName: switch (row['groups']) {
         {'name': final Object? name} => _text(name),

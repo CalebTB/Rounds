@@ -167,7 +167,22 @@ enum AppIcons {
 
   /// A compass: the tour's offer overline and its Settings row
   /// (V2TourOffer, V2SettingsTour; Tour piece 1).
-  compass('compass');
+  compass('compass'),
+
+  /// A birthday cake: Home's card on your birthday and on a friend's, the
+  /// envelope, and the crew chat's line on the day (V2BdayHomeDay,
+  /// V2BdayHomeToday, V2BdayEnvelope, V2BdayCrewChatDay; Birthday piece 1).
+  cake('cake'),
+
+  /// A stack of cards: a row of your profile's Birthday cards
+  /// (V2BdayYouCards; Birthday piece 1).
+  cards('cards'),
+
+  /// A speech bubble on a button that opens the crew chat to say
+  /// something: Say happy birthday on Home on a friend's birthday, and Say
+  /// thanks at the end of the card (V2BdayHomeToday, V2BdayCardThanks;
+  /// Birthday piece 1).
+  chatSay('chat_say');
 
   const AppIcons(this._file, {this.hasGround = false});
 

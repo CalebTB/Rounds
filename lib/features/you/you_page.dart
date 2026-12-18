@@ -12,13 +12,15 @@ import '../member/member_header.dart';
 import '../money/pay_links.dart';
 import '../your_groups/group_names.dart';
 import 'you_avatar.dart';
+import 'you_birthday_cards.dart';
 import 'you_pay_links.dart';
 import 'you_profile.dart';
 
 /// Your profile in one scroll (MvpYou), laid out as a member's profile is:
 /// your header, `space-3` under the top bar and `space-1` in from the
 /// screen's margins, your photo or initial beside your name and your group;
-/// your birthday card `space-4` under it; "How friends pay you"
+/// your birthday card `space-4` under it; your Birthday cards, once you
+/// have one (`YouBirthdayCards`, V2BdayYouCards); "How friends pay you"
 /// (`YouPayLinks`), then your group, Your groups, "Answered an invite on
 /// the web?" (Sprint 18) and Settings in one list group, each `space-5`
 /// under what is above it. In several groups, the
@@ -125,6 +127,11 @@ class YouPage extends StatelessWidget {
                     today: today,
                   ),
                 ),
+              // Your Birthday cards (bday-1, Builds 19), only once you
+              // have one.
+              const YouBirthdayCards(
+                padding: EdgeInsets.only(top: AppSpacing.space5),
+              ),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.space5),
                 child: YouPayLinks(links: links, onAdd: onEdit),

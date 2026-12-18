@@ -7759,4 +7759,440 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pushBirthdayTodayCardOneBody =>
       'The card went out with 1 message. Say happy birthday in crew chat.';
+
+  @override
+  String birthdayPlanCountdown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayPlanWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count weeks',
+      one: 'in a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayPlanAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: 'yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayPlanDayLine(DateTime weekday, DateTime date, String when) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$weekdayString, $dateString · $when';
+  }
+
+  @override
+  String birthdayPlanWhoSees(String group, String name) {
+    return 'Everyone in $group can see this page except $name.';
+  }
+
+  @override
+  String birthdayPlanAfterSent(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'The card went out on the day. This plan stays open from $name’s profile until $dateString.';
+  }
+
+  @override
+  String birthdayPlanAfterNone(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Nobody signed, so no card went out. This plan stays open from $name’s profile until $dateString.';
+  }
+
+  @override
+  String get birthdayGroupCardTitle => 'Group card';
+
+  @override
+  String birthdayGroupCardNotSigned(int count, int total) {
+    return '$count of $total have signed. You haven’t yet.';
+  }
+
+  @override
+  String birthdayGroupCardSigned(int count, int total) {
+    return '$count of $total have signed, you included.';
+  }
+
+  @override
+  String birthdayGroupCardSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'Sent with $_temp0';
+  }
+
+  @override
+  String birthdayGroupCardSentOpened(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'Sent with $_temp0 · $name opened it';
+  }
+
+  @override
+  String get birthdayGroupCardNone => 'Nobody signed, so no card went out.';
+
+  @override
+  String birthdayHomeHeadsUpEyebrow(DateTime date, String countdown) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString · $countdown';
+  }
+
+  @override
+  String birthdayHomeHeadsUpLine(String name) {
+    return 'Sign the card for $name. $name can’t see any of it.';
+  }
+
+  @override
+  String birthdayHomeHeadsUpSignedLine(String name) {
+    return 'You signed the card. $name can’t see any of it.';
+  }
+
+  @override
+  String birthdayHomeLastEyebrow(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Tomorrow · $dateString';
+  }
+
+  @override
+  String birthdayHomeLastTitle(String name) {
+    return '$name’s card goes out tomorrow';
+  }
+
+  @override
+  String get birthdayHomeTodayEyebrow => 'Today';
+
+  @override
+  String birthdayHomeTodaySent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return 'The card went out with $_temp0.';
+  }
+
+  @override
+  String birthdayHomeTodayOpened(String sent, String name, String time) {
+    return '$sent $name opened it at $time.';
+  }
+
+  @override
+  String get birthdayHomeSayHappy => 'Say happy birthday';
+
+  @override
+  String birthdayCrewPlanLabel(String tile) {
+    return '$tile. Birthday plan open.';
+  }
+
+  @override
+  String birthdayCrewPlanUnsignedLabel(String tile) {
+    return '$tile. Birthday plan open. You haven’t signed the card.';
+  }
+
+  @override
+  String inboxBirthdayHeadsUp(String name) {
+    return '$name’s birthday is in 2 weeks. There’s a card to sign.';
+  }
+
+  @override
+  String inboxBirthdayLastCall(String name) {
+    return '$name’s card goes out tomorrow. Add yours before it goes.';
+  }
+
+  @override
+  String inboxBirthdayToday(String name) {
+    return 'It’s $name’s birthday. Say happy birthday in crew chat.';
+  }
+
+  @override
+  String get birthdayPlanGoneTitle => 'This plan has closed';
+
+  @override
+  String get birthdayPlanGoneMessage =>
+      'A birthday plan stays open for a week after the day.';
+
+  @override
+  String birthdayPlanGoneBack(String place) {
+    return 'Back to $place';
+  }
+
+  @override
+  String get birthdayPlanLoadFailedTitle => 'Couldn’t load this plan';
+
+  @override
+  String get birthdayPlanLoadFailedMessage =>
+      'Check your connection and try again.';
+
+  @override
+  String get birthdayPlanLoadingLabel => 'Loading the birthday plan';
+
+  @override
+  String birthdaySignTitle(String name) {
+    return 'Sign $name’s card';
+  }
+
+  @override
+  String birthdaySignOpensOn(String name, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$name opens it on the day, $dateString, and not before.';
+  }
+
+  @override
+  String get birthdaySignField => 'Your message';
+
+  @override
+  String birthdaySignSoFar(int count) {
+    return 'Signed so far · $count';
+  }
+
+  @override
+  String get birthdaySignYouSigned => 'You signed';
+
+  @override
+  String birthdaySignChangeUntil(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'You can change it until the card goes out on $dateString.';
+  }
+
+  @override
+  String get birthdaySignWentOut => 'Your note went out with the card.';
+
+  @override
+  String get birthdaySignEdit => 'Edit';
+
+  @override
+  String get birthdaySignEditLabel => 'Edit your message';
+
+  @override
+  String get birthdaySignSigned => 'Signed';
+
+  @override
+  String get birthdaySignSigning => 'Signing';
+
+  @override
+  String get birthdaySignYou => 'You';
+
+  @override
+  String birthdaySignStillToSign(String names, String appName) {
+    return 'Still to sign: $names. $appName reminds them the day before.';
+  }
+
+  @override
+  String birthdaySignStillToSignNow(String names) {
+    return 'Still to sign: $names.';
+  }
+
+  @override
+  String birthdaySignNamesPair(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String birthdaySignNamesMore(String names, String next) {
+    return '$names, $next';
+  }
+
+  @override
+  String get birthdaySignFailed =>
+      'Your message didn’t go through. Check your connection and try again.';
+
+  @override
+  String get birthdaySignTooLate =>
+      'The card has gone out, so your message can’t change now.';
+
+  @override
+  String get birthdaySignLoading => 'Loading the card';
+
+  @override
+  String get birthdaySignLoadFailedTitle => 'Couldn’t load the card';
+
+  @override
+  String get birthdaySignNotFoundTitle => 'This plan isn’t open';
+
+  @override
+  String get birthdaySignNotFoundMessage =>
+      'It may have closed, or you’re no longer in the group.';
+
+  @override
+  String birthdayCardDay(DateTime weekday, DateTime date) {
+    final intl.DateFormat weekdayDateFormat = intl.DateFormat.EEEE(localeName);
+    final String weekdayString = weekdayDateFormat.format(weekday);
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$weekdayString, $dateString';
+  }
+
+  @override
+  String birthdayCardPlace(int at, int count) {
+    return '$at of $count';
+  }
+
+  @override
+  String birthdayGreeting(String name) {
+    return 'Happy birthday, $name';
+  }
+
+  @override
+  String get birthdayGreetingNoName => 'Happy birthday';
+
+  @override
+  String birthdayCardFrom(String group) {
+    return 'A card from $group';
+  }
+
+  @override
+  String birthdayCardSigners(String word, int count) {
+    String _temp0 = intl.Intl.selectLogic(word, {
+      'one': 'One friend signed it for you.',
+      'two': 'Two friends signed it for you.',
+      'three': 'Three friends signed it for you.',
+      'four': 'Four friends signed it for you.',
+      'five': 'Five friends signed it for you.',
+      'six': 'Six friends signed it for you.',
+      'seven': 'Seven friends signed it for you.',
+      'eight': 'Eight friends signed it for you.',
+      'nine': 'Nine friends signed it for you.',
+      'ten': 'Ten friends signed it for you.',
+      'other': '$count friends signed it for you.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String birthdayEnvelopePicture(String group, String name) {
+    return 'A sealed envelope from $group, addressed to $name';
+  }
+
+  @override
+  String birthdayEnvelopePictureNoName(String group) {
+    return 'A sealed envelope from $group';
+  }
+
+  @override
+  String get birthdayEnvelopeOpen => 'Open it';
+
+  @override
+  String get birthdayEnvelopeLater => 'Later';
+
+  @override
+  String birthdayCardSigned(String group) {
+    return '$group signed a card for you.';
+  }
+
+  @override
+  String get birthdayCardMessages => 'Messages';
+
+  @override
+  String get birthdayCardClose => 'Close';
+
+  @override
+  String get birthdayCardEnd =>
+      'That’s everyone. The card stays on your profile.';
+
+  @override
+  String get birthdayCardSayThanks => 'Say thanks in crew chat';
+
+  @override
+  String get birthdayCardThanksDraft =>
+      'Thank you, everyone! I loved the card.';
+
+  @override
+  String get birthdayYourDayOverline => 'Today · your birthday';
+
+  @override
+  String birthdayCardFromGroup(String group) {
+    return 'A card from $group';
+  }
+
+  @override
+  String birthdayMessageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String birthdaySignersLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count friends signed it',
+      one: '1 friend signed it',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get birthdayOpenYourCard => 'Open your card';
+
+  @override
+  String get youBirthdayCardsHeading => 'Birthday cards';
+
+  @override
+  String youBirthdayCardLine(DateTime day, int count) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$dayString · $_temp0';
+  }
+
+  @override
+  String get youBirthdayCardsOnlyYou => 'Only you see your cards.';
+
+  @override
+  String chatLineBirthdayToday(String name) {
+    return '$name’s birthday is today';
+  }
 }

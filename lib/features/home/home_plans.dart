@@ -8,6 +8,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../birthday/home/home_birthday_slot.dart';
+import '../birthday/home/planned_birthdays.dart';
 import '../crew/crew_group.dart';
 import '../crew/next_birthday.dart';
 import '../events/event_card_opener.dart';
@@ -89,8 +90,13 @@ class HomePlans extends ConsumerWidget {
         // copy that fades as it grows into its page.
         final today = PhoneToday.of(ref.watch(clockProvider), zone).day;
         final comingUp = comingUpOf(upcoming, soonest);
-        // Only a birthday within the month shows (`birthdaySoonDays`).
-        final birthday = birthdaysSoon(group.members, today: today).firstOrNull;
+        // Only a birthday within the month shows (`birthdaySoonDays`), and
+        // not one with a birthday card above (bday-1, Builds 7).
+        final planned = ref.watch(plannedBirthdayPeopleProvider(group.id));
+        final birthday = birthdaysSoon(
+          group.members,
+          today: today,
+        ).where((soon) => !planned.contains(soon.member.id)).firstOrNull;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

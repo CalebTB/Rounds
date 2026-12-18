@@ -1,0 +1,69 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/auth/auth_providers.dart';
+import 'package:rounds/core/clock/calendar_day.dart';
+import 'package:rounds/core/clock/clock_provider.dart';
+import 'package:rounds/core/clock/clock_time.dart';
+import 'package:rounds/core/clock/time_zone_provider.dart';
+import 'package:rounds/core/photos/photo_providers.dart';
+import 'package:rounds/core/theme/theme.dart';
+import 'package:rounds/l10n/app_locale.dart';
+import 'package:rounds/l10n/generated/app_localizations.dart';
+
+import '../../../support/fake_clock.dart';
+import '../../../support/fake_time_zone.dart';
+
+/// [child] alone on the light or dark theme, [width] wide, at noon Central
+/// on [today], and no one's photo, so every face shows its initial: Part
+/// B's cards and page, for their tests and goldens. With [scrolls] false
+/// [child] is the page itself, which scrolls on its own; otherwise it sits
+/// in a list with `space-4` round it.
+Future<void> pumpFriendsPart(
+  WidgetTester tester,
+  Widget child, {
+  CalendarDay today = const CalendarDay(2026, 12, 1),
+  Brightness brightness = Brightness.light,
+  double width = 390,
+  double textScale = 1,
+  bool scrolls = true,
+}) async {
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = Size(width, 844);
+  addTearDown(tester.view.reset);
+  final clock = FakeClock(
+    FakeTimeZone.central.momentAt(today, const ClockTime(12, 0)),
+  );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        clockProvider.overrideWithValue(clock),
+        phoneTimeZoneProvider.overrideWithValue(FakeTimeZone.central),
+        currentPersonProvider.overrideWithValue(null),
+        profilePhotoPathsProvider.overrideWith((ref) async => const {}),
+      ],
+      child: MaterialApp(
+        theme: brightness == Brightness.light ? AppTheme.light : AppTheme.dark,
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localeListResolutionCallback: (phone, _) => appLocaleFor(phone),
+        builder: (context, page) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: page!,
+        ),
+        home: Scaffold(
+          body: scrolls
+              ? ListView(
+                  padding: const EdgeInsets.all(AppSpacing.space4),
+                  children: [child],
+                )
+              : child,
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}

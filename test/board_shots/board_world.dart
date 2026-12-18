@@ -18,6 +18,7 @@ import '../features/home/home_support.dart';
 import '../features/money_tab/money_test_kit.dart' show HeldMoney, paidBy;
 import '../support/app_harness.dart';
 import '../support/fake_auth.dart';
+import '../support/fake_birthday_repository.dart';
 import '../support/fake_chat_repository.dart';
 import '../support/fake_member_actions.dart';
 import '../support/fake_circles_repository.dart';
@@ -33,6 +34,7 @@ import '../support/fake_saved_groups_store.dart';
 import '../support/fake_saved_plans_store.dart';
 import '../support/fake_split_repository.dart';
 import '../support/fake_time_zone.dart';
+import '../support/fake_you_repository.dart';
 
 final casey = testPeople[4];
 final morgan = testPeople[5];
@@ -111,6 +113,17 @@ class BoardWorld {
   final blocks = FakeBlocksRepository();
   final links = FakeLinkOpener();
   late final inbox = FakeInboxRepository(clock: clock);
+
+  /// Your own profile: everyone as the boards' crew has them unless a
+  /// shot puts its own in.
+  FakeYouRepository? you;
+
+  /// Birthday plans, notes and cards: none unless a shot puts its own in
+  /// (bday-1).
+  late final birthdays = FakeBirthdayRepository(
+    caller: () => auth.current?.id,
+    now: clock.now,
+  );
 
   /// The group's chats: the app's own empty ones unless a shot puts its
   /// own here before [pump].
@@ -354,6 +367,8 @@ class BoardWorld {
     links: links,
     inbox: inbox,
     splits: splits,
+    birthdays: birthdays,
+    you: you,
     savedGroups: withGroups ? savedGroups : null,
     pushPermission: pushes == null ? null : FakePushPermission(state: pushes),
     textScale: textScale,

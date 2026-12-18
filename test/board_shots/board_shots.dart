@@ -1,6 +1,7 @@
 // Every board the app has built and has goldens for, sprint by sprint.
 // docs/built-boards.json lists the same boards; scripts/check_board_shots.py
 // checks the two agree, and that each board has its pictures.
+import 'bday_1_shots.dart';
 import 'board_shot.dart';
 import 'chat_1_reactions_shots.dart';
 import 'chat_1_replies_shots.dart';
@@ -74,4 +75,5 @@ final List<BoardShot> boardShots = [
   ...nudges1AutoShots,
   ...whatsNew1Shots,
   ...tour1Shots,
+  ...bday1Shots,
 ];

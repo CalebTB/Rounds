@@ -11,12 +11,13 @@ import '../events/event_start.dart';
 /// A screen tells the kinds apart with a switch:
 /// `switch (line) { ChatLineEdited() => …, ChatLinePicked() => …,
 /// ChatLineCancelled() => …, ChatLineMadeEvent() => …,
-/// ChatLineMade() => … }`.
+/// ChatLineMade() => …, ChatLineBirthdayToday() => … }`.
 ///
 /// From Chat piece 2 a crew chat has a line of its own: a headcount became
 /// an event ([ChatLineMadeEvent]). From Chat piece 4 either chat has a line
 /// for a plan made from a message ([ChatLineMade]), which the thread places
-/// under that message.
+/// under that message. From Birthday piece 1 a crew chat has a line on
+/// someone's birthday ([ChatLineBirthdayToday]).
 @immutable
 sealed class ChatLine {
   const ChatLine({required this.actorId, required this.actorName});
@@ -84,6 +85,11 @@ sealed class ChatLine {
         'source_id': ?sourceId,
         'made_id': madeId,
       },
+      ChatLineBirthdayToday(:final personId, :final personName) => {
+        'line': ChatLineBirthdayToday.lineName,
+        'person_id': personId,
+        'person_name': personName,
+      },
     },
   };
 
@@ -95,6 +101,14 @@ sealed class ChatLine {
   static ChatLine? _read(Map<String, dynamic> data) {
     final actorId = _text(data['actor_id']);
     final actorName = _text(data['actor_name']);
+    if (data['line'] == ChatLineBirthdayToday.lineName) {
+      final name = _text(data['person_name']);
+      if (name == null) throw const FormatException('A birthday with no name');
+      return ChatLineBirthdayToday(
+        personId: _text(data['person_id']),
+        personName: name,
+      );
+    }
     final made = ChatMade.fromLine(data['line']);
     if (made != null) {
       return ChatLineMade(
@@ -337,4 +351,36 @@ final class ChatLineMade extends ChatLine {
 
   @override
   int get hashCode => Object.hash(actorId, actorName, made, sourceId, madeId);
+}
+
+/// Someone's birthday is today, in a crew chat (Birthday piece 1, Builds
+/// 17): "Priya’s birthday is today" (V2BdayCrewChatDay), for everyone in
+/// the group, the birthday person too, whether or not anyone signed the
+/// card. The server writes it at 9 AM in the birthday person's zone as
+/// `data {line: 'birthday_today', person_id, person_name}`, with no
+/// actor: nobody made it, so it counts as new for everyone. An older
+/// build that doesn't know it leaves it out.
+final class ChatLineBirthdayToday extends ChatLine {
+  const ChatLineBirthdayToday({
+    required this.personId,
+    required this.personName,
+  }) : super(actorId: null, actorName: null);
+
+  /// Its `data.line`.
+  static const lineName = 'birthday_today';
+
+  /// The birthday person, or null when their id wasn't kept.
+  final String? personId;
+
+  /// Their first name when the line was written.
+  final String personName;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ChatLineBirthdayToday &&
+      other.personId == personId &&
+      other.personName == personName;
+
+  @override
+  int get hashCode => Object.hash(personId, personName);
 }

@@ -16,9 +16,19 @@ import 'birthday_note_look.dart';
 /// (Builds 22), and it takes the room it would unturned. A screen reader
 /// hears "Jordan: Happy birthday, P. Cake's on us." (Builds 23).
 class BirthdayNoteTile extends StatelessWidget {
-  const BirthdayNoteTile({super.key, required this.note, this.look});
+  const BirthdayNoteTile({
+    super.key,
+    required this.note,
+    this.look,
+    this.shownName,
+  });
 
   final BirthdayNote note;
+
+  /// The name under the words, and the one a screen reader hears, in
+  /// place of the author's: "You" on your own note while signing
+  /// (V2BdayCardSigned). The face keeps the author's initial.
+  final String? shownName;
 
   /// Its look; by default the author's own (`BirthdayNoteLook.forAuthor`).
   final BirthdayNoteLook? look;
@@ -29,9 +39,10 @@ class BirthdayNoteTile extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final look = this.look ?? BirthdayNoteLook.forAuthor(note.authorId);
     final ink = look.ink(c);
+    final name = shownName ?? note.authorName;
     return Semantics(
       container: true,
-      label: strings.birthdayNoteLabel(note.authorName, note.words),
+      label: strings.birthdayNoteLabel(name, note.words),
       excludeSemantics: true,
       child: Transform.rotate(
         angle: look.tilt,
@@ -62,7 +73,7 @@ class BirthdayNoteTile extends StatelessWidget {
                     ),
                     Flexible(
                       child: Text(
-                        note.authorName,
+                        name,
                         style: AppTextStyles.label.copyWith(color: ink),
                       ),
                     ),

@@ -127,7 +127,9 @@ class PushTarget {
   /// or the event page, which is also where a Secret Santa nudge is
   /// answered, under the RSVP (Sprint 16.6, decision 10), and where a
   /// nudge about answering, paying or bringing something is acted on
-  /// (`event_nudge`, nudges-1).
+  /// (`event_nudge`, nudges-1). A friend's birthday plan's heads-up and
+  /// last call open the plan inside the Home tab, and their birthday on
+  /// the day their group's crew chat (bday-1).
   String get location {
     // Only the kinds about no event read no event (`PushKind.aboutEvent`).
     String event() => eventId!;
@@ -159,12 +161,20 @@ class PushTarget {
       PushKind.pollNew ||
       PushKind.pollNudge ||
       PushKind.pollPicked => AppRoutes.eventOn(AppRoutes.home, event()),
-      // Home until their parts give them their places: the plan (B) and
-      // the envelope over Home (D); a friend's birthday, the crew chat (B).
-      PushKind.birthdayHeadsUp ||
-      PushKind.birthdayLastCall ||
-      PushKind.birthdayCard ||
-      PushKind.birthdayToday => AppRoutes.home,
+      // A friend's birthday plan inside Home (bday-1, Part B), or Home
+      // when the push didn't name it.
+      PushKind.birthdayHeadsUp || PushKind.birthdayLastCall =>
+        planId == null
+            ? AppRoutes.home
+            : AppRoutes.birthdayPlan(AppRoutes.home, planId!),
+      // A friend's birthday today: their group's crew chat over Home, as a
+      // crew chat's message opens (Part B).
+      PushKind.birthdayToday =>
+        groupId == null
+            ? AppRoutes.home
+            : AppRoutes.crewChatOn(AppRoutes.home, groupId!),
+      // Home until Part D gives it its place: the envelope over Home.
+      PushKind.birthdayCard => AppRoutes.home,
     };
   }
 

@@ -12286,5 +12286,686 @@
   "pushBirthdayTodayCardOneBody": "The card went out with 1 message. Say happy birthday in crew chat.",
   "@pushBirthdayTodayCardOneBody": {
     "description": "Push, a friend's birthday is today and the card went out with one note (birthday_today): its words, the one-note form (push words have no plurals). Birthday piece 1 (bday-1), Part A. Sent by send-push, which reads it from push_words.json (Sprint 6, decision 4): plain {placeholders} only, no plurals."
+  },
+  "birthdayPlanCountdown": "{count, plural, =0{today} =1{tomorrow} other{in {count} days}}",
+  "@birthdayPlanCountdown": {
+    "description": "How long until a friend’s birthday on their plan page and Home’s heads-up card, when it isn’t a whole number of weeks (V2BdayMember: in 14 days reads birthdayPlanWeeks instead). Lower case: it follows the date. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
+  "birthdayPlanWeeks": "{count, plural, =1{in a week} other{in {count} weeks}}",
+  "@birthdayPlanWeeks": {
+    "description": "How long until a friend’s birthday on their plan page and Home’s heads-up card, a whole number of weeks away (V2BdayPlan, V2BdayHome: in 2 weeks). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "birthdayPlanAgo": "{count, plural, =1{yesterday} other{{count} days ago}}",
+  "@birthdayPlanAgo": {
+    "description": "How long since a friend’s birthday on their plan page after the day (V2BdayPlanAfter: 2 days ago). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "birthdayPlanDayLine": "{weekday}, {date} · {when}",
+  "@birthdayPlanDayLine": {
+    "description": "The line under the plan page’s title (V2BdayPlan: Tuesday, Dec 15 · in 2 weeks; V2BdayPlanAfter: Tuesday, Dec 15 · 2 days ago). {when} is birthdayPlanCountdown or birthdayPlanAgo. Never the year. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "weekday": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Tuesday"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      },
+      "when": {
+        "type": "String",
+        "example": "in 2 weeks"
+      }
+    }
+  },
+  "birthdayPlanWhoSees": "Everyone in {group} can see this page except {name}.",
+  "@birthdayPlanWhoSees": {
+    "description": "The plan page’s note under its title, before the card goes out (V2BdayPlan). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayPlanAfterSent": "The card went out on the day. This plan stays open from {name}’s profile until {date}.",
+  "@birthdayPlanAfterSent": {
+    "description": "The plan page’s note once the card has gone out (V2BdayPlanAfter). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 22"
+      }
+    }
+  },
+  "birthdayPlanAfterNone": "Nobody signed, so no card went out. This plan stays open from {name}’s profile until {date}.",
+  "@birthdayPlanAfterNone": {
+    "description": "The plan page’s note after the day when nobody signed (Builds 11). Not drawn on a board. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 22"
+      }
+    }
+  },
+  "birthdayGroupCardTitle": "Group card",
+  "@birthdayGroupCardTitle": {
+    "description": "The plan page’s Group card row’s title (V2BdayPlan). Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayGroupCardNotSigned": "{count} of {total} have signed. You haven’t yet.",
+  "@birthdayGroupCardNotSigned": {
+    "description": "The Group card row, and Home’s card the day before, while you haven’t signed (V2BdayPlan, V2BdayHomeLast). {total} is everyone in the group but the birthday person. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      },
+      "total": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayGroupCardSigned": "{count} of {total} have signed, you included.",
+  "@birthdayGroupCardSigned": {
+    "description": "The Group card row once you have signed. Not drawn on a board. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      },
+      "total": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayGroupCardSent": "Sent with {count, plural, =1{1 message} other{{count} messages}}",
+  "@birthdayGroupCardSent": {
+    "description": "The Group card row once the card has gone out, before it is opened (V2BdayPlanAfter). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayGroupCardSentOpened": "Sent with {count, plural, =1{1 message} other{{count} messages}} · {name} opened it",
+  "@birthdayGroupCardSentOpened": {
+    "description": "The Group card row once the birthday person has opened the card (V2BdayPlanAfter: Sent with 7 messages · Priya opened it). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      },
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayGroupCardNone": "Nobody signed, so no card went out.",
+  "@birthdayGroupCardNone": {
+    "description": "The Group card row after the day when nobody signed. Not drawn on a board. Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayHomeHeadsUpEyebrow": "{date} · {countdown}",
+  "@birthdayHomeHeadsUpEyebrow": {
+    "description": "Home’s heads-up card: the line over the title, shown in capitals (V2BdayHome: Tue, Dec 15 · in 2 weeks). {countdown} is birthdayPlanCountdown. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Tue, Dec 15"
+      },
+      "countdown": {
+        "type": "String",
+        "example": "in 2 weeks"
+      }
+    }
+  },
+  "birthdayHomeHeadsUpLine": "Sign the card for {name}. {name} can’t see any of it.",
+  "@birthdayHomeHeadsUpLine": {
+    "description": "Home’s heads-up card, before you sign (Decided 9: only what bday-1 builds; bday-2 puts back the board’s words). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayHomeHeadsUpSignedLine": "You signed the card. {name} can’t see any of it.",
+  "@birthdayHomeHeadsUpSignedLine": {
+    "description": "Home’s heads-up card once you have signed. Not drawn on a board. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayHomeLastEyebrow": "Tomorrow · {date}",
+  "@birthdayHomeLastEyebrow": {
+    "description": "Home’s card the day before, the line over the title, shown in capitals (V2BdayHomeLast: Tomorrow · Tue, Dec 15). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Tue, Dec 15"
+      }
+    }
+  },
+  "birthdayHomeLastTitle": "{name}’s card goes out tomorrow",
+  "@birthdayHomeLastTitle": {
+    "description": "Home’s card the day before, for someone who hasn’t signed (V2BdayHomeLast). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayHomeTodayEyebrow": "Today",
+  "@birthdayHomeTodayEyebrow": {
+    "description": "Home’s card on a friend’s birthday, the line over the title, shown in capitals (V2BdayHomeToday). Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayHomeTodaySent": "The card went out with {count, plural, =1{1 message} other{{count} messages}}.",
+  "@birthdayHomeTodaySent": {
+    "description": "Home’s card on a friend’s birthday, once the card has gone out (V2BdayHomeToday). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayHomeTodayOpened": "{sent} {name} opened it at {time}.",
+  "@birthdayHomeTodayOpened": {
+    "description": "Home’s card on a friend’s birthday, once the card is opened (V2BdayHomeToday: The card went out with 7 messages. Priya opened it at 9:14 AM.). {sent} is birthdayHomeTodaySent; {time} is on this phone’s clock. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "sent": {
+        "type": "String",
+        "example": "The card went out with 7 messages."
+      },
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "time": {
+        "type": "String",
+        "example": "9:14 AM"
+      }
+    }
+  },
+  "birthdayHomeSayHappy": "Say happy birthday",
+  "@birthdayHomeSayHappy": {
+    "description": "Home’s card on a friend’s birthday: the button that opens the crew chat (V2BdayHomeToday). Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayCrewPlanLabel": "{tile}. Birthday plan open.",
+  "@birthdayCrewPlanLabel": {
+    "description": "Crew tab’s Birthdays strip: what a screen reader says for a tile with an open plan, once you have signed (Builds 23). {tile} is crewBirthdayCountdownLabel. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "tile": {
+        "type": "String",
+        "example": "Priya’s birthday, Dec 15, in 14 days"
+      }
+    }
+  },
+  "birthdayCrewPlanUnsignedLabel": "{tile}. Birthday plan open. You haven’t signed the card.",
+  "@birthdayCrewPlanUnsignedLabel": {
+    "description": "Crew tab’s Birthdays strip: what a screen reader says for a tile with an open plan you haven’t signed (V2BdayCrew). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "tile": {
+        "type": "String",
+        "example": "Priya’s birthday, Dec 15, in 14 days"
+      }
+    }
+  },
+  "inboxBirthdayHeadsUp": "{name}’s birthday is in 2 weeks. There’s a card to sign.",
+  "@inboxBirthdayHeadsUp": {
+    "description": "Notifications: the row the heads-up leaves (Decided 7). Not drawn on a board; the push’s words (V2BdayPush, Decided 9). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "inboxBirthdayLastCall": "{name}’s card goes out tomorrow. Add yours before it goes.",
+  "@inboxBirthdayLastCall": {
+    "description": "Notifications: the row the last call leaves (Decided 7). Not drawn on a board; the push’s words (V2BdayPushMore). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "inboxBirthdayToday": "It’s {name}’s birthday. Say happy birthday in crew chat.",
+  "@inboxBirthdayToday": {
+    "description": "Notifications: the row a friend’s birthday leaves on the day (Decided 7). Not drawn on a board; the push’s words (V2BdayPushMore). Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayPlanGoneTitle": "This plan has closed",
+  "@birthdayPlanGoneTitle": {
+    "description": "The plan page when the plan can’t be read: closed, or the person left. Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayPlanGoneMessage": "A birthday plan stays open for a week after the day.",
+  "@birthdayPlanGoneMessage": {
+    "description": "Under birthdayPlanGoneTitle. Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayPlanGoneBack": "Back to {place}",
+  "@birthdayPlanGoneBack": {
+    "description": "The way back from a closed plan. {place} is the tab’s or person’s name. Birthday piece 1 (bday-1), Part B.",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "example": "Home"
+      }
+    }
+  },
+  "birthdayPlanLoadFailedTitle": "Couldn’t load this plan",
+  "@birthdayPlanLoadFailedTitle": {
+    "description": "The plan page when its first read fails. Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayPlanLoadFailedMessage": "Check your connection and try again.",
+  "@birthdayPlanLoadFailedMessage": {
+    "description": "Under birthdayPlanLoadFailedTitle. Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdayPlanLoadingLabel": "Loading the birthday plan",
+  "@birthdayPlanLoadingLabel": {
+    "description": "What a screen reader says for the plan page’s skeleton. Birthday piece 1 (bday-1), Part B."
+  },
+  "birthdaySignTitle": "Sign {name}’s card",
+  "@birthdaySignTitle": {
+    "description": "Sign the group card: the title (V2BdayCard, V2BdayCardSigned: Sign Priya’s card). Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdaySignOpensOn": "{name} opens it on the day, {date}, and not before.",
+  "@birthdaySignOpensOn": {
+    "description": "Sign the group card: the line under the title (V2BdayCard). {date} is the birthday, the month and day in the order of the phone’s region, never the year. Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      }
+    }
+  },
+  "birthdaySignField": "Your message",
+  "@birthdaySignField": {
+    "description": "Sign the group card: the note field’s label (V2BdayCard). At most birthday_note_max_length characters, with no counter, as the chat box. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignSoFar": "Signed so far · {count}",
+  "@birthdaySignSoFar": {
+    "description": "Sign the group card, before you sign: the heading over everyone’s notes so far (V2BdayCard: Signed so far · 4). Once you have signed it reads birthdaySignedSoFar (5 of 7). Shown in upper case. Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "birthdaySignYouSigned": "You signed",
+  "@birthdaySignYouSigned": {
+    "description": "Sign the group card, signed: the row that replaces the field (V2BdayCardSigned). Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignChangeUntil": "You can change it until the card goes out on {date}.",
+  "@birthdaySignChangeUntil": {
+    "description": "Sign the group card, signed: the line under You signed while the note can still change (V2BdayCardSigned). {date} is the birthday, month and day, never the year. Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      }
+    }
+  },
+  "birthdaySignWentOut": "Your note went out with the card.",
+  "@birthdaySignWentOut": {
+    "description": "Sign the group card, signed, once the card has gone out and the note can no longer change: the line under You signed, with no Edit. No board draws it (Part C, decision C4). Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignEdit": "Edit",
+  "@birthdaySignEdit": {
+    "description": "Sign the group card, signed: the small button that brings the field back with your note in it (V2BdayCardSigned). Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignEditLabel": "Edit your message",
+  "@birthdaySignEditLabel": {
+    "description": "Sign the group card, signed: what a screen reader says for Edit. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignSigned": "Signed",
+  "@birthdaySignSigned": {
+    "description": "Sign the group card: the button once your note is in, with a check, greyed (Motion 34 · Signing the card). Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignSigning": "Signing",
+  "@birthdaySignSigning": {
+    "description": "Sign the group card: Sign the card while the note is on its way. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignYou": "You",
+  "@birthdaySignYou": {
+    "description": "Sign the group card: the name under your own note (V2BdayCardSigned). Your face keeps your initial. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignStillToSign": "Still to sign: {names}. {appName} reminds them the day before.",
+  "@birthdaySignStillToSign": {
+    "description": "Sign the group card, signed: who hasn’t signed yet, in name order (V2BdayCardSigned: Still to sign: Alex and Tess. Rounds reminds them the day before.). {names} is birthdaySignNamesPair and birthdaySignNamesMore. {appName} is the app config’s name. From the day before on it reads birthdaySignStillToSignNow. Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Alex and Tess"
+      },
+      "appName": {
+        "type": "String",
+        "example": "Rounds"
+      }
+    }
+  },
+  "birthdaySignStillToSignNow": "Still to sign: {names}.",
+  "@birthdaySignStillToSignNow": {
+    "description": "Sign the group card, from the day before on, when the reminder has gone or is going: who hasn’t signed yet, in name order. No board draws it (Part C, decision C5). Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Alex and Tess"
+      }
+    }
+  },
+  "birthdaySignNamesPair": "{first} and {second}",
+  "@birthdaySignNamesPair": {
+    "description": "Sign the group card: the last two names in Still to sign (Alex and Tess). {first} may itself be a list from birthdaySignNamesMore. Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "second": {
+        "type": "String",
+        "example": "Tess"
+      }
+    }
+  },
+  "birthdaySignNamesMore": "{names}, {next}",
+  "@birthdaySignNamesMore": {
+    "description": "Sign the group card: one more name in a longer Still to sign, before the last two are joined by birthdaySignNamesPair (Alex, Dana and Tess). Birthday piece 1 (bday-1), Part C: signing.",
+    "placeholders": {
+      "names": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "next": {
+        "type": "String",
+        "example": "Dana"
+      }
+    }
+  },
+  "birthdaySignFailed": "Your message didn’t go through. Check your connection and try again.",
+  "@birthdaySignFailed": {
+    "description": "Sign the group card: the problem toast when signing or saving an edit fails, with Retry. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignTooLate": "The card has gone out, so your message can’t change now.",
+  "@birthdaySignTooLate": {
+    "description": "Sign the group card: the toast when an edit reaches the server after the card went out (Builds 3). Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignLoading": "Loading the card",
+  "@birthdaySignLoading": {
+    "description": "Sign the group card: what a screen reader says while it loads. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignLoadFailedTitle": "Couldn’t load the card",
+  "@birthdaySignLoadFailedTitle": {
+    "description": "Sign the group card: the error state’s title when it can’t load. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignNotFoundTitle": "This plan isn’t open",
+  "@birthdaySignNotFoundTitle": {
+    "description": "Sign the group card: the title when the plan can’t be read: closed, or you are no longer in the group. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdaySignNotFoundMessage": "It may have closed, or you’re no longer in the group.",
+  "@birthdaySignNotFoundMessage": {
+    "description": "Sign the group card: the line under This plan isn’t open. Birthday piece 1 (bday-1), Part C: signing."
+  },
+  "birthdayCardDay": "{weekday}, {date}",
+  "@birthdayCardDay": {
+    "description": "The birthday the card is for, over the envelope's greeting (in upper case, with the cake) and over the card's greeting (V2BdayEnvelope, V2BdayCardOpen: Tuesday, Dec 15). Never the year. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "weekday": {
+        "type": "DateTime",
+        "format": "EEEE",
+        "example": "Tuesday"
+      },
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd",
+        "example": "Dec 15"
+      }
+    }
+  },
+  "birthdayCardPlace": "{at} of {count}",
+  "@birthdayCardPlace": {
+    "description": "Over the envelope's greeting in place of the date, in upper case, when cards came from two groups or more: which envelope this is (Decided 11: 1 of 2, then 2 of 2). The date moves under the greeting. No board draws it. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "at": {
+        "type": "int",
+        "example": "1"
+      },
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "birthdayGreeting": "Happy birthday, {name}",
+  "@birthdayGreeting": {
+    "description": "The greeting on the envelope and the card (V2BdayEnvelope, V2BdayCardOpen: Happy birthday, Priya). On the card the name starts its own line, in coral. {name} is the birthday person's first name. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayGreetingNoName": "Happy birthday",
+  "@birthdayGreetingNoName": {
+    "description": "The greeting on the envelope and the card when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardFrom": "A card from {group}",
+  "@birthdayCardFrom": {
+    "description": "The envelope's title in its window, and the name a screen reader hears for the envelope's dialog (V2BdayEnvelope; Builds 23). Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayCardSigners": "{word, select, one{One friend signed it for you.} two{Two friends signed it for you.} three{Three friends signed it for you.} four{Four friends signed it for you.} five{Five friends signed it for you.} six{Six friends signed it for you.} seven{Seven friends signed it for you.} eight{Eight friends signed it for you.} nine{Nine friends signed it for you.} ten{Ten friends signed it for you.} other{{count} friends signed it for you.}}",
+  "@birthdayCardSigners": {
+    "description": "The line under the envelope's title (V2BdayEnvelope: Seven friends signed it for you.). The count is the notes on the card, less any from people the birthday person blocked (Builds 14). {word} is the count as a word, one to ten (`birthdaySignerWord`), else other, when {count} is written in figures. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "word": {
+        "type": "String",
+        "example": "seven"
+      },
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayEnvelopePicture": "A sealed envelope from {group}, addressed to {name}",
+  "@birthdayEnvelopePicture": {
+    "description": "What a screen reader hears for the envelope's picture (V2BdayEnvelope). Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
+  },
+  "birthdayEnvelopePictureNoName": "A sealed envelope from {group}",
+  "@birthdayEnvelopePictureNoName": {
+    "description": "What a screen reader hears for the envelope's picture when the birthday person's name couldn't be read. No board draws it. Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayEnvelopeOpen": "Open it",
+  "@birthdayEnvelopeOpen": {
+    "description": "The envelope's main button, which opens the card (V2BdayEnvelope, Motion 49). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayEnvelopeLater": "Later",
+  "@birthdayEnvelopeLater": {
+    "description": "The envelope's second button: the window goes and the card waits on Home for the day (V2BdayEnvelope, Builds 13). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardSigned": "{group} signed a card for you.",
+  "@birthdayCardSigned": {
+    "description": "The line under the card's greeting (V2BdayCardOpen: The Usuals signed a card for you.). Birthday piece 1 (bday-1), Part D: the card.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayCardMessages": "Messages",
+  "@birthdayCardMessages": {
+    "description": "What a screen reader hears for the card's sheet of notes (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardClose": "Close",
+  "@birthdayCardClose": {
+    "description": "What a screen reader hears for the card's close button, the X at its top (V2BdayCardOpen). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardEnd": "That’s everyone. The card stays on your profile.",
+  "@birthdayCardEnd": {
+    "description": "Under the last note on the card (V2BdayCardThanks). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardSayThanks": "Say thanks in crew chat",
+  "@birthdayCardSayThanks": {
+    "description": "The button at the card's end: it closes the card and opens the group's crew chat with the thanks in the message box (V2BdayCardThanks, Builds 15). Only on a card that came today. Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayCardThanksDraft": "Thank you, everyone! I loved the card.",
+  "@birthdayCardThanksDraft": {
+    "description": "What Say thanks puts in the crew chat's message box, for the birthday person to send or change (Builds 15, Decided 10). Birthday piece 1 (bday-1), Part D: the card."
+  },
+  "birthdayYourDayOverline": "Today · your birthday",
+  "@birthdayYourDayOverline": {
+    "description": "The overline on Home's card on your birthday (V2BdayHomeDay: TODAY · YOUR BIRTHDAY). Shown in upper case. Birthday piece 1 (bday-1), Part E."
+  },
+  "birthdayCardFromGroup": "A card from {group}",
+  "@birthdayCardFromGroup": {
+    "description": "The title of Home's card on your birthday (V2BdayHomeDay: A card from The Usuals). {group} is the group's name as the card keeps it. Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      }
+    }
+  },
+  "birthdayMessageCount": "{count, plural, =1{1 message} other{{count} messages}}",
+  "@birthdayMessageCount": {
+    "description": "How many notes are on a birthday card, beside the signers' faces on Home's card on your birthday (V2BdayHomeDay: 7 messages). Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdaySignersLabel": "{count, plural, =1{1 friend signed it} other{{count} friends signed it}}",
+  "@birthdaySignersLabel": {
+    "description": "A screen reader's line for the signers' faces on Home's card on your birthday (V2BdayHomeDay). Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "birthdayOpenYourCard": "Open your card",
+  "@birthdayOpenYourCard": {
+    "description": "The button on Home's card on your birthday, which opens the card (V2BdayHomeDay: Open your card). Birthday piece 1 (bday-1), Part E."
+  },
+  "youBirthdayCardsHeading": "Birthday cards",
+  "@youBirthdayCardsHeading": {
+    "description": "The heading over your profile's birthday cards (V2BdayYouCards: BIRTHDAY CARDS). Shown in upper case. Birthday piece 1 (bday-1), Part E."
+  },
+  "youBirthdayCardLine": "{day} · {count, plural, =1{1 message} other{{count} messages}}",
+  "@youBirthdayCardLine": {
+    "description": "The line under a group's name in your profile's Birthday cards: the birthday it was for, with its year, and how many notes it has (V2BdayYouCards: Dec 15, 2026 · 7 messages). Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "yMMMd",
+        "example": "2026-12-15"
+      },
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "youBirthdayCardsOnlyYou": "Only you see your cards.",
+  "@youBirthdayCardsOnlyYou": {
+    "description": "Under your profile's Birthday cards (V2BdayYouCards). Birthday piece 1 (bday-1), Part E."
+  },
+  "chatLineBirthdayToday": "{name}’s birthday is today",
+  "@chatLineBirthdayToday": {
+    "description": "The crew chat's line on someone's birthday, for everyone in the group, the birthday person too (V2BdayCrewChatDay: Priya’s birthday is today). The part that reads as birthdayPlanTitle is drawn bolder. Also the crew chat card's line while it is the last thing said. Birthday piece 1 (bday-1), Part E.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Priya"
+      }
+    }
   }
 }

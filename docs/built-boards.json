@@ -1304,6 +1304,111 @@
       "dark": "DarkV2SettingsTour",
       "sprint": "tour-1",
       "shipped": null
+    },
+    {
+      "board": "V2BdayCrew",
+      "dark": "DarkV2BdayCrew",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayMember",
+      "dark": "DarkV2BdayMember",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayHome",
+      "dark": "DarkV2BdayHome",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayPlan",
+      "dark": "DarkV2BdayPlan",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayCard",
+      "dark": "DarkV2BdayCard",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayCardSigned",
+      "dark": "DarkV2BdayCardSigned",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayHomeLast",
+      "dark": "DarkV2BdayHomeLast",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayEnvelope",
+      "dark": "DarkV2BdayEnvelope",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayHomeDay",
+      "dark": "DarkV2BdayHomeDay",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayCardOpen",
+      "dark": "DarkV2BdayCardOpen",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayCardThanks",
+      "dark": "DarkV2BdayCardThanks",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayCrewChatDay",
+      "dark": "DarkV2BdayCrewChatDay",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayHomeToday",
+      "dark": "DarkV2BdayHomeToday",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayYouCards",
+      "dark": "DarkV2BdayYouCards",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2BdayPlanAfter",
+      "dark": "DarkV2BdayPlanAfter",
+      "sprint": "bday-1",
+      "shipped": null,
+      "canvas": null
     }
   ]
 }
