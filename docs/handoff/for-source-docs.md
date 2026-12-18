@@ -2,6 +2,12 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Birthday piece 2:
+
+- **Spec:** the rows for `wishlist_items` and `wishlist_claims` are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec.
+- **Sprint plan, Sprint 23:** the release line can say Birthday autopilot ships in 1.6.0 (Caleb, Dec 18), not after it.
+- **Notion:** the Birthday autopilot deep dive can say `bday-2` is built and merged (PR 127, Dec 18) and closed, waiting on phones, and that all three pieces ship in 1.6.0. It moves to "9 Archive" once `bday-3` is closed.
+
 From Birthday piece 1:
 
 - **Sprint plan, Sprint 23 · Birthday autopilot** (`docs/plan/sprint-plan.md`): the deep dive (Dec 16) ships it as three pieces, `bday-1` to `bday-3`, with twelve new boards, Motion 49 in place of Motion 27, the tables `birthday_plans` and `birthday_card_notes`, four push kinds and the version gate. The approved plans are `docs/sprints/bday-1-plan.md` and the two beside it.

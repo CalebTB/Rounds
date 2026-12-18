@@ -2,6 +2,13 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Birthday piece 2 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-2.md`):
+
+- **All of Birthday autopilot ships in 1.6.0, with 1.6.1 for Android** (Caleb, Dec 18): it is the last thing 1.6.0 takes; then work turns to Rounds+ for 2.0.
+- **A wishlist is one per person, for every group,** separate from Secret Santa's (Decided 2), up to `wish_links_max_count` links with Santa's link and name rules. Friends read it only through `plan_wishlist`, during a plan they see (`sees_birthday_plan`); it is not on a member's profile the rest of the year.
+- **Claims belong to a plan** (one group, one birthday), and are the server's secret from the owner: `plan_wishlist` gives each wish as `open`, `taken` or `yours`, never who. Nobody writes `wishlist_claims` from the phone; only `claim_wish` and `unclaim_wish`. A leaver's claims in that group go; removing a wish takes its claims, telling nobody.
+- **Golden-failure images are never committed:** `.gitignore` ignores `**/failures/` (the close).
+
 From Birthday piece 1 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-1.md`):
 
 - **A birthday plan is the server's secret** (Builds 2): the birthday person never reads `birthday_plans` or `birthday_card_notes`, before or after the day, only their sent cards through `birthday_cards()`, less notes by people they blocked. Friends read through `sees_birthday_plan` (and `seen_birthday_plans`, which names authors who have since left). Nobody writes either table from the phone. `bday-2` and `bday-3` hang their rows off the same plan and the same rule.
