@@ -77,7 +77,9 @@
   "chat_poll_choices",
   "chat_poll_votes",
   "birthday_plans",
-  "birthday_card_notes"
+  "birthday_card_notes",
+  "wishlist_items",
+  "wishlist_claims"
  ],
  "server_functions": [
   "is_group_member",
@@ -286,7 +288,13 @@
   "app_version_at_least",
   "push_birthday_card",
   "drop_birthday_plans_on_leave",
-  "birthday_plans_follow_profile"
+  "birthday_plans_follow_profile",
+  "plan_wishlist",
+  "claim_wish",
+  "unclaim_wish",
+  "wishlist_place_item",
+  "wishlist_drop_claims_on_leave",
+  "wishlist_follow_profile"
  ],
  "notification_kinds": [
   "event_new",
