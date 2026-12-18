@@ -81,11 +81,13 @@ No file in `lib/features/event_pay/` or the expense form changed.
 
 For the join's pull request, on the local stack:
 
-1. Sign in as Caleb. Open Priya's birthday plan from Crew (the seeded chip-in). The Gift chip-in row reads "Stand mixer · $140 of $220 · Jordan's organising" with a bar.
-2. Tap it. Tap Chip in, type 30, tap Pay with Venmo: Venmo opens with $30.00. Come back and tap Mark as paid: the check plays, then Done. The bar grows to $170, "$50 to go", and your tile rises in.
-3. Tap Change your part, then Take back your $30: the total goes back to $140.
+The seeded chip-in is Sam's (Part A's A8), so its amounts may differ from the boards'.
+
+1. Sign in as Caleb. Open Priya's birthday plan from Crew. The Gift chip-in row reads "<gift> · $<in> of $<target> · Sam's organising" with a bar.
+2. Tap it. Tap Chip in, type 30, tap Pay with Venmo: Venmo opens with $30.00. Come back and tap Mark as paid: the check plays, then Done. The amount goes up by $30, the bar grows, and your tile rises in.
+3. Tap Change your part, then Take back your $30: the total goes back.
 4. Turn on Reduce Motion and chip in again: the numbers cross-fade, nothing slides.
-5. Sign in as Jordan. The chip-in has the pencil; change the target to 250 and save: it reads "of $250 · $110 to go". In the form, Cancel the chip-in is replaced by "Friends have chipped in, so it can't be cancelled now."
+5. Sign in as Sam. The chip-in has the pencil; change the target and save: the line under the amount follows. In the form, Cancel the chip-in is replaced by "Friends have chipped in, so it can't be cancelled now."
 
 ## Checks
 
