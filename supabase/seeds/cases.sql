@@ -30,7 +30,8 @@
 -- Gift chip-in (bday-3): Sam is organising a stand mixer for Priya in her
 -- plan, $140 of $220 in from five (Sam, Marcus, Dana, Leo, Nina); Jordan and
 -- Alex haven't chipped in. Sam has pay links (Venmo, Cash App, Zelle), so
--- Chip in shows them.
+-- Chip in shows them. Its link is Priya's Stand mixer wish's, so that wish
+-- reads "The group's chip-in" on her wishlist (Part C).
 --
 -- Circles (Sprint 16.5): Sam started Climbers in The Usuals with Alex and
 -- Priya, and made Climbing gym, coming up, just for them. Jordan, also in

@@ -98,6 +98,7 @@ class SupabaseWishlistRepository implements WishlistRepository {
     'open' => WishState.open,
     'taken' => WishState.taken,
     'yours' => WishState.yours,
+    'chip_in' => WishState.chipIn,
     _ => throw const WishlistFailure(WishlistProblem.unreachable),
   };
 

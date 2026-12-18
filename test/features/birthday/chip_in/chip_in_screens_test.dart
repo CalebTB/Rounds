@@ -81,7 +81,7 @@ void main() {
     });
 
     testWidgets('is one of the plan page\'s rows', (tester) async {
-      expect(birthdayPlanRows, hasLength(2));
+      expect(birthdayPlanRows, hasLength(3));
     });
 
     testWidgets('opens the chip-in', (tester) async {

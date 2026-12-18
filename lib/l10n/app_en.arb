@@ -13367,5 +13367,19 @@
         "example": "Rounds"
       }
     }
+  },
+  "wishlistGroupChipIn": "The group’s chip-in",
+  "@wishlistGroupChipIn": {
+    "description": "A friend's wishlist: the end of the tile of the wish whose link is the plan's gift chip-in's, in place of Claim (V2BdayWish: The group’s chip-in). Tapping it opens the chip-in. Birthday piece 3 (bday-3), Part C."
+  },
+  "wishlistGroupChipInLabel": "The group’s chip-in for {wish}. Opens the chip-in.",
+  "@wishlistGroupChipInLabel": {
+    "description": "A friend's wishlist: what a screen reader hears for “The group’s chip-in” on a wish. Birthday piece 3 (bday-3), Part C.",
+    "placeholders": {
+      "wish": {
+        "type": "String",
+        "example": "Stand mixer"
+      }
+    }
   }
 }

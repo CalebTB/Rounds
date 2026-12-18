@@ -12,7 +12,8 @@ import 'wish_tile_end.dart';
 /// At the top its name in `body-strong` (the site when it has none) over
 /// the link icon and the site in `footnote` and `text-muted`, on one line;
 /// at the bottom, `space-2` or more under them, its end for the reader
-/// (`WishTileEnd`): Claim, Taken, or "You're getting this" with Undo.
+/// (`WishTileEnd`): Claim, Taken, "You're getting this" with Undo, or
+/// "The group's chip-in" (bday-3).
 ///
 /// The whole tile opens the link in the browser ([onOpen]); its end's
 /// buttons are their own targets. A taken wish stays in its place (Decided
@@ -24,12 +25,14 @@ class FriendWishTile extends StatelessWidget {
     required this.onOpen,
     required this.onClaim,
     required this.onUndo,
+    required this.onOpenChipIn,
   });
 
   final PlanWish wish;
   final VoidCallback onOpen;
   final VoidCallback onClaim;
   final VoidCallback onUndo;
+  final VoidCallback onOpenChipIn;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +45,7 @@ class FriendWishTile extends StatelessWidget {
       WishState.open => null,
       WishState.taken => strings.wishlistTaken,
       WishState.yours => strings.wishlistYours,
+      WishState.chipIn => strings.wishlistGroupChipIn,
     };
     return Pressable(
       onTap: onOpen,
@@ -79,6 +83,7 @@ class FriendWishTile extends StatelessWidget {
                   wishTitle: title,
                   onClaim: onClaim,
                   onUndo: onUndo,
+                  onOpenChipIn: onOpenChipIn,
                 ),
               ],
             ),

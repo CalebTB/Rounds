@@ -11955,6 +11955,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t reach {appName}. Check your connection and try again.'**
   String chipInProblemUnreachable(String appName);
+
+  /// A friend's wishlist: the end of the tile of the wish whose link is the plan's gift chip-in's, in place of Claim (V2BdayWish: The group’s chip-in). Tapping it opens the chip-in. Birthday piece 3 (bday-3), Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The group’s chip-in'**
+  String get wishlistGroupChipIn;
+
+  /// A friend's wishlist: what a screen reader hears for “The group’s chip-in” on a wish. Birthday piece 3 (bday-3), Part C.
+  ///
+  /// In en, this message translates to:
+  /// **'The group’s chip-in for {wish}. Opens the chip-in.'**
+  String wishlistGroupChipInLabel(String wish);
 }
 
 class _AppLocalizationsDelegate

@@ -11,9 +11,11 @@ import '../data/wishlist_repository.dart';
 
 /// The end of a wish's tile for the friend reading it (V2BdayWish): Claim
 /// as the small `fill` button; "Taken" in `label` and `text-subtle`, with
-/// no name on it; or "You're getting this" in `label` with Undo, `space-2`
+/// no name on it; "You're getting this" in `label` with Undo, `space-2`
 /// after it, in `label` and `text-muted`, Undo going under it once the two
-/// don't fit side by side.
+/// don't fit side by side; or, on the plan's chip-in's gift (bday-3,
+/// Builds 8), "The group's chip-in" in `label` and `text-muted`, which
+/// opens the chip-in.
 ///
 /// Motion 20 · Claim an item, as the bring list plays it: Claim squeezes
 /// as it is pressed, and the old end sinks away as the new one rises into
@@ -28,6 +30,7 @@ class WishTileEnd extends StatelessWidget {
     required this.wishTitle,
     required this.onClaim,
     required this.onUndo,
+    required this.onOpenChipIn,
   });
 
   final WishState state;
@@ -36,6 +39,9 @@ class WishTileEnd extends StatelessWidget {
   final String wishTitle;
   final VoidCallback onClaim;
   final VoidCallback onUndo;
+
+  /// Opens the plan's gift chip-in, from "The group's chip-in".
+  final VoidCallback onOpenChipIn;
 
   @override
   Widget build(BuildContext context) {
@@ -67,30 +73,20 @@ class WishTileEnd extends StatelessWidget {
               style: AppTextStyles.label.copyWith(color: c.text),
             ),
           ),
-          Pressable(
+          _TextButton(
+            label: strings.wishlistUndo,
+            semanticLabel: strings.wishlistUndoLabel(wishTitle),
             onTap: () {
               unawaited(HapticFeedback.lightImpact());
               onUndo();
             },
-            semanticLabel: strings.wishlistUndoLabel(wishTitle),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minWidth: AppSizes.tapMin,
-                minHeight: AppSizes.tapMin,
-              ),
-              child: Center(
-                widthFactor: 1,
-                heightFactor: 1,
-                child: ExcludeSemantics(
-                  child: Text(
-                    strings.wishlistUndo,
-                    style: AppTextStyles.label.copyWith(color: c.textMuted),
-                  ),
-                ),
-              ),
-            ),
           ),
         ],
+      ),
+      WishState.chipIn => _TextButton(
+        label: strings.wishlistGroupChipIn,
+        semanticLabel: strings.wishlistGroupChipInLabel(wishTitle),
+        onTap: onOpenChipIn,
       ),
     };
     // Each end takes the tile's width, its words at the start, so the old
@@ -110,4 +106,42 @@ class WishTileEnd extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Words in `label` and `text-muted` to tap, at least `tap-min` each way:
+/// Undo, and "The group's chip-in".
+class _TextButton extends StatelessWidget {
+  const _TextButton({
+    required this.label,
+    required this.semanticLabel,
+    required this.onTap,
+  });
+
+  final String label;
+  final String semanticLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: onTap,
+    semanticLabel: semanticLabel,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(
+        minWidth: AppSizes.tapMin,
+        minHeight: AppSizes.tapMin,
+      ),
+      child: Center(
+        widthFactor: 1,
+        heightFactor: 1,
+        child: ExcludeSemantics(
+          child: Text(
+            label,
+            style: AppTextStyles.label.copyWith(
+              color: context.colors.textMuted,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

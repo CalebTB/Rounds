@@ -8418,4 +8418,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String chipInProblemUnreachable(String appName) {
     return 'Couldn’t reach $appName. Check your connection and try again.';
   }
+
+  @override
+  String get wishlistGroupChipIn => 'The group’s chip-in';
+
+  @override
+  String wishlistGroupChipInLabel(String wish) {
+    return 'The group’s chip-in for $wish. Opens the chip-in.';
+  }
 }

@@ -175,15 +175,15 @@ select is(
   (select string_agg(w.name || ':' || w.state, ', ')
      from public.plan_wishlist((select id from public.seen_birthday_plans()
                                  where person_name = 'Priya')) w),
-  'Stand mixer:open, Trail shoes:open, Cookbook:taken, Film camera:taken, Plant pot:open',
-  'Jordan sees Priya''s five wishes on her plan, two taken');
+  'Stand mixer:chip_in, Trail shoes:open, Cookbook:taken, Film camera:taken, Plant pot:open',
+  'Jordan sees Priya''s five wishes on her plan, two taken and the Stand mixer as Sam''s chip-in (bday-3 Part C)');
 set local request.jwt.claims to
   '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}';
 select is(
   (select string_agg(w.name || ':' || w.state, ', ')
      from public.plan_wishlist((select id from public.seen_birthday_plans()
                                  where person_name = 'Priya')) w),
-  'Stand mixer:open, Trail shoes:open, Cookbook:taken, Film camera:yours, Plant pot:open',
+  'Stand mixer:chip_in, Trail shoes:open, Cookbook:taken, Film camera:yours, Plant pot:open',
   'Sam sees the Film camera as his');
 select is((select string_agg(name, ', ' order by position) from public.wishlist_items),
   'Wool socks, Card game, Grill set', 'and reads his own three wishes');
