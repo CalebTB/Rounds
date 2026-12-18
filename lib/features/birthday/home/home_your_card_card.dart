@@ -93,32 +93,37 @@ class _HomeYourCardCardState extends ConsumerState<HomeYourCardCard> {
               ),
             ),
             if (count > 0)
-              Row(
-                spacing: AppSpacing.space2,
-                children: [
-                  AppAvatarStack(
-                    people: [
-                      for (final note in card.notes.take(AppAvatarStack.shown))
-                        (
-                          name: note.authorName,
-                          color: note.color,
-                          photo: null,
-                          id: note.authorId,
+              // Heard as one: "7 friends signed it, 7 messages".
+              MergeSemantics(
+                child: Row(
+                  spacing: AppSpacing.space2,
+                  children: [
+                    AppAvatarStack(
+                      people: [
+                        for (final note in card.notes.take(
+                          AppAvatarStack.shown,
+                        ))
+                          (
+                            name: note.authorName,
+                            color: note.color,
+                            photo: null,
+                            id: note.authorId,
+                          ),
+                      ],
+                      semanticLabel: words.birthdaySignersLabel(count),
+                      size: AvatarSize.xs,
+                      ring: c.plum,
+                    ),
+                    Expanded(
+                      child: Text(
+                        words.birthdayMessageCount(count),
+                        style: AppTextStyles.footnote.copyWith(
+                          color: c.onPlumMuted,
                         ),
-                    ],
-                    semanticLabel: words.birthdaySignersLabel(count),
-                    size: AvatarSize.xs,
-                    ring: c.plum,
-                  ),
-                  Expanded(
-                    child: Text(
-                      words.birthdayMessageCount(count),
-                      style: AppTextStyles.footnote.copyWith(
-                        color: c.onPlumMuted,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             AppButton(
               label: words.birthdayOpenYourCard,

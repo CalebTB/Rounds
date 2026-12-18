@@ -66,7 +66,9 @@ class BirthdayEnvelopeWatch {
     if (_disposed) return;
     _owed = true;
     // After the frame, so a push tap's move to Home has been made.
-    SchedulerBinding.instance.addPostFrameCallback((_) => _check());
+    SchedulerBinding.instance
+      ..addPostFrameCallback((_) => _check())
+      ..scheduleFrame();
   }
 
   void _check() {
