@@ -2,18 +2,23 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Birthday piece 3:
+
+- **Spec:** the rows for `birthday_chip_ins` and `birthday_chip_in_shares` are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec.
+- **Sprint plan, Sprint 23:** Birthday autopilot is built whole, in three pieces (`bday-1` to `bday-3`, PRs 124 to 130), and ships in 1.6.0.
+- **The canvas** Rounds · Birthdays: Motion 33 doesn't draw the pop at the target or the amount on one line (Caleb, Dec 18); `V2BdayChipInNew` is built as a full screen that rises, which the plan's Builds 2 calls a sheet (B1). Redraw, or leave it until the boards become the app's screenshots.
+- **Notion:** done by this close. The Birthday autopilot deep dive moved to "9 Archive" on Dec 18, with its calls in 5 Decisions and the Features rows as built.
+
 From Birthday piece 2:
 
 - **Spec:** the rows for `wishlist_items` and `wishlist_claims` are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec.
 - **Sprint plan, Sprint 23:** the release line can say Birthday autopilot ships in 1.6.0 (Caleb, Dec 18), not after it.
-- **Notion:** the Birthday autopilot deep dive can say `bday-2` is built and merged (PR 127, Dec 18) and closed, waiting on phones, and that all three pieces ship in 1.6.0. It moves to "9 Archive" once `bday-3` is closed.
 
 From Birthday piece 1:
 
 - **Sprint plan, Sprint 23 · Birthday autopilot** (`docs/plan/sprint-plan.md`): the deep dive (Dec 16) ships it as three pieces, `bday-1` to `bday-3`, with twelve new boards, Motion 49 in place of Motion 27, the tables `birthday_plans` and `birthday_card_notes`, four push kinds and the version gate. The approved plans are `docs/sprints/bday-1-plan.md` and the two beside it.
 - **Spec:** the rows for `birthday_plans` and `birthday_card_notes`, the four push kinds and the four `app_config` keys are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec, with `group_name` and `created_at` on the plan (A9).
 - **The canvas** Rounds · Birthdays: the boards were copied into `design/` at `1797482077-6c8d` (G1). "1 OF 2" on a second envelope (Decided 11) isn't drawn; draw it there, or leave it until the boards become screenshots.
-- **Notion:** the Birthday autopilot deep dive can say `bday-1` is built and merged (PRs 124 and 125, Dec 18) and closed, waiting on phones. It moves to "9 Archive" once `bday-2` and `bday-3` are closed too.
 
 From Sprint 18:
 
