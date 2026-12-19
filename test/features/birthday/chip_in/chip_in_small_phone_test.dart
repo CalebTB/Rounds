@@ -97,7 +97,7 @@ void main() {
     await tapText(tester, 'Mark as paid');
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    expect(find.text('\$170'), findsOneWidget);
+    expect(find.text('\$170 of \$220 · \$50 to go'), findsOneWidget);
     expect(find.text('You'), findsOneWidget);
   });
 }

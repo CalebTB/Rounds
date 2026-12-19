@@ -7,6 +7,11 @@ import '../../../core/widgets/widgets.dart';
 /// sheet has had `durationBase` to leave.
 const Duration chipInFillsAfter = AppDurations.durationBase;
 
+/// How long the bar takes to grow to its new total, once the sheet has
+/// gone: `durationLoader`, slow enough to watch it fill like a progress
+/// bar rather than jump (Caleb, Dec 18; Motion 33 had `durationBase`).
+const Duration chipInBarGrows = AppDurations.durationLoader;
+
 /// Words on the chip-in that change when someone chips in (Motion 33,
 /// "Amount crossfades"): the old words stay for [chipInFillsAfter], fade
 /// out in `durationFast`, and the new ones fade in, in the same place and
@@ -14,11 +19,26 @@ const Duration chipInFillsAfter = AppDurations.durationBase;
 ///
 /// With Reduce Motion on, or the first time it shows, the words are simply
 /// there; Reduce Motion gets one fast crossfade.
+///
+/// A [tail] goes on the same line in its own [tailStyle], sharing the
+/// baseline, and wraps under the words when the line runs out of room
+/// ("$220 of $220", Caleb on Dec 18).
 class ChipInSwapText extends StatefulWidget {
-  const ChipInSwapText(this.text, {super.key, required this.style});
+  const ChipInSwapText(
+    this.text, {
+    super.key,
+    required this.style,
+    this.tail,
+    this.tailStyle,
+  });
 
   final String text;
   final TextStyle style;
+  final String? tail;
+  final TextStyle? tailStyle;
+
+  /// What the words read, for telling when they change.
+  String get _reads => tail == null ? text : '$text $tail';
 
   @override
   State<ChipInSwapText> createState() => _ChipInSwapTextState();
@@ -32,7 +52,7 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
     duration: chipInFillsAfter + AppDurations.durationFast * 2,
   )..value = 1;
 
-  late String _old = widget.text;
+  late ChipInSwapText _old = widget;
 
   /// Where the old words have faded out and the new ones start in.
   double get _half =>
@@ -42,8 +62,8 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
   @override
   void didUpdateWidget(ChipInSwapText oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.text == widget.text) return;
-    _old = oldWidget.text;
+    if (oldWidget._reads == widget._reads) return;
+    _old = oldWidget;
     if (ReduceMotion.isOn(context)) {
       _swap.value = 1;
     } else {
@@ -65,11 +85,7 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
         duration: plan.duration,
         switchInCurve: plan.curve,
         switchOutCurve: plan.curve,
-        child: Text(
-          widget.text,
-          key: ValueKey(widget.text),
-          style: widget.style,
-        ),
+        child: _words(widget, key: ValueKey(widget._reads)),
       );
     }
     final start =
@@ -87,11 +103,24 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
                     _half,
                     curve: AppEasing.easeSettle,
                   ).transform(t);
-        return Opacity(
-          opacity: fade,
-          child: Text(second ? widget.text : _old, style: widget.style),
-        );
+        return Opacity(opacity: fade, child: _words(second ? widget : _old));
       },
+    );
+  }
+
+  static Widget _words(ChipInSwapText words, {Key? key}) {
+    final tail = words.tail;
+    if (tail == null) {
+      return Text(words.text, key: key, style: words.style);
+    }
+    return Text.rich(
+      key: key,
+      TextSpan(
+        children: [
+          TextSpan(text: words.text, style: words.style),
+          TextSpan(text: ' $tail', style: words.tailStyle),
+        ],
+      ),
     );
   }
 }
@@ -101,7 +130,7 @@ class _ChipInSwapTextState extends State<ChipInSwapText>
 /// target is reached or passed (Decided 5).
 ///
 /// When more comes in it grows to the new total on `easeGlide` over
-/// `durationBase`, after [chipInFillsAfter] (Motion 33, "Bar grows"): a
+/// [chipInBarGrows], after [chipInFillsAfter] (Motion 33, "Bar grows"): a
 /// shape, so it may grow. With Reduce Motion on it is simply at the new
 /// total, under the crossfade around it.
 class ChipInBar extends StatefulWidget {
@@ -119,7 +148,7 @@ class _ChipInBarState extends State<ChipInBar>
   late final AnimationController _grow = AnimationController(
     vsync: this,
     animationBehavior: ReduceMotion.behavior,
-    duration: chipInFillsAfter + AppDurations.durationBase,
+    duration: chipInFillsAfter + chipInBarGrows,
   )..value = 1;
 
   late double _from = widget.share;
@@ -128,7 +157,9 @@ class _ChipInBarState extends State<ChipInBar>
   void didUpdateWidget(ChipInBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.share == widget.share) return;
-    _from = _shown;
+    // Where the bar is now, on its way to the old total: it grows on from
+    // there rather than jumping to the new one.
+    _from = _shownTo(oldWidget.share);
     if (ReduceMotion.isOn(context)) {
       _grow.value = 1;
     } else {
@@ -136,7 +167,10 @@ class _ChipInBarState extends State<ChipInBar>
     }
   }
 
-  double get _shown {
+  double get _shown => _shownTo(widget.share);
+
+  /// The bar's share this frame, on its way from [_from] to [to].
+  double _shownTo(double to) {
     final start =
         chipInFillsAfter.inMicroseconds / _grow.duration!.inMicroseconds;
     final eased = Interval(
@@ -144,7 +178,7 @@ class _ChipInBarState extends State<ChipInBar>
       1,
       curve: AppEasing.easeGlide,
     ).transform(_grow.value);
-    return _from + (widget.share - _from) * eased;
+    return _from + (to - _from) * eased;
   }
 
   @override
