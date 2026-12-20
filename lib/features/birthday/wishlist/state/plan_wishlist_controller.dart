@@ -9,16 +9,16 @@ import 'wishlist_send.dart';
 /// show it, by the plan's id, while it differs from the last read: claims
 /// and Undos still saving. Null while they show [planWishlistProvider]'s
 /// list as it is; every read of that list puts it back to null.
-final planWishlistControllerProvider =
-    NotifierProvider.family<PlanWishlistController, List<PlanWish>?, String>(
+final planWishlistControllerProvider = NotifierProvider.autoDispose
+    .family<PlanWishlistController, List<PlanWish>?, String>(
       PlanWishlistController.new,
     );
 
 /// A plan's wishlist as the screen and the row show it:
 /// [planWishlistProvider]'s, with [planWishlistControllerProvider]'s
 /// changes in place.
-final shownPlanWishlistProvider =
-    Provider.family<AsyncValue<List<PlanWish>>, String>((ref, planId) {
+final shownPlanWishlistProvider = Provider.autoDispose
+    .family<AsyncValue<List<PlanWish>>, String>((ref, planId) {
       final read = ref.watch(planWishlistProvider(planId));
       final shown = ref.watch(planWishlistControllerProvider(planId));
       return shown == null ? read : AsyncData(shown);
@@ -65,7 +65,8 @@ class PlanWishlistController extends Notifier<List<PlanWish>?> {
     if (before == null) return WishlistProblem.wishNotFound;
     _put(PlanWish(wish: before.wish, state: to));
     final problem = await sendWishChange(send);
-    if (problem == null) return null;
+    // Its screen may have gone meanwhile, and this with it.
+    if (problem == null || !ref.mounted) return problem;
     if (_outOfDate.contains(problem)) {
       ref.invalidate(planWishlistProvider(planId));
     } else {

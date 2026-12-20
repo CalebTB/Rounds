@@ -7,7 +7,7 @@ import '../../groups/my_groups.dart';
 /// The Usuals"), or null when no group is selected or it isn't among the
 /// person's groups yet. Waits for the person's groups to land, as they do
 /// again after a start or a join. A test puts a name in its place.
-final tourOfferGroupProvider = FutureProvider<String?>((ref) async {
+final tourOfferGroupProvider = FutureProvider.autoDispose<String?>((ref) async {
   final groupId = ref.watch(currentGroupIdProvider);
   if (groupId == null) return null;
   final groups = await ref.watch(myGroupsProvider.future);

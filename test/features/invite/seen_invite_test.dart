@@ -3,6 +3,7 @@
 // opened a link but signed up another way instead of tapping Join.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/session_lapse.dart';
 import 'package:rounds/core/setup/setup_gate.dart';
 import 'package:rounds/core/setup/setup_stage.dart';
 import 'package:rounds/core/widgets/widgets.dart';
@@ -38,12 +39,25 @@ class HeldStage extends Notifier<SetupStage> {
 
 final heldStage = NotifierProvider<HeldStage, SetupStage>(HeldStage.new);
 
+/// Where the session stands, moved by hand.
+class HeldSession extends Notifier<SessionState> {
+  @override
+  SessionState build() => SessionState.signedOut;
+
+  void put(SessionState value) => state = value;
+}
+
+final heldSession = NotifierProvider<HeldSession, SessionState>(
+  HeldSession.new,
+);
+
 ProviderContainer containerWith(PendingInviteStore store, {String? atStart}) {
   final container = ProviderContainer(
     overrides: [
       seenInviteStoreProvider.overrideWithValue(store),
       seenInviteAtStartProvider.overrideWithValue(atStart),
       setupStageProvider.overrideWith((ref) => ref.watch(heldStage)),
+      sessionStateProvider.overrideWith((ref) => ref.watch(heldSession)),
     ],
   );
   addTearDown(container.dispose);
@@ -78,6 +92,41 @@ void main() {
       expect(container.read(seenInviteProvider), isNull);
       expect(store.code, isNull);
     });
+
+    test('opened while nobody is signed in, it is still there once they '
+        'sign up (decision 16)', () async {
+      final store = MemoryInviteStore();
+      final container = containerWith(store);
+      await container.read(seenInviteProvider.notifier).remember('K7Q2XM');
+
+      container.read(heldSession.notifier).put(SessionState.signedIn);
+      container.read(heldStage.notifier).put(SetupStage.needsGroup);
+      await pumpEventQueue();
+      expect(container.read(seenInviteProvider), 'K7Q2XM');
+      expect(store.code, 'K7Q2XM');
+    });
+
+    for (final after in [SessionState.signedOut, SessionState.lapsed]) {
+      test(
+        'opened by someone signed in, it goes once they are '
+        '${after.name}: the next person on the phone didn\'t open it',
+        () async {
+          final store = MemoryInviteStore();
+          final container = containerWith(store);
+          container.read(heldSession.notifier).put(SessionState.signedIn);
+          container.read(heldStage.notifier).put(SetupStage.ready);
+          await pumpEventQueue();
+          // Someone in a group opened a link and didn't join.
+          await container.read(seenInviteProvider.notifier).remember('K7Q2XM');
+
+          container.read(heldSession.notifier).put(after);
+          container.read(heldStage.notifier).put(SetupStage.signedOut);
+          await pumpEventQueue();
+          expect(container.read(seenInviteProvider), isNull);
+          expect(store.code, isNull);
+        },
+      );
+    }
 
     test('a phone that won\'t keep it still has it for this run', () async {
       final container = containerWith(RefusingStore());
