@@ -1,6 +1,6 @@
 # Chat piece 7 · Part A · Cards settle
 
-Built Dec 22, 2026 on `chat-7/card-settle`, cut from `chat-7/groundwork` at `c62e579` (Part G), pull request "Chat 7 · Part A: cards settle" into `dev`. From `docs/sprints/chat-7-plan.md`, Part A.
+Built Dec 21, 2026 on `chat-7/card-settle`, cut from `chat-7/groundwork` at `c62e579` (Part G), pull request 137 ("Chat 7 · Part A: cards settle") into `dev`. From `docs/sprints/chat-7-plan.md`, Part A.
 
 The close folds this note into `docs/sprints/chat-7.md`.
 
@@ -70,7 +70,7 @@ Three files are outside the list in the plan, and none is Part B's: `lib/feature
 
 ## Checks
 
-On this branch, Dec 22, 2026:
+On this branch, Dec 21, 2026:
 
 - `flutter analyze`: no issues. `python3 scripts/check_all.py`: clean.
 - The chat, chat card, chat plan, chat suggestion and headcount tests: 584 passed. After the last change to one test file, its 18 passed again.
