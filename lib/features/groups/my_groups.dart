@@ -117,7 +117,8 @@ class MyGroups extends AsyncNotifier<List<GroupSummary>> {
   }
 }
 
-final myGroupsProvider = AsyncNotifierProvider<MyGroups, List<GroupSummary>>(
-  MyGroups.new,
-  retry: noAutomaticRetry,
-);
+final myGroupsProvider =
+    AsyncNotifierProvider.autoDispose<MyGroups, List<GroupSummary>>(
+      MyGroups.new,
+      retry: noAutomaticRetry,
+    );

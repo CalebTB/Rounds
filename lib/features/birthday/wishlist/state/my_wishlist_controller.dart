@@ -10,13 +10,15 @@ import 'wishlist_send.dart';
 /// [myWishlistProvider]'s list as it is; every read of that list puts it
 /// back to null.
 final myWishlistControllerProvider =
-    NotifierProvider<MyWishlistController, List<Wish>?>(
+    NotifierProvider.autoDispose<MyWishlistController, List<Wish>?>(
       MyWishlistController.new,
     );
 
 /// Your wishlist as your profile shows it: [myWishlistProvider]'s, with
 /// [myWishlistControllerProvider]'s changes in place.
-final shownMyWishlistProvider = Provider<AsyncValue<List<Wish>>>((ref) {
+final shownMyWishlistProvider = Provider.autoDispose<AsyncValue<List<Wish>>>((
+  ref,
+) {
   final read = ref.watch(myWishlistProvider);
   final shown = ref.watch(myWishlistControllerProvider);
   return shown == null ? read : AsyncData(shown);
@@ -46,6 +48,8 @@ class MyWishlistController extends Notifier<List<Wish>?> {
       saved = await _wishes.add(url: url, name: name);
     });
     final wish = saved;
+    // Its screen may have gone meanwhile, and this with it.
+    if (!ref.mounted) return problem;
     if (wish != null) state = [...?_shown, wish];
     return problem;
   }
@@ -61,6 +65,7 @@ class MyWishlistController extends Notifier<List<Wish>?> {
       saved = await _wishes.change(wishId, url: url, name: name);
     });
     final wish = saved;
+    if (!ref.mounted) return problem;
     final list = _shown;
     if (wish != null && list != null) {
       state = [for (final it in list) it.id == wishId ? wish : it];
@@ -78,7 +83,7 @@ class MyWishlistController extends Notifier<List<Wish>?> {
     final removed = list[at];
     state = [...list]..removeAt(at);
     final problem = await sendWishChange(() => _wishes.remove(wishId));
-    if (problem == null) return null;
+    if (problem == null || !ref.mounted) return problem;
     final now = [...?_shown];
     if (!now.any((wish) => wish.id == wishId)) {
       now.insert(at.clamp(0, now.length), removed);
