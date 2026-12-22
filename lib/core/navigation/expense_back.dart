@@ -4,13 +4,16 @@
 ///   * [event]: the event page's Costs card; back names the event, as
 ///     MvpExpense's "‹ Friendsgiving";
 ///   * [owed]: Owed to you's list of what they owe; back reads "Owed to
-///     you".
+///     you";
+///   * [chat]: the grey line that names it in its event's chat; back reads
+///     "Chat", and the cost's summary glows once (Motion 52).
 ///
 /// With neither, as from Activity, the bell or a push, back names the tab:
 /// "Money" or "Home".
 enum ExpenseBack {
   event,
-  owed;
+  owed,
+  chat;
 
   /// The one [wire] names, or null for none or one not known.
   static ExpenseBack? fromWire(String? wire) =>

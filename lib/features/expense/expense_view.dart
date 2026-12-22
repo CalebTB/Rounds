@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../bring/screen/opened_glow.dart';
 import '../crew/crew_group.dart';
 import '../money/expense.dart';
 import '../money/money_nudge_link.dart';
@@ -33,6 +34,7 @@ class ExpenseView extends StatelessWidget {
     required this.me,
     required this.nudgedAt,
     required this.tabRoot,
+    this.summaryGlows = false,
   });
 
   final Expense expense;
@@ -47,6 +49,10 @@ class ExpenseView extends StatelessWidget {
   /// The root path of the tab the screen is in, where Nudge opens Owed to
   /// you.
   final String tabRoot;
+
+  /// Whether what it was for and the amount glow once, as when a grey line
+  /// in the event's chat opened it (Motion 52, `OpenedGlow`).
+  final bool summaryGlows;
 
   /// Everyone in, in the boards' order: the payer, you, those who have
   /// paid, then those who still owe.
@@ -92,62 +98,82 @@ class ExpenseView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.space1,
-                  AppSpacing.space2,
-                  AppSpacing.space1,
-                  AppSpacing.space1,
-                ),
-                child: Semantics(
-                  header: true,
-                  child: WidestWordFits(
-                    child: Text(
-                      expense.note,
-                      style: AppTextStyles.title1.copyWith(color: c.text),
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.space1,
-                  0,
-                  AppSpacing.space1,
-                  AppSpacing.space4,
-                ),
-                child: WidestWordFits(
-                  child: Text(
-                    mine
-                        ? strings.expenseScreenDetailYou(expense.eventTitle)
-                        : strings.expenseScreenDetail(
-                            expense.eventTitle,
-                            nameOf(expense.payerId),
-                          ),
-                    style: AppTextStyles.callout.copyWith(color: c.textMuted),
-                  ),
-                ),
-              ),
-              AppCard(
-                kind: AppCardKind.hero,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    OneWordFits(
-                      strings.amountWithCents(expense.amountCents),
-                      style: AppTextStyles.amount.copyWith(color: c.text),
-                    ),
-                    WidestWordFits(
-                      child: Text(
-                        strings.expenseScreenSplit(
-                          expense.splitCount,
-                          strings.amountWithCents(expense.eachCents),
+                padding: const EdgeInsets.only(top: AppSpacing.space2),
+                child: OpenedGlow(
+                  glows: summaryGlows,
+                  radius: AppRadii.radiusLg,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.space1,
+                          0,
+                          AppSpacing.space1,
+                          AppSpacing.space1,
                         ),
-                        style: AppTextStyles.callout.copyWith(
-                          color: c.textMuted,
+                        child: Semantics(
+                          header: true,
+                          child: WidestWordFits(
+                            child: Text(
+                              expense.note,
+                              style: AppTextStyles.title1.copyWith(
+                                color: c.text,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppSpacing.space1,
+                          0,
+                          AppSpacing.space1,
+                          AppSpacing.space4,
+                        ),
+                        child: WidestWordFits(
+                          child: Text(
+                            mine
+                                ? strings.expenseScreenDetailYou(
+                                    expense.eventTitle,
+                                  )
+                                : strings.expenseScreenDetail(
+                                    expense.eventTitle,
+                                    nameOf(expense.payerId),
+                                  ),
+                            style: AppTextStyles.callout.copyWith(
+                              color: c.textMuted,
+                            ),
+                          ),
+                        ),
+                      ),
+                      AppCard(
+                        kind: AppCardKind.hero,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            OneWordFits(
+                              strings.amountWithCents(expense.amountCents),
+                              style: AppTextStyles.amount.copyWith(
+                                color: c.text,
+                              ),
+                            ),
+                            WidestWordFits(
+                              child: Text(
+                                strings.expenseScreenSplit(
+                                  expense.splitCount,
+                                  strings.amountWithCents(expense.eachCents),
+                                ),
+                                style: AppTextStyles.callout.copyWith(
+                                  color: c.textMuted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Padding(

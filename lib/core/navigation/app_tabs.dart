@@ -13,6 +13,7 @@ import '../../features/crew/crew_screen.dart';
 import '../../features/crew/invite_screen.dart';
 import '../../features/event/event_screen.dart';
 import '../../features/event/over_crew_chat.dart';
+import '../../features/event/over_event_chat.dart';
 import '../../features/event/guests_screen.dart';
 import '../../features/events/events_screen.dart';
 import '../../features/home/home_screen.dart';
@@ -310,15 +311,13 @@ GoRoute _groupSettingsPage({
 GoRoute _expensePage([GlobalKey<NavigatorState>? over]) => GoRoute(
   path: AppRoutes.expensePattern,
   parentNavigatorKey: over,
-  pageBuilder: (context, state) => _pushOn(
-    over,
-    state,
-    ExpenseScreen(
-      expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
-      back: ExpenseBack.fromWire(
-        state.uri.queryParameters[AppRoutes.expenseBackQuery],
-      ),
-    ),
+  pageBuilder: (context, state) => _pushOn(over, state, _expenseScreen(state)),
+);
+
+ExpenseScreen _expenseScreen(GoRouterState state) => ExpenseScreen(
+  expenseId: state.pathParameters[AppRoutes.expenseIdParameter]!,
+  back: ExpenseBack.fromWire(
+    state.uri.queryParameters[AppRoutes.expenseBackQuery],
   ),
 );
 
@@ -450,7 +449,45 @@ GoRoute _eventChatPage(GlobalKey<NavigatorState> root) => GoRoute(
       room: ChatRoom.event(state.pathParameters[AppRoutes.eventIdParameter]!),
     ),
   ),
-  routes: [_waitingOverEventChat(root)],
+  routes: [
+    _waitingOverEventChat(root),
+    _bringOverEventChat(root),
+    _expenseOverEventChat(root),
+  ],
+);
+
+/// The event's own bring list over its chat (`AppRoutes.bringOverChat`),
+/// from a grey line in it (Motion 52). The chat's path already names the
+/// event.
+GoRoute _bringOverEventChat(GlobalKey<NavigatorState> root) => GoRoute(
+  path: AppRoutes.bringSegment,
+  parentNavigatorKey: root,
+  pageBuilder: (context, state) => _pushOverEventChat(
+    state,
+    BringScreen(
+      eventId: state.pathParameters[AppRoutes.eventIdParameter]!,
+      openedFor: state.uri.queryParameters[AppRoutes.bringSlotQuery],
+    ),
+  ),
+);
+
+/// A cost over its event's chat (`AppRoutes.expenseOverChat`), from the
+/// grey line that names it (Motion 52).
+GoRoute _expenseOverEventChat(GlobalKey<NavigatorState> root) => GoRoute(
+  path: AppRoutes.expensePattern,
+  parentNavigatorKey: root,
+  pageBuilder: (context, state) =>
+      _pushOverEventChat(state, _expenseScreen(state)),
+);
+
+/// [child] pushed (Motion 10) over the event's chat its path is under, on
+/// the root navigator (`overEventChat`).
+Page<void> _pushOverEventChat(GoRouterState state, Widget child) => pushPage(
+  state,
+  overEventChat(
+    chat: AppRoutes.eventChatOf(state.matchedLocation),
+    child: child,
+  ),
 );
 
 /// The event page a crew chat's event card opens, and what that page
