@@ -13,7 +13,7 @@ final splitRepositoryProvider = Provider<SplitRepository>(
 
 /// The signed-in person's open split offers, the latest ended first, read
 /// again for whoever signs in next.
-final splitOffersProvider = FutureProvider<List<SplitOffer>>((ref) {
+final splitOffersProvider = FutureProvider.autoDispose<List<SplitOffer>>((ref) {
   ref.watch(currentPersonProvider.select((person) => person?.id));
   return ref.watch(splitRepositoryProvider).offers();
 });
