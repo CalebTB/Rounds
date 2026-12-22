@@ -493,6 +493,15 @@ The last piece of the Chat feature. Pieces 4 to 6 are built side by side (Caleb,
 | --- | --- | --- |
 | Motion 44 · A suggestion appears (chat) | `design/motion/MotionChatSuggest.dc.html` | Approved Dec 14. Once your message settles, a chip rises under it, for you alone, opening its row as it rises. Not now fades it; a tap opens the filled form (Motion 10). |
 
+## Chat piece 7 · Smoother chat moments
+
+Cards and grey lines in a chat stop jumping. No new screens: the cards keep their piece 5 boards, and the bring list and cost pages keep theirs (Caleb, Dec 19).
+
+| Motion | Board | Note |
+| --- | --- | --- |
+| Motion 51 · A card settles into the chat (chat) | `design/motion/MotionChatCardSettles.dc.html` | Approved Dec 19. No grey line first: a card is simply there when you open or scroll the chat, or its skeleton at the card’s full size. A new one opens its own room under the message and rises into it (Motion 21). |
+| Motion 52 · A grey line opens its page over the chat (chat) | `design/motion/MotionChatLineOpens.dc.html` | Approved Dec 19. The underlined bring item or cost slides its page in over the event chat (Motion 10), what you tapped glows once (Motion 41’s glow), and Back returns to the chat. |
+
 ## What’s new piece 1 · The preview
 
 After every store update, Rounds shows a short deck of drawn cards once, over a blurred Home. A window floating over the app, not a sheet (Caleb, Dec 16), with the windows before and after peeking in. Every window is as tall as the release’s tallest card. The window is a design-system component: `design/system/components/Window/README.md`. The three options on the canvas’s “Window options” page are a record of the choice and are not copied.
