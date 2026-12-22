@@ -15,39 +15,42 @@ final birthdayRepositoryProvider = Provider<BirthdayRepository>(
 
 /// What Home shows above Coming up in a group, read again for whoever
 /// signs in next.
-final homeBirthdaysProvider = FutureProvider.family<List<HomeBirthday>, String>(
-  (ref, groupId) {
-    ref.watch(currentPersonProvider.select((person) => person?.id));
-    return ref.watch(birthdayRepositoryProvider).homeBirthdays(groupId);
-  },
-);
+///
+/// Every read here lets go once nothing on screen shows it (autoDispose).
+/// Kept, a read would outlive the person who signed out: the next one
+/// signed in on the phone would see it for a moment while their own loads,
+/// such as a friend's plan for their own birthday on Home.
+final homeBirthdaysProvider = FutureProvider.autoDispose
+    .family<List<HomeBirthday>, String>((ref, groupId) {
+      ref.watch(currentPersonProvider.select((person) => person?.id));
+      return ref.watch(birthdayRepositoryProvider).homeBirthdays(groupId);
+    });
 
 /// The open plans the signed-in person can see in a group.
-final openBirthdayPlansProvider =
-    FutureProvider.family<List<BirthdayPlan>, String>((ref, groupId) {
+final openBirthdayPlansProvider = FutureProvider.autoDispose
+    .family<List<BirthdayPlan>, String>((ref, groupId) {
       ref.watch(currentPersonProvider.select((person) => person?.id));
       return ref.watch(birthdayRepositoryProvider).openPlans(groupId);
     });
 
 /// One plan.
-final birthdayPlanProvider = FutureProvider.family<BirthdayPlan, String>((
-  ref,
-  planId,
-) {
-  ref.watch(currentPersonProvider.select((person) => person?.id));
-  return ref.watch(birthdayRepositoryProvider).plan(planId);
-});
+final birthdayPlanProvider = FutureProvider.autoDispose
+    .family<BirthdayPlan, String>((ref, planId) {
+      ref.watch(currentPersonProvider.select((person) => person?.id));
+      return ref.watch(birthdayRepositoryProvider).plan(planId);
+    });
 
 /// One plan's notes, oldest first.
-final birthdayNotesProvider = FutureProvider.family<List<BirthdayNote>, String>(
-  (ref, planId) {
-    ref.watch(currentPersonProvider.select((person) => person?.id));
-    return ref.watch(birthdayRepositoryProvider).notes(planId);
-  },
-);
+final birthdayNotesProvider = FutureProvider.autoDispose
+    .family<List<BirthdayNote>, String>((ref, planId) {
+      ref.watch(currentPersonProvider.select((person) => person?.id));
+      return ref.watch(birthdayRepositoryProvider).notes(planId);
+    });
 
 /// The signed-in person's cards, newest first.
-final myBirthdayCardsProvider = FutureProvider<List<BirthdayCard>>((ref) {
+final myBirthdayCardsProvider = FutureProvider.autoDispose<List<BirthdayCard>>((
+  ref,
+) {
   ref.watch(currentPersonProvider.select((person) => person?.id));
   return ref.watch(birthdayRepositoryProvider).myCards();
 });

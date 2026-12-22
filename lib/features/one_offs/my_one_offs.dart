@@ -72,7 +72,8 @@ class MyOneOffs extends AsyncNotifier<List<OneOff>> {
   }
 }
 
-final myOneOffsProvider = AsyncNotifierProvider<MyOneOffs, List<OneOff>>(
-  MyOneOffs.new,
-  retry: noAutomaticRetry,
-);
+final myOneOffsProvider =
+    AsyncNotifierProvider.autoDispose<MyOneOffs, List<OneOff>>(
+      MyOneOffs.new,
+      retry: noAutomaticRetry,
+    );

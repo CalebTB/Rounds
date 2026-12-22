@@ -6,17 +6,15 @@ import '../data/wishlist_repository_provider.dart';
 
 /// The signed-in person's own wishlist, in their order, read again for
 /// whoever signs in next (Builds 1).
-final myWishlistProvider = FutureProvider<List<Wish>>((ref) {
+final myWishlistProvider = FutureProvider.autoDispose<List<Wish>>((ref) {
   ref.watch(currentPersonProvider.select((person) => person?.id));
   return ref.watch(wishlistRepositoryProvider).mine();
 });
 
 /// A birthday plan's wishlist as the signed-in friend reads it, by the
 /// plan's id: each wish open, taken or theirs (Builds 3 and 6).
-final planWishlistProvider = FutureProvider.family<List<PlanWish>, String>((
-  ref,
-  planId,
-) {
-  ref.watch(currentPersonProvider.select((person) => person?.id));
-  return ref.watch(wishlistRepositoryProvider).forPlan(planId);
-});
+final planWishlistProvider = FutureProvider.autoDispose
+    .family<List<PlanWish>, String>((ref, planId) {
+      ref.watch(currentPersonProvider.select((person) => person?.id));
+      return ref.watch(wishlistRepositoryProvider).forPlan(planId);
+    });

@@ -23,9 +23,10 @@ enum SplitOfferExit {
 /// time or by a split, and how. Each goes from Home at once, before the
 /// server answers.
 final closedSplitOffersProvider =
-    NotifierProvider<SplitOffersController, Map<String, SplitOfferExit>>(
-      SplitOffersController.new,
-    );
+    NotifierProvider.autoDispose<
+      SplitOffersController,
+      Map<String, SplitOfferExit>
+    >(SplitOffersController.new);
 
 /// Takes offers away: Not this time closes one on the server
 /// (`SplitRepository.closeOffer`); a split needs no call, since the cost
