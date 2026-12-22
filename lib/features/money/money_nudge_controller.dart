@@ -1,13 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/auth/auth_providers.dart';
 import 'money_providers.dart';
 import 'money_repository.dart';
 
 /// The balance nudges sent while the app ran: those still on their way,
 /// and those that landed, by the person's id. One for the whole app, so a
 /// nudge sent from Home reads "Nudged today" on the Money tab, Owed to you
-/// and the Expense screen too.
+/// and the Expense screen too. Only the signed-in person's: whoever signs
+/// in next on the phone starts with none.
 @immutable
 class MoneyNudges {
   const MoneyNudges({this.sending = const {}, this.sent = const {}});
@@ -39,7 +41,10 @@ final moneyNudgesProvider = NotifierProvider<MoneyNudgeController, MoneyNudges>(
 /// today" when either says so.
 class MoneyNudgeController extends Notifier<MoneyNudges> {
   @override
-  MoneyNudges build() => const MoneyNudges();
+  MoneyNudges build() {
+    ref.watch(currentPersonProvider.select((person) => person?.id));
+    return const MoneyNudges();
+  }
 
   /// Nudges [personId]. Returns null once it landed, or why it didn't.
   ///

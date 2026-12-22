@@ -3,6 +3,7 @@
 // Mark as paid, its Undo and Nudge each send the selected group.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rounds/core/auth/auth_providers.dart';
 import 'package:rounds/core/auth/stand_in/test_people.dart';
 import 'package:rounds/core/navigation/app_shell.dart';
 import 'package:rounds/core/navigation/group_landing.dart';
@@ -102,6 +103,8 @@ Finder _onHome(Finder finder) =>
 ProviderContainer _containerIn(FakeMoneyRepository money, String groupId) {
   final container = ProviderContainer(
     overrides: [
+      // Sam is signed in: what the app keeps of the nudges is Sam's.
+      authServiceProvider.overrideWithValue(FakeAuth.signedInAs(_sam)),
       moneyRepositoryProvider.overrideWithValue(money),
       currentGroupIdProvider.overrideWithValue(groupId),
       currentOneOffIdProvider.overrideWithValue(null),

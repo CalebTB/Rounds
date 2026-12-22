@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/auth/session_lapse.dart';
 import '../../core/setup/setup_gate.dart';
 import '../../core/setup/setup_stage.dart';
 import 'pending_invite_store.dart';
@@ -14,12 +15,21 @@ import 'prefs_seen_invite_store.dart';
 /// itself.
 ///
 /// Remembered when an invite link shows a live invite; forgotten when one
-/// shows it expired, and once the person is in a group.
+/// shows it expired, once the person is in a group, and when they sign out
+/// or their session lapses, as `PendingInvite` is: whoever signs up next
+/// on this phone didn't open it. A link opened while nobody is signed in
+/// is still there for whoever signs up next (decision 16). The router
+/// keeps it listening (`routeGateProvider`).
 class SeenInvite extends Notifier<String?> {
   @override
   String? build() {
     ref.listen(setupStageProvider, (_, stage) {
       if (stage == SetupStage.ready) unawaited(forget());
+    });
+    ref.listen(sessionStateProvider, (before, now) {
+      if (before == SessionState.signedIn && now != SessionState.signedIn) {
+        unawaited(forget());
+      }
     });
     return ref.read(seenInviteAtStartProvider);
   }

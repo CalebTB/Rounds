@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/invite/pending_invite.dart';
+import '../../features/invite/seen_invite.dart';
 import '../../features/one_offs/claim/pending_guest_claim.dart';
 import '../../features/one_offs/claim/web_answers_claim.dart';
 import '../auth/session_lapse.dart';
@@ -97,11 +98,14 @@ class RouteGate {
 /// is known by the time they are set up.
 ///
 /// It also keeps the automatic claim of web answers listening (Sprint 18,
-/// `WebAnswersClaim`), which runs once each sign-in as the person lands.
-/// Listened to, not watched: what it claims reaches the router through
-/// the setup gate.
+/// `WebAnswersClaim`), which runs once each sign-in as the person lands,
+/// and the seen invite (`SeenInvite`), so a sign-out forgets it even when
+/// no screen has read it since the app started. Listened to, not watched:
+/// what the claim brings reaches the router through the setup gate, and
+/// the seen invite is only Join or start's.
 final routeGateProvider = Provider<RouteGate>((ref) {
   ref.listen(webAnswersClaimProvider, (_, _) {});
+  ref.listen(seenInviteProvider, (_, _) {});
   final stage = ref.watch(setupStageProvider);
   return RouteGate(
     session: ref.watch(sessionStateProvider),
