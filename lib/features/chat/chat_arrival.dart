@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
@@ -10,6 +11,11 @@ import '../../core/widgets/widgets.dart';
 /// to make room. Without [grows], as when you are reading further up, it
 /// takes its room at once below the view, which keeps its place
 /// (`ChatThreadView`).
+///
+/// An event or date poll card made in the chat rises once its room has
+/// begun to open ([risesAfter], `durationFast`), and one the reader made
+/// waits until its form has slid away ([startsWhen]), Motion 51 · A card
+/// settles into the chat.
 ///
 /// With Reduce Motion on nothing moves or grows: it takes its room at once
 /// and fades in over `durationFast`. Text never changes size; it moves and
@@ -24,12 +30,20 @@ class ChatArrival extends StatefulWidget {
     required this.arrives,
     required this.grows,
     required this.child,
+    this.risesAfter = Duration.zero,
+    this.startsWhen,
     this.onArrived,
   });
 
   final bool arrives;
   final bool grows;
   final Widget child;
+
+  /// How long its room opens before it rises, a duration token.
+  final Duration risesAfter;
+
+  /// Holds its arrival until this is true; null starts at once.
+  final ValueListenable<bool>? startsWhen;
 
   /// Its arrival has finished.
   final VoidCallback? onArrived;
@@ -49,17 +63,21 @@ class _ChatArrivalState extends State<ChatArrival>
     animationBehavior: ReduceMotion.behavior,
   );
 
-  /// The rise and fade: `durationFast` of the run's `durationBase`.
-  late final Animation<double> _rise = _run.drive(
-    CurveTween(
-      curve: Interval(
-        0,
-        AppDurations.durationFast.inMicroseconds /
-            AppDurations.durationBase.inMicroseconds,
-        curve: AppEasing.easeSettle,
+  /// The rise and fade: `durationFast` of the run's `durationBase`, after
+  /// [ChatArrival.risesAfter], or at once with Reduce Motion on.
+  late final Animation<double> _rise = () {
+    final from = _still ? Duration.zero : widget.risesAfter;
+    return _run.drive(
+      CurveTween(
+        curve: Interval(
+          from.inMicroseconds / AppDurations.durationBase.inMicroseconds,
+          (from + AppDurations.durationFast).inMicroseconds /
+              AppDurations.durationBase.inMicroseconds,
+          curve: AppEasing.easeSettle,
+        ),
       ),
-    ),
-  );
+    );
+  }();
 
   late final Animation<double> _grow = _run.drive(
     CurveTween(curve: AppEasing.easeSettle),
@@ -74,11 +92,22 @@ class _ChatArrivalState extends State<ChatArrival>
     if (_started) return;
     _started = true;
     _still = ReduceMotion.isOn(context);
-    if (widget.arrives) {
-      _run.forward().whenComplete(_arrived);
-    } else {
+    if (!widget.arrives) {
       _run.value = 1;
+      return;
     }
+    _held = widget.startsWhen?..addListener(_start);
+    _start();
+  }
+
+  /// What the arrival waits on, until it starts.
+  ValueListenable<bool>? _held;
+
+  void _start() {
+    if (!(_held?.value ?? true)) return;
+    _held?.removeListener(_start);
+    _held = null;
+    _run.forward().whenComplete(_arrived);
   }
 
   /// Risen: no longer kept out of view, and the thread is told.
@@ -90,6 +119,7 @@ class _ChatArrivalState extends State<ChatArrival>
 
   @override
   void dispose() {
+    _held?.removeListener(_start);
     _run.dispose();
     super.dispose();
   }
