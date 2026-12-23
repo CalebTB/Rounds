@@ -12,8 +12,8 @@ Done already (checked by the close on Dec 18):
 
 Yours, once:
 
-1. **Turnstile's hostnames.** The site key (the app's sign-in widget, Caleb, Dec 18) is in `web/js/config.js` for live and staging, and the guest page reads it there too. In Cloudflare, Turnstile, that widget's Settings, Hostname Management: add `roundsapp.net` and `rounds-5v4.pages.dev` (a root domain covers its subdomains, so the `dev` preview is included).
-2. **Staging's function secrets** (Supabase, the `staging-dev` branch, Edge Functions, Secrets): `TURNSTILE_SECRET_KEY` (the same widget's secret), `RESEND_API_KEY`, and `WEB_BASE` = `https://roundsapp.net,https://dev.rounds-5v4.pages.dev`. Without the preview's address in `WEB_BASE` the preview's pages are refused; without the Resend key every code is refused ("Codes can't be sent right now").
+1. **Turnstile's hostnames.** Live and staging each have a widget of their own (Dec 23), and both site keys are in `web/js/config.js`, where the guest page reads them too. In Cloudflare, Turnstile, the widget's Settings, Hostname management: the app's sign-in widget needs `roundsapp.net`, and "Rounds staging" needs `rounds-5v4.pages.dev`, which covers the `dev` preview.
+2. **Staging's function secrets** (Supabase, the `staging-dev` branch, Edge Functions, Secrets): `TURNSTILE_SECRET_KEY` ("Rounds staging"'s secret; the same one goes in Authentication, Attack Protection), `RESEND_API_KEY`, and `WEB_BASE` = `https://roundsapp.net,https://dev.rounds-5v4.pages.dev`. Without the preview's address in `WEB_BASE` the preview's pages are refused; without the Resend key every code is refused ("Codes can't be sent right now").
 3. **Pages:** Settings, Builds: the Root directory is empty (the repository's), and preview deployments are on for `dev`. If the Root directory is `web`, say so: `functions/` moves to `web/functions/`.
 4. **Android:** add `"WEB_BASE": "https://roundsapp.net"` to `.env.android.json` on the Mac.
 5. **Builds:** an iPhone build and an Android build against staging (`--dart-define-from-file=.env.staging.json`, with `WEB_BASE`).
