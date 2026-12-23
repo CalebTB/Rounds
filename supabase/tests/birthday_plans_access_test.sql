@@ -299,11 +299,15 @@ select results_eq(
   $$ values (true, true, true, 2) $$,
   'a changed birthday moves Alex''s plan, with its two notes');
 
--- Then to Jan 1: dropped when that day has passed this year.
-update public.profiles set birth_month = 1, birth_day = 1 where id = pg_temp.person(3);
-select is((select count(*)::int from public.birthday_plans b where b.person_id = pg_temp.person(3)),
-  (select case when make_date(date_part('year', (now() at time zone 'UTC')::date + 5)::int, 1, 1)
-                    < (now() at time zone 'UTC')::date then 0 else 1 end),
+-- Then to 30 days ago: the nearest such day to the plan's has passed, so
+-- the plan is dropped. (It was Jan 1 until the fix of Dec 20, 2026, which
+-- moves a plan across New Year: in late December, Jan 1 is coming, not
+-- passed. 20261220040000_birthday_plan_move_year.sql.)
+update public.profiles
+   set birth_month = date_part('month', (now() at time zone 'UTC')::date - 30),
+       birth_day = date_part('day', (now() at time zone 'UTC')::date - 30)
+ where id = pg_temp.person(3);
+select is((select count(*)::int from public.birthday_plans b where b.person_id = pg_temp.person(3)), 0,
   'a birthday changed to a day already passed drops the plan');
 
 set local role authenticated;
