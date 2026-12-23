@@ -28,6 +28,7 @@ const lakeDay = 'Lake day';
 const dec19 = CalendarDay(2026, 12, 19);
 const dec20 = CalendarDay(2026, 12, 20);
 const dec21 = CalendarDay(2026, 12, 21);
+const dec22 = CalendarDay(2026, 12, 22);
 
 /// The Usuals' seven, Casey on this phone.
 ChatWorld cardWorld() => ChatWorld(casey);
@@ -39,6 +40,16 @@ extension LiveCardWorld on ChatWorld {
     Map<TestPerson, RsvpResponse> answered = const {},
     String id = 'lake',
   }) {
+    addLake(id);
+    for (final entry in answered.entries) {
+      events.putAnswer(id, entry.key.id, entry.value);
+    }
+    _madeFrom(ChatMade.event, id);
+    return id;
+  }
+
+  /// Jordan's "Lake day" alone, with no line in the chat yet.
+  void addLake(String id) {
     events.addEvent(
       id: id,
       groupId: groupId,
@@ -48,18 +59,15 @@ extension LiveCardWorld on ChatWorld {
       placeName: 'Sam’s place',
       dayZone: zone,
     );
-    for (final entry in answered.entries) {
-      events.putAnswer(id, entry.key.id, entry.value);
-    }
-    _madeFrom(ChatMade.event, id);
-    return id;
   }
 
   /// Jordan's date poll for "Lake day" on [days] at 6 PM, started from
-  /// Jordan's message (Jordan Can on every day, as the host is).
+  /// Jordan's message (Jordan Can on every day, as the host is),
+  /// or the poll alone, with no [line] in the chat yet.
   String startLakePoll({
     List<CalendarDay> days = const [dec19, dec20, dec21],
     String id = 'poll',
+    bool line = true,
   }) {
     events.addPoll(
       id: id,
@@ -70,7 +78,7 @@ extension LiveCardWorld on ChatWorld {
       time: const ClockTime(18, 0),
       dayZone: zone,
     );
-    _madeFrom(ChatMade.poll, id);
+    if (line) _madeFrom(ChatMade.poll, id);
     return id;
   }
 
@@ -96,19 +104,29 @@ extension LiveCardWorld on ChatWorld {
       central(11, 28, 11, 43),
       id: 'm-$madeId',
     );
-    chat.addLine(
-      crewChatKey,
-      ChatLineMade(
-        actorId: jordan.id,
-        actorName: 'Jordan',
-        made: made,
-        sourceId: source.id,
-        madeId: madeId,
-      ),
-      sentAt: central(11, 28, 11, 44),
-      id: 'line-$madeId',
-    );
+    lineFor(madeId, sourceId: source.id, made: made);
   }
+
+  /// The crew chat's line for [madeId], which [by] (Jordan) made from [sourceId]'s
+  /// message, or from the + with none, at [at] (11:44 AM).
+  void lineFor(
+    String madeId, {
+    required String? sourceId,
+    ChatMade made = ChatMade.event,
+    TestPerson? by,
+    DateTime? at,
+  }) => chat.addLine(
+    crewChatKey,
+    ChatLineMade(
+      actorId: (by ?? jordan).id,
+      actorName: (by ?? jordan).firstName,
+      made: made,
+      sourceId: sourceId,
+      madeId: madeId,
+    ),
+    sentAt: at ?? central(11, 28, 11, 44),
+    id: 'line-$madeId',
+  );
 
   /// The card read on this world's fakes, to see or fail its reads.
   FakeLiveChatCards liveCards() => FakeLiveChatCards(
@@ -120,10 +138,15 @@ extension LiveCardWorld on ChatWorld {
   /// [openCrewChat], with the cards read from [cards].
   Future<void> openCrewChatWith(
     WidgetTester tester,
-    FakeLiveChatCards cards,
-  ) async {
+    FakeLiveChatCards cards, {
+    Phone phone = everydayPhone,
+    double textScale = 1,
+    bool settle = true,
+  }) async {
     await pumpApp(
       tester,
+      phone: phone,
+      textScale: textScale,
       auth: auth,
       crew: crew,
       events: events,
@@ -139,9 +162,19 @@ extension LiveCardWorld on ChatWorld {
       timeZone: zone,
       ids: ids,
     );
+    _pushCrewChat(tester);
+    if (settle) await tester.pumpAndSettle();
+  }
+
+  /// Opens the crew chat again from Home, in the app already running.
+  Future<void> openCrewChatAgain(WidgetTester tester) async {
+    _pushCrewChat(tester);
+    await tester.pumpAndSettle();
+  }
+
+  void _pushCrewChat(WidgetTester tester) {
     final router = GoRouter.of(tester.element(find.byType(HomeScreen)));
     unawaited(router.push(AppRoutes.crewChatOn(AppRoutes.home, groupId)));
-    await tester.pumpAndSettle();
   }
 
   /// A friend's vote on [optionId], heard live.

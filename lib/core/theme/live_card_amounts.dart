@@ -11,4 +11,12 @@ abstract final class LiveCardAmounts {
   /// A date poll's card shows at most this many days, then "and 2 more
   /// days" (chat-5 plan, Decided).
   static const int daysShown = 4;
+
+  /// How wide a card's skeleton bars are, as shares of their row
+  /// (MotionChatCardSettles): who made it, its name, its day and place,
+  /// and the words at its foot.
+  static const double skeletonMaker = 0.45;
+  static const double skeletonTitle = 0.6;
+  static const double skeletonDetail = 0.75;
+  static const double skeletonFooter = 0.5;
 }

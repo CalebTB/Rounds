@@ -11,31 +11,34 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../chat/chat_room.dart';
 import '../crew/crew_group.dart';
 import '../events/event_card_opener.dart';
 import '../events/events_failure.dart';
 import '../events/rsvp_response.dart';
+import 'card_settle.dart';
 import 'chat_card_event.dart';
 import 'chat_cards_providers.dart';
 import 'event_live_card.dart';
 import 'gone_live_card.dart';
 import 'host_row.dart';
+import 'live_card_skeleton.dart';
 import 'poll_live_card.dart';
 
-/// What a live card in a chat is of: an event, or a date poll (which
-/// turns into its event once the host picks a day).
-enum LiveCardKind { event, poll }
+export 'live_card_skeleton.dart' show LiveCardKind;
 
 /// The live card for one event in a chat (Chat piece 5): the event card
 /// (V2ChatCardRsvp) while it is open, the date poll card (V2ChatCardPoll)
 /// while it is polling, and dimmed (V2ChatCardGone) once cancelled. Read
-/// with `chat_card_events` and kept live (`chatCardProvider`).
+/// with the messages it is in and kept while the chat is open
+/// (`ChatRoomCards`), and kept live while it shows (`chatCardProvider`).
 ///
-/// Until the card is read, and for good when the reader can't see the
-/// event, it shows [fallback]: the grey line it stands in for. The card
-/// comes in over it, and a poll turns into its event in place, with
-/// Motion 42's crossfade in `durationFast` (the fast crossfade under
-/// Reduce Motion too).
+/// While the card is being read it shows its skeleton, at its full size
+/// (`LiveCardSkeleton`), and its words crossfade in over it (Motion 51,
+/// `CardSettle`). For good when the reader can't see the event, and until
+/// the next read when it couldn't be read, it shows [fallback]: the grey
+/// line it stands in for. A poll turns into its event in place with Motion
+/// 42's crossfade.
 ///
 /// An answer or a vote shows at once and saves behind; if it didn't go
 /// through, the card goes back and a toast says so, with Retry. Open goes
@@ -44,6 +47,7 @@ enum LiveCardKind { event, poll }
 class LiveCard extends ConsumerWidget {
   const LiveCard({
     super.key,
+    required this.room,
     required this.eventId,
     required this.kind,
     required this.makerId,
@@ -53,10 +57,14 @@ class LiveCard extends ConsumerWidget {
     required this.viewerId,
     required this.fallback,
     this.openIn,
-    this.crewChatGroupId,
     this.hostMade = false,
   });
 
+  /// The chat it shows in. From a crew chat, Open grows the card into its
+  /// event's page over the chat, with no tab bar, and Back shrinks it into
+  /// the card again (`EventCardOpener.overCrewChat`, Motion 14; Caleb, Dec
+  /// 15).
+  final ChatRoom room;
   final String eventId;
   final LiveCardKind kind;
 
@@ -75,35 +83,27 @@ class LiveCard extends ConsumerWidget {
   /// The tab to open the event in, or null for the chat's own.
   final String? openIn;
 
-  /// The group whose crew chat shows the card, or null in an event's chat.
-  /// From a crew chat, Open grows the card into its event's page over the
-  /// chat, with no tab bar, and Back shrinks it into the card again
-  /// (`EventCardOpener.overCrewChat`, Motion 14; Caleb, Dec 15).
-  final String? crewChatGroupId;
-
   /// True when the event's host made it, as from a headcount, whose card
   /// message doesn't say who: the card's own host is named.
   final bool hostMade;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final card = ref.watch(chatCardProvider(eventId)).value;
-    final fade = ReduceMotion.plan(
-      context,
-      duration: AppDurations.durationFast,
-      curve: AppEasing.easeSettle,
-    );
-    final (key, shown) = card == null
-        ? ('line', fallback)
-        : _card(context, ref, card);
-    return KeptSwitcher(
-      duration: fade.duration,
-      switchInCurve: fade.curve,
-      switchOutCurve: fade.curve,
-      layoutBuilder: _topAligned,
+    final kept = ref.watch(chatCardProvider(_key));
+    final (key, shown) = switch (kept) {
+      null => (_skeleton, LiveCardSkeleton(kind: kind)),
+      (card: null) => ('line', fallback),
+      (:final card?) => _card(context, ref, card),
+    };
+    return CardSettle(
+      standsIn: key == _skeleton,
       child: KeyedSubtree(key: ValueKey(key), child: shown),
     );
   }
+
+  static const _skeleton = 'skeleton';
+
+  ChatCardKey get _key => (room: room, eventId: eventId);
 
   (String, Widget) _card(
     BuildContext context,
@@ -119,7 +119,10 @@ class LiveCard extends ConsumerWidget {
         ? _name(words, card.hostId, null)
         : _name(words, makerId, makerName);
     final wasPoll = kind == LiveCardKind.poll;
-    final groupId = crewChatGroupId;
+    final groupId = switch (room) {
+      GroupChatRoom(:final groupId) => groupId,
+      EventChatRoom() => null,
+    };
 
     /// The card with its Open: on a crew chat it grows into its event's
     /// page over the chat (`EventCardOpener.overCrewChat`).
@@ -208,7 +211,7 @@ class LiveCard extends ConsumerWidget {
     final toasts = ToastHost.maybeOf(context);
     final failed = AppLocalizations.of(context).eventRsvpFailed;
     final problem = await ref
-        .read(chatCardProvider(eventId).notifier)
+        .read(chatCardProvider(_key).notifier)
         .answer(response);
     if (!_saysSo(problem)) return;
     toasts?.show(
@@ -230,7 +233,7 @@ class LiveCard extends ConsumerWidget {
     final toasts = ToastHost.maybeOf(context);
     final failed = AppLocalizations.of(context).pollVoteFailed;
     final problem = await ref
-        .read(chatCardProvider(eventId).notifier)
+        .read(chatCardProvider(_key).notifier)
         .vote(optionId, available: available);
     if (!_saysSo(problem)) return;
     toasts?.show(
@@ -268,9 +271,4 @@ class LiveCard extends ConsumerWidget {
         AppRoutes.home;
     context.go(AppRoutes.eventOn(tab, eventId));
   }
-
-  static Widget _topAligned(Widget? current, List<Widget> previous) => Stack(
-    alignment: AlignmentDirectional.topCenter,
-    children: [...previous, ?current],
-  );
 }

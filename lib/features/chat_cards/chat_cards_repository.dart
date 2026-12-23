@@ -20,8 +20,9 @@ abstract interface class ChatCardsRepository {
   /// or a line in the event's own chat (it was cancelled, or its day
   /// picked).
   ///
-  /// It carries nothing: read the card again. It also fires once it is
-  /// listening, and again after a lost connection. It never fails; with
-  /// no connection it is quiet.
+  /// It carries nothing: read the card again. It also fires after a lost
+  /// connection comes back, but not as it first starts listening: the
+  /// chat's messages have just brought the card, or it was kept (Chat
+  /// piece 7). It never fails; with no connection it is quiet.
   Stream<void> changes(String eventId, {List<String> optionIds = const []});
 }

@@ -2076,6 +2076,24 @@
     "bday-1"
    ],
    "note": "Approved Dec 16; replaces Motion 27. On the first landing on Home that day it comes by itself over Home: the blur, the envelope rising in the window, the plum card. From Home’s card or a card on your profile a tap starts it at the window. It ends with the plum card, the greeting and confetti, the sheet and the notes landing. Reduce Motion gets the fast crossfade. Uses the tilt and confetti-turn angles and the display text style, in `design/tokens.json` since `bday-1` (Dec 18)."
+  },
+  {
+   "number": 51,
+   "title": "A card settles into the chat (chat)",
+   "file": "design/motion/MotionChatCardSettles.dc.html",
+   "pieces": [
+    "chat-7"
+   ],
+   "note": "Approved Dec 19. No grey line first: a card is simply there when you open or scroll the chat, or its skeleton at the card’s full size. A new one opens its own room under the message and rises into it (Motion 21)."
+  },
+  {
+   "number": 52,
+   "title": "A grey line opens its page over the chat (chat)",
+   "file": "design/motion/MotionChatLineOpens.dc.html",
+   "pieces": [
+    "chat-7"
+   ],
+   "note": "Approved Dec 19. The underlined bring item or cost slides its page in over the event chat (Motion 10), what you tapped glows once (Motion 41’s glow), and Back returns to the chat."
   }
  ],
  "dark_only": [
@@ -2087,6 +2105,7 @@
   "chat-4": "Chat piece 4: messages that do things",
   "chat-5": "Chat piece 5: live cards",
   "chat-6": "Chat piece 6: suggestions",
+  "chat-7": "Chat piece 7: smoother chat moments",
   "whats-new-1": "What’s new piece 1: the preview after an update",
   "tour-1": "Tour piece 1: a first look around",
   "bday-1": "Birthday piece 1: the card",

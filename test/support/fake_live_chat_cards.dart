@@ -40,6 +40,10 @@ class FakeLiveChatCards implements ChatCardsRepository {
   /// When set, each read fails with it.
   Exception? failure;
 
+  /// While set, each read waits for it, and then answers as things were
+  /// when it was asked.
+  Completer<void>? hold;
+
   @override
   Future<List<ChatCardEvent>> cardEvents(List<String> eventIds) async {
     reads.add(List.unmodifiable(eventIds));
@@ -47,10 +51,11 @@ class FakeLiveChatCards implements ChatCardsRepository {
     if (fail != null) throw ChatCardsFailure(fail);
     final me = caller();
     if (me == null) return const [];
-    return [
-      for (final id in {...eventIds})
-        ?_row(id, me),
+    final rows = [
+      for (final id in {...eventIds}) ?_row(id, me),
     ];
+    if (hold case final held?) await held.future;
+    return rows;
   }
 
   ChatCardEvent? _row(String id, String me) {

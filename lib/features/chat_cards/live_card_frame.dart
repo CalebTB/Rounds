@@ -3,13 +3,74 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 
-/// The frame of a live card in a chat (Chat piece 5: V2ChatCardRsvp,
-/// V2ChatCardPoll): a `surface` block with the `outline` edge and
-/// `radius-lg`, `space-4` in, holding, `space-3` apart, who made it and
-/// when beside its [icon] on an `avatar-sm` tile, its name in `title-2`
-/// over [detail] in `footnote`, and the [body]. Under them the [footer]
-/// sits on its own row across the whole card, the `border` hairline above
-/// it, `space-2` in from top and bottom.
+/// A live card's layout (Chat piece 5: V2ChatCardRsvp, V2ChatCardPoll): a
+/// `surface` block with the `outline` edge and `radius-lg`, `space-4` in,
+/// holding [maker], [name] and [body], `space-3` apart. Under them the
+/// [footer] sits on its own row across the whole card, the `border`
+/// hairline above it, `space-2` in from top and bottom.
+///
+/// The card (`LiveCardFrame`) and its skeleton (`LiveCardSkeleton`) are
+/// both laid out here, so one is the size of the other.
+class LiveCardShell extends StatelessWidget {
+  const LiveCardShell({
+    super.key,
+    required this.maker,
+    required this.name,
+    required this.body,
+    required this.footer,
+  });
+
+  /// Who made it, its name over its detail, what it asks, and its foot.
+  final Widget maker;
+  final Widget name;
+  final Widget body;
+  final Widget footer;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: BorderRadius.circular(AppRadii.radiusLg),
+        border: Border.all(color: c.outline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.space4,
+              AppSpacing.space4,
+              AppSpacing.space4,
+              AppSpacing.space3,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.space3,
+              children: [maker, name, body],
+            ),
+          ),
+          Divider(height: 0, color: c.border),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.space4,
+              vertical: AppSpacing.space2,
+            ),
+            child: footer,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A live card's frame, filled (Chat piece 5): in the card's layout
+/// (`LiveCardShell`), who made it and when beside its [icon] on an
+/// `avatar-sm` tile, its name in `title-2` over [detail] in `footnote`,
+/// the [body] and the [footer].
 class LiveCardFrame extends StatelessWidget {
   const LiveCardFrame({
     super.key,
@@ -49,12 +110,12 @@ class LiveCardFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final when = time;
-    final top = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.space3,
-      children: [
-        Row(
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: semanticLabel,
+      child: LiveCardShell(
+        maker: Row(
           spacing: AppSpacing.space2,
           children: [
             DecoratedBox(
@@ -93,7 +154,7 @@ class LiveCardFrame extends StatelessWidget {
             ),
           ],
         ),
-        Column(
+        name: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -111,42 +172,8 @@ class LiveCardFrame extends StatelessWidget {
               ),
           ],
         ),
-        body,
-      ],
-    );
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      label: semanticLabel,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: BorderRadius.circular(AppRadii.radiusLg),
-          border: Border.all(color: c.outline),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.space4,
-                AppSpacing.space4,
-                AppSpacing.space4,
-                AppSpacing.space3,
-              ),
-              child: top,
-            ),
-            Divider(height: 0, color: c.border),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.space4,
-                vertical: AppSpacing.space2,
-              ),
-              child: footer,
-            ),
-          ],
-        ),
+        body: body,
+        footer: footer,
       ),
     );
   }
