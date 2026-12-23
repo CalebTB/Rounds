@@ -25,6 +25,22 @@ Future<T?> readOnce<T>(
   }
 }
 
+/// Reads [provider] again from [container], for a form that needs who is in
+/// now: an open chat holds its reads as they were when it opened. What it
+/// held when it can't be read again; null when it held nothing either.
+Future<T?> readAgain<T>(
+  ProviderContainer container,
+  FutureProvider<T> provider,
+) async {
+  container.invalidate(provider);
+  final read = container.listen(provider, (_, _) {});
+  try {
+    return await readOnce(container, provider.future) ?? read.read().value;
+  } finally {
+    read.close();
+  }
+}
+
 /// [text] cut to its field's [max] characters, or null for none: a name
 /// the plan reader found is cut by the form that takes it (Part G, G5).
 String? cutTo(String? text, int? max) {

@@ -1,7 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../bring/state/bring_providers.dart';
 import 'bring_from_chat_sheet.dart';
 import 'plan_reading.dart';
 import 'plan_source.dart';
@@ -13,6 +15,9 @@ import 'plan_start.dart';
 /// Its title is "Add to the bring list", with "From your message …" or
 /// "From Priya's message …" under it, quoting the words. Only an event's
 /// chat has a bring list; from any other it opens nothing.
+///
+/// The list is read again as it opens, since the open chat may have held
+/// it a while: the switch goes by what you bring now.
 class StartBring implements PlanStart {
   const StartBring();
 
@@ -27,6 +32,7 @@ class StartBring implements PlanStart {
   ) async {
     final eventId = source.room.eventId;
     if (eventId == null) return false;
+    ProviderScope.containerOf(context).invalidate(bringListProvider(eventId));
     final words = AppLocalizations.of(context);
     final made = await showAppSheet<bool>(
       context: context,
