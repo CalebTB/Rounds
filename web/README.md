@@ -82,7 +82,7 @@ To try it without a host, serve `web/` (`cd web && python3 -m http.server 8000`)
 
 ### Fill in before hosting
 
-- `js/config.js`: the Turnstile widget's site key (public), in `turnstileSiteKey` for the live and staging projects. The guest page reads its project and site key there too, since the Sprint 18 close, so they are named once with the create flow's: roundsapp.net asks the live project, Pages' preview of `dev` asks staging, and plain http the local stack. The widget's list of hostnames needs `roundsapp.net` and the `dev` preview's `*.pages.dev` address. The store links come from `js/site.js` (until `APP_STORE_URL` is set there, Get Rounds for iPhone is hidden).
+- `js/config.js`: the Turnstile widget's site key (public), in `turnstileSiteKey` for the live and staging projects. The guest page reads its project and site key there too, since the Sprint 18 close, so they are named once with the create flow's: roundsapp.net asks the live project, Pages' preview of `dev` asks staging, and plain http the local stack. Live and staging each have a widget of their own: live's list of hostnames needs `roundsapp.net`, staging's `rounds-5v4.pages.dev`, which covers the `dev` preview. The store links come from `js/site.js` (until `APP_STORE_URL` is set there, Get Rounds for iPhone is hidden).
 - The function's secrets, `TURNSTILE_SECRET_KEY` and `WEB_BASE`, and from Sprint 18 `RESEND_API_KEY`: without it every "Keep this for the app" code is refused, and the page says codes can't be sent right now.
 
 ## Sprint 18: make an event on the website
@@ -108,8 +108,8 @@ To try it locally: `node tool/serve_web.cjs` serves `web/` as Pages does, with t
 
 ### Fill in before hosting (Sprint 18)
 
-- `js/config.js`: the Turnstile site key in `turnstileSiteKey`, for live and staging: the app's own sign-in widget (Dec 18). The widget's hostnames need `roundsapp.net` and `rounds-5v4.pages.dev`, which covers the `dev` preview.
-- The `host` and `guest` functions' secrets on each project: `TURNSTILE_SECRET_KEY` (the same widget's), `WEB_BASE` (roundsapp.net, and on staging also the `dev` preview's address after a comma), and `RESEND_API_KEY` for the code emails. A merge into `dev` deploys the functions themselves to staging (`supabase/config.toml`, `verify_jwt = false`).
+- `js/config.js`: the Turnstile site key in `turnstileSiteKey`, for live (the app's own sign-in widget, Dec 18) and for staging ("Rounds staging", Dec 23).
+- The `host` and `guest` functions' secrets on each project: `TURNSTILE_SECRET_KEY` (that project's widget's), `WEB_BASE` (roundsapp.net, and on staging also the `dev` preview's address after a comma), and `RESEND_API_KEY` for the code emails. A merge into `dev` deploys the functions themselves to staging (`supabase/config.toml`, `verify_jwt = false`).
 - Supabase Auth, URL Configuration: `https://roundsapp.net/create/` and `https://roundsapp.net/events/` in the redirect URLs (staging: the `dev` preview's).
 
 ### Android
