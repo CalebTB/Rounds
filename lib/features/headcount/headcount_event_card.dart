@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../../core/clock/phone_time_zone.dart';
+import '../chat/chat_room.dart';
 import '../chat_cards/live_card.dart';
 import '../crew/crew_group.dart';
 
@@ -36,6 +37,7 @@ class HeadcountEventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LiveCard(
+    room: ChatRoom.group(crew.id),
     eventId: eventId,
     kind: LiveCardKind.event,
     makerId: null,
@@ -44,7 +46,6 @@ class HeadcountEventCard extends StatelessWidget {
     crew: crew,
     viewerId: viewerId,
     fallback: const SizedBox.shrink(),
-    crewChatGroupId: crew.id,
     hostMade: true,
   );
 }

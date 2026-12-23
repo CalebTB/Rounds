@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/auth/auth_providers.dart';
 import '../../core/clock/clock_provider.dart';
 import '../../core/connectivity/connectivity_providers.dart';
+import '../chat_cards/chat_cards_providers.dart';
+import '../chat_cards/chat_room_cards.dart';
 import '../events/events_providers.dart';
 import 'chat_clearing.dart';
 import 'chat_message.dart';
@@ -66,6 +68,11 @@ final chatThreadProvider = NotifierProvider.autoDispose
 /// opens from the phone's copy, with no New line, and fails only with no
 /// copy either (Sprint 9's phone finding 5).
 ///
+/// The event and date poll cards in each page are read with it
+/// (`ChatRoomCards`, Chat piece 7): a page shows once its new cards are
+/// read, or after the quiet wait, with skeletons for those still on their
+/// way. The cards are kept until the screen closes.
+///
 /// When the screen closes it marks the chat read once more, and the event
 /// page's Chat card reads its count again (`chatSummaryProvider`).
 ///
@@ -102,6 +109,14 @@ class ChatThreadController extends Notifier<ChatThreadState> {
   final _pending = <String, ChatReaction?>{};
   final _reactCalls = <String, int>{};
 
+  /// Friends' reactions heard while a page read waits for its cards: laid
+  /// over that page, which was read before them.
+  final _heardWaiting = <ChatReactionChange>[];
+  int _waitingForCards = 0;
+
+  /// The cards in this chat, kept while it is open.
+  ChatRoomCards get _cards => ref.read(chatRoomCardsProvider(room).notifier);
+
   @override
   ChatThreadState build() {
     final repository = ref.read(chatRepositoryProvider);
@@ -110,6 +125,8 @@ class ChatThreadController extends Notifier<ChatThreadState> {
         .read(chatOutboxControllerProvider.notifier)
         .sent
         .listen(_landed);
+    // Holds the chat's cards for as long as it is open.
+    ref.listen(chatRoomCardsProvider(room), (_, _) {});
     ref.onDispose(() {
       unawaited(landed.cancel());
       if (!_opened) return;
@@ -149,6 +166,8 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       final older = await ref
           .read(chatRepositoryProvider)
           .messages(room, before: oldest);
+      if (!ref.mounted) return true;
+      await _cards.readWith(older);
       final thread = state.thread;
       // A read of the newest page since may have started the thread over.
       if (!ref.mounted || thread?.messages.firstOrNull?.id != oldest.id) {
@@ -226,16 +245,19 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     if (change.userId == viewerId && _pending.containsKey(change.messageId)) {
       return;
     }
-    _setMessages(
-      thread,
-      withReactionOn(
-        thread.messages,
-        messageId: change.messageId,
-        personId: change.userId,
-        reaction: change.reaction,
-      ),
-    );
+    if (_waitingForCards > 0) _heardWaiting.add(change);
+    _setMessages(thread, _withHeard(thread.messages, change));
   }
+
+  static List<ChatMessage> _withHeard(
+    List<ChatMessage> messages,
+    ChatReactionChange change,
+  ) => withReactionOn(
+    messages,
+    messageId: change.messageId,
+    personId: change.userId,
+    reaction: change.reaction,
+  );
 
   ChatReaction? _mineOn(String messageId) {
     final viewerId = ref.read(currentPersonProvider)?.id;
@@ -327,6 +349,8 @@ class ChatThreadController extends Notifier<ChatThreadState> {
     if (!ref.mounted) return;
     if (state.thread == null) {
       final copy = await _copy();
+      if (!ref.mounted) return;
+      if (copy != null) await _cards.readWith(copy.thread.messages);
       if (!ref.mounted) return;
       if (copy != null && state.thread == null) {
         state = ChatThreadState(thread: copy.thread);
@@ -423,6 +447,8 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       _opening ??= _markOpening(repository),
     ).wait;
     if (read != _reads || !ref.mounted) return null;
+    final heard = await _readCards(page);
+    if (read != _reads || !ref.mounted) return null;
     // Before the first read lands, what shows is the phone's copy, if
     // anything: the server's page replaces it whole.
     final shown = _opened ? state.thread?.messages : null;
@@ -432,9 +458,10 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       limit: chatPageSize,
     );
     final viewerId = ref.read(currentPersonProvider)?.id;
+    final reacted = heard.fold(merged, _withHeard);
     final messages = viewerId == null || _pending.isEmpty
-        ? merged
-        : withPendingReactions(merged, personId: viewerId, pending: _pending);
+        ? reacted
+        : withPendingReactions(reacted, personId: viewerId, pending: _pending);
     if (page.length < chatPageSize) {
       _hasOlder = false;
     } else if (messages.length == page.length) {
@@ -460,6 +487,20 @@ class ChatThreadController extends Notifier<ChatThreadState> {
       muted: shownMuted ?? muted,
       firstUnreadId: _firstUnreadId,
     );
+  }
+
+  /// Reads the cards in [page], and in the older pages showing, waiting
+  /// only for the new ones (`ChatRoomCards.readWith`). Returns the
+  /// reactions heard meanwhile.
+  Future<List<ChatReactionChange>> _readCards(List<ChatMessage> page) async {
+    final from = _heardWaiting.length;
+    _waitingForCards++;
+    try {
+      await _cards.readWith([...page, ...?state.thread?.messages]);
+      return _heardWaiting.sublist(from);
+    } finally {
+      if (--_waitingForCards == 0) _heardWaiting.clear();
+    }
   }
 
   /// The opening mark: when the chat was read before, or not known when

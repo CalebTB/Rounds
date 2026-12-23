@@ -104,7 +104,7 @@ Supabase branching follows the same two git branches (Caleb, Dec 7). Nobody push
 
 | Supabase | Follows | Changes when | Data |
 | --- | --- | --- | --- |
-| **staging-dev**, a persistent branch of the Rounds project | `dev` | A pull request merges into `dev` | The seven test people from `supabase/seed.sql`, with a private password set on staging |
+| **staging-dev**, a persistent branch of the Rounds project | `dev` | A pull request merges into `dev` | The seven test people from `supabase/seed.sql`, with the seed's password |
 | **Production**, the Rounds project itself | `main` | A release or hotfix merges into `main` | Real people |
 
 - **What a merge deploys:** the migrations in `supabase/migrations/` that the database doesn't have yet, and the edge functions declared in `supabase/config.toml`. On staging, also the settings and seed under `[remotes.staging-dev]`.
@@ -112,7 +112,7 @@ Supabase branching follows the same two git branches (Caleb, Dec 7). Nobody push
 - **A migration reaches staging first.** It merges into `dev` and runs on `staging-dev`; it reaches production only with the release that carries it. A hotfix with a migration goes straight to production, and the pull request back into `dev` brings it to staging.
 - **If a deploy fails,** the commit shows Supabase's check in red and the dashboard's Branches page says why. Fix it with a new migration, never by editing a committed one.
 - **No preview database per pull request** (Caleb, Dec 7). CI already runs every migration and access test on a local database.
-- **Secrets are per branch.** `send-push` and `apple-revoke` need their secrets set on `staging-dev` too, or they fail there (only there).
+- **Secrets are per branch.** Every function needs its secrets set on `staging-dev` too, or it fails there (only there). The list is under "Staging, before the first test" below.
 - **Testing the app against staging:** build with `--dart-define-from-file=.env.staging.json`, a git-ignored file with staging's URL and publishable key, set up like `.env.live.json`.
 
 ## The pieces
@@ -135,7 +135,32 @@ Both in the repo's Settings. Nothing here works worse without them, but both are
 
 1. **Make staging-dev follow `dev`:** Rounds → Branches → staging-dev → make it persistent, with `dev` as its git branch.
 2. **The GitHub integration** (Project Settings → Integrations → GitHub, already linked to this repo): production from `main`, working directory `.`, "Deploy to production" on, "Automatic branching" off.
-3. **Staging's test people:** once staging is seeded, set their password on staging to a private one, the way it was done on live. The seed's password is public with the repo.
+3. **Staging's test people** keep the seed's password (Caleb, Dec 23), so staging isn't private: keep real people's details off it. The SQL under "Staging, before the first test" sets a private one if that changes.
+
+### Staging, before the first test
+
+Set by hand on `staging-dev` and on the Mac. A merge into `dev` sets none of it, and making or resetting the branch means going through it again. No secret goes in the repo or in a chat; a Turnstile site key is public.
+
+| What | Where | Without it |
+| --- | --- | --- |
+| A **"Rounds staging" Turnstile widget** of its own, allowing `rounds-5v4.pages.dev` (which covers the `dev` preview) | Cloudflare, Turnstile | Staging and live share one widget, and staging's failures show up on live's |
+| That widget's **secret** for sign-in | Authentication, Attack Protection | Every email-code and password sign-in fails with `captcha_failed`; Sign in with Apple still works, so it is easy to miss |
+| `TURNSTILE_SECRET_KEY` (the same secret), `RESEND_API_KEY`, `WEB_BASE` = `https://roundsapp.net,https://dev.rounds-5v4.pages.dev` | Edge Functions, Secrets. Set once, every function reads them | `guest` and `host` refuse every answer, every new event and every emailed code |
+| `SEND_PUSH_SECRET`, `FIREBASE_SERVICE_ACCOUNT`, and the Vault secrets `send_push_url` and `send_push_secret`, with staging's own address in the first | Edge Functions, Secrets; then the SQL editor. Steps in `supabase/functions/send-push/README.md` | No push arrives from staging |
+| The four `APPLE_` secrets, only to test deleting an account made with Apple | Edge Functions, Secrets. Steps in `supabase/functions/apple-revoke/README.md` | Apple's token isn't revoked |
+| `.env.staging.json`, copied from `.env.live.json`: staging's `SUPABASE_URL` and publishable key, `WEB_BASE` = `https://dev.rounds-5v4.pages.dev`, the staging widget's `TURNSTILE_SITE_KEY`, and `TEST_PEOPLE_PASSWORD`, the seed's | The Mac, git-ignored | The app talks to live, or can't sign in |
+
+The site key is also in `web/js/config.js`, under `STAGING`. The key and the secret always come from the same widget: change one and the others have to follow.
+
+To give the test people a private password instead, run this in staging's SQL editor and put the same one in `.env.staging.json`:
+
+```sql
+update auth.users
+   set encrypted_password = extensions.crypt('<the private password>', extensions.gen_salt('bf'))
+ where email like '%@example.test';
+```
+
+**Why sign-in's secret stays in the dashboard:** Supabase can read it from `supabase/config.toml` for a branch, but its documented way needs the encrypted secret committed to the repo, and secrets don't go in the repo.
 
 ## The first release
 

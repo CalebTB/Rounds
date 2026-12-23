@@ -12,13 +12,16 @@ import '../events/rsvp_response.dart';
 import '../poll/poll_providers.dart';
 import 'chat_card_edits.dart';
 import 'chat_card_event.dart';
-import 'chat_cards_failure.dart';
 import 'chat_cards_providers.dart';
+import 'chat_room_cards.dart';
 
-/// One event's card in a chat (Chat piece 5, Builds 1 to 4 and 6): read
-/// once with `chat_card_events`, then read again each time Realtime says
-/// an answer, a vote or the event's own chat changed, so a friend's
-/// answer lands live (Motion 42) and a cancel or a picked day follows.
+/// One event's card in a chat, while it is on screen (Chat piece 5,
+/// Builds 1 to 4 and 6): the card the open chat keeps for it, read with the
+/// chat's messages (`ChatRoomCards`, Chat piece 7), then read again each
+/// time Realtime says an answer, a vote or the event's own chat changed, so
+/// a friend's answer lands live (Motion 42) and a cancel or a picked day
+/// follows. Scrolled away it stops listening; scrolled back it shows what
+/// the chat kept, with no read.
 ///
 /// Your own answer or vote shows at once ([answer], [vote]) and is sent
 /// through the event page's own repositories, so the same rules and
@@ -26,10 +29,16 @@ import 'chat_cards_providers.dart';
 /// lands the card reads again, and so do the event page and the lists
 /// that show your answer. If it didn't go through, the card goes back as
 /// it was and the problem is returned for the card to say.
-class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
-  ChatCardController(this.eventId);
+class ChatCardController extends Notifier<KeptChatCard?> {
+  ChatCardController(this.key);
 
-  final String eventId;
+  final ChatCardKey key;
+
+  String get eventId => key.eventId;
+
+  /// The open chat's cards, this one among them.
+  ChatRoomCards get _cards =>
+      ref.read(chatRoomCardsProvider(key.room).notifier);
 
   /// Answers and votes still on their way.
   int _sending = 0;
@@ -43,29 +52,30 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
   List<String> _heardDays = const [];
 
   @override
-  Future<ChatCardEvent?> build() async {
+  KeptChatCard? build() {
     ref.onDispose(() {
       unawaited(_heard?.cancel());
       _heard = null;
     });
-    final card = await _read();
+    final kept = chatRoomCardsProvider(
+      key.room,
+    ).select((cards) => cards[eventId]);
+    ref.listen(kept, (_, card) {
+      state = card;
+      _listen(card);
+    });
+    final card = ref.read(kept);
     _listen(card);
     return card;
   }
 
-  Future<ChatCardEvent?> _read() async {
-    final rows = await ref.read(chatCardsRepositoryProvider).cardEvents([
-      eventId,
-    ]);
-    return rows.where((row) => row.eventId == eventId).firstOrNull;
-  }
-
-  /// Hears the event's changes, and its days' votes while it is a date
-  /// poll. Listens again when the days change, as once its day is picked.
-  void _listen(ChatCardEvent? card) {
-    if (!ref.mounted) return;
+  /// Hears the event's changes once its first read is over, and its days'
+  /// votes while it is a date poll. Listens again when the days change, as
+  /// once its day is picked.
+  void _listen(KeptChatCard? kept) {
+    if (kept == null) return;
     final days = [
-      for (final day in card?.days ?? const <ChatCardDay>[]) day.optionId,
+      for (final day in kept.card?.days ?? const <ChatCardDay>[]) day.optionId,
     ];
     if (_heard != null && listEquals(days, _heardDays)) return;
     unawaited(_heard?.cancel());
@@ -88,14 +98,7 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
     try {
       do {
         _readAfter = false;
-        try {
-          final read = await _read();
-          if (!ref.mounted) return;
-          if (_sending == 0) state = AsyncData(read);
-          _listen(read);
-        } on ChatCardsFailure {
-          // Kept as it shows; the next change tries again.
-        }
+        await _cards.readAgain(eventId);
       } while (_readAfter && ref.mounted && _sending == 0);
     } finally {
       _reading = false;
@@ -105,7 +108,7 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
   /// Your answer to the event: Going, Maybe or Can't go. Null once it
   /// went through, or when there is nothing to change.
   Future<EventsProblem?> answer(RsvpResponse response) {
-    final shown = state.value;
+    final shown = state?.card;
     final me = ref.read(currentPersonProvider)?.id;
     if (shown == null ||
         me == null ||
@@ -113,7 +116,7 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
         shown.myAnswer == response) {
       return Future.value();
     }
-    state = AsyncData(shown.withAnswer(me, response));
+    _cards.showOwn(shown.withAnswer(me, response));
     final events = ref.read(eventsRepositoryProvider);
     return _send(
       () => events.answer(eventId, personId: me, response: response),
@@ -124,7 +127,7 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
   /// Your vote on one of a date poll's days: [available] true for Can,
   /// false for Can't.
   Future<EventsProblem?> vote(String optionId, {required bool available}) {
-    final shown = state.value;
+    final shown = state?.card;
     final day = shown?.days?.where((each) => each.optionId == optionId);
     if (shown == null ||
         shown.state != ChatCardState.polling ||
@@ -133,7 +136,7 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
         day.first.mine == available) {
       return Future.value();
     }
-    state = AsyncData(shown.withVote(optionId, available: available));
+    _cards.showOwn(shown.withVote(optionId, available: available));
     final polls = ref.read(pollsRepositoryProvider);
     return _send(() => polls.vote(optionId, available: available), undo: shown);
   }
@@ -145,6 +148,7 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
     final groupId = ref.read(currentGroupIdProvider);
     // The save and what follows it finish, even if the card scrolls away.
     final stay = ref.keepAlive();
+    final cards = _cards..hold(eventId);
     _sending++;
     EventsProblem? problem;
     try {
@@ -156,10 +160,11 @@ class ChatCardController extends AsyncNotifier<ChatCardEvent?> {
       problem = EventsProblem.unreachable;
     } finally {
       _sending--;
+      cards.letGo(eventId);
     }
     try {
       if (!ref.mounted) return problem;
-      if (problem != null && _sending == 0) state = AsyncData(undo);
+      if (problem != null && _sending == 0) cards.showOwn(undo);
       if (problem == null) {
         // The event page and the lists that show your answer read again.
         ref.invalidate(eventDetailProvider(eventId));

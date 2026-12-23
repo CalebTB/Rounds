@@ -9,12 +9,14 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../birthday/day/birthday_today_mark.dart';
+import '../chat_plan/card_landing.dart';
 import '../chat_plan/made_card.dart';
 import '../chat_plan/made_line_text.dart';
 import '../chat_suggest/suggest_slot.dart';
 import '../event/event_when_words.dart';
 import 'chat_arrival.dart';
 import 'chat_friend_message.dart';
+import 'chat_held_rows.dart';
 import 'chat_jump.dart';
 import 'chat_line_words.dart';
 import 'chat_marks.dart';
@@ -48,7 +50,13 @@ typedef ChatSender = ({String name, AvatarColor color});
 /// which keeps its place. The thread is two lists back to back for that:
 /// the rows above the anchor, and under it the ones that came while the
 /// reader was further up (`ChatScrollController`). Back at the newest, the
-/// next row in makes them one list again.
+/// next row in makes them one list again. A row that belongs among the
+/// others, as a card does under the message it was made from, comes in
+/// there, and the reader's place is held (`ChatHeldRows`).
+///
+/// An event or date poll card made in the chat rises in the same way, once
+/// its room has begun to open; one the reader made waits for its form to
+/// slide away (Motion 51 · A card settles into the chat, Chat piece 7).
 ///
 /// Chat piece 1: a sent text message can be swiped right to answer it
 /// ([onReply], Motion 40), a reply shows its quote, and tapping the quote
@@ -136,6 +144,9 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   /// been scrolled down to: the "3 new" pill's count.
   final _unseen = <String>{};
 
+  /// Whether a card the reader made can land: once its form is away.
+  final _landing = CardLandingClear();
+
   /// Whether an older page failed to read during this scroll.
   bool _olderHeld = false;
 
@@ -148,7 +159,17 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _landing.covered(
+      covered: !(ModalRoute.isCurrentOf(context) ?? true),
+      still: ReduceMotion.isOn(context),
+    );
+  }
+
+  @override
   void dispose() {
+    _landing.dispose();
     widget.scroll.removeListener(_scrolled);
     widget.jump.removeListener(_jumped);
     super.dispose();
@@ -249,6 +270,8 @@ class _ChatThreadViewState extends State<ChatThreadView> {
         .firstOrNull
         ?.message
         ?.id;
+    // Reading further up, what shows keeps its place.
+    final holds = !widget.scroll.atNewest;
     int? indexOf(Key key) => key is ValueKey<String> ? at[key.value] : null;
     final thread = NotificationListener<ScrollNotification>(
       onNotification: (note) {
@@ -277,16 +300,20 @@ class _ChatThreadViewState extends State<ChatThreadView> {
             // Under the anchor, top to bottom.
             SliverPadding(
               padding: const EdgeInsets.only(bottom: AppSpacing.space2),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, j) => _item(context, split + j),
-                  childCount: rows.length - split,
-                  findChildIndexCallback: (key) {
-                    final index = indexOf(key);
-                    return index == null || index < split
-                        ? null
-                        : index - split;
-                  },
+              sliver: ChatHeldRows(
+                rows: [for (var j = split; j < rows.length; j++) rows[j].key],
+                holds: holds,
+                list: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, j) => _item(context, split + j),
+                    childCount: rows.length - split,
+                    findChildIndexCallback: (key) {
+                      final index = indexOf(key);
+                      return index == null || index < split
+                          ? null
+                          : index - split;
+                    },
+                  ),
                 ),
               ),
             ),
@@ -294,16 +321,20 @@ class _ChatThreadViewState extends State<ChatThreadView> {
             SliverPadding(
               key: _anchor,
               padding: const EdgeInsets.only(top: AppSpacing.space2),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, i) => _item(context, split - 1 - i),
-                  childCount: split,
-                  findChildIndexCallback: (key) {
-                    final index = indexOf(key);
-                    return index == null || index >= split
-                        ? null
-                        : split - 1 - index;
-                  },
+              sliver: ChatHeldRows(
+                rows: [for (var i = split - 1; i >= 0; i--) rows[i].key],
+                holds: holds,
+                list: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, i) => _item(context, split - 1 - i),
+                    childCount: split,
+                    findChildIndexCallback: (key) {
+                      final index = indexOf(key);
+                      return index == null || index >= split
+                          ? null
+                          : split - 1 - index;
+                    },
+                  ),
                 ),
               ),
             ),
@@ -355,10 +386,22 @@ class _ChatThreadViewState extends State<ChatThreadView> {
   Widget _item(BuildContext context, int index) {
     final rows = widget.rows;
     final row = rows[index];
+    final card = switch (row) {
+      ChatMadeRow(
+        line: ChatLineMade(
+          made: ChatMade.event || ChatMade.poll,
+          :final actorId,
+        ),
+      ) =>
+        (own: actorId != null && actorId == widget.viewerId),
+      _ => null,
+    };
     return ChatArrival(
       key: ValueKey(row.key),
       arrives: _arrived.containsKey(row.key),
       grows: _arrived[row.key] ?? false,
+      risesAfter: card == null ? Duration.zero : AppDurations.durationFast,
+      startsWhen: (card?.own ?? false) ? _landing : null,
       onArrived: () => _arrived.remove(row.key),
       child: ContentMargins(child: _folds(row, _spaced(context, index))),
     );
@@ -411,7 +454,7 @@ class _ChatThreadViewState extends State<ChatThreadView> {
       ChatUnknownRow() => ChatLineMark(
         words: words.chatUnknownKind(AppConfig.appName),
       ),
-      // Chat piece 4's line, or piece 5's card in its place.
+      // Chat piece 4's line, or piece 5's card.
       final ChatMadeRow made => MadeCard(
         row: made,
         viewerId: widget.viewerId,

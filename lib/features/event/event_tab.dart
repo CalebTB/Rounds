@@ -16,6 +16,10 @@ import '../../l10n/generated/app_localizations.dart';
 /// instead, with no tab bar, as the chat has none ([EventTab.overCrewChat],
 /// Caleb, Dec 15): what it opens opens over the crew chat too, and its back
 /// names the crew chat.
+///
+/// Opened from a grey line in an event's chat, the bring list sits over
+/// that chat ([EventTab.overEventChat], Motion 52), and its back names the
+/// chat rather than the event.
 @immutable
 final class EventTab {
   const EventTab._(this.root, this._place);
@@ -26,6 +30,9 @@ final class EventTab {
     : root = AppRoutes.crewChatOn(tabRoot, groupId),
       _place = _Place.crewChat;
 
+  /// Over an event's chat at the path [chat] (`AppRoutes.chatOn`).
+  const EventTab.overEventChat(String chat) : this._(chat, _Place.eventChat);
+
   static const home = EventTab._(AppRoutes.home, _Place.home);
   static const events = EventTab._(AppRoutes.events, _Place.events);
   static const crew = EventTab._(AppRoutes.crew, _Place.crew);
@@ -34,19 +41,24 @@ final class EventTab {
   /// The tabs an event page is pushed in.
   static const _tabs = [home, events, crew, oneOff];
 
-  /// The tab's root path, or the crew chat's: what the page's own pages
+  /// The tab's root path, or the chat's: what the page's own pages
   /// open under, and where back goes when nothing is under the page.
   final String root;
 
   final _Place _place;
 
-  /// The tab's name, or "Crew chat", as the back button reads it.
+  /// Whether the page is over its event's chat, which its back then names
+  /// in place of the event.
+  bool get isOverEventChat => _place == _Place.eventChat;
+
+  /// The tab's name, "Crew chat" or "Chat", as the back button reads it.
   String title(AppLocalizations strings) => switch (_place) {
     _Place.home => strings.tabHome,
     _Place.events => strings.tabEvents,
     _Place.crew => strings.tabCrew,
     _Place.oneOff => strings.oneOffTabEvent,
     _Place.crewChat => strings.crewChatTitle,
+    _Place.eventChat => strings.chatTitle,
   };
 
   @override
@@ -79,11 +91,12 @@ final class EventTab {
   }
 }
 
-enum _Place { home, events, crew, oneOff, crewChat }
+enum _Place { home, events, crew, oneOff, crewChat, eventChat }
 
 /// Names where the event page under it, and the pages it opens, sit when
-/// no tab's navigator holds them: over a crew chat, on the router's root
-/// navigator (`EventTab.overCrewChat`).
+/// no tab's navigator holds them: over a crew chat or an event's chat, on
+/// the router's root navigator (`EventTab.overCrewChat`,
+/// `EventTab.overEventChat`).
 class EventTabScope extends InheritedWidget {
   const EventTabScope({super.key, required this.tab, required super.child});
 

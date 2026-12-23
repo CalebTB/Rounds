@@ -11,14 +11,18 @@ import '../chat_cards/live_card.dart';
 import '../crew/crew_providers.dart';
 import '../event/event_when_words.dart';
 import '../events/events_providers.dart';
+import 'card_landing.dart';
 
 /// What the thread shows for a plan made from a message (Chat pieces 4
 /// and 5). From piece 5, an `event_made` or `poll_started` line the reader
-/// can see the event of shows as its live card (`LiveCard`:
-/// V2ChatCardRsvp, V2ChatCardPoll, V2ChatCardGone) in place of the line,
-/// under the message it came from; anything else shows [line]. While the
-/// card is read, and for an event the reader can't see (a circle's they
-/// aren't in), the line stays, with no name and no link.
+/// can see the event of shows only as its live card (`LiveCard`:
+/// V2ChatCardRsvp, V2ChatCardPoll, V2ChatCardGone), under the message it
+/// came from, with a skeleton while it is read (Chat piece 7). Anything
+/// else shows [line]. So does an event the reader can't see (a circle's
+/// they aren't in), with no name and no link, and one whose card couldn't
+/// be read.
+///
+/// On the phone that made it, the card takes the landing (`CardLanding`).
 ///
 /// Bring list items and costs stay grey lines (Caleb, Dec 14).
 class MadeCard extends ConsumerWidget {
@@ -57,22 +61,23 @@ class MadeCard extends ConsumerWidget {
     final crew = groupId == null
         ? null
         : ref.watch(crewGroupProvider(groupId)).value;
-    return LiveCard(
-      eventId: made.madeId,
-      kind: kind,
-      makerId: made.actorId,
-      makerName: made.actorName,
-      time: AppLocalizations.of(context).eventClockTime(
-        zone.wallClock(message.sentAt),
-        twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
+    return CardLanding(
+      sourceId: made.sourceId,
+      own: made.actorId != null && made.actorId == viewerId,
+      child: LiveCard(
+        room: message.room,
+        eventId: made.madeId,
+        kind: kind,
+        makerId: made.actorId,
+        makerName: made.actorName,
+        time: AppLocalizations.of(context).eventClockTime(
+          zone.wallClock(message.sentAt),
+          twentyFourHour: MediaQuery.alwaysUse24HourFormatOf(context),
+        ),
+        crew: crew,
+        viewerId: viewerId,
+        fallback: line,
       ),
-      crew: crew,
-      viewerId: viewerId,
-      fallback: line,
-      crewChatGroupId: switch (message.room) {
-        GroupChatRoom(:final groupId) => groupId,
-        EventChatRoom() => null,
-      },
     );
   }
 }

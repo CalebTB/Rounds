@@ -26,12 +26,19 @@ import '../../../core/setup/setup_gate.dart';
 /// one, or one still running after 10 seconds, the error state with Try
 /// again (`LoadView`). A list switched off, or for an event that was
 /// cancelled or isn't there, says so and offers the way back instead.
+///
+/// Opened over its event's chat from a grey line, its back names the chat
+/// (`EventTab.overEventChat`) and [openedFor] glows once (Motion 52).
+///
 /// Pull down to read it again: what shows stays while it does, and when
 /// that fails a toast says so.
 class BringScreen extends ConsumerWidget {
-  const BringScreen({super.key, required this.eventId});
+  const BringScreen({super.key, required this.eventId, this.openedFor});
 
   final String eventId;
+
+  /// The id of the thing a grey line opened the list for.
+  final String? openedFor;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,6 +46,9 @@ class BringScreen extends ConsumerWidget {
     final tab = EventTab.of(context);
     final list = ref.watch(shownBringListProvider(eventId));
     final title = ref.watch(eventDetailProvider(eventId)).value?.event.title;
+    final backTitle = tab.isOverEventChat
+        ? tab.title(strings)
+        : title ?? tab.title(strings);
     final groupId = list.value?.groupId;
     final oneOffId = ref.watch(currentOneOffIdProvider);
     final crewOf = list.value == null
@@ -53,7 +63,7 @@ class BringScreen extends ConsumerWidget {
 
     return AppScreen(
       topBar: AppTopBar.pushed(
-        parentTitle: title ?? tab.title(strings),
+        parentTitle: backTitle,
         onBack: () => _back(context, tab),
       ),
       body: LoadView(
@@ -72,6 +82,7 @@ class BringScreen extends ConsumerWidget {
           actions: BringActions.of(context, eventId),
           labelMaxLength: limits?.labelMaxLength,
           maxPerEvent: limits?.maxPerEvent,
+          openedFor: openedFor,
         ),
         loading: (context) => const BringSkeleton(),
         failure: (context, {required onRetry, required retrying}) {
@@ -87,9 +98,7 @@ class BringScreen extends ConsumerWidget {
                 : ErrorState.wayBack(
                     title: gone.title,
                     message: gone.message,
-                    backLabel: strings.eventNotFoundBack(
-                      title ?? tab.title(strings),
-                    ),
+                    backLabel: strings.eventNotFoundBack(backTitle),
                     onBack: () => _back(context, tab),
                   ),
           );
@@ -135,14 +144,16 @@ class BringScreen extends ConsumerWidget {
     };
   }
 
-  /// Back to the event page under this one, or to it when nothing is
-  /// under it.
+  /// Back to the event page or the chat under this one, or to it when
+  /// nothing is under it.
   void _back(BuildContext context, EventTab tab) {
     final navigator = Navigator.of(context);
     if (navigator.canPop()) {
       navigator.pop();
     } else {
-      context.go(AppRoutes.eventOn(tab.root, eventId));
+      context.go(
+        tab.isOverEventChat ? tab.root : AppRoutes.eventOn(tab.root, eventId),
+      );
     }
   }
 }
