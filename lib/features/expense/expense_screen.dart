@@ -22,8 +22,9 @@ import 'live_expense.dart';
 /// pushed inside the tab it was opened from, keeping the tab bar. Back
 /// names where it goes ([back]): the event's title from the event page's
 /// Costs card (MvpExpense's "‹ Friendsgiving"), "Owed to you" from Owed
-/// to you, and otherwise the tab: "Money" from Activity, "Home" from the
-/// bell or a push.
+/// to you, "Chat" over the event's chat from the grey line that names it,
+/// and otherwise the tab: "Money" from Activity, "Home" from the bell or a
+/// push.
 ///
 /// Its payer, while nobody else has paid, has the pencil in the top bar,
 /// opening the form to change or delete it (`AppRoutes.editExpense`); no
@@ -65,6 +66,7 @@ class ExpenseScreen extends ConsumerWidget {
     final backTitle = switch (this.back) {
       ExpenseBack.event => expense.value?.eventTitle ?? tabTitle,
       ExpenseBack.owed => strings.expenseScreenBackOwed,
+      ExpenseBack.chat => strings.chatTitle,
       null => tabTitle,
     };
     final expenseFailed = expense.hasError && !expense.hasValue || gone;
