@@ -230,7 +230,7 @@ void main() {
   });
 
   testWidgets('Done when 8: a cost slides in the same way, back reading '
-      'Chat, its summary glowing once', (tester) async {
+      'Chat, and nothing on it glows', (tester) async {
     final plans = _lines();
     await plans.world.open(tester, plans.eventId);
     await _reach(tester, _costLine);
@@ -240,16 +240,14 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(tester.getTopLeft(find.byType(ExpenseScreen)).dx, greaterThan(0));
 
-    final glow = await _watchGlow(tester);
-    expect(glow.times, 1);
-    expect(glow.most, closeTo(ChatReplyAmounts.glowSpread, 0.5));
+    await tester.pumpAndSettle();
+    expect(find.byType(OpenedGlow), findsNothing);
     expect(find.byType(AppTabBar).hitTestable(), findsNothing);
     expect(_backTitle(tester, ExpenseScreen), strings.chatTitle);
-    // The summary is what it was for and the amount.
     for (final words in ['ice and drinks', r'$40.00']) {
       expect(
         find.descendant(
-          of: find.byType(OpenedGlow),
+          of: find.byType(ExpenseScreen),
           matching: find.text(words),
         ),
         findsOneWidget,

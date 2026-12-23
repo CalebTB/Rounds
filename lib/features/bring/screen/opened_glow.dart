@@ -5,10 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 
-/// What a grey line in a chat named, glowing once on the page it opened
-/// (Motion 52 · A grey line opens its page over the chat): a bring list's
-/// row or a cost's summary. When [glows], [child], or the box [target]
-/// keys inside it, scrolls into view if it is off screen as the page slides in,
+/// The bring list's row that a grey line in a chat named, glowing once on
+/// the list it opened (Motion 52 · A grey line opens its page over the
+/// chat). A cost's page has no glow: the page is the cost (Caleb, Dec 22,
+/// 2026). When [glows], the box [target] keys inside [child] scrolls into
+/// view if it is off screen as the page slides in,
 /// and once the page has settled (`durationBase`) it glows with Motion
 /// 41's glow: a `lavender` ring grows round it to
 /// `ChatReplyAmounts.glowSpread` a quarter of the way through
@@ -22,14 +23,14 @@ import '../../../core/widgets/widgets.dart';
 class OpenedGlow extends StatefulWidget {
   const OpenedGlow({
     super.key,
-    this.target,
+    required this.target,
     required this.glows,
     required this.radius,
     required this.child,
   });
 
-  /// The key of the box inside [child] that glows; null for [child] itself.
-  final GlobalKey? target;
+  /// The key of the box inside [child] that glows.
+  final GlobalKey target;
 
   /// Whether the page was opened from a line, read once as it opens.
   final bool glows;
@@ -94,9 +95,7 @@ class _OpenedGlowState extends State<OpenedGlow>
   }
 
   RenderBox? get _targetBox =>
-      (widget.target == null ? context : widget.target!.currentContext)
-              ?.findRenderObject()
-          as RenderBox?;
+      widget.target.currentContext?.findRenderObject() as RenderBox?;
 
   /// Where the target is inside this widget; null once it has gone.
   Rect? _targetRect() {

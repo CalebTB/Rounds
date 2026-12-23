@@ -23,8 +23,8 @@ import 'live_expense.dart';
 /// names where it goes ([back]): the event's title from the event page's
 /// Costs card (MvpExpense's "‹ Friendsgiving"), "Owed to you" from Owed
 /// to you, "Chat" over the event's chat from the grey line that names it,
-/// where its summary glows once (Motion 52), and otherwise the tab:
-/// "Money" from Activity, "Home" from the bell or a push.
+/// and otherwise the tab: "Money" from Activity, "Home" from the bell or a
+/// push.
 ///
 /// Its payer, while nobody else has paid, has the pencil in the top bar,
 /// opening the form to change or delete it (`AppRoutes.editExpense`); no
@@ -117,7 +117,6 @@ class ExpenseScreen extends ConsumerWidget {
             me: me!,
             nudgedAt: (id) => balances?.balanceWith(id)?.nudgedAt,
             tabRoot: root,
-            summaryGlows: this.back == ExpenseBack.chat,
           ),
           loading: (context) => const ExpenseSkeleton(),
           failure: (context, {required onRetry, required retrying}) =>
