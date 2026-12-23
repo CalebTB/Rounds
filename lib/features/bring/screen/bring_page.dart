@@ -17,6 +17,7 @@ import 'bring_empty.dart';
 import 'bring_header.dart';
 import 'bring_remove_flow.dart';
 import 'bring_words.dart';
+import 'opened_glow.dart';
 
 /// The bring list, loaded (MvpBring, MvpBringEmpty, MvpBringHost,
 /// MvpBringMine): the title and its line, the things as rows one
@@ -31,6 +32,9 @@ import 'bring_words.dart';
 /// follows it when you were at its end. An empty list shows the empty
 /// state, which folds away as the first thing lands. A full list
 /// ([maxPerEvent]) has no Add tile (Sprint 12, decision 7).
+///
+/// Opened from a grey line in the event's chat, the thing it names
+/// ([openedFor]) comes into view and glows once (Motion 52, `OpenedGlow`).
 class BringPage extends StatefulWidget {
   const BringPage({
     super.key,
@@ -39,6 +43,7 @@ class BringPage extends StatefulWidget {
     required this.actions,
     this.labelMaxLength,
     this.maxPerEvent,
+    this.openedFor,
   });
 
   final BringList list;
@@ -49,6 +54,9 @@ class BringPage extends StatefulWidget {
   final int? labelMaxLength;
   final int? maxPerEvent;
 
+  /// The id of the thing a grey line opened the list for.
+  final String? openedFor;
+
   @override
   State<BringPage> createState() => _BringPageState();
 }
@@ -56,6 +64,9 @@ class BringPage extends StatefulWidget {
 class _BringPageState extends State<BringPage> {
   /// Inside the part that scrolls, where a toast rises above the Add tile.
   final _inside = GlobalKey();
+
+  /// The row of the thing the list was opened for.
+  final _opened = GlobalKey();
 
   /// [BringPage.actions], saying its problems from inside the part that
   /// scrolls, so a toast rises above the pinned Add tile, never over it.
@@ -84,10 +95,20 @@ class _BringPageState extends State<BringPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           BringHeader(title: strings.bringTitle, line: words.line),
-          BringLandingRows(
-            children: [
-              for (final slot in list.slots) _row(context, strings, slot),
-            ],
+          OpenedGlow(
+            target: _opened,
+            glows: widget.openedFor != null,
+            radius: AppRadii.radiusMd,
+            child: BringLandingRows(
+              children: [
+                for (final slot in list.slots)
+                  // Always wrapped, so every row keeps its state.
+                  KeyedSubtree(
+                    key: ValueKey(slot.id),
+                    child: _row(context, strings, slot),
+                  ),
+              ],
+            ),
           ),
           Unfold(
             open: list.isEmpty,
@@ -139,7 +160,7 @@ class _BringPageState extends State<BringPage> {
     final claimer = slot.claimedBy;
     final yours = look == BringTileLook.yours;
     return BringRow(
-      key: ValueKey(slot.id),
+      key: slot.id == widget.openedFor ? _opened : null,
       label: slot.label,
       look: look,
       face: claimer == null ? null : faces.faceOf(claimer),
