@@ -23,7 +23,7 @@ window.Rounds = window.Rounds || {};
   var STAGING = {
     url: 'https://mzmephyzwvhkipmqjeql.supabase.co',
     key: 'sb_publishable_XkWySLaaIAwNfanzxOQLWA_5lTyV8Pq',
-    turnstileSiteKey: '0x4AAAAAAGiaWk68PMjWeT64'
+    turnstileSiteKey: '0x4AAAAAAG-lO5o1RTXxE9Pw'   // "Rounds staging", staging's own widget; public
   };
   var LOCAL = {
     url: 'http://' + (window.location.hostname || '127.0.0.1') + ':54321',
