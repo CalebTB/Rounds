@@ -9,7 +9,6 @@ From Chat piece 7 (each is in `docs/sprints/chat-7.md` and its part notes):
 - **A bring list item far down the list** scrolls into view while the page is still sliding in, two movements at once (found on the simulator, Dec 22). Open the list already at the item?
 - **"Split it" can miss people** who answered Going while the event chat was open: it offered 1 person when 3 were going, so a cost could be split among too few (found on the simulator, Dec 22; from Chat piece 4, not this piece). Fix it before 1.6.0, in the same branch?
 - **A headcount's row carries its event's id** to every group member (the close's access audit; from Chat piece 2). Someone outside the event's circle, reading the server directly, could learn that an event was made from it, never its name, day or people; the app shows them nothing. Hide the id in a later migration, or leave it?
-- **Home at a cold start:** the fix on `fix/home-cards-arrive` waits on Caleb's word to open its pull request. Not from this piece.
 
 From Birthday piece 3 (each is in `docs/sprints/bday-3.md` and its part notes):
 
