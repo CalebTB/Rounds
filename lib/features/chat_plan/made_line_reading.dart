@@ -41,12 +41,14 @@ class MadeLineKey {
 /// What a grey line names, read from the thing itself under its own
 /// access rules: a bring item's name, a cost's amount, what it was for and
 /// how many share it, or an event's title and start. [opens] is where its
-/// link goes, inside the tab the chat sits over.
+/// link goes: over the chat ([overChat], Motion 52), or inside the tab the
+/// chat sits over.
 @immutable
 class MadeLineReading {
   const MadeLineReading({
     required this.name,
     required this.opens,
+    this.overChat = false,
     this.amountCents,
     this.count,
     this.start,
@@ -65,8 +67,12 @@ class MadeLineReading {
   /// An event's start, when it has one.
   final EventStart? start;
 
-  /// The route to what was made, under [tabRoot].
-  final String Function(String tabRoot) opens;
+  /// The route to what was made, under the chat's own path when [overChat],
+  /// else under the tab's root.
+  final String Function(String under) opens;
+
+  /// Whether the link pushes over the chat, as a bring item and a cost do.
+  final bool overChat;
 }
 
 /// What the grey line for [key] names, or null when the reader can't see
@@ -84,7 +90,9 @@ final madeLineReadingProvider = FutureProvider.autoDispose
               if (slot.id == key.madeId) {
                 return MadeLineReading(
                   name: slot.label,
-                  opens: (tabRoot) => AppRoutes.bringOn(tabRoot, eventId),
+                  opens: (chat) =>
+                      AppRoutes.bringOverChat(chat, slotId: slot.id),
+                  overChat: true,
                 );
               }
             }
@@ -95,7 +103,8 @@ final madeLineReadingProvider = FutureProvider.autoDispose
               name: cost.note,
               amountCents: cost.amountCents,
               count: cost.shares.length,
-              opens: (tabRoot) => AppRoutes.expenseOn(tabRoot, cost.id),
+              opens: (chat) => AppRoutes.expenseOverChat(chat, cost.id),
+              overChat: true,
             );
           case ChatMade.event:
           case ChatMade.poll:

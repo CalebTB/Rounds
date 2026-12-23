@@ -329,6 +329,26 @@ abstract final class AppRoutes {
   static String bringOn(String tabRoot, String eventId) =>
       '$tabRoot/$bringSegment/$eventId';
 
+  /// The bring list of an event over its own chat at [chat] ([chatOn]'s
+  /// path), from a grey line that names something on it (Motion 52). Like
+  /// the chat, it covers the tab bar, and Back returns to the chat.
+  /// [slotId], the thing the line names, comes in the query
+  /// ([bringSlotQuery]) and glows once.
+  static String bringOverChat(String chat, {required String slotId}) => Uri(
+    path: '$chat/$bringSegment',
+    queryParameters: {bringSlotQuery: slotId},
+  ).toString();
+
+  /// The query name of the thing [bringOverChat] was opened for.
+  static const bringSlotQuery = 'slot';
+
+  /// A cost over its event's chat at [chat] ([chatOn]'s path), from the
+  /// grey line that names it (Motion 52): [expenseOn] under the chat's
+  /// path, so a cost deleted from it closes it as it does in a tab. Its
+  /// back reads "Chat".
+  static String expenseOverChat(String chat, String expenseId) =>
+      expenseOn(chat, expenseId, back: ExpenseBack.chat);
+
   /// Your wish list after the draw, pushed over the Secret Santa from its
   /// Your wish list row (MvpSantaMatch).
   static String santaWishOn(String tabRoot, String eventId) =>
@@ -438,6 +458,14 @@ abstract final class AppRoutes {
 
   /// [chatOn]'s path under a tab, for the router.
   static const chatPattern = '$chatSegment/:$eventIdParameter';
+
+  /// The event's chat, [chatOn]'s path, that the page at [location] is
+  /// over: [bringOverChat] or [expenseOverChat].
+  static String eventChatOf(String location) {
+    final id = location.indexOf('/$chatSegment/') + chatSegment.length + 2;
+    final end = location.indexOf('/', id);
+    return end < 0 ? location : location.substring(0, end);
+  }
 
   /// The tab root that the crew chat in [location], [crewChatOn]'s path or
   /// a page's over it, sits under: Crew or Home. Crew when [location] has

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,7 +18,9 @@ import 'made_line_words.dart';
 /// The grey line for a plan made from a message (Chat piece 4, Builds 7;
 /// V2ChatMadeLines): "You added **chips** to the bring list", with what
 /// was made in `caption-strong`, underlined in `lavender`, as the link
-/// that opens it, under the message it came from. It reads the name from
+/// that opens it, under the message it came from. A bring item's or a
+/// cost's page slides in over the chat, and Back returns to the chat as it
+/// was left (Motion 52). It reads the name from
 /// the thing itself, under its own access rules (`madeLineReadingProvider`);
 /// someone who can't see it reads the line with no name and no link
 /// ("Sam made an event"), as it does while the name is read.
@@ -71,21 +75,33 @@ class MadeLineText extends ConsumerWidget {
             textAlign: TextAlign.center,
             style: style,
           );
-    final open = reading?.opens;
     return MadeLineLand(
       sourceId: line.sourceId,
       own: line.actorId != null && line.actorId == viewerId,
-      child: open == null
+      child: reading == null
           ? text
           : Semantics(
               link: true,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => context.go(open(_tabRoot(context))),
+                onTap: () => _open(context, reading),
                 child: text,
               ),
             ),
     );
+  }
+
+  static void _open(BuildContext context, MadeLineReading reading) {
+    if (!reading.overChat) {
+      context.go(reading.opens(_tabRoot(context)));
+      return;
+    }
+    // The chat is the router's top screen; a push leaves the router's `uri`
+    // on the location under it.
+    final chat = GoRouter.of(
+      context,
+    ).routerDelegate.currentConfiguration.last.matchedLocation;
+    unawaited(context.push(reading.opens(chat)));
   }
 
   /// The tab the chat sits over: its path up to the chat's own part, so
