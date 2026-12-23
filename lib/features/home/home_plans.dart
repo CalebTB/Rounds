@@ -47,8 +47,9 @@ import 'up_next_card.dart';
 ///   something still owed from a past event, Balances under it, and the
 ///   screen starts under the title instead.
 ///
-/// On the first arrival ([arriving]) its blocks rise in after [wait]
-/// (Motion 23; `ArrivalSchedule`).
+/// On the first arrival and at a cold start ([arriving]) every block
+/// rises in after [wait] (Motions 23 and 25; `ArrivalSchedule`). A new
+/// block goes in a `RiseIn` too, or it stands there while the rest rise.
 class HomePlans extends ConsumerWidget {
   const HomePlans({
     super.key,
@@ -118,16 +119,28 @@ class HomePlans extends ConsumerWidget {
                   ),
                 ),
               ),
-            SplitOffersSlot(
-              groupId: group.id,
-              padding: EdgeInsets.only(
-                top: soonest == null ? 0 : AppSpacing.space3,
+            // These two read on their own, so whether they have cards isn't
+            // known yet as the turns are set: they rise with Coming up.
+            RiseIn(
+              order: soonest == null ? 0 : 1,
+              after: wait,
+              play: arriving,
+              child: SplitOffersSlot(
+                groupId: group.id,
+                padding: EdgeInsets.only(
+                  top: soonest == null ? 0 : AppSpacing.space3,
+                ),
               ),
             ),
-            HomeBirthdaySlot(
-              groupId: group.id,
-              padding: EdgeInsets.only(
-                top: soonest == null ? 0 : AppSpacing.space3,
+            RiseIn(
+              order: soonest == null ? 0 : 1,
+              after: wait,
+              play: arriving,
+              child: HomeBirthdaySlot(
+                groupId: group.id,
+                padding: EdgeInsets.only(
+                  top: soonest == null ? 0 : AppSpacing.space3,
+                ),
               ),
             ),
             if (comingUp.isNotEmpty || birthday != null)
