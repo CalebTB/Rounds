@@ -2,6 +2,12 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From Chat piece 7:
+
+- **The canvas** Rounds · Chat: Motion 52 (`MotionChatLineOpens`, and its copy in `design/motion/`) still draws the glow on a cost's page, which Caleb took out on Dec 22. Redraw it, or leave it until the boards become the app's screenshots.
+- **The committed plan** (`chat-7-plan.md`) says the same in Builds 13 and Done when 8. The change lives in `docs/sprints/chat-7.md` (B5).
+- **Chat has seven pieces now,** where the deep dive has six.
+
 From Birthday piece 3:
 
 - **Spec:** the rows for `birthday_chip_ins` and `birthday_chip_in_shares` are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec.

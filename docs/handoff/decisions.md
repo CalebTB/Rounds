@@ -2,6 +2,13 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From Chat piece 7 (Caleb, Dec 19 to 22, and the decisions in `docs/sprints/chat-7.md`):
+
+- **The open chat owns its cards** (`ChatRoomCards`, held by `ChatThreadController`): a page of messages is read together with its cards, and waits for new ones at most `LoadingTiming.quietFor`. Anything new that shows as a card in a chat is read there, not by its own widget, so nothing swaps in after the chat opens. The cards go when the chat closes.
+- **A grey line's page opens over the chat** (Motion 52; Caleb, Dec 19, in place of his Dec 15 call): the bring list and a cost sit under the event chat's own path, and Back returns to the chat. A later line that opens a page does the same (`overEventChat`).
+- **Only the bring list glows** when opened from a grey line; a cost doesn't (Caleb, Dec 22, in place of the plan's Builds 13).
+- **Opening a card into its event stays as built,** keyboard up included: Motion 50 was drawn and not taken (Caleb, Dec 19).
+
 From Birthday piece 3 (the plan's Decided list, Caleb's yes on Dec 17, and the decisions in `docs/sprints/bday-3.md`):
 
 - **A chip-in is the server's secret from the birthday person,** like the plan it hangs off: `birthday_chip_ins` and `birthday_chip_in_shares` are read only through `sees_birthday_plan`, and written only through `start_chip_in`, `chip_in`, `undo_chip_in`, `change_chip_in` and `cancel_chip_in`. One per plan; whoever starts it is the organiser, and only they change it, or cancel it while nobody else has marked paid (`RD090` to `RD093`; the next free code is `RD094`).

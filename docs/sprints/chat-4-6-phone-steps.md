@@ -20,7 +20,7 @@ Caleb tried pieces 4 to 6 on two simulators on Dec 15 from `chat-4-6/try`, and t
 **2. Add to bring list and its line (piece 4, Done when 2, 7, 8).**
 1. As Jordan, claim "Rolls" on the bring list. In the chat, hold your "I'll bring chips" and tap Add to bring list. The sheet reads "From your message", "What's needed" says Chips, and the switch reads "You're bringing rolls. Turn this on to swap." Turn it on and Add.
 2. The sheet slides away, "You added **chips** to the bring list" rises in under the message, and the message glows once. On Sam's phone the line arrives like any message.
-3. Tap "chips": the bring list opens with Chips claimed by Jordan and Rolls open again. Back returns to the tab under the chat.
+3. Tap "chips": the bring list opens with Chips claimed by Jordan and Rolls open again. It slides in over the chat, and Back returns to the chat (since Chat piece 7, `chat-7-phone-steps.md`).
 4. As Sam, hold Jordan's "Can someone grab ice?" (send it first): the sheet has no switch; Add puts Ice on the list as open.
 5. Hold a message, tap Add to bring list, then Cancel: nothing is added and no line appears.
 
@@ -31,7 +31,7 @@ Caleb tried pieces 4 to 6 on two simulators on Dec 15 from `chat-4-6/try`, and t
 
 **4. An event from a crew chat message, and its card (piece 4 Done when 4, piece 5 Done when 1 and 3, PR 106).**
 1. As Sam, in the crew chat send "Leftovers lunch Sunday at 1?". As Jordan, hold it, tap Make an event: New event with the banner "From Sam's message", Leftovers lunch, the coming Sunday, 1:00 PM, for The Usuals. Send.
-2. Both phones show the event card under Sam's message: "Jordan made an event", the day and time, Going / Maybe / Can't go, and "1 going" (Jordan, as host). On Jordan's phone the card unfolds in place.
+2. Both phones show the event card under Sam's message: "Jordan made an event", the day and time, Going / Maybe / Can't go, and "1 going" (Jordan, as host). On each phone the card rises into its own room (Chat piece 7).
 3. As Sam, tap Going on the card. Within a few seconds Jordan's count rolls to "2 going" and Sam's face drops in.
 4. As Jordan, tap Open: the card grows into the event over the crew chat, with no tab bar. Who's coming lists Sam as Going. Change Jordan's answer to Maybe there, go Back (the page shrinks into the card): the card shows Maybe filled.
 5. Hold "Same again next month?" and tap Make an event: only the name is filled in ("Pick a day", "Add a time"). Cancel: nothing made, no card.
