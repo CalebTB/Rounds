@@ -44,9 +44,15 @@ class SupabaseChatCardsRepository implements ChatCardsRepository {
     }
   }
 
+  /// Each source's first signal says only that its channel joined, and is
+  /// left out: the card has just been read with its messages, or was kept.
+  /// Those after it are changes, or the channel joining again.
   @override
   Stream<void> changes(String eventId, {List<String> optionIds = const []}) {
-    final sources = [_events.forEvent(eventId), _votes.forDays(optionIds)];
+    final sources = [
+      _events.forEvent(eventId).skip(1),
+      _votes.forDays(optionIds).skip(1),
+    ];
     final heard = <StreamSubscription<void>>[];
     late final StreamController<void> out;
     out = StreamController<void>(
