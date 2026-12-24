@@ -2,6 +2,11 @@
 
 Questions for Caleb that earlier sprints left open, newest sprint first. Part of the hand-off: `/handoff` adds a sprint's new ones at the top and takes out the ones Caleb has answered.
 
+From 1.6.0's release prep (`docs/releases/v1.6.0.md`):
+
+- **The What's new cards** changed from the approved boards' four: birthdays took card 4, drawn from `V2BdayHome`, and Nudge moved to Also new. The tour isn't on the cards, only in the store's What's new. Keep them?
+- **New App Store screenshots** for 1.6.0, or keep 1.5.0's? They are still true, but show no crew chat or birthday card.
+
 From Chat piece 7 (each is in `docs/sprints/chat-7.md` and its part notes):
 
 - **The defaults A1 to A6 and B1 to B4** wait on Caleb. The ones a person sees: with no connection, a saved chat that has cards shows 300 ms later (A4); a card that comes in under a message in view, while you read further up, pushes down what is under it (A6); Nudge on a cost you paid, opened from the chat, still leaves for the Money tab (B4). Keep them?
@@ -20,7 +25,6 @@ From Birthday piece 2 (each is in `docs/sprints/bday-2.md` and its part notes):
 - **Undo sits a few points right of "You're getting this"** when the two wrap (simulator, Dec 18). Its word is centred in a 44-point tap box (`friend/wish_tile_end.dart`). Left-align it in the box, keeping the tap area?
 - **Removing your own link** is at once, with no confirm and no Undo, and takes any claims on it with it, telling nobody (Builds 8). Add an Undo toast, or keep it?
 - **Home's heads-up line says "chip in on a gift":** settled by `bday-3` merging into `dev` (PR 130, Dec 18), so the line is true for 1.6.0.
-- **Settings says "See what came in Rounds 1.6."** (`whatsNewVersion`) while its footer reads 1.5.1 (`AppConfig.versionName`). Not from this piece; it is right once 1.6.0's release prep raises the version. Noted only.
 
 From Birthday piece 1 (each is in `docs/sprints/bday-1.md` and its part notes):
 
@@ -40,13 +44,11 @@ From Tour piece 1 (each is in `docs/sprints/tour-1.md` and its part notes):
 - **The defaults G1 to G7, A1 to A6, B1 to B7, C1 to C5, D1 to D8, E1 to E6 and the close's** wait on Caleb. The ones a person sees: the Reply stop rings the first plan on Home still waiting on you, Up next included (D1, the one change from the plan); the after-setup wait is counted, since PR 122 a fixed 1.5 s after Home shows, over "You're in" (A1, Caleb's pick); a sheet opened before then puts the offer off to the next plain open (A2); Settings closes to its own tab's root before the tour (A3); the tip sits 18 points from every spot, 4 lower than the board at the group selector (B3); stops are announced rather than focused (B4); Not now spans the window's width (C5); a tab stop's spot hugs the tab's icon and label plus `space-3` each side (the close). Keep them?
 - **PR 118's web answers toast and the offer.** Both are in `dev` since Dec 18. A slow claim that lands within seconds of a first group's setup can put its toast up just as the offer rises, under the blur like "You're in" since PR 122. Waiting for toasts would undo that pick. Hold the claim's toast until Home has told the after-Home gate, or accept the rare overlap?
 - **Largest text on a small phone.** The Crew tab's Owner chip overflows by 22 points when a friend owns the group (from before the tour), and the crew chat card is taller than the room under the Crew title, so stop 7's ring can't be whole there. The tab bar's labels at that size shrink and read close together under the tip. Fix the chip in a small `fix/` branch, and leave the rest?
-- **A What's new line about the tour** for people already on Rounds: "Take the tour, in Settings" could replace one of 1.6's Also new lines at release prep (plan's Decided 16). Yes or no?
 
 From What's new piece 1 (each is in `docs/sprints/whats-new-1.md` and its part notes):
 
 - **The defaults G1 to G7, A2 to A6, B2 to B12, C1 to C7 and D1 to D5** wait on Caleb. The ones a person sees: the 1.6 words tuned to `dev` (C1: Plans' line says the crew chat makes events and date polls; Nudge's where line "Your event, Waiting on"); one-off plans as the first Also new line and "Tap a reply…" dropped (C2); leaving Home before the deck (a push's page, another tab) waits for the next plain open (A3); on the smallest phone at the largest text the heading, window and button scroll together, which no board draws (B3); a one-card release reads "What's new" with no count (B6). Keep them?
 - **The "Design:" commit for the cold start.** Motion 46 (`design/motion/MotionWhatsNew.dc.html`, the canvas board), its row in `design/INDEX.md` and the Window README's "It rises…" rule still draw a beat and a rise at a cold start; since Dec 16 the deck is in place under the launch. Redraw Motion 46's launch half and copy it in, or leave it until 1.6.0 ships and the boards become the app's screenshots?
-- **`notify-1`'s line on the Also new card.** Decided 14 let "Mentions get through a mute" replace the last Also new line if `notify-1` merged first; it merged after Part C, so the cards don't have it. Swap it in at 1.6.0's release prep (for "Mute the crew chat on its own"), or keep the five as they are?
 - **The picture's "Not now"** is a pill with words, as the What's new board draws it; the chat itself shows a small ×. Match the chat?
 
 From Notifications piece 1 (each is in `docs/sprints/notify-1.md` and its part note):

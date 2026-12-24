@@ -2,6 +2,12 @@
 
 What was decided while building that a later sprint must know and the source docs don't say yet. Part of the hand-off: `/handoff` adds a sprint's new ones, and takes one out once the source doc has it.
 
+From 1.6.0's release prep (Dec 23):
+
+- **Release prep merges `main` into its branch,** keeping `dev`'s side, when a website hotfix has gone into both as separate commits. Otherwise the release pull request conflicts. First check that `dev` has everything `main` does. Merge the prep with a merge commit, not a squash, or the conflicts come back.
+- **`AppConfig.versionName` drops a zero patch:** "1.6" for 1.6.0, "1.6.1" for 1.6.1. The server is told the installed version, not this.
+- **1.6's What's new cards** are React and reply, Crew chat, Plans from a message and A card for every birthday. Nudge became an Also new line, "Mute the crew chat on its own" went, and the @ line says mentions get past a mute (`notify-1`).
+
 From Chat piece 7 (Caleb, Dec 19 to 22, and the decisions in `docs/sprints/chat-7.md`):
 
 - **The open chat owns its cards** (`ChatRoomCards`, held by `ChatThreadController`): a page of messages is read together with its cards, and waits for new ones at most `LoadingTiming.quietFor`. Anything new that shows as a card in a chat is read there, not by its own widget, so nothing swaps in after the chat opens. The cards go when the chat closes.
@@ -27,7 +33,7 @@ From Birthday piece 1 (the plan's Decided list, Caleb's yes on Dec 17, and the d
 
 - **A birthday plan is the server's secret** (Builds 2): the birthday person never reads `birthday_plans` or `birthday_card_notes`, before or after the day, only their sent cards through `birthday_cards()`, less notes by people they blocked. Friends read through `sees_birthday_plan` (and `seen_birthday_plans`, which names authors who have since left). Nobody writes either table from the phone. `bday-2` and `bday-3` hang their rows off the same plan and the same rule.
 - **The day is the server's:** `queue_birthday_plans` works out each plan's stage in the plan's zone, fixed when it opens (Decided 4, A6, A10); Home's cards follow `stage`, not the phone's clock.
-- **The birthday card ships in 1.6.0** (Caleb, Dec 18, after the close): release prep adds a migration setting `birthday_plan_min_app_version` to "1.6.0".
+- **The birthday card ships in 1.6.0** (Caleb, Dec 18, after the close): `20261224020000_birthday_plan_in_1_6.sql` sets `birthday_plan_min_app_version` to "1.6.0".
 - **The birthday pushes have their own version gate,** `birthday_plan_min_app_version` ("1.7.0" in the committed migration, "1.6.0" from 1.6.0's release prep): phones at or above get the heads-up, last call and day's pushes and lose the week-ahead `birthday` push; phones below keep the week-ahead push, get none of the new ones, and the card push says "Update Rounds to open it". The screens don't check the version.
 - **The Birthdays switch is the birthday person's own** (A2, as Sprint 11): with it off their plan still opens and the card still goes, but friends get no birthday pushes and the crew chat no line. The card push is on the always list.
 - **The envelope is the after-Home gate's first show** (`order` 0, ahead of the tour's 10 and What's new's 20), remembered per person and plan on the phone (`birthday_envelopes.<personId>`); a return to the app or a push tap brings it up once Home is on top (`BirthdayEnvelopeWatch`).

@@ -23,7 +23,7 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - Auth settings: Site URL `https://roundsapp.net`, minimum password length 8, and leaked-password protection, if the plan has it.
    - Push this sprint's work if it adds a migration. Sprint 15 adds none, so `app_config` already has `min_app_version_ios` at `1.0.0`.
 5. **Caleb: the Apple key for Delete account.** In the Apple Developer portal, under Keys, make a key with Sign in with Apple enabled for `com.calebbyers.rounds`. Set the four secrets and deploy `apple-revoke`, as `supabase/functions/apple-revoke/README.md` says. Without it, deleting an Apple account doesn't revoke Apple's token (Guideline 5.1.1(v)).
-6. **Version.** `pubspec.yaml` says `1.0.0+1`. Every upload needs a higher build number (the part after `+`). The first App Store version is `1.0.0`.
+6. **Version.** `pubspec.yaml` says `1.6.0+3`. Every upload needs a higher build number (the part after `+`). The first App Store version was `1.5.0`; an update also needs "What's New in This Version", from its release notes.
 7. **Export compliance.** Rounds uses only the phone's standard encryption (HTTPS and the Keychain), which is exempt. `ios/Runner/Info.plist` has `ITSAppUsesNonExemptEncryption` = `NO` (Dec 6), which answers the question on every upload.
 
 ## 2. Build and upload
@@ -85,6 +85,14 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
 > - Delete account: tap your photo, then Settings › Delete account.
 > - Sign-in uses an emailed link or code, Sign in with Apple, or the password on the demo account.
 > - Rounds never moves money. It only records who owes whom; people pay each other in other apps.
+
+**Add for 1.6.0** (drafted at its release prep, Dec 23):
+
+> New in 1.6: a crew chat for the whole group, secret birthday cards with a wishlist and a gift chip-in, and one-off events with a web page for guests.
+>
+> - The crew chat can be moderated the same way as event chats: hold a message to report it, and block a person from their profile.
+> - A gift chip-in only records who said they paid. Friends pay the organiser in their own payment app. Rounds never handles money, and nothing digital is sold.
+> - A guest can answer an invite at roundsapp.net without an account.
 
 ## 4. Submit and wait
 

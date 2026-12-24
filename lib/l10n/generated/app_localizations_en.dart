@@ -7509,18 +7509,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsNewPlansPictureAnswer => 'I’ll bring chips';
 
   @override
-  String get whatsNewNudgeTitle => 'Nudge who hasn’t answered';
+  String get whatsNewBirthdayTitle => 'A card for every birthday';
 
   @override
-  String get whatsNewNudgeLine =>
-      'Hosts can nudge everyone who hasn’t answered, all at once.';
+  String get whatsNewBirthdayLine =>
+      'Friends sign a secret card, see a wishlist and chip in on a gift. It opens on the day.';
 
   @override
-  String get whatsNewNudgeWhere => 'Your event, Waiting on';
+  String get whatsNewBirthdayWhere => 'Home, two weeks before';
 
   @override
-  String get whatsNewNudgePictureLabel =>
-      'Still waiting on, with people who haven’t answered and a Nudge all button';
+  String get whatsNewBirthdayPictureLabel =>
+      'Priya’s birthday in two weeks, with a Sign the card button';
 
   @override
   String get whatsNewAlsoOneOffs =>
@@ -7530,13 +7530,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsNewAlsoPolls => 'Date polls and headcounts in the crew chat';
 
   @override
-  String get whatsNewAlsoMention => 'Mention a friend with @';
+  String get whatsNewAlsoMention => 'Mention a friend with @, even past a mute';
+
+  @override
+  String get whatsNewAlsoNudge => 'Hosts: nudge everyone who hasn’t answered';
 
   @override
   String get whatsNewAlsoCost => 'Add a cost inside an event and split it';
-
-  @override
-  String get whatsNewAlsoMute => 'Mute the crew chat on its own';
 
   @override
   String get whatsNewPictureJordan => 'Jordan';
@@ -7546,12 +7546,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsNewPictureSam => 'Sam';
-
-  @override
-  String get whatsNewPictureAlex => 'Alex';
-
-  @override
-  String get whatsNewPictureMorgan => 'Morgan';
 
   @override
   String get whatsNewPictureGroup => 'The Usuals';

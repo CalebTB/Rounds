@@ -2,14 +2,16 @@
 
 The record of which features get a stop in the tour ("Take the tour"), and why. Replaced whole each time the pick is run: by a piece that adds, changes or removes a stop, and again at every release prep. The rules are the Onboarding tutorial deep dive's "The pick" (steps 1 to 7), as `docs/sprints/tour-1-plan.md` carries them; the list itself is `lib/features/tour/tour_stops.dart`.
 
-- **Run on:** Dec 17, 2026, for tour piece 1, Part D, on branch `tour-1/pick`, cut from `tour-1/groundwork` at `03bacd1`, which sits on `dev` at `1df9281`. `dev` was at `4439edb` that day: the only change since `1df9281` is the Android sign-in check's longer wait (PR 119), which no candidate touches.
-- **Aimed at:** 1.6.0, if the tour merges before its release prep; otherwise the next release.
+- **Run on:** Dec 23, 2026, at 1.6.0's release prep, on branch `release/1.6.0-prep`, cut from `dev` at `25c8c4f`. The run before was Dec 17, for tour piece 1.
+- **The result:** the same nine stops, with the same words. What was built since Dec 17 (Birthday pieces 1 to 3, Sprint 18 and Chat piece 7) adds two candidates that pass the gates, and both mark under 6.
+- **Aimed at:** 1.6.0.
 - **Cap:** nine stops for any one person (Caleb, Dec 16). A candidate under 6 of 10 gets no stop.
 
 ## Step 1 · Where things stand
 
-- Merged into `dev`: every Chat piece (1 to 6), Money in the event (money-1), Nudges (nudges-1), notify-1, What's new (whats-new-1), Sprint 18 Part A (the server side), the Android sign-in fix.
-- Approved and not yet built, read for "Not in motion": bday-1 (the birthday plan, its Home cards, the Crew birthday tile, and Coming up leaving out a planned birthday's row), bday-2, bday-3, Sprint 18 Parts B to D (`web/`, and the app's claim of a guest's answers), and the tour's own Parts A to E. None of them moves, renames or removes a picked control. bday-1 adds cards to Home above Coming up, which can push the Reply stop's plan lower; the tour scrolls it into view.
+- Merged into `dev`: every Chat piece (1 to 7), Money in the event (money-1), Nudges (nudges-1), notify-1, What's new (whats-new-1), Sprint 18, the tour (tour-1), Birthday pieces 1 to 3 and the fixes up to PR 142.
+- Approved and not yet built: nothing. Rounds+ for 2.0, `money-2` and Notifications pieces 2 to 4 have no approved plan, so no picked control is in motion.
+- Since the last run Home shows a birthday plan's card above Coming up, which can push the Reply stop's plan lower; the tour scrolls it into view.
 
 ## Step 2 and 3 · The candidates, and the gates
 
@@ -25,7 +27,10 @@ Every row is a thing a person can do. The gates: Built, Ships with the tour, Not
 | Event chat, the bring list, Secret Santa | Inside an event | Can be pointed at |
 | Waiting on, Nudge | Inside an event, the host's | Can be pointed at, and For everyone (the host's) |
 | Group settings, the Nudges switch | Crew, the owner's | For everyone |
-| Birthday plans, the wishlist, the gift chip-in | bday-1 to bday-3 | Built (approved, not built) |
+| Your wishlist, Birthday cards, Answered an invite on the web? | Your profile | Can be pointed at (behind the profile circle) |
+| A friend's wishlist, the gift chip-in, signing the card itself | Inside a birthday plan | Can be pointed at (inside a pushed screen) |
+| Headcounts and polls in the crew chat, plans from a message | Inside a chat | Can be pointed at |
+| What's new, Take the tour | Settings | Not setup |
 
 Every other candidate passes every gate and is marked below.
 
@@ -46,7 +51,8 @@ Core, Hidden, Soon, Theirs, Only Rounds; 0 to 2 each, out of 10.
 | Crew tab | Tab bar | 1 | 0 | 2 | 2 | 1 | 6 | In |
 | Money tab | Tab bar | 2 | 0 | 1 | 1 | 2 | 6 | In |
 | Birthday row on Home | Home | 1 | 1 | 0 | 1 | 2 | 5 | Out: under 6 (only near a birthday) |
-| Birthdays on Crew | Crew | 1 | 1 | 0 | 1 | 2 | 5 | Out: under 6 |
+| Birthdays on Crew, with Sign the card while a plan is open | Crew | 1 | 1 | 0 | 1 | 2 | 5 | Out: under 6 |
+| A friend's birthday plan (its card) | Home | 1 | 0 | 0 | 1 | 2 | 4 | Out: under 6. It shows only in the two weeks before a birthday, says what it is on its own button, and comes with a push |
 
 ## Step 5 · The choice
 
@@ -60,7 +66,7 @@ One list serves both audiences: each stop's `showsWhen` decides on the phone, so
 
 ## Step 6 · The stops and their words
 
-In the order the eye travels: the top bar, Home's content, then the tabs left to right. The words are the boards', approved Dec 16, and match `dev`'s names (the bell's screen is "Notifications", the selector's menu "Switch group", the choices "Going", "Maybe" and "Can’t").
+In the order the eye travels: the top bar, Home's content, then the tabs left to right. The words are the boards', approved Dec 16, checked again on Dec 23, and match `dev`'s names (the bell's screen is "Notifications", the selector's menu "Switch group", the choices "Going", "Maybe" and "Can’t").
 
 | # | Stop | Anchor | Tab | Shows when | Title | Line |
 | --- | --- | --- | --- | --- | --- | --- |

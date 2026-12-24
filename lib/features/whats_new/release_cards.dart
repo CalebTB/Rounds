@@ -1,6 +1,6 @@
 import '../../core/widgets/icons/app_icons.dart';
+import 'cards/birthday_picture.dart';
 import 'cards/crew_chat_picture.dart';
-import 'cards/nudge_picture.dart';
 import 'cards/plans_picture.dart';
 import 'cards/react_reply_picture.dart';
 import 'whats_new_card.dart';
@@ -18,7 +18,9 @@ const whatsNewVersion = '1.6.0';
 /// Settings row hides.
 ///
 /// 1.6.0: four cards in the boards' order (V2WhatsNew, V2WhatsNewCard),
-/// then Also new (V2WhatsNewAlso), from whats-new-1's Decided 14.
+/// then Also new (V2WhatsNewAlso), from whats-new-1's Decided 14. At release
+/// prep Birthday autopilot, built after them, took card 4, and Nudge moved to
+/// Also new.
 WhatsNewRelease? currentRelease() => _release;
 
 final _release = WhatsNewRelease(
@@ -49,12 +51,12 @@ final _release = WhatsNewRelease(
       pictureLabel: (l10n) => l10n.whatsNewPlansPictureLabel,
     ),
     WhatsNewCard(
-      id: 'nudge',
-      title: (l10n) => l10n.whatsNewNudgeTitle,
-      line: (l10n) => l10n.whatsNewNudgeLine,
-      where: (l10n) => l10n.whatsNewNudgeWhere,
-      picture: (_) => const NudgePicture(),
-      pictureLabel: (l10n) => l10n.whatsNewNudgePictureLabel,
+      id: 'birthday',
+      title: (l10n) => l10n.whatsNewBirthdayTitle,
+      line: (l10n) => l10n.whatsNewBirthdayLine,
+      where: (l10n) => l10n.whatsNewBirthdayWhere,
+      picture: (_) => const BirthdayPicture(),
+      pictureLabel: (l10n) => l10n.whatsNewBirthdayPictureLabel,
     ),
   ],
   also: [
@@ -71,12 +73,12 @@ final _release = WhatsNewRelease(
       words: (l10n) => l10n.whatsNewAlsoMention,
     ),
     WhatsNewAlsoLine(
-      icon: AppIcons.planSplit,
-      words: (l10n) => l10n.whatsNewAlsoCost,
+      icon: AppIcons.bell,
+      words: (l10n) => l10n.whatsNewAlsoNudge,
     ),
     WhatsNewAlsoLine(
-      icon: AppIcons.bellOff,
-      words: (l10n) => l10n.whatsNewAlsoMute,
+      icon: AppIcons.planSplit,
+      words: (l10n) => l10n.whatsNewAlsoCost,
     ),
   ],
 );
