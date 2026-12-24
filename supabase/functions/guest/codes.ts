@@ -1,6 +1,6 @@
 // Sprint 18's email codes, three POST actions:
-//   send_code     {code, token, email}         a web guest asks for a code to
-//                                              keep their answer for the app
+//   send_code     {code, token, email, turnstile}  a web guest asks for a code
+//                                              to keep their answer for the app
 //   check_code    {code, token, email, email_code}  and types it
 //   account_code  {email}, Authorization: Bearer <access token>
 //                                              the app, for "Answered an
@@ -15,7 +15,8 @@ import { type GuestStore, StoreError } from "./guest_store.ts";
 import type { Email, Mailer } from "./mailer.ts";
 import { codeErrorFor } from "./outcomes.ts";
 import { ok, refuse, type Reply } from "./reply.ts";
-import { codeFrom, emailCodeFrom, isEmail } from "./shapes.ts";
+import { codeFrom, emailCodeFrom, isEmail, isTurnstileToken } from "./shapes.ts";
+import { type Turnstile, turnstileRefusal } from "./turnstile.ts";
 
 export type CodeDeps = {
   store: GuestStore;
@@ -23,6 +24,8 @@ export type CodeDeps = {
   mailer: Mailer | null;
   /** Null when there are no database settings. */
   accounts: AccountLookup | null;
+  /** Null when TURNSTILE_SECRET_KEY isn't set: a web guest gets no code. */
+  turnstile: Turnstile | null;
   log: (line: string) => void;
 };
 
@@ -52,11 +55,14 @@ export async function codeAction(
 }
 
 async function sendCode(request: Request, body: Record<string, unknown>, token: string | null, deps: CodeDeps) {
-  if (token === null || !isEmail(body.email)) return refuse("bad_request");
+  if (token === null || !isEmail(body.email) || !isTurnstileToken(body.turnstile)) return refuse("bad_request");
   const code = codeFrom(body.code);
   if (code === null) return refuse("guest_not_found");
   if (deps.mailer === null) return refuse("not_configured");
-  const sent = await deps.store.sendCode(code, token, body.email, clientAddress(request.headers));
+  const address = clientAddress(request.headers);
+  const refusal = await turnstileRefusal(deps.turnstile, body.turnstile, address, deps.log);
+  if (refusal !== null) return refuse(refusal);
+  const sent = await deps.store.sendCode(code, token, body.email, address);
   const to = body.email.trim();
   return await deliver(guestCodeEmail(to, sent.email_code, sent.event_title ?? ""), deps);
 }

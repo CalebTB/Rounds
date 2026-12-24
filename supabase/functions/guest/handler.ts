@@ -20,12 +20,12 @@ import type { Mailer } from "./mailer.ts";
 import { errorFor } from "./outcomes.ts";
 import { ok, refuse, type Reply } from "./reply.ts";
 import { codeFrom, isAnswer, isName, isSlotId, isToken, isTurnstileToken, plusOnesFrom } from "./shapes.ts";
-import type { Turnstile } from "./turnstile.ts";
+import { type Turnstile, turnstileRefusal } from "./turnstile.ts";
 
 export type HandlerDeps = {
   /** Null when SUPABASE_URL or the service key isn't set. */
   store: GuestStore | null;
-  /** Null when TURNSTILE_SECRET_KEY isn't set: every answer is refused. */
+  /** Null when TURNSTILE_SECRET_KEY isn't set: every answer is refused, and so is a web guest's code. */
   turnstile: Turnstile | null;
   /** The origins a browser may call from (WEB_BASE). */
   origins: Set<string>;
@@ -105,7 +105,13 @@ async function act(request: Request, store: GuestStore, deps: HandlerDeps): Prom
   if (token !== null && !isToken(token)) return refuse("bad_request");
 
   if (typeof body.action === "string" && CODE_ACTIONS.includes(body.action)) {
-    return await codeAction(request, body, token, { store, mailer: deps.mailer, accounts: deps.accounts, log });
+    return await codeAction(request, body, token, {
+      store,
+      mailer: deps.mailer,
+      accounts: deps.accounts,
+      turnstile,
+      log,
+    });
   }
 
   switch (body.action) {
@@ -115,16 +121,9 @@ async function act(request: Request, store: GuestStore, deps: HandlerDeps): Prom
       if (!isTurnstileToken(body.turnstile)) return refuse("bad_request");
       const code = codeFrom(body.code);
       if (code === null) return ok({ status: "unknown" });
-      if (turnstile === null) return refuse("not_configured");
       const address = clientAddress(request.headers);
-      let passed: boolean;
-      try {
-        passed = await turnstile.verify(body.turnstile, address);
-      } catch (error) {
-        log(`guest: turnstile ${(error as Error).message}`);
-        return refuse("turnstile_unavailable");
-      }
-      if (!passed) return refuse("turnstile_failed");
+      const refusal = await turnstileRefusal(turnstile, body.turnstile, address, log);
+      if (refusal !== null) return refuse(refusal);
       return ok(await store.answer(code, token, body.name, body.answer, plusOnes, address));
     }
     case "claim":

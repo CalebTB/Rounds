@@ -15,6 +15,8 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(43);
+-- Storage says which call it is making; the app opens a photo with a signed link.
+set local "storage.operation" to 'storage.object.sign';
 
 -- Deleting through SQL is guarded by Storage's own trigger; let it through,
 -- so the policies are what decide.
