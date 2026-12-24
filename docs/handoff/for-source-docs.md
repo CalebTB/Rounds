@@ -93,6 +93,7 @@ Decisions to carry back, so the docs and the repo agree:
 - **Sprint plan, Sprint 17:** name the tables (`event_guests`, `event_links`); "the guest's share of the cost" on the guest event page waits for Sprint 21; the Secret Santa question and compact tiles were built in 16.6. **Spec:** the data model rows were added here on Dec 9 (Caleb's edit); copy them to the claude.ai spec.
 - **Sprint plan, Sprint 13, and `MvpCrewInvite`:** Invite to group has no Link row and no Text it (Caleb, Dec 9); Share stands alone, plum and full width. The board still draws both.
 - **V2 build notes, set 2:** the guest token, web guests claiming from the bring list, Make it a round moving the one-off into the group, and the More button if Caleb keeps it.
+- **V2 build notes, "A guest gets the app":** a guest link with a token asks "Join Maya’s housewarming?" before "You’re in" (audit fixes for 1.6.0). It has no board: it follows the invite link’s "Join The Usuals?".
 
 - **Sprint plan (the V1.5 re-plan):**
   - paste the 16.5 and 16.6 entries and the v2 table rows from `docs/sprints/v1.5-entries-draft.md`;

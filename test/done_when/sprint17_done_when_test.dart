@@ -188,6 +188,10 @@ void main() {
         ).replace(queryParameters: {EventLinks.tokenQuery: 'tok-sam'}),
       );
       await tester.pumpAndSettle();
+      // It asks before it joins (audit fixes for 1.6.0).
+      expect(world.oneOffs.claims, isEmpty);
+      await tester.tap(find.text(strings.guestJoinConfirm));
+      await tester.pumpAndSettle();
       expect(world.oneOffs.claims, ['ABCD2345:tok-sam']);
       expect(find.text(strings.guestClaimTitle('Sam')), findsOneWidget);
       expect(

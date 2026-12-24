@@ -1,3 +1,4 @@
+import 'claim/guest_link.dart';
 import 'event_person.dart';
 import 'one_off.dart';
 
@@ -33,6 +34,11 @@ abstract interface class OneOffsRepository {
   /// Takes a guest off the event (`remove_guest`). Host only: notHost,
   /// guestNotFound.
   Future<void> removeGuest(String guestId);
+
+  /// What the guest link with [code] and [token] is for, claiming nothing:
+  /// the guest page's own read (the `guest` function). tooManyCodes when
+  /// this address has tried too many bad links.
+  Future<GuestLink> guestLink({required String code, required String token});
 
   /// Makes the guest row the browser kept for link [code] and [token] the
   /// signed-in person's (`claim_guest`), and returns the event's id. Sent
