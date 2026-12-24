@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/navigation/app_routes.dart';
 import '../../core/state/no_retry.dart';
+import '../bring/data/bring_failure.dart';
+import '../bring/models/bring_list.dart';
 import '../bring/state/bring_providers.dart';
 import '../chat/chat_line.dart';
 import '../chat/chat_rows.dart';
@@ -85,7 +87,7 @@ final madeLineReadingProvider = FutureProvider.autoDispose
           case ChatMade.bring:
             final eventId = key.eventId;
             if (eventId == null) return null;
-            final list = await ref.watch(bringListProvider(eventId).future);
+            final list = await _listOf(ref, eventId);
             for (final slot in list.slots) {
               if (slot.id == key.madeId) {
                 return MadeLineReading(
@@ -122,3 +124,16 @@ final madeLineReadingProvider = FutureProvider.autoDispose
         return null;
       }
     }, retry: noAutomaticRetry);
+
+/// [eventId]'s bring list, or the one read before when there is no
+/// connection to read it again, so the line keeps its name.
+Future<BringList> _listOf(Ref ref, String eventId) async {
+  final provider = bringListProvider(eventId);
+  try {
+    return await ref.watch(provider.future);
+  } on BringFailure catch (failure) {
+    final held = ref.read(provider).value;
+    if (failure.problem != BringProblem.unreachable || held == null) rethrow;
+    return held;
+  }
+}
