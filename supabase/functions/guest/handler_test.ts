@@ -242,6 +242,7 @@ Deno.test("the database's refusals of an answer map to their codes", async () =>
   const cases: Array<[string, number, string]> = [
     ["RD052", 429, "too_many_tries"],
     ["RD053", 429, "too_many_answers"],
+    ["RD080", 409, "too_many_guests"],
     ["RD015", 409, "event_cancelled"],
     ["23514", 422, "invalid_answer"],
   ];
