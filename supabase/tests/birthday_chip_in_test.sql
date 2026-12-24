@@ -181,15 +181,15 @@ select throws_ok($$ select public.start_chip_in(pg_temp.id('a'), '   ', null, 22
   'an empty gift is refused');
 select throws_ok($$ select public.start_chip_in(pg_temp.id('a'), repeat('x', 61), null, 22000) $$, '23514', 'chip_in_bad',
   'a gift over event_title_max_length is refused');
-select throws_ok($$ select public.start_chip_in(pg_temp.id('a'), 'Mixer', repeat('x', 101), 22000) $$, '23514', 'chip_in_bad',
-  'a link over pay_link_max_length is refused');
+select throws_ok($$ select public.start_chip_in(pg_temp.id('a'), 'Mixer', repeat('x', 2001), 22000) $$, '23514', 'chip_in_bad',
+  'a link over wish_link_url_max_length is refused');
 select throws_ok($$ select public.start_chip_in(pg_temp.id('a'), 'Mixer', null, 0) $$, '23514', 'chip_in_bad',
   'a target of zero is refused');
 select throws_ok($$ select public.start_chip_in(pg_temp.id('a'), 'Mixer', null, null) $$, '23514', 'chip_in_bad',
   'no target is refused');
 select throws_ok($$ select public.start_chip_in(pg_temp.id('a'), 'Mixer', null, 1000001) $$, '23514', 'chip_in_bad',
   'a target over expense_amount_max_cents is refused');
-select lives_ok($$ select public.start_chip_in(pg_temp.id('a'), repeat('x', 60), repeat('y', 100), 1000000) $$,
+select lives_ok($$ select public.start_chip_in(pg_temp.id('a'), repeat('x', 60), repeat('y', 2000), 1000000) $$,
   'a gift, link and target right at their limits are taken');
 reset role;
 delete from public.birthday_chip_ins where plan_id = pg_temp.id('a');

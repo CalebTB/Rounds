@@ -97,7 +97,8 @@ class ChipInFormScreen extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final event = ref.watch(eventLimitsProvider);
     final money = ref.watch(moneyLimitsProvider);
-    final reads = [event, money];
+    final wishes = ref.watch(santaLimitsProvider);
+    final reads = [event, money, wishes];
     return Scaffold(
       body: AppScreen(
         topBar: AppTopBar.form(
@@ -107,7 +108,7 @@ class ChipInFormScreen extends ConsumerWidget {
           onCancel: () => Navigator.of(context).pop(),
         ),
         body: LoadView(
-          hasContent: event.hasValue && money.hasValue,
+          hasContent: reads.every((read) => read.hasValue),
           failed: reads.any((read) => read.hasError && !read.hasValue),
           working: reads.any((read) => read.isLoading),
           content: (context) => ChipInFormPage(
@@ -115,7 +116,7 @@ class ChipInFormScreen extends ConsumerWidget {
             personName: personName,
             chipIn: chipIn,
             giftMaxLength: event.requireValue.title,
-            linkMaxLength: money.requireValue.payLinkMaxLength,
+            linkMaxLength: wishes.requireValue.linkUrl,
             amountMaxCents: money.requireValue.amountMaxCents,
           ),
           loading: (context) => Padding(
@@ -133,7 +134,8 @@ class ChipInFormScreen extends ConsumerWidget {
               ),
           onRetry: () => ref
             ..invalidate(eventLimitsProvider)
-            ..invalidate(moneyLimitsProvider),
+            ..invalidate(moneyLimitsProvider)
+            ..invalidate(santaLimitsProvider),
         ),
       ),
     );

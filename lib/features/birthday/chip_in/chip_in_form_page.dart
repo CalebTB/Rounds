@@ -41,8 +41,8 @@ class ChipInFormPage extends ConsumerStatefulWidget {
   final String personName;
   final ChipIn? chipIn;
 
-  /// `event_title_max_length`, `pay_link_max_length` and
-  /// `expense_amount_max_cents` (Decided 3).
+  /// `event_title_max_length`, `wish_link_url_max_length` (a gift's link is
+  /// as long as a wish's) and `expense_amount_max_cents` (Decided 3).
   final int giftMaxLength;
   final int linkMaxLength;
   final int amountMaxCents;

@@ -55,7 +55,7 @@ void main() {
     for (final (gift, link, target) in [
       ('Mixer', null, 0),
       (' ', null, 100),
-      ('Mixer', 'x' * 101, 100),
+      ('Mixer', 'x' * 2001, 100),
       ('x' * 61, null, 100),
       ('Mixer', null, 1000001),
     ]) {
