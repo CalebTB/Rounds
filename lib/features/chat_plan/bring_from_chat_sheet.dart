@@ -5,6 +5,7 @@ import '../../core/config/limits_providers.dart';
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../bring/state/bring_controller.dart';
 import '../bring/state/bring_providers.dart';
 import '../events/events_providers.dart';
 import 'chat_plan_failure.dart';
@@ -78,7 +79,10 @@ class _BringFromChatSheetState extends ConsumerState<BringFromChatSheet> {
             label: _label,
             bringIt: bringIt,
           );
-      ref.invalidate(bringListProvider(widget.eventId));
+      // The changes the event page's card may still hold are in this read.
+      ref
+        ..invalidate(bringListProvider(widget.eventId))
+        ..invalidate(bringControllerProvider(widget.eventId));
       if (mounted) Navigator.of(context).pop(true);
     } on ChatPlanFailure catch (failure) {
       if (!mounted) return;

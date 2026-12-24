@@ -27,8 +27,12 @@ const gameNight = 'Game night, Fri or Sat?';
 /// Friendsgiving's chat, its bring list on, as [me] (Sam unless said)
 /// reads it, with the plan server functions and the bring list on fakes.
 class PlanWorld {
-  PlanWorld({TestPerson? me, bool bringListOn = true, bool cancelled = false})
-    : world = ChatWorld(me ?? sam) {
+  PlanWorld({
+    TestPerson? me,
+    bool bringListOn = true,
+    bool cancelled = false,
+    List<TestPerson>? members,
+  }) : world = ChatWorld(me ?? sam, members: members) {
     eventId = world.events.addEvent(
       id: 'friendsgiving',
       groupId: world.groupId,

@@ -10,6 +10,8 @@ import '../../core/clock/time_zone_provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../bring/state/bring_controller.dart';
+import '../chat/chat_line.dart';
 import '../chat/chat_rows.dart';
 import 'made_line_land.dart';
 import 'made_line_reading.dart';
@@ -20,9 +22,9 @@ import 'made_line_words.dart';
 /// was made in `caption-strong`, underlined in `lavender`, as the link
 /// that opens it, under the message it came from. A bring item's or a
 /// cost's page slides in over the chat, and Back returns to the chat as it
-/// was left (Motion 52). It reads the name from
-/// the thing itself, under its own access rules (`madeLineReadingProvider`);
-/// someone who can't see it reads the line with no name and no link
+/// was left (Motion 52); the bring list is read again as it opens. It reads
+/// the name from the thing itself, under its own access rules
+/// (`madeLineReadingProvider`); someone who can't see it reads the line with no name and no link
 /// ("Sam made an event"), as it does while the name is read.
 ///
 /// On the phone that made it, it lands with Motion 45 (`MadeLineLand`).
@@ -84,17 +86,24 @@ class MadeLineText extends ConsumerWidget {
               link: true,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: () => _open(context, reading),
+                onTap: () => _open(context, ref, reading),
                 child: text,
               ),
             ),
     );
   }
 
-  static void _open(BuildContext context, MadeLineReading reading) {
+  void _open(BuildContext context, WidgetRef ref, MadeLineReading reading) {
     if (!reading.overChat) {
       context.go(reading.opens(_tabRoot(context)));
       return;
+    }
+    // The open chat has held the list since the line first showed.
+    if ((row.line.made, row.message.room.eventId) case (
+      ChatMade.bring,
+      final eventId?,
+    )) {
+      unawaited(ref.read(bringControllerProvider(eventId).notifier).catchUp());
     }
     // The chat is the router's top screen; a push leaves the router's `uri`
     // on the location under it.

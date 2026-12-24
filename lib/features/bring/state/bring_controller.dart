@@ -59,6 +59,26 @@ class BringController extends Notifier<BringList?> {
     return list;
   }
 
+  /// Reads the list again behind what shows, for a page opened from
+  /// somewhere that has held it a while (a grey line in the event's chat):
+  /// tiles keep their places, and a claim made meanwhile stays. When it
+  /// can't be read, what shows stays.
+  Future<void> catchUp() async {
+    final stay = ref.keepAlive();
+    final before = state;
+    final shown = _shown;
+    try {
+      final fresh = await ref.refresh(bringListProvider(eventId).future);
+      if (identical(state, before)) {
+        state = shown == null ? null : fresh.inPlaceOf(shown);
+      }
+    } on BringFailure {
+      // The list says so itself, when it has nothing to show.
+    } finally {
+      stay.close();
+    }
+  }
+
   /// Claims [slotId] for the signed-in person.
   Future<BringProblem?> claim(String slotId) {
     final list = _shown;

@@ -27,7 +27,8 @@ import 'plan_start.dart';
 /// (V2ExpenseFromChat) with the banner quoting your message, what it was
 /// for and the total filled in, you as the one who paid, and the people:
 /// "Going · 8" before the event's day ends, "Who came · 8" after. Both
-/// are the group's members Going, as Add expense picks them.
+/// are the group's members Going, as Add expense picks them, read again as
+/// it opens, so someone who answered while the chat was open is in.
 ///
 /// Splitting adds one cost exactly as money-1's split does
 /// (`add_expense`, so `expense_new` goes out as usual); then
@@ -56,19 +57,16 @@ class StartSplit implements PlanStart {
     final router = GoRouter.of(context);
     final me = container.read(currentPersonProvider)?.id;
     if (me == null) return false;
-    final detail = await readOnce(
-      container,
-      eventDetailProvider(eventId).future,
-    );
+    final detail = await readAgain(container, eventDetailProvider(eventId));
     if (detail == null || !ExpenseEventChoice.takesCosts(detail.event)) {
       return false;
     }
     final groupId = detail.event.groupId;
-    final crew = await readOnce(
+    final crew = await readAgain(
       container,
       groupId == null
-          ? oneOffAccountsCrewProvider(eventId).future
-          : crewGroupProvider(groupId).future,
+          ? oneOffAccountsCrewProvider(eventId)
+          : crewGroupProvider(groupId),
     );
     if (crew == null) return false;
     final limits = await readOnce(container, moneyLimitsProvider.future);
