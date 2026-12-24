@@ -430,6 +430,8 @@
             </div>
           </form>
 
+          <div id="keep-turnstile-box" class="turnstile"></div>
+
           <div id="keep-kept" class="keep-step" hidden>
             <span id="keep-chip" class="chip label chip-going" role="status"></span>
             <p id="keep-kept-line" class="callout muted"></p>
@@ -561,6 +563,7 @@
     loadFailedLine: 'Check your connection and try again.',
     tooManyTitle: 'Too many tries',
     tooManyLine: 'This network has opened too many links that don’t work. Wait a while, then try again.',
+    eventFull: 'This event can’t take any more answers on the web. Get Rounds, or ask your host.',
     tooManyAnswers: 'Too many answers from this network. Wait a while, then send yours again.',
     notAPerson: 'Couldn’t check that you’re a person. Try again.',
     sendFailed: 'Couldn’t send your answer. Check your connection and try again.',
@@ -1047,7 +1050,10 @@
 
   // ---- Turnstile ------------------------------------------------------------
 
-  var turnstile = { loading: false, id: null, token: null, waiting: null };
+  // One widget at a time, in the form while it shows, or else in "Keep this
+  // for the app": both sends need a token of their own.
+
+  var turnstile = { loading: false, id: null, box: null, token: null, waiting: null };
 
   window.roundsTurnstileReady = function () { renderTurnstile(); };
 
@@ -1063,11 +1069,15 @@
   }
 
   function renderTurnstile() {
-    if (!window.turnstile || el('form').hidden) return;
-    if (turnstile.id !== null) return;
+    if (!window.turnstile) return;
+    var box = el('form').hidden ? 'keep-turnstile-box' : 'turnstile-box';
+    if (turnstile.id !== null && turnstile.box === box) return;
+    if (turnstile.id !== null) window.turnstile.remove(turnstile.id);
+    turnstile.token = null;
+    turnstile.box = box;
     // Interaction-only: Cloudflare shows the widget only when it needs the
     // guest to tick it.
-    turnstile.id = window.turnstile.render('#turnstile-box', {
+    turnstile.id = window.turnstile.render('#' + box, {
       sitekey: SITE_KEY,
       appearance: 'interaction-only',
       size: 'flexible',
@@ -1082,8 +1092,8 @@
 
   // Resolves with a fresh token; rejects when none comes in time.
   function turnstileToken() {
-    if (turnstile.token) return Promise.resolve(turnstile.token);
     startTurnstile();
+    if (turnstile.token) return Promise.resolve(turnstile.token);
     return new Promise(function (resolve, reject) {
       var timer = setTimeout(function () { turnstile.waiting = null; reject(new Error('turnstile')); }, TURNSTILE_WAIT_MS);
       turnstile.waiting = function (token) { clearTimeout(timer); turnstile.waiting = null; resolve(token); };
@@ -1133,6 +1143,7 @@
         switch (body.error) {
           case 'too_many_tries': return showTooMany();
           case 'too_many_answers': return setFormError(STRINGS.tooManyAnswers);
+          case 'too_many_guests': return setFormError(STRINGS.eventFull);
           case 'invalid_answer': return setNameError(STRINGS.nameRefused);
           case 'turnstile_failed': return setFormError(STRINGS.notAPerson);
           case 'event_cancelled': return load(true);
@@ -1240,6 +1251,7 @@
       case 'too_many_codes': return STRINGS.keep.tooManyCodes;
       case 'email_unavailable': return STRINGS.keep.emailFailed;
       case 'not_configured': return STRINGS.keep.codesOff;
+      case 'turnstile_failed': return STRINGS.notAPerson;
       default: return STRINGS.keep.sendFailed;
     }
   }
@@ -1248,7 +1260,14 @@
   // a refusal shows under the field named by errorAt.
   function requestCode(email, button, words, errorAt, onSent) {
     setBusy(button, words ? STRINGS.keep.sendingCode : '', words);
-    return call('POST', '', { action: 'send_code', code: code, token: readToken(), email: email }).then(function (reply) {
+    return turnstileToken().then(function (check) {
+      spendTurnstile();
+      return call('POST', '', {
+        action: 'send_code', code: code, token: readToken(), email: email, turnstile: check
+      });
+    }, function () {
+      return { status: 0, body: { error: 'turnstile_failed' } };
+    }).then(function (reply) {
       setBusy(button, null, words);
       if (reply.status === 200 && reply.body.status === 'sent') return onSent();
       var error = reply.body.error;
@@ -1415,6 +1434,7 @@
       });
     });
     el('keep-email').addEventListener('submit', sendKeepCode);
+    el('keep-email-input').addEventListener('focus', startTurnstile);
     el('keep-code').addEventListener('submit', checkKeepCode);
     el('keep-resend').addEventListener('click', resendKeepCode);
     // From the code step the email stays in its field, to fix a typo.
