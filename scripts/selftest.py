@@ -317,6 +317,104 @@ def release_check(tmp):
     shutil.rmtree(repo)
 
 
+FAKE_GH = """#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+here = Path(__file__).parent
+args = sys.argv[1:]
+if "PUT" in args:
+    with open(here / "updated", "a") as f:
+        f.write(" ".join([os.environ.get("GH_TOKEN", ""), *args[3:]]) + "\\n")
+    problem = (here / "problem").read_text() if (here / "problem").exists() else ""
+    sys.stderr.write(problem)
+    sys.exit(1 if problem else 0)
+print((here / "pulls").read_text())
+"""
+
+
+def pull_updates(tmp):
+    """scripts/update_pull_requests.py: which pull requests it updates, against a stand-in for GitHub."""
+    room = tmp / "pull-updates"
+    repo, bin_dir = room / "repo", room / "bin"
+    repo.mkdir(parents=True)
+    bin_dir.mkdir()
+    (bin_dir / "gh").write_text(FAKE_GH)
+    (bin_dir / "gh").chmod(0o755)
+    env = {k: v for k, v in os.environ.items() if k not in ("GITHUB_STEP_SUMMARY", "UPDATE_BRANCHES_TOKEN")}
+    env.update(ROUNDS_ROOT=str(repo), GITHUB_REPOSITORY="someone/app", GH_TOKEN="reads",
+               PATH=f"{bin_dir}{os.pathsep}{env['PATH']}")
+
+    def commit(branch, name, text="x"):
+        git_in(repo, "switch", "-q", branch)
+        (repo / name).write_text(text)
+        git_in(repo, "add", "-A")
+        git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", name)
+
+    def branch(name, start):
+        git_in(repo, "switch", "-q", "-c", name, start)
+
+    def merge(into, other):
+        git_in(repo, "switch", "-q", into)
+        git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "merge", "-q", "--no-edit", other)
+
+    def pull(ref, base="dev", owner="someone/app", draft=False):
+        sha = subprocess.run(["git", "-C", str(repo), "rev-parse", ref], capture_output=True, text=True).stdout.strip()
+        return {"number": 1, "draft": draft, "base": {"ref": base},
+                "head": {"ref": ref, "sha": sha, "repo": {"full_name": owner} if owner else None}}
+
+    def updated(*pulls, token="writes", problem=""):
+        """The update calls made for these open pull requests, and the exit code."""
+        (bin_dir / "updated").unlink(missing_ok=True)
+        (bin_dir / "pulls").write_text(json.dumps([list(pulls)]))
+        (bin_dir / "problem").write_text(problem)
+        r = subprocess.run([sys.executable, str(tmp / "scripts/update_pull_requests.py")], cwd=repo,
+                           env=dict(env, UPDATE_BRANCHES_TOKEN=token), capture_output=True, text=True)
+        calls = (bin_dir / "updated").read_text().splitlines() if (bin_dir / "updated").exists() else []
+        return calls, r.returncode
+
+    git_in(repo, "init", "-q", "-b", "main")
+    git_in(repo, "remote", "add", "origin", str(repo))  # its own origin: a fetch reads the same branches
+    (repo / "app").write_text("1")
+    git_in(repo, "add", "-A")
+    git_in(repo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", "first")
+    branch("dev", "main")
+    for name in ("fix/behind", "fix/clash", "hotfix/both"):
+        branch(name, "dev")
+        commit(name, name.replace("/", "-"))
+    commit("fix/clash", "app", "theirs")
+    commit("dev", "app", "ours")
+    branch("fix/current", "dev")
+    commit("fix/current", "current")
+
+    behind = pull("fix/behind")
+    calls, code = updated(behind)
+    expect("a pull request behind dev is updated, at the commit that was read, with the update token",
+           (calls, code), ([f"writes repos/someone/app/pulls/1/update-branch -f expected_head_sha={behind['head']['sha']}"], 0))
+    expect("without the secret nothing is updated, and the run passes", updated(behind, token=""), ([], 0))
+    expect("one that is up to date is left alone", updated(pull("fix/current")), ([], 0))
+    expect("one that conflicts with dev is left alone", updated(pull("fix/clash")), ([], 0))
+    expect("a draft is left alone", updated(pull("fix/behind", draft=True)), ([], 0))
+    expect("one from a fork is left alone", updated(pull("fix/behind", owner="else/app")), ([], 0))
+    expect("one from a deleted fork is left alone", updated(pull("fix/behind", owner=None)), ([], 0))
+    expect("one into main is left alone", updated(pull("fix/behind", base="main")), ([], 0))
+    expect("a branch that is also going into main is left alone",
+           updated(behind, pull("fix/behind", base="main")), ([], 0))
+    expect("a hotfix branch is left alone", updated(pull("hotfix/both")), ([], 0))
+    expect("main into dev is left alone, even with nothing new on main", updated(pull("main")), ([], 0))
+    expect("GitHub refusing the token fails the run", updated(behind, problem="gh: Bad credentials (HTTP 401)")[1], 1)
+    expect("one GitHub can't update doesn't fail the run", updated(behind, problem="gh: Head moved (HTTP 422)")[1], 0)
+
+    commit("main", "hotfix")
+    branch("release/prep", "fix/behind")
+    commit("main", "later")
+    merge("release/prep", "main~1")
+    expect("a branch that brings main back into dev is left alone", updated(pull("release/prep")), ([], 0))
+    expect("and the others still go through", len(updated(pull("release/prep"), behind)[0]), 1)
+    merge("dev", "main~1")
+    expect("once dev has those commits of main, that branch is updated too", len(updated(pull("release/prep"))[0]), 1)
+    shutil.rmtree(room)
+
+
 PUSH_ARB = {
     "@@locale": "en",
     "homeSeeAll": "See all",
@@ -663,6 +761,9 @@ def main():
 
         print("Release check")
         release_check(tmp)
+
+        print("Pull request updates")
+        pull_updates(tmp)
 
         print("Push words")
         push_words(tmp)
