@@ -6789,6 +6789,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String guestJoinTitle(String title) {
+    return 'Join $title?';
+  }
+
+  @override
+  String get guestJoinTitleNoName => 'Join this event?';
+
+  @override
+  String guestJoinMessage(String host) {
+    return '$host is hosting. Everyone on the event will see your name, photo and pay links.';
+  }
+
+  @override
+  String get guestJoinMessageNoHost =>
+      'Everyone on the event will see your name, photo and pay links.';
+
+  @override
+  String get guestJoinConfirm => 'Join the event';
+
+  @override
+  String get guestJoinNotNow => 'Not now';
+
+  @override
   String guestClaimTitle(String name) {
     return 'You’re in, $name';
   }

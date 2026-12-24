@@ -99,7 +99,7 @@ Someone without the app makes a one-off on the website, signs in and shares its 
 | --- | --- |
 | `js/config.js` | Which Supabase project and Turnstile site key, by address: roundsapp.net the live project, any other https address (the `dev` preview) staging, plain http the local stack. The guest page reads it too. Every key here is publishable |
 | `js/api.js`, `js/store.js` | Supabase's REST endpoints with `fetch`, no library. `store.js` is the one data file: the `host` function to make an event, then the event, `event_people`, the bring list, `my_one_offs`, `update_event`, `cancel_event`, `add_slot` and `remove_slot` with the host's own token |
-| `js/auth.js`, `js/signin.js` | Sign-in with the app's email and its 6-digit code; the session is kept in the browser's storage. Sign in with Apple is built and hidden (`APPLE_SIGN_IN`) until its Services ID is set up (`docs/sprints/sprint-18-part-b.md`) |
+| `js/auth.js`, `js/signin.js` | Sign-in with the app's email and its 6-digit code; the session is kept in the browser's storage. Sign in with Apple is built and hidden (`APPLE_SIGN_IN`) until its Services ID is set up (`docs/sprints/sprint-18-part-b.md`). A session in the address counts only when this tab started Sign in with Apple |
 | `js/turnstile.js` | One Turnstile widget per page, spent by making an event and by sending a sign-in code |
 | `js/create.js`, `js/host.js`, `js/events.js`, `js/nav.js`, `js/confetti.js`, `js/format.js`, `js/ui.js` | The form, the host's page, Your events, the top bar, confetti once when the link is made, dates and small parts |
 | `css/forms.css`, `css/event.css` | The create flow's fields, switch, toast and the invite card |

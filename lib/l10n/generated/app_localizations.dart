@@ -9658,6 +9658,42 @@ abstract class AppLocalizations {
   /// **'{host} invited you'**
   String groupSelectorOneOffInvitedNoDay(String host);
 
+  /// A guest link opened in the app: the question before the web answer comes along. {title} is the event's name. Audit fixes for 1.6.0.
+  ///
+  /// In en, this message translates to:
+  /// **'Join {title}?'**
+  String guestJoinTitle(String title);
+
+  /// A guest link opened in the app: the question when the link was replaced, so the event's name isn't known. Audit fixes for 1.6.0.
+  ///
+  /// In en, this message translates to:
+  /// **'Join this event?'**
+  String get guestJoinTitleNoName;
+
+  /// A guest link opened in the app: who hosts, and what joining shows the others. {host} is a first name. Audit fixes for 1.6.0.
+  ///
+  /// In en, this message translates to:
+  /// **'{host} is hosting. Everyone on the event will see your name, photo and pay links.'**
+  String guestJoinMessage(String host);
+
+  /// A guest link opened in the app: what joining shows the others, when the host isn't known. Audit fixes for 1.6.0.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone on the event will see your name, photo and pay links.'**
+  String get guestJoinMessageNoHost;
+
+  /// A guest link opened in the app: the button that joins. Audit fixes for 1.6.0.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the event'**
+  String get guestJoinConfirm;
+
+  /// A guest link opened in the app: leaves without joining. Audit fixes for 1.6.0.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get guestJoinNotNow;
+
   /// A guest gets the app: the title once their web answer is theirs (V2GuestApp). Sprint 17.
   ///
   /// In en, this message translates to:

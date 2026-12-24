@@ -101,7 +101,7 @@
       });
 
       var apple = R.config.appleSignIn ? [
-        h('a', { class: 'btn btn-lg btn-block btn-apple', href: R.auth.appleUrl() }, WORDS.apple),
+        h('a', { class: 'btn btn-lg btn-block btn-apple', href: R.auth.appleUrl(), onclick: R.auth.startApple }, WORDS.apple),
         h('p', { class: 'footnote muted or-line' }, WORDS.or)
       ] : null;
 

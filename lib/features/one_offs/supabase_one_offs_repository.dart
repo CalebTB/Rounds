@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/clock/calendar_day.dart';
 import '../events/rsvp_response.dart';
+import 'claim/guest_link.dart';
 import 'event_person.dart';
 import 'one_off.dart';
 import 'one_offs_failure.dart';
@@ -12,7 +13,7 @@ import 'one_offs_repository.dart';
 /// `remove_guest`, `claim_guest`, `claim_web_answers`,
 /// `claim_web_answers_with_code` and `make_round`, the `event_links`
 /// table, which only an event's host reads, and the `guest` Edge
-/// Function's `account_code` (Sprint 18). Every database error is read by
+/// Function's page read and `account_code` (Sprint 18). Every database error is read by
 /// its SQLSTATE alone, and the function's by its error code.
 class SupabaseOneOffsRepository implements OneOffsRepository {
   SupabaseOneOffsRepository(this._client);
@@ -64,6 +65,24 @@ class SupabaseOneOffsRepository implements OneOffsRepository {
   Future<void> removeGuest(String guestId) => _call(
     () => _client.rpc<void>('remove_guest', params: {'guest_id': guestId}),
   );
+
+  /// The token goes in a header, as the guest page sends it, so it is never
+  /// in an address a server logs.
+  @override
+  Future<GuestLink> guestLink({required String code, required String token}) =>
+      _call(() async {
+        try {
+          final answer = await _client.functions.invoke(
+            _guestFunction,
+            method: HttpMethod.get,
+            queryParameters: {'code': code},
+            headers: {'X-Guest-Token': token},
+          );
+          return GuestLink.fromJson(answer.data as Map<String, dynamic>);
+        } on FunctionException catch (error) {
+          throw OneOffsFailure(webCodeProblem(error.details));
+        }
+      });
 
   @override
   Future<String> claimGuest({required String code, required String token}) =>

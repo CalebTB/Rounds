@@ -11,6 +11,8 @@
 
   var KEY = 'rounds.web.session';
   var EARLY_S = 60;   // refresh a token this many seconds before it runs out
+  var STARTED = 'rounds.web.appleStarted';
+  var RETURN_MS = 10 * 60 * 1000;   // how long a start of Sign in with Apple waits for its return
   var refreshing = null;
 
   function now() { return Math.floor(Date.now() / 1000); }
@@ -83,12 +85,30 @@
     return R.config.supabaseUrl + '/auth/v1/authorize?provider=apple&redirect_to=' + encodeURIComponent(back);
   }
 
-  // Back from Apple: { signedIn: true }, { failed: true }, or null when this wasn't a return.
+  // Continue with Apple was tapped in this tab: the next return within RETURN_MS is ours.
+  function startApple() {
+    try { window.sessionStorage.setItem(STARTED, String(Date.now())); } catch (e) { /* Blocked: the return won't count. */ }
+  }
+
+  // Whether this tab started Sign in with Apple and its return is still due. Counts once.
+  function returnIsDue() {
+    if (!R.config.appleSignIn) { return false; }
+    try {
+      var started = Number(window.sessionStorage.getItem(STARTED));
+      window.sessionStorage.removeItem(STARTED);
+      return started > 0 && Date.now() - started < RETURN_MS;
+    } catch (e) { return false; }
+  }
+
+  // Back from Apple: { signedIn: true }, { failed: true }, or null when this wasn't a return. A
+  // session in the address that this tab didn't ask for is taken out of the address and not used,
+  // so opening a link never signs anyone in or changes who is signed in.
   function readReturn() {
     var hash = window.location.hash.replace(/^#/, '');
     if (!/(^|&)(access_token|error)=/.test(hash)) { return Promise.resolve(null); }
     var params = new URLSearchParams(hash);
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    if (!returnIsDue()) { return Promise.resolve(null); }
     if (!params.get('access_token') || !params.get('refresh_token')) { return Promise.resolve({ failed: true }); }
     var session = keep({
       access_token: params.get('access_token'),
@@ -119,6 +139,7 @@
     sendCode: sendCode,
     verifyCode: verifyCode,
     appleUrl: appleUrl,
+    startApple: startApple,
     readReturn: readReturn,
     signOut: signOut
   };
