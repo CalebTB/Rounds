@@ -2,6 +2,10 @@
 
 What to carry back to the claude.ai docs so they and the repo agree. Part of the hand-off: `/handoff` adds to it, and a line goes once Caleb has made the change and the copy in `docs/plan/` or `docs/spec/` is refreshed.
 
+From the write limits (Dec 24, after the 1.6.0 audit):
+
+- **Spec:** `app_config` gains `rate_event_edits_max_count` (30), `rate_groups_max_count` (10), `rate_links_max_count` (20), `web_guests_per_event_max` (200), `guest_answer_pushes_max_count` (10), `email_codes_target_max_count` (5) and `email_codes_all_max_count` (30); `rate_counts` gains the kinds `event_edits`, `groups`, `links`, `email_codes_target` and `email_codes_all`; RD080 `too_many_guests`. A poll now counts as an event and an RSVP as an answer. `known_time_zone` is new. Other people's photos open by name but don't list.
+
 From Chat piece 7:
 
 - **The canvas** Rounds · Chat: Motion 52 (`MotionChatLineOpens`, and its copy in `design/motion/`) still draws the glow on a cost's page, which Caleb took out on Dec 22. Redraw it, or leave it until the boards become the app's screenshots.

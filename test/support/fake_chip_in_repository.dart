@@ -24,6 +24,7 @@ ChipIn priyaChipIn({
   String me = BdayPeople.caleb,
   List<ChipInShare>? shares,
   int targetCents = 22000,
+  String? link = 'https://example.com/stand-mixer',
 }) {
   final all = shares ?? priyaChipInShares;
   final mine = all.where((share) => share.personId == me).firstOrNull;
@@ -33,7 +34,7 @@ ChipIn priyaChipIn({
     organiserId: BdayPeople.jordan,
     organiserName: 'Jordan',
     gift: 'Stand mixer',
-    link: 'https://example.com/stand-mixer',
+    link: link,
     targetCents: targetCents,
     payLinks: jordanPayLinks,
     shares: all,

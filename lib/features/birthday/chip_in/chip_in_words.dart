@@ -2,6 +2,7 @@ import '../../../core/config/app_config.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../money/money_words.dart';
+import '../../santa/models/wish_text.dart';
 import 'data/chip_in_repository.dart';
 
 /// The chip-in's words that are put together from its parts (bday-3).
@@ -49,14 +50,13 @@ extension ChipInWords on AppLocalizations {
 }
 
 /// [chipIn]'s link to open, with "https://" when it was typed without
-/// one, or null when it has none or it can't be read.
-Uri? chipInLinkOf(ChipIn chipIn) {
-  final typed = chipIn.link?.trim();
-  if (typed == null || typed.isEmpty) return null;
-  final withScheme = typed.contains('://') ? typed : 'https://$typed';
-  final link = Uri.tryParse(withScheme);
-  return link == null || link.host.isEmpty ? null : link;
-}
+/// one, or null when it has none or it isn't a web link: what a wish's
+/// link has to be (`checkLink`), http or https with a site. Checked here
+/// as well as in the form, as the server keeps the link as it was typed.
+Uri? chipInLinkOf(ChipIn chipIn) => switch (checkLink(chipIn.link ?? '')) {
+  GoodLink(:final url) => Uri.parse(url),
+  BadLink() => null,
+};
 
 /// [gift] as it reads after "the" in a sentence: "Stand mixer" is "stand
 /// mixer", as V2BdayChipInPay writes it. A gift whose second letter is a

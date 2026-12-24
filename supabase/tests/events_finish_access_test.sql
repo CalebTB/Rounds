@@ -197,8 +197,8 @@ select is(
                       'make_next_repeats', 'cancel_event', 'create_event', 'update_event',
                       'lock_secret_santa')
       and prosecdef),
-  array['cancel_event'],
-  'of Sprint 5''s new and replaced functions, only cancel_event runs as its owner'
+  array['cancel_event', 'set_ends_at'],
+  'of Sprint 5''s new and replaced functions, only cancel_event and, for its time zone check (Dec 24), set_ends_at run as their owner'
 );
 select is(
   (select count(*)::int from pg_proc

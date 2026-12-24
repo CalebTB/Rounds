@@ -192,6 +192,7 @@
   "invite_preview",
   "check_rate",
   "check_rate_on_insert",
+  "known_time_zone",
   "photo_folder_has_room",
   "clear_old_cron_runs",
   "set_group_muted",

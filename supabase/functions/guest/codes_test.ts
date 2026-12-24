@@ -10,6 +10,7 @@ import {
   EMAIL_CODE,
   FakeAccounts,
   FakeMailer,
+  FakeTurnstile,
   get,
   LIMITS,
   LIVE,
@@ -18,6 +19,8 @@ import {
   TOKEN,
   world,
 } from "./test_support.ts";
+
+const CHECK = "XXXX.DUMMY.TOKEN.XXXX";
 
 async function json(response: Response): Promise<unknown> {
   return JSON.parse(await response.text());
@@ -86,7 +89,7 @@ Deno.test("a preview of a code that can't be one is plain without asking", async
 Deno.test("send_code makes the code in the database and emails it, never answering with it", async () => {
   const { store, mailer, deps } = world();
   const response = await handle(
-    post({ action: "send_code", code: CODE, token: TOKEN, email: ` ${EMAIL} ` }, {
+    post({ action: "send_code", code: CODE, token: TOKEN, email: ` ${EMAIL} `, turnstile: CHECK }, {
       Origin: SITE,
       "cf-connecting-ip": "203.0.113.9",
     }),
@@ -103,26 +106,58 @@ Deno.test("send_code makes the code in the database and emails it, never answeri
   assertEquals(mailer!.sent[0].text.includes("Maya’s housewarming"), true);
 });
 
-Deno.test("send_code needs a token and an email; a bad code is guest_not_found without asking", async () => {
+Deno.test("send_code needs a token, an email and a Turnstile token; a bad code is guest_not_found without asking", async () => {
   const { store, deps } = world();
   for (
     const body of [
-      { action: "send_code", code: CODE, email: EMAIL },
-      { action: "send_code", code: CODE, token: TOKEN },
-      { action: "send_code", code: CODE, token: TOKEN, email: "not an email" },
-      { action: "send_code", code: CODE, token: TOKEN, email: 42 },
+      { action: "send_code", code: CODE, email: EMAIL, turnstile: CHECK },
+      { action: "send_code", code: CODE, token: TOKEN, turnstile: CHECK },
+      { action: "send_code", code: CODE, token: TOKEN, email: EMAIL },
+      { action: "send_code", code: CODE, token: TOKEN, email: "not an email", turnstile: CHECK },
+      { action: "send_code", code: CODE, token: TOKEN, email: 42, turnstile: CHECK },
     ]
   ) {
     assertEquals((await handle(post(body), deps)).status, 400);
   }
-  const response = await handle(post({ action: "send_code", code: "nope", token: TOKEN, email: EMAIL }), deps);
+  const response = await handle(post({ action: "send_code", code: "nope", token: TOKEN, email: EMAIL, turnstile: CHECK }), deps);
   assertEquals(await json(response), { error: "guest_not_found" });
   assertEquals(store!.calls, []);
 });
 
+Deno.test("send_code makes no code until Cloudflare says yes to the check", async () => {
+  const cases: Array<[FakeTurnstile | null, number, string]> = [
+    [new FakeTurnstile(false), 403, "turnstile_failed"],
+    [new FakeTurnstile("down"), 502, "turnstile_unavailable"],
+    [null, 503, "not_configured"],
+  ];
+  for (const [turnstile, status, error] of cases) {
+    const { store, mailer, deps } = world({ turnstile });
+    const response = await handle(
+      post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL, turnstile: CHECK }),
+      deps,
+    );
+    assertEquals(response.status, status);
+    assertEquals(await json(response), { error });
+    assertEquals(store!.calls, []);
+    assertEquals(mailer!.sent, []);
+  }
+});
+
+Deno.test("send_code sends the check and the caller's address to Cloudflare", async () => {
+  const { turnstile, deps } = world();
+  await handle(
+    post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL, turnstile: CHECK }, {
+      Origin: SITE,
+      "cf-connecting-ip": "203.0.113.9",
+    }),
+    deps,
+  );
+  assertEquals(turnstile!.asked, [{ token: CHECK, address: "203.0.113.9" }]);
+});
+
 Deno.test("with no mail set up, send_code is not_configured and no code is made", async () => {
   const { store, deps } = world({ mailer: null });
-  const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL }), deps);
+  const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL, turnstile: CHECK }), deps);
   assertEquals(response.status, 503);
   assertEquals(await json(response), { error: "not_configured" });
   assertEquals(store!.calls, []);
@@ -130,7 +165,7 @@ Deno.test("with no mail set up, send_code is not_configured and no code is made"
 
 Deno.test("an email that can't be sent is email_unavailable, 502, logged without the address or code", async () => {
   const { deps, logs } = world({ mailer: new FakeMailer(false) });
-  const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL }), deps);
+  const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL, turnstile: CHECK }), deps);
   assertEquals(response.status, 502);
   assertEquals(await json(response), { error: "email_unavailable" });
   assertEquals(logs, ["guest: email resend answered 500"]);
@@ -146,7 +181,7 @@ Deno.test("the database's refusals of a code map to their codes", async () => {
   for (const [sqlstate, status, error] of cases) {
     const { store, deps, logs } = world();
     store!.failure = new StoreError("guest_send_code", 400, sqlstate);
-    const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL }), deps);
+    const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL, turnstile: CHECK }), deps);
     assertEquals(response.status, status);
     assertEquals(await json(response), { error });
     assertEquals(logs, []);
@@ -156,7 +191,7 @@ Deno.test("the database's refusals of a code map to their codes", async () => {
 Deno.test("a database failure on a code is server_error, logged with the function only", async () => {
   const { store, deps, logs } = world();
   store!.failure = new StoreError("guest_send_code", 503, null);
-  const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL }), deps);
+  const response = await handle(post({ action: "send_code", code: CODE, token: TOKEN, email: EMAIL, turnstile: CHECK }), deps);
   assertEquals(response.status, 500);
   assertEquals(logs, ["guest: rpc guest_send_code answered 503"]);
 });

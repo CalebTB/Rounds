@@ -11,6 +11,7 @@ export type ErrorCode =
   | "turnstile_unavailable"
   | "too_many_tries"
   | "too_many_answers"
+  | "too_many_guests"
   | "guest_not_found"
   | "event_cancelled"
   | "bring_list_off"
@@ -34,6 +35,7 @@ export const STATUS: Record<ErrorCode, number> = {
   turnstile_unavailable: 502,
   too_many_tries: 429,
   too_many_answers: 429,
+  too_many_guests: 409,
   guest_not_found: 404,
   event_cancelled: 409,
   bring_list_off: 409,
@@ -53,6 +55,8 @@ export const STATUS: Record<ErrorCode, number> = {
 const BY_SQLSTATE: Record<string, ErrorCode> = {
   RD052: "too_many_tries",
   RD053: "too_many_answers",
+  // A new guest on an event that already has all the web guests it can.
+  RD080: "too_many_guests",
   // A wrong code or a wrong token on the bring list: the SQL no longer
   // tells them apart, so a probe learns nothing about the code.
   RD055: "guest_not_found",
