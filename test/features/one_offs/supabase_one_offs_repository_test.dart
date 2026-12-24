@@ -3,6 +3,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/features/events/rsvp_response.dart';
+import 'package:rounds/features/one_offs/claim/guest_link.dart';
 import 'package:rounds/features/one_offs/event_person.dart';
 import 'package:rounds/features/one_offs/one_offs_failure.dart';
 import 'package:rounds/features/one_offs/supabase_one_offs_repository.dart';
@@ -18,6 +19,60 @@ void main() {
     oneOffs = SupabaseOneOffsRepository(server.client);
   });
   tearDown(() => server.stop());
+
+  group('a guest link, read before anything is joined', () {
+    Future<GuestLink> reading(Map<String, Object?> body) {
+      server.answer = (_) => (status: 200, body: body);
+      return oneOffs.guestLink(code: 'ABCD2345', token: 'tok-sam');
+    }
+
+    test('is a GET of the guest function, the token in its header', () async {
+      final link = await reading({
+        'status': 'live',
+        'event': {'title': 'Maya’s housewarming', 'host_first_name': 'Maya'},
+        'guest': {'id': 'guest-sam', 'name': 'Sam', 'answer': 'going'},
+      });
+      final request = server.seen.single;
+      expect(request.method, 'GET');
+      expect(request.uri.path, '/functions/v1/guest');
+      expect(request.query, {'code': 'ABCD2345'});
+      expect(request.header('x-guest-token'), 'tok-sam');
+      expect(link.status, GuestLinkStatus.live);
+      expect(link.title, 'Maya’s housewarming');
+      expect(link.hostName, 'Maya');
+      expect(link.unclaimed, isTrue);
+    });
+
+    test('a claimed guest, a replaced link and an unknown code', () async {
+      final claimed = await reading({
+        'status': 'live',
+        'event': {'title': 'Picnic', 'host_first_name': 'Maya'},
+        'guest': null,
+      });
+      expect(claimed.unclaimed, isFalse);
+      final ended = await reading({'status': 'ended'});
+      expect(ended.status, GuestLinkStatus.ended);
+      expect(ended.title, isNull);
+      expect(
+        (await reading({'status': 'unknown'})).status,
+        GuestLinkStatus.unknown,
+      );
+    });
+
+    test('too many bad links from one address', () async {
+      server.answer = (_) => (status: 429, body: {'error': 'too_many_tries'});
+      await expectLater(
+        oneOffs.guestLink(code: 'ABCD2345', token: 'tok-sam'),
+        throwsA(
+          isA<OneOffsFailure>().having(
+            (failure) => failure.problem,
+            'problem',
+            OneOffsProblem.tooManyCodes,
+          ),
+        ),
+      );
+    });
+  });
 
   test('my_one_offs: each row, its day, Over and whether you host', () async {
     server.answer = (_) => (

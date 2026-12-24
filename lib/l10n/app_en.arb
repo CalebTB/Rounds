@@ -10771,6 +10771,42 @@
       }
     }
   },
+  "guestJoinTitle": "Join {title}?",
+  "@guestJoinTitle": {
+    "description": "A guest link opened in the app: the question before the web answer comes along. {title} is the event's name. Audit fixes for 1.6.0.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Maya’s housewarming"
+      }
+    }
+  },
+  "guestJoinTitleNoName": "Join this event?",
+  "@guestJoinTitleNoName": {
+    "description": "A guest link opened in the app: the question when the link was replaced, so the event's name isn't known. Audit fixes for 1.6.0."
+  },
+  "guestJoinMessage": "{host} is hosting. Everyone on the event will see your name, photo and pay links.",
+  "@guestJoinMessage": {
+    "description": "A guest link opened in the app: who hosts, and what joining shows the others. {host} is a first name. Audit fixes for 1.6.0.",
+    "placeholders": {
+      "host": {
+        "type": "String",
+        "example": "Maya"
+      }
+    }
+  },
+  "guestJoinMessageNoHost": "Everyone on the event will see your name, photo and pay links.",
+  "@guestJoinMessageNoHost": {
+    "description": "A guest link opened in the app: what joining shows the others, when the host isn't known. Audit fixes for 1.6.0."
+  },
+  "guestJoinConfirm": "Join the event",
+  "@guestJoinConfirm": {
+    "description": "A guest link opened in the app: the button that joins. Audit fixes for 1.6.0."
+  },
+  "guestJoinNotNow": "Not now",
+  "@guestJoinNotNow": {
+    "description": "A guest link opened in the app: leaves without joining. Audit fixes for 1.6.0."
+  },
   "guestClaimTitle": "You’re in, {name}",
   "@guestClaimTitle": {
     "description": "A guest gets the app: the title once their web answer is theirs (V2GuestApp). Sprint 17.",
