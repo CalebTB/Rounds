@@ -15,6 +15,7 @@ import 'package:rounds/features/birthday/plan/plan_rows.dart';
 
 import '../../../support/fake_birthday_repository.dart';
 import '../../../support/fake_chip_in_repository.dart';
+import '../../../support/fake_limits_repository.dart';
 import 'chip_in_kit.dart';
 
 Finder field(String label) => find.descendant(
@@ -127,6 +128,27 @@ void main() {
       expect(find.byType(ChipInScreen), findsOneWidget);
       expect(find.text('You’re organising · example.com'), findsOneWidget);
       expect(find.text('Nobody has chipped in yet.'), findsOneWidget);
+    });
+
+    testWidgets('takes a shop link as long as a wish’s, and no longer', (
+      tester,
+    ) async {
+      final world = ChipInWorld();
+      await pumpChipIn(tester, world);
+      await tapText(tester, 'Start a chip-in');
+      final longest = 'https://example.com/'.padRight(
+        fakeSantaLimits.linkUrl,
+        'x',
+      );
+      await tester.enterText(field('The gift'), 'Stand mixer');
+      await tester.enterText(field('Link, if there is one'), '${longest}y');
+      await tester.enterText(field('Target'), '220');
+      await tapText(tester, 'Start the chip-in');
+
+      expect(world.chipIns.calls, [
+        'start ${BdayPeople.priyaPlan} Stand mixer $longest 22000',
+      ]);
+      expect(find.text('You’re organising · example.com'), findsOneWidget);
     });
 
     testWidgets('a second start is refused and the first opens', (

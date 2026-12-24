@@ -12,14 +12,14 @@ A friend sees a chip-in only during a birthday plan (14 days before to 7 after),
 2. The people and groups of `bday-1-phone-steps.md`: **Bea**, the birthday person, on the iPhone, in **Group 1** and **Group 2**; **Finn**, a friend in both groups, on the Android phone; **Gus**, a friend in Group 1 only.
 3. Bea's plans are open: as Finn, Home shows "Bea's birthday" (`bday-1-phone-steps.md` section 1). The chip-in sends no push, so the birthday gate doesn't matter for these steps.
 4. Finn has no pay links yet (Your profile, How friends pay you), for section 2.
-5. For section 8, Bea has a wish on her wishlist (`bday-2-phone-steps.md` section 1) with a real shop link no longer than 100 characters; copy that link.
+5. For section 8, Bea has a wish on her wishlist (`bday-2-phone-steps.md` section 1) with a real shop link; copy that link.
 
 **1. Starting a chip-in (Done when 1, 5; Builds 1, 2, 7).** As Finn, in Group 1.
 
 1. Open Bea's birthday plan. Its rows read Group card, Wishlist, then Gift chip-in with "Start a chip-in" (`V2BdayPlan`).
 2. Tap it: Start a chip-in rises as a full screen with Cancel in its top bar (B1), and reads The gift, "Link, if there is one", Target and "You're the organiser. Friends pay you with your pay links, and you buy the gift. Rounds never moves the money. Bea can't see this." Check against `V2BdayChipInNew`, light and dark.
 3. Type "Stand mixer", paste Bea's wish link from "Before you start" 5, type 220 and tap Start the chip-in. The chip-in opens (`V2BdayChipIn`): "Finn's organising · <the shop's site>", $0 "of $220 · $220 to go" on one line, "Who's in · 0" with "Nobody has chipped in yet." (B10). Tap the organiser line: the shop's page opens (B6). Come back to Rounds.
-4. **The link's length** (open question): start a chip-in in Group 2 with a long shop link (most product pages with tracking are over 100 characters). It is refused. Note how long the links you actually use are, for the open question. Leave Group 2's chip-in unstarted.
+4. **A long link:** start a chip-in in Group 2 with a long shop link (most product pages with tracking are over 100 characters; up to 2,000 is taken). It starts, and tapping the organiser line opens the right page. Then cancel Group 2's chip-in from the pencil.
 5. Back on the plan, the row reads "Stand mixer · $0 of $220 · You're organising" with an empty bar.
 6. **A second start:** as Gus, on the same plan at about the same moment, tap Start a chip-in, fill it and tap Start: the first one opens with "Someone has just started one. Here it is." (If Finn's is already there, Gus's row simply shows it.)
 

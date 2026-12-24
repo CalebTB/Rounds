@@ -72,7 +72,7 @@ class FakeChipInRepository implements ChipInRepository {
     String? Function()? caller,
     DateTime Function()? now,
     this.giftMaxLength = 60,
-    this.linkMaxLength = 100,
+    this.linkMaxLength = 2000,
     this.amountMaxCents = 1000000,
     this.names = BdayPeople.names,
     this.payLinksOf = const {BdayPeople.jordan: jordanPayLinks},
@@ -93,8 +93,8 @@ class FakeChipInRepository implements ChipInRepository {
   final DateTime Function() _now;
 
   /// The limits, as `app_config` has them (`fakeEventLimits.title`,
-  /// `fakeMoneyLimits`): `event_title_max_length`, `pay_link_max_length`
-  /// and `expense_amount_max_cents`.
+  /// `fakeSantaLimits.linkUrl`, `fakeMoneyLimits`): `event_title_max_length`,
+  /// `wish_link_url_max_length` and `expense_amount_max_cents`.
   final int giftMaxLength;
   final int linkMaxLength;
   final int amountMaxCents;

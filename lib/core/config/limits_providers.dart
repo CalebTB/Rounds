@@ -32,7 +32,8 @@ final eventLimitsProvider = FutureProvider<EventLimits>(
 );
 
 /// Secret Santa's limits, for its screen, read once: the fewest people a
-/// draw takes, the largest gift limit and the wish list's. While they load,
+/// draw takes, the largest gift limit and the wish list's, which birthday
+/// wishlists and a chip-in's gift link share. While they load,
 /// or if they couldn't be read, a field has no maximum and the server
 /// still has the last word.
 final santaLimitsProvider = FutureProvider<SantaLimits>(
