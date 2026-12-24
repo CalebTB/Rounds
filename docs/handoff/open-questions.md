@@ -5,9 +5,7 @@ Questions for Caleb that earlier sprints left open, newest sprint first. Part of
 From Chat piece 7 (each is in `docs/sprints/chat-7.md` and its part notes):
 
 - **The defaults A1 to A6 and B1 to B4** wait on Caleb. The ones a person sees: with no connection, a saved chat that has cards shows 300 ms later (A4); a card that comes in under a message in view, while you read further up, pushes down what is under it (A6); Nudge on a cost you paid, opened from the chat, still leaves for the Money tab (B4). Keep them?
-- **The bring list can open out of date from a grey line** (the close's review). The open chat keeps the list as it was when the line showed, and the page over the chat doesn't read it again, so something a friend claimed since still looks free until you pull down. Read it again as it opens, keeping what shows meanwhile? Best before 1.6.0, in one small `fix/` branch with "Split it" below: both come from an open chat holding an old read.
 - **A bring list item far down the list** scrolls into view while the page is still sliding in, two movements at once (found on the simulator, Dec 22). Open the list already at the item?
-- **"Split it" can miss people** who answered Going while the event chat was open: it offered 1 person when 3 were going, so a cost could be split among too few (found on the simulator, Dec 22; from Chat piece 4, not this piece). Fix it before 1.6.0, in the same branch?
 - **A headcount's row carries its event's id** to every group member (the close's access audit; from Chat piece 2). Someone outside the event's circle, reading the server directly, could learn that an event was made from it, never its name, day or people; the app shows them nothing. Hide the id in a later migration, or leave it?
 
 From Birthday piece 3 (each is in `docs/sprints/bday-3.md` and its part notes):

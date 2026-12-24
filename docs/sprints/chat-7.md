@@ -72,7 +72,7 @@ None. No golden changed in either pull request, or in the close.
 
 From this piece:
 
-- **The bring list can open out of date** (the close's review, from reading the code). The open chat keeps the list its grey line read, the page over the chat shows that copy, and nothing reads it again until you pull down. If friends claim things while you sit in the chat, those still look free. In the open questions.
+- **The bring list could open out of date** (the close's review): the open chat kept the list its grey line read, so what a friend claimed since still looked free. Fixed in PR 141 (Caleb, Dec 23: before 1.6.0), which reads it again as it opens. It also stops Add to bring list giving up your claim unasked.
 - **A bring item far down the list** scrolls into view while the page is still sliding in. In the open questions.
 - An answer that lands in the moment between a card's read and its live channel joining shows with the next read, not at once (A2).
 - After a chat was opened with no connection, its grey lines turn into cards in one frame when the connection is back, and the chat can jump.
@@ -81,7 +81,7 @@ From this piece:
 
 Found beside it, from before this piece:
 
-- **"Split it" can miss people** who answered Going while the event chat was open (simulator, Dec 22; Chat piece 4).
+- **"Split it" missed people** who answered Going while the event chat was open (simulator, Dec 22; Chat piece 4). Fixed in PR 141, which reads who is going again before it opens.
 - **A headcount's row carries its event's id** to every group member, so someone outside the event's circle could learn that an event was made, never its name, day or people (the close's access audit; Chat piece 2). The app shows them nothing.
 
 ## Checks at the close

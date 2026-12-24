@@ -6,7 +6,7 @@ There is no migration and nothing to set up on the server. 1.6.0 carries it, so 
 
 **Before you start**
 
-1. Two phones on a build of `dev` from Dec 23 or later (PRs 136 and 137 in it), against staging, in the same group. Below they are Jordan and Sam. An upcoming event with its bring list on, both members.
+1. Two phones on a build of `dev` from Dec 24 or later (PRs 136, 137 and 141 in it), against staging, in the same group. Below they are Jordan and Sam. An upcoming event with its bring list on, both members.
 2. The crew chat needs two or three event cards and a date poll card. If it has none, make them from its + first; the test people's cases have none there. Then send enough messages to scroll.
 3. Do steps 1 and 5 once in dark: Settings, Appearance, Dark, then back to Automatic.
 
@@ -62,3 +62,8 @@ The piece changed when a card reads itself again, and only the real server shows
 1. On the smallest phone at the largest text: open the crew chat with its cards, and both line pages. Everything scrolls, and every button stays reachable. A card at this size is taller than its skeleton and settles to its size; that is known.
 2. On the largest phone, the same at the normal size.
 3. On an Android phone, steps 3, 5 and 6 once, with the system's back gesture in place of the edge swipe.
+
+**11. What the chat opens is up to date (PR 141).**
+1. As Jordan, open the event's chat, with a bring list line in it, and stay there. As Sam, claim something on that list. As Jordan, tap the line: Sam's claim shows without pulling down.
+2. As Jordan, still in the chat, have Sam answer Going. Hold your own "I paid $40 for ice and drinks" and tap Split it: Sam is among the people.
+3. As Jordan, claim something on the bring list and go back to the chat. Hold your own "I'll bring chips" and tap Add to bring list: the switch is off and names what you already bring.
