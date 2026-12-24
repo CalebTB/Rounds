@@ -10,15 +10,19 @@ import '../../../core/navigation/under_the_form.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import 'event_ticket.dart';
 import 'guest_claim_controller.dart';
 import 'guest_claim_words.dart';
+import 'guest_join_question.dart';
 import 'pending_guest_claim.dart';
 
 /// "You're in" (V2GuestApp, Sprint 17): where a guest link opened in the
-/// app with its guest token lands once the person is signed in. It claims
-/// the guest's row (`claim_guest`), waiting quietly with the circles
-/// loader, then says "You're in, Alex" and "Your Going for Maya's
-/// housewarming came with you from the web page." Open the event goes
+/// app with its guest token lands once the person is signed in. It reads
+/// what the link is for, waiting quietly with the circles loader, and asks
+/// "Join Maya's housewarming?" (`GuestJoinQuestion`). Join claims the
+/// guest's row (`claim_guest`), then it says "You're in, Alex" and "Your
+/// Going for Maya's housewarming came with you from the web page."; Not
+/// now forgets the link and goes home. Open the event goes
 /// inside the one-off, or, for an event of a group they're in, into that
 /// group, on the event's page.
 ///
@@ -37,17 +41,14 @@ class _GuestClaimScreenState extends ConsumerState<GuestClaimScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _claim());
-  }
-
-  Future<void> _claim() async {
-    if (!mounted) return;
-    await ref.read(guestClaimProvider.notifier).claim();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(ref.read(guestClaimProvider.notifier).open());
+    });
   }
 
   Future<void> _retry() async {
     setState(() => _retrying = true);
-    await _claim();
+    await ref.read(guestClaimProvider.notifier).retry();
     if (mounted) setState(() => _retrying = false);
   }
 
@@ -82,6 +83,14 @@ class _GuestClaimScreenState extends ConsumerState<GuestClaimScreen> {
     return done.future;
   }
 
+  /// Not now: the link is forgotten, and nothing was joined. It still works
+  /// from the web page.
+  void _notNow() {
+    final router = GoRouter.of(context);
+    unawaited(ref.read(pendingGuestClaimProvider.notifier).clear());
+    router.go(AppRoutes.home);
+  }
+
   /// Open the event: the link is forgotten, then the app switches into the
   /// one-off, or the group, on the event.
   void _open(GuestClaimed claimed) {
@@ -105,7 +114,12 @@ class _GuestClaimScreenState extends ConsumerState<GuestClaimScreen> {
     ref.listen(guestClaimProvider, (_, now) {
       if (now.stage == GuestClaimStage.badLink) unawaited(_badLink());
     });
+    // A second link opened while this page shows: ask about that one.
+    ref.listen(pendingGuestClaimProvider, (_, now) {
+      if (now != null) unawaited(ref.read(guestClaimProvider.notifier).open());
+    });
     final state = ref.watch(guestClaimProvider);
+    final link = state.link;
     final claimed = state.claimed;
     final Widget middle = switch (state.stage) {
       GuestClaimStage.unreachable => ErrorState(
@@ -113,6 +127,11 @@ class _GuestClaimScreenState extends ConsumerState<GuestClaimScreen> {
         message: strings.guestClaimFailedMessage,
         retrying: _retrying,
         onRetry: _retry,
+      ),
+      GuestClaimStage.asking when link != null => GuestJoinQuestion(
+        link: link,
+        onJoin: ref.read(guestClaimProvider.notifier).join,
+        onNotNow: _notNow,
       ),
       GuestClaimStage.claimed when claimed != null => _YoureIn(
         claimed: claimed,
@@ -162,24 +181,7 @@ class _YoureIn extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space2,
         children: [
-          ExcludeSemantics(
-            child: SizedBox.fromSize(
-              size: const Size.square(AppSizes.avatarLg),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: c.coralTint,
-                  borderRadius: BorderRadius.circular(AppRadii.radiusLg),
-                ),
-                child: Center(
-                  child: AppIcon(
-                    AppIcons.ticket,
-                    color: c.coralInk,
-                    size: AppSizes.iconMd,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          const EventTicket(),
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.space2),
             child: Semantics(

@@ -8,6 +8,8 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(23);
+-- Storage says which call it is making; the app opens a photo with a signed link.
+set local "storage.operation" to 'storage.object.sign';
 
 -- Storage refuses a direct delete unless this is set; the policies still apply.
 select set_config('storage.allow_delete_query', 'true', true);

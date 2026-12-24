@@ -13,6 +13,8 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(42);
+-- Storage says which call it is making; the app opens a photo with a signed link.
+set local "storage.operation" to 'storage.object.sign';
 
 create function pg_temp.p(n integer)
 returns uuid

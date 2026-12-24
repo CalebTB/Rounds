@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:rounds/features/one_offs/claim/guest_link.dart';
 import 'package:rounds/features/one_offs/event_person.dart';
 import 'package:rounds/features/one_offs/one_off.dart';
 import 'package:rounds/features/one_offs/one_offs_failure.dart';
@@ -29,6 +30,14 @@ class FakeOneOffsRepository implements OneOffsRepository {
 
   /// The guests removed, by their row's id.
   final removed = <String>[];
+
+  /// What a guest link says before it is claimed, by `code:token`. One not
+  /// here is live, its guest unclaimed when it is [claimable].
+  final guestLinks = <String, GuestLink>{};
+
+  /// The guest links read, as `code:token`, and what reading one throws.
+  final linksRead = <String>[];
+  Object? linkFailure;
 
   /// The guest claims sent, as `code:token`.
   final claims = <String>[];
@@ -162,6 +171,30 @@ class FakeOneOffsRepository implements OneOffsRepository {
     }
     return eventId;
   }
+
+  @override
+  Future<GuestLink> guestLink({
+    required String code,
+    required String token,
+  }) async {
+    linksRead.add('$code:$token');
+    await hold?.future;
+    _check(linkFailure);
+    final eventId = claimable['$code:$token'];
+    return guestLinks['$code:$token'] ??
+        GuestLink(
+          status: GuestLinkStatus.live,
+          title: eventId == null ? 'Some event' : _titleOf(eventId),
+          hostName: 'Jordan',
+          unclaimed: eventId != null,
+        );
+  }
+
+  String _titleOf(String eventId) => [
+    for (final mine in oneOffs.values)
+      for (final one in mine)
+        if (one.eventId == eventId) one.title,
+  ].first;
 
   @override
   Future<String?> eventOfLink(String code) async {

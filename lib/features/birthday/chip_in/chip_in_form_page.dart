@@ -5,6 +5,7 @@ import '../../../core/config/app_config.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../santa/models/wish_text.dart';
 import 'chip_in_amount_field.dart';
 import 'chip_in_call.dart';
 import 'chip_in_form_screen.dart';
@@ -22,6 +23,10 @@ import 'data/chip_in_repository_provider.dart';
 /// Changing it ([chipIn]), the fields start filled in, the button reads
 /// Save, and Cancel the chip-in follows the line while nobody else has
 /// marked paid; after that a line says it can't be cancelled (Decided 6).
+///
+/// A link has to be a web link, as a wish's does (`checkLink`): anything
+/// else is said under its field when the button is tapped, and nothing is
+/// written.
 ///
 /// A write that doesn't go through says why in a problem toast with Retry,
 /// above the button. A start refused because the plan already has a
@@ -56,6 +61,8 @@ class _ChipInFormPageState extends ConsumerState<ChipInFormPage> {
   late final _link = TextEditingController(text: widget.chipIn?.link);
   late final _target = ValueNotifier(widget.chipIn?.targetCents ?? 0);
   bool _working = false;
+  String? _linkError;
+  int _linkTries = 0;
 
   /// Inside the toast host, so a toast can be shown from here.
   final _toastArea = GlobalKey();
@@ -87,11 +94,17 @@ class _ChipInFormPageState extends ConsumerState<ChipInFormPage> {
   Future<void> _save() async {
     if (!_ready || _working) return;
     _toasts?.hide();
+    final link = _link.text.trim();
+    if (link.isNotEmpty && checkLink(link) is BadLink) {
+      return setState(() {
+        _linkError = AppLocalizations.of(context).santaLinkNotALink;
+        _linkTries++;
+      });
+    }
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _working = true);
     final repository = ref.read(chipInRepositoryProvider);
     final gift = _gift.text.trim();
-    final link = _link.text.trim();
     final chipIn = widget.chipIn;
     final problem = await chipInCall(
       () => chipIn == null
@@ -182,6 +195,11 @@ class _ChipInFormPageState extends ConsumerState<ChipInFormPage> {
               autocorrect: false,
               enableSuggestions: false,
               maxLength: widget.linkMaxLength,
+              errorText: _linkError,
+              errorCount: _linkTries,
+              onChanged: (_) {
+                if (_linkError != null) setState(() => _linkError = null);
+              },
             ),
             ChipInAmountField(
               label: strings.chipInTargetLabel,

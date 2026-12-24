@@ -2,6 +2,8 @@
 // with the widget's secret, before an answer reaches the database. Never
 // logs the token or the secret.
 
+import type { ErrorCode } from "./outcomes.ts";
+
 export const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 export interface Turnstile {
@@ -28,5 +30,21 @@ export class CloudflareTurnstile implements Turnstile {
     }
     const verdict = await response.json() as { success?: unknown };
     return verdict.success === true;
+  }
+}
+
+/** Why this token doesn't let the request through, or null when it does. */
+export async function turnstileRefusal(
+  turnstile: Turnstile | null,
+  token: string,
+  address: string,
+  log: (line: string) => void,
+): Promise<ErrorCode | null> {
+  if (turnstile === null) return "not_configured";
+  try {
+    return await turnstile.verify(token, address) ? null : "turnstile_failed";
+  } catch (error) {
+    log(`guest: turnstile ${(error as Error).message}`);
+    return "turnstile_unavailable";
   }
 }

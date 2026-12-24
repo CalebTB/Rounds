@@ -151,6 +151,31 @@ void main() {
       expect(find.text('You’re organising · example.com'), findsOneWidget);
     });
 
+    testWidgets('a link that isn’t a web link says so and starts nothing', (
+      tester,
+    ) async {
+      final world = ChipInWorld();
+      await pumpChipIn(tester, world);
+      await tapText(tester, 'Start a chip-in');
+      const problem = 'That isn’t a web link. Copy it from the store’s page.';
+      await tester.enterText(field('The gift'), 'Stand mixer');
+      await tester.enterText(field('Target'), '220');
+      for (final typed in ['sms://5551234', 'shop://mixer', 'the red one']) {
+        await tester.enterText(field('Link, if there is one'), typed);
+        await tester.pumpAndSettle();
+        expect(find.text(problem), findsNothing, reason: typed);
+        await tapText(tester, 'Start the chip-in');
+        expect(find.text(problem), findsOneWidget, reason: typed);
+      }
+      expect(world.chipIns.calls, isEmpty);
+
+      await tester.enterText(field('Link, if there is one'), '');
+      await tapText(tester, 'Start the chip-in');
+      expect(world.chipIns.calls, [
+        'start ${BdayPeople.priyaPlan} Stand mixer  22000',
+      ]);
+    });
+
     testWidgets('a second start is refused and the first opens', (
       tester,
     ) async {
@@ -444,6 +469,36 @@ void main() {
         chipInLinkOf(priyaChipIn()),
         Uri.parse('https://example.com/stand-mixer'),
       );
+      expect(chipInLinkOf(priyaChipIn(link: null)), isNull);
+    });
+
+    test('only a web link opens, by the wish links’ rule', () {
+      for (final (typed, opens) in [
+        ('example.com/mixer', 'https://example.com/mixer'),
+        ('https://example.com/mixer', 'https://example.com/mixer'),
+        ('http://example.com/mixer', 'http://example.com/mixer'),
+        ('HTTPS://example.com/mixer', 'https://example.com/mixer'),
+      ]) {
+        expect(
+          chipInLinkOf(priyaChipIn(link: typed)),
+          Uri.parse(opens),
+          reason: typed,
+        );
+      }
+      for (final typed in [
+        'sms://5551234?body=hi',
+        'shop://example.com/mixer',
+        'tel:5551234',
+        'mailto:sam@example.com',
+        'javascript://example.com/%0aalert(1)',
+        'file:///etc/hosts',
+        'https://',
+        'the red one',
+        'https://example.com/\u202Emixer',
+      ]) {
+        final chipIn = priyaChipIn(link: typed);
+        expect(chipInLinkOf(chipIn), isNull, reason: typed);
+      }
     });
   });
 
