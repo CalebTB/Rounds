@@ -1,0 +1,42 @@
+name: Update pull requests
+
+# After every merge into `dev`, brings each open pull request into `dev` up
+# to date with it, the way the "Update branch" button does (Caleb, Dec 24,
+# 2026). Which ones it leaves alone, and why: scripts/update_pull_requests.py.
+#
+# It needs the secret UPDATE_BRANCHES_TOKEN. GitHub holds back the checks on
+# a push made with a workflow's own token until someone approves them, so
+# without the secret this does nothing and says so. The one-time setup is in
+# docs/RELEASES.md.
+#
+# It runs only what is already on `dev`, never a pull request's own code.
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read   # to list the open pull requests
+
+# One at a time. A merge while one is running waits, and the newest waiting
+# run covers every merge before it.
+concurrency:
+  group: update-pull-requests
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update open pull requests
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # every branch's history, to see which carry main
+      - run: python3 scripts/update_pull_requests.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_BRANCHES_TOKEN: ${{ secrets.UPDATE_BRANCHES_TOKEN }}

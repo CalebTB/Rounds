@@ -121,15 +121,32 @@ Supabase branching follows the same two git branches (Caleb, Dec 7). Nobody push
 | --- | --- |
 | `.github/workflows/release.yml` | "Release check" on every pull request into `main`; on a merge into `main`, the tag, the release page, and the pull request back into `dev` after a hotfix |
 | `.github/workflows/sprint-tag.yml` | "Tag a sprint", run by hand from the Actions tab |
+| `.github/workflows/update-pull-requests.yml` | After every merge into `dev`, brings the open pull requests into `dev` up to date with it. See "Keeping open pull requests up to date" below |
+| `scripts/update_pull_requests.py` | Decides which pull requests that is, and updates them. See what it would do with `GITHUB_REPOSITORY=CalebTB/Rounds python3 scripts/update_pull_requests.py --dry-run` |
 | `scripts/release.py` | Decides whether a change is a release and checks it is ready, its preview cards included. Run it locally with `python3 scripts/release.py check` |
 | `docs/releases/` | One notes file per release, from `docs/releases/TEMPLATE.md` |
 
+## Keeping open pull requests up to date
+
+`dev` takes a pull request only when its branch has everything already on `dev`. After each merge into `dev`, GitHub presses "Update branch" on the others by itself (Caleb, Dec 24, 2026), and their checks run again.
+
+It leaves these alone, and the run's summary under Actions says why for each:
+
+- **Anything that brings `main` back into `dev`:** a pull request from `main`, or from a branch holding a commit of `main` that `dev` doesn't have yet. Never press "Update branch" on one of these by hand either.
+- **Hotfixes and anything into `main`,** so unreleased work can't ride along to users.
+- **Drafts.** One marked ready is updated at the next merge.
+- **Conflicts with `dev`,** which someone has to resolve on the branch.
+- **Pull requests from forks.**
+
+An update adds a commit to the branch on GitHub, so before pushing more to it, fetch and merge it first: `git pull --no-rebase`.
+
 ## One-time settings on GitHub
 
-Both in the repo's Settings. Nothing here works worse without them, but both are worth doing.
+All in the repo's Settings. The first two are worth doing, though nothing works worse without them. The third is what turns on the updates above.
 
 1. **Let the workflow open the pull request back into `dev`:** Actions → General → Workflow permissions → tick "Allow GitHub Actions to create and approve pull requests". Without it, the workflow leaves a warning and you open that pull request yourself.
 2. **Keep tags from being moved or deleted:** Rules → Rulesets → New tag ruleset. Target tags matching `v*` and `sprint-*`, turn on "Restrict updates" and "Restrict deletions", and leave "Restrict creations" off so the workflows can still make them.
+3. **Let the workflow update pull requests:** make a fine-grained token under your GitHub settings → Developer settings → Personal access tokens, for this repo only, with "Contents" and "Pull requests" set to read and write. Save it here under Secrets and variables → Actions as `UPDATE_BRANCHES_TOKEN`. Without it nothing is updated and "Update branch" is pressed by hand, as before. A workflow's own token won't do: GitHub holds the checks on its pushes until someone approves them. When the token expires, the workflow fails and says so; make a new one and save it under the same name.
 
 ## One-time settings on Supabase
 
