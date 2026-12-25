@@ -72,6 +72,13 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/notification_coral" />
+        <!-- act-0, the phone test (throwaway, never merged). Exported so
+             adb can stand in for a push arriving. -->
+        <receiver android:name=".Act0Receiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.calebbyers.rounds.ACT0_POST"/>
+            </intent-filter>
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

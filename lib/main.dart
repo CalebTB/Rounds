@@ -1,5 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -56,6 +59,17 @@ Future<void> main() async {
         values: const KeychainSecureValues(),
       ),
     ),
+  );
+  // act-0, the phone test (throwaway, never merged): hand the native side
+  // where the server is and which Keychain item holds the session.
+  unawaited(
+    const MethodChannel('rounds/act0')
+        .invokeMethod<void>('arm', <String, String>{
+          'url': AppConfig.supabaseUrl,
+          'key': AppConfig.supabasePublishableKey,
+          'sessionKey': SecureSessionStorage.sessionKeyFor(AppConfig.supabaseUrl),
+        })
+        .catchError((Object _) {}),
   );
   final pushes = await _startPushes();
   final pendingInvite = await _pendingInvite();
