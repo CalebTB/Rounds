@@ -13004,9 +13004,9 @@
   "@chipInRowStart": {
     "description": "The Gift chip-in row's line while nobody has started one; a tap opens Start a chip-in (Builds 1). Birthday piece 3 (bday-3), Part B."
   },
-  "chipInRowLine": "{gift} · {paid} of {target} · {name}’s organising",
+  "chipInRowLine": "{gift} · {paid} of {target} · {name}’s organizing",
   "@chipInRowLine": {
-    "description": "The Gift chip-in row's line (V2BdayPlan: Stand mixer · $140 of $220 · Jordan’s organising). Over the target it reads $240 of $220 (Decided 5). Birthday piece 3 (bday-3), Part B.",
+    "description": "The Gift chip-in row's line (V2BdayPlan: Stand mixer · $140 of $220 · Jordan’s organizing). Over the target it reads $240 of $220 (Decided 5). Birthday piece 3 (bday-3), Part B.",
     "placeholders": {
       "gift": {
         "type": "String",
@@ -13026,7 +13026,7 @@
       }
     }
   },
-  "chipInRowLineYours": "{gift} · {paid} of {target} · You’re organising",
+  "chipInRowLineYours": "{gift} · {paid} of {target} · You’re organizing",
   "@chipInRowLineYours": {
     "description": "The Gift chip-in row's line when you started the chip-in. Birthday piece 3 (bday-3), Part B.",
     "placeholders": {
@@ -13064,7 +13064,7 @@
   },
   "chipInChangeTitle": "Change the chip-in",
   "@chipInChangeTitle": {
-    "description": "The organiser's form for changing the gift, link and target: its title (Decided 6). Birthday piece 3 (bday-3), Part B."
+    "description": "The organizer's form for changing the gift, link and target: its title (Decided 6). Birthday piece 3 (bday-3), Part B."
   },
   "chipInGiftLabel": "The gift",
   "@chipInGiftLabel": {
@@ -13078,7 +13078,7 @@
   "@chipInTargetLabel": {
     "description": "Start a chip-in: the target amount's field label (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B."
   },
-  "chipInStartNote": "You’re the organiser. Friends pay you with your pay links, and you buy the gift. {appName} never moves the money. {name} can’t see this.",
+  "chipInStartNote": "You’re the organizer. Friends pay you with your pay links, and you buy the gift. {appName} never moves the money. {name} can’t see this.",
   "@chipInStartNote": {
     "description": "Start a chip-in: the footnote under the fields (V2BdayChipInNew). {appName} is the app config's name; {name} is the birthday person. Birthday piece 3 (bday-3), Part B.",
     "placeholders": {
@@ -13138,11 +13138,11 @@
   },
   "chipInChange": "Change the chip-in",
   "@chipInChange": {
-    "description": "The chip-in's top bar: the organiser's pencil, for a screen reader (Decided 6). Birthday piece 3 (bday-3), Part B."
+    "description": "The chip-in's top bar: the organizer's pencil, for a screen reader (Decided 6). Birthday piece 3 (bday-3), Part B."
   },
-  "chipInOrganising": "{name}’s organising",
+  "chipInOrganising": "{name}’s organizing",
   "@chipInOrganising": {
-    "description": "The chip-in: who started it, under the gift (V2BdayChipIn: Jordan’s organising). Birthday piece 3 (bday-3), Part B.",
+    "description": "The chip-in: who started it, under the gift (V2BdayChipIn: Jordan’s organizing). Birthday piece 3 (bday-3), Part B.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -13150,17 +13150,17 @@
       }
     }
   },
-  "chipInYouOrganise": "You’re organising",
+  "chipInYouOrganise": "You’re organizing",
   "@chipInYouOrganise": {
     "description": "The chip-in: under the gift, when you started it. Birthday piece 3 (bday-3), Part B."
   },
   "chipInOrganisingWithLink": "{who} · {site}",
   "@chipInOrganisingWithLink": {
-    "description": "The chip-in: who is organising, then the gift's site (V2BdayChipIn: Jordan’s organising · example.com). A tap opens the link. Birthday piece 3 (bday-3), Part B.",
+    "description": "The chip-in: who is organizing, then the gift's site (V2BdayChipIn: Jordan’s organizing · example.com). A tap opens the link. Birthday piece 3 (bday-3), Part B.",
     "placeholders": {
       "who": {
         "type": "String",
-        "example": "Jordan’s organising"
+        "example": "Jordan’s organizing"
       },
       "site": {
         "type": "String",
@@ -13170,7 +13170,7 @@
   },
   "chipInOpenLink": "Open {site}",
   "@chipInOpenLink": {
-    "description": "What a screen reader says for the organiser's line when the gift has a link. Birthday piece 3 (bday-3), Part B.",
+    "description": "What a screen reader says for the organizer's line when the gift has a link. Birthday piece 3 (bday-3), Part B.",
     "placeholders": {
       "site": {
         "type": "String",
@@ -13264,7 +13264,7 @@
   },
   "chipInAddPayLinks": "Add your pay links so friends can pay you.",
   "@chipInAddPayLinks": {
-    "description": "The chip-in, to the organiser with no pay links: a tap opens Edit profile, where they are (Decided 4). Birthday piece 3 (bday-3), Part B."
+    "description": "The chip-in, to the organizer with no pay links: a tap opens Edit profile, where they are (Decided 4). Birthday piece 3 (bday-3), Part B."
   },
   "chipInButton": "Chip in",
   "@chipInButton": {
@@ -13294,9 +13294,9 @@
       }
     }
   },
-  "chipInPaySubtitleOrganiser": "You’re the organiser, so there’s nobody to pay. Mark your part paid.",
+  "chipInPaySubtitleOrganiser": "You’re the organizer, so there’s nobody to pay. Mark your part paid.",
   "@chipInPaySubtitleOrganiser": {
-    "description": "Chip in: the sheet's line for the organiser, who has no pay links to use (Builds 5). Birthday piece 3 (bday-3), Part B."
+    "description": "Chip in: the sheet's line for the organizer, who has no pay links to use (Builds 5). Birthday piece 3 (bday-3), Part B."
   },
   "chipInPaySubtitleIn": "You’re in for {amount}. Change it or take it back.",
   "@chipInPaySubtitleIn": {
@@ -13314,7 +13314,7 @@
   },
   "chipInNoPayLinks": "{name} hasn’t added a way to be paid yet.",
   "@chipInNoPayLinks": {
-    "description": "Chip in: in place of the ways to pay when the organiser has none (Decided 4). Birthday piece 3 (bday-3), Part B.",
+    "description": "Chip in: in place of the ways to pay when the organizer has none (Decided 4). Birthday piece 3 (bday-3), Part B.",
     "placeholders": {
       "name": {
         "type": "String",
@@ -13370,9 +13370,9 @@
   "@chipInProblemStarted": {
     "description": "The toast when a second chip-in is refused; the first opens (Done when 1). Birthday piece 3 (bday-3), Part B."
   },
-  "chipInProblemNotOrganiser": "Only the organiser can change this.",
+  "chipInProblemNotOrganiser": "Only the organizer can change this.",
   "@chipInProblemNotOrganiser": {
-    "description": "The toast when someone who isn't the organiser tries to change or cancel the chip-in. Birthday piece 3 (bday-3), Part B."
+    "description": "The toast when someone who isn't the organizer tries to change or cancel the chip-in. Birthday piece 3 (bday-3), Part B."
   },
   "chipInProblemOthersPaid": "Friends have chipped in, so it can’t be cancelled now.",
   "@chipInProblemOthersPaid": {
