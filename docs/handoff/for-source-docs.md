@@ -16,7 +16,7 @@ From Birthday piece 3:
 
 - **Spec:** the rows for `birthday_chip_ins` and `birthday_chip_in_shares` are in `docs/spec/v1-feature-spec.md` (Caleb's edit with the plan, Part A); copy them to the claude.ai spec. The chip-in's link now takes `wish_link_url_max_length` (2,000), not `pay_link_max_length` (Caleb, Dec 23): change it in the `birthday_chip_ins` row and in the "Updated Dec 18" line above the tables.
 - **Sprint plan, Sprint 23:** Birthday autopilot is built whole, in three pieces (`bday-1` to `bday-3`, PRs 124 to 130), and ships in 1.6.0.
-- **The canvas** Rounds · Birthdays: Motion 33 doesn't draw the pop at the target or the amount on one line (Caleb, Dec 18); `V2BdayChipInNew` is built as a full screen that rises, which the plan's Builds 2 calls a sheet (B1). Redraw, or leave it until the boards become the app's screenshots.
+- **The canvas** Rounds · Birthdays: Motion 33 doesn't draw the pop at the target or the amount on one line (Caleb, Dec 18); `V2BdayChipInNew` is built as a full screen that slides in from the right (Caleb, Dec 24), which the plan's Builds 2 calls a sheet (B1). Redraw, or leave it until the boards become the app's screenshots.
 - **Notion:** done by this close. The Birthday autopilot deep dive moved to "9 Archive" on Dec 18, with its calls in 5 Decisions and the Features rows as built.
 
 From Birthday piece 2:
