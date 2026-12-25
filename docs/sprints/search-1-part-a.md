@@ -1,6 +1,6 @@
 # Search piece 1 · Part A · Search on the server
 
-Built Dec 25, 2026 on `search-1/server`, its own pull request into `dev` ("Search 1 · Part A: search on the server"). From `docs/sprints/limits-search-plan.md` (approved by Caleb on Dec 25, 2026), piece `search-1`, Part A. Cut from `dev` at `fdd4fd2`.
+Built Dec 25, 2026 on `search-1/server`, pull request 164 into `dev`. From `docs/sprints/limits-search-plan.md` (approved by Caleb on Dec 25, 2026), piece `search-1`, Part A. Cut from `dev` at `fdd4fd2`.
 
 The close folds this note into `docs/sprints/search-1.md`.
 
