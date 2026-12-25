@@ -80,24 +80,62 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
    - notes, drafted below.
 6. **Version Release:** manual release, so Caleb picks the moment after approval.
 
-### Notes for the reviewer (draft)
+### Notes for the reviewer (4,000)
 
-> Rounds is for planning with a group of friends. The demo account is already in a group with sample events.
->
-> - Anyone can start their own group: sign up, then choose Start a group.
-> - Report and Block: open Crew, tap a person, then the More menu. A chat message can be reported from its menu (long-press). Reports are read within 24 hours.
-> - Delete account: tap your photo, then Settings › Delete account.
-> - Sign-in uses an emailed link or code, Sign in with Apple, or the password on the demo account.
-> - Rounds never moves money. It only records who owes whom; people pay each other in other apps.
+Word for word as in App Store Connect, brought up to date for 1.6.0 on Dec 25, 2026. The demo account's email and password go in their own fields, never here. The demo group's dates and Alex's birthday hold for ten days after `scripts/review/reviewer_demo.sql` is run, so run it just before submitting.
 
-**Add for 1.6.0** (Dec 24). The last line holds for ten days after `scripts/review/reviewer_demo.sql` is run:
+```text
+ABOUT
+Rounds is a free app for groups of friends to plan together: events and RSVPs, date polls, bring lists, chat, birthdays, Secret Santa and shared costs. No in-app purchases, subscriptions or ads. iPhone only, in English, in the US and Canada. Anyone can sign up, start a group or join one.
 
-> New in 1.6: a crew chat for the whole group, secret birthday cards with a wishlist and a gift chip-in, and one-off events with a web page for guests.
->
-> - The crew chat can be moderated the same way as event chats: hold a message to report it, and block a person from their profile.
-> - A gift chip-in only records who said they paid. Friends pay the organizer in their own payment app. Rounds never handles money, and nothing digital is sold.
-> - A guest can answer an invite at roundsapp.net without an account.
-> - In the demo group, Alex's birthday is coming up, so Home shows a card to sign.
+NEW IN 1.6
+- Crew chat: Crew > Crew chat, one chat for the whole group. Messages clear after a year.
+- Birthday card: Alex's birthday is coming up, so Home shows a card to sign. The birthday person can't see it until the day. Its plan also has a wishlist and a gift chip-in, which only records who paid.
+- One-off event: + on Home > Set a date > Who's it for > Just a guest list. The host shares a link, and a guest answers at roundsapp.net without an account and sees only that event.
+
+DEMO ACCOUNT SIGN-IN
+1. On Welcome, tap Log in.
+2. Enter the demo email and tap Send link.
+3. For this address only, a Password field appears under the email. Enter the password and tap Sign in. No email is sent.
+Every other account uses Sign in with Apple or an emailed link and 6-digit code. The bot check at sign-in (Cloudflare Turnstile) is invisible and needs no action.
+
+WHAT THE DEMO ACCOUNT HAS
+It owns a group, "The Usuals", with six sample members who never reply. Tabs: Home, Events, Crew, Money.
+- Groups: tap the group's name at the top to switch, start or join one.
+- RSVP: open any event and choose Going, Maybe or Can't go.
+- Bring list and chat: Events > Friendsgiving. An event's chat clears 7 days after it, by design.
+- Date poll: Events > Cabin weekend.
+- Secret Santa, names already drawn: Events > Holiday party.
+- Circles (part of a group): Crew > Circles > New circle.
+- Costs: Money shows who owes whom. + adds a cost. Pay opens Settle up.
+- Invite link, code and QR: Crew > Invite.
+- Calendar feed and notifications: tap your photo or initial (top right) > Settings.
+
+USER CONTENT AND SAFETY (1.2)
+Groups are private and invite-only, and a one-off event opens only with its host's link: no public feed, search or contact with strangers.
+- Terms: Welcome links the Terms and Privacy Policy, which allow no objectionable content or abuse.
+- Report a message: in any chat, long-press a friend's message > Report. It is hidden for you at once and sent to us with its text.
+- Report or block a person: Crew > tap a person > More (...). Blocking hides their chat messages.
+- Remove a member: the group's owner, in Crew > gear icon > Remove.
+- We read every report within 24 hours and can delete the message, remove the member or delete the account.
+- Contact: Settings > Help and contact, or help@roundsapp.net.
+To try these: Friendsgiving's chat has sample messages.
+
+DELETE ACCOUNT (5.1.1(v))
+Tap your photo > Settings > Delete account. It happens in the app at once, with no email or web step. An account made with Sign in with Apple also has its Apple token revoked.
+The demo account owns its group, and an owner of a group with other members is asked to transfer it first (Crew > gear icon > Transfer ownership). To see deletion in one step, make a new account, start a new group, then delete the account.
+Web request page: roundsapp.net/delete-account.
+
+MONEY
+Rounds never moves, holds or charges money. It records shared costs and who owes whom. Settle up shows the other person's own Venmo, Cash App or Zelle details, which open or copy outside Rounds. "Mark as paid" only updates the record.
+
+PERMISSIONS (all optional)
+- Notifications: asked on its own screen, where Not now skips it.
+- Camera and Photos: only when adding a profile or group photo.
+- Calendar, add only: only when adding an event to the phone's calendar.
+- Contacts: never read. The purpose string is for Apple's calendar sheet, which suggests places from contacts.
+No location, no tracking, no analytics or ad SDKs.
+```
 
 ## 4. Submit and wait
 
