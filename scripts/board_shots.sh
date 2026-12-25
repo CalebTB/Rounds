@@ -9,9 +9,9 @@
 # the boards' own frame: iPhone 17e, 16e, 14, 13. BOARD_SHOTS_DEVICE names
 # another, such as an iPhone SE for V2TourLarge's small phone.
 # BOARD_SHOTS_ONLY takes only the boards it names, comma-separated, light
-# and dark by their own names. WEB_BASE is the website a release is built with, so the links
-# and Settings' Privacy policy and Terms rows show as they do on a phone;
-# the goldens are made without it.
+# and dark by their own names. WEB_BASE is the website a release is built
+# with, so the links and Settings' Privacy policy and Terms rows show as
+# they do on a phone; the goldens are made without it.
 set -euo pipefail
 
 wanted="${BOARD_SHOTS_DEVICE:-iPhone 17e,iPhone 16e,iPhone 14,iPhone 13}"

@@ -1,8 +1,8 @@
 // Sprint 17 · One-offs and guests: New event's Who's it for, inside a
 // one-off as a guest and as its host, a group event with guests, a guest
 // getting the app, and Make it a round. V2OneOffSettings has no shot: the
-// app has no Settings tab in a one-off (Caleb, Dec 12). V2RoundGroup has
-// none until New group has its own Scaffold: its words are underlined.
+// app has no Settings tab in a one-off (Caleb, Dec 12).
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/links/event_links.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
@@ -161,4 +161,14 @@ final sprint17Shots = [
     open: (tester) => _inside(tester, (board) => board.gameNight),
   ),
   BoardShot(board: 'V2RoundSheet', dark: 'DarkV2RoundSheet', open: _roundSheet),
+  BoardShot(
+    board: 'V2RoundGroup',
+    dark: 'DarkV2RoundGroup',
+    open: (tester) async {
+      await _roundSheet(tester);
+      await tapShown(tester, find.text(strings.roundSheetGroup(6)));
+      await tester.enterText(find.byType(EditableText), 'Game night crew');
+      await still(tester);
+    },
+  ),
 ];

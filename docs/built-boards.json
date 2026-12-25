@@ -1232,6 +1232,13 @@
       "canvas": null
     },
     {
+      "board": "V2RoundGroup",
+      "dark": "DarkV2RoundGroup",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
       "board": "V2CostOffer",
       "dark": "DarkV2CostOffer",
       "sprint": "money-1",
