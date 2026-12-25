@@ -334,6 +334,7 @@
   "clear_event_photos",
   "event_photo_files_due",
   "event_photo_files_cleared",
+  "photo_album",
   "search_group"
  ],
  "notification_kinds": [
