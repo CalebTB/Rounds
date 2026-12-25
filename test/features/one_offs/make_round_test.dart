@@ -198,6 +198,18 @@ void main() {
     expect(whereNow(tester), AppRoutes.home);
   });
 
+  testWidgets('New group\'s words are the app\'s own, with no underline', (
+    tester,
+  ) async {
+    final world = await gameNight(tester);
+    routerOfApp(tester).push(AppRoutes.makeRound(world.gameNight));
+    await tester.pumpAndSettle();
+    final style = DefaultTextStyle.of(
+      tester.element(find.text(strings.roundGroupOwner)),
+    ).style;
+    expect(style.decoration, isNot(TextDecoration.underline));
+  });
+
   testWidgets('New group holds on the smallest phone at the largest text', (
     tester,
   ) async {
