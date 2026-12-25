@@ -316,7 +316,8 @@
   "record_plus_notice",
   "set_test_plus",
   "plus_product_id",
-  "pass_is_on"
+  "pass_is_on",
+  "search_group"
  ],
  "notification_kinds": [
   "event_new",
