@@ -27,7 +27,11 @@
   // such as '/rest/v1/rpc/my_one_offs' or '/auth/v1/otp'.
   function request(method, path, options) {
     options = options || {};
-    var headers = { apikey: R.config.supabaseKey, Accept: 'application/json' };
+    var headers = { Accept: 'application/json' };
+    // Auth and the REST API need the key. An Edge Function doesn't, and its CORS answer names the
+    // headers it takes (HOST_HEADERS in supabase/functions/host): with one more, the browser
+    // never sends the request.
+    if (path.indexOf('/functions/') !== 0) { headers.apikey = R.config.supabaseKey; }
     if (options.body !== undefined) { headers['Content-Type'] = 'application/json'; }
     if (options.token) { headers.Authorization = 'Bearer ' + options.token; }
     Object.keys(options.headers || {}).forEach(function (key) { headers[key] = options.headers[key]; });
