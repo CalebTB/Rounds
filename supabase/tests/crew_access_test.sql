@@ -200,7 +200,7 @@ select results_eq(
             ('react_to_message'::name), ('record_plus_notice'::name), ('refuse_delete_while_owed'::name), ('refuse_deleted_account'::name), ('refuse_no_birthday'::name), ('register_device'::name), ('release_claims_on_leave'::name),
             ('release_guest_claims'::name), ('reminders_follow_event'::name), ('reminders_follow_person'::name), ('reminders_follow_rsvp'::name), ('remove_guest'::name),
             ('remove_member'::name), ('remove_slot'::name), ('remove_ss_exclusion'::name), ('rename_group'::name), ('replace_calendar_link'::name),
-            ('replace_event_link'::name), ('replace_group_invite'::name), ('report_group_message'::name), ('report_message'::name), ('reports_forget_messages'::name), ('seen_birthday_plans'::name),
+            ('replace_event_link'::name), ('replace_group_invite'::name), ('report_group_message'::name), ('report_message'::name), ('reports_forget_messages'::name), ('search_group'::name), ('seen_birthday_plans'::name),
             ('send_balance_nudge'::name), ('send_balance_nudge'::name), ('send_group_message'::name), ('send_message'::name), ('send_nudge'::name),
             ('set_auto_nudges'::name), ('set_calendar_birthdays'::name), ('set_chat_muted'::name), ('set_ends_at'::name), ('set_event_muted'::name), ('set_group_chat_muted'::name),
             ('set_group_muted'::name), ('set_group_nudges_off'::name), ('set_group_photo'::name), ('set_notification_prefs'::name), ('set_pay_links'::name),
