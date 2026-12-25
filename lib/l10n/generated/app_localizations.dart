@@ -12016,6 +12016,96 @@ abstract class AppLocalizations {
   /// **'Album'**
   String get photosAlbumTitle;
 
+  /// The line under the album's title once it has photos: the group's name, then photosAlbumCounts (V2Album: The Usuals · 85 photos from 4 events). Empty or loading, the line is the group's name alone (V2AlbumEmpty, V2AlbumLoading).
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {counts}'**
+  String photosAlbumSubtitle(String group, String counts);
+
+  /// How much the album holds: under its title after the group's name (V2Album), and under Album on its row in Group settings (V2AlbumManage: 85 photos from 4 events).
+  ///
+  /// In en, this message translates to:
+  /// **'{photos, plural, =1{1 photo} other{{photos} photos}} from {events, plural, =1{1 event} other{{events} events}}'**
+  String photosAlbumCounts(int photos, int events);
+
+  /// Under Album on its row in Group settings while the album is empty, in place of photosAlbumCounts. No board draws it: V2AlbumManage has photos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet'**
+  String get photosAlbumNone;
+
+  /// What a screen reader calls the row of years over the album, each of which scrolls the album to that year's events (V2Album, Motion 56).
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to a year'**
+  String get photosAlbumYearsLabel;
+
+  /// Under an event's name in the album: its day on this phone's calendar and how many photos it has (V2Album: Sat, Jan 16 · 12 photos). The year is the heading over it. In the phone's region's order.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {count, plural, =1{1 photo} other{{count} photos}}'**
+  String photosAlbumEventLine(DateTime day, int count);
+
+  /// Under an event's name in the album when its day is still being picked, so there is no day to say: how many photos it has alone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String photosAlbumPhotoCount(int count);
+
+  /// What a screen reader calls one of an event's photos in the album. A tap opens it full screen (V2Album).
+  ///
+  /// In en, this message translates to:
+  /// **'Photo from {event}'**
+  String photosAlbumPhoto(String event);
+
+  /// What a screen reader calls an event's last tile in the album, the one with +9 over it. A tap opens the event on its Photos page (V2Album).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more photo} other{{count} more photos}} from {event}'**
+  String photosAlbumMore(int count, String event);
+
+  /// Under Album on the album's card on the Crew tab: how many photos the album holds, and its newest event (V2AlbumCrew: 85 photos · newest from Snow cabin).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}} · newest from {event}'**
+  String photosAlbumCardLine(int count, String event);
+
+  /// What a screen reader calls the album's card on the Crew tab, which opens the album (V2AlbumCrew, aria-label: Album, 85 photos).
+  ///
+  /// In en, this message translates to:
+  /// **'Album, {count, plural, =1{1 photo} other{{count} photos}}'**
+  String photosAlbumCardLabel(int count);
+
+  /// The album with nothing in it yet: its heading (V2AlbumEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Every event, in one place'**
+  String get photosAlbumEmptyTitle;
+
+  /// The album with nothing in it yet: the line under the heading (V2AlbumEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Photos you all add to events land here. Past events count too, so start with one you remember.'**
+  String get photosAlbumEmptyMessage;
+
+  /// The album with nothing in it yet: the button, which opens the Events tab on Past (V2AlbumEmpty).
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a past event'**
+  String get photosAlbumEmptyAction;
+
+  /// The album when its first load failed: the heading, as the event's Photos page words its own (V2PhotosError). No board draws the album's.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the album'**
+  String get photosAlbumLoadFailedTitle;
+
+  /// The album when its first load failed: the line under the heading, as V2PhotosError words it.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again. Nothing has been lost.'**
+  String get photosAlbumLoadFailedMessage;
+
   /// The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked.
   ///
   /// In en, this message translates to:

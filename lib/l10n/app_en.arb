@@ -13432,6 +13432,135 @@
   "@photosAlbumTitle": {
     "description": "The group album's title, its card on Crew and its row in Group settings (V2Album, V2AlbumCrew, V2AlbumManage). Photos piece 1, Part D: its words go under this one, all starting photosAlbum."
   },
+  "photosAlbumSubtitle": "{group} · {counts}",
+  "@photosAlbumSubtitle": {
+    "description": "The line under the album's title once it has photos: the group's name, then photosAlbumCounts (V2Album: The Usuals · 85 photos from 4 events). Empty or loading, the line is the group's name alone (V2AlbumEmpty, V2AlbumLoading).",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "The Usuals"
+      },
+      "counts": {
+        "type": "String",
+        "example": "85 photos from 4 events"
+      }
+    }
+  },
+  "photosAlbumCounts": "{photos, plural, =1{1 photo} other{{photos} photos}} from {events, plural, =1{1 event} other{{events} events}}",
+  "@photosAlbumCounts": {
+    "description": "How much the album holds: under its title after the group's name (V2Album), and under Album on its row in Group settings (V2AlbumManage: 85 photos from 4 events).",
+    "placeholders": {
+      "photos": {
+        "type": "int",
+        "example": "85"
+      },
+      "events": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "photosAlbumNone": "No photos yet",
+  "@photosAlbumNone": {
+    "description": "Under Album on its row in Group settings while the album is empty, in place of photosAlbumCounts. No board draws it: V2AlbumManage has photos."
+  },
+  "photosAlbumYearsLabel": "Jump to a year",
+  "@photosAlbumYearsLabel": {
+    "description": "What a screen reader calls the row of years over the album, each of which scrolls the album to that year's events (V2Album, Motion 56)."
+  },
+  "photosAlbumEventLine": "{day} · {count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosAlbumEventLine": {
+    "description": "Under an event's name in the album: its day on this phone's calendar and how many photos it has (V2Album: Sat, Jan 16 · 12 photos). The year is the heading over it. In the phone's region's order.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "MMMEd",
+        "example": "Sat, Jan 16"
+      },
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "photosAlbumPhotoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosAlbumPhotoCount": {
+    "description": "Under an event's name in the album when its day is still being picked, so there is no day to say: how many photos it has alone.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "photosAlbumPhoto": "Photo from {event}",
+  "@photosAlbumPhoto": {
+    "description": "What a screen reader calls one of an event's photos in the album. A tap opens it full screen (V2Album).",
+    "placeholders": {
+      "event": {
+        "type": "String",
+        "example": "Snow cabin"
+      }
+    }
+  },
+  "photosAlbumMore": "{count, plural, =1{1 more photo} other{{count} more photos}} from {event}",
+  "@photosAlbumMore": {
+    "description": "What a screen reader calls an event's last tile in the album, the one with +9 over it. A tap opens the event on its Photos page (V2Album).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "9"
+      },
+      "event": {
+        "type": "String",
+        "example": "Snow cabin"
+      }
+    }
+  },
+  "photosAlbumCardLine": "{count, plural, =1{1 photo} other{{count} photos}} · newest from {event}",
+  "@photosAlbumCardLine": {
+    "description": "Under Album on the album's card on the Crew tab: how many photos the album holds, and its newest event (V2AlbumCrew: 85 photos · newest from Snow cabin).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "85"
+      },
+      "event": {
+        "type": "String",
+        "example": "Snow cabin"
+      }
+    }
+  },
+  "photosAlbumCardLabel": "Album, {count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosAlbumCardLabel": {
+    "description": "What a screen reader calls the album's card on the Crew tab, which opens the album (V2AlbumCrew, aria-label: Album, 85 photos).",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "85"
+      }
+    }
+  },
+  "photosAlbumEmptyTitle": "Every event, in one place",
+  "@photosAlbumEmptyTitle": {
+    "description": "The album with nothing in it yet: its heading (V2AlbumEmpty)."
+  },
+  "photosAlbumEmptyMessage": "Photos you all add to events land here. Past events count too, so start with one you remember.",
+  "@photosAlbumEmptyMessage": {
+    "description": "The album with nothing in it yet: the line under the heading (V2AlbumEmpty)."
+  },
+  "photosAlbumEmptyAction": "Pick a past event",
+  "@photosAlbumEmptyAction": {
+    "description": "The album with nothing in it yet: the button, which opens the Events tab on Past (V2AlbumEmpty)."
+  },
+  "photosAlbumLoadFailedTitle": "Couldn’t load the album",
+  "@photosAlbumLoadFailedTitle": {
+    "description": "The album when its first load failed: the heading, as the event's Photos page words its own (V2PhotosError). No board draws the album's."
+  },
+  "photosAlbumLoadFailedMessage": "Check your connection and try again. Nothing has been lost.",
+  "@photosAlbumLoadFailedMessage": {
+    "description": "The album when its first load failed: the line under the heading, as V2PhotosError words it."
+  },
   "photosLockedSeePlus": "See Rounds+",
   "@photosLockedSeePlus": {
     "description": "The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked."

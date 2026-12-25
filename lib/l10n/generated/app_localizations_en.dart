@@ -8459,5 +8459,113 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosAlbumTitle => 'Album';
 
   @override
+  String photosAlbumSubtitle(String group, String counts) {
+    return '$group · $counts';
+  }
+
+  @override
+  String photosAlbumCounts(int photos, int events) {
+    String _temp0 = intl.Intl.pluralLogic(
+      photos,
+      locale: localeName,
+      other: '$photos photos',
+      one: '1 photo',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other: '$events events',
+      one: '1 event',
+    );
+    return '$_temp0 from $_temp1';
+  }
+
+  @override
+  String get photosAlbumNone => 'No photos yet';
+
+  @override
+  String get photosAlbumYearsLabel => 'Jump to a year';
+
+  @override
+  String photosAlbumEventLine(DateTime day, int count) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$dayString · $_temp0';
+  }
+
+  @override
+  String photosAlbumPhotoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosAlbumPhoto(String event) {
+    return 'Photo from $event';
+  }
+
+  @override
+  String photosAlbumMore(int count, String event) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more photos',
+      one: '1 more photo',
+    );
+    return '$_temp0 from $event';
+  }
+
+  @override
+  String photosAlbumCardLine(int count, String event) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0 · newest from $event';
+  }
+
+  @override
+  String photosAlbumCardLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return 'Album, $_temp0';
+  }
+
+  @override
+  String get photosAlbumEmptyTitle => 'Every event, in one place';
+
+  @override
+  String get photosAlbumEmptyMessage =>
+      'Photos you all add to events land here. Past events count too, so start with one you remember.';
+
+  @override
+  String get photosAlbumEmptyAction => 'Pick a past event';
+
+  @override
+  String get photosAlbumLoadFailedTitle => 'Couldn’t load the album';
+
+  @override
+  String get photosAlbumLoadFailedMessage =>
+      'Check your connection and try again. Nothing has been lost.';
+
+  @override
   String get photosLockedSeePlus => 'See Rounds+';
 }
