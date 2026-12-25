@@ -1,6 +1,6 @@
 # Themes piece 1 · Part A · Fixed colors
 
-Built Dec 25, 2026 on `themes-1/fixed-colors`, cut from `dev` at `fdd4fd2`, one pull request into `dev`. From `docs/sprints/themes-plan.md`, piece `themes-1`, Part A. This branch's first commit brings that plan into the repo unchanged.
+Built Dec 25, 2026 on `themes-1/fixed-colors`, cut from `dev` at `fdd4fd2`, pull request 163 into `dev`. From `docs/sprints/themes-plan.md`, piece `themes-1`, Part A. This branch's first commit brings that plan into the repo unchanged.
 
 The close folds this note into `docs/sprints/themes-1.md`.
 
