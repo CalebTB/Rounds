@@ -83,7 +83,9 @@
   "birthday_chip_ins",
   "birthday_chip_in_shares",
   "group_passes",
-  "pass_tokens"
+  "pass_tokens",
+  "event_photos",
+  "event_photo_trash"
  ],
  "server_functions": [
   "is_group_member",
@@ -316,7 +318,22 @@
   "record_plus_notice",
   "set_test_plus",
   "plus_product_id",
-  "pass_is_on"
+  "pass_is_on",
+  "my_photo_event_ids",
+  "event_photo_path",
+  "event_photo_id",
+  "event_photo_may_upload",
+  "start_event_photo",
+  "finish_event_photo",
+  "remove_event_photo",
+  "set_event_cover",
+  "report_event_photo",
+  "event_photos_follow_profile",
+  "event_photos_to_trash",
+  "kick_clear_photos",
+  "clear_event_photos",
+  "event_photo_files_due",
+  "event_photo_files_cleared"
  ],
  "notification_kinds": [
   "event_new",

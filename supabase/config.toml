@@ -460,6 +460,12 @@ verify_jwt = false
 [functions.apple-notices]
 verify_jwt = false
 
+# clear-photos deletes the files of event photos that are gone (photos-1). The database wakes it
+# (kick_clear_photos, through pg_net), so it takes no JWT: like send-push, it refuses any call
+# without their shared secret (see supabase/functions/clear-photos/README.md).
+[functions.clear-photos]
+verify_jwt = false
+
 [analytics]
 # Off: the logs explorer isn't needed to build Rounds. Turn on to debug with logs.
 enabled = false

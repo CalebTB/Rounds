@@ -74,13 +74,15 @@ select results_eq(
             ('Owners delete their group''s photo', 'DELETE', '{authenticated}'),
             ('Owners replace their group''s photo', 'UPDATE', '{authenticated}') $$,
   'storage.objects has exactly the four group-photo policies, for signed-in callers only');
--- Sprint 11 adds profile-photos' four; profile_photos_test.sql lists all eight.
+-- Sprint 11 adds profile-photos' four and photos-1 event-photos' two;
+-- profile_photos_test.sql lists all ten.
 select is(
   (select count(*)::int from pg_policies
     where schemaname = 'storage' and tablename = 'objects'
-      and (coalesce(qual, '') || coalesce(with_check, '') ~ 'bucket_id = ''group-photos''::text')
-        = (coalesce(qual, '') || coalesce(with_check, '') ~ 'bucket_id = ''profile-photos''::text')),
-  0, 'each storage policy is for one bucket alone: group-photos or profile-photos');
+      and (coalesce(qual, '') || coalesce(with_check, '') ~ 'bucket_id = ''group-photos''::text')::int
+        + (coalesce(qual, '') || coalesce(with_check, '') ~ 'bucket_id = ''profile-photos''::text')::int
+        + (coalesce(qual, '') || coalesce(with_check, '') ~ 'bucket_id = ''event-photos''::text')::int <> 1),
+  0, 'each storage policy is for one bucket alone: group-photos, profile-photos or event-photos');
 
 -- group_photo_group_id ---------------------------------------------------------------
 
