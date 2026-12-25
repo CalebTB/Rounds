@@ -7,7 +7,9 @@
 # Usage: scripts/board_shots.sh
 # It uses the first of these simulators the Mac has, each 390x844 points,
 # the boards' own frame: iPhone 17e, 16e, 14, 13. BOARD_SHOTS_DEVICE names
-# another.
+# another. WEB_BASE is the website a release is built with, so the links
+# and Settings' Privacy policy and Terms rows show as they do on a phone;
+# the goldens are made without it.
 set -euo pipefail
 
 wanted="${BOARD_SHOTS_DEVICE:-iPhone 17e,iPhone 16e,iPhone 14,iPhone 13}"
@@ -32,6 +34,7 @@ rm -rf build/board_shots
 flutter drive \
   --driver=test_driver/board_shots.dart \
   --target=integration_test/board_shots_test.dart \
+  --dart-define=WEB_BASE="${WEB_BASE:-https://roundsapp.net}" \
   -d "$udid"
 
 count=$(find build/board_shots -name '*.png' | wc -l | tr -d ' ')

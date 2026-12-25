@@ -1141,6 +1141,97 @@
       "canvas": "Rounds · Home and groups"
     },
     {
+      "board": "V2CreateWho",
+      "dark": "DarkV2CreateWho",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CreateWhoSheet",
+      "dark": "DarkV2CreateWhoSheet",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2CreateOneOff",
+      "dark": "DarkV2CreateOneOff",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2OneOffInside",
+      "dark": "DarkV2OneOffInside",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2OneOffGuests",
+      "dark": "DarkV2OneOffGuests",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2OneOffMoney",
+      "dark": "DarkV2OneOffMoney",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2OneOffHostGuests",
+      "dark": "DarkV2OneOffHostGuests",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2GuestRemove",
+      "dark": "DarkV2GuestRemove",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2GuestApp",
+      "dark": "DarkV2GuestApp",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2EventGuests",
+      "dark": "DarkV2EventGuests",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2GuestList",
+      "dark": "DarkV2GuestList",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2OneOffOver",
+      "dark": "DarkV2OneOffOver",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
+      "board": "V2RoundSheet",
+      "dark": "DarkV2RoundSheet",
+      "sprint": "17",
+      "shipped": null,
+      "canvas": null
+    },
+    {
       "board": "V2CostOffer",
       "dark": "DarkV2CostOffer",
       "sprint": "money-1",
