@@ -7864,6 +7864,48 @@ abstract class AppLocalizations {
   /// **'Automatic matches your phone.'**
   String get settingsAppearanceNote;
 
+  /// Development builds only. Settings, under Appearance: the row that shows the selected group in the next theme (themes-1).
+  ///
+  /// In en, this message translates to:
+  /// **'Try a theme'**
+  String get settingsTryTheme;
+
+  /// Development builds only. Settings, Try a theme: the line under the row's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Development builds only. Tap to see this group in the next theme, on this phone.'**
+  String get settingsTryThemeDetail;
+
+  /// Development builds only, until the theme picker has its boards: the app's own look, as Try a theme names it.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get groupThemeOriginal;
+
+  /// A theme a group can wear (themes-1): deep blue on a sky blue page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get groupThemeOcean;
+
+  /// A theme a group can wear (themes-1): dark green on a sage page.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get groupThemeForest;
+
+  /// A theme a group can wear (themes-1): burnt orange on a peach page.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get groupThemeSunset;
+
+  /// A theme a group can wear (themes-1): black, white and gray.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get groupThemeMono;
+
   /// Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed).
   ///
   /// In en, this message translates to:

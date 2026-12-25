@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/generate_theme.dart' as generate_theme;
+import '../../tool/theme_generator.dart' show themesPath;
 
 /// The generated colours file, from the repo root or a copy of it.
 const coloursFile = 'lib/core/theme/generated/app_colors.dart';
@@ -41,6 +42,10 @@ void main() {
     File('${copy.path}/design/tokens.json')
       ..createSync(recursive: true)
       ..writeAsStringSync(jsonEncode(tokens));
+    // The themes a group can wear are read beside it (themes-1).
+    File('${copy.path}/$themesPath')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(File(themesPath).readAsStringSync());
 
     // The command as Caleb runs it, `dart run tool/generate_theme.dart`,
     // from the copy's root, so it reads and writes only the copy.

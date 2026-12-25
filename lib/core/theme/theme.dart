@@ -30,7 +30,8 @@ export 'system_bars.dart';
 export 'timing.dart';
 export 'tour_amounts.dart';
 export 'whats_new_amounts.dart';
-// Generated from design/tokens.json.
+// Generated from design/tokens.json, and the themes a group can wear from
+// design/system/themes/themes.json.
 export 'generated/app_angles.dart';
 export 'generated/app_colors.dart';
 export 'generated/app_motion.dart';
@@ -39,6 +40,9 @@ export 'generated/app_shadows.dart';
 export 'generated/app_sizes.dart';
 export 'generated/app_spacing.dart';
 export 'generated/app_text_styles.dart';
+export 'generated/group_theme.dart';
+export 'generated/group_theme_colors.dart';
+export 'generated/group_theme_shadows.dart';
 
 /// `context.colors.plum`, `context.shadows.shadowFloat`,
 /// `context.systemLook.bars`.

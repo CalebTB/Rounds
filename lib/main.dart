@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'core/appearance/group_theme_providers.dart';
 import 'core/appearance/prefs_theme_choice_store.dart';
 import 'core/appearance/theme_choice_providers.dart';
 import 'core/auth/keychain_secure_values.dart';
@@ -103,6 +104,8 @@ Future<void> main() async {
         // A real start plays Motion 25 when someone is signed in.
         startUpMotionProvider.overrideWithValue(true),
         themeChoiceAtStartProvider.overrideWithValue(themeChoice),
+        // Settings' "Try a theme" (themes-1): never in a release build.
+        tryGroupThemeOfferedProvider.overrideWithValue(!kReleaseMode),
         // The connection, then the version, before sign-in (Sprint 15).
         onlineAtStartProvider.overrideWithValue(onlineAtStart),
         launchCheckOnProvider.overrideWithValue(true),

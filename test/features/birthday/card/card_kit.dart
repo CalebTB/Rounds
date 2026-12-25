@@ -31,12 +31,14 @@ class UnderCard extends StatelessWidget {
 }
 
 /// [birthdays] behind the app on [phone] at [textScale], Priya signed in
-/// with [profile] (null: her profile can't be read), on [UnderCard].
+/// with [profile] (null: her profile can't be read), on [UnderCard], in
+/// the look of [theme] (the app's own unless a group's is given).
 Future<void> pumpUnderCard(
   WidgetTester tester, {
   required FakeBirthdayRepository birthdays,
   YouProfile? profile = priyaProfile,
   Brightness brightness = Brightness.light,
+  GroupTheme theme = GroupTheme.original,
   Phone phone = everydayPhone,
   double textScale = 1,
   bool reduceMotion = false,
@@ -65,7 +67,7 @@ Future<void> pumpUnderCard(
         }),
       ],
       child: MaterialApp(
-        theme: brightness == Brightness.light ? AppTheme.light : AppTheme.dark,
+        theme: AppTheme.of(theme, brightness),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         localeListResolutionCallback: (phone, _) => appLocaleFor(phone),

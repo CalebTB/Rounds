@@ -8967,6 +8967,34 @@
   "@settingsAppearanceNote": {
     "description": "Settings, Appearance: the footnote under the switch."
   },
+  "settingsTryTheme": "Try a theme",
+  "@settingsTryTheme": {
+    "description": "Development builds only. Settings, under Appearance: the row that shows the selected group in the next theme (themes-1)."
+  },
+  "settingsTryThemeDetail": "Development builds only. Tap to see this group in the next theme, on this phone.",
+  "@settingsTryThemeDetail": {
+    "description": "Development builds only. Settings, Try a theme: the line under the row's title."
+  },
+  "groupThemeOriginal": "Original",
+  "@groupThemeOriginal": {
+    "description": "Development builds only, until the theme picker has its boards: the app's own look, as Try a theme names it."
+  },
+  "groupThemeOcean": "Ocean",
+  "@groupThemeOcean": {
+    "description": "A theme a group can wear (themes-1): deep blue on a sky blue page."
+  },
+  "groupThemeForest": "Forest",
+  "@groupThemeForest": {
+    "description": "A theme a group can wear (themes-1): dark green on a sage page."
+  },
+  "groupThemeSunset": "Sunset",
+  "@groupThemeSunset": {
+    "description": "A theme a group can wear (themes-1): burnt orange on a peach page."
+  },
+  "groupThemeMono": "Mono",
+  "@groupThemeMono": {
+    "description": "A theme a group can wear (themes-1): black, white and gray."
+  },
   "settingsCalendarFeed": "Calendar feed",
   "@settingsCalendarFeed": {
     "description": "Settings (MvpSettings): the row that opens Calendar feed (MvpCalFeed)."

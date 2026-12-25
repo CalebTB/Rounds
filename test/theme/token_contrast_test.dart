@@ -5,9 +5,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 
+import 'worn_theme.dart';
+
 /// Sprint 14's contrast check (Done when 3): every text and icon colour
 /// against its ground, from the tokens, in both themes. Text needs 4.5 to
 /// 1; icons and large titles 3 to 1 (WCAG 2.1, 1.4.3 and 1.4.11).
+///
+/// Since themes-1 (Done when 3) it runs for each theme a group can wear
+/// too, Ocean, Forest, Sunset and Mono, light and dark: the same pairs,
+/// and the ones a theme adds ([_themedPairs]). CI runs it with every
+/// other test.
 ///
 /// The pairs are the ones the boards draw: every piece of text and every
 /// icon on the 118 dark boards, against the ground behind it (Dec 5).
@@ -69,7 +76,32 @@ const List<_Pair> _pairs = [
   ('textSubtle', 'surface', _Kind.text),
 ];
 
+/// What a theme must hold on top (themes-1): the pairs the design
+/// system's own check of the four themes held when Caleb approved them
+/// (Dec 24, 2026) that the list above doesn't have.
+const List<_Pair> _themedPairs = [
+  // `plum` as a button or a picked control on the card and on the page.
+  ('plum', 'surface', _Kind.icon),
+  ('plum', 'bg', _Kind.icon),
+  ('coralInk', 'surface', _Kind.text),
+  ('textMuted', 'raised', _Kind.text),
+  // The name on the opened birthday card, in `display`.
+  ('accentOnPrimary', 'plum', _Kind.large),
+];
+
+/// The app's own dark look draws the name on the birthday card in coral on
+/// its violet plum at 1.96 to 1, as it shipped in 1.6.0 (its goldens).
+/// That is why a theme has `accent-on-primary`; the app's own dark value
+/// is Caleb's to change, so the pair is held everywhere else.
+const _shippedUnder = {('dark', 'accentOnPrimary', 'plum')};
+
+/// The accent as a button always carries a word, so it only has to stand
+/// out from the card as coral does in the app's own light look (the design
+/// system's `themes.md`, Readability).
+const _accentOnSurface = 2.8;
+
 Color _token(AppColors c, String name) => switch (name) {
+  'accentOnPrimary' => c.accentOnPrimary,
   'plum' => c.plum,
   'coral' => c.coral,
   'sunny' => c.sunny,
@@ -146,11 +178,19 @@ String _camel(String token) {
 }
 
 void main() {
-  const themes = {'light': AppColors.light, 'dark': AppColors.dark};
+  final themes = {
+    'light': AppColors.light,
+    'dark': AppColors.dark,
+    for (final theme in groupThemes) ...{
+      '${theme.name} light': GroupThemeColors.of(theme, Brightness.light),
+      '${theme.name} dark': GroupThemeColors.of(theme, Brightness.dark),
+    },
+  };
 
   for (final MapEntry(key: theme, value: colours) in themes.entries) {
     group('in $theme', () {
-      for (final (ink, ground, kind) in _pairs) {
+      for (final (ink, ground, kind) in [..._pairs, ..._themedPairs]) {
+        if (_shippedUnder.contains((theme, ink, ground))) continue;
         test('$ink on $ground reads (${kind.name})', () {
           final fg = _token(colours, ink);
           final bg = _token(colours, ground);
@@ -166,8 +206,30 @@ void main() {
           );
         });
       }
+
+      test('the accent stands out from the card', () {
+        final ratio = _ratio(colours.coral, colours.surface);
+        expect(
+          ratio,
+          greaterThanOrEqualTo(_accentOnSurface),
+          reason:
+              'coral on surface is ${ratio.toStringAsFixed(2)} to 1 in '
+              '$theme, under $_accentOnSurface to 1',
+        );
+      });
     });
   }
+
+  test('the one pair left out is still under, so the list stays honest', () {
+    for (final (theme, ink, ground) in _shippedUnder) {
+      final colours = themes[theme]!;
+      expect(
+        _ratio(_token(colours, ink), _token(colours, ground)),
+        lessThan(3),
+        reason: '$ink on $ground reads in $theme now: hold it with the rest',
+      );
+    }
+  });
 
   test('every colour a board sets on its own ground is in the list', () {
     // An element that names both its colour and its background (a button,

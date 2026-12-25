@@ -6,10 +6,17 @@ import '../../../core/theme/theme.dart';
 /// room's width and height, in its shape and colour, turned by its share
 /// of `confetti-turn` (V2BdayCardOpen, V2BdayEnvelope). Shapes with no
 /// words, so a screen reader never hears them (Builds 23).
+///
+/// With [onPlum], over the opened card's plum, the coral pieces are
+/// `accent-on-primary`: coral in the app's own look, and in a group's
+/// theme the accent that reads on its plum (themes-1).
 class CardConfetti extends StatelessWidget {
-  const CardConfetti({super.key, required this.pieces});
+  const CardConfetti({super.key, required this.pieces, this.onPlum = false});
 
   final List<ConfettiPiece> pieces;
+
+  /// Whether the room is `plum`.
+  final bool onPlum;
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +43,8 @@ class CardConfetti extends StatelessWidget {
     );
   }
 
-  static Color _color(AppColors c, ConfettiTint tint) => switch (tint) {
-    ConfettiTint.coral => c.coral,
+  Color _color(AppColors c, ConfettiTint tint) => switch (tint) {
+    ConfettiTint.coral => onPlum ? c.accentOnPrimary : c.coral,
     ConfettiTint.sunny => c.sunny,
     ConfettiTint.mint => c.mint,
     ConfettiTint.lavender => c.lavender,

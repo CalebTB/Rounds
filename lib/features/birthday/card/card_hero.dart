@@ -46,7 +46,10 @@ class CardHero extends StatelessWidget {
             opacity: confetti,
             child: Transform.translate(
               offset: Offset(0, -(1 - confetti) * BirthdayAmounts.confettiFall),
-              child: const CardConfetti(pieces: BirthdayAmounts.cardConfetti),
+              child: const CardConfetti(
+                pieces: BirthdayAmounts.cardConfetti,
+                onPlum: true,
+              ),
             ),
           ),
         ),
@@ -110,8 +113,8 @@ class CardHero extends StatelessWidget {
   }
 }
 
-/// "Happy birthday," then [name] on its own line in coral, in `display`,
-/// `on-plum`.
+/// "Happy birthday," then [name] on its own line in `accent-on-primary`
+/// (coral in the app's own look; themes-1), in `display`, `on-plum`.
 class _Greeting extends StatelessWidget {
   const _Greeting({required this.name});
 
@@ -135,7 +138,7 @@ class _Greeting extends StatelessWidget {
           if (before.isNotEmpty) TextSpan(text: '$before\n'),
           TextSpan(
             text: name,
-            style: style.copyWith(color: c.coral),
+            style: style.copyWith(color: c.accentOnPrimary),
           ),
           if (after.isNotEmpty) TextSpan(text: after),
         ],

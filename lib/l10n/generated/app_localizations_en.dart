@@ -5588,6 +5588,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearanceNote => 'Automatic matches your phone.';
 
   @override
+  String get settingsTryTheme => 'Try a theme';
+
+  @override
+  String get settingsTryThemeDetail =>
+      'Development builds only. Tap to see this group in the next theme, on this phone.';
+
+  @override
+  String get groupThemeOriginal => 'Original';
+
+  @override
+  String get groupThemeOcean => 'Ocean';
+
+  @override
+  String get groupThemeForest => 'Forest';
+
+  @override
+  String get groupThemeSunset => 'Sunset';
+
+  @override
+  String get groupThemeMono => 'Mono';
+
+  @override
   String get settingsCalendarFeed => 'Calendar feed';
 
   @override

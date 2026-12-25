@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/appearance/group_theme_fade.dart';
 import 'core/appearance/theme_choice_providers.dart';
 import 'core/config/app_config.dart';
 import 'core/launch/launch_cover.dart';
@@ -23,6 +24,11 @@ import 'l10n/generated/app_localizations.dart';
 /// Appearance says: the phone's setting (Automatic, the default), or always
 /// light, or always dark (`themeChoiceProvider`). A change shows at once:
 /// no cross-fade between the themes, so nothing is left half-way.
+///
+/// Over that, the look of the selected group (themes-1): every screen
+/// under `GroupThemeFade` wears the group's theme, light or dark, and
+/// crossfades when the theme changes or another group is switched to. The
+/// launch and the load-in keep the app's own light look (`KeepLight`).
 class App extends ConsumerWidget {
   const App({super.key});
 
@@ -33,11 +39,8 @@ class App extends ConsumerWidget {
     return MaterialApp.router(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
-      // Motion 10's push for every screen the router opens.
-      theme: AppTheme.light.copyWith(pageTransitionsTheme: appPageTransitions),
-      darkTheme: AppTheme.dark.copyWith(
-        pageTransitionsTheme: appPageTransitions,
-      ),
+      theme: _withPush(AppTheme.light),
+      darkTheme: _withPush(AppTheme.dark),
       themeMode: themeChoice.mode,
       themeAnimationDuration: Duration.zero,
       // English words, with dates in the order of the phone's region
@@ -53,13 +56,24 @@ class App extends ConsumerWidget {
       // light icons outlived it.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: context.systemLook.bars,
-        child: LoadInCover(
-          child: LaunchCover(
-            router: router,
-            child: AppPushes(child: child!),
+        child: GroupThemeFade(
+          theme: _theme,
+          child: LoadInCover(
+            child: LaunchCover(
+              router: router,
+              child: AppPushes(child: child!),
+            ),
           ),
         ),
       ),
     );
   }
 }
+
+/// [look]'s theme in [brightness], as the app shows it.
+ThemeData _theme(GroupTheme look, Brightness brightness) =>
+    _withPush(AppTheme.of(look, brightness));
+
+/// [theme] with Motion 10's push between pages.
+ThemeData _withPush(ThemeData theme) =>
+    theme.copyWith(pageTransitionsTheme: appPageTransitions);
