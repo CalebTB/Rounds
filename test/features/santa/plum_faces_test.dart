@@ -51,7 +51,7 @@ void main() {
       'on-plum ring', (tester) async {
     await _pumpRevealed(tester, _morgan);
     final circle = _circleOf(tester, find.byType(RevealedMatch));
-    expect(circle.color, colors.plum);
+    expect(circle.color, colors.memberPlum);
     final ring = (circle.border! as Border).top;
     expect(ring.color, colors.onPlum);
     expect(ring.width, Hairlines.ring);

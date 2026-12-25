@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
 
+import '../../theme/worn_theme.dart';
 import 'harness.dart';
 
 void main() {
@@ -52,8 +53,33 @@ void main() {
     expect(AvatarColor.plum.ink(c), c.onPlum);
     expect(AvatarColor.sunny.ink(c), c.onSunny);
     expect(AvatarColor.mint.ink(c), c.onMint);
-    expect(AvatarColor.coral.ink(c), c.onCoral);
-    expect(AvatarColor.lavender.ink(c), c.text);
+    expect(AvatarColor.coral.ink(c), c.onMemberCoral);
+    expect(AvatarColor.lavender.ink(c), c.onMemberLavender);
+  });
+
+  test('plum, coral and lavender faces take the member colours, not the '
+      'brand\'s (themes-1, Part A)', () {
+    const c = AppColors.light;
+    expect(AvatarColor.plum.ground(c), c.memberPlum);
+    expect(AvatarColor.coral.ground(c), c.memberCoral);
+    expect(AvatarColor.lavender.ground(c), c.memberLavender);
+  });
+
+  testWidgets('a plum face stays the original plum when the group wears a '
+      'theme', (tester) async {
+    await pumpComponent(
+      tester,
+      wearing(
+        colors,
+        child: const Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: AppAvatar(name: 'Jordan', color: AvatarColor.plum),
+        ),
+      ),
+    );
+    expect(paintedIn(colors.memberPlum), findsOneWidget);
+    expect(paintedIn(wornTheme(colors).plum), findsNothing);
+    expect(inkOf(tester, 'J'), colors.onPlum);
   });
 
   testWidgets('an avatar is the first initial on its colour', (tester) async {
