@@ -17,8 +17,8 @@ Character limits are App Store Connect's. Each line below is under its limit.
 | Secondary category | | Lifestyle |
 | Price | | Free, no in-app purchases, no ads |
 | Copyright | | 2026 Caleb Byers |
-| Privacy policy URL | | https://roundsapp.net/terms |
-| Support URL | | https://roundsapp.net/terms. Its Questions section has the help address once `HELP_EMAIL` is filled in |
+| Privacy policy URL | | https://roundsapp.net/privacy (the terms page until 1.6.0) |
+| Support URL | | https://roundsapp.net/help (the home page until 1.6.0) |
 
 The app's own name stays `AppConfig.appName` ("Rounds"). The store name can be longer without changing the app.
 
@@ -42,15 +42,15 @@ The description says plainly that anyone can start a group. App Review can push 
 
 ### For 1.6.0
 
-Drafted at 1.6.0's release prep (Dec 23), for Caleb to change before pasting. The other fields stay as they are.
+Drafted at 1.6.0's release prep and brought up to date on Dec 24. The name and subtitle stay as they are. "What's New in This Version" is the release notes' "What's new" (`docs/releases/v1.6.0.md`), word for word.
 
 Promotional text (170):
 
 > Plans for your friend group in one place: events and RSVPs, a crew chat, secret birthday cards, a bring list, Secret Santa, and who owes whom.
 
-Keywords (100):
+Keywords (100). "Friends", "plans" and "RSVP" are left out, because the name and subtitle already have them:
 
-> friends,group,plans,rsvp,events,birthday,card,wishlist,split,costs,secret santa,potluck,chat,poll
+> group,events,birthday,card,wishlist,gift,split,costs,secret santa,potluck,chat,poll,party,invite
 
 Description, the list only (the lines around it stay):
 

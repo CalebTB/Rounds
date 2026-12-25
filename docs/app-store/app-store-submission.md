@@ -28,6 +28,8 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
 
 ## 2. Build and upload
 
+**The SDK.** Apple takes builds made with Xcode 26 and the iOS 26 SDK or later. From [April 2027](https://developer.apple.com/news/?id=k1mtkt1k) it needs the iOS 27 SDK, so an upload from Xcode 26 gets warning 90725. 1.6.0 is built with Xcode 26.3, and the release after it moves to Xcode 27, which needs macOS 26.6 or later (Caleb, Dec 24).
+
 1. Build the release archive against live, with every build-time setting. `.env.live.json` must hold:
    - `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `WEB_BASE`;
    - `TURNSTILE_SITE_KEY`, `REVIEWER_EMAIL`, `APP_STORE_ID`;
@@ -54,6 +56,8 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
 1. **App Information:** subtitle, categories, content rights (no third-party content), and the age rating questionnaire. Answer it honestly for a social app with chat between friends: user-generated content and messaging are yes, and the rest are no.
 
    **Done Dec 6.** Subtitle "Plans, RSVPs, who owes whom", Social Networking then Lifestyle, no third-party content. Apple calculated **4+**, and Caleb kept it with no override.
+
+   An update also needs three newer questions answered: [social media capabilities](https://developer.apple.com/news/?id=tlur8uvi), and [Shared Location, and Dating and Relationships](https://developer.apple.com/news/?id=yxkh08us). Rounds has no feed, never reads the phone's location and isn't for dating, so the suggested answer to each is no.
 2. **Pricing and Availability:** free, in the countries Caleb wants.
 
    **Done Dec 6.** Free, in the **United States and Canada** only (Caleb). The pay links are US services and the app is English only, and the EU would need a public trader-status declaration first. Countries can be added later without a new review. Apple silicon Mac and Vision Pro availability are **off**, since the app is iPhone only and untested on either.
@@ -86,13 +90,14 @@ The steps from here to App Review, in order. Drafted in Sprint 15. A step marked
 > - Sign-in uses an emailed link or code, Sign in with Apple, or the password on the demo account.
 > - Rounds never moves money. It only records who owes whom; people pay each other in other apps.
 
-**Add for 1.6.0** (drafted at its release prep, Dec 23):
+**Add for 1.6.0** (Dec 24). The last line holds for ten days after `scripts/review/reviewer_demo.sql` is run:
 
 > New in 1.6: a crew chat for the whole group, secret birthday cards with a wishlist and a gift chip-in, and one-off events with a web page for guests.
 >
 > - The crew chat can be moderated the same way as event chats: hold a message to report it, and block a person from their profile.
-> - A gift chip-in only records who said they paid. Friends pay the organiser in their own payment app. Rounds never handles money, and nothing digital is sold.
+> - A gift chip-in only records who said they paid. Friends pay the organizer in their own payment app. Rounds never handles money, and nothing digital is sold.
 > - A guest can answer an invite at roundsapp.net without an account.
+> - In the demo group, Alex's birthday is coming up, so Home shows a card to sign.
 
 ## 4. Submit and wait
 
