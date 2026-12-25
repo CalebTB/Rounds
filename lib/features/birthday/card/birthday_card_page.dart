@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/theme.dart';
@@ -22,6 +23,9 @@ typedef CardSteps = ({
 /// While the top takes at most `BirthdayAmounts.cardHeroMostShare` of the
 /// screen it stays put; at the largest text sizes, where it would take
 /// more, the top and the notes scroll together, so nothing is cut off.
+///
+/// The phone's status bar draws light over the plum (`SystemBars.onPlum`),
+/// and as the theme has it over the notes, when they scroll up behind it.
 class BirthdayCardPage extends StatefulWidget {
   const BirthdayCardPage({
     super.key,
@@ -91,14 +95,18 @@ class _BirthdayCardPageState extends State<BirthdayCardPage> {
       confetti: steps?.confetti ?? 1,
       greeting: steps?.greeting ?? 1,
     );
-    CardSheet sheet({required bool scrolls}) => CardSheet(
-      card: widget.card,
-      onThanks: widget.onThanks,
-      scrolls: scrolls,
-      sheet: steps?.sheet ?? 1,
-      note: steps?.note ?? (_) => 1,
-    );
-    return ColoredBox(
+    Widget sheet({required bool scrolls}) =>
+        AnnotatedRegion<SystemUiOverlayStyle>(
+          value: context.systemLook.bars,
+          child: CardSheet(
+            card: widget.card,
+            onThanks: widget.onThanks,
+            scrolls: scrolls,
+            sheet: steps?.sheet ?? 1,
+            note: steps?.note ?? (_) => 1,
+          ),
+        );
+    final page = ColoredBox(
       color: context.colors.plum,
       child: LayoutBuilder(
         builder: (context, room) {
@@ -132,6 +140,10 @@ class _BirthdayCardPageState extends State<BirthdayCardPage> {
           );
         },
       ),
+    );
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemBars.onPlum,
+      child: page,
     );
   }
 }
