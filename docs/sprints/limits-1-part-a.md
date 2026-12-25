@@ -32,6 +32,7 @@ Every file this part touched:
 | `supabase/tests/plus_limits_test.sql` | New, 209 checks |
 | `supabase/tests/crew_access_test.sql` | Its list of every security definer function gains three |
 | `docs/names.json` | The ten new functions |
+| `docs/spec/v1-feature-spec.md` | The `app_config`, `message_reactions` and `group_messages` rows, and the "Updated Dec 25" line (Caleb's yes, Dec 25, 4:30 PM Central) |
 | `docs/sprints/limits-1-part-a.md` | This note |
 
 ## What was left out, and why
@@ -39,7 +40,7 @@ Every file this part touched:
 - **Everything on the phone:** the emoji picker (Part B); the wishlist, poll and Find a date screens, the "more with Rounds+" lines and the crew chat's line (Part C).
 - **The event chat's month:** it is `photos-2`'s.
 - **The push for an emoji reaction.** `send-push` has words for the six only, so an emoji reaction is saved and shown but pushes nothing yet. Its words belong in the strings file, which Part B owns.
-- **The spec.** `docs/spec/` waits on Caleb's yes (asked Dec 25). Until then its `app_config`, `message_reactions` and `group_messages` rows lack this part's keys, the emoji and the lock.
+- **The spec's `wishlist_items` row** still says up to 10 links. Caleb's yes covered the settings, reaction and crew chat rows only.
 
 ## Schema changes
 
