@@ -37,6 +37,10 @@
 -- Priya, and made Climbing gym, coming up, just for them. Jordan, also in
 -- The Usuals, is in no circle and doesn't see Climbing gym.
 --
+-- Rounds+ (plus-1): no group starts with a pass. The test switch is on
+-- (app_config's plus_test_switch), so set_test_plus can turn a test pass on,
+-- into its grace days, lapsed or off for any group a person is in.
+--
 -- The crew: five more people who exist only to fill groups: Priya, Marcus,
 -- Dana, Leo and Nina, ids 00000000-0000-4000-8000-000000000201 to ...205.
 -- Each is an auth user with a profile, but no password and no sign-in
@@ -57,6 +61,9 @@ do $$ begin
     raise exception 'cases.sql expects a fresh `supabase db reset --local`: people already exist';
   end if;
 end $$;
+
+-- The Rounds+ test switch: on for the local stack only (plus-1, Builds 8).
+update public.app_config set value = 'true' where key = 'plus_test_switch';
 
 create function pg_temp.person(n integer)
 returns uuid
