@@ -11638,16 +11638,16 @@ abstract class AppLocalizations {
   /// **'Start a chip-in'**
   String get chipInRowStart;
 
-  /// The Gift chip-in row's line (V2BdayPlan: Stand mixer · $140 of $220 · Jordan’s organising). Over the target it reads $240 of $220 (Decided 5). Birthday piece 3 (bday-3), Part B.
+  /// The Gift chip-in row's line (V2BdayPlan: Stand mixer · $140 of $220 · Jordan’s organizing). Over the target it reads $240 of $220 (Decided 5). Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
-  /// **'{gift} · {paid} of {target} · {name}’s organising'**
+  /// **'{gift} · {paid} of {target} · {name}’s organizing'**
   String chipInRowLine(String gift, String paid, String target, String name);
 
   /// The Gift chip-in row's line when you started the chip-in. Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
-  /// **'{gift} · {paid} of {target} · You’re organising'**
+  /// **'{gift} · {paid} of {target} · You’re organizing'**
   String chipInRowLineYours(String gift, String paid, String target);
 
   /// The Gift chip-in row's line when the chip-in couldn't be read; a tap reads it again. Birthday piece 3 (bday-3), Part B.
@@ -11668,7 +11668,7 @@ abstract class AppLocalizations {
   /// **'Start a chip-in'**
   String get chipInStartTitle;
 
-  /// The organiser's form for changing the gift, link and target: its title (Decided 6). Birthday piece 3 (bday-3), Part B.
+  /// The organizer's form for changing the gift, link and target: its title (Decided 6). Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
   /// **'Change the chip-in'**
@@ -11695,7 +11695,7 @@ abstract class AppLocalizations {
   /// Start a chip-in: the footnote under the fields (V2BdayChipInNew). {appName} is the app config's name; {name} is the birthday person. Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
-  /// **'You’re the organiser. Friends pay you with your pay links, and you buy the gift. {appName} never moves the money. {name} can’t see this.'**
+  /// **'You’re the organizer. Friends pay you with your pay links, and you buy the gift. {appName} never moves the money. {name} can’t see this.'**
   String chipInStartNote(String appName, String name);
 
   /// Start a chip-in: the button pinned at the bottom (V2BdayChipInNew). Birthday piece 3 (bday-3), Part B.
@@ -11764,31 +11764,31 @@ abstract class AppLocalizations {
   /// **'Chip-in cancelled'**
   String get chipInCancelled;
 
-  /// The chip-in's top bar: the organiser's pencil, for a screen reader (Decided 6). Birthday piece 3 (bday-3), Part B.
+  /// The chip-in's top bar: the organizer's pencil, for a screen reader (Decided 6). Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
   /// **'Change the chip-in'**
   String get chipInChange;
 
-  /// The chip-in: who started it, under the gift (V2BdayChipIn: Jordan’s organising). Birthday piece 3 (bday-3), Part B.
+  /// The chip-in: who started it, under the gift (V2BdayChipIn: Jordan’s organizing). Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
-  /// **'{name}’s organising'**
+  /// **'{name}’s organizing'**
   String chipInOrganising(String name);
 
   /// The chip-in: under the gift, when you started it. Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
-  /// **'You’re organising'**
+  /// **'You’re organizing'**
   String get chipInYouOrganise;
 
-  /// The chip-in: who is organising, then the gift's site (V2BdayChipIn: Jordan’s organising · example.com). A tap opens the link. Birthday piece 3 (bday-3), Part B.
+  /// The chip-in: who is organizing, then the gift's site (V2BdayChipIn: Jordan’s organizing · example.com). A tap opens the link. Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
   /// **'{who} · {site}'**
   String chipInOrganisingWithLink(String who, String site);
 
-  /// What a screen reader says for the organiser's line when the gift has a link. Birthday piece 3 (bday-3), Part B.
+  /// What a screen reader says for the organizer's line when the gift has a link. Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
   /// **'Open {site}'**
@@ -11842,7 +11842,7 @@ abstract class AppLocalizations {
   /// **'{name} can’t see this. {appName} never moves the money.'**
   String chipInPrivate(String name, String appName);
 
-  /// The chip-in, to the organiser with no pay links: a tap opens Edit profile, where they are (Decided 4). Birthday piece 3 (bday-3), Part B.
+  /// The chip-in, to the organizer with no pay links: a tap opens Edit profile, where they are (Decided 4). Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
   /// **'Add your pay links so friends can pay you.'**
@@ -11872,10 +11872,10 @@ abstract class AppLocalizations {
   /// **'Pay {name}, then mark it paid.'**
   String chipInPaySubtitle(String name);
 
-  /// Chip in: the sheet's line for the organiser, who has no pay links to use (Builds 5). Birthday piece 3 (bday-3), Part B.
+  /// Chip in: the sheet's line for the organizer, who has no pay links to use (Builds 5). Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
-  /// **'You’re the organiser, so there’s nobody to pay. Mark your part paid.'**
+  /// **'You’re the organizer, so there’s nobody to pay. Mark your part paid.'**
   String get chipInPaySubtitleOrganiser;
 
   /// Chip in: the sheet's line once you have marked paid. Birthday piece 3 (bday-3), Part B.
@@ -11890,7 +11890,7 @@ abstract class AppLocalizations {
   /// **'Your amount'**
   String get chipInYourAmount;
 
-  /// Chip in: in place of the ways to pay when the organiser has none (Decided 4). Birthday piece 3 (bday-3), Part B.
+  /// Chip in: in place of the ways to pay when the organizer has none (Decided 4). Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
   /// **'{name} hasn’t added a way to be paid yet.'**
@@ -11950,10 +11950,10 @@ abstract class AppLocalizations {
   /// **'Someone has just started one. Here it is.'**
   String get chipInProblemStarted;
 
-  /// The toast when someone who isn't the organiser tries to change or cancel the chip-in. Birthday piece 3 (bday-3), Part B.
+  /// The toast when someone who isn't the organizer tries to change or cancel the chip-in. Birthday piece 3 (bday-3), Part B.
   ///
   /// In en, this message translates to:
-  /// **'Only the organiser can change this.'**
+  /// **'Only the organizer can change this.'**
   String get chipInProblemNotOrganiser;
 
   /// The toast when cancelling is refused because someone else marked paid. Birthday piece 3 (bday-3), Part B.

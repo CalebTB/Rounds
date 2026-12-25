@@ -63,13 +63,13 @@ void main() {
         );
         await pumpChipIn(tester, world);
         expect(
-          find.text('Stand mixer · \$140 of \$220 · Jordan’s organising'),
+          find.text('Stand mixer · \$140 of \$220 · Jordan’s organizing'),
           findsOneWidget,
         );
       });
     }
 
-    testWidgets('reads "You’re organising" for the organiser, and over the '
+    testWidgets('reads "You’re organizing" for the organiser, and over the '
         'target "\$240 of \$220" (Decided 5)', (tester) async {
       final world = ChipInWorld.priya(me: BdayPeople.jordan);
       world.chipIns.chipIns[BdayPeople.priyaPlan] = priyaChipIn(
@@ -78,7 +78,7 @@ void main() {
       );
       await pumpChipIn(tester, world);
       expect(
-        find.text('Stand mixer · \$140 of \$100 · You’re organising'),
+        find.text('Stand mixer · \$140 of \$100 · You’re organizing'),
         findsOneWidget,
       );
     });
@@ -105,7 +105,7 @@ void main() {
       expect(find.text('Start a chip-in'), findsWidgets);
       expect(
         find.text(
-          'You’re the organiser. Friends pay you with your pay links, and you '
+          'You’re the organizer. Friends pay you with your pay links, and you '
           'buy the gift. Rounds never moves the money. Priya can’t see this.',
         ),
         findsOneWidget,
@@ -128,7 +128,7 @@ void main() {
         'start ${BdayPeople.priyaPlan} Stand mixer example.com/mixer 22000',
       ]);
       expect(find.byType(ChipInScreen), findsOneWidget);
-      expect(find.text('You’re organising · example.com'), findsOneWidget);
+      expect(find.text('You’re organizing · example.com'), findsOneWidget);
       expect(find.text('Nobody has chipped in yet.'), findsOneWidget);
     });
 
@@ -150,7 +150,7 @@ void main() {
       expect(world.chipIns.calls, [
         'start ${BdayPeople.priyaPlan} Stand mixer $longest 22000',
       ]);
-      expect(find.text('You’re organising · example.com'), findsOneWidget);
+      expect(find.text('You’re organizing · example.com'), findsOneWidget);
     });
 
     testWidgets('a link that isn’t a web link says so and starts nothing', (
@@ -191,7 +191,7 @@ void main() {
       await tapThenLook(tester, 'Start the chip-in');
 
       expect(find.byType(ChipInScreen), findsOneWidget);
-      expect(find.text('Jordan’s organising · example.com'), findsOneWidget);
+      expect(find.text('Jordan’s organizing · example.com'), findsOneWidget);
       expect(find.text('Someone has just started one. Here it is.'), findsOne);
     });
 
@@ -247,7 +247,7 @@ void main() {
       await pumpChipIn(tester, ChipInWorld.priya(), at: chipInPath);
       for (final words in [
         'Stand mixer',
-        'Jordan’s organising · example.com',
+        'Jordan’s organizing · example.com',
         // The amount and its line, on one line (Caleb, Dec 18).
         '\$140 of \$220 · \$80 to go',
         'WHO’S IN · 5',
@@ -273,7 +273,7 @@ void main() {
     ) async {
       final world = ChipInWorld.priya();
       await pumpChipIn(tester, world, at: chipInPath);
-      await tester.tap(find.text('Jordan’s organising · example.com'));
+      await tester.tap(find.text('Jordan’s organizing · example.com'));
       await tester.pumpAndSettle();
       expect(world.links.opened, [
         Uri.parse('https://example.com/stand-mixer'),
@@ -429,7 +429,7 @@ void main() {
     testWidgets('chips in with no pay links to use', (tester) async {
       final world = ChipInWorld.priya(me: BdayPeople.jordan);
       await pumpChipIn(tester, world, at: chipInPath);
-      expect(find.text('You’re organising · example.com'), findsOneWidget);
+      expect(find.text('You’re organizing · example.com'), findsOneWidget);
       await tapText(tester, 'Change your part');
       expect(find.text('Pay with Venmo'), findsNothing);
       await tester.enterText(field('Your amount'), '50');
