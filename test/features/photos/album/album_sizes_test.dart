@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rounds/core/clock/calendar_day.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/photos/album/album_body.dart';
 import 'package:rounds/features/photos/album/album_crew_card.dart';
 import 'package:rounds/features/photos/album/album_year_chips.dart';
 import 'package:rounds/features/photos/album/photo_album_screen.dart';
@@ -57,7 +58,12 @@ void main() {
           await expectReachable(tester, _pill(year), whole: true);
         }
         // The list keeps at least half the room under the top bar.
-        expect(tester.getSize(list).height, greaterThan(phone.size.height / 3));
+        expect(
+          tester.getSize(list).height,
+          greaterThanOrEqualTo(
+            tester.getSize(onAlbum(find.byType(AlbumBody))).height / 2 - 1,
+          ),
+        );
         final scroller = find
             .descendant(of: list, matching: find.byType(Scrollable))
             .first;

@@ -80,6 +80,7 @@ class _AlbumLoad extends ConsumerWidget {
     final read = ref.watch(photoAlbumProvider(groupId));
     final album = read.value;
     final pass = ref.watch(photosPassProvider(groupId)).value;
+    final isCurrentGroup = ref.watch(currentGroupIdProvider) == groupId;
     final title = AlbumTitle(
       groupId: groupId,
       subtitle: strings.albumSubtitle(
@@ -100,7 +101,9 @@ class _AlbumLoad extends ConsumerWidget {
       content: (context) => album!.events.isEmpty
           ? AppCenteredBody(
               header: title,
-              child: AlbumEmpty(onPickPast: _pickPast(context, ref, pass)),
+              child: AlbumEmpty(
+                onPickPast: _pickPast(context, ref, pass, isCurrentGroup),
+              ),
             )
           : _AlbumPhotos(title: title, album: album),
       loading: (context) => SingleChildScrollView(
@@ -132,9 +135,9 @@ class _AlbumLoad extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     PhotosPass? pass,
+    bool isCurrentGroup,
   ) {
-    if (pass?.state != PhotosPassState.on) return null;
-    if (ref.watch(currentGroupIdProvider) != groupId) return null;
+    if (pass?.state != PhotosPassState.on || !isCurrentGroup) return null;
     return () {
       ref.read(eventsViewProvider.notifier).pick(EventsView.past);
       // The tab bar's own switch, so it crossfades as a tap on Events

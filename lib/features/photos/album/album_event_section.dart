@@ -76,47 +76,51 @@ class AlbumEventSection extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: AppSpacing.space2,
         children: [
-          Pressable(
-            onTap: onOpen,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.space1,
-              ),
-              child: Row(
-                spacing: AppSpacing.space3,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // Someone's words, which may run long: two lines,
-                        // then "…", and no word broken inside itself.
-                        WidestWordFits(
-                          child: Text(
-                            event.title,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles.headline.copyWith(
-                              color: c.text,
+          // Two lines of words can sit under `tap-min`: taps come from
+          // that much room all the same.
+          TapSlop(
+            child: Pressable(
+              onTap: onOpen,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.space1,
+                ),
+                child: Row(
+                  spacing: AppSpacing.space3,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          // Someone's words, which may run long: two lines,
+                          // then "…", and no word broken inside itself.
+                          WidestWordFits(
+                            child: Text(
+                              event.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.headline.copyWith(
+                                color: c.text,
+                              ),
                             ),
                           ),
-                        ),
-                        Text(
-                          line,
-                          style: AppTextStyles.footnote.copyWith(
-                            color: c.textMuted,
+                          Text(
+                            line,
+                            style: AppTextStyles.footnote.copyWith(
+                              color: c.textMuted,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  AppIcon(
-                    AppIcons.chevronForward,
-                    size: AppSizes.iconSm,
-                    color: c.textSubtle,
-                  ),
-                ],
+                    AppIcon(
+                      AppIcons.chevronForward,
+                      size: AppSizes.iconSm,
+                      color: c.textSubtle,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

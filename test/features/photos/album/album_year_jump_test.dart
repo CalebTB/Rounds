@@ -200,6 +200,35 @@ void main() {
     expect(_filled(tester, 2025), isTrue);
   });
 
+  testWidgets('with Reduce Motion on, a finger on the list mid-jump leaves '
+      'it showing in full', (tester) async {
+    _reduceMotion(tester);
+    final album = AlbumWorld(album: longAlbum());
+    await album.pump(tester);
+    await album.open(tester);
+    double shown() => tester
+        .widget<Opacity>(
+          find.ancestor(of: _list, matching: find.byType(Opacity)).first,
+        )
+        .opacity;
+
+    await tester.tap(_pill(2025));
+    await tester.pump();
+    await tester.pump(AppDurations.durationFast ~/ 4);
+    expect(shown(), lessThan(1));
+    final start = _offset(tester);
+
+    // A touch that doesn't scroll: the jump is off, and nothing stays
+    // faded.
+    final finger = await tester.startGesture(tester.getCenter(_list));
+    await tester.pump();
+    expect(shown(), 1);
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(shown(), 1);
+    expect(_offset(tester), start);
+  });
+
   testWidgets('the pills read as a set, each a button that says when it is '
       'picked', (tester) async {
     final album = AlbumWorld(album: boardAlbum);

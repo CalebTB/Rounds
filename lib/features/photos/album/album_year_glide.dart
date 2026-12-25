@@ -82,11 +82,16 @@ class AlbumYearGlide {
     if (asked == _asked) _going = false;
   }
 
-  /// Leaves the list where it is, as a finger on it does.
+  /// Leaves the list where it is, as a finger on it does, and showing in
+  /// full: a Reduce Motion jump caught in its dip must not stay dipped.
   void stop() {
     _asked++;
     _going = false;
-    _run.stop();
+    if (!_run.isAnimating) return;
+    _top = null;
+    // Ends the run and tells whoever draws [shown], which stopping alone
+    // does not.
+    _run.value = _run.upperBound;
   }
 
   void dispose() {

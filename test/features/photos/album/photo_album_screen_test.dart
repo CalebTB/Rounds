@@ -42,13 +42,46 @@ void main() {
     expect(onAlbum(find.text('Sat, Jan 16 · 12 photos')), findsOneWidget);
     expect(onAlbum(find.text('Thu, Dec 31 · 31 photos')), findsOneWidget);
 
-    // Newest event first, each year's heading over its events.
+    // Newest event first, each year's heading over its events: at every
+    // place in the list, what is built is a run of the album's own order,
+    // top to bottom, and between them the places show every event.
     final list = onAlbum(find.byType(CustomScrollView));
-    await tester.drag(list, const Offset(0, -2000));
-    await tester.pumpAndSettle();
-    await tester.drag(list, const Offset(0, 4000));
-    await tester.pumpAndSettle();
+    final order = [for (final event in boardAlbum.events) event.eventId];
+    final seen = <String>{};
+    var betweenYears = false;
+    final year2026 = onAlbum(
+      find.byWidgetPredicate(
+        (widget) => widget is AlbumYearHeading && widget.year == 2026,
+      ),
+    );
     double topOf(Finder finder) => tester.getTopLeft(finder).dy;
+    void check() {
+      final built =
+          tester
+              .widgetList<AlbumEventSection>(
+                onAlbum(find.byType(AlbumEventSection)),
+              )
+              .toList()
+            ..sort(
+              (a, b) =>
+                  topOf(find.byWidget(a)).compareTo(topOf(find.byWidget(b))),
+            );
+      final ids = [for (final section in built) section.event.eventId];
+      expect(ids, isNotEmpty);
+      final from = order.indexOf(ids.first);
+      expect(ids, order.sublist(from, from + ids.length));
+      seen.addAll(ids);
+      // 2026's heading sits between the two years' events.
+      final nye = sectionOf('New Year’s Eve');
+      if (year2026.evaluate().isEmpty || nye.evaluate().isEmpty) return;
+      expect(topOf(year2026), lessThan(topOf(nye)));
+      final cabin = sectionOf('Snow cabin');
+      if (cabin.evaluate().isEmpty) return;
+      expect(topOf(cabin), lessThan(topOf(year2026)));
+      betweenYears = true;
+    }
+
+    check();
     final headings = onAlbum(find.byType(AlbumYearHeading));
     expect(tester.widget<AlbumYearHeading>(headings.first).year, 2027);
     expect(topOf(headings.first), lessThan(topOf(sectionOf('Snow cabin'))));
@@ -56,6 +89,13 @@ void main() {
       topOf(sectionOf('Snow cabin')),
       lessThan(topOf(sectionOf('New Year’s Eve'))),
     );
+    for (var step = 0; step < 6; step++) {
+      await tester.drag(list, const Offset(0, -300));
+      await tester.pumpAndSettle();
+      check();
+    }
+    expect(seen, order.toSet());
+    expect(betweenYears, isTrue);
   });
 
   testWidgets('an event shows one row of its newest photos, two from 30, '
