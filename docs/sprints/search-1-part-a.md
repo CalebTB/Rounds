@@ -19,7 +19,7 @@ The server half of `search-1`'s Builds 2 to 5. No screen: Part A has no boards.
     - **Build 5:** it never asks whether the group has Rounds+. It searches what is there.
   - **The search index:** one GIN index on each chat's text messages (`group_messages_search_idx`, `event_messages_search_idx`), holding the chat's id together with the message's words.
   - **`app_config`:** `search_results_max_count` (20) and `search_query_max_length` (100).
-- **Tests:** `supabase/tests/search_test.sql`, 69 tests, as each of the seven test people and signed out.
+- **Tests:** `supabase/tests/search_test.sql`, 70 tests, as each of the seven test people and signed out.
 - **Names:** `search_group` in `docs/names.json`, and in `crew_access_test.sql`'s list of functions that run as their owner.
 
 ### How it keeps to what you can open
@@ -53,6 +53,7 @@ Two rules go further than the policies: a message the caller reported isn't foun
 - **New indexes** `group_messages_search_idx` on `(group_id, words of body)` and `event_messages_search_idx` on `(event_id, words of body)`, both only for `kind = 'text'`.
 - **New server function** `search_group(uuid, text) returns jsonb`: signed-in people may call it, nobody else.
 - **`app_config`:** `search_results_max_count` and `search_query_max_length`, and the table's comment.
+- **A second, small migration** `20261225214600_search_settings_listed.sql`: only puts the pass's `plus_slots` and `plus_test_switch` back in `app_config`'s comment (decision A14). No table, policy, function or value changes.
 - **Errors:** no new code. RD001 `not_signed_in` and RD006 `not_a_member`, both used before. (`plus-1`'s server part takes RD094 to RD096; the next free after it is RD097.)
 
 ## Decisions made along the way
@@ -72,6 +73,7 @@ All defaults, waiting on Caleb, unless they say otherwise.
 - **A11. The search query is run with `execute`,** so it is planned for each call's words. Without it, from the sixth search on a connection Postgres switched to a plan that reads the whole chat: about a second on a year of chat, against 15 to 65 milliseconds. A setting on the function (`plan_cache_mode`) would do the same, but three existing tests require every owner-run function to have exactly one setting, its `search_path`, and a test isn't weakened.
 - **A12. A message gives `user_id`, not a name.** Part B words the sender the way the chat does.
 - **A13. The plan's file name.** Committed as `docs/sprints/limits-search-plan.md`, as the coordinator asked, since one plan holds both pieces. See "For the other parts".
+- **A14. Two migrations, not one.** The pass's part (PR 165, migration `20261225210000`) merged into `dev` first and adds its two keys to `app_config`'s comment. The search migration, which runs after it, writes that comment out in full and so dropped them. A committed migration isn't edited, and the search migration is already dated after the pass's, so it stays as it is and a second migration, `20261225214600_search_settings_listed.sql`, adds the pass's words back the way the pass's own migration does. `search_test.sql` test 8 checks the comment names both pairs. Not a default: forced by the merge order.
 
 ## Names added or changed
 
@@ -91,7 +93,7 @@ Server function `search_group`. In `docs/names.json`.
 - **`limits-1` Part A:** when a lapsed group's crew chat older than a year "locks", `search_group` must stop finding those messages. It reads `group_messages` directly, so the lock has to be added to its crew chat branch, or search will show what the chat hides.
 - **`photos-2`:** the event chat's month for Rounds+ needs nothing here. Search finds whatever messages still exist.
 - **`places-1` Part A (recent places):** `search_group`'s places are built the same way the places plan describes (from the group's events the caller reaches, a cancelled event left out). It needs words to search for, so it isn't the Where sheet's "recent places" read.
-- **`plus-1` Part A** (branch `plus-1/server`, migration `20261225210000`) also changes `crew_access_test.sql`'s list, `app_config`'s comment and the end of `docs/names.json`'s function list. Whichever merges second has small conflicts there: keep both.
+- **`plus-1` Part A** (branch `plus-1/server`, migration `20261225210000`) also changes `crew_access_test.sql`'s list, `app_config`'s comment and the end of `docs/names.json`'s function list. The pass merged first (PR 165). Search then brought `dev` in and kept both in the two lists. The comment needed more than that: the search migration writes `app_config`'s comment out in full, which dropped the pass's two keys from it, and a committed migration isn't edited, so `20261225214600_search_settings_listed.sql` puts them back (decision A14).
 - **The close:** run the whole access audit again once Part B is in, and time a search on staging.
 
 ## Known bugs and rough edges
@@ -105,7 +107,7 @@ Server function `search_group`. In `docs/names.json`.
 From the plan's `search-1` "Done when":
 
 - **"A word typed finds matching events, messages and places within a second on a group with a year of history."** Server side passed, by hand, not in a test that runs: on a scratch Postgres 16 with 50 groups (530,000 crew messages, 104,000 event chat messages, 5,200 events), a group with 40,000 crew messages, 300 events and 6,000 event chat messages answered in 15 to 65 milliseconds, the same after many searches on one connection. The phone's side is Part B's.
-- **"A person never gets a result from a circle or event they aren't in (RLS audit)."** Passed: `search_test.sql` tests 9 to 38 and 55 to 69, and the access audit below.
+- **"A person never gets a result from a circle or event they aren't in (RLS audit)."** Passed: `search_test.sql` tests 10 to 39 and 56 to 70, and the access audit below.
 - **"A message result lands on the right message."** Part B. The server gives the message's `id`, its `chat` and its `event_id` (tests 28 and 29).
 - **"Screens match their boards."** Part B.
 
@@ -116,6 +118,6 @@ None. Part A has nothing to tap.
 ## Checks
 
 - `python3 scripts/check_all.py`: clean.
-- Database tests: 107 of 107 files pass (4,856 tests) on a scratch Postgres 16 built from every migration (`/mnt/project-files/tools/scratch-db/rundb.sh`). CI runs them on the real local stack, with `supabase db lint` and the security advisors, which can't run in a cloud thread.
+- Database tests: 108 of 108 files pass (5,066 tests, with the pass's part merged in) on a scratch Postgres 16 built from every migration (`/mnt/project-files/tools/scratch-db/rundb.sh`). CI runs them on the real local stack, with `supabase db lint` and the security advisors, which can't run in a cloud thread.
 - `flutter analyze` and `flutter test`: not run. No Dart file changed.
 - Access audit (`rls-auditor`, scoped to this migration): no leak found. As each of the seven people, in both groups, it ran 35 searches in each of a dozen states (the test's own, then someone dropped from a circle, a deleted circle, a removed member, a deleted account, blocks both ways, a cancelled event, birthday plans opened) and read every result back through the policies as the caller; it also tried a caller's temp schema and 18 hostile queries. Not tested: Secret Santa with a draw made (the function reads no Secret Santa table), a member who also holds a guest row on a circle event they aren't in (search and the policy use the same `my_event_ids()`), and the real Supabase stack.

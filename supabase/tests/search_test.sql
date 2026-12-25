@@ -26,7 +26,7 @@
 -- Alex blocked Jordan. Riley reported messages 1 and 5.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(69);
+select plan(70);
 
 -- Setup -----------------------------------------------------------------------
 
@@ -309,6 +309,10 @@ select is(
      from public.app_config c where c.key like 'search_%'),
   'search_query_max_length=100, search_results_max_count=20',
   'app_config has search''s two limits');
+select ok(
+  obj_description('public.app_config'::regclass) ~ 'search_results_max_count .* and search_query_max_length'
+    and obj_description('public.app_config'::regclass) ~ 'plus_slots .* and plus_test_switch',
+  'app_config''s comment lists search''s keys and still lists the pass''s');
 select is(
   (select count(*)::integer from pg_indexes i
     where i.schemaname = 'public' and i.indexname like '%search_idx'
