@@ -57,7 +57,7 @@ No tables or server functions, so `docs/names.json` doesn't change. The five tok
 
 ## Known bugs and rough edges
 
-- **The design system and the app disagree on `coral-ink` in light.** The design system has #996E63; `design/tokens.json` and the app have #8A2E17, which is the one that gives the 7.0:1 its note promises on `coral-tint` (#996E63 gives about 3.6:1). It was like this before this part and is left alone. Caleb should say which is meant.
+- **The design system and the app disagreed on `coral-ink` in light. Settled.** The design system had #996E63; `design/tokens.json` and the app have #8A2E17, which is the one that gives the 7.0:1 its note promises on `coral-tint` (#996E63 gives about 3.6:1). It was like this before this part. Caleb said to set the design system back to the app's value (Dec 25, 2026), and it now has #8A2E17. Nothing in the repo changed for it.
 - **The design system's generated token sheet and token card** (`tokens.css`, `api/tokens.md`) don't list the ten member colors of Dec 7. The five new ones were added to both by hand, as the design system's rules ask; the page writes both again the next time someone saves on it.
 
 ## Done-when checks
