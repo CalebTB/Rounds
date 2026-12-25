@@ -1,9 +1,12 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../crew/crew_group.dart';
+import '../money/balance_opener.dart';
+import '../money/balance_side.dart';
 import '../money/expense.dart';
 import '../money/money_face.dart';
 import '../money/money_nudge_link.dart';
@@ -17,8 +20,10 @@ import '../money/money_words.dart';
 ///     `text-muted`; or, when you paid ([nudge] given), "Owes $12" as the
 ///     row's second line and Nudge at its end.
 ///
-/// The rows aren't tappable: the boards link none of them.
-class ExpensePersonRow extends StatelessWidget {
+/// A row with Nudge opens Owed to you with them, where Mark as paid is, as
+/// a balance's row does (`balanceOpener`), with no chevron. The others
+/// aren't tappable: the boards link none of them.
+class ExpensePersonRow extends ConsumerWidget {
   const ExpensePersonRow({
     super.key,
     required this.share,
@@ -41,7 +46,7 @@ class ExpensePersonRow extends StatelessWidget {
   final MoneyNudgeLink? nudge;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final strings = AppLocalizations.of(context);
     final owes = strings.expenseScreenOwes(strings.amount(share.amountCents));
@@ -66,13 +71,27 @@ class ExpensePersonRow extends StatelessWidget {
         style: AppTextStyles.callout.copyWith(color: c.textMuted),
       );
     }
-    return AppListRow(
+    final row = AppListRow(
       title: isYou ? strings.expenseScreenYou : name,
       subtitle: subtitle,
       leading: ExcludeSemantics(
         child: MoneyFace(personId: share.personId, name: name, crew: crew),
       ),
       trailing: trailing,
+    );
+    if (share.paid || nudging == null) return row;
+    // A tap on Nudge goes to it alone, never to the row under it.
+    return TapSlopScope(
+      child: Pressable(
+        onTap: balanceOpener(
+          context,
+          ref,
+          tabRoot: nudging.tabRoot,
+          personId: nudging.personId,
+          side: BalanceSide.owedToYou,
+        ),
+        child: row,
+      ),
     );
   }
 }

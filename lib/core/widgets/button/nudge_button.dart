@@ -48,10 +48,8 @@ enum NudgeButtonState {
 ///
 /// A null [onPressed] shows "Nudge" disabled, as while offline.
 ///
-/// A Nudge in a list of balances ([opens]: MvpMoney, MvpHome and
-/// MvpExpenseMine link it to MvpOwed) doesn't send: a tap opens Owed to
-/// you, where the wide Nudge sends and Mark as paid is. No plane flies, and
-/// "Nudged" keeps its quiet look but can still be tapped.
+/// With [onNudged], as in a list of balances whose rows open Owed to you,
+/// "Nudged" keeps its quiet look but can still be tapped; no plane flies.
 class NudgeButton extends StatefulWidget {
   const NudgeButton({
     super.key,
@@ -60,7 +58,7 @@ class NudgeButton extends StatefulWidget {
     this.semanticLabel,
     this.nudgedSemanticLabel,
     this.keepsWidth = true,
-    this.opens = false,
+    this.onNudged,
   });
 
   final NudgeButtonState state;
@@ -78,9 +76,9 @@ class NudgeButton extends StatefulWidget {
   /// never changes width (the default), or is only as wide as its face.
   final bool keepsWidth;
 
-  /// Whether a tap opens the screen the nudge is sent from, rather than
-  /// send it: no plane, and tappable while it reads "Nudged".
-  final bool opens;
+  /// What a tap does once it reads "Nudged", such as open the row it is on;
+  /// null leaves it disabled.
+  final VoidCallback? onNudged;
 
   @override
   State<NudgeButton> createState() => _NudgeButtonState();
@@ -115,7 +113,7 @@ class _NudgeButtonState extends State<NudgeButton>
 
   void _tap() {
     widget.onPressed?.call();
-    if (widget.opens || ReduceMotion.isOn(context)) return;
+    if (ReduceMotion.isOn(context)) return;
     _portal.show();
     _flight.forward(from: 0);
   }
@@ -132,7 +130,7 @@ class _NudgeButtonState extends State<NudgeButton>
     final state = widget.state;
     final nudged = state == NudgeButtonState.nudged;
     final live = state == NudgeButtonState.ready && widget.onPressed != null;
-    final tappable = widget.onPressed != null && (live || widget.opens);
+    final onTap = nudged ? widget.onNudged : (live ? _tap : null);
 
     final resting = KeptOpacity(
       opacity: nudged ? 0 : 1,
@@ -209,7 +207,7 @@ class _NudgeButtonState extends State<NudgeButton>
       liveRegion: nudged,
       child: TapSlop(
         child: Pressable(
-          onTap: tappable ? _tap : null,
+          onTap: onTap,
           semanticLabel: nudged
               ? widget.nudgedSemanticLabel ?? strings.nudgeButtonNudged
               : widget.semanticLabel ?? strings.nudgeButton,
