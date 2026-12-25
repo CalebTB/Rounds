@@ -16,6 +16,7 @@
   --text-subtle: #6B5F80;
   --on-plum: #FFFFFF;
   --on-plum-muted: var(--lavender);
+  --accent-on-primary: var(--coral);
   --on-coral: var(--plum);
   --sky: #4AA8FF;
   --on-sky: var(--plum);
