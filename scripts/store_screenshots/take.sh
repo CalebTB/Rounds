@@ -21,6 +21,13 @@ fi
 
 xcrun simctl boot "$udid" 2>/dev/null || true
 xcrun simctl bootstatus "$udid" -b >/dev/null
+# A simulator can start on 24-hour time, which the clock and the app's own
+# times follow. It reads the setting as it starts, so it is started again.
+if [ "$(xcrun simctl spawn "$udid" defaults read -g AppleICUForce24HourTime 2>/dev/null)" = 1 ]; then
+  xcrun simctl spawn "$udid" defaults write -g AppleICUForce24HourTime -bool false
+  xcrun simctl shutdown "$udid"
+  xcrun simctl bootstatus "$udid" -b >/dev/null
+fi
 xcrun simctl ui "$udid" appearance light
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging \
   --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
