@@ -37,7 +37,7 @@ void main() {
         'reactReply',
         'crewChat',
         'plansFromMessage',
-        'nudge',
+        'birthday',
       ]);
       expect(release.also, hasLength(WhatsNewLimits.alsoLines));
       expect(release.cards.length, lessThanOrEqualTo(WhatsNewLimits.cards));
@@ -47,17 +47,17 @@ void main() {
       expect(release.overLimits(strings), isEmpty);
     });
 
-    test('words each card as Decided 14, tuned to the app on Dec 16', () {
+    test('words each card as release prep set it, tuned to the app', () {
       String words(WhatsNewWords? say) => say!(strings);
-      final [react, crew, plans, nudge] = release.cards;
+      final [react, crew, plans, birthday] = release.cards;
       expect(words(react.title), 'React and reply');
       expect(words(crew.title), 'Crew chat');
       expect(words(plans.title), 'Plans from a message');
-      expect(words(nudge.title), 'Nudge who hasn’t answered');
+      expect(words(birthday.title), 'A card for every birthday');
       // Only the crew chat makes an event or a date poll (Caleb, Dec 15).
       expect(words(plans.line), contains('In the crew chat'));
-      // The host's button on the event page is "Waiting on" (nudges-1).
-      expect(words(nudge.where), contains('Waiting on'));
+      // A plan opens on Home two weeks ahead (birthday_plan_days, bday-1).
+      expect(words(birthday.where), contains('two weeks'));
       for (final card in release.cards) {
         expect(words(card.where), isNotEmpty, reason: card.id);
         expect(card.pictureLabel(strings), isNotEmpty, reason: card.id);
@@ -65,16 +65,16 @@ void main() {
       expect(release.also.map((line) => line.words(strings)), [
         'One-off plans with people outside your group',
         'Date polls and headcounts in the crew chat',
-        'Mention a friend with @',
+        'Mention a friend with @, even past a mute',
+        'Hosts: nudge everyone who hasn’t answered',
         'Add a cost inside an event and split it',
-        'Mute the crew chat on its own',
       ]);
       expect(release.also.map((line) => line.icon), [
         AppIcons.ticket,
         AppIcons.poll,
         AppIcons.at,
+        AppIcons.bell,
         AppIcons.planSplit,
-        AppIcons.bellOff,
       ]);
     });
 

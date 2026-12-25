@@ -9,9 +9,9 @@
 -- the table here, for the same reason.
 --
 -- The people, set up inside this test's own transaction:
---   The Usuals: Sam (owner, Jul 2, a 1.7.0 phone on Chicago), Jordan (no
+--   The Usuals: Sam (owner, Jul 2, a 1.6.0 phone on Chicago), Jordan (no
 --     phone, so UTC), Alex (Mar 20, a 1.7.0 phone on Tokyo: the birthday
---     person), Riley (a 1.6.0 phone on Chicago); Morgan (no phone) joins
+--     person), Riley (a 1.5.1 phone on Chicago); Morgan (no phone) joins
 --     on Mar 8, 2030, after Alex's plan opened.
 --   Book Club:  Taylor (owner, May 17, no phone) and Casey (Feb 29, no
 --     phone). Solo: Taylor alone.
@@ -70,11 +70,11 @@ begin
   perform public.join_group(current_setting('test.book_club_code'));
 
   perform pg_temp.act_as(1);
-  perform public.register_device('sam-phone', 'ios', 'America/Chicago', '1.7.0');
+  perform public.register_device('sam-phone', 'ios', 'America/Chicago', '1.6.0');
   perform pg_temp.act_as(3);
   perform public.register_device('alex-phone', 'ios', 'Asia/Tokyo', '1.7.0');
   perform pg_temp.act_as(4);
-  perform public.register_device('riley-phone', 'android', 'America/Chicago', '1.6.0');
+  perform public.register_device('riley-phone', 'android', 'America/Chicago', '1.5.1');
 end $$;
 reset role;
 
@@ -188,7 +188,7 @@ select is(public.queue_birthday_plans('2030-03-09 09:00 UTC'), 0,
 select is(public.queue_birthday_pushes('2030-03-13 09:00 UTC'), 2,
   'a week ahead, 09:00 UTC: Jordan and Morgan, with no phone, still get the week-ahead push');
 select is(public.queue_birthday_pushes('2030-03-13 14:00 UTC'), 1,
-  '09:00 in Chicago: Riley, on 1.6.0, gets it; Sam, on 1.7.0, doesn''t');
+  '09:00 in Chicago: Riley, on 1.5.1, gets it; Sam, on 1.6.0, doesn''t');
 select is(pg_temp.told('birthday'), array['Jordan:Alex', 'Morgan:Alex', 'Riley:Alex'],
   'nobody at or above birthday_plan_min_app_version is told a week ahead');
 

@@ -38,9 +38,8 @@ abstract final class WhatsNewPictureAmounts {
   /// as the Crew tab's own card draws it.
   static const double tileIcon = CrewChatAmounts.cardIcon;
 
-  /// The icon on a drawn pill button: Add to bring list's plus and Nudge
-  /// all's bell (`<svg width="16">`), as the chat's suggestion chips draw
-  /// theirs.
+  /// The icon on a drawn pill button: Add to bring list's plus
+  /// (`<svg width="16">`), as the chat's suggestion chips draw theirs.
   static const double actionIcon = ChatSuggestAmounts.chipIcon;
 
   /// How far the drawn reaction row and badges sit in from the picture's

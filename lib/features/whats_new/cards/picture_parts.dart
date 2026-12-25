@@ -216,7 +216,7 @@ class PictureFriendMessage extends StatelessWidget {
 }
 
 /// A drawn pill button in `label`, at least `button-sm` tall, with an
-/// optional icon before its words: Add to bring list, Not now, Nudge all.
+/// optional icon before its words: Add to bring list, Not now, Sign the card.
 class PicturePill extends StatelessWidget {
   const PicturePill({
     super.key,

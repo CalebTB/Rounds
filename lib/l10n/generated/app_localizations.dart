@@ -10762,29 +10762,29 @@ abstract class AppLocalizations {
   /// **'I’ll bring chips'**
   String get whatsNewPlansPictureAnswer;
 
-  /// What’s new 1.6, card 4: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  /// What’s new 1.6, card 4: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16).
   ///
   /// In en, this message translates to:
-  /// **'Nudge who hasn’t answered'**
-  String get whatsNewNudgeTitle;
+  /// **'A card for every birthday'**
+  String get whatsNewBirthdayTitle;
 
-  /// What’s new 1.6, card 4: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  /// What’s new 1.6, card 4: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16).
   ///
   /// In en, this message translates to:
-  /// **'Hosts can nudge everyone who hasn’t answered, all at once.'**
-  String get whatsNewNudgeLine;
+  /// **'Friends sign a secret card, see a wishlist and chip in on a gift. It opens on the day.'**
+  String get whatsNewBirthdayLine;
 
-  /// What’s new 1.6, card 4: where the feature is, beside the pin: the host’s Waiting on button on the event page. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  /// What’s new 1.6, card 4: where the feature is, beside the pin: Home’s birthday card (V2BdayHome). What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16).
   ///
   /// In en, this message translates to:
-  /// **'Your event, Waiting on'**
-  String get whatsNewNudgeWhere;
+  /// **'Home, two weeks before'**
+  String get whatsNewBirthdayWhere;
 
-  /// What’s new 1.6, card 4: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
+  /// What’s new 1.6, card 4: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16).
   ///
   /// In en, this message translates to:
-  /// **'Still waiting on, with people who haven’t answered and a Nudge all button'**
-  String get whatsNewNudgePictureLabel;
+  /// **'Priya’s birthday in two weeks, with a Sign the card button'**
+  String get whatsNewBirthdayPictureLabel;
 
   /// What’s new 1.6, Also new: a line (V2WhatsNewAlso). At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
   ///
@@ -10801,20 +10801,20 @@ abstract class AppLocalizations {
   /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
   ///
   /// In en, this message translates to:
-  /// **'Mention a friend with @'**
+  /// **'Mention a friend with @, even past a mute'**
   String get whatsNewAlsoMention;
+
+  /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16).
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts: nudge everyone who hasn’t answered'**
+  String get whatsNewAlsoNudge;
 
   /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
   ///
   /// In en, this message translates to:
   /// **'Add a cost inside an event and split it'**
   String get whatsNewAlsoCost;
-
-  /// What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16).
-  ///
-  /// In en, this message translates to:
-  /// **'Mute the crew chat on its own'**
-  String get whatsNewAlsoMute;
 
   /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
   ///
@@ -10833,18 +10833,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sam'**
   String get whatsNewPictureSam;
-
-  /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
-  ///
-  /// In en, this message translates to:
-  /// **'Alex'**
-  String get whatsNewPictureAlex;
-
-  /// What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
-  ///
-  /// In en, this message translates to:
-  /// **'Morgan'**
-  String get whatsNewPictureMorgan;
 
   /// What’s new 1.6 pictures: a made-up group drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16).
   ///

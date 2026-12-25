@@ -11923,21 +11923,21 @@
   "@whatsNewPlansPictureAnswer": {
     "description": "What’s new 1.6, card 3’s picture: your message, with the suggestion under it. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
   },
-  "whatsNewNudgeTitle": "Nudge who hasn’t answered",
-  "@whatsNewNudgeTitle": {
-    "description": "What’s new 1.6, card 4: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  "whatsNewBirthdayTitle": "A card for every birthday",
+  "@whatsNewBirthdayTitle": {
+    "description": "What’s new 1.6, card 4: its title. At most 30 characters. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16)."
   },
-  "whatsNewNudgeLine": "Hosts can nudge everyone who hasn’t answered, all at once.",
-  "@whatsNewNudgeLine": {
-    "description": "What’s new 1.6, card 4: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  "whatsNewBirthdayLine": "Friends sign a secret card, see a wishlist and chip in on a gift. It opens on the day.",
+  "@whatsNewBirthdayLine": {
+    "description": "What’s new 1.6, card 4: its line. At most 90 characters. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16)."
   },
-  "whatsNewNudgeWhere": "Your event, Waiting on",
-  "@whatsNewNudgeWhere": {
-    "description": "What’s new 1.6, card 4: where the feature is, beside the pin: the host’s Waiting on button on the event page. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  "whatsNewBirthdayWhere": "Home, two weeks before",
+  "@whatsNewBirthdayWhere": {
+    "description": "What’s new 1.6, card 4: where the feature is, beside the pin: Home’s birthday card (V2BdayHome). What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16)."
   },
-  "whatsNewNudgePictureLabel": "Still waiting on, with people who haven’t answered and a Nudge all button",
-  "@whatsNewNudgePictureLabel": {
-    "description": "What’s new 1.6, card 4: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
+  "whatsNewBirthdayPictureLabel": "Priya’s birthday in two weeks, with a Sign the card button",
+  "@whatsNewBirthdayPictureLabel": {
+    "description": "What’s new 1.6, card 4: what a screen reader hears for its picture. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16)."
   },
   "whatsNewAlsoOneOffs": "One-off plans with people outside your group",
   "@whatsNewAlsoOneOffs": {
@@ -11947,16 +11947,16 @@
   "@whatsNewAlsoPolls": {
     "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
   },
-  "whatsNewAlsoMention": "Mention a friend with @",
+  "whatsNewAlsoMention": "Mention a friend with @, even past a mute",
   "@whatsNewAlsoMention": {
     "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
   },
+  "whatsNewAlsoNudge": "Hosts: nudge everyone who hasn’t answered",
+  "@whatsNewAlsoNudge": {
+    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards; written at 1.6.0’s release prep. Release prep removes it with the next release’s cards (Decided 16)."
+  },
   "whatsNewAlsoCost": "Add a cost inside an event and split it",
   "@whatsNewAlsoCost": {
-    "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
-  },
-  "whatsNewAlsoMute": "Mute the crew chat on its own",
-  "@whatsNewAlsoMute": {
     "description": "What’s new 1.6, Also new: a line. At most 50 characters. What’s new piece 1, Part C: the 1.6 cards. Release prep removes it with the next release’s cards (Decided 16)."
   },
   "whatsNewPictureJordan": "Jordan",
@@ -11969,14 +11969,6 @@
   },
   "whatsNewPictureSam": "Sam",
   "@whatsNewPictureSam": {
-    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
-  },
-  "whatsNewPictureAlex": "Alex",
-  "@whatsNewPictureAlex": {
-    "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
-  },
-  "whatsNewPictureMorgan": "Morgan",
-  "@whatsNewPictureMorgan": {
     "description": "What’s new 1.6 pictures: a made-up friend drawn in the card pictures. What’s new piece 1, Part C: words inside a 1.6 card’s picture, which keep their drawn size. Release prep removes it with the next release’s cards (Decided 16)."
   },
   "whatsNewPictureGroup": "The Usuals",
