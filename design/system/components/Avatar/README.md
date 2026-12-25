@@ -8,7 +8,7 @@ A person, as a circle with their first initial or their photo. The colour is the
 
 ## Colours
 
-Each person has one of fifteen grounds, picked from their account id, so it is the same in every group they are in: `plum` with `on-plum`, `sunny` with `on-sunny`, `mint` with `on-mint`, `coral` with `on-coral`, `lavender` with `text`, then `sky`, `rose`, `lime`, `peach`, `berry`, `ocean`, `pine`, `cocoa`, `slate` and `butter`, each with its own `on-` colour. The last ten were added on Dec 7 and are member colours only. A photo, when there is one, replaces the ground and the initial.
+Each person has one of fifteen grounds, picked from their account id, so it is the same in every group they are in: `member-plum` with `on-plum`, `sunny` with `on-sunny`, `mint` with `on-mint`, `member-coral` with `on-member-coral`, `member-lavender` with `on-member-lavender`, then `sky`, `rose`, `lime`, `peach`, `berry`, `ocean`, `pine`, `cocoa`, `slate` and `butter`, each with its own `on-` colour. The last ten were added on Dec 7 and are member colours only. `member-plum`, `member-coral` and `member-lavender` are the original plum, coral and lavender under names of their own (Dec 25), so a person's colour stays the same when their group wears a theme (`themes.md`). A photo, when there is one, replaces the ground and the initial.
 
 ## Stack
 

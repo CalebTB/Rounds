@@ -29,7 +29,7 @@ Write the way a friend texts: short, plain and specific.
 - Text on a brand fill uses the matching `on-` token. `on-coral`, `on-sunny` and `on-mint` are dark ink in both themes, not white: white fails contrast on all three.
 - Text is `text`, `text-muted` or `text-subtle`, in falling order of importance. `lavender` and the raw brand colours are never text.
 - `danger` is for destructive actions and error text only.
-- Members get an avatar colour in rotation: `plum`, `sunny`, `mint`, `coral`, `lavender`. Avatar colour never means status.
+- Members get an avatar colour in rotation: `member-plum`, `sunny`, `mint`, `member-coral`, `member-lavender`. Avatar colour never means status, and it is the same whatever theme a group wears.
 
 ## Light and dark
 

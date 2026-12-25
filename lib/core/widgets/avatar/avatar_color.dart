@@ -5,6 +5,11 @@ import '../../theme/theme.dart';
 /// A person's avatar ground: one of fifteen, picked from their account id
 /// and the same in every group (Avatar README, Dec 7). It never means a
 /// status.
+///
+/// It is the same in every theme too: [plum], [coral] and [lavender] read
+/// `member-plum`, `member-coral` and `member-lavender`, the original
+/// colours under names of their own, never the brand's `plum`, `coral`
+/// and `lavender`, which a group's theme changes (themes-1, Part A).
 enum AvatarColor {
   plum,
   sunny,
@@ -45,11 +50,11 @@ enum AvatarColor {
   }
 
   Color ground(AppColors c) => switch (this) {
-    AvatarColor.plum => c.plum,
+    AvatarColor.plum => c.memberPlum,
     AvatarColor.sunny => c.sunny,
     AvatarColor.mint => c.mint,
-    AvatarColor.coral => c.coral,
-    AvatarColor.lavender => c.lavender,
+    AvatarColor.coral => c.memberCoral,
+    AvatarColor.lavender => c.memberLavender,
     AvatarColor.sky => c.sky,
     AvatarColor.rose => c.rose,
     AvatarColor.lime => c.lime,
@@ -67,8 +72,8 @@ enum AvatarColor {
     AvatarColor.plum => c.onPlum,
     AvatarColor.sunny => c.onSunny,
     AvatarColor.mint => c.onMint,
-    AvatarColor.coral => c.onCoral,
-    AvatarColor.lavender => c.text,
+    AvatarColor.coral => c.onMemberCoral,
+    AvatarColor.lavender => c.onMemberLavender,
     AvatarColor.sky => c.onSky,
     AvatarColor.rose => c.onRose,
     AvatarColor.lime => c.onLime,

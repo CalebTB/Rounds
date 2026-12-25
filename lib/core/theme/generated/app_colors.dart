@@ -54,6 +54,11 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.onSlate,
     required this.butter,
     required this.onButter,
+    required this.memberPlum,
+    required this.memberCoral,
+    required this.onMemberCoral,
+    required this.memberLavender,
+    required this.onMemberLavender,
     required this.scrim,
   });
 
@@ -78,9 +83,9 @@ class AppColors extends ThemeExtension<AppColors> {
   /// colour. Text and icons on it are on-mint, never white (2.6:1).
   final Color mint;
 
-  /// Soft brand tint: illustration shapes, the group tile, a member colour, the
-  /// outline of an open tile. Pale in light, a muted violet in dark. Text on it
-  /// is `text` (9.3:1 light, 6.7:1 dark). Never text itself.
+  /// Soft brand tint: illustration shapes, the group tile, the outline of an
+  /// open tile. Pale in light, a muted violet in dark. Text on it is `text`
+  /// (9.3:1 light, 6.7:1 dark). Never text itself.
   final Color lavender;
 
   /// Screen background. Also the inset ground inside a card: a neutral date
@@ -251,6 +256,29 @@ class AppColors extends ThemeExtension<AppColors> {
   /// themes.
   final Color onButter;
 
+  /// A member colour: the original plum, whatever theme a group wears. An
+  /// avatar ground only: never a button, a chip or a status. Text on it is
+  /// on-plum.
+  final Color memberPlum;
+
+  /// A member colour and the fill of the heart reaction: the original coral,
+  /// the same in both themes and whatever theme a group wears. Never a button,
+  /// a chip or a status. Text on it is on-member-coral.
+  final Color memberCoral;
+
+  /// The initial on member-coral (5.7:1 light, 6.8:1 dark). Dark ink in both
+  /// themes, whatever theme a group wears.
+  final Color onMemberCoral;
+
+  /// A member colour: the original lavender, whatever theme a group wears. An
+  /// avatar ground only: never a button, a chip or a status. Text on it is
+  /// on-member-lavender.
+  final Color memberLavender;
+
+  /// The initial on member-lavender (9.3:1 light, 6.7:1 dark), whatever theme a
+  /// group wears.
+  final Color onMemberLavender;
+
   /// Dim layer behind sheets and menus.
   final Color scrim;
 
@@ -303,6 +331,11 @@ class AppColors extends ThemeExtension<AppColors> {
     onSlate: Color(0xFF2A1745),
     butter: Color(0xFFF7E27A),
     onButter: Color(0xFF2A1745),
+    memberPlum: Color(0xFF2A1745),
+    memberCoral: Color(0xFFFF6B4A),
+    onMemberCoral: Color(0xFF2A1745),
+    memberLavender: Color(0xFFCDBFE3),
+    onMemberLavender: Color(0xFF2A1745),
     scrim: Color(0x592A1745),
   );
 
@@ -355,6 +388,11 @@ class AppColors extends ThemeExtension<AppColors> {
     onSlate: Color(0xFF140B22),
     butter: Color(0xFFF7E27A),
     onButter: Color(0xFF140B22),
+    memberPlum: Color(0xFF7250D3),
+    memberCoral: Color(0xFFFF6B4A),
+    onMemberCoral: Color(0xFF140B22),
+    memberLavender: Color(0xFF5C4792),
+    onMemberLavender: Color(0xFFF4EFFA),
     scrim: Color(0x8C000000),
   );
 
@@ -407,6 +445,11 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? onSlate,
     Color? butter,
     Color? onButter,
+    Color? memberPlum,
+    Color? memberCoral,
+    Color? onMemberCoral,
+    Color? memberLavender,
+    Color? onMemberLavender,
     Color? scrim,
   }) {
     return AppColors(
@@ -457,6 +500,11 @@ class AppColors extends ThemeExtension<AppColors> {
       onSlate: onSlate ?? this.onSlate,
       butter: butter ?? this.butter,
       onButter: onButter ?? this.onButter,
+      memberPlum: memberPlum ?? this.memberPlum,
+      memberCoral: memberCoral ?? this.memberCoral,
+      onMemberCoral: onMemberCoral ?? this.onMemberCoral,
+      memberLavender: memberLavender ?? this.memberLavender,
+      onMemberLavender: onMemberLavender ?? this.onMemberLavender,
       scrim: scrim ?? this.scrim,
     );
   }
@@ -512,6 +560,11 @@ class AppColors extends ThemeExtension<AppColors> {
       onSlate: Color.lerp(onSlate, other.onSlate, t)!,
       butter: Color.lerp(butter, other.butter, t)!,
       onButter: Color.lerp(onButter, other.onButter, t)!,
+      memberPlum: Color.lerp(memberPlum, other.memberPlum, t)!,
+      memberCoral: Color.lerp(memberCoral, other.memberCoral, t)!,
+      onMemberCoral: Color.lerp(onMemberCoral, other.onMemberCoral, t)!,
+      memberLavender: Color.lerp(memberLavender, other.memberLavender, t)!,
+      onMemberLavender: Color.lerp(onMemberLavender, other.onMemberLavender, t)!,
       scrim: Color.lerp(scrim, other.scrim, t)!,
     );
   }

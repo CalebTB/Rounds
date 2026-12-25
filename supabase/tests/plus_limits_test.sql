@@ -11,7 +11,7 @@
 --   Riley: in Book Club too, later in The Usuals. Morgan: no group.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(209);
+select plan(212);
 
 -- Setup -----------------------------------------------------------------------
 
@@ -145,6 +145,17 @@ as $$
   select count(*)::int from public.group_messages m
    where m.group_id = pg_temp.t(group_name)
      and m.kind = 'system' and m.data ->> 'line' = 'chat_clearing';
+$$;
+
+-- The crew messages search finds for a word, as person n.
+create function pg_temp.found(n integer, group_name text, word text)
+returns text
+language sql
+as $$
+  select pg_temp.run(n, format(
+    'select coalesce(string_agg(m ->> ''body'', '', ''), ''none'')
+       from jsonb_array_elements(public.search_group(%L, %L) -> ''messages'') m',
+    pg_temp.t(group_name), word));
 $$;
 
 create function pg_temp.limits(n integer, group_name text)
@@ -493,6 +504,8 @@ select is(pg_temp.seen(3, format('select 1 from public.chat_poll_choices where p
   0, 'with its choices');
 select is(pg_temp.seen(3, format('select 1 from public.headcounts where id = %L', pg_temp.t('old_headcount'))),
   0, 'and an old headcount');
+select is(pg_temp.found(3, 'usuals', 'usuals_old'), 'none', 'search leaves a locked message out');
+select is(pg_temp.found(3, 'usuals', 'usuals_near'), 'usuals_near', 'and finds one of the last year');
 select ok(pg_temp.seen(3, format('select 1 from public.chat_polls where group_id = %L', pg_temp.t('usuals'))) > 0,
   'newer polls are read');
 select is(pg_temp.try(3, format('select public.react_to_group_message(%L, ''like'')', pg_temp.t('usuals_old'))),
@@ -527,6 +540,7 @@ select is(pg_temp.try(3, format('select public.send_group_message(%L, gen_random
 select pg_temp.pass('usuals', interval '30 days');
 select is(pg_temp.seen(3, format('select 1 from public.group_messages where id = %L', pg_temp.t('usuals_old'))),
   1, 'renewed: it opens again');
+select is(pg_temp.found(3, 'usuals', 'usuals_old'), 'usuals_old', 'and search finds it again');
 select is(pg_temp.try(3, format('select public.vote_in_chat_poll(%L)', pg_temp.t('old_choice'))), 'ok',
   'the old poll too');
 select is(pg_temp.try(2, format('select public.close_chat_poll(%L)', pg_temp.t('old_poll'))), 'ok',

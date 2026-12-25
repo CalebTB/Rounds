@@ -1,6 +1,6 @@
 # Raised limits piece 1 · Part A · Limits on the server
 
-Built Dec 25, 2026 on `limits-1/server`, from the approved raised limits and search plan (Caleb, Dec 25, 2026), piece `limits-1`, Part A. The plan file, `limits-search-plan.md`, comes into this folder with pull request 164. Cut from `dev` at `0cd1bd4`, with the pass (pull request 165) in it. Pull request 166 into `dev`: "Limits 1 · Part A: limits on the server".
+Built Dec 25, 2026 on `limits-1/server`, from the approved raised limits and search plan (Caleb, Dec 25, 2026), piece `limits-1`, Part A. The plan is `docs/sprints/limits-search-plan.md`. Cut from `dev` at `0cd1bd4`, with the pass (pull request 165) in it; `dev` was merged in once search (pull request 164) was there. Pull request 166 into `dev`: "Limits 1 · Part A: limits on the server".
 
 The close folds this note into the piece's own note.
 
@@ -29,7 +29,8 @@ Every file this part touched:
 | --- | --- |
 | `supabase/migrations/20261225233000_plus_limits.sql` | New |
 | `supabase/migrations/20261225233500_locked_crew_cards.sql` | New: what the access audit found |
-| `supabase/tests/plus_limits_test.sql` | New, 209 checks |
+| `supabase/migrations/20261225234000_search_skips_locked.sql` | New: search leaves out locked messages |
+| `supabase/tests/plus_limits_test.sql` | New, 212 checks |
 | `supabase/tests/crew_access_test.sql` | Its list of every security definer function gains three |
 | `docs/names.json` | The ten new functions |
 | `docs/spec/v1-feature-spec.md` | The `app_config`, `message_reactions` and `group_messages` rows, and the "Updated Dec 25" line (Caleb's yes, Dec 25, 4:30 PM Central) |
@@ -46,6 +47,7 @@ Every file this part touched:
 
 - `20261225233000_plus_limits.sql`: no new table. `app_config` keys `plus_wish_links_max_count` (30), `plus_poll_choices_max_count` (12), `plus_poll_max_days` (10), `crew_chat_lapse_days` (60), `crew_chat_warn_days` (14). Functions `group_limit`, `wishlist_limit`, `group_limits`, `is_emoji`, `group_plus_until`, `crew_chat_locks_before`, `crew_chat_locked`, `my_locked_crew_chats`, `crew_chat_clears_at`, `refuse_locked_crew_message`. Changes `react_to_message`, `react_to_group_message`, `start_chat_poll`, `create_poll`, `enforce_poll_max_days`, `wishlist_place_item` and `clear_old_group_chats`; the read policies of `group_messages` and `chat_polls`; and the reaction check on both reaction tables. New error RD105 `plus_only`.
 - `20261225233500_locked_crew_cards.sql`: changes `refuse_locked_crew_message`, and adds its triggers on `headcounts` and `chat_polls`.
+- `20261225234000_search_skips_locked.sql`: changes `search_group`, which read the crew chat as its owner and so still found locked messages.
 
 RD106 and RD107 were set aside for this part and not used.
 
@@ -87,9 +89,7 @@ The ten functions above, all in `docs/names.json`.
   - Send it as the keyboard gives it. A heart with and without its color mark are two texts, so count them as one on the phone if both turn up.
   - Add the push's words to the strings file and to `reactionKey` in `supabase/functions/send-push/words.ts`.
 - **C, screens:** the warning line is a system message with `data` `{"line": "chat_clearing", "clears_at": "<moment>"}`. It stays in the chat after a renewal, so word it so that it still reads true. Until C is built, a phone leaves the line out but counts it as unread.
-- **Search (pull request 164): merge it before this one.**
-  - Its migration is dated earlier than these two.
-  - `search_group` reads the crew chat as its owner, so it would still find locked messages. Once 164 is in `dev`, this branch brings `dev` in and adds the lock to it, before it merges.
+- **Search:** its latest definition is in `20261225234000_search_skips_locked.sql`. A later change to `search_group` starts from that one.
 - **Photos (`photos-1` Part A):** its migration, `20261225230000`, is dated earlier too. Whichever merges second must carry the later date.
 
 ## Known bugs and rough edges
@@ -113,9 +113,9 @@ None for this part. For the close, on staging with the test switch on: as a memb
 
 ## Checks
 
-- Database tests, on a scratch Postgres 16 with pgTAP built from every migration (no Docker in this session): 0 of 108 files failed. `plus_limits_test.sql`: 209 of 209.
+- Database tests, on a scratch Postgres 16 with pgTAP built from every migration (no Docker in this session): 0 of 109 files failed, with `dev` merged in. `plus_limits_test.sql`: 212 of 212.
 - `python3 scripts/check_all.py`: clean.
-- **Access audit** (`rls-auditor`, Dec 25), of the first migration: no way found to read a locked message, poll or headcount directly, to go over a limit, or to make the clear delete early. It found that a remembered id still let someone make an event from a locked headcount, close a locked card and be given its question, or mark something as made from a locked message. The second migration refuses all three, with tests. The audit was not run again after that.
+- **Access audit** (`rls-auditor`, Dec 25), of the first migration: no way found to read a locked message, poll or headcount directly, to go over a limit, or to make the clear delete early. It found that a remembered id still let someone make an event from a locked headcount, close a locked card and be given its question, or mark something as made from a locked message. The second migration refuses all three, with tests. The audit was not run again after that, nor over the search change.
 - Timed on a crew chat of 40,000 messages, half of them locked: the newest 50 in under 2 ms, the chat's summary in about 95 ms.
 - `flutter analyze` and the Flutter tests: not run here, no Dart file changed. `supabase db lint` and the security advisors: not runnable here. CI runs them all.
 - Not tested: Realtime with a locked message (no Realtime server here; it follows the same read policy).
