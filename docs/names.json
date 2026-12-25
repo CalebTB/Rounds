@@ -173,6 +173,7 @@
   "expense_people",
   "profile_photo_user_id",
   "refuse_deleted_account",
+  "refuse_no_birthday",
   "my_birth_year",
   "set_profile_photo",
   "my_notification_prefs",
