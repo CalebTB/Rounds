@@ -41,6 +41,11 @@ const List<_Pair> _pairs = [
   ('onCocoa', 'cocoa', _Kind.text),
   ('onSlate', 'slate', _Kind.text),
   ('onButter', 'butter', _Kind.text),
+  // The three that keep the original plum, coral and lavender whatever
+  // theme a group wears (themes-1, Part A), each with its ink.
+  ('onPlum', 'memberPlum', _Kind.text),
+  ('onMemberCoral', 'memberCoral', _Kind.text),
+  ('onMemberLavender', 'memberLavender', _Kind.text),
   // The Close button on the opened birthday card (V2BdayCardOpen).
   ('plum', 'onPlum', _Kind.icon),
   ('sunnyInk', 'sunnyTint', _Kind.text),
@@ -90,6 +95,11 @@ Color _token(AppColors c, String name) => switch (name) {
   'onSlate' => c.onSlate,
   'butter' => c.butter,
   'onButter' => c.onButter,
+  'memberPlum' => c.memberPlum,
+  'memberCoral' => c.memberCoral,
+  'onMemberCoral' => c.onMemberCoral,
+  'memberLavender' => c.memberLavender,
+  'onMemberLavender' => c.onMemberLavender,
   'bg' => c.bg,
   'surface' => c.surface,
   'fill' => c.fill,
@@ -115,9 +125,8 @@ Color _token(AppColors c, String name) => switch (name) {
 
 /// WCAG's relative luminance of an opaque colour.
 double _luminance(Color c) {
-  double channel(double v) => v <= 0.03928
-      ? v / 12.92
-      : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  double channel(double v) =>
+      v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
   return 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
 }
 

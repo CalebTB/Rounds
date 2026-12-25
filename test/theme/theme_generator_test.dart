@@ -38,7 +38,13 @@ void main() {
       // text, on-coral, on-sunny and on-mint are {plum} in light.
       expect(out, contains('text: Color(0xFF123456)'));
       expect(out, contains('onCoral: Color(0xFF123456)'));
-      expect(out, isNot(contains('0xFF2A1745')));
+      // The member colours are written out, so they keep the original plum
+      // when plum changes, as they must when a group wears a theme
+      // (themes-1, Part A). Nothing else keeps it.
+      expect(out, contains('memberPlum: Color(0xFF2A1745)'));
+      expect(out, contains('onMemberCoral: Color(0xFF2A1745)'));
+      expect(out, contains('onMemberLavender: Color(0xFF2A1745)'));
+      expect('0xFF2A1745'.allMatches(out), hasLength(3));
     },
   );
 
