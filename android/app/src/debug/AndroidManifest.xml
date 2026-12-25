@@ -8,5 +8,17 @@
          (http://10.0.2.2:54321 from the emulator, the Mac's address on the
          Wi-Fi from a phone). Release builds keep Android's default, https
          only. -->
-    <application android:usesCleartextTraffic="true"/>
+    <application android:usesCleartextTraffic="true">
+        <!-- act-0, the phone test (throwaway, never merged): adb stands in
+             for a push arriving. Debug builds only, and only for callers
+             holding DUMP, which adb's shell has and other apps don't. -->
+        <receiver
+            android:name="com.calebbyers.rounds.Act0PostReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.calebbyers.rounds.ACT0_POST"/>
+            </intent-filter>
+        </receiver>
+    </application>
 </manifest>

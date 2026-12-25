@@ -74,6 +74,7 @@ object Act0 {
     fun answer(context: Context, intent: Intent) {
         val eventId = intent.getStringExtra("event_id") ?: return
         val answer = intent.getStringExtra("answer") ?: return
+        if (answer !in labels) return
         val title = intent.getStringExtra("event_title") ?: "the plan"
         val state = ActivityManager.RunningAppProcessInfo()
         ActivityManager.getMyMemoryState(state)
@@ -159,7 +160,7 @@ object Act0 {
         if (kept.optDouble("expires_at", 0.0) > System.currentTimeMillis() / 1000.0 + 60) return kept
         val fresh = send(config, "POST", "/auth/v1/token?grant_type=refresh_token",
             JSONObject().put("refresh_token", kept.getString("refresh_token")).toString(), null, null)
-        storage(context) { s, done -> s.write(config.sessionKey, fresh, done.forUnit()) }
+        storage<Void>(context) { s, done -> s.write(s.addPrefixToKey(config.sessionKey), fresh, done) }
         return JSONObject(fresh)
     }
 
@@ -228,8 +229,6 @@ object Act0 {
         var failure: Exception? = null
         override fun onSuccess(result: T) { value = result; latch.countDown() }
         override fun onError(e: Exception) { failure = e; latch.countDown() }
-        @Suppress("UNCHECKED_CAST")
-        fun forUnit() = this as SecurePreferencesCallback<Void>
         fun await(): T? {
             if (!latch.await(8, TimeUnit.SECONDS)) error("secure storage timed out")
             failure?.let { throw it }
@@ -248,7 +247,7 @@ object Act0 {
     }
 
     private fun readSession(context: Context, config: Config): JSONObject {
-        val kept = storage<String>(context) { s, done -> s.read(config.sessionKey, done) }
+        val kept = storage<String>(context) { s, done -> s.read(s.addPrefixToKey(config.sessionKey), done) }
             ?: error("nobody is signed in")
         return JSONObject(kept)
     }
@@ -262,16 +261,31 @@ object Act0 {
     }
 }
 
-/** Gets the button's tap, and a "post a test" from adb, with no activity. */
+/** Gets the button's tap, with no activity. Not exported: only the app's
+ *  own PendingIntent reaches it. */
 class Act0Receiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Act0.ANSWER) return
         val pending = goAsync()
         thread {
             try {
-                when (intent.action) {
-                    Act0.ANSWER -> Act0.answer(context.applicationContext, intent)
-                    Act0.POST -> Act0.postTest(context.applicationContext)
-                }
+                Act0.answer(context.applicationContext, intent)
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+}
+
+/** Stands in for a push arriving: adb asks for a test notification. In the
+ *  debug manifest only, and only for callers holding DUMP, as adb does. */
+class Act0PostReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Act0.POST) return
+        val pending = goAsync()
+        thread {
+            try {
+                Act0.postTest(context.applicationContext)
             } finally {
                 pending.finish()
             }
