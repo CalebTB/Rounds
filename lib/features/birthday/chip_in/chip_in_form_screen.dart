@@ -28,8 +28,10 @@ enum ChipInFormEnd {
 }
 
 /// Start a chip-in for [plan] (V2BdayChipInNew; Builds 2), from the plan's
-/// Gift chip-in row, over the whole screen (`showChipInForm`). Once it has
-/// started, the chip-in opens over the plan in [tabRoot] (V2BdayChipIn).
+/// Gift chip-in row, over the whole screen, sliding in from the side as
+/// the plan's other rows' screens do (`pushChipInForm`). Once it has
+/// started, the form slides away from the chip-in, already open over the
+/// plan in [tabRoot] (V2BdayChipIn).
 /// A second start on the same plan is refused: the first one opens, and a
 /// toast says so (Done when 1).
 Future<void> startChipIn(
@@ -40,7 +42,7 @@ Future<void> startChipIn(
   final router = GoRouter.of(context);
   final toasts = ToastHost.maybeOf(context);
   final strings = AppLocalizations.of(context);
-  final end = await showChipInForm<ChipInFormEnd>(
+  final end = await pushChipInForm<ChipInFormEnd>(
     context,
     (_) => ChipInFormScreen(planId: plan.id, personName: plan.personName),
   );
@@ -52,7 +54,9 @@ Future<void> startChipIn(
       ),
     );
   }
-  unawaited(router.push(chipInLocation(tabRoot, plan.id)));
+  unawaited(
+    router.push(chipInLocation(tabRoot, plan.id), extra: ChipInArrival.inPlace),
+  );
 }
 
 /// The organiser's Change the chip-in (Decided 6): the same form, filled

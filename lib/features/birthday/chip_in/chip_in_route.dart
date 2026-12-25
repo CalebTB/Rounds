@@ -14,6 +14,11 @@ const chipInSegment = 'chip-in';
 String chipInLocation(String tabRoot, String planId) =>
     '${AppRoutes.birthdayPlan(tabRoot, planId)}/$chipInSegment';
 
+/// Sent as the `extra` of a push to [chipInLocation] when a form that
+/// covers the plan is about to slide away: the chip-in is there at once
+/// behind it, rather than sliding in as the form slides out.
+enum ChipInArrival { inPlace }
+
 /// The gift chip-in's route (V2BdayChipIn; bday-3, Part B): pushed over
 /// the birthday plan in the tab it was opened in, keeping the tab bar
 /// (Motion 10).
@@ -28,5 +33,6 @@ GoRoute chipInRoute() => GoRoute(
       planId: state.pathParameters[AppRoutes.planIdParameter]!,
       tabRoot: birthdayTabRoot(state.matchedLocation),
     ),
+    inPlace: state.extra == ChipInArrival.inPlace,
   ),
 );

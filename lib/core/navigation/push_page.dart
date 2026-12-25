@@ -9,12 +9,31 @@ import 'quiet_tab_reset.dart';
 /// phone's own Reduce Motion on (Sprint 2, decision 24). A plain
 /// `GoRoute.builder` makes a Material page whose crossfade Flutter would
 /// cut to a twentieth.
-PushPage<void> pushPage(GoRouterState state, Widget child) =>
-    PushPage<void>(key: state.pageKey, name: state.name, child: child);
+///
+/// With [inPlace] it doesn't slide in: it is there at once, for a page
+/// opened behind one that is about to slide away. It still slides out.
+PushPage<void> pushPage(
+  GoRouterState state,
+  Widget child, {
+  bool inPlace = false,
+}) => PushPage<void>(
+  key: state.pageKey,
+  name: state.name,
+  inPlace: inPlace,
+  child: child,
+);
 
 /// A Material page whose route keeps its length (`KeepsMotionLength`).
 class PushPage<T> extends MaterialPage<T> {
-  const PushPage({super.key, super.name, required super.child});
+  const PushPage({
+    super.key,
+    super.name,
+    this.inPlace = false,
+    required super.child,
+  });
+
+  /// There at once, with no slide in.
+  final bool inPlace;
 
   @override
   Route<T> createRoute(BuildContext context) => _PushRoute<T>(this);
@@ -37,6 +56,10 @@ class _PushRoute<T> extends PageRoute<T>
 
   @override
   String get debugLabel => '${super.debugLabel}(${_page.name})';
+
+  @override
+  Duration get transitionDuration =>
+      _page.inPlace ? Duration.zero : super.transitionDuration;
 
   /// Dropped as its tab comes back (`QuietTabReset`), it goes at once
   /// rather than slide away. The Material route reads this when it pops.
