@@ -6,7 +6,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/links/event_links.dart';
 import 'package:rounds/core/navigation/app_routes.dart';
-import 'package:rounds/core/widgets/widgets.dart';
 import 'package:rounds/features/event_form/whos_it_for_field.dart';
 
 import '../features/event_form/event_form_support.dart'
