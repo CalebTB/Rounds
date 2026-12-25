@@ -40,7 +40,7 @@ Two rules go further than the policies: a message the caller reported isn't foun
 
 ## What was left out, and why
 
-- **The spec's `app_config` row** doesn't have the two new keys. `docs/spec/` is read-only, and this plan's approval doesn't mention a spec change, as the Birthday plans' did. It needs Caleb's yes, then one small commit.
+- **The spec's `app_config` row** was left out at first: `docs/spec/` is read-only, and this plan's approval doesn't mention a spec change, as the Birthday plans' did. Caleb said yes in the thread on Dec 25, 2026, and the two keys went in as one small commit ("Caleb's edit").
 - **The phone's side:** no repository, model or fake. The plan gives Part A the server only; Part B owns `lib/`.
 - **Seeds:** `supabase/seeds/cases.sql` is unchanged. The test people's cases already have events, chats and places to find.
 
@@ -100,7 +100,6 @@ Server function `search_group`. In `docs/names.json`.
 
 - "cafe" doesn't find "café" (A2).
 - Search doesn't find a Who's free question or a chat poll's question (A3).
-- The spec's `app_config` row is behind by two keys (left out, above).
 
 ## Done-when checks
 
