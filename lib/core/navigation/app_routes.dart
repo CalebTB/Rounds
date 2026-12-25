@@ -225,6 +225,55 @@ abstract final class AppRoutes {
   static String eventOn(String tabRoot, String eventId) =>
       '$tabRoot/$eventSegment/$eventId';
 
+  /// An event opened on its Photos page rather than its Details
+  /// (V2PhotosAll, photos-1), pushed inside [tabRoot] as [eventOn] is: from
+  /// the album and, in `photos-2`, Home and the chat's ask.
+  static String eventPhotosOn(String tabRoot, String eventId) =>
+      '$tabRoot/$photosSegment/$eventId';
+
+  /// The part of [eventPhotosOn] after the tab, before the event's id.
+  static const photosSegment = 'photos';
+
+  /// [eventPhotosOn]'s path under a tab, for the router.
+  static const eventPhotosPattern = '$photosSegment/:$eventIdParameter';
+
+  /// A group's album (V2Album, photos-1), pushed inside the tab it was
+  /// opened from, keeping the tab bar: from Crew and from Group settings,
+  /// which opens in every tab.
+  static String albumOn(String tabRoot, String groupId) =>
+      '$tabRoot/$albumSegment/$groupId';
+
+  /// The part of [albumOn] after the tab, before the group's id.
+  static const albumSegment = 'album';
+
+  /// [albumOn]'s path under a tab, for the router.
+  static const albumPattern = '$albumSegment/:$groupIdParameter';
+
+  /// One photo, full screen (V2PhotoOpen, photos-1), over everything, the
+  /// tab bar and a chat included. Open it with `openPhoto`.
+  static String photo({required String eventId, required String photoId}) =>
+      '$photoRoot/$eventId/$photoId';
+
+  /// What every [photo] starts with.
+  static const photoRoot = '/photo';
+
+  /// [photo]'s path, for the router.
+  static const photoPattern =
+      '$photoRoot/:$eventIdParameter/:$photoIdParameter';
+
+  /// The name of the photo's id in [photoPattern].
+  static const photoIdParameter = 'photoId';
+
+  /// Making a collage of an event's photos (V2CollagePick, photos-2): full
+  /// screen, outside the tabs, with no tab bar, as a form is.
+  static String collage(String eventId) => '$collageRoot/$eventId';
+
+  /// What every [collage] starts with.
+  static const collageRoot = '/collage';
+
+  /// [collage]'s path, for the router.
+  static const collagePattern = '$collageRoot/:$eventIdParameter';
+
   /// Your profile (MvpYou), pushed inside the tab it was opened from,
   /// keeping the tab bar: your initial in the top bar, or your own row on
   /// Crew (Sprint 11).

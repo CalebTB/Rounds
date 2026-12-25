@@ -11991,6 +11991,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The group’s chip-in for {wish}. Opens the chip-in.'**
   String wishlistGroupChipInLabel(String wish);
+
+  /// The last tile of an event in the album and on the event chat's photos card, over its picture: how many more photos there are (V2Album). Photos piece 1, shared.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String photosMore(int count);
+
+  /// The event's second page, beside Details, and its half of the switch while there are no photos (V2PhotosEmpty). Photos piece 1, Part B: its words go under this one, all starting photosEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photosEventPage;
+
+  /// Saves the open photo to the phone (V2PhotoOpen). Photos piece 1, Part C: its words go under this one, all starting photoOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get photoOpenSave;
+
+  /// The group album's title, its card on Crew and its row in Group settings (V2Album, V2AlbumCrew, V2AlbumManage). Photos piece 1, Part D: its words go under this one, all starting photosAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Album'**
+  String get photosAlbumTitle;
+
+  /// The button on a free group's Photos page (V2PhotosLocked). Photos piece 1, Part E: its words go under this one, all starting photosLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'See Rounds+'**
+  String get photosLockedSeePlus;
 }
 
 class _AppLocalizationsDelegate

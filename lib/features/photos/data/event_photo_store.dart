@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-/// Puts photos on an event, in the three steps the server takes them in
+/// Puts photos on an event and takes them off. Adding goes in the three steps the server takes them in
 /// (the `event_photos` migration's header): keep a place, upload the
 /// photo's two files, say both are up. Each step can be sent again and
 /// changes nothing the second time.
@@ -33,6 +33,11 @@ abstract interface class EventPhotoStore {
 
   /// Takes the photo and its files away for everyone.
   Future<void> remove(String photoId);
+
+  /// Reports a friend's photo to the Rounds team. It is hidden for the
+  /// caller from then on, and whoever added it isn't told. Reporting it
+  /// again changes nothing.
+  Future<void> report(String photoId);
 }
 
 /// The name of a photo's file in Storage, as the server's

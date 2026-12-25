@@ -7,7 +7,7 @@ import 'event_photo_failure.dart';
 import 'event_photo_store.dart';
 
 /// Event photos on Supabase: the server functions `start_event_photo`,
-/// `finish_event_photo` and `remove_event_photo`, and the private bucket
+/// `finish_event_photo`, `remove_event_photo` and `report_event_photo`, and the private bucket
 /// `event-photos`, whose policies let a person upload only into a place
 /// they kept.
 ///
@@ -74,6 +74,10 @@ class SupabaseEventPhotoStore implements EventPhotoStore {
   @override
   Future<void> remove(String photoId) =>
       _call('remove_event_photo', {'photo_id': photoId});
+
+  @override
+  Future<void> report(String photoId) =>
+      _call('report_event_photo', {'photo_id': photoId});
 
   Future<void> _call(String function, Map<String, Object> params) async {
     try {

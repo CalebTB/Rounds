@@ -85,6 +85,8 @@ flutter:
   # (lib/core/widgets/icons/), never by path from a screen.
   assets:
     - assets/icons/
+    # The example photos on a free group's Photos page (photos-1).
+    - assets/photos/
 
   # The display face, for the wordmark only. Read straight from the design
   # hand-off so there is one copy of the file.

@@ -24,6 +24,8 @@ import '../../features/one_offs/claim/web_answers_email_screen.dart';
 import '../../features/one_offs/round/make_round_screen.dart';
 import '../../features/notify/notify_screen.dart';
 import '../../features/pay_links/pay_links_screen.dart';
+import '../../features/photos/collage/collage_route.dart';
+import '../../features/photos/viewer/photo_viewer_route.dart';
 import '../../features/poll_form/poll_from_crew_chat.dart';
 import '../../features/poll_form/poll_from_message.dart';
 import '../../features/poll_form/start_poll_screen.dart';
@@ -417,6 +419,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
+      // One photo opens over everything (photos-1), and Collage rises as a
+      // form does (photos-2).
+      photoViewerRoute(),
+      collageRoute(),
       _tabsShell(appTabs, root),
       // Inside a one-off: its own tabs (Sprint 17).
       _tabsShell(oneOffTabs, root, oneOff: true),

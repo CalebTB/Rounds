@@ -17,7 +17,7 @@ import '../../../support/fake_auth.dart';
 import '../../../support/fake_id_maker.dart';
 import '../../../support/fake_online_status.dart';
 import '../../home/home_support.dart' show jordan, sam;
-import 'fake_event_photo_store.dart';
+import '../../../support/fake_event_photo_store.dart';
 
 const event = 'dinner';
 

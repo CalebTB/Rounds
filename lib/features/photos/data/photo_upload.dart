@@ -56,7 +56,3 @@ class PhotoUpload {
 
 /// A photo from this phone that everyone can now see, under [photoId].
 typedef PhotoLanded = ({String key, String eventId, String photoId});
-
-/// Reads a picked photo's bytes. Called when its turn comes, so twenty
-/// photos picked together aren't all in memory at once.
-typedef ReadPhoto = Future<Uint8List> Function();

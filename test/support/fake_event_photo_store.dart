@@ -38,6 +38,9 @@ class FakeEventPhotoStore implements EventPhotoStore {
   @override
   Future<void> remove(String photoId) => _step('remove $photoId');
 
+  @override
+  Future<void> report(String photoId) => _step('report $photoId');
+
   Future<void> _step(String step) async {
     steps.add(step);
     await holds[step]?.future;
