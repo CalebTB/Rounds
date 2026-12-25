@@ -5,9 +5,9 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rounds/features/event_photos/event_photo_failure.dart';
-import 'package:rounds/features/event_photos/event_photo_store.dart';
-import 'package:rounds/features/event_photos/supabase_event_photo_store.dart';
+import 'package:rounds/features/photos/data/event_photo_failure.dart';
+import 'package:rounds/features/photos/data/event_photo_store.dart';
+import 'package:rounds/features/photos/data/supabase_event_photo_store.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _event = '30000000-0000-4000-8000-000000000001';

@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/auth/auth_providers.dart';
-import '../../core/connectivity/connectivity_providers.dart';
-import '../../core/ids/id_maker_provider.dart';
+import '../../../core/auth/auth_providers.dart';
+import '../../../core/connectivity/connectivity_providers.dart';
+import '../../../core/ids/id_maker_provider.dart';
 import 'event_photo_failure.dart';
 import 'event_photo_providers.dart';
 import 'photo_shrinker.dart';

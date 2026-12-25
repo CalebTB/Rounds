@@ -5,9 +5,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
-import 'package:rounds/features/event_photos/event_photo_failure.dart';
-import 'package:rounds/features/event_photos/phone_photo_shrinker.dart';
-import 'package:rounds/features/event_photos/photo_shrinker.dart';
+import 'package:rounds/features/photos/data/event_photo_failure.dart';
+import 'package:rounds/features/photos/data/phone_photo_shrinker.dart';
+import 'package:rounds/features/photos/data/photo_shrinker.dart';
 
 const _shrinker = PhonePhotoShrinker();
 

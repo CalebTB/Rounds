@@ -8,15 +8,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rounds/core/auth/auth_providers.dart';
 import 'package:rounds/core/connectivity/connectivity_providers.dart';
 import 'package:rounds/core/ids/id_maker_provider.dart';
-import 'package:rounds/features/event_photos/event_photo_failure.dart';
-import 'package:rounds/features/event_photos/event_photo_providers.dart';
-import 'package:rounds/features/event_photos/photo_upload.dart';
-import 'package:rounds/features/event_photos/photo_uploads.dart';
+import 'package:rounds/features/photos/data/event_photo_failure.dart';
+import 'package:rounds/features/photos/data/event_photo_providers.dart';
+import 'package:rounds/features/photos/data/photo_upload.dart';
+import 'package:rounds/features/photos/data/photo_uploads.dart';
 
-import '../../support/fake_auth.dart';
-import '../../support/fake_id_maker.dart';
-import '../../support/fake_online_status.dart';
-import '../home/home_support.dart' show jordan, sam;
+import '../../../support/fake_auth.dart';
+import '../../../support/fake_id_maker.dart';
+import '../../../support/fake_online_status.dart';
+import '../../home/home_support.dart' show jordan, sam;
 import 'fake_event_photo_store.dart';
 
 const event = 'dinner';

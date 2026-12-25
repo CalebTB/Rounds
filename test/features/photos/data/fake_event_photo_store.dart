@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:rounds/features/event_photos/event_photo_failure.dart';
-import 'package:rounds/features/event_photos/event_photo_store.dart';
-import 'package:rounds/features/event_photos/photo_shrinker.dart';
+import 'package:rounds/features/photos/data/event_photo_failure.dart';
+import 'package:rounds/features/photos/data/event_photo_store.dart';
+import 'package:rounds/features/photos/data/photo_shrinker.dart';
 
 /// An [EventPhotoStore] that writes down each step it is asked for in
 /// [steps], such as `start a` or `upload a small`, with a photo's id as the
