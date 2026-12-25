@@ -6,9 +6,12 @@ import '../../core/theme/theme.dart';
 import 'chat_reaction.dart';
 
 /// One of Rounds' six reactions, drawn in code (V2ReactionPack): a filled
-/// shape in the theme's `mint`, `coral`, `peach`, `sunny`, `berry` or
-/// `sky`, outlined in `on-sunny`, so it follows light and dark and looks
-/// the same on iPhone and Android. Never emoji text.
+/// shape in the theme's `mint`, `member-coral`, `peach`, `sunny`, `berry`
+/// or `sky`, outlined in `on-sunny`, so it follows light and dark and
+/// looks the same on iPhone and Android. Never emoji text.
+///
+/// No fill is one a group's theme changes: Love's heart is `member-coral`,
+/// the original coral, not the brand's `coral` (themes-1, Part A).
 ///
 /// [size] is the square box: `ChatReactionAmounts.holdArt` in the hold
 /// row, `whoArt` in Who reacted, `badgeArt` on a badge. It is decoration:
@@ -34,7 +37,7 @@ class ChatReactionArt extends StatelessWidget {
 class _ArtColors {
   const _ArtColors({
     required this.mint,
-    required this.coral,
+    required this.memberCoral,
     required this.peach,
     required this.sunny,
     required this.berry,
@@ -45,7 +48,7 @@ class _ArtColors {
 
   factory _ArtColors.of(AppColors c) => _ArtColors(
     mint: c.mint,
-    coral: c.coral,
+    memberCoral: c.memberCoral,
     peach: c.peach,
     sunny: c.sunny,
     berry: c.berry,
@@ -55,7 +58,7 @@ class _ArtColors {
   );
 
   final Color mint;
-  final Color coral;
+  final Color memberCoral;
   final Color peach;
   final Color sunny;
   final Color berry;
@@ -72,7 +75,7 @@ class _ArtColors {
   bool operator ==(Object other) =>
       other is _ArtColors &&
       other.mint == mint &&
-      other.coral == coral &&
+      other.memberCoral == memberCoral &&
       other.peach == peach &&
       other.sunny == sunny &&
       other.berry == berry &&
@@ -82,7 +85,7 @@ class _ArtColors {
 
   @override
   int get hashCode =>
-      Object.hash(mint, coral, peach, sunny, berry, sky, outline, light);
+      Object.hash(mint, memberCoral, peach, sunny, berry, sky, outline, light);
 }
 
 /// V2ReactionPack's drawings, in their 24-unit box.
@@ -204,7 +207,7 @@ class _ReactionPainter extends CustomPainter {
         _shape(canvas, _thumb, colors.peach);
         canvas.restore();
       case ChatReaction.love:
-        _shape(canvas, _heart, colors.coral);
+        _shape(canvas, _heart, colors.memberCoral);
         _line(canvas, _shine, colors.light, _outline);
       case ChatReaction.haha:
         _shape(

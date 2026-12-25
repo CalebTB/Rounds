@@ -8,7 +8,7 @@
 -- (which is `supabase test db supabase/seeds/cases_test.sql`).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(36);
+select plan(40);
 
 \ir cases.sql
 
@@ -205,6 +205,21 @@ select is(
   (select count(*)::int from auth.users
     where id::text like '00000000-0000-4000-8000-00000000000_'),
   7, 'and the seven test people are still the only accounts with those ids');
+
+-- Rounds+ (plus-1): the switch is on, nobody starts with a pass, and a
+-- test person can turn one on.
+select is((select value #>> '{}' from public.app_config where key = 'plus_test_switch'), 'true',
+  'the Rounds+ test switch is on');
+select is((select count(*)::int from public.group_passes), 0, 'no group starts with a pass');
+set local role authenticated;
+select set_config('request.jwt.claims',
+  '{"sub": "00000000-0000-4000-8000-000000000001", "role": "authenticated"}', true) is not null as sam;
+select is(
+  public.set_test_plus((select id from public.groups where name = 'The Usuals'), 'active') ->> 'state',
+  'active', 'Sam can turn a test pass on for The Usuals');
+select is(public.group_has_plus((select id from public.groups where name = 'The Usuals')), true,
+  'and The Usuals then has Rounds+');
+reset role;
 
 select * from finish();
 rollback;

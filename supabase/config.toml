@@ -453,6 +453,13 @@ verify_jwt = false
 [functions.host]
 verify_jwt = false
 
+# apple-notices takes Apple's purchase, renewal and refund notices for Rounds+ (plus-1), and the
+# signed transaction a phone hands over after buying. Apple carries no JWT, so the gateway checks
+# none: the function proves Apple's signature on what it is sent, back to Apple's root, and writes
+# nothing otherwise (see supabase/functions/apple-notices/README.md).
+[functions.apple-notices]
+verify_jwt = false
+
 [analytics]
 # Off: the logs explorer isn't needed to build Rounds. Turn on to debug with logs.
 enabled = false
