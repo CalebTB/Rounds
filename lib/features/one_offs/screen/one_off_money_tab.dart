@@ -9,7 +9,6 @@ import '../../../core/config/app_config.dart';
 import '../../../core/navigation/app_routes.dart';
 import '../../../core/setup/setup_gate.dart';
 import '../../../core/state/while_shown.dart';
-import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../groups/selector/group_selector.dart';
@@ -40,29 +39,16 @@ class OneOffMoneyTab extends ConsumerWidget {
     return AppScreen(
       topBar: AppTopBar.tabRoot(
         title: strings.tabMoney,
-        selector: Row(
-          spacing: AppSpacing.space3,
-          children: [
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: groupSelectorOf(ref) ?? const SizedBox.shrink(),
-              ),
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const BellButton(),
-                AppIconButton(
-                  icon: AppIcons.plus,
-                  semanticLabel: strings.moneyTabAddExpense,
-                  onPressed: eventId == null ? null : addExpense,
-                ),
-                const AccountButton(),
-              ],
-            ),
-          ],
-        ),
+        actions: [
+          const BellButton(),
+          AppIconButton(
+            icon: AppIcons.plus,
+            semanticLabel: strings.moneyTabAddExpense,
+            onPressed: eventId == null ? null : addExpense,
+          ),
+          const AccountButton(),
+        ],
+        selector: groupSelectorOf(ref),
       ),
       body: eventId == null
           ? const MoneySkeleton()

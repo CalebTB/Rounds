@@ -67,6 +67,40 @@ void main() {
     expect(title.style!.fontSize, AppTextStyles.largeTitle.fontSize);
   });
 
+  testWidgets('with the group selector, a tab root keeps its buttons on the '
+      'selector\'s row, where Home has them, and its title under both', (
+    tester,
+  ) async {
+    const pill = SizedBox(key: Key('pill'), height: AppSizes.tapMin);
+    final actions = [
+      iconButton(AppIcons.plus, 'New event'),
+      iconButton(AppIcons.settings, 'Settings'),
+    ];
+    Future<List<Rect>> buttons(AppTopBar bar) async {
+      await pumpComponent(tester, bar, margins: false);
+      return [
+        for (var i = 0; i < actions.length; i++)
+          tester.getRect(find.byType(AppIconButton).at(i)),
+      ];
+    }
+
+    final home = await buttons(
+      AppTopBar.home(actions: actions, selector: pill),
+    );
+    final tab = await buttons(
+      AppTopBar.tabRoot(title: 'Events', actions: actions, selector: pill),
+    );
+    expect(tab, home);
+    expect(
+      tester.getCenter(find.byKey(const Key('pill'))).dy,
+      moreOrLessEquals(tab.first.center.dy),
+    );
+    expect(
+      tester.getRect(find.text('Events')).top,
+      greaterThanOrEqualTo(tab.first.bottom),
+    );
+  });
+
   testWidgets('a pushed screen shows back with the parent name', (
     tester,
   ) async {
