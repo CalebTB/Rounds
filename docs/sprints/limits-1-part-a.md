@@ -94,7 +94,8 @@ The ten functions above, all in `docs/names.json`.
 
 ## Known bugs and rough edges
 
-- **A locked poll or question can be handed back to the person who sent it,** if their phone repeats the very same send. It reaches nobody else.
+- **A locked poll or question can be handed back to the person who sent it,** if their phone repeats the very same send, or closes one that was already closed. It reaches nobody else, and changes nothing.
+- **A locked message can still be reported** by someone whose phone remembers its id. The words go to the report, never back to them. Kept for safety.
 - **`group_has_plus` answers for any group id,** as the pass decided (its A9). The audit noted it again.
 
 ## Done-when checks
@@ -115,7 +116,7 @@ None for this part. For the close, on staging with the test switch on: as a memb
 
 - Database tests, on a scratch Postgres 16 with pgTAP built from every migration (no Docker in this session): 0 of 109 files failed, with `dev` merged in. `plus_limits_test.sql`: 212 of 212.
 - `python3 scripts/check_all.py`: clean.
-- **Access audit** (`rls-auditor`, Dec 25), of the first migration: no way found to read a locked message, poll or headcount directly, to go over a limit, or to make the clear delete early. It found that a remembered id still let someone make an event from a locked headcount, close a locked card and be given its question, or mark something as made from a locked message. The second migration refuses all three, with tests. The audit was not run again after that, nor over the search change.
+- **Access audit** (`rls-auditor`, Dec 25), of the first migration: no way found to read a locked message, poll or headcount directly, to go over a limit, or to make the clear delete early. It found that a remembered id still let someone make an event from a locked headcount, close a locked card and be given its question, or mark something as made from a locked message. The second migration refuses all three, with tests. It was run again over the second and third migrations: no way found to read, find, answer or build on someone else's locked message. What it did find is the two locked-message lines under "Known bugs and rough edges", and that an error code can say a remembered card is closed or became an event.
 - Timed on a crew chat of 40,000 messages, half of them locked: the newest 50 in under 2 ms, the chat's summary in about 95 ms.
 - `flutter analyze` and the Flutter tests: not run here, no Dart file changed. `supabase db lint` and the security advisors: not runnable here. CI runs them all.
 - Not tested: Realtime with a locked message (no Realtime server here; it follows the same read policy).
