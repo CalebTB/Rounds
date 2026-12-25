@@ -8,6 +8,11 @@ import '../../tool/generate_theme.dart' as generate_theme;
 /// The generated colours file, from the repo root or a copy of it.
 const coloursFile = 'lib/core/theme/generated/app_colors.dart';
 
+/// The colours that hold the original plum written out, not as a pointer
+/// to `plum`: they stay when plum changes, as they must when a group wears
+/// a theme (themes-1, Part A).
+const keepsOriginalPlum = {'memberPlum', 'onMemberCoral', 'onMemberLavender'};
+
 void main() {
   test('the rebuild command turns one changed colour in a copy of '
       'tokens.json into AppColors, everywhere that colour is used', () {
@@ -21,7 +26,7 @@ void main() {
     final usesPlum = RegExp(
       r'(\w+): ' + RegExp.escape(plum),
     ).allMatches(committed).map((m) => m.group(1)!).toSet();
-    expect(usesPlum, containsAll(['plum', 'text']));
+    expect(usesPlum, containsAll(['plum', 'text', ...keepsOriginalPlum]));
 
     // A copy of the repo's tokens.json with plum changed. design/ is not
     // touched.
@@ -47,10 +52,13 @@ void main() {
     }
 
     final rebuilt = File('${copy.path}/$coloursFile').readAsStringSync();
-    for (final name in usesPlum) {
+    for (final name in usesPlum.difference(keepsOriginalPlum)) {
       expect(rebuilt, contains('$name: Color(0xFF123456)'), reason: name);
     }
-    expect(rebuilt, isNot(contains(plum)));
+    for (final name in keepsOriginalPlum) {
+      expect(rebuilt, contains('$name: $plum'), reason: name);
+    }
+    expect(plum.allMatches(rebuilt), hasLength(keepsOriginalPlum.length));
     expect(
       File(coloursFile).readAsStringSync(),
       committed,
