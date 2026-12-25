@@ -5,7 +5,7 @@ Questions for Caleb that earlier sprints left open, newest sprint first. Part of
 From 1.6.0's release prep (`docs/releases/v1.6.0.md`):
 
 - **The What's new cards** changed from the approved boards' four: birthdays took card 4, drawn from `V2BdayHome`, and Nudge moved to Also new. The tour isn't on the cards, only in the store's What's new. Keep them?
-- **New App Store screenshots** for 1.6.0, or keep 1.5.0's? They are still true, but show no crew chat or birthday card.
+- **1.6.0's store words and screenshots** (`docs/app-store/store-listing.md`, "For 1.6.0", and `docs/app-store/screenshots/app-store-assets/`): OK to upload? Caleb approved the header on Dec 24; the rest waits on Caleb's word.
 
 From Chat piece 7 (each is in `docs/sprints/chat-7.md` and its part notes):
 
