@@ -6,6 +6,11 @@ From the write limits (Dec 24, after the 1.6.0 audit):
 
 - **Spec:** `app_config` gains `rate_event_edits_max_count` (30), `rate_groups_max_count` (10), `rate_links_max_count` (20), `web_guests_per_event_max` (200), `guest_answer_pushes_max_count` (10), `email_codes_target_max_count` (5) and `email_codes_all_max_count` (30); `rate_counts` gains the kinds `event_edits`, `groups`, `links`, `email_codes_target` and `email_codes_all`; RD080 `too_many_guests`. A poll now counts as an event and an RSVP as an answer. `known_time_zone` is new. Other people's photos open by name but don't list.
 
+From the Money nudge fix (Caleb, Dec 24):
+
+- **Build notes, sets 2, 4 and 7:** Nudge on a balance (Money, Home, a member's profile, an expense you paid) sends at once; it no longer opens Owed to you. A tap on the row opens it, or Settle up when you owe. Set 7's "Pay and Nudge on Home and on a member's profile open these screens" is now true of Pay alone.
+- **ListRow README:** a balance's row is tappable though it has a button, with no chevron.
+
 From Chat piece 7:
 
 - **The canvas** Rounds · Chat: Motion 52 (`MotionChatLineOpens`, and its copy in `design/motion/`) still draws the glow on a cost's page, which Caleb took out on Dec 22. Redraw it, or leave it until the boards become the app's screenshots.

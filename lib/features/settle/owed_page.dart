@@ -11,7 +11,7 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../money/money_nudge_controller.dart';
-import '../money/money_repository.dart';
+import '../money/money_nudge_send.dart';
 import 'balance_header.dart';
 import 'balance_items_card.dart';
 import 'balance_view.dart';
@@ -102,7 +102,15 @@ class OwedPage extends ConsumerWidget {
                         loading: sending,
                         icon: AppIcons.bell,
                         onPressed: view.online
-                            ? () => unawaited(_nudge(context, ref))
+                            ? () => unawaited(
+                                sendMoneyNudge(
+                                  context,
+                                  ref,
+                                  personId: view.personId,
+                                  name: view.name,
+                                  confirms: true,
+                                ),
+                              )
                             : null,
                       ),
                     AppButton(
@@ -133,25 +141,5 @@ class OwedPage extends ConsumerWidget {
         ),
       ],
     );
-  }
-
-  Future<void> _nudge(BuildContext context, WidgetRef ref) async {
-    final strings = AppLocalizations.of(context);
-    final toasts = ToastHost.maybeOf(context);
-    final controller = ref.read(moneyNudgesProvider.notifier);
-    final problem = await controller.send(view.personId);
-    if (problem == null) {
-      toasts?.show(AppToastMessage.confirm(strings.owedNudgeSent(view.name)));
-    } else if (problem != MoneyFailureKind.nudgeTooSoon) {
-      toasts?.show(
-        AppToastMessage.problem(
-          strings.nudgeFailed(view.name),
-          onRetry: () {
-            toasts.hide();
-            if (context.mounted) unawaited(_nudge(context, ref));
-          },
-        ),
-      );
-    }
   }
 }

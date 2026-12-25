@@ -90,6 +90,17 @@ abstract final class ComponentAmounts {
   /// words, and half leaves the words at least as much room as it.
   static const double rowEndMaxShare = 0.5;
 
+  /// The same share on a balance's row (MvpMoney, MvpHome), whose end holds
+  /// two things, the amount and its button. A half was just too little for
+  /// "$12" beside "Nudged", so a nudge sent both under the name; two thirds
+  /// keeps them at the end on every phone from 360 wide, cents and all.
+  static const double balanceEndMaxShare = 2 / 3;
+
+  /// The largest text size before iPhone's accessibility sizes (xxxLarge,
+  /// 23pt body text for 17). Past it a row's control goes under its words
+  /// early, as iPhone's own rows do.
+  static const double ordinaryTextMaxScale = 23 / 17;
+
   /// A toast's action sits beside its message while it takes at most this
   /// share of the width it shares with the message, and goes under the
   /// message past it, as at large text sizes. A third of that width is
