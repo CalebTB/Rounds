@@ -1,6 +1,6 @@
 # Raised limits piece 1 · Part A · Limits on the server
 
-Built Dec 25, 2026 on `limits-1/server`, from the approved raised limits and search plan (Caleb, Dec 25, 2026), piece `limits-1`, Part A. The plan file, `limits-search-plan.md`, comes into this folder with pull request 164. Cut from `dev` at `0cd1bd4`, with the pass (pull request 165) in it. Pull request PRNUM into `dev`: "Limits 1 · Part A: limits on the server".
+Built Dec 25, 2026 on `limits-1/server`, from the approved raised limits and search plan (Caleb, Dec 25, 2026), piece `limits-1`, Part A. The plan file, `limits-search-plan.md`, comes into this folder with pull request 164. Cut from `dev` at `0cd1bd4`, with the pass (pull request 165) in it. Pull request 166 into `dev`: "Limits 1 · Part A: limits on the server".
 
 The close folds this note into the piece's own note.
 
