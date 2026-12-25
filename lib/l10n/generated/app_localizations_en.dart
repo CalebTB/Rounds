@@ -8460,4 +8460,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosLockedSeePlus => 'See Rounds+';
+
+  @override
+  String get photosLockedChip => 'Rounds+';
+
+  @override
+  String get photosLockedExamples => 'Example photos';
+
+  @override
+  String get photosLockedTitle => 'Keep this night’s photos';
+
+  @override
+  String photosLockedBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers all $count of you.',
+      two:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album. One pass covers both of you.',
+      one:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
+      zero:
+          'With Rounds+, everyone adds photos to every event, and the group keeps them all in one album.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photosLockedEndedOn(String date) {
+    return 'Rounds+ ended on $date';
+  }
+
+  @override
+  String get photosLockedEnded => 'Rounds+ ended';
+
+  @override
+  String get photosLockedEndedKept => 'You can still see and save every photo.';
+
+  @override
+  String get photosLockedRenew => 'Renew';
 }
