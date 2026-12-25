@@ -22,24 +22,35 @@ fi
 xcrun simctl boot "$udid" 2>/dev/null || true
 xcrun simctl bootstatus "$udid" -b >/dev/null
 xcrun simctl ui "$udid" appearance light
-xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged \
+xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging \
   --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
 
 out=build/store_shots
 mkdir -p "$out"
-flutter drive \
-  --driver=test_driver/board_shots.dart \
-  --target=integration_test/store_shots_test.dart \
-  -d "$udid" | while IFS= read -r line; do
-  echo "$line"
+# flutter drive does not print the app's own lines, so they are read from the
+# simulator's log.
+marks=$(mktemp -u)
+mkfifo "$marks"
+while IFS= read -r line; do
   case "$line" in
-    *"STORE_SHOT "*)
+    *"flutter: STORE_SHOT "*)
+      echo "$line"
       sleep 1
       xcrun simctl io "$udid" screenshot --type=png \
         "$out/$(echo "${line##*STORE_SHOT }" | tr -d '\r')".png
       ;;
   esac
-done
+done <"$marks" &
+xcrun simctl spawn "$udid" log stream --style compact \
+  --predicate 'process == "Runner" AND eventMessage CONTAINS "STORE_SHOT "' \
+  >"$marks" 2>/dev/null &
+stream=$!
+trap 'kill "$stream" 2>/dev/null || true; rm -f "$marks"' EXIT
+
+flutter drive \
+  --driver=test_driver/board_shots.dart \
+  --target=integration_test/store_shots_test.dart \
+  -d "$udid"
 
 xcrun simctl status_bar "$udid" clear
 ls -1 "$out"
