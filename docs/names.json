@@ -307,7 +307,8 @@
   "cancel_chip_in",
   "chip_in_details",
   "chip_in_seen",
-  "chip_ins_follow_profile"
+  "chip_ins_follow_profile",
+  "search_group"
  ],
  "notification_kinds": [
   "event_new",
