@@ -24,10 +24,12 @@
   }
 
   // request(method, path, { body, token, headers }): path is from the project's root,
-  // such as '/rest/v1/rpc/my_one_offs' or '/auth/v1/otp'.
+  // such as '/rest/v1/rpc/my_one_offs' or '/auth/v1/otp'. The key goes to Supabase's own APIs only:
+  // our functions don't read it, and don't allow the header from a browser (host/handler.ts).
   function request(method, path, options) {
     options = options || {};
-    var headers = { apikey: R.config.supabaseKey, Accept: 'application/json' };
+    var headers = { Accept: 'application/json' };
+    if (path.indexOf('/functions/') !== 0) { headers.apikey = R.config.supabaseKey; }
     if (options.body !== undefined) { headers['Content-Type'] = 'application/json'; }
     if (options.token) { headers.Authorization = 'Bearer ' + options.token; }
     Object.keys(options.headers || {}).forEach(function (key) { headers[key] = options.headers[key]; });
