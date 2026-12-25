@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/theme.dart';
 import '../layout/one_word_fits.dart';
+import '../layout/tap_slop.dart';
 import '../layout/text_and_end.dart';
+import '../motion/pressable.dart';
 import '../motion/tick_in.dart';
 import 'row_hairline.dart';
 
@@ -18,12 +20,19 @@ import 'row_hairline.dart';
 /// `text` when you owe it (ListRow README, Trailing). When it changes it
 /// rolls to the new one (Motion 11 · Amount stepper, `TickIn`).
 ///
-/// A row with a button is not itself tappable (ListRow README): its
-/// action, Pay or Nudge, is the only target, and it has no chevron. When
-/// the amount and the action would crowd the words, at the largest text on
-/// a small phone, they go under them (`TextAndEnd`), and the action goes
-/// under the amount once the two don't fit side by side; an amount wider
-/// than the whole line shrinks to fit rather than break (`OneWordFits`).
+/// With [onTap] the row opens the balance, and its action, Pay or Nudge,
+/// stays a target of its own (Caleb, Dec 24; the ListRow README leaves a
+/// row with a button untappable). It has no chevron either way: the action
+/// is at its end.
+///
+/// When the amount and the action would crowd the words, at the largest
+/// text on a small phone, they go under them (`TextAndEnd`), and the action
+/// goes under the amount once the two don't fit side by side; an amount
+/// wider than the whole line shrinks to fit rather than break
+/// (`OneWordFits`). Up to the largest ordinary text size they may take two
+/// thirds of the row before they do, so a Nudge that grows to "Nudged"
+/// stays where it is, and a title it leaves less room wraps rather than
+/// lose its end. At the accessibility sizes it is a half, and one line.
 ///
 /// Every word on it is passed in, so each screen says it its own way:
 /// "Cabin weekend" on the Money tab, "You owe Jordan" on Home.
@@ -40,6 +49,7 @@ class BalanceRow extends StatelessWidget {
     this.subtitle,
     this.action,
     this.semanticLabel,
+    this.onTap,
   });
 
   /// The person's face: an `AppAvatar` at `avatar-sm`.
@@ -60,20 +70,27 @@ class BalanceRow extends StatelessWidget {
 
   final String? semanticLabel;
 
+  /// Opens the balance; null while it can't, as offline.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final sub = subtitle;
     final heard = semanticLabel == null;
+    final size = AppTextStyles.bodyStrong.fontSize!;
+    final ordinary =
+        MediaQuery.textScalerOf(context).scale(size) <=
+        size * ComponentAmounts.ordinaryTextMaxScale;
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         // A name one word too wide for its line shrinks rather than
-        // break; a longer title ends in "…".
+        // break.
         OneWordFits(
           title,
-          maxLines: 1,
+          maxLines: ordinary ? 3 : 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.bodyStrong.copyWith(color: c.text),
         ),
@@ -104,7 +121,7 @@ class BalanceRow extends StatelessWidget {
       overflowSpacing: AppSpacing.space1,
       children: [
         ExcludeSemantics(excluding: !heard, child: figure),
-        ?act,
+        if (act != null) TapSlop(child: act),
       ],
     );
     final row = ConstrainedBox(
@@ -122,16 +139,27 @@ class BalanceRow extends StatelessWidget {
               child: TextAndEnd(
                 text: ExcludeSemantics(excluding: !heard, child: words),
                 end: end,
+                endMaxShare: ordinary
+                    ? ComponentAmounts.balanceEndMaxShare
+                    : ComponentAmounts.rowEndMaxShare,
               ),
             ),
           ],
         ),
       ),
     );
-    return Semantics(
-      container: true,
-      label: semanticLabel,
-      child: RowHairline(hasLeading: true, child: row),
-    );
+    final lined = RowHairline(hasLeading: true, child: row);
+    if (onTap != null) {
+      // A tap on the action goes to it alone, never to the row under it:
+      // not its press, nor a second tap while a nudge is on its way.
+      return TapSlopScope(
+        child: Pressable(
+          onTap: onTap,
+          semanticLabel: semanticLabel,
+          child: lined,
+        ),
+      );
+    }
+    return Semantics(container: true, label: semanticLabel, child: lined);
   }
 }

@@ -6,6 +6,11 @@ From the write limits (Dec 24, after the 1.6.0 audit):
 
 - **Spec:** `app_config` gains `rate_event_edits_max_count` (30), `rate_groups_max_count` (10), `rate_links_max_count` (20), `web_guests_per_event_max` (200), `guest_answer_pushes_max_count` (10), `email_codes_target_max_count` (5) and `email_codes_all_max_count` (30); `rate_counts` gains the kinds `event_edits`, `groups`, `links`, `email_codes_target` and `email_codes_all`; RD080 `too_many_guests`. A poll now counts as an event and an RSVP as an answer. `known_time_zone` is new. Other people's photos open by name but don't list.
 
+From the Money nudge fix (Caleb, Dec 24):
+
+- **Build notes, sets 2, 4 and 7:** Nudge on a balance (Money, Home, a member's profile, an expense you paid) sends at once; it no longer opens Owed to you. A tap on the row opens it, or Settle up when you owe. Set 7's "Pay and Nudge on Home and on a member's profile open these screens" is now true of Pay alone.
+- **ListRow README:** a balance's row is tappable though it has a button, with no chevron.
+
 From Chat piece 7:
 
 - **The canvas** Rounds · Chat: Motion 52 (`MotionChatLineOpens`, and its copy in `design/motion/`) still draws the glow on a cost's page, which Caleb took out on Dec 22. Redraw it, or leave it until the boards become the app's screenshots.
@@ -373,3 +378,4 @@ Decisions to carry back, so the docs and the repo agree:
 - **Sprint plan, Sprint 2, and the build notes (decision 31):** on iPhone, dates are picked on one month, day and year wheel and times on an hour, minute and AM/PM wheel, for the event's day and time and, from Sprint 2, Your profile's birthday. The wheels' text stops growing at the larger sizes. Decisions 5 and 23, Month from a list and Day and Year typed, now hold on Android only.
 
 - **Screen build notes, the end of the file:** the open questions moved from `docs/HANDOFF.md` to `docs/handoff/open-questions.md` (Dec 9).
+- **TopBar README and the V2 tab boards (`V2TabEvents`, `V2TabCrew`, `V2TabMoney`):** the "+", Group settings and profile buttons sit beside the group selector, as on Home, and the title is alone under them; the boards draw them beside the title (Caleb, Dec 24).

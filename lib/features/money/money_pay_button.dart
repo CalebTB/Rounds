@@ -1,11 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/connectivity/connectivity_providers.dart';
-import '../../core/navigation/app_routes.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'balance_opener.dart';
+import 'balance_side.dart';
 
 /// Pay on the row of someone you owe (MvpMoney, MvpHome's Balances): the
 /// small coral button, which opens Settle up with them inside the tab the
@@ -26,14 +25,17 @@ class MoneyPayButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final online = ref.watch(isOnlineProvider).value ?? true;
     return AppButton(
       label: AppLocalizations.of(context).moneyTabPay,
       size: AppButtonSize.small,
       tone: AppButtonTone.accent,
-      onPressed: online
-          ? () => context.go(AppRoutes.settleOn(tabRoot, personId))
-          : null,
+      onPressed: balanceOpener(
+        context,
+        ref,
+        tabRoot: tabRoot,
+        personId: personId,
+        side: BalanceSide.youOwe,
+      ),
     );
   }
 }

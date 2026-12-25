@@ -1,6 +1,6 @@
 // The Expense screen (MvpExpense, MvpExpenseMine): who is in and who has
 // paid; the payer's Nudge and lock line; the payer's Edit while nobody
-// has paid; Nudge opening Owed to you in the same tab; back naming where
+// has paid; Nudge sending at once, its row opening Owed to you in the same tab; back naming where
 // it goes; not found, couldn't load, offline
 // and live (Sprint 10).
 import 'package:flutter_test/flutter_test.dart';
@@ -214,15 +214,22 @@ void main() {
       );
       expect(find.bySemanticsLabel(strings.expenseScreenEdit), findsNothing);
 
-      // Nudge opens Owed to you with them, in the same tab; it sends
-      // nothing itself.
+      // Nudge sends at once; its row opens Owed to you with them, in the
+      // same tab.
       await tester.tap(inRow(caseyRow, find.byType(NudgeButton)));
       await tester.pumpAndSettle();
-      expect(money.nudged, isEmpty);
+      expect(money.nudged, [casey.id]);
+      expect(find.byType(NudgeButton), findsOneWidget);
+      await tester.tap(
+        inRow(caseyRow, find.text(strings.expenseScreenOwes(r'$12'))),
+      );
+      await tester.pumpAndSettle();
       expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.money, casey.id));
     });
 
-    testWidgets('in Events, Nudge opens Owed to you in Events', (tester) async {
+    testWidgets('in Events, a row that owes opens Owed to you in Events', (
+      tester,
+    ) async {
       await openExpense(
         tester,
         'pizza',
@@ -230,7 +237,9 @@ void main() {
         tabRoot: AppRoutes.events,
         back: ExpenseBack.event,
       );
-      await tester.tap(inRow(personRow('Casey'), find.byType(NudgeButton)));
+      await tester.tap(
+        inRow(personRow('Casey'), find.text(strings.expenseScreenOwes(r'$12'))),
+      );
       await tester.pumpAndSettle();
       expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.events, casey.id));
       expect(find.byType(AppTabBar), findsOneWidget);

@@ -1,8 +1,8 @@
 // A member's pay links and the balance between you two (MvpMember,
 // MvpMemberNoPay; Sprint 10): "Pay Jordan" with Open and Copy, no amount
 // filled in; "Between you two" with Pay or Nudge, both ways at once, or
-// All square; Pay opening Settle up and Nudge Owed to you in Crew, the
-// rows themselves opening nothing; blocked; offline, with the line that
+// All square; Pay opening Settle up, Nudge sending at once, and a row
+// opening Settle up or Owed to you in Crew; blocked; offline, with the line that
 // says why; loading, couldn't load, live, and Reduce Motion. On
 // fake repositories through the real app.
 import 'dart:async';
@@ -122,8 +122,8 @@ void main() {
       expect(copied, 'jordan@example.com');
     });
 
-    testWidgets('Pay opens Settle up in Crew, keeping the tab bar; the row '
-        'itself opens nothing', (tester) async {
+    testWidgets('Pay opens Settle up in Crew, keeping the tab bar, and so '
+        'does its row', (tester) async {
       final auth = FakeAuth.signedInAs(sam);
       final money = moneyForSam(auth);
       seedYouOweJordan(money);
@@ -148,13 +148,13 @@ void main() {
       );
       await tester.ensureVisible(words);
       await tester.pumpAndSettle();
-      await tester.tap(words, warnIfMissed: false);
+      await tester.tap(words);
       await tester.pumpAndSettle();
-      expect(routerPath(tester), AppRoutes.crewMember(jordan.id));
+      expect(routerPath(tester), AppRoutes.settleOn(AppRoutes.crew, jordan.id));
     });
 
-    testWidgets('owed both ways: both rows, nothing netted; Nudge opens Owed '
-        'to you in Crew and sends nothing itself', (tester) async {
+    testWidgets('owed both ways: both rows, nothing netted; Nudge sends at '
+        'once and its row opens Owed to you in Crew', (tester) async {
       final auth = FakeAuth.signedInAs(sam);
       final money = moneyForSam(auth);
       seedYouOweJordan(money);
@@ -173,7 +173,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(nudge);
       await tester.pumpAndSettle();
-      expect(money.nudged, isEmpty);
+      expect(money.nudged, [jordan.id]);
+      expect(routerPath(tester), AppRoutes.crewMember(jordan.id));
+
+      await tester.tap(inside(owes, find.text('Friendsgiving')));
+      await tester.pumpAndSettle();
       expect(routerPath(tester), AppRoutes.owedOn(AppRoutes.crew, jordan.id));
       expect(find.byType(AppTabBar), findsOneWidget);
     });

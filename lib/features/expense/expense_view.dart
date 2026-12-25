@@ -23,8 +23,9 @@ import 'expense_person_row.dart';
 ///   * you paid and nobody has yet: "Only you can change this expense, …",
 ///     in MvpExpense's words, as no board draws it.
 ///
-/// When you paid, each row that still owes has Nudge, opening Owed to you
-/// with them in the same tab (`MoneyNudgeLink`), off while offline.
+/// When you paid, each row that still owes has Nudge, which sends at once
+/// (`MoneyNudgeLink`), and a tap on it opens Owed to you with them in the
+/// same tab. Both are off while offline.
 class ExpenseView extends StatelessWidget {
   const ExpenseView({
     super.key,
