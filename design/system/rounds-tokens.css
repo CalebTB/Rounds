@@ -37,6 +37,11 @@
   --on-slate: var(--plum);
   --butter: #F7E27A;
   --on-butter: var(--plum);
+  --member-plum: #2A1745;
+  --member-coral: #FF6B4A;
+  --on-member-coral: #2A1745;
+  --member-lavender: #CDBFE3;
+  --on-member-lavender: #2A1745;
   --on-sunny: var(--plum);
   --on-mint: var(--plum);
   --mint-tint: #D6F3F0;
@@ -89,6 +94,11 @@
   --on-slate: var(--bg);
   --butter: #F7E27A;
   --on-butter: var(--bg);
+  --member-plum: #7250D3;
+  --member-coral: #FF6B4A;
+  --on-member-coral: #140B22;
+  --member-lavender: #5C4792;
+  --on-member-lavender: #F4EFFA;
   --on-sunny: var(--bg);
   --on-mint: var(--bg);
   --mint-tint: #0D3A36;
