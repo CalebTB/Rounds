@@ -8221,12 +8221,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chipInRowLine(String gift, String paid, String target, String name) {
-    return '$gift · $paid of $target · $name’s organising';
+    return '$gift · $paid of $target · $name’s organizing';
   }
 
   @override
   String chipInRowLineYours(String gift, String paid, String target) {
-    return '$gift · $paid of $target · You’re organising';
+    return '$gift · $paid of $target · You’re organizing';
   }
 
   @override
@@ -8254,7 +8254,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chipInStartNote(String appName, String name) {
-    return 'You’re the organiser. Friends pay you with your pay links, and you buy the gift. $appName never moves the money. $name can’t see this.';
+    return 'You’re the organizer. Friends pay you with your pay links, and you buy the gift. $appName never moves the money. $name can’t see this.';
   }
 
   @override
@@ -8296,11 +8296,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String chipInOrganising(String name) {
-    return '$name’s organising';
+    return '$name’s organizing';
   }
 
   @override
-  String get chipInYouOrganise => 'You’re organising';
+  String get chipInYouOrganise => 'You’re organizing';
 
   @override
   String chipInOrganisingWithLink(String who, String site) {
@@ -8369,7 +8369,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chipInPaySubtitleOrganiser =>
-      'You’re the organiser, so there’s nobody to pay. Mark your part paid.';
+      'You’re the organizer, so there’s nobody to pay. Mark your part paid.';
 
   @override
   String chipInPaySubtitleIn(String amount) {
@@ -8418,7 +8418,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Someone has just started one. Here it is.';
 
   @override
-  String get chipInProblemNotOrganiser => 'Only the organiser can change this.';
+  String get chipInProblemNotOrganiser => 'Only the organizer can change this.';
 
   @override
   String get chipInProblemOthersPaid =>
