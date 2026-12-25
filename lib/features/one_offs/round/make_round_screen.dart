@@ -129,78 +129,84 @@ class _MakeRoundScreenState extends ConsumerState<MakeRoundScreen> {
         if (popped) return;
         start.started ? _open() : _cancel();
       },
-      child: AppScreen(
-        topBar: AppTopBar.form(
-          title: strings.roundGroupTitle,
-          onCancel: start.started ? _open : _cancel,
-        ),
-        body: LoadView(
-          hasContent: people.hasValue && detail.hasValue && me != null,
-          failed: failed,
-          working: people.isLoading || detail.isLoading,
-          content: (context) {
-            final came = roundPeople(people.requireValue, me!);
-            final title = detail.requireValue.event.title;
-            final name = _name.text.trim();
-            final ready = name.isNotEmpty && online && !start.working;
-            return PinnedActionBody(
-              margin: AppSpacing.space4,
-              actionGap: AppSpacing.space3,
-              content: RoundWhoList(
-                nameField: AppTextField(
-                  label: strings.joinGroupNameLabel,
-                  controller: _name,
-                  enabled: !start.started && !start.working,
-                  textCapitalization: TextCapitalization.words,
-                  textInputAction: TextInputAction.done,
-                  maxLength: max,
-                  errorText: start.problem == OneOffsProblem.refused
-                      ? strings.joinGroupNameRefused
-                      : null,
-                  onSubmitted: (_) {
-                    if (ready) unawaited(_start(came));
-                  },
-                ),
-                people: came,
-                eventTitle: title,
-                started: start.started,
-              ),
-              action: KeyedSubtree(
-                key: _shareKey,
-                child: RoundCrossfade(
-                  value: start.started,
-                  child: start.started
-                      ? AppButton(
-                          label: strings.roundGroupOpen(name),
-                          onPressed: _open,
-                        )
-                      : AppButton(
-                          label: strings.roundGroupStart,
-                          loading: start.working,
-                          loadingLabel: strings.roundGroupStarting,
-                          onPressed: ready ? () => _start(came) : null,
-                        ),
-                ),
-              ),
-            );
-          },
-          loading: (context) => const Padding(
-            padding: EdgeInsets.all(AppSpacing.space4),
-            child: SkeletonList(rows: 4),
+      child: Scaffold(
+        body: AppScreen(
+          topBar: AppTopBar.form(
+            title: strings.roundGroupTitle,
+            onCancel: start.started ? _open : _cancel,
           ),
-          failure: (context, {required onRetry, required retrying}) =>
-              AppCenteredBody(
-                child: ErrorState(
-                  title: strings.roundGroupLoadFailedTitle,
-                  message: strings.roundGroupLoadFailedMessage,
-                  retrying: retrying,
-                  onRetry: onRetry,
+          body: LoadView(
+            hasContent: people.hasValue && detail.hasValue && me != null,
+            failed: failed,
+            working: people.isLoading || detail.isLoading,
+            content: (context) {
+              final came = roundPeople(people.requireValue, me!);
+              final title = detail.requireValue.event.title;
+              final name = _name.text.trim();
+              final ready = name.isNotEmpty && online && !start.working;
+              return PinnedActionBody(
+                margin: AppSpacing.space4,
+                actionGap: AppSpacing.space3,
+                content: RoundWhoList(
+                  nameField: AppTextField(
+                    label: strings.joinGroupNameLabel,
+                    controller: _name,
+                    enabled: !start.started && !start.working,
+                    textCapitalization: TextCapitalization.words,
+                    textInputAction: TextInputAction.done,
+                    maxLength: max,
+                    errorText: start.problem == OneOffsProblem.refused
+                        ? strings.joinGroupNameRefused
+                        : null,
+                    onSubmitted: (_) {
+                      if (ready) unawaited(_start(came));
+                    },
+                  ),
+                  people: came,
+                  eventTitle: title,
+                  started: start.started,
                 ),
-              ),
-          onRetry: () {
-            if (!people.hasValue) ref.invalidate(eventPeopleProvider(eventId));
-            if (!detail.hasValue) ref.invalidate(eventDetailProvider(eventId));
-          },
+                action: KeyedSubtree(
+                  key: _shareKey,
+                  child: RoundCrossfade(
+                    value: start.started,
+                    child: start.started
+                        ? AppButton(
+                            label: strings.roundGroupOpen(name),
+                            onPressed: _open,
+                          )
+                        : AppButton(
+                            label: strings.roundGroupStart,
+                            loading: start.working,
+                            loadingLabel: strings.roundGroupStarting,
+                            onPressed: ready ? () => _start(came) : null,
+                          ),
+                  ),
+                ),
+              );
+            },
+            loading: (context) => const Padding(
+              padding: EdgeInsets.all(AppSpacing.space4),
+              child: SkeletonList(rows: 4),
+            ),
+            failure: (context, {required onRetry, required retrying}) =>
+                AppCenteredBody(
+                  child: ErrorState(
+                    title: strings.roundGroupLoadFailedTitle,
+                    message: strings.roundGroupLoadFailedMessage,
+                    retrying: retrying,
+                    onRetry: onRetry,
+                  ),
+                ),
+            onRetry: () {
+              if (!people.hasValue) {
+                ref.invalidate(eventPeopleProvider(eventId));
+              }
+              if (!detail.hasValue) {
+                ref.invalidate(eventDetailProvider(eventId));
+              }
+            },
+          ),
         ),
       ),
     );

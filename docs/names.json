@@ -81,7 +81,9 @@
   "wishlist_items",
   "wishlist_claims",
   "birthday_chip_ins",
-  "birthday_chip_in_shares"
+  "birthday_chip_in_shares",
+  "group_passes",
+  "pass_tokens"
  ],
  "server_functions": [
   "is_group_member",
@@ -308,6 +310,13 @@
   "chip_in_details",
   "chip_in_seen",
   "chip_ins_follow_profile",
+  "group_has_plus",
+  "group_plus",
+  "start_plus_purchase",
+  "record_plus_notice",
+  "set_test_plus",
+  "plus_product_id",
+  "pass_is_on",
   "search_group"
  ],
  "notification_kinds": [
