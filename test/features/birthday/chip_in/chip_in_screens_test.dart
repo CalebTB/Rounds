@@ -7,7 +7,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rounds/core/theme/theme.dart';
 import 'package:rounds/core/widgets/widgets.dart';
+import 'package:rounds/features/birthday/chip_in/chip_in_form_screen.dart';
 import 'package:rounds/features/birthday/chip_in/chip_in_screen.dart';
 import 'package:rounds/features/birthday/chip_in/chip_in_words.dart';
 import 'package:rounds/features/birthday/chip_in/data/chip_in_repository.dart';
@@ -191,6 +193,43 @@ void main() {
       expect(find.byType(ChipInScreen), findsOneWidget);
       expect(find.text('Jordan’s organising · example.com'), findsOneWidget);
       expect(find.text('Someone has just started one. Here it is.'), findsOne);
+    });
+
+    testWidgets('slides in from the right, and slides away from the chip-in '
+        'once started (Caleb, Dec 24)', (tester) async {
+      await pumpChipIn(tester, ChipInWorld());
+      Offset at(Type screen) => tester.getTopLeft(find.byType(screen));
+      Future<void> midway() async {
+        await tester.pump();
+        await tester.pump();
+        await tester.pump(AppDurations.durationBase ~/ 4);
+      }
+
+      await tester.tap(find.text('Start a chip-in'));
+      await midway();
+      expect(at(ChipInFormScreen).dx, greaterThan(0));
+      expect(at(ChipInFormScreen).dy, 0);
+      await tester.pumpAndSettle();
+      expect(at(ChipInFormScreen), Offset.zero);
+
+      await tester.enterText(field('The gift'), 'Stand mixer');
+      await tester.enterText(field('Target'), '220');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Start the chip-in'));
+      await midway();
+      expect(at(ChipInFormScreen).dx, greaterThan(0));
+      expect(at(ChipInFormScreen).dy, 0);
+      // Behind it already, drifting back as any page underneath does, not
+      // sliding in from the right as the form slides out.
+      expect(at(ChipInScreen).dx, inInclusiveRange(-390 / 2, 0));
+      expect(at(ChipInScreen).dy, 0);
+      await tester.pumpAndSettle();
+      expect(find.byType(ChipInFormScreen), findsNothing);
+
+      // Back still slides the chip-in out.
+      await tester.tap(find.text('Priya’s birthday'));
+      await midway();
+      expect(at(ChipInScreen).dx, greaterThan(0));
     });
 
     testWidgets('Cancel closes it with nothing started', (tester) async {
