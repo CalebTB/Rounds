@@ -89,4 +89,4 @@ The description says plainly that a person starts their own group. App Review ca
 | `07-money.png` | Money | Split the cost, skip the awkward |
 | `08-secret-santa.png` | Secret Santa after the draw | Secret Santa, wish list and all |
 
-The same folder has the header and the picture for search results. The raw shots are in `docs/app-store/screenshots/raw-1.6.0/`, with a spare of an event's chat. The sets for 1.0 to 1.5 are in git history.
+The same folder has the header and the picture for search results, which shares the header's art and says "Get your plans out of the group chat" (Caleb, Dec 25). The raw shots are in `docs/app-store/screenshots/raw-1.6.0/`, with a spare of an event's chat. The sets for 1.0 to 1.5 are in git history.

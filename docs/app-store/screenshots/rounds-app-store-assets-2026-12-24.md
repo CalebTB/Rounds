@@ -5,7 +5,7 @@ What changed since the first set (`rounds-app-store-assets-2026-12-06.md`). That
 | File, in `app-store-assets/` | Size | What it shows now |
 | --- | --- | --- |
 | `header-3840x1646.png` | 3840 × 1646 | The app's own cards on sunny, with the logo and a few reactions (Caleb, Dec 24) |
-| `search-results-3840x2560.png` | 3840 × 2560 | 1.6.0's Home, with a birthday plan lifted off it, and an opened birthday card behind |
+| `search-results-3840x2560.png` | 3840 × 2560 | The header's ground, circles and cards under "Get your plans out of the group chat" (Caleb, Dec 25; it replaced one that led with birthdays) |
 | `screenshots-6.9in/` | 1320 × 2868 | Eight captioned screenshots |
 | `screenshots-6.3in/` | 1206 × 2622 | The same eight, scaled |
 
